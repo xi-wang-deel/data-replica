@@ -1,7 +1,8 @@
 view: team_kpis_history {
-  sql_table_name: "DBT_OKRS"."TEAM_KPIS_HISTORY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_okrs.team_kpis_history
+    -- if prod -- analytics.dbt_okrs.team_kpis_history
     ;;
-
   dimension_group: as_of {
     type: time
     timeframes: [

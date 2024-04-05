@@ -1,75 +1,74 @@
 version: 2
 
 models:
+  - name: stg_salesforce_deel__events
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_salesforce_deel__events
-      description: |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Events from Salesforce, feeding into the Salesforce Activities model
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: activity_id
-          tests:
-            - unique
-            - not_null
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__activity_id") }}
+      Events from Salesforce, feeding into the Salesforce Activities model
 
-        - name: activity_owner_id
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__activity_owner_id") }}
+    columns:
+      - name: activity_id
+        tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_id") }}
 
-        - name: account_id
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__account_id") }}
+      - name: activity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_owner_id") }}
 
-        - name: who_id
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__who_id") }}
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_activities__account_id") }}
 
-        - name: activity_category
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__activity_category") }}
+      - name: who_id
+        description: |
+          {{ doc("stg_salesforce_deel_activities__who_id") }}
 
-        - name: activity_sub_category
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__activity_sub_category") }}
+      - name: activity_category
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_category") }}
 
-        - name: activity_type
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__activity_type") }}
+      - name: activity_sub_category
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_sub_category") }}
 
-        - name: inbound_product_interest
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__inbound_product_interest") }}
+      - name: activity_type
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_type") }}
 
-        - name: response_status
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__response_status") }}
+      - name: inbound_product_interest
+        description: |
+          {{ doc("stg_salesforce_deel_activities__inbound_product_interest") }}
 
-        - name: call_duration_in_seconds
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__call_duration_in_seconds") }}
+      - name: response_status
+        description: |
+          {{ doc("stg_salesforce_deel_activities__response_status") }}
 
-        - name: is_more_than_three_mins
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__is_more_than_three_mins") }}
+      - name: call_duration_in_seconds
+        description: |
+          {{ doc("stg_salesforce_deel_activities__call_duration_in_seconds") }}
 
-        - name: activity_date
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__activity_date") }}
+      - name: is_more_than_three_mins
+        description: |
+          {{ doc("stg_salesforce_deel_activities__is_more_than_three_mins") }}
 
-        - name: created_at
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__created_at") }}
+      - name: activity_date
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_date") }}
 
-        - name: completed_at
-          description: | 
-            {{ doc("stg_salesforce_deel_activities__completed_at") }}
+      - name: created_at
+        description: |
+          {{ doc("stg_salesforce_deel_activities__created_at") }}
 
-        - name: last_modified_at
-          description: |
-            {{ doc("stg_salesforce_deel_activities__last_modified_at") }}           
+      - name: completed_at
+        description: |
+          {{ doc("stg_salesforce_deel_activities__completed_at") }}
+
+      - name: last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_activities__last_modified_at") }}

@@ -24,7 +24,7 @@ aggregated as (
             when
                 attribution.utm_source in (
                     'facebook', 'linkedin', 'tiktok', 'quora', 'producthunt',
-                    'selectsoftwarereviews', 'shortlister', 'techno-advice'
+                    'selectsoftwarereviews', 'shortlister', 'techno-advice', 'peoplemanagingpeople', 'mvf-global'
                 )
                 or attribution.utm_medium in (
                     'paid-content-syndication', 'paid-lead-buy', 'sponsored-newsletter', 'sponsored-post'

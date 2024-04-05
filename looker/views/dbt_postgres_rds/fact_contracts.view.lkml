@@ -1,5 +1,8 @@
 view: fact_contracts {
-  sql_table_name: "DBT_CONTRACTS"."DIM_CONTRACTS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_contracts.dim_contracts
+    -- if prod -- analytics.dbt_contracts.dim_contracts
+    ;;
 
     dimension: contract_id {
       group_label: "Contract Info"
@@ -17,10 +20,10 @@ view: fact_contracts {
     }
 
     dimension: contractor_profile_id {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: number
       sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
-      description: "Contractor profile ID"
+      description: "Profile ID in the profile table"
     }
 
     dimension: hris_profile_id {
@@ -119,7 +122,7 @@ view: fact_contracts {
     }
 
     dimension: team_id {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: number
       sql: ${TABLE}."TEAM_ID" ;;
       description: "Team ID"
@@ -155,14 +158,14 @@ view: fact_contracts {
     }
 
     dimension: job_title_id {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: number
       sql: ${TABLE}."JOB_TITLE_ID" ;;
       description: "Job title ID"
     }
 
     dimension: seniority_id {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: number
       sql: ${TABLE}."SENIORITY_ID" ;;
       description: "Seniority ID"
@@ -232,21 +235,21 @@ view: fact_contracts {
     }
 
     dimension: job_title_name {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: string
       sql: ${TABLE}."JOB_TITLE_NAME" ;;
       description: "Name of the contract's job title"
     }
 
     dimension: seniority_level {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: number
       sql: ${TABLE}."SENIORITY_LEVEL" ;;
       description: "Job seniority level"
     }
 
     dimension: seniority_name {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: string
       sql: ${TABLE}."SENIORITY_NAME" ;;
       description: "Job seniority name"
@@ -526,7 +529,7 @@ view: fact_contracts {
     }
 
     dimension: invited_contractor_email {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: string
       sql: ${TABLE}."INVITED_CONTRACTOR_EMAIL" ;;
       description: "Contractor email when sending invitation"
@@ -558,7 +561,7 @@ view: fact_contracts {
     }
 
     dimension: employee_or_contractor_name {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: string
       sql: ${TABLE}."EMPLOYEE_OR_CONTRACTOR_NAME" ;;
       description: "Name of the employee or contractor"
@@ -642,7 +645,7 @@ view: fact_contracts {
     }
 
     dimension: contractor_signature {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: string
       sql: ${TABLE}."CONTRACTOR_SIGNATURE" ;;
       description: "Contractor signature"
@@ -842,7 +845,7 @@ view: fact_contracts {
     }
 
     dimension: national_register_number {
-      group_label: "Employee/Contractor"
+      group_label: "Contract Info"
       type: string
       sql: ${TABLE}."NATIONAL_REGISTER_NUMBER";;
       description: ""
@@ -1062,22 +1065,6 @@ view: fact_contracts {
     description: " "
   }
 
-  dimension_group: client_edd1_approval_date {
-    group_label: "Client"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.client_edd1_approval_date ;;
-    description: ""
-  }
-
   dimension: client_email {
     group_label: "Client"
     type: string
@@ -1101,22 +1088,6 @@ view: fact_contracts {
     description: "Date when an email started to use the platform or was deemed Onboarded"
   }
 
-  dimension_group: client_first_client_invoice_at {
-    group_label: "Client"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.client_first_client_invoice_at ;;
-    description: "The first instance when the user pays or gets paid through Deel"
-  }
-
   dimension: client_job_title {
     group_label: "Client"
     type: string
@@ -1131,38 +1102,6 @@ view: fact_contracts {
     description: " "
   }
 
-  dimension_group: client_last_login_at {
-    group_label: "Client"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.client_last_login_at ;;
-    description: ""
-  }
-
-  dimension_group: client_last_paid_invoice_at {
-    group_label: "Client"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.client_last_paid_invoice_at ;;
-    description: ""
-  }
-
   dimension: client_legal_company_name {
     group_label: "Client"
     type: string
@@ -1175,22 +1114,6 @@ view: fact_contracts {
     type: string
     sql: ${TABLE}.client_name ;;
     description: "generated full name"
-  }
-
-  dimension_group: client_profile_blocked_at {
-    group_label: "Client"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.client_profile_blocked_at ;;
-    description: "Timestamp when the contractor profile was blocked "
   }
 
   dimension: client_profile_type {
@@ -1229,22 +1152,22 @@ view: fact_contracts {
     description: "Company size segment from salesforce"
   }
 
-  dimension: contractor_company_country {
-    group_label: "Employee/Contractor"
+  dimension: worker_company_country {
+    group_label: "Worker"
     type: string
-    sql: ${TABLE}.contractor_company_country ;;
+    sql: ${TABLE}.worker_company_country ;;
     description: ""
   }
 
-  dimension: contractor_country {
-    group_label: "Employee/Contractor"
+  dimension: worker_country {
+    group_label: "Worker"
     type: string
-    sql: ${TABLE}.contractor_country ;;
+    sql: ${TABLE}.worker_country ;;
     description: "The user's country"
   }
 
-  dimension_group: contractor_created_at {
-    group_label: "Employee/Contractor"
+  dimension_group: worker_created_at {
+    group_label: "Worker"
     type: time
     timeframes: [
       raw,
@@ -1255,42 +1178,26 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.contractor_created_at ;;
+    sql: ${TABLE}.worker_created_at ;;
     description: " "
   }
 
-  dimension: contractor_domain {
-    group_label: "Employee/Contractor"
+  dimension: worker_domain {
+    group_label: "Worker"
     type: string
-    sql: ${TABLE}.contractor_domain ;;
+    sql: ${TABLE}.worker_domain ;;
     description: " "
-  }
-
-  dimension_group: contractor_edd1_approval_date {
-    group_label: "Employee/Contractor"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.contractor_edd1_approval_date ;;
-    description: ""
   }
 
   dimension: contractor_email {
     group_label: "Employee/Contractor"
     type: string
-    sql: ${TABLE}.contractor_email ;;
+    sql: ${TABLE}.worker_email ;;
     description: "user email address (not being used anymore)"
   }
 
-  dimension_group: contractor_email_onboarded_at {
-    group_label: "Employee/Contractor"
+  dimension_group: worker_email_onboarded_at {
+    group_label: "Worker"
     type: time
     timeframes: [
       raw,
@@ -1301,42 +1208,61 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.contractor_email_onboarded_at ;;
+    sql: ${TABLE}.worker_email_onboarded_at ;;
     description: "Date when an email started to use the platform or was deemed Onboarded"
   }
 
-  dimension_group: contractor_first_client_invoice_at {
-    group_label: "Employee/Contractor"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.contractor_first_client_invoice_at ;;
-    description: "The first instance when the user pays or gets paid through Deel"
-  }
-
-  dimension: contractor_job_title {
-    group_label: "Employee/Contractor"
+  dimension: worker_job_title {
+    group_label: "Worker"
     type: string
-    sql: ${TABLE}.contractor_job_title ;;
+    sql: ${TABLE}.worker_job_title ;;
     description: " "
   }
 
-  dimension: contractor_kyc {
-    group_label: "Employee/Contractor"
+  dimension: worker_first_name {
+    group_label: "Worker"
     type: string
-    sql: ${TABLE}.contractor_kyc ;;
+    sql: ${TABLE}.worker_first_name ;;
+    description: "first name"
+  }
+
+  dimension: worker_last_name {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_last_name ;;
+    description: "last name/ surname / family name"
+  }
+
+  dimension: worker_kyc {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_kyc ;;
     description: " "
   }
 
-  dimension_group: contractor_last_login_at {
-    group_label: "Employee/Contractor"
+  dimension: worker_citizen_country {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_citizen_country ;;
+    description: "Citizen country"
+  }
+
+  dimension: worker_residential_country {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_residential_country ;;
+    description: "Residential country"
+  }
+
+  dimension: worker_tax_residence_country {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_tax_residence_country ;;
+    description: "Tax residence country"
+  }
+
+  dimension_group: client_last_login_at {
+    group_label: "Client"
     type: time
     timeframes: [
       raw,
@@ -1347,12 +1273,12 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.contractor_last_login_at ;;
+    sql: ${TABLE}.client_last_login_at ;;
     description: ""
   }
 
-  dimension_group: contractor_last_paid_invoice_at {
-    group_label: "Employee/Contractor"
+  dimension_group: worker_last_login_at {
+    group_label: "Worker"
     type: time
     timeframes: [
       raw,
@@ -1363,51 +1289,40 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.contractor_last_paid_invoice_at ;;
+    sql: ${TABLE}.worker_last_login_at ;;
     description: ""
   }
 
-  dimension: contractor_legal_company_name {
-    group_label: "Employee/Contractor"
+  dimension: worker_legal_company_name {
+    group_label: "Worker"
     type: string
-    sql: ${TABLE}.contractor_legal_company_name ;;
+    sql: ${TABLE}.worker_legal_company_name ;;
     description: ""
   }
 
-  dimension: contractor_name {
-    group_label: "Employee/Contractor"
+  dimension: worker_name {
+    group_label: "Worker"
     type: string
-    sql: ${TABLE}.contractor_name ;;
+    sql: ${TABLE}.worker_name ;;
     description: "generated full name"
   }
 
-  dimension_group: contractor_profile_blocked_at {
-    group_label: "Employee/Contractor"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.contractor_profile_blocked_at ;;
-    description: "Timestamp when the contractor profile was blocked"
-  }
-
-  dimension: contractor_profile_type {
-    group_label: "Employee/Contractor"
+  dimension: worker_profile_type {
+    group_label: "Worker"
     type: string
-    sql: ${TABLE}.contractor_profile_type ;;
-    description: ""
+    sql: ${TABLE}.worker_profile_type ;;
+    description: "Type of the worker according to the contract type they have.
+              contractor: profile_type = contractor and is_employee = false
+              employee (eor):profile_type = contractor and is_employee = true
+              hris_direct_employee: profile_type = hris_direct_employee
+              direct_employee (gp): profile_type = direct_employee
+              peo_employee: profile_type = peo_employee"
   }
 
-  dimension: contractor_user_id {
-    group_label: "Employee/Contractor"
+  dimension: worker_user_id {
+    group_label: "Worker"
     type: number
-    sql: ${TABLE}.contractor_user_id ;;
+    sql: ${TABLE}.worker_user_id ;;
     description: "The id associated with one of the users' profiles which can only be associated
     with a single user_id. This id is only used in the back-end of the app"
   }
@@ -1470,15 +1385,15 @@ view: fact_contracts {
     description: "Boolean showing whether the contract is terminated or not"
   }
 
-  dimension: latest_edd1_status {
-    group_label: "Edd screenings"
+  dimension: latest_cdd1_status {
+    group_label: "cdd screenings"
     type: string
-    sql: ${TABLE}.latest_edd1_status ;;
-    description: "Status of the last edd1 screening"
+    sql: ${TABLE}.latest_cdd1_status ;;
+    description: "Status of the last cdd1 screening"
   }
 
-  dimension_group: latest_edd1_created_at {
-    group_label: "Edd screenings"
+  dimension_group: latest_cdd1_created_at {
+    group_label: "cdd screenings"
     type: time
     timeframes: [
       raw,
@@ -1489,12 +1404,12 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.latest_edd1_created_at ;;
-    description: "Timestamp of creation of the last edd1 screening"
+    sql: ${TABLE}.latest_cdd1_created_at ;;
+    description: "Timestamp of creation of the last cdd1 screening"
   }
 
-  dimension_group: latest_edd1_updated_at {
-    group_label: "Edd screenings"
+  dimension_group: latest_cdd1_updated_at {
+    group_label: "cdd screenings"
     type: time
     timeframes: [
       raw,
@@ -1505,19 +1420,19 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.latest_edd1_updated_at ;;
-    description: "Timestamp of update of the last edd1 screening"
+    sql: ${TABLE}.latest_cdd1_updated_at ;;
+    description: "Timestamp of update of the last cdd1 screening"
   }
 
-  dimension: latest_edd2_status {
-    group_label: "Edd screenings"
+  dimension: latest_cdd2_status {
+    group_label: "cdd screenings"
     type: string
-    sql: ${TABLE}.latest_edd2_status ;;
-    description: "Status of the last edd1 screening"
+    sql: ${TABLE}.latest_cdd2_status ;;
+    description: "Status of the last cdd1 screening"
   }
 
-  dimension_group: latest_edd2_created_at {
-    group_label: "Edd screenings"
+  dimension_group: latest_cdd2_created_at {
+    group_label: "cdd screenings"
     type: time
     timeframes: [
       raw,
@@ -1528,12 +1443,12 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.latest_edd2_created_at ;;
-    description: "Timestamp of creation of the last edd1 screening"
+    sql: ${TABLE}.latest_cdd2_created_at ;;
+    description: "Timestamp of creation of the last cdd1 screening"
   }
 
-  dimension_group: latest_edd2_updated_at {
-    group_label: "Edd screenings"
+  dimension_group: latest_cdd2_updated_at {
+    group_label: "cdd screenings"
     type: time
     timeframes: [
       raw,
@@ -1544,8 +1459,8 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.latest_edd2_updated_at ;;
-    description: "Timestamp of update of the last edd1 screening"
+    sql: ${TABLE}.latest_cdd2_updated_at ;;
+    description: "Timestamp of update of the last cdd1 screening"
   }
 
   dimension: latest_hourly_report_type {

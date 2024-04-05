@@ -4,11 +4,11 @@ models:
   - name: stg_deel_wiki__conversation_content
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Dev Owner: Aviv Haim | Knowledge Base - Insights Dev Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Description: This table shows the content of conversations in Deel IQ.
 
     columns:
@@ -89,7 +89,7 @@ models:
 
       - name: cost_per_query
         description: |
-          {{ doc("deel_wiki_conversation_content__cost_per_query") }}      
+          {{ doc("deel_wiki_conversation_content__cost_per_query") }}
 
       - name: is_reviewed
         description: |
@@ -110,6 +110,18 @@ models:
       - name: feedback_opened_at
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_opened_at") }}
+
+      - name: feedback_review_started_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_started_at") }}
+
+      - name: feedback_review_resolved_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_resolved_at") }}
+
+      - name: feedback_review_closed_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_closed_at") }}
 
       - name: created_at
         description: |

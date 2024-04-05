@@ -1,20 +1,19 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__integration_survey_answers
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
-      
+
       Dev Owner: TBD
-      
+
       Staging file for deel_public.integration_survey_answers source
 
     columns:
       - name: answer_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

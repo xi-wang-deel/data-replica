@@ -1,6 +1,8 @@
 view: sorted_subscription_item {
-  sql_table_name: "DBT_STRIPE_SORTED"."SORTED_SUBSCRIPTION_ITEM"
-  ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_stripe_sorted.sorted_subscription_item
+    -- if prod -- analytics.dbt_stripe_sorted.sorted_subscription_item
+    ;;
 
   dimension: billing_thresholds_amount_gte {
     type: number

@@ -4,7 +4,7 @@ models:
   - name: int_deel_engine_rules
     description: |
       Data Owner: Joao Ducatti, Payroll
-      
+
       Slack Channel ID: C05BGTUMZ9Q      
 
       DEV Owner: Deel Engineer and EOR Contract Management Dev
@@ -64,17 +64,17 @@ models:
           {{ doc("stg_deel_engine__rule_types__code") }}
 
   - name: int_deel_engine_rule_outputs
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        This intermediate models joins outputs staging models 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This intermediate models joins outputs staging models
 
     columns:
       - name: rule_output_id
         description: |
-            {{ doc("int_deel_engine_rule_outputs__rule_output_id") }}
+          {{ doc("int_deel_engine_rule_outputs__rule_output_id") }}
         tests:
           - not_null
           - unique

@@ -268,23 +268,23 @@ latest_hourly_report as (
     group by 1
 ),
 
-latest_edd1_screenings as (
+latest_cdd1_screenings as (
     select
         profile_id,
-        max(status) as latest_edd1_status,
-        max(created_at) as latest_edd1_created_at,
-        max(updated_at) as latest_edd1_updated_at
-    from {{ ref('stg_deel_public__edd1_screenings') }}
+        max(status) as latest_cdd1_status,
+        max(created_at) as latest_cdd1_created_at,
+        max(updated_at) as latest_cdd1_updated_at
+    from {{ ref('stg_deel_public__cdd1_screenings') }}
     group by 1
 ),
 
-latest_edd2_screenings as (
+latest_cdd2_screenings as (
     select
         profile_id,
-        max(status) as latest_edd2_status,
-        max(created_at) as latest_edd2_created_at,
-        max(updated_at) as latest_edd2_updated_at
-    from {{ ref('stg_deel_public__edd2_screenings') }}
+        max(status) as latest_cdd2_status,
+        max(created_at) as latest_cdd2_created_at,
+        max(updated_at) as latest_cdd2_updated_at
+    from {{ ref('stg_deel_public__cdd2_screenings') }}
     group by 1
 ),
 
@@ -518,43 +518,41 @@ final as (
         org.deel_hr_access_status_changed_at,
         org.first_payment_date,
 
-        -- Contractor fields
-        prf_contractor.user_id as contractor_user_id,
-        prf_contractor.profile_type as contractor_profile_type,
-        prf_contractor.name as contractor_name,
-        prf_contractor.job_title as contractor_job_title,
-        prf_contractor.email as contractor_email,
-        prf_contractor.country as contractor_country,
-        prf_contractor.legal_company_name as contractor_legal_company_name,
-        prf_contractor.company_country as contractor_company_country,
-        prf_contractor.domain as contractor_domain,
-        prf_contractor.kyc as contractor_kyc,
-        prf_contractor.created_at as contractor_created_at,
-        prf_contractor.edd1_approval_date as contractor_edd1_approval_date,
-        prf_contractor.email_onboarded_at as contractor_email_onboarded_at,
-        prf_contractor.first_client_invoice_at as contractor_first_client_invoice_at,
-        prf_contractor.last_login as contractor_last_login_at,
-        prf_contractor.last_paid_invoice as contractor_last_paid_invoice_at,
-        prf_contractor.profile_blocked_at as contractor_profile_blocked_at,
+        -- Worker fields (profile of the worker of all contracts types)
+        worker_profiles.profile_id as worker_profile_id,
+        worker_profiles.user_id as worker_user_id,
+        worker_profiles.worker_profile_type as worker_profile_type,
+        worker_profiles.name as worker_name,
+        worker_profiles.first_name as worker_first_name,
+        worker_profiles.last_name as worker_last_name,
+        worker_profiles.email as worker_email,
+        worker_profiles.country as worker_country,
+        worker_profiles.citizen_country as worker_citizen_country,
+        worker_profiles.residential_country as worker_residential_country,
+        worker_profiles.tax_residence_country as worker_tax_residence_country,
+        worker_profiles.legal_company_name as worker_legal_company_name,
+        worker_profiles.company_country as worker_company_country,
+        worker_profiles.domain as worker_domain,
+        worker_profiles.job_title as worker_job_title,
+        worker_profiles.kyc as worker_kyc,
+        worker_profiles.created_at as worker_created_at,
+        worker_profiles.email_onboarded_at as worker_email_onboarded_at,
+        worker_profiles.last_login as worker_last_login_at,
 
         -- Client fields
-        prf_client.user_id as client_user_id,
-        prf_client.profile_type as client_profile_type,
-        prf_client.name as client_name,
-        prf_client.job_title as client_job_title,
-        prf_client.email as client_email,
-        prf_client.country as client_country,
-        prf_client.legal_company_name as client_legal_company_name,
-        prf_client.company_country as client_company_country,
-        prf_client.domain as client_domain,
-        prf_client.kyc as client_kyc,
-        prf_client.created_at as client_created_at,
-        prf_client.edd1_approval_date as client_edd1_approval_date,
-        prf_client.email_onboarded_at as client_email_onboarded_at,
-        prf_client.first_client_invoice_at as client_first_client_invoice_at,
-        prf_client.last_login as client_last_login_at,
-        prf_client.last_paid_invoice as client_last_paid_invoice_at,
-        prf_client.profile_blocked_at as client_profile_blocked_at,
+        client_profiles.user_id as client_user_id,
+        client_profiles.profile_type as client_profile_type,
+        client_profiles.name as client_name,
+        client_profiles.job_title as client_job_title,
+        client_profiles.email as client_email,
+        client_profiles.country as client_country,
+        client_profiles.legal_company_name as client_legal_company_name,
+        client_profiles.company_country as client_company_country,
+        client_profiles.domain as client_domain,
+        client_profiles.kyc as client_kyc,
+        client_profiles.created_at as client_created_at,
+        client_profiles.email_onboarded_at as client_email_onboarded_at,
+        client_profiles.last_login as client_last_login_at,
 
         -- Terminations
         iff(ct.contract_id is not null or (eor_ct.eor_contract_id is not null and eor_ct.status = 'COMPLETED'), true, false)
@@ -574,15 +572,15 @@ final as (
         hr.latest_hourly_report_status,
         hr.latest_hourly_report_reported_at,
 
-        -- Edd1 screenings
-        edd1.latest_edd1_status,
-        edd1.latest_edd1_created_at,
-        edd1.latest_edd1_updated_at,
+        -- cdd1 screenings
+        cdd1.latest_cdd1_status,
+        cdd1.latest_cdd1_created_at,
+        cdd1.latest_cdd1_updated_at,
 
-        -- Edd2 screenings
-        edd2.latest_edd2_status,
-        edd2.latest_edd2_created_at,
-        edd2.latest_edd2_updated_at
+        -- cdd2 screenings
+        cdd2.latest_cdd2_status,
+        cdd2.latest_cdd2_created_at,
+        cdd2.latest_cdd2_updated_at
 
     from
         contracts_with_last_info as contracts
@@ -694,10 +692,10 @@ final as (
                 and contracts.contract_id = hpd.primary_contract_id
         left join {{ ref('base_organization') }} as org
             on coalesce(base_team.organization_id, employee_org.organization_id) = org.organization_id
-        left join {{ ref('int_profile') }} as prf_client
-            on contracts.client_profile_id = prf_client.profile_id
-        left join {{ ref('int_profile') }} as prf_contractor
-            on contracts.contractor_profile_id = prf_contractor.profile_id
+        left join {{ ref('int_client_profile_to_contract_mapping') }} as client_profiles
+            on contracts.contract_id = client_profiles.contract_id
+        left join {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profiles
+            on contracts.contract_id = worker_profiles.contract_id
         left join {{ ref('int_contract_terminations') }} as ct
             on contracts.contract_id = ct.contract_id
         left join {{ ref('stg_deel_eor_experience__termination_flows') }} as eor_ct
@@ -710,10 +708,10 @@ final as (
             on user.manager_id = mgr.user_id and mgr.partition_date = mgr.max_partition_date
         left join latest_hourly_report as hr
             on contracts.contract_id = hr.contract_id
-        left join latest_edd1_screenings as edd1
-            on contracts.client_profile_id = edd1.profile_id
-        left join latest_edd2_screenings as edd2
-            on contracts.client_profile_id = edd2.profile_id
+        left join latest_cdd1_screenings as cdd1
+            on contracts.client_profile_id = cdd1.profile_id
+        left join latest_cdd2_screenings as cdd2
+            on contracts.client_profile_id = cdd2.profile_id
         left join last_status_change as last_stat_change
             on contracts.contract_id = last_stat_change.contract_id
         left join start_date_buffer as start_date_buffer

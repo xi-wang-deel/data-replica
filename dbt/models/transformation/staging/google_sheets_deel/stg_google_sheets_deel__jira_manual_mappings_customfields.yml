@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_google_sheets_deel__jira_manual_mappings_customfields
     description: |
       Data Owner: Javier Gamboa

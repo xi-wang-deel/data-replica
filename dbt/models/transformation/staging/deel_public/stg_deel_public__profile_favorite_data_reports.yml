@@ -7,12 +7,12 @@ models:
           combination_of_columns:
             - profile_id
             - report_id
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Staging file containing source data from deel_public.profile_favorite_data_reports
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Staging file containing source data from deel_public.profile_favorite_data_reports
 
     columns:
       - name: profile_id
@@ -32,4 +32,3 @@ models:
 
       - name: _fivetran_synced
         description: ""
-

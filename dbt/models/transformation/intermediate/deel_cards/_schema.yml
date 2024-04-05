@@ -4,7 +4,7 @@ models:
   - name: int_deel_card_deliveries
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Deel Cards
@@ -67,11 +67,10 @@ models:
         description: |
           {{ doc("stg_deel_cards__deliveries__deleted_at") }}
 
-
   - name: int_deel_card_replacement_cards
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Deel Cards
@@ -113,7 +112,6 @@ models:
       - name: deleted_at
         description: |
           {{ doc("stg_deel_cards__replacement_cards__deleted_at") }}
-
 
   - name: int_deel_card_cards
     description: |
@@ -205,7 +203,6 @@ models:
         description: |
           {{ doc("stg_deel_cards__cards___fivetran_synced") }}
 
-
   - name: int_deel_card_fees
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -264,15 +261,14 @@ models:
         description: |
           {{ doc("stg_deel_cards__fees___fivetran_synced") }}
 
-
   - name: int_deel_card_transactions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Deel Cards
-      
+
       This table represents prod Deel Cards transactions (i.e. that have valid prod users attached to them),
       decorated (i.e. joined) with cards, users, and card mcc code data.
 
@@ -306,7 +302,7 @@ models:
 
       - name: card_issuer_id
         description: |
-          {{ doc("stg_deel_cards__transactions__card_issuer_id") }}          
+          {{ doc("stg_deel_cards__transactions__card_issuer_id") }}
 
       - name: transaction_currency
         description: |

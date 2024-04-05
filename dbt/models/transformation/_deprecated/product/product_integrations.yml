@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: legal_entities_tax_1099_forms
+    description: All information regarding US 1099 Tax Forms

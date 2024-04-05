@@ -1,6 +1,8 @@
 view: sorted_invoice {
-  sql_table_name: "DBT_STRIPE_SORTED"."SORTED_INVOICE"
-  ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_stripe_sorted.sorted_invoice
+    -- if prod -- analytics.dbt_stripe_sorted.sorted_invoice
+    ;;
 
   dimension: invoice_id {
     primary_key: yes

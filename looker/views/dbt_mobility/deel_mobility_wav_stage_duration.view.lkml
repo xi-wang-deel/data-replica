@@ -1,5 +1,7 @@
 view: deel_mobility_wav_stage_duration {
-  sql_table_name: "DBT_MOBILITY"."DEEL_MOBILITY_WAV_STAGE_DURATION"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_mobility.deel_mobility_wav_stage_duration
+        -- if prod -- analytics.dbt_mobility.deel_mobility_wav_stage_duration
     ;;
 
 ########### DIMENSIONS ###################

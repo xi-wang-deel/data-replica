@@ -1,28 +1,27 @@
 version: 2
 
 models:
+  - name: stg_paid_platforms__bing_user_location_performance_daily_report
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_paid_platforms__bing_user_location_performance_daily_report
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Platform data from Bing Ads, used for paid performance reporting. Source: Fivetran
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: traffic_date
-          description: |
-            {{ doc("stg_paid_platforms__traffic_date") }}
-        - name: campaign_id
-          description: |
-            {{ doc("stg_paid_platforms_bing_campaign_performance_daily_report__campaign_id") }}
-        - name: num_clicks
-          description: |
-            {{ doc("stg_paid_platforms__num_clicks") }}
-        - name: num_impressions
-          description: |
-            {{ doc("stg_paid_platforms__num_impressions") }}
-        - name: cost
-          description: |
-            {{ doc("stg_paid_platforms__cost") }} 
+      Platform data from Bing Ads, used for paid performance reporting. Source: Fivetran
+
+    columns:
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__traffic_date") }}
+      - name: campaign_id
+        description: |
+          {{ doc("stg_paid_platforms_bing_campaign_performance_daily_report__campaign_id") }}
+      - name: num_clicks
+        description: |
+          {{ doc("stg_paid_platforms__num_clicks") }}
+      - name: num_impressions
+        description: |
+          {{ doc("stg_paid_platforms__num_impressions") }}
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__cost") }}

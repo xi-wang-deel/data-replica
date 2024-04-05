@@ -1,5 +1,8 @@
 view: gainsight_call_to_action {
-  sql_table_name: dbt_success.gainsight_call_to_action ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.gainsight_call_to_action
+    -- if prod -- analytics.dbt_success.gainsight_call_to_action
+    ;;
 
 ##################
 #---VIEW ADMIN---#

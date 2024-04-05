@@ -3,7 +3,7 @@ version: 2
 snapshots:
   - name: cards_snapshot
     description: Cards snapshot
-            
+
     columns:
       - name: card_id
         description: Technical ID of the card fees

@@ -1,6 +1,9 @@
 view: rpt_payroll_efficiency_detail {
   label: "rpt_payroll_efficiency_detail"
-  sql_table_name: dbt_payroll.rpt_payroll_efficiency_detail;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.rpt_payroll_efficiency_detail
+    -- if prod -- analytics.dbt_payroll.rpt_payroll_efficiency_detail
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -132,6 +135,41 @@ view: rpt_payroll_efficiency_detail {
     label: "Sum Days to Solve"
     sql: ${TABLE}.sum_days_to_solve;;
     description: "The total number of days to solve Tickets Escalated to PRMs"
+  }
+
+  measure: prev_count_prms{
+    type: sum
+    label: "Previous Month Count PRMs"
+    sql: ${TABLE}.prev_count_prms;;
+    description: "The previous month's number of PRMs on and after Jan 2024 based on [Master] Country Teams V3 google sheets "
+  }
+
+  measure: prev_count_gp_payslips{
+    type: sum
+    label: "Previous Month Count GP Payslips"
+    sql: ${TABLE}.prev_count_gp_payslips;;
+    description: "The previous month's number of GP Payslips"
+  }
+
+  measure: prev_count_eor_payslips{
+    type: sum
+    label: "Previous Month Count EOR Payslips"
+    sql: ${TABLE}.prev_count_eor_payslips;;
+    description: "The previous month's number of EOR Payslips."
+  }
+
+  measure: count_active_eor_gp_entities{
+    type: sum
+    label: "Count Active EOR & GP Entities"
+    sql: ${TABLE}.count_active_eor_gp_entities;;
+    description: "The number of active GP and EOR Entities."
+  }
+
+  measure: count_eor_gp_payroll_cycles{
+    type: sum
+    label: "Count EOR & GP Payroll cycles"
+    sql: ${TABLE}.count_eor_gp_payroll_cycles;;
+    description: "The number of GP and EOR Payroll Cycles."
   }
 
 

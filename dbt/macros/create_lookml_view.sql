@@ -75,7 +75,10 @@
 
     {% endif %}
     -- Create sql reference
-    {% do lookml_view.append('  sql_table_name: ' ~ schema_name ~ '.' ~ relation.identifier ~ ' ;;') %}
+    {% do lookml_view.append('  sql_table_name: ') %}
+    {% do lookml_view.append('   -- if dev -- dev_analytics.' ~ schema_name ~ '.' ~ relation.identifier) %}
+    {% do lookml_view.append('   -- if prod -- analytics.' ~ schema_name ~ '.' ~ relation.identifier) %}
+    {% do lookml_view.append('   ;;') %}
 
     -- Create view admin
         {% do lookml_view.append(

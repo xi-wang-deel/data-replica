@@ -6,7 +6,7 @@ models:
       Data Owner: First Last, Platform & HR
       Slack Channel ID: C05B5SLE8CX
       Dev Owner: Rafael Henrique
-      
+
       Staging table for the termination letters offboarding product
 
     columns:

@@ -1,5 +1,8 @@
 view: fact_user_activity {
-  sql_table_name: "DBT_PRODUCT"."FACT_USER_ACTIVITY" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_user_activity
+    -- if prod -- analytics.dbt_product.fact_user_activity
+    ;;
 
   dimension_group: date {
     type: time

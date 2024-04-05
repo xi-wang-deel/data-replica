@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__payroll_support_requests
     description: |
       Data Owner: Elijah Evans, Payroll Data Team
-      
+
       Slack Channel ID: C05BGTUMZ9Q      
 
       DEV Owner:

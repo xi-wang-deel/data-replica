@@ -1,22 +1,22 @@
 version: 2
 
 models:
-    - name: stg_paid_platforms__twitter_ads_line_item_history
+  - name: stg_paid_platforms__twitter_ads_line_item_history
 
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-        Slack Channel ID: C04SEHYPA85
-        
-        Mapping table from line item ID to line item name, used for Twitter reporting. Source: Fivetran
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: campaign_id
-          description: |
-            {{ doc("stg_paid_platforms_twitter_ads_line_item_report__campaign_id") }}
-        - name: campaign_name
-          description: |
-            {{ doc("stg_paid_platforms_twitter_ads_line_item_history__campaign_name") }}
-        - name: updated_at
-          description: |
-            {{ doc("stg_paid_platforms_twitter_ads_line_item_history__updated_at") }}
+      Mapping table from line item ID to line item name, used for Twitter reporting. Source: Fivetran
+
+    columns:
+      - name: campaign_id
+        description: |
+          {{ doc("stg_paid_platforms_twitter_ads_line_item_report__campaign_id") }}
+      - name: campaign_name
+        description: |
+          {{ doc("stg_paid_platforms_twitter_ads_line_item_history__campaign_name") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_paid_platforms_twitter_ads_line_item_history__updated_at") }}

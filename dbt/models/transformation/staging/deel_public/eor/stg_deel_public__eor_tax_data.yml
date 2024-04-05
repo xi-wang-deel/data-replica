@@ -13,7 +13,7 @@ models:
 
     columns:
       - name: eor_tax_data_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

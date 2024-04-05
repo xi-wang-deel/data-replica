@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__hris_termination_details
     description: |
       Data Owner: Orest Tokovenko, Platform & HR
 
       Slack Channel ID: C05B5SLE8CX
-      
+
       DEV Owner: Gadi Maizler
 
       This model is for staging our deel_public.hris_termination_details data source in PostgreSQL.
@@ -38,15 +37,15 @@ models:
 
       - name: additional_details
         description: |
-          {{ doc("deel_public_hris_termination_details__additional_details") }} 
+          {{ doc("deel_public_hris_termination_details__additional_details") }}
 
       - name: effective_from
         description: |
-          {{ doc("deel_public_hris_termination_details__effective_from") }} 
+          {{ doc("deel_public_hris_termination_details__effective_from") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_public_hris_termination_details__creation_date") }}           
+          {{ doc("deel_public_hris_termination_details__creation_date") }}
 
       - name: executed_by
         description: |
@@ -54,7 +53,7 @@ models:
 
       - name: status
         description: |
-          {{ doc("deel_public_hris_termination_details__status") }}  
+          {{ doc("deel_public_hris_termination_details__status") }}
 
       - name: type
         description: |
@@ -62,7 +61,7 @@ models:
 
       - name: contract_id
         description: |
-          {{ doc("deel_public_hris_termination_details__contract_id") }}           
+          {{ doc("deel_public_hris_termination_details__contract_id") }}
 
       - name: confirmed_vacation_days_used
         description: |
@@ -70,23 +69,23 @@ models:
 
       - name: agent_profile_id
         description: |
-          {{ doc("deel_public_hris_termination_details__agent_profile_id") }}  
+          {{ doc("deel_public_hris_termination_details__agent_profile_id") }}
 
       - name: state
         description: |
-          {{ doc("deel_public_hris_termination_details__state") }} 
+          {{ doc("deel_public_hris_termination_details__state") }}
 
       - name: payroll_type
         description: |
-          {{ doc("deel_public_hris_termination_details__payroll_type") }} 
+          {{ doc("deel_public_hris_termination_details__payroll_type") }}
 
       - name: last_date_of_work
         description: |
-          {{ doc("deel_public_hris_termination_details__last_date_of_work") }} 
+          {{ doc("deel_public_hris_termination_details__last_date_of_work") }}
 
       - name: desired_end_date
         description: |
-          {{ doc("deel_public_hris_termination_details__desired_end_date") }} 
+          {{ doc("deel_public_hris_termination_details__desired_end_date") }}
 
       - name: confirmed_client_notification
         description: |

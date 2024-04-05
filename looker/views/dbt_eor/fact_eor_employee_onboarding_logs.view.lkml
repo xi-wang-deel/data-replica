@@ -1,5 +1,7 @@
 view: fact_eor_employee_onboarding_logs {
-  sql_table_name: "DBT_EOR"."FACT_EOR_EMPLOYEE_ONBOARDING_LOGS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_eor_employee_onboarding_logs
+    -- if prod -- analytics.dbt_eor.fact_eor_employee_onboarding_logs
     ;;
 
   dimension: actioner_email {

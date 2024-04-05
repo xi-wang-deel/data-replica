@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__organization_events
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
-      
+
       Dev Owner: Rafael Henrique & Calebe Oliveira
-      
+
       This model records events on organization level. Different events can be included at different stages. Currently used mostly for the org's onboarding steps.
 
     columns:

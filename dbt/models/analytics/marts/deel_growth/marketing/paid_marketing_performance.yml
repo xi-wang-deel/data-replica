@@ -1,76 +1,76 @@
 version: 2
 
 models:
-    - name: paid_marketing_performance
-      description: |
-        Data Owner: Petter Premberg, Revenue & Growth
-        Slack Channel ID: C04SEHYPA85
+  - name: paid_marketing_performance
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+      Slack Channel ID: C04SEHYPA85
 
-        Aggregated model that combines cost/click/impression data from paid platform APIs with attributed conversions
-        based on analytics.dbt_marketing.attribution. The grain is traffic date + UTM source + UTM medium + UTM campaign
-        + country (null for platforms whose APIs don't provide country breakdowns).
+      Aggregated model that combines cost/click/impression data from paid platform APIs with attributed conversions
+      based on analytics.dbt_marketing.attribution. The grain is traffic date + UTM source + UTM medium + UTM campaign
+      + country (null for platforms whose APIs don't provide country breakdowns).
 
-      columns:
-        - name: date_campaign_country_id
-          description: | 
-            {{ doc("marketing_deel_paid_marketing_performance__date_campaign_country_id") }}
+    columns:
+      - name: date_campaign_country_id
+        description: |
+          {{ doc("marketing_deel_paid_marketing_performance__date_campaign_country_id") }}
 
-        - name: traffic_date
-          description: | 
-            {{ doc("marketing_deel_paid_marketing_performance__traffic_date") }}
+      - name: traffic_date
+        description: |
+          {{ doc("marketing_deel_paid_marketing_performance__traffic_date") }}
 
-        - name: utm_source
-          description: | 
-            {{ doc("marketing_deel_paid_marketing_performance__utm_source") }}
+      - name: utm_source
+        description: |
+          {{ doc("marketing_deel_paid_marketing_performance__utm_source") }}
 
-        - name: utm_medium
-          description: | 
-            {{ doc("marketing_deel_paid_marketing_performance__utm_medium") }}
+      - name: utm_medium
+        description: |
+          {{ doc("marketing_deel_paid_marketing_performance__utm_medium") }}
 
-        - name: campaign_name
-          description: | 
-            {{ doc("marketing_deel_paid_marketing_performance__campaign_name") }}
+      - name: campaign_name
+        description: |
+          {{ doc("marketing_deel_paid_marketing_performance__campaign_name") }}
 
-        - name: iso_country_code_2
-          description: | 
-            {{ doc("marketing_deel_paid_marketing_performance__iso_country_code_2") }}
+      - name: iso_country_code_2
+        description: |
+          {{ doc("marketing_deel_paid_marketing_performance__iso_country_code_2") }}
 
-        - name: num_clicks
-          description: | 
-            {{ doc("stg_paid_platforms__num_clicks") }}
+      - name: num_clicks
+        description: |
+          {{ doc("stg_paid_platforms__num_clicks") }}
 
-        - name: num_impressions
-          description: | 
-            {{ doc("stg_paid_platforms__num_impressions") }}
+      - name: num_impressions
+        description: |
+          {{ doc("stg_paid_platforms__num_impressions") }}
 
-        - name: cost
-          description: | 
-            {{ doc("stg_paid_platforms__cost") }}
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__cost") }}
 
-        - name: num_platform_engagements
-          description: | 
-            {{ doc("stg_paid_platforms__num_platform_engagements") }}
+      - name: num_platform_engagements
+        description: |
+          {{ doc("stg_paid_platforms__num_platform_engagements") }}
 
-        - name: num_platform_form_submissions
-          description: | 
-            {{ doc("stg_paid_platforms__num_platform_form_submissions") }}
+      - name: num_platform_form_submissions
+        description: |
+          {{ doc("stg_paid_platforms__num_platform_form_submissions") }}
 
-        - name: num_prospects
-          description: | 
-            {{ doc("marketing_deel_paid_marketing_performance__num_prospects") }}
+      - name: num_prospects
+        description: |
+          {{ doc("marketing_deel_paid_marketing_performance__num_prospects") }}
 
-        - name: num_marketing_qualified
-          description: | 
-            {{ doc("deel_marketing_int_attribution_prospects__marketing_qualified") }}
+      - name: num_marketing_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__marketing_qualified") }}
 
-        - name: num_sales_working
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
+      - name: num_sales_working
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
 
-        - name: num_sales_qualified
-          description: |
-            {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
+      - name: num_sales_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
 
-        - name: num_closed_won
-          description: |
-            {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
+      - name: num_closed_won
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}

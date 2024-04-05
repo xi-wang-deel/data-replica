@@ -1,21 +1,19 @@
 version: 2
 
 models:
-
   - name: stg_playvox_deel__scorecards
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       Model Description: Table from Playvox API request with scorecards.
 
     columns:
-
       - name: scorecard_id
         description: |
           {{ doc("stg_playvox_deel_scorecards__scorecard_id") }}
-          
+
       - name: site_id
         description: |
           {{ doc("stg_playvox_deel_assignments__site_id") }}
@@ -23,14 +21,14 @@ models:
       - name: name
         description: |
           {{ doc("stg_playvox_deel_scorecards__name") }}
-          
+
       - name: created_at_readable
         description: |
           {{ doc("stg_playvox_deel_assignments__created_at_readable") }}
 
       - name: last_evaluation_readable
         description: |
-          {{ doc("stg_playvox_deel_scorecards__last_evaluation_readable") }} 
+          {{ doc("stg_playvox_deel_scorecards__last_evaluation_readable") }}
 
       - name: pre_check_answers
         description: |
@@ -39,62 +37,62 @@ models:
       - name: reference_required
         description: |
           {{ doc("stg_playvox_deel_scorecards__reference_required") }}
-          
+
       - name: status
         description: |
           {{ doc("stg_playvox_deel_assignments__status") }}
-          
+
       - name: effectiveness_goal
         description: |
           {{ doc("stg_playvox_deel_scorecards__effectiveness_goal") }}
-          
+
       - name: type
         description: |
-          {{ doc("stg_playvox_deel_scorecards__type") }} 
-          
+          {{ doc("stg_playvox_deel_scorecards__type") }}
+
       - name: max_score
         description: |
-          {{ doc("stg_playvox_deel_scorecards__max_score") }} 
-          
+          {{ doc("stg_playvox_deel_scorecards__max_score") }}
+
       - name: cloned_from
         description: |
           {{ doc("stg_playvox_deel_scorecards__cloned_from") }}
-          
+
       - name: total_questions
         description: |
           {{ doc("stg_playvox_deel_scorecards__total_questions") }}
-          
+
       - name: reference_name
         description: |
           {{ doc("stg_playvox_deel_scorecards__reference_name") }}
-          
+
       - name: description
         description: |
-          {{ doc("stg_playvox_deel_scorecards__description") }}        
-          
+          {{ doc("stg_playvox_deel_scorecards__description") }}
+
       - name: checkbox_threshold
         description: |
-          {{ doc("stg_playvox_deel_scorecards__checkbox_threshold") }}    
-          
+          {{ doc("stg_playvox_deel_scorecards__checkbox_threshold") }}
+
       - name: created_by
         description: |
-          {{ doc("stg_playvox_deel_scorecards__created_by") }}  
+          {{ doc("stg_playvox_deel_scorecards__created_by") }}
 
       - name: evaluations_scheduled
         description: |
-          {{ doc("stg_playvox_deel_scorecards__evaluations_scheduled") }}  
+          {{ doc("stg_playvox_deel_scorecards__evaluations_scheduled") }}
 
       - name: last_evaluation
         description: |
-          {{ doc("stg_playvox_deel_scorecards__last_evaluation") }}  
+          {{ doc("stg_playvox_deel_scorecards__last_evaluation") }}
 
       - name: target
         description: |
-          {{ doc("stg_playvox_deel_scorecards__target") }}  
+          {{ doc("stg_playvox_deel_scorecards__target") }}
 
       - name: has_two_steps_approval
         description: |
-          {{ doc("stg_playvox_deel_scorecards__has_two_steps_approval") }}  
+          {{ doc("stg_playvox_deel_scorecards__has_two_steps_approval") }}
 
       - name: updated_at_readable
         description: |
@@ -114,11 +112,11 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("stg_playvox_deel_assignments__created_at") }} 
+          {{ doc("stg_playvox_deel_assignments__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_playvox_deel_assignments__updated_at") }} 
+          {{ doc("stg_playvox_deel_assignments__updated_at") }}
 
       - name: platform
         description: |

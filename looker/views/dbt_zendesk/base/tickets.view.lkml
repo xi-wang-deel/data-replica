@@ -1,8 +1,10 @@
 include: "tickets.view.lkml"
 
 view: tickets{
-  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__tickets
+    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__tickets
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################
@@ -342,11 +344,11 @@ view: tickets{
     description: "Indicates the hand-off timestamp for the ticket escalated"
   }
 
-  dimension: handoff_destination {
-    type: string
-    sql: ${TABLE}.handoff_destination ;;
-    description: "Indicates the destination for the handoff escalation"
-  }
+ #dimension: handoff_destination {
+ #  type: string
+ #  sql: ${TABLE}.handoff_destination ;;
+ #  description: "Indicates the destination for the handoff escalation"
+ #}
 
   dimension: is_delayed_handoff {
     type: yesno
@@ -1363,7 +1365,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Payment (Isaac) tickets"
     type: yesno
-    sql: ${TABLE}.is_isaac >= 1 ;;
+    sql: ${TABLE}.is_isaac ;;
     description: "Tickets handled by Isaac Team(Payment) in ZD. True if tickets have the following tags: 'assigned_to_isaac'"
   }
 
@@ -1371,7 +1373,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is People (Layla) tickets"
     type: yesno
-    sql: ${TABLE}.is_layla >= 1 and ${TABLE}.is_client_pod = 0;;
+    sql: ${TABLE}.is_layla = true and ${TABLE}.is_client_pod is null;;
     description: "Tickets handled by Layla Team(People) in ZD. True if tickets have the following tags: 'assigned_to_layla' and do not have 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'"
   }
 
@@ -1379,7 +1381,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Client POD tickets"
     type: yesno
-    sql: ${TABLE}.is_client_pod >= 1   ;;
+    sql: ${TABLE}.is_client_pod = true   ;;
     description: "Tickets handled by Client POD in ZD. True if tickets have the following tags: 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'or any 'client_phone_support_ticket"
   }
 
@@ -1387,7 +1389,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Core POD tickets"
     type: yesno
-    sql: ${TABLE}.is_core_pod >= 1   ;;
+    sql: ${TABLE}.is_core_pod = true   ;;
     description: "Tickets handled by Core POD in ZD. True if tickets have the following tags: 'cx_core_team'"
   }
 
@@ -1395,7 +1397,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Country POD tickets"
     type: yesno
-    sql: ${TABLE}.is_country_pod >= 1   ;;
+    sql: ${TABLE}.is_country_pod = true   ;;
     description: "Tickets handled by Country POD in ZD. True if tickets have the following tags: 'cx_country_team', 'cx_country_team_l2'"
   }
 
@@ -1403,7 +1405,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is R&C POD tickets"
     type: yesno
-    sql: ${TABLE}.is_reviews_pod >= 1   ;;
+    sql: ${TABLE}.is_reviews_pod = true   ;;
     description: "Tickets handled by Reviews & Complaints POD in ZD. True if tickets have the following tags: 'reviews_ticket'"
   }
 
@@ -1427,21 +1429,21 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Has Long_Hold_ Exit Tag"
     type: yesno
-    sql: ${TABLE}.is_long_hold_exit = 1 ;;
+    sql: ${TABLE}.is_long_hold_exit = true ;;
     description: "Tickets that have Long Hold Exit Tag. True if tickets have the following tags: 'long_hold_exit"
   }
 
   dimension: is_fastlane_approved {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_fastlane_approved = 1 ;;
+    sql: ${TABLE}.is_fastlane_approved = true ;;
     description: "Tickets that have Fastlane Approved Tag. True if tickets have the following tags: 'fastlane_approved'"
   }
 
   dimension: is_fastlane_declined {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_fastlane_declined = 1 ;;
+    sql: ${TABLE}.is_fastlane_declined = true ;;
     description: "Tickets that have Fastlane Declined Tag. True if tickets have the following tags: 'fastlane_declined'"
   }
 
@@ -1461,56 +1463,56 @@ view: tickets{
   dimension: has_tag_client_churn_risk {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_client_churn_risk = 1 ;;
+    sql: ${TABLE}.has_tag_client_churn_risk = true ;;
     description: "True if tickets has tag client_churn_risk."
   }
 
   dimension: has_tag_csm_to_call_client_or_request_to_call_client {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_csm_to_call_client_or_request_to_call_client" = 1 ;;
+    sql: ${TABLE}.has_tag_csm_to_call_client_or_request_to_call_client = true ;;
     description: "True if tickets has tag csm_to_call_client or request_to_call_client."
   }
 
   dimension: has_tag_upset_client {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_upset_client = 1 ;;
+    sql: ${TABLE}.has_tag_upset_client = true ;;
     description: "True if tickets has tag upset_client."
   }
 
   dimension: has_tag_reviews_no_response_from_user {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_reviews_no_response_from_user = 1 ;;
+    sql: ${TABLE}.has_tag_reviews_no_response_from_user = true ;;
     description: "True if tickets has tag reviews_no_response_from_user."
   }
 
   dimension: has_tag_dsat_no_involvement {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_dsat_no_involvement = 1 ;;
+    sql: ${TABLE}.has_tag_dsat_no_involvement = true ;;
     description: "True if tickets has tag dsat_no_involvement."
   }
 
   dimension: has_tag_admin_reduced_trust {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_admin_reduced_trust = 1 ;;
+    sql: ${TABLE}.tags_admin_reduced_trust = true ;;
     description: "True if tickets has tag admin_reduced_trust."
   }
 
   dimension: has_tag_dsat_remediation {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_dsat_remediation = 1 ;;
+    sql: ${TABLE}.has_tag_dsat_remediation = true ;;
     description: "True if tickets has tag dsat_remediation."
   }
 
   dimension: has_tag_country_l2_escalated {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_country_l2_escalated >= 1 ;;
+    sql: ${TABLE}.has_tag_country_l2_escalated = true ;;
     description: "True if tickets has a tag {country}_l2_support. L2 Country POD Tickets get assigned this ticket depending on the Country Origin"
   }
 
@@ -1518,49 +1520,49 @@ view: tickets{
     label: "Is Escalated to L2 Support?"
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_l1_escalated_to_l2_support >= 1 ;;
+    sql: ${TABLE}.has_tag_l1_escalated_to_l2_support = true ;;
     description: "True if any L1 tickets has the l2 Escalation tag (escalated_to_l2_support)."
   }
 
   dimension: has_poa_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_poa = 1 ;;
+    sql: ${TABLE}.tag_poa = true ;;
     description: "True if tickets has tag poa_verification."
   }
 
   dimension: has_advance_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_advance = 1 ;;
+    sql: ${TABLE}.tag_advance = true ;;
     description: "True if tickets has tag deel_advance."
   }
 
   dimension: has_eor_quote_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_eor_quote = 1 ;;
+    sql: ${TABLE}.tag_eor_quote = true ;;
     description: "True if tickets has tag quote_requested."
   }
 
   dimension: has_eor_amendment_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_eor_amendment = 1 ;;
+    sql: ${TABLE}.tag_eor_amendment = true ;;
     description: "True if tickets has tag amendment_requested."
   }
 
   dimension: has_eor_quote_or_amendment_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_eor_quote_and_amendment = 1 ;;
+    sql: ${TABLE}.tag_eor_quote_and_amendment = true ;;
     description: "True if tickets has tag quote_requested or tag amendment_requested."
   }
 
   dimension: has_tags_to_exclude_for_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_to_exclude_for_cx = 1 ;;
+    sql: ${TABLE}.tags_to_exclude_for_cx = true ;;
     description: "True if tickets has a tag requested to be excluded by CX."
   }
 
@@ -1805,19 +1807,19 @@ view: tickets{
                   then 'Payments PC1'
                   when tg.tag_layla = 1 and tg.tags_client_profiletype = 1 and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
                   then 'People PC1'
-                  when tg.tag_isaac = 0 and tg.tag_layla = 0 and tg.tags_client_profiletype = 1 and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+                  when tg.tag_isaac is null and tg.tag_layla is null and tg.tags_client_profiletype = 1 and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
                   then 'Platform PC1'
                   when tg.tag_isaac = 1 and (tg.tags_employee_profiletype = 1 or tg.tags_contractor_profiletype = 1) and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
                   then 'Payments PC2'
                   when tg.tag_layla = 1 and (tg.tags_employee_profiletype = 1 or tg.tags_contractor_profiletype = 1) and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
                   then 'People PC2'
-                  when tg.tag_isaac = 0 and tg.tag_layla = 0 and (tg.tags_employee_profiletype = 1 or tg.tags_contractor_profiletype = 1) and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
+                  when tg.tag_isaac is null and tg.tag_layla is null and (tg.tags_employee_profiletype = 1 or tg.tags_contractor_profiletype = 1) and (tg.tags_tier_1 = 1 or tg.tags_tier_2 = 1 or tg.tags_strategic = 1 or tg.tags_admin_vip = 1 or tg.tags_admin_reduced_trust = 1)
                   then 'Platform PC2'
-                  when tg.tag_isaac = 1 and tg.tags_tier_1 = 0 and tg.tags_tier_2 = 0 and tg.tags_strategic = 0 and tg.tags_admin_vip = 0 and tg.tags_admin_reduced_trust = 0
+                  when tg.tag_isaac = 1 and tg.tags_tier_1 is null and tg.tags_tier_2 is null and tg.tags_strategic is null and tg.tags_admin_vip is null and tg.tags_admin_reduced_trust is null
                   then 'Payments PC3'
-                  when tg.tag_layla = 1 and tg.tags_tier_1 = 0 and tg.tags_tier_2 = 0 and tg.tags_strategic = 0 and tg.tags_admin_vip = 0 and tg.tags_admin_reduced_trust = 0
+                  when tg.tag_layla = 1 and tg.tags_tier_1 is null and tg.tags_tier_2 is null and tg.tags_strategic is null and tg.tags_admin_vip is null and tg.tags_admin_reduced_trust is null
                   then 'People PC3'
-                  when tg.tag_isaac = 0 and tg.tag_layla = 0 and tg.tags_tier_1 = 0 and tg.tags_tier_2 = 0 and tg.tags_strategic = 0 and tg.tags_admin_vip = 0 and tg.tags_admin_reduced_trust = 0
+                  when tg.tag_isaac is null and tg.tag_layla is null and tg.tags_tier_1 is null and tg.tags_tier_2 is null and tg.tags_strategic is null and tg.tags_admin_vip is null and tg.tags_admin_reduced_trust is null
                   then 'Platform PC3'
         "
   }
@@ -1875,70 +1877,70 @@ view: tickets{
   dimension: is_cx_escalated_to_fincrime {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_fincrime >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_fincrime = true ;;
     description: "Tickets Escalated by CX to Fincrime. These tags are considered as a CX Escalation to FinCrime: 'escalate_to_kyc'"
   }
 
   dimension: is_cx_escalated_to_fintech {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_fintech >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_fintech = true ;;
     description: "Tickets Escalated by CX to Fintech. These tags are considered as a CX Escalation to FinCrime: 'escalated_to_fintech'"
   }
 
   dimension: is_cx_escalated_to_ex {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_ex >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_ex = true ;;
     description: "Tickets Escalated by CX to Employee Experience. These tags are considered as a CX Escalation to EX/HRX: 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', l2_escalated_to_hrx'"
   }
 
   dimension: is_cx_escalated_to_sales {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_sales >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_sales = true ;;
     description: "Tickets Escalated by CX to Sales. These tags are considered as a CX Escalation to Sales: 'escalate_to_sales'"
   }
 
   dimension: is_cx_escalated_to_csm {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_csm >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_csm = true ;;
     description: "Tickets Escalated by CX to CSM. These tags are considered as a CX Escalation to CSM: 'escalate_to_csm', 'sent_to_csm'"
   }
 
   dimension: is_cx_escalated_to_payroll {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_payroll >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_payroll = true ;;
     description: "Tickets Escalated by CX to Payroll Managers. These tags are considered as a CX Escalation to Payroll: 'escalated_to_payroll', 'l2_escalated_to_payroll'"
   }
 
   dimension: is_cx_escalated_to_techops {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_techops >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_techops = true ;;
     description: "Tickets Escalated by CX to TechOps . These tags are considered as a CX Escalation to Techops: 'escalated_to_techops'"
   }
 
   dimension: is_cx_escalated_to_jira {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_jira >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_jira = true ;;
     description: "Tickets Escalated by CX through JIRA.These tags are considered as a CX Escalation to JIRA: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
   }
 
   dimension: is_cx_escalated_to_dlocal {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_dlocal >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_dlocal = true ;;
     description: "Tickets Escalated by CX to dlocal.These tags are considered as a CX Escalation to dlocal: 'pop_request_dlocal'"
   }
 
   dimension: is_cx_escalated_to_mobility {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_mobility >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_mobility = true ;;
     description: "Tickets Escalated by CX to Mobility. These tags are considered as a CX Escalation to mobility: 'escalated_to_mobility', 'l2_escalated_to_mobility'"
   }
 
@@ -1953,7 +1955,7 @@ view: tickets{
   dimension: is_norah_escalated_by_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.IS_CX_ESCALATED >= 1 and ${TABLE}.is_norah ;;
+    sql: ${TABLE}.IS_CX_ESCALATED = true and ${TABLE}.is_norah ;;
     description: "Norah Tickets Escalated by CX to any team. These tags are considered as a CX Norah Escalation to another team: 'norah' & any of the following: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
   }
 
@@ -1961,7 +1963,7 @@ view: tickets{
     label: " Is CX Escalated to L2"
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_cx_escalated_to_external_teams >= 1 ;;
+    sql: ${TABLE}.is_cx_escalated_to_external_teams = true ;;
     description: "Tickets Escalated by CX to L2. These tags are considered as a L2 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX', 'escalate_to_kyc',
                         'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal'
                         - Escalations within CX teams are not considered in this metric"
@@ -1970,21 +1972,28 @@ view: tickets{
   dimension: is_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_norah = 1 and ${TABLE}.is_client_pod = 0;;
+    sql: ${TABLE}.is_norah = true and ${TABLE}.is_client_pod is null;;
     description: "Tickets Fwd to Norah Help Desk in ZD. These tags are considered as a Norah ticket: 'norah' and doesnt have 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'"
+  }
+
+  dimension: is_tagged_email_ticket {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.is_tagged_email_ticket = true ;;
+    description: "Tickets with these tags : 'email_ticket'"
   }
 
   dimension: is_csm_email {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_csm_email = 1 ;;
+    sql: ${TABLE}.is_csm_email = true ;;
     description: "Tickets Fwd to Norah Help Desk in ZD.These tags are considered as a CSM email ticket: 'csm_email'"
   }
 
   dimension: is_csm_email_to_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_csm_email = 1 and ${TABLE}.is_norah = 1  ;;
+    sql: ${TABLE}.is_csm_email = true and ${TABLE}.is_norah = true  ;;
     description: "Tickets Fwd to Norah Help Desk in ZD. These tags are considered as a CSM Email to Norah ticket: 'csm_email' & 'norah', & when sent to groups in ('Norah', 'Employee Experience L1', 'Support L1') is considered as fwded to Norah Help Desk"
   }
 
@@ -1992,14 +2001,14 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql:${TABLE}.is_csm_email = 1 and ${TABLE}.is_norah = 1  ;;
+    sql:${TABLE}.is_csm_email = true and ${TABLE}.is_norah = true  ;;
     description: "Tickets Fwd to Norah EX Help Desk in ZD. These tags are considered as a CSM Email to Norah ticket: 'csm_email' & 'norah', & when sent to groups in ('Employee Experience L1') is considered as fwded to HRX/EX Help Desk"
   }
 
   dimension: is_slack_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_slack_norah = 1 ;;
+    sql: ${TABLE}.is_slack_norah = true ;;
     description: "Tickets Fwd to Norah from Slak into ZD. These tags are considered as a CSM Email to Norah ticket: 'halp'"
   }
 
@@ -2007,13 +2016,13 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: ${TABLE}.is_csm_email" = 1 ;;
+    sql: ${TABLE}.is_csm_email" = true ;;
     description: "CSM owned Tickets Fwd to Norah in ZD. These tags are considered as a CSM ticket: 'csm_email', & when sent to groups in ('Norah', 'Employee Experience L1', 'Support L1') is considered as CSM owned Tickets Fwded to Norah in ZD"
   }
 
   dimension: is_norah_spam {
     type: yesno
-    sql: ${TABLE}.is_norah_spam = 1 ;;
+    sql: ${TABLE}.is_norah_spam = true ;;
     description: "Flag for Tickets with norahspm tag. These tags are considered as a CSM ticket: 'norahspm'"
   }
 
@@ -2516,35 +2525,35 @@ view: tickets{
   dimension: has_tags_user_non_responsive {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_non_responsive = 1;;
+    sql: ${TABLE}.tags_non_responsive = true;;
     description: "True if tickets have the following tags: 'other__user_is_non-responsive_from_the_initial_message'"
   }
 
   dimension: has_tags_escalated_from_support {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_escalated_from_support = 1;;
+    sql: ${TABLE}.tags_escalated_from_support = true;;
     description: "True if tickets have the following tags: escalated_from_support."
   }
 
   dimension: has_tags_deescalated_to_support {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_deescalate_to_support = 1;;
+    sql: ${TABLE}.tags_deescalate_to_support = true;;
     description: "True if tickets have the following tags: deescalate_to_support."
   }
 
   dimension: has_tags_l2_misescalated {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_l2_misescalated = 1;;
+    sql: ${TABLE}.tags_l2_misescalated = true;;
     description: "True if tickets have the following tags: 'l2_misescalated', 'l2_marked_incorrect_level_raise'"
   }
 
   dimension: has_tags_l2_confirmed{
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_l2_confirmed = 1;;
+    sql: ${TABLE}.tags_l2_confirmed = true;;
     description: "True if tickets have the following tags: l2_confirmed."
   }
 
@@ -2552,7 +2561,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is FRT Breached - SoP v2"
     type: yesno
-    sql: ${TABLE}.tags_frt_is_breached >= 1;;
+    sql: ${TABLE}.tags_frt_is_breached = true;;
     description: "True if tickets have the following tags: frt_is_breached, notify_control_1."
   }
 
@@ -2560,7 +2569,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Escalated to Phone Support"
     type: yesno
-    sql: ${TABLE}.tags_escalated_to_phone_support = 1;;
+    sql: ${TABLE}.tags_escalated_to_phone_support = true;;
     description: "True if tickets have the following tags: escalated_to_phone_support."
   }
 
@@ -2568,7 +2577,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Tagged with 2FA Call Back"
     type: yesno
-    sql: ${TABLE}.tags_2fa_call_back = 1;;
+    sql: ${TABLE}.tags_2fa_call_back = true;;
     description: "True if tickets have the following tags: 2fa-call-back."
   }
 
@@ -2576,7 +2585,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Tagged with enterprise"
     type: yesno
-    sql: ${TABLE}.tags_enterprise = 1;;
+    sql: ${TABLE}.tags_enterprise = true;;
     description: "True if tickets have the following tags: enterprise."
   }
 
@@ -2628,20 +2637,20 @@ view: tickets{
     sql: ${TABLE}.long_process_category;;
     description: "Custom Categories created for Tickets that have any of the following conditions:
         when t.group_id = '5788425565329' then 'Credit Control Client Chasers'
-        when t.group_id = '1900001077433' and tg.tags_fintech_rfi >= 1 then 'RFIs'
+        when t.group_id = '1900001077433' and tg.tags_fintech_rfi = true then 'RFIs'
         when t.group_id = '19609455137297' then 'Mobility Sales Processes'
-        when t.group_id = '10029852602001' and tg.tags_tax_advice_marketplace >= 1 then 'Tax Advisor Requests'
-        when tg.tags_outbound_ticket >= 1 then 'Outbound'
+        when t.group_id = '10029852602001' and tg.tags_tax_advice_marketplace = true then 'Tax Advisor Requests'
+        when tg.tags_outbound_ticket = true then 'Outbound'
         when req.email like '%people20%' or req.email like '%goglobalgeo%' or req.email like '%lemonde-apres%' then 'Partner operation with (GoGlobal,LMA, captal)'
         when req.email like '%Automation for Jira%' and leg.last_group_category_ever = 'CSM Scale' then 'Terminations - Scale'
         when tia.tag_jira_escalated_at is not null and leg.last_group_category_ever = 'CSM Scale' then 'Scale - JIRA Escalations'
-        when tg.tags_auto_comms_termination_client >= 1 then 'Terminations'
-        when tg.tags_employee_onboarding >= 1 or tg.tags_eor_onboarding_2 >= 1  then 'Onboarding'
-        when tg.tags_inbound_mobility >= 1 or tg.tags_outbound_mobility >= 1  then 'On Going Visa Comms'
-        when tg.tags_pay_in_notifications >= 1 or tg.tags_pay_in_overdue_invoices >= 1  then 'Client Reconciliations'
-        when tg.tags_document_dropoff >= 1 then 'Document Dropoff'
-        when tg.tags_multi_country_l1_ticket >= 1 then 'Multi Country tickets'
-        when tg.tag_cx_escalated >= 1 then 'Support Escalations'"
+        when tg.tags_auto_comms_termination_client = true then 'Terminations'
+        when tg.tags_employee_onboarding = true or tg.tags_eor_onboarding_2 = true  then 'Onboarding'
+        when tg.tags_inbound_mobility = true or tg.tags_outbound_mobility = true  then 'On Going Visa Comms'
+        when tg.tags_pay_in_notifications = true or tg.tags_pay_in_overdue_invoices = true  then 'Client Reconciliations'
+        when tg.tags_document_dropoff = true then 'Document Dropoff'
+        when tg.tags_multi_country_l1_ticket = true then 'Multi Country tickets'
+        when tg.tag_cx_escalated = true then 'Support Escalations'"
   }
 
   dimension: long_process_team{

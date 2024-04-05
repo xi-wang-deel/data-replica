@@ -1,5 +1,7 @@
 view: gtm_funnel_action_date {
-  sql_table_name: "DBT_MARKETING"."GTM_FUNNEL_ACTION_DATE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.gtm_funnel_action_date
+    -- if prod -- analytics.dbt_marketing.gtm_funnel_action_date
     ;;
 
   dimension_group: date {

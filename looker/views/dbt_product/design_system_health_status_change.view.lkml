@@ -1,5 +1,7 @@
 view: design_system_health_status_change {
-  sql_table_name: "DBT_PRODUCT"."DESIGN_SYSTEM_HEALTH_STATUS_CHANGE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.design_system_health_status_change
+    -- if prod -- analytics.dbt_product.design_system_health_status_change
     ;;
 
   dimension: latest_status_per_month {

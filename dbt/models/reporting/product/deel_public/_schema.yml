@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: rpt_organization_document_summary
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Table description 
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
 
     columns:
       - name: organization_id
@@ -20,27 +19,27 @@ models:
 
       - name: are_all_documents_approved
         description: |
-          {{ doc("rpt_organization_document_summary__are_all_documents_approved")}} 
+          {{ doc("rpt_organization_document_summary__are_all_documents_approved")}}
 
       - name: total_required_documents
         description: |
-          {{ doc("rpt_organization_document_summary__total_required_documents")}} 
+          {{ doc("rpt_organization_document_summary__total_required_documents")}}
 
       - name: total_submitted_documents
         description: |
-          {{ doc("rpt_organization_document_summary__total_submitted_documents")}} 
+          {{ doc("rpt_organization_document_summary__total_submitted_documents")}}
 
       - name: total_approved_documents
         description: |
-          {{ doc("rpt_organization_document_summary__total_approved_documents")}} 
+          {{ doc("rpt_organization_document_summary__total_approved_documents")}}
 
   - name: rpt_organization_product_recommendations
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This table aggregates organization-level data on product adoption, intent, and characteristics to support the ML team's development of a client recommendation engine
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table aggregates organization-level data on product adoption, intent, and characteristics to support the ML team's development of a client recommendation engine
 
     columns:
       - name: organization_id

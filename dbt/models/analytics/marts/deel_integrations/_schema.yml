@@ -10,7 +10,7 @@ models:
       DEV Owner: Connectivity - API
 
       This model is a joined version of survey submissions with survey applications data.
-      
+
       The grain of this model is 1 row per app submitted.
 
     columns:
@@ -109,7 +109,7 @@ models:
 
       - name: error_message
         description: |
-          {{ doc("stg_deel_integrations__events__error_message") }} 
+          {{ doc("stg_deel_integrations__events__error_message") }}
 
       - name: is_synced
         description: |
@@ -165,6 +165,12 @@ models:
 
       - name: integration_built_by
         description: '{{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}'
+
+      - name: integration_managed_by
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}'
+
+      - name: build_method
+        description: '{{ doc("stg_deel_integrations__integrations_base__build_method") }}'
 
       - name: is_activated
         description: '{{ doc("stg_deel_integrations__integrations_base__is_activated") }}'
@@ -327,6 +333,14 @@ models:
         description: |
           {{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}
 
+      - name: integration_managed_by
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}
+
+      - name: build_method
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__build_method") }}
+
       - name: is_active
         description: |
           {{ doc("int_integration_sync_activities__is_active") }}
@@ -346,3 +360,42 @@ models:
       - name: deleted_month
         description: |
           {{ doc("int_integration_sync_activities__deleted_month") }}
+
+  - name: fact_org_integration_lifecycle_events
+    description: '{{ doc("fact_org_integration_lifecycle_events") }}'
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: activity_month
+        description: |
+          {{ doc("common_fields__activity_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: is_active
+        description: |
+          {{ doc("fact_org_integration_lifecycle_events__is_active") }}
+
+      - name: lifecycle_status
+        description: |
+          {{ doc("fact_org_integration_lifecycle_events__lifecycle_status") }}
+
+      - name: first_active_month
+        description: |
+          {{ doc("common_fields__first_active_month") }}
+
+      - name: last_active_month
+        description: |
+          {{ doc("common_fields__last_active_month") }}
+
+      - name: activity_details
+        description: |
+          {{ doc("fact_org_integration_lifecycle_events__activity_details") }}

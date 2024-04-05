@@ -1,5 +1,8 @@
 view: dim_gp_expenses {
-  sql_table_name: "DBT_PAYROLL"."DIM_GP_EXPENSES" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.dim_gp_expenses
+    -- if prod -- analytics.dbt_payroll.dim_gp_expenses
+    ;;
 
   dimension: approved_amount_in_entity_currency {
     type: number

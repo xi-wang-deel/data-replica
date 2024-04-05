@@ -4,11 +4,11 @@ models:
   - name: stg_deel_public__equities
     description: |
       Data Owner: Isin Pesch, Contractors
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Dev Owner: Egor Yatsuk, Extra Team
-      
+
       Staging model storing contents of equities table. This is the main table for the equity feature.
 
     columns:
@@ -114,4 +114,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__equities__updated_at") }}
-

@@ -1,5 +1,7 @@
 view: fact_hourly_report {
-  sql_table_name: "DBT_INVOICES"."FACT_HOURLY_REPORT"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_invoices.fact_hourly_report
+    -- if prod -- analytics.dbt_invoices.fact_hourly_report
     ;;
 
   dimension: amount {

@@ -5,6 +5,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with expense_resources as (
     select *
     from {{ ref('stg_deel_hr__resources') }}
@@ -55,10 +56,10 @@ final as (
                 then expense_resources.updated_at
         end as synced_at
     from expense_resources
-    left join first_failed_sync
-        on expense_resources.resource_id = first_failed_sync.resource_id
-    left join expense_integrations
-        on expense_resources.integration_id = expense_integrations.integration_id
+        left join first_failed_sync
+            on expense_resources.resource_id = first_failed_sync.resource_id
+        left join expense_integrations
+            on expense_resources.integration_id = expense_integrations.integration_id
 )
 
 select *

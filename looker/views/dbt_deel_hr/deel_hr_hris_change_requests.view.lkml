@@ -1,5 +1,8 @@
 view: deel_hr_hris_change_requests {
-  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_HRIS_CHANGE_REQUESTS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_hris_change_requests
+    -- if prod -- analytics.dbt_deel_hr.deel_hr_hris_change_requests
+    ;;
 
   dimension_group: created {
     type: time

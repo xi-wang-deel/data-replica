@@ -1,5 +1,7 @@
 view: fact_bts_payment_requests {
-  sql_table_name: "DBT_PAYMENTS"."FACT_BTS_PAYMENT_REQUESTS"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_payments.fact_bts_payment_requests
+        -- if prod -- analytics.dbt_payments.fact_bts_payment_requests
     ;;
 
   dimension: amount {

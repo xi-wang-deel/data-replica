@@ -1,5 +1,8 @@
 view: revops_comission_calculation {
-  sql_table_name: "DBT_REVOPS"."REVOPS_COMISSION_CALCULATION";;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revops.revops_comission_calculation
+    -- if prod -- analytics.dbt_revops.revops_comission_calculation
+    ;;
 
   dimension: organization_id {
     type: string

@@ -1,5 +1,7 @@
 view: salesforce_campaigns {
-  sql_table_name: "DBT_MARKETING"."SALESFORCE_CAMPAIGNS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.salesforce_campaigns
+    -- if prod -- analytics.dbt_marketing.salesforce_campaigns
     ;;
 
     dimension: campaign_name {

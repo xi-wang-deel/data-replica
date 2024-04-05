@@ -1,5 +1,7 @@
 view: heap_website_sessions {
-  sql_table_name: "DBT_MARKETING"."HEAP_WEBSITE_SESSIONS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.heap_website_sessions
+    -- if prod -- analytics.dbt_marketing.heap_website_sessions
     ;;
 
     dimension_group: session_date {

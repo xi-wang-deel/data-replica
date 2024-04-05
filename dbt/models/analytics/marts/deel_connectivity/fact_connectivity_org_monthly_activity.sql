@@ -13,7 +13,7 @@ with active_orgs as (
         organization_id,
         date as activity_month
     from {{ ref('fact_organization_monthly') }}
-    where contracts_active is not null
+    where contracts_active > 0
 
 ),
 

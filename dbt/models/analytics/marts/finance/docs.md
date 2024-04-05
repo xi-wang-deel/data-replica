@@ -40,6 +40,10 @@ Total USD amount (final_withdrawal_amount_usd and receiver_amount_usd) for trans
 Number of transactions. It counts transaction_id for contractor withdrawals and Deel Cards, invoice_id for payin and intercompany_transaction_id for intercompany
 {% enddocs %}
 
+{% docs monthly_fintech_margin__is_not_paid_revenue %}
+Boolean, true the invoice is not paid
+{% enddocs %}
+
 {% docs monthly_fintech_margin__monthly_fintech_margin_id %}
 Surrogate key for fintech margins. Uses type, revenue_usd, count_transactions and month
 {% enddocs %}
@@ -368,16 +372,36 @@ Money requested by the contractor from his available balance
 Money requested by the contractor from his available balance, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
+{% docs contractor_withdrawals_fintech_margin__fx_payout_spread_revenue %}
+Revenue stream id 17 realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__fx_payout_spread_revenue_usd %}
+Revenue stream id 17 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__payout_exchange_fixed_revenue %}
+Revenue stream id 23 realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__payout_exchange_fixed_revenue_usd %}
+Revenue stream id 23 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__payout_exchange_variable_revenue %}
+Revenue stream id 24 realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__payout_exchange_variable_revenue_usd %}
+Revenue stream id 24 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
 {% docs contractor_withdrawals_fintech_margin__provider_fixed_revenue %}
 Revenue stream id 25 realized by deel
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__provider_fixed_revenue_usd %}
 Revenue stream id 25 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
-{% enddocs %}
-
-{% docs contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue %}
-Revenue stream id 23 realized by deel
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__provider_variable_revenue %}
@@ -388,12 +412,20 @@ Revenue stream id 26 realized by deel
 Revenue stream id 26 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
+{% docs contractor_withdrawals_fintech_margin__transfer_wise_fee_revenue %}
+Revenue stream id 30 realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__transfer_wise_fee_revenue_usd %}
+Revenue stream id 30 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
 {% docs contractor_withdrawals_fintech_margin__provider_cross_border_revenue %}
 Revenue stream id 77 realized by deel
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__provider_cross_border_revenue_usd %}
-Revenue stream id77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id 77 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd %}
@@ -412,12 +444,20 @@ Revenue stream id 24 realized by deel, in USD (converted at the moment the withd
 Exchange variable revenue percentage applied by Deel (deducted from revenue realized)
 {% enddocs %}
 
-{% docs contractor_withdrawals_fintech_margin__payment_fx_spread_revenue %}
-Revenue stream id 17 realized by deel
+{% docs contractor_withdrawals_fintech_margin__deel_card_fee_revenue %}
+Revenue stream id ('2', '3', '4') realized by deel
 {% enddocs %}
 
-{% docs contractor_withdrawals_fintech_margin__payment_fx_spread_revenue_usd %}
-Revenue stream id 17 realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% docs contractor_withdrawals_fintech_margin__deel_card_fee_revenue_usd %}
+Revenue stream id ('2', '3', '4') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__deel_card_fx_revenue %}
+Revenue stream id ('13', '14') realized by deel
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__deel_card_fx_revenue_usd %}
+Revenue stream id ('13', '14') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__payment_platform_conversion_applied_rate %}
@@ -570,6 +610,12 @@ Admin url link to contractor profile
 Type of the transaction, either pay-in or pay-out
 {% enddocs %}
 
+{% docs contractor_balances__transaction_subtype %}
+Add more granularity for the transaction type. 
+Pay-out: withdrawal or deel advance
+Pay-in: invoice, deel advance or deel cards
+{% enddocs %}
+
 {% docs contractor_balances__transaction_currency %}
 Currency of the transaction
 {% enddocs %}
@@ -647,7 +693,8 @@ boolean to check if transaction is_deel_shield or is_deel_card or is_deel_advanc
 {% enddocs %}
 
 {% docs contractor_balances__is_amount_consistent %}
-boolean to check if amount is consistent. For payout it compares with initial withdrawal amount from contractor_withdrawals_fintech_margin and for pay_in with invoice amount
+boolean to check if amount is consistent. 
+It can compare amounts for: margin models, deel cards (TMS amount), and deel advance.
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__is_deel_internal %}
@@ -779,8 +826,8 @@ date timestamp of transaction payout
 {% docs fintech_margin_refund_payin__payin_refund_id %}
 {% enddocs %}
 
-{% docs fintech_margin_refund_payin__tx_id_adj %}
-Ajusted transaction_id to join with withdrawal model (transaction_id - 2)
+{% docs fintech_margin_refund_payin__refund_source %}
+client_balance, direct_refund or direct_refund_no_withdrawal
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__settlement_amount_usd %}
@@ -793,6 +840,10 @@ Count of reconciliations for each invoice_id
 
 {% docs fintech_margin_refund_payin__deel_fee_usd %}
 deel fee in usd
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__fee_usd %}
+fee in usd
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__fx_payin_spread %}
@@ -827,12 +878,28 @@ Total Fintech cost charged by Provider for processing the payment
 Total Fintech cost charged by Provider for processing the payment, in USD
 {% enddocs %}
 
-{% docs fintech_margin_refund_payin__total_cashin %}
+{% docs fintech_margin_refund_payin__tms_cashin %}
 sum of money received in Deel bank accounts following client payment of the invoice in question
 {% enddocs %}
 
-{% docs fintech_margin_refund_payin__total_cashin_usd %}
-sum of money received in Deel bank accounts following client payment of the invoice in question, in USD
+{% docs fintech_margin_refund_payin__tms_cashin_usd %}
+sum of money (Incoming) received in Deel bank accounts following client payment of the invoice in question, in USD
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__tms_cashout %}
+sum of money (Incoming)  received in Deel bank accounts following client payment of the invoice in question
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__tms_cashout_usd %}
+sum of money (outgoing) received in Deel bank accounts following client payment of the invoice in question, in USD
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__net_tms_cashout %}
+sum of net money received in Deel bank accounts following client payment of the invoice in question
+{% enddocs %}
+
+{% docs fintech_margin_refund_payin__net_tms_cashout_usd %}
+sum of net money received in Deel bank accounts following client payment of the invoice in question, in USD
 {% enddocs %}
 
 {% docs fintech_margin_refund_payin__fintech_margin %}
@@ -863,6 +930,10 @@ Boolean to check if the payment currency (platform) corresponds to the currency 
 Boolean to check if abs(payment_amount_usd + settlement_amount_usd - total_fees_usd) < 1
 {% enddocs %}
 
+{% docs fintech_margin_refund_payin__has_incoming_transaction %}
+Checks if refund invoice has a incoming financial transaction
+{% enddocs %}
+
 {% docs fintech_margin_refund_payin__ %}
 {% enddocs %}
 
@@ -880,12 +951,50 @@ Boolean to check if abs(payment_amount_usd + settlement_amount_usd - total_fees_
 "Invoice ID from deel public invoices"
 {% enddocs %}
 
-{% docs deposit_liabilities__amount %}
-"transactional value"
+{% docs deposit_liabilities__organization_id %}
+organization id
 {% enddocs %}
 
-{% docs deposit_liabilities__currency %}
-"Payment currency of the contract"
+{% docs deposit_liabilities__legal_entity_id %}
+legal entity id
+{% enddocs %}
+
+{% docs deposit_liabilities__organization_name %}
+organization name
+{% enddocs %}
+
+{% docs deposit_liabilities__legal_entity_name %}
+legal entity name
+{% enddocs %}
+
+{% docs deposit_liabilities__contract_name %}
+Contract name
+{% enddocs %}
+
+{% docs deposit_liabilities__contract_status %}
+Status of contract
+{% enddocs %}
+
+{% docs deposit_liabilities__payment_currency %}
+currency that the payment was made in
+{% enddocs %}
+
+{% docs deposit_liabilities__payment_amount %}
+transactional amount of payment
+{% enddocs %}
+
+{% docs deposit_liabilities__invoice_amount %}
+transactional value
+
+For Shield refunds, this amount is the `total` we get from connecting the deposit invoice to the `public.shield_deposit_refunds` table. 
+If this connection is not possible, then we assume the refund amount is the invoice amount on the deposit invoice.
+{% enddocs %}
+
+{% docs deposit_liabilities__deposit_currency %}
+Payment currency of the contract
+
+For Shield refunds, this currency is the `currency` we get from connecting the deposit invoice to the `public.shield_deposit_refunds` table. 
+If this connection is not possible, then we assume the refund currency is the invoice currency on the deposit invoice.
 {% enddocs %}
 
 {% docs deposit_liabilities__transaction_type %}
@@ -907,7 +1016,8 @@ GP are refunded off platform, but we have plans to refund on platform. Thus, thi
 {% enddocs %}
 
 {% docs deposit_liabilities__is_money_received_at_missing %}
-Whether or not money received at info (i.e. transacted_date) is null
+Whether or not money received at info is null.
+Note, for EOR and GP, we use money received at as transacted_date.
 {% enddocs %}
 
 {% docs deposit_liabilities__type %}
@@ -922,10 +1032,10 @@ Whether or not money received at info (i.e. transacted_date) is null
 "Surrogate key generated from contract_id and invoice_id"
 {% enddocs %}
 
-{% docs int_shield_deposit_liabilities__invoice_amount_usd_todays_fx_rate %}
+{% docs deposit_liabilities__invoice_amount_usd_todays_fx_rate %}
 this field converts invoice amount to a USD amount by dividing todays USD rate for that specific currency
 {% enddocs %}
 
-{% docs int_shield_deposit_liabilities__fx_rate %}
+{% docs deposit_liabilities__fx_rate %}
 daily fx rate which is generated from int_forex model
 {% enddocs %}

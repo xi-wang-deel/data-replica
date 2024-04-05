@@ -1,5 +1,7 @@
 view: search_keywords {
-  sql_table_name: "DBT_MARKETING"."SEARCH_KEYWORDS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.search_keywords
+    -- if prod -- analytics.dbt_marketing.search_keywords
     ;;
 
     dimension_group: date {

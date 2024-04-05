@@ -1,41 +1,38 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__legal_entity_document_requirement_locations
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This model is for staging the records from the deel_public.legal_entity_document_requirement_locations source.
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for staging the records from the deel_public.legal_entity_document_requirement_locations source.
 
     columns:
-
       - name: legal_entity_document_requirement_locations_id
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_locations_id")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_locations_id")}}
         tests:
           - unique
           - not_null
 
       - name: legal_entity_document_requirement_id
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_id")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_id")}}
 
       - name: country
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__country")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__country")}}
 
       - name: province
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__province")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__province")}}
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__created_at")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__created_at")}}
 
       - name: _fivetran_synced
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_locations___fivetran_synced")}} 
-
+          {{ doc("stg_deel_public__legal_entity_document_requirement_locations___fivetran_synced")}}

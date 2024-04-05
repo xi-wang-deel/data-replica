@@ -1,5 +1,7 @@
 view: dim_date {
-  sql_table_name: "DBT"."DIM_DATE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt.dim_date
+    -- if prod -- analytics.dbt.dim_date
     ;;
 
   dimension: date {

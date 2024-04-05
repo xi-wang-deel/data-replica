@@ -1,5 +1,8 @@
 view: dim_healthcare_ben_out {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_HEALTHCARE_BEN_OUT" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.dim_healthcare_ben_out
+    -- if prod -- analytics.dbt_postgres_rds.dim_healthcare_ben_out
+    ;;
 
   dimension: account_number {
     type: string

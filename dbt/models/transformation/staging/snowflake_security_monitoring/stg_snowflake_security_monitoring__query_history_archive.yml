@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_snowflake_security_monitoring__query_history_archive
     description: |
       Data Owner: Elijah Evans, Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       Stages query history, specifically select statements, from three db's (Raw, Transformation, Analytics)
 
     columns:
-
       - name: query_id
         description: "unique key for each row"
         tests:

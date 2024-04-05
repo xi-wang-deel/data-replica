@@ -5,9 +5,9 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Dev Owner: TBD
-      
+
       Table that provides min and max timestamps for each status for the VIA process
 
     columns:

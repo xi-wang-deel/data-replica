@@ -1,6 +1,8 @@
 view: fact_connectivity_org_monthly_activity {
-  sql_table_name: dbt_deel_connectivity.fact_connectivity_org_monthly_activity ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_connectivity.fact_connectivity_org_monthly_activity
+    -- if prod -- analytics.dbt_deel_connectivity.fact_connectivity_org_monthly_activity
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################
@@ -71,6 +73,12 @@ view: fact_connectivity_org_monthly_activity {
     type: yesno
     sql: ${TABLE}.has_active_api_usage ;;
     description: "Flag whether the organization has active usage of Deel API."
+  }
+
+  dimension: has_active_connectivity_usage {
+    type: yesno
+    sql: ${TABLE}.has_active_connectivity_usage ;;
+    description: "Flag whether the organization has active usage of a Connectivity product."
   }
 
   dimension: has_active_deel_integration {

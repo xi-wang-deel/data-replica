@@ -5,9 +5,9 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Dev Owner: Mikita Manichau, Mobility Engineering Team
-      
+
       Table storing Deel Mobility flexible quote data
 
     columns:
@@ -41,7 +41,15 @@ models:
           - accepted_values:
               config:
                 severity: warn
-              values: ['PENDING_APPROVAL' , 'AWAITING_PAYMENT', 'REJECTED', 'PAID', 'REMOVED', 'DRAFT']
+              values:
+                [
+                  "PENDING_APPROVAL",
+                  "AWAITING_PAYMENT",
+                  "REJECTED",
+                  "PAID",
+                  "REMOVED",
+                  "DRAFT",
+                ]
 
       - name: description
         description: |

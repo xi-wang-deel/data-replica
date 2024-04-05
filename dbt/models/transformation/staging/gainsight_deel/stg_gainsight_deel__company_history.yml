@@ -4,14 +4,14 @@ models:
   - name: stg_gainsight_deel__company_history
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for building a historical view into gainsight company data by day. Each day we append a new record per company, with a date field for the day or recording.
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         tests:
           - unique
           - not_null

@@ -1,5 +1,7 @@
 view: deel_hr_signup_funnel_days {
-  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_SIGNUP_FUNNEL_DAYS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_signup_funnel_days
+    -- if prod -- analytics.dbt_deel_hr.deel_hr_signup_funnel_days
     ;;
 
   dimension: organization_id {

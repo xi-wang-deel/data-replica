@@ -1,5 +1,7 @@
 view: fact_pro_rata_payments {
-  sql_table_name: "DBT_PAYMENTS"."FACT_PRO_RATA_PAYMENTS"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_payments.fact_pro_rata_payments
+        -- if prod -- analytics.dbt_payments.fact_pro_rata_payments
     ;;
 
   dimension: payment_id {

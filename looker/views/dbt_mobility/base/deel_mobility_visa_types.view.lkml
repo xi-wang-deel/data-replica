@@ -1,5 +1,8 @@
 view: deel_mobility_visa_types {
-  sql_table_name: dbt_mobility.deel_mobility_visa_types ;;
+    sql_table_name:
+    -- if dev -- dev_analytics.dbt_mobility.deel_mobility_visa_types
+    -- if prod -- analytics.dbt_mobility.deel_mobility_visa_types
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -56,7 +59,7 @@ view: deel_mobility_visa_types {
 
   dimension: region {
     type: string
-    sql: ${TABLE}.deel_mobility_region ;;
+    sql: ${TABLE}.deel_region ;;
     description: "deel mobility region of the country"
   }
 

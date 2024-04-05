@@ -1,4 +1,4 @@
-# general
+# general 
 
 {% docs stg_salesforce_deel__partition_date %}
 For daily snapshot, at the end of the day when the snapshot was taken. Since we take the snapshot at the end of the day, 
@@ -110,7 +110,9 @@ The industry the account's company is in
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__account_csm_segment %}
-Classification of the account for CS purposes
+CS Client Segmentation of an account, based on a mix of metrics like customer size and revenue contribution
+
+[Documentation Link](https://docs.google.com/document/d/1IZM-KdvNQ5WAGhFrg5xirB8bMD7SW3SeJZ70tKwoXXE/edit#heading=h.suzd1yj36vjt)
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__account_csm_journey %}

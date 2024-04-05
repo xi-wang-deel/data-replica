@@ -1,62 +1,61 @@
 version: 2
 
 models:
+  - name: stg_salesforce_deel__product_info
+    description: |
+      Data Owner: Kevyn Borges, Revenue 
 
-    - name: stg_salesforce_deel__product_info
-      description:  |
-        Data Owner: Kevyn Borges, Revenue 
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Staging model for product info from Salesforce. We use this to clarify the product in opportunity line items models.
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: product_name_id
-          tests:
-            - not_null
-          description: |
-            {{ doc("stg_salesforce_deel_product_info__product_name_id") }}
+      Staging model for product info from Salesforce. We use this to clarify the product in opportunity line items models.
 
-        - name: product_name
-          description: |
-            {{ doc("stg_salesforce_deel_product_info__product_name") }}
+    columns:
+      - name: product_name_id
+        tests:
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name_id") }}
 
-        - name: product_code
-          description: |
-            {{ doc("stg_salesforce_deel_product_info__product_code") }}
+      - name: product_name
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name") }}
 
-        - name: description
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__description") }}
+      - name: product_code
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_code") }}
 
-        - name: is_active
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__is_active") }}
+      - name: description
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__description") }}
 
-        - name: created_by_id
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__created_by_id") }}
+      - name: is_active
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__is_active") }}
 
-        - name: product_created_at
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__product_created_at") }}
+      - name: created_by_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__created_by_id") }}
 
-        - name: product_last_modified_date
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__product_last_modified_date") }}
+      - name: product_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__product_created_at") }}
 
-        - name: last_modified_by_id
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__last_modified_by_id") }}
+      - name: product_last_modified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__product_last_modified_date") }}
 
-        - name: family
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__family") }}
+      - name: last_modified_by_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__last_modified_by_id") }}
 
-        - name: billing
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__billing") }}
+      - name: family
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__family") }}
 
-        - name: product_type
-          description: |
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__product_type") }}
+      - name: billing
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__billing") }}
+
+      - name: product_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__product_type") }}

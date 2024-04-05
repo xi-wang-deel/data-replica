@@ -4,11 +4,11 @@ models:
   - name: document_templates
     description: |
       Data Owner: Isin Pesch, Contractor Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Egor Yatsuk  
-      
+
       This is the final model where the templates that clients create for later use are stored.
 
     columns:
@@ -59,15 +59,14 @@ models:
         description: |
           {{ doc("deel_public_document_templates__disabled_at") }}
 
-
   - name: scope_of_work
     description: |
       Data Owner: Isin Pesch, Contractors
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Dev Owner: Georgiana Calancea, Framework Team
-      
+
       Final model storing contents of scope of work feature.
 
     columns:
@@ -101,4 +100,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__scopes__updated_at") }}
-

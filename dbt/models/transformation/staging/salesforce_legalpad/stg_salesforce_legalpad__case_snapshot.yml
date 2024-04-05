@@ -4,7 +4,7 @@ models:
   - name: stg_salesforce_legalpad__case_snapshot
     description: |
       Owner: Elijah Evans
-      
+
       Table storing historical daily snapshots of the case object from Salesforce
 
     columns:

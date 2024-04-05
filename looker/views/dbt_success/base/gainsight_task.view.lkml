@@ -1,6 +1,8 @@
 view: gainsight_task {
-  sql_table_name: dbt_success.gainsight_task ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.gainsight_task
+    -- if prod -- analytics.dbt_success.gainsight_task
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

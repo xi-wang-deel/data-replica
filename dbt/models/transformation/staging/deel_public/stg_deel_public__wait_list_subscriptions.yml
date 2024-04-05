@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__wait_list_subscriptions
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
 
       DEV Owner: Octavio Carpes & Janberk Arikan & Bruno Gregorio

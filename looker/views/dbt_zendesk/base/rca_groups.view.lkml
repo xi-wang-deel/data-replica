@@ -1,6 +1,5 @@
 view: rca_groups {
   sql_table_name: dbt_machine_learning.zd_rca_groups ;;
-
 ##################
 #---VIEW ADMIN---#
 ##################

@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: int_playvox_deel__sections
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       Model Description: Table from with Playvox sections intermediate table.
 
     columns:
-
       - name: section_key
         description: |
           {{ doc("stg_playvox_deel_evaluations__distinct_key_column") }}

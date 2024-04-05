@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: base_deel_payments__payment_transactions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: 
-      
+
       Base transformation model for payment transactions
 
     columns:

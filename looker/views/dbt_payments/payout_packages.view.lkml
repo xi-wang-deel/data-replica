@@ -1,6 +1,9 @@
 view: payout_packages {
-  sql_table_name: "DBT_PAYMENTS"."PAYOUT_PACKAGES"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_payments.payout_packages
+        -- if prod -- analytics.dbt_payments.payout_packages
     ;;
+
   drill_fields: [payout_package_id]
 
   dimension: payout_package_id {

@@ -4,11 +4,11 @@ models:
   - name: stg_sorted_public__business_customer
     description: |
       Data Owner: Isin Pesch | Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       Dev Owner: Contractor Sorted Team | Contractor Sorted Team
-      
+
       This table stores information about business customers.
 
     columns:

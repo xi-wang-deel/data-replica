@@ -1,12 +1,11 @@
 version: 2
 
 models:
-
   - name: dim_gp_countries
     description: |
       Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Country level dimension table for GP
     columns:
       - name: alpha_2
@@ -16,20 +15,20 @@ models:
           - not_null
 
   - name: fact_employee_payroll_cycles
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Active employees in each payroll cycle and whether they have their payment request completed 
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Active employees in each payroll cycle and whether they have their payment request completed
 
     columns:
       - name: unique_key
         description: |
           {{ doc("fact_employee_payroll_cycles__unique_key") }}
-        test: 
-         - unique
-         - not_null
+        test:
+          - unique
+          - not_null
 
       - name: contract_oid
         description: |
@@ -66,7 +65,7 @@ models:
       - name: payment_request_completed_at
         description: |
           {{ doc("fact_employee_payroll_cycles__payment_request_completed_at") }}
-      
+
       - name: first_payroll_submitted_at
         description: |
           {{ doc("fact_employee_payroll_cycles__first_payroll_submitted_at") }}
@@ -88,14 +87,14 @@ models:
           {{ doc("fact_employee_payroll_cycles__payment_request_max_arrival_time") }}
 
   - name: fact_payroll_cycles
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        SOT fact table with payroll cycles data for GP, EOR and PEO payroll. 
-        Some dimensions are specific to each type of payroll and are explicitly identified by name. 
-        This table is at the payroll event ID granularity, so other tables can contain payroll cycle information at other granularity. 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      SOT fact table with payroll cycles data for GP, EOR and PEO payroll. 
+      Some dimensions are specific to each type of payroll and are explicitly identified by name. 
+      This table is at the payroll event ID granularity, so other tables can contain payroll cycle information at other granularity.
 
     columns:
       - name: payroll_event_id
@@ -354,45 +353,69 @@ models:
           {{ doc("fact_payroll_cycles__g2n_total_employees") }}
 
       - name: g2n_contracts_discrepancies
-        description: |  
+        description: |
           {{ doc("fact_payroll_cycles__g2n_contracts_discrepancies") }}
 
       - name: count_client_report_contracts
-        description: |  
+        description: |
           {{ doc("fact_payroll_cycles__count_client_report_contracts") }}
 
       - name: has_gl_generation_error
-        description: |  
+        description: |
           {{ doc("fact_payroll_cycles__has_gl_generation_error") }}
 
       - name: payroll_current_version
-        description: |  
+        description: |
           {{ doc("fact_payroll_cycles__payroll_current_version") }}
 
       - name: gl_log_type
-        description: |  
+        description: |
           {{ doc("fact_payroll_cycles__gl_log_type") }}
 
       - name: global_ledger_report_id
-        description: |  
-          {{ doc("fact_payroll_cycles__global_ledger_report_id") }}          
+        description: |
+          {{ doc("fact_payroll_cycles__global_ledger_report_id") }}
 
       - name: global_ledger_log_id
-        description: |  
+        description: |
           {{ doc("fact_payroll_cycles__global_ledger_log_id") }}
 
       - name: is_gpgl_report_uploaded
-        description: |  
+        description: |
           {{ doc("fact_payroll_cycles__is_gpgl_report_uploaded") }}
 
+      - name: has_payroll_milestone_due_today
+        description: |
+          {{ doc("fact_payroll_cycles__has_payroll_milestone_due_today") }}
+
+      - name: has_payroll_milestone_overdue
+        description: |
+          {{ doc("fact_payroll_cycles__has_payroll_milestone_overdue") }}
+
+      - name: has_payment_milestone_due_today
+        description: |
+          {{ doc("fact_payroll_cycles__has_payment_milestone_due_today") }}
+
+      - name: has_payment_milestone_overdue
+        description: |
+          {{ doc("fact_payroll_cycles__has_payment_milestone_overdue") }}
+
+      - name: has_milestone_due_today
+        description: |
+          {{ doc("fact_payroll_cycles__has_milestone_due_today") }}
+
+      - name: has_milestone_overdue
+        description: |
+          {{ doc("fact_payroll_cycles__has_milestone_overdue") }}
+
   - name: payroll_packages
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        SOT table with information about payroll package for GP, EOR and PEO at payroll package ID granularity.
-        This table is at the payroll package ID granularity, so other tables can contain payroll package information at other granularity. 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      SOT table with information about payroll package for GP, EOR and PEO at payroll package ID granularity.
+      This table is at the payroll package ID granularity, so other tables can contain payroll package information at other granularity.
 
     columns:
       - name: payroll_package_id
@@ -540,102 +563,102 @@ models:
 
     columns:
       - name: g2n_report_item_id
-        description: 'Unique key for each row'
+        description: "Unique key for each row"
         tests:
           - unique
           - not_null
 
   - name: gross_to_net_payroll_reports
     description: |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Analytics model with g2n report data
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Analytics model with g2n report data
 
     columns:
-        - name: g2n_report_id
-          description: |
-            {{ doc("gross_to_net_payroll_reports__g2n_report_id") }}
-          tests:
-            - not_null
-            - unique
+      - name: g2n_report_id
+        description: |
+          {{ doc("gross_to_net_payroll_reports__g2n_report_id") }}
+        tests:
+          - not_null
+          - unique
 
-        - name: client_legal_entity_id
-          description: |
-            {{ doc("gross_to_net_payroll_reports__client_legal_entity_id") }}
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("gross_to_net_payroll_reports__client_legal_entity_id") }}
 
-        - name: icp_country_id
-          description: |
-            {{ doc("gross_to_net_payroll_reports__icp_country_id") }}
+      - name: icp_country_id
+        description: |
+          {{ doc("gross_to_net_payroll_reports__icp_country_id") }}
 
-        - name: payroll_event_external_id
-          description: |
-            {{ doc("gross_to_net_payroll_reports__payroll_event_external_id") }}
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("gross_to_net_payroll_reports__payroll_event_external_id") }}
 
-        - name: updater_id
-          description: |
-            {{ doc("gross_to_net_payroll_reports__updater_id") }}
+      - name: updater_id
+        description: |
+          {{ doc("gross_to_net_payroll_reports__updater_id") }}
 
-        - name: g2n_contracts_discrepancies
-          description: |
-            {{ doc("gross_to_net_payroll_reports__g2n_contracts_discrepancies") }}
+      - name: g2n_contracts_discrepancies
+        description: |
+          {{ doc("gross_to_net_payroll_reports__g2n_contracts_discrepancies") }}
 
-        - name: has_blocking_errors
-          description: |
-            {{ doc("gross_to_net_payroll_reports__has_blocking_errors") }}
+      - name: has_blocking_errors
+        description: |
+          {{ doc("gross_to_net_payroll_reports__has_blocking_errors") }}
 
-        - name: liabilities
-          description: |
-            {{ doc("gross_to_net_payroll_reports__liabilities") }}
+      - name: liabilities
+        description: |
+          {{ doc("gross_to_net_payroll_reports__liabilities") }}
 
-        - name: net_salaries
-          description: |
-            {{ doc("gross_to_net_payroll_reports__net_salaries") }}
+      - name: net_salaries
+        description: |
+          {{ doc("gross_to_net_payroll_reports__net_salaries") }}
 
-        - name: number_of_errors
-          description: |
-            {{ doc("gross_to_net_payroll_reports__number_of_errors") }}
+      - name: number_of_errors
+        description: |
+          {{ doc("gross_to_net_payroll_reports__number_of_errors") }}
 
-        - name: number_of_validations
-          description: |
-            {{ doc("gross_to_net_payroll_reports__number_of_validations") }}
+      - name: number_of_validations
+        description: |
+          {{ doc("gross_to_net_payroll_reports__number_of_validations") }}
 
-        - name: employer_cost
-          description: |
-            {{ doc("gross_to_net_payroll_reports__employer_cost") }}
+      - name: employer_cost
+        description: |
+          {{ doc("gross_to_net_payroll_reports__employer_cost") }}
 
-        - name: g2n_total_employees
-          description: |
-            {{ doc("gross_to_net_payroll_reports__g2n_total_employees") }}
+      - name: g2n_total_employees
+        description: |
+          {{ doc("gross_to_net_payroll_reports__g2n_total_employees") }}
 
-        - name: total_paid_through_deel
-          description: |
-            {{ doc("gross_to_net_payroll_reports__total_paid_through_deel") }}
+      - name: total_paid_through_deel
+        description: |
+          {{ doc("gross_to_net_payroll_reports__total_paid_through_deel") }}
 
-        - name: work_cycle_end
-          description: |
-            {{ doc("gross_to_net_payroll_reports__work_cycle_end") }}
+      - name: work_cycle_end
+        description: |
+          {{ doc("gross_to_net_payroll_reports__work_cycle_end") }}
 
-        - name: work_cycle_start
-          description: |
-            {{ doc("gross_to_net_payroll_reports__work_cycle_start") }}
+      - name: work_cycle_start
+        description: |
+          {{ doc("gross_to_net_payroll_reports__work_cycle_start") }}
 
-        - name: g2n_created_at
-          description: |
-            {{ doc("gross_to_net_payroll_reports__g2n_created_at") }}
+      - name: g2n_created_at
+        description: |
+          {{ doc("gross_to_net_payroll_reports__g2n_created_at") }}
 
-        - name: g2n_deleted_at
-          description: |
-            {{ doc("gross_to_net_payroll_reports__g2n_deleted_at") }}
+      - name: g2n_deleted_at
+        description: |
+          {{ doc("gross_to_net_payroll_reports__g2n_deleted_at") }}
 
-        - name: pay_date
-          description: |
-            {{ doc("gross_to_net_payroll_reports__pay_date") }}
+      - name: pay_date
+        description: |
+          {{ doc("gross_to_net_payroll_reports__pay_date") }}
 
-        - name: g2n_updated_at
-          description: |
-            {{ doc("gross_to_net_payroll_reports__g2n_updated_at") }}
+      - name: g2n_updated_at
+        description: |
+          {{ doc("gross_to_net_payroll_reports__g2n_updated_at") }}
 
   - name: fact_payslips
     description: |
@@ -794,7 +817,7 @@ models:
   - name: data_changes_management_logs
     description: |
       Data Owner: Joao Ducatti, Payroll Data
-      
+
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: Core Payroll
@@ -872,15 +895,14 @@ models:
   - name: payroll_qa_flags
     description: |
       Data Owner: Joao Ducatti, Payroll and GP Team
-      
+
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Dev Owner: TBD
 
       This model is for storing the source records for the deel_payroll_qa flags database
 
     columns:
-
       - name: unique_key
         description: |
           Unique Key generated using dbt_utils.generate_surrogate_key macro with fields calendar_date and flag_id
@@ -1080,9 +1102,9 @@ models:
     description: |
       Data Owner: Joao Ducatti, Payroll Team
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Dev Owner: GP & EOR
-      
+
       Employment level table storing current state of all gp employees
 
     columns:
@@ -1134,7 +1156,7 @@ models:
 
       - name: eor_pay_day
         description: |
-          {{ doc("deel_employment__dim_deel_employment_employments__eor_pay_day") }}          
+          {{ doc("deel_employment__dim_deel_employment_employments__eor_pay_day") }}
 
       - name: starter_cycle_start_date
         description: |
@@ -1154,17 +1176,17 @@ models:
 
       - name: last_payment_at
         description: |
-          {{ doc("deel_employment__dim_deel_employment_employments__last_payment_at") }}          
+          {{ doc("deel_employment__dim_deel_employment_employments__last_payment_at") }}
 
       - name: registered_by_icp_date
         description: |
-          {{ doc("deel_employment__dim_deel_employment_employments__registered_by_icp_date") }}    
+          {{ doc("deel_employment__dim_deel_employment_employments__registered_by_icp_date") }}
 
   - name: dim_payroll_entities
     description: |
       Data Owner: Joao Ducatti, Payroll Team
       Slack Channel ID: C05BGTUMZ9Q
-    
+
       Dev Owner: GP & EOR
 
     columns:
@@ -1281,7 +1303,7 @@ models:
 
       Dev Owner: 
 
-      Table with count of active entities per day. 
+      Table with count of active entities per day.
 
     columns:
       - name: unique_key
@@ -1292,12 +1314,12 @@ models:
           - not_null
 
   - name: fact_pcc_tasks
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        This table records tasks in Payroll Control Center, by payroll event id and by tasks. 
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This table records tasks in Payroll Control Center, by payroll event id and by tasks.
 
     columns:
       - name: unique_key
@@ -1326,7 +1348,7 @@ models:
       - name: completed_by_name
         description: |
           {{ doc("fact_pcc_tasks__completed_by_name") }}
-      
+
       - name: completed_by_email
         description: |
           {{ doc("fact_pcc_tasks__completed_by_email") }}
@@ -1399,14 +1421,18 @@ models:
         description: |
           {{ doc("fact_pcc_tasks__task_started_at") }}
 
+      - name: is_prm_active_now
+        description: |
+          {{ doc("fact_pcc_tasks__is_prm_active_now") }}
+
   - name: dim_prm_cfm_countries
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Dim model with most updated data for countries assigned to PRMs, backup PRMs and CFMs
-        Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Dim model with most updated data for countries assigned to PRMs, backup PRMs and CFMs
+      Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0
 
     columns:
       - name: unique_key
@@ -1457,12 +1483,12 @@ models:
           {{ doc("dim_prm_cfm_countries__employee_start_date") }}
 
   - name: fact_employee_payroll_taxes
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        This fact table stores tax paid and tax adjustments by contract by payroll cycle.  
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This fact table stores tax paid and tax adjustments by contract by payroll cycle.
     columns:
       - name: unique_key
         description: |
@@ -1528,13 +1554,13 @@ models:
           {{ doc("fact_employee_payroll_taxes__tax_updated_at") }}
 
   - name: dim_third_parties
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Dim model with records of third party ID per country and entity. When entity ID is null, it means that all entities in that country use the third party default
-    
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Dim model with records of third party ID per country and entity. When entity ID is null, it means that all entities in that country use the third party default
+
     columns:
       - name: unique_key
         description: |
@@ -1563,6 +1589,10 @@ models:
         description: |
           {{ doc("dim_third_parties__remittance_cadence") }}
 
+      - name: remittance_cadence_description
+        description: |
+          {{ doc("dim_third_parties__remittance_cadence_description") }}
+
       - name: third_party_country
         description: |
           {{ doc("dim_third_parties__third_party_country") }}
@@ -1586,7 +1616,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("dim_third_parties__updated_at") }}
-      
+
       - name: bank_country_code
         description: |
           {{ doc("dim_third_parties__bank_country_code") }}
@@ -1598,7 +1628,7 @@ models:
       - name: currency
         description: |
           {{ doc("dim_third_parties__currency") }}
-      
+
       - name: iban
         description: |
           {{ doc("dim_third_parties__iban") }}
@@ -1607,13 +1637,45 @@ models:
         description: |
           {{ doc("dim_third_parties__swift_bic") }}
 
+      - name: address_line_1
+        description: |
+          {{ doc("dim_third_parties__address_line_1") }}
+
+      - name: address_line_2
+        description: |
+          {{ doc("dim_third_parties__address_line_2") }}
+
+      - name: city
+        description: |
+          {{ doc("dim_third_parties__city") }}
+
+      - name: country_code
+        description: |
+          {{ doc("dim_third_parties__country_code") }}
+
+      - name: full_name
+        description: |
+          {{ doc("dim_third_parties__full_name") }}
+
+      - name: original_name
+        description: |
+          {{ doc("dim_third_parties__original_name") }}
+
+      - name: postal_code
+        description: |
+          {{ doc("dim_third_parties__postal_code") }}
+
+      - name: province_state
+        description: |
+          {{ doc("dim_third_parties__province_state") }}
+
   - name: fact_prm_pcc_activity
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        This table records PRMs' daily activity of task completions in the PCC. 
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This table records PRMs' daily activity of task completions in the PCC.
 
     columns:
       - name: unique_key
@@ -1662,3 +1724,108 @@ models:
       - name: task_due_at
         description: |
           {{ doc("fact_prm_pcc_activity__task_due_at") }}
+
+  - name: fact_g2n_report_item_variances
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table stores all g2n report items variances and their reasons. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_g2n_report_item_variances__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__contract_id") }}
+
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__g2n_report_item_id") }}
+
+      - name: g2n_report_item_variance_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__g2n_report_item_variance_id") }}
+
+      - name: g2n_report_item_variance_reason_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__g2n_report_item_variance_reason_id") }}
+
+      - name: last_g2n_report_item_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__last_g2n_report_item_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__payroll_event_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("fact_g2n_report_item_variances__payroll_report_column_id") }}
+
+      - name: has_custom_note
+        description: |
+          {{ doc("fact_g2n_report_item_variances__has_custom_note") }}
+
+      - name: last_variance_value
+        description: |
+          {{ doc("fact_g2n_report_item_variances__last_variance_value") }}
+
+      - name: variance_category
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_category") }}
+
+      - name: variance_difference
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_difference") }}
+
+      - name: variance_label
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_label") }}
+
+      - name: variance_percentual_difference
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_percentual_difference") }}
+
+      - name: variance_reason_default_note
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_reason_default_note") }}
+
+      - name: variance_reason_is_active
+        description: |
+          {{ doc("fact_g2n_report_item_variances__is_variance_reason_active") }}
+
+      - name: variance_reason_title
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_reason_title") }}
+
+      - name: variance_status
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_status") }}
+
+      - name: variance_subcategory
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_subcategory") }}
+
+      - name: variance_value
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_value") }}
+
+      - name: variance_created_at
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_created_at") }}
+
+      - name: variance_reason_created_at
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_reason_created_at") }}
+
+      - name: variance_updated_at
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_updated_at") }}
+    

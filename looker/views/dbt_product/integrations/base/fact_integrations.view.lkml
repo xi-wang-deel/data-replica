@@ -1,5 +1,7 @@
 view: fact_integrations {
-  sql_table_name: "DBT_PRODUCT"."FACT_INTEGRATIONS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_integrations
+    -- if prod -- analytics.dbt_product.fact_integrations
     ;;
 
   dimension_group: activated {

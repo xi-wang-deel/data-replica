@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_zendesk_support_deel__tickets_sla_policy
     description: |
       Data Owner: Javier Gamboa, CX Data
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       This model is for storing the zendesk tickets SLAs applied to each ticket .
@@ -16,7 +15,6 @@ models:
       Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/business-rules/sla_policies/
 
     columns:
-
       - name: sla_policy_id
         description: |
           {{ doc("zendesk_support_deel_tickets_sla_policy__sla_policy_id") }}

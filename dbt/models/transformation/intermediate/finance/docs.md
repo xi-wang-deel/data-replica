@@ -1,5 +1,9 @@
 ## int_eor_deposit_liabilities
 
+{% docs int_eor_deposit_liabilities__unique_key %}
+Unique primary surrogate key
+{% enddocs %}
+
 {% docs int_eor_deposit_liabilities__invoice_id %}
 Invoice ID from deel public invoices
 {% enddocs %}
@@ -48,6 +52,10 @@ This column is more useful in downstream models.
 
 ## int_gp_deposit_liabilities
 
+{% docs int_gp_deposit_liabilities__unique_key %}
+Unique primary surrogate key
+{% enddocs %}
+
 {% docs int_gp_deposit_liabilities__contract_id %}
 Numerical contract D from Deel platform
 {% enddocs %}
@@ -88,6 +96,10 @@ This column is more useful in downstream models.
 
 ## int_shield_deposit_liabilities
 
+{% docs int_shield_deposit_liabilities__unique_key %}
+Unique primary surrogate key
+{% enddocs %}
+
 {% docs int_shield_deposit_liabilities__contract_id %}
 id of the contract
 {% enddocs %}
@@ -100,12 +112,18 @@ Hashed ID for the contract, used on Deel Platform
 Invoice ID from deel public invoices
 {% enddocs %}
 
-{% docs int_shield_deposit_liabilities__amount %}
+{% docs int_shield_deposit_liabilities__invoice_amount %}
 transactional value
+
+For refunds, this amount is the `total` we get from connecting the deposit invoice to the `public.shield_deposit_refunds` table. 
+If this connection is not possible, then we assume the refund amount is the invoice amount on the deposit invoice.
 {% enddocs %}
 
-{% docs int_shield_deposit_liabilities__currency %}
-currency used for the refund
+{% docs int_shield_deposit_liabilities__deposit_currency %}
+currency used for the transaction
+
+For refunds, this currency is the `currency` we get from connecting the deposit invoice to the `public.shield_deposit_refunds` table. 
+If this connection is not possible, then we assume the refund currency is the invoice currency on the deposit invoice.
 {% enddocs %}
 
 {% docs int_shield_deposit_liabilities__transaction_type %}
@@ -148,4 +166,8 @@ transactional amount of payment
 Null for refunds.
 "standard" for deposits.
 This column is more useful in downstream models.
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__is_money_received_at_missing %}
+Whether or not money received at info is null
 {% enddocs %}

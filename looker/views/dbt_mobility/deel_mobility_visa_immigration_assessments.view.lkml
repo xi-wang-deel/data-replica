@@ -1,6 +1,9 @@
 view: deel_mobility_visa_immigration_assessments {
-  sql_table_name: "DBT_MOBILITY"."DEEL_MOBILITY_VISA_IMMIGRATION_ASSESSMENTS"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_mobility.deel_mobility_visa_immigration_assessments
+        -- if prod -- analytics.dbt_mobility.deel_mobility_visa_immigration_assessments
     ;;
+
   drill_fields: [id]
 
   dimension: id {

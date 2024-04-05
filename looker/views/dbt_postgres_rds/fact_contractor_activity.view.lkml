@@ -1,5 +1,7 @@
 view: contractor_activity {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_CONTRACTOR_ACTIVITY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_contractor_activity
+    -- if prod -- analytics.dbt_postgres_rds.fact_contractor_activity
     ;;
 
   dimension_group: day {

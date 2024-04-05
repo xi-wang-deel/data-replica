@@ -4,9 +4,9 @@ models:
   - name: stg_deel_public__custom_termination_reasons
     description: |
       Data Owner: Javier Diez, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
-      
+
       DEV Owner: Rafael Henrique Documents Team
 
       Staging model for custom termination reasons

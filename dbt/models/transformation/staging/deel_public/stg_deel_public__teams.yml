@@ -4,16 +4,16 @@ models:
   - name: stg_deel_public__teams
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2
 
       DEV Owner: Platform Engineering      
-      
+
       This model is for staging the records from the deel_public.teams source.
 
     columns:
       - name: team_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null
@@ -21,4 +21,3 @@ models:
       - name: is_hris_approve_enabled
         description: |
           {{ doc("stg_deel_public_teams__is_hris_approve_enabled") }}
-          

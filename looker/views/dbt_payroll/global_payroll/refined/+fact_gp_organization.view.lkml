@@ -1,6 +1,20 @@
 include: "/looker/views/dbt_payroll/global_payroll/base/fact_gp_organization.view.lkml"
 view: +fact_gp_organization {
 
+  dimension: was_existing_eor_client {
+    type: yesno
+    group_label: "GP Payroll Dimensions"
+    description: "Client was an existing EOR client"
+    sql: ${TABLE}."FIRST_EOR_CONTRACT_CREATED_AT" < ${TABLE}."FIRST_GP_CONTRACT_CREATED_AT";;
+  }
+
+  dimension: has_parallel_payroll {
+    group_label: "GP Payroll Dimensions"
+    description: "Boolean flag identify Client that run parallel payroll"
+    type: yesno
+    sql:${TABLE}."FIRST_PARALLEL_PAYROLL_CYCLE_GENERATED_AT" IS NOT NULL;;
+  }
+
   dimension: days_first_entity_gp_enabled_to_first_parallel_payroll_submited {
     type: number
     group_label: "GP Payroll Dimensions"

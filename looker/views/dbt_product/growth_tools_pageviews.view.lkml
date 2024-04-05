@@ -1,5 +1,7 @@
 view: growth_tools_pageviews {
-  sql_table_name: "DBT_PRODUCT"."GROWTH_TOOLS_PAGEVIEWS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.growth_tools_pageviews
+    -- if prod -- analytics.dbt_product.growth_tools_pageviews
     ;;
 
   dimension: heap_browser {

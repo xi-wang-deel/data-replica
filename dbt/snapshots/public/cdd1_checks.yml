@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: cdd1_checks_snapshot
+    description: cdd1checks snapshot
+
+    columns:
+      - name: cdd1_check_id
+        description: Technical ID
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

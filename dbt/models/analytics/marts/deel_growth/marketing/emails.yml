@@ -1,51 +1,51 @@
 version: 2
 
 models:
-    - name: emails
-      description: |
-        Data Owner: Petter Premberg, Revenue & Growth
-        Slack Channel ID: C04SEHYPA85
-        
-        Aggregated data on email level, with timestamps when an email was first delivered, opened, etc
-      columns:
-        - name: source
-          description: |
-            {{ doc("int_email_events__source") }}
+  - name: emails
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+      Slack Channel ID: C04SEHYPA85
 
-        - name: email_campaign_id
-          description: |
-            {{ doc("stg_deel_email_hubspot_email_campaigns__email_campaign_id") }}
-            / {{ doc("stg_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
+      Aggregated data on email level, with timestamps when an email was first delivered, opened, etc
+    columns:
+      - name: source
+        description: |
+          {{ doc("int_email_events__source") }}
 
-        - name: email_chain_id
-          description: |
-            {{ doc("stg_deel_email_sendgrid_email_events__email_chain_id") }}
-            / {{ doc("stg_deel_email_hubspot_email_events__email_chain_id") }}
+      - name: email_campaign_id
+        description: |
+          {{ doc("stg_deel_email_hubspot_email_campaigns__email_campaign_id") }}
+          / {{ doc("stg_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
 
-        - name: sent_at
-          description: |
-            {{ doc("marketing_deel_emails__sent_at") }}
+      - name: email_chain_id
+        description: |
+          {{ doc("stg_deel_email_sendgrid_email_events__email_chain_id") }}
+          / {{ doc("stg_deel_email_hubspot_email_events__email_chain_id") }}
 
-        - name: delivered_at
-          description: |
-            {{ doc("marketing_deel_emails__delivered_at") }}
+      - name: sent_at
+        description: |
+          {{ doc("marketing_deel_emails__sent_at") }}
 
-        - name: opened_at
-          description: |
-            {{ doc("marketing_deel_emails__opened_at") }}
+      - name: delivered_at
+        description: |
+          {{ doc("marketing_deel_emails__delivered_at") }}
 
-        - name: clicked_at
-          description: |
-            {{ doc("marketing_deel_emails__clicked_at") }}
+      - name: opened_at
+        description: |
+          {{ doc("marketing_deel_emails__opened_at") }}
 
-        - name: bounced_at
-          description: |
-            {{ doc("marketing_deel_emails__bounced_at") }}
+      - name: clicked_at
+        description: |
+          {{ doc("marketing_deel_emails__clicked_at") }}
 
-        - name: opted_out_at
-          description: |
-            {{ doc("marketing_deel_emails__opted_out_at") }}
+      - name: bounced_at
+        description: |
+          {{ doc("marketing_deel_emails__bounced_at") }}
 
-        - name: marked_spam_at
-          description: |
-            {{ doc("marketing_deel_emails__marked_spam_at") }}
+      - name: opted_out_at
+        description: |
+          {{ doc("marketing_deel_emails__opted_out_at") }}
+
+      - name: marked_spam_at
+        description: |
+          {{ doc("marketing_deel_emails__marked_spam_at") }}

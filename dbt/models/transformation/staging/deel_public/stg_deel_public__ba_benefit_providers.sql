@@ -19,14 +19,19 @@ with final as (
         benefit_type,
         name as benefit_provider_name,
         country,
+        currency::text as currency,
         -- Numerics
         billing_period_rule,
         eligibility_rule,
         eligibility_value,
         -- Booleans
+        coalesce(administered_by_deel, false) as is_administered_by_deel,
+        is_active,
+        admin_only as is_visible_to_admin_only,
         -- Dates
         -- Timestamps
         created_at,
+        deleted_at,
         updated_at
         -- Semi-structured data
     from {{ source('deel_public', 'ba_benefit_providers') }}

@@ -1,5 +1,7 @@
 view: csat_typeform {
-  sql_table_name: "DBT_SUCCESS"."CSAT_TYPEFORM"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.csat_typeform
+    -- if prod -- analytics.dbt_success.csat_typeform
     ;;
 
   dimension: org_country_key {

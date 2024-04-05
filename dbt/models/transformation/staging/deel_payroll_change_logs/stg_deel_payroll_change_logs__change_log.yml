@@ -4,7 +4,7 @@ models:
   - name: stg_deel_payroll_change_logs__change_log
     description: |
       Data Owner: Joao Ducatti - Payroll Analytics
-      
+
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: Core Payroll

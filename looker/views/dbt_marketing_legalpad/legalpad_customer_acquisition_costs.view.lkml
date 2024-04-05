@@ -1,5 +1,7 @@
 view: legalpad_customer_acquisition_costs {
-  sql_table_name: "DBT_MARKETING_LEGALPAD"."LEGALPAD_CUSTOMER_ACQUISITION_COSTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing_legalpad.legalpad_customer_acquisition_costs
+    -- if prod -- analytics.dbt_marketing_legalpad.legalpad_customer_acquisition_costs
     ;;
 
   dimension: cac_surrogate_key {

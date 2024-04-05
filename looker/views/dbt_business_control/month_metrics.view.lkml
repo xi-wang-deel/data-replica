@@ -1,6 +1,8 @@
 view: month_metrics {
-  sql_table_name: "DBT_BUSINESS_CONTROL"."MONTH_METRICS"
-    ;;
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_business_control.month_metrics
+        -- if prod -- analytics.dbt_business_control.month_metrics
+        ;;
 
   dimension_group: month {
     type: time

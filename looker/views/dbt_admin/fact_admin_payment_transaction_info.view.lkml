@@ -1,5 +1,7 @@
 view: fact_admin_payment_transaction_info {
-  sql_table_name: "DBT_ADMIN"."FACT_ADMIN_PAYMENT_TRANSACTION_INFO"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_admin.fact_admin_payment_transaction_info
+    -- if prod -- analytics.dbt_admin.fact_admin_payment_transaction_info
     ;;
 
   dimension: payment_type {

@@ -1,5 +1,8 @@
 view: slack_deel__financial_doc_requests {
-  sql_table_name: dbt_slack_deel.slack_deel__financial_doc_requests ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_slack_deel.slack_deel__financial_doc_requests
+    -- if prod -- analytics.dbt_slack_deel.slack_deel__financial_doc_requests
+    ;;
 
 ##################
 #---VIEW ADMIN---#

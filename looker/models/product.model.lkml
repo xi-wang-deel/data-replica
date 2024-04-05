@@ -20,6 +20,8 @@ include: "../views/dbt_product/base/*.view.lkml"
 include: "../views/dbt_product/refined/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_contracts/base/*.view.lkml"
+include: "../views/dbt_core/*/*.view.lkml"
+include: "../views/dbt_core/*/*.view.lkml"
 
 
 
@@ -50,6 +52,7 @@ explore: shield_msas {
 }
 
 explore: fact_external_api_logs {
+  hidden: yes
   label: "API Usage"
   join: fact_organization_activity {
     type: full_outer
@@ -95,12 +98,12 @@ explore: fact_api_org_monthly_activity {
     relationship: many_to_one
     sql_on: ${fact_api_org_monthly_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
-  join: fact_organization_activity {
-    from: fact_organization_activity
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_api_org_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
-      and ${fact_api_org_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
+  join:  fact_organization_monthly {
+    from: fact_organization_monthly
+    type: full_outer
+    relationship: many_to_many
+    sql_on: ${fact_api_org_monthly_activity.activity_month_month} = ${fact_organization_monthly.date_month}
+      and ${fact_api_org_monthly_activity.organization_id} = ${fact_organization_monthly.organization_id};;
   }
 
 }
@@ -138,6 +141,7 @@ explore: data_access_tokens_compliance  {
 }
 
 explore: integrations {
+  hidden: yes
   from: fact_integrations
   join: organization {
     from: dim_organization
@@ -148,6 +152,7 @@ explore: integrations {
 }
 
 explore: integrations_activity {
+  hidden: yes
   from: fact_integrations_activity
   join: organization {
     from: dim_organization
@@ -176,6 +181,7 @@ explore: integrations_activity {
   }
 
 explore: integrations_churn_and_retention{
+  hidden: yes
   from: fact_integrations_churn_and_retention
   join: organization {
     from: dim_organization
@@ -330,6 +336,7 @@ explore: revenues {
 
 # to be depreacted below this line ----------------
 explore: integrations_usage_expense_management {
+  hidden: yes
   from: fact_resources_expense
   join: dim_organization {
     type: left_outer
@@ -339,6 +346,7 @@ explore: integrations_usage_expense_management {
 }
 
 explore: integrations_usage_bookkeeping {
+  hidden: yes
   from: fact_resources_bookkeeping
   join: dim_organization {
     type: left_outer
@@ -348,6 +356,7 @@ explore: integrations_usage_bookkeeping {
 }
 
 explore: integrations_usage_ats {
+  hidden: yes
   from: fact_resources_ats
   join: dim_organization {
     type: left_outer
@@ -357,6 +366,7 @@ explore: integrations_usage_ats {
 }
 
 explore: integrations_usage_hris {
+  hidden: yes
   from: fact_resources_hris
   join: dim_organization {
     type: left_outer
@@ -381,6 +391,7 @@ explore: integrations_hris_time_offs {
 }
 
 explore: fact_integration_sync_attempts {
+  hidden: yes
   view_label: "Integration sync attempts (to deprecate - do not use)"
   description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
 
@@ -394,6 +405,7 @@ explore: fact_integration_sync_attempts {
 }
 
 explore: fact_gp_integrations_sync_attempts {
+  hidden: yes
   view_label: "Integration (Global Payroll) sync attempts  (to deprecate - do not use)"
   description: "This table returns sync attempts of integrations for global payroll (GP). One row per sync attempt."
 
@@ -409,25 +421,24 @@ explore: fact_gp_integrations_sync_attempts {
 # to be depreacted above this line ----------------
 
 explore: fact_connectivity_org_monthly_activity {
-  view_label: "» fact connectivity org monthly activity"
+  label: "Connectivity Org Monthly Activity"
   description: "This table returns active months of organizations using Connectivity products with one row per organization_id per month.
   One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row."
-
   from: fact_connectivity_org_monthly_activity
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_connectivity_org_monthly_activity.organization_id};;
+    sql_on: ${fact_organization_monthly.organization_id} = ${organization.id};;
+  }
+  join:  fact_organization_monthly {
+    from: fact_organization_monthly
+    type: full_outer
+    relationship: many_to_many
+    sql_on: ${fact_connectivity_org_monthly_activity.activity_month_month} = ${fact_organization_monthly.date_month}
+      and ${fact_connectivity_org_monthly_activity.organization_id} = ${fact_organization_monthly.organization_id};;
   }
 
-  join: fact_organization_activity {
-    from: fact_organization_activity
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_connectivity_org_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
-      and ${fact_connectivity_org_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
-  }
 }
 
 explore: tmp_fact_integrations {
@@ -472,7 +483,7 @@ It is designed to find GP sync errors of employees to report on outstanding (unr
 }
 
 explore: fact_integration_monthly_activity {
-  view_label: "» Monthly Integrations Activity"
+  label: "Integration Monthly Activity"
   description: "This table returns active months of integrations, with one row per integration per month.
 For integrations syncing data, activity means a successful sync in a month. For integrations not syncing data, activity indicates the integration remains active (not deleted).
 Active months span from when the integration was first activated until it is deleted or the current month."
@@ -484,43 +495,32 @@ Active months span from when the integration was first activated until it is del
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_integration_monthly_activity.organization_id};;
   }
-  join: fact_organization_activity {
-    from: fact_organization_activity
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_integration_monthly_activity.activity_month_month} = ${fact_organization_activity.activity_month}
-      and ${fact_integration_monthly_activity.organization_id} = ${fact_organization_activity.organization_id};;
+  join:  fact_organization_monthly {
+    from: fact_organization_monthly
+    type: full_outer
+    relationship: many_to_many
+    sql_on: ${fact_integration_monthly_activity.activity_month_month} = ${fact_organization_monthly.date_month}
+      and ${fact_integration_monthly_activity.organization_id} = ${fact_organization_monthly.organization_id};;
   }
 }
 
-# to be deprecated
-explore: fact_accounting_integrations_monthly_activity {
-  view_label: "» Monthly Accounting Integrations Activity"
-  description: "This table returns active months of integrations per organization per month.
-Active refers that an integration synced an invoice in a given month or has auto-sync enabled. If no invoice synced in a given month, is_active will be false.
-Active months span from when the integration was first activated until it is deleted or the current month."
+explore: fact_org_integration_lifecycle_events {
+  label: "Organization Integration Lifecycle"
+  description: "This table returns organization lifecycle events on Deel-built integrations, with one row per organization per month. It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`."
 
-  from: fact_accounting_integrations_monthly_activity
+  from: fact_org_integration_lifecycle_events
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_accounting_integrations_monthly_activity.organization_id};;
+    sql_on: ${organization.id} = ${fact_org_integration_lifecycle_events.organization_id};;
   }
-}
-# to be deprecated
-explore: fact_accounting_integrations_daily_activity {
-  view_label: "» Daily Accounting Integrations Activity"
-  description: "This table returns active integrations per organization per day.
-Active refers that an integration synced an invoice once or has auto-sync enabled.
-Active days span from when the integration was first activated until it is deleted, or the current date."
-
-  from: fact_accounting_integrations_daily_activity
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_accounting_integrations_daily_activity.organization_id};;
+  join:  fact_organization_monthly {
+    from: fact_organization_monthly
+    type: full_outer
+    relationship: many_to_many
+    sql_on: ${fact_org_integration_lifecycle_events.activity_month} = ${fact_organization_monthly.date_month}
+      and ${fact_org_integration_lifecycle_events.organization_id} = ${fact_organization_monthly.organization_id};;
   }
 }
 
@@ -1338,31 +1338,31 @@ explore: contract {
       relationship: one_to_many
     }
 
-    join: fact_edd1_screenings {
-      view_label: "VER EDD1 Screenings"
+    join: fact_cdd1_screenings {
+      view_label: "VER CDD1 Screenings"
       type: left_outer
-      sql_on: ${dim_profile.profile_id} = ${fact_edd1_screenings.profile_id} ;;
+      sql_on: ${dim_profile.profile_id} = ${fact_cdd1_screenings.profile_id} ;;
       relationship: one_to_many
     }
 
-      join: fact_edd1_checks {
-        view_label: "VER EDD1 Checks"
+      join: fact_cdd1_checks {
+        view_label: "VER CDD1 Checks"
         type: left_outer
-        sql_on: ${fact_edd1_screenings.screening_id} = ${fact_edd1_checks.screening_id};;
+        sql_on: ${fact_cdd1_screenings.screening_id} = ${fact_cdd1_checks.screening_id};;
         relationship: one_to_many
       }
 
-    join: fact_edd2_screenings {
-      view_label: "VER EDD2 Screenings"
+    join: fact_cdd2_screenings {
+      view_label: "VER CDD2 Screenings"
       type: left_outer
-      sql_on: ${dim_profile.profile_id} = ${fact_edd2_screenings.profile_id} ;;
+      sql_on: ${dim_profile.profile_id} = ${fact_cdd2_screenings.profile_id} ;;
       relationship: one_to_many
     }
 
-      join: fact_edd2_checks {
-        view_label: "VER EDD2 Checks"
+      join: fact_cdd2_checks {
+        view_label: "VER CDD2 Checks"
         type: left_outer
-        sql_on: ${fact_edd2_screenings.screening_id} = ${fact_edd2_checks.screening_id};;
+        sql_on: ${fact_cdd2_screenings.screening_id} = ${fact_cdd2_checks.screening_id};;
         relationship: one_to_many
       }
 

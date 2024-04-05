@@ -13,7 +13,7 @@ models:
 
     columns:
       - name: icp_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

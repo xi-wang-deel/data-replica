@@ -1,5 +1,8 @@
 view: dim_eor_contracts {
-  sql_table_name: dbt_eor.dim_eor_contracts ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.dim_eor_contracts
+    -- if prod -- analytics.dbt_eor.dim_eor_contracts
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -4476,26 +4479,83 @@ view: dim_eor_contracts {
     type: string
     group_label: "Tax reduction"
     description: "Status of the client for the tax reduction."
-    sql: ${TABLE}."tax_reduction_application_status" ;;
+    sql: ${TABLE}."TAX_REDUCTION_APPLICATION_STATUS" ;;
   }
   dimension: tax_reduction_client_status {
     type: string
     group_label: "Tax reduction"
     description: "Status of the application for the tax reduction."
-    sql: ${TABLE}."tax_reduction_client_status" ;;
+    sql: ${TABLE}."TAX_REDUCTION_CLIENT_STATUS" ;;
   }
   dimension: tax_reduction_employee_status {
     type: string
     group_label: "Tax reduction"
     description: "Status of the employee for the tax reductionm."
-    sql: ${TABLE}."tax_reduction_employee_status" ;;
+    sql: ${TABLE}."TAX_REDUCTION_EMPLOYEE_STATUS" ;;
   }
   dimension: tax_reduction_id {
     type: string
     group_label: "Tax reduction"
     description: "Id of the tax reduction."
-    sql: ${TABLE}."tax_reduction_id" ;;
+    sql: ${TABLE}."TAX_REDUCTION_ID" ;;
   }
+  dimension: is_ai_validation_task_1_passed {
+    type: yesno
+    group_label: "Quote flow"
+    description: "Boolean field to determine if the quote passed AI Task 1."
+    sql: ${TABLE}."IS_AI_VALIDATION_TASK_1_PASSED" ;;
+  }
+  dimension: is_ai_validation_task_2_passed {
+    type: yesno
+    group_label: "Quote flow"
+    description: "Boolean field to determine if the quote passed AI Task 2."
+    sql: ${TABLE}."IS_AI_VALIDATION_TASK_2_PASSED" ;;
+  }
+  dimension: is_ai_validation_task_3_passed {
+    type: yesno
+    group_label: "Quote flow"
+    description: "Boolean field to determine if the quote passed AI Task 3."
+    sql: ${TABLE}."IS_AI_VALIDATION_TASK_3_PASSED" ;;
+  }
+  dimension: is_ai_validation_task_4_passed {
+    type: yesno
+    group_label: "Quote flow"
+    description: "Boolean field to determine if the quote passed AI Task 4."
+    sql: ${TABLE}."IS_AI_VALIDATION_TASK_4_PASSED" ;;
+  }
+  dimension: is_ai_validation_task_5_passed {
+    type: yesno
+    group_label: "Quote flow"
+    description: "Boolean field to determine if the quote passed AI Task 5."
+    sql: ${TABLE}."IS_AI_VALIDATION_TASK_5_PASSED" ;;
+  }
+  dimension: is_ai_validation_task_6_passed {
+    type: yesno
+    group_label: "Quote flow"
+    description: "Boolean field to determine if the quote passed AI Task 6."
+    sql: ${TABLE}."IS_AI_VALIDATION_TASK_38_PASSED" ;;
+  }
+  dimension_group: resubmitted_at {
+    type: time
+    description: "Timestamp that is filled when the quote is resubmitted."
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "EOR"
+    sql: ${TABLE}."RESUBMITTED_AT" ;;
+  }
+  dimension: is_early_invoice_in_contract_currency {
+    type: yesno
+    description: "Boolean field to determine if contract currency for early invoice is activated."
+    sql: ${TABLE}."IS_EARLY_INVOICE_IN_CONTRACT_CURRENCY" ;;
+  }
+
 #}
 
 ##################

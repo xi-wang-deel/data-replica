@@ -1,19 +1,17 @@
 version: 2
 
 models:
-
   - name: stg_simplesat__simplesat
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID:
-      
+
       OPS Owner: 
 
       Table with OPS Customer Surveys events.
 
     columns:
-
       - name: id
         description: |
           {{ doc("stg_simplesat_simplesat__id") }}

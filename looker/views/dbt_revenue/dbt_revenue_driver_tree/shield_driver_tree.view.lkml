@@ -1,5 +1,7 @@
 view: shield_driver_tree {
-  sql_table_name: "DBT_REVENUE_DRIVER_TREE"."SHIELD_DRIVER_TREE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revenue_driver_tree.shield_driver_tree
+    -- if prod -- analytics.dbt_revenue_driver_tree.shield_driver_tree
     ;;
 
   dimension: analysed_month {

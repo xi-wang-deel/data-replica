@@ -4,7 +4,7 @@ models:
   - name: fact_ops_workbench_tasks
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner:
@@ -101,7 +101,7 @@ models:
 
       - name: is_reopened
         description: |
-          {{ doc("int_ops_workbench_tasks__is_reopened") }}   
+          {{ doc("int_ops_workbench_tasks__is_reopened") }}
 
       - name: created_at
         description: |
@@ -143,15 +143,14 @@ models:
         description: |
           {{ doc("int_ops_workbench_tasks__last_reopened_at") }}
 
-
   - name: fact_ops_workbench_custom_fields
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-  
+
       Slack Channel ID: C05BE04PLTF
-  
+
       DEV Owner: Felipe Martinez Piazuelo, Ops-Workbench Team
-  
+
       This model is for storing data about the custom field configurations and custom field values created by users related to ops workbench tasks.
 
     columns:
@@ -228,4 +227,3 @@ models:
       - name: custom_value_updated_at
         description: |
           {{ doc("stg_deel_ops_workbench__custom_field_values__updated_at") }}
-

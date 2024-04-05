@@ -1,5 +1,7 @@
 view: upselling_deel_shield {
-  sql_table_name: "DBT_PRODUCT"."UPSELLING_DEEL_SHIELD"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.upselling_deel_shield
+    -- if prod -- analytics.dbt_product.upselling_deel_shield
     ;;
 
   dimension_group: contractor_shielded_contract_created {

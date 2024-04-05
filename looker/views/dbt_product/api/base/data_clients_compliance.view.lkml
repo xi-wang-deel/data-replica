@@ -1,5 +1,8 @@
 view: data_clients_compliance {
-  sql_table_name: "DBT_PRODUCT"."DATA_CLIENTS_COMPLIANCE" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.data_clients_compliance
+    -- if prod -- analytics.dbt_product.data_clients_compliance
+    ;;
 
   dimension: client_id {
     type: string

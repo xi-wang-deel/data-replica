@@ -4,9 +4,9 @@ models:
   - name: stg_gainsight_deel__user
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for staging the gainsight_customer_success.user source.
 
     columns:
@@ -16,3 +16,16 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: email
+        description: |
+          {{ doc("stg_gainsight_deel__user__email") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: sf_user_id
+        description: |
+          {{ doc("stg_gainsight_deel__user__sf_user_id") }}
+        tests:
+          - unique

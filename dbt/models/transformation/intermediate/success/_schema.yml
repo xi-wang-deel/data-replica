@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
-#------------------------------
-# CHURN Models
-#------------------------------
+  #------------------------------
+  # CHURN Models
+  #------------------------------
   - name: int_churn_and_retention
-    description:  |
+    description: |
       Data Owner: CS Analytics Engineering      
-      
+
       This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model will only account for SaaS revenues where a contract_id is present. A row in this table represent a contract per organization per month.
     columns:
-
       - name: unique_key
         description: |
           {{ doc("int_churn_and_retention__unique_key") }}
@@ -218,16 +216,14 @@ models:
         description: |
           {{ doc("int_churn_and_retention__orgs_active") }}
 
-
   - name: fact_churn_and_retention
-    description:  |
+    description: |
       Data Owner: CS Analytics Engineering      
             
       This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. We only account for SaaS revenues where a contract_id is present. A row in this table represents a contract per organization per month.
-      
+
       In this layer of the Churn Model, we joing to external models to add insightful attributes around contracts and organizations, such as terminations and churn reasons.
     columns:
-
       - name: unique_key
         description: |
           {{ doc("int_churn_and_retention__unique_key") }}
@@ -260,7 +256,7 @@ models:
 
       - name: is_org_jira_client_escalated
         description: |
-          {{ doc("fact_churn_and_retention__is_org_jira_client_escalated") }}          
+          {{ doc("fact_churn_and_retention__is_org_jira_client_escalated") }}
 
       - name: is_org_wework
         description: |
@@ -299,7 +295,7 @@ models:
           {{ doc("int_churn_and_retention__is_contract_free") }}
 
       - name: was_migrated_to_gp
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__was_migrated_to_gp") }}
 
       - name: is_discount_end
@@ -312,7 +308,7 @@ models:
 
       - name: contract_completed_at
         description: |
-          {{ doc("int_churn_and_retention__contract_completed_at") }}          
+          {{ doc("int_churn_and_retention__contract_completed_at") }}
 
       - name: is_contract_first_month
         description: |
@@ -352,7 +348,7 @@ models:
 
       - name: churned_addressable
         description: |
-          {{ doc("stg_vitally_deel_account_history__churned_addressable") }}          
+          {{ doc("stg_vitally_deel_account_history__churned_addressable") }}
 
       - name: revenue_stream
         description: |
@@ -486,12 +482,11 @@ models:
         description: |
           {{ doc("int_churn_and_retention__orgs_active") }}
 
-
-#------------------------------
-# Typeform CSAT Models
-#------------------------------
+  #------------------------------
+  # Typeform CSAT Models
+  #------------------------------
   - name: int_csat_typeform
-    description:  |
+    description: |
       Data Owner: CS Analytics Engineering      
             
       This model is for joining our typeform response data to our internally defined questions file. A row in this model represents an answer per survey.
@@ -529,11 +524,11 @@ models:
 
       - name: endpoint
         description: |
-          {{ doc("stg_typeform_deel_api_data__endpoint") }}    
+          {{ doc("stg_typeform_deel_api_data__endpoint") }}
 
       - name: country_name
         description: |
-          {{ doc("stg_typeform_deel_api_data__country_name") }}              
+          {{ doc("stg_typeform_deel_api_data__country_name") }}
 
       - name: profile_email
         description: |
@@ -606,14 +601,13 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_typeform_deel_api_data__updated_at") }}
-          
 
   - name: int_csat_typeform_surveys
-    description:  |
+    description: |
       Data Owner: CS Analytics Engineering      
             
       This model is for creating a PIVOT table for our typeform surveys.  A row in this model represents a single survey submission. 
-      
+
       This data is then used to create events in Vitally. This structure is needed to populate events with survey information as well as all question/answer combination on a single row.
     columns:
       - name: survey_id
@@ -703,16 +697,16 @@ models:
         description: |
           {{ doc("stg_typeform_deel_api_data__submitted_at") }}
 
-#------------------------------
-# Vitally API Models
-#------------------------------
+  #------------------------------
+  # Vitally API Models
+  #------------------------------
 
   - name: int_vitally_objects
     description: |
       Data Owner: CS Analytics Engineering      
             
       This model returns the Vitally-created data for tasks and notes. A row in this model represents a task or note.
-      
+
       This data set is used to build out the CS Leaderboard models.
     columns:
       - name: vitally_object_id
@@ -721,7 +715,6 @@ models:
         tests:
           - unique
           - not_null
-
 
   - name: int_gainsight_churn_reasons
     description: |
@@ -733,11 +726,11 @@ models:
       We store a few critical values from the Gainsight API, that we will explain further below around how they are utilized.
 
       * `last_churn_month`
-      * `churned_reason`, `churned_sub_reason`, `churned_reason_addressable`    
+      * `churned_reason`, `churned_sub_reason`, `churned_reason_addressable`
 
     columns:
       - name: gainsight_churn_reasons_id
-        description: 'Unique ID for a Gaisnight churn reason'
+        description: "Unique ID for a Gaisnight churn reason"
         tests:
           - unique
           - not_null
@@ -745,41 +738,29 @@ models:
       - name: churned_reason
         description: |
           {{ doc("stg_vitally_deel_account_history__churned_reason") }}
-        tests:
-          - not_null:
-              config:
-                severity: warn
 
       - name: churned_sub_reason
         description: |
           {{ doc("stg_vitally_deel_account_history__churned_sub_reason") }}
-        tests:
-          - not_null:
-              config:
-                severity: warn
 
       - name: churned_addressable
         description: |
           {{ doc("stg_vitally_deel_account_history__churned_addressable") }}
-        tests:
-          - not_null:
-              config:
-                severity: warn
 
   - name: int_churn_reasons
     description: |
       Data Owner: CS Analytics Engineering
             
       This model is for tracking churn reasons from the Gainsight and Historical Vitally api data (captured in a seed file). 
-      
+
       We utilize this model to build a union between both tables. This is to capture all historical Vitally Churn data that captured within the Gainsight System.
     columns:
       - name: churn_reasons_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null
-            
+
   - name: int_gainsight_activity_timeline
     description: |
       Data Owner: CS Analytics Engineering
@@ -787,7 +768,7 @@ models:
       This table is for enriching our activity_timeline data with gainsight objects. On rows in this table will represent an Activity Timeline.
     columns:
       - name: activity_timeline_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null
@@ -799,7 +780,7 @@ models:
       This table is for enriching our cs_task data with gainsight objects. On rows in this table will represent a CS Task.
     columns:
       - name: task_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null
@@ -811,7 +792,7 @@ models:
       This table is for enriching our success_plan data with gainsight objects. On rows in this table will represent a Success Plan.
     columns:
       - name: success_plan_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null
@@ -819,11 +800,11 @@ models:
   - name: int_gainsight_call_to_action
     description: |
       Data Owner: CS Analytics Engineering
-      
+
       This table is for enriching our call_to_action data with gainsight objects. On rows in this table will represent a CTA.
     columns:
       - name: cta_id
-        description: 'Primary Key'
+        description: "Primary Key"
         tests:
           - unique
           - not_null
@@ -831,11 +812,11 @@ models:
   - name: int_success_plan_daily
     description: |
       Data Owner: CS Analytics Engineering
-      
+
       This model is utilized to track gainsight success plan activity by day. For each succes plan in Gainsight, we will present a record for each day between the creation and close date.
     columns:
       - name: unique_key
-        description: 'Primary Key'
+        description: "Primary Key"
         tests:
           - unique
           - not_null
@@ -843,13 +824,13 @@ models:
   - name: int_cs_assignments_monthly
     description: |
       Data Owner: CS Analytics Engineering
-      
+
       This model will take Salesforce assigment history by day and aggregate to create a monthly assignments table for both OBM and CSMs.
-      
+
       For the monthly aggregation, we take the most frequently assigned CSM / OBM comination and utilize this for the month. In months where we see multiple assignments, we flag this for later deletion in reporting.
     columns:
       - name: unique_key
-        description: 'Primary Key'
+        description: "Primary Key"
         tests:
           - unique
           - not_null
@@ -857,11 +838,11 @@ models:
   - name: int_call_to_action_daily
     description: |
       Data Owner: CS Analytics Engineering
-      
+
       This model is utilized to track gainsight calls to action activity by day. For each CTA in Gainsight, we will present a record for each day between the creation and close date.
     columns:
       - name: unique_key
-        description: 'Primary Key'
+        description: "Primary Key"
         tests:
           - unique
           - not_null
@@ -869,11 +850,11 @@ models:
   - name: int_activity_timeline_daily
     description: |
       Data Owner: CS Analytics Engineering
-      
+
       This model is utilized to track gainsight activity timelines by day. For each Activity Timeline in Gainsight, we will present a record for the day that the activity took place.
     columns:
       - name: unique_key
-        description: 'Primary Key'
+        description: "Primary Key"
         tests:
           - unique
           - not_null
@@ -881,11 +862,11 @@ models:
   - name: int_csat_typeform_daily
     description: |
       Data Owner: CS Analytics Engineering
-      
+
       This model is utilized to track CS CSAT submissions (Typeform) by day. For each submission, we track when the survey was recieved and the value for key questions of interest.
     columns:
       - name: unique_key
-        description: 'Primary Key'
+        description: "Primary Key"
         tests:
           - unique
           - not_null

@@ -4,9 +4,9 @@ models:
   - name: stg_deel_payments_admin__assignment_rules
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay Outs: EOR and GP
 
       This staging file is for preparing the deel_payments_admin.assignment_rules source.

@@ -6,7 +6,7 @@ models:
       Data Owner: Petter Premberg
 
       Staging model for Hubspot email campaigns. One row per campaign, can be joined 
-      to stg_deel_email__hubspot_email_events by email_campaign_id. 
+      to stg_deel_email__hubspot_email_events by email_campaign_id.
 
     columns:
       - name: email_campaign_id

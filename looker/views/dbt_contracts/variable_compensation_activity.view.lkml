@@ -1,5 +1,8 @@
 view: variable_compensation_activity {
-  sql_table_name: "DBT_CONTRACTS"."VARIABLE_COMPENSATION_ACTIVITY" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_contracts.variable_compensation_activity
+    -- if prod -- analytics.dbt_contracts.variable_compensation_activity
+    ;;
 
   set: details {
     fields: [

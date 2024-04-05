@@ -4,9 +4,9 @@ models:
   - name: stg_deel_gp_integration__integration_steps_logs
     description: |
       Data Owner: Joao Ducatti, Payroll Data Team
-      
+
       Slack Channel ID: C05BGTUMZ9Q
-      
+
       Staging model of integration steps logs model. Shows the integration steps of onboarding process
 
     columns:

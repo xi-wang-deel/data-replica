@@ -24,13 +24,13 @@ with final as (
         group_category,
         logic_requester,
         requester,
-        replace(ltrim(concat(
-            coalesce(coalesce(concat('tag ', logic_tags, tags), null), ''),
-            coalesce(coalesce(concat(logic_tags_2, tags_2), null), ''),
-            coalesce(coalesce(concat(logic_tags_3, tags_3), null), ''),
-            coalesce(coalesce(concat('and group_category ', logic_group_category, group_category), null), ''),
-            coalesce(coalesce(concat('and email ', logic_requester, requester), null), '')
-        ), 'and '), ')and', ') and') as sql_key
+        regexp_replace(sql_logic, '_''', '''') as sql_logic,
+        case
+            when event_name = 'compiled' then regexp_replace(sql_logic, '_''', '''')
+            when
+                sql_logic like '%like%'
+                then concat('or tag like ', regexp_substr(regexp_replace(sql_logic, '_''', ''''), 'tag like (.*)', 1, 1, 'i', 1))
+        end as sql_key --creating sql_key clause that will be used in a macro to iterate over each row and see if the conditions are met
 
     from
         {{ source('google_sheets', 'data_zendesk_manual_mappings_repository_events') }}

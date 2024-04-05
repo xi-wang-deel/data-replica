@@ -1,12 +1,12 @@
 version: 2
 
 snapshots:
-    - name: transactions_snapshot
-      description: Transactions snapshot
+  - name: transactions_snapshot
+    description: Transactions snapshot
 
-      columns:
-        - name: transaction_id
-          description: Natural ID
-          tests:
+    columns:
+      - name: transaction_id
+        description: Natural ID
+        tests:
           - unique:
               where: "dbt_valid_to is null"

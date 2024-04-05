@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__follower
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       List of followers associated to a conversation.
       Front documentation link: https://dev.frontapp.com/reference/conversations
 
     columns:
-
       - name: conversation_id
         description: |
           {{ doc("stg_front_deel_conversation__conversation_id") }}
@@ -28,4 +26,3 @@ models:
       - name: fivetran_synced
         description: |
           {{ doc("stg_front_deel_conversation__fivetran_synced") }}
-

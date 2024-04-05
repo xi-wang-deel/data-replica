@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: contract_terminations
     description: |
       Data Owner: 
@@ -74,7 +73,6 @@ models:
         description: |
           {{ doc("contract_terminations__updated_at") }}
 
-
   - name: fact_hris_termination_details
     description: |
       Data Owner: 
@@ -105,7 +103,7 @@ models:
 
       - name: is_voluntary
         description: |
-          {{ doc("deel_public_hris_termination_details__is_voluntary") }}           
+          {{ doc("deel_public_hris_termination_details__is_voluntary") }}
 
       - name: additional_details
         description: |
@@ -113,11 +111,11 @@ models:
 
       - name: effective_from
         description: |
-          {{ doc("deel_public_hris_termination_details__effective_from") }}           
+          {{ doc("deel_public_hris_termination_details__effective_from") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_public_hris_termination_details__creation_date") }}           
+          {{ doc("deel_public_hris_termination_details__creation_date") }}
 
       - name: executed_by
         description: |
@@ -137,7 +135,7 @@ models:
 
       - name: confirmed_vacation_days_used
         description: |
-          {{ doc("deel_public_hris_termination_details__confirmed_vacation_days_used") }} 
+          {{ doc("deel_public_hris_termination_details__confirmed_vacation_days_used") }}
 
       - name: agent_profile_id
         description: |
@@ -153,11 +151,11 @@ models:
 
       - name: last_date_of_work
         description: |
-          {{ doc("deel_public_hris_termination_details__last_date_of_work") }}           
+          {{ doc("deel_public_hris_termination_details__last_date_of_work") }}
 
       - name: desired_end_date
         description: |
-          {{ doc("deel_public_hris_termination_details__desired_end_date") }}           
+          {{ doc("deel_public_hris_termination_details__desired_end_date") }}
 
       - name: confirmed_client_notification
         description: |
@@ -176,20 +174,24 @@ models:
 
       - name: is_vacation_days_confirmed_with_client
         description: |
-          {{ doc("deel_public__hris_termination_checks_is_vacation_days_confirmed_with_client") }}           
+          {{ doc("deel_public__hris_termination_checks_is_vacation_days_confirmed_with_client") }}
 
       - name: is_severance_confirmed_with_icp
         description: |
-          {{ doc("deel_public__hris_termination_checks_is_severance_confirmed_with_icp") }}           
+          {{ doc("deel_public__hris_termination_checks_is_severance_confirmed_with_icp") }}
 
       - name: is_end_date_confirmed_with_client
         description: |
           {{ doc("deel_public__hris_termination_checks_is_end_date_confirmed_with_client") }}
 
+      - name: client_confirmed_at
+        description: |
+          {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
+
   - name: variable_compensation_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Georgiana Calancea, Framework Team
@@ -250,8 +252,6 @@ models:
       - name: deactivated_at
         description: |
           {{ doc("int_variable_compensation_activity__deactivated_at") }}
-
-
 
   - name: fact_hris_termination_steps
     description: |
@@ -387,7 +387,7 @@ models:
   - name: deel_abandoned_contracts
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Kiril Chasnakou, Contracts Team
@@ -425,14 +425,14 @@ models:
   - name: contract_movements_monthly
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       This table shows the daily movements between contracts types and the effect on revenue.
 
     columns:
       - name: unique_key
-        description: 'Unique id'
+        description: "Unique id"
         tests:
           - unique
           - not_null
@@ -497,11 +497,10 @@ models:
         description: |
           {{ doc("contract_movements__avg_active_duration") }}
 
-
   - name: contract_personal_information
     description: |
       Data Owner: Mikael Alafriz, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Diego Segovia, Benefits Team
@@ -837,11 +836,11 @@ models:
 
       - name: has_pending_ws
         description: |
-           {{ doc("int_contracts__has_pending_ws") }}
+          {{ doc("int_contracts__has_pending_ws") }}
 
       - name: is_eligible_for_advance
         description: |
-            {{ doc("int_contracts__is_eligible_for_advance") }}
+          {{ doc("int_contracts__is_eligible_for_advance") }}
 
       - name: has_work_submitted_payg
         description: |
@@ -849,19 +848,19 @@ models:
 
       - name: is_salary_insight_match
         description: |
-            {{ doc("int_contracts__is_salary_insight_match") }}
+          {{ doc("int_contracts__is_salary_insight_match") }}
 
       - name: is_contract_payable_current_month
         description: |
-            {{ doc("dim_contracts__is_contract_payable_current_month") }}
+          {{ doc("dim_contracts__is_contract_payable_current_month") }}
 
       - name: is_w9_tax_form_required
         description: |
-            {{ doc("int_contracts__is_w9_tax_form_required") }}
+          {{ doc("int_contracts__is_w9_tax_form_required") }}
 
       - name: has_w9_tax_form_uploaded
         description: |
-            {{ doc("int_contracts__has_w9_tax_form_uploaded") }}
+          {{ doc("int_contracts__has_w9_tax_form_uploaded") }}
 
       - name: has_start_date_on_creation
         description: |
@@ -873,19 +872,19 @@ models:
 
       - name: is_only_missing_country
         description: |
-            {{ doc("int_contracts__is_only_missing_country") }}
+          {{ doc("int_contracts__is_only_missing_country") }}
 
       - name: is_only_missing_seniority
         description: |
-            {{ doc("int_contracts__is_only_missing_seniority") }}
+          {{ doc("int_contracts__is_only_missing_seniority") }}
 
       - name: is_only_missing_jobtitle
         description: |
-            {{ doc("int_contracts__is_only_missing_jobtitle") }}
+          {{ doc("int_contracts__is_only_missing_jobtitle") }}
 
       - name: has_misclassification_signal
         description: |
-            {{ doc("int_contracts__has_misclassification_signal") }}
+          {{ doc("int_contracts__has_misclassification_signal") }}
 
       - name: country_specific_check_items_done
         description: |
@@ -893,7 +892,7 @@ models:
 
       - name: contractor_signed_at_updated_date
         description: |
-          {{ doc("int_contracts__contractor_signed_at_updated_date") }} 
+          {{ doc("int_contracts__contractor_signed_at_updated_date") }}
 
       - name: signed_completion_date
         description: |
@@ -981,7 +980,7 @@ models:
 
       - name: last_status_updated_at
         description: |
-          {{ doc("int_contracts__last_status_updated_at") }}         
+          {{ doc("int_contracts__last_status_updated_at") }}
 
       - name: eor_start_date_buffer
         description: |
@@ -993,15 +992,15 @@ models:
 
       - name: legal_company_name_clean
         description: |
-          {{ doc("int_golden_deel__legal_company_name_clean") }}          
+          {{ doc("int_golden_deel__legal_company_name_clean") }}
 
       - name: company_size_segment
         description: |
-          {{ doc("int_golden_deel__company_size_segment") }}          
+          {{ doc("int_golden_deel__company_size_segment") }}
 
       - name: company_segment
         description: |
-          {{ doc("int_golden_deel__company_segment") }}  
+          {{ doc("int_golden_deel__company_segment") }}
 
       - name: industry
         description: |
@@ -1009,7 +1008,7 @@ models:
 
       - name: legal_entity_country_code
         description: |
-          {{ doc("base_organization__legal_entity_country_code") }}          
+          {{ doc("base_organization__legal_entity_country_code") }}
 
       - name: account_id
         description: |
@@ -1021,93 +1020,112 @@ models:
 
       - name: account_owner
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}          
+          {{ doc("int_salesforce_users_daily__name") }}
 
       - name: account_csm_segment
         description: |
-          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}          
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
       - name: csm
-        description: |
-          {{ doc("vitally_accounts_history__sf_csm") }}
+        description: "User name of the CSM agent/team"
 
       - name: csm_email
         description: |
-          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}          
+          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
 
       - name: cs_customer_tier
         description: |
-          {{ doc("base_organization__cs_customer_tier") }}          
+          {{ doc("base_organization__cs_customer_tier") }}
 
       - name: deel_hr_access_status_changed_at
         description: |
-          {{ doc("base_organization__deel_hr_access_status_changed_at") }}          
+          {{ doc("base_organization__deel_hr_access_status_changed_at") }}
 
       - name: first_payment_date
         description: |
-          {{ doc("base_organization__first_payment_date") }}          
+          {{ doc("base_organization__first_payment_date") }}
 
-      - name: contractor_user_id
+      - name: worker_user_id
         description: |
           {{ doc("stg_deel_public__profile__profile_id") }}
 
-      - name: contractor_profile_type
+      - name: worker_profile_type
         description: |
           {{ doc("stg_deel_public__profile__profile_type") }}
 
-      - name: contractor_name
+      - name: worker_name
         description: |
           {{ doc("stg_deel_public__profile__name") }}
 
-      - name: contractor_job_title
+      - name: worker_first_name
         description: |
-          {{ doc("stg_deel_public__profile__job_title") }}          
+          {{ doc("stg_deel_public__profile__first_name") }}
 
-      - name: contractor_email
+      - name: worker_last_name
         description: |
-          {{ doc("stg_deel_public__profile__email") }}          
+          {{ doc("stg_deel_public__profile__last_name") }}
 
-      - name: contractor_country
+      - name: worker_job_title
         description: |
-          {{ doc("stg_deel_public__profile__country") }}          
+          {{ doc("stg_deel_public__profile__job_title") }}
 
-      - name: contractor_legal_company_name
+      - name: worker_email
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
+
+      - name: worker_country
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
+
+      - name: worker_citizen_country
+        description: |
+          {{ doc("stg_deel_public__profile__citizen_country") }}
+
+      - name: worker_residential_country
+        description: |
+          {{ doc("stg_deel_public__profile__residential_country") }}
+
+      - name: worker_tax_residence_country
+        description: |
+          {{ doc("stg_deel_public__profile__tax_residence_country") }}
+
+      - name: worker_legal_company_name
         description: |
           {{ doc("stg_deel_public__profile__legal_company_name") }}
 
-      - name: contractor_company_country
+      - name: worker_company_country
         description: |
           {{ doc("stg_deel_public__profile__company_country") }}
 
-      - name: contractor_domain
+      - name: worker_domain
         description: |
-          {{ doc("stg_deel_public__profile__domain") }} 
+          {{ doc("stg_deel_public__profile__domain") }}
 
-      - name: contractor_kyc
+      - name: worker_kyc
         description: |
-          {{ doc("stg_deel_public__profile__kyc") }} 
+          {{ doc("stg_deel_public__profile__kyc") }}
 
-      - name: contractor_created_at
+      - name: worker_created_at
         description: |
-          {{ doc("stg_deel_public__profile__created_at") }} 
+          {{ doc("stg_deel_public__profile__created_at") }}
 
       - name: contractor_last_login
         description: |
-          {{ doc("stg_deel_public__profile__last_login") }} 
+          {{ doc("stg_deel_public__profile__last_login") }}
 
-      - name: contractor_email_onboarded_at
+      - name: worker_email_onboarded_at
         description: |
           {{ doc("int_contracts__email_onboarded_at") }}
 
-      - name: contractor_first_client_invoice_at
+      - name: worker_first_client_invoice_at
         description: |
           {{ doc("int_contracts__first_client_invoice_at") }}
 
-      - name: contractor_last_paid_invoice
+      - name: worker_last_paid_invoice_at
         description: |
           {{ doc("int_contracts__last_paid_invoice") }}
 
-      - name: contractor_profile_blocked_at
+      - name: worker_profile_blocked_at
         description: |
           {{ doc("contractor_balances__profile_blocked_at") }}
 
@@ -1125,15 +1143,15 @@ models:
 
       - name: client_job_title
         description: |
-          {{ doc("stg_deel_public__profile__job_title") }}          
+          {{ doc("stg_deel_public__profile__job_title") }}
 
       - name: client_email
         description: |
-          {{ doc("stg_deel_public__profile__email") }}          
+          {{ doc("stg_deel_public__profile__email") }}
 
       - name: client_country
         description: |
-          {{ doc("stg_deel_public__profile__country") }}          
+          {{ doc("stg_deel_public__profile__country") }}
 
       - name: client_legal_company_name
         description: |
@@ -1145,19 +1163,19 @@ models:
 
       - name: client_domain
         description: |
-          {{ doc("stg_deel_public__profile__domain") }} 
+          {{ doc("stg_deel_public__profile__domain") }}
 
       - name: client_kyc
         description: |
-          {{ doc("stg_deel_public__profile__kyc") }} 
+          {{ doc("stg_deel_public__profile__kyc") }}
 
       - name: client_created_at
         description: |
-          {{ doc("stg_deel_public__profile__created_at") }} 
+          {{ doc("stg_deel_public__profile__created_at") }}
 
       - name: client_last_login
         description: |
-          {{ doc("stg_deel_public__profile__last_login") }} 
+          {{ doc("stg_deel_public__profile__last_login") }}
 
       - name: client_email_onboarded_at
         description: |
@@ -1173,7 +1191,7 @@ models:
 
       - name: client_profile_blocked_at
         description: |
-          {{ doc("contractor_balances__profile_blocked_at") }} 
+          {{ doc("contractor_balances__profile_blocked_at") }}
 
       - name: is_contract_terminated
         description: |
@@ -1189,19 +1207,19 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("deel_public_contract_terminations__created_at") }} 
+          {{ doc("deel_public_contract_terminations__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_contract_terminations__updated_at") }} 
+          {{ doc("deel_public_contract_terminations__updated_at") }}
 
       - name: account_owner_user_name
-        description: | 
+        description: |
           {{ doc("int_salesforce_users_daily__name") }}
 
       - name: account_owner_manager_name
-        description: | 
-          {{ doc("int_salesforce_users_daily__name") }} 
+        description: |
+          {{ doc("int_salesforce_users_daily__name") }}
 
       - name: latest_hourly_report_type
         description: |
@@ -1215,29 +1233,29 @@ models:
         description: |
           {{ doc("int_contracts__latest_hourly_report_reported_at") }}
 
-      - name: latest_edd1_status
+      - name: latest_cdd1_status
         description: |
-          {{ doc("int_contracts__latest_edd1_status") }}
+          {{ doc("int_contracts__latest_cdd1_status") }}
 
-      - name: latest_edd1_created_at
+      - name: latest_cdd1_created_at
         description: |
-          {{ doc("int_contracts__latest_edd1_created_at") }}
+          {{ doc("int_contracts__latest_cdd1_created_at") }}
 
-      - name: latest_edd1_updated_at
+      - name: latest_cdd1_updated_at
         description: |
-          {{ doc("int_contracts__latest_edd1_updated_at") }}
+          {{ doc("int_contracts__latest_cdd1_updated_at") }}
 
-      - name: latest_edd2_status
+      - name: latest_cdd2_status
         description: |
-          {{ doc("int_contracts__latest_edd2_status") }}
+          {{ doc("int_contracts__latest_cdd2_status") }}
 
-      - name: latest_edd2_created_at
+      - name: latest_cdd2_created_at
         description: |
-          {{ doc("int_contracts__latest_edd2_created_at") }}
+          {{ doc("int_contracts__latest_cdd2_created_at") }}
 
-      - name: latest_edd2_updated_at
+      - name: latest_cdd2_updated_at
         description: |
-          {{ doc("int_contracts__latest_edd2_updated_at") }}
+          {{ doc("int_contracts__latest_cdd2_updated_at") }}
 
       - name: latest_misclassification_signal_created_at
         description: |
@@ -1293,7 +1311,7 @@ models:
 
       - name: activated_at_next
         description: |
-          {{ doc("int_contract_movements__deactivated_at_next") }}      
+          {{ doc("int_contract_movements__deactivated_at_next") }}
 
       - name: deactivated_at_next
         description: |
@@ -1309,7 +1327,7 @@ models:
 
       - name: unique_months_generating_revenue
         description: |
-          {{ doc("dim_contracts__unique_months_generating_revenue") }}      
+          {{ doc("dim_contracts__unique_months_generating_revenue") }}
 
       - name: avg_monthly_revenue
         description: |
@@ -1355,22 +1373,21 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
 
-
   - name: fact_contracts_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Dev Owner: No single team ownership
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       This model is the single source of truth for activity related metrics of all contract types.
       Activity rules in the model is agreed by each product team and engineering.
       (More info -> https://docs.google.com/document/d/1HkM1Vo3c27ekheivobUVoaseitcItxmccpxnCXoTzN4/edit?pli=1)
 
     columns:
       - name: unique_key
-        description: 'Unique key'
+        description: "Unique key"
         test:
           - unique
           - not_null
@@ -1425,7 +1442,7 @@ models:
 
       - name: client_country
         description: |
-          {{ doc("stg_deel_public__profile__country") }} 
+          {{ doc("stg_deel_public__profile__country") }}
 
       - name: client_email
         description: |
@@ -1465,7 +1482,7 @@ models:
 
       - name: contractor_name
         description: |
-          {{ doc("stg_deel_public__profile__name") }} 
+          {{ doc("stg_deel_public__profile__name") }}
 
       - name: country
         description: |
@@ -1541,7 +1558,7 @@ models:
 
       - name: job_title
         description: |
-          {{ doc("stg_deel_public__profile__job_title") }} 
+          {{ doc("stg_deel_public__profile__job_title") }}
 
       - name: job_title_group
         description: |
@@ -1573,7 +1590,7 @@ models:
 
       - name: is_contract_payable_current_month
         description: |
-            {{ doc("dim_contracts__is_contract_payable_current_month") }}
+          {{ doc("dim_contracts__is_contract_payable_current_month") }}
 
       - name: has_nda_active
         description: |
@@ -1625,7 +1642,7 @@ models:
 
       - name: deel_hr_access_status_changed_at
         description: |
-          {{ doc("base_organization__deel_hr_access_status_changed_at") }} 
+          {{ doc("base_organization__deel_hr_access_status_changed_at") }}
 
       - name: has_provided_equipment_active
         description: |
@@ -1641,23 +1658,22 @@ models:
 
       - name: account_owner
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}          
+          {{ doc("int_salesforce_users_daily__name") }}
 
       - name: account_csm_segment
         description: |
-          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}          
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
       - name: csm
-        description: |
-          {{ doc("vitally_accounts_history__sf_csm") }}
+        description: "User name of the CSM agent/team"
 
       - name: csm_email
         description: |
-          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}          
+          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
 
       - name: cs_customer_tier
         description: |
-          {{ doc("base_organization__cs_customer_tier") }}  
+          {{ doc("base_organization__cs_customer_tier") }}
 
       - name: is_paid_outside_of_deel
         description: |
@@ -1665,7 +1681,7 @@ models:
 
       - name: company_segment
         description: |
-          {{ doc("int_golden_deel__company_segment") }} 
+          {{ doc("int_golden_deel__company_segment") }}
 
       - name: next_payment_due_at
         description: |
@@ -1673,7 +1689,7 @@ models:
 
       - name: first_payment_date
         description: |
-          {{ doc("base_organization__first_payment_date") }}  
+          {{ doc("base_organization__first_payment_date") }}
 
       - name: month_scaling
         description: |
@@ -1693,7 +1709,7 @@ models:
 
       - name: has_misclassification_signal
         description: |
-            {{ doc("int_contracts__has_misclassification_signal") }}
+          {{ doc("int_contracts__has_misclassification_signal") }}
 
       - name: hris_profile_id
         description: |
@@ -1704,9 +1720,9 @@ models:
           {{ doc("int_contracts__last_payment_at") }}
 
       - name: account_owner_manager_name
-        description: | 
-          {{ doc("int_salesforce_users_daily__name") }} 
+        description: |
+          {{ doc("int_salesforce_users_daily__name") }}
 
       - name: account_owner_user_name
-        description: | 
+        description: |
           {{ doc("int_salesforce_users_daily__name") }}

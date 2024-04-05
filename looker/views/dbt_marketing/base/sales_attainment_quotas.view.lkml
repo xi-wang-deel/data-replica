@@ -1,5 +1,8 @@
 view: sales_attainment_quotas {
-  sql_table_name: dbt_sales.sales_attainment_quotas ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales.sales_attainment_quotas
+    -- if prod -- analytics.dbt_sales.sales_attainment_quotas
+    ;;
 
 ##################
 #---VIEW ADMIN---#

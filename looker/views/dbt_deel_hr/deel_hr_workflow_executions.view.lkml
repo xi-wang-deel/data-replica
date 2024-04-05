@@ -1,7 +1,8 @@
 view: deel_hr_workflow_executions {
-  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_HRIS_WORKFLOW_EXECUTIONS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_hris_workflow_executions
+    -- if prod -- analytics.dbt_deel_hr.deel_hr_hris_workflow_executions
     ;;
-
 
   dimension_group: execution {
     type: time

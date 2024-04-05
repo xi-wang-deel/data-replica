@@ -1,5 +1,7 @@
 view: fact_resources_expense {
-  sql_table_name: "DBT_PRODUCT"."FACT_RESOURCES_EXPENSE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_resources_expense
+    -- if prod -- analytics.dbt_product.fact_resources_expense
     ;;
 
   dimension_group: created {

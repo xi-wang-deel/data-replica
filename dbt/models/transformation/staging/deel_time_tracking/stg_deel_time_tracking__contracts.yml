@@ -4,7 +4,7 @@ models:
   - name: stg_deel_time_tracking__contracts
     description: |
       Data Owner: Luiza Milene, EOR Data team
-      
+
       Slack Channel ID: C05C6K760TA      
 
       DEV Owner: EOR Engineering
@@ -61,4 +61,3 @@ models:
       - name: is_hourly
         description: |
           {{ doc("stg_deel_time_tracking__contracts__is_hourly") }}
-

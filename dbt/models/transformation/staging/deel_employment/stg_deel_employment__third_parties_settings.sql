@@ -19,6 +19,7 @@ with final as (
         -- Strings
         default_payer,
         remittance_cadence,
+        remittance_cadence_description,
 
         -- Numerics
 

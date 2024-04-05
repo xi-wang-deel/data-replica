@@ -56,9 +56,11 @@ columns:
 </details>
 
 <details>
-<summary> Quick Documentation Tip ✏️ </summary><p></p>
+<summary> Quick Documentation / DB Docs Tip ✏️ </summary><p></p>
 
-You can access the DEV team’s table documentation via Pycharm. See here for details on using Quick Documentation. 
+We have all Postgres fields /descriptions available on [dbdocs.deel.network](https://dbdocs.deel.network/ ), and we should pass all source field descriptions into Snowflake. Keep in mind, we need to improve any descriptions that do not provide value in their current form.
+
+You can also access the DEV team’s table documentation via Pycharm. See here for details on using Quick Documentation. 
 1. In PyCharm, right-click on the table to find Quick Documentation.
     1. <img width="475" alt="Screenshot 2024-03-14 at 7 34 53 AM" src="https://github.com/letsdeel/data/assets/102390158/1e0946e6-6e60-44f2-8271-399aa436b0e0">
 
@@ -72,6 +74,92 @@ You can access the DEV team’s table documentation via Pycharm. See here for de
 For data sources in our RAW databases, we document them in `.yml` files within our dbt project. To keep our file tree navigable, we organize dbt source files by their schema in the staging directory. Each schema should have an independent source file to document the data sources that pertain to that schema in the native system.
 
 These source files must follow the same naming convention as their schema and appear as so `_[schema]_sources.yml`. This will keep the source file at the top of the file tree per directory.
+
+### Macro Documentation
+
+We store and document macros within the `dbt/macros` directory of our dbt project. Within this directory, we group related macros into specific directories and store a single `_schema.yml` file per directory.
+
+Within the `_schema.yml` file, it is imperative that you document the function / purpose of the macro and all arguments included in the macro definition.
+
+<details>
+<summary>Example</summary>
+
+```
+version: 2
+
+macros:
+  - name: cents_to_dollars
+    description: A macro to convert cents to dollars.
+    arguments:
+      - name: column_name
+        type: string
+        description: The name of the column you want to convert.
+      - name: precision
+        type: integer
+        description: Number of decimal places.
+```
+</details>
+
+### Seed Documentation
+
+We store seeds within the `dbt/data` directory and document them in `_schema.yml` and `_docs.md`.
+
+<details>
+<summary>Example</summary>
+
+```
+version: 2
+
+seeds:
+  - name: country_codes
+    description: A mapping of two letter country codes to country names.
+    columns:
+      - name: country_code
+        description: |
+          {{ doc("country_codes__country_code") }}
+        tests:
+          - unique
+          - not_null
+      - name: country_name
+        description: |
+          {{ doc("country_codes__country_name") }}
+```
+</details>
+
+### Snapshot Documentation
+Snapshots should be documented in `dbt/snapshots/[schema]/[file_name].yml` per snapshot, such as  `dbt/snapshots/deel_mobility/applications.yml`.
+
+All fields should be documented in a single `_[schema]_docs.md` file per schema, such as `_deel_mobility_docs.md`.
+
+<details>
+<summary>Example</summary>
+
+```
+version: 2
+
+snapshots:
+  - name: deel_mobility__applications_snapshot
+    description: |
+      Data Owner: [Data Owner], [Data Team Vertical]
+
+      DEV Owner: [DEV Owner], [DEV Team]
+
+      Model Description: This snapshot is for tracking historical logs from our deel_mobility.applications data source.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_applications__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_mobility_profiles__profile_id") }}
+```
+</details>
 
 ## Testing
 

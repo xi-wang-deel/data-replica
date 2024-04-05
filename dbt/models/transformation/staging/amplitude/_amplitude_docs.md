@@ -10,13 +10,15 @@ Identifier for a user in Amplitude as we best know it. Might map to multiple dev
 Identifier for a user's device in Amplitude as we best know it. Based on cookie for web, device ID for mobile
 {% enddocs %}
 
-{% docs stg_amplitude_events__profile_id %}
+{% docs stg_amplitude_events__profile_uuid %}
 Profile UUID from Deel's side, can be used to connect Amplitude sessions to Deel backend data using the uuid 
 from dim_user and dim_profile model.
+The change from profile_id to profile_uuid happened on December 6, 2023.
 {% enddocs %}
 
 {% docs stg_amplitude_events__user_uuid %}
-Front-end User ID, if used it needs to be matched with the user_uuid from the dim_user model to match Deel backend data
+Front-end User ID, if used it needs to be matched with the user_uuid from the dim_user model to match Deel backend data.
+The change from user_id to user_uuid happened on December 6, 2023.
 {% enddocs %}
 
 {% docs stg_amplitude_events__user_id %}
@@ -145,6 +147,14 @@ Email address of the agent responsible for a Zendesk ticket
 Categorization of a CSAT event, eg "AGENT_CSAT_SCORE", "FOLLOW_UP_ANSWER_POSITIVE"
 {% enddocs %}
 
+{% docs stg_amplitude_events__article_name %}
+The name of the blog post or article from Help & Resources and FAQ pages or from the Knowledge base.
+{% enddocs %}
+
+{% docs stg_amplitude_events__contract_oid %}
+Unique contract id that is part of the Page URL for the events where this one is present.
+{% enddocs %}
+
 {% docs stg_amplitude_events__category %}
 Categorization of Department receiveing the CSAT
 {% enddocs %}
@@ -163,4 +173,8 @@ The time the event took place, in UTC
 
 {% docs stg_amplitude_events__client_event_at %}
 The time the event took place according to the user's device
+{% enddocs %}
+
+{% docs stg_amplitude_events__profile_id %}
+This is the legacy integer profile_id which connects to the BE tables
 {% enddocs %}

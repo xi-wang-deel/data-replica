@@ -1,0 +1,43 @@
+version: 2
+
+models:
+
+  - name: stg_deel_mobility__process_types
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table for the description of the process type
+
+    columns:
+    - name: process_type_id
+      description: |
+        {{ doc("stg_deel_mobility__process_types__process_type_id") }}
+      tests:
+        - unique
+        - not_null
+
+    - name: process_type_name
+      description: |
+        {{ doc("stg_deel_mobility__process_types__process_type_name") }}
+
+    - name: process_type_friendly_name
+      description: |
+        {{ doc("stg_deel_mobility__process_types__process_type_friendly_name") }}
+
+    - name: description
+      description: |
+        {{ doc("stg_deel_mobility__process_types__description") }}
+
+    - name: created_at
+      description: |
+        {{ doc("stg_deel_mobility__process_types__created_at") }}
+
+    - name: updated_at
+      description: |
+        {{ doc("stg_deel_mobility__process_types__updated_at") }}
+
+    - name: _fivetran_synced
+      description: |
+        {{ doc("stg_deel_mobility__process_types___fivetran_synced") }}

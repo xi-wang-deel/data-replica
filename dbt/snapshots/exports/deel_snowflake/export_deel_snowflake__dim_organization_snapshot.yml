@@ -8,9 +8,9 @@ snapshots:
       DEV Owner: Rev-Ops
 
       This snapshot is for tracking records from the dim_organization table in the Snowflake DB. 
-      
+
       This table utilizes a snapshot to track the timestamp of the latest change per record. Using this timestamp - we can incrmentally import records to the external tools using the table.
-      
+
       Notes:
       * We only store active records, as a way to reduce the size of the table.
       * We invalidate records that no longer appear on the source table, dim_organization.

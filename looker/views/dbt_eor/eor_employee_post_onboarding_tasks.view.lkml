@@ -1,5 +1,7 @@
 view: eor_employee_post_onboarding_tasks {
-  sql_table_name: "DBT_EOR"."EOR_EMPLOYEE_POST_ONBOARDING_TASKS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.eor_employee_post_onboarding_tasks
+    -- if prod -- analytics.dbt_eor.eor_employee_post_onboarding_tasks
     ;;
 
   dimension: eor_contract_id {

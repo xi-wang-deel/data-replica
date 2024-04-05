@@ -1,8 +1,10 @@
 
 view: tickets_history_fact {
   view_label: "Tickets History Fact"
-  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_history_fact ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__tickets_history_fact
+    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__tickets_history_fact
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__comment
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       A comment is a private message written by a teammate visible only to the other teammates. It is never sent and cannot be shared outside of Front.
       Front documentation link: https://dev.frontapp.com/reference/comments
 
     columns:
-
       - name: comment_id
         description: |
           {{ doc("stg_front_deel_comment__comment_id") }}
@@ -40,4 +38,3 @@ models:
       - name: fivetran_synced
         description: |
           {{ doc("stg_front_deel_comment__fivetran_synced") }}
-

@@ -1,7 +1,8 @@
 view: eor_adjustment_requests {
-  sql_table_name: "DBT_DEEL_EOR_EXPERIENCE"."EOR_ADJUSTMENT_REQUESTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_eor_experience.eor_adjustment_requests
+    -- if prod -- analytics.dbt_deel_eor_experience.eor_adjustment_requests
     ;;
-
 
 ##################
 #---VIEW ADMIN---#

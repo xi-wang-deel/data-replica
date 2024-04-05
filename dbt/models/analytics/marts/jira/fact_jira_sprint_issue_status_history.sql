@@ -11,7 +11,7 @@
 with status_changelogs as (
     select *
     from
-        {{ ref('fact_jira_issues_sprint_changelog') }}
+        {{ ref('int_jira_deel__changelogs') }}
     where
         field_name = 'Status'
         and
@@ -24,17 +24,14 @@ sprints as (
         spr_h.sprint_start_date,
         spr_h.sprint_end_date,
         spr_h.issue_id,
-        issues.first_sprint_added_time,
-        changelog.status_update,
-        changelog.field_updated_at
+        issues.first_sprint_added_time
     from
         {{ ref('int_jira_deel__sprints_history') }} as spr_h
         left join {{ ref('int_jira_deel__issues') }} as issues
             on spr_h.issue_id = issues.issue_id
         left join status_changelogs as changelog
             on
-                spr_h.sprint_id = changelog.sprint_id
-                and spr_h.issue_id = changelog.issue_id
+                spr_h.issue_id = changelog.issue_id
     where
         true
         and spr_h.sprint_start_date >= '2022-12-01'
@@ -69,11 +66,11 @@ issues as (
         sprints.field_updated_at
     from
         date_spine_crossjoin as date_spine
-        left join sprints as sprints
+        left join status_changelogs as sprints
             on
                 date_spine.issue_id = sprints.issue_id
-                and date_spine.sprint_id = sprints.sprint_id
-                and cast(sprints.field_updated_at as date) = date_spine.date
+                and cast(sprints.field_updated_at as date) <= cast(date_spine.date as date)
+                and cast(sprints.field_updated_at as date) < current_date()
     qualify row_number() over (
         partition by
             date_spine.sprint_id, date_spine.issue_id,
@@ -102,7 +99,7 @@ final as (
         date,
         sprint_id,
         issue_id,
-        coalesce(lag(status_end_day, 1) over (partition by issue_id order by date asc), 'To Do') as status_beginning_day,
+        coalesce(lag(status_end_day, 1) over (partition by issue_id order by date asc), coalesce(status_end_day, 'To Do')) as status_beginning_day,
         status_end_day,
         sprint_start_date,
         sprint_end_date

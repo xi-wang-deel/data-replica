@@ -1,5 +1,8 @@
 view: dim_gp_employments {
-  sql_table_name: "DBT_PAYROLL"."DIM_GP_EMPLOYMENTS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.dim_gp_employments
+    -- if prod -- analytics.dbt_payroll.dim_gp_employments
+    ;;
 
   dimension: actual_contract_status {
     type: string

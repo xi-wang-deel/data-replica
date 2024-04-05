@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__repayments
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: TBD
 
       This model is for staging the deel_public.repayments source.
@@ -40,6 +39,10 @@ models:
         description: |
           {{ doc("stg_deel_public__repayments__updated_at") }}
 
+      - name: exchange_fees
+        description: |
+          {{ doc("stg_deel_public__repayments__exchange_fees") }}     
+
       - name: currency_rates
         description: |
-          {{ doc("stg_deel_public__repayments__currency_rates") }}
+          {{ doc("stg_deel_public__repayments__currency_rates") }}     

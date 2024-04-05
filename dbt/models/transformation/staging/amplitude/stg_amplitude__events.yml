@@ -1,168 +1,179 @@
 version: 2
 
 models:
+  - name: stg_amplitude__events
+    description: |
+      Data Owner: Petter Premberg
 
-    - name: stg_amplitude__events
-      description:  |
-        Data Owner: Petter Premberg
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Event data from Amplitude, representing user actions on Deel's website
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: event_uuid
-          description: |
-            {{ doc("stg_amplitude_events__event_uuid") }}
+      Event data from Amplitude, representing user actions on Deel's website
 
-        - name: amplitude_id
-          description: |
-            {{ doc("stg_amplitude_events__amplitude_id") }}
+    columns:
+      - name: event_uuid
+        description: |
+          {{ doc("stg_amplitude_events__event_uuid") }}
 
-        - name: device_id
-          description: |
-            {{ doc("stg_amplitude_events__device_id") }}
+      - name: amplitude_id
+        description: |
+          {{ doc("stg_amplitude_events__amplitude_id") }}
 
-        - name: session_id
-          description: |
-            {{ doc("stg_amplitude_events__session_id") }}
+      - name: device_id
+        description: |
+          {{ doc("stg_amplitude_events__device_id") }}
 
-        - name: _session_id
-          description: |
-            {{ doc("stg_amplitude_events__session_id") }}
+      - name: session_id
+        description: |
+          {{ doc("stg_amplitude_events__session_id") }}
 
-        - name: profile_id
-          description: |
-            {{ doc("stg_amplitude_events__profile_id") }}
+      - name: _session_id
+        description: |
+          {{ doc("stg_amplitude_events__session_id") }}
 
-        - name: user_uuid
-          description: |
-            {{ doc("stg_amplitude_events__user_uuid") }}
+      - name: profile_uuid
+        description: |
+          {{ doc("stg_amplitude_events__profile_uuid") }}
 
-        - name: user_id
-          description: |
-            {{ doc("stg_amplitude_events__user_id") }}
+      - name: user_uuid
+        description: |
+          {{ doc("stg_amplitude_events__user_uuid") }}
 
-        - name: country
-          description: |
-            {{ doc("stg_amplitude_events__country") }}
+      - name: user_id
+        description: |
+          {{ doc("stg_amplitude_events__user_id") }}
 
-        - name: region
-          description: |
-            {{ doc("stg_amplitude_events__region") }}
+      - name: country
+        description: |
+          {{ doc("stg_amplitude_events__country") }}
 
-        - name: city
-          description: |
-            {{ doc("stg_amplitude_events__city") }}
+      - name: region
+        description: |
+          {{ doc("stg_amplitude_events__region") }}
 
-        - name: event_type
-          description: |
-            {{ doc("stg_amplitude_events__event_type") }}
+      - name: city
+        description: |
+          {{ doc("stg_amplitude_events__city") }}
 
-        - name: account_type
-          description: |
-            {{ doc("stg_amplitude_events__account_type") }}
+      - name: event_type
+        description: |
+          {{ doc("stg_amplitude_events__event_type") }}
 
-        - name: utm_source
-          description: |
-            {{ doc("stg_amplitude_events__utm_source") }}
+      - name: account_type
+        description: |
+          {{ doc("stg_amplitude_events__account_type") }}
 
-        - name: utm_medium
-          description: |
-            {{ doc("stg_amplitude_events__utm_medium") }}
+      - name: utm_source
+        description: |
+          {{ doc("stg_amplitude_events__utm_source") }}
 
-        - name: utm_campaign
-          description: |
-            {{ doc("stg_amplitude_events__utm_campaign") }}
+      - name: utm_medium
+        description: |
+          {{ doc("stg_amplitude_events__utm_medium") }}
 
-        - name: utm_content
-          description: |
-            {{ doc("stg_amplitude_events__utm_content") }}
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_amplitude_events__utm_campaign") }}
 
-        - name: utm_term
-          description: |
-            {{ doc("stg_amplitude_events__utm_term") }}
+      - name: utm_content
+        description: |
+          {{ doc("stg_amplitude_events__utm_content") }}
 
-        - name: referrer
-          description: |
-            {{ doc("stg_amplitude_events__referrer") }}
+      - name: utm_term
+        description: |
+          {{ doc("stg_amplitude_events__utm_term") }}
 
-        - name: account_id
-          description: |
-            {{ doc("stg_amplitude_events__account_id") }}
+      - name: referrer
+        description: |
+          {{ doc("stg_amplitude_events__referrer") }}
 
-        - name: event_category
-          description: |
-            {{ doc("stg_amplitude_events__event_category") }}
+      - name: account_id
+        description: |
+          {{ doc("stg_amplitude_events__account_id") }}
 
-        - name: page_domain
-          description: |
-            {{ doc("stg_amplitude_events__page_domain") }}
+      - name: event_category
+        description: |
+          {{ doc("stg_amplitude_events__event_category") }}
 
-        - name: page_location
-          description: |
-            {{ doc("stg_amplitude_events__page_location") }}
+      - name: page_domain
+        description: |
+          {{ doc("stg_amplitude_events__page_domain") }}
 
-        - name: page_path
-          description: |
-            {{ doc("stg_amplitude_events__page_path") }}
+      - name: page_location
+        description: |
+          {{ doc("stg_amplitude_events__page_location") }}
 
-        - name: page_url
-          description: |
-            {{ doc("stg_amplitude_events__page_url") }}
+      - name: page_path
+        description: |
+          {{ doc("stg_amplitude_events__page_path") }}
 
-        - name: page_path
-          description: |
-            {{ doc("stg_amplitude_events__page_url") }}
+      - name: page_url
+        description: |
+          {{ doc("stg_amplitude_events__page_url") }}
 
-        - name: page_url
-          description: |
-            {{ doc("stg_amplitude_events__page_path") }}
+      - name: page_path
+        description: |
+          {{ doc("stg_amplitude_events__page_url") }}
 
-        - name: is_deel_internal
-          description: |
-            {{ doc("stg_amplitude_events__is_deel_internal") }}
+      - name: page_url
+        description: |
+          {{ doc("stg_amplitude_events__page_path") }}
 
-        - name: zendesk_ticket_id
-          description: |
-            {{ doc("stg_amplitude_events__zendesk_ticket_id") }}
+      - name: is_deel_internal
+        description: |
+          {{ doc("stg_amplitude_events__is_deel_internal") }}
 
-        - name: response_value
-          description: |
-            {{ doc("stg_amplitude_events__response_value") }}
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("stg_amplitude_events__zendesk_ticket_id") }}
 
-        - name: agent_name
-          description: |
-            {{ doc("stg_amplitude_events__agent_name") }}
+      - name: response_value
+        description: |
+          {{ doc("stg_amplitude_events__response_value") }}
 
-        - name: agent_id
-          description: |
-            {{ doc("stg_amplitude_events__agent_id") }}
+      - name: agent_name
+        description: |
+          {{ doc("stg_amplitude_events__agent_name") }}
 
-        - name: agent_email
-          description: |
-            {{ doc("stg_amplitude_events__agent_email") }}
+      - name: agent_id
+        description: |
+          {{ doc("stg_amplitude_events__agent_id") }}
 
-        - name: prompt_type
-          description: |
-            {{ doc("stg_amplitude_events__prompt_type") }}
+      - name: agent_email
+        description: |
+          {{ doc("stg_amplitude_events__agent_email") }}
 
-        - name: category
-          description: |
-            {{ doc("stg_amplitude_events__category") }}
+      - name: prompt_type
+        description: |
+          {{ doc("stg_amplitude_events__prompt_type") }}
 
-        - name: event_area
-          description: |
-            {{ doc("stg_amplitude_events__event_area") }}
+      - name: article_name
+        description: |
+          {{ doc("stg_amplitude_events__article_name") }}
 
-        - name: event_action
-          description: |
-            {{ doc("stg_amplitude_events__event_action") }}
+      - name: contract_oid
+        description: |
+          {{ doc("stg_amplitude_events__contract_oid") }}
 
-        - name: event_at
-          description: |
-            {{ doc("stg_amplitude_events__event_at") }}
+      - name: category
+        description: |
+          {{ doc("stg_amplitude_events__category") }}
 
-        - name: client_event_at
-          description: |
-            {{ doc("stg_amplitude_events__client_event_at") }}
+      - name: event_area
+        description: |
+          {{ doc("stg_amplitude_events__event_area") }}
+
+      - name: event_action
+        description: |
+          {{ doc("stg_amplitude_events__event_action") }}
+
+      - name: event_at
+        description: |
+          {{ doc("stg_amplitude_events__event_at") }}
+
+      - name: client_event_at
+        description: |
+          {{ doc("stg_amplitude_events__client_event_at") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_amplitude_events__profile_id") }}

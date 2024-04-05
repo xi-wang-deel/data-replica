@@ -1,5 +1,7 @@
 view: legalpad_salesforce_pricebook {
-  sql_table_name: "DBT_SALES_LEGALPAD"."LEGALPAD_SALESFORCE_PRICEBOOK"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales_legalpad.legalpad_salesforce_pricebook
+    -- if prod -- analytics.dbt_sales_legalpad.legalpad_salesforce_pricebook
     ;;
 
   dimension: is_active {

@@ -1,6 +1,8 @@
-
 view: fact_ba_change_report {
-  sql_table_name: dbt_eor.fact_ba_change_report ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_ba_change_report
+    -- if prod -- analytics.dbt_eor.fact_ba_change_report
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -443,6 +445,18 @@ view: fact_ba_change_report {
       year
     ]
     sql: ${TABLE}.updated_at ;;
+  }
+
+  dimension: is_employee_selected_provider_administered_by_deel {
+    type: yesno
+    sql: ${TABLE}.is_employee_selected_provider_administered_by_deel ;;
+    description: "Flag indicates if provider is administered by Deel in BanAdmin."
+  }
+
+  dimension: employee_selected_provider_currency {
+    type:  string
+    sql: ${TABLE}.employee_selected_provider_currency ;;
+    description: "Plan cost currency configured for a provider selected by employee."
   }
 
 #}

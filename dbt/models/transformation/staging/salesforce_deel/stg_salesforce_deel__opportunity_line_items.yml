@@ -1,72 +1,70 @@
 version: 2
 
 models:
+  - name: stg_salesforce_deel__opportunity_line_items
 
-    - name: stg_salesforce_deel__opportunity_line_items
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-      description: |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Table that holds line items associated with an opportunity. Each line has a product type, eg EOR, and a 
-        quantity; the number of items of this type that's included        
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: opportunity_id
-          tests:
-            - not_null
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__opportunity_id") }}
+      Table that holds line items associated with an opportunity. Each line has a product type, eg EOR, and a 
+      quantity; the number of items of this type that's included
 
-        - name: line_item_id
-          tests:
-            - unique
-            - not_null
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_id") }}
+    columns:
+      - name: opportunity_id
+        tests:
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__opportunity_id") }}
 
-        - name: product_code
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__product_code") }}
+      - name: line_item_id
+        tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_id") }}
 
-        - name: line_item_name
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_name") }}
+      - name: product_code
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__product_code") }}
 
-        - name: line_item_quantity
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity") }}
+      - name: line_item_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_name") }}
 
-        - name: line_item_quantity_first_pay_cycle
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity_first_pay_cycle") }}
+      - name: line_item_quantity
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity") }}
 
+      - name: line_item_quantity_first_pay_cycle
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity_first_pay_cycle") }}
 
-        - name: line_item_unit_price
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_unit_price") }}
+      - name: line_item_unit_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_unit_price") }}
 
-        - name: line_item_list_price
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_list_price") }}
+      - name: line_item_list_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_list_price") }}
 
-        - name: dealhub_adjusted_mrr
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__dealhub_expected_mrr") }}
+      - name: dealhub_adjusted_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__dealhub_expected_mrr") }}
 
-        - name: line_item_country_name
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_country_name") }}
+      - name: line_item_country_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_country_name") }}
 
-        - name: line_item_created_at
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_created_at") }}
+      - name: line_item_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_created_at") }}
 
-        - name: first_invoice_date
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}
+      - name: first_invoice_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}
 
-        - name: line_item_last_modified_at
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at") }}
+      - name: line_item_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at") }}

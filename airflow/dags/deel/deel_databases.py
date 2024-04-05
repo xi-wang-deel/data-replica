@@ -1,10 +1,11 @@
-# import os
+import os
 import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.exceptions import AirflowException
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from fivetran_provider_async.operators import FivetranOperator
+
 # from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
@@ -62,10 +63,12 @@ def build_dbt_models(**context):
 
 dag = DAG(
     dag_id="deel_databases",
-    schedule_interval="0 */2 * * 1-5"
-    if datetime.datetime.utcnow().isoweekday() not in (6, 7)
-    else "0 */4 * * 6-7",
-    tags=["raw", "fivetran", "deel_platform", "vitally"],
+    schedule_interval=(
+        "0 */2 * * 1-5"
+        if datetime.datetime.utcnow().isoweekday() not in (6, 7)
+        else "0 */4 * * 6-7"
+    ),
+    tags=["raw", "fivetran", "deel_platform"],
     default_args=default_args,
     description="Extract and load from deel databases",
     sla_miss_callback=slack_miss_sla,

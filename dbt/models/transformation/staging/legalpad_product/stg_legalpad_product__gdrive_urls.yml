@@ -4,8 +4,8 @@ models:
   - name: stg_legalpad_product__gdrive_urls
     description: |
       Owner: Elijah Evans
-      
-      Table storing individual gdrive folder IDs, which are related to cases in the product. 
+
+      Table storing individual gdrive folder IDs, which are related to cases in the product.
 
     columns:
       - name: gdrive_url_id

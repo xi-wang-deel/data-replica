@@ -1,5 +1,8 @@
 view: misclassification_signals {
-  sql_table_name: dbt_deel_shield.misclassification_signals ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_shield.misclassification_signals
+    -- if prod -- analytics.dbt_deel_shield.misclassification_signals
+    ;;
 
 ##################
 #---VIEW ADMIN---#

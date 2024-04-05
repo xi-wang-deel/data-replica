@@ -116,9 +116,10 @@ models:
       The purpose is to create a simple way to identify clients/contractor/employees with specific cases and situations In order to better manage and serve our customer base.
     columns:
       - name: id
-        description: "The unique id of the usage of the admin tags.Every row and thus id is a new usage of the corresponding tag. 
-          We dont have a test for not null as we might have tags which have not been used but are created and they will appear 
-          in this table due to full outer join in the transformation table. 
+        description:
+          "The unique id of the usage of the admin tags.Every row and thus id is a new usage of the corresponding tag.
+          We dont have a test for not null as we might have tags which have not been used but are created and they will appear
+          in this table due to full outer join in the transformation table.
           If we have multiple not used tags we will have null more than once so no unique test as well."
 
       - name: profile_id
@@ -150,60 +151,60 @@ models:
 
   - name: fact_csat_ratings
     description: |
-        Owner: Michaela Luecke
-        This table contains CSAT ratings of Deel products.
+      Owner: Michaela Luecke
+      This table contains CSAT ratings of Deel products.
     columns:
-        - name: review_id
-          description: "The unique id of the product review."
-          tests:
-            - unique
-            - not_null
+      - name: review_id
+        description: "The unique id of the product review."
+        tests:
+          - unique
+          - not_null
 
-        - name: product
-          description: "What product is the Rating for."
+      - name: product
+        description: "What product is the Rating for."
 
-        - name: contract_oid
-          description: "The contract id of the person assigned to the product."
+      - name: contract_oid
+        description: "The contract id of the person assigned to the product."
 
-        - name: client_id
-          description: "The contract id of the person assigned to the product."
+      - name: client_id
+        description: "The contract id of the person assigned to the product."
 
-        - name: profile_id
-          description: "The profile id of the person assigned to the product."
+      - name: profile_id
+        description: "The profile id of the person assigned to the product."
 
-        - name: rating
-          description: "The score given to the product."
+      - name: rating
+        description: "The score given to the product."
 
-        - name: action
-          description: "what action was the user doing before giving the rating"
+      - name: action
+        description: "what action was the user doing before giving the rating"
 
-        - name: client_id
-          description: "The contract id of the person assigned to the product."
+      - name: client_id
+        description: "The contract id of the person assigned to the product."
 
-        - name: category
-          description: "The category of the product"
+      - name: category
+        description: "The category of the product"
 
-        - name: message
-          description: "Any message the client might have given to the feedback"
+      - name: message
+        description: "Any message the client might have given to the feedback"
 
-        - name: message_category
-          description: "The message category"
+      - name: message_category
+        description: "The message category"
 
-        - name: team_name
-          description: "The assigned team name based on the product."
+      - name: team_name
+        description: "The assigned team name based on the product."
 
-        - name: product_vertical
-          description: |
-            {{ doc("fact_admin_csat_ratings__product_vertical") }}
+      - name: product_vertical
+        description: |
+          {{ doc("fact_admin_csat_ratings__product_vertical") }}
 
-        - name: open_replay_session_id
-          description: "The session id for Open Replay"
+      - name: open_replay_session_id
+        description: "The session id for Open Replay"
 
-        - name: created_at
-          description: "Timestamp for when the rating was created"
+      - name: created_at
+        description: "Timestamp for when the rating was created"
 
-        - name: updated_at
-          description: "Timestamp for when the rating was updated"
+      - name: updated_at
+        description: "Timestamp for when the rating was updated"
 
   - name: signup_and_onboarding
     description: |
@@ -225,7 +226,7 @@ models:
         description: "The profile type of the user"
         tests:
           - accepted_values:
-              values: [ 'eor', 'contractor', 'client','hris','global_payroll' ]
+              values: ["eor", "contractor", "client", "hris", "global_payroll"]
 
       - name: current_onboarding_step
         description: "The step on which the profile is currently on the sign up flow. Final steps is PROFILE_COMPLETED for the sign up flow"
@@ -276,7 +277,7 @@ models:
         description: "Metric - the minutes from the end of the sign up timestamp to the first received payment timestamp"
 
   - name: fact_referral_invitations
-    description:  |      
+    description: |
       Owner: Penko Atanaschev
       The Referral Program allows clients, contractors and employees to invite businesses to join Deel via a user-specific referral link. 
       The inviter receives up to 400 dollars Amazon Gift Card upon eligibility.
@@ -471,7 +472,7 @@ models:
     description: |
       Owner: Elijah Evans, Platform Team
       Slack Channel ID: C05B5SLE8CX
-      
+
       Table used by Platform team to understand usage of Tax form feature
 
     columns:
@@ -482,7 +483,7 @@ models:
     description: |
       Owner: Elijah Evans, Platform Team
       Slack Channel ID: C05B5SLE8CX
-      
+
       Table used by Platform team to understand usage of Tax forms
 
     columns:
@@ -493,7 +494,7 @@ models:
     description: |
       Owner: Orest Tokovenko, Platform Team
       Slack Channel ID: C05B5SLE8CX
-      
+
       Table used by Platform to understand what kind of actions are applied to files and what files are generally used for
 
     columns:
@@ -593,12 +594,12 @@ models:
           {{ doc("dim_products_of_interests__product_of_interest_created_at") }}
 
   - name: dim_signup_and_onboarding_profile_steps
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Onboarding steps table for profiles on the profile_id + onboarding step grain
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Onboarding steps table for profiles on the profile_id + onboarding step grain
 
     columns:
       - name: profile_step_id
@@ -627,7 +628,7 @@ models:
       - name: profile_type
         description: |
           {{ doc("dim_signup_and_onboarding_profile_steps__profile_type") }}
-      
+
       - name: groups_minutes_spent_on_each_step
         description: |
           {{ doc("dim_signup_and_onboarding_profile_steps__groups_minutes_spent_on_each_step") }}
@@ -636,14 +637,13 @@ models:
         description: |
           {{ doc("dim_signup_and_onboarding_profile_steps__groups_minutes_spent_on_each_step_number") }}
 
-
   - name: dim_signup_and_onboarding_profiles
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        dimensional model which unifies onboarding steps, profiles, invoices and contracts
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      dimensional model which unifies onboarding steps, profiles, invoices and contracts
 
     columns:
       - name: profile_id
@@ -846,12 +846,12 @@ models:
           {{ doc("dim_signup_and_onboarding_profiles__is_signup_completed") }}
 
   - name: fact_admin_csat_ratings
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This table contains CSAT ratings of Deel products by admin users
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table contains CSAT ratings of Deel products by admin users
 
     columns:
       - name: admin_product_review_id
@@ -903,12 +903,12 @@ models:
           {{ doc("fact_admin_csat_ratings__updated_at") }}
 
   - name: dim_feedbacks
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        A table which gathers all the feedback from the platform
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      A table which gathers all the feedback from the platform
 
     columns:
       - name: feedback_id

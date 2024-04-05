@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_playvox_deel__assignments
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       Model Description: Table from Playvox API request with specific assignments.
 
     columns:
-
       - name: workload_assignment_id
         description: |
           {{ doc("stg_playvox_deel_assignment_interactions__workload_assignment_id") }}
@@ -42,15 +40,15 @@ models:
 
       - name: updated_at_readable
         description: |
-          {{ doc("stg_playvox_deel_assignments__updated_at_readable") }}          
+          {{ doc("stg_playvox_deel_assignments__updated_at_readable") }}
 
       - name: status
         description: |
-          {{ doc("stg_playvox_deel_assignments__status") }}              
+          {{ doc("stg_playvox_deel_assignments__status") }}
 
       - name: type
         description: |
-          {{ doc("stg_playvox_deel_assignments__type") }}              
+          {{ doc("stg_playvox_deel_assignments__type") }}
 
       - name: workload
         description: |
@@ -62,7 +60,7 @@ models:
 
       - name: total_expected
         description: |
-          {{ doc("stg_playvox_deel_assignments__total_expected") }}  
+          {{ doc("stg_playvox_deel_assignments__total_expected") }}
 
       - name: total_expected_interactions
         description: |
@@ -82,7 +80,7 @@ models:
 
       - name: completed
         description: |
-          {{ doc("stg_playvox_deel_assignments__completed") }} 
+          {{ doc("stg_playvox_deel_assignments__completed") }}
 
       - name: custom_data
         description: |
@@ -90,11 +88,11 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("stg_playvox_deel_assignments__created_at") }} 
+          {{ doc("stg_playvox_deel_assignments__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_playvox_deel_assignments__updated_at") }} 
+          {{ doc("stg_playvox_deel_assignments__updated_at") }}
 
       - name: db_updated_at
         description: |

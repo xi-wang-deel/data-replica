@@ -1,6 +1,8 @@
 view: jira_agg_daily_backlog {
-  sql_table_name: dbt_jira.fact_jira_agg_daily_backlog ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_jira.fact_jira_agg_daily_backlog
+    -- if prod -- analytics.dbt_jira.fact_jira_agg_daily_backlog
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

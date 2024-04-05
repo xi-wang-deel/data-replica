@@ -29,9 +29,13 @@ final as (
         contracts.contract_oid,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
+        contracts.contractor_profile_id,
         contracts.template_id,
         contracts.custom_template_id,
         contracts.shield_msa_contract_id,
+        contracts.team_id, -- For EOR type take this info from employee contract
+        contracts.job_title_id,
+        contracts.seniority_id,
         -- Strings
         contracts.admin_dash_link,
         contracts.name,
@@ -57,7 +61,15 @@ final as (
         contracts.invited_employee_or_contractor_email,
         contracts.hiring_objective,
         contracts.hiring_objective_details,
+        contracts.employee_or_contractor_name,
+        contracts.invited_contractor_email,
+        contracts.job_title_name,
+        {{ generate_job_title_group('contracts.job_title_name', 'ec.job_title') }} as job_title_group,
+        contracts.seniority_name,
+        contracts.seniority_level,
+        contracts.contractor_signature,
         -- Numbers
+        contracts.national_register_number,
         contracts.contract_po_number,
         contracts.created_date_category,
         contracts.days_to_start_bucket,
@@ -81,12 +93,16 @@ final as (
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
         contracts.is_paid_outside_of_deel,
         contracts.is_hourly,
+        contracts.is_latest_contract_for_contractor,
         -- Dates
         contracts.signed_completion_date,
         contracts.initial_effective_date,
         contracts.effective_date,
         contracts.first_sign,
+        contracts.contractor_signed_at_updated_date,
         -- Timestamps
+        contracts.contractor_signed_at,
+        contracts.contractor_invited_at,
         contracts.additional_information_reviewed_at,
         contracts.latest_misclassification_signal_created_at,
         contracts.last_status_updated_at,
@@ -132,45 +148,29 @@ final as (
         contracts.rate,
         contracts.gp_start_date,
 
-        -- Employee / Contractor
+        -- Worker (Workers of all contract types)
         -- IDs
-        contracts.contractor_profile_id,
-        contracts.contractor_user_id,
-        contracts.team_id, -- For EOR type take this info from employee contract
-        contracts.job_title_id,
-        contracts.seniority_id,
+        contracts.worker_profile_id,
+        contracts.worker_user_id,
         -- Strings
-        contracts.contractor_name,
-        contracts.employee_or_contractor_name,
-        contracts.invited_contractor_email,
-        contracts.contractor_profile_type,
-        contracts.job_title_name,
-        {{ generate_job_title_group('contracts.job_title_name', 'ec.job_title') }} as job_title_group,
-        contracts.contractor_job_title,
-        contracts.seniority_name,
-        contracts.seniority_level,
-        contracts.national_register_number,
-        contracts.contractor_signature,
-        contracts.contractor_email,
-        contracts.contractor_country,
-        contracts.contractor_legal_company_name,
-        contracts.contractor_company_country,
-        contracts.contractor_domain,
-        contracts.contractor_kyc,
-        --Booleans
-        contracts.is_latest_contract_for_contractor,
-        -- Dates
-        contracts.contractor_signed_at_updated_date,
-        contracts.contractor_edd1_approval_date,
+        contracts.worker_profile_type,
+        contracts.worker_name,
+        contracts.worker_first_name,
+        contracts.worker_last_name,
+        contracts.worker_job_title,
+        contracts.worker_email,
+        contracts.worker_country,
+        contracts.worker_citizen_country,
+        contracts.worker_residential_country,
+        contracts.worker_tax_residence_country,
+        contracts.worker_legal_company_name,
+        contracts.worker_company_country,
+        contracts.worker_domain,
+        contracts.worker_kyc,
         -- Timestamps
-        contracts.contractor_signed_at,
-        contracts.contractor_invited_at,
-        contracts.contractor_email_onboarded_at,
-        contracts.contractor_first_client_invoice_at,
-        contracts.contractor_last_login_at,
-        contracts.contractor_last_paid_invoice_at,
-        contracts.contractor_profile_blocked_at,
-        contracts.contractor_created_at,
+        contracts.worker_email_onboarded_at,
+        contracts.worker_last_login_at,
+        contracts.worker_created_at,
 
         -- Client fields
         -- IDs
@@ -189,19 +189,18 @@ final as (
         contracts.client_company_country,
         contracts.client_domain,
         contracts.client_kyc,
+
         -- Dates
-        contracts.client_edd1_approval_date,
+
         -- Strings
         contracts.client_signed_at,
         contracts.client_invited_at,
         contracts.client_created_at,
         contracts.client_email_onboarded_at,
-        contracts.client_first_client_invoice_at,
         contracts.client_last_login_at,
-        contracts.client_last_paid_invoice_at,
-        contracts.client_profile_blocked_at,
 
         -- Payments / Salary
+
         -- Strings
         contracts.confidence,
         contracts.payment_cycle_scale,
@@ -257,12 +256,12 @@ final as (
         contracts.termination_updated_at,
 
         -- Edd screenings
-        contracts.latest_edd1_status,
-        contracts.latest_edd2_status,
-        contracts.latest_edd1_created_at,
-        contracts.latest_edd1_updated_at,
-        contracts.latest_edd2_created_at,
-        contracts.latest_edd2_updated_at,
+        contracts.latest_cdd1_status,
+        contracts.latest_cdd2_status,
+        contracts.latest_cdd1_created_at,
+        contracts.latest_cdd1_updated_at,
+        contracts.latest_cdd2_created_at,
+        contracts.latest_cdd2_updated_at,
 
         -- Contract movements
         movements.contract_id_next,

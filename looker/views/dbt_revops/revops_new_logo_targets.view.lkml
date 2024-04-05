@@ -1,5 +1,7 @@
 view: revops_new_logo_targets {
-  sql_table_name: "DBT_REVOPS"."REVOPS_NEW_LOGO_TARGETS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revops.revops_new_logo_targets
+    -- if prod -- analytics.dbt_revops.revops_new_logo_targets
     ;;
 
   dimension: revops_new_logo_targets_id {

@@ -1,5 +1,7 @@
 view: fact_treasury_missing_balances {
-  sql_table_name: "DBT_TREASURY"."FACT_TREASURY_MISSING_BALANCES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_treasury.fact_treasury_missing_balances
+    -- if prod -- analytics.dbt_treasury.fact_treasury_missing_balances
     ;;
 
 ##################

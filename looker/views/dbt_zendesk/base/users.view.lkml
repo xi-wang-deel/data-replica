@@ -1,7 +1,9 @@
 
 view: users {
-  sql_table_name: dbt_zendesk_support.zendesk_support_deel__users ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__users
+    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__users
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -33,6 +35,13 @@ view: users {
     type: yesno
     sql: ${TABLE}.is_active ;;
     description: "False if user has been deleted"
+  }
+
+  dimension: is_profile_tagged_in_admin_as_vip_eor {
+    label: "Is User 'VIP EOR'?"
+    type: yesno
+    sql: ${TABLE}.is_profile_tagged_in_admin_as_vip_eor ;;
+    description: "True if user profile is tagged in admin as 'VIP EOR'"
   }
 
   dimension_group: created {

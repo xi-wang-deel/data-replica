@@ -1,5 +1,7 @@
 view: fact_user_devices {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_USER_DEVICES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_user_devices
+    -- if prod -- analytics.dbt_postgres_rds.fact_user_devices
     ;;
 
   dimension: browser {

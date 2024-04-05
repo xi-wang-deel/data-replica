@@ -1,5 +1,7 @@
 view: fact_csat_ratings {
-  sql_table_name: "DBT_PRODUCT"."FACT_CSAT_RATINGS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_csat_ratings
+    -- if prod -- analytics.dbt_product.fact_csat_ratings
     ;;
 
   dimension: action {

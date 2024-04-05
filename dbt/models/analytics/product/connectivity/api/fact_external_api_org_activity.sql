@@ -5,6 +5,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with api_logs as (
     select *
     from {{ ref('int_datadog_external_api_logs') }}

@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: rpt_deel_user_conversations
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Dev Owner: Aviv Haim | Knowledge Base - Insights Dev Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Description: Requested by Alex/Knowledge base team. This table shows the feedback scores of conversations made in Deel IQ.
 
     columns:
@@ -24,8 +23,7 @@ models:
       - name: organization_id
         description: |
           {{ doc("deel_wiki_conversations__organization_id") }}
-        test:
-          -not-null
+        test: -not-null
 
       - name: question
         description: |
@@ -55,7 +53,6 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_score") }}
 
-
       - name: is_reviewed
         description: |
           {{ doc("deel_wiki_conversation_content__reviewed") }}
@@ -71,5 +68,3 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_wiki_conversation_content__created_at") }}
-
-

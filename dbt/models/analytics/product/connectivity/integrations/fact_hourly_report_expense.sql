@@ -5,6 +5,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with expense_report as (
     select *
     from {{ ref('stg_deel_public__hourly_report_expense') }}
@@ -47,13 +48,14 @@ final as (
         expense_report.deleted_at
         -- Semi-structured data
     from expense_report
-    left join fact_contracts
-        on expense_report.contract_id = fact_contracts.contract_id
-    left join expense_integration
-        on expense_report.hourly_report_id = expense_integration.hourly_report_id
-    left join integration_activity
-        on date_trunc('day', expense_report.reported_at) = date_trunc('day', integration_activity.date)
-            and fact_contracts.organization_id = integration_activity.organization_id
+        left join fact_contracts
+            on expense_report.contract_id = fact_contracts.contract_id
+        left join expense_integration
+            on expense_report.hourly_report_id = expense_integration.hourly_report_id
+        left join integration_activity
+            on
+                date_trunc('day', expense_report.reported_at) = date_trunc('day', integration_activity.date)
+                and fact_contracts.organization_id = integration_activity.organization_id
 )
 
 select *

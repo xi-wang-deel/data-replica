@@ -25,6 +25,14 @@ Below you can find a range of formatting guides. Please adhere to these during d
   * Example: `expiration_date`, `activity_month`
 * Name **timestamp** with suffix `_at`
   * Example: `created_at`
+* Name **percentages** as `pct_`
+  * Some time this can be as a dimensions in dbt, or as an aggregated percentage in Looker, both cases should follow this standard
+  * Example: `pct_completion`, `pct_invoices_pending`
+* Name **metrics** as the entity they represent. ONLY use aggregate prefixes within our BI layer.
+  * Example:
+    * In Snowflake, we may have a column for `contracts_active`
+    * In Looker, we will create a dimension for `contracts_active` and a measure `sum_contracts_active` that sums the dimension over multiple rows.
+  * Reason: We have to name dimensions and measures uniquely in Looker. We use dimensions to display a value at the table granularity, and we utilize measures to aggregate those fields by a specified type.
 * Name **currency** for monetary values describing a currency, always append the currency. If the monetary value is without an append, it must be next to a `currency` column
   * Example: `revenue_usd`, `revenue_local`
 * Name **ratios** to be explicit, always include counter and denominator 

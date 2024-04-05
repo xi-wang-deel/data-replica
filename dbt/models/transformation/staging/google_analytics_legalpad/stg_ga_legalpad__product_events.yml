@@ -7,12 +7,12 @@ models:
       Table storing Google Analytics events from the Legalpad product
 
     columns:
-       - name: lp_product_event_id
-         description: |
-           {{ doc("lp_product_event_id") }}
-         tests:
-           - unique
-           - not_null
-       - name: lp_user_id
-         description: |
-           {{ doc("user_id_lp_ga") }}
+      - name: lp_product_event_id
+        description: |
+          {{ doc("lp_product_event_id") }}
+        tests:
+          - unique
+          - not_null
+      - name: lp_user_id
+        description: |
+          {{ doc("user_id_lp_ga") }}

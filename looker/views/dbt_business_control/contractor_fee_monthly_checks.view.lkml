@@ -1,6 +1,8 @@
-  view: contractor_fee_monthly_checks {
-    sql_table_name: "DBT_BUSINESS_CONTROL"."CONTRACTOR_FEE_MONTHLY_CHECKS"
-      ;;
+view: contractor_fee_monthly_checks {
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_business_control.contractor_fee_monthly_checks
+    -- if prod -- analytics.dbt_business_control.contractor_fee_monthly_checks
+    ;;
 
     dimension_group: analyzed_month {
       type: time

@@ -1,0 +1,228 @@
+version: 2
+
+models:
+  - name: fact_ba_benefits_change_report
+    description: |
+      Data Owner: Maciej Szturo
+
+      DEV Owner: Benefits Admin Eng
+
+      This model is for transforming benefits data for BA change report
+
+    columns:
+      - name: ba_contract_benefit_id
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__ba_contract_benefit_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_ba_benefits_change_report__contract_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_ba_benefits_change_report__created_at") }}
+
+      - name: change_type
+        description: |
+          {{ doc("int_ba_benefits_change_report__change_type") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("int_ba_benefits_change_report__employee_id") }}
+
+      - name: relation_type
+        description: |
+          {{ doc("int_ba_benefits_change_report__relation_type") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_ba_benefits_change_report__contract_oid") }}
+
+      - name: first_name
+        description: |
+          {{ doc("int_ba_benefits_change_report__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("int_ba_benefits_change_report__last_name") }}
+
+      - name: gender
+        description: |
+          {{ doc("int_ba_benefits_change_report__gender") }}
+
+      - name: birth_date
+        description: |
+          {{ doc("int_ba_benefits_change_report__birth_date") }}
+
+      - name: social_security_number
+        description: |
+          {{ doc("int_ba_benefits_change_report__social_security_number") }}
+
+      - name: status
+        description: |
+          {{ doc("int_ba_benefits_change_report__status") }}
+
+      - name: email
+        description: |
+          {{ doc("int_ba_benefits_change_report__email") }}
+
+      - name: address_line_1
+        description: |
+          {{ doc("int_ba_benefits_change_report__address_line_1") }}
+
+      - name: address_line_2
+        description: |
+          {{ doc("int_ba_benefits_change_report__address_line_2") }}
+
+      - name: city
+        description: |
+          {{ doc("int_ba_benefits_change_report__city") }}
+
+      - name: state
+        description: |
+          {{ doc("int_ba_benefits_change_report__state") }}
+
+      - name: zip
+        description: |
+          {{ doc("int_ba_benefits_change_report__zip") }}
+
+      - name: home_phone
+        description: |
+          {{ doc("int_ba_benefits_change_report__home_phone") }}
+
+      - name: work_phone
+        description: |
+          {{ doc("int_ba_benefits_change_report__work_phone") }}
+
+      - name: is_full_time_student
+        description: |
+          {{ doc("int_ba_benefits_change_report__is_full_time_student") }}
+
+      - name: is_tobacco_user
+        description: |
+          {{ doc("int_ba_benefits_change_report__is_tobacco_user") }}
+
+      - name: has_disability
+        description: |
+          {{ doc("int_ba_benefits_change_report__has_disability") }}
+
+      - name: start_at
+        description: |
+          {{ doc("int_ba_benefits_change_report__start_at") }}
+
+      - name: end_at
+        description: |
+          {{ doc("int_ba_benefits_change_report__end_at") }}
+
+      - name: job_title
+        description: |
+          {{ doc("int_ba_benefits_change_report__job_title") }}
+
+      - name: salary
+        description: |
+          {{ doc("int_ba_benefits_change_report__salary") }}
+
+      - name: salary_currency
+        description: |
+          {{ doc("int_ba_benefits_change_report__salary_currency") }}
+
+      - name: enrollment_status
+        description: |
+          {{ doc("int_ba_benefits_change_report__enrollment_status") }}
+
+      - name: benefit_effective_date
+        description: |
+          {{ doc("int_ba_benefits_change_report__benefit_effective_date") }}
+
+      - name: benefit_end_date
+        description: |
+          {{ doc("int_ba_benefits_change_report__benefit_end_date") }}
+
+      - name: benefit_type
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__benefit_type") }}
+
+      - name: employee_selected_provider_name
+        description: |
+          {{ doc("int_ba_benefits_change_report__employee_selected_provider_name") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_provider_plans__name") }}
+
+      - name: employee_period_contribution
+        description: |
+          {{ doc("int_ba_benefits_change_report__employee_period_contribution") }}
+
+      - name: employee_contribution_value
+        description: |
+          {{ doc("int_ba_benefits_change_report__employee_contribution_value") }}
+
+      - name: employee_total_contribution
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__employee_total_contribution") }}
+
+      - name: employee_contribution_type
+        description: |
+          {{ doc("int_ba_benefits_change_report__employee_contribution_type") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__contract_type") }}
+
+      - name: beneficiary_type
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_dependents__beneficiary_type") }}
+
+      - name: relation_type
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_dependents__relation_type") }}
+
+      - name: benefit_amount
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_dependents__benefit_percent") }}
+
+      - name: qle_event
+        description: |
+          {{ doc("int_ba_benefits_change_report__qle_event") }}
+
+      - name: qle_date
+        description: |
+          {{ doc("int_ba_benefits_change_report__qle_date") }}
+
+      - name: qle_status
+        description: |
+          {{ doc("int_ba_benefits_change_report__qle_status") }}
+
+      - name: contribution_period
+        description: |
+          {{ doc("int_ba_benefits_change_report__contribution_period") }}
+
+      - name: client_period_contribution
+        description: |
+          {{ doc("int_ba_benefits_change_report__client_period_contribution") }}
+
+      - name: total_period_contribution
+        description: |
+          {{ doc("int_ba_benefits_change_report__total_period_contribution") }}
+
+      - name: client_employee_contribution_type
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__employee_contribution_type") }}
+
+      - name: client_dependent_contribution_type
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_type") }}
+
+      - name: client_employee_contribution_value
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__employee_contribution_value") }}
+
+      - name: client_dependent_contribution_value
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_value") }}
+
+      - name: employee_selected_provider_currency
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_provider_currency") }}
+

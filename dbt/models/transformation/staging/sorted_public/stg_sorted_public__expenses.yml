@@ -8,7 +8,7 @@ models:
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Victor Lombardi, Contractor-Sorted team
-      
+
       This staging table stores expenses that are imported/inserted into the platform by the user.
 
     columns:

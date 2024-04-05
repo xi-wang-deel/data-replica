@@ -1,19 +1,17 @@
 version: 2
 
 models:
-
   - name: int_simplesat__hrx_nps_surveys
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID:
-      
+
       OPS Owner: Albert Luque
 
       Model Description: Intermediate Table with OPS Customer NPS Surveys events.
 
     columns:
-
       - name: id
         description: |
           {{ doc("stg_simplesat_simplesat__id") }}

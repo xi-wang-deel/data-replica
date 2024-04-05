@@ -1,5 +1,7 @@
 view: website_metrics {
-  sql_table_name: "DBT_PRODUCT"."WEBSITE_METRICS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.website_metrics
+    -- if prod -- analytics.dbt_product.website_metrics
     ;;
 
   dimension_group: date {

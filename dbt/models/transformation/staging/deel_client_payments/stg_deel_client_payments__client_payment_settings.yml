@@ -4,9 +4,9 @@ models:
   - name: stg_deel_client_payments__client_payment_settings
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay Ins Team
 
       Model Description: 

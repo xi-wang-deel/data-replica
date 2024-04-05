@@ -1,10 +1,12 @@
 import logging
 import os
 import requests
+from airflow import AirflowException
 from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, aws_secret
 from deel_custom_packages.utils.airflow_utils import write_dict_csv
+import json
 
 
 SCHEMA_META_HEADERS = ["connector_id", "id", "name_in_source", "name_in_destination"]
@@ -52,12 +54,20 @@ class FivetranApiOperator(BaseOperator, SkipMixin):
     Connector Details
     """
 
-    def __init__(self, group_id: str, method: str = None, connector_id: str = None, **kwargs):
+    def __init__(
+            self,
+            group_id: str,
+            method: str = None,
+            connector_id: str = None,
+            request_body_task: str = None,
+            **kwargs
+    ):
         super().__init__(**kwargs)
         self.base_url = "https://api.fivetran.com/v1"
         self.group_id = group_id
         self.method = method
         self.connector_id = connector_id
+        self.request_body_task = request_body_task
         self.session = ""
         self.db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
         self.existing_columns = []
@@ -82,6 +92,22 @@ class FivetranApiOperator(BaseOperator, SkipMixin):
                     params["cursor"] = next_page
                 result_list += res["data"]["items"]
         return result_list
+
+    def _update_config(self, request_method, url, headers=None, body=None):
+        """
+        update the tables synced in a schema.
+        """
+        request = getattr(self.session, request_method.lower())
+        body_json = json.dumps(body)
+        logging.info(f"making a {request_method.upper()} request to url: {url} with body: {body_json}")
+        with request(url=url, headers=headers, data=body_json) as response:
+            status_code = response.status_code
+
+            if status_code != 200:
+                error_message = f"{request_method} request failed with status code {status_code}: {response.text}"
+                raise AirflowException(error_message)
+        logging.info("request successful")
+        return response.json()
 
     def _get_connectors(self):
         endpoint = f"{self.base_url}/groups/{self.group_id}/connectors"
@@ -168,11 +194,32 @@ class FivetranApiOperator(BaseOperator, SkipMixin):
 
         return {**create_table_dict, **return_dict}
 
+    def _reload_connector_schema(self, connector_id):
+        """
+        Reload fivetran schema to pick up new tables added to the publication or schema changes such as adding a table.
+        """
+        endpoint = f"{self.base_url}/connectors/{connector_id}/schemas/reload"
+        headers = {'Content-Type': 'application/json'}
+        return self._update_config(request_method="post", url=endpoint, headers=headers)
+
+    def _sync_connector_tables(self, connector_id, body):
+        """
+        Sync tables. They must be first published in prod DB
+        """
+        endpoint = f"{self.base_url}/connectors/{connector_id}/schemas/"
+        headers = {'Content-Type': 'application/json'}
+        return self._update_config(request_method="patch", url=endpoint, headers=headers, body=body)
+
     def execute(self, context: dict):
         self._start_requests_session()
         if self.method == "get_schemas":
             return self._get_connector_schema_meta(connector_id=self.connector_id)
         elif self.method == "get_tables":
             return self._get_connector_tables_meta(connector_id=self.connector_id)
+        elif self.method == "reload_schema":
+            return self._reload_connector_schema(connector_id=self.connector_id)
+        elif self.method == "sync_tables":
+            body = context['ti'].xcom_pull(task_ids=self.request_body_task)
+            return self._sync_connector_tables(connector_id=self.connector_id, body=body)
         copy_dict = self._process_and_store()
         return copy_dict

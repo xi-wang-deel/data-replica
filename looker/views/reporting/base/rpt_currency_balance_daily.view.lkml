@@ -1,5 +1,8 @@
 view: rpt_currency_balance_daily {
-  sql_table_name: dbt_payments.rpt_currency_balance_daily ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payments.rpt_currency_balance_daily
+    -- if prod -- analytics.dbt_payments.rpt_currency_balance_daily
+    ;;
 
 ##################
 #---VIEW ADMIN---#

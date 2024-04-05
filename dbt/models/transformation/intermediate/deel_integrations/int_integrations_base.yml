@@ -2,14 +2,14 @@ version: 2
 
 models:
   - name: int_integrations_base
-    description:  |
-        Data Owner: Kadir Senkaya, Connectivity & Fintech
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
 
-        Slack Channel ID: C05BE04PLTF
+      Slack Channel ID: C05BE04PLTF
 
-        Dev Owner: Integrations
+      Dev Owner: Integrations
 
-        This table returns one row for each integration created by organization_id.
+      This table returns one row for each integration created by organization_id.
 
     columns:
       - name: integration_base_id
@@ -38,6 +38,12 @@ models:
 
       - name: integration_built_by
         description: '{{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}'
+
+      - name: integration_managed_by
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}'
+
+      - name: build_method
+        description: '{{ doc("stg_deel_integrations__integrations_base__build_method") }}'
 
       - name: is_activated
         description: '{{ doc("stg_deel_integrations__integrations_base__is_activated") }}'

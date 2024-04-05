@@ -3,7 +3,10 @@ view: dim_organization {
   derived_table: {
     sql:
         select *
-        from "DBT_POSTGRES_RDS"."DIM_ORGANIZATION"
+        from
+        -- if dev -- dev_analytics.dbt_postgres_rds.dim_organization
+        -- if prod -- analytics.dbt_postgres_rds.dim_organization
+
         where total_contracts_ever > 0 or account_id is not null -- in BI show only organizations with at least 1 contract or SF account
         ;;
   }
@@ -800,7 +803,6 @@ view: dim_organization {
   }
 
   #}
-
 
 #}
 
@@ -2003,8 +2005,27 @@ view: dim_organization {
 
 #}
 
+  ##################
+  #----Payroll and Payment Milestones----#
+  #{
 
+  measure: count_gp_entities_milestone_due_today {
+    group_label: "Payroll Cycle Milestones"
+    description: "Number of GP entities with a payroll or payment milestones due today"
+    type: sum
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_gp_entities_milestone_due_today ;;
+  }
 
+  measure: count_gp_entities_milestone_overdue {
+    group_label: "Payroll Cycle Milestones"
+    description: "Number of GP entities with a payroll or payment milestones overdue"
+    type: sum
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_gp_entities_milestone_overdue ;;
+  }
+
+  #}
 
 
 }

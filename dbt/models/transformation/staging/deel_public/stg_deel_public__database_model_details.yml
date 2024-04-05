@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__database_model_details
     description: |
       Data Owner: Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       This model is for staging model description details from postgres Public DB.

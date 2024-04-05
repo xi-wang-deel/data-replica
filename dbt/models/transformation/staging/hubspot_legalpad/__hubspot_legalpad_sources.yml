@@ -5,15 +5,15 @@ sources:
     schema: hubspot_lp
     database: RAW
     tables:
-        - name: contact
-          identifier: contact
-        - name: marketing_email
-          identifier: marketing_email
-        - name: marketing_email_campaign
-          identifier: marketing_email_campaign
-        - name: marketing_email_contact
-          identifier: marketing_email_contact
-        - name: marketing_email_contact_list
-          identifier: marketing_email_contact_list
-        - name: contact_form_submission
-          identifier: contact_form_submission
+      - name: contact
+        identifier: contact
+      - name: marketing_email
+        identifier: marketing_email
+      - name: marketing_email_campaign
+        identifier: marketing_email_campaign
+      - name: marketing_email_contact
+        identifier: marketing_email_contact
+      - name: marketing_email_contact_list
+        identifier: marketing_email_contact_list
+      - name: contact_form_submission
+        identifier: contact_form_submission

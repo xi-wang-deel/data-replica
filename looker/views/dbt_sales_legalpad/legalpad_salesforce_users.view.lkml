@@ -1,5 +1,7 @@
 view: legalpad_salesforce_users {
-  sql_table_name: "DBT_SALES_LEGALPAD"."LEGALPAD_SALESFORCE_USERS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales_legalpad.legalpad_salesforce_users
+    -- if prod -- analytics.dbt_sales_legalpad.legalpad_salesforce_users
     ;;
 
   dimension: account_executive_c {

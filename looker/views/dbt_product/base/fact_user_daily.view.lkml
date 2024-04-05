@@ -1,6 +1,8 @@
 view: fact_user_daily {
-  sql_table_name: dbt_product.fact_user_daily ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_user_daily
+    -- if prod -- analytics.dbt_product.fact_user_daily
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

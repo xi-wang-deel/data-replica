@@ -1,5 +1,7 @@
 view: fact_eor_contract_benefits {
-  sql_table_name: "DBT_EOR"."FACT_EOR_CONTRACT_BENEFITS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_eor_contract_benefits
+    -- if prod -- analytics.dbt_eor.fact_eor_contract_benefits
     ;;
 
   dimension: client_contribution_total {

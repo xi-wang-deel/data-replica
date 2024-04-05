@@ -40,7 +40,12 @@ organizations as (
         min(first_parallel_payroll_submitted_at) as first_parallel_payroll_submitted_at,
         min(first_parallel_payroll_approved_at) as first_parallel_payroll_approved_at,
         min(first_regular_payroll_submitted_at) as first_regular_payroll_submitted_at,
-        min(first_regular_payroll_approved_at) as first_regular_payroll_approved_at
+        min(first_regular_payroll_approved_at) as first_regular_payroll_approved_at,
+        count(distinct payroll_legal_entity_id) as count_entity,
+        count(distinct case when is_gp_soft_churn then payroll_legal_entity_id end) as count_entity_soft_churn,
+        count(distinct case when is_gp_hard_churn then payroll_legal_entity_id end) as count_entity_hard_churn,
+        max(gp_soft_churn_date) as last_gp_entity_soft_churn_date,
+        max(gp_hard_churn_date) as last_gp_entity_hard_churn_date
     from {{ ref('dim_gp_entities') }}
     where organization_id is not null
     group by 1
@@ -66,6 +71,36 @@ organization_contracts as (
     group by 1
 ),
 
+gainsight_projects as (
+    select
+        organization_id,
+        min(created_at) as first_gainsight_project_created_at
+    from {{ ref('gainsight_success_plan') }}
+    where
+        success_plan_type = 'GP'
+    group by all
+),
+
+--1st regular gp cycles
+first_regular_cycles as (
+    select
+        le.organization_id,
+        pc.cycle_start_date as first_regular_cycle_start_date,
+        count(distinct pc.payroll_legal_entity_id) as count_gp_entity_onboarded,
+        sum(pc.g2n_total_employees) as count_gp_employees_onboarded
+    from analytics.dbt_payroll.fact_payroll_cycles as pc
+        left join analytics.dbt_postgres_rds.dim_legal_entity as le
+            on pc.payroll_legal_entity_id = le.legal_entity_id
+    where
+        pc.payroll_event_type = 'REGULAR'
+        and pc.experience_type = 'GP'
+        --removes future regular cycles
+        and pc.cycle_end_date <= current_date
+    group by all
+    -- gets first regular cycle: rank to capture where multiple entities onboarded
+    qualify rank() over (partition by le.organization_id order by pc.cycle_start_date asc) = 1
+),
+
 final as (
     select
         org.organization_id,
@@ -73,6 +108,7 @@ final as (
         sf.closed_won_at,
         msa.gp_msa_uploaded_at,
         sf.first_started_onboarding_at,
+        gain.first_gainsight_project_created_at,
         org.first_entity_created_at,
         org.first_entity_gp_enabled_at,
         con.first_gp_contract_created_at,
@@ -88,6 +124,14 @@ final as (
         org.first_regular_payroll_cycle_completed_at,
         org.first_regular_payroll_submitted_at,
         org.first_regular_payroll_approved_at,
+        frc.count_gp_entity_onboarded,
+        frc.count_gp_employees_onboarded,
+        --all entities are is_gp_soft_churn
+        org.count_entity = org.count_entity_soft_churn as is_gp_soft_churn,
+        --all entities are is_gp_hard_churn
+        org.count_entity = org.count_entity_hard_churn as is_gp_hard_churn,
+        case when is_gp_soft_churn then org.last_gp_entity_soft_churn_date end as gp_soft_churn_date,
+        case when is_gp_hard_churn then org.last_gp_entity_hard_churn_date end as gp_hard_churn_date,
 
         /*
         -- this is the new GP client onboarding metric:
@@ -121,6 +165,10 @@ final as (
             on org.organization_id = sf.organization_id
         left join organization_contracts as con
             on org.organization_id = con.organization_id
+        left join gainsight_projects as gain
+            on org.organization_id = gain.organization_id
+        left join first_regular_cycles as frc
+            on org.organization_id = frc.organization_id
 )
 
 select *

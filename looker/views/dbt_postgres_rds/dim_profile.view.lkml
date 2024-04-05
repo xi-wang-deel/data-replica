@@ -1,5 +1,7 @@
 view: dim_profile {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_PROFILE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.dim_profile
+    -- if prod -- analytics.dbt_postgres_rds.dim_profile
     ;;
 
   dimension: age {
@@ -514,13 +516,19 @@ view: dim_profile {
     sql: ${TABLE}."IS_ELIGIBLE_FOR_ADVANCE" ;;
   }
 
-  dimension: days_from_dispute_to_edd1_approval {
+  dimension: profile_current_admin_tags {
+    type: string
+    sql: ${TABLE}."PROFILE_CURRENT_ADMIN_TAGS"::text ;;
+    description: "List of tags associated to a profile in admin"
+  }
+
+  dimension: days_from_dispute_to_cdd1_approval {
     type: number
-    sql: ${TABLE}."DAYS_FROM_DISPUTE_TO_EDD1_APPROVAL" ;;
+    sql: ${TABLE}."DAYS_FROM_DISPUTE_TO_CDD1_APPROVAL" ;;
     group_label: "Client dimensions"
   }
 
-  dimension_group: edd1_approval_date {
+  dimension_group: cdd1_approval_date {
     type: time
     timeframes: [
       time,
@@ -530,7 +538,7 @@ view: dim_profile {
       quarter,
       year
     ]
-    sql: ${TABLE}."EDD1_APPROVAL_DATE" ;;
+    sql: ${TABLE}."CDD1_APPROVAL_DATE" ;;
     group_label: "Client dimensions"
   }
 
@@ -699,10 +707,10 @@ view: dim_profile {
     drill_fields: [detail*]
   }
 
-  measure: avg_days_from_dispute_to_edd1_approval {
+  measure: avg_days_from_dispute_to_cdd1_approval {
     type: average
     value_format: "0.00"
-    sql:  ${days_from_dispute_to_edd1_approval} ;;
+    sql:  ${days_from_dispute_to_cdd1_approval} ;;
     drill_fields: [detail*]
   }
 }

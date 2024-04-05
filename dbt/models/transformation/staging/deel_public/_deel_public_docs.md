@@ -2628,6 +2628,9 @@ Old termination field
 Timestamp when deposit was refunded off platform
 {% enddocs %}
 
+{% docs deel_public_eor_contracts__resubmitted_at %}
+Timestamp when contract was resubmitted
+{% enddocs %}
 
 # stg_deel_public__abandoned_contracts
 
@@ -3736,6 +3739,27 @@ The eligibility rule for the benefit plan, determining when an employee becomes 
 The value of the eligibility rule. For example, if the eligibility rule is NUMBER_OF_DAYS, the value is the number of days an employee must be employed to be eligible for benefits
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_benefit_providers__is_administered_by_deel %}
+Flag indicates if provider is administered by Deel in BanAdmin.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__is_active %}
+Flag indicating if the benefit provider is active
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__is_visible_to_admin_only %}
+Flag indicating if the benefit provider is visible only on Deel Admin
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__deleted_at %}
+When the benefit provider was deleted.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_providers__currency %}
+Plan cost currency configured for a provider.
+{% enddocs %}
+
+
 # stg_deel_public__ba_benefit_provider_plans
 
 {% docs  stg_deel_public__ba_benefit_provider_plans__ba_benefit_provider_plan_id %}
@@ -4436,6 +4460,10 @@ Determines whether this organization have enabled access to insights (deel IQ)
 
 {% docs deel_public_organization__is_eor_early_invoice_enabled %}
 Whether the organization has early invoices enabled for its EOR employees
+{% enddocs %}
+
+{% docs deel_public_organization__is_early_invoice_in_contract_currency %}
+Organization-level flag. If true, early invoices will be created in contract currency
 {% enddocs %}
 
 {% docs deel_public_organization__count_eor_overdue_invoices %}
@@ -5435,6 +5463,13 @@ Currency used to pay for withdrawal - Currency Deel actually used for this trans
 Name of the beneficiary of the withdrawal
 {% enddocs %}
 
+{% docs stg_deel_public__withdrawal__ict_card_brand %}
+Brand of card used for instant_card_transfer (ict) payment method
+
+VISA, MC (i.e. Mastercard), masked_card_number, null
+masked_card_number is labelled when the card number that is ingested is masked/redacted, e.g. "**** **** **** 1234", and so we are unable to label otherwise.
+{% enddocs %}
+
 {% docs stg_deel_public__withdrawal__settlement_amount %}
 Amount of sent money - Amount Deel actually used for this transaction from Deel account
 {% enddocs %}
@@ -5529,6 +5564,50 @@ Timestamp of when the record was soft deleted
 {% docs stg_deel_public__client_payroll_input_file__updated_at %}
 Timestamp of when the record was last updated
 {% enddocs %}
+
+
+# stg_deel_public__fee_balance_transactions
+
+{% docs stg_deel_public__fee_balance_transactions__fee_balance_transaction_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__fee_balance_transactions__invoice_id %}
+Reference to the invoice id that generated this transaction.
+It could be the invoice of the prepaid billing contract or the invoice of the fee.
+References `public.invoice`
+{% enddocs %}
+
+{% docs stg_deel_public__fee_balance_transactions__organization_id %}
+Organization id of the organization that generated this transaction.
+References `public.organizations`
+{% enddocs %}
+
+{% docs stg_deel_public__fee_balance_transactions__type %}
+type of the transaction.
+
+ * prepaid_billing_funding is the transaction corresponding to accreditation of what client paid for fees upfront plus a benefit agreed with a sales person, 
+ * fee_credit is credit granted by deel to incentivize the client to try deel products, 
+ * prepaid_billing_expired_credit correspond to a transaction related with remove remaining credit when contract due,
+ * fee_debit is the transaction corresponding to the debit of the fee
+{% enddocs %}
+
+{% docs stg_deel_public__fee_balance_transactions__amount %}
+amount of the transaction, can be positive or negative depending on the type of the transaction
+{% enddocs %}
+
+{% docs stg_deel_public__fee_balance_transactions__created_at %}
+Timestamp when the fee balance transaction record was created
+{% enddocs %}
+
+{% docs stg_deel_public__fee_balance_transactions__updated_at %}
+Timestamp when the fee balance transaction record was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__fee_balance_transactions__canceled_at %}
+Timestamp when the fee balance transaction record was canceled
+{% enddocs %}
+
 
 # stg_deel_public__organization_settings
 
@@ -6358,6 +6437,10 @@ References public.advance_external_repayments.id
 
 {% docs stg_deel_public__repayments__left_to_pay %}
 Left to pay
+{% enddocs %}
+
+{% docs stg_deel_public__repayments__exchange_fees %}
+JSON of exchange fee. Kept as JSON because one repayment_id might have more than one exchange fee.
 {% enddocs %}
 
 {% docs stg_deel_public__repayments__currency_rates %}
@@ -8174,4 +8257,156 @@ When did client signed the contract
 
 {% docs deel_public_shield_contracts__client_signature_audit %}
 Json with signature info
+{% enddocs %}
+
+# stg_deel_public__cost_centers
+
+{% docs stg_deel_public__cost_centers__client_legal_entity_id %}
+Legal entity id of the client
+{% enddocs %}
+
+{% docs stg_deel_public__cost_centers__cost_centers_id %}
+Id of cost centers
+{% enddocs %}
+
+{% docs stg_deel_public__cost_centers__name %}
+Name of the cost centers
+{% enddocs %}
+
+{% docs stg_deel_public__cost_centers__number %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__cost_centers__created_at %}
+Cost centers created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__cost_centers__updated_at %}
+Cost centers updated at timestamp
+{% enddocs %}
+
+# stg_deel_public__g2n_report_items_variance_reasons
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__g2n_report_item_variance_reason_id %}
+Id of the variance reason
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__is_active %}
+Boolean field indicates whether the variance reason is active
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__country %}
+Country code
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__default_note %}
+Variance reason's default note
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__has_custom_note %}
+Variance reason's custom note
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__title %}
+Title of the variance reason
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__created_at %}
+Variance reason's created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_reasons__updated_at %}
+Variance reason's updated at timestamp
+{% enddocs %}
+
+# stg_deel_public__g2n_report_items_variances
+
+{% docs stg_deel_public__g2n_report_items_variances__contract_id %}
+Contract ID of the g2n report items variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__g2n_report_item_id %}
+G2n report item id of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__g2n_report_item_variance_id %}
+The ID of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__last_g2n_report_item_id %}
+Last g2n report item id
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__payroll_event_id %}
+Payroll event id
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__payroll_report_column_id %}
+Payroll report column id
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__category %}
+Category of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__difference %}
+The amount difference of value vs last value
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__label %}
+Label of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__last_value %}
+The last value of the g2n report item
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__percentual_difference %}
+The difference amount devided by last value
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__status %}
+The status of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__subcategory %}
+Subcategory of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__value %}
+Original value of the g2n report item
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__created_at %}
+Variance created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variances__updated_at %}
+Variance updated at timestamp
+{% enddocs %}
+
+# stg_deel_public__g2n_report_items_variance_explanations
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__reason_id %}
+The reason id of the variance explanation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__g2n_item_variance_explanation_id %}
+The id of the variance explanation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__variance_id %}
+The id of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__note %}
+The note of variance explanation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__created_at %}
+Variance explanation created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_explanations__updated_at %}
+Variance explanation updated at timestamp
 {% enddocs %}

@@ -19,7 +19,6 @@ with final as (
 
         -- Numerics
         lefttopay as left_to_pay,
-
         -- Booleans
 
         -- Dates
@@ -29,6 +28,7 @@ with final as (
         updatedat as updated_at,
 
         -- Semi-structured data
+        exchange_fees,
         rates as currency_rates
     from {{ source('deel_public', 'repayments') }}
     where

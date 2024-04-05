@@ -4,13 +4,13 @@ models:
   - name: stg_salesforce_legalpad__opportunity_contact_role
     description: |
       Owner: Elijah Evans
-      
+
       Table storing individual opportunity contact role records from Salesforce.
 
     columns:
       - name: opportunity_contact_role_id
         description: |
-           {{ doc("opportunity_contact_role_id_lp") }}
+          {{ doc("opportunity_contact_role_id_lp") }}
         tests:
           - unique
           - not_null

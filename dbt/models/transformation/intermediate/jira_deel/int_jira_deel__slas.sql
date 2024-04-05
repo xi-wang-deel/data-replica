@@ -6,18 +6,18 @@
     tags = ['jira']
 ) }}
 
-{% set custom_field_id_list = ('customfield_10100', 'customfield_10102', 'customfield_10119', 'customfield_10418', 'customfield_10419',
-                               'customfield_10430', 'customfield_10431', 'customfield_10482', 'customfield_10490', 'customfield_10491',
-                               'customfield_10492', 'customfield_10493', 'customfield_10662', 'customfield_10663', 'customfield_10664',
-                               'customfield_10692', 'customfield_10693', 'customfield_11009', 'customfield_11010', 'customfield_11086',
-                               'customfield_11209', 'customfield_11228', 'customfield_11229', 'customfield_11264', 'customfield_11265',
-                               'customfield_11305', 'customfield_12359', 'customfield_12361', 'customfield_12432', 'customfield_12433',
-                               'customfield_12445', 'customfield_12465', 'customfield_12611', 'customfield_12612', 'customfield_12619',
-                               'customfield_12620', 'customfield_12621', 'customfield_12623', 'customfield_12624', 'customfield_12625',
-                               'customfield_12627', 'customfield_12628', 'customfield_12629', 'customfield_12697', 'customfield_12698',
-                               'customfield_12710', 'customfield_12711', 'customfield_12719', 'customfield_12740', 'customfield_12748',
-                               'customfield_12749', 'customfield_12802', 'customfield_12983', 'customfield_12989', 'customfield_13411',
-                               'customfield_13484', 'customfield_13513', 'customfield_14455') %}
+{% set my_seed_customfield_sla_mapping_query %}
+ select customfield_id
+ from {{ ref('stg_google_sheets_deel__jira_manual_mappings_customfields') }}
+ where field_snowflake_name = 'sla_name'
+{% endset %}
+
+{% set results_customfields_sla = run_query(my_seed_customfield_sla_mapping_query) %}
+{% if execute %}
+    {% set results_mapping_customfields_sla = results_customfields_sla.rows.values() %}
+{% else %}
+        {% set results_mapping_customfields_sla = [] %}
+    {% endif %}
 
 with int_jira_changelogs as (
     select
@@ -47,7 +47,10 @@ issue_field_history as ( -- noqa: PRS
         left join {{ ref('stg_jira_deel__field') }} as field
             on field_history.field_id = field.id
     where
-        field_history.field_id in {{ custom_field_id_list }}
+        field_history.field_id in (
+            {% for row in results_mapping_customfields_sla %}'{{ row[0] }}'{% if not loop.last %},{% endif %}
+            {% endfor %}
+        )
         and field_history.is_active = true
     group by 1, 2
 ),

@@ -4,11 +4,11 @@ models:
   - name: stg_deel_public__document_templates
     description: |
       Data Owner: Isin Pesch, Contractor Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk  
-      
+
       This model is for staging the records from the deel_public.document_templates source where the templates that clients create for later use are stored.
 
     columns:

@@ -1,5 +1,8 @@
 view: eor_quote_validation_logs {
-  sql_table_name: dbt_eor.eor_quote_validation_logs ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.eor_quote_validation_logs
+    -- if prod -- analytics.dbt_eor.eor_quote_validation_logs
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -260,6 +263,13 @@ view: eor_quote_validation_logs {
     description: "Validation logs. JSON containing data, error messages, results, and other important info for each existing validation prompt."
   }
 
+  dimension: concat {
+    type: string
+    sql: concat(${client_profile_id}, ${employee_name}, ${created_at_date}) ;;
+    group_label: "2) Quote details"
+    description: "Concatenated field."
+  }
+
 #}
 
 ##################
@@ -276,4 +286,29 @@ view: eor_quote_validation_logs {
 
 #}
 
+}
+
+
+view: eor_quote_validation_logs_cte {
+  derived_table: {
+    sql:
+      SELECT
+        concat(client_profile_id,employee_name,to_date(created_at)) as concat,
+        COUNT(*) AS frequency
+      FROM analytics.dbt_eor.eor_quote_validation_logs
+      GROUP BY 1 ;;
+  }
+
+  dimension: concat {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.concat ;;
+    description: "Concatenated field"
+  }
+
+  dimension: frequency {
+    type: number
+    sql: ${TABLE}.frequency ;;
+    description: "Count of times that the combination of client profile ID, employee name and date occurs."
+  }
 }

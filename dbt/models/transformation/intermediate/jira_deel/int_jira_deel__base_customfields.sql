@@ -118,17 +118,17 @@ active_issue_field_history_fields_mappings as (
             min(iff(
                 active_fh.field_id = '{{ row[0] }}'
                 {% if row[4] == 'value' %}
-                    , active_fh.{{ row[4] }},
+                    , active_fh.{{ row[4] }},--noqa
                 {% elif row[4] == 'jira_user_name' %}
-                    , jira_user.id,
+                    , jira_user.user_name,--noqa
                 {% elif row[4] == 'zendesk_user_name' %}
-                    , zd_user.user_id,
+                    , zd_user.user_id,--noqa
                 {% elif row[3].startswith('oshd_subcategory__') %}
-                    and field_opt.field_option_name is not null and active_fh.oshd_subcategory_field_updated_order_asc = 1, field_opt.field_option_name,
+                    and field_opt.field_option_name is not null and active_fh.oshd_subcategory_field_updated_order_asc = 1, field_opt.field_option_name,-- noqa: PRS
                 {% elif row[3].startswith('main_category__') %}
-                    and field_opt.field_option_name is not null and active_fh.l2_and_l3_main_or_sub_category_field_updated_order_asc = 1, field_opt.field_option_name,
+                    and field_opt.field_option_name is not null and active_fh.l2_and_l3_main_or_sub_category_field_updated_order_asc = 1, field_opt.field_option_name,-- noqa: PRS
                 {% else %}
-                    , field_opt.field_option_name,
+                    , field_opt.field_option_name,--noqa
                 {% endif %}
                 null
             )) as {{ row[3] }}{% if not loop.last %},{% endif %}
@@ -179,7 +179,7 @@ select
     fm.*,
     {% for row in results_mapping_customfields_multi_value
     %}iff(mm.{{ row[3] }} = '', null, mm.{{ row[3] }}) as {{ row[3] }}{% if not loop.last %},{% endif %}
-{% endfor %}
+{% endfor %}--noqa
 from
     active_issue_field_history_fields_mappings as fm
     left join active_issue_multiselect_history_fields_mappings as mm

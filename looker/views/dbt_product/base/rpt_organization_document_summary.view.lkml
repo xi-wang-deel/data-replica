@@ -1,6 +1,8 @@
 view: rpt_organization_document_summary {
-  sql_table_name: dbt_deel_public.rpt_organization_document_summary ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_public.rpt_organization_document_summary
+    -- if prod -- analytics.dbt_deel_public.rpt_organization_document_summary
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

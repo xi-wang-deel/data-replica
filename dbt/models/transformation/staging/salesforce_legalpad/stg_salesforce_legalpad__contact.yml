@@ -4,7 +4,7 @@ models:
   - name: stg_salesforce_legalpad__contact
     description: |
       Owner: Elijah Evans
-      
+
       Table storing individual contact records from Salesforce.
 
     columns:

@@ -1,5 +1,8 @@
 view: airflow_runs_daily {
-  sql_table_name: dbt_admin.airflow_runs_daily ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_admin.airflow_runs_daily
+    -- if prod -- analytics.dbt_admin.airflow_runs_daily
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -5,9 +5,9 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C05B5SLE8CX
-      
+
       Dev Owner: Mikita Manichau, Mobility Engineering Team
-      
+
       Table storing Deel Mobility visa applicant data
 
     columns:

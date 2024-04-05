@@ -1,18 +1,17 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__legal_entity_settings
     description: |
       Data Owner: Elijah Evans, Platform Team
-      
+
       Slack Channel ID: C053J8H89K2     
-      
+
       This model is for staging the records from the deel_public.legal_entity_setting source.
 
     columns:
       - name: legal_entity_setting_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

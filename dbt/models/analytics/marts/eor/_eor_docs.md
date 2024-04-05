@@ -2021,6 +2021,10 @@ Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefi
 Boolean indicating if job title/description was edited by an internal Deel employee to validate quote.
 {% enddocs %}
 
+{% docs dim_eor_contracts__is_job_scope_and_title_from_template %}
+Flag indicating if job scope was filled via a pre-existing template
+{% enddocs %}
+
 ## Organization EOR Deposit Rules
 
 {% docs organization_eor_deposit_rules__eor_deposit_unique_id %}
@@ -2431,22 +2435,22 @@ Contract creation timestamp of the first contract created by client after submit
 
 
 {% docs eor_quote_validation_logs__is_ai_validation_task_1_passed %}
-Indicates if AI Validation Task with ID 1 passed. 
+Indicates if AI Validation Task with ID 1 passed during the EOR Quote Creation process. 
 This tests if any possible name of company, investors, or partners is mentioned in the Job Scope.
 {% enddocs %}
 
 {% docs eor_quote_validation_logs__is_ai_validation_task_2_passed %}
-Indicates if AI Validation Task with ID 2 passed. 
+Indicates if AI Validation Task with ID 2 passed during the EOR Quote Creation process. 
 This tests if the Job Scope is a correct and relevant job description for the Job Title.
 {% enddocs %}
 
 {% docs eor_quote_validation_logs__is_ai_validation_task_38_passed %}
-Indicates if AI Validation Task with ID 38 passed.
+Indicates if AI Validation Task with ID 38 passed during the EOR Quote Creation process.
 This tests if the Job Scope contains the company acronym.
 {% enddocs %}
 
 {% docs eor_quote_validation_logs__is_ai_validation_task_3_passed %}
-Indicates if AI Validation Task with ID 3 passed.
+Indicates if AI Validation Task with ID 3 passed during the EOR Quote Creation process.
 This tests if the Job Scope contains the following: 
 - Seperate lists of requirements and responsibilities
 - Motivation points
@@ -2458,26 +2462,26 @@ This tests if the Job Scope contains the following:
 {% enddocs %}
 
 {% docs eor_quote_validation_logs__is_ai_validation_task_4_passed %}
-Indicates if AI Validation Task with ID 4 passed.
+Indicates if AI Validation Task with ID 4 passed during the EOR Quote Creation process.
 This tests if the Job Scope is too general/generic.
 {% enddocs %}
 
 {% docs eor_quote_validation_logs__is_ai_validation_task_5_passed %}
-Indicates if AI Validation Task with ID 5 passed.
+Indicates if AI Validation Task with ID 5 passed during the EOR Quote Creation process.
 This tests if the Job Scope contains any specific information on the following: 
 Salary, work schedule, specific travel dates, information on budgeting, or information on holidays
 {% enddocs %}
 
 {% docs eor_quote_validation_logs__is_static_validation_task_scope_contains_names_passed %}
-Indicates if Static Validation Task checking if the job scope contains names passed
+Indicates if Static Validation Task checking if the job scope contains names passed during the EOR Quote Creation process
 {% enddocs %}
 
 {% docs eor_quote_validation_logs__is_static_validation_task_scope_too_short_passed %}
-Indicates if Static Validation Task checking if the job scope is too short passed
+Indicates if Static Validation Task checking if the job scope is too short passed during the EOR Quote Creation process
 {% enddocs %}
 
 {% docs eor_quote_validation_logs__is_static_validation_task_title_contains_employee_name_passed %}
-Indicates if Static Validation Task checking if the job title contains the employee's name passed
+Indicates if Static Validation Task checking if the job title contains the employee's name passed during the EOR Quote Creation process
 {% enddocs %}
 
 # EOR Onboarding Obstacle Flags
@@ -2520,4 +2524,59 @@ The count of Qualified Electronic Signatures in the initial SOW of the contract
 
 {% docs eor_onboarding_obstacle_flags__first_redline_requested_at %}
 ""
+{% enddocs %}
+
+# dim_ba_benefit_providers_per_country
+
+{% docs dim_ba_benefit_providers_per_country__legal_entity_id %}
+ID of Deel Legal Entity corresponding to the country 
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__country_code %}
+2-Letter Country Code
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__country_name %}
+Country Name
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_health %}
+List of Global providers providing health insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_life %}
+List of Global providers providing life insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_meal_vouchers %}
+List of Global providers providing meal voucher benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__global_providers_pension %}
+List of Global providers providing pension benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__legal_entity_name %}
+Name of Deel Legal Entity corresponding to the country 
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_health %}
+List of local providers providing health insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_life %}
+List of local providers providing life insurance in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_meal_vouchers %}
+List of local providers providing meal voucher benefits in the country
+{% enddocs %}
+
+{% docs dim_ba_benefit_providers_per_country__local_providers_pension %}
+List of local providers providing pension benefits in the country
+{% enddocs %}
+
+# dim_employee_contract_additional_info
+{% docs dim_employee_contract_additional_info__years_in_same_position %}
+Provided manually by the employee: number of years worked in a similar job (ie. years of experience)
 {% enddocs %}

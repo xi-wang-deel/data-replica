@@ -62,6 +62,7 @@
 
 # All Looker model changes to Core require Trevor, Elijah, or Petter's approval
 /looker/views/dbt_core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
+looker/models/deel_core.model.lkml @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
 
 # All invoice model changes require Trevor, Elijah, or Matt's approval
 /dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @trevor-pahigian-deel @elijah-evans-deel @matt-chequers-deel
@@ -74,3 +75,6 @@
 # Github and Analytics Engineering Standards
 /standards/analytics_engineering/ @trevor-pahigian-deel @elijah-evans-deel
 /standards/github/ @trevor-pahigian-deel @elijah-evans-deel
+
+# dim_contracts and int_contracts model changes require AE Contracts group approval
+/dbt/models/transformation/dbt_contracts/int_contracts.sql @trevor-pahigian-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel

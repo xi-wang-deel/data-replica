@@ -4,7 +4,7 @@ models:
   - name: stg_salesforce_legalpad__timeentry
     description: |
       Owner: Elijah Evans
-      
+
       Table storing individual record type records from Salesforce.
 
     columns:

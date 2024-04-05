@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_vitally_deel__admins
     description: |
       Data Owner: CS Analytics Engineering      
-      
+
       DEV Owner: N/A
-      
+
       This model is for staging the data from the Vitally API table for Admins.
 
     columns:
@@ -29,4 +28,4 @@ models:
 
       - name: dbt_updated_at
         description: |
-          {{ doc("stg_vitally_deel_admins__dbt_updated_at") }}          
+          {{ doc("stg_vitally_deel_admins__dbt_updated_at") }}

@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__hris_trigger_types
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This model is for staging our deel_public.hris_trigger_types data source 
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for staging our deel_public.hris_trigger_types data source
 
     columns:
       - name: trigger_type_id
@@ -49,4 +48,3 @@ models:
 
       - name: _fivetran_synced
         description: ""
-

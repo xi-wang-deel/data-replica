@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__payroll_packages
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        This model is for staging the deel_public.payroll_packages source. Light transformations are performed here to make the data ready for further data modeling. 
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This model is for staging the deel_public.payroll_packages source. Light transformations are performed here to make the data ready for further data modeling.
 
     columns:
       - name: icp_id

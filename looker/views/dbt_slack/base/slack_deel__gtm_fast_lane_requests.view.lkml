@@ -1,6 +1,8 @@
 view: slack_deel__gtm_fast_lane_requests {
-  sql_table_name: dbt_slack_deel.slack_deel__gtm_fast_lane_requests ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_slack_deel.slack_deel__gtm_fast_lane_requests
+    -- if prod -- analytics.dbt_slack_deel.slack_deel__gtm_fast_lane_requests
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

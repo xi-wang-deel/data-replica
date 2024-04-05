@@ -1,41 +1,40 @@
 version: 2
 
 models:
+  - name: stg_salesforce_deel__opportunity_contact_roles
 
-    - name: stg_salesforce_deel__opportunity_contact_roles
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-      description: |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Table to tie contacts to opportunities, where there's more than one
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: opportunity_id
-          tests:
-            - not_null
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__opportunity_id") }}
+      Table to tie contacts to opportunities, where there's more than one
 
-        - name: contact_id
-          tests:
-            - not_null
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__contact_id") }}
+    columns:
+      - name: opportunity_id
+        tests:
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__opportunity_id") }}
 
-        - name: role
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__role") }}
+      - name: contact_id
+        tests:
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__contact_id") }}
 
-        - name: is_primary
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__is_primary") }}
+      - name: role
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__role") }}
 
-        - name: created_at
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__created_at") }}
+      - name: is_primary
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__is_primary") }}
 
-        - name: last_modified_at
-          description: | 
-            {{ doc("stg_salesforce_deel_opportunity_contact_roles__last_modified_at") }}
+      - name: created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__created_at") }}
+
+      - name: last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_contact_roles__last_modified_at") }}

@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__background_check_accounts
     description: |
       Data Owner: Elijah Evans, Platform Team
@@ -13,7 +12,7 @@ models:
 
     columns:
       - name: background_check_account_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

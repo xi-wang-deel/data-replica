@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__events_export
     description: |
       Data Owner: Hannah Webb
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       Analytics export of events occurring on Front on an event per inbox granularity (so there can be multiple rows for each event ID). This is triggered and uploaded daily
       Front documentation link: https://dev.frontapp.com/reference/create-analytics-export
 
     columns:
-
       - name: event_inbox_unique_id
         description: |
           {{ doc("stg_front_deel_events_export__event_inbox_unique_id") }}

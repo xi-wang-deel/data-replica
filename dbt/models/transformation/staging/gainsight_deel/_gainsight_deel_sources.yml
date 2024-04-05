@@ -7,9 +7,7 @@ sources:
         count: 1
         period: day
     loaded_at_field: _fivetran_synced
-
     database: RAW
-
     tables:
       - name: call_to_action
       - name: success_plan

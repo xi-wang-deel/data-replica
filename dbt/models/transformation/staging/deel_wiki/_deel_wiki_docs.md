@@ -93,7 +93,7 @@ Whether the question is cached and has been asked before
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback_opened_at %}
-Timestamp when feedback is opened
+Timestamp when feedback is given (score or feedback group)
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__created_at %}
@@ -102,6 +102,18 @@ Timestamp when the conversation is created
 
 {% docs deel_wiki_conversation_content__slack_message_sent_at %}
 Timestamp when the slack message is sent
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_review_resolved_at %}
+timestamp when feedback review is resolved
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_review_started_at %}
+timestamp when feedback review is started
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_review_closed_at %}
+timestamp when feedback review is closed
 {% enddocs %}
 
 # stg_deel_wiki__conversations

@@ -1,5 +1,7 @@
 view: fact_hris_termination_details {
-  sql_table_name: "DBT_CONTRACTS"."FACT_HRIS_TERMINATION_DETAILS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_contracts.fact_hris_termination_details
+    -- if prod -- analytics.dbt_contracts.fact_hris_termination_details
     ;;
 
 ##################
@@ -214,6 +216,22 @@ view: fact_hris_termination_details {
     type: string
     sql: ${TABLE}."MINUTES_TO_SUBMIT_TERMINATION_REQUEST" ;;
   }
+
+  dimension_group: client_confirmation_at {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CLIENT_CONFIRMED_AT";;
+    description: "Date when client confirmed contract termination"
+  }
+
 
 ##################
 #--- MEASURES ---#

@@ -4,7 +4,7 @@ models:
   - name: stg_deel_treasury__contracts
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      
+
       Slack Channel ID: C05BE04PLTF  
 
       DEV Owner: Felix Weizman, R&D - Engineering 
@@ -53,7 +53,7 @@ models:
       - name: seniority_id
         description: |
           {{ doc("deel_treasury__contracts__seniority_id") }}
-      
+
       - name: contract_oid
         description: |
           {{ doc("deel_treasury__contracts__contract_oid") }}

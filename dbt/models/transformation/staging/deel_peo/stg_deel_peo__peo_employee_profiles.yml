@@ -10,7 +10,6 @@ models:
       Table to store additional information regarding a PEO employee
 
     columns:
-
       - name: id
         description: |
           {{ doc("deel_peo_employee_profiles__id") }}

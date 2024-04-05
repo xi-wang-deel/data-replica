@@ -28,7 +28,6 @@ access_grant: can_access_pii_data {
   allowed_values: [ "yes" ]
 }
 
-
 ################
 #---EXPLORES---#
 ################
@@ -208,12 +207,6 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.employee_contract_id} = ${i9_sections_2.contract_id} ;;
     relationship: one_to_many
   }
-  join: eor_termination_upsell {
-    from: fact_eor_termination_upsell
-    type: left_outer
-    sql_on: ${eor_termination_upsell.contract_oid} =  ${contract.contract_oid} ;;
-    relationship: many_to_one
-  }
   join: fact_ba_benefits {
     view_label: "Benefits Admin Contracts"
     type: left_outer
@@ -255,11 +248,6 @@ explore: eor_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contract_hourly_report.invoice_id} = ${contract_invoice.invoice_id} ;;
-  }
-  join: derived_active_nondeel_country_count {
-    type: left_outer
-    sql_on: ${eor_contracts_base.employment_country} = ${derived_active_nondeel_country_count.employment_country} ;;
-    relationship: many_to_one
   }
   join: employee_bank_info {
     from: dim_employee_bank_info
@@ -445,12 +433,6 @@ explore: eor_contracts {
     relationship: many_to_one
     sql_on: ${eor_employee_onboarding_escalations.resolution_event_id} = ${eor_employee_onboarding_logs.unique_key} ;;
   }
-  join: eor_onboarding_obstacle_flags {
-    from: eor_onboarding_obstacle_flags
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_onboarding_obstacle_flags.eor_contract_id} ;;
-  }
   join: organization_country {
     from: dim_country
     type: left_outer
@@ -530,6 +512,12 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${eor_sow.eor_sow_id} = ${eor_amendment_flows.eor_sow_id} ;;
   }
+  join: eor_amendment_flow_items {
+    from: eor_amendment_flow_items
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_amendment_flows.amendment_id} = ${eor_amendment_flow_items.amendment_flow_id} ;;
+  }
   join: eor_redline_requests {
     from: eor_redline_requests
     type: left_outer
@@ -566,20 +554,6 @@ explore: eor_contracts {
     sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id} ;;
   }
 
-}
-
-explore: eors {
-  from: dim_eors
-  view_name: eors
-
-  join: payroll_settings_and_schedules {
-    view_label: "EOR Payroll settings and schedules"
-    from: payroll_settings_and_schedules
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${payroll_settings_and_schedules.payroll_legal_entity_id} = ${eors.legal_entity_id}
-            and  ${payroll_settings_and_schedules.icp_id} = ${eors.icp_id} ;;
-  }
 }
 
 explore: eor_payslip_approvals {
@@ -639,6 +613,14 @@ explore: eor_contracts_expected_to_start_aggregated {
 explore: eor_quote_validation_logs {
   from: eor_quote_validation_logs
   label: "EOR Quote Validation logs"
+
+  join: eor_quote_validation_logs_cte {
+    view_label: "Eor Quote Validation Logs"
+    from: eor_quote_validation_logs_cte
+    type: left_outer
+    sql_on: ${eor_quote_validation_logs.concat} = ${eor_quote_validation_logs_cte.concat} ;;
+    relationship: one_to_one
+  }
 }
 
 explore: eor_incorrect_quote_validation_reports {

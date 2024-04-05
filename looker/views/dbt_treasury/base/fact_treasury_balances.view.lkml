@@ -1,5 +1,8 @@
 view: fact_treasury_balances {
-  sql_table_name: dbt_treasury.fact_treasury_balances ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_treasury.fact_treasury_balances
+    -- if prod -- analytics.dbt_treasury.fact_treasury_balances
+    ;;
 
 ##################
 #---VIEW ADMIN---#

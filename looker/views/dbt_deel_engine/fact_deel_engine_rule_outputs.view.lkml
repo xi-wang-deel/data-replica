@@ -1,6 +1,9 @@
 view: fact_deel_engine_rule_outputs {
   label: "fact_deel_engine_rule_outputs"
-  sql_table_name: dbt_deel_engine.fact_deel_engine_rule_outputs ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_engine.fact_deel_engine_rule_outputs
+    -- if prod -- analytics.dbt_deel_engine.fact_deel_engine_rule_outputs
+    ;;
 
 ##################
 #---VIEW ADMIN---#

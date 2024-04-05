@@ -7,6 +7,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with acc_resources as (
     select *
     from {{ ref('stg_deel_accounting__resources') }}
@@ -61,10 +62,10 @@ final as (
                 then acc_resources.updated_at
         end as synced_at
     from acc_resources
-    left join first_failed_sync
-        on acc_resources.resource_id = first_failed_sync.resource_id
-    left join acc_integrations
-        on acc_resources.integration_id = acc_integrations.integration_id
+        left join first_failed_sync
+            on acc_resources.resource_id = first_failed_sync.resource_id
+        left join acc_integrations
+            on acc_resources.integration_id = acc_integrations.integration_id
     where acc_resources.dbt_valid_to is null
 )
 

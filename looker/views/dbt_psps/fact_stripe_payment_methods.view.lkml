@@ -1,7 +1,8 @@
 view: fact_stripe_payment_methods {
-  sql_table_name: "DBT_PSPS"."FACT_STRIPE_PAYMENT_METHODS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_psps.fact_stripe_payment_methods
+    -- if prod -- analytics.dbt_psps.fact_stripe_payment_methods
     ;;
-
   dimension: billing_detail_address_city {
     group_label: "Billing details"
     type: string

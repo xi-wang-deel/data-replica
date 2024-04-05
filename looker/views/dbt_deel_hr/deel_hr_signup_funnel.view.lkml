@@ -1,5 +1,7 @@
 view: deel_hr_signup_funnel {
-  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_SIGNUP_FUNNEL"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_signup_funnel
+    -- if prod -- analytics.dbt_deel_hr.deel_hr_signup_funnel
     ;;
 
   dimension: ct_deel_hr_enabled_orgs {

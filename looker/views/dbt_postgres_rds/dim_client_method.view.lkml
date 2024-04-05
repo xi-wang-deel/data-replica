@@ -1,5 +1,7 @@
 view: dim_client_method {
-  sql_table_name: "DBT_POSTGRES_RDS"."DIM_CLIENT_METHOD"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.dim_client_method
+    -- if prod -- analytics.dbt_postgres_rds.dim_client_method
     ;;
 
   dimension: bank_details_account_number {

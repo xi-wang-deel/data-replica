@@ -1,6 +1,9 @@
 view: dim_third_parties {
   label: "dim_third_parties"
-  sql_table_name: dbt_payroll.dim_third_parties ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.dim_third_parties
+    -- if prod -- analytics.dbt_payroll.dim_third_parties
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -108,7 +111,14 @@ view: dim_third_parties {
     type: string
     group_label: "Third Party Information"
     sql: ${TABLE}.remittance_cadence ;;
-    description: ""
+    description: "Remittance cadence of third party"
+  }
+
+  dimension: remittance_cadence_description {
+    type: string
+    group_label: "Third Party Information"
+    sql: ${TABLE}.remittance_cadence_description ;;
+    description: "Description of remittance cadence when user choose the Other option"
   }
 
   dimension: bank_name {
@@ -144,6 +154,62 @@ view: dim_third_parties {
     group_label: "Bank Information"
     sql: ${TABLE}.swift_bic ;;
     description: "Bank SWIFT BIC code"
+  }
+
+  dimension: address_line_1 {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.address_line_1 ;;
+    description: "First address line of entity the method belongs to"
+  }
+
+  dimension: address_line_2 {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.address_line_2 ;;
+    description: "Second address line of entity the method belongs to"
+  }
+
+  dimension: city {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.city ;;
+    description: "City of entity the method belongs to"
+  }
+
+  dimension: country_code {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.country_code ;;
+    description: "Country code of lead. It is registered as alpha2 country code."
+  }
+
+  dimension: full_name {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.full_name ;;
+    description: "Full name of entity the method belongs to"
+  }
+
+  dimension: original_name {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.original_name ;;
+    description: "Original name of entity the method belongs to"
+  }
+
+  dimension: postal_code {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.postal_code ;;
+    description: "Postal code of entity the method belongs to"
+  }
+
+  dimension: province_state {
+    type: string
+    group_label: "Bank Information"
+    sql: ${TABLE}.province_state ;;
+    description: "Province state of entity the method belongs to"
   }
 
   dimension_group: created_at {

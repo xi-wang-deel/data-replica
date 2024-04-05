@@ -1,5 +1,7 @@
 view: fact_eor_revenues {
-  sql_table_name: "DBT_REVENUE"."FACT_EOR_REVENUES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revenue.fact_eor_revenues
+    -- if prod -- analytics.dbt_revenue.fact_eor_revenues
     ;;
 
 

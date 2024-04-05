@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__eor_employee_flow_statuses
     description: |
       Data Owner: Charlie Verrell 
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: 
@@ -13,4 +13,4 @@ models:
 
     columns:
       - name: eor_employee_onboarding_flow_id
-        description: ''
+        description: ""

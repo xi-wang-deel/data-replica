@@ -1,5 +1,7 @@
 view: paid_ads_performance {
-  sql_table_name: "DBT_MARKETING"."PAID_ADS_PERFORMANCE"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.paid_ads_performance
+    -- if prod -- analytics.dbt_marketing.paid_ads_performance
     ;;
 
     dimension_group: day {

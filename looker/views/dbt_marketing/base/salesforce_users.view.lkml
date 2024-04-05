@@ -1,5 +1,8 @@
 view: salesforce_users {
-  sql_table_name: "DBT_MARKETING"."SALESFORCE_USERS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.salesforce_users
+    -- if prod -- analytics.dbt_marketing.salesforce_users
+    ;;
 
   dimension: country {
     group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"

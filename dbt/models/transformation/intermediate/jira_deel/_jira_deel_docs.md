@@ -148,6 +148,20 @@ Source: JIRA customfield_13864 -
 Business Owner: Ivan Ivanko.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__gtm_product_feature %}
+GTM Project: Product Feature -
+label: Product Feature
+Source: JIRA customfield_14664 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_this_ticket_is_related_to %}
+GTM Project: This ticket is related to -
+label: This ticket is related to
+Source: JIRA customfield_14698 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gtm_product_director %}
 GTM Project: Product Director -
 label: Product Director
@@ -158,7 +172,84 @@ Business Owner: Ivan Ivanko.
 {% docs int_jira_deel_issues__gtm_product_ops_manager %}
 GTM Project: Product Ops Manager -
 label: Product Ops Manager
-Source: JIRA customfield_13929 -
+Source: JIRA customfield_13929, customfield_14685-
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_pmm %}
+GTM Project: PMM -
+label: PMM
+Source: JIRA customfield_14691 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_product_ops_pf %}
+GTM Project: Product ops PF -
+label: Product ops PF
+Source: JIRA customfield_14693 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_product_head %}
+GTM Project: Product Head -
+label: Product Head
+Source: JIRA customfield_14684 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_product_ops_gtm %}
+GTM Project: Product Ops GTM -
+label: Product Ops GTM
+Source: JIRA customfield_14694 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_product_data_analyst %}
+GTM Project: Product Data Analyst -
+label: Product Data Analyst
+Source: JIRA customfield_14692 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_engineering_manager %}
+GTM Project: Engineering Manager -
+label: Engineering Manager
+Source: JIRA customfield_14687 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_engineering_director %}
+GTM Project: Engineering Director -
+label: Engineering Director
+Source: JIRA customfield_14686 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_lead_product_ops %}
+GTM Project: Lead Product Ops -
+label: Lead Product Ops
+Source: JIRA customfield_14695 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_product_designer %}
+GTM Project: Product Designer -
+label: Product Designer
+Source: JIRA customfield_14695 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_lead_designer %}
+GTM Project: Lead Designer -
+label: Lead Designer
+Source: JIRA customfield_14690 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel__gtm_design_director %}
+GTM Project: Design Director -
+label: Design Director
+Source: JIRA customfield_14688 -
 Business Owner: Ivan Ivanko.
 {% enddocs %}
 
@@ -1575,7 +1666,84 @@ EC Project: Knowledge Team Responsible -
 label: Knowledge Team Responsible - 
 Source: JIRA  - customfield_13984 - 
 Business Owner: tiago@deel.com.
+{% enddocs %}  
+
+{% docs int_jira_deel_issues__ec_bo_responsible %}
+EC Project: Backoffice Operations Responsible - 
+label: Backoffice Operations Team Responsible - 
+Source: JIRA  - customfield_14569 - 
+Business Owner: tiago@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_enablement_responsible %}
+EC Project: Support Enablement Team Responsible - 
+label: Support Enablement Team Responsible - 
+Source: JIRA  - customfield_14568 - 
+Business Owner: samuel.james@deel.com.
 {% enddocs %}   
+
+{% docs int_jira_deel_issues__ec_enablement_success_responsible %}
+EC Project: Enablement & Success Team Responsible - 
+label: Enablement & Success Team Responsible - 
+Source: JIRA  - customfield_14567 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %}  
+ 
+{% docs int_jira_deel_issues__ec_mobility_responsible %}
+EC Project: Mobility Team Responsible - 
+label: Mobility Team Responsible - 
+Source: JIRA  - customfield_14182 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_treasury_responsible %}
+EC Project: Treasury Team Responsible - 
+label: Treasury Team Responsible - 
+Source: JIRA  - customfield_12403 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__list_of_impacted_users %}
+ List of Impacted Users - 
+label: List of Impacted Users - 
+Source: JIRA  - customfield_14410 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__number_of_impacted_users %}
+ Number of Impacted Users - 
+label: Number of Impacted Users -  
+Source: JIRA  - customfield_14482 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_compliance_category_multi %}
+EC Project: Compliance Category Multi - 
+label: Compliance Category Multi -  
+Source: JIRA  - customfield_14483 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_compliance_category %}
+ EC Project: Compliance Category  - 
+label: Compliance Category  -  
+Source: JIRA  - customfield_14396 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_compliance_announcement_date %}
+EC Project: Compliance Annoucnement Date- 
+label: Compliance Annoucnement Date -  
+Source: JIRA  - customfield_14336 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_compliance_release_date %}
+ EC Project: Compliance Release Date  - 
+label: Compliance Release Date  -  
+Source: JIRA  - customfield_14335 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
 
 {% docs int_jira_deel_issues__ec_effective_date %}
 EC Project: Effective Date - 

@@ -1,5 +1,7 @@
 view: withdrawals {
-  sql_table_name: "DBT_PAYMENTS"."WITHDRAWALS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payments.withdrawals
+    -- if prod -- analytics.dbt_payments.withdrawals
     ;;
 
   dimension: approval_required_reason {
@@ -214,6 +216,19 @@ view: withdrawals {
     description: "Granular custom payment method grouping field requested in DR-8254"
   }
 
+  dimension: ict_card_brand {
+    label: "ICT Card Brand"
+    type: string
+    sql: ${TABLE}."ICT_CARD_BRAND";;
+    description: "Brand of card used for instant_card_transfer (ict) payment method: VISA, MC (i.e. Mastercard), null"
+  }
+
+  dimension: is_delayed {
+    type: yesno
+    description: "Yes if there's at least one PROVIDER_DELAY notification, No otherwise "
+    sql: ${TABLE}."IS_DELAYED" ;;
+  }
+
   dimension_group: first_ever_failed_cancelled_at {
     type: time
     timeframes: [
@@ -277,6 +292,11 @@ view: withdrawals {
       and ${withdrawal_notifications.notification_type} = 'UPDATE';;
   }
 
+  dimension: is_automated {
+    type: yesno
+    sql: ${automation_rule_id} > 0 or ${automation_rule_id} = -202;;
+    description: "Boolean field indicates whether the withdrawal is automated"
+  }
 
   dimension_group: withdrawal_ended_at {
     type: time
@@ -363,9 +383,33 @@ view: withdrawals {
 
   measure: count_automated {
     type: count_distinct
-    sql: case
-          when ${automation_rule_id} > 0 or ${automation_rule_id} = -202 then ${withdrawal_id}
-        end;;
+    description: "The number of automated withdrawals"
+    sql: ${withdrawal_id};;
+    filters: [is_automated: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_delayed {
+    type: count_distinct
+    description: "The number of delayed withdrawals, meaning there's at least one PROVIDER_DELAY notification"
+    sql: ${withdrawal_id};;
+    filters: [is_delayed: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_on_time {
+    type: count_distinct
+    description: "The number of on time withdrawals, meaning there are no PROVIDER_DELAY notifications"
+    sql: ${withdrawal_id};;
+    filters: [is_delayed: "no"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_perfect {
+    type: count_distinct
+    description: "The number of automated and on time withdrawals"
+    sql: ${withdrawal_id};;
+    filters: [is_automated: "yes", is_delayed: "no"]
     drill_fields: [detail*]
   }
 
@@ -478,6 +522,30 @@ view: withdrawals {
     group_label: "Processing times"
     label: "% Withdrawal SLA breached(24hs)"
     sql: ${count_withdrawal_24hs_sla_breached} / nullif(${count_manual_withdrawal}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+  }
+
+  measure: pct_withdrawal_automated {
+    type: number
+    description: "Percentage of withdrawals that are automated"
+    sql: DIV0(${count_automated}, ${count});;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+  }
+
+  measure: pct_withdrawal_on_time {
+    type: number
+    description: "Percentage of withdrawals that are on time"
+    sql: DIV0(${count_on_time}, ${count});;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+  }
+
+  measure: pct_withdrawal_perfect {
+    type: number
+    description: "Percentage of withdrawals that are on time and automated"
+    sql: DIV0(${count_perfect}, ${count});;
     drill_fields: [detail*]
     value_format: "0.0%"
   }

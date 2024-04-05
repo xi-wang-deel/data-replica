@@ -1,5 +1,8 @@
 view: paid_channels_targets {
-  sql_table_name: dbt_marketing.paid_channels_targets ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.paid_channels_targets
+    -- if prod -- analytics.dbt_marketing.paid_channels_targets
+    ;;
 
 ##################
 #---VIEW ADMIN---#

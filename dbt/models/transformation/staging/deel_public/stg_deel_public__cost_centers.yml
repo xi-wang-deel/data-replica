@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_public__cost_centers
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This tables keeps track of Global Payroll's cost centers feature.
+
+    columns:
+      - name: cost_centers_id
+        description: |
+          {{ doc("stg_deel_public__cost_centers__cost_centers_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__cost_centers__client_legal_entity_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__cost_centers__name") }}
+
+      - name: number
+        description: |
+          {{ doc("stg_deel_public__cost_centers__number") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__cost_centers__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__cost_centers__updated_at") }}

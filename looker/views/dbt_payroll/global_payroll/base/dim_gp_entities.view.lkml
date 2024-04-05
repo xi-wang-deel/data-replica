@@ -1,5 +1,7 @@
 view: dim_gp_entities {
-  sql_table_name: "DBT_PAYROLL"."DIM_GP_ENTITIES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.dim_gp_entities
+    -- if prod -- analytics.dbt_payroll.dim_gp_entities
     ;;
 
 ##################
@@ -87,13 +89,6 @@ view: dim_gp_entities {
     description: "Boolean flag to identify if entity has set up pricing"
     type: yesno
     sql: ${TABLE}."HAS_PRICING_SET" ;;
-  }
-
-  dimension: is_deactivated_entity {
-    group_label: "Entity Information"
-    description: "Boolean flag from payroll settings table if an entity has a deactivated at timestamp"
-    type: yesno
-    sql: ${TABLE}."IS_DEACTIVATED_ENTITY" ;;
   }
 
   dimension: is_payroll_entity_setting_active {
@@ -434,6 +429,22 @@ view: dim_gp_entities {
     sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_SUBMITTED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_regular_payroll_approved_at {
+    group_label: "Date Fields"
+    description: "Date when an entity's first regular payroll cycle was approved"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_APPROVED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: first_regular_payroll_cycle_end_at {
     group_label: "Date Fields"
     description: "Date when an entity's first regular payroll cycle ended."
@@ -448,6 +459,50 @@ view: dim_gp_entities {
       year
     ]
     sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_CYCLE_COMPLETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: is_gp_soft_churn {
+    group_label: "Entity Information"
+    description: "Entity that ran at least 1 approved regular payroll cycle with Deel, which has not ran any approved payroll for 1 month since their last approved cycle month"
+    type: yesno
+    sql: ${TABLE}."IS_GP_SOFT_CHURN" ;;
+  }
+
+  dimension: is_gp_hard_churn {
+    group_label: "Entity Information"
+    description: "Entity that ran at least 1 approved regular payroll cycle with Deel, which has not ran any approved payroll for for at least 2 consecutive months since their last approved cycle month"
+    type: yesno
+    sql: ${TABLE}."IS_GP_HARD_CHURN" ;;
+  }
+
+  dimension_group: gp_soft_churn_date {
+    group_label: "Date Fields"
+    description: "Date when a soft churn gp entity's last approved payroll cycle ended"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_SOFT_CHURN_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: gp_hard_churn_date {
+    group_label: "Date Fields"
+    description: "Date when a hard churn gp entity's last approved payroll cycle ended"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_HARD_CHURN_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
 #########################

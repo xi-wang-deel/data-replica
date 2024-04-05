@@ -1,5 +1,7 @@
 view: de_sorted_activity {
-  sql_table_name: "DBT_SORTED_PUBLIC"."DE_SORTED_ACTIVITY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sorted_public.de_sorted_activity
+    -- if prod -- analytics.dbt_sorted_public.de_sorted_activity
     ;;
 
   dimension_group: contract_created_at {

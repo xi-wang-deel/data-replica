@@ -2,7 +2,8 @@
 
 {% docs new_amplitude_users__profile_uuid %}
 Front-end id used in the app for user profiles, that uniquely corresponds to a profile_id 
-which is used in the back-end
+which is used in the back-end, in models like the dim_profile.
+The change from profile_id to profile_uuid happened on December 6, 2023.
 {% enddocs %}
 
 {% docs new_amplitude_users__profile_type %}
@@ -43,7 +44,8 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
 
 {% docs new_amplitude_users__user_uuid %}
 Front-end id used in the app for user accounts, that uniquely corresponds to a user_id 
-which is used in the back-end
+which is used in the back-end,in models like the dim_user.
+The change from user_id to user_uuid happened on December 6, 2023.
 {% enddocs %}
 
 {% docs new_amplitude_users__user_properties %}

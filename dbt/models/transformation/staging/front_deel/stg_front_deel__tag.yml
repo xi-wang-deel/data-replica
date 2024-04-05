@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__tag
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       A tag is a label that can be used to classify conversations. A tag has an optional highlight field which represents the color to highlight the tag within Front. Tags can have a parent-child relationship with other tags.
       Front documentation link: https://dev.frontapp.com/reference/tags
 
     columns:
-
       - name: tag_id
         description: |
           {{ doc("stg_front_deel_tag__tag_id") }}
@@ -32,4 +30,3 @@ models:
       - name: fivetran_deleted
         description: |
           {{ doc("stg_front_deel_inbox__fivetran_deleted") }}
-

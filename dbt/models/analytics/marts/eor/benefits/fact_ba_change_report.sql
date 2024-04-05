@@ -42,6 +42,8 @@ with final as (
         ben.enrollment_status,
         ben.benefit_type,
         ben.employee_selected_provider_name,
+        ben.is_employee_selected_provider_administered_by_deel,
+        ben.employee_selected_provider_currency,
         ben.employee_selected_plan_name,
         ben.employee_contribution_type,
         ben.client_employee_contribution_type,

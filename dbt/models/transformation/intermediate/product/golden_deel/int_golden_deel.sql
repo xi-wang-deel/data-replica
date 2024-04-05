@@ -727,6 +727,7 @@ aggregates as (
 
         case
             when org.account_csm_segment ilike '%scale%' then 8
+            when org.account_csm_segment ilike '%l3%' then 8
             when org.account_csm_segment ilike '%l2%' then 10
             when org.account_csm_segment ilike '%l1%' then 12
             when org.account_csm_segment is null then 12

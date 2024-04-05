@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: rpt_pcc_by_payroll_cycle
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        This table is the reporting layer for Payroll Control Center activities aggregated by payroll cycle. 
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This table is the reporting layer for Payroll Control Center activities aggregated by payroll cycle.
 
     columns:
       - name: payroll_event_id
@@ -81,3 +80,47 @@ models:
       - name: tasks_completion_rate
         description: |
           {{ doc("rpt_pcc_by_payroll_cycle__tasks_completion_rate") }}
+
+      - name: publish_payroll_package_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__publish_payroll_package_completed") }}
+
+      - name: publish_payslip_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__publish_payslip_completed") }}
+
+      - name: client_submission_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__client_submission_completed") }}
+
+      - name: review_payroll_package_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__review_payroll_package_completed") }}
+
+      - name: task_completion_filtered
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__task_completion_filtered") }}
+      
+      - name: cycle_completed_filtered
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_completed_filtered") }}
+      
+      - name: count_total_tasks_filtered
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_total_tasks_filtered") }}
+
+      - name: count_tasks_completed_filtered
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_tasks_completed_filtered") }}
+      
+      - name: cycle_overdue
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_overdue") }}
+
+      
+
+
+
+
+
+      

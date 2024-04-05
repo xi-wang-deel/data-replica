@@ -113,6 +113,64 @@ signal_4 as (
     having unit_ct > 0
 ),
 
+signal_5_pre_cte as (
+
+    select
+        organization_id,
+        min(activated_at) as first_creation_date
+    from {{ ref('int_all_contracts_activity') }}
+    group by 1
+
+),
+
+signal_5 as (
+    select
+        c.organization_id,
+        'Client has created a contract for the first time' as signal_name,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
+        count(distinct c.contract_id) as unit_ct,
+        listagg(distinct c.contract_oid, ', ') as unit_details
+    from {{ ref('int_all_contracts_activity') }} as c
+        inner join signal_5_pre_cte as pre
+            on
+                c.organization_id = pre.organization_id
+                and c.activated_at = pre.first_creation_date
+    group by 1, 2, 3
+),
+
+signal_6 as (
+    select
+        organization_id,
+        'Client onboarded IC worker with onboarding aiming to become an employee in the future' as signal_name,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
+        count(distinct contract_id) as unit_ct,
+        listagg(distinct contract_oid, ', ') as unit_details
+    from {{ ref('int_contracts') }}
+    where
+        hiring_objective = 'MAY_BE_CONVERTED_TO_EMPLOYEE_IN_FUTURE'
+    group by 1, 2, 3
+),
+
+signal_7 as (
+    select
+        o.organization_id,
+        'Client offboarded IC worker aiming to hire as EOR with another provider' as signal_name,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
+        count(distinct q.eor_contract_id) as unit_ct,
+        listagg(distinct q.contract_oid, ', ') as unit_details
+    from amplitude_events as a
+        left join organization_profiles as o
+            on a.client_profile_uuid = o.profile_id
+        left join eor_contracts as q
+            on o.organization_id = q.organization_id
+    where
+        a.page_title = 'Contract termination - Moving to EOR with another provider'
+        and o.organization_id is not null
+        and datediff(day, cast(a.event_at as date), current_date) = 1
+    group by 1, 2, 3
+    having unit_ct > 0
+),
+
 union_all_signal_results as (
     select *
     from signal_1
@@ -131,6 +189,21 @@ union_all_signal_results as (
 
     select *
     from signal_4
+
+    union all
+
+    select *
+    from signal_5
+
+    union all
+
+    select *
+    from signal_6
+
+    union all
+
+    select *
+    from signal_7
 ),
 
 final as (

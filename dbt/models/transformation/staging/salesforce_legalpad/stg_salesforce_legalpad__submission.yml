@@ -4,7 +4,7 @@ models:
   - name: stg_salesforce_legalpad__submission
     description: |
       Owner: Elijah Evans
-      
+
       Table storing individual submission records from Salesforce.
 
     columns:

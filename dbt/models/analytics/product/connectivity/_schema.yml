@@ -4,12 +4,12 @@ models:
   - name: fact_connectivity_org_activity
     description: |
       Data Owner: Kadir Senkaya, Connectivity & Fintech
-  
+
       Slack Channel ID: C05BE04PLTF
-  
+
       DEV Owner: API Team
-  
-      The model contains the data about integrations that organization has in the selected month.
+
+      DEPRECATED: DO NOT USE!
 
     columns:
       - name: organization_id
@@ -51,7 +51,7 @@ models:
       - name: category_first_active_integration
         description: |
           {{ doc("fact_integrations_org_activity__category_first_active_integration") }}
-      
+
       - name: type_first_integration
         description: |
           {{ doc("fact_integrations_org_activity__type_first_integration") }}

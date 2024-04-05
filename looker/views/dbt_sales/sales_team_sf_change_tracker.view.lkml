@@ -1,5 +1,8 @@
 view: sales_team_sf_change_tracker {
-    sql_table_name: "DBT_SALES"."SALES_TEAM_SF_CHANGE_TRACKER";;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales.sales_team_sf_change_tracker
+    -- if prod -- analytics.dbt_sales.sales_team_sf_change_tracker
+    ;;
 
     dimension_group: month {
       type: time

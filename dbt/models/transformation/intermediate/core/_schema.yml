@@ -4,13 +4,12 @@ models:
   - name: int_contract_addon_activation_dates
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: TBD
-      
+
       This model is a log of activation dates of contract addons.
-    
 
     columns:
       - name: organization_id
@@ -55,7 +54,8 @@ models:
       Table with dimensions for the Deel Profiles. One user can have multiple profiles. Profiles are typically clients, contractors, EOR, direct_employee.
     columns:
       - name: profile_id
-        description: "Primary key - Id of the profile. It has to be unique"
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
         tests:
           - unique
           - not_null
@@ -65,142 +65,193 @@ models:
           {{ doc("stg_deel_public__profile__profile_uuid") }}
 
       - name: user_id
-        description: "Id of the user to which the profile belongs to"
+        description: |
+          {{ doc("stg_deel_public__profile__user_id") }}
 
       - name: team_id
-        description: "Id of the team to which the profile belongs to. Teams are collection of people in a company
-         e.g. a department or smaller - a team within a department. Up to managers to decide how they want to divide up their people"
+        description: |
+          {{ doc("stg_deel_public__profile__team_id") }}
 
       - name: profile_type
-        description: "The type of the profile - currently we have client, contractor, direct_employee, icp. EORs are define by column is_employee"
+        description: |
+          {{ doc("stg_deel_public__profile__profile_type") }}
 
       - name: is_employee
-        description: "True/False - If the profile is an employee (EOR)"
+        description: |
+          {{ doc("stg_deel_public__profile__is_employee") }}
 
       - name: created_at
-        description: "Timestamp of the creation of the profile"
+        description: |
+          {{ doc("stg_deel_public__profile__created_at") }}
 
       - name: email
-        description: "Email of the profile"
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
 
       - name: domain
-        description: "domain of the email of the profile"
+        description: |
+          {{ doc("stg_deel_public__profile__domain") }}
 
       - name: domain_type
-        description: "Is the domain professional of private."
+        description: |
+          {{ doc("stg_deel_public__profile__domain_type") }}
         tests:
           - accepted_values:
-              values: [ 'private_domain', 'professional_domain' ]
+              values: ["private_domain", "professional_domain"]
 
       - name: name
-        description: "Name of the profile - personal name or company name"
+        description: |
+          {{ doc("stg_deel_public__profile__name") }}
 
       - name: country
-        description: "Country code of the profile"
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
 
       - name: kyc
-        description: "KYC status. Current values are approved, suspected, rejected, trusted or no status - null"
+        description: |
+          {{ doc("stg_deel_public__profile__kyc") }}
 
       - name: job_title
-        description: "Title of the job of the profile, if any"
+        description: |
+          {{ doc("stg_deel_public__profile__job_title") }}
 
       - name: is_compliance_review_confirmed
-        description: "True/False - is the compliance review confirmed"
+        description: |
+          {{ doc("stg_deel_public__profile__is_compliance_review_confirmed") }}
 
       - name: last_organization_id
-        description: "The id of the last organization of the profile"
+        description: |
+          {{ doc("stg_deel_public__profile__last_organization_id") }}
 
       - name: first_name
-        description: "First name of the profile owner"
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+
+      - name: middle_name
+        description: |
+          {{ doc("stg_deel_public__profile__middle_name") }}
 
       - name: last_name
-        description: "Last name of the profile owner"
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
 
       - name: birth_date
-        description: "Birth data of the profile owner"
+        description: |
+          {{ doc("stg_deel_public__profile__birth_date") }}
 
       - name: age
-        description: "Age of the profile owner"
+        description: |
+          {{ doc("stg_deel_public__profile__age") }}
 
       - name: age_bracket
-        description: "In which age diapason it falls into"
+        description: |
+          {{ doc("stg_deel_public__profile__age_bracket") }}
+
+      - name: age_bracket_year
+        description: |
+          {{ doc("stg_deel_public__profile__age_bracket_year") }}
 
       - name: residential_country
-        description: "Country code of residential country"
+        description: |
+          {{ doc("stg_deel_public__profile__residential_country") }}
+
+      - name: tax_residence_country
+        description: |
+          {{ doc("stg_deel_public__profile__tax_residence_country") }}
 
       - name: residential_province
-        description: "Province code of residential province"
+        description: |
+          {{ doc("stg_deel_public__profile__residential_province") }}
 
       - name: city
-        description: "City of the profile registration"
+        description: |
+          {{ doc("stg_deel_public__profile__city") }}
 
       - name: street
-        description: "Street of profile registration"
+        description: |
+          {{ doc("stg_deel_public__profile__street") }}
 
       - name: zip
-        description: "Zip code"
+        description: |
+          {{ doc("stg_deel_public__profile__zip") }}
 
       - name: phone_number
-        description: "Phone number"
+        description: |
+          {{ doc("stg_deel_public__profile__phone_number") }}
 
       - name: legal_company_name
-        description: "Name of the legal company to which this profile belongs"
+        description: |
+          {{ doc("stg_deel_public__profile__legal_company_name") }}
 
       - name: is_churn
-        description: "True/False - if its a client profile and the last payment was made more than 2 months ago then it is considered churned"
+        description: |
+          {{ doc("int_profile__is_churn") }}
 
       - name: last_paid_invoice
-        description: "Timestamp of the last paid invoice (only consider type PAYMENT)"
+        description: |
+          {{ doc("int_profile__last_paid_invoice") }}
 
       - name: last_sf_contact_id
-        description: "Last salesforce contract id"
+        description: |
+          {{ doc("int_profile__last_sf_contact_id") }}
 
       - name: team_status
-        description: "The status of the team belonging. Accepted values are team_member, no_team, team_owner (manager)"
+        description: |
+          {{ doc("int_profile__team_status") }}
         tests:
           - accepted_values:
-              values: [ 'team_member', 'no_team', 'team_owner' ]
+              values: ["team_member", "no_team", "team_owner"]
 
       - name: org_status
-        description: "The status of the organization belonging. Accepted values are org_member, org_owner, no_org "
+        description: |
+          {{ doc("int_profile__org_status") }}
         tests:
           - accepted_values:
-              values: [ 'org_member', 'org_owner', 'no_org' ]
+              values: ["org_member", "org_owner", "no_org"]
 
-      - name: team_role_latest
+      - name: onboarding_status
         description: |
-          {{ doc("deel_public__organization_profiles__team_role_latest") }}
+          {{ doc("int_profile__onboarding_status") }}
 
       - name: org_role_latest
         description: |
           {{ doc("deel_public__organization_profiles__org_role_latest") }}
 
       - name: last_login
-        description: "Last login of the profile in Deel's app"
+        description: |
+          {{ doc("stg_deel_public__profile__last_login") }}
 
       - name: is_opportunity_with_that_domain
-        description: ""
+        description: |
+          {{ doc("int_profile__is_opportunity_with_that_domain") }}
 
       - name: is_first_profile_with_domain
-        description: "True/False - checks if this is the first profile for this domain"
+        description: |
+          {{ doc("int_profile__is_first_profile_with_domain") }}
 
       - name: is_self_signup
-        description: "True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions domain_type = 'professional_domain' and team_status in ('no_team', 'team_owner') and org_status in ('no_org', 'org_owner') and is_opportunity_with_that_domain = false and is_first_profile_with_domain = true"
+        description: |
+          {{ doc("int_profile__is_self_signup") }}
 
       - name: card_user_id
-        description: "Deel card user id"
+        description: |
+          {{ doc("int_profile__card_user_id") }}
 
       - name: is_deel_card_user
-        description: "Is the profile using a Deel card"
+        description: |
+          {{ doc("int_profile__is_deel_card_user") }}
 
       - name: got_deel_card_at
-        description: "Timestamp of when the profile got its Deel card"
+        description: |
+          {{ doc("int_profile__got_deel_card_at") }}
 
       - name: has_active_deel_card
-        description: "Does the profile have a Deel card and have at least one active Deel card"
+        description: |
+          {{ doc("int_profile__has_active_deel_card") }}
 
       - name: is_active_deel_card_user
-        description: "Does the profile have a Deel card, have at least one active Deel card, and at least one card transaction is approved"
+        description: |
+          {{ doc("int_profile__is_active_deel_card_user") }}
 
       - name: is_deel_hr_enabled
         description: |
@@ -208,50 +259,411 @@ models:
 
       - name: is_global_payroll_enabled
         description: |
-          {{ doc("base_organization__is_global_payroll_enabled") }}   
+          {{ doc("base_organization__is_global_payroll_enabled") }}
 
       - name: total_advances
-        description: "Total number of received advances for the profile"
+        description: |
+          {{ doc("int_profile__total_advances") }}
 
       - name: advance_user_type
-        description: "Type of the advance usage. Accepted values are : no advances, repeat (when multiple advances), one-time (got advance only once)"
+        description: |
+          {{ doc("int_profile__advance_user_type") }}
         tests:
           - accepted_values:
-              values: [ 'no advances', 'repeat', 'one-time' ]
+              values: ["no advances", "repeat", "one-time"]
 
       - name: preferred_withdrawal_method
-        description: "The preferred method of withdrawal. Only for contractors"
+        description: |
+          {{ doc("int_profile__preferred_withdrawal_method") }}
 
       - name: preferred_withdrawal_currency
-        description: "The currency of the preferred withdrawal. Only for contractors"
+        description: |
+          {{ doc("int_profile__preferred_withdrawal_currency") }}
 
       - name: total_contractor_uploaded_files
-        description: "Total number of uploaded files per contractor. Only for contractors"
+        description: |
+          {{ doc("int_profile__total_contractor_uploaded_files") }}
 
       - name: user_source_type
-        description: "Source of the user. Currently the source might be : referral and firstbase"
+        description: |
+          {{ doc("int_profile__user_source_type") }}
         tests:
           - accepted_values:
-              values: [ 'referral', 'firstbase' ]
+              values: ["referral", "firstbase"]
 
       - name: is_eligible_for_advance
-        description: "True if contractor is eligible for deel advance"
+        description: |
+          {{ doc("int_profile__is_eligible_for_advance") }}
+
+      - name: profile_current_admin_tags
+        description: |
+          {{ doc("int_profile__profile_current_admin_tags") }}
 
       - name: engage_billing_status
-        description: "status of the billing situation of the engage plugin for a given company"
+        description: |
+          {{ doc("int_profile__engage_billing_status") }}
 
       - name: first_client_invoice_at
-        description: "The first instance when the user pays or gets paid through Deel"
+        description: |
+          {{ doc("int_profile__first_client_invoice_at") }}
 
       - name: last_email_login_at
-        description: "Last login date per email"
+
+        description: |
+          {{ doc("int_profile__last_email_login_at") }}
 
       - name: email_onboarded_at
-        description: "Date when an email started to use the platform or was deemed Onboarded"
+        description: |
+          {{ doc("int_profile__email_onboarded_at") }}
 
       - name: onboarding_status
         description: |
           {{ doc("int_profile__onboarding_status") }}
+
+  - name: int_worker_profile_to_contract_mapping
+    description: |
+      Owner: Isin Pesch
+      This table consolidates the worker profiles of all main contract types and joins all contract_ids that a single profile is associated with.
+      Hence, not each profile_id is unique.
+      Below are all the worker profile types there is.
+      contractor: profile_type = contractor and is_employee = false
+      employee (eor):profile_type = contractor and is_employee = true
+      hris_direct_employee: profile_type = hris_direct_employee
+      direct_employee (gp): profile_type = direct_employee
+      peo_employee: profile_type = peo_employee
+
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+        tests:
+          - not_null
+
+      - name: profile_uuid
+        description: |
+          {{ doc("stg_deel_public__profile__profile_uuid") }}
+
+      - name: worker_profile_type
+        description: |
+          {{ doc("int_worker__worker_profile_type") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__profile__user_id") }}
+
+      - name: employee_external_id
+        description: |
+          {{ doc("stg_deel_public__profile__employee_external_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__profile__team_id") }}
+
+      - name: last_team_id
+        description: |
+          {{ doc("stg_deel_public__profile__last_team_id") }}
+
+      - name: last_organization_id
+        description: |
+          {{ doc("stg_deel_public__profile__last_organization_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_public__profile__company_id") }}
+
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_public__profile__address_id") }}
+
+      - name: stripe_customer_id
+        description: |
+          {{ doc("stg_deel_public__profile__stripe_customer_id") }}
+
+      - name: stripe_gb_customer_id
+        description: |
+          {{ doc("stg_deel_public__profile__stripe_gb_customer_id") }}
+
+      - name: pow_requirement_id
+        description: |
+          {{ doc("stg_deel_public__profile__pow_requirement_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+
+      - name: middle_name
+        description: |
+          {{ doc("stg_deel_public__profile__middle_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
+
+      - name: name_generated
+        description: |
+          {{ doc("stg_deel_public__profile__name_generated") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__profile__name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
+
+      - name: domain
+        description: |
+          {{ doc("stg_deel_public__profile__domain") }}
+
+      - name: domain_type
+        description: |
+          {{ doc("stg_deel_public__profile__domain_type") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public__profile__profile_type") }}
+
+      - name: pic_url
+        description: |
+          {{ doc("stg_deel_public__profile__pic_url") }}
+
+      - name: phone_number
+        description: |
+          {{ doc("stg_deel_public__profile__phone_number") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_public__profile__job_title") }}
+
+      - name: username
+        description: |
+          {{ doc("stg_deel_public__profile__username") }}
+
+      - name: signature
+        description: |
+          {{ doc("stg_deel_public__profile__signature") }}
+
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public__profile__timezone") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__profile__currency") }}
+
+      - name: citizen_country
+        description: |
+          {{ doc("stg_deel_public__profile__citizen_country") }}
+
+      - name: flags
+        description: |
+          {{ doc("stg_deel_public__profile__flags") }}
+
+      - name: signature_url
+        description: |
+          {{ doc("stg_deel_public__profile__signature_url") }}
+
+      - name: invitation_message
+        description: |
+          {{ doc("stg_deel_public__profile__invitation_message") }}
+
+      - name: advance_approval_type
+        description: |
+          {{ doc("stg_deel_public__profile__advance_approval_type") }}
+
+      - name: current_onboarding_step
+        description: |
+          {{ doc("stg_deel_public__profile__current_onboarding_step") }}
+
+      - name: first_time_invoice_review_status
+        description: |
+          {{ doc("stg_deel_public__profile__first_time_invoice_review_status") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
+
+      - name: kyc
+        description: |
+          {{ doc("stg_deel_public__profile__kyc") }}
+
+      - name: age
+        description: |
+          {{ doc("stg_deel_public__profile__age") }}
+
+      - name: age_bracket
+        description: |
+          {{ doc("stg_deel_public__profile__age_bracket") }}
+
+      - name: age_bracket_year
+        description: |
+          {{ doc("stg_deel_public__profile__age_bracket_year") }}
+
+      - name: residential_country
+        description: |
+          {{ doc("stg_deel_public__profile__residential_country") }}
+
+      - name: tax_residence_country
+        description: |
+          {{ doc("stg_deel_public__profile__tax_residence_country") }}
+
+      - name: residential_province
+        description: |
+          {{ doc("stg_deel_public__profile__residential_province") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_public__profile__city") }}
+
+      - name: street
+        description: |
+          {{ doc("stg_deel_public__profile__street") }}
+
+      - name: zip
+        description: |
+          {{ doc("stg_deel_public__profile__zip") }}
+
+      - name: legal_company_name
+        description: |
+          {{ doc("stg_deel_public__profile__legal_company_name") }}
+
+      - name: company_country
+        description: |
+          {{ doc("stg_deel_public__profile__company_country") }}
+
+      - name: company_province
+        description: |
+          {{ doc("stg_deel_public__profile__company_province") }}
+
+      - name: company_city
+        description: |
+          {{ doc("stg_deel_public__profile__company_city") }}
+
+      - name: company_zip
+        description: |
+          {{ doc("stg_deel_public__profile__company_zip") }}
+
+      - name: company_street
+        description: |
+          {{ doc("stg_deel_public__profile__company_street") }}
+
+      - name: company_timezone
+        description: |
+          {{ doc("stg_deel_public__profile__company_timezone") }}
+
+      - name: company_type
+        description: |
+          {{ doc("stg_deel_public__profile__company_type") }}
+
+      - name: company_tax_id
+        description: |
+          {{ doc("stg_deel_public__profile__company_tax_id") }}
+
+      - name: company_personal_citizen
+        description: |
+          {{ doc("stg_deel_public__profile__company_personal_citizen") }}
+
+      - name: company_personal_id_type
+        description: |
+          {{ doc("stg_deel_public__profile__company_personal_id_type") }}
+
+      - name: company_personal_id
+        description: |
+          {{ doc("stg_deel_public__profile__company_personal_id") }}
+
+      - name: deel_fee_percent
+        description: |
+          {{ doc("stg_deel_public__profile__deel_fee_percent") }}
+
+      - name: is_eor
+        description: |
+          {{ doc("stg_deel_public__profile__is_eor") }}
+
+      - name: is_auto_withdraw_enabled
+        description: |
+          {{ doc("stg_deel_public__profile__is_auto_withdraw_enabled") }}
+
+      - name: is_auto_pay_enabled
+        description: |
+          {{ doc("stg_deel_public__profile__is_auto_pay_enabled") }}
+
+      - name: is_own_shareholder
+        description: |
+          {{ doc("stg_deel_public__profile__is_own_shareholder") }}
+
+      - name: has_auto_approve_withdrawal
+        description: |
+          {{ doc("stg_deel_public__profile__has_auto_approve_withdrawal") }}
+
+      - name: is_compliance_review_confirmed
+        description: |
+          {{ doc("stg_deel_public__profile__is_compliance_review_confirmed") }}
+
+      - name: is_employee
+        description: |
+          {{ doc("stg_deel_public__profile__is_employee") }}
+
+      - name: has_company
+        description: |
+          {{ doc("stg_deel_public__profile__has_company") }}
+
+      - name: is_hris_beta_flag
+        description: |
+          {{ doc("stg_deel_public__profile__is_hris_beta_flag") }}
+
+      - name: current_onboarding_step_date
+        description: |
+          {{ doc("stg_deel_public__profile__current_onboarding_step_date") }}
+
+      - name: birth_date
+        description: |
+          {{ doc("stg_deel_public__profile__birth_date") }}
+
+      - name: pow_expiration_date
+        description: |
+          {{ doc("stg_deel_public__profile__pow_expiration_date") }}
+
+      - name: last_login
+        description: |
+          {{ doc("stg_deel_public__profile__last_login") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__profile__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__profile__updated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public__profile__archived_at") }}
+
+      - name: dashboard
+        description: |
+          {{ doc("stg_deel_public__profile__dashboard") }}
+
+      - name: company_data
+        description: |
+          {{ doc("stg_deel_public__profile__company_data") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_public__profile__data") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: email_onboarded_at
+        description: |
+          {{ doc("int_profile__email_onboarded_at") }}
+
 
   - name: int_team_profiles
     description: |
@@ -263,3 +675,338 @@ models:
         tests:
           - unique
           - not_null
+
+
+  - name: int_client_profile_to_contract_mapping
+    description: |
+      Owner: Isin Pesch
+      This table consolidates the client profiles and joins all contract_ids that a single client is associated with.
+      Hence, not each profile_id is unique.
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+        tests:
+          - not_null
+
+      - name: profile_uuid
+        description: |
+          {{ doc("stg_deel_public__profile__profile_uuid") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__profile__user_id") }}
+
+      - name: employee_external_id
+        description: |
+          {{ doc("stg_deel_public__profile__employee_external_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__profile__team_id") }}
+
+      - name: last_team_id
+        description: |
+          {{ doc("stg_deel_public__profile__last_team_id") }}
+
+      - name: last_organization_id
+        description: |
+          {{ doc("stg_deel_public__profile__last_organization_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_public__profile__company_id") }}
+
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_public__profile__address_id") }}
+
+      - name: stripe_customer_id
+        description: |
+          {{ doc("stg_deel_public__profile__stripe_customer_id") }}
+
+      - name: stripe_gb_customer_id
+        description: |
+          {{ doc("stg_deel_public__profile__stripe_gb_customer_id") }}
+
+      - name: pow_requirement_id
+        description: |
+          {{ doc("stg_deel_public__profile__pow_requirement_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+
+      - name: middle_name
+        description: |
+          {{ doc("stg_deel_public__profile__middle_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
+
+      - name: name_generated
+        description: |
+          {{ doc("stg_deel_public__profile__name_generated") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__profile__name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
+
+      - name: domain
+        description: |
+          {{ doc("stg_deel_public__profile__domain") }}
+
+      - name: domain_type
+        description: |
+          {{ doc("stg_deel_public__profile__domain_type") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public__profile__profile_type") }}
+
+      - name: pic_url
+        description: |
+          {{ doc("stg_deel_public__profile__pic_url") }}
+
+      - name: phone_number
+        description: |
+          {{ doc("stg_deel_public__profile__phone_number") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_public__profile__job_title") }}
+
+      - name: username
+        description: |
+          {{ doc("stg_deel_public__profile__username") }}
+
+      - name: signature
+        description: |
+          {{ doc("stg_deel_public__profile__signature") }}
+
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public__profile__timezone") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__profile__currency") }}
+
+      - name: citizen_country
+        description: |
+          {{ doc("stg_deel_public__profile__citizen_country") }}
+
+      - name: flags
+        description: |
+          {{ doc("stg_deel_public__profile__flags") }}
+
+      - name: signature_url
+        description: |
+          {{ doc("stg_deel_public__profile__signature_url") }}
+
+      - name: invitation_message
+        description: |
+          {{ doc("stg_deel_public__profile__invitation_message") }}
+
+      - name: advance_approval_type
+        description: |
+          {{ doc("stg_deel_public__profile__advance_approval_type") }}
+
+      - name: current_onboarding_step
+        description: |
+          {{ doc("stg_deel_public__profile__current_onboarding_step") }}
+
+      - name: first_time_invoice_review_status
+        description: |
+          {{ doc("stg_deel_public__profile__first_time_invoice_review_status") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
+
+      - name: kyc
+        description: |
+          {{ doc("stg_deel_public__profile__kyc") }}
+
+      - name: age
+        description: |
+          {{ doc("stg_deel_public__profile__age") }}
+
+      - name: age_bracket
+        description: |
+          {{ doc("stg_deel_public__profile__age_bracket") }}
+
+      - name: age_bracket_year
+        description: |
+          {{ doc("stg_deel_public__profile__age_bracket_year") }}
+
+      - name: residential_country
+        description: |
+          {{ doc("stg_deel_public__profile__residential_country") }}
+
+      - name: tax_residence_country
+        description: |
+          {{ doc("stg_deel_public__profile__tax_residence_country") }}
+
+      - name: residential_province
+        description: |
+          {{ doc("stg_deel_public__profile__residential_province") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_public__profile__city") }}
+
+      - name: street
+        description: |
+          {{ doc("stg_deel_public__profile__street") }}
+
+      - name: zip
+        description: |
+          {{ doc("stg_deel_public__profile__zip") }}
+
+      - name: legal_company_name
+        description: |
+          {{ doc("stg_deel_public__profile__legal_company_name") }}
+
+      - name: company_country
+        description: |
+          {{ doc("stg_deel_public__profile__company_country") }}
+
+      - name: company_province
+        description: |
+          {{ doc("stg_deel_public__profile__company_province") }}
+
+      - name: company_city
+        description: |
+          {{ doc("stg_deel_public__profile__company_city") }}
+
+      - name: company_zip
+        description: |
+          {{ doc("stg_deel_public__profile__company_zip") }}
+
+      - name: company_street
+        description: |
+          {{ doc("stg_deel_public__profile__company_street") }}
+
+      - name: company_timezone
+        description: |
+          {{ doc("stg_deel_public__profile__company_timezone") }}
+
+      - name: company_type
+        description: |
+          {{ doc("stg_deel_public__profile__company_type") }}
+
+      - name: company_tax_id
+        description: |
+          {{ doc("stg_deel_public__profile__company_tax_id") }}
+
+      - name: company_personal_citizen
+        description: |
+          {{ doc("stg_deel_public__profile__company_personal_citizen") }}
+
+      - name: company_personal_id_type
+        description: |
+          {{ doc("stg_deel_public__profile__company_personal_id_type") }}
+
+      - name: company_personal_id
+        description: |
+          {{ doc("stg_deel_public__profile__company_personal_id") }}
+
+      - name: deel_fee_percent
+        description: |
+          {{ doc("stg_deel_public__profile__deel_fee_percent") }}
+
+      - name: is_eor
+        description: |
+          {{ doc("stg_deel_public__profile__is_eor") }}
+
+      - name: is_auto_withdraw_enabled
+        description: |
+          {{ doc("stg_deel_public__profile__is_auto_withdraw_enabled") }}
+
+      - name: is_auto_pay_enabled
+        description: |
+          {{ doc("stg_deel_public__profile__is_auto_pay_enabled") }}
+
+      - name: is_own_shareholder
+        description: |
+          {{ doc("stg_deel_public__profile__is_own_shareholder") }}
+
+      - name: has_auto_approve_withdrawal
+        description: |
+          {{ doc("stg_deel_public__profile__has_auto_approve_withdrawal") }}
+
+      - name: is_compliance_review_confirmed
+        description: |
+          {{ doc("stg_deel_public__profile__is_compliance_review_confirmed") }}
+
+      - name: is_employee
+        description: |
+          {{ doc("stg_deel_public__profile__is_employee") }}
+
+      - name: has_company
+        description: |
+          {{ doc("stg_deel_public__profile__has_company") }}
+
+      - name: is_hris_beta_flag
+        description: |
+          {{ doc("stg_deel_public__profile__is_hris_beta_flag") }}
+
+      - name: current_onboarding_step_date
+        description: |
+          {{ doc("stg_deel_public__profile__current_onboarding_step_date") }}
+
+      - name: birth_date
+        description: |
+          {{ doc("stg_deel_public__profile__birth_date") }}
+
+      - name: pow_expiration_date
+        description: |
+          {{ doc("stg_deel_public__profile__pow_expiration_date") }}
+
+      - name: last_login
+        description: |
+          {{ doc("stg_deel_public__profile__last_login") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__profile__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__profile__updated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public__profile__archived_at") }}
+
+      - name: dashboard
+        description: |
+          {{ doc("stg_deel_public__profile__dashboard") }}
+
+      - name: company_data
+        description: |
+          {{ doc("stg_deel_public__profile__company_data") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_public__profile__data") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: email_onboarded_at
+        description: |
+          {{ doc("int_profile__email_onboarded_at") }}
+

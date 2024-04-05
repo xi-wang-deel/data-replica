@@ -1,5 +1,8 @@
 view: fact_admin_role_requests {
-  sql_table_name: dbt_postgres_rds.fact_admin_role_requests ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_admin_role_requests
+    -- if prod -- analytics.dbt_postgres_rds.fact_admin_role_requests
+    ;;
 
 ##################
 #---VIEW ADMIN---#

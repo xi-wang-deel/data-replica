@@ -24,8 +24,8 @@
     [
         "score_hq_country",
         "score_screening_status",
-        "score_edd1_review_status",
-        "score_edd2_review_status",
+        "score_cdd1_review_status",
+        "score_cdd2_review_status",
         "score_company_linkedin_url_provided",
         "score_personal_linkedin_url_provided",
         "score_company_website_url_provided",
@@ -104,15 +104,15 @@ with org_signals as (
             else 0
         end as score_screening_status,
         case
-            when edd1_review_status = 'approved' then -1
-            when edd1_review_status = 'rejected' then 1
+            when cdd1_review_status = 'approved' then -1
+            when cdd1_review_status = 'rejected' then 1
             else 0
-        end as score_edd1_review_status,
+        end as score_cdd1_review_status,
         case
-            when edd2_review_status = 'approved' then -1
-            when edd2_review_status = 'rejected' then 1
+            when cdd2_review_status = 'approved' then -1
+            when cdd2_review_status = 'rejected' then 1
             else 0
-        end as score_edd2_review_status,
+        end as score_cdd2_review_status,
         case when company_linkedin_url_provided = true then -1 else 1 end as score_company_linkedin_url_provided,
         case when personal_linkedin_url_provided = true then -1 else 1 end as score_personal_linkedin_url_provided,
         case when company_website_url_provided = true then -1 else 1 end as score_company_website_url_provided,

@@ -1,31 +1,30 @@
 version: 2
 
 models:
+  - name: stg_salesforce_deel__account_team_members
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_salesforce_deel__account_team_members
-      description:  |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Staging model for Account Team Members from Salesforce. We use this to express which team members belong to an 
-        account, and what role they have for that account specifically
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: account_id
-          tests:
-            - not_null
-          description: |
-            {{ doc("stg_salesforce_deel_accounts__account_id") }}
+      Staging model for Account Team Members from Salesforce. We use this to express which team members belong to an 
+      account, and what role they have for that account specifically
 
-        - name: account_team_member_id
-          tests:
-            - not_null
-          description: |
-            {{ doc("stg_salesforce_deel_account_team_members__account_team_member_id") }}
-        - name: team_member_role
-          description: |
-            {{ doc("stg_salesforce_deel_account_team_members__team_member_role") }}
-        - name: account_team_member_created_at
-          description: |
-            {{ doc("stg_salesforce_deel_account_team_members__account_team_member_created_at") }}
+    columns:
+      - name: account_id
+        tests:
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: account_team_member_id
+        tests:
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_account_team_members__account_team_member_id") }}
+      - name: team_member_role
+        description: |
+          {{ doc("stg_salesforce_deel_account_team_members__team_member_role") }}
+      - name: account_team_member_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_account_team_members__account_team_member_created_at") }}

@@ -67,7 +67,7 @@ shield as (
         transaction_type,
         transacted_date,
         false as is_contract_refunded_off_platform,
-        null as is_money_received_at_missing,
+        is_money_received_at_missing,
         deposit_type
     from {{ ref('int_shield_deposit_liabilities') }}
 ),

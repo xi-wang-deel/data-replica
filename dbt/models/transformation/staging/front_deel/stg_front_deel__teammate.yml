@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__teammate
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       A teammate is a Front user, a member of your company. A teammate can be available or not (determined by the boolean is_available). When a conversation is assigned to an unavailable teammate, it gets unassigned automatically to avoid it from being hidden from the other teammates.      
       Front documentation link: https://dev.frontapp.com/reference/teammates
 
     columns:
-
       - name: teammate_id
         description: |
           {{ doc("stg_front_deel_teammate__teammate_id") }}
@@ -52,4 +50,3 @@ models:
       - name: fivetran_deleted
         description: |
           {{ doc("stg_front_deel_inbox__fivetran_deleted") }}
-

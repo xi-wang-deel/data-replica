@@ -1,6 +1,9 @@
 view: fact_payroll_cycles {
   label: "Fact Payroll Cycles"
-  sql_table_name: dbt_payroll.fact_payroll_cycles ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.fact_payroll_cycles
+    -- if prod -- analytics.dbt_payroll.fact_payroll_cycles
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -66,6 +69,13 @@ view: fact_payroll_cycles {
     group_label: "ID"
     sql: ${TABLE}.payroll_legal_entity_id ;;
     description: "Identify the entity running the payroll event"
+  }
+
+  dimension: organization_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.organization_id ;;
+    description: "Client (organization) identification"
   }
 
   dimension: icp_id {
@@ -187,37 +197,44 @@ view: fact_payroll_cycles {
 
   dimension: payroll_event_type {
     type: string
-    group_label: "Payroll Information"
+    group_label: "Payroll Status"
     sql: ${TABLE}.payroll_event_type ;;
     description: "The type of payroll running. It could be HISTORICAL, PARALLEL, REGULAR or OFFCYCLE"
   }
 
   dimension: payroll_submission_status {
     type: string
-    group_label: "Payroll Information"
+    group_label: "Payroll Status"
     sql: ${TABLE}.payroll_submission_status ;;
     description: "Status of payroll submission. It could be used to identify if publishing submission on-time or late"
   }
 
   dimension: payroll_publishing_status {
     type: string
-    group_label: "Payroll Information"
+    group_label: "Payroll Status"
     sql: ${TABLE}.payroll_publishing_status ;;
     description: "Status of payroll publishing. It could be used to identify if payroll is publishing on-time or late"
   }
 
   dimension: payroll_approval_status {
     type: string
-    group_label: "Payroll Information"
+    group_label: "Payroll Status"
     sql: ${TABLE}.payroll_approval_status ;;
     description: "Status of payroll approval. It could be used to identify if payroll is being approved on-time or late"
   }
 
   dimension: payslip_publishing_status {
     type: string
-    group_label: "Payroll Information"
+    group_label: "Payroll Status"
     sql: ${TABLE}.payslip_publishing_status ;;
     description: "Status of payslip publishing. It could be used to identify if payslip is publishing on-time or late"
+  }
+
+  dimension: payment_receipt_status {
+    type: string
+    group_label: "Payroll Status"
+    sql: ${TABLE}.payment_receipt_status ;;
+    description: "Status of payment receipt. It could be used to identify if it is on-time or late"
   }
 
   dimension: payroll_submission_datediff {
@@ -248,6 +265,13 @@ view: fact_payroll_cycles {
     description: "Number of days between the first payslips publishing date and the expected date to be published"
   }
 
+  dimension: payment_receipt_datediff {
+    type: number
+    group_label: "Payroll Date Diff"
+    sql: ${TABLE}.payment_receipt_datediff ;;
+    description: "Number of days between the payment done date and the due date"
+  }
+
   dimension: days_till_expected_payroll_submission {
     type: number
     group_label: "Payroll Date Diff"
@@ -274,6 +298,13 @@ view: fact_payroll_cycles {
     group_label: "Payroll Date Diff"
     sql: ${TABLE}.days_till_expected_payslip_published ;;
     description: "Number of days left from the current date to reach the expected payslip publishing date"
+  }
+
+  dimension: days_till_expected_payment_receipt_date {
+    type: number
+    group_label: "Payroll Date Diff"
+    sql: ${TABLE}.days_till_expected_payment_receipt_date ;;
+    description: "Number of days left from the current date to due date for payment receipt"
   }
 
   dimension: hours_between_submitted_to_prm_uploaded {
@@ -390,6 +421,48 @@ view: fact_payroll_cycles {
     description: "YES if it is embedded payroll"
   }
 
+  dimension: has_payroll_milestone_due_today {
+    type: yesno
+    group_label: "Payroll Milestone Flags"
+    sql: ${TABLE}.has_payroll_milestone_due_today ;;
+    description: "YES if the cycle has at least one payroll milestone due today"
+  }
+
+  dimension: has_payroll_milestone_overdue {
+    type: yesno
+    group_label: "Payroll Milestone Flags"
+    sql: ${TABLE}.has_payroll_milestone_overdue ;;
+    description: "YES if the cycle has at least one payroll milestone overdue"
+  }
+
+  dimension: has_payment_milestone_due_today {
+    type: yesno
+    group_label: "Payroll Milestone Flags"
+    sql: ${TABLE}.has_payment_milestone_due_today ;;
+    description: "YES if the cycle has at least one payment milestone due today"
+  }
+
+  dimension: has_payment_milestone_overdue {
+    type: yesno
+    group_label: "Payroll Milestone Flags"
+    sql: ${TABLE}.has_payment_milestone_overdue ;;
+    description: "YES if the cycle has at least one payment milestone overdue"
+  }
+
+  dimension: has_milestone_due_today {
+    type: yesno
+    group_label: "Payroll Milestone Flags"
+    sql: ${TABLE}.has_payroll_milestone_due_today ;;
+    description: "YES if the cycle has at least one payroll or payment milestone due today"
+  }
+
+  dimension: has_milestone_overdue {
+    type: yesno
+    group_label: "Payroll Milestone Flags"
+    sql: ${TABLE}.has_milestone_overdue ;;
+    description: "YES if the cycle has at least one payroll or payment milestone overdue"
+  }
+
   dimension: employer_cost {
     type: number
     group_label: "Payroll Information"
@@ -437,6 +510,8 @@ view: fact_payroll_cycles {
     sql: ${TABLE}.count_client_report_contracts ;;
     description: "number of contracts in client payroll report"
   }
+
+
 
   dimension_group: cycle_start {
     type: time

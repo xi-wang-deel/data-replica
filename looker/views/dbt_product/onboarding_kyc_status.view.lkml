@@ -1,5 +1,7 @@
 view: onboarding_kyc_status {
-  sql_table_name: "DBT_PRODUCT"."ONBOARDING_KYC_STATUS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.onboarding_kyc_status
+    -- if prod -- analytics.dbt_product.onboarding_kyc_status
     ;;
 
   dimension: signup_profile_id {

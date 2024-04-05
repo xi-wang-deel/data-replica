@@ -8,7 +8,7 @@ models:
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Fabio Percivaldi
-      
+
       Staging model for tracking document submissions.
 
     columns:

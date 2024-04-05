@@ -3,7 +3,10 @@
 ## Objective: This view shows time tracking data at shift level and contract information related to it
 
 view: time_tracking_shifts {
-  sql_table_name: "DBT_DEEL_TIME_TRACKING"."DEEL_TIME_TRACKING" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_time_tracking.deel_time_tracking
+    -- if prod -- analytics.dbt_deel_time_tracking.deel_time_tracking
+    ;;
 
   dimension: shift_id {
     description:" Unique identifier of table"
@@ -16,6 +19,21 @@ view: time_tracking_shifts {
     description:"Reference to the time sheet this shift belongs"
     type: string
     sql: ${TABLE}.time_sheet_id  ;;
+  }
+
+  dimension_group: shift_created_at {
+    description:"Timestamp of the shift creation date"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.shift_created_at ;;
   }
 
   dimension_group: shift_start {

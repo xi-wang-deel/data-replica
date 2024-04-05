@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_snowflake_public__information_schema
     description: |
       Data Owner: Elijah Evans, Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       Union of three tables from three information schema (Raw, Transformation, Analytics)
 
     columns:
-
       - name: unique_key
         description: "unique key for each row"
         tests:

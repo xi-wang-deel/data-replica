@@ -1,5 +1,7 @@
 view: fact_eor_payslip_approvals {
-  sql_table_name: "DBT_EOR"."FACT_EOR_PAYSLIP_APPROVALS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_eor_payslip_approvals
+    -- if prod -- analytics.dbt_eor.fact_eor_payslip_approvals
     ;;
 
   dimension: approver_user_id {

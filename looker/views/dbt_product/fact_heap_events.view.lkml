@@ -1,5 +1,7 @@
 view: fact_heap_events {
-  sql_table_name: "DBT_PRODUCT"."FACT_HEAP_EVENTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.fact_heap_events
+    -- if prod -- analytics.dbt_product.fact_heap_events
     ;;
 
   dimension_group: event_timestamp {

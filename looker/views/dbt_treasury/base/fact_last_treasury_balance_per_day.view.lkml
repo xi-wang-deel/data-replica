@@ -1,5 +1,8 @@
 view: fact_last_treasury_balance_per_day {
-  sql_table_name: dbt_treasury.fact_last_treasury_balance_per_day ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_treasury.fact_last_treasury_balance_per_day
+    -- if prod -- analytics.dbt_treasury.fact_last_treasury_balance_per_day
+    ;;
 
 ##################
 #---VIEW ADMIN---#

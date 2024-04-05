@@ -1,4 +1,4 @@
--- stg_amplitude_events.sql
+-- stg_amplitude__events.sql
 
 {{ config(
     materialized = 'view',
@@ -10,7 +10,6 @@
 with source as (
     select *
     from {{ source('amplitude', 'events_100002313') }}
-    where event_time::date <= current_date
 ),
 
 final as (
@@ -20,6 +19,7 @@ final as (
         amplitude_id,
         device_id,
         session_id,
+        event_properties['profile_id'] as profile_id,
         user_properties['CONTRACTOR'] as contractor_profile_uuid,
         user_properties['CLIENT'] as client_profile_uuid,
         user_properties['EMPLOYEE'] as employee_profile_uuid,
@@ -70,11 +70,12 @@ final as (
         event_properties['product']::varchar as product,
         event_properties['event_product']::varchar as event_product,
         event_properties['slide_name']::varchar as slide_name,
+        event_properties['article_name']::varchar as article_name,
         event_properties['organization_id']::varchar as organization_id,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
 
         -- Booleans
-        event_properties['deel_internal']::boolean as is_deel_internal,
+        try_cast(event_properties['deel_internal']::varchar as boolean) as is_deel_internal,
 
         -- Timestamps
         event_time as event_at,

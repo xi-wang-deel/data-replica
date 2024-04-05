@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: sorted_payment_intent
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
@@ -37,14 +36,13 @@ models:
       - name: customer_id
         description: |
           {{ doc("stripe_sorted__payment_intent_customer_id") }}
-  
 
   - name: sorted_subscription_history
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Subscriptions allow you to charge a customer on a recurring basis.
       Please note that the more recent subscription_history table replaced the subscription table, so the source used in this model depends on which one you have.
 
@@ -101,13 +99,12 @@ models:
         description: |
           {{ doc("stripe_sorted__subscription_history_ended_at") }}
 
-
   - name: sorted_invoice
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Table storing sorted invoice records from Stripe.
 
     columns:
@@ -182,14 +179,12 @@ models:
         description: |
           {{ doc("stripe_sorted__invoice_finalized_at") }}
 
-
-
   - name: sorted_subscription_item
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Table storing sorted subscription item records from Stripe.
 
     columns:
@@ -223,7 +218,6 @@ models:
       - name: created_at
         description: |
           {{ doc("stripe_sorted__subscription_item_created_at") }}
-
 
   - name: sorted_plan
     description: |
@@ -278,9 +272,9 @@ models:
   - name: sorted_business
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       This model is for storing the Sorted business data.
 
     columns:
@@ -419,13 +413,12 @@ models:
         description: |
           {{ doc("sorted_public__address") }}
 
-
   - name: sorted_tax_service_billing
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       This model is for storing the Sorted tax service billings.
 
     columns:
@@ -559,12 +552,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("sorted_public__updated_at") }}
-  
 
   - name: sorted_tax_registration
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       This model is for storing the Sorted tax registration forms.
@@ -624,7 +616,7 @@ models:
   - name: sorted_auth_user
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       This model is for storing the Sorted user data.
@@ -680,16 +672,15 @@ models:
       - name: date_joined
         description: |
           {{ doc("sorted_public__date_joined") }}
-  
 
   - name: sorted_expenses
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
       Slack Channel ID: C0609TD9C6N
-      
+
       Dev Owner: Victor Lombardi, Contractor Sorted team
-      
+
       This table stores expenses that are imported/inserted into the platform by the user and the transformation for exchange rates.
 
     columns:

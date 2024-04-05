@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_deel_public__g2n_report_items_variances
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table stores g2n report items variances and related information. 
+
+    columns:
+      - name: g2n_report_item_variance_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__g2n_report_item_variance_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__contract_id") }}
+
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__g2n_report_item_id") }}
+
+      - name: last_g2n_report_item_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__last_g2n_report_item_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__payroll_event_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__payroll_report_column_id") }}
+
+      - name: category
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__category") }}
+
+      - name: difference
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__difference") }}
+
+      - name: label
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__label") }}
+
+      - name: last_value
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__last_value") }}
+
+      - name: percentual_difference
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__percentual_difference") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__status") }}
+
+      - name: subcategory
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__subcategory") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variances__updated_at") }}

@@ -6,7 +6,7 @@ models:
       Data Owner: Petter Premberg
 
       Staging model for Sendgrid email events (sends, opens, bounces etc). One row per event, can be tied together 
-      using message_id 
+      using message_id
 
     columns:
       - name: email_event_id

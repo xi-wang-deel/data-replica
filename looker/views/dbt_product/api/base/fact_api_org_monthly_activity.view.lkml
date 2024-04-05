@@ -1,5 +1,8 @@
 view: fact_api_org_monthly_activity {
-  sql_table_name: dbt_deel_api.fact_api_org_monthly_activity ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_api.fact_api_org_monthly_activity
+    -- if prod -- analytics.dbt_deel_api.fact_api_org_monthly_activity
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -58,10 +61,10 @@ view: fact_api_org_monthly_activity {
     sql: ${TABLE}.organization_id||${TABLE}.activity_month ;;
   }
 
-  dimension: has_active_contract {
+  dimension: has_active_api_usage {
     type: yesno
-    sql: ${fact_organization_activity.h_total_contracts_active} > 0 ;;
-    description: "yes if organization has active contracts for the month"
+    sql: ${TABLE}.has_active_api_usage  ;;
+    description: "Flag whether the organization has active usage of Deel API"
   }
 
   dimension: is_org_actively_using_api {
@@ -98,12 +101,6 @@ view: fact_api_org_monthly_activity {
 ##################
 
 #{
-
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
-  }
 
   measure: count_active_using_api_organization {
     type: count_distinct

@@ -78,13 +78,6 @@ view: +monthly_fintech_margin {
     value_format_name: currency_value_format
   }
 
-  measure: fintech_margin_per_payment {
-    type: number
-    sql: ${sum_margin_usd} / ${count_transactions} ;;
-    description: "sum_margin_usd / count_transactions"
-    value_format_name: currency_value_format
-  }
-
   measure: sum_fx_final_usd_amount {
     type: sum
     sql: ${TABLE}.fx_final_usd_amount ;;
@@ -96,6 +89,28 @@ view: +monthly_fintech_margin {
     type: sum
     sql: ${TABLE}.count_transactions ;;
     description: "Number of transactions. It counts transaction_id for contractor withdrawals and Deel Cards, invoice_id for payin and intercompany_transaction_id for intercompany"
+  }
+
+  measure: fintech_revenue_per_payment {
+    type: number
+    group_label: "Sum USD - Per Payment"
+    sql: ${sum_revenue_usd} / ${count_transactions} ;;
+    description: "sum_revenue_usd / count_transactions"
+    value_format: "$0.00"
+  }
+  measure: fintech_cost_per_payment {
+    type: number
+    group_label: "Sum USD - Per Payment"
+    sql: ${sum_cost_usd} / ${count_transactions} ;;
+    description: "sum_cost_usd / count_transactions"
+    value_format: "$0.00"
+  }
+  measure: fintech_margin_per_payment {
+    type: number
+    group_label: "Sum USD - Per Payment"
+    sql: ${sum_margin_usd} / ${count_transactions} ;;
+    description: "sum_margin_usd / count_transactions"
+    value_format: "$0.00"
   }
 #}
 

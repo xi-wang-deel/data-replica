@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: int_product_activations
     description: |
       Data Owner: Elijah Evans, Analytics Engineering Team
@@ -19,12 +18,12 @@ models:
           - not_null
 
   - name: int_platform_product_adoption_metrics
-    description:  |
-        Data Owner: Javier Diez, Platform & HR
-        Slack Channel ID: C053J8H89K2
-        Dev Owner: None
-        
-        This model is for storing the number of platform products activated over time.
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C053J8H89K2
+      Dev Owner: None
+
+      This model is for storing the number of platform products activated over time.
 
     columns:
       - name: unique_key
@@ -89,5 +88,3 @@ models:
       - name: total_termination_letters
         description: |
           {{ doc("int_platform_product_adoption_metrics__total_termination_letters") }}
-
-

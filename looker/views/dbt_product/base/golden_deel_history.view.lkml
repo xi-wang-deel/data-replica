@@ -1,6 +1,8 @@
 view: golden_deel_history {
-  sql_table_name: dbt_product.golden_deel_history ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.golden_deel_history
+    -- if prod -- analytics.dbt_product.golden_deel_history
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################

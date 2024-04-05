@@ -1,5 +1,8 @@
 view: dim_deel_employment_entities {
-  sql_table_name: "DBT_PAYROLL"."DIM_PAYROLL_ENTITIES" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.dim_payroll_entities
+    -- if prod -- analytics.dbt_payroll.dim_payroll_entities
+    ;;
 
   dimension: country_code {
     type: string

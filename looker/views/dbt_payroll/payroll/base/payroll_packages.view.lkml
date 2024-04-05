@@ -1,6 +1,8 @@
 view: payroll_packages {
-  sql_table_name: "DBT_PAYROLL"."PAYROLL_PACKAGES"
-  ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.payroll_packages
+    -- if prod -- analytics.dbt_payroll.payroll_packages
+    ;;
 
 ##################
 #---PARAMETERS---#

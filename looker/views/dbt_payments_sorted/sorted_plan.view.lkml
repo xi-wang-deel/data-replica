@@ -1,6 +1,8 @@
 view: sorted_plan {
-  sql_table_name: "DBT_STRIPE_SORTED"."SORTED_PLAN"
-  ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_stripe_sorted.sorted_plan
+    -- if prod -- analytics.dbt_stripe_sorted.sorted_plan
+    ;;
 
   dimension: active {
     type: yesno

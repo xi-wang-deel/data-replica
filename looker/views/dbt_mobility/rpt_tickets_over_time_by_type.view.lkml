@@ -1,5 +1,7 @@
 view: mobility_tickets_over_time_by_type {
-  sql_table_name: "DBT_MOBILITY"."RPT_TICKETS_OVER_TIME_BY_TYPE"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_mobility.rpt_tickets_over_time_by_type
+        -- if prod -- analytics.dbt_mobility.rpt_tickets_over_time_by_type
     ;;
 
   dimension: unique_key {
@@ -18,6 +20,11 @@ view: mobility_tickets_over_time_by_type {
   dimension: applicant_id {
     type: string
     sql: ${TABLE}."APPLICANT_ID" ;;
+  }
+
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
   dimension_group: created {
@@ -77,6 +84,16 @@ view: mobility_tickets_over_time_by_type {
   dimension: reporter_name {
     type: string
     sql: ${TABLE}."REPORTER_NAME" ;;
+  }
+
+  dimension: agent_name {
+    type: string
+    sql: ${TABLE}."AGENT_NAME" ;;
+  }
+
+  dimension: agent_email {
+    type: string
+    sql: ${TABLE}."AGENT_EMAIL" ;;
   }
 
 #### MEASURES ####

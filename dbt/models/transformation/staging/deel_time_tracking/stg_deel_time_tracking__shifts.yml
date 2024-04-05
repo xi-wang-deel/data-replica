@@ -4,12 +4,12 @@ models:
   - name: stg_deel_time_tracking__shifts
     description: |
       Data Owner: Luiza Milene, EOR Data team
-      
+
       Slack Channel ID: C05C6K760TA      
 
       DEV Owner: EOR Engineering
 
-      This model holds all the information of a shift 
+      This model holds all the information of a shift
 
     columns:
       - name: shift_id

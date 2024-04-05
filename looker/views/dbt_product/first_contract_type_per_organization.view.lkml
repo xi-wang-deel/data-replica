@@ -1,5 +1,8 @@
 view: first_contract_type_per_organization {
-  sql_table_name: "DBT_PRODUCT"."FIRST_CONTRACT_TYPE_PER_ORGANIZATION" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.first_contract_type_per_organization
+    -- if prod -- analytics.dbt_product.first_contract_type_per_organization
+    ;;
 
   dimension: organization_id {
     type: number

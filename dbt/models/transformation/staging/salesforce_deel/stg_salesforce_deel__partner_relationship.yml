@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__partner_relationship
+    description: |
+      Data Owner: Kevyn Borges, GTM Data Analytics 
+
+      Slack Channel ID: C04SEHYPA85
+
+      Staging model dedicated for the partnerships relationships. Previously this whole relationship was implemented by Data but for a better
+      organization and management by the Partnerships team, it's moved now to a dedicated object in Salesforce that generates a unique
+      table concentrating the whole partner relationship.
+
+    columns:
+      - name: partner_relantionship_id
+        tests:
+          - not_null
+          - unique
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_relantionship_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__owner_id") }}
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__created_by_id") }}
+
+      - name: last_modified_by_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__last_modified_by_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__account_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__opportunity_id") }}
+
+      - name: partner_account_owner_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_manager_id") }}
+
+      - name: partner_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_id") }}
+
+      - name: partner_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_id") }}
+
+      - name: partner_channel
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_channel") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_lead_source") }}
+
+      - name: partner_priority
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_priority") }}
+
+      - name: qualifying_source_category
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__qualifying_source_category") }}
+
+      - name: partner_type
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_type") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__type") }}
+
+      - name: partner_sub_channel
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_sub_channel") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__created_date") }}
+
+      - name: last_modified_date
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__last_modified_date") }}
+
+      - name: is_partner_qualifying_source
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__is_partner_qualifying_source") }}
+
+      - name: partner_attribution_value
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
+
+      - name: partner_manager_attribution_value
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}

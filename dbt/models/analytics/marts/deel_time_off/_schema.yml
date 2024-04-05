@@ -1,14 +1,13 @@
 version: 2
 
-
 models:
   - name: time_off_requests
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C05B5SLE8CX
       Dev Owner: None
-      
-      Description: Mart table with individual time off requests and associated information about the request. 
+
+      Description: Mart table with individual time off requests and associated information about the request.
 
     columns:
       - name: time_off_id
@@ -110,13 +109,12 @@ models:
       - name: updated_at
         description: ""
 
-
   - name: time_off_policies
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
-      Description: Mart table with individual time off policies and associated information about the policies. 
+
+      Description: Mart table with individual time off policies and associated information about the policies.
 
     columns:
       - name: time_off_policies_id
@@ -126,12 +124,12 @@ models:
           - not_null
 
   - name: time_off_activity
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        An organizational activity model for Time Off
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      An organizational activity model for Time Off
 
     columns:
       - name: time_off_activity_id

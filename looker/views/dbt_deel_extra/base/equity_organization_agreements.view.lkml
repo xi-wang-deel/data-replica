@@ -1,5 +1,8 @@
 view: equity_organization_agreements {
-  sql_table_name: dbt_deel_extra.equity_organization_agreements ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_extra.equity_organization_agreements
+    -- if prod -- analytics.dbt_deel_extra.equity_organization_agreements
+    ;;
 
 ##################
 #---VIEW ADMIN---#

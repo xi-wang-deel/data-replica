@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_employment__global_ledger_logs
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: GP experience
-        
-        Staging model for employment.global_ledger_logs database
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: GP experience
+
+      Staging model for employment.global_ledger_logs database
 
     columns:
       - name: global_ledger_log_id

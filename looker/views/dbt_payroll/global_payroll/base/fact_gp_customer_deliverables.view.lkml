@@ -1,6 +1,9 @@
 view: fact_gp_customer_deliverables {
   label: "fact_gp_customer_deliverables"
-  sql_table_name: dbt_payroll.fact_gp_customer_deliverables ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.fact_gp_customer_deliverables
+    -- if prod -- analytics.dbt_payroll.fact_gp_customer_deliverables
+    ;;
 
 ##################
 #---VIEW ADMIN---#

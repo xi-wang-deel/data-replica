@@ -7,4 +7,4 @@ sources:
       - name: events_100002313
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }

@@ -1,5 +1,8 @@
 view: fact_ba_benefits {
-  sql_table_name: "DBT_EOR"."FACT_BA_BENEFITS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_ba_benefits
+    -- if prod -- analytics.dbt_eor.fact_ba_benefits
+    ;;
 
   dimension: ba_contract_benefit_id {
     type: string
@@ -270,6 +273,16 @@ view: fact_ba_benefits {
     type: string
     sql: ${TABLE}."STATUS" ;;
   }
+  dimension: is_client_selected_provider_administered_by_deel {
+    type: yesno
+    sql: ${TABLE}.is_client_selected_provider_administered_by_deel ;;
+    description: "Flag indicates if provider is administered by Deel in BanAdmin."
+  }
+  dimension: is_employee_selected_provider_administered_by_deel {
+    type: yesno
+    sql: ${TABLE}.is_employee_selected_provider_administered_by_deel ;;
+    description: "Flag indicates if provider is administered by Deel in BanAdmin."
+  }
   dimension_group: updated {
     hidden: yes
     type: time
@@ -279,6 +292,16 @@ view: fact_ba_benefits {
   dimension: deel_se_configured_health {
     type:  string
     sql: case when ${client_selected_provider_name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
+  }
+  dimension: client_selected_provider_currency {
+    type:  string
+    sql: ${TABLE}.client_selected_provider_currency ;;
+    description: "Plan cost currency configured for a provider selected by client."
+  }
+  dimension: employee_selected_provider_currency {
+    type:  string
+    sql: ${TABLE}.employee_selected_provider_currency ;;
+    description: "Plan cost currency configured for a provider selected by employee."
   }
   measure: benefit_count {
     type: count

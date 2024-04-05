@@ -1,5 +1,7 @@
 view: eor_contract_history {
-  sql_table_name: "DBT_EOR"."EOR_CONTRACT_HISTORY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.eor_contract_history
+    -- if prod -- analytics.dbt_eor.eor_contract_history
     ;;
 
   dimension: employee_address_changed {

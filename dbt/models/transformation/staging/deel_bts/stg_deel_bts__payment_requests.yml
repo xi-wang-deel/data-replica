@@ -4,9 +4,9 @@ models:
   - name: stg_deel_bts__payment_requests
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: 
 
       Staging model for the deel_bts.paymentrequests source.

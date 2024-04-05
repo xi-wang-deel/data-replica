@@ -1,5 +1,8 @@
 view: salesforce_accounts {
-  sql_table_name: "DBT_MARKETING"."SALESFORCE_ACCOUNTS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.salesforce_accounts
+    -- if prod -- analytics.dbt_marketing.salesforce_accounts
+    ;;
 
   dimension: account_alliance_manager_id {
     group_label: "IDs"

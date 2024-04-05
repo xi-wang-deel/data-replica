@@ -83,6 +83,7 @@ with final as (
         healthinsurancelastingestat as health_insurance_last_ingest_at,
 
         iff(was_migrated_to_gp = true, coalesce(migrated_at, updatedat), null) as migrated_to_gp_at,
+        resubmitted_at,
         createdat as created_at,
         updatedat as updated_at,
         refunded_off_platform_at

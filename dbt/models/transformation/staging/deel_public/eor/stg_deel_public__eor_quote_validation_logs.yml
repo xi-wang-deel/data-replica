@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__eor_quote_validation_logs
-    description:  |
-        Data Owner: Mikael Alafriz, EOR Data Team
-        Slack Channel ID: C05C6K760TA
-        Dev Owner: None
-        
-        Contains logs of AI checks for Job Title and Job Scope during EOR contract creation
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: None
+
+      Contains logs of AI checks for Job Title and Job Scope during EOR contract creation
 
     columns:
-
       - name: eor_quote_validation_log_id
         description: |
           {{ doc("stg_deel_public__eor_quote_validation_logs__eor_quote_validation_log_id") }}
@@ -30,6 +28,8 @@ models:
       - name: eor_contract_id
         description: |
           {{ doc("stg_deel_public__eor_quote_validation_logs__eor_contract_id") }}
+        tests:
+          - unique
 
       - name: is_expired
         description: |

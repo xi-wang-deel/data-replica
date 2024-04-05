@@ -26,7 +26,7 @@ class GithubUtils:
         """
         try:
             """Create a GitHub instance"""
-            g = Github(auth=auth_token)
+            g = Github(auth_token)
 
             """Get the repository"""
             repository = g.get_repo(github_repository)
@@ -116,12 +116,14 @@ class GithubUtils:
             blobs = []
 
             try:
-                for filename in self.filenames:
-                    blob = self.repository.create_git_blob(
-                        content=filename,
-                        encoding='utf-8')
+                for file_path in self.filenames:
+                    with open(file_path, "r") as file:
+                        content = file.read()
+                        blob = self.repository.create_git_blob(
+                            content=content,
+                            encoding='utf-8')
 
-                    blobs.append(blob)
+                        blobs.append(blob)
 
                 return blobs
 

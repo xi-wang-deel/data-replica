@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__eor_quote_rejections
     description: |
       Data Owner: Charles Verrell, EOR
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR
@@ -35,7 +34,7 @@ models:
       - name: rejection_reason
         description: |
           {{ doc("stg_deel_public__eor_quote_rejections__rejection_reason") }}
-      
+
       - name: rejection_message
         description: |
           {{ doc("stg_deel_public__rejection_message") }}

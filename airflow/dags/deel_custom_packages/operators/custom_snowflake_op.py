@@ -1,4 +1,5 @@
 from airflow.models.baseoperator import BaseOperator
+
 # from jinja2 import Environment, FileSystemLoader
 # import os
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
@@ -23,7 +24,8 @@ class CustomSnowflakeOperator(BaseOperator):
         #     ).get_template(self.query.split("/")[-1])
         #     self.query = context["task"].xcom_pull(context=context, task_ids=self.query)
 
-        with snowflake_connection() as con:
-            for qry in self.query.split(";"):
-                print(qry)
-                con.cursor().execute(qry)
+        if self.query:
+            with snowflake_connection() as con:
+                for qry in self.query.split(";"):
+                    print(qry)
+                    con.cursor().execute(qry)

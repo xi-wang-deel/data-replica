@@ -192,9 +192,9 @@ dispute_duration_1 as (
     from
         {{ source('deel_public', 'profileevents') }}
     where
-        type in ('kyc.edd1.approved', 'disputes.dispute_raised')
+        type in ('kyc.cdd1.approved', 'disputes.dispute_raised')
     qualify
-        createdat <= max(case when type = 'kyc.edd1.approved' then createdat end) over (partition by profileid)
+        createdat <= max(case when type = 'kyc.cdd1.approved' then createdat end) over (partition by profileid)
         and count(case when type = 'disputes.dispute_raised' then 1 end) over (partition by profileid) >= 1
     order by 1 desc
 ),
@@ -202,9 +202,9 @@ dispute_duration_1 as (
 dispute_duration_2 as (
     select
         profileid,
-        max(case when type = 'kyc.edd1.approved' then createdat end) as edd1_approval_date,
+        max(case when type = 'kyc.cdd1.approved' then createdat end) as cdd1_approval_date,
         max(case when type = 'disputes.dispute_raised' then createdat end) as dispute_raised_date,
-        datediff(hours, dispute_raised_date, edd1_approval_date) / 24 as days_from_dispute_to_edd1_approval
+        datediff(hours, dispute_raised_date, cdd1_approval_date) / 24 as days_from_dispute_to_cdd1_approval
     from dispute_duration_1
     group by 1
     having dispute_raised_date is not null
@@ -274,6 +274,16 @@ onboarding_status as (
         profile_id,
         current_step as onboarding_status
     from {{ ref('int_signup_and_onboarding_pivoted') }}
+),
+
+tags as (
+
+    select
+        profile_id,
+        array_agg(tag_name) as profile_current_admin_tags
+    from {{ ref('product_admin_tags') }}
+    where profile_id is not null
+    group by 1
 )
 
 
@@ -363,8 +373,8 @@ select distinct
         and is_opportunity_with_that_domain = false
         and is_first_profile_with_domain = true, true, false
     ) as is_self_signup,
-    dd2.days_from_dispute_to_edd1_approval,
-    dd2.edd1_approval_date,
+    dd2.days_from_dispute_to_cdd1_approval,
+    dd2.cdd1_approval_date,
     fci.first_client_invoice_at,
     cea.last_email_login_at,
     eo.email_onboarded_at, -- for clients and contractors
@@ -396,7 +406,8 @@ select distinct
     dc.profile_id is not null as is_deel_community_user,
     dop.is_deel_hr_enabled,
     dop.is_global_payroll_enabled,
-    ea.contractor_id is not null as is_eligible_for_advance
+    ea.contractor_id is not null as is_eligible_for_advance,
+    tg.profile_current_admin_tags
 from
     {{ ref('stg_deel_public__profile') }} as bp
     -- Clients
@@ -449,3 +460,5 @@ from
         on bp.profile_id = eo.profile_id
     left join onboarding_status as os
         on bp.profile_id = os.profile_id
+    left join tags as tg
+        on bp.profile_id = tg.profile_id

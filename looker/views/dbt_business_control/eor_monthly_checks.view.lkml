@@ -1,6 +1,8 @@
 view: eor_monthly_checks {
-    sql_table_name: "DBT_BUSINESS_CONTROL"."EOR_MONTHLY_CHECKS"
-      ;;
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_business_control.eor_monthly_checks
+        -- if prod -- analytics.dbt_business_control.eor_monthly_checks
+        ;;
 
     dimension_group: analyzed_month {
       type: time

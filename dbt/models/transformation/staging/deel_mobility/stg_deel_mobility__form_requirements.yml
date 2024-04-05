@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__form_requirements
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala Mobility Team
+        
+        Table that contains all form requirements
+
+    columns:
+      - name: country_requirement_process_id
+        description: |
+          {{ doc("stg_deel_mobility__country_requirement_processes__country_requirement_process_id") }}
+
+      - name: form_id
+        description: |
+          {{ doc("stg_deel_mobility__form_requirements__form_id") }}
+
+      - name: form_requirement_id
+        description: |
+          {{ doc("stg_deel_mobility__form_requirements__form_requirement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: process_status_id
+        description: |
+          {{ doc("stg_deel_mobility__process_statuses__process_status_id") }}
+
+      - name: user_type
+        description: |
+          {{ doc("stg_deel_mobility__form_requirements__user_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__form_requirements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__form_requirements__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__form_requirements___fivetran_synced") }}

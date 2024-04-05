@@ -284,6 +284,14 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, count_orgs_new]
   }
 
+  measure: count_orgs_active_contracts {
+    group_label: "Organization Measures"
+    description: "Count of organizations that had an active contract - counted per month"
+    type: count_distinct
+    sql:  case when ${TABLE}.contracts_active is not null then ${organization_id} end;;
+    drill_fields: [detail*, count_orgs_active_contracts]
+  }
+
 
 #}
 

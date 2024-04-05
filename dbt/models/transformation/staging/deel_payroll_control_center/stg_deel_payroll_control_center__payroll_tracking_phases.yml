@@ -4,13 +4,12 @@ models:
   - name: stg_deel_payroll_control_center__payroll_tracking_phases
     description: |
       Data Owner: Joao Ducatti, Payroll Data Team
-      
+
       Dev Owner: Achillefs Michos, PCC Eng Lead
 
       This model is for storing the source records for the deel_payroll_control_center.payroll_tracking_phases table.
 
     columns:
-
       - name: pcc_payroll_tracking_phase_id
         description: "Unique key"
         tests:

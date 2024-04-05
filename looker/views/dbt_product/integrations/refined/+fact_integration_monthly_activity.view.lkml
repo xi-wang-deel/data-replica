@@ -30,6 +30,8 @@ view: +fact_integration_monthly_activity {
       integration_name,
       integration_category,
       integration_built_by,
+      integration_managed_by,
+      build_method,
       is_active,
       activity_month_date,
       first_active_month_date,
@@ -59,14 +61,8 @@ view: +fact_integration_monthly_activity {
 
   dimension: is_integration_deleted {
     type: yesno
-    sql: iff(${TABLE}.deleted_month is null, true, false) ;;
+    sql: ${TABLE}.deleted_month is not null ;;
     description: "Flag the integration ends up deleted"
-  }
-
-  dimension: has_active_contract {
-    type: yesno
-    sql: ${fact_organization_activity.h_total_contracts_active} > 0 ;;
-    description: "yes if organization has active contracts for the month"
   }
 
 #}
@@ -92,6 +88,7 @@ view: +fact_integration_monthly_activity {
   }
 
   measure: count_active_deel_built_integrations {
+    group_label: "Deel Built Integrations"
     type: count_distinct
     sql: ${integration_id} ;;
     filters: [is_active: "yes", is_deel_built_integration: "yes"]
@@ -100,6 +97,7 @@ view: +fact_integration_monthly_activity {
   }
 
   measure: count_active_partner_built_integrations {
+    group_label: "Partner Built Integrations"
     type: count_distinct
     sql: ${integration_id} ;;
     filters: [is_active: "yes", is_partner_built_integration: "yes"]
@@ -122,7 +120,8 @@ view: +fact_integration_monthly_activity {
     description: "Count unique organizations with active integrations."
   }
 
-  measure: count_organizations_with_active_deel_built_integrations {
+  measure: count_orgs_with_active_deel_built_integrations {
+    group_label: "Deel Built Integrations"
     type: count_distinct
     sql: ${organization_id} ;;
     filters: [is_active: "yes", is_deel_built_integration: "yes"]
@@ -130,12 +129,125 @@ view: +fact_integration_monthly_activity {
     description: "Count unique organizations with active deel-built integrations."
   }
 
-  measure: count_organizations_with_active_partner_built_integrations {
+  measure: count_orgs_with_active_partner_built_integrations {
+    group_label: "Partner Built Integrations"
     type: count_distinct
     sql: ${organization_id} ;;
     filters: [is_active: "yes", is_partner_built_integration: "yes"]
     drill_fields: [detail*]
     description: "Count unique organizations with active partner-built integrations."
+  }
+
+  # deel built integrations by category
+
+  measure: count_orgs_with_active_deel_built_accounting_integrations {
+    group_label: "Deel Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_deel_built_integration: "yes", integration_category: "accounting"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active deel-built accounting integrations."
+  }
+
+  measure: count_orgs_with_active_deel_built_ats_integrations {
+    group_label: "Deel Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_deel_built_integration: "yes", integration_category: "ats"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active deel-built ats integrations."
+  }
+
+  measure: count_orgs_with_active_deel_built_equity_integrations {
+    group_label: "Deel Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_deel_built_integration: "yes", integration_category: "equity"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active deel-built equity integrations."
+  }
+
+  measure: count_orgs_with_active_deel_built_expense_management_integrations {
+    group_label: "Deel Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_deel_built_integration: "yes", integration_category: "expense management"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active deel-built expense management integrations."
+  }
+
+  measure: count_orgs_with_active_deel_built_hris_integrations {
+    group_label: "Deel Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_deel_built_integration: "yes", integration_category: "hris"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active deel-built hris integrations."
+  }
+
+  measure: count_orgs_with_active_deel_built_sso_integrations {
+    group_label: "Deel Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_deel_built_integration: "yes", integration_category: "sso"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active deel-built sso integrations."
+  }
+
+  # partner built integrations by category
+
+  measure: count_orgs_with_active_partner_built_accounting_integrations {
+    group_label: "Partner Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_partner_built_integration: "yes", integration_category: "accounting"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active partner-built accounting integrations."
+  }
+
+  measure: count_orgs_with_active_partner_built_ats_integrations {
+    group_label: "Partner Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_partner_built_integration: "yes", integration_category: "ats"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active partner-built ats integrations."
+  }
+
+  measure: count_orgs_with_active_partner_built_equity_integrations {
+    group_label: "Partner Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_partner_built_integration: "yes", integration_category: "equity"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active partner-built equity integrations."
+  }
+
+  measure: count_orgs_with_active_partner_built_expense_management_integrations {
+    group_label: "Partner Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_partner_built_integration: "yes", integration_category: "expense management"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active partner-built expense management integrations."
+  }
+
+  measure: count_orgs_with_active_partner_built_hris_integrations {
+    group_label: "Partner Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_partner_built_integration: "yes", integration_category: "hris"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active partner-built hris integrations."
+  }
+
+  measure: count_orgs_with_active_partner_built_sso_integrations {
+    group_label: "Partner Built Integrations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_active: "yes", is_partner_built_integration: "yes", integration_category: "sso"]
+    drill_fields: [detail*]
+    description: "Count unique organizations with active partner-built sso integrations."
   }
 
 #}

@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__eor_contracts
     description: |
       Data Owner: Charles Verrell, EOR Team
-      
+
       Slack Channel ID: C05C6K760TA
 
       This model is for staging the records of the EOR Contract source.
@@ -26,143 +26,143 @@ models:
           {{ doc("deel_public_eor_contracts__employee_contract_id") }}
 
       - name: employee_profile_id
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__employee_profile_id") }}
 
       - name: eor_id
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__eor_id") }}
 
       - name: health_plan_id
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__health_plan_id") }}
 
       - name: refund_method_id
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__refund_method_id") }}
 
       - name: resignation_letter_template_id
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__resignation_letter_template_id") }}
 
       - name: quote_requested_at
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__quote_requested_at") }}
 
       - name: quote_responded_at
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__quote_responded_at") }}
 
       - name: start_date
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__start_date") }}
 
       - name: exclusivity_end
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__exclusivity_end") }}
 
       - name: employment_country
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__eor_employment_country") }}
 
       - name: employment_state
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__employment_state") }}
 
       - name: first_month_employer_cost
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__first_month_employer_cost") }}
 
       - name: first_month_salary
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__first_month_salary") }}
 
       - name: signing_bonus
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__signing_bonus") }}
 
       - name: deposit_months
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__deposit_months") }}
 
       - name: has_work_visa
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__has_work_visa") }}
 
       - name: was_migrated_to_gp
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__was_migrated_to_gp") }}
 
       - name: quote
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__quote") }}
 
       - name: created_at
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__eor_contract_created_at") }}
 
       - name: updated_at
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__eor_contract_updated_at") }}
 
       - name: quote_start_date
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__quote_start_date") }}
 
       - name: sign_fees
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__sign_fees") }}
 
       - name: data
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__data") }}
 
       - name: ending_type
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__ending_type") }}
 
       - name: ending_additional_info
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__ending_additional_info") }}
 
       - name: ending_approval_status
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__ending_approval_status") }}
 
       - name: ending_approved_at
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__ending_approved_at") }}
 
       - name: end_date_confirmed_at
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__end_date_confirmed_at") }}
 
       - name: ending_documents_confirmed_at
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__ending_documents_confirmed_at") }}
 
       - name: ending_final_payment_confirmed_at
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__ending_final_payment_confirmed_at") }}
 
       - name: completed_onboarding
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__completed_onboarding") }}
 
       - name: payroll_eligible
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__payroll_eligible") }}
 
       - name: resignation_letteratt_achment
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__resignation_letteratt_achment") }}
 
       - name: resignation_letter_signed_at
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__resignation_letter_signed_at") }}
 
       - name: resignation_letter_signature
-        description: | 
+        description: |
           {{ doc("deel_public_eor_contracts__resignation_letter_signature") }}
 
       - name: cancellation_reason
@@ -188,3 +188,7 @@ models:
       - name: refunded_off_platform_at
         description: |
           {{ doc("deel_public_eor_contracts__refunded_off_platform_at") }}
+
+      - name: resubmitted_at
+        description: |
+          {{ doc("deel_public_eor_contracts__resubmitted_at") }}

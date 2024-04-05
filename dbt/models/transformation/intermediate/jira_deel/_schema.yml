@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: int_jira_deel__changelogs
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
 
       DEV Owner: N/A
@@ -56,7 +55,7 @@ models:
   - name: int_jira_deel__issues
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
 
       DEV Owner: N/A
@@ -295,6 +294,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gtm_rollout_plan") }}
 
+      - name: gtm_product_feature
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_feature") }}
+
+      - name: gtm_this_ticket_is_related_to
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_this_ticket_is_related_to") }}
+
       - name: gtm_product_director
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_director") }}
@@ -302,6 +309,54 @@ models:
       - name: gtm_product_ops_manager
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_ops_manager") }}
+
+      - name: gtm_pmm
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_pmm") }}
+
+      - name: gtm_product_ops_pf
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_pf") }}
+
+      - name: gtm_product_head
+        description: |
+          {{ doc("int_jira_deel__gtm_product_head") }}
+
+      - name: gtm_product_ops_gtm
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_gtm") }}
+
+      - name: gtm_product_ops_pf
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_pf") }}
+
+      - name: gtm_product_data_analyst
+        description: |
+          {{ doc("int_jira_deel__gtm_product_data_analyst") }}
+
+      - name: gtm_engineering_manager
+        description: |
+          {{ doc("int_jira_deel__gtm_engineering_manager") }}
+
+      - name: gtm_engineering_director
+        description: |
+          {{ doc("int_jira_deel__gtm_engineering_director") }}
+
+      - name: gtm_lead_product_ops
+        description: |
+          {{ doc("int_jira_deel__gtm_lead_product_ops") }}
+
+      - name: gtm_product_designer
+        description: |
+          {{ doc("int_jira_deel__gtm_product_designer") }}
+
+      - name: gtm_lead_designer
+        description: |
+          {{ doc("int_jira_deel__gtm_lead_designer") }}
+
+      - name: gtm_design_director
+        description: |
+          {{ doc("int_jira_deel__gtm_design_director") }}
 
       - name: gtm_success_metric
         description: |
@@ -321,7 +376,7 @@ models:
 
       - name: gtm_who_is_impacted_additional_details
         description: |
-          {{ doc("int_jira_deel_issues__gtm_who_is_impacted_additional_details") }}      
+          {{ doc("int_jira_deel_issues__gtm_who_is_impacted_additional_details") }}
 
       - name: gtm_who_is_not_impacted
         description: |
@@ -589,7 +644,7 @@ models:
 
       - name: pf_description
         description: |
-         {{ doc("int_jira_deel_issues__pf_description") }}
+          {{ doc("int_jira_deel_issues__pf_description") }}
 
       - name: pf_desired_solution
         description: |
@@ -665,7 +720,7 @@ models:
 
       - name: pf_times_duedate_updated
         description: |
-          {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}    
+          {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}
 
       - name: pci_interview_type
         description: |
@@ -721,7 +776,7 @@ models:
 
       - name: pci_comment4
         description: |
-          {{ doc("int_jira_deel_issues__pci_comment4") }}   
+          {{ doc("int_jira_deel_issues__pci_comment4") }}
 
       - name: pci_comment5
         description: |
@@ -877,63 +932,63 @@ models:
 
       - name: opsf_support_fast_lane_reason
         description: |
-          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_reason") }}        
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_reason") }}
 
       - name: opsf_support_fast_lane_request_type
         description: |
-          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_request_type") }}      
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_request_type") }}
 
       - name: opsf_support_fast_lane_link
         description: |
-          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_link") }}   
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_link") }}
 
       - name: opsf_support_fast_lane_customer_email
         description: |
-          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_customer_email") }}   
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_customer_email") }}
 
       - name: opsf_support_fast_lane_awaiting_action_from
         description: |
-          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_awaiting_action_from") }}   
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_awaiting_action_from") }}
 
       - name: opsf_support_fast_lane_decline_reason
         description: |
-          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_decline_reason") }}  
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_decline_reason") }}
 
       - name: opsf_case_summary
         description: |
-          {{ doc("int_jira_deel_issues__opsf_case_summary") }}   
+          {{ doc("int_jira_deel_issues__opsf_case_summary") }}
 
       - name: opsf_support_fast_lane_what_went_wrong
         description: |
-          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_what_went_wrong") }} 
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_what_went_wrong") }}
 
       - name: opsf_support_fast_lane_rc_contributor
         description: |
-          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_rc_contributor") }} 
+          {{ doc("int_jira_deel_issues__opsf_support_fast_lane_rc_contributor") }}
 
       - name: opsf_gtm_fast_lane_customer_type
         description: |
-          {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_customer_type") }} 
+          {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_customer_type") }}
 
       - name: opsf_gtm_fast_lane_question_topic
         description: |
-          {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_question_topic") }} 
+          {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_question_topic") }}
 
       - name: opsf_gtm_fast_lane_salesforce_stage
         description: |
-          {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_salesforce_stage") }} 
+          {{ doc("int_jira_deel_issues__opsf_gtm_fast_lane_salesforce_stage") }}
 
       - name: opsf_company_trust_status_category
         description: |
-          {{ doc("int_jira_deel_issues__opsf_company_trust_status_category") }} 
+          {{ doc("int_jira_deel_issues__opsf_company_trust_status_category") }}
 
       - name: opsf_company_trust_customer_joined_date
         description: |
-          {{ doc("int_jira_deel_issues__opsf_company_trust_customer_joined_date") }} 
+          {{ doc("int_jira_deel_issues__opsf_company_trust_customer_joined_date") }}
 
       - name: opsf_company_trust_escalation_topic
         description: |
-          {{ doc("int_jira_deel_issues__opsf_company_trust_escalation_topic") }} 
+          {{ doc("int_jira_deel_issues__opsf_company_trust_escalation_topic") }}
 
       - name: opsf_company_trust_severity
         description: |
@@ -941,7 +996,7 @@ models:
 
       - name: opsf_company_trust_rating
         description: |
-          {{ doc("int_jira_deel_issues__opsf_company_trust_rating") }} 
+          {{ doc("int_jira_deel_issues__opsf_company_trust_rating") }}
 
       - name: psd_payroll_root_cause
         description: |
@@ -1121,7 +1176,7 @@ models:
 
       - name: ec_hrx_responsible
         description: |
-          {{ doc("int_jira_deel_issues__ec_hrx_responsible") }} 
+          {{ doc("int_jira_deel_issues__ec_hrx_responsible") }}
 
       - name: ec_prm_responsible
         description: |
@@ -1129,11 +1184,55 @@ models:
 
       - name: ec_cfm_responsible
         description: |
-          {{ doc("int_jira_deel_issues__ec_cfm_responsible") }}   
+          {{ doc("int_jira_deel_issues__ec_cfm_responsible") }}
 
       - name: ec_kt_responsible
         description: |
-          {{ doc("int_jira_deel_issues__ec_kt_responsible") }}   
+          {{ doc("int_jira_deel_issues__ec_kt_responsible") }}
+
+      - name: ec_bo_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_bo_responsible") }}
+
+      - name: ec_enablement_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_enablement_responsible") }}
+
+      - name: ec_enablement_success_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_enablement_success_responsible") }}
+
+      - name: ec_mobility_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_mobility_responsible") }}
+
+      - name: ec_treasury_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_treasury_responsible") }}
+
+      - name: list_of_impacted_users
+        description: |
+          {{ doc("int_jira_deel_issues__list_of_impacted_users") }}
+
+      - name: number_of_impacted_users
+        description: |
+          {{ doc("int_jira_deel_issues__number_of_impacted_users") }}
+
+      - name: ec_compliance_category_multi
+        description: |
+          {{ doc("int_jira_deel_issues__ec_compliance_category_multi") }}
+
+      - name: ec_compliance_category
+        description: |
+          {{ doc("int_jira_deel_issues__ec_compliance_category") }}
+
+      - name: ec_compliance_announcement_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_compliance_announcement_date") }}
+
+      - name: ec_compliance_release_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_compliance_release_date") }}
 
       - name: ec_product_line_affected
         description: |
@@ -1201,7 +1300,7 @@ models:
 
       - name: oshd_notes
         description: |
-         {{ doc("int_jira_deel_issues__oshd_notes") }}
+          {{ doc("int_jira_deel_issues__oshd_notes") }}
 
       - name: sop_team
         description: |
@@ -1321,7 +1420,7 @@ models:
 
       - name: contract_oid
         description: |
-         {{ doc("int_jira_deel_issues__contract_oid") }}
+          {{ doc("int_jira_deel_issues__contract_oid") }}
 
       - name: admin_contract_link
         description: |
@@ -1369,7 +1468,7 @@ models:
 
       - name: issue_category
         description: |
-         {{ doc("int_jira_deel_issues__issue_category") }}
+          {{ doc("int_jira_deel_issues__issue_category") }}
 
       - name: contractor_email
         description: |
@@ -1397,7 +1496,7 @@ models:
 
       - name: sla_target_end
         description: |
-         {{ doc("int_jira_deel_issues__sla_target_end") }}
+          {{ doc("int_jira_deel_issues__sla_target_end") }}
 
       - name: fincrime_type_of_review_requested
         description: |
@@ -1413,7 +1512,7 @@ models:
 
       - name: decline_reason
         description: |
-         {{ doc("int_jira_deel_issues__decline_reason") }}
+          {{ doc("int_jira_deel_issues__decline_reason") }}
 
       - name: employment_country
         description: |
@@ -1485,7 +1584,7 @@ models:
 
       - name: times_reopened
         description: |
-         {{ doc("int_jira_deel_issues__times_reopened") }}
+          {{ doc("int_jira_deel_issues__times_reopened") }}
 
       - name: was_ever_on_3rd_party_enquiry_status
         description: |
@@ -1629,7 +1728,7 @@ models:
 
       - name: l3_breached_at
         description: |
-         {{ doc("int_jira_deel_issues__l3_breached_at") }}
+          {{ doc("int_jira_deel_issues__l3_breached_at") }}
 
       - name: epic_name
         description: |
@@ -1661,7 +1760,7 @@ models:
 
       - name: production_bug
         description: |
-         {{ doc("int_jira_deel_issues__production_bug") }}
+          {{ doc("int_jira_deel_issues__production_bug") }}
 
       - name: ops_service_help_desk_subgroup
         description: |
@@ -1669,7 +1768,7 @@ models:
 
       - name: redlining_type
         description: |
-         {{ doc("int_jira_deel_issues__redlining_type") }}
+          {{ doc("int_jira_deel_issues__redlining_type") }}
 
       - name: off_platform_redlining_level
         description: |
@@ -1722,7 +1821,7 @@ models:
   - name: int_jira_deel__oshd_tier_mapping
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
 
       DEV Owner: N/A
@@ -1828,7 +1927,7 @@ models:
   - name: int_jira_deel__slas
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
 
       DEV Owner: N/A
@@ -1901,7 +2000,7 @@ models:
   - name: int_jira_deel__sprints_history
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
 
       DEV Owner: N/A
@@ -2003,17 +2102,31 @@ models:
         description: |
           {{ doc("int_jira_deel_sprints_history__issue_added_during_sprint") }}
 
+  - name: int_jira_deel__base_customfields
+    description: |
+      Data Owner: OPS Analytics Engineering
+
+      This model is for storing manual mappings between customfields and looker fields defined by endusers.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - unique
+          - not_null
+
   - name: int_jira_escalations_daily
     description: |
       Data Owner: CS Analytics Engineering
 
       This model is for storing data at the date | organization | reporter granularity. This model is intended to track escalation creations over time in JIRA.
-      
+
       Currently the CS team is developing a CS activity monthly model, so this model is used to define the JIRA based KPIs in the intermediate level.
 
     columns:
       - name: unique_key
-        description: 'Primary Key'
+        description: "Primary Key"
         tests:
           - unique
           - not_null

@@ -1,5 +1,7 @@
 view: hubspot_email_campaigns {
-  sql_table_name: "DBT_MARKETING"."HUBSPOT_EMAIL_CAMPAIGNS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.hubspot_email_campaigns
+    -- if prod -- analytics.dbt_marketing.hubspot_email_campaigns
     ;;
 
     dimension_group: day {

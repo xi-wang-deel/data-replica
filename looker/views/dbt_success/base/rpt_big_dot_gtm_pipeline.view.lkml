@@ -1,5 +1,8 @@
 view: rpt_big_dot_gtm_pipeline {
-  sql_table_name: dbt_success.rpt_big_dot_gtm_pipeline ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_success.rpt_big_dot_gtm_pipeline
+    -- if prod -- analytics.dbt_success.rpt_big_dot_gtm_pipeline
+    ;;
 
 ##################
 #---VIEW ADMIN---#

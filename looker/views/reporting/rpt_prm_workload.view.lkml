@@ -1,6 +1,8 @@
 view: rpt_prm_workload {
-  sql_table_name: "DBT_PRODUCT"."RPT_PRM_WORKLOAD" ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.rpt_prm_workload
+    -- if prod -- analytics.dbt_product.rpt_prm_workload
+    ;;
   dimension: date_country_key {
     type: string
     primary_key: yes

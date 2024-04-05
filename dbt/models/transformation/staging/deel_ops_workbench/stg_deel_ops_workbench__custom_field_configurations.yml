@@ -4,11 +4,11 @@ models:
   - name: stg_deel_ops_workbench__custom_field_configurations
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-  
+
       Slack Channel ID: C05BE04PLTF
-  
+
       DEV Owner: Felipe Martinez Piazuelo, Ops-Workbench Team
-  
+
       This model is for storing data about the custom field configurations created by users related to task configuration.
 
     columns:

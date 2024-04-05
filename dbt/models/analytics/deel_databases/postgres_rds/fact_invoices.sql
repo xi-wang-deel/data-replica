@@ -72,6 +72,9 @@ with final as (
         exchange_fee,
         fee,
         deel_fee,
+        fee_credit_applied,
+        invoice_transactions_amount,
+        client_balance_transactions_amount,
         adjustment,
         fx_rate,
         fx_rate_payment,
@@ -144,6 +147,7 @@ with final as (
         netx_due_date,
         first_due_date,
         last_due_date,
+        first_child_due_date,
         first_processing_at_status,
 
         -- Semi-structured data

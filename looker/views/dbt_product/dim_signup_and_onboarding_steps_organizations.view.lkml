@@ -1,5 +1,7 @@
 view: dim_signup_and_onboarding_steps_organizations {
-  sql_table_name: "DBT_PRODUCT"."DIM_SIGNUP_AND_ONBOARDING_STEPS_ORGANIZATIONS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.dim_signup_and_onboarding_steps_organizations
+    -- if prod -- analytics.dbt_product.dim_signup_and_onboarding_steps_organizations
     ;;
 
   dimension: organization_id {

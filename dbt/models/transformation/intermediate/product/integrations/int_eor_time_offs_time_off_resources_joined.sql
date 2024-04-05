@@ -9,6 +9,7 @@
   )
 }}
 
+-- DEPRECATED: DO NOT USE!
 with current_time_off_resources as (
     select *
     from {{ ref('stg_deel_hr__resources') }}
@@ -22,7 +23,7 @@ resources_flattened as (
         current_time_off_resources.type as resource_type,
         f.value as time_off_id
     from current_time_off_resources,
-    lateral flatten(input => time_off_ids) f
+        lateral flatten(input => time_off_ids) as f
 ),
 
 eor_time_offs as (
@@ -50,8 +51,8 @@ final as (
         eor_time_offs.created_at
 
     from eor_time_offs
-    full join resources_flattened
-        on eor_time_offs.eor_time_off_id = resources_flattened.time_off_id
+        full join resources_flattened
+            on eor_time_offs.eor_time_off_id = resources_flattened.time_off_id
 )
 
 select *

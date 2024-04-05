@@ -1,6 +1,8 @@
-  view: rpt_false_positive_reconciliations {
-    sql_table_name: "DBT_TREASURY"."RPT_FALSE_POSITIVE_RECONCILIATIONS"
-      ;;
+view: rpt_false_positive_reconciliations {
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_treasury.rpt_false_positive_reconciliations
+    -- if prod -- analytics.dbt_treasury.rpt_false_positive_reconciliations
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -42,10 +44,22 @@
     description: "financial_transaction_id or buyer_tms_transaction_id, identifiable by id_type"
   }
 
+  dimension: financial_account_id {
+    type: number
+    sql: ${TABLE}.financial_account_id ;;
+    description: "Unique identifier of each TMS financial account"
+  }
+
   dimension: id_type {
     type: string
     sql: ${TABLE}.id_type ;;
     description: "financial_transaction_id or buyer_tms_transaction_id tag for id field"
+  }
+
+  dimension: provider {
+    type: string
+    sql: ${TABLE}.provider ;;
+    description: "Shows the provider name"
   }
 
   dimension: false_positive_type {

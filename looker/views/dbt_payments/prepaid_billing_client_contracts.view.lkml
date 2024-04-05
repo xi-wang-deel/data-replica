@@ -1,5 +1,9 @@
 view: prepaid_billing_client_contracts {
-  sql_table_name: "DBT_PAYMENTS"."PREPAID_BILLING_CLIENT_CONTRACTS" ;;
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_payments.prepaid_billing_client_contracts
+        -- if prod -- analytics.dbt_payments.prepaid_billing_client_contracts
+    ;;
+
   drill_fields: [prepaid_billing_client_contract_id]
 
   dimension: prepaid_billing_client_contract_id {

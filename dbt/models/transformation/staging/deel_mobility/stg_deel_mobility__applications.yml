@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: stg_deel_mobility__applications
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: Mikita Manichau, Mobility Engineering Team
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: Mikita Manichau, Mobility Engineering Team
 
-        Table storing an source data from Deel Mobility visa application table in Postgres
+      Table storing an source data from Deel Mobility visa application table in Postgres
 
     columns:
       - name: visa_application_id

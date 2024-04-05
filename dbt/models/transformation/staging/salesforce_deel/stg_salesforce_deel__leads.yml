@@ -1,191 +1,190 @@
 version: 2
 
 models:
+  - name: stg_salesforce_deel__leads
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
 
-    - name: stg_salesforce_deel__leads
-      description: |
-        Data Owner: Petter Premberg, Revenue & Growth
-        
-        Slack Channel ID: C04SEHYPA85
-        
-        Leads from Salesforce
-  
-      columns:
-        - name: lead_id
-          tests:
-            - unique
-            - not_null
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_id") }}
+      Slack Channel ID: C04SEHYPA85
 
-        - name: converted_contact_id
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__converted_contact_id") }}
+      Leads from Salesforce
 
-        - name: hubspot_id
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__hubspot_id") }}
+    columns:
+      - name: lead_id
+        tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
 
-        - name: owner_id
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__owner_id") }}
+      - name: converted_contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__converted_contact_id") }}
 
-        - name: lead_sdr_owner_id
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_sdr_owner_id") }}
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__hubspot_id") }}
 
-        - name: amplitude_session_id
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__amplitude_session_id") }}
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__owner_id") }}
 
-        - name: amplitude_device_id
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__amplitude_device_id") }}
+      - name: lead_sdr_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_sdr_owner_id") }}
 
-        - name: heap_id
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__heap_id") }}
+      - name: amplitude_session_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__amplitude_session_id") }}
 
-        - name: contact_id
-          description: | 
-            {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+      - name: amplitude_device_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__amplitude_device_id") }}
 
-        - name: heap_id
-          description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+      - name: heap_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__heap_id") }}
 
-        - name: name
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__name") }}
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
 
-        - name: email
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__email") }}
+      - name: heap_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
 
-        - name: industry
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__industry") }}
+      - name: name
+        description: |
+          {{ doc("stg_salesforce_deel_leads__name") }}
 
-        - name: title
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__title") }}
+      - name: email
+        description: |
+          {{ doc("stg_salesforce_deel_leads__email") }}
 
-        - name: country_name
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__country_name") }}
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_leads__industry") }}
 
-        - name: company
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__company") }}
+      - name: title
+        description: |
+          {{ doc("stg_salesforce_deel_leads__title") }}
 
-        - name: website
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__website") }}
+      - name: country_name
+        description: |
+          {{ doc("stg_salesforce_deel_leads__country_name") }}
 
-        - name: phone
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__phone") }}
+      - name: company
+        description: |
+          {{ doc("stg_salesforce_deel_leads__company") }}
 
-        - name: status
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__status") }}
+      - name: website
+        description: |
+          {{ doc("stg_salesforce_deel_leads__website") }}
 
-        - name: lead_source
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_source") }}
+      - name: phone
+        description: |
+          {{ doc("stg_salesforce_deel_leads__phone") }}
 
-        - name: lead_source_category
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_source_category") }}
+      - name: status
+        description: |
+          {{ doc("stg_salesforce_deel_leads__status") }}
 
-        - name: lead_source_details
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_source_details") }}
+      - name: lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_source") }}
 
-        - name: lead_source_assets
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_source_assets") }}
+      - name: lead_source_category
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_source_category") }}
 
-        - name: organic_lead_source
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__organic_lead_source") }}
+      - name: lead_source_details
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_source_details") }}
 
-        - name: partner_lead_source
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__partner_lead_source") }}
+      - name: lead_source_assets
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_source_assets") }}
 
-        - name: inbound_product_interest
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__inbound_product_interest") }}
+      - name: organic_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_leads__organic_lead_source") }}
 
-        - name: sub_status
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__sub_status") }}
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_leads__partner_lead_source") }}
 
-        - name: status_details
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__status_details") }}
+      - name: inbound_product_interest
+        description: |
+          {{ doc("stg_salesforce_deel_leads__inbound_product_interest") }}
 
-        - name: lead_company_size
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_company_size") }}
+      - name: sub_status
+        description: |
+          {{ doc("stg_salesforce_deel_leads__sub_status") }}
 
-        - name: lead_company_size_segment
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__company_size_segment") }}
+      - name: status_details
+        description: |
+          {{ doc("stg_salesforce_deel_leads__status_details") }}
 
-        - name: num_scheduled_demos
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__num_scheduled_demos") }}
+      - name: lead_company_size
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_company_size") }}
 
-        - name: num_completed_demos
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__num_completed_demos") }}
+      - name: lead_company_size_segment
+        description: |
+          {{ doc("stg_salesforce_deel_leads__company_size_segment") }}
 
-        - name: is_no_show
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__is_no_show") }}
+      - name: num_scheduled_demos
+        description: |
+          {{ doc("stg_salesforce_deel_leads__num_scheduled_demos") }}
 
-        - name: is_do_not_contact
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__is_do_not_contact") }}
+      - name: num_completed_demos
+        description: |
+          {{ doc("stg_salesforce_deel_leads__num_completed_demos") }}
 
-        - name: has_opted_out_of_email
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__has_opted_out_of_email") }}
+      - name: is_no_show
+        description: |
+          {{ doc("stg_salesforce_deel_leads__is_no_show") }}
 
-        - name: lead_created_at
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
+      - name: is_do_not_contact
+        description: |
+          {{ doc("stg_salesforce_deel_leads__is_do_not_contact") }}
 
-        - name: marketing_engaged_date
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__marketing_engaged_date") }}
+      - name: has_opted_out_of_email
+        description: |
+          {{ doc("stg_salesforce_deel_leads__has_opted_out_of_email") }}
 
-        - name: marketing_qualified_at
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__marketing_qualified_at") }}
+      - name: lead_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
 
-        - name: sales_ready_date
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__sales_ready_date") }}
+      - name: marketing_engaged_date
+        description: |
+          {{ doc("stg_salesforce_deel_leads__marketing_engaged_date") }}
 
-        - name: sales_working_at
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__sales_working_at") }}
+      - name: marketing_qualified_at
+        description: |
+          {{ doc("stg_salesforce_deel_leads__marketing_qualified_at") }}
 
-        - name: first_demo_date
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__first_demo_date") }}
+      - name: sales_ready_date
+        description: |
+          {{ doc("stg_salesforce_deel_leads__sales_ready_date") }}
 
-        - name: first_demo_occurred_date
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__first_demo_occurred_date") }}
+      - name: sales_working_at
+        description: |
+          {{ doc("stg_salesforce_deel_leads__sales_working_at") }}
 
-        - name: last_activity_date
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__last_activity_date") }}
+      - name: first_demo_date
+        description: |
+          {{ doc("stg_salesforce_deel_leads__first_demo_date") }}
 
-        - name: nurtured_at
-          description: | 
-            {{ doc("stg_salesforce_deel_leads__nurtured_at") }}
+      - name: first_demo_occurred_date
+        description: |
+          {{ doc("stg_salesforce_deel_leads__first_demo_occurred_date") }}
+
+      - name: last_activity_date
+        description: |
+          {{ doc("stg_salesforce_deel_leads__last_activity_date") }}
+
+      - name: nurtured_at
+        description: |
+          {{ doc("stg_salesforce_deel_leads__nurtured_at") }}

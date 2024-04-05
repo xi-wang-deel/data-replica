@@ -17,12 +17,18 @@ include: "../views/dbt_payments/*.view.lkml"
 explore: dim_profile {
   label: "Deel Advance"
   view_label: "» Contractors"
-  sql_always_where: ${dim_profile.profile_type} = 'contractor' ;;
+  sql_always_where: ${dim_profile.profile_type} = 'contractor' and ${is_employee} = false ;;
+  join: dim_advance_user {
+    view_label: "Advance User"
+    from: dim_advance_user
+    relationship: one_to_one
+    sql_on: ${dim_profile.profile_id} = ${dim_advance_user.contractor_id} ;;
+  }
   join: fact_advances {
     view_label: "Advances"
     from: fact_advances
     relationship: one_to_many
-    sql_on: ${dim_profile.profile_id} = ${fact_advances.contractor_id} ;;
+    sql_on: ${dim_advance_user.contractor_id} = ${fact_advances.contractor_id} ;;
   }
   join: fact_contracts {
     view_label: "Contracts"

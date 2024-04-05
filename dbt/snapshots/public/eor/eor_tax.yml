@@ -4,7 +4,6 @@ snapshots:
   - name: eor_tax_snapshot
     description: EOR taxdata snapshot
 
-            
     columns:
       - name: eor_tax_data_id
         description: Technical ID

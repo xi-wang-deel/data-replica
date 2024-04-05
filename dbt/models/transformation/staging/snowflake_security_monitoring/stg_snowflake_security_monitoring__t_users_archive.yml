@@ -1,17 +1,15 @@
 version: 2
 
 models:
-
   - name: stg_snowflake_security_monitoring__t_users_archive
     description: |
       Data Owner: Mikael Alafriz, Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       Stages data on Deel Snowflake Users.
 
     columns:
-
       - name: name
         description: "Snowflake username"
         tests:

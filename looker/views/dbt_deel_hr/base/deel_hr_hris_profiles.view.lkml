@@ -1,5 +1,8 @@
 view: deel_hr_hris_profiles {
-  sql_table_name: dbt_deel_hr.deel_hr_hris_profiles ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_hris_profiles
+    -- if prod -- analytics.dbt_deel_hr.deel_hr_hris_profiles
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,33 +1,101 @@
-import yaml
 import logging
 import os
+import sys
+from pathlib import Path
+from typing import Any, Collection, Dict, List
+from typing_extensions import TypeAlias
+
+import yaml
+from jsonschema import Draft7Validator
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
 )
-script_directory = os.environ.get("GITHUB_WORKSPACE")
-relative_path_to_yaml = "/airflow/dags/notifications/slack_alerts_config.yaml"
 
-yaml_path = script_directory + relative_path_to_yaml
-with open(yaml_path, 'r') as file:
-    logging.info(f"loading {yaml_path}")
-    alert_configs = yaml.safe_load(file)
+JsonType: TypeAlias = Dict[str, Collection[str]]
 
-required_keys = [
-    "name",
-    "owner",
-    "type",
-    "schedule_interval",
-    "channel",
-    "message",
-    "query_path",
-]
-missing_keys = {}
-for alert in alert_configs:
-    if not set(required_keys).issubset(set(alert.keys())):
-        missing_keys[alert["name"]] = [key for key in required_keys if key not in alert.keys()]
 
-if missing_keys:
-    raise KeyError(f"The following keys are missing in the respective config: {missing_keys}")
-else:
-    logging.info("All expected keys found in all configs. Exiting...")
+def define_schema() -> JsonType:
+    """
+    Defining and returning a JSON schema for validating the structure of alert configuration data
+    """
+    return {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string"},
+                "owner": {"type": "string"},
+                "type": {"type": "string"},
+                "schedule_interval": {"type": "string"},
+                "channel": {"type": "string"},
+                "message": {"type": "string"},
+                "query_path": {"type": "string"},
+                "dbt_command": {"type": "string"},
+            },
+            "required": [
+                "name",
+                "owner",
+                "type",
+                "schedule_interval",
+                "channel",
+                "message",
+                "query_path",
+            ],
+            "additionalProperties": False,
+        },
+    }
+
+
+def get_script_directory() -> Path:
+    """
+    Fetching the path to the alert configuration YAML file
+    """
+    script_directory = Path(os.environ.get("GITHUB_WORKSPACE"))
+    relative_path_to_yaml = Path("airflow/dags/notifications/slack_alerts_config.yaml")
+    yaml_path = script_directory / relative_path_to_yaml
+    return yaml_path
+
+
+def get_config_yaml(yaml_path: Path) -> Any:
+    """
+    Reading in the alert configuration data from the YAML file
+    """
+    with Path.open(yaml_path, "r") as file:
+        logging.info(f"loading {yaml_path}")
+        alert_configs = yaml.safe_load(file)
+    return alert_configs
+
+
+def validate_alert_configs(
+    alert_configs: List[Dict[str, str]], schema: JsonType
+) -> bool:
+    """
+    Validating the alert configuration data against the JSON schema
+    """
+    validator = Draft7Validator(schema)
+    # collecting errors to avoid early return
+    errors = tuple(validator.iter_errors(instance=alert_configs))
+
+    if errors:
+        for error in errors:
+            logging.error(f"Validation error: {error.message}")
+        # error(s) found
+        return False
+    else:
+        logging.info("Validation successful")
+        # no error found
+        return True
+
+
+def main() -> None:
+    yaml_path = get_script_directory()
+    alert_configs = get_config_yaml(yaml_path)
+    schema = define_schema()
+    valid = validate_alert_configs(alert_configs, schema)
+    if not valid:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

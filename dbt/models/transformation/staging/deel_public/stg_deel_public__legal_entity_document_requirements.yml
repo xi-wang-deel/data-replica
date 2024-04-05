@@ -1,100 +1,98 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__legal_entity_document_requirements
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This model is for staging the records from the deel_public.legal_entity_document_requirements source.
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for staging the records from the deel_public.legal_entity_document_requirements source.
 
     columns:
       - name: legal_entity_document_requirements_id
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__legal_entity_document_requirements_id")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__legal_entity_document_requirements_id")}}
         tests:
           - unique
           - not_null
 
       - name: legal_entity_document_requirements_oid
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__legal_entity_document_requirements_oid")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__legal_entity_document_requirements_oid")}}
 
       - name: template_file_id
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__template_file_id")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__template_file_id")}}
 
       - name: description
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__description")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__description")}}
 
       - name: enabled_submitters
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__enabled_submitters")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__enabled_submitters")}}
 
       - name: hidden_for_onboarded_legal_entities
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__hidden_for_onboarded_legal_entities")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__hidden_for_onboarded_legal_entities")}}
 
       - name: name
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__name")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__name")}}
 
       - name: ownership_email
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__ownership_email")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__ownership_email")}}
 
       - name: ownership_name
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__ownership_name")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__ownership_name")}}
 
       - name: payroll_provider_settings
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__payroll_provider_settings")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__payroll_provider_settings")}}
 
       - name: product_type
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__product_type")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__product_type")}}
 
       - name: reference_url
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__reference_url")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__reference_url")}}
 
       - name: is_approval_required
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__is_approval_required")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__is_approval_required")}}
 
       - name: is_submission_required
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__is_submission_required")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__is_submission_required")}}
 
       - name: target_entities
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__target_entities")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__target_entities")}}
 
       - name: applicable_at
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__applicable_at")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__applicable_at")}}
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__created_at")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__created_at")}}
 
       - name: disabled_at
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__disabled_at")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__disabled_at")}}
 
       - name: published_at
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__published_at")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__published_at")}}
 
       - name: updated_at
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__updated_at")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirements__updated_at")}}
 
       - name: _fivetran_synced
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirements__fivetran_synced")}} 
-
+          {{ doc("stg_deel_public__legal_entity_document_requirements__fivetran_synced")}}

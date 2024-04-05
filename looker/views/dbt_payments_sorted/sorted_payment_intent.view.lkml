@@ -1,6 +1,8 @@
 view: sorted_payment_intent {
-  sql_table_name: "DBT_STRIPE_SORTED"."SORTED_PAYMENT_INTENT"
-  ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_stripe_sorted.sorted_payment_intent
+    -- if prod -- analytics.dbt_stripe_sorted.sorted_payment_intent
+    ;;
 
   dimension: payment_intent_id {
     primary_key: yes

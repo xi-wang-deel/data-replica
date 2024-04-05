@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_treasury__date_balances
     description: |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        DEV Owner: Felix Weizman, R&D - Engineering
-        Description: staging model used to build treasury balances per day at the financial_account_id granularity level
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      DEV Owner: Felix Weizman, R&D - Engineering
+      Description: staging model used to build treasury balances per day at the financial_account_id granularity level
 
     columns:
       - name: balance_id

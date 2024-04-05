@@ -364,18 +364,18 @@ view: +fact_jira_issues {
   }
 
   dimension: release_type {
-    label: "Release Type Array"
+    label: "Release Type List"
     group_label: "GTM"
     type: string
-    sql: array_to_string(${TABLE}.release_type, ', ') ;;
+    sql: ${TABLE}.release_type ;;
     description: "GTM Release Type"
   }
 
   dimension: gtm_stakeholders {
-    label: "Stakeholders Array"
+    label: "Stakeholders List"
     group_label: "GTM"
     type: string
-    sql: array_to_string(${TABLE}.stakeholders, ', ') ;;
+    sql: ${TABLE}.stakeholders ;;
     description: "GTM Stakeholders"
   }
 
@@ -614,8 +614,17 @@ view: +fact_jira_issues {
   dimension: sla_calculation_total_processing_time {
     type: string
     label: "SLA Status for 'Total Processing Time'"
+    group_label: "Total Processing Time (TPT)"
     sql: iff(${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Total Processing Time'), 'Outside SLA', 'Inside SLA');;
     description: "Calculate if ticket resolution is inside/outside SLA for 'Total Processing Time'"
+  }
+
+  dimension: is_sla_calculation_total_processing_time_less_24 {
+    type: yesno
+    label: "Is 'Total Processing Time'(TPT) solved within than 24hs?"
+    group_label: "Total Processing Time (TPT)"
+    sql:  ${jira_slas.sla_name} = 'Total Processing Time' and ${jira_slas.elapsed_time_business_hs_open} <= 24;;
+    description: "Calculate if ticket TPT SLA elapsed time is less than 24hs"
   }
 
   dimension: sla_calculation_total_resolution_time {
@@ -917,6 +926,7 @@ measure: count_cs_dev_tickets {
     measure: count_outside_sla_total_processing_time {
       type: count_distinct
       label: "Count Outside SLA 'Total Processing Time' "
+      group_label: "Total Processing Time (TPT)"
       sql: case
           when ${sla_calculation_total_processing_time} = 'Outside SLA' then ${id}
     end;;
@@ -927,6 +937,35 @@ measure: count_cs_dev_tickets {
       drill_fields: [issue_detail*]
       description: "Total Issues with TPT(Total Processing Time) SLA Breached"
     }
+
+    measure: pct_outside_total_processing_time {
+      label: "% Outside SLA 'Total Processing Time'"
+      group_label: "Total Processing Time (TPT)"
+      type: number
+      value_format: "0.0%"
+      sql: ${count_outside_sla_total_processing_time}* 1.0 /NULLIF(${count},0) ;;
+      drill_fields: [issue_detail*]
+      description: "% of Issues with TPT(Total Processing Time) SLA Breached"
+    }
+
+  measure: count_sla_total_processing_time_less_than_24_hours {
+    type: count
+    label: "Count TPT solved within 24 Hours"
+    group_label: "Total Processing Time (TPT)"
+    filters: [is_sla_calculation_total_processing_time_less_24: "Yes"]
+    drill_fields: [issue_detail*]
+    description: "Count tickets that took less than 24 hours to solve TPT SLA"
+  }
+
+  measure: pct_sla_total_processing_time_within_24hs {
+    label: "% TPT solved within 24hs"
+    group_label: "Total Processing Time (TPT)"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_sla_total_processing_time_less_than_24_hours}/nullif(${count},0) * 100 ;;
+    drill_fields: [issue_detail*]
+    description: "Percentage of tickets that took less than 24 hours to solve TPT SLA"
+  }
 
     measure: count_outside_sla_total_resolution_time {
       type: count_distinct
@@ -2126,6 +2165,7 @@ measure: count_cs_dev_tickets {
 #{
   measure: count_product_feedback_initial_product_review_breached{
     type: count_distinct
+    group_label: "Product Feedback"
     label: "Product Feedback - Initial Product Review - SLA breached"
     sql: CASE WHEN ${jira_slas.sla_name} = 'Initial product review' and ${jira_slas.is_sla_breached} = 'Yes' then ${issue_key} end;;
     filters: [jira_slas.sla_name: "Initial product review", jira_slas.is_sla_breached: "Yes"]
@@ -2135,6 +2175,7 @@ measure: count_cs_dev_tickets {
 
   measure: count_product_feedback_initial_product_review_not_breached{
     type: count_distinct
+    group_label: "Product Feedback"
     label: "Product Feedback - Initial Product Review - SLA NOT breached"
     sql: CASE WHEN ${jira_slas.sla_name} = 'Initial product review' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
     filters: [jira_slas.sla_name: "Initial product review", jira_slas.is_sla_breached: "No"]
@@ -2145,6 +2186,7 @@ measure: count_cs_dev_tickets {
   measure: product_feedback_initial_product_review_sla_not_breached_ratio{
     type: number
     value_format: "0.0%"
+    group_label: "Product Feedback"
     label: "Product Feedback - Initial Product Review SLA NOT breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_not_breached} / ${count};;
     drill_fields: [issue_detail*]
@@ -2154,10 +2196,45 @@ measure: count_cs_dev_tickets {
   measure: product_feedback_initial_product_review_sla_breached_ratio{
     type: number
     value_format: "0.0%"
+    group_label: "Product Feedback"
     label: "Product Feedback - Initial Product Review SLA breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_breached} / ${count};;
     drill_fields: [issue_detail*]
     description: "Ratio between the breached Initial Product Review SLA tickets and total ticket"
+  }
+
+  measure: count_status_completed_customer_informed {
+    group_label: "Product Feedback"
+    type: count
+    filters: [status_name: "Complete - customer informed"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with status = 'Complete - customer informed'"
+  }
+
+  measure: count_status_completed_item_delivered {
+    group_label: "Product Feedback"
+    type: count
+    filters: [status_name: "Complete - Item delivered"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with status = 'Complete - Item delivered'"
+  }
+
+  measure: count_status_declined {
+    group_label: "Product Feedback"
+    type: count
+    filters: [status_name: "Declined"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with status = 'Declined'"
+  }
+
+  measure: pct_pf_completion_rate {
+    group_label: "Product Feedback"
+    label: "% PF Completion Rate"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * (${count_status_completed_customer_informed} + ${count_status_completed_item_delivered})/nullif(${count} - ${count_status_declined}, 0) * 100 ;;
+    drill_fields: [issue_detail*]
+    description: "Percentage of tickets considered completed for Product Feedback Project"
   }
 
 #}

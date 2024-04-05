@@ -1,6 +1,8 @@
 view: fact_jira_issues {
-  sql_table_name: dbt_jira.fact_jira_issues ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_jira.fact_jira_issues
+    -- if prod -- analytics.dbt_jira.fact_jira_issues
+    ;;
 ##################
 #---VIEW ADMIN---#
 ##################
@@ -1641,6 +1643,130 @@ dimension_group: sla_start_timer{
     Business Owner: tiago@deel.com."
   }
 
+  dimension: ec_bo_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Backoffice Operations"
+    type: string
+    sql: ${TABLE}.ec_bo_responsible ;;
+    description: "EC Project: Backoffice Operations Responsible -
+    label: Backoffice Operations Team Responsible -
+    Source: JIRA  - customfield_14569 -
+    Business Owner: tiago@deel.com.  "
+  }
+
+  dimension: ec_enablement_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Support Enablement"
+    type: string
+    sql: ${TABLE}.ec_enablement_responsible ;;
+    description: "EC Project: Support Enablement Team Responsible -
+    label: Support Enablement Team Responsible -
+    Source: JIRA  - customfield_14568 -
+    Business Owner: samuel.james@deel.com.   "
+  }
+
+  dimension: ec_enablement_success_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Enablement & Success"
+    type: string
+    sql: ${TABLE}.ec_enablement_success_responsible ;;
+    description: "EC Project: Enablement & Success Team Responsible -
+    label: Enablement & Success Team Responsible -
+    Source: JIRA  - customfield_14567 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: ec_mobility_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Mobility"
+    type: string
+    sql: ${TABLE}.ec_mobility_responsible ;;
+    description: "EC Project: Mobility Team Responsible -
+    label: Mobility Team Responsible -
+    Source: JIRA  - customfield_14182 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: ec_treasury_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Treasury"
+    type: string
+    sql: ${TABLE}.ec_treasury_responsible ;;
+    description: "EC Project: Treasury Team Responsible -
+    label: Treasury Team Responsible -
+    Source: JIRA  - customfield_12403 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: list_of_impacted_users {
+    group_label: "EOR Compliance Team"
+    label: "List of Impacted Users"
+    type: string
+    sql: ${TABLE}.list_of_impacted_users ;;
+    description: "List of Impacted Users -
+    label: List of Impacted Users -
+    Source: JIRA  - customfield_14410 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: number_of_impacted_users {
+    group_label: "EOR Compliance Team"
+    label: "Number of Impacted Users"
+    type: string
+    sql: ${TABLE}.number_of_impacted_users ;;
+    description: "Number of Impacted Users -
+    label: Number of Impacted Users -
+    Source: JIRA  - customfield_14482 -
+    Business Owner: samuel.james@deel.com. "
+  }
+
+
+  dimension: ec_compliance_category_multi {
+    group_label: "EOR Compliance Team"
+    label: "Compliance Category Multi"
+    type: string
+    sql: ${TABLE}.ec_compliance_category_multi ;;
+    description: "EC Project: Compliance Category Multi -
+    label: Compliance Category Multi -
+    Source: JIRA  - customfield_14483 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: ec_compliance_category {
+    group_label: "EOR Compliance Team"
+    label: "Compliance Category"
+    type: string
+    sql: ${TABLE}.ec_compliance_category ;;
+    description: "EC Project: Compliance Category  -
+    label: Compliance Category  -
+    Source: JIRA  - customfield_14396 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: ec_compliance_announcement_date {
+    group_label: "EOR Compliance Team"
+    label: "Compliance Announcement Date"
+    type: date
+    sql: ${TABLE}.ec_compliance_announcement_date ;;
+    description: "EC Project: Compliance Announcement Date-
+    label: Compliance Announcement Date -
+    Source: JIRA  - customfield_14336 -
+    Business Owner: samuel.james@deel.com.  "
+  }
+
+  dimension: ec_compliance_release_date {
+    group_label: "EOR Compliance Team"
+    label: "Compliance Release Date"
+    type: date
+    sql: ${TABLE}.ec_compliance_release_date ;;
+    description: "EC Project: Compliance Release Date  -
+    label: Compliance Release Date  -
+    Source: JIRA  - customfield_14335 -
+    Business Owner: samuel.james@deel.com. "
+  }
+
+
+
 
   ###########################
   #---Global Service DESK---#
@@ -2148,6 +2274,151 @@ dimension_group: sla_start_timer{
                   Source: JIRA customfield_13929 -
                   Business Owner: Ivan Ivanko."
   }
+
+  dimension: gtm_product_feature {
+    label: "Product Feature"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_feature ;;
+    description: "GTM Project: Product Feature -
+    label: Product Feature
+    Source: JIRA customfield_14664 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_this_ticket_is_related_to {
+    label: "This ticket is related to"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_this_ticket_is_related_to ;;
+    description: "GTM Project: This ticket is related to -
+    label: This ticket is related to
+    Source: JIRA customfield_14698 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_pmm {
+    label: "PMM"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_pmm ;;
+    description: "GTM Project: PMM -
+    label: PMM
+    Source: JIRA customfield_14691 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_ops_pf {
+    label: "Product ops PF"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_ops_pf ;;
+    description: "GTM Project: Product ops PF -
+    label: Product ops PF
+    Source: JIRA customfield_14693 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_head {
+    label: "Product Head"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_head ;;
+    description: "GTM Project: Product Head -
+    label: Product Head
+    Source: JIRA customfield_14684 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_ops_gtm {
+    label: "Product Ops GTM"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_ops_gtm ;;
+    description: "GTM Project: Product Ops GTM -
+    label: Product Ops GTM
+    Source: JIRA customfield_14694 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_data_analyst {
+    label: "Product Data Analyst"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_data_analyst ;;
+    description: "GTM Project: Product Data Analyst -
+    label: Product Data Analyst
+    Source: JIRA customfield_14692 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_engineering_manager {
+    label: "Engineering Manager"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_engineering_manager ;;
+    description: "GTM Project: Engineering Manager -
+    label: Engineering Manager
+    Source: JIRA customfield_14687 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_engineering_director {
+    label: "Engineering Director"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_engineering_director ;;
+    description: "GTM Project: Engineering Director -
+    label: Engineering Director
+    Source: JIRA customfield_14686 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_lead_product_ops {
+    label: "Lead Product Ops"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_lead_product_ops ;;
+    description: "GTM Project: Lead Product Ops -
+    label: Lead Product Ops
+    Source: JIRA customfield_14695 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_designer {
+    label: "Product Designer"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_designer ;;
+    description: "GTM Project: Product Designer -
+    label: Product Designer
+    Source: JIRA customfield_14695 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_lead_designer {
+    label: "Lead Designer"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_lead_designer ;;
+    description: "GTM Project: Lead Designer -
+    label: Lead Designer
+    Source: JIRA customfield_14690 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_design_director {
+    label: "Design Director"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_design_director ;;
+    description: "GTM Project: Design Director -
+    label: Design Director
+    Source: JIRA customfield_14688 -
+    Business Owner: Ivan Ivanko."
+  }
+
+
 
   dimension: gtm_success_metric {
     label: "Success Metric"
@@ -3756,7 +4027,7 @@ dimension_group: sla_start_timer{
     }
 
   dimension: psd_initial_ticket_quality {
-    type: string
+    type: number
     label: "Initial Ticket Quality"
     group_label: "Payroll Service Desk"
     sql: ${TABLE}.psd_initial_ticket_quality ;;

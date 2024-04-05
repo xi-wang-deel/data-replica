@@ -1,5 +1,7 @@
 view: upselling_global_payroll {
-  sql_table_name: "DBT_PRODUCT"."UPSELLING_GLOBAL_PAYROLL"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.upselling_global_payroll
+    -- if prod -- analytics.dbt_product.upselling_global_payroll
     ;;
 
 

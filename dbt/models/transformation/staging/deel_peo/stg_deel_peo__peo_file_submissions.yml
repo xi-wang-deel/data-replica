@@ -10,7 +10,6 @@ models:
       Table to store file submissions that require a user review
 
     columns:
-
       - name: peo_file_submission_id
         description: |
           {{ doc("deel_peo_file_submissions__peo_file_submission_id") }}
@@ -77,4 +76,3 @@ models:
       - name: archived_at
         description: |
           {{ doc("deel_peo_file_submissions__archived_at") }}
-      

@@ -1,5 +1,8 @@
 view: peo_contracts {
-  sql_table_name: dbt_deel_peo.peo_contracts ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_peo.peo_contracts
+    -- if prod -- analytics.dbt_deel_peo.peo_contracts
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -756,7 +759,9 @@ view: peo_contracts {
     group_label: "Activity details"
     timeframes: [
       time,
-      date
+      date,
+      week,
+      month
     ]
     sql: ${TABLE}.activated_at ;;
   }
@@ -766,7 +771,9 @@ view: peo_contracts {
     group_label: "Activity details"
     timeframes: [
       time,
-      date
+      date,
+      week,
+      month
     ]
     sql: ${TABLE}.deactivated_at ;;
   }

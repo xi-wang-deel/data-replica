@@ -1,5 +1,7 @@
 view: fact_invoices {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_INVOICES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_postgres_rds.fact_invoices
+    -- if prod -- analytics.dbt_postgres_rds.fact_invoices
     ;;
 
   dimension: actual_amount_paid {
@@ -283,6 +285,23 @@ view: fact_invoices {
     ]
     group_label: "Due dates"
     sql: CAST(${TABLE}."DUE_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_child_due {
+    description: "timestamp when invoice is due"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "Due dates"
+    sql: CAST(${TABLE}."FIRST_CHILD_DUE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: fx_rate {
@@ -814,11 +833,58 @@ view: fact_invoices {
     description: "Days since due for all Invoices Statuses"
   }
 
+  dimension: overdue_limit {
+    group_label: "»Credit Control"
+    type: date
+    sql: case when ${is_net_payment_terms} = true and ${status} = 'processing' then dateadd('day', -15, current_date())
+              when ${status} = 'pending' then dateadd('day', -15, current_date()) end ;;
+    description: "Overdue limit for pending invoices"
+  }
+
+  dimension: is_currently_overdue {
+    group_label: "»Credit Control"
+    type: yesno
+    sql: coalesce(${due_date_date} <= ${overdue_limit}, false);;
+    description: "Checks if due date is before overdue limit (current date - 15 days). For Non-NetX works on the child invoice level, for NetX on the parent invoice level"
+  }
+
+  dimension: days_since_due_date {
+    group_label: "»Credit Control"
+    type: number
+    sql: case when ${payment_method_type} = 'pull' then datediff(day, coalesce(${first_child_due_time}, ${first_due_time}), coalesce(${paid_time}, current_timestamp()))
+              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = false then datediff(day, coalesce(${first_child_due_time}, ${first_due_time}), coalesce(${money_received_time}, current_timestamp()))
+              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = true then datediff(day, coalesce(${money_received_time}, current_timestamp()), ${due_date_time})
+              else datediff(day, ${due_date_time}, coalesce(${money_received_time}, current_timestamp())) end;; #separate logic for NetX requested in DR-14509
+    description: "Overdue limit for pending invoices"
+  }
+
+
   dimension: early_payout_fee {
     type: number
     group_label: "Early Payout"
     sql: abs(${TABLE}."EARLY_PAYOUT_FEE") ;;
     description: " Early Payout Fee"
+  }
+
+  dimension: fee_credit_applied {
+    type: number
+    group_label: "»Parent invoice dimensions"
+    sql: ${TABLE}."FEE_CREDIT_APPLIED" ;;
+    description: "The amount of invoice paid using Deel billing credits"
+  }
+
+  dimension: invoice_transactions_amount {
+    type: number
+    group_label: "»Parent invoice dimensions"
+    sql: ${TABLE}."INVOICE_TRANSACTIONS_AMOUNT" ;;
+    description: "The sum of pay-in transaction associated with the invoice"
+  }
+
+  dimension: client_balance_transactions_amount {
+    type: number
+    group_label: "»Parent invoice dimensions"
+    sql: ${TABLE}."CLIENT_BALANCE_TRANSACTIONS_AMOUNT" ;;
+    description: "The amount of invoice paid using client balance"
   }
 
   dimension: early_payout_fee_USD {
@@ -1184,7 +1250,9 @@ view: fact_invoices {
                 * for pull methods —> paid_time
                 * for push methods —> money_received_time"
     type: number
-    sql: iff(${payment_method_type} = 'pull', datediff(day, ${paid_time}, ${first_due_time}),  datediff(day, ${money_received_time}, ${first_due_time})) ;;
+    sql: case when ${payment_method_type} = 'pull' then datediff(day, ${paid_time}, coalesce(${first_child_due_time}, ${first_due_time}))
+              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = false then datediff(day, ${money_received_time}, coalesce(${first_child_due_time}, ${first_due_time}))
+              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = true then datediff(day, ${money_received_time}, ${due_date_time}) end;; #separate logic for NetX requested in DR-14509
   }
 
   dimension: days_money_received_after_issue {
@@ -1321,7 +1389,7 @@ view: fact_invoices {
     type: yesno
     sql: case when (${automation_rule_id} > 0 or ${automation_rule_id} = -202) -- Automated
             and ${days_paid_before_due} >= 0 -- On-time
-            and ${actual_amount_paid} is null -- With correct amount
+            and ${is_paid_with_correct_amount} = true -- With correct amount
             then true else false end ;;
     description: "Perfectly paid parent invoice = automated (automation_rule_id > 0 or -202), paid on time (money received at < due_date) and with correct amount (actual_amount_paid is null)"
   }
@@ -1343,7 +1411,7 @@ view: fact_invoices {
   dimension: is_paid_with_correct_amount {
     group_label: "»Parent invoice dimensions"
     type: yesno
-    sql: case when ${actual_amount_paid} is null then true else false end ;;
+    sql: (round(${payment_amount} - ifnull(${fee_credit_applied},0) - ifnull(${client_balance_transactions_amount},0),2) = round(${invoice_transactions_amount},2)) or ${invoice_transactions_amount} is null ;;
     description: "Invoice paid with correct amount (actual_amount_paid is null)"
   }
 
@@ -1421,12 +1489,10 @@ view: fact_invoices {
   }
 
   measure: count_failed {
-    description: "Count of invoices with status = failed"
-    type: sum
-    sql: case
-            when ${status} = 'failed' then 1
-            else 0
-          end;;
+    description: "Count of failed invoices"
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [status: "failed"]
     drill_fields: [detail*]
   }
 
@@ -1780,6 +1846,15 @@ view: fact_invoices {
     description: "% of paid parent invoices that: automated, paid on-time and with actual amount = payment amount"
   }
 
+  measure: pct_not_failed_invoices {
+    group_label: "»Parent invoice measures"
+    type: number
+    sql: 1 - DIV0(${count_failed}, ${count});;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "% of not failed invoices"
+  }
+
   measure: pct_automated_invoices {
     group_label: "»Parent invoice measures"
     type: number
@@ -1795,7 +1870,7 @@ view: fact_invoices {
     sql: DIV0(${count_exact_paid}, ${count});;
     drill_fields: [detail*]
     value_format_name: percent_1
-    description: "% of paid parent invoices that paid on-time"
+    description: "% of paid parent invoices that paid with actual amount = payment amount"
   }
 
   measure: pct_on_time_paid_invoices {
@@ -1804,7 +1879,7 @@ view: fact_invoices {
     sql: DIV0(${count_not_late_paid}, ${count});;
     drill_fields: [detail*]
     value_format_name: percent_1
-    description: "% of paid parent invoices that paid with actual amount = payment amount"
+    description: "% of paid parent invoices that paid on-time"
   }
 
 ###############################################

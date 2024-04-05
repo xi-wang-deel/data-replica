@@ -2,10 +2,11 @@ version: 2
 
 snapshots:
   - name: integration_survey_answers_snapshot
-    description: "All the answers from the Supercharge product. Every row is one answer. 
-    All new clients will be asked what their tech stack is during onboarding so we can gather more information and recommend relevant features. 
-    All existing clients will also have a task created for them on the dashboard to complete. 
-    Once completed, if we have integrations for their tech stack, we’ll tell them and direct them to the integrations store."
+    description: 
+      All the answers from the Supercharge product. Every row is one answer. 
+      All new clients will be asked what their tech stack is during onboarding so we can gather more information and recommend relevant features. 
+      All existing clients will also have a task created for them on the dashboard to complete. 
+      Once completed, if we have integrations for their tech stack, we’ll tell them and direct them to the integrations store."
 
     columns:
       - name: answer_id

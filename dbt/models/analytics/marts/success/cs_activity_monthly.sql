@@ -9,18 +9,40 @@
   )
 }}
 
+
 with date_base as ( -- import date values for date spine
     select distinct date_trunc(month, date) as date
     from {{ ref('dim_date') }}
     where date <= current_date
 ),
 
+--------------------
+----------- To do: move this outside cs_activity_monthly model
+organization as (
+    select
+        organization_id,
+        name
+    from {{ ref('base_organization') }}
+),
+
+gs_company as (
+    select
+        organization_id,
+        gs_company_id
+    from {{ ref('stg_gainsight_deel__company') }}
+),
+--------------------
+
 -- Importing CTEs for different activity models
+
+---------- Salesforce Assigment CTE
 cs_assignments_monthly as (
     select *
     from {{ ref('int_cs_assignments_monthly') }}
 ),
+--------------------
 
+---------- Gainsight CTES -- Todo: Should we move all gainsight imported CTEs to a single int file for importing?
 call_to_action_daily as (
     select *
     from {{ ref('int_call_to_action_daily') }}
@@ -35,7 +57,59 @@ success_plan_daily as (
     select *
     from {{ ref('int_success_plan_daily') }}
 ),
+--------------------
 
+---------- Contract CTEs -- Todo: Can we define a monthly model where we store each calc one - this falls into CORE development
+-- Todo: We join on cs_assignments_monthly in a number of CTEs - should we move this join upstream?
+contract_termination_daily as (
+    select
+        ct.*,
+        cam.account_csm_id as sf_owner_id
+    from {{ ref('int_contract_termination_daily') }} as ct
+        left join cs_assignments_monthly as cam -- move join upstream
+            on
+                date_trunc(month, ct.date) = cam.date
+                and ct.organization_id = cam.organization_id
+),
+
+contracts_active as (
+    select
+        cd.*,
+        cam.account_csm_id as sf_owner_id
+    from {{ ref('int_all_contracts_activity') }} as cd
+        left join cs_assignments_monthly as cam -- move join upstream
+            on
+                date_trunc(month, cd.date) = cam.date
+                and cd.organization_id = cam.organization_id
+),
+--------------------
+
+---------- Revenue / Retention CTEs -- Todo: Review the monthly revenue model and define a SSOT / company KPIs - this falls into CORE development
+revenue_monthly as (
+    select
+        rm.*,
+        rm.month_date as date,
+        cam.account_csm_id as sf_owner_id
+    from {{ ref('int_organization_revenues_monthly') }} as rm
+        left join cs_assignments_monthly as cam -- move join upstream
+            on
+                rm.month_date = cam.date
+                and rm.organization_id = cam.organization_id
+),
+
+churn_and_retention as (
+    select
+        cr.*,
+        cam.account_csm_id as sf_owner_id
+    from {{ ref('int_churn_and_retention') }} as cr
+        left join cs_assignments_monthly as cam -- move join upstream
+            on
+                cr.analysed_month = cam.date
+                and cr.organization_id = cam.organization_id
+),
+--------------------
+
+---------- MISC CTEs
 csat_typeform_daily as (
     select *
     from {{ ref('int_csat_typeform_daily') }}
@@ -47,27 +121,17 @@ jira_escalations_daily as (
     from {{ ref('int_jira_escalations_daily') }}
 ),
 
-contract_termination_daily as (
+golden_deel_history as (
     select
-        ct.*,
+        gd.*,
         cam.account_csm_id as sf_owner_id
-    from {{ ref('int_contract_termination_daily') }} as ct
-        left join cs_assignments_monthly as cam -- Todo: should this be moved upstream?
+    from {{ ref('int_golden_deel_history') }} as gd
+        left join cs_assignments_monthly as cam -- move join upstream?
             on
-                date_trunc(month, ct.date) = cam.date
-                and ct.organization_id = cam.organization_id
+                date_trunc(month, gd.observed_at::date) = cam.date
+                and gd.organization_id = cam.organization_id
 ),
-
-churn_and_retention as (
-    select
-        cr.*,
-        cam.account_csm_id as sf_owner_id
-    from {{ ref('int_churn_and_retention') }} as cr
-        left join cs_assignments_monthly as cam -- Todo: should this be moved upstream?
-            on
-                cr.analysed_month = cam.date
-                and cr.organization_id = cam.organization_id
-),
+--------------------
 
 active_org_ranges as ( -- Union all datasets with start and end date per object
     select
@@ -157,6 +221,36 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
         max(analysed_month)::date as end_date
     from churn_and_retention
     group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        sf_owner_id,
+        min(month_date)::date as start_date,
+        max(month_date)::date as end_date
+    from revenue_monthly
+    group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        sf_owner_id,
+        min(date)::date as start_date,
+        max(date)::date as end_date
+    from contracts_active
+    group by 1, 2
+
+    union all
+
+    select
+        organization_id,
+        sf_owner_id,
+        min(observed_at::date)::date as start_date,
+        max(observed_at::date)::date as end_date
+    from golden_deel_history
+    group by 1, 2
 ),
 
 combined_org_ranges as ( -- get start and end date per org per - used in date spine (truncate by month as this is a monthly model)
@@ -174,12 +268,18 @@ active_org_date_spine as ( -- create spine using start and end dates for each or
         {{ dbt_utils.generate_surrogate_key(['d.date', 'cor.organization_id', 'cor.sf_owner_id']) }} as unique_key,
         d.date,
         cor.organization_id,
-        cor.sf_owner_id
+        cor.sf_owner_id,
+        gc.gs_company_id,
+        o.name as organization_name
     from
         date_base as d
         inner join combined_org_ranges as cor
             on d.date between cor.start_date and cor.end_date
             -- use start and end date so that we have a record for each day in between
+        left join organization as o
+            on cor.organization_id = o.organization_id
+        left join gs_company as gc
+            on cor.organization_id = gc.organization_id
 ),
 
 activity_timeline_daily_agg as ( -- aggregate and define KPIs for organization activity timelines in gainsight
@@ -230,9 +330,14 @@ call_to_action_daily_agg as ( -- aggregate and define KPIs for organization call
             )
         ) as cta_open_at_start,
         coalesce(cta_created, 0) + coalesce(cta_open_at_start, 0) as cta_expected,
-        count(distinct iff(is_due = true and is_month_last_day_or_now = true, cta_id, null)) as cta_due,
         count(distinct iff(is_overdue = true and is_month_last_day_or_now = true, cta_id, null)) as cta_overdue,
         count(distinct iff(is_closed = true, cta_id, null)) as cta_closed,
+        count(distinct iff(is_due_month = true, cta_id, null)) as cta_due,
+        count(distinct iff(is_due_month = true and is_closed_non_overdue = true, cta_id, null)) as cta_due_closed_non_overdue,
+        count(distinct iff(is_due_month = true and is_closed_overdue = true, cta_id, null)) as cta_due_closed_overdue,
+        count(distinct iff(is_due_month = true and is_open_non_overdue = true and is_month_last_day_or_now = true, cta_id, null))
+            as cta_due_open_non_overdue,
+        count(distinct iff(is_due_month = true and is_open_overdue = true and is_month_last_day_or_now = true, cta_id, null)) as cta_due_open_overdue,
         count(distinct iff(is_same_month_created_closed = true, cta_id, null)) as cta_created_closed_same_month,
         avg(days_to_close) as cta_avg_days_to_close
     from call_to_action_daily
@@ -288,13 +393,54 @@ jira_escalations_daily_agg as ( -- aggregate and define KPIs for organization JI
     group by 1, 2, 3
 ),
 
-contract_termination_daily_agg as ( -- aggregate and define KPIs for organization IC and EOR terminations
+contract_termination_daily_agg as ( -- aggregate and define KPIs for organization IC and EOR terminations 
+-- To do: think about how to restructure table that can better reflect each product type, for now it's a wide table, each columns represent a metric product split.
     select
         date_trunc(month, date) as date,
         organization_id,
         sf_owner_id,
-        count(distinct termination_id) as terminations_executed,
-        count(distinct iff(is_addressable = true, termination_id, null)) as terminations_addressable_executed
+        count(distinct termination_id) as terminations_total,
+        count(
+            distinct iff(
+                contract_type_main = 'eor', termination_id, null
+            )
+        ) as terminations_eor,
+        count(
+            distinct iff(
+                contract_type_main = 'eor'
+                and is_addressable = true, termination_id, null
+            )
+        ) as terminations_eor_addressable,
+        count(
+            distinct iff(
+                contract_type_main = 'ic'
+                and coalesce(is_shielded, false) = false, termination_id, null
+            )
+        ) as terminations_ic,
+        count(
+            distinct iff(
+                contract_type_main = 'ic'
+                and coalesce(is_shielded, false) = false
+                and is_addressable = true, termination_id, null
+            )
+        ) as terminations_ic_addressable,
+        count(
+            distinct iff(
+                contract_type_main = 'ic'
+                and is_shielded = true, termination_id, null
+            )
+        ) as terminations_shielded,
+        count(
+            distinct iff(
+                contract_type_main = 'ic'
+                and is_shielded = true
+                and is_addressable = true, termination_id, null
+            )
+        ) as terminations_shielded_addressable,
+        count(
+            distinct iff(is_addressable = true, termination_id, null
+            )
+        ) as terminations_total_addressable
     from contract_termination_daily
     group by 1, 2, 3
 ),
@@ -304,12 +450,58 @@ churn_and_retention_agg as ( -- aggregate and define KPIs for organization Churn
         analysed_month as date,
         organization_id,
         sf_owner_id,
-        count(distinct iff(organization_activity_type = 'churn', organization_id, null)) as orgs_churned,
-        round(sum(iff(orgs_churned = 1, mrr_no_payment, 0)), 2) as mrr_churned,
+        count(distinct iff(orgs_churned = 1, organization_id, null)) as orgs_churned,
+        count(distinct iff(orgs_retained = 1, organization_id, null)) as orgs_retained,
+        count(distinct iff(orgs_expected = 1, organization_id, null)) as orgs_expected,
+        round(sum(iff(orgs_churned = 1, mrr_no_payment, 0)), 2) as mrr_churned, -- todo: move this to the churn model to define in a single place
         round(sum(mrr_expected), 2) as mrr_expected,
+        round(sum(mrr_upsell), 2) as mrr_upsell,
+        round(sum(mrr_price_up), 2) as mrr_price_up,
+        round(sum(mrr_price_down), 2) as mrr_price_down,
+        round(sum(mrr_flat), 2) as mrr_flat,
+        round(sum(mrr_at_risk), 2) as mrr_at_risk,
+        round(sum(mrr_no_payment), 2) as mrr_no_payment,
         round(sum(mrr_upsell), 2) as mrr_growth,
-        round(sum(mrr_no_payment), 2) as mrr_contraction
+        round(sum(mrr_no_payment), 2) as mrr_contraction,
+        round(sum(mrr_realized), 2) as mrr_realized
     from churn_and_retention
+    group by 1, 2, 3
+),
+
+contracts_active_agg as (
+    select
+        date_trunc(month, date) as date,
+        organization_id,
+        sf_owner_id,
+        count(distinct contract_id) as contracts_active_total,
+        count(distinct iff(contract_type_main = 'eor', contract_oid, null)) as contracts_active_eor,
+        count(
+            distinct iff(
+                contract_type_main = 'ic'
+                and coalesce(is_shielded, false) = false, contract_oid, null
+            )
+        ) as contracts_active_ic,
+        count(
+            distinct iff(
+                contract_type_main = 'ic'
+                and is_shielded = true, contract_oid, null
+            )
+        ) as contracts_active_shielded,
+        count(distinct iff(contract_type_main = 'gp', contract_oid, null)) > 0 as has_active_gp_contracts,
+        count(distinct iff(contract_type_main = 'hris', contract_oid, null)) > 0 as has_active_hris_contracts
+    from contracts_active
+    group by 1, 2, 3
+),
+
+golden_deel_agg as (
+    select
+        date_trunc(month, observed_at::date) as date,
+        organization_id,
+        sf_owner_id,
+        max(is_golden_organization) as is_golden_organization,
+        avg(total_points) as total_points
+    from golden_deel_history
+    where (last_day(observed_at::date) = observed_at::date or current_date() = observed_at::date)
     group by 1, 2, 3
 ),
 
@@ -319,6 +511,8 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.date,
         acods.organization_id::int::text as organization_id,
         acods.sf_owner_id,
+        acods.gs_company_id,
+        acods.organization_name,
 
         -- organizations
         csmo.orgs_assigned_csm,
@@ -336,9 +530,13 @@ final as ( -- join all aggregations together and use date spine to represent all
         cta.cta_expected,
         cta.cta_created,
         cta.cta_open,
-        cta.cta_due,
         cta.cta_overdue,
         cta.cta_closed,
+        cta.cta_due,
+        cta.cta_due_closed_non_overdue,
+        cta.cta_due_closed_overdue,
+        cta.cta_due_open_non_overdue,
+        cta.cta_due_open_overdue,
         cta.cta_avg_days_to_close,
         cta.cta_created_closed_same_month,
 
@@ -361,15 +559,44 @@ final as ( -- join all aggregations together and use date spine to represent all
         je.jira_cs_esc_low,
         je.jira_cs_esc_avg_days_to_resolution,
 
-        -- contract terminations
-        ctd.terminations_executed,
-        ctd.terminations_addressable_executed,
+        -- contracts active
+        ca.contracts_active_total,
+        ca.contracts_active_eor,
+        ca.contracts_active_ic,
+        ca.contracts_active_shielded,
+        ca.has_active_gp_contracts,
+        ca.has_active_hris_contracts,
 
+        -- contract terminations
+        ctd.terminations_eor,
+        ctd.terminations_eor_addressable,
+        ctd.terminations_ic,
+        ctd.terminations_ic_addressable,
+        ctd.terminations_shielded,
+        ctd.terminations_shielded_addressable,
+        ctd.terminations_total,
+        ctd.terminations_total_addressable,
+
+        -- revenue & retention
+        rm.arr_in_usd,
         cr.orgs_churned,
-        cr.mrr_churned,
+        cr.orgs_expected,
+        cr.orgs_retained,
         cr.mrr_expected,
+        cr.mrr_upsell,
+        cr.mrr_price_up,
+        cr.mrr_price_down,
+        cr.mrr_flat,
+        cr.mrr_at_risk,
+        cr.mrr_no_payment,
+        cr.mrr_realized,
+        cr.mrr_churned,
         cr.mrr_growth,
-        cr.mrr_contraction
+        cr.mrr_contraction,
+
+        -- golden deel
+        gd.is_golden_organization,
+        gd.total_points
 
     from
         active_org_date_spine as acods
@@ -418,6 +645,21 @@ final as ( -- join all aggregations together and use date spine to represent all
                 acods.date::date = cr.date::date
                 and acods.organization_id = cr.organization_id
                 and acods.sf_owner_id = cr.sf_owner_id
+        left join contracts_active_agg as ca
+            on
+                acods.date::date = ca.date::date
+                and acods.organization_id = ca.organization_id
+                and acods.sf_owner_id = ca.sf_owner_id
+        left join revenue_monthly as rm -- this is not aggregated as we build at the monthly grain in the int_ file
+            on
+                acods.date::date = rm.date::date
+                and acods.organization_id = rm.organization_id
+                and acods.sf_owner_id = rm.sf_owner_id
+        left join golden_deel_agg as gd
+            on
+                acods.date::date = gd.date::date
+                and acods.organization_id = gd.organization_id
+                and acods.sf_owner_id = gd.sf_owner_id
 )
 
 select *

@@ -1,5 +1,7 @@
 view: legalpad_product_user_events {
-  sql_table_name: "DBT_PRODUCT_LEGALPAD"."LEGALPAD_PRODUCT_USER_EVENTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product_legalpad.legalpad_product_user_events
+    -- if prod -- analytics.dbt_product_legalpad.legalpad_product_user_events
     ;;
 
   dimension_group: event {

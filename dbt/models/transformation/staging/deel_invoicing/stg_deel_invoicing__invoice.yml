@@ -4,9 +4,9 @@ models:
   - name: stg_deel_invoicing__invoice
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Victor Lombardi, Sorted Team
 
       This staging table is for surfacing the data from the deel_invoicing.invoice source.

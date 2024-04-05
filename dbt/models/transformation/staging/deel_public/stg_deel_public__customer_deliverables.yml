@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__customer_deliverables
     description: |
       Data Owner: Elijah Evans, Payroll Data

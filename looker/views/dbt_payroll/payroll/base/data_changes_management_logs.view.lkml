@@ -1,5 +1,7 @@
 view: data_changes_management_logs {
-  sql_table_name: "DBT_PAYROLL"."DATA_CHANGES_MANAGEMENT_LOGS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.data_changes_management_logs
+    -- if prod -- analytics.dbt_payroll.data_changes_management_logs
     ;;
 
 ##################

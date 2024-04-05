@@ -1,5 +1,7 @@
 view: fact_country_employer_checks {
-  sql_table_name: "DBT_EOR"."FACT_COUNTRY_EMPLOYER_CHECKS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_country_employer_checks
+    -- if prod -- analytics.dbt_eor.fact_country_employer_checks
     ;;
 
   dimension: are_docs_required {

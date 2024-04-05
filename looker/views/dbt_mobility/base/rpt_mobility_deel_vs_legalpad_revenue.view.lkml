@@ -1,5 +1,8 @@
 view: rpt_mobility_deel_vs_legalpad_revenue {
-  sql_table_name: dbt_mobility.rpt_mobility_deel_vs_legalpad_revenue ;;
+    sql_table_name:
+    -- if dev -- dev_analytics.dbt_mobility.rpt_mobility_deel_vs_legalpad_revenue
+    -- if prod -- analytics.dbt_mobility.rpt_mobility_deel_vs_legalpad_revenue
+    ;;
 
 ##################
 #---VIEW ADMIN---#

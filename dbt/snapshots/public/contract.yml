@@ -8,5 +8,5 @@ snapshots:
       - name: contract_id
         description: Natural key
         tests:
-            - unique:
-                where: "dbt_valid_to is null"
+          - unique:
+              where: "dbt_valid_to is null"

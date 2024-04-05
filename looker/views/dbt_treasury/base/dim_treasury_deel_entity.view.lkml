@@ -1,5 +1,8 @@
 view: dim_treasury_deel_entity {
-  sql_table_name: dbt_treasury.dim_treasury_deel_entity ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_treasury.dim_treasury_deel_entity
+    -- if prod -- analytics.dbt_treasury.dim_treasury_deel_entity
+    ;;
 
 ##################
 #---VIEW ADMIN---#

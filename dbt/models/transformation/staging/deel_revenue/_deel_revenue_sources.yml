@@ -9,4 +9,4 @@ sources:
       - name: revenue_stream_categories
 
     freshness:
-      warn_after: {count: 24, period: hour}
+      warn_after: { count: 24, period: hour }

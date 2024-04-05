@@ -5,6 +5,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with eom_integration_activity as (
     select
         *,
@@ -21,11 +22,12 @@ final as (
         min(date_trunc('month', prev.created_at)) over (partition by prev.organization_id, prev.type) as first_integrated_at,
         prev.type,
         iff(curr.type is null, true, false) as is_churned_analyzed_month
-    from eom_integration_activity prev
-    left join eom_integration_activity curr
-        on prev.month = curr.month - interval '1 month'
-        and prev.organization_id = curr.organization_id
-        and prev.type = curr.type
+    from eom_integration_activity as prev
+        left join eom_integration_activity as curr
+            on
+                prev.month = curr.month - interval '1 month'
+                and prev.organization_id = curr.organization_id
+                and prev.type = curr.type
 )
 
 select *

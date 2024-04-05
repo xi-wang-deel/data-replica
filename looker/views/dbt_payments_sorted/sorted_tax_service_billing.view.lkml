@@ -1,5 +1,7 @@
 view: sorted_tax_service_billing {
-  sql_table_name: "DBT_SORTED_PUBLIC"."SORTED_TAX_SERVICE_BILLING"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sorted_public.sorted_tax_service_billing
+    -- if prod -- analytics.dbt_sorted_public.sorted_tax_service_billing
     ;;
 
   dimension: billing_country_code {

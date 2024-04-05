@@ -113,3 +113,21 @@ explore: fact_activation_revenue_contributors {
     fields: [dim_revenue_stream.revenue_category, dim_revenue_stream.revenue_stream]
     }
 }
+
+explore: fact_activation_payable_contracts {
+  view_name: fact_activation_payable_contracts
+  label: "Payable Contracts Activations"
+  view_label: "» Payable Contracts Activations"
+  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_business_control/explore_activation_revenue_contributors.md"
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_activation_payable_contracts.contract_id} = ${fact_contracts.contract_id} ;;
+    fields: [fact_contracts.contract_type,
+      fact_contracts.created_at_date, fact_contracts.created_at_month,
+      fact_contracts.effective_date_date, fact_contracts.effective_date_month,
+      fact_contracts.completed_at_date, fact_contracts.completed_at_month]
+  }
+}

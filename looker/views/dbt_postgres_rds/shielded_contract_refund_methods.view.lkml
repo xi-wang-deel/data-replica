@@ -1,5 +1,7 @@
 view: shielded_contract_refund_methods {
-  sql_table_name: "DBT_DEEL_SHIELD"."SHIELDED_CONTRACT_REFUND_METHODS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_shield.shielded_contract_refund_methods
+    -- if prod -- analytics.dbt_deel_shield.shielded_contract_refund_methods
     ;;
 
   dimension: shielded_contract_refund_method_id {

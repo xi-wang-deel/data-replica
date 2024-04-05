@@ -1,40 +1,38 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__legal_entity_document_requirement_checks
-    description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This model is for staging the records from the deel_public.legal_entity_document_requirement_checks source.
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for staging the records from the deel_public.legal_entity_document_requirement_checks source.
 
     columns:
       - name: legal_entity_document_requirement_checks_id
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__legal_entity_document_requirement_checks_id")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__legal_entity_document_requirement_checks_id")}}
         tests:
           - unique
           - not_null
 
       - name: legal_entity_document_requirement_id
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__legal_entity_document_requirement_id")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__legal_entity_document_requirement_id")}}
 
       - name: description
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__description")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__description")}}
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__created_at")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__created_at")}}
 
       - name: updated_at
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__updated_at")}} 
+          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__updated_at")}}
 
       - name: _fivetran_synced
         description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__fivetran_synced")}} 
-
+          {{ doc("stg_deel_public__legal_entity_document_requirement_checks__fivetran_synced")}}

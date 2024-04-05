@@ -135,12 +135,6 @@ explore: vitally_tasks_api {
     relationship: many_to_one
     sql_on: ${vitally_tasks_api.task_assignee_email} = ${dim_salesforce_user.user_email} ;;
   }
-  join: rpt_vitally_task_activity_rolling_30days {
-    view_label: "Vitally Task Activity (Rolling 30d)"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${vitally_tasks_api.task_id} = ${rpt_vitally_task_activity_rolling_30days.task_id} ;;
-  }
 }
 
 explore: vitally_notes_api {
@@ -251,17 +245,6 @@ explore: cs_activity_monthly {
     type: left_outer
     relationship: many_to_one
     sql_on: ${cs_activity_monthly.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
-  }
-}
-
-explore: rpt_net_revenue_retention_agg {
-  label: "Net Revenue Retention (TESTING)"
-  view_label: "Net Revenue Retention"
-  join: dim_organization {
-    view_label: "Organization"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${rpt_net_revenue_retention_agg.organization_id} = ${dim_organization.id} ;;
   }
 }
 

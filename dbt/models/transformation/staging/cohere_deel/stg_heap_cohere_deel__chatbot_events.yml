@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_heap_cohere_deel__chatbot_events
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       OPS Owner: Richard Thai (richard.thai@deel.com)

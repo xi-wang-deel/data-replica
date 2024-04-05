@@ -1,5 +1,7 @@
 view: dbt_monitoring_alerts {
-  sql_table_name: "DBT_ADMIN"."DBT_MONITORING_ALERTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_admin.dbt_monitoring_alerts
+    -- if prod -- analytics.dbt_admin.dbt_monitoring_alerts
     ;;
 
   measure: avg_execution_time_secs {

@@ -1,5 +1,7 @@
 view: fact_eor_healthcare_events {
-  sql_table_name: "DBT_EOR"."FACT_EOR_HEALTHCARE_EVENTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_eor_healthcare_events
+    -- if prod -- analytics.dbt_eor.fact_eor_healthcare_events
     ;;
 
   dimension: eor_contract_id {

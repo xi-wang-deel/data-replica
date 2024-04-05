@@ -1,6 +1,9 @@
 view: dim_master_country_teams {
   label: "dim_prm_cfm_countries"
-  sql_table_name: dbt_payroll.dim_prm_cfm_countries ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_payroll.dim_master_country_teams
+    -- if prod -- analytics.dbt_payroll.dim_master_country_teams
+    ;;
 
 ##################
 #---VIEW ADMIN---#

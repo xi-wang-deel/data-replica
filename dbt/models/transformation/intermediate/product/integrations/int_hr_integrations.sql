@@ -16,6 +16,8 @@ We received hr_integrations_map.csv that returns the new (string) and the old (i
 This model returns the current new integration_id's and the integer ones that were deleted to avoid duplicate rows.
 */
 
+-- DEPRECATED: DO NOT USE!
+
 -- integrations after the change, returning string integration_id's
 with new_integrations as (
     select * exclude (is_gp_plugin_enabled, legal_entity_ids)

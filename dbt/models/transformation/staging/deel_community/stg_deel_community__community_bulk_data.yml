@@ -4,7 +4,7 @@ models:
   - name: stg_deel_community__community_bulk_data
     description: |
       Data Owner: Elijah Evans, Platform Team
-    
+
       Slack Channel ID: C05B5SLE8CX
 
       DEV Owner: Unknown

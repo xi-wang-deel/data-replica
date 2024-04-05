@@ -1,14 +1,13 @@
 version: 2
 
 models:
-
   - name: rpt_treasury_financial_accounts
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
       Slack Channel ID: None
       Dev Owner: None
-      
-      Table description 
+
+      Table description
 
     columns:
       - name: financial_account_id
@@ -36,7 +35,7 @@ models:
 
       - name: balance_diff_2024
         description: |
-          {{ doc("rpt_treasury_financial_accounts__balance_diff_2024") }}          
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_2024") }}
 
       - name: balance_diff_2023s1
         description: |
@@ -44,7 +43,7 @@ models:
 
       - name: balance_diff_op_202307
         description: |
-          {{ doc("rpt_treasury_financial_accounts__balance_diff_op_202307") }}          
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_op_202307") }}
 
       - name: balance_diff_op_202310
         description: |
@@ -104,7 +103,7 @@ models:
 
       - name: quality_issues
         description: |
-          {{ doc("rpt_treasury_financial_accounts__quality_issues") }}          
+          {{ doc("rpt_treasury_financial_accounts__quality_issues") }}
 
       - name: quality_control_flag
         description: |
@@ -124,7 +123,7 @@ models:
 
       - name: first_missing_balance_at
         description: |
-          {{ doc("rpt_treasury_financial_accounts__first_missing_balance_at") }}          
+          {{ doc("rpt_treasury_financial_accounts__first_missing_balance_at") }}
 
       - name: date_diff_current_opening_date
         description: |
@@ -151,7 +150,7 @@ models:
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
       Slack Channel ID: None
       Dev Owner: None
-      
+
       Table description : Model to list all cases of false positive reconcilitions - transactions that are reconciled with errors
 
     columns:
@@ -166,6 +165,10 @@ models:
         description: |
           {{ doc("rpt_false_positive_reconciliations__id") }}
 
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_dim_treasury_account__financial_account_id") }}
+
       - name: id_type
         description: |
           {{ doc("rpt_false_positive_reconciliations__id_type") }}
@@ -173,6 +176,10 @@ models:
       - name: false_positive_tag
         description: |
           {{ doc("rpt_false_positive_reconciliations__false_positive_type") }}
+
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider") }}
 
       - name: usd_amount
         description: |
@@ -182,13 +189,12 @@ models:
         description: |
           {{ doc("rpt_false_positive_reconciliations__created_at") }}
 
-
   - name: rpt_reconciliation_metric
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
       Slack Channel ID: C05BE04PLTF
       Dev Owner: None
-      
+
       Table description : This reporting model captures four metrics which assesses our ability to reconcile financial transactions correctly over time.
 
     columns:

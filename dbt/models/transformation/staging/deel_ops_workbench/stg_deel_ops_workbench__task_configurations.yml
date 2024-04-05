@@ -4,11 +4,11 @@ models:
   - name: stg_deel_ops_workbench__task_configurations
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-  
+
       Slack Channel ID: C05BE04PLTF
-  
+
       DEV Owner:
-  
+
       This model is for storing data about ops workbench task configurations from the ops_workbench.task_configurations source.
 
     columns:

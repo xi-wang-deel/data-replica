@@ -1,5 +1,8 @@
 view: fact_jira_issue_links {
-  sql_table_name: dbt_jira.fact_jira_issue_links ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_jira.fact_jira_issue_links
+    -- if prod -- analytics.dbt_jira.fact_jira_issue_links
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -32,6 +35,7 @@ view: fact_jira_issue_links {
 
   dimension: issue_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}.issue_id ;;
     description: "Is the Database Unique Identifier for each JIRA Issue."
   }

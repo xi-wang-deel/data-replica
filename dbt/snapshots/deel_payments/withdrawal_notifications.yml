@@ -4,7 +4,7 @@ snapshots:
   - name: deel_payments__withdrawal_notifications_snapshot
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out

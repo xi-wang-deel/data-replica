@@ -4,11 +4,11 @@ models:
   - name: fact_deel_ai_conversations
     description: |
       Data Owner: Marco Mong | Sr Data Analyst
-      
+
       Dev Owner: Aviv Haim | Knowledge Base - Insights Dev Team
-      
+
       Slack Channel ID: C060QRBS3PC
-      
+
       Description: This table shows the all content of conversations with Deel AI.
 
     columns:
@@ -95,7 +95,7 @@ models:
 
       - name: cost_per_query
         description: |
-          {{ doc("deel_wiki_conversation_content__cost_per_query") }}      
+          {{ doc("deel_wiki_conversation_content__cost_per_query") }}
 
       - name: is_reviewed
         description: |
@@ -116,6 +116,18 @@ models:
       - name: feedback_opened_at
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_opened_at") }}
+
+      - name: feedback_review_started_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_started_at") }}
+
+      - name: feedback_review_resolved_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_resolved_at") }}
+
+      - name: feedback_review_closed_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_closed_at") }}
 
       - name: created_at
         description: |

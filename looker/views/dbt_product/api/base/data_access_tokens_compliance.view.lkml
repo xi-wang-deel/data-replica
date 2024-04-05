@@ -1,5 +1,8 @@
 view: data_access_tokens_compliance {
-  sql_table_name: "DBT_PRODUCT"."DATA_ACCESS_TOKENS_COMPLIANCE" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.data_access_tokens_compliance
+    -- if prod -- analytics.dbt_product.data_access_tokens_compliance
+    ;;
 
   dimension: access_token_id {
     type: string

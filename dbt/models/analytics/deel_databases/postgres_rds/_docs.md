@@ -229,6 +229,13 @@ Timestamp when the org became equity enabled. This is only required for eor empl
 Date the organization has completed all onboarding steps on the platform
 {% enddocs %}
 
+{% docs deel_public_organization__count_gp_entities_milestone_due_today %}
+Number of GP entities with a payroll or payment milestones due today
+{% enddocs %}
+
+{% docs deel_public_organization__count_gp_entities_milestone_overdue %}
+Number of GP entities with a payroll or payment milestones overdue
+{% enddocs %}
 
 # fact_poa_verifications
 
@@ -317,12 +324,6 @@ Column for back-office cleanliness dashboard
 
 {% docs dim_organization_settings___fivetran_synced %}
 ""
-{% enddocs %}
-
-# int_profile
-
-{% docs int_profile__onboarding_status %}
-The onboarding status of each user profile.
 {% enddocs %}
 
 # running_active_clients

@@ -10,7 +10,7 @@ models:
       DEV Owner: Connectivity - API
 
       This model is an exploded version of `stg_deel_integrations__survey_submissions`.
-      
+
       The grain of this model is 1 row per app submitted.
 
     columns:
@@ -49,8 +49,8 @@ models:
           {{ doc("stg_deel_integrations__survey_submissions__created_at") }}
 
   - name: int_integration_syncs
-    description:  |
-          {{ doc("int_integration_syncs") }}
+    description: |
+      {{ doc("int_integration_syncs") }}
 
     columns:
       - name: sync_id
@@ -102,7 +102,7 @@ models:
 
       - name: error_message
         description: |
-          {{ doc("stg_deel_integrations__events__error_message") }} 
+          {{ doc("stg_deel_integrations__events__error_message") }}
 
       - name: is_synced
         description: |
@@ -125,8 +125,8 @@ models:
           {{ doc("common_fields__created_at") }}
 
   - name: int_integration_sync_activities
-    description:  |
-          {{ doc("int_integration_sync_activities") }}
+    description: |
+      {{ doc("int_integration_sync_activities") }}
 
     columns:
       - name: pk
@@ -156,6 +156,14 @@ models:
         description: |
           {{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}
 
+      - name: integration_managed_by
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}
+
+      - name: build_method
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__build_method") }}
+
       - name: is_active
         description: |
           {{ doc("int_integration_sync_activities__is_active") }}
@@ -163,22 +171,14 @@ models:
       - name: activity_month
         description: |
           {{ doc("common_fields__activity_month") }}
-
-      - name: first_active_month
-        description: |
-          {{ doc("common_fields__first_active_month") }}
-
-      - name: last_active_month
-        description: |
-          {{ doc("common_fields__last_active_month") }}
 
       - name: deleted_month
         description: |
           {{ doc("int_integration_sync_activities__deleted_month") }}
 
   - name: int_integration_activities
-    description:  |
-          {{ doc("int_integration_activities") }}
+    description: |
+      {{ doc("int_integration_activities") }}
 
     columns:
       - name: pk
@@ -208,6 +208,14 @@ models:
         description: |
           {{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}
 
+      - name: integration_managed_by
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}
+
+      - name: build_method
+        description: |
+          {{ doc("stg_deel_integrations__integrations_base__build_method") }}
+
       - name: is_active
         description: |
           {{ doc("int_integration_sync_activities__is_active") }}
@@ -215,14 +223,6 @@ models:
       - name: activity_month
         description: |
           {{ doc("common_fields__activity_month") }}
-
-      - name: first_active_month
-        description: |
-          {{ doc("common_fields__first_active_month") }}
-
-      - name: last_active_month
-        description: |
-          {{ doc("common_fields__last_active_month") }}
 
       - name: deleted_month
         description: |

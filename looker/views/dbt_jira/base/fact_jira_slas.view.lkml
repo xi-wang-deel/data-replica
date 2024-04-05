@@ -1,5 +1,8 @@
 view: fact_jira_slas {
-  sql_table_name: dbt_jira.fact_jira_slas ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_jira.fact_jira_slas
+    -- if prod -- analytics.dbt_jira.fact_jira_slas
+    ;;
 
 ##################
 #---VIEW ADMIN---#

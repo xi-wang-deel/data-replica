@@ -4,42 +4,6 @@
 Lower case application name. The non-null application name in survey applications data is preferred over that found in survey submissions data.
 {% enddocs %}
 
-# fact_accounting_integrations_daily_activity
-
-{% docs fact_accounting_integrations_daily_activity %}
-**Data Owner**: Kadir Senkaya, Connectivity & Fintech
-**Slack Channel ID**: C05BE04PLTF
-**Dev Owner**: Integrations
-**Model description**: This table returns active integrations per organization per day.  
-Active refers that an integration synced an invoice once or has auto-sync enabled.  
-Active days span from when the integration was first activated until it is deleted, or the current date.
-{% enddocs %}
-
-{% docs fact_accounting_integrations_daily_activity__is_synced_within_first_week_since_created %}
-Flag whether integration was synced an invoice within first week since it was created.
-{% enddocs %}
-
-# fact_accounting_integrations_monthly_activity
-
-{% docs fact_accounting_integrations_monthly_activity %}
-**Data Owner**: Kadir Senkaya, Connectivity & Fintech
-**Slack Channel ID**: C05BE04PLTF
-**Dev Owner**: Integrations
-**Model description**: This table returns active months of integrations per organization per month.  
-Active refers that an integration synced an invoice in a given month or has auto-sync enabled. If no invoice synced in a given month, `is_active` will be false.  
-Active months span from when the integration was first activated until it is deleted or the current month.  
-{% enddocs %}
-
-{% docs fact_accounting_integrations_monthly_activity__is_active %}
-Flag whether the integration was active in a given month.  
-Activity refers to the integration synced an invoice in a given month or has auto-sync enabled.
-{% enddocs %}
-
-{% docs fact_accounting_integrations_monthly_activity__is_first_active_month %}
-Flag whether the month is the first active month for the integration.
-{% enddocs %}
-
-
 # fact_integration_syncs
 
 {% docs fact_integration_syncs %}
@@ -61,6 +25,7 @@ Status of the sync. Can be `sync_completed` or `sync_failed`.
 Item of the sync. e.g. `bill`, `payslip`, `time_off` etc.
 {% enddocs %}
 
+# fact_gp_integration_syncs
 
 {% docs fact_gp_integration_syncs %}
 **Data Owner**: Kadir Senkaya, Connectivity & Fintech  
@@ -143,4 +108,34 @@ Details of the integration in json, storing data for audit purposes.
 **Model description**: This table returns active months of integrations, with one row per integration per month.  
 For integrations syncing data, activity means a successful sync in a month. For integrations not syncing data, activity indicates the integration remains active (not deleted).  
 Active months span from when the integration was first activated until it is deleted or the current month.
+{% enddocs %}
+
+# fact_org_integration_lifecycle_events
+
+{% docs fact_org_integration_lifecycle_events %}
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Integrations  
+**Model description**: This table returns organization lifecycle events on Deel-built integrations, with one row per organization per month.  
+It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`.
+{% enddocs %}
+
+{% docs fact_org_integration_lifecycle_events__lifecycle_status %}
+
+| Lifecycle Status | Definition                                                                                              |
+|------------------|---------------------------------------------------------------------------------------------------------|
+| new              | Organizations newly onboarded or adopting an integration for the first time.                            |
+| retention        | Organizations active in the previous month and still active in the current month.                       |
+| churn            | Organizations active in the previous month but inactive in the current month. They can churn multiple times. |
+| reactivation     | Organizations previously churned but have started using again.                                          |
+| inactive         | Organizations that have churned and are no longer active, including cases where integrations such as accounting or hris have been inactive for several months without being deleted. |
+
+{% enddocs %}
+
+{% docs fact_org_integration_lifecycle_events__is_active %}
+Flag whether the organization was active.
+{% enddocs %}
+
+{% docs fact_org_integration_lifecycle_events__activity_details %}
+Activity details on integrations, such as integration id, name, category, and activity status, in array.
 {% enddocs %}

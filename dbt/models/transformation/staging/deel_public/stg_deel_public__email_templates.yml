@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__email_templates
     description: |
       Data Owner: Elijah Evans, Analytics Engineering Team
-      
+
       Slack Channel ID: C0514AZSN9Z      
 
       DEV Owner: 

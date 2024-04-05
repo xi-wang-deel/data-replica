@@ -1,5 +1,9 @@
 view: i9_sections_2 {
-  sql_table_name: "DBT_EOR"."I9_SECTIONS_2" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.i9_sections_2
+    -- if prod -- analytics.dbt_eor.i9_sections_2
+    ;;
+
   drill_fields: [id]
 
   dimension: id {

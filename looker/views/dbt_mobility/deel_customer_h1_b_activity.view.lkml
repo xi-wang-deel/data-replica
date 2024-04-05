@@ -1,5 +1,7 @@
 view: deel_customer_h1_b_activity {
-  sql_table_name: "DBT_MOBILITY"."DEEL_CUSTOMER_H1B_ACTIVITY"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_mobility.deel_customer_h1_b_activity
+        -- if prod -- analytics.dbt_mobility.deel_customer_h1_b_activity
     ;;
 
   dimension: account_id {

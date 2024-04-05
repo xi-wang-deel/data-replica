@@ -5,9 +5,9 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
-      
+
       Dev Owner: TBD
-      
+
       Table storing hris profile relationship and relationship type data.
 
     columns:

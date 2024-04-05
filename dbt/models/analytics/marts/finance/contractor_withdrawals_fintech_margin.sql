@@ -12,10 +12,18 @@
 with withdrawals_revenues as (
     select
         transaction_id,
+        sum(iff(revenue_stream_id = 17, revenue_local_currency, 0)) as fx_payout_spread_revenue,
+        sum(iff(revenue_stream_id = 17, revenue_usd, 0)) as fx_payout_spread_revenue_usd,
+        sum(iff(revenue_stream_id = 23, revenue_local_currency, 0)) as payout_exchange_fixed_revenue,
+        sum(iff(revenue_stream_id = 23, revenue_usd, 0)) as payout_exchange_fixed_revenue_usd,
+        sum(iff(revenue_stream_id = 24, revenue_local_currency, 0)) as payout_exchange_variable_revenue,
+        sum(iff(revenue_stream_id = 24, revenue_usd, 0)) as payout_exchange_variable_revenue_usd,
         sum(iff(revenue_stream_id = 25, revenue_local_currency, 0)) as provider_fixed_revenue,
         sum(iff(revenue_stream_id = 25, revenue_usd, 0)) as provider_fixed_revenue_usd,
         sum(iff(revenue_stream_id = 26, revenue_local_currency, 0)) as provider_variable_revenue,
         sum(iff(revenue_stream_id = 26, revenue_usd, 0)) as provider_variable_revenue_usd,
+        sum(iff(revenue_stream_id = 30, revenue_local_currency, 0)) as transfer_wise_fee_revenue,
+        sum(iff(revenue_stream_id = 30, revenue_usd, 0)) as transfer_wise_fee_revenue_usd,
         sum(iff(revenue_stream_id = 77, revenue_local_currency, 0)) as provider_cross_border_fee,
         sum(iff(revenue_stream_id = 77, revenue_usd, 0)) as provider_cross_border_fee_usd,
         sum(revenue_local_currency) as revenue_in_local_currency,
@@ -43,6 +51,7 @@ cte_to_flag_deel_contractors as (
 tms_base_table as (
     select
         t.financial_transaction_id,
+        t.reconciliation_id,
         t.provider,
         t.provider = 'dlocal' as is_provider_dlocal,
         t.created_at,
@@ -65,7 +74,6 @@ tms_base_table as (
         reconc.attachment_counter_party_amount,
         reconc.reconciled_at,
         reconc.deel_platform_id
-
 
     from
         {{ ref('fact_treasury_transactions') }} as t -- to be referenced to transformation when treasury is refactored
@@ -140,6 +148,7 @@ final as (
         w.withdrawal_id,
         w.transaction_id,
         t.financial_transaction_id as tms_financial_transaction_id,
+        t.reconciliation_id as tms_reconciliation_id,
         t.financial_account_id as tms_financial_account_id,
         p.payment_id as payment_id,
         trx.card_transaction_id as card_transaction_id,
@@ -160,28 +169,26 @@ final as (
         -- Numerics
         w.initial_withdrawal_amount,
         w.initial_withdrawal_amount_usd,
+        iff(w.is_deel_card, 0, r.fx_payout_spread_revenue) as fx_payout_spread_revenue,
+        iff(w.is_deel_card, 0, r.fx_payout_spread_revenue_usd) as fx_payout_spread_revenue_usd,
+        iff(w.is_deel_card, 0, r.payout_exchange_fixed_revenue) as payout_exchange_fixed_revenue,
+        iff(w.is_deel_card, 0, r.payout_exchange_fixed_revenue_usd) as payout_exchange_fixed_revenue_usd,
+        iff(w.is_deel_card, 0, r.payout_exchange_variable_revenue) as payout_exchange_variable_revenue,
+        iff(w.is_deel_card, 0, r.payout_exchange_variable_revenue_usd) as payout_exchange_variable_revenue_usd,
         iff(w.is_deel_card, 0, r.provider_fixed_revenue) as provider_fixed_revenue,
         iff(w.is_deel_card, 0, r.provider_fixed_revenue_usd) as provider_fixed_revenue_usd,
-        iff(w.is_deel_card, 0, p.fees_exchange_fixed) as payment_exchange_fixed_revenue,
         iff(w.is_deel_card, 0, r.provider_variable_revenue) as provider_variable_revenue,
         iff(w.is_deel_card, 0, r.provider_variable_revenue_usd) as provider_variable_revenue_usd,
+        iff(w.is_deel_card, 0, r.transfer_wise_fee_revenue) as transfer_wise_fee_revenue,
+        iff(w.is_deel_card, 0, r.transfer_wise_fee_revenue_usd) as transfer_wise_fee_revenue_usd,
         iff(w.is_deel_card, 0, r.provider_cross_border_fee) as provider_cross_border_revenue,
         iff(w.is_deel_card, 0, r.provider_cross_border_fee_usd) as provider_cross_border_revenue_usd,
-        iff(r.revenue_in_local_currency > 0, p.fees_exchange_fixed * r.fx_ratio, 0)
-            as payment_exchange_fixed_revenue_usd,
-        iff(w.is_deel_card, 0, p.fees_exchange_variable) as payment_exchange_variable_revenue,
-        iff(r.revenue_in_local_currency > 0, payment_exchange_variable_revenue * r.fx_ratio, 0)
-            as payment_exchange_variable_revenue_usd,
-        round(payment_exchange_variable_revenue / w.initial_withdrawal_amount, 4) as calculated_exchanged_variable_pct,
+        round(payout_exchange_variable_revenue / w.initial_withdrawal_amount, 4) as calculated_exchanged_variable_pct,
+        iff(w.is_deel_card, rcard.fee_deel_cards_revenue, 0) as deel_card_fee_revenue,
+        iff(w.is_deel_card, rcard.fee_deel_cards_revenue, 0) as deel_card_fee_revenue_usd,
+        iff(w.is_deel_card, rcard.fx_deel_cards_revenue, 0) as deel_card_fx_revenue,
+        iff(w.is_deel_card, rcard.fx_deel_cards_revenue_usd, 0) as deel_card_fx_revenue_usd,
         --------------------------------------------------
-        iff(w.is_deel_card, rcard.fx_deel_cards_revenue, p.fees_fx_spread) as payment_fx_spread_revenue,
-        iff(
-            w.is_deel_card, rcard.fx_deel_cards_revenue_usd,
-            iff(
-                r.revenue_in_local_currency > 0, payment_fx_spread_revenue * r.fx_ratio,
-                0
-            )
-        ) as payment_fx_spread_revenue_usd,
         iff(
             w.is_deel_card,
             (w.initial_withdrawal_amount / t.amount),
@@ -200,8 +207,11 @@ final as (
 
         --------------------------------------------------
         iff(w.is_deel_card, t.amount, p.amount) as final_withdrawal_amount,
-        iff(w.is_deel_card, t.usd_amount, p.amount_usd) as final_withdrawal_amount_usd,
-
+        case
+            when w.is_deel_card then t.usd_amount
+            when p.to_currency = 'USD' then p.to_currency_amount
+            else p.amount / payment_platform_conversion_live_rate
+        end as final_withdrawal_amount_usd,
         case
             when final_withdrawal_currency = t.currency then 1
             when t.is_provider_dlocal then t.provider_fx_rate

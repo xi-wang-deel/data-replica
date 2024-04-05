@@ -31,7 +31,7 @@ with timelined_medians as (
             as quarterly_median,
         percentile_cont(0.5) within group (order by withdrawal_amount_usd) over (partition by withdrawer_profile_id) as lifetime_median
     from
-        {{ ref('withdrawals') }}
+        {{ ref('fact_withdrawals') }}
     where
         created_at < dateadd(day, -30, current_timestamp())
         and created_at >= dateadd(year, -1, current_timestamp())
@@ -111,7 +111,7 @@ grouped_withdrawals as (
         count(*) as total_pair_count_last_30_days,
         sum(withdrawal_amount_usd) as total_pair_withdrawal_amount_usd_last_30_days
     from
-        {{ ref('withdrawals') }}
+        {{ ref('fact_withdrawals') }}
     where
         created_at >= dateadd(day, -30, current_timestamp())
     group by
@@ -137,7 +137,7 @@ withdrawals as (
         round((withdraw.withdrawal_amount_usd - qm.quarterly_median) / qm.quarterly_median, 2) as increase_rate_from_quarterly_median,
         round((withdraw.withdrawal_amount_usd - lm.lifetime_median) / lm.lifetime_median, 2) as increase_rate_from_lifetime_median
     from
-        {{ ref('withdrawals') }} as withdraw
+        {{ ref('fact_withdrawals') }} as withdraw
         left join
             analytics.dbt_machine_learning.fincrime_risk_scoring_contractor as riskscore
             on withdraw.withdrawer_profile_id = riskscore.profile_id
@@ -166,7 +166,7 @@ first_time_used_risky_method as (
         withdrawer_profile_id,
         true as used_risky_method_first_time
     from
-        {{ ref('withdrawals') }}
+        {{ ref('fact_withdrawals') }}
     where
         payment_method in {{ risky_withdrawal_methods }}
     group by
@@ -228,6 +228,33 @@ max_distinct_profiles_sharing_beneficiary_name as (
         distinct_profile_counts_beneficiary_name
     group by
         withdrawer_profile_id
+),
+
+withdrawal_method_ratio_last_6_months as (
+    select
+        withdrawer_profile_id,
+        payment_method,
+        count(*) as same_method_count,
+        count(*) / sum(count(*)) over (partition by withdrawer_profile_id) as withdrawal_method_used_ratio_last_6_months
+    from
+        {{ ref('fact_withdrawals') }}
+    where
+        created_at >= dateadd(month, -6, current_date())
+    group by
+        withdrawer_profile_id,
+        payment_method
+),
+
+admin_tags as (
+    select
+        profile_id,
+        max(coalesce(lower(tag_name) = 'tm-safe', false)) as is_safe,
+        max(coalesce(lower(tag_name) = 'tm-monitor', false)) as is_monitor,
+        max(coalesce(lower(tag_name) = 'deeler', false)) as is_deeler
+    from
+        {{ ref('product_admin_tags') }}
+    where profile_id is not null
+    group by profile_id
 )
 
 select
@@ -239,8 +266,14 @@ select
     withd.country in {{ middle_east_countries }} as country_in_middle_east,
     withd.account_number,
     withd.beneficiary_name,
+    wmr.withdrawal_method_used_ratio_last_6_months,
+    coalesce(adt.is_safe, false) as is_safe,
+    coalesce(adt.is_monitor, false) as is_monitor,
     prof.name as profile_name,
     prof.legal_company_name,
+    prof.email,
+    prof.created_at as profile_created_at,
+    datediff(month, prof.created_at, current_date()) as profile_lifetime_months,
     coalesce(withd.beneficiary_name = profile_name or withd.beneficiary_name = prof.legal_company_name, false) as name_matches,
     withd.contractor_risk_score,
     withd.total_pair_count_last_30_days,
@@ -264,5 +297,12 @@ from
         on withd.withdrawer_profile_id = mdpsb.withdrawer_profile_id
     left join {{ ref('dim_profile') }} as prof
         on withd.withdrawer_profile_id = prof.profile_id
+    left join withdrawal_method_ratio_last_6_months as wmr
+        on
+            withd.withdrawer_profile_id = wmr.withdrawer_profile_id
+            and withd.payment_method = wmr.payment_method
+    left join admin_tags as adt
+        on withd.withdrawer_profile_id = adt.profile_id
 where
     prof.domain not in ('deel', 'letsdeel')
+    and adt.is_deeler != true

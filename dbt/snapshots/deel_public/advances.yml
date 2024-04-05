@@ -8,7 +8,7 @@ snapshots:
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Deel Advance
-      
+
       Model Description:
       This snapshot is for tracking historical logs from our deel_public.advances data source in PostgreSQL.
 

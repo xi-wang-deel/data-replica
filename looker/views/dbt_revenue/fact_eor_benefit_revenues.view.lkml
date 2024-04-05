@@ -1,6 +1,9 @@
 view: fact_eor_benefit_revenues {
-  sql_table_name: "DBT_REVENUE"."FACT_EOR_BENEFIT_REVENUES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_revenue.fact_eor_benefit_revenues
+    -- if prod -- analytics.dbt_revenue.fact_eor_benefit_revenues
     ;;
+
 
   dimension: contract_id {
     type: number

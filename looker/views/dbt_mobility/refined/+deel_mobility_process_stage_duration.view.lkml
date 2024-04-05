@@ -1,0 +1,49 @@
+include: "/looker/views/dbt_mobility/base/deel_mobility_process_stage_duration.view.lkml"
+view: +deel_mobility_process_stage_duration {
+
+##################
+#------SETS------#
+##################
+
+#{
+  set: detail {
+    fields: [process_id,
+      process_status_name,
+      is_last_stage,
+      minutes_in_status]
+  }
+
+#}
+
+#######################
+#  CUSTOM DIMENSIONS  #
+#######################
+
+#{
+
+
+#}
+
+#######################
+#  CUSTOM MEASURES  #
+#######################
+
+#{
+
+  measure: number_processes {
+    type: count_distinct
+    sql: ${process_id};;
+    drill_fields: [detail*]
+    description: "Measure for the number of processes"
+  }
+
+  measure: avg_hours_in_status {
+    type: average
+    sql: ${minutes_in_status} / 60 ;;
+    value_format_name: decimal_0
+    drill_fields: [detail*]
+    description: "Average number of hours it took for our agents to move the case to the next status, or hours it has been in the current status"
+  }
+
+
+}

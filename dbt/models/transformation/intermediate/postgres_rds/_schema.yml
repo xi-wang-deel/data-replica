@@ -116,6 +116,10 @@ models:
         description: |
           {{ doc("stg_deel_public__hourly_report__deel_commission") }}
 
+      - name: fx_rate
+        description: |
+          {{ doc("int_hourly_report__fx_rate") }}
+
       - name: total_usd
         description: |
           {{ doc("int_hourly_report__total_usd") }}

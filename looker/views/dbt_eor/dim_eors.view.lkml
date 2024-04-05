@@ -1,5 +1,7 @@
 view: dim_eors {
-  sql_table_name: "DBT_EOR"."DIM_EORS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.dim_eors
+    -- if prod -- analytics.dbt_eor.dim_eors
     ;;
 
   dimension: billing_legal_entity_id {

@@ -7,6 +7,7 @@
     tags = ["hourly", "product"]
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with api_org_activity as (
     select *
     from {{ ref('fact_external_api_org_activity') }}

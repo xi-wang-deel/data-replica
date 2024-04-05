@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__ba_contract_benefits
     description: |
       Data Owner: Maciej Szturo, EOR
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR
@@ -71,7 +70,7 @@ models:
       - name: benefit_enrollment_window_ends_at
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__benefit_enrollment_window_ends_at") }}
-      
+
       - name: first_billing_at
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__first_billing_at") }}
@@ -79,7 +78,7 @@ models:
       - name: cover_all
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__cover_all") }}
-      
+
       - name: cover_dependents
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__cover_dependents") }}
@@ -95,5 +94,3 @@ models:
       - name: billing_ended_at
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__billing_ended_at") }}
-
-      

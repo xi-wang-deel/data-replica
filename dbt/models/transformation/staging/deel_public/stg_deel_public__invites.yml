@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__invites
-    description: |      
+    description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Herman Havrysh (Contracts Team)
-      
+
       This model is for storing all records from the raw.deel_public.invites table, which contains the invites for when a client creating a contract invites another teammate (i.e. also client) to sign the contract on their behalf.
       The model includes only light transformations (e.g. aliasing).
 
@@ -44,4 +43,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_invites__updated_at") }}
-

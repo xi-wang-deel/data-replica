@@ -4,8 +4,8 @@ models:
   - name: stg_legalpad_product__comments
     description: |
       Owner: Elijah Evans
-      
-      Table storing individual comment records from the product. 
+
+      Table storing individual comment records from the product.
 
     columns:
       - name: comment_id

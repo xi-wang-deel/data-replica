@@ -246,7 +246,7 @@ models:
       - name: work_schedule
         description: |
           {{ doc("stg_deel_public_eor__eor_sow_work_schedule") }}
-      
+
       - name: time_off_type
         description: |
           {{ doc("stg_deel_public_eor__eor_sow_time_off_type") }}

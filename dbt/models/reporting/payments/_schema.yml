@@ -1,12 +1,11 @@
 version: 2
 
 models:
-
   - name: rpt_high_salary_contracts
     description: |
       Data Owner: Elijah Evans, Team Player
       Slack Channel ID: C0514AZSN9Z
-      
+
       Description: Requested by Dan / Alex, this model flags contracts with an annual salary / rate greater than $300k. It covers GP, IC, and EOR contracts.
 
     columns:
@@ -20,8 +19,8 @@ models:
     description: |
       Data Owner: Elijah Evans, Team Player
       Slack Channel ID: C0514AZSN9Z
-      
-      Description: Requested by Dan / Alex, this model flags one off payments greater than $40k. 
+
+      Description: Requested by Dan / Alex, this model flags one off payments greater than $40k.
 
     columns:
       - name: one_off_payment_id
@@ -32,9 +31,9 @@ models:
   - name: rpt_pending_revenue_forecast
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Description: Requested by Markiyan in order to know when we’re really behind vs when payments are just lagging.
       This table predicts the monthly revenue that will be paid based on historic payments.
 
@@ -57,9 +56,9 @@ models:
   - name: rpt_unrealized_vs_realized_revenue
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Description: Shows the realized and unrealized revenue for the last full month in org and revenue stream granularity.
 
     columns:
@@ -97,9 +96,9 @@ models:
   - name: rpt_unrealized_vs_realized_revenue_monthly
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Description: Incremental model build on top of rpt_unrealized_vs_realized_revenue to get a monthly snapshot of the data.
       Shows the realized and unrealized revenue in org and revenue stream granularity.
 
@@ -138,7 +137,7 @@ models:
   - name: rpt_currency_balance_daily
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-in

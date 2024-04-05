@@ -4,9 +4,9 @@ models:
   - name: stg_stripe_sorted__plan
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Table storing sorted plan records from Stripe.
       This model defines the base price, currency, and billing cycle for recurring purchases of products.
 

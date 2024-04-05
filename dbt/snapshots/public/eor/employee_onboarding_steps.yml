@@ -10,5 +10,3 @@ snapshots:
         tests:
           - unique:
               where: "dbt_valid_to is null"
-
-    

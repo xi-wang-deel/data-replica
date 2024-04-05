@@ -1,5 +1,8 @@
 view: chatbot_deflection {
-    sql_table_name: dbt_cohere.heap_cohere_deel__chatbot_deflection ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_cohere.heap_cohere_deel__chatbot_deflection
+    -- if prod -- analytics.dbt_cohere.heap_cohere_deel__chatbot_deflection
+    ;;
 
     dimension: session_id {
       primary_key: yes

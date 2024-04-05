@@ -4,7 +4,7 @@ models:
   - name: stg_deel_public__ic_contract_hiring_objectives
     description: |
       Data Owner: Jonny Drodge, Contractors team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       Staging model for storing the objectives of hiring a given IC contract

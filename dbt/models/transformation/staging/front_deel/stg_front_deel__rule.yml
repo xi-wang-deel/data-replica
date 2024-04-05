@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__rule
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       A rule is a set of conditions that will trigger automatic actions when they are met. Since the set of conditions and actions associated with a rule can be quite complicated, the API exposes a human-readable version of those. 
       Front documentation link: https://dev.frontapp.com/reference/rules
 
     columns:
-
       - name: rule_id
         description: |
           {{ doc("stg_front_deel_rule__rule_id") }}
@@ -32,4 +30,3 @@ models:
       - name: fivetran_deleted
         description: |
           {{ doc("stg_front_deel_inbox__fivetran_deleted") }}
-

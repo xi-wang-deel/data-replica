@@ -1,5 +1,8 @@
 view: scope_of_work {
-  sql_table_name: dbt_deel_framework.scope_of_work ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_framework.scope_of_work
+    -- if prod -- analytics.dbt_deel_framework.scope_of_work
+    ;;
 
 ##################
 #---VIEW ADMIN---#

@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__ndas
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
 
       This staging table is for performing minor changes to the deel_public.ndas source.

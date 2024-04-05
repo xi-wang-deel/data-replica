@@ -1,5 +1,7 @@
 view: sorted_auth_user {
-  sql_table_name: "DBT_SORTED_PUBLIC"."SORTED_AUTH_USER"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sorted_public.sorted_auth_user
+    -- if prod -- analytics.dbt_sorted_public.sorted_auth_user
     ;;
 
   dimension: auth_user_id {

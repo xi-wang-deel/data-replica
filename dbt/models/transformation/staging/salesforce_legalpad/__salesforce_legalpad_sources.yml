@@ -5,41 +5,41 @@ sources:
     schema: salesforce_lp
     database: RAW
     tables:
-        - name: account
-          identifier: account
-        - name: contact
-          identifier: contact
-        - name: campaign
-          identifier: campaign
-        - name: case
-          identifier: case
-        - name: case_history
-          identifier: case_history
-        - name: case_snapshot
-          identifier: case_pipeline_snapshot_c
-        - name: event
-          identifier: event
-        - name: lead
-          identifier: lead
-        - name: opportunity_history
-          identifier: opportunity_history
-        - name: opportunity
-          identifier: opportunity
-        - name: opportunity_line_item
-          identifier: opportunity_line_item
-        - name: opportunity_contact_role
-          identifier: opportunity_contact_role
-        - name: record_type
-          identifier: record_type
-        - name: submission_c
-          identifier: submission_c
-        - name: time_entry_c
-          identifier: time_entry_c
-        - name: user
-          identifier: user
-        - name: pricebook_entry
-          identifier: pricebook_entry
-        - name: pricebook_2
-          identifier: pricebook_2
-        - name: product_2
-          identifier: product_2
+      - name: account
+        identifier: account
+      - name: contact
+        identifier: contact
+      - name: campaign
+        identifier: campaign
+      - name: case
+        identifier: case
+      - name: case_history
+        identifier: case_history
+      - name: case_snapshot
+        identifier: case_pipeline_snapshot_c
+      - name: event
+        identifier: event
+      - name: lead
+        identifier: lead
+      - name: opportunity_history
+        identifier: opportunity_history
+      - name: opportunity
+        identifier: opportunity
+      - name: opportunity_line_item
+        identifier: opportunity_line_item
+      - name: opportunity_contact_role
+        identifier: opportunity_contact_role
+      - name: record_type
+        identifier: record_type
+      - name: submission_c
+        identifier: submission_c
+      - name: time_entry_c
+        identifier: time_entry_c
+      - name: user
+        identifier: user
+      - name: pricebook_entry
+        identifier: pricebook_entry
+      - name: pricebook_2
+        identifier: pricebook_2
+      - name: product_2
+        identifier: product_2

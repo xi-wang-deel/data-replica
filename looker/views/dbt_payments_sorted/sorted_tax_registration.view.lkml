@@ -1,5 +1,7 @@
 view: sorted_tax_registration {
-  sql_table_name: "DBT_SORTED_PUBLIC"."SORTED_TAX_REGISTRATION"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sorted_public.sorted_tax_registration
+    -- if prod -- analytics.dbt_sorted_public.sorted_tax_registration
     ;;
 
   dimension_group: approval_receive {

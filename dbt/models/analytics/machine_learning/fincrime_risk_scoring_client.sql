@@ -18,8 +18,8 @@
         "score_duplicate_eor",
         "score_onboarding_completed",
         "score_ever_blocked",
-        "score_edd1_status",
-        "score_edd2_status",
+        "score_cdd1_status",
+        "score_cdd2_status",
         "score_first_invoice_review",
         "score_changed_email",
         "score_changed_password"
@@ -152,8 +152,8 @@ with signals as (
         score_changed_name_after_kyc,
 
         -- Screening
-        score_edd1_status,
-        score_edd2_status,
+        score_cdd1_status,
+        score_cdd2_status,
 
         -- Payment methods
         case when number_of_payment_methods >= 5 then 1 else 0 end as score_number_of_payment_methods

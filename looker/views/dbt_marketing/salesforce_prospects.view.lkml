@@ -1,6 +1,8 @@
 view: salesforce_prospects {
   view_label: "Prospects"
-  sql_table_name: "DBT_MARKETING"."SALESFORCE_PROSPECTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.salesforce_prospects
+    -- if prod -- analytics.dbt_marketing.salesforce_prospects
     ;;
 
   dimension: prospect_company {

@@ -5,19 +5,18 @@
     materialized = 'incremental',
     unique_key = 'session_date_id',
     tags = ['salesforce'],
-    on_schema_change = 'append_new_columns'
+    on_schema_change = 'sync_all_columns'
 ) }}
 
 with events as (
     select *
     from {{ ref('stg_amplitude__events') }}
-    {% if is_incremental() %}
-        where event_at >= dateadd(
-            'day',
-            -1,
-            (select max(session_date)::date from {{ this }})
-        )
-    {% endif %}
+    where
+        -- Filter out dirty events from the future, so that they don't throw off max(session_date) in the next step
+        event_at::date <= current_date
+    {% if is_incremental() %} --noqa
+        and event_at >= (select max(session_date)::date from {{ this }}) - interval '1 day' --noqa
+    {% endif %} --noqa
 ),
 
 -- Get the UTMs for the first event of each session where neither source nor medium is null

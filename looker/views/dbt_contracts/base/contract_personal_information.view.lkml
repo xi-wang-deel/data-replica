@@ -1,5 +1,8 @@
 view: contract_personal_information {
-  sql_table_name: "DBT_CONTRACTS"."CONTRACT_PERSONAL_INFORMATION" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_contracts.contract_personal_information
+    -- if prod -- analytics.dbt_contracts.contract_personal_information
+    ;;
 
   ##################
   #---VIEW ADMIN---#

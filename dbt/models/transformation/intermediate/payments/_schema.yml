@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: fact_withdrawals
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -50,7 +49,7 @@ models:
 
       - name: payments_method_uuid
         description: |
-           {{ doc("stg_deel_public__withdrawal__payments_method_uuid") }}
+          {{ doc("stg_deel_public__withdrawal__payments_method_uuid") }}
 
       - name: status
         description: |
@@ -98,7 +97,7 @@ models:
 
       - name: currency
         description: |
-          {{ doc("stg_deel_public__withdrawal__currency") }}          
+          {{ doc("stg_deel_public__withdrawal__currency") }}
 
       - name: settlement_currency
         description: |
@@ -107,6 +106,10 @@ models:
       - name: beneficiary_name
         description: |
           {{ doc("stg_deel_public__withdrawal__beneficiary_name") }}
+
+      - name: ict_card_brand
+        description: |
+          {{ doc("stg_deel_public__withdrawal__ict_card_brand") }}
 
       - name: payment_provider
         description: |
@@ -166,20 +169,19 @@ models:
 
       - name: created_at
         description: |
-           {{ doc("stg_deel_public__withdrawal__created_at") }}
+          {{ doc("stg_deel_public__withdrawal__created_at") }}
 
       - name: updated_at
         description: |
-           {{ doc("stg_deel_public__withdrawal__updated_at") }}
+          {{ doc("stg_deel_public__withdrawal__updated_at") }}
 
       - name: first_ever_failed_cancelled_at
         description: |
-           {{ doc("fact_withdrawals__first_ever_failed_cancelled_at") }}
+          {{ doc("fact_withdrawals__first_ever_failed_cancelled_at") }}
 
       - name: first_ever_paid_at
         description: |
-           {{ doc("fact_withdrawals__first_ever_paid_at") }}
-
+          {{ doc("fact_withdrawals__first_ever_paid_at") }}
 
   - name: fact_withdrawal_notifications
     description: |
@@ -216,7 +218,15 @@ models:
           {{ doc("stg_deel_payments__withdrawal_notification__notification_type") }}
         tests:
           - accepted_values:
-              values: ['UPDATE', 'RFI', 'STATUS_UPDATE', 'ETA_UPDATE', 'FAILURE', 'PROVIDER_DELAY']
+              values:
+                [
+                  "UPDATE",
+                  "RFI",
+                  "STATUS_UPDATE",
+                  "ETA_UPDATE",
+                  "FAILURE",
+                  "PROVIDER_DELAY",
+                ]
               config:
                 severity: warn
 
@@ -225,7 +235,7 @@ models:
           {{ doc("stg_deel_payments__withdrawal_notification__ops_review_status") }}
         tests:
           - accepted_values:
-              values: ['PENDING', 'IN_PROGRESS', 'COMPLETED', 'SKIPPED']
+              values: ["PENDING", "IN_PROGRESS", "COMPLETED", "SKIPPED"]
               config:
                 severity: warn
 
@@ -293,7 +303,6 @@ models:
         description: |
           {{ doc("stg_deel_payments__withdrawal_notification__data") }}
 
-
   - name: fact_payments
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -349,7 +358,7 @@ models:
           {{ doc("stg_deel_payments__payment__status") }}
         tests:
           - accepted_values:
-              values: [ 'NEW','PENDING','PROCESSING','FAILED','SUCCEEDED' ]
+              values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED"]
               config:
                 severity: warn
 
@@ -363,7 +372,7 @@ models:
 
       - name: bank_data_currency
         description: |
-          {{ doc("stg_deel_payments__payment__bank_data_currency") }} 
+          {{ doc("stg_deel_payments__payment__bank_data_currency") }}
 
       - name: currency
         description: |
@@ -485,11 +494,10 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__updated_at") }}
 
-
   - name: int_w9_required_profiles
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out
@@ -584,11 +592,10 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__last_login") }}
 
-
   - name: int_client_balance_transactions
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-in
@@ -651,11 +658,10 @@ models:
         description: |
           {{ doc("stg_deel_public__client_balance_transactions__cancelled_at") }}
 
-
   - name: int_payments_method
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out
@@ -738,10 +744,9 @@ models:
         description: |
           {{ doc("stg_deel_payments_method__deleted_at") }}
 
-
   - name: int_transactions
     description: |
-      
+
       Data Owner: Matt Chequers, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
@@ -830,13 +835,12 @@ models:
         description: |
           {{ doc("stg_deel_public__transactions___fivetran_synced") }}
 
-
   - name: int_payments_payment
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay-out
 
       This table is for payments from payments.payment that are not treasury transfer payments
@@ -886,7 +890,7 @@ models:
           {{ doc("stg_deel_payments__payment__status") }}
         tests:
           - accepted_values:
-              values: [ 'NEW','PENDING','PROCESSING','FAILED','SUCCEEDED' ]
+              values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED"]
               config:
                 severity: warn
 
@@ -912,7 +916,7 @@ models:
 
       - name: bank_data_currency
         description: |
-          {{ doc("stg_deel_payments__payment__bank_data_currency") }}          
+          {{ doc("stg_deel_payments__payment__bank_data_currency") }}
 
       - name: country
         description: |
@@ -1018,13 +1022,12 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__exceeded_limits") }}
 
-
   - name: int_payments_treasury_transfer_payment
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay-out
 
       This table is for payments from payments.payment that are treasury transfer payments
@@ -1039,7 +1042,7 @@ models:
 
       - name: client_ref
         description: |
-          {{ doc("stg_deel_payments__payment__client_ref") }}
+          {{ doc("int_payments_treasury_transfer_payment__transaction_id") }}
 
       - name: provider_ref
         description: |
@@ -1074,7 +1077,7 @@ models:
           {{ doc("stg_deel_payments__payment__status") }}
         tests:
           - accepted_values:
-              values: [ 'NEW','PENDING','PROCESSING','FAILED','SUCCEEDED' ]
+              values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED"]
               config:
                 severity: warn
 
@@ -1100,7 +1103,7 @@ models:
 
       - name: bank_data_currency
         description: |
-          {{ doc("stg_deel_payments__payment__bank_data_currency") }}          
+          {{ doc("stg_deel_payments__payment__bank_data_currency") }}
 
       - name: country
         description: |

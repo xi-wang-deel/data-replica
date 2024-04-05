@@ -1,20 +1,18 @@
 version: 2
 
 models:
-
   - name: stg_front_deel__inbox
     description: |
       Data Owner: Javier Gamboa
-      
+
       Slack Channel ID: 
-      
+
       OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
 
       An inbox is a container of messages. Messages are sent from and received by Channels which then post the messages into the configured inbox. An inbox can have multiple channels.
       Front documentation link: https://dev.frontapp.com/reference/inboxes
 
     columns:
-
       - name: inbox_id
         description: |
           {{ doc("stg_front_deel_inbox__inbox_id") }}
@@ -52,4 +50,3 @@ models:
       - name: fivetran_deleted
         description: |
           {{ doc("stg_front_deel_inbox__fivetran_deleted") }}
-

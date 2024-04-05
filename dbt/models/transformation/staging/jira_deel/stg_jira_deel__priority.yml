@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_jira_deel__priority
     description: |
       Data Owner: Data Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: N/A
@@ -15,20 +14,20 @@ models:
     columns:
       - name: id
         description: |
-            {{ doc("jira_deel_priority__id") }}
+          {{ doc("jira_deel_priority__id") }}
 
       - name: name
         description: |
-            {{ doc("jira_deel_priority__name") }}
+          {{ doc("jira_deel_priority__name") }}
 
       - name: priority_order
         description: |
-            {{ doc("jira_deel_priority__priority_order") }}
+          {{ doc("jira_deel_priority__priority_order") }}
 
       - name: description
         description: |
-            {{ doc("jira_deel_priority__description") }}
+          {{ doc("jira_deel_priority__description") }}
 
       - name: _fivetran_synced
         description: |
-            {{ doc("jira_deel_priority___fivetran_synced") }}
+          {{ doc("jira_deel_priority___fivetran_synced") }}

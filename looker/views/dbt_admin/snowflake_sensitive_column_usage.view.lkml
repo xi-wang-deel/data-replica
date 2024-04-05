@@ -1,5 +1,8 @@
 view: snowflake_sensitive_column_usage {
-  sql_table_name: dbt_admin.snowflake_sensitive_column_usage ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_admin.snowflake_sensitive_column_usage
+    -- if prod -- analytics.dbt_admin.snowflake_sensitive_column_usage
+    ;;
 
 ##################
 #---VIEW ADMIN---#

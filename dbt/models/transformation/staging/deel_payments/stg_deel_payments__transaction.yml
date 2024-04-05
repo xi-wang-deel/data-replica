@@ -1,15 +1,14 @@
 version: 2
 
 models:
-
   - name: stg_deel_payments__transaction
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner:
-      
+
       Model Description:
       This staging table is for surfacing the data from the deel_payments.transaction source.
       All of the money transactions on all accounts for transactions between client and Deel accounts (and vise versa). 

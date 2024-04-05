@@ -1,5 +1,8 @@
 view: fact_integration_monthly_activity {
-  sql_table_name: dbt_deel_integrations.fact_integration_monthly_activity ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_integrations.fact_integration_monthly_activity
+    -- if prod -- analytics.dbt_deel_integrations.fact_integration_monthly_activity
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -63,6 +66,21 @@ view: fact_integration_monthly_activity {
     type: string
     sql: ${TABLE}.integration_built_by ;;
     description: "Who built the integration. Can be `deel` or `partner`."
+  }
+
+  dimension: integration_managed_by {
+    type: string
+    sql: ${TABLE}.integration_managed_by ;;
+    description: "The team associated with the integration. Can be one of `api`, `connectors`, `strategic integrations`."
+  }
+
+  dimension: build_method {
+    type: string
+    sql: ${TABLE}.build_method ;;
+    description: "The build method indicating the infrastructure used to build the integration.
+    - `connectors`: using connectors infra
+    - `direct`: the partner's public API
+    - `partner based`: the partner using Deel API"
   }
 
   dimension: is_active {

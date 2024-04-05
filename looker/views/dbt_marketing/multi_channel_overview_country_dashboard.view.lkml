@@ -1,5 +1,7 @@
 view: multi_channel_overview_country_dashboard {
-  sql_table_name: "DBT_MARKETING"."MULTI_CHANNEL_OVERVIEW_COUNTRY_DASHBOARD"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_marketing.multi_channel_overview_country_dashboard
+    -- if prod -- analytics.dbt_marketing.multi_channel_overview_country_dashboard
     ;;
 
   dimension_group: period {

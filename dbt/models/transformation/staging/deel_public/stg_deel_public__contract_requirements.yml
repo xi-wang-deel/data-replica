@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__contract_requirements
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: Herman Havrysh (Contracts Team)
 
       This model is for storing the source version of contract requirements.
@@ -86,6 +85,4 @@ models:
 
       - name: exclude_for_global_payroll
         description: |
-          {{ doc("deel_public_contract_requirements__exclude_for_global_payroll") }}          
-          
-          
+          {{ doc("deel_public_contract_requirements__exclude_for_global_payroll") }}

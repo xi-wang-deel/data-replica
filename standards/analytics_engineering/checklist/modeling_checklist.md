@@ -12,9 +12,17 @@ Let's dive into each step to ensure a seamless modeling experience.
   - If it does not exist, then add a new file named `_[schema]_sources.yml` to add the reference
 - [ ] Within the `.yml` file, add freshness testing and documentation as needed
 
+## Adding a [base](../documents/project_and_model_structure.md#base) model
+- [ ] Base models are named / stored by source schema
+  - Base models should be developed in the `transformation/staging/base/[schema]` directory and named with the `base_[schema]__[entity]s.sql` convention
+- [ ] Materialize as a `view`
+- [ ] Model owner and descriptions need to be documented in a dedicated `[model_name].yml` file
+- [ ] Add testing for the Base model
+  - **At a minimum, all models should test uniqueness.** We often see duplicate data from external systems, and even our product datasets
+
 ## Creating a [staging](../documents/project_and_model_structure.md#staging) model
 - [ ] Staging models are named / stored by source schema
-  - Staging model should be developed in the `transformation/staging/[source]` directory and named with the `stg_[source]__[entity]s.sql` convention
+  - Staging model should be developed in the `transformation/staging/[schema]` directory and named with the `stg_[schema]__[entity]s.sql` convention
 - [ ] Follow standard formatting for Staging models
   - Materialize as a `view` (if performance becomes an issue, consider a different materialization)
   - Create a single `final` CTE to reference the source and a `select` statement referencing `final`
@@ -22,10 +30,10 @@ Let's dive into each step to ensure a seamless modeling experience.
   - Unpack semi-structured data to dedicated columns, and avoid passing semi-structured columns downstream
 - [ ] Add documentation for the Staging model and each column ingested from the source
   - Model owner and descriptions need to be documented in a dedicated `[model_name].yml` file
-  - We create a single `_[source]_docs.md` file to store all descriptions for sources under a specific schema
+  - We create a single `_[schema]_docs.md` file to store all descriptions for sources under a specific schema
     - Utilize the [Quick Documentation](../documents/documentation_and_tests.md#field-descriptions) in PyCharm to carry over PostgreSQL descriptions
 - [ ] Add testing for the Staging model
-  - **At a minimum, all models should test uniqueness.** We often see duplicate data from external systems, and even our product datasets
+  - **At a minimum, all models should test a primary key is unique and not_null.** We often see duplicate data from external systems, and even our product datasets
 
 ## Creating an [intermediate](../documents/project_and_model_structure.md#intermediate) model
 - [ ] Intermediate models are stored by domain, and named by the entity they measure
@@ -38,7 +46,7 @@ Let's dive into each step to ensure a seamless modeling experience.
   - These field descriptions can then be referenced in downstream model `.ymls` that utilize them
 - [ ] Add model descriptions to the `_schema.yml` for the schema/directory
 - [ ] Add data validation as required
-  - We utilize the Intermediate layer to perform JOINs and complex aggregations, so it's a best practice to test uniqueness
+  - We utilize the Intermediate layer to perform JOINs and complex aggregations, so it's a best practice to at least test a primary key is unique and not_null.
 
 ## Creating a [mart](../documents/project_and_model_structure.md#marts) model
 - [ ] Mart models are stored by domain, and named by the entity they measure
@@ -49,4 +57,4 @@ Let's dive into each step to ensure a seamless modeling experience.
 - [ ] If you create a field in `ANALYTICS`, document new fields in a `_[domain]_docs.md` file in the `marts/[domain]` directory 
 - [ ] Add model descriptions to the `_schema.yml` for the schema/directory
 - [ ] Add data validation as required
-  - We utilize the Mart layer to perform `JOINs`, so it's a best practice to test `uniqueness`
+  - We utilize the Mart layer to perform JOINs, so it's a best practice to at least test a primary key is unique and not_null.

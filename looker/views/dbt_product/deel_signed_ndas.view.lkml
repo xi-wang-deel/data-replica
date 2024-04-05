@@ -1,5 +1,7 @@
 view: deel_signed_ndas {
-  sql_table_name: "DBT_PRODUCT"."DEEL_SIGNED_NDAS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.deel_signed_ndas
+    -- if prod -- analytics.dbt_product.deel_signed_ndas
     ;;
 
   dimension: hris_profile_id {

@@ -1,6 +1,9 @@
 view: shield_approvals {
-  sql_table_name: "DBT_DEEL_SHIELD"."SHIELD_APPROVALS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_shield.shield_approvals
+    -- if prod -- analytics.dbt_deel_shield.shield_approvals
     ;;
+
 # test
   dimension: _fivetran_deleted {
     type: yesno

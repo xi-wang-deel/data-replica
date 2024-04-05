@@ -476,7 +476,7 @@ final as (
             on i.invoice_id = sr.internal_msa_parent_invoice_id
 
     where
-        i.payment_method not in ('internal', 'client_balance')
+        i.payment_method not in ('internal')
 )
 
 select
@@ -501,14 +501,16 @@ select
     account_currency,
     client_payment_invoice_type,
     case
-        when is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 and payment_from_client_balance is null then 'unpaid'
+        when is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 and coalesce(payment_from_client_balance, 0) = 0 then 'unpaid'
         when abs(fintech_cost_reconciliation_usd) <= 2 then 'fully paid'
         when fintech_cost_reconciliation_usd > 10 then 'major underpaid'
         when fintech_cost_reconciliation_usd > 2 then 'underpaid'
         when fintech_cost_reconciliation_usd < -2 then 'overpaid'
     end as fintech_invoice_payment_status,
     case
-        when is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 and payment_from_client_balance is null then '1. unpaid'
+        when
+            is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 and coalesce(payment_from_client_balance, 0) = 0
+            then '1. unpaid'
         when abs(fintech_cost_reconciliation_usd) <= 2 then '2. fully paid'
         when fintech_cost_reconciliation_usd >= 4.9 and fintech_cost_reconciliation_usd <= 5.1 then '3.1.1 underpaid_5_usd'
         when fintech_cost_reconciliation_usd >= 9.9 and fintech_cost_reconciliation_usd <= 10.1 then '3.1.2 underpaid_10_usd'

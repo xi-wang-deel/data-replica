@@ -1,6 +1,9 @@
 view: tax_forms {
-  sql_table_name: "DBT_PRODUCT"."TAX_FORMS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.tax_forms
+    -- if prod -- analytics.dbt_product.tax_forms
     ;;
+
   drill_fields: [tax_form_id]
 
   dimension: tax_form_id {

@@ -1,5 +1,7 @@
 view: fact_organization_activity {
-  sql_table_name: "DBT_SALES"."FACT_ORGANIZATION_ACTIVITY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_sales.fact_organization_activity
+    -- if prod -- analytics.dbt_sales.fact_organization_activity
     ;;
 
 ###############<<<<<<<<<<<DIMENSIONS>>>>>>>>>>###############

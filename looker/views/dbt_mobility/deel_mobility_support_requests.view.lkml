@@ -1,6 +1,9 @@
 view: deel_mobility_support_requests {
-  sql_table_name: "DBT_MOBILITY"."DEEL_MOBILITY_SUPPORT_REQUESTS"
+    sql_table_name:
+    -- if dev -- dev_analytics.dbt_mobility.deel_mobility_support_requests
+    -- if prod -- analytics.dbt_mobility.deel_mobility_support_requests
     ;;
+
   drill_fields: [id]
 
   dimension: id {

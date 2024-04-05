@@ -1,5 +1,7 @@
 view: mobility_wait_list_subscriptions {
-  sql_table_name: "DBT_PRODUCT"."MOBILITY_WAIT_LIST_SUBSCRIPTIONS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.mobility_wait_list_subscriptions
+    -- if prod -- analytics.dbt_product.mobility_wait_list_subscriptions
     ;;
 
   dimension_group: created {

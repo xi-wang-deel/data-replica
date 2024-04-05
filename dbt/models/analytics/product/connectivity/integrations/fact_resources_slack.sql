@@ -7,6 +7,7 @@
     tags = ['hourly']
 ) }}
 
+-- DEPRECATED: DO NOT USE!
 with current_resources as (
     select *
     from {{ ref('stg_deel_hr__resources') }}
@@ -42,8 +43,8 @@ final as (
         -- Timestamps
         current_resources.created_at
     from current_resources
-    left join hris_integrations
-        on current_resources.integration_id = hris_integrations.integration_id
+        left join hris_integrations
+            on current_resources.integration_id = hris_integrations.integration_id
 )
 
 select *

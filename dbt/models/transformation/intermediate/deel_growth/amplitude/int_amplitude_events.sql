@@ -5,19 +5,18 @@
     materialized = 'incremental',
     unique_key = 'event_uuid',
     tags = ['salesforce'],
-    on_schema_change='append_new_columns'
+    on_schema_change='sync_all_columns'
 ) }}
 
 with events as (
     select *
     from {{ ref('stg_amplitude__events') }}
-    {% if is_incremental() %}
-        where event_at >= dateadd(
-            'day',
-            -1,
-            (select max(event_at)::date from {{ this }})
-        )
-    {% endif %}
+    where
+        event_at::date <= current_date
+        -- Filter out dirty events from the future, so that they don't throw off max(session_date) in the next step
+    {% if is_incremental() %}  --noqa
+        and event_at >= (select max(event_at)::date from {{ this }}) - interval '1 day' --noqa
+    {% endif %}  --noqa
 ),
 
 final as (
@@ -36,6 +35,7 @@ final as (
         direct_employee_profile_uuid,
         hris_employee_profile_uuid,
         peo_employee_profile_uuid,
+        profile_id,
         zendesk_ticket_id,
         agent_id,
 
@@ -62,6 +62,8 @@ final as (
         product,
         event_product,
         slide_name,
+        article_name,
+        contract_oid,
 
         -- Booleans
         is_deel_internal,

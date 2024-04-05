@@ -4,7 +4,7 @@ models:
   - name: stg_salesforce_legalpad__lead
     description: |
       Owner: Elijah Evans
-      
+
       Table storing individual lead records from Salesforce.
 
     columns:

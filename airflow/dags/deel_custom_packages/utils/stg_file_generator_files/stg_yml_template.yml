@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: {{model_name}}
+    description: |
+      Data Owner: {{model_owner}}, {{model_owner_team}}
+
+      DEV Owner: TBD
+
+      This staging file is for preparing the {{source_name}} for downstream data modeling.
+
+    columns:
+      - name: {{ unique_key_column_name }}
+        description: |
+          {{ unique_key_doc_block_reference }}
+        tests:
+          - unique
+          - not_null
+
+      - name: { { column_name } }
+        description: |
+          {{ doc_block_reference }}

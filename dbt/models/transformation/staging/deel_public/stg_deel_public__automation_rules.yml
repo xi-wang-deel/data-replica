@@ -4,11 +4,11 @@ models:
   - name: stg_deel_public__automation_rules
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
-      
+
       DEV Owner: Pay-in
-      
+
       This model is for staging the records from the deel_public.automationrules source
 
     columns:

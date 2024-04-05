@@ -5,47 +5,91 @@ sources:
     schema: deel_mobility
     database: RAW
     tables:
-        - name: activity_events
-        - name: agents
-          identifier: agents
-        - name: companies
-          identifier: companies
-        - name: contracts
-          identifier: contracts
-        - name: notification_events
-        - name: profiles
-          identifier: profiles
-        - name: quotes
-        - name: quote_items
-        - name: quote_item_types
-        - name: quote_categories
-        - name: quote_item_type_categories
-        - name: subscriptions
-          identifier: subscriptions
-        - name: support_requests
-          identifier: support_requests
-        - name: visas
-          identifier: visas
-        - name: visa_applicants
-          identifier: visa_applicants
-        - name: visa_applicant_documents
-          identifier: visa_applicant_documents
-        - name: visa_applications
-          identifier: visa_applications
-        - name: visa_immigration_assessments
-          identifier: visa_immigration_assessments
-        - name: visa_immigration_assessment_questions
-          identifier: visa_immigration_assessment_questions
-        - name: visa_quotes
-          identifier: visa_quotes
-        - name: visa_types
-          identifier: visa_types
-        - name: work_authorization_verifications
-          identifier: work_authorization_verifications
-        - name: visa_wait_list_requests
-          identifier: visa_wait_list_requests
-        - name: visa_requirements
-          identifier: visa_requirements
-        - name: applications
-          identifier: applications
+      - name: activity_events
+      - name: agents
+        identifier: agents
+      - name: companies
+        identifier: companies
+      - name: contracts
+        identifier: contracts
+      - name: notification_events
+      - name: profiles
+        identifier: profiles
+      - name: quotes
+      - name: quote_items
+      - name: quote_item_types
+      - name: quote_categories
+      - name: quote_item_type_categories
+      - name: subscriptions
+        identifier: subscriptions
+      - name: support_requests
+        identifier: support_requests
+      - name: visas
+        identifier: visas
+      - name: visa_applicants
+        identifier: visa_applicants
+      - name: visa_applicant_documents
+        identifier: visa_applicant_documents
+      - name: visa_applications
+        identifier: visa_applications
+      - name: visa_immigration_assessments
+        identifier: visa_immigration_assessments
+      - name: visa_immigration_assessment_questions
+        identifier: visa_immigration_assessment_questions
+      - name: visa_quotes
+        identifier: visa_quotes
+      - name: visa_types
+        identifier: visa_types
+      - name: work_authorization_verifications
+        identifier: work_authorization_verifications
+      - name: visa_wait_list_requests
+        identifier: visa_wait_list_requests
+      - name: visa_requirements
+        identifier: visa_requirements
+      - name: applications
+        identifier: applications
+      - name: cases
+        identifier: cases
+      - name: case_types
+        identifier: case_types
+      - name: case_process_configs
+        identifier: case_process_configs
+      - name: process_types
+        identifier: process_types
+      - name: processes
+        identifier: processes
+      - name: process_statuses
+        identifier: process_statuses
+      - name: process_status_updates
+        identifier: process_status_updates
+      - name: process_quote_items
+        identifier: process_quote_items
+      - name: process_quotes
+        identifier: process_quotes
+      - name: quote_status_updates
+        identifier: quote_status_updates
+      - name: immigration_wallets
+        identifier: immigration_wallets
+      - name: immigration_wallet_versions
+        identifier: immigration_wallet_versions
+      - name: documents
+        identifier: documents
+      - name: document_types
+        identifier: document_types
+      - name: document_files
+        identifier: document_files
+      - name: process_document_submissions
+        identifier: process_document_submissions
+      - name: process_form_submissions
+        identifier: process_form_submissions
+      - name: rejection_reasons
+        identifier: rejection_reasons
+      - name: immigration_document_requirements
+        identifier: immigration_document_requirements
+      - name: form_requirements
+        identifier: form_requirements
+      - name: country_requirement_processes
+        identifier: country_requirement_processes
+      - name: country_requirements
+        identifier: country_requirements
 

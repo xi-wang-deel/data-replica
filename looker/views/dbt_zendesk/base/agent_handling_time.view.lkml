@@ -1,7 +1,9 @@
 view: agent_handling_time {
   view_label: "Agent Handling Time"
-  sql_table_name: dbt_zendesk_support.zendesk_support_deel__agent_handling_time ;;
-
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__agent_handling_time
+    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__agent_handling_time
+    ;;
 
 ##################
 #---VIEW ADMIN---#

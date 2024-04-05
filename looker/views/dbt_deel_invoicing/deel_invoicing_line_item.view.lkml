@@ -1,5 +1,7 @@
 view: deel_invoicing_line_item {
-  sql_table_name: "DBT_DEEL_INVOICING"."DEEL_INVOICING_LINE_ITEM"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_invoicing.deel_invoicing_line_item
+    -- if prod -- analytics.dbt_deel_invoicing.deel_invoicing_line_item
     ;;
 
   dimension_group: created {

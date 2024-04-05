@@ -1,155 +1,155 @@
 version: 2
 
 models:
-    - name: int_forex
-      description: |
-        Data Owner: Bilal Muhammad
-  
-        Calculates daily average currency exchange rates based on timestamp-level records.
+  - name: int_forex
+    description: |
+      Data Owner: Bilal Muhammad
 
-      columns:
-        - name: forex_id
-          description: "Primary Key created from the date and currencies (both to and from)."
-          tests:
-            - unique
-            - not_null
+      Calculates daily average currency exchange rates based on timestamp-level records.
 
-        - name: conversion_date
-          description: |
-            {{ doc("api_forex__effective_at") }}
-          tests:
-            - warn_if_date_has_gaps:
-                partitioning_columns: ['to_currency']
-                date_granularity: 'day'
-                warn_if: ">4"
+    columns:
+      - name: forex_id
+        description: "Primary Key created from the date and currencies (both to and from)."
+        tests:
+          - unique
+          - not_null
 
-        - name: from_currency
-          description: |
-            {{ doc("api_forex__from_currency") }}
+      - name: conversion_date
+        description: |
+          {{ doc("api_forex__effective_at") }}
+        tests:
+          - warn_if_date_has_gaps:
+              partitioning_columns: ["to_currency"]
+              date_granularity: "day"
+              warn_if: ">4"
 
-        - name: to_currency
-          description: |
-            {{ doc("api_forex__to_currency") }}
+      - name: from_currency
+        description: |
+          {{ doc("api_forex__from_currency") }}
 
-        - name: fx_rate
-          description: |
-            {{ doc("api_forex__rate") }}
+      - name: to_currency
+        description: |
+          {{ doc("api_forex__to_currency") }}
 
-    - name: int_forex_monthly
-      description: |
-        Data Owner: Bilal Muhammad
-  
-        Calculates monthly average currency exchange rates based on timestamp-level records.
+      - name: fx_rate
+        description: |
+          {{ doc("api_forex__rate") }}
 
-      columns:
-        - name: forex_id
-          description: "Primary Key created from the month and currencies (both to and from)."
-          tests:
-            - unique
-            - not_null
+  - name: int_forex_monthly
+    description: |
+      Data Owner: Bilal Muhammad
 
-        - name: conversion_month
-          description: |
-            {{ doc("api_forex__effective_at") }}
-          tests:
-            - warn_if_date_has_gaps:
-                partitioning_columns: ['to_currency']
-                date_granularity: 'month'
+      Calculates monthly average currency exchange rates based on timestamp-level records.
 
-        - name: from_currency
-          description: |
-            {{ doc("api_forex__from_currency") }}
+    columns:
+      - name: forex_id
+        description: "Primary Key created from the month and currencies (both to and from)."
+        tests:
+          - unique
+          - not_null
 
-        - name: to_currency
-          description: |
-            {{ doc("api_forex__to_currency") }}
+      - name: conversion_month
+        description: |
+          {{ doc("api_forex__effective_at") }}
+        tests:
+          - warn_if_date_has_gaps:
+              partitioning_columns: ["to_currency"]
+              date_granularity: "month"
 
-        - name: monthly_fx_rate
-          description: |
-            {{ doc("api_forex__rate") }}
+      - name: from_currency
+        description: |
+          {{ doc("api_forex__from_currency") }}
 
-    - name: int_reconciliation_invoices
-      description: |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-              
-        Description: Joins TMS reconciliations with invoices. This model has only pay-in financial transactions, it can be both incoming or outgoing.     
+      - name: to_currency
+        description: |
+          {{ doc("api_forex__to_currency") }}
 
-      columns:
-        - name: reconciliation_invoice_id
-          description: "Primary Key created from 'deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id'"
-          tests:
-            - unique
-            - not_null
+      - name: monthly_fx_rate
+        description: |
+          {{ doc("api_forex__rate") }}
 
-        - name: deel_platform_id
-          description: |
-            {{ doc("treasury_fact_treasury_reconciliations__deel_platform_id") }}
+  - name: int_reconciliation_invoices
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+            
+      Description: Joins TMS reconciliations with invoices. This model has only pay-in financial transactions, it can be both incoming or outgoing.
 
-        - name: financial_account_id
-          description: |
-            {{ doc("treasury_fact_treasury_transactions__financial_account_id") }}
+    columns:
+      - name: reconciliation_invoice_id
+        description: "Primary Key created from 'deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id'"
+        tests:
+          - unique
+          - not_null
 
-        - name: financial_transaction_id
-          description: |
-            {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
+      - name: deel_platform_id
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__deel_platform_id") }}
 
-        - name: netsuite_journal_entry_id
-          description: |
-            {{ doc("treasury_fact_treasury_reconciliations__netsuite_journal_entry_id") }}   
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__financial_account_id") }}
 
-        - name: reconciliation_id
-          description: |
-            {{ doc("treasury_fact_treasury_transactions__reconciliation_id") }}   
+      - name: financial_transaction_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
 
-        - name: deel_platform_type
-          description: |
-            {{ doc("treasury_fact_treasury_reconciliations__deel_platform_type") }}   
+      - name: netsuite_journal_entry_id
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__netsuite_journal_entry_id") }}
 
-        - name: direction
-          description: |
-            {{ doc("treasury_fact_treasury_transactions__direction") }}   
+      - name: reconciliation_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__reconciliation_id") }}
 
-        - name: provider
-          description: |
-            {{ doc("treasury_fact_treasury_transactions__provider") }}
+      - name: deel_platform_type
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__deel_platform_type") }}
 
-        - name: transaction_currency
-          description: |
-            {{ doc("int_reconciliation_invoices__transaction_currency") }}
+      - name: direction
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__direction") }}
 
-        - name: invoice_currency
-          description: |
-            {{ doc("int_reconciliation_invoices__invoice_currency") }}            
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider") }}
 
-        - name: transactions_fees
-          description: |
-            {{ doc("treasury_fact_treasury_transactions__fee") }}
+      - name: transaction_currency
+        description: |
+          {{ doc("int_reconciliation_invoices__transaction_currency") }}
 
-        - name: transactions_fees_usd
-          description: |
-            {{ doc("int_reconciliation_invoices__transactions_fees_usd") }}            
+      - name: invoice_currency
+        description: |
+          {{ doc("int_reconciliation_invoices__invoice_currency") }}
 
-        - name: transaction_amount
-          description: |
-            {{ doc("int_reconciliation_invoices__transaction_amount") }}   
+      - name: transactions_fees
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__fee") }}
 
-        - name: transaction_usd_amount
-          description: |
-            {{ doc("int_reconciliation_invoices__transaction_usd_amount") }}     
+      - name: transactions_fees_usd
+        description: |
+          {{ doc("int_reconciliation_invoices__transactions_fees_usd") }}
 
-        - name: invoice_payment_amount
-          description: |
-            {{ doc("stg_deel_public__invoice__payment_amount") }}   
+      - name: transaction_amount
+        description: |
+          {{ doc("int_reconciliation_invoices__transaction_amount") }}
 
-        - name: invoice_payment_amount_usd
-          description: |
-            {{ doc("base_invoices__payment_amount_usd") }}               
+      - name: transaction_usd_amount
+        description: |
+          {{ doc("int_reconciliation_invoices__transaction_usd_amount") }}
 
-        - name: is_currency_consistent
-          description: |
-            {{ doc("int_reconciliation_invoices__is_currency_consistent") }}
+      - name: invoice_payment_amount
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_amount") }}
 
-        - name: reconciled_at
-          description: |
-            {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}   
+      - name: invoice_payment_amount_usd
+        description: |
+          {{ doc("base_invoices__payment_amount_usd") }}
+
+      - name: is_currency_consistent
+        description: |
+          {{ doc("int_reconciliation_invoices__is_currency_consistent") }}
+
+      - name: reconciled_at
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}

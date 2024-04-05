@@ -1,5 +1,7 @@
 view: growth_demos_booked {
-  sql_table_name: "DBT_PRODUCT"."GROWTH_DEMOS_BOOKED"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_product.growth_demos_booked
+    -- if prod -- analytics.dbt_product.growth_demos_booked
     ;;
 
   dimension: demo_scheduled_from {

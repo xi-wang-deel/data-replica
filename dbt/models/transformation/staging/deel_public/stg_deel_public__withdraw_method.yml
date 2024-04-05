@@ -4,11 +4,11 @@ models:
   - name: stg_deel_public__withdraw_method
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
-      
+
       Slack Channel ID: C05BE04PLTF
 
       DEV Owner: 
-      
+
       This model is for staging the records from the deel_public.withdraw_method source.
 
     columns:

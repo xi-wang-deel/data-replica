@@ -73,13 +73,13 @@ view: fincrime_risk_scoring_client {
     type: number
     sql: ${TABLE}."SCORE_DUPLICATE_IC" ;;
   }
-  dimension: score_edd1_status {
+  dimension: score_cdd1_status {
     type: number
-    sql: ${TABLE}."SCORE_EDD1_STATUS" ;;
+    sql: ${TABLE}."SCORE_CDD1_STATUS" ;;
   }
-  dimension: score_edd2_status {
+  dimension: score_cdd2_status {
     type: number
-    sql: ${TABLE}."SCORE_EDD2_STATUS" ;;
+    sql: ${TABLE}."SCORE_CDD2_STATUS" ;;
   }
   dimension: score_ever_blocked {
     type: number

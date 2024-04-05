@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: rev_deel_cards_fee
+    columns:
+      - name: currency
+        tests:
+          - accepted_values:
+              values: ["USD"]
+
+  - name: rev_contractual_rev
+    columns:
+      - name: currency
+        tests:
+          - accepted_values:
+              values: ["USD"]
+
+  - name: rev_third_party_transactions
+    columns:
+      - name: currency
+        tests:
+          - accepted_values:
+              values: ["USD"]
+              config:
+                where: "revenue is not null"

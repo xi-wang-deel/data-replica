@@ -1,7 +1,8 @@
 view: fact_dbt_model_executions {
-  sql_table_name: "DBT_ADMIN"."FACT_DBT_MODEL_EXECUTIONS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_admin.fact_dbt_model_executions
+    -- if prod -- analytics.dbt_admin.fact_dbt_model_executions
     ;;
-
 
   dimension: database {
     type: string

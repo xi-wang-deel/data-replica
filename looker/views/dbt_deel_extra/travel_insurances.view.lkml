@@ -1,6 +1,9 @@
 view: travel_insurances {
-    sql_table_name: "DBT_DEEL_EXTRA"."TRAVEL_INSURANCES"
-      ;;
+   sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_extra.travel_insurances
+    -- if prod -- analytics.dbt_deel_extra.travel_insurances
+    ;;
+
     drill_fields: [id]
 
     dimension: id {

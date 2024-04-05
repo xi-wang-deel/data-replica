@@ -1,5 +1,8 @@
 view: ba_benefit_enrollment_history {
-  sql_table_name: dbt_eor.fact_ba_benefit_enrollment_history ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.fact_ba_benefit_enrollment_history
+    -- if prod -- analytics.dbt_eor.fact_ba_benefit_enrollment_history
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -11,6 +14,19 @@ view: ba_benefit_enrollment_history {
 ## Created date:03/06/24;;
 ## Updated date:03/06/24;;
 ## Description:'This view contains information per month per contract about all offered and enrolled benefits. Data starts on August 16, 2023, and is based on snapshots.';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
 
 #}
 

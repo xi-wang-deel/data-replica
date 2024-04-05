@@ -22,25 +22,28 @@ with active_contracts as (
 
 prms as (
     select
-        '2024-01-01' as prms_month,
+        date_trunc('month', ingested_date) as prm_month,
         country_code,
-        count(distinct deel_work_email) as count_prms
-    from {{ ref('dim_prm_cfm_countries') }}
+        manager_type,
+        deel_work_email
+    from {{ ref('int_prm_cfm_countries') }}
     where
-        manager_type in ('prm')
-        and deel_work_email != ''
-    group by all
+        --prm_backup will be included when checking prm tickets but not in efficiency calculation
+        manager_type in ('prm', 'prm_backup')
+        and deel_work_email != 'country_without_prm'
+    -- selects 1 prm record per month and country with the most recent ingested_date
+    qualify row_number() over (partition by prm_month, country_code, deel_work_email order by ingested_date desc) = 1
+),
 
-    union all
-
+prms_agg as (
     select
-        date_trunc(month, ingested_date) as prms_month,
+        prm_month,
         country_code,
         count(distinct deel_work_email) as count_prms
-    from {{ ref('dim_prm_cfm_countries') }}
+    from prms
     where
+        --exclude prm_backup for efficiency calculation
         manager_type in ('prm')
-        and deel_work_email != ''
     group by all
 ),
 
@@ -61,12 +64,13 @@ published_payslips as (
 --current months active contract numbers
 active_contracts_current as (
     select
+        activity_month,
         country_code,
         (count_eor_active_contracts + count_gp_active_contracts) as count_eor_gp_active_contracts_current
     from
         active_contracts
-    where
-        activity_month = '2024-01-01'
+    -- selects 1 activity_month per country with the most recent activity_month
+    qualify row_number() over (partition by country_code order by activity_month desc) = 1
 ),
 
 is_gp_active as (
@@ -103,7 +107,7 @@ country_maturity as (
         case
             when
                 ac.count_eor_gp_active_contracts_current >= 600
-                and prms.count_prms >= 2
+                and prms_agg.count_prms >= 2
                 then 'mature'
             when
                 ac.count_eor_gp_active_contracts_current >= 120
@@ -119,10 +123,11 @@ country_maturity as (
             on ac.country_code = gp.country_code
         left join is_payroll_software_inhouse as ips
             on ac.country_code = ips.country_code
-        left join prms
+        left join prms_agg
             on
-                ac.country_code = prms.country_code
-                and prms.prms_month = '2024-01-01'
+                ac.country_code = prms_agg.country_code
+                --use previous month prm_count for country maturity calculation
+                and add_months(ac.activity_month, -1) = prms_agg.prm_month
 ),
 
 --most common cycle type per month in each country
@@ -150,18 +155,6 @@ common_e2e_cycle as (
     qualify row_number() over (partition by cycle_month, pe.country_code order by entity_count desc) = 1
 ),
 
-prms_list as (
-    select
-        '2024-01-01' as prms_month,
-        country_code,
-        deel_work_email
-    from {{ ref('dim_prm_cfm_countries') }}
-    where
-        manager_type in ('prm')
-        and deel_work_email != ''
-    group by all
-),
-
 prm_tickets as (
     select distinct
         date_trunc('month', tickets.created_at::date) as ticket_month,
@@ -176,21 +169,51 @@ prm_tickets as (
         left join {{ ref('zendesk_support_deel__tickets_history_fact') }} as history
             on tickets.ticket_id = history.ticket_id
     where
-        tickets.tags_escalated_from_support = 1 --has_tags_escalated_from_support is Yes
+        tickets.tags_escalated_from_support = true --has_tags_escalated_from_support is Yes
         and groups.group_category = 'Payroll'
 ),
 
 prm_tickets_country as (
     select
         prm_tickets.ticket_month,
-        prms_list.country_code,
+        prms.country_code,
         count(distinct prm_tickets.ticket_id) as ticket_count,
         sum(prm_tickets.day_to_solve) as sum_days_to_solve
     from prm_tickets
-        inner join prms_list
+        inner join prms
             on
-                prm_tickets.email = prms_list.deel_work_email
-                and prm_tickets.ticket_month = prms_list.prms_month
+                prm_tickets.email = prms.deel_work_email
+                and prm_tickets.ticket_month = prms.prm_month
+    group by all
+),
+
+active_entities as (
+    --active eor & gp entities per month and country
+    select
+        date_trunc(month, ae.date) as activity_month,
+        pe.country_code,
+        count(distinct ae.payroll_legal_entity_id) as count_active_eor_gp_entities
+    from {{ ref('fact_payroll_entities_activity') }} as ae
+        left join {{ ref('dim_payroll_entities') }} as pe
+            on ae.payroll_legal_entity_id = pe.payroll_legal_entity_id
+    where
+        ae.experience_type in ('GP', 'EOR')
+    group by all
+),
+
+payroll_cycles as (
+    --payroll cycle count by country and month
+    select
+        date_trunc(month, pc.cycle_start_date) as cycle_start_month,
+        pe.country_code,
+        count(distinct pc.payroll_event_id) as count_eor_gp_payroll_cycles
+    from {{ ref('fact_payroll_cycles') }} as pc
+        left join {{ ref('dim_payroll_entities') }} as pe
+            on pc.payroll_legal_entity_id = pe.payroll_legal_entity_id
+    where
+        pc.experience_type in ('EOR', 'GP')
+        --excludes future cycles
+        and pc.cycle_start_date <= current_date()
     group by all
 ),
 
@@ -203,19 +226,26 @@ final as (
         ac.count_eor_active_contracts,
         p.count_gp_payslips,
         p.count_eor_payslips,
-        prms.count_prms,
+        prms_agg.count_prms,
         cm.country_maturity,
         cm.is_payroll_software_in_house,
         cm.is_gp_active,
         cec.common_cycle_type,
         cec.count_cycles_per_month,
         ptc.ticket_count,
-        ptc.sum_days_to_solve
+        ptc.sum_days_to_solve,
+        ae.count_active_eor_gp_entities,
+        pc.count_eor_gp_payroll_cycles,
+
+        --previous month numbers
+        lag(prms_agg.count_prms, 1) over (partition by ac.country_code order by ac.activity_month) as prev_count_prms,
+        lag(p.count_gp_payslips, 1) over (partition by ac.country_code order by ac.activity_month) as prev_count_gp_payslips,
+        lag(p.count_eor_payslips, 1) over (partition by ac.country_code order by ac.activity_month) as prev_count_eor_payslips
     from active_contracts as ac
-        left join prms
+        left join prms_agg
             on
-                ac.activity_month = prms.prms_month
-                and ac.country_code = prms.country_code
+                ac.activity_month = prms_agg.prm_month
+                and ac.country_code = prms_agg.country_code
         left join published_payslips as p
             on
                 ac.activity_month = p.payslip_month
@@ -230,8 +260,16 @@ final as (
             on
                 ac.activity_month = ptc.ticket_month
                 and ac.country_code = ptc.country_code
+        left join active_entities as ae
+            on
+                ac.activity_month = ae.activity_month
+                and ac.country_code = ae.country_code
+        left join payroll_cycles as pc
+            on
+                ac.activity_month = pc.cycle_start_month
+                and ac.country_code = pc.country_code
     where
-        ac.activity_month >= '2023-01-01'
+        ac.activity_month >= '2024-01-01'
         and ac.activity_month <= current_date()
 )
 

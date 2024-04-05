@@ -1,5 +1,8 @@
 view: fact_jira_sprint_issue_status_history {
-  sql_table_name: dbt_jira.fact_jira_sprint_issue_status_history ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_jira.fact_jira_sprint_issue_status_history
+    -- if prod -- analytics.dbt_jira.fact_jira_sprint_issue_status_history
+    ;;
 
 ##################
 #---VIEW ADMIN---#

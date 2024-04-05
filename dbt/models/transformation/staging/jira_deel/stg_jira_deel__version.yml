@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_jira_deel__version
     description: |
       Data Owner: Data Team
-      
+
       Slack Channel ID: C0514AZSN9Z
 
       DEV Owner: N/A
@@ -15,36 +14,36 @@ models:
     columns:
       - name: version_id
         description: |
-            {{ doc("jira_deel_version__version_id") }}
+          {{ doc("jira_deel_version__version_id") }}
 
       - name: project_id
         description: |
-            {{ doc("jira_deel_version__project_id") }}
+          {{ doc("jira_deel_version__project_id") }}
 
       - name: version_name
         description: |
-            {{ doc("jira_deel_version__version_name") }}
+          {{ doc("jira_deel_version__version_name") }}
 
       - name: version_description
         description: |
-            {{ doc("jira_deel_version__version_description") }}
+          {{ doc("jira_deel_version__version_description") }}
 
       - name: is_archived
         description: |
-            {{ doc("jira_deel_version__is_archived") }}
+          {{ doc("jira_deel_version__is_archived") }}
 
       - name: is_released
         description: |
-            {{ doc("jira_deel_version__is_released") }}
+          {{ doc("jira_deel_version__is_released") }}
 
       - name: is_overdue
         description: |
-            {{ doc("jira_deel_version__is_overdue") }}
+          {{ doc("jira_deel_version__is_overdue") }}
 
       - name: start_date
         description: |
-            {{ doc("jira_deel_version__start_date") }}
+          {{ doc("jira_deel_version__start_date") }}
 
       - name: release_date
         description: |
-            {{ doc("jira_deel_version__release_date") }}
+          {{ doc("jira_deel_version__release_date") }}

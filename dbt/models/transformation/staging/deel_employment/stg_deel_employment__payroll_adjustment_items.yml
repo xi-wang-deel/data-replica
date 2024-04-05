@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_employment__payroll_adjustment_items
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: Sebastian Blasetti
-        
-        This table represents payroll adjustment items on a per-employee basis.
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: Sebastian Blasetti
+
+      This table represents payroll adjustment items on a per-employee basis.
 
     columns:
       - name: payroll_adjustment_item_id
@@ -48,4 +48,3 @@ models:
       - name: taxable_wages
         description: |
           {{ doc("stg_deel_employment__payroll_adjustment_items__taxable_wages") }}
-

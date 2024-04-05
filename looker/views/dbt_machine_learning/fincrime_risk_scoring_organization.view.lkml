@@ -70,13 +70,13 @@ view: fincrime_risk_scoring_organization {
     type: number
     sql: ${TABLE}."SCORE_COMPANY_WEBSITE_URL_PROVIDED" ;;
   }
-  dimension: score_edd1_review_status {
+  dimension: score_cdd1_review_status {
     type: number
-    sql: ${TABLE}."SCORE_EDD1_REVIEW_STATUS" ;;
+    sql: ${TABLE}."SCORE_CDD1_REVIEW_STATUS" ;;
   }
-  dimension: score_edd2_review_status {
+  dimension: score_cdd2_review_status {
     type: number
-    sql: ${TABLE}."SCORE_EDD2_REVIEW_STATUS" ;;
+    sql: ${TABLE}."SCORE_CDD2_REVIEW_STATUS" ;;
   }
   dimension: score_has_account_onboarding_manager {
     type: number

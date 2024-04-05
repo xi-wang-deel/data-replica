@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: base_gainsight_deel__activity_timeline
+    description: |
+      Data Owner: CS Analytics Engineering      
+      
+      DEV Owner: N/A
+      
+      This model is for cleaning the gainsight_customer_success.activity_timeline source by removing deletions from the API connection.
+
+    columns:
+      - name: gsid
+        description: ''
+        tests:
+          - unique
+          - not_null

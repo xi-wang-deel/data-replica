@@ -1,5 +1,7 @@
 view: deel_mobility_visa_applications {
-  sql_table_name: "DBT_MOBILITY"."DEEL_MOBILITY_VISA_APPLICATIONS"
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_mobility.deel_mobility_visa_applications
+        -- if prod -- analytics.dbt_mobility.deel_mobility_visa_applications
     ;;
 
   dimension: unique_key {

@@ -1,6 +1,9 @@
 view: wework_activity {
-  sql_table_name: "DBT_DEEL_EXTRA"."WEWORK_ACTIVITY"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_extra.wework_activity
+    -- if prod -- analytics.dbt_deel_extra.wework_activity
     ;;
+
   set: details {
     fields: [
       wework_id,

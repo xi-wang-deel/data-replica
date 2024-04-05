@@ -1,5 +1,7 @@
 view: master_eor_deposits {
-  sql_table_name: "DBT_EOR"."MASTER_EOR_DEPOSITS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_eor.master_eor_deposits
+    -- if prod -- analytics.dbt_eor.master_eor_deposits
     ;;
 
   dimension: accrual_and_severance_deposit_refund_amount {

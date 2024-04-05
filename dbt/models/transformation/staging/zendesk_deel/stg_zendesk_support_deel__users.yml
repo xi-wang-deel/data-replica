@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_zendesk_support_deel__users
     description: |
       Data Owner: Javier Gamboa, CX Data
-      
+
       Slack Channel ID: C0514AZSN9Z
-      
+
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       This model is for storing the zendesk user details. Light transformations are performed here to make the user data ready for further data modeling.
@@ -116,23 +115,23 @@ models:
 
       - name: shared_agent
         description: |
-           {{ doc("zendesk_support_deel_users__shared_agent") }}
+          {{ doc("zendesk_support_deel_users__shared_agent") }}
 
       - name: suspended
         description: |
-           {{ doc("zendesk_support_deel_users__suspended") }}
+          {{ doc("zendesk_support_deel_users__suspended") }}
 
       - name: signature
         description: |
-           {{ doc("zendesk_support_deel_users__signature") }}
+          {{ doc("zendesk_support_deel_users__signature") }}
 
       - name: ticket_restriction
         description: |
-           {{ doc("zendesk_support_deel_users__ticket_restriction") }}
+          {{ doc("zendesk_support_deel_users__ticket_restriction") }}
 
       - name: time_zone
         description: |
-           {{ doc("zendesk_support_deel_users__time_zone") }}
+          {{ doc("zendesk_support_deel_users__time_zone") }}
 
       - name: iana_time_zone
         description: |
@@ -140,7 +139,7 @@ models:
 
       - name: two_factor_auth_enabled
         description: |
-           {{ doc("zendesk_support_deel_users__two_factor_auth_enabled") }}
+          {{ doc("zendesk_support_deel_users__two_factor_auth_enabled") }}
 
       - name: updated_at
         description: |
@@ -154,7 +153,7 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__verified") }}
 
-############################ Custom Dimensions ###############################
+      ############################ Custom Dimensions ###############################
 
       - name: user_age
         description: |
@@ -166,12 +165,12 @@ models:
 
       - name: pod_affiliation
         description: |
-           {{ doc("zendesk_support_deel_users__pod_affiliation") }}
+          {{ doc("zendesk_support_deel_users__pod_affiliation") }}
 
       - name: agent_cohort
         description: |
-           {{ doc("zendesk_support_deel_users__agent_cohort") }}
+          {{ doc("zendesk_support_deel_users__agent_cohort") }}
 
       - name: agent_cohort_starting_flag
         description: |
-           {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}
+          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}

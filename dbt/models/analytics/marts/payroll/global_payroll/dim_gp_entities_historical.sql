@@ -24,6 +24,14 @@ count_entities as (
     from gp_entity_settings
 ),
 
+gp_enabled_date as (
+    select
+        payroll_legal_entity_id,
+        min(created_at) as gp_enabled_at
+    from gp_entity_settings
+    group by payroll_legal_entity_id
+),
+
 active_contracts as (
     select
         payroll_legal_entity_id,
@@ -116,6 +124,14 @@ customer_deliverables as (
     group by legal_entity_id
 ),
 
+cost_centers as (
+    select
+        client_legal_entity_id,
+        count(distinct cost_centers_id) as count_cost_centers
+    from {{ ref('stg_deel_public__cost_centers') }}
+    group by client_legal_entity_id
+),
+
 gp_pricing as (
     select distinct legal_entity_id
     from {{ ref('int_gp_pricing') }}
@@ -128,6 +144,20 @@ funding_request_g2n_feature as (
     from {{ ref('stg_deel_public__legal_entity_settings') }}
     where key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
     group by legal_entity_id
+),
+
+most_recent_approved_cycle_by_entity as (
+    select
+        payroll_legal_entity_id,
+        max(cycle_start_date) as most_recent_approved_cycle_start_date,
+        max(cycle_end_date) as most_recent_approved_cycle_end_date
+    from {{ ref('int_payroll_calendar_steps_mapped') }}
+    where
+        --removes current month and future cycles
+        cycle_start_date < date_trunc(month, current_date())
+        and experience_type = 'GP'
+        and first_payroll_approved_at is not null
+    group by payroll_legal_entity_id
 ),
 
 final as (
@@ -168,12 +198,13 @@ final as (
         coalesce(chart_accounts.number_chart_account, 0) as number_chart_account,
         cd.count_customer_deliverables,
         coalesce(active_contracts.count_active_gp_contracts, 0) as count_active_gp_contracts,
+        coalesce(cc.count_cost_centers, 0) as count_cost_centers,
 
         -- Timestamps
         entities.gp_employee_app_access_allowed_at,
         entities.gp_customer_deliverables_enabled_at,
         payment_method_update.switched_to_deel_payment_at,
-        settings.created_at as gp_enabled_at,
+        gp_enabled_date.gp_enabled_at,
         first_cycle.first_payroll_cycle_generated_at,
         first_cycle.first_payroll_cycle_completed_at,
         first_cycle.first_payroll_submitted_at,
@@ -189,6 +220,7 @@ final as (
         end, 2) as time_to_onboard_entity_days,
         entities.created_at,
         entities.updated_at,
+        settings.created_at as entity_setting_created_at,
         settings.deactivated_at,
         frce.first_regular_payroll_cycle_generated_at,
         frce.first_regular_payroll_cycle_completed_at,
@@ -198,6 +230,34 @@ final as (
         fpce.first_parallel_payroll_cycle_completed_at,
         fpce.first_parallel_payroll_submitted_at,
         fpce.first_parallel_payroll_approved_at,
+        case
+            when mrc.most_recent_approved_cycle_start_date is null then null
+            when
+                --entity run at least one approved regular cycle (already onboarded) before the previous complete month 
+                frce.first_regular_payroll_approved_at::date < date_trunc(month, current_date()) - interval '1 months'
+                --entity run the last approved cycle in the month immediately before the previous complete month
+                and date_trunc(month, mrc.most_recent_approved_cycle_start_date) = date_trunc(month, current_date()) - interval '2 months'
+                --entity has no approved cycle run in the previous complete month
+                and mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '1 months'
+                then true
+            else false
+        end as is_gp_soft_churn,
+        case
+            when is_gp_soft_churn then mrc.most_recent_approved_cycle_end_date
+        end as gp_soft_churn_date,
+        case
+            when mrc.most_recent_approved_cycle_start_date is null then null
+            when
+                --entity run at least one approved regular cycle (already onboarded) before the previous 2 complete month
+                frce.first_regular_payroll_approved_at::date < date_trunc(month, current_date()) - interval '2 months'
+                --entity has no approved cycle run in the previous 2 complete month
+                and mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '2 months'
+                then true
+            else false
+        end as is_gp_hard_churn,
+        case
+            when is_gp_hard_churn then mrc.most_recent_approved_cycle_end_date
+        end as gp_hard_churn_date,
 
         fr.funding_request_g2n_feature_enabled_at,
 
@@ -233,6 +293,12 @@ final as (
             on settings.payroll_legal_entity_id = fr.legal_entity_id
         left join icp
             on settings.icp_id = icp.icp_id
+        left join most_recent_approved_cycle_by_entity as mrc
+            on settings.payroll_legal_entity_id = mrc.payroll_legal_entity_id
+        left join cost_centers as cc
+            on settings.payroll_legal_entity_id = cc.client_legal_entity_id
+        left join gp_enabled_date
+            on settings.payroll_legal_entity_id = gp_enabled_date.payroll_legal_entity_id
 )
 
 select * exclude row_num

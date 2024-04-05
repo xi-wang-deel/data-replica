@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: int_eor_contracts
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team 
-      
+
       Slack Channel ID: C05C6K760TA
 
       Intermediate model consolidating "base" data on EOR Contracts
@@ -19,7 +18,7 @@ models:
           - not_null
 
   - name: int_eor_termination_upsell
-    description:  |
+    description: |
       Data Owner: Charles Verrell, EOR Data Team
 
       Slack Channel ID: C05C6K760TA
@@ -39,7 +38,7 @@ models:
       - name: ending_type
         description: |
           {{ doc("int_eor_termination_upsell__ending_type") }}
-      
+
       - name: ending_reason
         description: |
           {{ doc("int_eor_termination_upsell__ending_reason") }}
@@ -55,7 +54,7 @@ models:
   - name: int_eor_revenues
     description: |
       Data Owner: Kevyn Borges, GTM Analytics team
-      
+
       Slack Channel ID: C04SEHYPA85
 
       Intermediate model consolidating "base" data on EOR Contracts
@@ -68,7 +67,7 @@ models:
   - name: int_eors
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
 
       Intermediate model consolidating data on EOR entities
@@ -82,7 +81,7 @@ models:
   - name: int_eor_management_commissions
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
 
       Intermediate model consolidating management commissions for EOR contracts
@@ -96,7 +95,7 @@ models:
   - name: int_eor_expected_pay_dates
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
 
       Intermediate model consolidating expected pay dates per EOR
@@ -110,7 +109,7 @@ models:
   - name: int_eor_country_data
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
 
       Intermediate model consolidating data per EOR country
@@ -124,7 +123,7 @@ models:
   - name: int_eor_contract_requirements
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
 
       Intermediate model consolidating contract requirements data per EOR contract
@@ -158,22 +157,83 @@ models:
   - name: base_eor_employee_onboarding_flows
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR  
-      
+
       TBD
 
     columns:
       - name: onboarding_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null
 
       - name: eor_contract_id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null
+
+  - name: int_ba_benefit_providers_per_country
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Shows benefit providers and types available per country. Intermediate model feeding dim_ba_benefit_providers_per_country
+
+    columns:
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__legal_entity_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__country_name") }}
+
+      - name: global_providers_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_health") }}
+
+      - name: global_providers_life
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_life") }}
+
+      - name: global_providers_meal_vouchers
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_meal_vouchers") }}
+
+      - name: global_providers_pension
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_pension") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__legal_entity_name") }}
+
+      - name: local_providers_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_health") }}
+
+      - name: local_providers_life
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_life") }}
+
+      - name: local_providers_meal_vouchers
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_meal_vouchers") }}
+
+      - name: local_providers_pension
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_pension") }}

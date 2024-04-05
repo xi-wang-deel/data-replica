@@ -6,13 +6,13 @@ snapshots:
       Data Owner: CS Analytics Engineering      
             
       Model Description: This model transforms information pertaining to an organization into a single aggregated record per organization. We utilize this model to bring different objects into the same view for CS consumption. 
-      
+
       We centralize all Snowflake-based information into a single place to surface on the outbound integration, which is ingested into Gainsight as company data.
-      
+
       Note, this model invalidates hard deletes, meaning an organization that no longer exists will be marked deleted.
     columns:
       - name: organization_id
-        description: ''
+        description: ""
         tests:
           - unique:
               where: "dbt_valid_to is null"

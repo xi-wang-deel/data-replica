@@ -14,6 +14,7 @@ with client_for_contractor_pay_ins as (
         cont.contractor_profile_id as contractor_id,
         cont.contract_oid,
         cont.organization_id,
+        cont.client_email,
         tr.invoice_id,
         tr.amount_usd,
         tr.created_at,
@@ -23,22 +24,26 @@ with client_for_contractor_pay_ins as (
         {{ ref('fact_transactions') }} as tr
         left join {{ ref('int_contracts') }} as cont
             on tr.contract_id = cont.contract_id
-        left join {{ ref('dim_profile') }} as prof
-            on tr.profile_id = prof.profile_id
+        left join {{ ref('dim_profile') }} as profco
+            on tr.profile_id = profco.profile_id
         left join {{ ref('dim_organization') }} as dorg
             on cont.organization_id = dorg.organization_id
     where
         tr.transaction_type = 'pay_in'
-        and prof.profile_type = 'contractor'
-        and prof.domain not in ('deel', 'letsdeel')
+        and profco.profile_type = 'contractor'
+        and profco.domain not in ('deel', 'letsdeel')
 ),
 
 client_for_contractor_pay_ins_last_month as (
-    select *
+    select
+        pins.*,
+        coalesce(finv.admin_invoice_cycle_type = 'one_off', false) as is_one_off
     from
-        client_for_contractor_pay_ins
+        client_for_contractor_pay_ins as pins
+        left join {{ ref('base_invoices') }} as finv
+            on pins.transaction_id = finv.transaction_id
     where
-        created_at >= dateadd(day, -30, current_timestamp())
+        pins.created_at >= dateadd(day, -30, current_timestamp())
 ),
 
 amount_per_invoice as (
@@ -185,6 +190,18 @@ lifetime_medians as (
         lifetime_median
     from
         timelined_medians
+),
+
+admin_tags as (
+    select
+        profile_id,
+        max(coalesce(lower(tag_name) = 'tm-safe', false)) as is_safe,
+        max(coalesce(lower(tag_name) = 'tm-monitor', false)) as is_monitor,
+        max(coalesce(lower(tag_name) = 'deeler', false)) as is_deeler
+    from
+        {{ ref('product_admin_tags') }}
+    where profile_id is not null
+    group by profile_id
 )
 
 select
@@ -197,6 +214,12 @@ select
     mai.amount_usd,
     mai.company_size_segment,
     mai.cs_customer_tier,
+    mai.is_one_off,
+    mai.client_email,
+    coalesce(adtco.is_safe, false) as is_contractor_safe,
+    coalesce(adtco.is_monitor, false) as is_contractor_monitor,
+    coalesce(adtcl.is_safe, false) as is_client_safe,
+    coalesce(adtcl.is_monitor, false) as is_client_monitor,
     api.total_invoice_amount_usd_last_30_days,
     pag.total_pair_amount_usd_last_30_days,
     pag.total_pair_count_last_30_days,
@@ -239,3 +262,9 @@ from client_for_contractor_pay_ins_last_month as mai
         on mai.organization_id = csm.organization_id
     left join company_tier_medians as ctm
         on mai.organization_id = ctm.organization_id
+    left join admin_tags as adtco
+        on mai.contractor_id = adtco.profile_id
+    left join admin_tags as adtcl
+        on mai.client_id = adtcl.profile_id
+where
+    adtcl.is_deeler != true

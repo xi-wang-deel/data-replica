@@ -1,5 +1,7 @@
 view: shield_contracts {
-  sql_table_name: "DBT_DEEL_SHIELD"."SHIELD_CONTRACTS"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_shield.shield_contracts
+    -- if prod -- analytics.dbt_deel_shield.shield_contracts
     ;;
 
   dimension: contract_id {

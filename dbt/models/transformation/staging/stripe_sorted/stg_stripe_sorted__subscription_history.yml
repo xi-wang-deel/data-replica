@@ -4,9 +4,9 @@ models:
   - name: stg_stripe_sorted__subscription_history
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       Subscriptions allow you to charge a customer on a recurring basis.
       Please note that the more recent subscription_history table replaced the subscription table, so the source used in this model depends on which one you have.
 

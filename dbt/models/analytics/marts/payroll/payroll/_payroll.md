@@ -351,6 +351,29 @@ Global Ledger Log ID
 Boolean flag to identify whether the payroll cycle has a general ledger generated through the platform 
 {% enddocs %}
 
+{% docs fact_payroll_cycles__has_payroll_milestone_due_today %}
+TRUE if the payroll cycle has a payroll milestone due in the current date
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_payroll_milestone_overdue %}
+TRUE if the payroll cycle has a payroll milestone overdue
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_payment_milestone_due_today %}
+TRUE if the payroll cycle has a payment milestone due in the current date
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_payment_milestone_overdue %}
+TRUE if the payroll cycle has a payment milestone overdue
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_milestone_due_today %}
+TRUE if the payroll cycle has a payment or a payroll milestone due in the current date 
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_milestone_overdue %}
+TRUE if the payroll cycle has a payment or a payroll milestone overdue
+{% enddocs %}
 
 # payroll_packages
 
@@ -807,6 +830,10 @@ Source of the action, should be PCC meaning Payroll Control Center
 Email of the user who completed the task
 {% enddocs %}
 
+{% docs fact_pcc_tasks__is_prm_active_now %}
+Boolean indicates whether the prm is current active at Deel
+{% enddocs %}
+
 
 # dim_prm_cfm_countries
 
@@ -1016,7 +1043,11 @@ Third Party ID
 {% enddocs %}
 
 {% docs dim_third_parties__remittance_cadence %}
-""
+Remittance cadence of third party
+{% enddocs %}
+
+{% docs dim_third_parties__remittance_cadence_description %}
+Description of remittance cadence when user choose the Other option
 {% enddocs %}
 
 {% docs dim_third_parties__third_party_country %}
@@ -1067,6 +1098,38 @@ Bank SWIFT BIC code.
 Bank IBAN code.
 {% enddocs %}
 
+{% docs dim_third_parties__address_line_1 %}
+First address line of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__address_line_2 %}
+Second address line of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__city %}
+City of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__country_code %}
+Country code of lead. It is registered as alpha2 country code.
+{% enddocs %}
+
+{% docs dim_third_parties__full_name %}
+Full name of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__original_name %}
+Original name of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__postal_code %}
+Postal code of entity the method belongs to
+{% enddocs %}
+
+{% docs dim_third_parties__province_state %}
+Province state of entity the method belongs to
+{% enddocs %}
+
 # fact_prm_pcc_activity
 
 {% docs fact_prm_pcc_activity__task_template_id %}
@@ -1111,4 +1174,98 @@ Task completed at timestamp
 
 {% docs fact_prm_pcc_activity__task_due_at %}
 Task due date
+{% enddocs %}
+
+# fact_g2n_report_item_variances
+
+{% docs fact_g2n_report_item_variances__contract_id %}
+Contract ID of the g2n report items variance
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__g2n_report_item_id %}
+G2n report item id of the variance
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__g2n_report_item_variance_id %}
+The ID of the variance
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__g2n_report_item_variance_reason_id %}
+Id of the variance reason
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__last_g2n_report_item_id %}
+Last g2n report item id
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__payroll_event_id %}
+Payroll event id
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__payroll_report_column_id %}
+Payroll report column id
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__has_custom_note %}
+Boolean indicates whether the variance has custom note
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__last_variance_value %}
+Last variance value
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__unique_key %}
+PK of the table
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_category %}
+Variance's category
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_difference %}
+Variance difference in value between original and last value
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_label %}
+Variance's label
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_percentual_difference %}
+Variance purcentual difference
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_reason_default_note %}
+Variance reason default note
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__is_variance_reason_active %}
+Boolean indicates whether the variance reason is active
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_reason_title %}
+Title of the variance's reason
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_status %}
+Status of the variance
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_subcategory %}
+Subcategory of the variance
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_value %}
+Value of the variance
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_created_at %}
+Variance created at timestamp
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_reason_created_at %}
+Variance's reason created at timestamp
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_updated_at %}
+Variance's updated at timestamp
 {% enddocs %}

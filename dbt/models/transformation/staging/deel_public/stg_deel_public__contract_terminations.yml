@@ -1,13 +1,12 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__contract_terminations
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
-      
+
       Slack Channel ID: C0609TD9C6N
-      
+
       DEV Owner: 
 
       This model is for staging the deel_public.contract_terminations table.
@@ -38,12 +37,12 @@ models:
 
       - name: contract_id
         description: |
-          {{ doc("deel_public_contract_terminations__contract_id") }}          
+          {{ doc("deel_public_contract_terminations__contract_id") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_public_contract_terminations__created_at") }} 
+          {{ doc("deel_public_contract_terminations__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_contract_terminations__updated_at") }}           
+          {{ doc("deel_public_contract_terminations__updated_at") }}

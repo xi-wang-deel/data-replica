@@ -1,5 +1,7 @@
 view: deel_card_deliveries {
-  sql_table_name: "DBT_DEEL_CARDS"."DEEL_CARD_DELIVERIES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_cards.deel_card_deliveries
+    -- if prod -- analytics.dbt_deel_cards.deel_card_deliveries
     ;;
 
   dimension: card_id {

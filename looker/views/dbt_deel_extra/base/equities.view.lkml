@@ -1,5 +1,8 @@
 view: equities {
-  sql_table_name: dbt_deel_extra.equities ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_extra.equities
+    -- if prod -- analytics.dbt_deel_extra.equities
+    ;;
 
 ##################
 #---VIEW ADMIN---#

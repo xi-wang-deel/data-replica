@@ -1,5 +1,8 @@
 view: monthly_fintech_margin {
-  sql_table_name: dbt_finance.monthly_fintech_margin ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_finance.monthly_fintech_margin
+    -- if prod -- analytics.dbt_finance.monthly_fintech_margin
+    ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -58,6 +61,12 @@ view: monthly_fintech_margin {
     description: "financial provider"
   }
 
+  dimension: is_not_paid_revenue {
+    type: yesno
+    sql: ${TABLE}.is_not_paid_revenue ;;
+    description: "Boolean, true the invoice is not paid"
+  }
+
   dimension_group: ref_ {
     type: time
     description: "Month Date. It uses withdrawal paid_at for contractor withdrawals, transaction created_at for cards, invoice paid_at for payin and receiver_created_at for intercompany"
@@ -79,7 +88,7 @@ view: monthly_fintech_margin {
 #{
 
   measure: count {
-    hidden: no
+    hidden: yes
     type: count
     drill_fields: [detail*]
   }

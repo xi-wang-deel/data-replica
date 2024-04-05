@@ -2,6 +2,20 @@ include: "/looker/views/dbt_payroll/global_payroll/base/dim_gp_entities.view.lkm
 view: +dim_gp_entities {
 
 
+  dimension: is_deactivated_entity {
+    group_label: "Entity Information"
+    description: "Boolean flag from payroll settings table if an entity has a deactivated at timestamp"
+    type: yesno
+    sql:${TABLE}."GP_ENABLED_AT" is not null and not ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
+  }
+
+  dimension: has_parallel_payroll {
+    group_label: "Entity Information"
+    description: "Boolean flag identify entities that run parallel payroll"
+    type: yesno
+    sql:${TABLE}."FIRST_PARALLEL_PAYROLL_CYCLE_GENERATED_AT" IS NOT NULL;;
+  }
+
   measure: count_organizations {
     group_label: "Count metrics"
     type: count_distinct
@@ -80,6 +94,41 @@ view: +dim_gp_entities {
     sql: ${TABLE}.count_active_gp_contracts ;;
     drill_fields: [details*]
   }
+
+  measure: count_cost_centers {
+    group_label: "Count feature metrics"
+    label: "Count Cost Centers"
+    description: "Number of all time cost centers"
+    type: sum
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_cost_centers ;;
+    drill_fields: [details*]
+  }
+
+  dimension: has_cost_centers {
+    group_label: "Entity Information"
+    description: "Boolean flag to identify if entity has set up cost centers"
+    type: yesno
+    sql: ${TABLE}.count_cost_centers > 0 ;;
+  }
+
+  measure: count_entities_with_cost_centers {
+    group_label: "Count feature metrics"
+    label: "Count Entities with Cost Centers"
+    description: "Number of entities with cost centers"
+    type: count_distinct
+    value_format_name: decimal_0
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [has_cost_centers: "yes"]
+    drill_fields: [
+      payroll_legal_entity_id,
+      legal_entity_name,
+      organization_id,
+      country_code,
+      count_cost_centers
+      ]
+  }
+
 
 
 }

@@ -1,7 +1,9 @@
 view: dim_card_user {
-  sql_table_name: "DBT_DEEL_CARDS"."DIM_CARD_USER"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_cards.dim_card_user
+    -- if prod -- analytics.dbt_deel_cards.dim_card_user
     ;;
-
+    
   dimension: billing_address_id {
     type: number
     sql: ${TABLE}."BILLING_ADDRESS_ID" ;;

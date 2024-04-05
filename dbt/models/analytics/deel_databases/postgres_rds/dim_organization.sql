@@ -217,6 +217,17 @@ org_ent_nam as (
         country_code in ('US', 'CA')
 ),
 
+--------- Payroll and Payment Milestones -------------
+payroll_payment_milestones as (
+    select
+        organization_id,
+        count(distinct iff(has_milestone_due_today = true, payroll_legal_entity_id, null)) as count_gp_entities_milestone_due_today,
+        count(distinct iff(has_milestone_overdue = true, payroll_legal_entity_id, null)) as count_gp_entities_milestone_overdue
+    from {{ ref('fact_payroll_cycles') }}
+    where experience_type = 'GP'
+    group by 1
+),
+
 final as (
     select distinct
 
@@ -399,6 +410,10 @@ final as (
         base_organization.has_gp_interest,
         base_organization.has_engage_interest,
 
+        -- Booleans - Payroll and Payment Milestones from payroll cycle tracker
+        ppm.count_gp_entities_milestone_due_today,
+        ppm.count_gp_entities_milestone_overdue,
+
         -- Dates
         base_organization.first_payment_date_including_deposits,
         base_organization.first_deposit_date,
@@ -472,6 +487,8 @@ final as (
             on base_organization.organization_id = eeo.organization_id
         left join organization_onboarding as oo
             on base_organization.organization_id = oo.organization_id
+        left join payroll_payment_milestones as ppm
+            on base_organization.organization_id = ppm.organization_id
 )
 
 select *

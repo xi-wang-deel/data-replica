@@ -1,80 +1,80 @@
 version: 2
 
 models:
-    - name: mailing_list
-      description: |     
-        Data Owner: Petter Premberg, Revenue & Growth
-        Slack Channel ID: C04SEHYPA85
-        
-        List of emails of client/contractor/prospect. Growth team uses these lists for marketing email campaigns.
+  - name: mailing_list
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+      Slack Channel ID: C04SEHYPA85
 
-      columns:
-        - name: profile_email_id
-          description: Primary key, hash of profile id and email address (leads don't have profile_id)
-          tests:
-            - unique
-            - not_null
+      List of emails of client/contractor/prospect. Growth team uses these lists for marketing email campaigns.
 
-        - name: profile_id
-          description: |
-            {{ doc("stg_deel_public__profile__profile_id") }}
+    columns:
+      - name: profile_email_id
+        description: Primary key, hash of profile id and email address (leads don't have profile_id)
+        tests:
+          - unique
+          - not_null
 
-        - name: email
-          description: |
-            {{ doc("stg_deel_public__profile__email") }}
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
 
-        - name: name
-          description: |
-            {{ doc("stg_deel_public__profile__name") }}
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
 
-        - name: first_name
-          description: First word (substring up until first whitespace) in 'name'
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__profile__name") }}
 
-        - name: profile_type
-          description: employee if profile.profile_type is "direct_employee" or "hris_direct_employee", otherwise the value of profile type in raw.deel_public.profile
+      - name: first_name
+        description: First word (substring up until first whitespace) in 'name'
 
-        - name: timezone
-          description: |
-            {{ doc("stg_deel_public__profile__timezone") }}
+      - name: profile_type
+        description: employee if profile.profile_type is "direct_employee" or "hris_direct_employee", otherwise the value of profile type in raw.deel_public.profile
 
-        - name: all_roles
-          description: concatenated string of all roles listed in raw.deel_public.teamprofiles
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public__profile__timezone") }}
 
-        - name: city
-          description: |
-            {{ doc("stg_deel_public__profile__city") }}
+      - name: all_roles
+        description: concatenated string of all roles listed in raw.deel_public.teamprofiles
 
-        - name: country_code_iso2
-          description: |
-            {{ doc("stg_deel_public__profile__country") }}
+      - name: city
+        description: |
+          {{ doc("stg_deel_public__profile__city") }}
 
-        - name: is_unsubscribed
-          description: The user has unsubscribed from emails
+      - name: country_code_iso2
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
 
-        - name: last_login_time
-          description: |
-            {{ doc("stg_deel_public__profile__last_login") }}
+      - name: is_unsubscribed
+        description: The user has unsubscribed from emails
 
-        - name: logged_in_last_month
-          description: The user has attempted to log in in the last 30 days
+      - name: last_login_time
+        description: |
+          {{ doc("stg_deel_public__profile__last_login") }}
 
-        - name: has_active_contract
-          description: The user has an active contract
+      - name: logged_in_last_month
+        description: The user has attempted to log in in the last 30 days
 
-        - name: ever_had_active_contract
-          description: The user has had an active contract at some point
+      - name: has_active_contract
+        description: The user has an active contract
 
-        - name: has_active_eor
-          description: The user has an active EOR contract
+      - name: ever_had_active_contract
+        description: The user has had an active contract at some point
 
-        - name: ever_had_active_eor
-          description: The user has had an active EOR contract at some point
+      - name: has_active_eor
+        description: The user has an active EOR contract
 
-        - name: ever_paid_invoice
-          description: The client has ever paid an invoice
+      - name: ever_had_active_eor
+        description: The user has had an active EOR contract at some point
 
-        - name: organization_industry
-          description: Industry of organization of client
+      - name: ever_paid_invoice
+        description: The client has ever paid an invoice
 
-        - name: organization_company_segment
-          description: Company segment (SMB, MM, ENT) of organization of client
+      - name: organization_industry
+        description: Industry of organization of client
+
+      - name: organization_company_segment
+        description: Company segment (SMB, MM, ENT) of organization of client

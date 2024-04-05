@@ -163,6 +163,14 @@ final as (
                                                                      'invoice_id'],
                           relation_alias = 'tax', prefix = 'TAX_REDUCTION_') }},
 
+        -- EOR Quote Validation Logs Fields
+        qvl.is_ai_validation_task_1_passed,
+        qvl.is_ai_validation_task_2_passed,
+        qvl.is_ai_validation_task_3_passed,
+        qvl.is_ai_validation_task_4_passed,
+        qvl.is_ai_validation_task_5_passed,
+        qvl.is_ai_validation_task_38_passed,
+
         -- To consider: Should we add organization-level fields?
 
         {{ dbt_greatest(['ec.eor_contract_updated_at', 'ec.sow_updated_at']) }} as updated_at,
@@ -198,6 +206,8 @@ final as (
             on ec.employee_contract_id = i9_2.contract_id
         left join {{ ref('stg_deel_eor_experience__tax_reduction') }} as tax
             on ec.eor_contract_id = tax.eor_contract_id
+        left join {{ ref('int_eor_quote_validation_logs') }} as qvl
+            on ec.eor_contract_id = qvl.eor_contract_id
         left join mobility_flags as mob
             on ec.contract_id = mob.contract_id
         left join benefits_flags as bf

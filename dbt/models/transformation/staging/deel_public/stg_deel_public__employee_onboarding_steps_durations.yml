@@ -4,16 +4,16 @@ models:
   - name: stg_deel_public__employee_onboarding_steps_durations
     description: |
       Data Owner: Charlie Verrell, EOR Data Team
-      
+
       Slack Channel ID: C05C6K760TA
-      
+
       DEV Owner: 
 
       Staging file for the deel_public.employee_onboarding_steps_durations source
 
     columns:
       - name: id
-        description: ''
+        description: ""
         tests:
           - unique
           - not_null

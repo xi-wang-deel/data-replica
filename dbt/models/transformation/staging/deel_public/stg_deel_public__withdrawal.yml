@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__withdrawal
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -46,7 +45,7 @@ models:
 
       - name: payments_method_uuid
         description: |
-           {{ doc("stg_deel_public__withdrawal__payments_method_uuid") }}
+          {{ doc("stg_deel_public__withdrawal__payments_method_uuid") }}
 
       - name: status
         description: |
@@ -94,7 +93,7 @@ models:
 
       - name: currency
         description: |
-          {{ doc("stg_deel_public__withdrawal__currency") }}          
+          {{ doc("stg_deel_public__withdrawal__currency") }}
 
       - name: settlement_currency
         description: |
@@ -103,6 +102,10 @@ models:
       - name: beneficiary_name
         description: |
           {{ doc("stg_deel_public__withdrawal__beneficiary_name") }}
+
+      - name: ict_card_brand
+        description: |
+          {{ doc("stg_deel_public__withdrawal__ict_card_brand") }}
 
       - name: settlement_amount
         description: |
@@ -122,16 +125,16 @@ models:
 
       - name: created_at
         description: |
-           {{ doc("stg_deel_public__withdrawal__created_at") }}
+          {{ doc("stg_deel_public__withdrawal__created_at") }}
 
       - name: updated_at
         description: |
-           {{ doc("stg_deel_public__withdrawal__updated_at") }}
+          {{ doc("stg_deel_public__withdrawal__updated_at") }}
 
       - name: payload
         description: |
-           {{ doc("stg_deel_public__withdrawal__payload") }}
+          {{ doc("stg_deel_public__withdrawal__payload") }}
 
       - name: rates
         description: |
-           {{ doc("stg_deel_public__withdrawal__rates") }}
+          {{ doc("stg_deel_public__withdrawal__rates") }}

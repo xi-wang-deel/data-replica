@@ -1,6 +1,8 @@
 view: eor_contractor_revenue_activation {
-    sql_table_name: "DBT_BUSINESS_CONTROL"."EOR_CONTRACTOR_REVENUE_ACTIVATION"
-      ;;
+    sql_table_name:
+        -- if dev -- dev_analytics.dbt_business_control.eor_contractor_revenue_activation
+        -- if prod -- analytics.dbt_business_control.eor_contractor_revenue_activation
+        ;;
 
     dimension_group: analyzed_month {
       type: time

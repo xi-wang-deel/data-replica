@@ -1,15 +1,15 @@
 version: 2
 
 snapshots:
-    - name: invoices_snapshot
-      description: Invoices snapshot
+  - name: invoices_snapshot
+    description: Invoices snapshot
 
-      columns:
-        - name: invoice_id
-          description: Technical ID of the invoice
-          tests:
+    columns:
+      - name: invoice_id
+        description: Technical ID of the invoice
+        tests:
           - unique:
               where: "dbt_valid_to is null"
 
-        - name: organization_payment_terms_id
-          description: Referencing the organization payment terms used to calculate the statement due date.
+      - name: organization_payment_terms_id
+        description: Referencing the organization payment terms used to calculate the statement due date.

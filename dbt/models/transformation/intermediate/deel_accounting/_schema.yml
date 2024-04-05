@@ -50,7 +50,7 @@ models:
 
       - name: accounting_plugin
         description: |
-          {{ doc("stg_deel_integrations__events__accounting_plugin") }} 
+          {{ doc("stg_deel_integrations__events__accounting_plugin") }}
 
       - name: is_synced
         description: |
@@ -75,7 +75,6 @@ models:
       - name: sync_created_at
         description: |
           {{ doc("common_fields__created_at") }}
-
 
   - name: int_xero_syncs
     description: '{{ doc("int_xero_syncs") }}'

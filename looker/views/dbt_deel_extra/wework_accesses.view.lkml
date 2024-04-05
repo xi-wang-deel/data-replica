@@ -1,6 +1,9 @@
 view: fact_wework_accesses {
-  sql_table_name: "DBT_DEEL_EXTRA"."WEWORK_ACCESSES"
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_extra.wework_accesses
+    -- if prod -- analytics.dbt_deel_extra.wework_accesses
     ;;
+
   drill_fields: [id]
 
   dimension: id {

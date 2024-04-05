@@ -1,5 +1,8 @@
 view: eor_redline_requests {
-  sql_table_name: "DBT_DEEL_EOR_EXPERIENCE"."EOR_REDLINE_REQUESTS" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_eor_experience.eor_redline_requests
+    -- if prod -- analytics.dbt_deel_eor_experience.eor_redline_requests
+    ;;
 
   dimension_group: cancellation {
     type: time

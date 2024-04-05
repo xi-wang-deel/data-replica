@@ -1,5 +1,8 @@
 view: deel_hr_mass_edit_usage {
-  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_MASS_EDIT_USAGE" ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_mass_edit_usage
+    -- if prod -- analytics.dbt_deel_hr.deel_hr_mass_edit_usage
+    ;;
 
   dimension_group: created {
     type: time

@@ -1,11 +1,10 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__ba_qualifying_life_events
     description: |
       Data Owner: Charles Verrell, EOR
-      
+
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR
@@ -51,4 +50,3 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_deel_public__ba_qualifying_life_events__created_at") }}
-          

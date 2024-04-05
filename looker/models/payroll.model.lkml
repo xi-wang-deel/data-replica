@@ -274,6 +274,31 @@ explore: payroll_qa_flags {
   view_label: "» Payroll QA Flags"
   description: "This table holds the source records for the Deel Payroll QA Flags database."
 
+  join: entity {
+    from: dim_legal_entity
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_qa_flags.legal_entity_id} = ${entity.legal_entity_id} ;;
+    fields: [
+      entity.legal_entity_id,
+      entity.organization_id,
+      entity.legal_entity_name]
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${entity.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [
+      dim_organization.organization_id,
+      dim_organization.legal_company_name,
+      dim_organization.company_name]
+  }
+
+
+
   # # default to having internal deel eors excluded.
   # always_filter: {
   #   filters: [all_contracts_activity.is_internal: "NULL", all_contracts_activity.is_internal: "false"]
@@ -659,6 +684,20 @@ explore: fact_payroll_cycles {
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${rpt_payroll_recurring_items_category.payroll_event_id} ;;
+  }
+
+  join: fact_g2n_report_item_variances {
+    view_label: "G2N Report Item Variances"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_g2n_report_item_variances.payroll_event_id} ;;
+  }
+
+  join: fact_payslips {
+    view_label: "Payslips"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payslips.payroll_event_external_id} ;;
   }
 
 }

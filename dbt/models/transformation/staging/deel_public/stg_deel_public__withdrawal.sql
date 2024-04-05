@@ -73,6 +73,11 @@ with final as (
         coalesce(payload['currency'], payload['withdrawalCurrency'])::varchar as currency,
         settlement_currency,
         coalesce(payload['name']::text, payload['accountHolderName']::text) as beneficiary_name,
+        case
+            when contains(payload['cardNumber']::text, '*') then 'masked_card_number'
+            when payment_method = 'instant_card_transfer' and payload['cardNumber']::text like '4%' then 'VISA'
+            when payment_method = 'instant_card_transfer' and payload['cardNumber']::text like '5%' then 'MC'
+        end as ict_card_brand,
 
         -- Numerics
         settlement_amount,
