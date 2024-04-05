@@ -82,10 +82,16 @@ deposit_hourly_report as (
     group by all
 ),
 
-contracts_with_refunds_refunded_off_platform as (
-    select distinct eor_contract_id
-    from {{ ref('stg_deel_public__eor_deposit_refunds') }}
-    where is_refunded_off_platform = true
+-- defined as: flagged as refunded off platform at some time at the contract level,
+-- or there is at least 1 deposit refund marked as refunded off platform connected to the contract
+contracts_refunded_off_platform as (
+    select distinct c.contract_id
+    from contracts_joined as c
+        left join {{ ref('stg_deel_public__eor_deposit_refunds') }} as edr
+            on c.eor_contract_id = edr.eor_contract_id
+    where
+        edr.is_refunded_off_platform = true
+        or c.contract_refunded_off_platform_at is not null
 ),
 
 deposit_paid as (
@@ -104,12 +110,12 @@ deposit_paid as (
         cj.organization_name,
         cj.legal_entity_id,
         cj.legal_entity_name,
-        cj.contract_refunded_off_platform_at is not null or cwrrop.eor_contract_id is not null as is_contract_refunded_off_platform,
+        crop.contract_id is not null as is_contract_refunded_off_platform,
         i.money_received_at is null as is_money_received_at_missing,
         dhr.deposit_type
     from contracts_joined as cj
-        left join contracts_with_refunds_refunded_off_platform as cwrrop
-            on cj.eor_contract_id = cwrrop.eor_contract_id
+        left join contracts_refunded_off_platform as crop
+            on cj.contract_id = crop.contract_id
         inner join deposit_hourly_report as dhr
             on cj.contract_id = dhr.contract_id
         inner join invoices as i
@@ -135,10 +141,10 @@ deposit_refund as (
         cj.organization_name,
         cj.legal_entity_id,
         cj.legal_entity_name,
-        cj.contract_refunded_off_platform_at is not null or cwrrop.eor_contract_id is not null as is_contract_refunded_off_platform
+        crop.contract_id is not null as is_contract_refunded_off_platform
     from contracts_joined as cj
-        left join contracts_with_refunds_refunded_off_platform as cwrrop
-            on cj.eor_contract_id = cwrrop.eor_contract_id
+        left join contracts_refunded_off_platform as crop
+            on cj.contract_id = crop.contract_id
         inner join {{ ref('stg_deel_public__eor_deposit_refunds') }} as edr
             on
                 cj.eor_contract_id = edr.eor_contract_id
