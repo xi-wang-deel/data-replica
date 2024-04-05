@@ -1013,6 +1013,8 @@ view: salesforce_opportunities {
       opportunity_type,
       opportunity_lead_source,
       qualifying_source_category,
+      qualifying_source_category_cleaned,
+      qualifying_horsemen,
       lost_reason,
       is_created_from_prospect,
       lost_sub_reason,
