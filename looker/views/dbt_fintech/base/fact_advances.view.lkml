@@ -166,28 +166,28 @@ view: fact_advances {
 
   dimension: advance_amount {
     group_label: "3) Amounts and Counts"
-    type: string
+    type: number
     sql: ${TABLE}.advance_amount ;;
     description: "Total the user would like to borrow in contract's currency"
   }
 
   dimension: discount_amount {
     group_label: "3) Amounts and Counts"
-    type: string
+    type: number
     sql: ${TABLE}.discount_amount ;;
     description: "Total cost of the advance for the user in contract's currency"
   }
 
   dimension: discount_rate {
     group_label: "1) Advance Details"
-    type: string
+    type: number
     sql: ${TABLE}.discount_rate ;;
     description: "Rate of cost of the advance"
   }
 
   dimension: purchased_amount {
     group_label: "3) Amounts and Counts"
-    type: string
+    type: number
     sql: ${TABLE}.purchased_amount ;;
     description: "Total amount the user has to repay in contract's currency"
   }

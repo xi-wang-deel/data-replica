@@ -410,6 +410,7 @@ select
     tg.is_tagged_client_profile_type as tags_client_profiletype,
     tg.is_tagged_employee_profile_type as tags_employee_profiletype,
     tg.is_tagged_contractor_profile_type as tags_contractor_profiletype,
+    tg.is_tagged_email_ticket,
 
     case
         when
@@ -536,6 +537,8 @@ select
         when long_process_category = 'Multi Country tickets' then 'Support L1'
         when long_process_category = 'Support Escalations' then 'Support L1'
     end as long_process_team,
+    {{ dbt_greatest(['tg.is_tagged_norah_pod_max_at', 'tg.is_tagged_client_pod_max_at', 'tg.is_tagged_country_pod_max_at',
+                    'tg.is_tagged_core_pod_max_at', 'tg.is_tagged_reviews_pod_max_at']) }} as pod_max_tagged_at,--noqa
     iff(
         t.created_at <= '2024-01-15', -- check if the date is before january 15th
         case
@@ -549,11 +552,11 @@ select
             else 'core'
         end,
         case
-            when is_norah = true then 'norah'
-            when is_client_pod = true then 'client'
-            when is_country_pod = true then 'country'
-            when is_core_pod = true then 'core'
-            when is_reviews_pod = true then 'r&c'
+            when is_norah = true and tg.is_tagged_norah_pod_max_at = pod_max_tagged_at then 'norah'
+            when is_client_pod = true and tg.is_tagged_client_pod_max_at = pod_max_tagged_at then 'client'
+            when is_country_pod = true and tg.is_tagged_country_pod_max_at = pod_max_tagged_at then 'country'
+            when is_core_pod = true and tg.is_tagged_core_pod_max_at = pod_max_tagged_at then 'core'
+            when is_reviews_pod = true and tg.is_tagged_reviews_pod_max_at = pod_max_tagged_at then 'r&c'
             else 'core'
         end
     ) as tagged_pod,

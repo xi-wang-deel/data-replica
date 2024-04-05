@@ -506,7 +506,7 @@ Active months span from when the integration was first activated until it is del
 
 explore: fact_org_integration_lifecycle_events {
   label: "Organization Integration Lifecycle"
-  description: "This table returns organization lifecycle events on integrations, with one row per organization per month. It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`."
+  description: "This table returns organization lifecycle events on Deel-built integrations, with one row per organization per month. It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`."
 
   from: fact_org_integration_lifecycle_events
   join: organization {

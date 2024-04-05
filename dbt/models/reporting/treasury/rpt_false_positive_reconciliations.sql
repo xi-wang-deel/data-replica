@@ -52,6 +52,8 @@ with base_transactions as (
             on r.reconciliation_id = t.reconciliation_id
         left join {{ ref('fact_withdrawals') }} as w
             on r.deel_platform_id = w.withdrawal_id
+    where
+        t.financial_transaction_id is not null
 ),
 
 base_intercompany as (

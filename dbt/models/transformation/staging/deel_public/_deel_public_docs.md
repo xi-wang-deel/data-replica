@@ -5464,7 +5464,10 @@ Name of the beneficiary of the withdrawal
 {% enddocs %}
 
 {% docs stg_deel_public__withdrawal__ict_card_brand %}
-Brand of card used for instant_card_transfer (ict) payment method: VISA, MC (i.e. Mastercard), null
+Brand of card used for instant_card_transfer (ict) payment method
+
+VISA, MC (i.e. Mastercard), masked_card_number, null
+masked_card_number is labelled when the card number that is ingested is masked/redacted, e.g. "**** **** **** 1234", and so we are unable to label otherwise.
 {% enddocs %}
 
 {% docs stg_deel_public__withdrawal__settlement_amount %}

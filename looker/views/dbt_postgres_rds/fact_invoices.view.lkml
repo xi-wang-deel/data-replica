@@ -1489,12 +1489,10 @@ view: fact_invoices {
   }
 
   measure: count_failed {
-    description: "Count of invoices with status = failed"
-    type: sum
-    sql: case
-            when ${status} = 'failed' then 1
-            else 0
-          end;;
+    description: "Count of failed invoices"
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [status: "failed"]
     drill_fields: [detail*]
   }
 
@@ -1846,6 +1844,15 @@ view: fact_invoices {
     drill_fields: [detail*]
     value_format_name: percent_1
     description: "% of paid parent invoices that: automated, paid on-time and with actual amount = payment amount"
+  }
+
+  measure: pct_not_failed_invoices {
+    group_label: "»Parent invoice measures"
+    type: number
+    sql: 1 - DIV0(${count_failed}, ${count});;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "% of not failed invoices"
   }
 
   measure: pct_automated_invoices {

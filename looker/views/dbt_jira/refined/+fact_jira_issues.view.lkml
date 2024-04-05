@@ -2165,6 +2165,7 @@ measure: count_cs_dev_tickets {
 #{
   measure: count_product_feedback_initial_product_review_breached{
     type: count_distinct
+    group_label: "Product Feedback"
     label: "Product Feedback - Initial Product Review - SLA breached"
     sql: CASE WHEN ${jira_slas.sla_name} = 'Initial product review' and ${jira_slas.is_sla_breached} = 'Yes' then ${issue_key} end;;
     filters: [jira_slas.sla_name: "Initial product review", jira_slas.is_sla_breached: "Yes"]
@@ -2174,6 +2175,7 @@ measure: count_cs_dev_tickets {
 
   measure: count_product_feedback_initial_product_review_not_breached{
     type: count_distinct
+    group_label: "Product Feedback"
     label: "Product Feedback - Initial Product Review - SLA NOT breached"
     sql: CASE WHEN ${jira_slas.sla_name} = 'Initial product review' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
     filters: [jira_slas.sla_name: "Initial product review", jira_slas.is_sla_breached: "No"]
@@ -2184,6 +2186,7 @@ measure: count_cs_dev_tickets {
   measure: product_feedback_initial_product_review_sla_not_breached_ratio{
     type: number
     value_format: "0.0%"
+    group_label: "Product Feedback"
     label: "Product Feedback - Initial Product Review SLA NOT breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_not_breached} / ${count};;
     drill_fields: [issue_detail*]
@@ -2193,10 +2196,45 @@ measure: count_cs_dev_tickets {
   measure: product_feedback_initial_product_review_sla_breached_ratio{
     type: number
     value_format: "0.0%"
+    group_label: "Product Feedback"
     label: "Product Feedback - Initial Product Review SLA breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_breached} / ${count};;
     drill_fields: [issue_detail*]
     description: "Ratio between the breached Initial Product Review SLA tickets and total ticket"
+  }
+
+  measure: count_status_completed_customer_informed {
+    group_label: "Product Feedback"
+    type: count
+    filters: [status_name: "Complete - customer informed"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with status = 'Complete - customer informed'"
+  }
+
+  measure: count_status_completed_item_delivered {
+    group_label: "Product Feedback"
+    type: count
+    filters: [status_name: "Complete - Item delivered"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with status = 'Complete - Item delivered'"
+  }
+
+  measure: count_status_declined {
+    group_label: "Product Feedback"
+    type: count
+    filters: [status_name: "Declined"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with status = 'Declined'"
+  }
+
+  measure: pct_pf_completion_rate {
+    group_label: "Product Feedback"
+    label: "% PF Completion Rate"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * (${count_status_completed_customer_informed} + ${count_status_completed_item_delivered})/nullif(${count} - ${count_status_declined}, 0) * 100 ;;
+    drill_fields: [issue_detail*]
+    description: "Percentage of tickets considered completed for Product Feedback Project"
   }
 
 #}

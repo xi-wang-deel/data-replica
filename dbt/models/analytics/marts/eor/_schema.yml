@@ -2047,6 +2047,10 @@ models:
         description: |
           {{ doc("deel_public_eor_contracts__resubmitted_at") }}
 
+      - name: is_job_scope_and_title_from_template
+        description: |
+          {{ doc("dim_eor_contracts__is_job_scope_and_title_from_template") }}
+
   - name: eor_termination_flows
     description: |
       Data Owner (Ops): Maciej Szturo

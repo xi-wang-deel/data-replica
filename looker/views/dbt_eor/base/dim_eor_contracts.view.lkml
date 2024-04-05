@@ -4550,6 +4550,11 @@ view: dim_eor_contracts {
     group_label: "EOR"
     sql: ${TABLE}."RESUBMITTED_AT" ;;
   }
+  dimension: is_early_invoice_in_contract_currency {
+    type: yesno
+    description: "Boolean field to determine if contract currency for early invoice is activated."
+    sql: ${TABLE}."IS_EARLY_INVOICE_IN_CONTRACT_CURRENCY" ;;
+  }
 
 #}
 

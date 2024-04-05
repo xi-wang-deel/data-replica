@@ -52,6 +52,7 @@ with final as (
         p.error_message,
         p.is_wire,
         iff(m.client_type = 'TREASURY_V1', true, false) as is_treasury_transfer_payment,
+        iff(m.client_type = 'GP_V2', true, false) as is_payment_request_part_payment,
         -- Dates
 
         -- Timestamps

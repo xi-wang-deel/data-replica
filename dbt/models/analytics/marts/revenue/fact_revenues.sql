@@ -128,7 +128,9 @@ final as (
         fdoppo.account_csm_segment,
         c.deel_region,
         b.business_unit,
-        b.new_revenue_type
+        b.new_revenue_type,
+        b.revenue_category,
+        b.new_revenue_stream
 
     from revenue as b
         left join first_deposit_or_payment_per_org as fdoppo

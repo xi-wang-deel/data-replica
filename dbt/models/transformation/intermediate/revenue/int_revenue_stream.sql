@@ -767,7 +767,7 @@ with base_stream_union as (
         '2022-12-01' as valid_from,
         '2999-12-31' as valid_to,
         'Payroll' as business_unit,
-        'Payment Processing' as new_revenue_type,
+        'SaaS Subscription' as new_revenue_type,
         'Payroll Funding' as new_revenue_stream
 
     union all
@@ -859,7 +859,7 @@ with base_stream_union as (
 
     select
         52 as revenue_stream_id,
-        'paygroup' as revenue_stream,
+        'PYG - Payroll Monthly Fee' as revenue_stream,
         'PayGroup' as revenue_category,
         'PayGroup' as bod_revenue_category,
         'Company' as revenue_type,
@@ -869,8 +869,8 @@ with base_stream_union as (
         '2022-11-01' as valid_from,
         '2999-12-31' as valid_to,
         'Payroll' as business_unit,
-        'Other' as new_revenue_type,
-        'PayGroup' as new_revenue_stream
+        'SaaS Subscription' as new_revenue_type,
+        'PYG - Payroll Monthly Fee' as new_revenue_stream
 
     union all
 
@@ -1450,6 +1450,209 @@ with base_stream_union as (
         'SaaS Subscription' as new_revenue_type,
         'Payspace' as new_revenue_stream
 
+    union all
+
+    select
+        87 as revenue_stream_id,
+        'PYG - Astute' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PYG - Astute' as new_revenue_stream
+
+    union all
+
+    select
+        88 as revenue_stream_id,
+        'PYG - IWS Rostering & Payroll' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PYG - IWS Rostering & Payroll' as new_revenue_stream
+
+    union all
+
+    select
+        89 as revenue_stream_id,
+        'PYG - IWS Accounting' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PYG - IWS Accounting ' as new_revenue_stream
+
+    union all
+
+    select
+        90 as revenue_stream_id,
+        'PYG - EOR' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'EOR' as business_unit,
+        'Services' as new_revenue_type,
+        'PYG - EOR' as new_revenue_stream
+
+    union all
+
+    select
+        91 as revenue_stream_id,
+        'PYG - COR' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Contractor' as business_unit,
+        'Services' as new_revenue_type,
+        'PYG - COR' as new_revenue_stream
+
+    union all
+
+    select
+        92 as revenue_stream_id,
+        'PYG - Funding Fee (GPP)' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'PYG - Funding Fee (GPP)' as new_revenue_stream
+
+    union all
+
+    select
+        93 as revenue_stream_id,
+        'PYG - Consulting Services' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'PYG - Consulting Services' as new_revenue_stream
+
+    union all
+
+    select
+        94 as revenue_stream_id,
+        'PYG - HRIS and TalentOZ' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'HRIS/People Software' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PYG - HRIS and TalentOZ' as new_revenue_stream
+
+    union all
+
+    select
+        95 as revenue_stream_id,
+        'PYG - Onboarding Fee' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'PYG - Onboarding Fee' as new_revenue_stream
+
+    union all
+
+    select
+        96 as revenue_stream_id,
+        'PYG - Payroll Lodgement' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PYG - Payroll Lodgement' as new_revenue_stream
+
+    union all
+
+    select
+        97 as revenue_stream_id,
+        'PYG - Flare' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Revenue Share' as new_revenue_type,
+        'PYG - Flare' as new_revenue_stream
+
+    union all
+
+    select
+        98 as revenue_stream_id,
+        'PYG - Funding Fee (Non-GPP)' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Payment Processing' as new_revenue_type,
+        'PYG - Funding Fee (Non-GPP)' as new_revenue_stream
 )
 
 
@@ -1460,7 +1663,7 @@ select
     revenue_category,
     bod_revenue_category,
     revenue_type,
-    iff(revenue_stream_id in (5, 9, 10, 28, 29, 34, 36, 40, 43, 56, 67, 70, 71), true, false) as is_saas,
+    iff(revenue_stream_id in (5, 9, 10, 28, 29, 34, 36, 40, 43, 56, 67, 70, 71, 37, 46), true, false) as is_saas,
     active,
     is_mrr,
     is_arr,

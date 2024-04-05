@@ -173,3 +173,7 @@ models:
       - name: client_event_at
         description: |
           {{ doc("stg_amplitude_events__client_event_at") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_amplitude_events__profile_id") }}

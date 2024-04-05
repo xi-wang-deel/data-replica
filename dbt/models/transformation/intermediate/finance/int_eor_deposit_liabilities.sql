@@ -8,15 +8,52 @@
   )
 }}
 
-with contracts as (
+with contracts_joined as (
     select
+        c.contract_id,
+        c.contract_oid,
+        c.team_id,
+        c.client_legal_entity_id,
+        c.currency,
+        teams.organization_id,
+        o.name as organization_name,
+        le.legal_entity_id,
+        le.name as legal_entity_name,
+        ec.eor_contract_id,
+        ec.refunded_off_platform_at as contract_refunded_off_platform_at
+    from {{ ref('stg_deel_public__contract') }} as c
+        inner join {{ ref('stg_deel_public__teams') }} as teams
+            on c.team_id = teams.team_id
+        inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
+            on c.contract_id = ec.contract_id
+        inner join {{ ref('stg_deel_public_eor__eors') }} as eors
+            on
+                ec.eor_id = eors.eor_id
+                and eors.is_deel_or_affiliate = true
+        left join {{ ref('stg_deel_public__organizations') }} as o
+            on teams.organization_id = o.organization_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on
+                teams.organization_id = le.organization_id
+                and c.client_legal_entity_id = le.legal_entity_id
+    where c.contract_type = 'eor'
+),
+
+invoices as (
+    select
+        invoice_id,
+        root_invoice_id,
         contract_id,
-        contract_oid,
-        team_id,
-        client_legal_entity_id,
-        currency
-    from {{ ref('stg_deel_public__contract') }}
-    where contract_type = 'eor'
+        refund_for,
+        transaction_id,
+        amount,
+        payment_amount,
+        status,
+        currency,
+        payment_currency,
+        issued_at,
+        money_received_at
+    from {{ ref('stg_deel_public__invoice') }}
 ),
 
 deposit_hourly_report as (
@@ -36,8 +73,8 @@ deposit_hourly_report as (
         end as deposit_type,
         coalesce(sum(hr.total), 0) as deposit_paid
     from {{ ref('stg_deel_public__hourly_report') }} as hr
-        inner join contracts as c
-            on hr.contract_id = c.contract_id
+        inner join contracts_joined as cj
+            on hr.contract_id = cj.contract_id
     where
         (hr.type = 'deposit' or hr.deposit_id is not null)
         and hr.deleted_at is null
@@ -45,11 +82,23 @@ deposit_hourly_report as (
     group by all
 ),
 
+-- defined as: flagged as refunded off platform at some time at the contract level,
+-- or there is at least 1 deposit refund marked as refunded off platform connected to the contract
+contracts_refunded_off_platform as (
+    select distinct c.contract_id
+    from contracts_joined as c
+        left join {{ ref('stg_deel_public__eor_deposit_refunds') }} as edr
+            on c.eor_contract_id = edr.eor_contract_id
+    where
+        edr.is_refunded_off_platform = true
+        or c.contract_refunded_off_platform_at is not null
+),
+
 deposit_paid as (
     select
-        c.contract_oid,
-        c.contract_id,
-        coalesce(i.currency, c.currency) as currency,
+        cj.contract_oid,
+        cj.contract_id,
+        coalesce(i.currency, cj.currency) as currency,
         dhr.deposit_paid,
         i.invoice_id,
         i.issued_at as invoice_issue_date,
@@ -57,78 +106,59 @@ deposit_paid as (
         i.payment_amount as deposit_payment_amount,
         i.payment_currency,
         i.transaction_id,
-        teams.organization_id,
-        o.name as organization_name,
-        le.legal_entity_id,
-        le.name as legal_entity_name,
-        ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform,
+        cj.organization_id,
+        cj.organization_name,
+        cj.legal_entity_id,
+        cj.legal_entity_name,
+        crop.contract_id is not null as is_contract_refunded_off_platform,
         i.money_received_at is null as is_money_received_at_missing,
         dhr.deposit_type
-    from contracts as c
-        inner join {{ ref('stg_deel_public__teams') }} as teams
-            on c.team_id = teams.team_id
-        inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
-            on c.contract_id = ec.contract_id
-        inner join {{ ref('stg_deel_public_eor__eors') }} as eors
-            on
-                ec.eor_id = eors.eor_id
-                and (eors.is_affiliate = true or eors.is_deel = true)
+    from contracts_joined as cj
+        left join contracts_refunded_off_platform as crop
+            on cj.contract_id = crop.contract_id
         inner join deposit_hourly_report as dhr
-            on c.contract_id = dhr.contract_id
-        inner join {{ ref('stg_deel_public__invoice') }} as i
+            on cj.contract_id = dhr.contract_id
+        inner join invoices as i
             on
                 dhr.invoice_id = i.invoice_id
                 -- some refund processes can change the status of the deposit invoice to "refunded"
                 and i.status in ('paid', 'refunded')
-                and i.deleted_at is null
-        left join {{ ref('stg_deel_public__organizations') }} as o
-            on teams.organization_id = o.organization_id
-        left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on
-                teams.organization_id = le.organization_id
-                and c.client_legal_entity_id = le.legal_entity_id
     group by all
 ),
 
 deposit_refund as (
     select
-        c.contract_oid,
-        c.contract_id,
-        ri.invoice_id as credit_note_invoice_id,
-        coalesce(ri.currency, c.currency) as currency,
-        ri.amount as credit_note_amount,
-        ri.issued_at as credit_note_issue_date,
-        ri.money_received_at,
-        ri.payment_currency,
-        ri.payment_amount as refund_payment_amount,
-        teams.organization_id,
-        o.name as organization_name,
-        le.legal_entity_id,
-        le.name as legal_entity_name,
-        ec.refunded_off_platform_at is not null as is_contract_refunded_off_platform
-    from contracts as c
-        inner join {{ ref('stg_deel_public__teams') }} as teams
-            on c.team_id = teams.team_id
-        inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
-            on c.contract_id = ec.contract_id
-        inner join {{ ref('stg_deel_public_eor__eors') }} as eors
-            on
-                ec.eor_id = eors.eor_id
-                and (eors.is_affiliate = true or eors.is_deel = true)
+        cj.contract_oid,
+        cj.contract_id,
+        cn.invoice_id as credit_note_invoice_id,
+        coalesce(cn.currency, cj.currency) as currency,
+        cn.amount as credit_note_amount,
+        cn.issued_at as credit_note_issue_date,
+        cn.money_received_at,
+        cn.payment_currency,
+        cn.payment_amount as refund_payment_amount,
+        cj.organization_id,
+        cj.organization_name,
+        cj.legal_entity_id,
+        cj.legal_entity_name,
+        crop.contract_id is not null as is_contract_refunded_off_platform
+    from contracts_joined as cj
+        left join contracts_refunded_off_platform as crop
+            on cj.contract_id = crop.contract_id
         inner join {{ ref('stg_deel_public__eor_deposit_refunds') }} as edr
             on
-                ec.eor_contract_id = edr.eor_contract_id
+                cj.eor_contract_id = edr.eor_contract_id
                 and edr.deleted_at is null
-        inner join {{ ref('stg_deel_public__invoice') }} as ri
+        inner join invoices as ri
+            on edr.refund_invoice_id = ri.root_invoice_id
+        -- there are scenarios where a credit note is not connected via a parent refund statement to eor_deposit_refunds
+        -- therefore, we join back onto the refunds on refund_for to get any credit notes that were missed for refunding
+        -- a given deposit invoice
+        inner join invoices as cn
             on
-                edr.refund_invoice_id = ri.root_invoice_id
-                and ri.deleted_at is null
-        left join {{ ref('stg_deel_public__organizations') }} as o
-            on teams.organization_id = o.organization_id
-        left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on
-                teams.organization_id = le.organization_id
-                and c.client_legal_entity_id = le.legal_entity_id
+                ri.refund_for = cn.refund_for
+                and cj.contract_id = cn.contract_id
+    group by all
 
 ),
 

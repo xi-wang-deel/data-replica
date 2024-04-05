@@ -66,7 +66,9 @@ with final as (
         data,
         exceeded_limits
     from {{ ref('base_deel_payments__payment') }}
-    where not is_treasury_transfer_payment
+    where
+        is_treasury_transfer_payment = false
+        and is_payment_request_part_payment = false
 )
 
 select *
