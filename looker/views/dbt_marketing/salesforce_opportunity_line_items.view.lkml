@@ -88,6 +88,12 @@ view: salesforce_opportunity_line_items {
     value_format_name: usd
   }
 
+  measure: expected_mrr {
+    type: sum
+    sql: ${TABLE}."EXPECTED_MRR" ;;
+    value_format_name: usd
+  }
+
   measure: discount {
     type: sum
     sql: ${TABLE}."LINE_ITEM_LIST_PRICE" - ${TABLE}."LINE_ITEM_UNIT_PRICE" ;;
