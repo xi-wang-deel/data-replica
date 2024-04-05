@@ -167,6 +167,10 @@ models:
         description: |
           {{ doc("base_deel_payments__payment__is_treasury_transfer_payment") }}
 
+      - name: is_payment_request_part_payment
+        description: |
+          {{ doc("base_deel_payments__payment__is_payment_request_part_payment") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_payments__payment__created_at") }}
