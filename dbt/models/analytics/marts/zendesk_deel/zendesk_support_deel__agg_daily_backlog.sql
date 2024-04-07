@@ -84,7 +84,7 @@ zd_tickets as (
         left join {{ ref('stg_zendesk_support_deel__groups') }} as g
             on p.last_daily_group = g.group_id
         left join {{ ref('int_zendesk_support_deel__users') }} as u
-            on p.last_daily_assignee = u.name
+            on p.last_daily_assignee = u.user_id
         left join ticket_sla_metrics as ts
             on
                 p.ticket_id = ts.ticket_id

@@ -267,7 +267,7 @@ select
     t.ticket_id,
     coalesce(tcf.title, t.field_name)::string as field_name,
     t.updated,
-    coalesce(tfo.name, u.name, t.value)::string as value,
+    iff(t.field_name = 'assignee_id', u.name, coalesce(t.value, tfo.name, u.name)::string) as value,
     iff(extract('minute', t.updated) >= 30, time(date_trunc('hour', t.updated)) + interval '30 minute', time(date_trunc('hour', t.updated)))
         as updated_half_interval,
     iff(iua.last_field_update is not null, 'Yes', 'No') as is_update_active,
