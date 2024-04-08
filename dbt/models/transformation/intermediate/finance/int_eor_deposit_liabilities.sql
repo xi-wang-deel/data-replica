@@ -162,6 +162,45 @@ deposit_refund as (
 
 ),
 
+-- credit notes attached to paid deposits that are not part of deposit_refund CTE
+missed_deposit_paid_refund as (
+    select
+        cj.contract_oid,
+        cj.contract_id,
+        cn.invoice_id as credit_note_invoice_id,
+        coalesce(cn.currency, cj.currency) as currency,
+        cn.amount as credit_note_amount,
+        cn.issued_at as credit_note_issue_date,
+        cn.money_received_at,
+        cn.payment_currency,
+        cn.payment_amount as refund_payment_amount,
+        cj.organization_id,
+        cj.organization_name,
+        cj.legal_entity_id,
+        cj.legal_entity_name,
+        d.is_contract_refunded_off_platform
+    from contracts_joined as cj
+        inner join deposit_paid as d
+            on cj.contract_id = d.contract_id
+        inner join invoices as cn
+            on
+                d.invoice_id = cn.refund_for
+                and d.contract_id = cn.contract_id
+                -- filter for credit notes that we are confident have been applied
+                and cn.status in ('paid', 'processed')
+        inner join {{ ref('stg_deel_public__hourly_report') }} as hr
+            on
+                cn.invoice_id = hr.invoice_id
+                -- strict filtering for credit notes with only 1 deposit refund line item
+                and cn.amount = hr.total
+                and hr.type = 'deposit_refund'
+        left join deposit_refund as r
+            on cn.invoice_id = r.credit_note_invoice_id
+    -- filter row credit notes we don't already have
+    where r.credit_note_invoice_id is null
+    group by all
+),
+
 unioned as (
     select
         contract_oid,
@@ -202,6 +241,27 @@ unioned as (
         'refund' as transaction_type,
         null as deposit_type
     from deposit_refund
+
+    union all
+
+    select
+        contract_oid,
+        contract_id,
+        credit_note_invoice_id as invoice_id,
+        currency,
+        credit_note_amount as invoice_amount,
+        date_trunc(day, to_date(credit_note_issue_date)) as transacted_date,
+        payment_currency,
+        refund_payment_amount as payment_amount,
+        organization_id,
+        organization_name,
+        legal_entity_id,
+        legal_entity_name,
+        is_contract_refunded_off_platform,
+        null as is_money_received_at_missing,
+        'refund' as transaction_type,
+        null as deposit_type
+    from missed_deposit_paid_refund
 ),
 
 final as (
