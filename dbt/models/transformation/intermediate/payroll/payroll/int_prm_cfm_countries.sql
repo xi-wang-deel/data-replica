@@ -120,50 +120,26 @@ union_all as (
     select * from distinct_cfm
 ),
 
-/*
-    Pulling information about prms and cfms
- */
-
-deel_employee as (
-    select
-        deel_profile_id,
-        deel_work_email,
-        name,
-        start_date,
-        end_date,
-        end_date is null as is_active_now
-    from
-        {{ ref('int_deel_employees') }}
-),
-
-
 final as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['ua.country_code', 'ua.deel_work_email', 'ua.manager_type', 'ua.ingested_date']) }} as unique_key,
-        de.deel_profile_id,
 
         -- Strings
         ua.country_code,
         ua.country_name,
         ua.deel_work_email,
         ua.manager_type,
-        de.name,
 
         -- Booleans
-        de.end_date is null as is_employee_active_now,
         ua.is_current_data,
 
         -- Dates
-        de.start_date as employee_start_date,
-        de.end_date as employee_end_date,
         ua.ingested_date
 
         -- Timestamps
 
     from union_all as ua
-        left join deel_employee as de
-            on ua.deel_work_email = de.deel_work_email
 )
 
 select *

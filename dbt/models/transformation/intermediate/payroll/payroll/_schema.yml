@@ -459,10 +459,6 @@ models:
           - not_null
           - unique
 
-      - name: deel_profile_id
-        description: |
-          {{ doc("int_prm_cfm_countries__deel_profile_id") }}
-
       - name: country_code
         description: |
           {{ doc("int_prm_cfm_countries__country_code") }}
@@ -475,25 +471,9 @@ models:
         description: |
           {{ doc("int_prm_cfm_countries__deel_work_email") }}
 
-      - name: is_employee_active_now
-        description: |
-          {{ doc("int_prm_cfm_countries__is_employee_active_now") }}
-
       - name: manager_type
         description: |
           {{ doc("int_prm_cfm_countries__manager_type") }}
-
-      - name: name
-        description: |
-          {{ doc("int_prm_cfm_countries__name") }}
-
-      - name: employee_start_date
-        description: |
-          {{ doc("int_prm_cfm_countries__employee_start_date") }}
-
-      - name: employee_end_date
-        description: |
-          {{ doc("int_prm_cfm_countries__employee_end_date") }}
 
       - name: ingested_date
         description: |
