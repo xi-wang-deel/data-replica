@@ -42,13 +42,20 @@ with final as (
     from {{ source('gainsight_customer_success', 'user') }}
     where
         _fivetran_deleted = false
-        and is_active_user = true
-        and email not in (
+        and email not in ( -- remove users that are not associated with an individual CS user
             'revops.ps@deel.com',
             'success@deel.com',
             'no-reply@gainsightsite.com',
-            'nicolas.ianni@deel.com'
-        ) -- remove users that are not associated with an individual CS user
+            'nicolas.ianni@deel.com',
+            'noreply@salesforce.com'
+        )
+        and gs_user_id not in ( -- removal of duplicated users (causes duplications on email, todo: pending a migration from CS)
+            '1P019XF2KPYLTZI3R02KB6VICV8QC2A7QBL5',
+            '1P019XF2KPYLTZI3R0UHYCXAZPHSJRE7F19H',
+            '1P019XF2KPYLTZI3R0E6GJL0MCUU3SORF11N',
+            '1P019XF2KPYLTZI3R0KOWSZOCU4G41PGVS3W',
+            '1P019XF2KPYLTZI3R0KOY3N79NS2JE4WRNJX'
+        )
 )
 
 select *
