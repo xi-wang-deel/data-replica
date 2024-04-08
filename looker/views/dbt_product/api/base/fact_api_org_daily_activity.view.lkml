@@ -3,7 +3,7 @@ view: fact_api_org_daily_activity {
     -- if dev -- dev_analytics.dbt_deel_api.fact_api_org_daily_activity
     -- if prod -- analytics.dbt_deel_api.fact_api_org_daily_activity
     ;;
-    
+
 ##################
 #---VIEW ADMIN---#
 ##################
@@ -26,7 +26,8 @@ view: fact_api_org_daily_activity {
   set: detail {
     fields: [organization_id,
       resource,
-      api_version
+      api_version,
+      resource_type
     ]
   }
 
@@ -69,6 +70,15 @@ view: fact_api_org_daily_activity {
     type: string
     sql: ${TABLE}.api_version ;;
     description: "the api version used e.g. v1, v2, etc"
+  }
+
+  dimension: resource_type {
+    type: string
+    sql: ${TABLE}.resource_type ;;
+    description: "Type of API request. Can be one of:
+direct: request made without an OAuth client id,
+indirect: request made with an OAuth client id,
+internal: request having the internal header or internal endpoint"
   }
 
   dimension: pk {
