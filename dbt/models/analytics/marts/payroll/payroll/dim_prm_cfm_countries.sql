@@ -14,31 +14,49 @@ with prm_cfm as (
     where is_current_data = true
 ),
 
+/*
+    Pulling information about prms and cfms
+ */
+
+deel_employee as (
+    select
+        deel_profile_id,
+        deel_work_email,
+        name,
+        start_date as employee_start_date,
+        end_date as employee_end_date,
+        end_date is null as is_employee_active_now
+    from
+        {{ ref('int_deel_employees') }}
+),
+
 final as (
     select
         -- IDs
-        unique_key,
-        deel_profile_id,
+        prm_cfm.unique_key,
+        de.deel_profile_id,
 
         -- Strings
-        country_code,
-        country_name,
-        deel_work_email,
-        manager_type,
-        name,
+        prm_cfm.country_code,
+        prm_cfm.country_name,
+        prm_cfm.deel_work_email,
+        prm_cfm.manager_type,
+        de.name,
 
         -- Numerics
         -- Booleans
-        is_employee_active_now,
+        de.is_employee_active_now,
 
         -- Dates
-        employee_start_date,
-        employee_end_date,
-        ingested_date
+        de.employee_start_date,
+        de.employee_end_date,
+        prm_cfm.ingested_date
 
         -- Timestamps
 
     from prm_cfm
+    left join deel_employee as de
+            on prm_cfm.deel_work_email = de.deel_work_email
 )
 
 select *
