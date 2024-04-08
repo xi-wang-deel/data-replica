@@ -55,7 +55,7 @@ final as (
         -- Timestamps
 
     from prm_cfm
-    left join deel_employee as de
+        left join deel_employee as de
             on prm_cfm.deel_work_email = de.deel_work_email
 )
 
