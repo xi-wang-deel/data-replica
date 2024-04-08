@@ -61,9 +61,9 @@ view: fact_api_org_monthly_activity {
     sql: ${TABLE}.organization_id||${TABLE}.activity_month ;;
   }
 
-  dimension: resource_type {
+  dimension: request_type {
     type: string
-    sql: ${TABLE}.resource_type ;;
+    sql: ${TABLE}.request_type ;;
     description: "Type of API request. Can be one of:
     direct: request made without an OAuth client id,
     indirect: request made with an OAuth client id,
