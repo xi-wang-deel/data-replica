@@ -24,6 +24,7 @@ Active usage implies that organization making at least 1 post, patch, put or del
 {% enddocs %}
 
 # fact_api_org_daily_activity
+
 {% docs fact_api_org_daily_activity__resource %}
 platform resource the request is using
 {% enddocs %}
@@ -92,4 +93,11 @@ count monthly distinct worker id; worker id is defined as the first string betwe
 
 {% docs fact_api_org_daily_activity__count_monthly_distinct_gp_worker_id %}
 count monthly distinct worker id; worker id is defined as the first string between the two "/ /" after /workers. E.g. /rest/v1/gp/workers/{worker_id}/payslips
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__request_type %}
+Type of API request. Can be one of:
+- `direct`: request made without an OAuth client id
+- `indirect`: request made with an OAuth client id
+- `internal`: request having the internal header or internal endpoint
 {% enddocs %}

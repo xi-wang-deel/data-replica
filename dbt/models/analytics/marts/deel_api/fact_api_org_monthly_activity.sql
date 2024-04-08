@@ -24,6 +24,7 @@ active_orgs_api_monthly as (
     select distinct
         date_trunc('month', activity_date) as activity_month,
         organization_id,
+        request_type,
         is_org_monthly_active as is_org_actively_using_api,
         is_org_monthly_using_gp_endpoint as is_org_monthly_using_gp_endpoint
 
@@ -50,7 +51,10 @@ active_orgs_webhooks_monthly as (
     select
         all_months.activity_month,
         webhooks.organization_id,
-        true as is_org_subscribed_to_webhook
+        true as is_org_subscribed_to_webhook,
+
+        -- webhook activity is mapped to direct as proxy
+        'direct' as request_type
     from all_months
         left join {{ ref('stg_deel_oauth2__webhooks') }} as webhooks
             on
@@ -66,7 +70,8 @@ api_activity as (
 
     select
         coalesce(api.organization_id::varchar, webhook.organization_id::varchar) as organization_id,
-        coalesce(api.activity_month, webhook.activity_month) as activity_month,
+        coalesce(api.activity_month, webhook.activity_month)::date as activity_month,
+        coalesce(api.request_type, webhook.request_type) as request_type,
         coalesce(api.is_org_actively_using_api, false) as is_org_actively_using_api,
         coalesce(webhook.is_org_subscribed_to_webhook, false) as is_org_subscribed_to_webhook,
         coalesce(api.is_org_monthly_using_gp_endpoint, false) as is_org_monthly_using_gp_endpoint
@@ -81,8 +86,9 @@ api_activity as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['api_activity.activity_month', 'api_activity.organization_id']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['api_activity.activity_month', 'api_activity.organization_id', 'api_activity.request_type']) }} as pk,
         api_activity.organization_id,
+        api_activity.request_type,
         iff(api_activity.is_org_actively_using_api = true or api_activity.is_org_subscribed_to_webhook = true, true, false)
             as has_active_api_usage,
         api_activity.is_org_actively_using_api,
