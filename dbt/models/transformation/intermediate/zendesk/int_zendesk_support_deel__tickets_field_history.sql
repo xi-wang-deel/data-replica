@@ -267,7 +267,7 @@ select
     t.ticket_id,
     coalesce(tcf.title, t.field_name)::string as field_name,
     t.updated,
-    iff(t.field_name = 'assignee_id', u.name, coalesce(t.value, tfo.name, u.name)::string) as value,
+    coalesce(t.value, tfo.name)::string as value,
     iff(extract('minute', t.updated) >= 30, time(date_trunc('hour', t.updated)) + interval '30 minute', time(date_trunc('hour', t.updated)))
         as updated_half_interval,
     iff(iua.last_field_update is not null, 'Yes', 'No') as is_update_active,
@@ -353,8 +353,6 @@ from ticket_field_history as t
         on t.field_name::string = tcf.custom_field_id::string
     left join {{ ref('stg_zendesk_support_deel__tickets_field_option') }} as tfo
         on t.value::string = tfo.value::string
-    left join zd_users as u
-        on t.value::string = u.user_id::string
     left join is_update_active as iua
         on
             t.ticket_id = iua.ticket_id
