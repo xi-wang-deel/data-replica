@@ -127,6 +127,7 @@ final as (
         tic.custom_support_internal_help_request_type,
         tic.custom_team as opening_team_identity,
         tic.custom_what_is_your_request_or_inquiry_related_to_,
+        tic.custom_what_is_the_target_pod_ as what_is_the_target_pod,
         tic.custom_why_did_the_user_reach_out,
         tic.custom_agent_owning_csat_id,
         tic.custom_agent_owning_csat,

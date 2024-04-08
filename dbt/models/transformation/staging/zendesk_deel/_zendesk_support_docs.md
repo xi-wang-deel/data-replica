@@ -1276,6 +1276,10 @@ Shows the team who opened the ticket:
 Shows the inquiry type
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__what_is_the_target_pod %} 
+Custom Field named 'What is the Target POD?'. Indicates agent requested to transfer the ticket to this POD
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__custom_why_did_the_user_reach_out %} 
 Shows the user reason to reach out:
 1.client_preferred_to_connect_with_me
