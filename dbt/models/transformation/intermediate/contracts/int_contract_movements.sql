@@ -1,4 +1,4 @@
---int_contract_movements.sql
+--int_contract_movements
 
 {{ config(
     materialized = 'table',
@@ -6,8 +6,22 @@
     tags = ['hourly']
 ) }}
 
+with int_contracts as (
+    select * from {{ ref('int_contracts') }}
+),
+
+int_shield_contracts as (
+    select *
+    from {{ ref('int_shield_contracts') }}
+),
+
+fact_revenues_base as (
+    select *
+    from {{ ref('fact_revenues_base') }}
+),
+
 -- Ordering contracts based on activation_date that belong to the same hris_profile_id.
-with ordering_contracts as (
+ordering_contracts as (
     select
         c.hris_profile_id, --common identifier
         c.organization_id,
@@ -33,8 +47,8 @@ with ordering_contracts as (
 
         --calculating the days to activate the next contract
         datediff(day, c.deactivated_at::date, activated_at_next) as days_to_reactivate
-    from {{ ref('int_contracts') }} as c
-        left join {{ ref('int_shield_contracts') }} as sa
+    from int_contracts as c
+        left join int_shield_contracts as sa
             on c.contract_id = sa.contract_id
     where
         c.contract_type_group is not null --excl. non-real contract types (agreements)
@@ -48,7 +62,7 @@ entity_agreement as (
     select distinct
         contract_id as gp_client_agreement_contract_id,
         client_legal_entity_id
-    from {{ ref('int_contracts') }}
+    from int_contracts
     where
         contract_type in ('gp_client_agreement')
 ),
@@ -57,7 +71,7 @@ gp_contract as (
     select distinct
         contract_id,
         client_legal_entity_id
-    from {{ ref('int_contracts') }}
+    from int_contracts
     where
         contract_type in ('global_payroll')
 ),
@@ -71,7 +85,7 @@ gp_contracts_mapped as (
     from gp_contract as gp_contract
         left join entity_agreement as entity_agreement
             on gp_contract.client_legal_entity_id = entity_agreement.client_legal_entity_id
-        left join {{ ref('fact_revenues_base') }} as f
+        left join fact_revenues_base as f
             on entity_agreement.gp_client_agreement_contract_id = f.contract_id
         left join {{ ref('int_revenue_stream') }} as i
             on f.revenue_stream_id = i.revenue_stream_id
@@ -88,8 +102,8 @@ contract_revenues as (
         count(distinct date_trunc(month, revenue_date)) as unique_months_generating_revenue,
         sum(revenue_in_usd) as total_revenue,
         total_revenue / nullif(unique_months_generating_revenue, 0) as avg_monthly_revenue
-    from {{ ref('fact_revenues_base') }}
-    group by 1
+    from fact_revenues_base
+    group by truncate(contract_id)
 ),
 
 
@@ -126,7 +140,7 @@ final as (
         left join gp_contracts_mapped as gp_mapped1
             on oa.contract_id = gp_mapped1.contract_id
         left join gp_contracts_mapped as gp_mapped2
-            on oa.contract_id_next = gp_mapped1.contract_id
+            on oa.contract_id_next = gp_mapped2.contract_id
 
 )
 
