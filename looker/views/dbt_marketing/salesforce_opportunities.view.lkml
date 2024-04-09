@@ -10,6 +10,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: global_payroll_account_owner_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."GLOBAL_PAYROLL_ACCOUNT_OWNER_ID" ;;
+  }
+
   dimension: is_won {
     group_label: "Boolean Filters"
     type: yesno
@@ -229,6 +235,66 @@ view: salesforce_opportunities {
   dimension: opportunity_type {
     type: string
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
+  }
+
+  dimension: quote_number {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."QUOTE_NUMBER" ;;
+  }
+
+  dimension: missing_product_features {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."MISSING_PRODUCT_FEATURES" ;;
+  }
+
+  dimension: missing_product_features_detail {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."MISSING_PRODUCT_FEATURES_DETAIL" ;;
+  }
+
+  dimension: quote_status {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."QUOTE_STATUS" ;;
+  }
+
+  dimension: quote_agreement_term {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."QUOTE_AGREEMENT_TERM" ;;
+  }
+
+  dimension: discount_justification {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."DISCOUNT_JUSTIFICATION" ;;
+  }
+
+  dimension: discount_rationale {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."DISCOUNT_RATIONALE" ;;
+  }
+
+  dimension: deal_type {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."DEAL_TYPE" ;;
+  }
+
+  dimension: quote_payment_frequency {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."QUOTE_PAYMENT_FREQUENCY" ;;
+  }
+
+  dimension: quote_payment_term {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."QUOTE_PAYMENT_TERM" ;;
   }
 
   dimension: loss_stage {
@@ -737,6 +803,14 @@ view: salesforce_opportunities {
     value_format_name: usd
   }
 
+
+  measure: quote_discount {
+    group_label: "ARR/Forecasts"
+    type: sum
+    sql: ${TABLE}."QUOTE_DISCOUNT" ;;
+    value_format_name: usd
+  }
+
   measure: pipeline_arr_generated {
     label: "Pipeline ARR Generated $"
     description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
@@ -1083,6 +1157,16 @@ view: salesforce_opportunities {
       mtd_close_flag,
       mtd_created_flag,
       mtd_sales_qualified_flag,
+      quote_number,
+      missing_product_features,
+      missing_product_features_detail,
+      quote_status,
+      quote_agreement_term,
+      discount_justification,
+      discount_rationale,
+      deal_type,
+      quote_payment_frequency,
+      quote_payment_term
       ]
   }
 

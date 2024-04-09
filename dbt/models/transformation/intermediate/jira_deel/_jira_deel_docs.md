@@ -637,6 +637,13 @@ Source: JIRA  -customfield_13922 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__trend_analysis_category %}
+RR Project: Trend analysis category -
+label: Trend analysis category - 
+Source: JIRA  -customfield_14450 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__cxaa_request_type %}
 CXAA Project: Request Type -
 label: Automations Request Type - 
@@ -848,6 +855,12 @@ Source: JIRA  -customfield_14009 -
 Business Owner: ivan.ivanko@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__pf_exception_triggered %}
+Product Feedback Project: PF Exception triggered -
+label: PF Exception triggered - 
+Source: JIRA  -customfield_14672 - 
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pf_impact_calculation %}
 Product Feedback Project: Impact Calculation-
 label: Impact Calculation - 
@@ -1002,10 +1015,37 @@ Source: JIRA  -customfield_14418 -
 Business Owner: ivan.ivanko@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__pci_product_client_is_using %}
+Product Customer Interview Project: PCI - Product client is using -
+label: PCI - Product client is using - 
+Source: JIRA  -customfield_14665 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_marketing_question_1 %}
+Product Customer Interview Project: PCI - Marketing question 1 -
+label: PCI - Marketing question 1 - 
+Source: JIRA  -customfield_14669 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_marketing_question_2 %}
+Product Customer Interview Project: PCI - Marketing question 2 -
+label: PCI - Marketing question 2 - 
+Source: JIRA  -customfield_14670 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pci_marketing_question_3 %}
+Product Customer Interview Project: PCI - Marketing question 3 -
+label: PCI - Marketing question 3 - 
+Source: JIRA  -customfield_14671 - 
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pci_incentive_source %}
 Product Customer Incentive Source -
 label: Incentive Source - 
-Source: JIRA  -customfield_14639 - 
+Source: JIRA  -customfield_14639 -
 Business Owner: ivan.ivanko@deel.com.
 {% enddocs %}
 

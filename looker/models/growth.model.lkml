@@ -291,6 +291,15 @@ explore: salesforce_opportunities {
     sql_on: ${salesforce_accounts.csm_id} = ${csm.user_id} ;;
   }
 
+  join: global_payroll_account_owner {
+    fields: [name]
+    view_label: "Users"
+    from:  salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.global_payroll_account_owner_id} = ${global_payroll_account_owner.user_id} ;;
+  }
+
+
   join: horseman_subregion_sqo_targets {
     view_label: "Salesforce Opportunities"
     type: left_outer
@@ -364,6 +373,13 @@ explore: salesforce_opportunity_line_items {
     from: salesforce_users
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id};;
+  }
+  join: global_payroll_account_owner {
+    fields: [name]
+    view_label: "Users"
+    from:  salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.global_payroll_account_owner_id} = ${global_payroll_account_owner.user_id} ;;
   }
 }
 

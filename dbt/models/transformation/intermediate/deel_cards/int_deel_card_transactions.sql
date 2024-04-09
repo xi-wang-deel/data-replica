@@ -40,10 +40,11 @@ with final as (
         ct.transaction_type,
         cmc.combined_description,
         cmc.irs_description,
+        ci.issuer as card_issuer,
 
         -- Numerics
-        ct.transaction_amount,
-        ct.account_amount,
+        abs(ct.transaction_amount) as transaction_amount,
+        abs(ct.account_amount) as account_amount,
         nullif(ct.mcc, '')::int as mcc,
 
         -- Booleans
@@ -66,6 +67,8 @@ with final as (
             on cu.card_user_id = coalesce(ct.card_user_id, cc.card_user_id)
         left join {{ ref('card_mcc_codes') }} as cmc
             on cmc.mcc = nullif(ct.mcc, '')::int
+        left join {{ ref('stg_deel_cards__card_issuers') }} as ci
+            on ct.card_issuer_id = ci.card_issuer_id
 )
 
 select *

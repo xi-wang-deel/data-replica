@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_cards__card_issuers
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel Cards
+
+      Staging model for the deel_cards.card_issuers source.
+
+    columns:
+      - name: card_issuer_id
+        description: |
+          {{ doc("stg_deel_cards__card_issuers__card_issuer_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: issuer
+        description: |
+          {{ doc("stg_deel_cards__card_issuers__issuer") }}
+
+      - name: issuer_account
+        description: |
+          {{ doc("stg_deel_cards__card_issuers__issuer_account") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cards__card_issuers__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cards__card_issuers__updated_at") }}

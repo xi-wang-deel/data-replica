@@ -616,7 +616,7 @@ select
     coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
     iff(t.created_at > coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false)
         as csat_agent_cohort_flag,
-    coalesce(cocx.csat_reason, cocx2.csat_reason, ss.agent_csta_reason, t.custom_csat_reason) as custom_csat_reason,
+    coalesce(cocx.csat_reason, cocx2.csat_reason, ss.agent_csat_reason, t.custom_csat_reason) as custom_csat_reason,
     coalesce(ss.agent_resolution, t.custom_agent_resolution) as custom_agent_resolution,
     coalesce(cocx.csat_other_feedback, cocx2.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
     coalesce(cocx.csat_followup_answer, cocx2.csat_followup_answer, ss.follow_up_answer, t.custom_agent_csat_followup) as custom_agent_csat_followup,
