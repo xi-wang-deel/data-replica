@@ -25,7 +25,10 @@ with final as (
         local_providers_health,
         local_providers_life,
         local_providers_pension,
-        local_providers_meal_voucher
+        local_providers_meal_voucher,
+
+        -- Booleans
+        is_internal
 
     from {{ ref('int_ba_benefit_providers_per_country') }}
 
