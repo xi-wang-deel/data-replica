@@ -193,10 +193,10 @@
   query_path: alert_queries/payroll_zd_agent_pto.sql
 
 - name: gainsight_null_churn_reasons
-  owner: Trevor Pahigian
+  owner: Monika Pavlova
   type: send_query_results
-  schedule_interval: '@weekly'
-  channel: U03800LM7QD
+  schedule_interval: '0 8 * * 1'
+  channel: U06R38CLCP7
   message: |
     See Gainsight Churn Reasons with NULL values below:
   query_path: alert_queries/gainsight_null_churn_reasons.sql
