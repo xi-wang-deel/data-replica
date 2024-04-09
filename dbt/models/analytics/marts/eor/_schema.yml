@@ -2051,6 +2051,14 @@ models:
         description: |
           {{ doc("dim_eor_contracts__is_job_scope_and_title_from_template") }}
 
+      - name: total_monthly_allowance
+        description: |
+          {{ doc("dim_eor_contracts__total_monthly_allowance") }}
+
+      - name: total_non_recurring_allowance
+        description: |
+          {{ doc("dim_eor_contracts__total_non_recurring_allowance") }}
+
   - name: eor_termination_flows
     description: |
       Data Owner (Ops): Maciej Szturo
