@@ -6,6 +6,9 @@
     tags = ['front']
 ) }}
 
+{% set first_step_string = 'you should have received a separate invitation to access your' %}
+{% set last_step_string = 'your case is now in the queue for assignment to the production team who will oversee the next steps.' %}
+
 with final as (
     select
         -- IDs
@@ -22,6 +25,8 @@ with final as (
 
         -- Booleans
         a.is_inbound as is_message_inbound,
+        contains(replace(lower(message_blurb), 'invitations', 'invitation'), '{{ first_step_string }}') as is_first_message_in_onboarding_case,
+        contains(lower(message_blurb), '{{ last_step_string }}') as is_last_message_in_onboarding_case,
 
         -- Dates
 

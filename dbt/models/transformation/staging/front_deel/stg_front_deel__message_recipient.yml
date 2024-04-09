@@ -35,6 +35,14 @@ models:
         description: |
           {{ doc("stg_front_deel_message_recipient__message_recipient_index") }}
 
+      - name: is_deel_recipient
+        description: |
+          {{ doc("stg_front_deel_message_recipient__is_deel_recipient") }}
+
+      - name: is_legalpad_recipient
+        description: |
+          {{ doc("stg_front_deel_message_recipient__is_legalpad_recipient") }}
+
       - name: fivetran_synced
         description: |
           {{ doc("stg_front_deel_inbox__fivetran_synced") }}

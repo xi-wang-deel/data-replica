@@ -74,6 +74,26 @@ models:
         description: |
           {{ doc("stg_front_deel_message__conversation_id") }}
 
+      - name: conversation_segment_id
+        description: |
+          {{ doc("stg_front_deel_events_export__conversation_segment_id") }}
+
+      - name: portal_message_id
+        description: |
+          {{ doc("stg_front_deel_events_export__portal_message_id") }}
+
+      - name: first_message_in_onboarding_case_id
+        description: |
+          {{ doc("int_front_deel_messages__first_message_in_onboarding_case_id") }}
+
+      - name: last_message_in_onboarding_case_id
+        description: |
+          {{ doc("int_front_deel_messages__last_message_in_onboarding_case_id") }}
+
+      - name: onboarding_case_id
+        description: |
+          {{ doc("int_front_deel_messages__onboarding_case_id") }}
+
       - name: message_created_at
         description: |
           {{ doc("stg_front_deel_message__message_created_at") }}
@@ -90,9 +110,49 @@ models:
         description: |
           {{ doc("stg_front_deel_message__message_blurb") }}
 
+      - name: message_direction
+        description: |
+          {{ doc("int_front_deel_messages__message_direction") }}
+
+      - name: previous_message_direction
+        description: |
+          {{ doc("int_front_deel_messages__previous_message_direction") }}
+
+      - name: next_message_direction
+        description: |
+          {{ doc("int_front_deel_messages__next_message_direction") }}
+
+      - name: attachment_types
+        description: |
+          {{ doc("int_front_deel_messages__attachment_types") }}
+
+      - name: onboarding_case_recipient_email
+        description: |
+          {{ doc("int_front_deel_messages__onboarding_case_recipient_email") }}
+
+      - name: message_from_email
+        description: |
+          {{ doc("int_front_deel_messages__message_from_email") }}
+
       - name: attachment_count
         description: |
           {{ doc("int_front_deel_messages__attachment_count") }}
+
+      - name: handle_time_secs
+        description: |
+          {{ doc("stg_front_deel_events_export__handle_time_secs") }}
+
+      - name: message_recipient_count
+        description: |
+          {{ doc("int_front_deel_messages__message_recipient_count") }}
+
+      - name: is_first_message_in_onboarding_case
+        description: |
+          {{ doc("int_front_deel_messages__is_first_message_in_onboarding_case") }}
+
+      - name: is_last_message_in_onboarding_case
+        description: |
+          {{ doc("int_front_deel_messages__is_last_message_in_onboarding_case") }}
 
       - name: next_replied_at
         description: |
@@ -101,6 +161,14 @@ models:
       - name: previous_incoming_message_at
         description: |
           {{ doc("int_front_deel_messages__previous_incoming_message_at") }}
+
+      - name: first_message_in_onboarding_case_created_at
+        description: |
+          {{ doc("int_front_deel_messages__first_message_in_onboarding_case_created_at") }}
+
+      - name: last_message_in_onboarding_case_created_at
+        description: |
+          {{ doc("int_front_deel_messages__last_message_in_onboarding_case_created_at") }}
 
   - name: int_front_deel__conversation_tag_history
     description: |
