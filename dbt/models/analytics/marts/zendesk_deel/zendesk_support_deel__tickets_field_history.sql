@@ -17,6 +17,11 @@ ticket_sla_metrics as (
     from {{ ref('int_zendesk_support_deel__slas') }}
 ),
 
+zd_users as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__users') }}
+),
+
 incremental_count_of_cx_distinct_assignees as (
     select
         t.ticket_id,
@@ -40,7 +45,7 @@ select
     t.field_name,
     t.updated,
     t.updated_half_interval,
-    t.value,
+    iff(t.field_name = 'assignee_id', u.name, t.value::string) as value,
     t.root_cause,
     t.deel_advance_root_cause,
     t.is_update_active,
@@ -135,6 +140,8 @@ select
 
 from
     ticket_field_history as t
+    left join zd_users as u
+        on t.value::string = u.user_id::string
     left join incremental_count_of_cx_distinct_assignees as ica
         on
             t.ticket_id = ica.ticket_id

@@ -17,6 +17,9 @@ models:
       - name: organization_id
         description: '{{ doc("deel_public_organization__id") }}'
 
+      - name: request_type
+        description: '{{ doc("fact_api_org_daily_activity__request_type") }}'
+
       - name: has_active_api_usage
         description: '{{ doc("fact_connectivity_org_monthly_activity__has_active_api_usage") }}'
 

@@ -2025,6 +2025,14 @@ Boolean indicating if job title/description was edited by an internal Deel emplo
 Flag indicating if job scope was filled via a pre-existing template
 {% enddocs %}
 
+{% docs dim_eor_contracts__total_monthly_allowance %}
+Total recurring monthly allowance received in contract currency.
+{% enddocs %}
+
+{% docs dim_eor_contracts__total_non_recurring_allowance %}
+Total non-recurring (one-off) allowance ever received in contract currency.
+{% enddocs %}
+
 ## Organization EOR Deposit Rules
 
 {% docs organization_eor_deposit_rules__eor_deposit_unique_id %}

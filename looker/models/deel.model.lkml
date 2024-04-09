@@ -838,7 +838,6 @@ explore: fact_screenings {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_screenings.entity_id} = ${dim_profile.profile_id};;
-    sql_where: ${dim_profile.profile_type} = 'contractor' ;;
   }
 
   join: client {

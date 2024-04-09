@@ -96,6 +96,13 @@ view: dim_ba_benefit_providers_per_country {
     description: "List of local providers providing meal voucher benefits in the country"
   }
 
+  dimension: is_internal {
+    label: "Is internal Deel entity"
+    type: yesno
+    sql: ${TABLE}.is_internal ;;
+    description: "Flag (Y/N) indicating if an EOR entity is Deel internal"
+  }
+
 #}
 
 }

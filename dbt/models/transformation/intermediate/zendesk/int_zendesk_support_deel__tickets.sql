@@ -272,6 +272,7 @@ select
     t.custom_support_internal_help_request_type,
     t.opening_team_identity,
     t.custom_what_is_your_request_or_inquiry_related_to_,
+    t.what_is_the_target_pod,
     t.custom_why_did_the_user_reach_out,
     t.custom_ex_escalated_ticket,
     t.custom_ticket_escalated_from,

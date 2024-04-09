@@ -26,6 +26,7 @@ final as (
         oli.line_item_name,
         pn.product_name,
         oli.line_item_country_name,
+        oli.order_form_year,
 
         -- Numerics
         oli.line_item_quantity,
@@ -33,9 +34,15 @@ final as (
         oli.line_item_unit_price,
         oli.line_item_list_price,
         oli.expected_mrr,
+        oli.net_price,
+        oli.discount,
+        oli.order_form_minimum_payment,
+        oli.order_form_duration,
 
         -- Dates
         oli.first_invoice_date,
+        oli.order_form_start_date,
+        oli.order_form_end_date,
 
         -- Timestamps
         oli.line_item_created_at,

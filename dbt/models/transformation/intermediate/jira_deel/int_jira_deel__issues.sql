@@ -759,6 +759,7 @@ final as ( -- final to combine all CTEs
         aifhf.pf_product_category,
         aifhf.pf_product_category_per_pm,
         aifhf.pf_product_subcategory_per_pm,
+        aifhf.pf_impact_calculation,
         ijc_fields.pf_times_duedate_updated,
 
         --product_customer_interview_project
@@ -782,6 +783,7 @@ final as ( -- final to combine all CTEs
         aifhf.pci_url3,
         aifhf.pci_url2,
         aifhf.pci_url1,
+        aifhf.pci_incentive_source,
 
         --ops_feedback_project
         aifhf.opsf_business_unit,
@@ -986,6 +988,7 @@ final as ( -- final to combine all CTEs
         coalesce(aifhf.story_points, 1) as story_points,
         aifhf.issue_category,
         coalesce(aifhf.contractor_email1, aifhf.contractor_email2) as contractor_email,
+        aifhf.clients_email,
         aifhf.withdrawal_provider,
         aifhf.zd_escalator,
         aifhf.zd_escalator_team,

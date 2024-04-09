@@ -126,7 +126,7 @@ signal_5_pre_cte as (
 signal_5 as (
     select
         c.organization_id,
-        'Client has created a contract for the first time' as signal_name,
+        'First contract created' as signal_name,
         {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(distinct c.contract_id) as unit_ct,
         listagg(distinct c.contract_oid, ', ') as unit_details
@@ -141,7 +141,7 @@ signal_5 as (
 signal_6 as (
     select
         organization_id,
-        'Client onboarded IC worker with onboarding aiming to become an employee in the future' as signal_name,
+        'Contractor - "may become EOR" hiring reason' as signal_name,
         {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(distinct contract_id) as unit_ct,
         listagg(distinct contract_oid, ', ') as unit_details
@@ -154,7 +154,7 @@ signal_6 as (
 signal_7 as (
     select
         o.organization_id,
-        'Client offboarded IC worker aiming to hire as EOR with another provider' as signal_name,
+        'Contractor - "moving to EOR with another provider" offboarding reason' as signal_name,
         {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(distinct q.eor_contract_id) as unit_ct,
         listagg(distinct q.contract_oid, ', ') as unit_details

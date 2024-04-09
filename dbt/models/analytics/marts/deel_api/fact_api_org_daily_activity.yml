@@ -11,15 +11,13 @@ models:
 
       This table returns one row per organization per day per resource on successful API usage.
 
-    tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - activity_date
-            - resource
-            - organization_id
-            - api_version
-
     columns:
+      - name: pk
+        description: '{{ doc("common_fields__pk") }}'
+        tests:
+          - unique
+          - not_null
+
       - name: activity_date
         description: '{{ doc("common_fields__date_day") }}'
 
@@ -37,6 +35,9 @@ models:
 
       - name: api_version
         description: '{{ doc("fact_api_org_daily_activity__api_version") }}'
+
+      - name: request_type
+        description: '{{ doc("fact_api_org_daily_activity__request_type") }}'
 
       - name: count_post
         description: '{{ doc("fact_api_org_daily_activity__count_post") }}'

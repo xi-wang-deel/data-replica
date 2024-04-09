@@ -48,11 +48,15 @@ view: +front_deel__messages {
 
 #{
   set: message_details {
-    fields: [message_id, conversation_id, front_deel__teammates.teammate_email, message_created_at_time, message_direction]
+    fields: [message_link, conversation_link, front_deel__teammates.teammate_email, message_created_at_time, message_direction]
   }
 
   set: sla_details {
-    fields: [message_id, conversation_id, message_created_at_time, message_direction, hours_time_since_previous_incoming_message, first_outbound_message_in_conversation, follow_up_message_without_response, has_sla_message_breach_business_hours]
+    fields: [message_link, conversation_link, message_created_at_time, message_direction, hours_time_since_previous_incoming_message, first_outbound_message_in_conversation, follow_up_message_without_response, has_sla_message_breach_business_hours]
+  }
+
+  set: handle_time_details {
+    fields: [message_link, conversation_link, message_created_at_time, message_direction, last_assigned_at_time, follow_up_message_without_response]
   }
 #}
 
@@ -61,6 +65,23 @@ view: +front_deel__messages {
 #########################
 
 #{
+
+  dimension: message_link {
+    type: string
+    sql: ${message_id}  ;;
+    html: <a href="https://app.frontapp.com/open/{{ value }}?key=XwPcM_LMHJOTTXWKY7kpDDg6JIJ6E-nk" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.front.com" height=16 width=16> {{ value }}</a> ;;
+    label: "Message Link"
+    description: "Front Message Hyperlink"
+  }
+
+  dimension: conversation_link {
+    type: string
+    sql: ${conversation_id}  ;;
+    html: <a href="https://app.frontapp.com/open/{{ value }}?key=69qTKk7j32Gfw4muIxshtpwYusxXdF_s" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.front.com" height=16 width=16> {{ value }}</a> ;;
+    label: "Conversation Link"
+    description: "Front Conversation Hyperlink"
+  }
+
   dimension_group: time_until_next_outbound_message {
     type: duration
     intervals: [
@@ -274,7 +295,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_2
     description: "Average First Response Time in business hours"
-    drill_fields: [sla_details*]
+    drill_fields: [handle_time_details*]
   }
 
   measure: average_handle_time_secs {
@@ -287,7 +308,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_0
     description: "Average Handle Time in seconds; measured between conversation assigned and message sent"
-    drill_fields: [sla_details*]
+    drill_fields: [handle_time_details*]
   }
 
   measure: average_handle_time_minutes {
@@ -300,7 +321,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_0
     description: "Average Handle Time in minutes; measured between conversation assigned and message sent"
-    drill_fields: [sla_details*]
+    drill_fields: [handle_time_details*]
   }
 
   measure: average_handle_time_hours {
@@ -313,7 +334,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_2
     description: "Average Handle Time in hours; measured between conversation assigned and message sent"
-    drill_fields: [sla_details*]
+    drill_fields: [handle_time_details*]
   }
 
   measure: sum_handle_time_secs {
@@ -326,7 +347,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_0
     description: "Sum of Handle Time in seconds; measured between conversation assigned and message sent"
-    drill_fields: [sla_details*]
+    drill_fields: [handle_time_details*]
   }
 
   measure: sum_handle_time_minutes {
@@ -339,7 +360,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_0
     description: "Sum of Handle Time in minutes; measured between conversation assigned and message sent"
-    drill_fields: [sla_details*]
+    drill_fields: [handle_time_details*]
   }
 
   measure: sum_handle_time_hours {
@@ -352,7 +373,7 @@ measure: average_response_time_secs {
     }
     value_format_name: decimal_2
     description: "Sum of Handle Time in hours; measured between conversation assigned and message sent"
-    drill_fields: [sla_details*]
+    drill_fields: [handle_time_details*]
   }
 
   measure: average_handle_time_secs_business_hours {
@@ -379,7 +400,7 @@ measure: average_response_time_secs {
     description: "Average Handle Time in hours; measured between draft opening and message sent"
   }
 
-  measure: count_sla_message_breach {
+  measure: count_sla_message_breach_business_hours {
     type: count_distinct
     sql: ${message_id} ;;
     filters: {
@@ -387,11 +408,24 @@ measure: average_response_time_secs {
       value: "Yes"
     }
     group_label: "SLA Counts"
-    description: "Number of messages with SLA breaches"
+    description: "Number of messages with SLA breaches, excluding weekends"
     drill_fields: [sla_details*]
   }
 
-  measure: count_sla_message_warning {
+  measure: count_sla_message_breach {
+    label: "Count SLA Message Breach (24/7)"
+    type: count_distinct
+    sql: ${message_id} ;;
+    filters: {
+      field: has_sla_message_breach
+      value: "Yes"
+    }
+    group_label: "SLA Counts"
+    description: "Number of messages with SLA breaches, including weekends"
+    drill_fields: [sla_details*]
+  }
+
+  measure: count_sla_message_warning_business_hours {
     type: count_distinct
     sql: ${message_id} ;;
     filters: {
@@ -399,7 +433,20 @@ measure: average_response_time_secs {
       value: "Yes"
     }
     group_label: "SLA Counts"
-    description: "Number of messages with SLA warnings"
+    description: "Number of messages with SLA warnings, excluding weekends"
+    drill_fields: [sla_details*]
+  }
+
+  measure: count_sla_message_warning {
+    label: "Count SLA Message Warning (24/7)"
+    type: count_distinct
+    sql: ${message_id} ;;
+    filters: {
+      field: has_sla_message_warning
+      value: "Yes"
+    }
+    group_label: "SLA Counts"
+    description: "Number of messages with SLA warnings, including weekends"
     drill_fields: [sla_details*]
   }
 
@@ -451,11 +498,20 @@ measure: average_response_time_secs {
     drill_fields: [message_details*]
   }
 
-  measure: perc_sla_breaches {
+  measure: perc_sla_breaches_business_hours {
     label: "% SLA Breaches"
     type: number
+    sql: ${count_sla_message_breach_business_hours} / nullif(${count_outbound_replies},0) ;;
+    description: "SLA breaches excluding weekends. Numerator: number of messages with SLA breaches, denominator: number of outbound messages sent as a reply"
+    value_format_name: percent_1
+    drill_fields: [sla_details*]
+  }
+
+  measure: perc_sla_breaches {
+    label: "% SLA Breaches (24/7)"
+    type: number
     sql: ${count_sla_message_breach} / nullif(${count_outbound_replies},0) ;;
-    description: "Numerator: number of messages with SLA breaches, denominator: number of outbound messages sent as a reply"
+    description: "SLA breaches including weekends. Numerator: number of messages with SLA breaches, denominator: number of outbound messages sent as a reply"
     value_format_name: percent_1
     drill_fields: [sla_details*]
   }

@@ -51,6 +51,7 @@ cte_to_flag_deel_contractors as (
 tms_base_table as (
     select
         t.financial_transaction_id,
+        t.reconciliation_id,
         t.provider,
         t.provider = 'dlocal' as is_provider_dlocal,
         t.created_at,
@@ -73,7 +74,6 @@ tms_base_table as (
         reconc.attachment_counter_party_amount,
         reconc.reconciled_at,
         reconc.deel_platform_id
-
 
     from
         {{ ref('fact_treasury_transactions') }} as t -- to be referenced to transformation when treasury is refactored
@@ -148,6 +148,7 @@ final as (
         w.withdrawal_id,
         w.transaction_id,
         t.financial_transaction_id as tms_financial_transaction_id,
+        t.reconciliation_id as tms_reconciliation_id,
         t.financial_account_id as tms_financial_account_id,
         p.payment_id as payment_id,
         trx.card_transaction_id as card_transaction_id,

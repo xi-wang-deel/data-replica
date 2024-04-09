@@ -9,6 +9,11 @@
   )
 }}
 
+{% set fast_track_types = ['O-1A', 'EB-1A', 'EB-2 NIW', 'L-1A'] %}
+{% set standard_processing_types = ['H-1B', 'H-1B1', 'E-3', 'TN-USCIS', 'TN - Border'] %}
+{% set other_case_types = ['EAD/AP Renewal', 'B-1', 'I-539', 'I-485', 'I-485 (Principle)', 'I-485 (Dependent)', 'I-130'] %}
+{% set all_case_types = fast_track_types + standard_processing_types + other_case_types %}
+
 with
 stg_salesforce_case as (
     select *
@@ -94,6 +99,13 @@ join_all_objects as (
         stg_salesforce_case.case_record_subtype_c as case_type,
         stg_salesforce_case.product_to_case_relationship_c as primary_product_type,
         stg_salesforce_case.status as case_status,
+        stg_salesforce_case.entered_date_assigned_c as entered_assigned_date,
+        stg_salesforce_case.entered_date_case_strategy_c as entered_case_strategy_date,
+        stg_salesforce_case.entered_date_draft_client_review_c as entered_draft_client_review_date,
+        stg_salesforce_case.entered_date_ready_for_assignment_c as entered_ready_for_assignment_date,
+        stg_salesforce_case.entered_stage_date_intakes_c as entered_intakes_date,
+        stg_salesforce_case.entered_date_forms_sent_c as entered_forms_sent_date,
+        stg_salesforce_case.entered_date_in_progress_drafting_c as entered_in_progress_drafting_date,
         stg_salesforce_case.stage_c as case_stage,
         stg_salesforce_case.substage_c as case_substage,
         stg_salesforce_case.substage_onboarding_c as case_onboarding_substage,
@@ -203,41 +215,47 @@ join_all_objects as (
         - date(stg_salesforce_case.created_date) as case_age_days,
 
         datediff(day, stg_salesforce_case.production_start_date_c, stg_salesforce_case.production_end_date_c
-            ) as case_production_time,
-
-        coalesce(
-                case when case_type in ('O-1A', 'EB-1A', 'EB-2 NIW', 'L-1A') and is_fast_track = false and case_production_time <= '56' then true end,
-                case when case_type in ('O-1A', 'EB-1A', 'EB-2 NIW', 'L-1A') and is_fast_track = true and case_production_time <= '28' then true end,
-                case when case_type in ('H-1B', 'H-1B1', 'E-3', 'TN-USCIS', 'TN - Border') and is_fast_track = false and case_production_time <= '42' then true end,
-                case when case_type in ('H-1B', 'H-1B1', 'E-3', 'TN-USCIS', 'TN - Border') and is_fast_track = true and case_production_time <= '21' then true end,
-                case when case_type in ('EAD/AP Renewal', 'B-1', 'I-539', 'I-485', 'I-485 (Principle)', 'I-485 (Dependent)', 'I-130') and is_fast_track = false and case_production_time <= '42' then true end,
-                case when case_type in ('EAD/AP Renewal', 'B-1', 'I-539', 'I-485', 'I-485 (Principle)', 'I-485 (Dependent)', 'I-130') and is_fast_track = true and case_production_time <= '21' then true end,
-                case when case_type not in ('EAD/AP Renewal', 'B-1', 'I-539', 'I-485', 'I-485 (Principle)', 'I-485 (Dependent)', 'I-130', 'H-1B', 'H-1B1', 'E-3', 'TN-USCIS', 'TN - Border', 'O-1A', 'EB-1A', 'EB-2 NIW', 'L-1A') and case_production_time <= '56' then true end,
-                false
-        ) as is_within_production_sla,
-
+        ) as case_production_time,
+        -- disabling linter for this block because it formats it in a way that is hard to read
+        coalesce( --noqa: disable=LT05
+            case
+                when case_type in ('{{ fast_track_types | join("','") }}') and is_fast_track = false and case_production_time <= '56' then true
+                when case_type in ('{{ fast_track_types | join("','") }}') and is_fast_track = true and case_production_time <= '28' then true
+            end,
+            case
+                when case_type in ('{{ standard_processing_types | join("','") }}') and is_fast_track = false and case_production_time <= '42' then true
+                when case_type in ('{{ standard_processing_types | join("','") }}') and is_fast_track = true and case_production_time <= '21' then true
+            end,
+            case
+                when case_type in ('{{ other_case_types | join("','") }}') and is_fast_track = false and case_production_time <= '42' then true
+                when case_type in ('{{ other_case_types | join("','") }}') and is_fast_track = true and case_production_time <= '21' then true
+            end,
+            case
+                when case_type not in ('{{ all_case_types | join("','") }}') and case_production_time <= '56' then true
+            end,
+            false
+        ) as is_within_production_sla, --noqa: enable=LT05
         sf_stage_order.stage_order
-
     from
         stg_salesforce_case
         left join stg_salesforce_recordtype
-            on stg_salesforce_recordtype.rt_id = stg_salesforce_case.record_type_id
+            on stg_salesforce_case.record_type_id = stg_salesforce_recordtype.rt_id
         left join stg_salesforce_user_owner
-            on stg_salesforce_user_owner.u_id = stg_salesforce_case.owner_id
+            on stg_salesforce_case.owner_id = stg_salesforce_user_owner.u_id
         left join stg_salesforce_user_ea
-            on stg_salesforce_user_ea.u_ea_id = stg_salesforce_case.engaged_attorney_c
+            on stg_salesforce_case.engaged_attorney_c = stg_salesforce_user_ea.u_ea_id
         left join stg_salesforce_user_ism
-            on stg_salesforce_user_ism.u_ism_id = stg_salesforce_case.ism_c
+            on stg_salesforce_case.ism_c = stg_salesforce_user_ism.u_ism_id
         left join stg_salesforce_contact_ben
-            on stg_salesforce_contact_ben.c_id = stg_salesforce_case.beneficiary_applicant_c
+            on stg_salesforce_case.beneficiary_applicant_c = stg_salesforce_contact_ben.c_id
         left join stg_salesforce_contact_company_contact
-            on stg_salesforce_contact_company_contact.cc_id = stg_salesforce_case.contact_id
+            on stg_salesforce_case.contact_id = stg_salesforce_contact_company_contact.cc_id
         left join stg_salesforce_contact_els
-            on stg_salesforce_contact_els.c_els_id = stg_salesforce_case.engagement_letter_signatory_case_c
+            on stg_salesforce_case.engagement_letter_signatory_case_c = stg_salesforce_contact_els.c_els_id
         left join stg_salesforce_account
-            on stg_salesforce_account.account_id = stg_salesforce_case.account_id
+            on stg_salesforce_case.account_id = stg_salesforce_account.account_id
         left join sf_stage_order
-            on sf_stage_order.stage = stg_salesforce_case.stage_c
+            on stg_salesforce_case.stage_c = sf_stage_order.stage
 )
 
 select distinct *

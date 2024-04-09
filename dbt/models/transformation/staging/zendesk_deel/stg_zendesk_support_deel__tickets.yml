@@ -189,6 +189,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_what_is_your_request_or_inquiry_related_to_") }}
 
+      - name: what_is_the_target_pod
+        description: |
+          {{ doc("zendesk_support_deel_tickets__what_is_the_target_pod") }}
+
       - name: custom_why_did_the_user_reach_out
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_why_did_the_user_reach_out") }}

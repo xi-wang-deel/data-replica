@@ -848,6 +848,13 @@ Source: JIRA  -customfield_14009 -
 Business Owner: ivan.ivanko@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__pf_impact_calculation %}
+Product Feedback Project: Impact Calculation-
+label: Impact Calculation - 
+Source: JIRA  -customfield_14673 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pf_times_duedate_updated %}
 Product Feedback Project: Total Times Due Date was Updated -
 label: Total Times Due Date was Updated - 
@@ -995,27 +1002,12 @@ Source: JIRA  -customfield_14418 -
 Business Owner: ivan.ivanko@deel.com.
 {% enddocs %}
 
-
-
-      - name: pci_url1
-        description: |
-          {{ doc("") }}
-
-      - name: pci_url2
-        description: |
-          {{ doc("int_jira_deel_issues__pci_url2") }}
-
-      - name: pci_url3
-        description: |
-          {{ doc("int_jira_deel_issues__pci_url3") }}
-
-      - name: pci_url4
-        description: |
-          {{ doc("int_jira_deel_issues__pci_url4") }}
-
-      - name: pci_url5
-        description: |
-          {{ doc("int_jira_deel_issues__pci_url5") }}
+{% docs int_jira_deel_issues__pci_incentive_source %}
+Product Customer Incentive Source -
+label: Incentive Source - 
+Source: JIRA  -customfield_14639 - 
+Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
 
 {% docs int_jira_deel_issues__opsf_business_unit %}
 POST OPS Feedback Project: Business Unit/Functional Team -
@@ -2169,6 +2161,13 @@ Business Owner: .
 Service Desk: Contractor Email -
 label: Contractor Email - 
 Source: JIRA  -customfield_10136 or customfield_10197- 
+Business Owner: .
+{% enddocs %}
+
+{% docs int_jira_deel_issues__clients_email %}
+Service Desk: Clients Email -
+label: Clients Email - 
+Source: JIRA  -customfield_10198- 
 Business Owner: .
 {% enddocs %}
 

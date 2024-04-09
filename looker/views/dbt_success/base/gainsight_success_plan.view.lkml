@@ -80,6 +80,10 @@ view: gainsight_success_plan {
     group_label: "Success Plan Dimensions"
     type: string
     sql: ${TABLE}.success_plan_name ;;
+    link: {
+      label: "View Succes Plan in Gainsight"
+      url: "{{ success_plan_url }}"
+    }
     description: "Name of the success plan in Gainsight"
   }
 

@@ -76,10 +76,7 @@ final as (
     from
         {{ ref('int_simplesat__hrx_nps_surveys') }} as s
         left join jira_nps_promoters_to_filter_out as n
-            on
-                s.customer_email = n.opsf_customer_email
-                and s.rating = n.opsf_nps_score
-                or s.survey_id = n.opsf_simplesat_survey_id
+            on s.id = n.opsf_simplesat_survey_id
 --where n.opsf_customer_email is null
 )
 

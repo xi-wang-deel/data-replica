@@ -375,6 +375,14 @@ TRUE if the payroll cycle has a payment or a payroll milestone due in the curren
 TRUE if the payroll cycle has a payment or a payroll milestone overdue
 {% enddocs %}
 
+{% docs fact_payroll_cycles__payroll_setting_deactivated_at %}
+The timestamp of the the entity deactivated their payroll setting 
+{% enddocs %}
+
+{% docs fact_payroll_cycles__is_cycle_post_deactivation %}
+TRUE if the payroll cycle started after the the payroll setting is already deactivated
+{% enddocs %}
+
 # payroll_packages
 
 {% docs payroll_packages__gp_gl_template_id %}

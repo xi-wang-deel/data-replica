@@ -148,3 +148,19 @@ models:
       - name: qualifying_source_category
         description: |
           {{ doc("stg_salesforce_deel_opportunities__qualifying_source_category") }}
+
+      - name: deal_room_status
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__deal_room_status") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__amount") }}
+
+      - name: missing_product_features
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__missing_product_features") }}
+
+      - name: missing_product_features_detail
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__missing_product_features_detail") }}         

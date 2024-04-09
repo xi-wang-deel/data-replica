@@ -1437,9 +1437,9 @@ with base_stream_union as (
 
     select
         86 as revenue_stream_id,
-        'Payspace' as revenue_stream,
-        'Payspace' as revenue_category,
-        'Other' as bod_revenue_category,
+        'PYSP - Payroll Platform Subscription - Master' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
         true as is_mrr,
@@ -1448,7 +1448,7 @@ with base_stream_union as (
         '2999-12-31' as valid_to,
         'Payroll' as business_unit,
         'SaaS Subscription' as new_revenue_type,
-        'Payspace' as new_revenue_stream
+        'PYSP - Payroll Platform Subscription - Master' as new_revenue_stream
 
     union all
 
@@ -1653,6 +1653,210 @@ with base_stream_union as (
         'Payroll' as business_unit,
         'Payment Processing' as new_revenue_type,
         'PYG - Funding Fee (Non-GPP)' as new_revenue_stream
+
+    union all
+
+    select
+        99 as revenue_stream_id,
+        'PYSP - Payroll Platform HR Add-Ons' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'HRIS/People Software' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PYSP - Payroll Platform HR Add-Ons' as new_revenue_stream
+
+    union all
+
+    select
+        100 as revenue_stream_id,
+        'PYSP - HR Add-on Implementation' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'HRIS/People Software' as business_unit,
+        'Services' as new_revenue_type,
+        'PYSP - HR Add-on Implementation' as new_revenue_stream
+
+    union all
+
+    select
+        101 as revenue_stream_id,
+        'PYSP - Payroll Platform Add-Ons' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PYSP - Payroll Platform Add-Ons' as new_revenue_stream
+
+    union all
+
+    select
+        102 as revenue_stream_id,
+        'PYSP - Payroll Platform Subscription - Lite' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PYSP - Payroll Platform Subscription - Lite' as new_revenue_stream
+
+    union all
+
+    select
+        103 as revenue_stream_id,
+        'PYSP - Payroll Platform Subscription - Premier' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PYSP - Payroll Platform Subscription - Premier' as new_revenue_stream
+
+    union all
+
+    select
+        104 as revenue_stream_id,
+        'PYSP - Serviced Payroll Platform - Master' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'SaaS Subscription' as new_revenue_type,
+        'PYSP - Serviced Payroll Platform - Master' as new_revenue_stream
+
+    union all
+
+    select
+        105 as revenue_stream_id,
+        'PYSP - Learning and Education' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'PYSP - Learning and Education' as new_revenue_stream
+
+    union all
+
+    select
+        106 as revenue_stream_id,
+        'PYSP - Payroll Implementation' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'PYSP - Payroll Implementation' as new_revenue_stream
+
+    union all
+
+    select
+        107 as revenue_stream_id,
+        'PYSP - Payroll Onboarding' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'PYSP - Payroll Onboarding' as new_revenue_stream
+
+    union all
+
+    select
+        108 as revenue_stream_id,
+        'PYSP - Payroll Parallel Run Fee' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'PYSP - Payroll Parallel Run Fee' as new_revenue_stream
+
+    union all
+
+    select
+        109 as revenue_stream_id,
+        'PYSP - Payroll Year End Closing' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'PYSP - Payroll Year End Closing' as new_revenue_stream
+
+    union all
+
+    select
+        110 as revenue_stream_id,
+        'PYSP - Professional Services' as revenue_stream,
+        'PaySpace' as revenue_category,
+        'PaySpace' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Payroll' as business_unit,
+        'Services' as new_revenue_type,
+        'PYSP - Professional Services' as new_revenue_stream
 )
 
 
