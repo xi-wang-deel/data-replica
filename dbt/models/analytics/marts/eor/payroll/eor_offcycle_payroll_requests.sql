@@ -90,7 +90,7 @@ final as (
         offcycle_payroll_events.state = 'CLOSED' as is_payroll_cycle_closed,
         payment_request.request_completed_at is not null as is_payment_completed,
         coalesce(
-            date_trunc(day, offcycle_payments.created_at) between date_trunc(day, ted.created_at) and date_trunc(day, ted.end_date)
+            date_trunc(day, offcycle_payments.created_at) between date_trunc(day, ted.created_at) and date_trunc(day, dateadd(day, 60, ted.end_date))
             ,
             false
         ) as is_ongoing_termination,
