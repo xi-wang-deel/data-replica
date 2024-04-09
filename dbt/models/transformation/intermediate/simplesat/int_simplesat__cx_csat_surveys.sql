@@ -25,7 +25,7 @@ select
     case when b.rating = 4 then 'Yes' else 'No' end as agent_resolution,
     c.rating as agent_empathy_score,
     d.rating as deel_csat,
-    e.answer_label as agent_csta_reason,
+    e.answer_label as agent_csat_reason,
     f.comment as other_feedback
 from cte as a
     left join cte as b on a.ticket_external_id = b.ticket_external_id and b.question_id = 63682

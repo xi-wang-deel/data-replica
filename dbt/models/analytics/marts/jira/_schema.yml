@@ -1115,6 +1115,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__rr_quality_of_context") }}
 
+      - name: trend_analysis_category
+        description: |
+          {{ doc("int_jira_deel_issues__trend_analysis_category") }}
+
       - name: cxaa_request_type
         description: |
           {{ doc("int_jira_deel_issues__cxaa_request_type") }}
@@ -1231,6 +1235,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_product_subcategory_per_pm") }}
 
+      - name: pf_exception_triggered
+        description: |
+          {{ doc("int_jira_deel_issues__pf_exception_triggered") }}
+
       - name: pf_impact_calculation
         description: |
           {{ doc("int_jira_deel_issues__pf_impact_calculation") }}
@@ -1318,6 +1326,22 @@ models:
       - name: pci_url5
         description: |
           {{ doc("int_jira_deel_issues__pci_url5") }}
+
+      - name: pci_product_client_is_using
+        description: |
+          {{ doc("int_jira_deel_issues__pci_product_client_is_using") }}
+
+      - name: pci_marketing_question_1
+        description: |
+          {{ doc("int_jira_deel_issues__pci_marketing_question_1") }}
+
+      - name: pci_marketing_question_2
+        description: |
+          {{ doc("int_jira_deel_issues__pci_marketing_question_2") }}
+
+      - name: pci_marketing_question_3
+        description: |
+          {{ doc("int_jira_deel_issues__pci_marketing_question_3") }}
 
       - name: pci_incentive_source
         description: |

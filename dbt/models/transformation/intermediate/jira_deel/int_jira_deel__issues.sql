@@ -722,6 +722,7 @@ final as ( -- final to combine all CTEs
         aifhf.rr_number_of_due_date_extensions,
         aifhf.rr_score_accuracy,
         aifhf.rr_quality_of_context,
+        aifhf.trend_analysis_category,
 
         --automation_project
         aifhf.cxaa_request_type,
@@ -759,6 +760,7 @@ final as ( -- final to combine all CTEs
         aifhf.pf_product_category,
         aifhf.pf_product_category_per_pm,
         aifhf.pf_product_subcategory_per_pm,
+        aifhf.pf_exception_triggered,
         aifhf.pf_impact_calculation,
         ijc_fields.pf_times_duedate_updated,
 
@@ -783,6 +785,10 @@ final as ( -- final to combine all CTEs
         aifhf.pci_url3,
         aifhf.pci_url2,
         aifhf.pci_url1,
+        aifhf.pci_product_client_is_using,
+        aifhf.pci_marketing_question_1,
+        aifhf.pci_marketing_question_2,
+        aifhf.pci_marketing_question_3,
         aifhf.pci_incentive_source,
 
         --ops_feedback_project
