@@ -32,6 +32,7 @@ with client_for_contractor_pay_ins as (
         tr.transaction_type = 'pay_in'
         and profco.profile_type = 'contractor'
         and profco.domain not in ('deel', 'letsdeel')
+        and cont.client_domain not in ('deel', 'letsdeel')
 ),
 
 client_for_contractor_pay_ins_last_month as (
@@ -267,4 +268,4 @@ from client_for_contractor_pay_ins_last_month as mai
     left join admin_tags as adtcl
         on mai.client_id = adtcl.profile_id
 where
-    adtcl.is_deeler != true
+    adtcl.is_deeler = false
