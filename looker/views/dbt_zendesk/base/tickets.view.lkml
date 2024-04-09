@@ -2094,26 +2094,26 @@ view: tickets{
     description: "Indicates the tool the score is coming from"
   }
 
-  dimension: cohere_csat_status {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.cohere_csat_status ;;
-    description: "Indicates the cohere status for the score"
-  }
+ #dimension: cohere_csat_status {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.cohere_csat_status ;;
+ #  description: "Indicates the cohere status for the score"
+ #}
 
-  dimension: cohere_channel {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.cohere_channel ;;
-    description: "Indicates the cohere channel in the CSAT"
-  }
+ #dimension: cohere_channel {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.cohere_channel ;;
+ #  description: "Indicates the cohere channel in the CSAT"
+ #}
 
-  dimension: cohere_enduser_profile_type {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.cohere_enduser_profile_type ;;
-    description: "Indicates the cohere enduser profile in the CSAT"
-  }
+ #dimension: cohere_enduser_profile_type {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.cohere_enduser_profile_type ;;
+ #  description: "Indicates the cohere enduser profile in the CSAT"
+ #}
 
   dimension: agent_csat_score_categories {
     group_label: "CX CSAT"
@@ -2154,35 +2154,35 @@ view: tickets{
     description: "Indicates csat followup"
   }
 
-  dimension: csat_resolved_question_seen {
-    group_label: "CX CSAT"
-    hidden: yes
-    type: yesno
-    sql: ${TABLE}.resolution_question1_seen ;;
-    description: "Flags if the enduser sees the question 'Has the agent fully resolved your issue?'"
-  }
+ #dimension: csat_resolved_question_seen {
+ #  group_label: "CX CSAT"
+ #  hidden: yes
+ #  type: yesno
+ #  sql: ${TABLE}.resolution_question1_seen ;;
+ #  description: "Flags if the enduser sees the question 'Has the agent fully resolved your issue?'"
+ #}
 
-  dimension: csat_resolved_question_answer {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.resolution_question1_answer ;;
-    description: "Answer if the enduser answers the question 'Has the agent fully resolved your issue?'"
-  }
+ #dimension: csat_resolved_question_answer {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.resolution_question1_answer ;;
+ #  description: "Answer if the enduser answers the question 'Has the agent fully resolved your issue?'"
+ #}
 
-  dimension: csat_reconnect_question_seen {
-    group_label: "CX CSAT"
-    hidden: yes
-    type: yesno
-    sql: ${TABLE}.resolution_question2_seen ;;
-    description: "Flags if the enduser sees the question 'We're sorry to hear that. Would you like to chat with another agent?'"
-  }
+ #dimension: csat_reconnect_question_seen {
+ #  group_label: "CX CSAT"
+ #  hidden: yes
+ #  type: yesno
+ #  sql: ${TABLE}.resolution_question2_seen ;;
+ #  description: "Flags if the enduser sees the question 'We're sorry to hear that. Would you like to chat with another agent?'"
+ #}
 
-  dimension: csat_reconnect_question_answer {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.resolution_question2_answer ;;
-    description: "Answer if the enduser answers the question 'We're sorry to hear that. Would you like to chat with another agent?'"
-  }
+ #dimension: csat_reconnect_question_answer {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.resolution_question2_answer ;;
+ #  description: "Answer if the enduser answers the question 'We're sorry to hear that. Would you like to chat with another agent?'"
+ #}
 
   dimension: agent_owning_csat {
     group_label: "CX CSAT"
@@ -2383,6 +2383,12 @@ view: tickets{
     type: string
     sql: ${TABLE}.custom_what_is_your_request_or_inquiry_related_to_ ;;
     description: "Custom Field named 'what is your request or inquiry related to?'"
+  }
+
+  dimension: what_is_the_target_pod {
+    type: string
+    sql: ${TABLE}.what_is_the_target_pod ;;
+    description: "Custom Field named 'What is the Target POD?'. Indicates agent requested to transfer the ticket to this POD"
   }
 
   dimension: why_did_the_user_reach_out {

@@ -39,5 +39,5 @@ explore: slack_deel__support_zd_issue_reporting {
 explore: slack_deel__support_fast_lane_requests {
   label: "Support Fast Lane Requests"
   view_label: "» Support Fast Lane Requests"
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/slack_deel__support_fast_lane_requests.md"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/explore_support_fast_lane_requests.md"
 }

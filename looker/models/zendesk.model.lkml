@@ -77,6 +77,7 @@ explore: agent_handling_time {
   label: "Agent Handling Time"
   view_label: "» Agent Handling Time"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_zendesk/explore_agent_handling.md"
+  tags: ["Relevant Explore", "Zendesk"]
 
   join: tickets {
     from: tickets
@@ -159,11 +160,13 @@ explore: tickets {
     relationship: many_to_one
   }
 
- #join: tickets_rating {
- #  type: left_outer
- #  sql_on: ${tickets_rating.ticket_id} = ${tickets.id} ;;
- #  relationship: one_to_one
- #}
+  join: satisfaction_rating {
+   view_label: "CSAT - Satisfaction Rating"
+    type: left_outer
+    sql_on: ${satisfaction_rating.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+    fields: []#to hide until we replace csats
+  }
 
   join: organization {
     from: dim_organization
