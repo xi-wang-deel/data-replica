@@ -367,6 +367,39 @@ The last source that drives opportunity to be sales qualified. It is stamped by 
 It is used by marketing team to identify marketing generated SQOs and marketing assisted SQOs.
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__deal_room_status %}
+External status of a quote sent out to a customer:
+- DRAFT
+- WON
+- PUBLISHED
+- OF SIGNED
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__deal_type %}
+The type of deal we have with the customer: 
+- PAYGO
+- Committed
+- Customer Self Sign-Up
+- Self-serve
+
+The first two are covered by CPQ
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__amount %}
+Total price for the whole order form
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__missing_product_features %}
+Product features Deel misses, which led to loss of an opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__missing_product_features_detail %}
+Free text information of what product features misses led to loss of an opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__global_payroll_account_owner_id %}
+Identifier of the Global Payroll AE for the opportunity
+{% enddocs %}
 
 # stg_salesforce_deel__users_daily
 
@@ -518,11 +551,6 @@ The price per unit paid by the customer in question, after discounts
 The list price per unit before discounts, may change for individual customers 
 {% enddocs %}
 
-{% docs stg_salesforce_deel_opportunity_line_items__dealhub_expected_mrr %}
-Replica of the formula field expected_mrr in Salesforce, which has some custom logic written for Dealhub opportunities, 
-defined by Revops
-{% enddocs %}
-
 {% docs stg_salesforce_deel_opportunity_line_items__line_item_country_name %}
 The country that the line item applies to
 {% enddocs %}
@@ -537,6 +565,35 @@ The last time the line item was modified
 
 {% docs stg_salesforce_deel_opportunity_line_items__first_invoice_date %}
 The date of the first invoice for each line item 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__order_form_year %}
+In Dealhub, different years of a deal are recorded as separate line items. This tells us the year that the line item is 
+for (e.g. "Year 1")
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__net_price %}
+The price for one unit, for one month
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__expected_mrr %}
+The price for the whole line item, for one month
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__order_form_minimum_payment %}
+Minimum payment for the line item
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__order_form_duration %}
+The duration of the deal, in months
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__order_form_start_date %}
+The first date for which the deal is active
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__order_form_end_date %}
+The last date for which the deal is active
 {% enddocs %}
 
 # stg_salesforce_deel_events / stg_salesforce_deel_tasks
@@ -661,4 +718,59 @@ For product qualified leads, a concatenated list of the signals that triggered t
 
 {% docs stg_salesforce_deel_referrals__products_of_interest %}
 Time when a referral was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_id %}
+Identifier for a quote, coming from Dealhub
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_status %}
+Status of a quote, possible values:
+- Approved
+- Draft
+- Won
+- Archived
+- Recalled
+- Rejected
+- In Approval Process
+- Expired
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_agreement_term %}
+How long the quote is valid for, in years (e.g. "1 Year")
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__discount_justification %}
+Free text field to motivate why a specific discount was given
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__discount_rationale %}
+The reason a discount was given:
+- No discount offered
+- Competitive Pressure
+- Volume
+- Other
+- Locking in existing pricing (no additional discount)
+- Cross Sell
+- Partner Discount
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_payment_frequency %}
+Frequency of payments:
+- Monthly Upfront
+- Annual Upfront
+- Monthly in Arrears
+- Quarterly Upfront
+- Semi-Annual Upfront
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_payment_term %}
+Payment term:
+- 5 days
+- 15 days
+- 30 days
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_discount %}
+Total discount for a quote, in USD
 {% enddocs %}

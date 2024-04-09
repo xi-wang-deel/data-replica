@@ -18,6 +18,10 @@ dim_date as (
     select * from {{ ref('dim_date') }}
 ),
 
+quotes as (
+    select * from {{ ref('stg_salesforce_deel__quotes') }}
+),
+
 opportunity_line_items as (
     select
         opportunity_id,
@@ -104,6 +108,8 @@ final as (
         opportunities.opportunity_main_contact_id,
         opportunities.opportunity_main_poc_contact_id,
         opportunities.account_id,
+        quotes.quote_number,
+        opportunities.global_payroll_account_owner_id,
 
         -- Strings
         opportunities.opportunity_name,
@@ -126,6 +132,15 @@ final as (
         opportunities.qualifying_source_type,
         opportunities.qualifying_source_category,
         opportunities.loss_stage,
+        opportunities.missing_product_features,
+        opportunities.missing_product_features_detail,
+        quotes.quote_status,
+        quotes.quote_agreement_term,
+        quotes.discount_justification,
+        quotes.discount_rationale,
+        quotes.deal_type,
+        quotes.quote_payment_frequency,
+        quotes.quote_payment_term,
 
         -- Booleans
         opportunities.is_won,
@@ -156,6 +171,7 @@ final as (
             when opportunities.stage_name = 'Onboarding' then 0.9
             else 0.0
         end as win_probability,
+        quotes.quote_discount,
 
         -- Dates
         opportunities.first_demo_date,
@@ -182,6 +198,8 @@ final as (
                 opportunities.sales_qualified_date = sqo_to_closed_won.opportunity_close_date
                 and opportunities.is_big_deal_size = sqo_to_closed_won.is_big_deal_size
                 and opportunities.is_new_business = sqo_to_closed_won.is_new_business
+        left join quotes
+            on opportunities.opportunity_id = quotes.opportunity_id
 )
 
 select * from final

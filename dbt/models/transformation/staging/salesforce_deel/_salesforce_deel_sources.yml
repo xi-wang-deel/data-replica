@@ -22,6 +22,7 @@ sources:
       - name: product_2
       - name: referral_c
       - name: partner_relationship_c
+      - name: quote
 
     freshness:
       warn_after: { count: 24, period: hour }
