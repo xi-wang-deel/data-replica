@@ -12,7 +12,7 @@ view: front_deel__messages {
 ## Owner:'HANNAH_WEBB' ;;
 ## Created date:02/26/24;;
 ## Updated date:02/26/24;;
-## Description:' "Fact Front Messages" is on a message level. ';;
+## Description:' "Front Messages" is on a message level. ';;
 
 #}
 
@@ -66,6 +66,12 @@ view: front_deel__messages {
     description: "Unique Identifier of the teammate that was last assigned to the linked conversation."
   }
 
+  dimension: onboarding_case_id {
+    type: string
+    sql: ${TABLE}.onboarding_case_id ;;
+    description: "For messages related to an onboarding case, unique identifier of the onboarding case. Formed using 'first_message_in_onboarding_case_id' and 'last_message_in_onboarding_case_id'"
+  }
+
   dimension: message_type {
     type: string
     sql: ${TABLE}.message_type ;;
@@ -84,6 +90,12 @@ view: front_deel__messages {
     description: "Direction of message; outbound or inbound"
   }
 
+  dimension: message_from_email {
+    type: string
+    sql: ${TABLE}.message_from_email ;;
+    description: "Email address that the message has been sent from"
+  }
+
   dimension: attachment_count {
     type: number
     sql: ${TABLE}.attachment_count ;;
@@ -100,6 +112,12 @@ view: front_deel__messages {
     type: number
     sql: ${TABLE}.business_hours_since_previous_incoming_message ;;
     description: "Only relevant for outbound messages: business hours since previous inbound message was sent (excluding weekend days)"
+  }
+
+  dimension: message_recipient_count {
+    type: number
+    sql: ${TABLE}.message_recipient_count ;;
+    description: "Count of recipients of the message"
   }
 
   dimension: first_message_in_conversation {
