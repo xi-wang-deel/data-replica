@@ -13,3 +13,4 @@ sources:
       - name: requestforinformations
       - name: transactions
       - name: users
+      - name: card_issuers

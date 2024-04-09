@@ -377,6 +377,10 @@ models:
         description: |
           {{ doc("int_deel_card_transactions__irs_description") }}
 
+      - name: card_issuer
+        description: |
+          {{ doc("stg_deel_cards__card_issuers__issuer") }}
+
       - name: transaction_amount
         description: |
           {{ doc("stg_deel_cards__transactions__transaction_amount") }}
