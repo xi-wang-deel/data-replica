@@ -75,6 +75,10 @@ models:
         description: |
           {{ doc("treasury_dim_treasury_account__name") }}
 
+      - name: name
+        description: |
+          {{ doc("treasury_dim_treasury_account__account_deel_group") }}                    
+
       - name: opening_date
         description: |
           {{ doc("treasury_dim_treasury_account__opening_date") }}

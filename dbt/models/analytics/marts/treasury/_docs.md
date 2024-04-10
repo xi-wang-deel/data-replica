@@ -71,6 +71,10 @@ Unique identifier for the routing number
 Account internal name
 {% enddocs %}
 
+{% docs treasury_dim_treasury_account__account_deel_group %}
+Describes if financial account name is: roots, legalpad, zeitgold, capbase or deel 
+{% enddocs %}
+
 {% docs treasury_dim_treasury_account__opening_date %}
 Timestamp with the account opening date
 {% enddocs %}
