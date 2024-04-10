@@ -1365,6 +1365,30 @@ dimension_group: sla_start_timer{
     description: "Reporter Direct Manager Name defined in the Deel platform"
   }
 
+  dimension: account_owner_department {
+    label: "Account Owner Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_department ;;
+    description: "Account Owner Department defined in the Deel platform"
+  }
+
+  dimension: account_owner_direct_manager_email {
+    label: "Account Owner Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_direct_manager_email ;;
+    description: "Account Owner Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: account_owner_direct_manager_name {
+    label: "Account Owner Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_direct_manager_name ;;
+    description: "Account Owner Direct Manager Name defined in the Deel platform"
+  }
+
 ######################
 #---   SLAs       --#
 ######################
