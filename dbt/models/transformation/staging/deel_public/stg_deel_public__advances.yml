@@ -63,6 +63,18 @@ models:
         description: |
           {{ doc("stg_deel_public__advances__tos_version") }}
 
+      - name: exchange_currency
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_currency") }}
+
+      - name: advance_amount_bucket
+        description: |
+          {{ doc("stg_deel_public__advances__advance_amount_bucket") }}
+
+      - name: origin
+        description: |
+          {{ doc("stg_deel_public__advances__origin") }}
+
       - name: limit_amount
         description: |
           {{ doc("stg_deel_public__advances__limit_amount") }}
@@ -82,6 +94,14 @@ models:
       - name: discount_amount
         description: |
           {{ doc("stg_deel_public__advances__discount_amount") }}
+
+      - name: exchange_amount
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_amount") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_rate") }}
 
       - name: _fivetran_deleted
         description: |
@@ -122,15 +142,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_public__advances___fivetran_synced") }}
-
-      - name: exchange_currency
-        description: |
-          {{ doc("stg_deel_public__advances__exchange_currency") }}
-
-      - name: exchange_amount
-        description: |
-          {{ doc("stg_deel_public__advances__exchange_amount") }}
-
-      - name: exchange_rate
-        description: |
-          {{ doc("stg_deel_public__advances__exchange_rate") }}

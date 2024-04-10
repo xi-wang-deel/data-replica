@@ -32,8 +32,15 @@ with final as (
             when advanceamount <= 2500 then '6. 1501-2500'
             when advanceamount <= 3000 then '7. 2501-3000'
             when advanceamount <= 4000 then '8. 3001-4000'
-            else '9. 4001+'
+            when advanceamount <= 5000 then '9. 4001-5000'
+            when advanceamount <= 6000 then '10. 5001-6000'
+            when advanceamount <= 7000 then '11. 6001-7000'
+            when advanceamount <= 8000 then '12. 7001-8000'
+            when advanceamount <= 9000 then '13. 8001-9000'
+            when advanceamount <= 10000 then '14. 9001-10000'
+            else '15. 10001+'
         end as advance_amount_bucket,
+        origin,
         -- Numerics
         limit_amount,
         purchasedamount as purchased_amount,

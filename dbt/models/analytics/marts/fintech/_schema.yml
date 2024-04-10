@@ -57,7 +57,11 @@ models:
 
       - name: advance_amount_bucket
         description: |
-          {{ doc("int_deel_advances__advance_amount_bucket") }}
+          {{ doc("stg_deel_public__advances__advance_amount_bucket") }}
+
+      - name: origin
+        description: |
+          {{ doc("stg_deel_public__advances__origin") }}
 
       - name: out_of_limit_bucket
         description: |
@@ -70,6 +74,10 @@ models:
       - name: custom_status
         description: |
           {{ doc("int_deel_advances__custom_status") }}
+
+      - name: exchange_currency
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_currency") }}
 
       - name: advance_amount
         description: |
@@ -142,6 +150,14 @@ models:
       - name: fx_revenue_usd
         description: |
           {{ doc("int_deel_advances__fx_revenue_usd") }}
+
+      - name: exchange_amount
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_amount") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_rate") }}
 
       - name: is_overdue_for_over_2_days
         description: |
@@ -235,17 +251,6 @@ models:
         description: |
           {{ doc("int_deel_advances_repaid_by_failed_invoices__failed_invoice_ids") }}
 
-      - name: exchange_currency
-        description: |
-          {{ doc("stg_deel_public__advances__exchange_currency") }}
-
-      - name: exchange_amount
-        description: |
-          {{ doc("stg_deel_public__advances__exchange_amount") }}
-
-      - name: exchange_rate
-        description: |
-          {{ doc("stg_deel_public__advances__exchange_rate") }}
 
   - name: fact_advance_eligibility_intervals
     description: |
