@@ -2463,6 +2463,18 @@ models:
         description: |
           {{ doc("fact_jira_issues__reporter_direct_manager_name") }}
 
+      - name: account_owner_department
+        description: |
+          {{ doc("fact_jira_issues__account_owner_department") }}
+
+      - name: account_owner_direct_manager_email
+        description: |
+          {{ doc("fact_jira_issues__account_owner_direct_manager_email") }}
+
+      - name: account_owner_direct_manager_name
+        description: |
+          {{ doc("fact_jira_issues__account_owner_direct_manager_name") }}
+
       - name: assignees
         description: |
           {{ doc("fact_jira_issues__assignees") }}

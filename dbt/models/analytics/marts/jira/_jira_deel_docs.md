@@ -484,6 +484,18 @@ Reporter Direct Manager email defined in the Deel platform
 Reporter Direct Manager Name defined in the Deel platform
 {% enddocs %}
 
+{% docs fact_jira_issues__account_owner_department %}
+Account Owner Department defined in the Deel platform
+{% enddocs %}
+
+{% docs fact_jira_issues__account_owner_direct_manager_email %}
+Account Owner Direct Manager email defined in the Deel platform
+{% enddocs %}
+
+{% docs fact_jira_issues__account_owner_direct_manager_name %}
+Account Owner Direct Manager Name defined in the Deel platform
+{% enddocs %}
+
 {% docs fact_jira_issues__assignees %}
 Array containing all ever users assigned to the issue at any point in time
 {% enddocs %}
