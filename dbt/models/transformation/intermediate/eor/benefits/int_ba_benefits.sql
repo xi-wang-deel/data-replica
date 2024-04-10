@@ -218,6 +218,7 @@ final as (
         ba_contract_benefits.employee_coverage_cost,
         ba_contract_benefits.dependents_coverage_cost,
         ba_contract_benefits.employee_total_contribution,
+        ba_contract_benefits.employee_total_contribution + ba_contract_benefits.client_total_contribution as total_annual_contribution,
         ba_contract_benefits.employee_contribution_value,
         ba_contract_benefits.employee_max_contribution,
         ba_contract_benefits.employee_min_contribution,

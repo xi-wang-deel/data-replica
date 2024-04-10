@@ -3,13 +3,13 @@ version: 2
 models:
   - name: stg_deel_wiki__conversation_content
     description: |
-      Data Owner: Isin Pesch, Contractor Data Team
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
 
-      Dev Owner: Aviv Haim | Knowledge Base - Insights Dev Team
+      Dev Owner: Aviv Haim, Knowledge Base - Insights Dev Team
 
-      Slack Channel ID: C0609TD9C6N
+      Slack Channel ID: C05BE04PLTF
 
-      Description: This table shows the content of conversations in Deel IQ.
+      Model Description: This table shows the content of conversations on Deel AI.
 
     columns:
       - name: conversation_content_id

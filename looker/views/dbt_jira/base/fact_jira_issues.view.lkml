@@ -358,6 +358,15 @@ view: fact_jira_issues {
     description: "The email address of the user. Depending on the user’s privacy setting, this may be returned as null."
   }
 
+  dimension: clients_email {
+    type: string
+    sql: ${TABLE}.clients_email ;;
+    description: "Service Desk: Clients Email -
+    label: Clients Email -
+    Source: JIRA  -customfield_10198-
+    Business Owner: ."
+  }
+
   dimension: sla_start_timer_category {
     type: string
     label: "SLA Started at Category"
@@ -1354,6 +1363,30 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.reporter_direct_manager_name ;;
     description: "Reporter Direct Manager Name defined in the Deel platform"
+  }
+
+  dimension: account_owner_department {
+    label: "Account Owner Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_department ;;
+    description: "Account Owner Department defined in the Deel platform"
+  }
+
+  dimension: account_owner_direct_manager_email {
+    label: "Account Owner Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_direct_manager_email ;;
+    description: "Account Owner Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: account_owner_direct_manager_name {
+    label: "Account Owner Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_direct_manager_name ;;
+    description: "Account Owner Direct Manager Name defined in the Deel platform"
   }
 
 ######################
@@ -3212,6 +3245,16 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
   }
 
+  dimension: trend_analysis_category {
+    type: string
+    label: "Trend analysis category"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.trend_analysis_category ;;
+    description: "RR Project: Trend analysis category  -
+    Source: JIRA customfield_14450 -
+    Business Owner: Jaafar Al Tell"
+  }
+
 ################################
 #  PRODUCT FEEDBACK DIMENSIONS  #
 ################################
@@ -3490,6 +3533,28 @@ dimension_group: sla_start_timer{
     description: "Product Feedback Project: Sub-category per PM -
     label: Sub-category per PM -
     Source: JIRA  -customfield_14009 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pf_exception_triggered {
+    type: string
+    label: "PF Exception triggered"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.pf_exception_triggered ;;
+    description: "Product Feedback Project: PF Exception triggered -
+    label: PF Exception triggered -
+    Source: JIRA  -customfield_14672 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pf_impact_calculation {
+    type: string
+    label: "Impact Calculation"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.pf_impact_calculation ;;
+    description: "Product Feedback Project: Impact Calculation-
+    label: Impact Calculation -
+    Source: JIRA  -customfield_14673 -
     Business Owner: ivan.ivanko@deel.com."
   }
 
@@ -4317,5 +4382,62 @@ dimension_group: sla_start_timer{
     Source: JIRA  -customfield_14422 -
     Business Owner: ivan.ivanko@deel.com."
   }
+
+  dimension: pci_incentive_source {
+    type: string
+    label: "Incentive Source"
+    group_label: "Product Customer Interview"
+    sql: ${TABLE}.pci_incentive_source ;;
+    description: "Product Customer Incentive Source -
+    label: Incentive Source -
+    Source: JIRA  -customfield_14639 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pci_product_client_is_using {
+    type: string
+    label: "Product client is using"
+    group_label: "Product Customer Interview"
+    sql: ${TABLE}.pci_product_client_is_using ;;
+    description: "Product Customer Interview Project: Product client is using -
+    label: PCI - Product client is using -
+    Source: JIRA  -customfield_14665 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pci_marketing_question_1 {
+    type: string
+    label: "Marketing question 1"
+    group_label: "Product Customer Interview"
+    sql: ${TABLE}.pci_marketing_question_1 ;;
+    description: "Product Customer Interview Project: PCI - Marketing question 1 -
+    label: PCI - Marketing question 1 -
+    Source: JIRA  -customfield_14669 -
+    Business Owner: ivan.ivanko@deel.com."
+    }
+
+  dimension: pci_marketing_question_2 {
+    type: string
+    label: "Marketing question 2"
+    group_label: "Product Customer Interview"
+    sql: ${TABLE}.pci_marketing_question_2 ;;
+    description: "Product Customer Interview Project: PCI - Marketing question 2 -
+    label: PCI - Marketing question 2 -
+    Source: JIRA  -customfield_14670 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pci_marketing_question_3 {
+    type: string
+    label: "Marketing question 3"
+    group_label: "Product Customer Interview"
+    sql: ${TABLE}.pci_marketing_question_3 ;;
+    description: "Product Customer Interview Project: PCI - Marketing question 3 -
+    label: PCI - Marketing question 3 -
+    Source: JIRA  -customfield_14671 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+
 
 }

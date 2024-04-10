@@ -94,6 +94,20 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."PRODUCT_NAME" ;;
   }
 
+  dimension: quantity_first_pay_cycle {
+    description: "Dimension for Line Item Quantity First Pay Cycle"
+    hidden: yes
+    type: number
+    sql: ${TABLE}."LINE_ITEM_QUANTITY_FIRST_PAY_CYCLE" ;;
+  }
+
+  dimension: stage_name {
+    type: string
+    hidden:  yes
+    description: "Opportunity Stage Name"
+    sql: ${salesforce_opportunities.stage_name} ;;
+  }
+
   measure: line_item_quantity {
     type: sum
     sql: ${TABLE}."LINE_ITEM_QUANTITY" ;;

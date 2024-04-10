@@ -125,7 +125,7 @@ view: +tickets {
   }
 
   set: score_detail {
-    fields: [ticket_link , created_date, status, csat_source, cohere_channel, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback, csat_resolved_question_answer, csat_reconnect_question_answer ]
+    fields: [ticket_link , created_date, status, csat_source, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback]
   }
 
   set: response_detail {
@@ -4795,101 +4795,101 @@ view: +tickets {
 
 ###########   CSATS    ######################
 
-  measure: csat_resolved_question_answer_yes {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_resolved_question_answer: "Yes"]
-    drill_fields: [score_detail*]
-  }
+# measure: csat_resolved_question_answer_yes {
+#   group_label: "CX CSAT"
+#   type: count
+#   filters: [csat_resolved_question_answer: "Yes"]
+#   drill_fields: [score_detail*]
+# }
 
-  measure: csat_resolved_question_answer_no {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_resolved_question_answer: "No"]
-    drill_fields: [score_detail*]
-  }
+# measure: csat_resolved_question_answer_no {
+#   group_label: "CX CSAT"
+#   type: count
+#   filters: [csat_resolved_question_answer: "No"]
+#   drill_fields: [score_detail*]
+# }
 
-  measure: csat_resolved_question_answer_offered {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_resolved_question_seen: "Yes"]
-    drill_fields: [score_detail*]
-  }
+# measure: csat_resolved_question_answer_offered {
+#   group_label: "CX CSAT"
+#   type: count
+#   filters: [csat_resolved_question_seen: "Yes"]
+#   drill_fields: [score_detail*]
+# }
 
-  measure: csat_resolved_rate {
-    group_label: "CX CSAT"
-    label: " CSAT Resolved Rate"
-    value_format: "0.00\%"
-    type: number
-    sql:(${csat_resolved_question_answer_yes}+${csat_resolved_question_answer_no})/nullif(${csat_resolved_question_answer_offered},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Answered / Total Offered"
-  }
+# measure: csat_resolved_rate {
+#   group_label: "CX CSAT"
+#   label: " CSAT Resolved Rate"
+#   value_format: "0.00\%"
+#   type: number
+#   sql:(${csat_resolved_question_answer_yes}+${csat_resolved_question_answer_no})/nullif(${csat_resolved_question_answer_offered},0) * 100 ;;
+#   drill_fields: [score_detail*]
+#   description: "Answered / Total Offered"
+# }
 
-  measure: csat_reconnect_question_answer_yes {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_reconnect_question_answer: "Yes"]
-    drill_fields: [score_detail*]
-  }
+# measure: csat_reconnect_question_answer_yes {
+#   group_label: "CX CSAT"
+#   type: count
+#   filters: [csat_reconnect_question_answer: "Yes"]
+#   drill_fields: [score_detail*]
+# }
 
-  measure: csat_reconnect_question_answer_no {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_reconnect_question_answer: "No"]
-    drill_fields: [score_detail*]
-  }
+# measure: csat_reconnect_question_answer_no {
+#   group_label: "CX CSAT"
+#   type: count
+#   filters: [csat_reconnect_question_answer: "No"]
+#   drill_fields: [score_detail*]
+# }
 
-  measure: csat_reconnect_question_answer_offered {
-    group_label: "CX CSAT"
-    type: count
-    filters: [csat_reconnect_question_seen: "Yes"]
-    drill_fields: [score_detail*]
-  }
+# measure: csat_reconnect_question_answer_offered {
+#   group_label: "CX CSAT"
+#   type: count
+#   filters: [csat_reconnect_question_seen: "Yes"]
+#   drill_fields: [score_detail*]
+# }
 
-  measure: csat_reconnect_rate {
-    group_label: "CX CSAT"
-    label: " CSAT reconnect Rate"
-    value_format: "0.00\%"
-    type: number
-    sql:(${csat_reconnect_question_answer_yes}+${csat_reconnect_question_answer_no})/nullif(${csat_reconnect_question_answer_offered},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Answered / Total Offered"
-  }
+# measure: csat_reconnect_rate {
+#   group_label: "CX CSAT"
+#   label: " CSAT reconnect Rate"
+#   value_format: "0.00\%"
+#   type: number
+#   sql:(${csat_reconnect_question_answer_yes}+${csat_reconnect_question_answer_no})/nullif(${csat_reconnect_question_answer_offered},0) * 100 ;;
+#   drill_fields: [score_detail*]
+#   description: "Answered / Total Offered"
+# }
 
-  measure: csat_cohere_offered {
-    group_label: "CX CSAT"
-    type: count
-    filters: [cohere_csat_status: "Offered"]
-    drill_fields: [score_detail*]
-  }
+# measure: csat_cohere_offered {
+#   group_label: "CX CSAT"
+#   type: count
+#   filters: [cohere_csat_status: "Offered"]
+#   drill_fields: [score_detail*]
+# }
 
-  measure: csat_cohere_replied {
-    group_label: "CX CSAT"
-    type: count
-    filters: [cohere_csat_status: "Replied"]
-    drill_fields: [score_detail*]
-  }
+# measure: csat_cohere_replied {
+#   group_label: "CX CSAT"
+#   type: count
+#   filters: [cohere_csat_status: "Replied"]
+#   drill_fields: [score_detail*]
+# }
 
-  measure: csat_cohere_repsonse_rate {
-    group_label: "CX CSAT"
-    label: "CSAT Cohere Response Rate"
-    value_format: "0.00\%"
-    type: number
-    sql:(${csat_cohere_replied})/nullif(${csat_cohere_replied}+ ${csat_cohere_offered},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Answered / Total Offered"
-  }
+# measure: csat_cohere_repsonse_rate {
+#   group_label: "CX CSAT"
+#   label: "CSAT Cohere Response Rate"
+#   value_format: "0.00\%"
+#   type: number
+#   sql:(${csat_cohere_replied})/nullif(${csat_cohere_replied}+ ${csat_cohere_offered},0) * 100 ;;
+#   drill_fields: [score_detail*]
+#   description: "Answered / Total Offered"
+# }
 
-  measure: csat_overall_response_rate {
-    group_label: "CX CSAT"
-    label: " CSAT Overall Response Rate"
-    value_format: "0.00\%"
-    type: number
-    sql:${csat_cohere_replied}/nullif(${csat_resolved_question_answer_offered}-${csat_reconnect_question_answer_yes},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "CSAT Cohere Response Rate / ( CSAT Resolved Question Total Offered - CSAT Reconnect answered 'Yes') * 100"
-  }
+# measure: csat_overall_response_rate {
+#   group_label: "CX CSAT"
+#   label: " CSAT Overall Response Rate"
+#   value_format: "0.00\%"
+#   type: number
+#   sql:${csat_cohere_replied}/nullif(${csat_resolved_question_answer_offered}-${csat_reconnect_question_answer_yes},0) * 100 ;;
+#   drill_fields: [score_detail*]
+#   description: "CSAT Cohere Response Rate / ( CSAT Resolved Question Total Offered - CSAT Reconnect answered 'Yes') * 100"
+# }
 
   measure: avg_minutes_to_first_status_update {
     type: average

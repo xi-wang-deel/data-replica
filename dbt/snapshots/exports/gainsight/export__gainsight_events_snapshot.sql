@@ -42,7 +42,7 @@
             ct.contract_termination_id as tech_id,
             fc.contract_oid,
             fc.country,
-            fc.contractor_profile_id,
+            fc.worker_profile_id as contractor_profile_id,
             ct.termination_reason,
             fc.completion_date,
             ct.is_addressable,

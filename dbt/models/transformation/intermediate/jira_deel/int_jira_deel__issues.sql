@@ -805,7 +805,8 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_arr,
         try_to_number(aifhf.opsf_org_id) as opsf_org_id,
         aifhf.opsf_admin_org_link,
-        aifhf.opsf_account_owner_manager,
+        user4.user_name as opsf_account_owner_manager,
+        user4.email as opsf_account_owner_email,
         aifhf.opsf_vitally_note_link,
         aifhf.opsf_escalation_outcome,
         aifhf.opsf_employee_full_name,
@@ -1279,6 +1280,8 @@ final as ( -- final to combine all CTEs
             on ilspr.issue_id = last_comment.issue_id
         left join sla_starting_timer as slast
             on ilspr.issue_id = slast.issue_id
+        left join jira_user as user4
+            on aifhf.opsf_account_owner_manager = user4.id
 )
 
 select *

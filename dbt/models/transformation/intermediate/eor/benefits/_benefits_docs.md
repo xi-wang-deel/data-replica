@@ -299,3 +299,7 @@
 {% docs int_ba_benefits__updated_at %}
 "Timestamp when record was last updated."
 {% enddocs %}
+
+{% docs int_ba_benefits__total_annual_contribution %}
+"Total annual contribution calculated as employee total contribution + client total contribution."
+{% enddocs %}

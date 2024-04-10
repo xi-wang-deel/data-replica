@@ -171,6 +171,7 @@ final as (
         issues.decline_reason,
         issues.assigned_region_legal,
         issues.contractor_email,
+        issues.clients_email,
         issues.sla_starting_timer_category,
         issues.team_owning_the_request,
         issues.oshd_tier,
@@ -326,6 +327,7 @@ final as (
         issues.pf_product_category_per_pm,
         issues.pf_product_subcategory_per_pm,
         issues.pf_exception_triggered,
+        issues.pf_impact_calculation,
         issues.pci_interview_type,
         issues.pci_product_vertical,
         issues.pci_product_team_list,
@@ -348,6 +350,7 @@ final as (
         issues.pci_marketing_question_1,
         issues.pci_marketing_question_2,
         issues.pci_marketing_question_3,
+        issues.pci_incentive_source,
         issues.pf_reporter_team,
         issues.pf_product_team,
         issues.pf_closed_lost_deal_link,
@@ -456,6 +459,9 @@ final as (
         report_org.department as reporter_department,
         report_org.manager_deel_work_email as reporter_direct_manager_email,
         report_org.manager_name as reporter_direct_manager_name,
+        account_owner_org.department as account_owner_department,
+        account_owner_org.manager_deel_work_email as account_owner_direct_manager_email,
+        account_owner_org.manager_name as account_owner_direct_manager_name,
         agg_epics_childs.assignees,
         case
             when
@@ -536,6 +542,7 @@ final as (
         issues.rr_number_of_due_date_extensions,
         issues.rr_score_accuracy,
         issues.rr_quality_of_context,
+        issues.trend_analysis_category,
         issues.count_linked_hoesd_issues,
         issues.opsf_nps_score,
         issues.opsf_arr,
@@ -653,6 +660,8 @@ final as (
             on issues.assignee_email = assig_org.deel_work_email
         left join {{ ref('int_deel_engage_deel_org_chart') }} as report_org
             on issues.reporter_email = report_org.deel_work_email
+        left join {{ ref('int_deel_engage_deel_org_chart') }} as account_owner_org
+            on issues.opsf_account_owner_email = account_owner_org.deel_work_email
         left join zd_escalated_domain as zd_domain
             on issues.issue_id = zd_domain.jira_issue_id
         left join core_ops_slas as core_ops_slas

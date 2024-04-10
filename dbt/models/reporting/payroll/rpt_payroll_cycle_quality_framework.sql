@@ -632,13 +632,13 @@ quality_join as (
         left join payroll_process_concat as cc
             on rpt.payroll_event_id = cc.payroll_event_id
         left join accuracy_status as a
-            on p.payroll_event_id = a.payroll_event_id
+            on rpt.payroll_event_id = a.payroll_event_id
         left join g2n_status as g2n
             on rpt.payroll_event_id = g2n.payroll_event_id
         left join last_pcc as pcc
-            on p.payroll_event_id = pcc.payroll_event_id
+            on rpt.payroll_event_id = pcc.payroll_event_id
         left join last_pcc_error as er
-            on p.payroll_event_id = er.payroll_event_id
+            on rpt.payroll_event_id = er.payroll_event_id
         left join qa_flags as qa
             on rpt.payroll_event_id = qa.payroll_event_id
         left join {{ ref('fact_payroll_cycles') }} as pc

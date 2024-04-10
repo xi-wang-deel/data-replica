@@ -607,9 +607,6 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__name") }}
 
-      - name: employee_or_contractor_name
-        description: |
-
       - name: job_title_name
         description: |
           {{ doc("stg_deel_public__contract__job_title_name") }}
@@ -806,9 +803,9 @@ models:
         description: |
           {{ doc("int_contracts__is_premium") }}
 
-      - name: is_latest_contract_for_contractor
+      - name: is_latest_contract_for_worker
         description: |
-          {{ doc("int_contracts__is_latest_contract_for_contractor") }}
+          {{ doc("int_contracts__is_latest_contract_for_worker") }}
 
       - name: may_have_equity
         description: |
@@ -890,10 +887,6 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
 
-      - name: contractor_signed_at_updated_date
-        description: |
-          {{ doc("int_contracts__contractor_signed_at_updated_date") }}
-
       - name: signed_completion_date
         description: |
           {{ doc("stg_deel_public__contract__signed_completion_date") }}
@@ -922,13 +915,13 @@ models:
         description: |
           {{ doc("int_contracts__ic_paid_work_last_complete_month") }}
 
-      - name: contractor_invited_at
+      - name: ic_contractor_invited_at
         description: |
-          {{ doc("int_contracts__contractor_invited_at") }}
+          {{ doc("int_contracts__ic_contractor_invited_at") }}
 
-      - name: client_invited_at
+      - name: ic_client_invited_at
         description: |
-          {{ doc("int_contracts__client_invited_at") }}
+          {{ doc("int_contracts__ic_client_invited_at") }}
 
       - name: first_sign
         description: |
@@ -1415,10 +1408,6 @@ models:
       - name: client_profile_id
         description: |
           {{ doc("stg_deel_public__contract__client_profile_id") }}
-
-      - name: contractor_profile_id
-        description: |
-          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
 
       - name: eor_id
         description: |

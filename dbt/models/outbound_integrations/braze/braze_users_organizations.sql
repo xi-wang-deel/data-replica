@@ -93,7 +93,7 @@ eor_contracts as (
 
 contractor_contracts as (
     select
-        contractor_profile_id,
+        worker_profile_id as contractor_profile_id,
         count(*) as num_active_contracts
     from
         base_contracts

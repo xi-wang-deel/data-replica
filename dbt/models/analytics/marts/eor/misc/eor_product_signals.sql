@@ -135,6 +135,7 @@ signal_5 as (
             on
                 c.organization_id = pre.organization_id
                 and c.activated_at = pre.first_creation_date
+    where datediff('day', c.activated_at, current_date) = 1
     group by 1, 2, 3
 ),
 

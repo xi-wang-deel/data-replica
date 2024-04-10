@@ -634,6 +634,18 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: total_monthly_allowance {
+    type: number
+    sql: ${TABLE}.total_monthly_allowance ;;
+    description: "Total recurring monthly allowance received in contract currency."
+  }
+
+  dimension: total_non_recurring_allowance {
+    type: number
+    sql: ${TABLE}.total_non_recurring_allowance ;;
+    description: "Total non-recurring (one-off) allowance ever received in contract currency."
+  }
+
   dimension: is_internal {
     type: yesno
     sql: ${TABLE}.is_internal ;;

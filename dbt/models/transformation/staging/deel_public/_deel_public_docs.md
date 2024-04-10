@@ -3638,6 +3638,10 @@ Id of the ContractBenefitDependent.
 Id of the dependent
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_contract_benefit_dependents__dependent_benefit_amount %}
+Dependent Benefit Amount
+{% enddocs %}
+
 # stg_deel_public__ba_benefit_dependents
 
 {% docs  stg_deel_public__ba_benefit_dependents__beneficiary_type %}
@@ -4066,6 +4070,18 @@ version of the limit calculation strategy used
 version of the terms of service the user accepted to request the Advance
 {% enddocs %}
 
+{% docs stg_deel_public__advances__exchange_currency %}
+Target currency for amount exchange from USD
+{% enddocs %}
+
+{% docs stg_deel_public__advances__advance_amount_bucket %}
+Advance amount bucket label, e.g. 1001-2000, etc
+{% enddocs %}
+
+{% docs stg_deel_public__advances__origin %}
+origin identifier of creation, for analytics purposes
+{% enddocs %}
+
 {% docs stg_deel_public__advances__limit_amount %}
 maximum advance amount that was available at the moment of request
 {% enddocs %}
@@ -4084,6 +4100,14 @@ Rate of cost of the advance
 
 {% docs stg_deel_public__advances__discount_amount %}
 Total cost of the advance for the user in contract's currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__exchange_amount %}
+Amount after exchange from USD into target currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__exchange_rate %}
+Exchange rate from USD to target currency
 {% enddocs %}
 
 {% docs stg_deel_public__advances__agreed_at %}
@@ -4124,18 +4148,6 @@ Whether or not the record has been deleted via Fivetran
 
 {% docs stg_deel_public__advances___fivetran_synced %}
 Timestamp when the record was synced via Fivetran
-{% enddocs %}
-
-{% docs stg_deel_public__advances__exchange_currency %}
-Target currency for amount exchange from USD
-{% enddocs %}
-
-{% docs stg_deel_public__advances__exchange_amount %}
-Amount after exchange from USD into target currency
-{% enddocs %}
-
-{% docs stg_deel_public__advances__exchange_rate %}
-Exchange rate from USD to target currency
 {% enddocs %}
 
 

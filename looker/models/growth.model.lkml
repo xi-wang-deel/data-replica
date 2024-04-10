@@ -363,13 +363,13 @@ explore: salesforce_opportunity_line_items {
     sql_on: ${salesforce_accounts.account_billing_country_name} = ${dim_country.country} ;;
   }
   join: account_owner_current {
-    view_label: "User: Account Owner - Current"
+    view_label: "Users"
     from: salesforce_users
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner_current.user_id} ;;
   }
   join: opportunity_owner_current {
-    view_label: "User: Opportunity Owner - Current"
+    view_label: "Users"
     from: salesforce_users
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id};;

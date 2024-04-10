@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
-    tags = ['bi_daily']
+    tags = ['hourly']
 ) }}
 
 with balances as (

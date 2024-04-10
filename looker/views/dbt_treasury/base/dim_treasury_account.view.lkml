@@ -12,7 +12,7 @@ view: dim_treasury_account {
 
 ## Owner:'HENRIQUE_MIYAMOTO' ;;
 ## Created date:01/24/24;;
-## Updated date:01/24/24;;
+## Updated date:04/09/24;;
 ## Description:'TMS financial accounts';;
 
 #}
@@ -133,6 +133,12 @@ view: dim_treasury_account {
     type: string
     sql: ${TABLE}.name ;;
     description: "Account internal name"
+  }
+
+  dimension: account_deel_group {
+    type: string
+    sql: ${TABLE}.account_deel_group ;;
+    description: "Describes if financial account name is: roots, legalpad, zeitgold, capbase or deel"
   }
 
   dimension: total_transactions {
