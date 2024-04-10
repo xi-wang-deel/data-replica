@@ -305,4 +305,4 @@ from
         on withd.withdrawer_profile_id = adt.profile_id
 where
     prof.domain not in ('deel', 'letsdeel')
-    and adt.is_deeler != true
+    and coalesce(adt.is_deeler, false) = false
