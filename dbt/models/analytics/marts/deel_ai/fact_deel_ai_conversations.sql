@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     schema = 'deel_ai',
-    tags = ['daily']
+    tags = ['bi_daily']
   )
 }}
 
@@ -15,7 +15,7 @@ select
     c.conversation_id,
     {{ dbt_utils.generate_surrogate_key(['cc.conversation_content_id', 'c.conversation_id']) }} as conversation_pk_id,
     c.organization_id,
-    c.user_ref as user_id,
+    c.user_id,
     c.profile_id,
     -- Strings
     cc.question,
