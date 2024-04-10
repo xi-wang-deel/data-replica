@@ -80,6 +80,12 @@ view: fact_deel_ai_users_activity {
     description: "User category who initiated the conversation. // client, employee, internal, unknown (profile_type was added in Feb 2024 and there were no values before that. Unknown refers to a deel user could be an employee or client)"
   }
 
+  dimension: worker_type {
+    type: string
+    sql: ${TABLE}.worker_type ;;
+    description: "Type of the worker associated with the user profile."
+  }
+
   dimension: is_active_today {
     type: yesno
     sql: ${TABLE}.is_active_today ;;
