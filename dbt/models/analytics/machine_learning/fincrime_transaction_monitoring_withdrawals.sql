@@ -258,7 +258,6 @@ admin_tags as (
 )
 
 select
-    adt.is_deeler,
     withd.withdrawal_id,
     withd.withdrawer_profile_id,
     withd.payment_method,
@@ -306,4 +305,4 @@ from
         on withd.withdrawer_profile_id = adt.profile_id
 where
     prof.domain not in ('deel', 'letsdeel')
-    and adt.is_deeler = false
+    and adt.is_deeler != true

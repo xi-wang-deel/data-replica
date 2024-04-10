@@ -268,4 +268,4 @@ from client_for_contractor_pay_ins_last_month as mai
     left join admin_tags as adtcl
         on mai.client_id = adtcl.profile_id
 where
-    adtcl.is_deeler = false
+    adtcl.is_deeler != true
