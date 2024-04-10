@@ -141,6 +141,12 @@ view: fact_cards {
     sql: ${TABLE}."IS_IRS_REPORTABLE" ;;
   }
 
+  dimension: card_issuer {
+    type: string
+    sql: ${TABLE}."CARD_ISSUER" ;;
+    description: "Card issuer. E.g. NIUM, AWX, etc"
+  }
+
   measure: total_transactions {
     type: sum
     sql: case
