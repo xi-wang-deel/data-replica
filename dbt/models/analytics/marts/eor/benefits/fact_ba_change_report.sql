@@ -56,14 +56,17 @@ with final as (
         -- Numerics
         coalesce(pii.salary, ben.salary) as salary,
         ben.employee_period_contribution,
+        ben.client_total_contribution,
         ben.employee_total_contribution,
         ben.employee_contribution_value,
         ben.contribution_period,
         ben.client_period_contribution,
         ben.total_period_contribution,
+        ben.total_annual_contribution,
         ben.client_employee_contribution_value,
         ben.client_dependent_contribution_value,
         ben.beneficiary_amount,
+        ben.dependent_benefit_amount,
 
         -- Booleans
         ben.is_full_time_student,

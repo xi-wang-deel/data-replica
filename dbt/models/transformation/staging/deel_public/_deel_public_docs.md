@@ -3638,6 +3638,10 @@ Id of the ContractBenefitDependent.
 Id of the dependent
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_contract_benefit_dependents__dependent_benefit_amount %}
+Dependent Benefit Amount
+{% enddocs %}
+
 # stg_deel_public__ba_benefit_dependents
 
 {% docs  stg_deel_public__ba_benefit_dependents__beneficiary_type %}

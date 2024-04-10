@@ -26,3 +26,7 @@ models:
       - name: ba_contract_benefit_id
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__ba_contract_benefit_id") }}
+
+      - name: dependent_benefit_amount
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefit_dependents__dependent_benefit_amount") }}

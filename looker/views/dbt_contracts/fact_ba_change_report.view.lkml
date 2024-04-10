@@ -289,12 +289,21 @@ view: fact_ba_change_report {
   }
 
   dimension: employee_total_contribution {
+    label: "Employee Annual Contribution"
     type: number
     sql: ${TABLE}.employee_total_contribution ;;
     description: "This is the anual value the employee committed to pay for the benefit. This total is the result of adding all employee periodical contributions over a full year duration."
   }
 
+  dimension: client_total_contribution {
+    label: "Client Annual Contribution"
+    type: number
+    sql: ${TABLE}.client_total_contribution ;;
+    description: "This is the anual value the client committed to pay for the benefit. This total is the result of adding all employee periodical contributions over a full year duration."
+  }
+
   dimension: employee_contribution_value {
+    label: "Employee Benefit Amount"
     type: number
     sql: ${TABLE}.employee_contribution_value ;;
     description: "Value contribution of employee"
@@ -457,6 +466,18 @@ view: fact_ba_change_report {
     type:  string
     sql: ${TABLE}.employee_selected_provider_currency ;;
     description: "Plan cost currency configured for a provider selected by employee."
+  }
+
+  dimension: total_annual_contribution {
+    type:  number
+    sql: ${TABLE}.total_annual_contribution ;;
+    description: "Total annual contribution calculated as employee total contribution + client total contribution."
+  }
+
+  dimension: dependent_benefit_amount {
+    type:  number
+    sql: ${TABLE}.dependent_benefit_amount ;;
+    description: "Dependent benefit amount"
   }
 
 #}
