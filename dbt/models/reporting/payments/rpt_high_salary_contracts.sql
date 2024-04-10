@@ -21,7 +21,7 @@ enriched_contracts as (
     select
         fc.contract_id,
         fc.contract_oid,
-        fc.employee_or_contractor_name,
+        fc.worker_name as employee_or_contractor_name,
         fc.job_title_name as job_title,
         o.name as organization_name,
         fc.country as employment_country,

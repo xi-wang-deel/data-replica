@@ -16,7 +16,7 @@ with contractor_profiles as (
         max(contractors_client.client_profile_id) is not null as is_contractor_client
 
     from {{ ref('fact_contracts_activity') }} as contracts
-        left join {{ ref('int_contracts') }} as contractors_client
+        left join {{ ref('stg_deel_public__contract') }} as contractors_client
             on contracts.contractor_profile_id = contractors_client.client_profile_id
     where
         contracts.contract_type_main = 'ic'
@@ -27,7 +27,7 @@ with contractor_profiles as (
 
 active_contracts as (
     select
-        contractor_profile_id,
+        worker_profile_id as contractor_profile_id,
         listagg(distinct contract_oid, ', ') within group (order by contract_oid) as currently_active_contract_oids
     from {{ ref('int_contracts') }}
     where

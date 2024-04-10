@@ -22,7 +22,7 @@ view: fact_contracts {
     dimension: contractor_profile_id {
       group_label: "Contract Info"
       type: number
-      sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
+      sql: ${TABLE}."WORKER_PROFILE_ID" ;;
       description: "Profile ID in the profile table"
     }
 
@@ -503,7 +503,7 @@ view: fact_contracts {
         hour_of_day,
         day_of_week
       ]
-      sql: CAST(${TABLE}."CLIENT_INVITED_AT" AS TIMESTAMP_NTZ) ;;
+      sql: CAST(${TABLE}."IC_CLIENT_INVITED_AT" AS TIMESTAMP_NTZ) ;;
       description: "Timestamp of the last invitation sent by the creator of the contract (contractor) to the other signing party (client)"
     }
 
@@ -549,7 +549,7 @@ view: fact_contracts {
         hour_of_day,
         day_of_week
       ]
-      sql: CAST(${TABLE}."CONTRACTOR_INVITED_AT" AS TIMESTAMP_NTZ) ;;
+      sql: CAST(${TABLE}."IC_CONTRACTOR_INVITED_AT" AS TIMESTAMP_NTZ) ;;
       description: "Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)"
     }
 
@@ -563,7 +563,7 @@ view: fact_contracts {
     dimension: employee_or_contractor_name {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."EMPLOYEE_OR_CONTRACTOR_NAME" ;;
+      sql: ${TABLE}."WORKER_NAME" ;;
       description: "Name of the employee or contractor"
     }
 
@@ -584,7 +584,7 @@ view: fact_contracts {
     dimension: is_latest_contract_for_contractor {
       group_label: "Contract Info"
       type: number
-      sql: ${TABLE}."IS_LATEST_CONTRACT_FOR_CONTRACTOR" ;;
+      sql: ${TABLE}."IS_LATEST_CONTRACT_FOR_WORKER" ;;
       description: "Boolean flag (true/false) to identify if contract is latest contract"
     }
 

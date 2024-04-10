@@ -30,8 +30,8 @@ with final as (
 
         -- Timestamps
         effective_date,
-        contractor_invited_at,
-        client_invited_at,
+        ic_contractor_invited_at,
+        ic_client_invited_at,
         activated_at,
         deactivated_at
 

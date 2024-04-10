@@ -163,7 +163,7 @@ view: equities_with_contracts {
 
   dimension_group: contractor_invited_at {
     group_label: "Contract details"
-    sql: ${TABLE}.contractor_invited_at ;;
+    sql: ${TABLE}.ic_contractor_invited_at ;;
     description: "Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)"
     type: time
     timeframes: [
@@ -179,7 +179,7 @@ view: equities_with_contracts {
 
   dimension_group: client_invited_at {
     group_label: "Contract details"
-    sql: ${TABLE}.client_invited_at ;;
+    sql: ${TABLE}.ic_client_invited_at ;;
     description: "Timestamp of the last invitation sent by the creator of the contract (contractor) to the other signing party (client)"
     type: time
     timeframes: [

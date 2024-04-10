@@ -17,7 +17,7 @@ with ic_contracts_by_user as (
 
     from
         {{ ref('stg_deel_public__profile') }} as dp
-        left join {{ ref('int_contracts') }} as fc
+        left join {{ ref('stg_deel_public__contract') }} as fc
             on dp.profile_id = fc.contractor_profile_id
     where
         true

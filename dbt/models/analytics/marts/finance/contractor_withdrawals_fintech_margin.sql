@@ -39,13 +39,13 @@ with withdrawals_revenues as (
 
 cte_to_flag_deel_contractors as (
     select
-        contractor_profile_id,
+        worker_profile_id as contractor_profile_id,
         boolor_agg(organization_id in (3536, 72564, 5650, 3940, 17757, 39203)) as is_internal_deel_contractor
 
     from
         {{ ref('int_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
     group by
-        contractor_profile_id
+        worker_profile_id
 ),
 
 tms_base_table as (

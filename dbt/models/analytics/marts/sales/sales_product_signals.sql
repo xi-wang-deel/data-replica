@@ -45,7 +45,7 @@ ic_contract_job_title as (
         organization_id,
         country as ic_contract_country,
         contract_oid as ic_contract_oid,
-        employee_or_contractor_name as ic_contractor_name,
+        worker_name as ic_contractor_name,
         job_title_id as ic_job_title_id,
         lower(regexp_substr(job_title_name, '\\w+(\\s+\\w+)?')) as clean_ic_job_title_name,
         activated_at as ic_activated_at
@@ -61,7 +61,7 @@ eor_contract_job_title as (
         organization_id,
         country as eor_contract_country,
         contract_oid as eor_contract_oid,
-        employee_or_contractor_name as eor_employee_name,
+        worker_name as eor_employee_name,
         job_title_id as eor_job_title_id,
         lower(regexp_substr(job_title_name, '\\w+(\\s+\\w+)?')) as eor_job_title_name,
         activated_at as eor_activated_at
@@ -75,7 +75,7 @@ org_first_ic_contract_per_country as (
         organization_id,
         country,
         contract_oid as first_ic_contract_oid,
-        employee_or_contractor_name as first_contractor_name,
+        worker_name as first_contractor_name,
         concat(country, ': ', first_ic_contract_oid, ', ', first_contractor_name) as country_first_ic_contract_oid_contractor_name,
         created_at as first_ic_created_at,
         completed_at as first_ic_completed_at,
@@ -103,7 +103,7 @@ ic_contracts_active_more_2yr as (
         'IC contract active > 1 year' as signal_name,
         {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(distinct contract_id) as unit_ct,
-        listagg(distinct concat(contract_oid, ': ', employee_or_contractor_name), ', ') as unit_details
+        listagg(distinct concat(contract_oid, ': ', worker_name), ', ') as unit_details
     from active_contracts
     where
         contract_type_main = 'ic'
@@ -196,7 +196,7 @@ org_has_active_contractor_with_pto as (
         'IC contract with PTO' as signal_name,
         {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(distinct c.contract_id) as unit_ct,
-        listagg(distinct concat(c.contract_oid, ': ', c.employee_or_contractor_name), ', ') as unit_details
+        listagg(distinct concat(c.contract_oid, ': ', c.worker_name), ', ') as unit_details
     from
         active_contracts as c
         inner join {{ ref('stg_deel_public__timeoffs') }} as t

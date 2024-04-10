@@ -943,13 +943,13 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__effective_date") }}
 
-      - name: contractor_invited_at
+      - name: ic_contractor_invited_at
         description: |
-          {{ doc("int_contracts__contractor_invited_at") }}
+          {{ doc("int_contracts__ic_contractor_invited_at") }}
 
-      - name: client_invited_at
+      - name: ic_client_invited_at
         description: |
-          {{ doc("int_contracts__client_invited_at") }}
+          {{ doc("int_contracts__ic_client_invited_at") }}
 
       - name: activated_at
         description: |

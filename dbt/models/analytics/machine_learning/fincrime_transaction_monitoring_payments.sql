@@ -11,7 +11,7 @@ with client_for_contractor_pay_ins as (
     select
         tr.transaction_id,
         cont.client_profile_id as client_id,
-        cont.contractor_profile_id as contractor_id,
+        cont.worker_profile_id as contractor_id,
         cont.contract_oid,
         cont.organization_id,
         cont.client_email,
