@@ -21,6 +21,18 @@ payroll_qa_flag as (
     from {{ ref('stg_deel_payroll_qa__flags') }}
 ),
 
+qa_changelog as (
+    select
+        flag_id,
+        message as last_change_log_message,
+        created_at as last_change_log_message_created_at,
+        listagg(message, ' | ') within group (order by created_at asc) over (partition by flag_id) as change_log_message_list,
+        listagg(created_at, ' | ') within group (order by created_at asc) over (partition by flag_id) as change_log_message_created_at_list
+    from {{ ref('stg_deel_payroll_qa__flags_changelog') }}
+    where action = 'STATUS_CHANGED'
+    qualify row_number() over (partition by flag_id order by created_at desc) = 1
+),
+
 active_contracts as (
     select
         ca.date,
@@ -117,6 +129,9 @@ final as (
         payroll_qa_flag.aggregator_alias,
         payroll_qa_flag.legal_entity_name,
         payroll_qa_flag.flag_status,
+        qa_changelog.last_change_log_message,
+        qa_changelog.change_log_message_list,
+        qa_changelog.change_log_message_created_at_list,
 
         -- Numerics
         daily_active_contracts.count_daily_active_gp_contracts,
@@ -142,7 +157,8 @@ final as (
         -- Timestamps
         payroll_qa_flag.created_at,
         payroll_qa_flag.updated_at,
-        payroll_qa_flag.deleted_at
+        payroll_qa_flag.deleted_at,
+        qa_changelog.last_change_log_message_created_at
 
         -- Semi-structured data
 
@@ -167,6 +183,8 @@ final as (
             on
                 date_trunc('month', cast(payroll_qa_flag.created_at as date)) = monthly_active_contracts_by_country.month
                 and payroll_qa_flag.country = monthly_active_contracts_by_country.country
+        left join qa_changelog
+            on payroll_qa_flag.flag_id = qa_changelog.flag_id
 )
 
 select *
