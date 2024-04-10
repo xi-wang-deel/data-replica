@@ -269,9 +269,19 @@ view: payroll_qa_flags {
     description: "The date on which the flag was deleted, if any"
   }
 
-  dimension: last_change_log_message_created_at {
-    type: string
+  dimension_group: last_change_log_message_created_at {
+    type: time
     group_label: "Date Fields"
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.last_change_log_message_created_at ;;
     description: "Date of creation of the message for the last change to the flag status"
   }
