@@ -7,8 +7,7 @@
 ) }}
 
 with contracts as (
-    select
-        *
+    select *
     from {{ ref('stg_deel_public__contract') }}
 ),
 
@@ -80,14 +79,6 @@ tags as (
         left join {{ ref('stg_deel_public__tags') }} as public_tags on entity_tags.tag_id = public_tags.id
     where entity_tags.contract_id is not null
     group by 1
-),
-
-hiring_objectives as (
-    select distinct
-        ic_contract_id as contract_id,
-        hiring_objective,
-        hiring_objective_details
-    from {{ ref('stg_deel_public__ic_contract_hiring_objectives') }}
 ),
 
 payg_work_submitted as (
@@ -337,7 +328,7 @@ last_contract_per_worker as (
         iff(row_number() over (partition by wp.profile_id order by c.created_at desc) = 1, true, false) as is_latest_contract_for_worker
     from {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('int_worker_profile_to_contract_mapping') }} as wp
-    on c.contract_id = wp.contract_id
+            on c.contract_id = wp.contract_id
 ),
 
 final as (
@@ -719,9 +710,9 @@ final as (
             on contracts.contract_id = pe.contract_id
         left join time_tracking as tt
             on contracts.contract_id = tt.contract_id
-        left join hiring_objectives as ho
+        left join {{ ref('int_contract_hiring_objectives') }} as ho
             on contracts.contract_id = ho.contract_id
-        left join last_contract_per_worker lcpw
+        left join last_contract_per_worker as lcpw
             on contracts.contract_id = lcpw.contract_id
 )
 

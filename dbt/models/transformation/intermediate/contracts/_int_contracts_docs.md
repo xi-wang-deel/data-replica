@@ -273,11 +273,11 @@ PO number attached to the contract from contract custom fields.
 {% enddocs %}
 
 {% docs int_contracts__hiring_objective %}
-Reason for hiring the given IC contract
+Reason for hiring the given IC or EOR contract. Applies to IC and EOR only.
 {% enddocs %}
 
 {% docs int_contracts__hiring_objective_details %}
-Extended details on the reason for hiring the given IC contract (nullable field)
+Extended details on the reason for hiring the given IC or EOR contract (nullable field). Applies to IC and EOR only.
 {% enddocs %}
 
 {% docs int_contracts__seniority_name %}
