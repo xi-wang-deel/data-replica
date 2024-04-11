@@ -68,7 +68,7 @@ explore: zendesk_agg_daily_backlog {
     type: left_outer
     sql_on: ${users.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
     relationship: many_to_one
-    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+    fields: [dim_deel_org_chart_relationships.view_pure_set*]
   }
 
 }

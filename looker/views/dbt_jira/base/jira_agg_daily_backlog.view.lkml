@@ -120,6 +120,7 @@ view: jira_agg_daily_backlog {
     timeframes: [
       raw,
       date,
+      day_of_week,
       week,
       month
     ]
