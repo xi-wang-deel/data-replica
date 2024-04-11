@@ -112,6 +112,7 @@ delete_dups = CustomSnowflakeOperator(
     task_id="delete_dups",
     script_type="query",
     sql=Variable.get("delete_dups_query"),
+    role="TRANSFORMER",
     execution_timeout=datetime.timedelta(minutes=60),
 )
 

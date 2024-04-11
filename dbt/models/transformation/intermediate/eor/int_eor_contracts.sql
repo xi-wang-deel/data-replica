@@ -776,7 +776,15 @@ final as (
 
         -- Fixed Allowance Fields
         ma.total_monthly_allowance,
-        ma.total_non_recurring_allowance
+        ma.total_non_recurring_allowance,
+
+        -- Boolean: Is the EOR Contract probably a fake/test quote?
+        lower(es.employee_legal_name) like '%test%'
+        or lower(es.job_title) like '%test%'
+        or lower(es.employee_email) like '%test%'
+        or lower(ec.quote) like '%test%'
+        or lower(ec.quote_rejection_reason) like '%test%'
+            as is_probable_fake_quote
 
     from
         -- Primary Joins
@@ -1051,6 +1059,7 @@ select
     was_job_title_or_scope_edited_by_deel_employee,
     is_early_invoice_in_contract_currency,
     is_job_scope_and_title_from_template,
+    is_probable_fake_quote,
 
     -- Dates
     contract_effective_date,
