@@ -33,10 +33,10 @@ with final as (
             when
                 lower(user_type) in ('deel_user', 'slack_external_user')
                 and (profile_type_filled is null or profile_type_filled = 'client') then 'client'
-            when lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user') then 'internal'
+            when lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user') then 'deel internal'
             when
                 lower(user_type) = 'deel_user'
-                and profile_type_filled in ('employee', 'direct_employee', 'peo_employee') then 'employee'
+                and profile_type_filled in ('employee', 'direct_employee', 'peo_employee') then 'worker'
             else 'unknown'
         end as user_category,
 
@@ -49,7 +49,7 @@ with final as (
 
         case
             when profile_type_filled = 'client' then 'client'
-            when profile_type_filled = 'deel' or user_category = 'internal' then 'internal'
+            when profile_type_filled = 'deel' or user_category = 'deel internal' then 'deel internal'
             when profile_type_filled = 'direct_employee' then 'gp'
             when profile_type_filled = 'employee' then 'eor'
             when profile_type_filled = 'peo_employee' then 'peo_employee'
