@@ -2059,6 +2059,10 @@ models:
         description: |
           {{ doc("dim_eor_contracts__total_non_recurring_allowance") }}
 
+      - name: is_probable_fake_quote
+        description: |
+          {{ doc("dim_eor_contracts__is_probable_fake_quote") }}
+
   - name: eor_termination_flows
     description: |
       Data Owner (Ops): Maciej Szturo
