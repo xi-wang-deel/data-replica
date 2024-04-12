@@ -22,6 +22,7 @@ with benefit_base as (
         end_at,
         status as enrollment_status,
         employee_selected_benefit_type as benefit_type,
+        employee_selected_provider_id,
         employee_selected_provider_name,
         employee_selected_provider_currency,
         is_employee_selected_provider_administered_by_deel,
@@ -160,9 +161,10 @@ ba_contract_benefit_base as (
             when benefit_base.enrollment_status in ('AWAITING_CONTRACT_ACTIVATION', 'AWAITING_ENROLLMENT') then 'PENDING'
         end as change_type,
         case
-            when benefit_base.offered_through_qle_id is null and benefit_base.offered_through_oe_id is null then 'NEW_HIRE'
+            when benefit_base.offered_through_oe_id is not null and boe.ends_at < boe.created_at then 'NEW_HIRE'
             when benefit_base.offered_through_qle_id is not null then 'QLE'
             when benefit_base.offered_through_oe_id is not null then 'OPEN_ENROLLMENT'
+            else 'NEW_HIRE'
         end as change_event,
         contract_base.employee_id,
         contract_base.contract_oid,
@@ -221,6 +223,8 @@ ba_contract_benefit_base as (
     from benefit_base
         left join contract_base
             on benefit_base.contract_id = contract_base.contract_id
+        left join {{ ref('stg_deel_public__ba_open_enrollments') }} as boe
+            on benefit_base.employee_selected_provider_id = boe.benefit_provider_id
 ),
 
 ba_benefit_dependent_base as (
