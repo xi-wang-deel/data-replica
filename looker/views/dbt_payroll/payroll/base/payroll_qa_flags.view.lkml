@@ -13,8 +13,8 @@ view: payroll_qa_flags {
 
 ## Owner: Joao Ducatti ;;
 ## Created date: 2023-10-18;;
-## Updated date: 2023-10-24;;
-## Description: 'Data Owner: Joao Ducatti, Payroll and GP Team\n\nSlack Channel ID: C05BGTUMZ9Q\n\nDev Owner: TBD\n\nThis model is for storing the source records for the deel_payroll_qa flags database\n';;
+## Updated date: 2024-04-11;;
+## Description: 'Data for Payroll QA flags and flag changelog;;
 
 #}
 
@@ -31,7 +31,9 @@ view: payroll_qa_flags {
       country,
       flag_type,
       qa_type,
-      target
+      target,
+      last_change_log_message,
+      last_change_log_message_created_at_time
     ]
   }
 
