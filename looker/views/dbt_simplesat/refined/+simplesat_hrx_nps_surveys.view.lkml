@@ -25,6 +25,8 @@ view: +simplesat_hrx_nps_surveys {
   set: details {
     fields: [ id,
       simplesat_survey_link,
+      admin_link_to_organization,
+      admin_link_to_profile,
       customer_name,
       customer_company_name,
       survey_name,
@@ -93,6 +95,20 @@ view: +simplesat_hrx_nps_surveys {
     html: <a href="https://app.simplesat.io/responses/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=app.simplesat.io" height=16 width=16> {{ value }}</a> ;;
     label: "Previous Customers' Survey Link"
     description: "Previous Customers' Simplesat Survey Hyperlink"
+  }
+
+  dimension: admin_link_to_profile {
+    type: string
+    sql: ${profile_id} ;;
+    html: <a href="https://admin.deel.network/users/{{ value }}/profile" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "Admin url link to the profile of the survey responder"
+  }
+
+  dimension: admin_link_to_organization {
+    type: string
+    sql: ${organization_id} ;;
+    html: <a href="https://admin.deel.network/organizations/{{ value }}/overview" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "Admin url link to the organization of the survey responder"
   }
 
   dimension: is_nps_score_positive {
