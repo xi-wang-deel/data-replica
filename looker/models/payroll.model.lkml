@@ -573,6 +573,13 @@ explore: fact_gp_employments_activity {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_employments_activity.payroll_event_id};;
   }
 
+  join: fact_screenings {
+    view_label: "Screenings"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_employments.contractor_profile_id} = ${fact_screenings.entity_id} ;;
+  }
+
 
 }
 
