@@ -203,6 +203,10 @@ models:
         description: |
           {{ doc("stg_deel_cards__cards___fivetran_synced") }}
 
+      - name: card_issuer
+        description: |
+          {{ doc("stg_deel_cards__cards__card_issuer") }}  
+
   - name: int_deel_card_fees
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
