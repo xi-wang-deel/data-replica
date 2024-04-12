@@ -227,7 +227,7 @@ view: deel_hr_hris_profiles {
     description: "Date of employee start"
   }
 
-  dimension_group: eor_equity_enabled_at {
+  dimension_group: eor_equity_enabled {
     type: time
     timeframes: [
       raw,
@@ -243,7 +243,39 @@ view: deel_hr_hris_profiles {
     description: "Timestamp when the profile became equity enabled."
   }
 
-  dimension_group: created_at {
+  dimension_group: eor_equity_disabled {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.eor_equity_disabled_at ;;
+    group_label: "Profile equity information"
+    description: "Date when the profile was enabled to Equity service"
+  }
+
+  dimension_group: eor_equity_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.eor_equity_created_at ;;
+    group_label: "Profile equity information"
+    description: "Date when the flag was created"
+  }
+
+  dimension_group: created {
     type: time
     timeframes: [
       raw,
@@ -259,7 +291,7 @@ view: deel_hr_hris_profiles {
     description: "Timestamp when record was created"
   }
 
-  dimension_group: updated_at {
+  dimension_group: updated {
     type: time
     timeframes: [
       raw,
@@ -273,6 +305,20 @@ view: deel_hr_hris_profiles {
     sql: ${TABLE}.updated_at ;;
     group_label: "Profile information"
     description: "Timestamp when record was last updated"
+  }
+
+  dimension: eor_equity_enabled_as_type {
+    type: string
+    sql: ${TABLE}.eor_equity_enabled_as_type ;;
+    group_label: "Profile equity information"
+    description: "Type of grant that the profile is enabled to Equity service"
+  }
+
+  dimension: is_eor_equity_enabled {
+    type: yesno
+    sql: ${TABLE}.is_eor_equity_enabled ;;
+    group_label: "Profile equity information"
+    description: "Flag that indicates if the profile is enabled to Equity service"
   }
 
 #}
