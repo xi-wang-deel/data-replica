@@ -478,6 +478,27 @@ models:
         description: |
           {{ doc("int_deel_hr_hris_profiles__has_equity_from_carta") }}
 
+      - name: is_eor_equity_enabled
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__is_enabled") }}
+
+      - name: eor_equity_created_at
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__created_at") }}
+
+      - name: eor_equity_enabled_at
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_at") }}
+
+      - name: eor_equity_disabled_at
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_at") }}
+
+      - name: eor_equity_enabled_as_type
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_as_type") }}
+
+
   - name: deel_hr_errors
     description: |
       Data Owner: Orest Tokovenko, Platform & HR

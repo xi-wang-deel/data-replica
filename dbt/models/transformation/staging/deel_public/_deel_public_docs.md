@@ -6702,6 +6702,22 @@ Date when the flag was created
 Date when the flag was updated
 {% enddocs %}
 
+{% docs stg_deel_public__equity_enabled_profiles__enabled_as_type %}
+Type of grant that the profile is enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__is_enabled %}
+Flag that indicates if the profile is enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__enabled_at %}
+Date when the profile was enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__disabled_at %}
+Date when the profile was disabled to Equity service
+{% enddocs %}
+
 # stg_deel_public__equity_enabled_organizations
 
 {% docs stg_deel_public__equity_enabled_organizations__equity_enabled_organization_id %}
@@ -6727,6 +6743,34 @@ Date when the flag was created
 {% docs stg_deel_public__equity_enabled_organizations__updated_at %}
 Date when the flag was updated
 {% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__is_enabled_as_deel_grant %}
+Flag that indicate if the organization is enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__is_enabled_as_direct_grant %}
+Flag that indicate if the organization is enabled to Equity service with Direct Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__enabled_as_direct_grant_date %}
+Date when the organization was enabled to Equity service with Direct Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__disabled_as_direct_grant_date %}
+Date when the organization was disabled to Equity service with Direct Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__enabled_as_deel_grant_date %}
+Date when the organization was enabled to Equity service with Deel Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__disabled_as_deel_grant_date %}
+Date when the organization was disabled to Equity service with Deel Grant
+{% enddocs %}
+
+
+
+
 
 
 # stg_deel_public__invoice_sanity_checks

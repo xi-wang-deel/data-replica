@@ -17,6 +17,14 @@ with final as (
 
         -- Booleans
         enabled as is_enabled,
+        enabled_as_deel_grant as is_enabled_as_deel_grant,
+        enabled_as_direct_grant as is_enabled_as_direct_grant,
+
+        -- Dates
+        enabled_as_direct_grant_date,
+        disabled_as_direct_grant_date,
+        enabled_as_deel_grant_date,
+        disabled_as_deel_grant_date,
 
         -- Timestamps
         created_at,
