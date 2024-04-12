@@ -160,7 +160,7 @@ explore: gainsight_call_to_action {
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
-    relationship: one_to_many
+    relationship: many_to_one
     sql_on: ${gainsight_call_to_action.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: dim_salesforce_user_cta {
@@ -190,7 +190,7 @@ explore: gainsight_success_plan {
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
-    relationship: one_to_many
+    relationship: many_to_one
     sql_on: ${gainsight_success_plan.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: gainsight_call_to_action {
@@ -220,7 +220,7 @@ explore: gainsight_activity_timeline {
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
-    relationship: one_to_many
+    relationship: many_to_one
     sql_on: ${gainsight_activity_timeline.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: dim_salesforce_user {
@@ -237,7 +237,7 @@ explore: cs_activity_monthly {
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
-    relationship: one_to_many
+    relationship: many_to_one
     sql_on: ${cs_activity_monthly.organization_id} = ${dim_organization.organization_id}::text ;;
   }
   join: dim_salesforce_user {
@@ -264,7 +264,7 @@ explore: rpt_ic_eor_offboardings {
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
-    relationship: one_to_many
+    relationship: many_to_one
     sql_on: ${rpt_ic_eor_offboardings.organization_id} = ${dim_organization.organization_id}::text ;;
   }
 }
