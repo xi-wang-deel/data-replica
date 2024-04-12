@@ -234,7 +234,7 @@ ba_benefit_dependent_base as (
         ba_contract_benefit_base.contract_id,
         ba_contract_benefit_base.contract_type,
         contract_dependent.created_at,
-        contract_dependent.updated_at,
+        greatest(contract_dependent.updated_at, dependent.updated_at) as updated_at,
         ba_contract_benefit_base.change_type,
         ba_contract_benefit_base.change_event,
         ba_contract_benefit_base.employee_id,
