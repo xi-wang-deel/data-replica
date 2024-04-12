@@ -272,14 +272,6 @@ explore: fact_jira_sprints_history {
     relationship: one_to_many
   }
 
-  join: jira_issue_status_history {
-    from:fact_jira_sprint_issue_status_history
-    type: left_outer
-    sql_on: ${fact_jira_sprints_history.issue_id} = ${jira_issue_status_history.issue_id}
-    and ${fact_jira_sprints_history.sprint_id} = ${jira_issue_status_history.sprint_id} ;;
-    relationship: one_to_many
-  }
-
   join: product_roadmap_labels {
     from: product_roadmap_labels
     type: left_outer
