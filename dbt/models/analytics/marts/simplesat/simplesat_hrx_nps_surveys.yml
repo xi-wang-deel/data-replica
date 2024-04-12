@@ -39,6 +39,22 @@ models:
         description: |
           {{ doc("stg_simplesat_simplesat__customer_id") }}
 
+      - name: profile_id
+        description: |
+          {{ doc("simplesat_simplesat__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("simplesat_simplesat__organization_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("simplesat_simplesat__contract_id") }}
+
+      - name: zd_user_id
+        description: |
+          {{ doc("zendesk_support_deel_users__user_id") }}
+
       - name: question_title
         description: |
           {{ doc("stg_simplesat_simplesat__question_title") }}
@@ -110,6 +126,14 @@ models:
       - name: user_category_based_on_support_tickets_count_to_date
         description: |
           {{ doc("int_simplesat_hrx_nps_surveys__user_category_based_on_support_tickets_count_to_date") }}
+
+      - name: survey_profile_type
+        description: |
+          {{ doc("simplesat_hrx_nps_surveys__survey_profile_type") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("simplesat_hrx_nps_surveys__organization_name") }}
 
       - name: rating
         description: |
