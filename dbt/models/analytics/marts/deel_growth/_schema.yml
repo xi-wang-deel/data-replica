@@ -410,6 +410,43 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}
 
+      - name: is_first_start_year
+        description: |
+          {{ doc("salesforce_opportunity_line_items__is_first_start_year") }}  
+
+      - name: is_first_invoice_year
+        description: |
+          {{ doc("salesforce_opportunity_line_items__is_first_invoice_year") }}            
+
+      - name: order_form_year
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_year") }}
+
+      - name: net_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__net_price") }}
+
+      - name: expected_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__expected_mrr") }}
+
+      - name: order_form_minimum_payment
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_minimum_payment") }}
+
+      - name: order_form_duration
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_duration") }}
+
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_start_date") }}
+
+      - name: expected_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_end_date") }}
+          
+
   - name: salesforce_opportunities
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
