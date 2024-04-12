@@ -261,6 +261,12 @@ explore: rpt_eor_termination_fact_jira {
 explore: rpt_ic_eor_offboardings {
   label: "EOR IC Offboardings"
   view_label: "EOR IC Offboardings"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${rpt_ic_eor_offboardings.organization_id} = ${dim_organization.organization_id}::text ;;
+  }
 }
 
 explore: fact_ops_workbench_tasks {
