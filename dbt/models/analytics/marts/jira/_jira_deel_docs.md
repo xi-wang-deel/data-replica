@@ -534,33 +534,6 @@ Custom logic to flag if an OPS SLA was breached
 {% docs fact_jira_issues__documents_oshd_tier %}
 {% enddocs %}
 
-# fact_jira_issues_changelog
-
-
-{% docs fact_jira_issues_sprint_changelog__was_change_in_sprint %} 
-Boolean to indicate if field was updated on issue within a sprint
-{% enddocs %}
-
-
-# fact_jira_sprint_issue_status_history
-
-
-{% docs fact_jira_sprint_issue_status_history__status_beginning_day %} 
-Issue status at beginning of day
-{% enddocs %}
-
-{% docs fact_jira_sprint_issue_status_history__status_end_day %} 
-Issue status at end of day
-{% enddocs %}
-
-{% docs fact_jira_sprint_issue_status_history__sprint_start_date %} 
-Timestamp for sprint start
-{% enddocs %}
-
-{% docs fact_jira_sprint_issue_status_history__sprint_end_datey %} 
-Timestamp for sprint end
-{% enddocs %}
-
 # jira_roadmap
 
 
