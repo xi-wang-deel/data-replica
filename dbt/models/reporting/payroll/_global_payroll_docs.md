@@ -388,3 +388,52 @@ Payslip upload due date
 Payslip uploaded date. It is usually the same value as the created_at field
 {% enddocs %}
 
+# rpt_general_ledger_churn
+
+{% docs rpt_general_ledger_churn__payroll_event_external_id %}
+Table unique key. It is the identification of payroll cycle
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__payroll_legal_entity_id %}
+Payroll legal entity to which this report template belongs to
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__deel_gl_cycle_status %}
+Odentifies whether the entity has used the ICP GL again after having had cycles with Deel GL
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__is_entity_with_churn %}
+TRUE if the entity has had at least one gp payroll cycle with which it has returned to using ICP GL. It has the same value for the same entity 
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__is_first_cycle_with_deel_gl %}
+TRUE if the gp payroll cycle is the cycle that had the first Deel GL upload by the entity
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__is_last_cycle_with_payroll_package %}
+TRUE if it is the last cycle of the entity with any payroll package
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__payroll_event_type %}
+Type of gp payroll cycle
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__cycle_end_date %}
+GP cycle end date
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__cycle_start_date %}
+GP cycle start date
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__deel_gl_uploaded_at %}
+Timestamp of the Deel GL upload in the cycle, if the cycle has this document
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__first_deel_gl_cycle_start_date %}
+GP cycle start date of the cycle with the first Deel GL uploaded by the entity. It has the same value for the same entity
+{% enddocs %}
+
+{% docs rpt_general_ledger_churn__first_gl_template_created_at %}
+Timestamp of the first Deel GL template created by the entity. It has the same value for the same entity
+{% enddocs %}
