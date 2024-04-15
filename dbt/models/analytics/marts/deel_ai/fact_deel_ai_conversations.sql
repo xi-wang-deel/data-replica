@@ -29,6 +29,7 @@ select
     c.profile_type,
     c.user_category,
     c.channel,
+    c.worker_type,
     -- Numerics
     cc.feedback_score,
     cc.feedback_last_response_time,

@@ -796,24 +796,6 @@ view: fact_contracts {
       description: "Salary distribution bucket for which the contract's salary fits into"
     }
 
-    dimension_group: contractor_signed_at_updated_date {
-      group_label: "Contract Info"
-      type: time
-      timeframes: [
-        raw,
-        time,
-        date,
-        week,
-        month,
-        quarter,
-        year,
-        hour_of_day,
-        day_of_week
-      ]
-      sql: CAST(${TABLE}."CONTRACTOR_SIGNED_AT_UPDATED_DATE" AS TIMESTAMP_NTZ) ;;
-      description: "Date of the first contract update related to the fact that contract was signed by contractor."
-    }
-
     dimension_group: last_status_updated {
       group_label: "Contract Info"
       type: time

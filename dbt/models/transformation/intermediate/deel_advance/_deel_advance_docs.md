@@ -23,18 +23,6 @@ List of IDs of the failed invoices that were supposed to settle (at least partly
 Type of approval: automatic or manual
 {% enddocs %}
 
-{% docs int_deel_advances__advance_amount_bucket %}
-Advance amount bucket category
-
-Advance amounts are bucketed into:
-1. 0-50
-2. 51-500
-3. 501-1000
-4. 1001-2500
-5. 2501-5000
-7. 5000+
-{% enddocs %}
-
 {% docs int_deel_advances__out_of_limit_bucket %}
 Out of limit pct bucket category
 

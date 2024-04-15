@@ -117,6 +117,15 @@ explore: fact_jira_issues {
     sql_on: ${contract_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
+  join: account_owner_direct_manager {
+    from:  dim_deel_org_chart_relationships
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_many
+    sql_on:  ${account_owner_direct_manager.child_profile_work_email} = ${contract_organization.account_owner_email};;
+    fields: [custom_label_manager_email, custom_label_manager_name]
+  }
+
   join: zd_jira_links {
     view_label: "Ι Linked ZD Tickets"
     type: left_outer
@@ -263,14 +272,6 @@ explore: fact_jira_sprints_history {
     relationship: one_to_many
   }
 
-  join: jira_issue_status_history {
-    from:fact_jira_sprint_issue_status_history
-    type: left_outer
-    sql_on: ${fact_jira_sprints_history.issue_id} = ${jira_issue_status_history.issue_id}
-    and ${fact_jira_sprints_history.sprint_id} = ${jira_issue_status_history.sprint_id} ;;
-    relationship: one_to_many
-  }
-
   join: product_roadmap_labels {
     from: product_roadmap_labels
     type: left_outer
@@ -313,7 +314,7 @@ explore: fact_jira_sprints_history {
       type: left_outer
       sql_on: ${jira_agg_daily_backlog.assignee_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
       relationship: many_to_one
-      fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+      fields: [dim_deel_org_chart_relationships.view_pure_set*]
     }
 
   }

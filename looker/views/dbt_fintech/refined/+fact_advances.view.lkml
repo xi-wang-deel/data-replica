@@ -94,6 +94,13 @@ view: +fact_advances {
     description: "Calculates the difference beetween first approved created date advance and all following created dates"
   }
 
+  dimension: is_lost_advance {
+    group_label: "5) Booleans"
+    type: yesno
+    sql: ${status} = 'lost' or (${status} = 'overdue' and ${days_in_overdue} >= 17) ;;
+    description: "Custom definition agreed w/ Advances team for the los advance: status = lost or in status = overdue for >= 17 days"
+  }
+
 #}
 
 #################
@@ -114,8 +121,9 @@ view: +fact_advances {
   measure: count_advance_lost {
     type: count_distinct
     group_label: "1) General Measures"
-    sql:  case when ${status} = 'lost' or (${status} = 'overdue' and ${days_in_overdue} >= 17) then ${advance_id} end ;;
+    sql:  ${advance_id};;
     drill_fields: [detail*]
+    filters: [is_lost_advance: "yes"]
     description: "The number of advances with status = lost or in status = overdue for >= 17 days"
   }
 

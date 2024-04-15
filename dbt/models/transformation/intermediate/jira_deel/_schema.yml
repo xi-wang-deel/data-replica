@@ -2067,6 +2067,10 @@ models:
         description: |
           {{ doc("int_jira_deel_sprints_history__sprint_end_date") }}
 
+      - name: sprint_complete_date
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_complete_date") }}
+
       - name: sprint_name
         description: |
           {{ doc("int_jira_deel_sprints_history__sprint_name") }}

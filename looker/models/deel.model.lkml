@@ -1616,6 +1616,7 @@ explore: organization {
     type: left_outer
     relationship: many_to_many
     sql_on:  ${dim_deel_org_chart_relationships.child_profile_work_email} = ${organization.account_owner_email} ;;
+    fields: [parent_profile_work_email, child_profile_work_email]
   }
 
   join: dim_profile {

@@ -35,6 +35,7 @@ final as (
         name,
         pin,
         type,
+        card_issuer,
 
         -- Numerics
         last_4,

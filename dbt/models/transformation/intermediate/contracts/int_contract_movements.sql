@@ -8,6 +8,7 @@
 
 with int_contracts as (
     select * from {{ ref('int_contracts') }}
+    where hris_profile_id is not null
 ),
 
 int_shield_contracts as (

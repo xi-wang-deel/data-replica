@@ -2463,6 +2463,18 @@ models:
         description: |
           {{ doc("fact_jira_issues__reporter_direct_manager_name") }}
 
+      - name: account_owner_department
+        description: |
+          {{ doc("fact_jira_issues__account_owner_department") }}
+
+      - name: account_owner_direct_manager_email
+        description: |
+          {{ doc("fact_jira_issues__account_owner_direct_manager_email") }}
+
+      - name: account_owner_direct_manager_name
+        description: |
+          {{ doc("fact_jira_issues__account_owner_direct_manager_name") }}
+
       - name: assignees
         description: |
           {{ doc("fact_jira_issues__assignees") }}
@@ -2503,64 +2515,6 @@ models:
         description: |
           {{ doc("fact_jira_issues__verification_oshd_tier") }}
 
-  - name: fact_jira_issues_sprint_changelog
-    description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
-
-      Model Description: Table showing field updates for each issue and sprint combination. The table only shows records since 2023-01-01.
-                         And it only shows records where there was a field change within a sprint.
-
-    columns:
-      - name: jira_issues_changelog_id
-        description: Unique identifier for each record
-        tests:
-          - not_null
-          - unique
-
-      - name: issue_id
-        description: |
-          {{ doc("jira_deel_issue__id") }}
-
-      - name: sprint_id
-        description: |
-          {{ doc("int_jira_deel_sprints_history__sprint_id") }}
-
-      - name: field_name
-        description: |
-          {{ doc("jira_deel_field__name") }}
-
-      - name: new_field_value
-        description: |
-          {{ doc("jira_deel_issue_field_history__value") }}
-
-      - name: field_option_name
-        description: |
-          {{ doc("jira_deel_field_option__name") }}
-
-      - name: field_option_name
-        description: |
-          {{ doc("int_jira_deel_changelogs__field_misc_name") }}
-
-      - name: status_update
-        description: |
-          {{ doc("jira_deel_status__name") }}
-
-      - name: update_is_active
-        description: |
-          {{ doc("jira_deel_issue_field_history__is_active") }}
-
-      - name: field_changed_by
-        description: |
-          {{ doc("jira_deel_user__name") }}
-
-      - name: was_change_in_sprint
-        description: |
-          {{ doc("fact_jira_issues_sprint_changelog__was_change_in_sprint") }}
-
-      - name: field_updated_at
-        description: |
-          {{ doc("jira_deel_issue_field_history__field_updated_at") }}
 
   - name: fact_jira_slas
     description: |
@@ -2635,46 +2589,6 @@ models:
         description: |
           {{ doc("int_jira_deel_slas__is_sla_to_be_filtered") }}
 
-  - name: fact_jira_sprint_issue_status_history
-    description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
-
-      Model Description: Table showing status updates for each issue and sprint combination by calendar date. The table only shows records since 2022-12-01.
-
-    columns:
-      - name: jira_sprint_issue_status_history_id
-        description: "Unique identifier for each record"
-        tests:
-          - not_null
-          - unique
-
-      - name: date
-        description: "Calendar Date"
-
-      - name: sprint_id
-        description: |
-          {{ doc("int_jira_deel_sprints_history__sprint_id") }}
-
-      - name: issue_id
-        description: |
-          {{ doc("jira_deel_issue__id") }}
-
-      - name: status_beginning_day
-        description: |
-          {{ doc("fact_jira_sprint_issue_status_history__status_beginning_day") }}
-
-      - name: status_end_day
-        description: |
-          {{ doc("fact_jira_sprint_issue_status_history__status_end_day") }}
-
-      - name: sprint_start_date
-        description: |
-          {{ doc("fact_jira_sprint_issue_status_history__sprint_start_date") }}
-
-      - name: sprint_end_date
-        description: |
-          {{ doc("fact_jira_sprint_issue_status_history__sprint_end_datey") }}
 
   - name: fact_jira_sprints_history
     description: |
@@ -2708,6 +2622,10 @@ models:
       - name: sprint_end_date
         description: |
           {{ doc("int_jira_deel_sprints_history__sprint_end_date") }}
+
+      - name: sprint_complete_date
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_complete_date") }}
 
       - name: sprint_name
         description: |

@@ -94,6 +94,13 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."PRODUCT_NAME" ;;
   }
 
+  dimension: quantity {
+    description: "Dimension for Line Item Quantity"
+    hidden: yes
+    type: number
+    sql: ${TABLE}."LINE_ITEM_QUANTITY" ;;
+  }
+
   dimension: quantity_first_pay_cycle {
     description: "Dimension for Line Item Quantity First Pay Cycle"
     hidden: yes
@@ -106,6 +113,18 @@ view: salesforce_opportunity_line_items {
     hidden:  yes
     description: "Opportunity Stage Name"
     sql: ${salesforce_opportunities.stage_name} ;;
+  }
+
+  dimension: is_first_start_year {
+    type: yesno
+    description: "True if the year of the order form start date is the first for the opportunity the line item is for"
+    sql: ${TABLE}."IS_FIRST_START_YEAR" ;;
+  }
+
+  dimension: is_first_invoice_year {
+    type: yesno
+    description: "True if the year of the first_invoice_date is the first for the opportunity the line item is for"
+    sql: ${TABLE}."IS_FIRST_INVOICE_YEAR" ;;
   }
 
   measure: line_item_quantity {

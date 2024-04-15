@@ -25,6 +25,7 @@
                 when is_churn = false then 'Not churned'
             end as churn_status,
             engage_billing_status,
+            replace(engage_apps_active_list, ', ', ';') as engage_apps_active_list, -- requested format by Jen - DR-14900
             org_age_in_months,
             average_ticket_sentiment,
             churn_predicted_probability,
@@ -184,6 +185,7 @@
             o.financial_poc_email,
             o.churn_status,
             o.engage_billing_status,
+            o.engage_apps_active_list,
 
             -- Numbers
             -- Misc

@@ -3638,6 +3638,10 @@ Id of the ContractBenefitDependent.
 Id of the dependent
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_contract_benefit_dependents__dependent_benefit_amount %}
+Dependent Benefit Amount
+{% enddocs %}
+
 # stg_deel_public__ba_benefit_dependents
 
 {% docs  stg_deel_public__ba_benefit_dependents__beneficiary_type %}
@@ -4066,6 +4070,18 @@ version of the limit calculation strategy used
 version of the terms of service the user accepted to request the Advance
 {% enddocs %}
 
+{% docs stg_deel_public__advances__exchange_currency %}
+Target currency for amount exchange from USD
+{% enddocs %}
+
+{% docs stg_deel_public__advances__advance_amount_bucket %}
+Advance amount bucket label, e.g. 1001-2000, etc
+{% enddocs %}
+
+{% docs stg_deel_public__advances__origin %}
+origin identifier of creation, for analytics purposes
+{% enddocs %}
+
 {% docs stg_deel_public__advances__limit_amount %}
 maximum advance amount that was available at the moment of request
 {% enddocs %}
@@ -4084,6 +4100,14 @@ Rate of cost of the advance
 
 {% docs stg_deel_public__advances__discount_amount %}
 Total cost of the advance for the user in contract's currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__exchange_amount %}
+Amount after exchange from USD into target currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__exchange_rate %}
+Exchange rate from USD to target currency
 {% enddocs %}
 
 {% docs stg_deel_public__advances__agreed_at %}
@@ -4124,18 +4148,6 @@ Whether or not the record has been deleted via Fivetran
 
 {% docs stg_deel_public__advances___fivetran_synced %}
 Timestamp when the record was synced via Fivetran
-{% enddocs %}
-
-{% docs stg_deel_public__advances__exchange_currency %}
-Target currency for amount exchange from USD
-{% enddocs %}
-
-{% docs stg_deel_public__advances__exchange_amount %}
-Amount after exchange from USD into target currency
-{% enddocs %}
-
-{% docs stg_deel_public__advances__exchange_rate %}
-Exchange rate from USD to target currency
 {% enddocs %}
 
 
@@ -6690,6 +6702,22 @@ Date when the flag was created
 Date when the flag was updated
 {% enddocs %}
 
+{% docs stg_deel_public__equity_enabled_profiles__enabled_as_type %}
+Type of grant that the profile is enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__is_enabled %}
+Flag that indicates if the profile is enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__enabled_at %}
+Date when the profile was enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__disabled_at %}
+Date when the profile was disabled to Equity service
+{% enddocs %}
+
 # stg_deel_public__equity_enabled_organizations
 
 {% docs stg_deel_public__equity_enabled_organizations__equity_enabled_organization_id %}
@@ -6715,6 +6743,34 @@ Date when the flag was created
 {% docs stg_deel_public__equity_enabled_organizations__updated_at %}
 Date when the flag was updated
 {% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__is_enabled_as_deel_grant %}
+Flag that indicate if the organization is enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__is_enabled_as_direct_grant %}
+Flag that indicate if the organization is enabled to Equity service with Direct Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__enabled_as_direct_grant_date %}
+Date when the organization was enabled to Equity service with Direct Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__disabled_as_direct_grant_date %}
+Date when the organization was disabled to Equity service with Direct Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__enabled_as_deel_grant_date %}
+Date when the organization was enabled to Equity service with Deel Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__disabled_as_deel_grant_date %}
+Date when the organization was disabled to Equity service with Deel Grant
+{% enddocs %}
+
+
+
+
 
 
 # stg_deel_public__invoice_sanity_checks

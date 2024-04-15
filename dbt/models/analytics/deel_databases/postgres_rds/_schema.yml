@@ -1713,6 +1713,10 @@ models:
         description: |
           {{ doc("deel_public_organization__eor_early_invoice_currency") }}
 
+      - name: engage_apps_active_list
+        description: |
+          {{ doc("base_organization__engage_apps_active_list") }}             
+
       - name: first_payment_date_including_deposits
         description: |
           {{ doc("base_organization__first_payment_date_including_deposits") }}

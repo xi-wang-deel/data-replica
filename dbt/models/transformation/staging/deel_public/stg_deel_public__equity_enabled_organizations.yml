@@ -31,10 +31,26 @@ models:
         description: |
           {{ doc("stg_deel_public__equity_enabled_organizations__is_enabled") }}
 
-      - name: created_at
+      - name: is_enabled_as_deel_grant
         description: |
-          {{ doc("stg_deel_public__equity_enabled_organizations__created_at") }}
+          {{ doc("stg_deel_public__equity_enabled_organizations__is_enabled_as_deel_grant") }}
 
-      - name: updated_at
+      - name: is_enabled_as_direct_grant
         description: |
-          {{ doc("stg_deel_public__equity_enabled_organizations__updated_at") }}
+          {{ doc("stg_deel_public__equity_enabled_organizations__is_enabled_as_direct_grant") }}
+
+      - name: enabled_as_direct_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__enabled_as_direct_grant_date") }}
+
+      - name: disabled_as_direct_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__disabled_as_direct_grant_date") }}
+
+      - name: enabled_as_deel_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__enabled_as_deel_grant_date") }}
+
+      - name: disabled_as_deel_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__disabled_as_deel_grant_date") }}

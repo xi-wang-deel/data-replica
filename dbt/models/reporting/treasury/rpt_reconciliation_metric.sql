@@ -15,3 +15,4 @@ select
     north_star,
     date
 from {{ ref('reconciliation_metric_snapshot') }}
+where dbt_valid_to is null
