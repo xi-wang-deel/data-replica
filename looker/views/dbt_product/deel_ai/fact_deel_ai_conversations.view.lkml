@@ -24,6 +24,7 @@ view: fact_deel_ai_conversations {
       user_id,
       user_category,
       channel,
+      worker_type,
       question,
       answer,
       feedback,
@@ -183,6 +184,12 @@ view: fact_deel_ai_conversations {
     type: string
     sql: ${TABLE}.channel ;;
     description: "Channel where the conversation was conducted. // slack integration, slack , zapier, app"
+  }
+
+  dimension: worker_type {
+    type: string
+    sql: ${TABLE}.worker_type ;;
+    description: "Type of the worker associated with the user profile."
   }
 
   dimension_group: created {
