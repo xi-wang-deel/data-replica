@@ -335,9 +335,9 @@ view: salesforce_opportunities {
     group_label: "Source / Category"
     description: "Horsemen (marketing, ae, sdr or partner) that qualifies opportunity, based on qualifying_source_category"
     type: string
-    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound Product', 'Inbound-Marketing Direct', 'Inbound-Product', 'Marketing Direct', 'Inbound Marketing Influenced Demo') then 'Marketing'
+    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound Product', 'Inbound-Marketing Direct', 'Inbound-Product', 'Marketing Direct') then 'Marketing'
              when ${qualifying_source_category} in ('Outbound AE', 'Outbound-AE') then 'Outbound AE'
-             when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound Partner Influenced', 'Inbound-Marketing Influenced', 'Inbound-Marketing Influenced Demo with Evidence', 'Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
+             when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound Partner Influenced', 'Inbound-Marketing Influenced', 'Inbound Marketing Influenced Demo', 'Inbound-Marketing Influenced Demo with Evidence', 'Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
              when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Partner'
         else 'Other' end;;
   }
@@ -353,10 +353,10 @@ view: salesforce_opportunities {
     group_label: "Source / Category"
     description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
     type: string
-    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound-Marketing Direct', 'Marketing Direct', 'Inbound Marketing Influenced Demo') then 'Inbound Marketing Direct'
+    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound-Marketing Direct', 'Marketing Direct') then 'Inbound Marketing Direct'
              when ${qualifying_source_category} in ('Inbound Product', 'Inbound-Product') then 'Inbound Product'
              when ${qualifying_source_category} in ('Outbound AE', 'Outbound-AE') then 'Outbound AE'
-             when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound-Marketing Influenced', 'Inbound-Marketing Influenced Demo with Evidence') then 'Inbound Marketing Influenced'
+             when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound-Marketing Influenced', 'Inbound Marketing Influenced Demo', 'Inbound-Marketing Influenced Demo with Evidence') then 'Inbound Marketing Influenced'
              when ${qualifying_source_category} in ('Inbound Partner Influenced') then 'Inbound Partner Influenced'
              when ${qualifying_source_category} in ('Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
              when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Inbound Partner'
