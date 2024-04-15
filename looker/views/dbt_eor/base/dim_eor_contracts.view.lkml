@@ -4555,6 +4555,21 @@ view: dim_eor_contracts {
     description: "Boolean field to determine if contract currency for early invoice is activated."
     sql: ${TABLE}."IS_EARLY_INVOICE_IN_CONTRACT_CURRENCY" ;;
   }
+  dimension: has_background_check {
+    type: yesno
+    description: "True if the contract is associated with a background check."
+    sql: ${TABLE}."HAS_BACKGROUND_CHECK" ;;
+  }
+  dimension: is_job_scope_and_title_from_template {
+    type: yesno
+    description: "Flag indicating if job scope was filled via a pre-existing template."
+    sql: ${TABLE}."IS_JOB_SCOPE_AND_TITLE_FROM_TEMPLATE" ;;
+  }
+  dimension: is_probable_fake_quote {
+    type: yesno
+    description: "Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate."
+    sql: ${TABLE}."IS_PROBABLE_FAKE_QUOTE" ;;
+  }
 
 #}
 
