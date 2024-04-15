@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__fx_orders
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+
+      Slack Channel ID: C05BE04PLTF  
+
+      DEV Owner: Felix Weizman, R&D - Engineering 
+
+      Description: Table with FX orders created in TMS 
+
+    columns:
+      - name: fx_orders_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__fx_orders_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: approver_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__approver_id") }}
+
+      - name: compensating_order_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__compensating_order_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__creator_id") }}
+
+      - name: destination_currency_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__destination_currency_id") }}
+
+      - name: destination_financial_account_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__destination_financial_account_id") }}
+
+      - name: destination_transaction_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__destination_transaction_id") }}
+
+      - name: fee_currency_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__fee_currency_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__invoice_id") }}
+
+      - name: payment_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__payment_id") }}
+
+      - name: source_currency_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__source_currency_id") }}
+
+      - name: source_financial_account_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__source_financial_account_id") }}
+
+      - name: source_transaction_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__source_transaction_id") }}
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("deel_treasury__fx_orders__withdrawal_id") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_treasury__fx_orders__country") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("deel_treasury__fx_orders__creator_type") }}
+
+      - name: kind
+        description: |
+          {{ doc("deel_treasury__fx_orders__kind") }}
+
+      - name: product
+        description: |
+          {{ doc("deel_treasury__fx_orders__product") }}
+
+      - name: region
+        description: |
+          {{ doc("deel_treasury__fx_orders__region") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_treasury__fx_orders__status") }}
+
+      - name: trading_platform
+        description: |
+          {{ doc("deel_treasury__fx_orders__trading_platform") }}
+
+      - name: destination_amount
+        description: |
+          {{ doc("deel_treasury__fx_orders__destination_amount") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("deel_treasury__fx_orders__exchange_rate") }}
+
+      - name: fee_amount
+        description: |
+          {{ doc("deel_treasury__fx_orders__fee_amount") }}
+
+      - name: fixer_rate
+        description: |
+          {{ doc("deel_treasury__fx_orders__fixer_rate") }}
+
+      - name: fixer_source_amount
+        description: |
+          {{ doc("deel_treasury__fx_orders__fixer_source_amount") }}
+
+      - name: source_amount
+        description: |
+          {{ doc("deel_treasury__fx_orders__source_amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__fx_orders__created_at") }}
+
+      - name: cycle
+        description: |
+          {{ doc("deel_treasury__fx_orders__cycle") }}
+
+      - name: trade_date
+        description: |
+          {{ doc("deel_treasury__fx_orders__trade_date") }}
+
+      - name: value_date
+        description: |
+          {{ doc("deel_treasury__fx_orders__value_date") }}
+
+      - name: execute_trade_result
+        description: |
+          {{ doc("deel_treasury__fx_orders__execute_trade_result") }}
+
+      - name: quotes
+        description: |
+          {{ doc("deel_treasury__fx_orders__quotes") }}
