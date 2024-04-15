@@ -141,6 +141,14 @@ explore: fact_jira_issues {
     fields: [tickets_view_pure_set*]
   }
 
+  join: satisfaction_rating {
+    view_label: "Ι Linked ZD Tickets"
+    type: left_outer
+    sql_on: ${satisfaction_rating.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+    fields: [l1_csat_score]
+  }
+
     join: assignee {
      view_label: "Ι ZD Assignee"
      from: users

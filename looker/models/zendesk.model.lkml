@@ -165,7 +165,6 @@ explore: tickets {
     type: left_outer
     sql_on: ${satisfaction_rating.ticket_id} = ${tickets.id} ;;
     relationship: one_to_one
-    fields: []#to hide until we replace csats
   }
 
   join: organization {
