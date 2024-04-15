@@ -32,3 +32,7 @@ explore: dim_deel_employees {
   }
 
 }
+
+explore: dim_deel_employees_ssot {
+  label: "Deel Employee SSOT Test - from HRIS system"
+}
