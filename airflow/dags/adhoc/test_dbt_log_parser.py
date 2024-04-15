@@ -1,17 +1,15 @@
 import datetime
 from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.operators.bash_operator import BashOperator
 
 # from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
-from deel_custom_packages.utils.airflow_utils import exe_cmd
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import (
     slack_alert,
     send_dbt_failure_alert,
 )
-
 
 default_args = {
     "depends_on_past": False,
@@ -23,12 +21,6 @@ default_args = {
     "sla": datetime.timedelta(minutes=120),
 }
 
-
-def build_dbt_models(**context):
-    command = f"dbt --use-experimental-parser build -s de_test {DBT_CONFIG} "
-    exe_cmd(command)
-
-
 dag = DAG(
     dag_id="test_dbt_log_parser",
     schedule_interval=None,
@@ -37,11 +29,9 @@ dag = DAG(
     catchup=False,
 )
 
-
-dbt_build = PythonOperator(
+run_dbt_task = BashOperator(
+    task_id='run_dbt',
+    bash_command=f'dbt --use-experimental-parser build -s de_test {DBT_CONFIG}',
     dag=dag,
-    task_id="dbt_build",
-    python_callable=build_dbt_models,
-    provide_context=True,
     on_failure_callback=send_dbt_failure_alert,
 )
