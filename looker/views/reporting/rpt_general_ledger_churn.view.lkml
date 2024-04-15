@@ -37,7 +37,7 @@
         current_active_contracts,
         months_since_last_deel_gl,
         is_entity_with_churn,
-        cycle_start_date
+        cycle_start_date_date
     ]
   }
 
@@ -164,36 +164,57 @@
     description: "TRUE if it is the last cycle of the entity with any payroll package"
   }
 
-  dimension: cycle_start_date {
-    type: date
+  dimension_group: cycle_start_date {
+    type: time
     group_label: "Date Fields"
+    timeframes: [
+      date,
+      month,
+      year
+    ]
     sql: ${TABLE}.cycle_start_date ;;
     description: "GP cycle start date"
   }
 
-  dimension: cycle_end_date {
-    type: date
+  dimension_group: cycle_end_date {
+    type: time
     group_label: "Date Fields"
+    timeframes: [
+      date,
+      month,
+      year
+    ]
     sql: ${TABLE}.cycle_end_date ;;
     description: "GP cycle end date"
   }
 
-  dimension: first_deel_gl_cycle_start_date {
-    type: date
+  dimension_group: first_deel_gl_cycle_start_date {
+    type: time
     group_label: "Date Fields"
+    timeframes: [
+      date,
+      month,
+      year
+    ]
     sql: ${TABLE}.first_deel_gl_cycle_start_date ;;
     description: "GP cycle start date of the cycle with the first Deel GL uploaded by the entity. It has the same value for the same entity"
   }
 
-  dimension: last_deel_gl_cycle_start_date {
-    type: date
+  dimension_group: last_deel_gl_cycle_start_date {
+    type: time
     group_label: "Date Fields"
+    timeframes: [
+      date,
+      month,
+      year
+    ]
     sql: ${TABLE}.last_deel_gl_cycle_start_date ;;
     description: "Start date of the last cycle with Deel GL loaded by the entity"
   }
 
   dimension_group: first_gl_template_created_at {
     type: time
+    group_label: "Date Fields"
     timeframes: [
       raw,
       time,
@@ -209,6 +230,7 @@
 
   dimension_group: deel_gl_uploaded_at {
     type: time
+    group_label: "Date Fields"
     timeframes: [
       raw,
       time,
