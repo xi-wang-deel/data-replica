@@ -45,8 +45,9 @@ payroll_packages as (
         inner join {{ ref('fact_payroll_cycles') }} as pc
             on pp.payroll_event_external_id = pc.payroll_event_id
         left join {{ ref('fact_gp_customer_deliverables') }} as cd
-            on pp.customer_deliverable_id = cd.customer_deliverable_id
-            and pp.legal_entity_id = cd.legal_entity_id
+            on
+                pp.customer_deliverable_id = cd.customer_deliverable_id
+                and pp.legal_entity_id = cd.legal_entity_id
 ),
 
 gl_template as (
@@ -107,14 +108,20 @@ churn_gp_gl as (
         case
             when first_gp_gl.first_deel_gl_cycle_start_date is null
                 then 'cycle_before_deel_gl'
-            when (gl_documents.count_gl > 0 or gl_documents.count_gl_customer_deliverable > 0) and first_gp_gl.first_deel_gl_cycle_start_date > gl_documents.cycle_start_date
+            when
+                (gl_documents.count_gl > 0 or gl_documents.count_gl_customer_deliverable > 0)
+                and first_gp_gl.first_deel_gl_cycle_start_date > gl_documents.cycle_start_date
                 then 'cycle_before_deel_gl'
             when
                 (gl_documents.count_gl > 0 or gl_documents.count_gl_customer_deliverable > 0)
                 and (gl_documents.count_deel_gl = 0 and gl_documents.count_deel_gl_multiple_cycles = 0)
                 and first_gp_gl.first_deel_gl_cycle_start_date <= gl_documents.cycle_start_date
                 then 'cycle_churn_deel_gl'
-            when gl_documents.count_deel_gl = 0 and gl_documents.count_deel_gl_multiple_cycles = 0 and gl_documents.count_gl = 0 and gl_documents.count_gl_customer_deliverable = 0
+            when
+                gl_documents.count_deel_gl = 0
+                and gl_documents.count_deel_gl_multiple_cycles = 0
+                and gl_documents.count_gl = 0
+                and gl_documents.count_gl_customer_deliverable = 0
                 then 'cycle_without_any_gl_package_type'
             else 'cycle_with_deel_gl'
         end as deel_gl_cycle_status
@@ -184,7 +191,7 @@ final as (
                 gp_cycles.payroll_legal_entity_id = last_cycle.payroll_legal_entity_id
                 and last_cycle.rn_last_cycle = 1
         left join gl_template
-                on gp_cycles.payroll_legal_entity_id = gl_template.payroll_legal_entity_id
+            on gp_cycles.payroll_legal_entity_id = gl_template.payroll_legal_entity_id
         left join entity_has_churn
             on
                 gp_cycles.payroll_legal_entity_id = entity_has_churn.payroll_legal_entity_id
