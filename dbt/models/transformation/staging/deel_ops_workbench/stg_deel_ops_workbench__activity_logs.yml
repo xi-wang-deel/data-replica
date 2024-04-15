@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__activity_logs
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      This model is for storing data about ops workbench users from the ops_workbench.activity_logs source.
+
+    columns:
+      - name: activity_logs_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__activity_logs__activity_logs_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: ops_users_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__activity_logs__ops_users_id") }}
+
+      - name: affected_entity_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__activity_logs__affected_entity_id") }}
+
+      - name: activity_log_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__activity_logs__activity_log_type") }}
+
+      - name: affected_entity_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__activity_logs__affected_entity_type") }}
+
+      - name: affected_entity_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__activity_logs__affected_entity_name") }}
+
+      - name: old_values
+        description: |
+          {{ doc("stg_deel_ops_workbench__activity_logs__old_values") }}
+
+      - name: new_values
+        description: |
+          {{ doc("stg_deel_ops_workbench__activity_logs__new_values") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__activity_logs__created_at") }}

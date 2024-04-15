@@ -30,12 +30,14 @@ view: simplesat_hrx_nps_surveys {
   }
 
   dimension: question_id {
+    hidden: yes
     type: string
     sql: ${TABLE}.question_id ;;
     description: "Question Unique Identifier"
   }
 
   dimension: ticket_id {
+    hidden: yes
     type: string
     sql: ${TABLE}.ticket_id ;;
     description: "Simplesat Ticket Unique Identifier"
@@ -54,9 +56,38 @@ view: simplesat_hrx_nps_surveys {
   }
 
   dimension: customer_id {
+    hidden: yes
     type: string
     sql: ${TABLE}.customer_id ;;
     description: "Customer Unique Identifier"
+  }
+
+  dimension: profile_id {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.profile_id ;;
+    description: "Profile ID of the Survey Responder"
+  }
+
+  dimension: contract_id {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.contract_id ;;
+    description: "Contract ID of the Survey Responder at the moment the survey was delivered"
+  }
+
+  dimension: organization_id {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "Organization ID of the Survey Responder"
+  }
+
+  dimension: zd_user_id {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.zd_user_id ;;
+    description: "Zendesk User ID of the Survey Responder"
   }
 
   dimension: question_title {
@@ -166,6 +197,18 @@ view: simplesat_hrx_nps_surveys {
     type: string
     sql: ${TABLE}.user_category_based_on_support_tickets_count_to_date ;;
     description: "Customer Custom Category based on how often they interact with the support team before submitting the Survey"
+  }
+
+  dimension: survey_profile_type {
+    type: string
+    sql: ${TABLE}.survey_profile_type ;;
+    description: "Customer Custom Profile Type to distinguish the target audience of the Survey : Client or Worker"
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: "Customer Organization Name"
   }
 
   dimension: rating {

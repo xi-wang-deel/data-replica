@@ -21,22 +21,32 @@ from deel_custom_packages.utils.snowflake_utils import (
     write_dbt_build_log_parser_snowflake,
 )
 
-
-DEFAULT_CONN = "slack_conn"
+DEFAULT_WEBHOOK_CONN = "slack_conn"
+DEFAULT_API_CONN = "slack_conn_api"
+AIRFLOW_VERSION = Variable.get("airflow_version", "2.6.3")
 
 
 def send_slack(
     message: str,
     context: Dict[str, Any],
-    connection: str = DEFAULT_CONN,
+    connection: str = DEFAULT_WEBHOOK_CONN,
     kwargs: dict = None,
 ):
     kwargs = {} if kwargs is None else kwargs
+    if AIRFLOW_VERSION == "2.6.3":
+        connection_dict = {
+            "http_conn_id": connection,
+            "webhook_token": BaseHook.get_connection(connection).password,
+        }
+    elif AIRFLOW_VERSION == "2.8.1":
+        connection_dict = {
+            "slack_webhook_conn_id": connection,
+        }
+    kwargs.update(connection_dict)
+
     slack_alert = SlackWebhookOperator(
         task_id="slack_message_{}".format(uuid.uuid4()),
         dag=context.get("dag"),
-        http_conn_id=connection,
-        webhook_token=BaseHook.get_connection(connection).password,
         message=message,
         username="airflow",
         **kwargs,
@@ -49,13 +59,21 @@ def send_slack(
 def send_slack_message_api(message: str, context: Dict[str, Any], channel: str):
     """sends a slack message to a channel using the slack API (not webhook)"""
     api_token = aws_secret("SLACK_AIRFLOW_TOKEN")
+    if AIRFLOW_VERSION == "2.6.3":
+        connection_dict = {
+            "token": api_token,
+        }
+    elif AIRFLOW_VERSION == "2.8.1":
+        connection_dict = {
+            "slack_conn_id": DEFAULT_API_CONN,
+        }
     slack_msg = SlackAPIPostOperator(
         task_id="slack_message_{}".format(uuid.uuid4()),
         dag=context.get("dag"),
-        token=api_token,
         username="airflow",
         text=message,
         channel=channel,
+        **connection_dict,
     )
     slack_msg.execute(context=context)
 

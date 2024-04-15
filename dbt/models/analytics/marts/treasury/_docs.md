@@ -268,6 +268,16 @@ Shows the current  fx exchange rate for that given day and currencies combinatio
 Shows the exposure for each currency in USD
 {% enddocs %}
 
+## fact_fx_orders
+{% docs treasury_fact_fx_orders__destination_currency_code %}
+Destination currency code
+{% enddocs %}
+
+{% docs treasury_fact_fx_orders__source_currency_code %}
+Source currency code
+{% enddocs %}
+
+
 ## fact_last_treasury_balance_per_day
 
 {% docs treasury_fact_last_treasury_balance_per_day__date %}
