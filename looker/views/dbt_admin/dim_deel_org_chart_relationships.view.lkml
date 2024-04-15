@@ -55,6 +55,24 @@ view: dim_deel_org_chart_relationships {
     description: "Employee email that is under the Direct Manager defined in the platform"
   }
 
+  dimension: custom_label_manager_email {
+    label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Email"
+    group_label: "Deel Org Chart"
+    #hidden: yes
+    type: string
+    sql: ${TABLE}.manager_deel_work_email ;;
+    description: "Direct Manager email defined in the platform"
+  }
+
+  dimension: custom_label_manager_name {
+    label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Name"
+    group_label: "Deel Org Chart"
+    #hidden: yes
+    type: string
+    sql: ${TABLE}.manager_name ;;
+    description: "Direct Manager name defined in the platform"
+  }
+
   # dimension_group: created_at{
   #   type: time
   #   label: "Created At"
@@ -121,7 +139,7 @@ view: dim_deel_org_chart_relationships {
     fields: [parent_profile_work_email, child_profile_work_email]
   }
 
-  set: ops_view_pure_set {
+  set: view_pure_set {
     fields: [parent_profile_work_email, child_profile_work_email]
   }
 

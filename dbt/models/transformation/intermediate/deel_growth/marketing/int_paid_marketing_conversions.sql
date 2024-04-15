@@ -27,7 +27,7 @@ aggregated as (
                     'selectsoftwarereviews', 'shortlister', 'techno-advice', 'peoplemanagingpeople', 'mvf-global'
                 )
                 or attribution.utm_medium in (
-                    'paid-content-syndication', 'paid-lead-buy', 'sponsored-newsletter', 'sponsored-post'
+                    'paid-content-syndication', 'paid-lead-buy', 'sponsored-newsletter', 'sponsored-post', 'podcast'
                 )
                 then lower(attribution.utm_content)
         end as utm_content,

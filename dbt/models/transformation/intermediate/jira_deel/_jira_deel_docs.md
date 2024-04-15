@@ -2913,6 +2913,10 @@ Sprint start timestamp.
 Sprint end timestamp.
 {% enddocs %}
 
+{% docs int_jira_deel_sprints_history__sprint_complete_date %}
+Sprint Completiont timestamp.
+{% enddocs %}
+
 {% docs int_jira_deel_sprints_history__sprint_name %}
 Indicates Sprint Name defined by User.
 {% enddocs %}

@@ -412,6 +412,10 @@ ID of the sf onboarding manager
 "billing status for the deel engage app - new, trial, free, activate or inactive"
 {% enddocs %}
 
+{% docs base_organization__engage_apps_active_list %}
+List aggregation of all 'Active' engage plugin apps for a given organization
+{% enddocs %}
+
 {% docs base_organization__first_payment_date_including_deposits %}
 Date of the first payment per organization (including deposits and type PAYMENT)
 {% enddocs %}

@@ -46,9 +46,15 @@ final as (
         deel_profiles as f
         left join deel_profiles as f2
             on f.reports_to_id = f2.engage_org_profile_id
-    where f.reports_to_id is not null
+    where
+        f.reports_to_id is not null
+        and f.deel_work_email is not null
 )
 
-select *
+select
+    {{ dbt_utils.generate_surrogate_key(['engage_org_profile_id', 'inserted_date']) }} as unique_key,
+    *
 from final
-where deel_work_email is not null
+{% if is_incremental() %}
+  where inserted_date > (select max(inserted_date) from {{ this }}) -- add this condition to avoid duplicates on consecutive runs for the daily DAG
+{% endif %}

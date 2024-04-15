@@ -101,6 +101,17 @@ view: +satisfaction_rating {
     description: "Flags if L1 CSAT score of 1, 2 or 3"
   }
 
+  dimension: l2_csat_score_categories {
+    group_label: "L2 CSAT"
+    type: number
+    sql: case
+            when ${l2_csat_score} in ('1','2') then 'Negative'
+            when ${l2_csat_score} in ('3') then 'Neutral'
+            when ${l2_csat_score} in ('4','5') then 'Positive'
+            end;;
+    description: "Defines Negative, Neutral & Positive Categories for L2 CSAT"
+  }
+
   dimension: is_l2_csat_score_1_or_2 {
     group_label: "L2 CSAT"
     type: yesno
@@ -153,9 +164,9 @@ view: +satisfaction_rating {
   }
 
   measure: count_l1_csat_responses {
-    type: count
+    type: sum
     group_label: "L1 CSAT"
-    filters: [l1_csat_score: "NOT NULL"]
+    sql: case when ${l1_csat_score} is not null then 1 else 0 end;;
     drill_fields: [l1_csat_detail*]
     description: "Count tickets with CSAT score"
   }
@@ -233,7 +244,7 @@ view: +satisfaction_rating {
     group_label: "L1 CSAT"
     label: "% L1 w/Csat 1 or 2"
     type: number
-    sql: ${count_l1_csat_score_1_or_2}/nullif(${count_l1_csat_responses},0);;
+    sql: ${count_l1_csat_score_1_or_2}/nullif(${count_l1_csat_responses},0) *100;;
     value_format_name: decimal_1
     drill_fields: [l1_csat_detail*]
     description: "Percentage total tickets with CSAT score of 1 or 2"
@@ -243,7 +254,7 @@ view: +satisfaction_rating {
     group_label: "L1 CSAT"
     label: "% L1 w/Csat 3"
     type: number
-    sql: ${count_l1_csat_score_3}/nullif(${count_l1_csat_responses},0) ;;
+    sql: ${count_l1_csat_score_3}/nullif(${count_l1_csat_responses},0) *100;;
     value_format_name: decimal_1
     drill_fields: [l1_csat_detail*]
     description: "Percentage total tickets with CSAT score of 3"
@@ -253,7 +264,7 @@ view: +satisfaction_rating {
     group_label: "L1 CSAT"
     label: "% L1 w/Csat 4 or 5"
     type: number
-    sql: ${count_l1_csat_score_4_or_5}/nullif(${count_l1_csat_responses},0) ;;
+    sql: ${count_l1_csat_score_4_or_5}/nullif(${count_l1_csat_responses},0) *100;;
     value_format_name: decimal_1
     drill_fields: [l1_csat_detail*]
     description: "Percentage total tickets with CSAT score of 4 or 5"
@@ -263,19 +274,18 @@ view: +satisfaction_rating {
     group_label: "L1 CSAT"
     label: "% L1 w/Csat Non-Positive (1,2,3)"
     type: number
-    sql:${count_l1_csat_score_1_2_or_3}/nullif(${count_l1_csat_responses},0) ;;
+    sql:${count_l1_csat_score_1_2_or_3}/nullif(${count_l1_csat_responses},0) *100;;
     value_format_name: decimal_1
     drill_fields: [l1_csat_detail*]
     description: "Percentage total tickets with CSAT score of 1, 2 or 3"
   }
 
-
   measure: count_l2_csat_responses {
-    group_label: "L2 CSAT"
-    type: count
-    filters: [l2_csat_score: "NOT NULL"]
-    drill_fields: [l2_csat_detail*]
-  }
+   group_label: "L2 CSAT"
+   type: sum
+   sql: case when ${l2_csat_score} is not null then 1 else 0 end ;;
+   drill_fields: [l2_csat_detail*]
+ }
 
   measure: avg_l2_csat_score {
     group_label: "L2 CSAT"

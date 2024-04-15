@@ -779,11 +779,12 @@ final as (
         ma.total_non_recurring_allowance,
 
         -- Boolean: Is the EOR Contract probably a fake/test quote?
+        not is_fully_countersigned and (
         lower(es.employee_legal_name) like '%test%'
-        or lower(es.job_title) like '%test%'
         or lower(es.employee_email) like '%test%'
         or lower(ec.quote) like '%test%'
         or lower(ec.quote_rejection_reason) like '%test%'
+        )
             as is_probable_fake_quote
 
     from
@@ -881,7 +882,6 @@ final as (
             on es.eor_sow_id = ma.eor_sow_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
-
 )
 
 -- Order columns by type

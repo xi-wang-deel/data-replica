@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: de_test
+    description: |
+      Dummy model for DE tests
+    columns:
+      - name: customer_id
+        description: The ID of the customer
+        tests:
+          - unique

@@ -12,6 +12,7 @@ sources:
       - name: financial_accounts
       - name: financial_institutions
       - name: financial_transactions
+      - name: fx_orders
       - name: reconciliation_transaction_tags
       - name: forecast_facts
       - name: forecasts

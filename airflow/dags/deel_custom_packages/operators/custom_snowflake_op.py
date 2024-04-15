@@ -27,7 +27,8 @@ class CustomSnowflakeOperator(BaseOperator):
 
         if self.query:
             with snowflake_connection() as con:
-                con.cursor().execute(f"use role {self.role}")
+                if self.role:
+                    con.cursor().execute(f"use role {self.role}")
                 for qry in self.query.split(";"):
                     print(qry)
                     con.cursor().execute(qry)

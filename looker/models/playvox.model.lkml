@@ -3,6 +3,8 @@ connection: "snowflake_analytics"
 # Standard includes
 include: "../views/dbt_zendesk/base/tickets.view.lkml"
 include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
+include: "../views/dbt_zendesk/base/satisfaction_rating.view.lkml"
+include: "../views/dbt_zendesk/refined/+satisfaction_rating.view.lkml"
 include: "../views/dbt_zendesk/base/users.view.lkml"
 include: "../views/dbt_zendesk/base/groups.view.lkml"
 include: "../views/dbt_zendesk/base/voice_calls_metrics.view.lkml"
@@ -58,6 +60,14 @@ explore: playvox_evaluations {
     sql_on: ${playvox_evaluations.zendesk_ticket_id} = ${tickets.id} ;;
     relationship: one_to_one
     fields: [tickets_view_pure_set*]
+  }
+
+  join: satisfaction_rating {
+    view_label: "Zendesk Tickets"
+    type: left_outer
+    sql_on: ${playvox_evaluations.zendesk_ticket_id} = ${satisfaction_rating.ticket_id} ;;
+    relationship: one_to_one
+    fields: [l1_csat_score]
   }
 
  join: groups {

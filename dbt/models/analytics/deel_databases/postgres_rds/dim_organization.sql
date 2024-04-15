@@ -285,6 +285,7 @@ final as (
         base_organization.netx_status,
         base_organization.partner_ref_code,
         base_organization.eor_early_invoice_currency,
+        base_organization.engage_apps_active_list,
 
         -- Numbers
         base_organization.count_entities,

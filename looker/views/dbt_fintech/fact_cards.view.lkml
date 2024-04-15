@@ -142,6 +142,7 @@ view: fact_cards {
   }
 
   dimension: card_issuer {
+    hidden: yes  # we have this field in dim_cards
     type: string
     sql: ${TABLE}."CARD_ISSUER" ;;
     description: "Card issuer. E.g. NIUM, AWX, etc"
