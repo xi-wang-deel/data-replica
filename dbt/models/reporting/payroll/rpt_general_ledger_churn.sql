@@ -26,9 +26,9 @@ with gp_cycles as (
         left join {{ ref('dim_organization') }} as o
             on le.organization_id = o.organization_id
     where
-        experience_type in ('GP')
-        and cycle_start_date <= current_date
-        and payroll_event_type != 'HISTORICAL'
+        pc.experience_type in ('GP')
+        and pc.cycle_start_date <= current_date
+        and pc.payroll_event_type != 'HISTORICAL'
         and le.organization_id != '3536' --remove DEEL HQ org
 ),
 
@@ -165,8 +165,8 @@ final as (
 
         -- Numerics
         coalesce(active_gp_contracts.current_active_contracts, 0) as current_active_contracts,
-        coalesce(datediff(month, last_deel_gl_cycle_start_date, current_date), 0) as months_since_last_deel_gl,
-        coalesce(datediff(month, first_gl_template_created_at, current_date), 0) as months_since_first_gl_template_creation,
+        coalesce(datediff(month, last_gp_gl.last_deel_gl_cycle_start_date, current_date), 0) as months_since_last_deel_gl,
+        coalesce(datediff(month, gl_template.first_gl_template_created_at, current_date), 0) as months_since_first_gl_template_creation,
 
         -- Booleans
         coalesce(churn_gp_gl.is_first_cycle_with_deel_gl, false) as is_first_cycle_with_deel_gl,
