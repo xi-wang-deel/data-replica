@@ -16,6 +16,18 @@ Flag whether this user was active within the last 14 days.
 Flag whether this user was active within the last 30 days.
 {% enddocs %}
 
+{% docs fact_deel_ai_users_activity__is_retained_within_7_days %}
+Flag whether this user has a daily activity in next 7 days after current active activity.
+{% enddocs %}
+
+{% docs fact_deel_ai_users_activity__is_retained_within_14_days %}
+Flag whether this user has a daily activity in next 14 days after current active activity.
+{% enddocs %}
+
+{% docs fact_deel_ai_users_activity__is_retained_within_30_days %}
+Flag whether this user has a daily activity in next 30 days after current active activity.
+{% enddocs %}
+
 # fact_deel_ai_conversations
 
 {% docs fact_deel_ai_conversations__conversation_pk_id %}
