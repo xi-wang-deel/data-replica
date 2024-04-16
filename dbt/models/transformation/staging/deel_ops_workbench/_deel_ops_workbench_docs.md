@@ -224,11 +224,13 @@ Column indicating the name of the entity on which the current activity is perfor
 {% docs stg_deel_ops_workbench__activity_logs__old_values %}
 Comma-separated list of values indicating the old values related to the current activity
 i.e. there can be multiple values for certain activity log types
+Note, for `USER_STATUS_CHANGED` log type, "true" corresponds to online and "false" is offline
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__activity_logs__new_values %}
 Comma-separated list of values indicating the new values related to the current activity
 i.e. there can be multiple values for certain activity log types
+Note, for `USER_STATUS_CHANGED` log type, "true" corresponds to online and "false" is offline
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__activity_logs__created_at %}
