@@ -34,6 +34,7 @@ with final as (
         region,
         status,
         tradingplatform as trading_platform,
+        parse_json(executetraderesult)[0]:tradingSide::string as trading_side,
 
         -- Numerics
         destinationamount as destination_amount,

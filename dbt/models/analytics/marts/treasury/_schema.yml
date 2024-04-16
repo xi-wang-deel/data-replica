@@ -396,6 +396,10 @@ models:
         description: |
           {{ doc("deel_treasury__fx_orders__trading_platform") }}
 
+      - name: trading_side
+        description: |
+          {{ doc("deel_treasury__fx_orders__trading_side") }}          
+
       - name: destination_amount
         description: |
           {{ doc("deel_treasury__fx_orders__destination_amount") }}
@@ -419,6 +423,10 @@ models:
       - name: source_amount
         description: |
           {{ doc("deel_treasury__fx_orders__source_amount") }}
+
+      - name: is_fx_tms_executed
+        description: |
+          {{ doc("treasury_fact_fx_orders__is_fx_tms_executed") }}          
 
       - name: created_at
         description: |

@@ -857,6 +857,10 @@ FX status: Approved, Reversed, In-Progress, Pending-Correction, Under-Review, Re
 The platform used for trading
 {% enddocs %}
 
+{% docs deel_treasury__fx_orders__trading_side %}
+Buy or sell fx operation
+{% enddocs %}
+
 {% docs deel_treasury__fx_orders__destination_amount %}
 Buy Amount
 {% enddocs %}

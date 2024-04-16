@@ -99,6 +99,10 @@ models:
         description: |
           {{ doc("deel_treasury__fx_orders__trading_platform") }}
 
+      - name: trading_side
+        description: |
+          {{ doc("deel_treasury__fx_orders__trading_side") }}          
+
       - name: destination_amount
         description: |
           {{ doc("deel_treasury__fx_orders__destination_amount") }}
