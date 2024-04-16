@@ -94,6 +94,24 @@ final as (
             rows between 29 preceding and current row
         ) as is_active_l30_days,
 
+        max(is_active_today) over (
+            partition by spined.user_id, spined.user_category, spined.worker_type
+            order by spined.date_day
+            rows between 6 preceding and 1 preceding
+        ) as is_active_l6_days,
+
+        max(is_active_today) over (
+            partition by spined.user_id, spined.user_category, spined.worker_type
+            order by spined.date_day
+            rows between 13 preceding and 1 preceding
+        ) as is_active_l13_days,
+
+        max(is_active_today) over (
+            partition by spined.user_id, spined.user_category, spined.worker_type
+            order by spined.date_day
+            rows between 29 preceding and 1 preceding
+        ) as is_active_l29_days,
+
         case
             when spined.date_day < dateadd(day, -6, current_date) then
                 is_active_today and max(is_active_today) over (
@@ -133,4 +151,25 @@ final as (
 
 )
 
-select * from final
+select *,
+               is_active_l30_days and max(is_retained_within_30_days) over (
+                    partition by user_id, user_category, worker_type
+                    order by date_day
+                    rows between 29 preceding and current row
+                )
+        as rolling_30d_retained_within_30_days,
+
+        is_active_l14_days and max(is_retained_within_14_days) over (
+                    partition by user_id, user_category, worker_type
+                    order by date_day
+                    rows between 13 preceding and current row
+                )
+        as rolling_14d_retained_within_14_days,
+
+        is_active_l7_days and max(is_retained_within_7_days) over (
+                    partition by user_id, user_category, worker_type
+                    order by date_day
+                    rows between 6 preceding and current row
+                )
+        as rolling_7d_retained_within_7_days
+from final
