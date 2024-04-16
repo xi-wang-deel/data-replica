@@ -94,23 +94,32 @@ final as (
             rows between 29 preceding and current row
         ) as is_active_l30_days,
 
-        is_active_today and max(is_active_today) over (
-            partition by spined.user_id, spined.user_category, spined.worker_type
-            order by spined.date_day
-            rows between 1 following and 7 following
-        ) as is_retained_within_7_days,
+        case
+            when spined.date_day < dateadd(day, -6, current_date) then
+                is_active_today and max(is_active_today) over (
+                    partition by spined.user_id, spined.user_category, spined.worker_type
+                    order by spined.date_day
+                    rows between 1 following and 7 following
+                )
+        end as is_retained_within_7_days,
 
-        is_active_today and max(is_active_today) over (
-            partition by spined.user_id, spined.user_category, spined.worker_type
-            order by spined.date_day
-            rows between 1 following and 14 following
-        ) as is_retained_within_14_days,
+        case
+            when spined.date_day < dateadd(day, -13, current_date) then
+                is_active_today and max(is_active_today) over (
+                    partition by spined.user_id, spined.user_category, spined.worker_type
+                    order by spined.date_day
+                    rows between 1 following and 14 following
+                )
+        end as is_retained_within_14_days,
 
-        is_active_today and max(is_active_today) over (
-            partition by spined.user_id, spined.user_category, spined.worker_type
-            order by spined.date_day
-            rows between 1 following and 30 following
-        ) as is_retained_within_30_days,
+        case
+            when spined.date_day < dateadd(day, -29, current_date) then
+                is_active_today and max(is_active_today) over (
+                    partition by spined.user_id, spined.user_category, spined.worker_type
+                    order by spined.date_day
+                    rows between 1 following and 30 following
+                )
+        end as is_retained_within_30_days
 
     from spined
 
