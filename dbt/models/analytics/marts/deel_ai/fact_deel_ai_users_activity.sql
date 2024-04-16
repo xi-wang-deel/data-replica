@@ -154,7 +154,7 @@ select
     *,
 
     case
-        when spined.date_day < dateadd(day, -29, current_date) then
+        when date_day < dateadd(day, -29, current_date) then
             final.is_active_l30_days and max(final.is_retained_within_30_days) over (
                 partition by final.user_id, final.user_category, final.worker_type
                 order by final.date_day
@@ -163,7 +163,7 @@ select
     end as rolling_30d_retained_within_30_days,
 
     case
-        when spined.date_day < dateadd(day, -13, current_date) then
+        when date_day < dateadd(day, -13, current_date) then
 
             final.is_active_l14_days and max(final.is_retained_within_14_days) over (
                 partition by final.user_id, final.user_category, final.worker_type
@@ -173,7 +173,7 @@ select
     end as rolling_14d_retained_within_14_days,
 
     case
-        when spined.date_day < dateadd(day, -6, current_date) then
+        when date_day < dateadd(day, -6, current_date) then
             final.is_active_l7_days and max(final.is_retained_within_7_days) over (
                 partition by final.user_id, final.user_category, final.worker_type
                 order by final.date_day
