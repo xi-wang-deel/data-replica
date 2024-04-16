@@ -1,24 +1,22 @@
 connection: "snowflake_analytics"
 
 # Standard includes
-include: "../views/dbt_zendesk/base/tickets.view.lkml"
-include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
+include: "../views/dbt_playvox/*/*.view.lkml"
+
+# Specific includes, order alphabetically
+include: "../views/dbt_zendesk/base/groups.view.lkml"
 include: "../views/dbt_zendesk/base/satisfaction_rating.view.lkml"
 include: "../views/dbt_zendesk/refined/+satisfaction_rating.view.lkml"
-include: "../views/dbt_zendesk/base/users.view.lkml"
-include: "../views/dbt_zendesk/base/groups.view.lkml"
-include: "../views/dbt_zendesk/base/voice_calls_metrics.view.lkml"
-include: "../views/dbt_zendesk/refined/+voice_calls_metrics.view.lkml"
-include: "../views/dbt_zendesk/base/tickets_history_fact.view.lkml"
-include: "../views/dbt_zendesk/refined/+tickets_history_fact.view.lkml"
+include: "../views/dbt_zendesk/base/tickets.view.lkml"
+include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
 include: "../views/dbt_zendesk/base/tickets_field_history.view.lkml"
 include: "../views/dbt_zendesk/refined/+tickets_field_history.view.lkml"
-include: "../views/dbt_playvox/base/playvox_deel__evaluations.view.lkml"
-include: "../views/dbt_playvox/base/playvox_deel__questions.view.lkml"
-include: "../views/dbt_playvox/base/playvox_deel__sections.view.lkml"
-include: "../views/dbt_playvox/refined/+playvox_deel__evaluations.view.lkml"
-include: "../views/dbt_playvox/refined/+playvox_deel_questions.view.lkml"
-include: "../views/dbt_playvox/refined/+playvox_deel_sections.view.lkml"
+include: "../views/dbt_zendesk/base/tickets_history_fact.view.lkml"
+include: "../views/dbt_zendesk/refined/+tickets_history_fact.view.lkml"
+include: "../views/dbt_zendesk/base/users.view.lkml"
+include: "../views/dbt_zendesk/base/voice_calls_metrics.view.lkml"
+include: "../views/dbt_zendesk/refined/+voice_calls_metrics.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -67,7 +65,7 @@ explore: playvox_evaluations {
     type: left_outer
     sql_on: ${playvox_evaluations.zendesk_ticket_id} = ${satisfaction_rating.ticket_id} ;;
     relationship: one_to_one
-    fields: [l1_csat_score]
+    fields: [l1_csat_score, l1_csat_agent_name, l1_csat_agent_pod, l1_csat_agent_team_lead, l1_csat_inserted_at_month, pct_l1_csat_score_positive, weeks_csat_cohort_week_number ]
   }
 
  join: groups {

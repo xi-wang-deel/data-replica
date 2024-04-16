@@ -1,13 +1,15 @@
 connection: "snowflake_analytics"
 
-include: "../views/dbt_simplesat/base/*.view.lkml"
-include: "../views/dbt_simplesat/refined/*.view.lkml"
+# Standard includes
+include: "../views/dbt_simplesat/*/*.view.lkml"
+
+# Specific includes, order alphabetically
+include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/fact_contracts.view.lkml"
 include: "../views/dbt_zendesk/base/tickets.view.lkml"
 include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
-include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
 
 ################
 #---EXPLORES---#

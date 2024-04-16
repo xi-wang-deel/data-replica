@@ -4286,6 +4286,18 @@ dimension_group: sla_start_timer{
     Business Owner: erica.hoffman@deel.com."
   }
 
+  dimension: opsxqa_score {
+    type: number
+    label: "Score"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_score ;;
+    value_format_name: percent_1
+    description: "POST OPS Feedback Project: OpsX QA - Score -
+    label: OpsX QA - Score -
+    Source: JIRA  -customfield_14699 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
 
 #####################################
 #  Payroll Service Desk DIMENSIONS  #
