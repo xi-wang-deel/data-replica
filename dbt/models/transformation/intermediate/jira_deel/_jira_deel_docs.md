@@ -1390,7 +1390,140 @@ POST OPS Feedback Project: Company Trust Rating -
 label: Company Trust Rating - 
 Source: JIRA  -customfield_14251 - 
 Business Owner: Jaafar Al Tell.
-{% enddocs %} 
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_clear_explanation %}
+POST OPS Feedback Project: OpsX QA - Clear Explanation -
+label: OpsX QA - Clear Explanation - 
+Source: JIRA  -customfield_14487 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_expectations %}
+POST OPS Feedback Project: OpsX QA - Expectations -
+label: OpsX QA - Expectations - 
+Source: JIRA  -customfield_14488 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_empathy %}
+POST OPS Feedback Project: OpsX QA - Empathy -
+label: OpsX QA - Empathy - 
+Source: JIRA  -customfield_14489 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_tone_of_voice %}
+POST OPS Feedback Project: OpsX QA - Tone of Voice -
+label: OpsX QA - EmpatTone of Voice - 
+Source: JIRA  -customfield_14490 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_record_keeping %}
+POST OPS Feedback Project: OpsX QA - Record Keeping -
+label: OpsX QA - Record Keeping - 
+Source: JIRA  -customfield_14491 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_broken_process %}
+POST OPS Feedback Project: OpsX QA - Broken Process -
+label: OpsX QA - Broken Process - 
+Source: JIRA  -customfield_14492 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_severity_impact %}
+POST OPS Feedback Project: OpsX QA - Severity / Impact -
+label: OpsX QA - Severity / Impact - 
+Source: JIRA  -customfield_14493 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_remedial_action_required %}
+POST OPS Feedback Project: OpsX QA - Remedial Action -
+label: OpsX QA - Remedial Action - 
+Source: JIRA  -customfield_14494 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_employee_profile %}
+POST OPS Feedback Project: OpsX QA - Employee Profile -
+label: OpsX QA - Employee Profile - 
+Source: JIRA  -customfield_14585 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_completed_on_time %}
+POST OPS Feedback Project: OpsX QA - Completed on time -
+label: OpsX QA - Completed on time - 
+Source: JIRA  -customfield_14586 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_activity_link %}
+POST OPS Feedback Project: OpsX QA - Activity link -
+label: OpsX QA - Activity link - 
+Source: JIRA  -customfield_14587 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_activity_on_time %}
+POST OPS Feedback Project: OpsX QA - Activity on time -
+label: OpsX QA - Activity on time - 
+Source: JIRA  -customfield_14588 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_activity_logged %}
+POST OPS Feedback Project: OpsX QA - Activity logged -
+label: OpsX QA - Activity logged - 
+Source: JIRA  -customfield_14589 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_gp_pitched %}
+POST OPS Feedback Project: OpsX QA - GP pitched -
+label: OpsX QA - GP pitched - 
+Source: JIRA  -customfield_14590 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_obm_deck_filled %}
+POST OPS Feedback Project: OpsX QA - OBM deck filled -
+label: OpsX QA - OBM deck filled - 
+Source: JIRA  -customfield_14591 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_go_live_date_admin_date %}
+POST OPS Feedback Project: OpsX QA - Go-live date + admin date -
+label: OpsX QA - Go-live date + admin date - 
+Source: JIRA  -customfield_14592 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_date_pushed_activity_logged %}
+POST OPS Feedback Project: OpsX QA - Date pushed activity logged -
+label: OpsX QA - Date pushed activity logged - 
+Source: JIRA  -customfield_14593 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_submission_type %}
+POST OPS Feedback Project: OpsX QA - Submission Type -
+label: OpsX QA - Submission Type - 
+Source: JIRA  -customfield_14608 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_free_form_question %}
+POST OPS Feedback Project: OpsX QA - Free Form Question -
+label: OpsX QA - Free Form Question - 
+Source: JIRA  -customfield_11187 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
 
 {% docs int_jira_deel_issues__psd_payroll_root_cause %}
 PSD Payroll Service Desk: Payroll Root Cause -

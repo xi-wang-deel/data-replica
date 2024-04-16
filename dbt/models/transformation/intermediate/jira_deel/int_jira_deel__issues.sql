@@ -14,7 +14,7 @@ with active_customfields as ( -- noqa: PRS
 issue_multiselect_history as (
     select *
     from {{ ref('stg_jira_deel__issue_multiselect_history') }}
-    where field_id in ('labels', 'customfield_10020')
+    where field_id in ('labels', 'customfield_10020', 'customfield_14706')
 ),
 
 int_jira_changelogs as (
@@ -562,11 +562,12 @@ first_response_time as (--retrieve aggregated custom FRT/comments after SLA was 
 multiselect_events as (
     select
         multi2.issue_id,
-        array_agg(iff(multi2.field_id = 'labels' and multi2.is_active = true, multi2.value, null)) as labels_array,
+        array_agg(iff(multi2.field_id in ('labels', 'customfield_14706') and multi2.is_active = true, multi2.value, null)) as labels_array,
         min(iff(multi2.value = 'TPT_Breached', multi2.time, null)) as tpt_breached_at,
         min(iff(multi2.value = 'Pending_Requestor_Breached', multi2.time, null)) as pending_requestor_breached_at,
         min(iff(multi2.value = 'l3-sla-breached', multi2.time, null)) as l3_breached_at,
-        min(iff(multi2.field_id = 'customfield_10020' and multi2.value is not null, multi2.time, null)) as first_sprint_added_time
+        min(iff(multi2.field_id = 'customfield_10020' and multi2.value is not null, multi2.time, null)) as first_sprint_added_time,
+        min(iff(multi2.field_id = 'customfield_14487' and multi2.value is not null, multi2.time, null)) as opsxqa_clear_explanation
 
     from
         issue_multiselect_history as multi2
@@ -846,6 +847,26 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_company_trust_escalation_topic,
         aifhf.opsf_company_trust_severity,
         aifhf.opsf_company_trust_rating,
+        --ops_feedback_project -- OpsXQA
+        mebti.opsxqa_clear_explanation,
+        aifhf.opsxqa_expectations,
+        aifhf.opsxqa_empathy,
+        aifhf.opsxqa_tone_of_voice,
+        aifhf.opsxqa_record_keeping,
+        aifhf.opsxqa_broken_process,
+        aifhf.opsxqa_severity_impact,
+        aifhf.opsxqa_remedial_action_required,
+        aifhf.opsxqa_employee_profile,
+        aifhf.opsxqa_completed_on_time,
+        aifhf.opsxqa_activity_link,
+        aifhf.opsxqa_activity_on_time,
+        aifhf.opsxqa_activity_logged,
+        aifhf.opsxqa_gp_pitched,
+        aifhf.opsxqa_obm_deck_filled,
+        aifhf.opsxqa_go_live_date_admin_date,
+        aifhf.opsxqa_date_pushed_activity_logged,
+        aifhf.opsxqa_submission_type,
+        aifhf.opsxqa_free_form_question,
         --payroll_project
         aifhf.psd_payroll_root_cause,
         aifhf.psd_initial_ticket_quality,
