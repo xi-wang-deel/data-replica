@@ -867,6 +867,7 @@ final as ( -- final to combine all CTEs
         aifhf.opsxqa_date_pushed_activity_logged,
         aifhf.opsxqa_submission_type,
         aifhf.opsxqa_free_form_question,
+        (replace(aifhf.opsxqa_score, '%', '')::numeric / 100) as opsxqa_score,
         --payroll_project
         aifhf.psd_payroll_root_cause,
         aifhf.psd_initial_ticket_quality,

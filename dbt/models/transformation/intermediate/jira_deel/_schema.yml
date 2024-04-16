@@ -1107,6 +1107,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__opsxqa_free_form_question") }}
 
+      - name: opsxqa_score
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_score") }}
+
       - name: psd_payroll_root_cause
         description: |
           {{ doc("int_jira_deel_issues__psd_payroll_root_cause") }}

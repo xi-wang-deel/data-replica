@@ -406,6 +406,7 @@ final as (
         issues.opsxqa_date_pushed_activity_logged,
         issues.opsxqa_submission_type,
         issues.opsxqa_free_form_question,
+        issues.opsxqa_score,
         issues.psd_payroll_root_cause,
         issues.psd_initial_ticket_quality,
         issues.psd_quality_label_reason,
