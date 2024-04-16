@@ -247,11 +247,16 @@ explore: rpt_false_positive_reconciliations {
   }
 }
 
-
 explore: rpt_reconciliation_metric {
   label: "Treasury | North Star Metric"
   view_label: "» Treasury | North Star Metric"
   description: "This reporting model captures four metrics which assesses our ability to reconcile financial transactions correctly over time"
+}
+
+explore: fact_fx_orders {
+  label: "Treasury | FX Orders"
+  view_label: "» Treasury | FX Orders"
+  description: "Table with FX orders created in TMS"
 }
 
 #
