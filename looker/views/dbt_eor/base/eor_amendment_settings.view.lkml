@@ -100,7 +100,7 @@ view: eor_amendment_settings {
       year
     ]
     sql: ${TABLE}.setting_created_at ;;
-    description: ""
+    description: "Timestamps when the setting was created."
   }
 
   dimension_group: setting_updated_at {
@@ -115,7 +115,7 @@ view: eor_amendment_settings {
       year
     ]
     sql: ${TABLE}.setting_updated_at ;;
-    description: ""
+    description: "Timestamps when the setting was lastly updated."
   }
 
 #}
