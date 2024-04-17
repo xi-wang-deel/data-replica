@@ -137,7 +137,7 @@ final as (
     select
         *,
         case
-            when date_day < dateadd(day, -6, current_date) then
+            when cte.date_day < dateadd(day, -6, current_date) then
                 cte.is_active_l7_days and max(cte.is_retained_within_7_days) over (
                     partition by cte.user_id, cte.user_category, cte.worker_type
                     order by cte.date_day
@@ -146,7 +146,7 @@ final as (
         end as rolling_7d_retained_within_7_days,
 
         case
-            when date_day < dateadd(day, -13, current_date) then
+            when cte.date_day < dateadd(day, -13, current_date) then
                 cte.is_active_l7_days and max(cte.is_retained_within_14_days) over (
                     partition by cte.user_id, cte.user_category, cte.worker_type
                     order by cte.date_day
@@ -155,7 +155,7 @@ final as (
         end as rolling_7d_retained_within_14_days,
 
         case
-            when date_day < dateadd(day, -29, current_date) then
+            when cte.date_day < dateadd(day, -29, current_date) then
                 cte.is_active_l7_days and max(cte.is_retained_within_30_days) over (
                     partition by cte.user_id, cte.user_category, cte.worker_type
                     order by cte.date_day
