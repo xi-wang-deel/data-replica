@@ -57,7 +57,7 @@ final as (
             coalesce(c.current_tags, []),
             coalesce(empc.current_tags, [])
         ) as current_tags,
-        c.has_background_check,
+        coalesce(c.has_background_check, false) as has_background_check,
 
         -- Mobility Fields
         mob.has_mobility_revenue,
