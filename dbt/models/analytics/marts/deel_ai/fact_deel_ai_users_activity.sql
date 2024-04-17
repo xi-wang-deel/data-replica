@@ -63,7 +63,7 @@ spined as (
 
 ),
 
-final as (
+cte as (
 
     select
         {{ dbt_utils.generate_surrogate_key(['spined.date_day', 'spined.user_id', 'spined.organization_id',
@@ -148,36 +148,41 @@ final as (
                 and spined.user_category = conversations.user_category
                 and spined.worker_type = conversations.worker_type
 
+),
+
+final as (
+
+    select
+        *,
+        case
+            when date_day < dateadd(day, -6, current_date) then
+                cte.is_active_l7_days and max(cte.is_retained_within_7_days) over (
+                    partition by cte.user_id, cte.user_category, cte.worker_type
+                    order by cte.date_day
+                    rows between 6 preceding and current row
+                )
+        end as rolling_7d_retained_within_7_days,
+
+        case
+            when date_day < dateadd(day, -13, current_date) then
+                cte.is_active_l7_days and max(cte.is_retained_within_14_days) over (
+                    partition by cte.user_id, cte.user_category, cte.worker_type
+                    order by cte.date_day
+                    rows between 13 preceding and current row
+                )
+        end as rolling_7d_retained_within_14_days,
+
+        case
+            when date_day < dateadd(day, -29, current_date) then
+                cte.is_active_l7_days and max(cte.is_retained_within_30_days) over (
+                    partition by cte.user_id, cte.user_category, cte.worker_type
+                    order by cte.date_day
+                    rows between 29 preceding and current row
+                )
+        end as rolling_7d_retained_within_30_days
+
+    from cte
 )
 
-select
-    *,
-
-    case
-        when date_day < dateadd(day, -29, current_date) then
-            final.is_active_l30_days and max(final.is_retained_within_30_days) over (
-                partition by final.user_id, final.user_category, final.worker_type
-                order by final.date_day
-                rows between 29 preceding and current row
-            )
-    end as rolling_30d_retained_within_30_days,
-
-    case
-        when date_day < dateadd(day, -13, current_date) then
-
-            final.is_active_l14_days and max(final.is_retained_within_14_days) over (
-                partition by final.user_id, final.user_category, final.worker_type
-                order by final.date_day
-                rows between 13 preceding and current row
-            )
-    end as rolling_14d_retained_within_14_days,
-
-    case
-        when date_day < dateadd(day, -6, current_date) then
-            final.is_active_l7_days and max(final.is_retained_within_7_days) over (
-                partition by final.user_id, final.user_category, final.worker_type
-                order by final.date_day
-                rows between 6 preceding and current row
-            )
-    end as rolling_7d_retained_within_7_days
+select *
 from final
