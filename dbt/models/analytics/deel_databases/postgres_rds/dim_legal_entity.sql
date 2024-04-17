@@ -61,7 +61,11 @@ final as (
         -- Booleans
         le.is_deel_shield,
         le.was_onboarded_with_existing_payroll_provider,
-        coalesce(gp_app.legal_entity_setting_id is not null, false) as has_allowed_gp_employee_app_access,
+
+        /* by default, all entities have the value TRUE for the ALLOW_GP_EMPLOYEE_APP_ACCESS key and
+            it is not stored in the datasource if it has not been changed  */
+        coalesce(gp_app.legal_entity_setting_id, true) as has_allowed_gp_employee_app_access,
+
         coalesce(gp_doc.legal_entity_setting_id is not null, false) as is_gp_customer_deliverables_enabled,
         le.is_gp_expenses_enabled,
         coalesce(gi.is_gp_plugin_enabled, false) as is_gp_plugin_enabled,
@@ -86,7 +90,6 @@ final as (
             on
                 le.legal_entity_id = gp_app.legal_entity_id
                 and gp_app.key = 'ALLOW_GP_EMPLOYEE_APP_ACCESS'
-                and gp_app.value
         left join {{ ref('stg_deel_public__legal_entity_settings') }} as gp_doc
             on
                 le.legal_entity_id = gp_doc.legal_entity_id
