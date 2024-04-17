@@ -63,7 +63,7 @@ spined as (
 
 ),
 
-cte as (
+activity_summary as (
 
     select
         {{ dbt_utils.generate_surrogate_key(['spined.date_day', 'spined.user_id', 'spined.organization_id',
@@ -100,7 +100,7 @@ cte as (
                 order by spined.date_day
                 rows between 1 following and 7 following
             )
-            as is_retained_within_7_days,
+            as is_retained_next_7d,
 
 
         is_active_today and max(is_active_today)
@@ -109,7 +109,7 @@ cte as (
                 order by spined.date_day
                 rows between 1 following and 14 following
             )
-            as is_retained_within_14_days,
+            as is_retained_next_14d,
 
 
         is_active_today and max(is_active_today)
@@ -118,7 +118,7 @@ cte as (
                 order by spined.date_day
                 rows between 1 following and 30 following
             )
-            as is_retained_within_30_days
+            as is_retained_next_30d
 
     from spined
 
@@ -138,32 +138,32 @@ final as (
         *,
         case
             when date_day < dateadd(day, -6, current_date) then
-                is_active_l7_days and max(is_retained_within_7_days) over (
+                is_active_l7_days and max(is_retained_next_7d) over (
                     partition by user_id, user_category, worker_type
                     order by date_day
                     rows between 6 preceding and current row
                 )
-        end as rolling_7d_retained_within_7_days,
+        end as is_retained_rolling_next7d,
 
         case
             when date_day < dateadd(day, -13, current_date) then
-                is_active_l7_days and max(is_retained_within_14_days) over (
+                is_active_l7_days and max(is_retained_next_14d) over (
                     partition by user_id, user_category, worker_type
                     order by date_day
                     rows between 13 preceding and current row
                 )
-        end as rolling_7d_retained_within_14_days,
+        end as is_retained_rolling_next14d,
 
         case
             when date_day < dateadd(day, -29, current_date) then
-                is_active_l7_days and max(is_retained_within_30_days) over (
+                is_active_l7_days and max(is_retained_next_30d) over (
                     partition by user_id, user_category, worker_type
                     order by date_day
                     rows between 29 preceding and current row
                 )
-        end as rolling_7d_retained_within_30_days
+        end as is_retained_rolling_next30d
 
-    from cte
+    from activity_summary
 )
 
 select *
