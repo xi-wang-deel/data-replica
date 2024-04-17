@@ -566,8 +566,7 @@ multiselect_events as (
         min(iff(multi2.value = 'TPT_Breached', multi2.time, null)) as tpt_breached_at,
         min(iff(multi2.value = 'Pending_Requestor_Breached', multi2.time, null)) as pending_requestor_breached_at,
         min(iff(multi2.value = 'l3-sla-breached', multi2.time, null)) as l3_breached_at,
-        min(iff(multi2.field_id = 'customfield_10020' and multi2.value is not null, multi2.time, null)) as first_sprint_added_time,
-        min(iff(multi2.field_id = 'customfield_14487' and multi2.value is not null, multi2.time, null)) as opsxqa_clear_explanation
+        min(iff(multi2.field_id = 'customfield_10020' and multi2.value is not null, multi2.time, null)) as first_sprint_added_time
 
     from
         issue_multiselect_history as multi2
@@ -848,7 +847,7 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_company_trust_severity,
         aifhf.opsf_company_trust_rating,
         --ops_feedback_project -- OpsXQA
-        mebti.opsxqa_clear_explanation,
+        aifhf.opsxqa_clear_explanation,
         aifhf.opsxqa_expectations,
         aifhf.opsxqa_empathy,
         aifhf.opsxqa_tone_of_voice,

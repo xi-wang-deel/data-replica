@@ -1395,7 +1395,7 @@ Business Owner: Jaafar Al Tell.
 {% docs int_jira_deel_issues__opsxqa_clear_explanation %}
 POST OPS Feedback Project: OpsX QA - Clear Explanation -
 label: OpsX QA - Clear Explanation - 
-Source: JIRA  -customfield_14487 - 
+Source: JIRA  -customfield_14537 - 
 Business Owner: erica.hoffman@deel.com.
 {% enddocs %}
 
