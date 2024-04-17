@@ -61,11 +61,6 @@ final as (
         -- Booleans
         le.is_deel_shield,
         le.was_onboarded_with_existing_payroll_provider,
-
-        /* by default, all entities have the value TRUE for the ALLOW_GP_EMPLOYEE_APP_ACCESS key and
-            it is not stored in the datasource if it has not been changed  */
-        coalesce(gp_app.legal_entity_setting_id, true) as has_allowed_gp_employee_app_access,
-
         coalesce(gp_doc.legal_entity_setting_id is not null, false) as is_gp_customer_deliverables_enabled,
         le.is_gp_expenses_enabled,
         coalesce(gi.is_gp_plugin_enabled, false) as is_gp_plugin_enabled,
@@ -78,7 +73,6 @@ final as (
         le.created_at,
         le.updated_at,
         le.deleted_at,
-        gp_app.created_at as gp_employee_app_access_allowed_at,
         gp_doc.created_at as gp_customer_deliverables_enabled_at
 
 
@@ -86,15 +80,6 @@ final as (
         {{ ref('stg_deel_public__legal_entities') }} as le
         left join gp_integrations as gi
             on le.legal_entity_id = gi.legal_entity_id
-        left join {{ ref('stg_deel_public__legal_entity_settings') }} as gp_app
-            on
-                le.legal_entity_id = gp_app.legal_entity_id
-                and gp_app.key = 'ALLOW_GP_EMPLOYEE_APP_ACCESS'
-        left join {{ ref('stg_deel_public__legal_entity_settings') }} as gp_doc
-            on
-                le.legal_entity_id = gp_doc.legal_entity_id
-                and gp_doc.key = 'IS_GP_CUSTOMER_DELIVERABLES_ENABLED'
-                and gp_doc.value
         left join {{ ref('base_organization') }} as base_org
             on le.organization_id = base_org.organization_id
         left join credit_score as cs
