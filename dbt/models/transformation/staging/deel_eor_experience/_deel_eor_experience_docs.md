@@ -881,6 +881,14 @@ Specifies if probation period can be removed from probation period or not
 Specifies if amendment backdating (effective date in the past) is allowed or not
 {% enddocs %}
 
+{% docs deel_eor_experience__amendment_settings__created_at %}
+Timestamp when the setting was created.
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_settings__updated_at %}
+Timestamp when the setting was last updated.
+{% enddocs %}
+
 
 -- AMENDMENT SETTINGS ITEMS
 

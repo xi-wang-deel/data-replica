@@ -6282,3 +6282,14 @@ models:
       - name: is_backdating_allowed
         description: |
           {{ doc("deel_eor_experience__amendment_settings__backdating_allowed") }}
+
+      - name: setting_created_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__created_at") }}
+
+      - name: setting_udpated_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__updated_at") }}
+          
+          
+
