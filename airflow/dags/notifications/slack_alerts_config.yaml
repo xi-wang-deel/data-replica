@@ -199,4 +199,22 @@
   channel: U06R38CLCP7
   message: |
     See Gainsight Churn Reasons with NULL values below:
-  query_path: alert_queries/gainsight_null_churn_reasons.sql
+  query_path: alert_queries/cs_gainsight_null_churn_reasons.sql
+
+- name: eor_active_contracts_without_csm
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: U06R38CLCP7
+  message: |
+   :red-siren: EOR Active Contract(s): No Segment or CSM assigned
+  query_path: alert_queries/cs_eor_active_contracts_without_csm.sql
+
+- name: incorrect_segment_assigned_scale_pooled
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: U06R38CLCP7
+  message: |
+    :red-siren: Incorrect Segment Assigned: Scale Pooled
+  query_path: alert_queries/cs_incorrect_segment_assigned_scale_pooled.sql
