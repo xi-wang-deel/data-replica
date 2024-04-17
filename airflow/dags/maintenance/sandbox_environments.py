@@ -66,7 +66,8 @@ def generate_individual_dev_environment(prefix: str, db: str):
         use role cloner;
         use warehouse dev;
         create or replace database IDENTIFIER($dev_env) clone IDENTIFIER($db);
-        --developer
+
+        grant usage on database IDENTIFIER($dev_env) to role developer;
         grant ownership on all schemas in database IDENTIFIER($dev_env) to role developer revoke current grants;
         grant ownership on all tables in database IDENTIFIER($dev_env) to role developer revoke current grants;
         grant ownership on all views in database IDENTIFIER($dev_env) to role developer revoke current grants;
@@ -74,7 +75,6 @@ def generate_individual_dev_environment(prefix: str, db: str):
     """
 
     reporter_grants = """
-        -- reporter grants
         grant usage on database IDENTIFIER($dev_env) to role reporter;
 
         grant usage on all schemas in database IDENTIFIER($dev_env) to role reporter;
