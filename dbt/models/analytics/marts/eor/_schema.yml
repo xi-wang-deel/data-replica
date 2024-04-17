@@ -3144,6 +3144,10 @@ models:
       - name: contract_id
         description: "Contract ID - foreign key to contracts table where contract type = 'employee'."
 
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__reviewer_id") }}
+
       - name: i9_representative_invitation_id
         description: "Invitation ID of a I9 representative."
 
@@ -3195,6 +3199,14 @@ models:
       - name: status
         description: "I9 section 2 status"
 
+      - name: reviewer_name
+        description: |
+          {{ doc("i9_sections_1__reviewer_name") }}
+
+      - name: reviewer_username
+        description: |
+          {{ doc("i9_sections_1__reviewer_username") }}
+
       - name: rejected_at
         description: "Timestamp when I9 section 2 was rejected."
 
@@ -3226,6 +3238,10 @@ models:
 
       - name: contract_id
         description: "Contract ID - foreign key to contracts table where contract type = 'employee'."
+
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__reviewer_id") }}
 
       - name: arn_uscis_number
         description: "Alien Registration Number - USCIS"
@@ -3307,6 +3323,14 @@ models:
 
       - name: status
         description: "Status of a I9 section 1."
+
+      - name: reviewer_name
+        description: |
+          {{ doc("i9_sections_1__reviewer_name") }}
+
+      - name: reviewer_username
+        description: |
+          {{ doc("i9_sections_1__reviewer_username") }}
 
       - name: preparer_or_translator
         description: "Is preparer or translator? (T/F)"

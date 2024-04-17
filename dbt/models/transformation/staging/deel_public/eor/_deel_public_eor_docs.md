@@ -752,3 +752,8 @@ Names for employee, EOR, Organization, and Legal Entity that are used for valida
 When the data expires, i.e. is removed from Production data
 {% enddocs %}
 
+# I9 Sections 1
+{% docs stg_deel_public__i9_sections_1__reviewer_id %}
+Unique Identifier of the user who reviewed the document. Links to the user_id.
+{% enddocs %}
+
