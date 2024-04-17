@@ -9,4 +9,4 @@ from analytics.dbt_postgres_rds.dim_organization
 where
     (total_arr_saas > 20000 or count_eor_contracts_active > 0)
     and csm = 'Scaled Pooled'
-    and is_churn = false;
+    and coalesce(is_churn, false) = false;
