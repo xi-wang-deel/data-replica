@@ -79,7 +79,7 @@ dag = DAG(
     default_args=default_args,
     description="Gets events from Deel communities API on Atlas",
     max_active_runs=1,
-    catchup=True,
+    catchup=False,
 )
 
 check_run_type = BranchPythonOperator(
