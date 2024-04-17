@@ -161,7 +161,7 @@ ba_contract_benefit_base as (
             when benefit_base.enrollment_status in ('AWAITING_CONTRACT_ACTIVATION', 'AWAITING_ENROLLMENT') then 'PENDING'
         end as change_type,
         case
-            when benefit_base.offered_through_oe_id is not null and boe.ends_at < boe.created_at then 'NEW_HIRE'
+            when benefit_base.offered_through_oe_id is not null and boe.ends_at < benefit_base.created_at then 'NEW_HIRE'
             when benefit_base.offered_through_qle_id is not null then 'QLE'
             when benefit_base.offered_through_oe_id is not null then 'OPEN_ENROLLMENT'
             else 'NEW_HIRE'
