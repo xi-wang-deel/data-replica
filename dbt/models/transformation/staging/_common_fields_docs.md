@@ -39,3 +39,7 @@ The last month of activity.
 {% docs common_fields__pk %}
 The primary key of the table, uniquely identifying each row.
 {% enddocs %}
+
+{% docs common_fields__dbt_processed_at %}
+Timestamp when the row was processed by dbt.
+{% enddocs %}

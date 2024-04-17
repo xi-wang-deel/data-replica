@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_oauth2__events
+    description: |
+        {{ doc("stg_deel_oauth2__events") }}
+
+    columns:
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_oauth2__events__event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: event_type_id
+        description: |
+          {{ doc("stg_deel_oauth2__event_types__event_type_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: event_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: event_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}
+
+      - name: data_json
+        description: |
+          {{ doc("stg_deel_oauth2__events__data_json") }}
+
+      - name: payload_json
+        description: |
+          {{ doc("stg_deel_oauth2__events__data_payload") }}

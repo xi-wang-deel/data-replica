@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: fact_webhook_events
+    description: |
+        {{ doc("fact_webhook_events") }}
+    tests:
+      - dbt_utils.equal_rowcount: # to check if incremental run is correct
+            compare_model: ref('stg_deel_oauth2__events')
+            config:
+              severity: warn
+
+    columns:
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_oauth2__events__event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: event_name
+        description: |
+          {{ doc("stg_deel_oauth2__event_types__event_name") }}
+
+      - name: event_module_label
+        description: |
+          {{ doc("stg_deel_oauth2__event_types__event_module_label") }}
+
+      - name: event_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: event_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: dbt_processed_at
+        description: |
+          {{ doc("common_fields__dbt_processed_at") }}
