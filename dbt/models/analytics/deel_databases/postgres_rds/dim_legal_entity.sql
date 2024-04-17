@@ -80,6 +80,11 @@ final as (
         {{ ref('stg_deel_public__legal_entities') }} as le
         left join gp_integrations as gi
             on le.legal_entity_id = gi.legal_entity_id
+        left join {{ ref('stg_deel_public__legal_entity_settings') }} as gp_doc
+            on
+                le.legal_entity_id = gp_doc.legal_entity_id
+                and gp_doc.key = 'IS_GP_CUSTOMER_DELIVERABLES_ENABLED'
+                and gp_doc.value
         left join {{ ref('base_organization') }} as base_org
             on le.organization_id = base_org.organization_id
         left join credit_score as cs
