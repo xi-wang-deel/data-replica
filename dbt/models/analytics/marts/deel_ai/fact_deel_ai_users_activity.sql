@@ -94,24 +94,6 @@ cte as (
             rows between 29 preceding and current row
         ) as is_active_l30_days,
 
-        max(is_active_today) over (
-            partition by spined.user_id, spined.user_category, spined.worker_type
-            order by spined.date_day
-            rows between 6 preceding and 1 preceding
-        ) as is_active_l6_days,
-
-        max(is_active_today) over (
-            partition by spined.user_id, spined.user_category, spined.worker_type
-            order by spined.date_day
-            rows between 13 preceding and 1 preceding
-        ) as is_active_l13_days,
-
-        max(is_active_today) over (
-            partition by spined.user_id, spined.user_category, spined.worker_type
-            order by spined.date_day
-            rows between 29 preceding and 1 preceding
-        ) as is_active_l29_days,
-
         is_active_today and max(is_active_today)
             over (
                 partition by spined.user_id, spined.user_category, spined.worker_type
