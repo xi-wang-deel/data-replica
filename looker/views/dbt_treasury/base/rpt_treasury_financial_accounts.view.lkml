@@ -142,31 +142,6 @@ view: rpt_treasury_financial_accounts {
     value_format_name: decimal_1
   }
 
-  dimension: balance_diff_2023s1 {
-    type: number
-    sql: ${TABLE}.balance_diff_2023s1 ;;
-    group_label: " Balances"
-    description: "Sum of balance_diff in the first semester of 2023"
-    value_format_name: decimal_1
-  }
-
-
-  dimension: balance_diff_op_202307 {
-    type: number
-    sql: ${TABLE}.balance_diff_op_202307 ;;
-    group_label: " Balances"
-    description: "Sum of balance_diff between account opening date and balance_at < '2023-07-01'"
-    value_format_name: decimal_1
-  }
-
-  dimension: balance_diff_op_202310 {
-    type: number
-    sql: ${TABLE}.balance_diff_op_202310 ;;
-    group_label: " Balances"
-    description: "Sum of balance_diff between account opening date and balance_at < '2023-10-01'"
-    value_format_name: decimal_1
-  }
-
   dimension: balance_diff_op_202401 {
     type: number
     sql: ${TABLE}.balance_diff_op_202401 ;;

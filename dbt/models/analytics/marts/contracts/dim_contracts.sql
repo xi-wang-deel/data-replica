@@ -175,12 +175,12 @@ final as (
         contracts.client_legal_entity_id,
         contracts.client_user_id,
         -- Strings
-        contracts.invited_client_email,
         contracts.client_profile_type,
         contracts.client_name,
         contracts.client_signature,
         contracts.client_job_title,
         contracts.client_email,
+        contracts.invited_client_email,
         contracts.client_country,
         contracts.client_legal_company_name,
         contracts.client_company_country,

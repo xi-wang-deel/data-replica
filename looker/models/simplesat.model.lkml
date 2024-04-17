@@ -1,13 +1,15 @@
 connection: "snowflake_analytics"
 
-include: "../views/dbt_simplesat/base/*.view.lkml"
-include: "../views/dbt_simplesat/refined/*.view.lkml"
+# Standard includes
+include: "../views/dbt_simplesat/*/*.view.lkml"
+
+# Specific includes, order alphabetically
+include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/fact_contracts.view.lkml"
 include: "../views/dbt_zendesk/base/tickets.view.lkml"
 include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
-include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -31,7 +33,7 @@ explore: simplesat_hrx_nps_surveys {
     type: left_outer
     sql_on: ${tickets.requester_id} = ${simplesat_hrx_nps_surveys.zd_user_id} ;;
     relationship: many_to_one
-    fields: [tickets.ticket_link, tickets.created_date, tickets.via_channel, tickets.custom_root_cause_support, tickets.domain, tickets.domain_product_team, tickets.count, tickets.HRX_daily_tasks, tickets.side_escalated_tickets, tickets.recipient, tickets.subject, tickets.agent_csat_score]
+    fields: [tickets.ticket_link, tickets.created_date, tickets.via_channel, tickets.custom_root_cause_support, tickets.domain, tickets.domain_product_team, tickets.count, tickets.HRX_daily_tasks, tickets.side_escalated_tickets, tickets.recipient, tickets.subject]
   }
 
   join: organization {

@@ -1031,6 +1031,86 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__opsf_company_trust_rating") }}
 
+      - name: opsxqa_clear_explanation
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_clear_explanation") }}
+
+      - name: opsxqa_expectations
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_expectations") }}
+
+      - name: opsxqa_empathy
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_empathy") }}
+
+      - name: opsxqa_tone_of_voice
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_tone_of_voice") }}
+
+      - name: opsxqa_record_keeping
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_record_keeping") }}
+
+      - name: opsxqa_broken_process
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_broken_process") }}
+
+      - name: opsxqa_severity_impact
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_severity_impact") }}
+
+      - name: opsxqa_remedial_action_required
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_remedial_action_required") }}
+
+      - name: opsxqa_employee_profile
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_employee_profile") }}
+
+      - name: opsxqa_completed_on_time
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_completed_on_time") }}
+
+      - name: opsxqa_activity_link
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_activity_link") }}
+
+      - name: opsxqa_activity_on_time
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_activity_on_time") }}
+
+      - name: opsxqa_activity_logged
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_activity_logged") }}
+
+      - name: opsxqa_gp_pitched
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_gp_pitched") }}
+
+      - name: opsxqa_obm_deck_filled
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_obm_deck_filled") }}
+
+      - name: opsxqa_go_live_date_admin_date
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_go_live_date_admin_date") }}
+
+      - name: opsxqa_date_pushed_activity_logged
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_date_pushed_activity_logged") }}
+
+      - name: opsxqa_submission_type
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_submission_type") }}
+
+      - name: opsxqa_free_form_question
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_free_form_question") }}
+
+      - name: opsxqa_score
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_score") }}
+
       - name: psd_payroll_root_cause
         description: |
           {{ doc("int_jira_deel_issues__psd_payroll_root_cause") }}

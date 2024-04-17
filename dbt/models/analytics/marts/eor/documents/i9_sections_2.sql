@@ -8,43 +8,63 @@
     tags = ['hourly', 'eor']
 ) }}
 
-with final as (
+with i9_sections_2 as (
+    select *
+    from {{ ref('stg_deel_public__i9_sections_2') }}
+),
+
+profiles as (
+    select
+        user_id,
+        name,
+        username
+
+    from
+        {{ ref('int_profile') }}
+),
+
+final as (
     select
 
         -- IDs
-        id,
-        contract_id,
-        i9_representative_invitation_id,
+        i.id,
+        i.contract_id,
+        i.i9_representative_invitation_id,
+        i.reviewer_id,
 
         -- Strings
-        representative_zip,
-        employee_last_name,
-        employee_middle_name,
-        representative_title,
-        representative_first_name,
-        employee_citizenship,
-        representative_city,
-        supporting_document_type,
-        representative_business_name,
-        representative_last_name,
-        representative_business_address,
-        rejection_reason,
-        documents_additional_info,
-        representative_state,
-        employee_first_name,
-        status,
+        i.representative_zip,
+        i.employee_last_name,
+        i.employee_middle_name,
+        i.representative_title,
+        i.representative_first_name,
+        i.employee_citizenship,
+        i.representative_city,
+        i.supporting_document_type,
+        i.representative_business_name,
+        i.representative_last_name,
+        i.representative_business_address,
+        i.rejection_reason,
+        i.documents_additional_info,
+        i.representative_state,
+        i.employee_first_name,
+        i.status,
+        p.name as reviewer_name,
+        p.username as reviewer_username,
 
         -- Numerics
         -- Dates
         -- Timestamps
-        rejected_at,
-        created_at,
-        updated_at,
-        approved_at
+        i.rejected_at,
+        i.created_at,
+        i.updated_at,
+        i.approved_at
 
 
     from
-        {{ ref('stg_deel_public__i9_sections_2') }}
+        i9_sections_2 as i
+        left join profiles as p
+            on i.reviewer_id = p.user_id
 )
 
 select *

@@ -134,7 +134,7 @@
 
   dimension: l1_csat_score {
     group_label: "L1 CSAT"
-    type: string
+    type: number
     sql: ${TABLE}.l1_csat_score ;;
     description: "Customers' L1 csat score (1 to 5)"
   }

@@ -336,7 +336,6 @@ final as (
         -- IDs
         contracts.contract_id,
         contracts.contract_oid,
-        contracts.client_profile_id,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
         coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
@@ -367,7 +366,6 @@ final as (
         contracts.country,
         contracts.timezone,
         contracts.who_reports,
-        contracts.invited_client_email,
         contracts.invited_contractor_email,
         coalesce(cs_employee.invited_contractor_email, contracts.invited_contractor_email) as invited_employee_or_contractor_email,
         contracts.note,
@@ -375,7 +373,6 @@ final as (
         contracts.special_clause,
         contracts.pdf,
         contracts.attachment,
-        contracts.client_signature,
         contracts.contractor_signature,
         contracts.days_to_start_bucket,
         contracts.termination_notice_days_group,
@@ -471,7 +468,6 @@ final as (
         -- Timestamps
         contracts.first_sign,
         contracts.contractor_signed_at,
-        contracts.client_signed_at,
         contracts.additional_information_reviewed_at,
         contracts.completed_at,
         contracts.created_at,
@@ -526,6 +522,7 @@ final as (
         worker_profiles.last_login as worker_last_login_at,
 
         -- Client fields
+        client_profiles.profile_id as client_profile_id,
         client_profiles.user_id as client_user_id,
         client_profiles.profile_type as client_profile_type,
         client_profiles.name as client_name,
@@ -536,6 +533,9 @@ final as (
         client_profiles.company_country as client_company_country,
         client_profiles.domain as client_domain,
         client_profiles.kyc as client_kyc,
+        contracts.client_signature,
+        contracts.client_signed_at,
+        contracts.invited_client_email,
         client_profiles.created_at as client_created_at,
         client_profiles.email_onboarded_at as client_email_onboarded_at,
         client_profiles.last_login as client_last_login_at,

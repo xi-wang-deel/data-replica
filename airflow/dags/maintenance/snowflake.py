@@ -192,51 +192,56 @@ drop_obsolete_databases = PythonOperator(
 #     task_id="create_clone_databases", dag=dag, python_callable=clone_db_generator
 # )
 
-
-dev_sql = """
-use role developer;
-use warehouse dev;
-create or replace database dev_{db} clone {db};
+set_vars = """
+    set db = '{db}';
+    set prefix = '{prefix}';
+    set dev_env = $prefix || $db;
 """
 
-grant_sql = """
-    grant all on database dev_{db} to developer;
-    grant ownership on database dev_{db} to role developer revoke current grants;
-
-    grant ownership on all schemas in database dev_{db} to role developer revoke current grants;
-
-    grant all on all schemas in database dev_{db} to role developer;
-
-    grant ownership on all tables in database dev_{db} to role developer revoke current grants;
-
-    grant ownership on all views in database dev_{db} to role developer revoke current grants;
-
-    grant ownership on all functions in database dev_{db} to role developer revoke current grants;
-
-    grant usage on database dev_{db} to role reporter;
-
-    grant usage on all schemas in database dev_{db} to role reporter;
-    grant select on all tables in database dev_{db} to role reporter;
-    grant select on all views in database dev_{db} to role reporter;
-
-    grant usage on future schemas in database dev_{db} to role reporter;
-    grant select on future tables in database dev_{db} to role reporter;
-    grant select on future views in database dev_{db} to role reporter;
+dev_sql = """
+    use role cloner;
+    use warehouse dev;
+    create or replace database IDENTIFIER($dev_env) clone IDENTIFIER($db);
 """
 
 dev_stage = """
-    use role developer;
+    set api_schema = $dev_env || '.api';
+    use role cloner;
     use warehouse dev;
-    create database if not exists dev_{db};
-    grant ownership on database dev_{db} to role cloner revoke current grants;
-    create or replace schema dev_{db}.api clone {db}.api;
+    create database if not exists IDENTIFIER($dev_env);
+    grant ownership on database IDENTIFIER($dev_env) to role cloner revoke current grants;
+    create or replace schema IDENTIFIER($api_schema) clone {db}.api;
 """
+
+grant_sql = """
+
+    --developer
+    grant usage on database IDENTIFIER($dev_env) to role developer;
+    grant ownership on all schemas in database IDENTIFIER($dev_env) to role developer revoke current grants;
+    grant ownership on all tables in database IDENTIFIER($dev_env) to role developer revoke current grants;
+    grant ownership on all views in database IDENTIFIER($dev_env) to role developer revoke current grants;
+    grant ownership on all functions in database IDENTIFIER($dev_env) to role developer revoke current grants;
+
+    -- reporter grants
+    grant usage on database IDENTIFIER($dev_env) to role reporter;
+
+    grant usage on all schemas in database IDENTIFIER($dev_env) to role reporter;
+    grant select on all tables in database IDENTIFIER($dev_env) to role reporter;
+    grant select on all views in database IDENTIFIER($dev_env) to role reporter;
+
+    -- future grants
+    grant usage on future schemas in database IDENTIFIER($dev_env) to role reporter;
+    grant select on future tables in database IDENTIFIER($dev_env) to role reporter;
+    grant select on future views in database IDENTIFIER($dev_env) to role reporter;
+"""
+
+
 drop_obsolete_tables
 for db in DBS.split(","):
     if db.lower() != "raw":
-        sql = dev_sql + grant_sql
+        sql = set_vars + dev_sql + grant_sql
     else:
-        sql = dev_stage + grant_sql
+        sql = set_vars + dev_stage + grant_sql
 
     # drop_obsolete_tables >> SnowflakeOperator(
     #     task_id="refresh_dev_" + db,
@@ -249,7 +254,7 @@ for db in DBS.split(","):
         task_id="refresh_dev_" + db,
         dag=dag,
         script_type="query",
-        sql=sql.format(db=db),
+        sql=sql.format(db=db, prefix="dev_"),
     )
 
 SQLTestOperator(dag=dag, task_id="data_quality_tests", test_folders="daily")
