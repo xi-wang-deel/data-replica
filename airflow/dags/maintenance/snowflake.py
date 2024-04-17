@@ -216,6 +216,7 @@ dev_stage = """
 grant_sql = """
 
     --developer
+    grant usage on database IDENTIFIER($dev_env) to role developer;
     grant ownership on all schemas in database IDENTIFIER($dev_env) to role developer revoke current grants;
     grant ownership on all tables in database IDENTIFIER($dev_env) to role developer revoke current grants;
     grant ownership on all views in database IDENTIFIER($dev_env) to role developer revoke current grants;
