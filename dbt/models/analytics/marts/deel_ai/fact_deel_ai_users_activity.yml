@@ -54,3 +54,12 @@ models:
 
       - name: is_retained_within_30_days
         description: '{{ doc("fact_deel_ai_users_activity__is_active_l30_days") }}'
+
+      - name: rolling_7d_retained_within_7_days
+        description: '{{ doc("fact_deel_ai_users_activity__rolling_7d_retained_within_7_days") }}'
+
+      - name: rolling_7d_retained_within_14_days
+        description: '{{ doc("fact_deel_ai_users_activity__rolling_7d_retained_within_14_days") }}'
+
+      - name: rolling_7d_retained_within_30_days
+        description: '{{ doc("fact_deel_ai_users_activity__rolling_7d_retained_within_30_days") }}'
