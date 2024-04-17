@@ -26,3 +26,15 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: dim_terminations
+    description: |
+      Data Owner: Elijah Evans 
+      Table of all Deel Employee terminations
+
+    columns:
+      - name: termination_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
