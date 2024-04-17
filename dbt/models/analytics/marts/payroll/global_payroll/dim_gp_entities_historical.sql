@@ -160,6 +160,15 @@ most_recent_approved_cycle_by_entity as (
     group by payroll_legal_entity_id
 ),
 
+gp_app_access as (
+    select
+        legal_entity_id,
+        value,
+        created_at as gp_employee_app_access_allowed_at
+    from {{ ref('stg_deel_public__legal_entity_settings') }}
+    where key = 'ALLOW_GP_EMPLOYEE_APP_ACCESS'
+),
+
 final as (
     select
         -- IDs
@@ -182,7 +191,11 @@ final as (
         settings.has_embedded_payroll_enabled,
         settings.is_soft_gp_enabled,
         entities.was_onboarded_with_existing_payroll_provider,
-        entities.has_allowed_gp_employee_app_access,
+
+        /* by default, all entities have the value TRUE for the ALLOW_GP_EMPLOYEE_APP_ACCESS key and
+            it is not stored in the datasource if it has not been changed  */
+        coalesce(gp_app_access.value, true) as has_allowed_gp_employee_app_access,
+
         entities.is_gp_customer_deliverables_enabled,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
         active_payroll_event.payroll_legal_entity_id is not null as has_active_payroll_events,
@@ -201,7 +214,15 @@ final as (
         coalesce(cc.count_cost_centers, 0) as count_cost_centers,
 
         -- Timestamps
-        entities.gp_employee_app_access_allowed_at,
+
+        /* in case the entity does not have an entry in datasource bc it is a true by default
+            the gp_employee_app_access_allowed_at will be the date when gp was enabled
+        */
+        case
+            when gp_app_access.value = false then null
+            else coalesce(gp_app_access.gp_employee_app_access_allowed_at, gp_enabled_date.gp_enabled_at)
+        end as gp_employee_app_access_allowed_at,
+
         entities.gp_customer_deliverables_enabled_at,
         payment_method_update.switched_to_deel_payment_at,
         gp_enabled_date.gp_enabled_at,
@@ -299,6 +320,8 @@ final as (
             on settings.payroll_legal_entity_id = cc.client_legal_entity_id
         left join gp_enabled_date
             on settings.payroll_legal_entity_id = gp_enabled_date.payroll_legal_entity_id
+        left join gp_app_access
+            on settings.payroll_legal_entity_id = gp_app_access.legal_entity_id
 )
 
 select * exclude row_num
