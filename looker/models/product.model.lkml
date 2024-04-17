@@ -482,6 +482,37 @@ It is designed to find GP sync errors of employees to report on outstanding (unr
   }
 }
 
+explore: fact_eod_gp_integration_errors_daily {
+  view_label: "» Daily GP integration errors Eod"
+  description: "This table returns the accumulative GP integration sync errors per day."
+
+  from: dim_date
+  always_filter: {
+    filters:[date_time_month : "after 2023-07-01",
+      date_time_date : "before today"
+      ]}
+  join: error_created {
+    from: fact_gp_integration_syncs
+    type: left_outer
+    fields: [error_created.count_gp_errors]
+    relationship: many_to_one
+    sql_on: ${error_created.sync_created_at_date} = ${fact_eod_gp_integration_errors_daily.date_time_date}
+        and ${error_created.rank_error_group} = 1
+        and ${error_created.is_outstanding} = 1;;
+  }
+  join: error_resolved {
+    from: fact_gp_integration_syncs
+    type: left_outer
+    fields: [error_resolved.count_gp_errors]
+    relationship: many_to_one
+    sql_on: ${error_resolved.resolved_at_date} = ${fact_eod_gp_integration_errors_daily.date_time_date}
+        and ${error_resolved.rank_error_group} = 1
+        and ${error_resolved.is_outstanding} = 1
+        and ${error_resolved.is_resolved} = 1 ;;
+
+    }
+}
+
 explore: fact_integration_monthly_activity {
   label: "Integration Monthly Activity"
   description: "This table returns active months of integrations, with one row per integration per month.
