@@ -17,10 +17,13 @@ profiles as (
     select
         user_id,
         name,
-        username
+        username,
+        row_number() over (partition by user_id order by created_at desc) as user_id_rank
 
     from
         {{ ref('int_profile') }}
+
+    qualify user_id_rank = 1
 ),
 
 final as (
