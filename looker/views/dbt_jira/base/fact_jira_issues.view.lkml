@@ -4084,7 +4084,7 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.opsxqa_clear_explanation ;;
     description: "POST OPS Feedback Project: OpsX QA - Clear Explanation -
     label: OpsX QA - Clear Explanation -
-    Source: JIRA  -customfield_14487 -
+    Source: JIRA  -customfield_14537 -
     Business Owner: erica.hoffman@deel.com."
   }
 
@@ -4144,7 +4144,7 @@ dimension_group: sla_start_timer{
   }
 
   dimension: opsxqa_severity_impact {
-    type: string
+    type: number
     label: "Severity / Impact"
     group_label: "OPS Feedback - OpsX QA"
     sql: ${TABLE}.opsxqa_severity_impact ;;

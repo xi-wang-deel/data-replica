@@ -33,6 +33,37 @@ view: +satisfaction_rating {
 #}
 
 ##################
+#---PARAMETERS---#
+##################
+
+#{
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_l1_inserted_at {
+    group_label: "L1 CSAT"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${l1_csat_inserted_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${l1_csat_inserted_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${l1_csat_inserted_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${l1_csat_inserted_at_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - L1 Inserted At."
+  }
+
+
+#}
+
+##################
 #---DIMENSIONS---#
 ##################
 
