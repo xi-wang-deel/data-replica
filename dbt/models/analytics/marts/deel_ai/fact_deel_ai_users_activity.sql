@@ -63,7 +63,7 @@ spined as (
 
 ),
 
-activity_summary as (
+final as (
 
     select
         {{ dbt_utils.generate_surrogate_key(['spined.date_day', 'spined.user_id', 'spined.organization_id',
@@ -130,40 +130,6 @@ activity_summary as (
                 and spined.user_category = conversations.user_category
                 and spined.worker_type = conversations.worker_type
 
-),
-
-final as (
-
-    select
-        *,
-        case
-            when date_day < dateadd(day, -6, current_date) then
-                is_active_l7_days and max(is_retained_next_7d) over (
-                    partition by user_id, user_category, worker_type
-                    order by date_day
-                    rows between 6 preceding and current row
-                )
-        end as is_retained_rolling_next7d,
-
-        case
-            when date_day < dateadd(day, -13, current_date) then
-                is_active_l7_days and max(is_retained_next_14d) over (
-                    partition by user_id, user_category, worker_type
-                    order by date_day
-                    rows between 13 preceding and current row
-                )
-        end as is_retained_rolling_next14d,
-
-        case
-            when date_day < dateadd(day, -29, current_date) then
-                is_active_l7_days and max(is_retained_next_30d) over (
-                    partition by user_id, user_category, worker_type
-                    order by date_day
-                    rows between 29 preceding and current row
-                )
-        end as is_retained_rolling_next30d
-
-    from activity_summary
 )
 
 select *
