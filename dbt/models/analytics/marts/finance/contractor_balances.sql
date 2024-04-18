@@ -373,6 +373,7 @@ final as (
             when cb.transaction_type = 'pay_in' and fmp.invoice_id is not null then 'pay_in invoice'
             when cb.transaction_type = 'pay_in' and cb.is_deel_advance = true then 'pay_in deel advance '
             when cb.transaction_type = 'pay_in' and r.deel_platform_id is not null then 'pay_in deel card'
+            when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
         end as transaction_subtype,
         -- Numerics
         cb.amount_local_currency,
@@ -395,7 +396,7 @@ final as (
         coalesce(r.deel_platform_id is not null, false) as is_deel_card,
         cb.is_deel_advance,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, fmp.invoice_id is not null) as is_paired_margin_model,
-        is_deel_shield or is_deel_card or cb.is_deel_advance or is_paired_margin_model as is_paired_transaction,
+        is_deel_card or cb.is_deel_advance or is_paired_margin_model as is_paired_transaction,
         case
             when cb.transaction_type = 'pay_out' and is_paired_margin_model then abs(cb.amount_usd + cwm.initial_withdrawal_amount_usd) < 1
             when cb.transaction_type = 'pay_in' and is_paired_margin_model then abs(cb.amount_usd - cb.invoice_amount_usd) < 1

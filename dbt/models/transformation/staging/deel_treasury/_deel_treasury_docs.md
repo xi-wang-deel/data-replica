@@ -460,6 +460,10 @@ Currency
 Financial Institution
 {% enddocs %}
 
+{% docs deel_treasury__accounts__netsuite_account_id %}
+Netsuite account id
+{% enddocs %}
+
 {% docs deel_treasury__accounts__account_use %}
 Account Use
 {% enddocs %}

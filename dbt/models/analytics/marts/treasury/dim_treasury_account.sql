@@ -30,6 +30,7 @@ select
     tfa.financial_account_id,
     tfa.financial_institution_id,
     tfa.treasury_legal_entity_id,
+    tfa.netsuite_account_id,
     tfa.iban,
     tfa.swift,
     tfa.account_number,
