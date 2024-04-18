@@ -119,6 +119,13 @@ explore: fact_api_org_daily_activity {
   }
 }
 
+explore: fact_webhook_events {
+  label: "Webhook Activity"
+  view_label: "» Fact Webhook Events"
+  description: "This model returns webhook events, one row per event. Every webhook subscription by the client results in Deel sending events to the url in webhook subscription."
+
+}
+
 explore: data_access_tokens_compliance  {
   hidden: yes
   label: "OAuth Usage"

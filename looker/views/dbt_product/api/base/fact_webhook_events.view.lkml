@@ -93,6 +93,7 @@ view: fact_webhook_events {
 
   dimension_group: dbt_processed_at {
     type: time
+    hidden: yes
     timeframes: [
       raw,
       time,
