@@ -12,7 +12,7 @@ view: dim_treasury_account {
 
 ## Owner:'HENRIQUE_MIYAMOTO' ;;
 ## Created date:01/24/24;;
-## Updated date:04/09/24;;
+## Updated date:04/17/24;;
 ## Description:'TMS financial accounts';;
 
 #}
@@ -55,6 +55,13 @@ view: dim_treasury_account {
     type: number
     group_label: " IDs"
     sql: ${TABLE}.treasury_legal_entity_id ;;
+    description: "Unique identifier for the LE the financial account is linked to"
+  }
+
+  dimension: netsuite_account_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.netsuite_account_id ;;
     description: "Unique identifier for the LE the financial account is linked to"
   }
 

@@ -245,6 +245,15 @@ view: contractor_balances {
     sql: ${TABLE}."TRANSACTION_TYPE" ;;
   }
 
+  dimension: transaction_subtype {
+    type: string
+    description:
+    "Add more granularity for the transaction type.
+      Pay-out: withdrawal or deel advance
+      Pay-in: invoice, deel advance or deel cards"
+    sql: ${TABLE}.transaction_subtype ;;
+  }
+
 #}
 
 ##################
@@ -254,6 +263,7 @@ view: contractor_balances {
 #{
   measure: count {
     type: count
+    hidden: yes
     drill_fields: [details*]
   }
 #}
