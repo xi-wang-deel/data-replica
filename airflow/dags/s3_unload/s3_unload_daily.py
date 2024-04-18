@@ -112,7 +112,7 @@ dag = DAG(
     description="Daily dag to unload",
     # sla_miss_callback=slack_miss_sla,
     max_active_runs=1,
-    catchup=True,
+    catchup=False,
 )
 
 

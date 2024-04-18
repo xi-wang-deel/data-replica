@@ -79,7 +79,7 @@ with DAG(
     description="Monthly dag to unload data to s3",
     # sla_miss_callback=slack_miss_sla,
     max_active_runs=1,
-    catchup=True,
+    catchup=False,
 ) as dag:
     for table, configs in TABLES_TO_EXPORT.items():
         extract_task_id = f"Extract_{table}"
