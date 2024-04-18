@@ -13,6 +13,7 @@ with base as (
         changelogs.status_update,
         changelogs.field_updated_at,
         changelogs.update_is_active,
+        iff(changelogs.status_update ilike 'pending%', true, false) as is_pending_status,
         issues.legal_request_type,
         issues.first_sprint_added_time
     from {{ ref('int_jira_deel__changelogs') }} as changelogs
@@ -34,6 +35,7 @@ date_diff_calculation as (
         field_updated_at as status_updated_at,
         greatest(field_updated_at, first_sprint_added_time) as status_updated_at_after_sprint_add,
         update_is_active,
+        is_pending_status,
         lag(field_updated_at) over (partition by issue_id order by field_updated_at desc) as next_status_updated_at,
         lag(status_update) over (partition by issue_id order by field_updated_at desc) as next_status,
         coalesce(next_status_updated_at, current_timestamp()) as next_status_updated_at_or_now,
@@ -97,6 +99,7 @@ status_duration as (
         sum(case when status = 'Pending Another Team' then date_diff_hours else 0 end) as total_hours_as_pending_another_team,
         sum(case when status = 'Legal Review' then date_diff_hours else 0 end) as total_hours_as_legal_review,
         sum(case when lower(status) = 'pending entity setup' then date_diff_hours else 0 end) as total_hours_as_pending_entity_setup,
+        sum(case when is_pending_status then date_diff_hours else 0 end) as total_hours_as_any_pending_status,
 
         -- MORE STATUSES TO ADD HERE.
 
@@ -149,6 +152,7 @@ status_duration as (
         sum(case when status = 'Legal Review' then date_diff_business_hours else 0 end) as total_business_hours_as_legal_review,
         sum(case when lower(status) = 'pending entity setup' then date_diff_business_hours else 0 end)
             as total_business_hours_as_pending_entity_setup,
+        sum(case when is_pending_status then date_diff_business_hours else 0 end) as total_business_hours_as_any_pending_status,
 
         -- MORE STATUSES TO ADD HERE.
 

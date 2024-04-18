@@ -179,6 +179,10 @@ Hours a ticket was in Legal Review
 Hours a ticket was in Pending Entity Setup
 {% enddocs %}
 
+{% docs dim_jira_status_duration__total_hours_as_any_pending_status %}
+Hours a ticket was spent in any status where "is_pending_status" is true.
+{% enddocs %}
+
 {% docs dim_jira_status_duration__total_business_hours_as_new %}
 Business Hours a ticket was in New Status
 {% enddocs %}
@@ -349,6 +353,10 @@ Business Hours a ticket was in Legal Review
 
 {% docs dim_jira_status_duration__total_business_hours_as_pending_entity_setup %}
 Business Hours a ticket was in Pending Entity Setup
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_any_pending_status %}
+Business Hours a ticket was spent in any status where "is_pending_status" is true. This includes any status that has "pending" in the name.
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_hours_as_new_in_sprint %}

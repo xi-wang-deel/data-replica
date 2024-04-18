@@ -241,6 +241,10 @@ models:
         description: |
           {{ doc("dim_jira_status_duration__total_hours_as_pending_entity_setup") }}
 
+      - name: total_hours_as_any_pending_status
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_any_pending_status") }}
+
       - name: total_business_hours_as_new
         description: |
           {{ doc("dim_jira_status_duration__total_business_hours_as_new") }}
@@ -416,6 +420,10 @@ models:
       - name: total_business_hours_as_pending_entity_setup
         description: |
           {{ doc("dim_jira_status_duration__total_business_hours_as_pending_entity_setup") }}
+
+      - name: total_business_hours_as_any_pending_status
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_any_pending_status") }}
 
       - name: total_hours_as_new_in_sprint
         description: |
