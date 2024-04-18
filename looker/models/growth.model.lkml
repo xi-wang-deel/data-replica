@@ -165,7 +165,7 @@ explore: salesforce_opportunities {
     view_label: "Partner Relationship"
     from: salesforce_partner_relationship
     relationship: many_to_one
-    sql_on: ${account_partner_relationship.account_id} = ${salesforce_accounts.account_id};;
+    sql_on: ${account_partner_relationship.opportunity_id} = ${salesforce_opportunities.opportunity_id};;
   }
 
   join: account_partner_owner_manager{
