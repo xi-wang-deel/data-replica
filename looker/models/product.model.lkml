@@ -494,7 +494,7 @@ explore: fact_eod_gp_integration_errors_daily {
   join: error_created {
     from: fact_gp_integration_syncs
     type: left_outer
-    fields: [error_created.count_gp_errors]
+    fields: [error_created.count_gp_errors,error_created.accumulative_count_gp_errors]
     relationship: many_to_one
     sql_on: ${error_created.sync_created_at_date} = ${fact_eod_gp_integration_errors_daily.date_time_date}
         and ${error_created.rank_error_group} = 1
@@ -503,7 +503,7 @@ explore: fact_eod_gp_integration_errors_daily {
   join: error_resolved {
     from: fact_gp_integration_syncs
     type: left_outer
-    fields: [error_resolved.count_gp_errors]
+    fields: [error_resolved.count_gp_errors,error_resolved.accumulative_count_gp_errors]
     relationship: many_to_one
     sql_on: ${error_resolved.resolved_at_date} = ${fact_eod_gp_integration_errors_daily.date_time_date}
         and ${error_resolved.rank_error_group} = 1
