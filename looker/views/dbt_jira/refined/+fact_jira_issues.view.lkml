@@ -482,6 +482,33 @@ view: +fact_jira_issues {
     description: "Total Time since the prospect confirmed until the ticket was resolved"
   }
 
+  dimension_group: time_from_opened_to_resolved {
+    type: duration
+    label: "Time from Opened to Ticket Resolved"
+    intervals: [minute,hour,day]
+    sql_start: ${sla_start_timer_raw} ;;
+    sql_end: ${resolved_at_raw} ;;
+    description: "Total Time since the ticket was last reopened (or created) until the ticket was resolved"
+  }
+
+  dimension_group: time_to_first_response {
+    type: duration
+    label: "Time from Opened to Ticket First Response"
+    intervals: [minute,hour,day]
+    sql_start: ${sla_start_timer_raw} ;;
+    sql_end: ${first_response_time_raw} ;;
+    description: "Total Time since the ticket was last reopened (or created) until the first response on the ticket"
+  }
+
+  dimension_group: time_from_first_response_to_resolved {
+    type: duration
+    label: "Time from First Response to Ticket Resolved"
+    intervals: [minute,hour,day]
+    sql_start: ${first_response_time_raw} ;;
+    sql_end: ${resolved_at_raw} ;;
+    description: "Total Time since the first response until the ticket was resolved"
+  }
+
   dimension: custom_cx_level_category {
     label: "CX Level Category"
     type: string
@@ -1444,7 +1471,7 @@ measure: count_cs_dev_tickets {
       label: "Avg minutes to resolve (escalations excluded)"
       group_label: "Time from new to resolved (escalations excluded)"
       value_format: "0.0"
-      sql: datediff('minute', ${sla_start_timer_raw}, ${resolved_at_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0) ;;
+      sql: ${minutes_time_from_opened_to_resolved} - coalesce(${oshd_duration_min_of_escalated_tickets},0) ;;
       drill_fields: [issue_detail*]
       description: "Average Minutes elapsed from the Issue SLA started until it was resolved excluding escalation time"
     }
@@ -1454,7 +1481,7 @@ measure: count_cs_dev_tickets {
       label: "Median minutes to resolve (escalations excluded)"
       group_label: "Time from new to resolved (escalations excluded)"
       value_format: "0.0"
-      sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolved_at_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0)) ;;
+      sql: median(${minutes_time_from_opened_to_resolved} - coalesce(${oshd_duration_min_of_escalated_tickets},0)) ;;
       drill_fields: [issue_detail*]
       description: "Median minutes elapsed from the Issue SLA started until it was resolved excluding escalation time"
     }
@@ -1464,7 +1491,7 @@ measure: count_cs_dev_tickets {
       label: "Avg hours to resolve"
       group_label: "Time from new to resolved (escalations excluded)"
       value_format: "0.0"
-      sql: datediff('minute', ${sla_start_timer_raw}, ${resolved_at_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60 ;;
+      sql: ${minutes_time_from_opened_to_resolved}/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60 ;;
       drill_fields: [issue_detail*]
       description: "Average Hours elapsed from the Issue SLA started until it was resolved excluding escalation time"
     }
@@ -1474,7 +1501,7 @@ measure: count_cs_dev_tickets {
       label: "Median hours to resolve"
       group_label: "Time from new to resolved (escalations excluded)"
       value_format: "0.0"
-      sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolved_at_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60) ;;
+      sql: median(${minutes_time_from_opened_to_resolved}/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60) ;;
       drill_fields: [issue_detail*]
       description: "Median Hours elapsed from the Issue SLA started until it was resolved excluding escalation time"
     }
@@ -1495,7 +1522,7 @@ measure: count_cs_dev_tickets {
       label: "Avg minutes to resolve"
       group_label: "Time from new to resolved (escalations included)"
       value_format: "0.0"
-      sql: datediff('minute', ${sla_start_timer_raw}, ${resolved_at_raw});;
+      sql: ${minutes_time_from_opened_to_resolved};;
       drill_fields: [issue_detail*]
       description: "Average Minutes elapsed from the Issue SLA started until it was resolved including escalation time"
     }
@@ -1505,7 +1532,7 @@ measure: count_cs_dev_tickets {
       label: "Median minutes to resolve"
       group_label: "Time from new to resolved (escalations included)"
       value_format: "0.0"
-      sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolved_at_raw})) ;;
+      sql: median(${minutes_time_from_opened_to_resolved}) ;;
       drill_fields: [issue_detail*]
       description: "Median minutes elapsed from the Issue SLA started until it was resolved including escalation time"
     }
@@ -1515,7 +1542,7 @@ measure: count_cs_dev_tickets {
       label: "Avg hours to resolve"
       group_label: "Time from new to resolved (escalations included)"
       value_format: "0.0"
-      sql: datediff('minute', ${sla_start_timer_raw}, ${resolved_at_raw})/60 ;;
+      sql: ${minutes_time_from_opened_to_resolved}/60 ;;
       drill_fields: [issue_detail*]
       description: "Average Hours elapsed from the Issue SLA started until it was resolved including escalation time"
     }
@@ -1535,7 +1562,7 @@ measure: count_cs_dev_tickets {
       label: "Median hours to resolve"
       group_label: "Time from new to resolved (escalations included)"
       value_format: "0.0"
-      sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolved_at_raw})/60) ;;
+      sql: median(${minutes_time_from_opened_to_resolved}/60) ;;
       drill_fields: [issue_detail*]
       description: "Median Hours elapsed from the Issue SLA started until it was resolved including escalation time"
     }
@@ -1550,7 +1577,7 @@ measure: count_cs_dev_tickets {
       label: "Avg minutes to first response"
       group_label: "Time to first response"
       value_format: "0.0"
-      sql: datediff('minute', ${sla_start_timer_raw}, ${first_response_time_raw}) ;;
+      sql: ${minutes_time_to_first_response} ;;
       drill_fields: [issue_detail*]
       description: "Average minutes elapsed from the Issue SLA started until the 1st response time"
     }
@@ -1560,7 +1587,7 @@ measure: count_cs_dev_tickets {
       label: "Median minutes to first response"
       group_label: "Time to first response"
       value_format: "0.0"
-      sql: median(datediff('minute', ${sla_start_timer_raw}, ${first_response_time_raw})) ;;
+      sql: median(${minutes_time_to_first_response}) ;;
       drill_fields: [issue_detail*]
       description: "Median minutes elapsed from the Issue SLA started until the 1st response time"
     }
@@ -1570,7 +1597,7 @@ measure: count_cs_dev_tickets {
       label: "Avg hours to first response"
       group_label: "Time to first response"
       value_format: "0.0"
-      sql: datediff('minute', ${sla_start_timer_raw}, ${first_response_time_raw})/60 ;;
+      sql: ${minutes_time_to_first_response}/60 ;;
       drill_fields: [issue_detail*]
       description: "Average hours elapsed from the Issue SLA started until the 1st response time"
     }
@@ -1580,7 +1607,7 @@ measure: count_cs_dev_tickets {
       label: "Median hours to first response"
       group_label: "Time to first response"
       value_format: "0.0"
-      sql: median(datediff('minute', ${sla_start_timer_raw}, ${first_response_time_raw})/60) ;;
+      sql: median(${minutes_time_to_first_response}/60) ;;
       drill_fields: [issue_detail*]
       description: "Median hours elapsed from the Issue SLA started until the 1st response time"
     }
@@ -1596,7 +1623,7 @@ measure: count_cs_dev_tickets {
       label: "Avg minutes to resolve"
       group_label: "Time from first response to resolved (escalations excluded)"
       value_format: "0.0"
-      sql: datediff('minute', ${first_response_time_raw}, ${resolved_at_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0) ;;
+      sql: ${minutes_time_from_first_response_to_resolved} - coalesce(${oshd_duration_min_of_escalated_tickets},0) ;;
       drill_fields: [issue_detail*]
       description: "Average minutes elapsed from the Issue had it first response until it was resolved excluding escalation time"
     }
@@ -1606,7 +1633,7 @@ measure: count_cs_dev_tickets {
       label: "Median minutes to resolve"
       group_label: "Time from first response to resolved (escalations excluded)"
       value_format: "0.0"
-      sql: median(datediff('minute', ${first_response_time_raw}, ${resolved_at_raw}) - coalesce(${oshd_duration_min_of_escalated_tickets},0)) ;;
+      sql: median(${minutes_time_from_first_response_to_resolved} - coalesce(${oshd_duration_min_of_escalated_tickets},0)) ;;
       drill_fields: [issue_detail*]
       description: "Median minutes elapsed from the Issue had it first response until it was resolved excluding escalation time"
     }
@@ -1616,7 +1643,7 @@ measure: count_cs_dev_tickets {
       label: "Avg hours to resolve"
       group_label: "Time from first response to resolved (escalations excluded)"
       value_format: "0.0"
-      sql: datediff('minute', ${first_response_time_raw}, ${resolved_at_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60 ;;
+      sql: ${minutes_time_from_first_response_to_resolved}/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60 ;;
       drill_fields: [issue_detail*]
       description: "Average hours elapsed from the Issue had it first response until it was resolved excluding escalation time"
     }
@@ -1626,7 +1653,7 @@ measure: count_cs_dev_tickets {
       label: "Median hours to resolve"
       group_label: "Time from first response to resolved (escalations excluded)"
       value_format: "0.0"
-      sql: median(datediff('minute', ${first_response_time_raw}, ${resolved_at_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60) ;;
+      sql: median(${minutes_time_from_first_response_to_resolved}/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60) ;;
       drill_fields: [issue_detail*]
       description: "Median hours elapsed from the Issue had it first response until it was resolved excluding escalation time"
     }
@@ -1642,7 +1669,7 @@ measure: count_cs_dev_tickets {
       label: "Avg minutes to resolve"
       group_label: "Time from first response to resolved (escalations included)"
       value_format: "0.0"
-      sql: datediff('minute', ${first_response_time_raw}, ${resolved_at_raw}) ;;
+      sql: ${minutes_time_from_first_response_to_resolved} ;;
       drill_fields: [issue_detail*]
       description: "Average minutes elapsed from the Issue had it first response until it was resolved"
     }
@@ -1652,7 +1679,7 @@ measure: count_cs_dev_tickets {
       label: "Median minutes to resolve"
       group_label: "Time from first response to resolved (escalations included)"
       value_format: "0.0"
-      sql: median(datediff('minute', ${first_response_time_raw}, ${resolved_at_raw})) ;;
+      sql: median(${minutes_time_from_first_response_to_resolved}) ;;
       drill_fields: [issue_detail*]
       description: "Median minutes elapsed from the Issue had it first response until it was resolved"
     }
@@ -1662,7 +1689,7 @@ measure: count_cs_dev_tickets {
       label: "Avg hours to resolve"
       group_label: "Time from first response to resolved (escalations included)"
       value_format: "0.0"
-      sql: datediff('minute', ${first_response_time_raw}, ${resolved_at_raw})/60 ;;
+      sql: ${minutes_time_from_first_response_to_resolved}/60 ;;
       drill_fields: [issue_detail*]
       description: "Average hours elapsed from the Issue had it first response until it was resolved"
     }
@@ -1672,7 +1699,7 @@ measure: count_cs_dev_tickets {
       label: "Median hours to resolve"
       group_label: "Time from first response to resolved (escalations included)"
       value_format: "0.0"
-      sql: median(datediff('minute', ${first_response_time_raw}, ${resolved_at_raw})/60)  ;;
+      sql: median(${minutes_time_from_first_response_to_resolved}/60)  ;;
       drill_fields: [issue_detail*]
       description: "Median hours elapsed from the Issue had it first response until it was resolved"
     }
@@ -2483,6 +2510,7 @@ measure: count_cs_dev_tickets {
         end;;
     description: "Indicates what team has breached SLA breach (“Due date” set in Jira)"
   }
+
 #}
 
 #}

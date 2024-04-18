@@ -113,6 +113,23 @@ view: +dim_jira_status_duration {
     description: "Indicates the number of hours from ticket creation until the ticket is on resolved on branch or further status, this is how mobility team tracks completion"
   }
 
+  dimension: total_hours_as_pending_rohd {
+    type: number
+    sql: coalesce(${total_hours_as_any_pending_status},0) + coalesce(${total_hours_as_upload_in_progress},0) + coalesce(${total_hours_as_legal_review},0) ;;
+    group_label: "ROHD"
+    value_format_name: duration_hours
+    description: "Hours a ticket was in a 'pending' status on ROHD board. This currently includes any tickets with 'pending' in the name, 'Upload - in progress' and 'Legal Review'"
+  }
+
+  dimension: total_hours_processing_rohd {
+    label: "TPT - hours to resolution minus ROHD pending hours"
+    group_label: "ROHD"
+    type: number
+    sql: ${fact_jira_issues.minutes_time_from_opened_to_resolved}/60 - ${total_hours_as_pending_rohd};;
+    description: "Hours spent processing the ticket. Total resolution hours - pending hours."
+    value_format_name: duration_hours
+  }
+
 #}
 
 
@@ -459,6 +476,16 @@ view: +dim_jira_status_duration {
     value_format: "0.00"
     sql: avg(${hs_to_resolution_mobility_team}) ;;
     description: "Avg number of hours from ticket creation until the ticket is on resolved on branch or further status, this is how mobility team tracks completion"
+    drill_fields: [details*]
+  }
+
+  measure: avg_total_processing_hours_rohd {
+    type: average
+    group_label: "Hs on a Status - Avg"
+    label: "Average Processing Hours - ROHD"
+    value_format_name: duration_hours
+    sql: ${total_hours_processing_rohd} ;;
+    description: "Average hours spent processing. Resolution hours minus hours in pending status for ROHD board."
     drill_fields: [details*]
   }
 
