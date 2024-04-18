@@ -52,7 +52,7 @@ view: fact_webhook_events {
   dimension: event_name {
     type: string
     sql: ${TABLE}.event_name ;;
-    description: "Name of the webhook event. e.g. `contract.created`, `contract.amended`, `timesheet.created` etc. For more info [here](https://developer.deel.com/docs/events)."
+    description: "Name of the webhook event. e.g. `contract.created`, `contract.amended`, `timesheet.created` etc."
   }
 
   dimension: event_module_label {
