@@ -28,18 +28,6 @@ Flag whether this user has a daily activity in next 14 days after activity in cu
 Flag whether this user has a daily activity in next 30 days after activity in current date.
 {% enddocs %}
 
-{% docs fact_deel_ai_users_activity__rolling_7d_retained_within_7_days %}
-Flag whether this user is considered retained within 7 days for a rolling last active 7 day cohort.
-{% enddocs %}
-
-{% docs fact_deel_ai_users_activity__rolling_7d_retained_within_14_days %}
-Flag whether this user is considered retained within 14 days for a rolling last active 7 day cohort.
-{% enddocs %}
-
-{% docs fact_deel_ai_users_activity__rolling_7d_retained_within_30_days %}
-Flag whether this user is considered retained within 30 days for a rolling last active 7 day cohort.
-{% enddocs %}
-
 # fact_deel_ai_conversations
 
 {% docs fact_deel_ai_conversations__conversation_pk_id %}
