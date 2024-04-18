@@ -230,12 +230,12 @@ explore: fact_contracts {
     sql_on: ${organization.billing_country_code} = ${organization_country.alpha_2} ;;
   }
 
-  join: contractor {
-    view_label: "Contractor Profile"
+  join: worker {
+    view_label: "Worker Profile"
     from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contractor.profile_id} = ${fact_contracts.contractor_profile_id} ;;
+    sql_on: ${worker.profile_id} = ${fact_contracts.worker_profile_id} ;;
   }
 
   join: client_profile {
@@ -246,11 +246,11 @@ explore: fact_contracts {
     sql_on: ${client_profile.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
 
-  join: contractor_country {
+  join: worker_country {
     from:  dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
+    sql_on: ${worker.country} = ${worker_country.alpha_2} ;;
   }
 
   join: client_activity {
@@ -828,7 +828,7 @@ explore: payments_method_validations {
     from:  fact_contracts
     type: left_outer
     relationship: many_to_many
-    sql_on: ${payments_method.profile_id} = ${contractor_contracts.contractor_profile_id};;
+    sql_on: ${payments_method.profile_id} = ${contractor_contracts.worker_profile_id};;
   }
 }
 
@@ -886,7 +886,7 @@ explore: fact_poa_verifications {
     from: fact_contracts
     type: left_outer
     relationship: one_to_many
-    sql_on: ${contracts.contractor_profile_id} = ${contractor.profile_id} ;;
+    sql_on: ${contracts.worker_profile_id} = ${contractor.profile_id} ;;
   }
   join: transactions {
     from: fact_transactions

@@ -1161,7 +1161,7 @@ explore: tax_form_summaries {
     type: left_outer
     fields: [contracts.is_shielded, contracts.csm, contracts.csm_email]
     relationship: many_to_one
-    sql_on: ${tax_form_summaries.contractor_id} = ${contracts.contractor_profile_id};;
+    sql_on: ${tax_form_summaries.contractor_id} = ${contracts.worker_profile_id};;
   }
 
   join: profiles {
@@ -1169,7 +1169,7 @@ explore: tax_form_summaries {
     type: left_outer
     fields: [profiles.tax_residence_country, profiles.citizen_country, profiles.company_type, profiles.profile_type]
     relationship: many_to_one
-    sql_on: ${contracts.contractor_profile_id} = ${profiles.profile_id};;
+    sql_on: ${contracts.worker_profile_id} = ${profiles.profile_id};;
   }
 }
 
@@ -1277,7 +1277,7 @@ explore: contract {
     view_label: "SP Profile"
     type:  full_outer
     relationship: many_to_many
-    sql_on:  ${contract.contractor_profile_id} = ${dim_profile.profile_id};;
+    sql_on:  ${contract.worker_profile_id} = ${dim_profile.profile_id};;
   }
 
   join: signup_and_onboarding {
@@ -1466,7 +1466,7 @@ explore: contract_doc {
     view_label: "SP Profile"
     type:  full_outer
     relationship: many_to_many
-    sql_on:  ${contract_doc.contractor_profile_id} = ${dim_profile.profile_id};;
+    sql_on:  ${contract_doc.worker_profile_id} = ${dim_profile.profile_id};;
   }
 
     join: dim_user {
@@ -1489,7 +1489,7 @@ explore: contract_doc {
     view_label: "DOC Contractor Document Compliance"
     type:  left_outer
     relationship: many_to_one
-    sql_on:  ${contract_doc.contractor_profile_id} = ${contractor_document_compliance.contractor_profile_id};;
+    sql_on:  ${contract_doc.worker_profile_id} = ${contractor_document_compliance.contractor_profile_id};;
   }
 
   join: contractor_document_requirements_and_uploads {
