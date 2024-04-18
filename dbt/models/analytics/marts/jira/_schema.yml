@@ -225,6 +225,26 @@ models:
         description: |
           {{ doc("dim_jira_status_duration__total_hours_as_getting_info_from_reporter") }}
 
+      - name: total_hours_as_upload_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_upload_in_progress") }}
+
+      - name: total_hours_as_pending_another_team
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_another_team") }}
+
+      - name: total_hours_as_legal_review
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_legal_review") }}
+
+      - name: total_hours_as_pending_entity_setup
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_pending_entity_setup") }}
+
+      - name: total_hours_as_any_pending_status
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_any_pending_status") }}
+
       - name: total_business_hours_as_new
         description: |
           {{ doc("dim_jira_status_duration__total_business_hours_as_new") }}
@@ -384,6 +404,26 @@ models:
       - name: total_business_hours_as_getting_info_from_reporter
         description: |
           {{ doc("dim_jira_status_duration__total_business_hours_as_getting_info_from_reporter") }}
+
+      - name: total_business_hours_as_upload_in_progress
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_upload_in_progress") }}
+
+      - name: total_business_hours_as_pending_another_team
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_another_team") }}
+
+      - name: total_business_hours_as_legal_review
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_legal_review") }}
+
+      - name: total_business_hours_as_pending_entity_setup
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_entity_setup") }}
+
+      - name: total_business_hours_as_any_pending_status
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_any_pending_status") }}
 
       - name: total_hours_as_new_in_sprint
         description: |
@@ -779,6 +819,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gtm_rollout_plan") }}
 
+      - name: gtm_product_feature
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_feature") }}
+
+      - name: gtm_this_ticket_is_related_to
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_this_ticket_is_related_to") }}
+
       - name: gtm_product_director
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_director") }}
@@ -786,6 +834,54 @@ models:
       - name: gtm_product_ops_manager
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_ops_manager") }}
+
+      - name: gtm_pmm
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_pmm") }}
+
+      - name: gtm_product_ops_pf
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_pf") }}
+
+      - name: gtm_product_head
+        description: |
+          {{ doc("int_jira_deel__gtm_product_head") }}
+
+      - name: gtm_product_ops_gtm
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_gtm") }}
+
+      - name: gtm_product_ops_pf
+        description: |
+          {{ doc("int_jira_deel__gtm_product_ops_pf") }}
+
+      - name: gtm_product_data_analyst
+        description: |
+          {{ doc("int_jira_deel__gtm_product_data_analyst") }}
+
+      - name: gtm_engineering_manager
+        description: |
+          {{ doc("int_jira_deel__gtm_engineering_manager") }}
+
+      - name: gtm_engineering_director
+        description: |
+          {{ doc("int_jira_deel__gtm_engineering_director") }}
+
+      - name: gtm_lead_product_ops
+        description: |
+          {{ doc("int_jira_deel__gtm_lead_product_ops") }}
+
+      - name: gtm_product_designer
+        description: |
+          {{ doc("int_jira_deel__gtm_product_designer") }}
+
+      - name: gtm_lead_designer
+        description: |
+          {{ doc("int_jira_deel__gtm_lead_designer") }}
+
+      - name: gtm_design_director
+        description: |
+          {{ doc("int_jira_deel__gtm_design_director") }}
 
       - name: gtm_success_metric
         description: |
@@ -1027,6 +1123,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__rr_quality_of_context") }}
 
+      - name: trend_analysis_category
+        description: |
+          {{ doc("int_jira_deel_issues__trend_analysis_category") }}
+
       - name: cxaa_request_type
         description: |
           {{ doc("int_jira_deel_issues__cxaa_request_type") }}
@@ -1143,6 +1243,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_product_subcategory_per_pm") }}
 
+      - name: pf_exception_triggered
+        description: |
+          {{ doc("int_jira_deel_issues__pf_exception_triggered") }}
+
+      - name: pf_impact_calculation
+        description: |
+          {{ doc("int_jira_deel_issues__pf_impact_calculation") }}
+
       - name: pf_times_duedate_updated
         description: |
           {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}
@@ -1226,6 +1334,26 @@ models:
       - name: pci_url5
         description: |
           {{ doc("int_jira_deel_issues__pci_url5") }}
+
+      - name: pci_product_client_is_using
+        description: |
+          {{ doc("int_jira_deel_issues__pci_product_client_is_using") }}
+
+      - name: pci_marketing_question_1
+        description: |
+          {{ doc("int_jira_deel_issues__pci_marketing_question_1") }}
+
+      - name: pci_marketing_question_2
+        description: |
+          {{ doc("int_jira_deel_issues__pci_marketing_question_2") }}
+
+      - name: pci_marketing_question_3
+        description: |
+          {{ doc("int_jira_deel_issues__pci_marketing_question_3") }}
+
+      - name: pci_incentive_source
+        description: |
+          {{ doc("int_jira_deel_issues__pci_incentive_source") }}
 
       - name: opsf_business_unit
         description: |
@@ -1414,6 +1542,87 @@ models:
       - name: opsf_company_trust_rating
         description: |
           {{ doc("int_jira_deel_issues__opsf_company_trust_rating") }}
+          
+
+      - name: opsxqa_clear_explanation
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_clear_explanation") }}
+
+      - name: opsxqa_expectations
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_expectations") }}
+
+      - name: opsxqa_empathy
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_empathy") }}
+
+      - name: opsxqa_tone_of_voice
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_tone_of_voice") }}
+
+      - name: opsxqa_record_keeping
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_record_keeping") }}
+
+      - name: opsxqa_broken_process
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_broken_process") }}
+
+      - name: opsxqa_severity_impact
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_severity_impact") }}
+
+      - name: opsxqa_remedial_action_required
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_remedial_action_required") }}
+
+      - name: opsxqa_employee_profile
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_employee_profile") }}
+
+      - name: opsxqa_completed_on_time
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_completed_on_time") }}
+
+      - name: opsxqa_activity_link
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_activity_link") }}
+
+      - name: opsxqa_activity_on_time
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_activity_on_time") }}
+
+      - name: opsxqa_activity_logged
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_activity_logged") }}
+
+      - name: opsxqa_gp_pitched
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_gp_pitched") }}
+
+      - name: opsxqa_obm_deck_filled
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_obm_deck_filled") }}
+
+      - name: opsxqa_go_live_date_admin_date
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_go_live_date_admin_date") }}
+
+      - name: opsxqa_date_pushed_activity_logged
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_date_pushed_activity_logged") }}
+
+      - name: opsxqa_submission_type
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_submission_type") }}
+
+      - name: opsxqa_free_form_question
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_free_form_question") }}
+
+      - name: opsxqa_score
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_score") }}
 
       - name: psd_payroll_root_cause
         description: |
@@ -1891,6 +2100,10 @@ models:
         description: |
           { doc("int_jira_deel_issues__contractor_email") }}
 
+      - name: clients_email
+        description: |
+          { doc("int_jira_deel_issues__clients_email") }}
+
       - name: withdrawal_provider
         description: |
           {{doc("int_jira_deel_issues__withdrawal_provider") }}
@@ -2339,6 +2552,18 @@ models:
         description: |
           {{ doc("fact_jira_issues__reporter_direct_manager_name") }}
 
+      - name: account_owner_department
+        description: |
+          {{ doc("fact_jira_issues__account_owner_department") }}
+
+      - name: account_owner_direct_manager_email
+        description: |
+          {{ doc("fact_jira_issues__account_owner_direct_manager_email") }}
+
+      - name: account_owner_direct_manager_name
+        description: |
+          {{ doc("fact_jira_issues__account_owner_direct_manager_name") }}
+
       - name: assignees
         description: |
           {{ doc("fact_jira_issues__assignees") }}
@@ -2379,64 +2604,6 @@ models:
         description: |
           {{ doc("fact_jira_issues__verification_oshd_tier") }}
 
-  - name: fact_jira_issues_sprint_changelog
-    description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
-
-      Model Description: Table showing field updates for each issue and sprint combination. The table only shows records since 2023-01-01.
-                         And it only shows records where there was a field change within a sprint.
-
-    columns:
-      - name: jira_issues_changelog_id
-        description: Unique identifier for each record
-        tests:
-          - not_null
-          - unique
-
-      - name: issue_id
-        description: |
-          {{ doc("jira_deel_issue__id") }}
-
-      - name: sprint_id
-        description: |
-          {{ doc("int_jira_deel_sprints_history__sprint_id") }}
-
-      - name: field_name
-        description: |
-          {{ doc("jira_deel_field__name") }}
-
-      - name: new_field_value
-        description: |
-          {{ doc("jira_deel_issue_field_history__value") }}
-
-      - name: field_option_name
-        description: |
-          {{ doc("jira_deel_field_option__name") }}
-
-      - name: field_option_name
-        description: |
-          {{ doc("int_jira_deel_changelogs__field_misc_name") }}
-
-      - name: status_update
-        description: |
-          {{ doc("jira_deel_status__name") }}
-
-      - name: update_is_active
-        description: |
-          {{ doc("jira_deel_issue_field_history__is_active") }}
-
-      - name: field_changed_by
-        description: |
-          {{ doc("jira_deel_user__name") }}
-
-      - name: was_change_in_sprint
-        description: |
-          {{ doc("fact_jira_issues_sprint_changelog__was_change_in_sprint") }}
-
-      - name: field_updated_at
-        description: |
-          {{ doc("jira_deel_issue_field_history__field_updated_at") }}
 
   - name: fact_jira_slas
     description: |
@@ -2511,46 +2678,6 @@ models:
         description: |
           {{ doc("int_jira_deel_slas__is_sla_to_be_filtered") }}
 
-  - name: fact_jira_sprint_issue_status_history
-    description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
-
-      Model Description: Table showing status updates for each issue and sprint combination by calendar date. The table only shows records since 2022-12-01.
-
-    columns:
-      - name: jira_sprint_issue_status_history_id
-        description: "Unique identifier for each record"
-        tests:
-          - not_null
-          - unique
-
-      - name: date
-        description: "Calendar Date"
-
-      - name: sprint_id
-        description: |
-          {{ doc("int_jira_deel_sprints_history__sprint_id") }}
-
-      - name: issue_id
-        description: |
-          {{ doc("jira_deel_issue__id") }}
-
-      - name: status_beginning_day
-        description: |
-          {{ doc("fact_jira_sprint_issue_status_history__status_beginning_day") }}
-
-      - name: status_end_day
-        description: |
-          {{ doc("fact_jira_sprint_issue_status_history__status_end_day") }}
-
-      - name: sprint_start_date
-        description: |
-          {{ doc("fact_jira_sprint_issue_status_history__sprint_start_date") }}
-
-      - name: sprint_end_date
-        description: |
-          {{ doc("fact_jira_sprint_issue_status_history__sprint_end_datey") }}
 
   - name: fact_jira_sprints_history
     description: |
@@ -2584,6 +2711,10 @@ models:
       - name: sprint_end_date
         description: |
           {{ doc("int_jira_deel_sprints_history__sprint_end_date") }}
+
+      - name: sprint_complete_date
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_complete_date") }}
 
       - name: sprint_name
         description: |

@@ -1,7 +1,7 @@
 - name: test_1
   owner: Martin
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_interval: '@weekly'
   channel: U0665F70PL0
   message: 'OMG! Okay, its happening, everybody stay calm!'
   query_path: alert_queries/example_1.sql
@@ -10,7 +10,7 @@
   owner: Martin
   type: send_if_true
   schedule_interval: '5 4 * * Mon-Fri'
-  channel: C06E8Q1SF1R
+  channel: U0665F70PL0
   message: |
     OMG! Okay, its happening, everybody stay calm!
     What's the procedure?
@@ -192,11 +192,29 @@
     List of Zendesk assignees in the Payroll group with PTO in last 7 days
   query_path: alert_queries/payroll_zd_agent_pto.sql
 
-- name: gainsight_null_churn_reasons
-  owner: Trevor Pahigian
+- name: cs_gainsight_null_churn_reasons
+  owner: Monika Pavlova
   type: send_query_results
-  schedule_interval: '@weekly'
-  channel: U03800LM7QD
+  schedule_interval: '0 8 * * 1'
+  channel: U06R38CLCP7
   message: |
     See Gainsight Churn Reasons with NULL values below:
-  query_path: alert_queries/gainsight_null_churn_reasons.sql
+  query_path: alert_queries/cs_gainsight_null_churn_reasons.sql
+
+- name: cs_eor_active_contracts_without_csm
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '0 11 * * 1'
+  channel: C06U1FVDHTP
+  message: |
+   :red-siren: EOR Active Contract(s): No Segment or CSM assigned
+  query_path: alert_queries/cs_eor_active_contracts_without_csm.sql
+
+- name: cs_incorrect_segment_assigned_scale_pooled
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '0 11 * * 1'
+  channel: C06U1FVDHTP
+  message: |
+    :red-siren: Incorrect Segment Assigned: Scale Pooled
+  query_path: alert_queries/cs_incorrect_segment_assigned_scale_pooled.sql

@@ -1,4 +1,4 @@
---contract_personal_information
+--contract_personal_information.sql
 
 {{
   config(

@@ -90,6 +90,7 @@ view: fact_ba_benefits {
     sql: ${TABLE}."CLIENT_SELECTEDPLAN_PRICE_PERIOD" ;;
   }
   dimension: client_total_contribution {
+    label: "Client Annual Contribution"
     type: number
     sql: ${TABLE}."CLIENT_TOTAL_CONTRIBUTION" ;;
   }
@@ -138,6 +139,7 @@ view: fact_ba_benefits {
     sql: ${TABLE}."EMPLOYEE_CONTRIBUTION_TYPE" ;;
   }
   dimension: employee_contribution_value {
+    label: "Employee Benefit Amount"
     type: number
     sql: ${TABLE}."EMPLOYEE_CONTRIBUTION_VALUE" ;;
   }
@@ -187,6 +189,7 @@ view: fact_ba_benefits {
     sql: ${TABLE}."EMPLOYEE_SELECTED_PROVIDER_NAME" ;;
   }
   dimension: employee_total_contribution {
+    label: "Employee Annual Contribution"
     type: number
     sql: ${TABLE}."EMPLOYEE_TOTAL_CONTRIBUTION" ;;
   }
@@ -292,6 +295,21 @@ view: fact_ba_benefits {
   dimension: deel_se_configured_health {
     type:  string
     sql: case when ${client_selected_provider_name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
+  }
+  dimension: client_selected_provider_currency {
+    type:  string
+    sql: ${TABLE}.client_selected_provider_currency ;;
+    description: "Plan cost currency configured for a provider selected by client."
+  }
+  dimension: employee_selected_provider_currency {
+    type:  string
+    sql: ${TABLE}.employee_selected_provider_currency ;;
+    description: "Plan cost currency configured for a provider selected by employee."
+  }
+  dimension: total_annual_contribution {
+    type:  number
+    sql: ${TABLE}.total_annual_contribution ;;
+    description: "Total annual contribution calculated as employee total contribution + client total contribution."
   }
   measure: benefit_count {
     type: count

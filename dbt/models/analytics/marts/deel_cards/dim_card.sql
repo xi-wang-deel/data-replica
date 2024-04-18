@@ -27,6 +27,7 @@ final as (
 
         -- Strings
         c.type,
+        c.card_issuer,
 
         -- Numerics
         coalesce(apc.num_approved_transactions, 0) as num_approved_transactions,

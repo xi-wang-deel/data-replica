@@ -33,9 +33,19 @@ final as (
         c.contract_type,
         co.country,
         org.legal_entity_country_code as org_country,
-        case when cast(g.created_at as date) >= cast(c.created_at as date) and g.plan_notice_period is null then 'upgrade'
-             when g.plan_notice_period is not null and g.plan_notice_period > current_date() then 'downgrade'
-             when g.plan_notice_period is not null and g.plan_notice_period < current_date() then 'downgrade_over'
+        case
+            when
+                cast(g.created_at as date) = cast(c.created_at as date)
+                and g.created_at > c.created_at then 'purchased_with_premium'
+            when
+                cast(g.created_at as date) >= cast(c.created_at as date)
+                and g.plan_notice_period is null then 'upgrade'
+            when
+                g.plan_notice_period is not null
+                and g.plan_notice_period > current_date() then 'downgrade'
+            when
+                g.plan_notice_period is not null
+                and g.plan_notice_period < current_date() then 'downgrade_over'
         end as down_or_upgrade,
         g.eligible,
         g.assessment,
@@ -58,16 +68,17 @@ final as (
     from
         {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('stg_deel_public__guarantees') }} as g
-            on g.contract_id = c.contract_id
+            on c.contract_id = g.contract_id
         left join {{ ref('dim_profile') }} as co
-            on c.contractor_profile_id = co.profile_id
-            and co.profile_type = 'contractor'
+            on
+                c.contractor_profile_id = co.profile_id
+                and co.profile_type = 'contractor'
         left join {{ ref('stg_deel_public__teams') }} as tm
             on c.team_id = tm.team_id
         left join {{ ref('dim_organization') }} as org
             on tm.organization_id = org.organization_id
-        left join deel_premium_created dpc
-            on dpc.contract_id = c.contract_id
+        left join deel_premium_created as dpc
+            on c.contract_id = dpc.contract_id
 )
 
 select *

@@ -152,3 +152,58 @@ Status of a client.
 {% docs deel_oauth2__data_clients_compliance___fivetran_deleted %}
 
 {% enddocs %}
+
+
+# stg_deel_oauth2__events
+
+{% docs stg_deel_oauth2__events %}
+**Data Owner:** Kadir Senkaya, Connectivity & Fintech   
+**Slack Channel ID:** C05BE04PLTF  
+**DEV Owner:** Esteban Canela, API  
+**Model description:**  This model returns webhook events. Webhooks are messages sent to a specific URL, allowing clients to get notified when there's a data update in Deel. For more info [here](https://developer.deel.com/docs/webhooks).
+{% enddocs %}
+
+{% docs stg_deel_oauth2__events__event_id %}
+ID of the webhook event.
+{% enddocs %}
+
+{% docs stg_deel_oauth2__events__event_type_id %}
+ID of the webhook event type.
+{% enddocs %}
+
+{% docs stg_deel_oauth2__events__data_json %}
+JSON data taken for the webhook event.
+{% enddocs %}
+
+{% docs stg_deel_oauth2__events__data_payload %}
+The payload sent to the client.
+{% enddocs %}
+
+# stg_deel_oauth2__event_types
+
+{% docs stg_deel_oauth2__event_types %}
+**Data Owner:** Kadir Senkaya, Connectivity & Fintech   
+**Slack Channel ID:** C05BE04PLTF  
+**DEV Owner:** Esteban Canela, API  
+**Model description:**  This model returns webhook event types. For more info [here](https://developer.deel.com/docs/events).
+{% enddocs %}
+
+{% docs stg_deel_oauth2__event_types__event_type_id %}
+ID of the webhook event type.
+{% enddocs %}
+
+{% docs stg_deel_oauth2__event_types__event_name %}
+Name of the webhook event. e.g. `contract.created`, `contract.amended`, `timesheet.created` etc. For more info [here](https://developer.deel.com/docs/events).
+{% enddocs %}
+
+{% docs stg_deel_oauth2__event_types__event_module_name %}
+Name of the webhook module.
+{% enddocs %}
+
+{% docs stg_deel_oauth2__event_types__event_module_label %}
+Display name the webhook module in Deel UI.
+{% enddocs %}
+
+{% docs stg_deel_oauth2__event_types__event_description %}
+Description for the webhook event.
+{% enddocs %}

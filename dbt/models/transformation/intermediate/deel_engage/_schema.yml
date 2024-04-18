@@ -1,6 +1,13 @@
 version: 2
 
 models:
+  - name: int_deel_engage_deel_org_chart_daily
+
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+
   - name: int_deel_engage_plugin_connections
     description: |
       Data Owner: Elijah Evans, Platform Team

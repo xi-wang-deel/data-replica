@@ -129,6 +129,12 @@ view: fact_payment_requests {
     sql: ${TABLE}."PAYOUT_PACKAGE_ID" ;;
   }
 
+  dimension: assignee_per_country_user_id {
+    type: number
+    sql: ${TABLE}."ASSIGNEE_PER_COUNTRY_USER_ID" ;;
+    description: "Most recent assignee user id for a given employment_country derived from assignment_rules"
+  }
+
   dimension_group: payout_package_due {
     type: time
     timeframes: [

@@ -1429,21 +1429,21 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Has Long_Hold_ Exit Tag"
     type: yesno
-    sql: ${TABLE}.is_long_hold_exit = 1 ;;
+    sql: ${TABLE}.is_long_hold_exit = true ;;
     description: "Tickets that have Long Hold Exit Tag. True if tickets have the following tags: 'long_hold_exit"
   }
 
   dimension: is_fastlane_approved {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_fastlane_approved = 1 ;;
+    sql: ${TABLE}.is_fastlane_approved = true ;;
     description: "Tickets that have Fastlane Approved Tag. True if tickets have the following tags: 'fastlane_approved'"
   }
 
   dimension: is_fastlane_declined {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_fastlane_declined = 1 ;;
+    sql: ${TABLE}.is_fastlane_declined = true ;;
     description: "Tickets that have Fastlane Declined Tag. True if tickets have the following tags: 'fastlane_declined'"
   }
 
@@ -1463,49 +1463,49 @@ view: tickets{
   dimension: has_tag_client_churn_risk {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_client_churn_risk = 1 ;;
+    sql: ${TABLE}.has_tag_client_churn_risk = true ;;
     description: "True if tickets has tag client_churn_risk."
   }
 
   dimension: has_tag_csm_to_call_client_or_request_to_call_client {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_csm_to_call_client_or_request_to_call_client" = 1 ;;
+    sql: ${TABLE}.has_tag_csm_to_call_client_or_request_to_call_client = true ;;
     description: "True if tickets has tag csm_to_call_client or request_to_call_client."
   }
 
   dimension: has_tag_upset_client {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_upset_client = 1 ;;
+    sql: ${TABLE}.has_tag_upset_client = true ;;
     description: "True if tickets has tag upset_client."
   }
 
   dimension: has_tag_reviews_no_response_from_user {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_reviews_no_response_from_user = 1 ;;
+    sql: ${TABLE}.has_tag_reviews_no_response_from_user = true ;;
     description: "True if tickets has tag reviews_no_response_from_user."
   }
 
   dimension: has_tag_dsat_no_involvement {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_dsat_no_involvement = 1 ;;
+    sql: ${TABLE}.has_tag_dsat_no_involvement = true ;;
     description: "True if tickets has tag dsat_no_involvement."
   }
 
   dimension: has_tag_admin_reduced_trust {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_admin_reduced_trust = 1 ;;
+    sql: ${TABLE}.tags_admin_reduced_trust = true ;;
     description: "True if tickets has tag admin_reduced_trust."
   }
 
   dimension: has_tag_dsat_remediation {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.has_tag_dsat_remediation = 1 ;;
+    sql: ${TABLE}.has_tag_dsat_remediation = true ;;
     description: "True if tickets has tag dsat_remediation."
   }
 
@@ -1527,42 +1527,42 @@ view: tickets{
   dimension: has_poa_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_poa = 1 ;;
+    sql: ${TABLE}.tag_poa = true ;;
     description: "True if tickets has tag poa_verification."
   }
 
   dimension: has_advance_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_advance = 1 ;;
+    sql: ${TABLE}.tag_advance = true ;;
     description: "True if tickets has tag deel_advance."
   }
 
   dimension: has_eor_quote_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_eor_quote = 1 ;;
+    sql: ${TABLE}.tag_eor_quote = true ;;
     description: "True if tickets has tag quote_requested."
   }
 
   dimension: has_eor_amendment_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_eor_amendment = 1 ;;
+    sql: ${TABLE}.tag_eor_amendment = true ;;
     description: "True if tickets has tag amendment_requested."
   }
 
   dimension: has_eor_quote_or_amendment_tag {
     group_label: "BO dimensions"
     type: yesno
-    sql: ${TABLE}.tag_eor_quote_and_amendment = 1 ;;
+    sql: ${TABLE}.tag_eor_quote_and_amendment = true ;;
     description: "True if tickets has tag quote_requested or tag amendment_requested."
   }
 
   dimension: has_tags_to_exclude_for_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_to_exclude_for_cx = 1 ;;
+    sql: ${TABLE}.tags_to_exclude_for_cx = true ;;
     description: "True if tickets has a tag requested to be excluded by CX."
   }
 
@@ -1972,21 +1972,28 @@ view: tickets{
   dimension: is_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_norah = 1 and ${TABLE}.is_client_pod is null;;
+    sql: ${TABLE}.is_norah = true and ${TABLE}.is_client_pod is null;;
     description: "Tickets Fwd to Norah Help Desk in ZD. These tags are considered as a Norah ticket: 'norah' and doesnt have 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4'"
+  }
+
+  dimension: is_tagged_email_ticket {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.is_tagged_email_ticket = true ;;
+    description: "Tickets with these tags : 'email_ticket'"
   }
 
   dimension: is_csm_email {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_csm_email = 1 ;;
+    sql: ${TABLE}.is_csm_email = true ;;
     description: "Tickets Fwd to Norah Help Desk in ZD.These tags are considered as a CSM email ticket: 'csm_email'"
   }
 
   dimension: is_csm_email_to_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_csm_email = 1 and ${TABLE}.is_norah = 1  ;;
+    sql: ${TABLE}.is_csm_email = true and ${TABLE}.is_norah = true  ;;
     description: "Tickets Fwd to Norah Help Desk in ZD. These tags are considered as a CSM Email to Norah ticket: 'csm_email' & 'norah', & when sent to groups in ('Norah', 'Employee Experience L1', 'Support L1') is considered as fwded to Norah Help Desk"
   }
 
@@ -1994,14 +2001,14 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql:${TABLE}.is_csm_email = 1 and ${TABLE}.is_norah = 1  ;;
+    sql:${TABLE}.is_csm_email = true and ${TABLE}.is_norah = true  ;;
     description: "Tickets Fwd to Norah EX Help Desk in ZD. These tags are considered as a CSM Email to Norah ticket: 'csm_email' & 'norah', & when sent to groups in ('Employee Experience L1') is considered as fwded to HRX/EX Help Desk"
   }
 
   dimension: is_slack_norah {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_slack_norah = 1 ;;
+    sql: ${TABLE}.is_slack_norah = true ;;
     description: "Tickets Fwd to Norah from Slak into ZD. These tags are considered as a CSM Email to Norah ticket: 'halp'"
   }
 
@@ -2009,13 +2016,13 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     hidden:  yes
-    sql: ${TABLE}.is_csm_email" = 1 ;;
+    sql: ${TABLE}.is_csm_email" = true ;;
     description: "CSM owned Tickets Fwd to Norah in ZD. These tags are considered as a CSM ticket: 'csm_email', & when sent to groups in ('Norah', 'Employee Experience L1', 'Support L1') is considered as CSM owned Tickets Fwded to Norah in ZD"
   }
 
   dimension: is_norah_spam {
     type: yesno
-    sql: ${TABLE}.is_norah_spam = 1 ;;
+    sql: ${TABLE}.is_norah_spam = true ;;
     description: "Flag for Tickets with norahspm tag. These tags are considered as a CSM ticket: 'norahspm'"
   }
 
@@ -2073,238 +2080,238 @@ view: tickets{
     description: "Identifier for Sunshine conversation"
   }
 
-  dimension: agent_csat_score {
-    group_label: "CX CSAT"
-    type: number
-    sql: ${TABLE}.cx_csat_score ;;
-    description: "Score given by customer to agent"
-  }
+ #dimension: agent_csat_score {
+ #  group_label: "CX CSAT"
+ #  type: number
+ #  sql: ${TABLE}.cx_csat_score ;;
+ #  description: "Score given by customer to agent"
+ #}
 
-  dimension: csat_source {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.csat_source ;;
-    description: "Indicates the tool the score is coming from"
-  }
+ #dimension: csat_source {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.csat_source ;;
+ #  description: "Indicates the tool the score is coming from"
+ #}
 
-  dimension: cohere_csat_status {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.cohere_csat_status ;;
-    description: "Indicates the cohere status for the score"
-  }
+ #dimension: cohere_csat_status {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.cohere_csat_status ;;
+ #  description: "Indicates the cohere status for the score"
+ #}
 
-  dimension: cohere_channel {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.cohere_channel ;;
-    description: "Indicates the cohere channel in the CSAT"
-  }
+ #dimension: cohere_channel {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.cohere_channel ;;
+ #  description: "Indicates the cohere channel in the CSAT"
+ #}
 
-  dimension: cohere_enduser_profile_type {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.cohere_enduser_profile_type ;;
-    description: "Indicates the cohere enduser profile in the CSAT"
-  }
+ #dimension: cohere_enduser_profile_type {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.cohere_enduser_profile_type ;;
+ #  description: "Indicates the cohere enduser profile in the CSAT"
+ #}
 
-  dimension: agent_csat_score_categories {
-    group_label: "CX CSAT"
-    type: number
-    sql: case
-            when ${TABLE}.cx_csat_score in ('1','2') then 'Negative'
-            when ${TABLE}.cx_csat_score in ('3') then 'Neutral'
-            when ${TABLE}.cx_csat_score in ('4','5') then 'Positive'
-            end;;
-    description: "Defines Negative, Neutral & Positive Categories for CSAT"
-  }
+# dimension: agent_csat_score_categories {
+#   group_label: "CX CSAT"
+#   type: number
+#   sql: case
+#           when ${TABLE}.cx_csat_score in ('1','2') then 'Negative'
+#           when ${TABLE}.cx_csat_score in ('3') then 'Neutral'
+#           when ${TABLE}.cx_csat_score in ('4','5') then 'Positive'
+#           end;;
+#   description: "Defines Negative, Neutral & Positive Categories for CSAT"
+# }
 
-  dimension: csat_reason {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.custom_csat_reason ;;
-    description: "Indicates reason behind CSAT score"
-  }
+# dimension: csat_reason {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.custom_csat_reason ;;
+#   description: "Indicates reason behind CSAT score"
+# }
 
-  dimension: agent_resolution {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.custom_agent_resolution ;;
-    description: "Indicates deel agent resolution score"
-  }
+# dimension: agent_resolution {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.custom_agent_resolution ;;
+#   description: "Indicates deel agent resolution score"
+# }
 
-  dimension: csat_other_feedback {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.custom_other_feedback ;;
-    description: "Indicates csat other feedback"
-  }
+# dimension: csat_other_feedback {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.custom_other_feedback ;;
+#   description: "Indicates csat other feedback"
+# }
 
-  dimension: agent_csat_followup {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.custom_agent_csat_followup ;;
-    description: "Indicates csat followup"
-  }
+# dimension: agent_csat_followup {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.custom_agent_csat_followup ;;
+#   description: "Indicates csat followup"
+# }
 
-  dimension: csat_resolved_question_seen {
-    group_label: "CX CSAT"
-    hidden: yes
-    type: yesno
-    sql: ${TABLE}.resolution_question1_seen ;;
-    description: "Flags if the enduser sees the question 'Has the agent fully resolved your issue?'"
-  }
+ #dimension: csat_resolved_question_seen {
+ #  group_label: "CX CSAT"
+ #  hidden: yes
+ #  type: yesno
+ #  sql: ${TABLE}.resolution_question1_seen ;;
+ #  description: "Flags if the enduser sees the question 'Has the agent fully resolved your issue?'"
+ #}
 
-  dimension: csat_resolved_question_answer {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.resolution_question1_answer ;;
-    description: "Answer if the enduser answers the question 'Has the agent fully resolved your issue?'"
-  }
+ #dimension: csat_resolved_question_answer {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.resolution_question1_answer ;;
+ #  description: "Answer if the enduser answers the question 'Has the agent fully resolved your issue?'"
+ #}
 
-  dimension: csat_reconnect_question_seen {
-    group_label: "CX CSAT"
-    hidden: yes
-    type: yesno
-    sql: ${TABLE}.resolution_question2_seen ;;
-    description: "Flags if the enduser sees the question 'We're sorry to hear that. Would you like to chat with another agent?'"
-  }
+ #dimension: csat_reconnect_question_seen {
+ #  group_label: "CX CSAT"
+ #  hidden: yes
+ #  type: yesno
+ #  sql: ${TABLE}.resolution_question2_seen ;;
+ #  description: "Flags if the enduser sees the question 'We're sorry to hear that. Would you like to chat with another agent?'"
+ #}
 
-  dimension: csat_reconnect_question_answer {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.resolution_question2_answer ;;
-    description: "Answer if the enduser answers the question 'We're sorry to hear that. Would you like to chat with another agent?'"
-  }
+ #dimension: csat_reconnect_question_answer {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.resolution_question2_answer ;;
+ #  description: "Answer if the enduser answers the question 'We're sorry to hear that. Would you like to chat with another agent?'"
+ #}
 
-  dimension: agent_owning_csat {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.custom_agent_owning_csat ;;
-    description: "Agent who received the CSAT score"
-  }
+# dimension: agent_owning_csat {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.custom_agent_owning_csat ;;
+#   description: "Agent who received the CSAT score"
+# }
 
-  dimension: csat_agent_team_lead {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.csat_agent_team_lead ;;
-    description: "Team who received the CSAT score"
-  }
+# dimension: csat_agent_team_lead {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.csat_agent_team_lead ;;
+#   description: "Team who received the CSAT score"
+# }
 
-  dimension: csat_agent_pod {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.csat_agent_pod ;;
-    description: "POD who received the CSAT score"
-  }
+# dimension: csat_agent_pod {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.csat_agent_pod ;;
+#   description: "POD who received the CSAT score"
+# }
 
-  dimension: csat_agent_age {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.csat_agent_age ;;
-    description: "Age of Agent who received the CSAT score"
-  }
+# dimension: csat_agent_age {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.csat_agent_age ;;
+#   description: "Age of Agent who received the CSAT score"
+# }
 
-  dimension_group: csat_agent_cohort {
-    group_label: "CX CSAT"
-    type: time
-    sql: ${TABLE}.csat_agent_cohort ;;
-    description: "Cohort of Agent who received the CSAT score"
-  }
+# dimension_group: csat_agent_cohort {
+#   group_label: "CX CSAT"
+#   type: time
+#   sql: ${TABLE}.csat_agent_cohort ;;
+#   description: "Cohort of Agent who received the CSAT score"
+# }
 
-  dimension_group: csat_cohort_starting_flag {
-    group_label: "CX CSAT"
-    type: time
-    sql: ${TABLE}.csat_cohort_starting_flag ;;
-    description: "Time when agents' cohort training period ends"
-  }
+# dimension_group: csat_cohort_starting_flag {
+#   group_label: "CX CSAT"
+#   type: time
+#   sql: ${TABLE}.csat_cohort_starting_flag ;;
+#   description: "Time when agents' cohort training period ends"
+# }
 
-  dimension: csat_agent_cohort_flag_created {
-    group_label: "CX CSAT"
-    type: yesno
-    sql: ${TABLE}.csat_agent_cohort_flag ;;
-    description: "Custom Filter to capture tickets handled by agent once the cohort training period ends. True if Cohort starting timestamp for agent who received the CSAT is before the ticket was created (3 weeks bandwith)"
-  }
+# dimension: csat_agent_cohort_flag_created {
+#   group_label: "CX CSAT"
+#   type: yesno
+#   sql: ${TABLE}.csat_agent_cohort_flag ;;
+#   description: "Custom Filter to capture tickets handled by agent once the cohort training period ends. True if Cohort starting timestamp for agent who received the CSAT is before the ticket was created (3 weeks bandwith)"
+# }
 
-  dimension_group: cx_csat_inserted_at {
-    label: "CX CSAT Inserted at"
-    group_label: "CX CSAT"
-    type: time
-    datatype: timestamp
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      week_of_year,
-      month,
-      quarter,
-      year,
-      hour_of_day,
-      day_of_week,
-      day_of_month,
-      month_name
-    ]
-    sql: ${TABLE}.cx_csat_inserted_at ;;
-    description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
-  }
+# dimension_group: cx_csat_inserted_at {
+#   label: "CX CSAT Inserted at"
+#   group_label: "CX CSAT"
+#   type: time
+#   datatype: timestamp
+#   timeframes: [
+#     raw,
+#     time,
+#     date,
+#     week,
+#     week_of_year,
+#     month,
+#     quarter,
+#     year,
+#     hour_of_day,
+#     day_of_week,
+#     day_of_month,
+#     month_name
+#   ]
+#   sql: ${TABLE}.cx_csat_inserted_at ;;
+#   description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
+# }
 
   ###### HRX CSAT ########
 
-  dimension: l2_csat_score {
-    group_label: "L2 CSAT"
-    type: number
-    sql: ${TABLE}.l2_csat_score ;;
-    description: "L2 CSAT Score"
-  }
+# dimension: l2_csat_score {
+#   group_label: "L2 CSAT"
+#   type: number
+#   sql: ${TABLE}.l2_csat_score ;;
+#   description: "L2 CSAT Score"
+# }
 
-  dimension: l2_agent_csat_score_categories {
-    group_label: "L2 CSAT"
-    type: string
-    sql: case
-            when ${l2_csat_score} in ('1','2') then 'Negative'
-            when ${l2_csat_score} in ('3') then 'Neutral'
-            when ${l2_csat_score} in ('4','5') then 'Positive'
-            end;;
-    description: "L2 CSAT Categories: Negative, Neutral & Positive"
-  }
+# dimension: l2_agent_csat_score_categories {
+#   group_label: "L2 CSAT"
+#   type: string
+#   sql: case
+#           when ${l2_csat_score} in ('1','2') then 'Negative'
+#           when ${l2_csat_score} in ('3') then 'Neutral'
+#           when ${l2_csat_score} in ('4','5') then 'Positive'
+#           end;;
+#   description: "L2 CSAT Categories: Negative, Neutral & Positive"
+# }
 
-  dimension: l2_csat_agent_email {
-    group_label: "L2 CSAT"
-    type: string
-    sql: ${TABLE}.l2_csat_agent_email ;;
-    description: "Agent who received the L2 CSAT score"
-  }
+# dimension: l2_csat_agent_email {
+#   group_label: "L2 CSAT"
+#   type: string
+#   sql: ${TABLE}.l2_csat_agent_email ;;
+#   description: "Agent who received the L2 CSAT score"
+# }
 
-  dimension: l2_csat_follow_up_answer {
-    group_label: "L2 CSAT"
-    type: string
-    sql: ${TABLE}.l2_csat_follow_up_answer ;;
-    description: "L2 CSAT followup answer score"
-  }
+# dimension: l2_csat_follow_up_answer {
+#   group_label: "L2 CSAT"
+#   type: string
+#   sql: ${TABLE}.l2_csat_follow_up_answer ;;
+#   description: "L2 CSAT followup answer score"
+# }
 
-  dimension_group: l2_csat_inserted_at {
-    label: "L2 CSAT Inserted at"
-    group_label: "L2 CSAT"
-    type: time
-    datatype: timestamp
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      week_of_year,
-      month,
-      quarter,
-      year,
-      hour_of_day,
-      day_of_week,
-      day_of_month,
-      month_name
-    ]
-    sql: ${TABLE}.l2_csat_inserted_at ;;
-    description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
-  }
+# dimension_group: l2_csat_inserted_at {
+#   label: "L2 CSAT Inserted at"
+#   group_label: "L2 CSAT"
+#   type: time
+#   datatype: timestamp
+#   timeframes: [
+#     raw,
+#     time,
+#     date,
+#     week,
+#     week_of_year,
+#     month,
+#     quarter,
+#     year,
+#     hour_of_day,
+#     day_of_week,
+#     day_of_month,
+#     month_name
+#   ]
+#   sql: ${TABLE}.l2_csat_inserted_at ;;
+#   description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
+# }
 
   ##############
 
@@ -2376,6 +2383,12 @@ view: tickets{
     type: string
     sql: ${TABLE}.custom_what_is_your_request_or_inquiry_related_to_ ;;
     description: "Custom Field named 'what is your request or inquiry related to?'"
+  }
+
+  dimension: what_is_the_target_pod {
+    type: string
+    sql: ${TABLE}.what_is_the_target_pod ;;
+    description: "Custom Field named 'What is the Target POD?'. Indicates agent requested to transfer the ticket to this POD"
   }
 
   dimension: why_did_the_user_reach_out {
@@ -2518,35 +2531,35 @@ view: tickets{
   dimension: has_tags_user_non_responsive {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_non_responsive = 1;;
+    sql: ${TABLE}.tags_non_responsive = true;;
     description: "True if tickets have the following tags: 'other__user_is_non-responsive_from_the_initial_message'"
   }
 
   dimension: has_tags_escalated_from_support {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_escalated_from_support = 1;;
+    sql: ${TABLE}.tags_escalated_from_support = true;;
     description: "True if tickets have the following tags: escalated_from_support."
   }
 
   dimension: has_tags_deescalated_to_support {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_deescalate_to_support = 1;;
+    sql: ${TABLE}.tags_deescalate_to_support = true;;
     description: "True if tickets have the following tags: deescalate_to_support."
   }
 
   dimension: has_tags_l2_misescalated {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_l2_misescalated = 1;;
+    sql: ${TABLE}.tags_l2_misescalated = true;;
     description: "True if tickets have the following tags: 'l2_misescalated', 'l2_marked_incorrect_level_raise'"
   }
 
   dimension: has_tags_l2_confirmed{
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_l2_confirmed = 1;;
+    sql: ${TABLE}.tags_l2_confirmed = true;;
     description: "True if tickets have the following tags: l2_confirmed."
   }
 
@@ -2562,7 +2575,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Escalated to Phone Support"
     type: yesno
-    sql: ${TABLE}.tags_escalated_to_phone_support = 1;;
+    sql: ${TABLE}.tags_escalated_to_phone_support = true;;
     description: "True if tickets have the following tags: escalated_to_phone_support."
   }
 
@@ -2570,7 +2583,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Tagged with 2FA Call Back"
     type: yesno
-    sql: ${TABLE}.tags_2fa_call_back = 1;;
+    sql: ${TABLE}.tags_2fa_call_back = true;;
     description: "True if tickets have the following tags: 2fa-call-back."
   }
 
@@ -2578,7 +2591,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is Tagged with enterprise"
     type: yesno
-    sql: ${TABLE}.tags_enterprise = 1;;
+    sql: ${TABLE}.tags_enterprise = true;;
     description: "True if tickets have the following tags: enterprise."
   }
 

@@ -201,6 +201,21 @@ view: fact_gp_organization {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: count_gp_entity_onboarded {
+    type: number
+    group_label: "GP Payroll Dimensions"
+    description: "Number of entities in the Client's first regular payroll cycle"
+    sql: ${TABLE}."COUNT_GP_ENTITY_ONBOARDED" ;;
+  }
+
+  dimension: count_gp_employees_onboarded {
+    type: number
+    group_label: "GP Payroll Dimensions"
+    description: "Number of g2n employees in the Client's first regular payroll cycle"
+    sql: ${TABLE}."COUNT_GP_EMPLOYEES_ONBOARDED" ;;
+  }
+
+
   dimension: time_to_onboard_client_days {
     type: number
     group_label: "GP Payroll Dimensions"

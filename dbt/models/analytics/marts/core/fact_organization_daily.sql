@@ -175,7 +175,7 @@ final as ( -- join all activity tables to the data spine
         deel_hr.count_number_of_workers_mass_edited,
         deel_hr.count_org_chart,
         deel_hr.count_time_offs,
-        deel_hr.count_workflows,
+        deel_hr.count_workflows_used,
 
         deel_hr.is_custom_data_reports_used_on_date,
         deel_hr.is_custom_fields_used_on_date,
@@ -190,6 +190,7 @@ final as ( -- join all activity tables to the data spine
         deel_hr.is_org_chart_used_on_date,
         deel_hr.is_time_offs_used_on_date,
         deel_hr.is_workflow_used_on_date,
+        deel_hr.is_deel_hr_active_on_date,
         deel_hr.are_direct_employees_logged_in_on_date,
         deel_hr.are_direct_employees_offboarded_on_date,
         deel_hr.are_direct_employees_onboarded_on_date

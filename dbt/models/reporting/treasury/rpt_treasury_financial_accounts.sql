@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
-    tags = ['bi_daily']
+    tags = ['hourly']
 ) }}
 
 with balances as (
@@ -30,20 +30,37 @@ with balances as (
         sum(iff(date_trunc('year', bd.balance_at) = '2022-01-01', bd.balance_diff, 0)) as balance_diff_2022,
         sum(iff(date_trunc('year', bd.balance_at) = '2023-01-01', bd.balance_diff, 0)) as balance_diff_2023,
         sum(iff(date_trunc('year', bd.balance_at) = '2024-01-01', bd.balance_diff, 0)) as balance_diff_2024,
-        sum(iff(bd.balance_at::date >= '2023-01-01' and bd.balance_at::date < '2023-07-01', bd.balance_diff, 0)) as balance_diff_2023s1,
-        sum(iff(bd.balance_at::date < '2023-07-01', bd.balance_diff, 0)) as balance_diff_op_202307,
-        sum(iff(bd.balance_at::date < '2023-10-01', bd.balance_diff, 0)) as balance_diff_op_202310,
         sum(iff(bd.balance_at::date < '2024-01-01', bd.balance_diff, 0)) as balance_diff_op_202401,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 1 then bd.balance_diff end) as balance_diff_totald_1,
         sum(case when datediff(day, bd.balance_at::date, current_date()) > 2 then bd.balance_diff end) as balance_diff_totald_2,
         sum(case when datediff(day, bd.balance_at::date, current_date()) > 3 then bd.balance_diff end) as balance_diff_totald_3,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 4 then bd.balance_diff end) as balance_diff_totald_4,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 5 then bd.balance_diff end) as balance_diff_totald_5,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 6 then bd.balance_diff end) as balance_diff_totald_6,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 7 then bd.balance_diff end) as balance_diff_totald_7,
         sum(case when ta.closing_date::date < bd.balance_at::date then iff(bd.closing_balance_local_currency is not null, 1, 0) end)
             as balances_after_closing_date,
         iff(
-            least(coalesce(abs(balance_diff_totald_1), 0), coalesce(abs(balance_diff_totald_2), 0), coalesce(abs(balance_diff_totald_3), 0)) < 1000,
+            least(
+                coalesce(abs(balance_diff_totald_2), 1000),
+                coalesce(abs(balance_diff_totald_3), 1000),
+                coalesce(abs(balance_diff_totald_4), 1000),
+                coalesce(abs(balance_diff_totald_5), 1000),
+                coalesce(abs(balance_diff_totald_6), 1000),
+                coalesce(abs(balance_diff_totald_7), 1000),
+                iff(
+                    balance_diff_totald_2 is null
+                    and balance_diff_totald_3 is null
+                    and balance_diff_totald_4 is null
+                    and balance_diff_totald_5 is null
+                    and balance_diff_totald_6 is null
+                    and balance_diff_totald_7 is null,
+                    0,
+                    1000
+                )
+            ) < 1000,
             true,
             false
-        ) as diffs_1_2_3_less_than_1000, --this column checks if in the past 3 days the the account had at least 1 balance_diff smaller than 1k
+        ) as diffs_7_days_less_than_1000, --this column checks if in the past 7 days the the account had at least 1 balance_diff smaller than 1k
         min(
             iff(
                 bd.closing_balance_local_currency is null
@@ -185,15 +202,9 @@ final as (
         round(b.balance_diff_2022, 2) as balance_diff_2022,
         round(b.balance_diff_2023, 2) as balance_diff_2023,
         round(b.balance_diff_2024, 2) as balance_diff_2024,
-        round(b.balance_diff_2023s1, 2) as balance_diff_2023s1,
-        round(b.balance_diff_op_202307, 2) as balance_diff_op_202307,
-        round(b.balance_diff_op_202310, 2) as balance_diff_op_202310,
         round(b.balance_diff_op_202401, 2) as balance_diff_op_202401,
-        b.balance_diff_totald_1,
-        b.balance_diff_totald_2,
-        b.balance_diff_totald_3,
         b.balances_after_closing_date,
-        b.diffs_1_2_3_less_than_1000,
+        b.diffs_7_days_less_than_1000,
         b.first_missing_balance_at,
         coalesce(tt.treasury_transactions_before_opening_date, 0) as treasury_transactions_before_opening_date,
         coalesce(tt.treasury_transactions_after_closing, 0) as treasury_transactions_after_closing,
@@ -209,8 +220,8 @@ final as (
         or datediff(days, b.first_missing_balance_at, current_date()) <= 14
             as has_less_than_3_missing_balances,
         abs(b.balance_diff_total) < 1000
-        or b.diffs_1_2_3_less_than_1000 = true
-        or b.diffs_1_2_3_less_than_1000 is null as has_balance_diff_less_than_1000,
+        or b.diffs_7_days_less_than_1000 = true
+        or b.diffs_7_days_less_than_1000 is null as has_balance_diff_less_than_1000,
         iff(b.account_status = 'Close', b.closing_date is not null, true) as has_closing_date, --- not in final cte
         (b.balances_after_closing_date = 0 or b.balances_after_closing_date is null) as has_0_balances_after_closing_date,
         flb.first_balance_type,
@@ -274,9 +285,6 @@ select
     balance_diff_2022,
     balance_diff_2023,
     balance_diff_2024,
-    balance_diff_2023s1,
-    balance_diff_op_202307,
-    balance_diff_op_202310,
     balance_diff_op_202401,
     balances_after_closing_date,
     treasury_transactions_before_opening_date,

@@ -124,6 +124,31 @@ When the record was synced in Fivetran
 {% enddocs %}
 
 
+# stg_deel_cards__card_issuers 
+
+{% docs stg_deel_cards__card_issuers__card_issuer_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_cards__card_issuers__issuer %}
+Card issuer.
+E.g. NIUM, AWX, etc
+{% enddocs %}
+
+{% docs stg_deel_cards__card_issuers__issuer_account %}
+Card issuer account.
+E.g. DEFAULT, US, CA, etc
+{% enddocs %}
+
+{% docs stg_deel_cards__card_issuers__created_at %}
+Timestamp when the card issuer record was created
+{% enddocs %}
+
+{% docs stg_deel_cards__card_issuers__updated_at %}
+Timestamp when the card issuer record was last updated
+{% enddocs %}
+
+
 # stg_deel_cards__deliveries 
 
 {% docs stg_deel_cards__deliveries__delivery_id %}
@@ -202,7 +227,7 @@ Terminal id (from NIUM transaction)
 {% enddocs %}
 
 {% docs stg_deel_cards__transactions__card_issuer_id %}
-For card transactions, identify if issuer is NIUM (1) or airwallex (2)
+For card transactions, identify if issuer is NIUM (1) or Airwallex (2)
 {% enddocs %}
 
 {% docs stg_deel_cards__transactions__transaction_currency %}
@@ -468,6 +493,10 @@ When the record was deleted
 
 {% docs stg_deel_cards__cards___fivetran_synced %}
 When the record was synced in Fivetran
+{% enddocs %}
+
+{% docs stg_deel_cards__cards__card_issuer %}
+Identifies if issuer is NIUM (1) or Airwallex (2)
 {% enddocs %}
 
 

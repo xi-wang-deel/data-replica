@@ -6,21 +6,9 @@
     tags = ['hourly']
 ) }}
 
-with contracts_with_last_info as (
-    select
-        *,
-        iff(row_number() over (partition by contractor_profile_id order by created_at desc) = 1, true, false) as is_latest_contract_for_contractor
+with contracts as (
+    select *
     from {{ ref('stg_deel_public__contract') }}
-),
-
--- Todo: deprecate this cte, these columns are not used anywhere in dbt or in looker
-update_of_contractor_signed_date as ( -- Todo: why is this needed? is this used outside of tracking when the actual signature occurred
-    select
-        contract_id,
-        min(updated_at) as contractor_signed_at_updated_date
-    from {{ ref('contract_snapshot') }}
-    where contractor_signed_at is not null
-    group by 1
 ),
 
 -- Todo: deprecate this cte, these columns are not used anywhere in dbt or in looker
@@ -93,14 +81,6 @@ tags as (
     group by 1
 ),
 
-hiring_objectives as (
-    select distinct
-        ic_contract_id as contract_id,
-        hiring_objective,
-        hiring_objective_details
-    from {{ ref('stg_deel_public__ic_contract_hiring_objectives') }}
-),
-
 payg_work_submitted as (
     select distinct contract_id
     from
@@ -111,7 +91,7 @@ payg_work_submitted as (
         and type not in ('deduction', 'time_off')
 ),
 
--- this is the timestamp of the last invitation sent by the creator of the contract (i.e. client or contractor)
+-- this is the timestamp of the last invitation sent by the creator of the ic contract (i.e. client or contractor)
 -- to the other signing party (i.e. client or contractor)
 invitation_sent_at as (
     select
@@ -153,13 +133,13 @@ ic_paid_work_last_complete_month as (
         sum(fact_hourly_report.total_usd) as ic_paid_work_last_complete_month
 
     from {{ ref('int_hourly_report') }} as fact_hourly_report
-        left join contracts_with_last_info as contracts_with_last_info
-            on fact_hourly_report.contract_id = contracts_with_last_info.contract_id
+        left join contracts as contracts
+            on fact_hourly_report.contract_id = contracts.contract_id
 
     where
         1 = 1
         -- filtering for IC contracts only
-        and contracts_with_last_info.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks', 'payg_milestones')
+        and contracts.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks', 'payg_milestones')
         -- filtering for work submissions for fixed, payg fixed, payg task and milestone contracts
         and fact_hourly_report.type in ('work', 'task', 'milestone')
         -- filtering for work submitted in the last completed month
@@ -342,13 +322,20 @@ time_tracking as (
     group by 1
 ),
 
+last_contract_per_worker as (
+    select
+        c.contract_id,
+        iff(row_number() over (partition by wp.profile_id order by c.created_at desc) = 1, true, false) as is_latest_contract_for_worker
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('int_worker_profile_to_contract_mapping') }} as wp
+            on c.contract_id = wp.contract_id
+),
+
 final as (
     select
         -- IDs
         contracts.contract_id,
         contracts.contract_oid,
-        contracts.client_profile_id,
-        contracts.contractor_profile_id,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
         coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
@@ -368,7 +355,6 @@ final as (
         -- Strings
         'https://admin.deel.network/contracts/' || contracts.contract_oid as admin_dash_link,
         contracts.name,
-        coalesce(cs_employee.name, contracts.name) as employee_or_contractor_name, -- For EOR type take this info from employee contract
         contracts.job_title_name,
         seniority.seniority_name as seniority_name,
         contracts.contract_type_main,
@@ -380,7 +366,6 @@ final as (
         contracts.country,
         contracts.timezone,
         contracts.who_reports,
-        contracts.invited_client_email,
         contracts.invited_contractor_email,
         coalesce(cs_employee.invited_contractor_email, contracts.invited_contractor_email) as invited_employee_or_contractor_email,
         contracts.note,
@@ -388,7 +373,6 @@ final as (
         contracts.special_clause,
         contracts.pdf,
         contracts.attachment,
-        contracts.client_signature,
         contracts.contractor_signature,
         contracts.days_to_start_bucket,
         contracts.termination_notice_days_group,
@@ -433,7 +417,7 @@ final as (
 
         -- Booleans
         contracts.is_main_income,
-        contracts.is_latest_contract_for_contractor,
+        lcpw.is_latest_contract_for_worker,
         contracts.may_have_equity,
         contracts.has_required_docs,
         contracts.country_specific_check_items_done,
@@ -476,7 +460,6 @@ final as (
         contracts.initial_effective_date,
         contracts.effective_date,
         contracts.completion_date,
-        uocsd.contractor_signed_at_updated_date,
         gp_contracts.gp_start_date,
         eor_pay_dates.eor_expected_pay_date,
         coalesce(ic_paid_work.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month,
@@ -485,7 +468,6 @@ final as (
         -- Timestamps
         contracts.first_sign,
         contracts.contractor_signed_at,
-        contracts.client_signed_at,
         contracts.additional_information_reviewed_at,
         contracts.completed_at,
         contracts.created_at,
@@ -494,8 +476,8 @@ final as (
         activation_dates.deactivated_at,
         inv_first_last.first_payment_at,
         inv_first_last.last_payment_at,
-        invitation_sent_at.contractor_invited_at,
-        invitation_sent_at.client_invited_at,
+        invitation_sent_at.contractor_invited_at as ic_contractor_invited_at,
+        invitation_sent_at.client_invited_at as ic_client_invited_at,
         payment_cycle.next_payment_due_at,
         last_stat_change.last_status_updated_at,
         ms.latest_misclassification_signal_created_at,
@@ -540,6 +522,7 @@ final as (
         worker_profiles.last_login as worker_last_login_at,
 
         -- Client fields
+        client_profiles.profile_id as client_profile_id,
         client_profiles.user_id as client_user_id,
         client_profiles.profile_type as client_profile_type,
         client_profiles.name as client_name,
@@ -550,6 +533,9 @@ final as (
         client_profiles.company_country as client_company_country,
         client_profiles.domain as client_domain,
         client_profiles.kyc as client_kyc,
+        contracts.client_signature,
+        contracts.client_signed_at,
+        contracts.invited_client_email,
         client_profiles.created_at as client_created_at,
         client_profiles.email_onboarded_at as client_email_onboarded_at,
         client_profiles.last_login as client_last_login_at,
@@ -583,7 +569,7 @@ final as (
         cdd2.latest_cdd2_updated_at
 
     from
-        contracts_with_last_info as contracts
+        contracts as contracts
         left join {{ ref('base_team') }} as base_team
             on contracts.team_id = base_team.team_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
@@ -592,7 +578,7 @@ final as (
             on contracts.contract_id = eor_emp_contracts.employee_contract_id
         left join {{ ref('int_eor_expected_pay_dates') }} as eor_pay_dates
             on coalesce(eor_contracts.eor_id, eor_emp_contracts.eor_id) = eor_pay_dates.eor_id
-        left join contracts_with_last_info as cs_employee
+        left join contracts as cs_employee
             on eor_contracts.employee_contract_id = cs_employee.contract_id
         left join inv_first_last as inv_first_last
             on contracts.contract_id = inv_first_last.contract_id
@@ -600,8 +586,6 @@ final as (
             on contracts.contract_id = payment_cycle.contract_id
         left join {{ ref('stg_deel_public__seniority') }} as seniority
             on contracts.seniority_id = seniority.seniority_id
-        left join update_of_contractor_signed_date as uocsd
-            on contracts.contract_id = uocsd.contract_id
         left join {{ ref('int_eor_contract_org_referential') }} as employee_org
             on contracts.contract_id = employee_org.employee_contract_id
         left join {{ ref('stg_deel_mobility__subscriptions') }} as sub
@@ -726,8 +710,10 @@ final as (
             on contracts.contract_id = pe.contract_id
         left join time_tracking as tt
             on contracts.contract_id = tt.contract_id
-        left join hiring_objectives as ho
+        left join {{ ref('int_contract_hiring_objectives') }} as ho
             on contracts.contract_id = ho.contract_id
+        left join last_contract_per_worker as lcpw
+            on contracts.contract_id = lcpw.contract_id
 )
 
 select *

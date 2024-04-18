@@ -22,10 +22,13 @@ sources:
       - name: contract_redline_request_item
       - name: contract_redline_request_item_settings
       - name: custom_amendment_items
+      - name: eor_employee_agreement_template_details
       - name: fixed_adjustments
       - name: one_off_payments
       - name: payroll_verification_details
       - name: taxreduction
+      - name: templates
+      - name: template_types
       - name: termination_flow_status
       - name: termination_flows
       - name: termination_statuses

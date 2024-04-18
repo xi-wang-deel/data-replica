@@ -329,6 +329,29 @@ job_scope_updates as (
 
 ),
 
+job_scope_templates as (
+
+    select distinct
+        trim(title) as title,
+        trim(content) as content
+    from {{ ref('stg_deel_public__scopes') }}
+    where
+        profile_id is null -- Job scope is from a template if profile_id and team_id are both null
+        and team_id is null
+
+),
+
+monthly_allowances as (
+
+    select
+        eor_sow_id,
+        sum(case when is_recurring then value end) as total_monthly_allowance,
+        sum(case when not is_recurring then value end) as total_non_recurring_allowance
+    from {{ ref('stg_deel_eor_experience__fixed_adjustments') }}
+    group by 1
+
+),
+
 -- For this CTE, order columns by source or business area.
 final as (
     select
@@ -746,7 +769,23 @@ final as (
         eorcountry.is_ea_wet_ink_signature_required,
 
         -- EOR Job Scope Updates
-        jso.eor_contract_id is not null as was_job_title_or_scope_edited_by_deel_employee
+        jso.eor_contract_id is not null as was_job_title_or_scope_edited_by_deel_employee,
+
+        -- Boolean: Is EOR Job Scope from a template?
+        scopes.title is not null as is_job_scope_and_title_from_template,
+
+        -- Fixed Allowance Fields
+        ma.total_monthly_allowance,
+        ma.total_non_recurring_allowance,
+
+        -- Boolean: Is the EOR Contract probably a fake/test quote?
+        not is_fully_countersigned and (
+        lower(es.employee_legal_name) like '%test%'
+        or lower(es.employee_email) like '%test%'
+        or lower(ec.quote) like '%test%'
+        or lower(ec.quote_rejection_reason) like '%test%'
+        )
+            as is_probable_fake_quote
 
     from
         -- Primary Joins
@@ -835,6 +874,12 @@ final as (
             on ec.country_data_version_id = eorcountry.country_data_id
         left join job_scope_updates as jso
             on ec.eor_contract_id = jso.eor_contract_id
+        left join job_scope_templates as scopes
+            on
+                trim(es.job_title) = scopes.title
+                and trim(es.scope) = scopes.content
+        left join monthly_allowances as ma
+            on es.eor_sow_id = ma.eor_sow_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
 )
@@ -966,6 +1011,8 @@ select
     time_from_quote_request_to_quote_send_to_client_hours,
     time_quote_requested_to_deposit_created_hours,
     time_deposit_paid_to_ea_sign_by_both_parties_hours,
+    total_monthly_allowance,
+    total_non_recurring_allowance,
 
     -- Booleans
     is_internal,
@@ -1011,6 +1058,8 @@ select
     is_onboarding_solved,
     was_job_title_or_scope_edited_by_deel_employee,
     is_early_invoice_in_contract_currency,
+    is_job_scope_and_title_from_template,
+    is_probable_fake_quote,
 
     -- Dates
     contract_effective_date,

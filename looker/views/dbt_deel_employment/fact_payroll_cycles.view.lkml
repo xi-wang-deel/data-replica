@@ -181,6 +181,12 @@ view: fact_payroll_cycles {
     description: "Boolean to identify if the payroll cycle has General Ledger report generated"
   }
 
+  dimension: is_cycle_post_deactivation {
+    type: yesno
+    sql: ${TABLE}.is_cycle_post_deactivation ;;
+    description: "Boolean for if cycle started after the payroll setting has been deactivated."
+  }
+
   dimension: total_recurring_items {
     type: number
     group_label: "Recurring Items"

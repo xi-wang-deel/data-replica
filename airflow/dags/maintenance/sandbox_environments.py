@@ -7,7 +7,7 @@ from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.python import PythonOperator
 from deel_custom_packages.utils.slack_utils import slack_alert
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import execute_query
 
 DB_LIST = ["TRANSFORMATION", "ANALYTICS", "OUTBOUND_INTEGRATIONS"]
 
@@ -29,18 +29,15 @@ def get_individual_dev_environment_prefixes(**ti):
             raw_db = "DEV_RAW"
         logging.info("DB: " + raw_db)
         logging.info("is_prod? " + is_prod)
-        change_role = "use role developer;"
         sql = f"""
-                    select coalesce(env.preferred_db_prefix, env.first_name||left(env.last_name,1)) as prefix
+                   select coalesce(env.preferred_db_prefix, env.first_name||left(env.last_name,1)) as prefix
                    from {raw_db}.DATA_TEAM.SANDBOX_ENVIRONMENTS as env
                    where env.refresh_overnight
                """
-        with snowflake_connection() as con:
-            cursor = con.cursor()
-            cursor.execute(change_role)
-            res = cursor.execute(sql)
+        res = execute_query(query=sql, returns_results=True)
         logging.info(f"DB_LIST: {DB_LIST}")
-        var["prefixes"] = [prefix[0].strip() for prefix in res.fetchall()]
+        print(res)
+        var["prefixes"] = [row["PREFIX"].strip() for row in res]
         var["databases"] = DB_LIST
 
     Variable.set("sandbox_env_config", var, serialize_json=True)
@@ -54,36 +51,46 @@ def generate_individual_dev_environment(prefix: str, db: str):
     """
     generates an individual dev environment aka sandbox env
     """
-    sandbox_prefix = f"sand_{prefix}_{db}"
-    logging.info(f"Generating {sandbox_prefix}...")
-    base_qry = f"""
-        create or replace database {sandbox_prefix} clone {db};
-        grant all on database {sandbox_prefix} to role cloner;
-        grant all on all schemas in database {sandbox_prefix} to role cloner;
-        grant ownership on all tables in database {sandbox_prefix} to role cloner revoke current grants;
-        grant ownership on all views in database {sandbox_prefix} to role cloner revoke current grants;
-        grant ownership on all functions in database {sandbox_prefix} to role cloner revoke current grants;
-        """
-    # Grant permissions to the looker user role
-    looker_perms = f"""
-    grant usage on database {sandbox_prefix} to reporter;
+    # TODO: Merge this with the DEV_ env scripts.
+    if not prefix.lower().startswith("sand_"):
+        prefix = "sand_" + prefix
+    if not prefix.lower().endswith("_"):
+        prefix += "_"
 
-    grant usage on all schemas in database {sandbox_prefix} to role reporter;
-    grant select on all tables in database {sandbox_prefix} to role reporter;
-    grant select on all views in database {sandbox_prefix} to role reporter;
+    logging.info(f"Generating {prefix + db}...")
 
-    grant usage on future schemas in database {sandbox_prefix} to role reporter;
-    grant select on future tables in database {sandbox_prefix} to role reporter;
-    grant select on future views in database {sandbox_prefix} to role reporter;
+    main_query = f"""
+        set db = '{db}';
+        set prefix = '{prefix}';
+        set dev_env = $prefix || $db;
+        use role cloner;
+        use warehouse dev;
+        create or replace database IDENTIFIER($dev_env) clone IDENTIFIER($db);
+
+        grant usage on database IDENTIFIER($dev_env) to role developer;
+        grant ownership on all schemas in database IDENTIFIER($dev_env) to role developer revoke current grants;
+        grant ownership on all tables in database IDENTIFIER($dev_env) to role developer revoke current grants;
+        grant ownership on all views in database IDENTIFIER($dev_env) to role developer revoke current grants;
+        grant ownership on all functions in database IDENTIFIER($dev_env) to role developer revoke current grants;
     """
-    if db.lower() == "analytics":
-        base_qry += looker_perms
 
-    with snowflake_connection() as con:
-        cursor = con.cursor()
-        cursor.execute("use role cloner;")
-        for statement in base_qry.split(";"):
-            cursor.execute(statement)
+    reporter_grants = """
+        grant usage on database IDENTIFIER($dev_env) to role reporter;
+
+        grant usage on all schemas in database IDENTIFIER($dev_env) to role reporter;
+        grant select on all tables in database IDENTIFIER($dev_env) to role reporter;
+        grant select on all views in database IDENTIFIER($dev_env) to role reporter;
+
+        -- future grants
+        grant usage on future schemas in database IDENTIFIER($dev_env) to role reporter;
+        grant select on future tables in database IDENTIFIER($dev_env) to role reporter;
+        grant select on future views in database IDENTIFIER($dev_env) to role reporter;
+    """
+    # TODO: Review this, Reporter has permisisons on all DEV_ dbs. Should this happen?
+    if db.lower() == "analytics":
+        main_query += reporter_grants
+    query_list = [query for query in main_query.split(";")[0:-1]]
+    execute_query(query=query_list)
 
 
 default_args = {

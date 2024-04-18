@@ -7,31 +7,236 @@
     tags = ['zendesk_support']
 ) }}
 
-select
+with zd_users as (
+    select *
+    from {{ ref('int_zendesk_support_deel__users') }}
+),
 
-    -- IDs
-    assignee_id,
-    requester_id,
-    ticket_id,
+zd_tickets as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets') }}
+),
 
-    -- Strings
-    agent_scored,
-    comment,
+simplesat_cx_csat_events as (
+    select *
+    from {{ ref('int_simplesat__cx_csat_surveys') }}
+),
 
-    -- Numerics
-    score,
+simplesat_hrx_csat_events as (
+    select *
+    from {{ ref('int_simplesat__hrx_csat_surveys') }}
+),
 
-    -- Booleans
+cohere_csat_events as (
+    select *
+    from {{ ref('int_heap_cohere_deel__csat_events') }}
+),
+
+amplitude_csat_events as (
+    select *
+    from {{ ref('int_amplitude_cohere_deel__csat_events') }}
+),
+
+zd_tickets_field_history as (
+    select
+        tfh.ticket_id,
+        tfh.updated,
+        last_value(iff(tfh.field_name = 'Agent CSAT Score', tfh.group_assigned_category, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+            as csat_group_assigned_category,
+        last_value(iff(tfh.field_name = 'Agent CSAT Score', u.email, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+            as csat_agent_email,
+        last_value(iff(tfh.field_name = 'Agent CSAT Score', tfo.name, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+            as csat_score,
+        last_value(iff(tfh.field_name = 'Agent CSAT Followup', tfh.value, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+            as csat_agent_csat_followup,
+        last_value(iff(tfh.field_name = 'CSAT Issue Type', tfo.name, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+            as csat_reason,
+        last_value(iff(tfh.field_name = 'Negative CSAT', tfo.name, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+            as is_negative_csat
+
+    from
+        {{ ref('int_zendesk_support_deel__tickets_field_history') }} as tfh
+        left join {{ ref('stg_zendesk_support_deel__tickets_field_option') }} as tfo
+            on tfh.value::string = tfo.value::string
+        left join zd_users as u
+            on tfh.agent_assigned_id = u.user_id
+    where
+        tfh.field_name in (
+            'Agent Owning CSAT',
+            'Agent CSAT Score',
+            'Agent CSAT Followup',
+            'Negative CSAT',
+            'CSAT Issue Type'
+        )
+        and tfh.value != ''
+),
+
+field_history_filtered_csats as (
+    select *
+    from
+        zd_tickets_field_history
+    where csat_score is not null
+    qualify row_number() over (partition by ticket_id order by updated desc) = 1
+),
+
+final as (
+
+    select
+
+        -- IDs
+        t.ticket_id,
+        t.created_at,
+        coalesce(history_l1_csats.csat_group_assigned_category, history_l2_csats.csat_group_assigned_category) as csat_group_assigned_category,
+
+        -- Strings
+        case
+            when
+                coalesce(
+                    cohere_l1_csat.csat_status, amplitude_l1_csat.csat_status, cohere_l2_csat.csat_status, amplitude_l2_csat.csat_status
+                ) is not null
+                then 'Cohere'
+            when coalesce(simplesat_l1_csat.agent_csat_score, simplesat_l1_csat.agent_csat_score) is not null then 'Simplesat'
+            when t.custom_agent_csat_score is not null then 'Zendesk'
+        end as csat_source,
+
+        l1_users.name as l1_csat_agent_name,
+        l2_users.email as l1_csat_agent_email,
+        l1_users.support_team_lead as l1_csat_agent_team_lead,
+        l1_users.pod_affiliation as l1_csat_agent_pod,
+        coalesce(cohere_l1_csat.csat_reason, amplitude_l1_csat.csat_reason, simplesat_l1_csat.agent_csat_reason, history_l1_csats.csat_reason)
+            as l1_csat_reason,
+        coalesce(simplesat_l1_csat.agent_resolution, t.custom_agent_resolution) as l1_csat_agent_resolution,
+        coalesce(
+            cohere_l1_csat.csat_other_feedback, amplitude_l1_csat.csat_other_feedback, simplesat_l1_csat.other_feedback, t.custom_other_feedback
+        ) as l1_csat_other_feedback,
+        coalesce(
+            cohere_l1_csat.csat_followup_answer,
+            amplitude_l1_csat.csat_followup_answer,
+            simplesat_l1_csat.follow_up_answer,
+            history_l1_csats.csat_agent_csat_followup
+        )
+            as l1_csat_agent_csat_followup,
+
+        coalesce(
+            cohere_l2_csat.csat_followup_answer,
+            amplitude_l2_csat.csat_followup_answer,
+            simplesat_l1_csat.follow_up_answer,
+            history_l2_csats.csat_agent_csat_followup
+        )
+            as l2_csat_follow_up_answer,
+        coalesce(l2_users.name, simplesat_l2_csat.ticket_team_member_name) as l2_csat_agent_name,
+        coalesce(l2_users.email, simplesat_l2_csat.ticket_team_member_email) as l2_csat_agent_email,
+
+        -- Numerics
+        l1_users.user_age as l1_csat_agent_age,
+        coalesce(history_l1_csats.csat_score, cohere_l1_csat.csat_score, amplitude_l1_csat.csat_score, simplesat_l1_csat.agent_csat_score)::int
+            as l1_csat_score,
+        coalesce(history_l2_csats.csat_score, cohere_l2_csat.csat_score, amplitude_l2_csat.csat_score, simplesat_l2_csat.agent_csat_score)::int
+            as l2_csat_score,
 
 
-    -- Dates
+        -- Booleans
+        iff(
+            t.created_at
+            > l1_users.agent_cohort_starting_flag
+            ,
+            true,
+            false
+        )
+            as l1_csat_agent_cohort_flag,
+        coalesce(history_l1_csats.is_negative_csat, history_l2_csats.is_negative_csat) as is_negative_csat,
 
 
-    -- Timestamps
-    created_at
+        -- Dates
+        l1_users.agent_cohort as l1_csat_agent_cohort,
+        l1_users.agent_cohort_starting_flag
+            as l1_csat_agent_cohort_starting_flag,
+
+
+        -- Timestamps
+        iff(
+            l1_csat_score is not null,
+            coalesce(t.tag_agent_csat_at, cohere_l1_csat.created_at, amplitude_l1_csat.created_at),
+            null
+        ) as l1_csat_inserted_at,
+
+        iff(
+            l2_csat_score is not null,
+            coalesce(t.tag_agent_csat_at, cohere_l2_csat.created_at, amplitude_l2_csat.created_at, simplesat_l2_csat.survey_created_at),
+            null
+        )
+            as l2_csat_inserted_at
 
     -- Semi-structured data
 
 
+    from
+        zd_tickets as t
+        left join simplesat_cx_csat_events as simplesat_l1_csat
+            on t.ticket_id::string = simplesat_l1_csat.external_id::string
+        left join simplesat_hrx_csat_events as simplesat_l2_csat
+            on t.ticket_id::string = simplesat_l2_csat.external_id::string
+        left join field_history_filtered_csats as history_l1_csats
+            on
+                t.ticket_id = history_l1_csats.ticket_id
+                and (
+                    history_l1_csats.csat_group_assigned_category in ('L1 Support', 'L2 Support')
+                    or t.last_group_category_ever in ('L1 Support', 'L2 Support')
+                )
+        left join field_history_filtered_csats as history_l2_csats
+            on
+                t.ticket_id = history_l2_csats.ticket_id
+                and (
+                    history_l2_csats.csat_group_assigned_category not in ('L1 Support', 'L2 Support')
+                    or t.last_group_category_ever not in ('L1 Support', 'L2 Support')
+                )
+        left join cohere_csat_events as cohere_l1_csat
+            on
+                t.ticket_id = cohere_l1_csat.zendesk_ticket_id
+                and cohere_l1_csat.csat_category = 'cx'
+                and history_l2_csats.csat_score is null
+        left join amplitude_csat_events as amplitude_l1_csat
+            on
+                t.ticket_id = amplitude_l1_csat.zendesk_ticket_id
+                and amplitude_l1_csat.csat_category = 'cx'
+                and history_l2_csats.csat_score is null
+        left join cohere_csat_events as cohere_l2_csat
+            on
+                t.ticket_id = cohere_l2_csat.zendesk_ticket_id
+                and cohere_l2_csat.csat_category = 'hrx'
+                and history_l2_csats.csat_score is null
+        left join amplitude_csat_events as amplitude_l2_csat
+            on
+                t.ticket_id = amplitude_l2_csat.zendesk_ticket_id
+                and amplitude_l2_csat.csat_category = 'hrx'
+                and history_l2_csats.csat_score is null
+        left join zd_users as l1_users
+            on
+                coalesce(
+                    cohere_l1_csat.agent_email,
+                    amplitude_l1_csat.agent_email,
+                    simplesat_l1_csat.ticket_team_member_email,
+                    history_l1_csats.csat_agent_email
+                )
+                = l1_users.email
+        left join zd_users as l2_users
+            on
+                coalesce(
+                    cohere_l2_csat.agent_email,
+                    amplitude_l2_csat.agent_email,
+                    simplesat_l2_csat.ticket_team_member_email,
+                    history_l2_csats.csat_agent_email
+                )
+                = l2_users.email
+    where csat_source is not null and coalesce(l1_csat_score, l2_csat_score) is not null
+)
+
+select *
 from
-    {{ ref('int_zendesk_support_deel__satisfaction_rating') }}
+    final

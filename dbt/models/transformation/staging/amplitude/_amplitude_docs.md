@@ -174,3 +174,7 @@ The time the event took place, in UTC
 {% docs stg_amplitude_events__client_event_at %}
 The time the event took place according to the user's device
 {% enddocs %}
+
+{% docs stg_amplitude_events__profile_id %}
+This is the legacy integer profile_id which connects to the BE tables
+{% enddocs %}

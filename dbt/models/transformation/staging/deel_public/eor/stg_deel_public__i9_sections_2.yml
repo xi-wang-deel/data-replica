@@ -24,6 +24,10 @@ models:
       - name: i9_representative_invitation_id
         description: "Invitation ID of a I9 representative."
 
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__reviewer_id") }}
+
       - name: representative_zip
         description: "ZIP code of a representative."
 

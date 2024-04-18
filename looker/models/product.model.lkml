@@ -119,7 +119,15 @@ explore: fact_api_org_daily_activity {
   }
 }
 
+explore: fact_webhook_events {
+  label: "Webhook Activity"
+  view_label: "» Fact Webhook Events"
+  description: "This model returns webhook events, one row per event. Every webhook subscription by the client results in Deel sending events to the url in webhook subscription."
+
+}
+
 explore: data_access_tokens_compliance  {
+  hidden: yes
   label: "OAuth Usage"
   join: dim_organization {
     type: left_outer
@@ -482,6 +490,37 @@ It is designed to find GP sync errors of employees to report on outstanding (unr
   }
 }
 
+explore: fact_eod_gp_integration_errors_daily {
+  view_label: "» Daily GP integration errors Eod"
+  description: "This table returns the accumulative GP integration sync errors per day."
+
+  from: dim_date
+  always_filter: {
+    filters:[date_time_month : "after 2023-07-01",
+      date_time_date : "before today"
+      ]}
+  join: error_created {
+    from: fact_gp_integration_syncs
+    type: left_outer
+    fields: [error_created.count_gp_errors,error_created.accumulative_count_gp_errors]
+    relationship: many_to_one
+    sql_on: ${error_created.sync_created_at_date} = ${fact_eod_gp_integration_errors_daily.date_time_date}
+        and ${error_created.rank_error_group} = 1
+        and ${error_created.is_outstanding} = 1;;
+  }
+  join: error_resolved {
+    from: fact_gp_integration_syncs
+    type: left_outer
+    fields: [error_resolved.count_gp_errors,error_resolved.accumulative_count_gp_errors]
+    relationship: many_to_one
+    sql_on: ${error_resolved.resolved_at_date} = ${fact_eod_gp_integration_errors_daily.date_time_date}
+        and ${error_resolved.rank_error_group} = 1
+        and ${error_resolved.is_outstanding} = 1
+        and ${error_resolved.is_resolved} = 1 ;;
+
+    }
+}
+
 explore: fact_integration_monthly_activity {
   label: "Integration Monthly Activity"
   description: "This table returns active months of integrations, with one row per integration per month.
@@ -506,7 +545,7 @@ Active months span from when the integration was first activated until it is del
 
 explore: fact_org_integration_lifecycle_events {
   label: "Organization Integration Lifecycle"
-  description: "This table returns organization lifecycle events on integrations, with one row per organization per month. It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`."
+  description: "This table returns organization lifecycle events on Deel-built integrations, with one row per organization per month. It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`."
 
   from: fact_org_integration_lifecycle_events
   join: organization {
@@ -1129,7 +1168,7 @@ explore: tax_form_summaries {
     type: left_outer
     fields: [contracts.is_shielded, contracts.csm, contracts.csm_email]
     relationship: many_to_one
-    sql_on: ${tax_form_summaries.contractor_id} = ${contracts.contractor_profile_id};;
+    sql_on: ${tax_form_summaries.contractor_id} = ${contracts.worker_profile_id};;
   }
 
   join: profiles {
@@ -1137,7 +1176,7 @@ explore: tax_form_summaries {
     type: left_outer
     fields: [profiles.tax_residence_country, profiles.citizen_country, profiles.company_type, profiles.profile_type]
     relationship: many_to_one
-    sql_on: ${contracts.contractor_profile_id} = ${profiles.profile_id};;
+    sql_on: ${contracts.worker_profile_id} = ${profiles.profile_id};;
   }
 }
 
@@ -1245,7 +1284,7 @@ explore: contract {
     view_label: "SP Profile"
     type:  full_outer
     relationship: many_to_many
-    sql_on:  ${contract.contractor_profile_id} = ${dim_profile.profile_id};;
+    sql_on:  ${contract.worker_profile_id} = ${dim_profile.profile_id};;
   }
 
   join: signup_and_onboarding {
@@ -1434,7 +1473,7 @@ explore: contract_doc {
     view_label: "SP Profile"
     type:  full_outer
     relationship: many_to_many
-    sql_on:  ${contract_doc.contractor_profile_id} = ${dim_profile.profile_id};;
+    sql_on:  ${contract_doc.worker_profile_id} = ${dim_profile.profile_id};;
   }
 
     join: dim_user {
@@ -1457,7 +1496,7 @@ explore: contract_doc {
     view_label: "DOC Contractor Document Compliance"
     type:  left_outer
     relationship: many_to_one
-    sql_on:  ${contract_doc.contractor_profile_id} = ${contractor_document_compliance.contractor_profile_id};;
+    sql_on:  ${contract_doc.worker_profile_id} = ${contractor_document_compliance.contractor_profile_id};;
   }
 
   join: contractor_document_requirements_and_uploads {

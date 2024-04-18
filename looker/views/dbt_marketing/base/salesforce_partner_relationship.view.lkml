@@ -124,6 +124,18 @@ It can be Inbound, Outbound, Partner or Other"
     description: "Boolean field, will be true when it's a qualifying source"
   }
 
+  dimension: partner_attribution_value {
+    type: number
+    sql: ${TABLE}.partner_attribution_value ;;
+    description: "Field used to measure the attribution revenue for a partner manager. It's used for managing partner crediting"
+  }
+
+  dimension: partner_manager_attribution_value {
+    type: number
+    sql: ${TABLE}.partner_manager_attribution_value ;;
+    description: "Field used to measure the attribution revenue for a partner manager. It's used for managing partner crediting"
+  }
+
   dimension_group: created_date {
     type: time
     timeframes: [

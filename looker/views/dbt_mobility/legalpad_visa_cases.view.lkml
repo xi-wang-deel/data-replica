@@ -407,6 +407,110 @@ view: legalpad_visa_cases {
     sql:  ${TABLE}."IS_FAST_TRACK" ;;
   }
 
+  dimension_group: entered_assigned_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."entered_assigned_date" ;;
+  }
+
+  dimension_group: entered_case_strategy_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.entered_case_strategy_date ;;
+  }
+
+  dimension_group: entered_draft_client_review_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.entered_draft_client_review_date ;;
+  }
+
+  dimension_group: entered_ready_for_assignment_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.entered_ready_for_assignment_date ;;
+  }
+
+  dimension_group: entered_intakes_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.entered_intakes_date ;;
+  }
+
+  dimension_group: entered_forms_sent_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.entered_forms_sent_date ;;
+  }
+
+  dimension_group: entered_in_progress_drafting_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.entered_in_progress_drafting_date ;;
+  }
 
 
   measure: count {

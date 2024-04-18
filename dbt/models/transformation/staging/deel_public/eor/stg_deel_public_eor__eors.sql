@@ -46,6 +46,7 @@ with final as (
         isinvoicebreakdownenabled as is_invoice_breakdown_enabled,
         is_countersign_enabled,
         is_auto_quote_validation_enabled,
+        isdeel = true or isaffiliate = true as is_deel_or_affiliate,
 
         -- Dates
         paymentdueday as payment_due_day,

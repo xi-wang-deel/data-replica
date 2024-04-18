@@ -131,6 +131,10 @@ models:
         description: |
           {{ doc("deel_public_eor__eors_is_countersign_enabled") }}
 
+      - name: is_deel_or_affiliate
+        description: |
+          {{ doc("deel_public_eor__eors_is_deel_or_affiliate") }}
+
       - name: payment_due_day
         description: |
           {{ doc("deel_public_eor__eors_payment_due_day") }}

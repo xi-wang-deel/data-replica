@@ -16,6 +16,8 @@ with final as (
         contact_id as opportunity_main_contact_id,
         sdr_owner_user_c as opportunity_sdr_owner_id,
         main_poc_c as opportunity_main_poc_contact_id,
+        synced_quote_id as quote_id,
+        global_payroll_account_owner_c as global_payroll_account_owner_id,
 
         -- Strings
         name as opportunity_name,
@@ -52,6 +54,9 @@ with final as (
         qualifying_source_type_c as qualifying_source_type,
         qualifying_source_category_c as qualifying_source_category,
         stage_of_opportunity_loss_c as loss_stage,
+        missing_product_features_c as missing_product_features,
+        missing_product_features_detail_c as missing_product_features_detail,
+        deal_room_status_c as deal_room_status,
 
         -- Booleans
         is_won,
@@ -63,6 +68,7 @@ with final as (
         expected_ftes_c as num_expected_eor,
         coalesce(expected_mrr_currency_c, amount) as expected_mrr,
         last_stage_change_in_days as num_days_since_last_stage_change,
+        amount,
 
         -- Timestamps
         created_date as opportunity_created_at,

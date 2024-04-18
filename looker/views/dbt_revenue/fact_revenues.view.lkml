@@ -252,6 +252,18 @@ view: revenues {
     sql: ${TABLE}."NEW_REVENUE_TYPE" ;;
   }
 
+  dimension: revenue_category {
+    group_label: "Core Dimensions"
+    type: string
+    sql: ${TABLE}."REVENUE_CATEGORY" ;;
+  }
+
+  dimension: new_revenue_stream {
+    group_label: "Core Dimensions"
+    type: string
+    sql: ${TABLE}."NEW_REVENUE_STREAM" ;;
+  }
+
   dimension: account_csm_segment {
     label: "Account CSM Segment"
     group_label: "Core Dimensions"
@@ -303,6 +315,16 @@ view: revenues {
     allowed_value: {
       label: "Revenue Type"
       value: "revenue_type"
+    }
+
+    allowed_value: {
+      label: "Revenue Category"
+      value: "revenue_category"
+    }
+
+    allowed_value: {
+      label: "New Revenue Stream"
+      value: "new_revenue_stream"
     }
 
     allowed_value: {
@@ -440,29 +462,16 @@ view: revenues {
       ${business_unit}
     {% elsif core_dimensions_parameter._parameter_value == 'revenue_type' %}
       ${new_revenue_type}
+    {% elsif core_dimensions_parameter._parameter_value == 'revenue_category' %}
+      ${revenue_category}
+    {% elsif core_dimensions_parameter._parameter_value == 'new_revenue_stream' %}
+      ${new_revenue_stream}
     {% elsif core_dimensions_parameter._parameter_value == 'account_csm_segment' %}
       ${account_csm_segment}
     {% elsif core_dimensions_parameter._parameter_value == 'deel_region' %}
       ${deel_region}
     {% else %}
       NULL
-    {% endif %}
-    ;;
-  }
-
-  dimension: filter_main_dimensions_only {
-    group_label: "Core Dimensions"
-    type:  yesno
-    description: "Used as a filter to only show specific values after the core_dimensions_parameter has been selected."
-    sql:
-    {% if core_dimensions_parameter._parameter_value == 'business_unit' %}
-      ${business_unit} in ('Contractor', 'EOR', 'Financial Services', 'Payroll', 'Mobility')
-    {% elsif core_dimensions_parameter._parameter_value == 'revenue_type' %}
-      ${new_revenue_type} in ('SaaS Subscription', 'FX', 'Payment Processing', 'Services', 'Client funds Interests')
-    {% elsif core_dimensions_parameter._parameter_value == 'account_csm_segment' %}
-      ${account_csm_segment} in ('SMB L2', 'SMB - Scale', 'MM L1', 'MM L2', 'SMB L1')
-    {% elsif core_dimensions_parameter._parameter_value == 'deel_region' %}
-      true
     {% endif %}
     ;;
   }

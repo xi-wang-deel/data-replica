@@ -38,3 +38,19 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__equity_enabled_profiles__updated_at") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__is_enabled") }}
+
+      - name: enabled_at
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_at") }}
+
+      - name: disabled_at
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_at") }}
+
+      - name: enabled_as_type
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_as_type") }}

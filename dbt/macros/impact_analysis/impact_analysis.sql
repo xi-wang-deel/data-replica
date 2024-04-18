@@ -62,7 +62,7 @@
 
     {% set attribution_macro_arguments = [
         ('revenue', 'organization_id', 'contract_id', 'account_owner_id'),
-        ('contract', 'organization_id', 'team_id', 'contractor_profile_id'),
+        ('contract', 'organization_id', 'team_id', 'worker_profile_id'),
         ('marketing', 'prospect_id', 'touchpoint_id', 'utm_medium')
     ] %}
 

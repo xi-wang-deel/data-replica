@@ -22,16 +22,20 @@ with benefit_base as (
         end_at,
         status as enrollment_status,
         employee_selected_benefit_type as benefit_type,
+        employee_selected_provider_id,
         employee_selected_provider_name,
+        employee_selected_provider_currency,
         is_employee_selected_provider_administered_by_deel,
         employee_selected_plan_name,
         contribution_period,
         employee_period_contribution,
         client_period_contribution,
         total_period_contribution,
+        client_total_contribution,
         employee_total_contribution,
         employee_contribution_value,
         employee_contribution_type,
+        total_annual_contribution,
         first_billing_at,
         ended_at,
         offered_through_qle_id,
@@ -157,9 +161,10 @@ ba_contract_benefit_base as (
             when benefit_base.enrollment_status in ('AWAITING_CONTRACT_ACTIVATION', 'AWAITING_ENROLLMENT') then 'PENDING'
         end as change_type,
         case
-            when benefit_base.offered_through_qle_id is null and benefit_base.offered_through_oe_id is null then 'NEW_HIRE'
+            when benefit_base.offered_through_oe_id is not null and boe.ends_at < benefit_base.created_at then 'NEW_HIRE'
             when benefit_base.offered_through_qle_id is not null then 'QLE'
             when benefit_base.offered_through_oe_id is not null then 'OPEN_ENROLLMENT'
+            else 'NEW_HIRE'
         end as change_event,
         contract_base.employee_id,
         contract_base.contract_oid,
@@ -190,15 +195,18 @@ ba_contract_benefit_base as (
         benefit_base.ended_at as benefit_end_date,
         benefit_base.benefit_type,
         benefit_base.employee_selected_provider_name,
+        benefit_base.employee_selected_provider_currency,
         benefit_base.is_employee_selected_provider_administered_by_deel,
         benefit_base.employee_selected_plan_name,
         benefit_base.employee_period_contribution,
+        benefit_base.client_total_contribution,
         benefit_base.employee_total_contribution,
         benefit_base.employee_contribution_value,
         benefit_base.employee_contribution_type,
         benefit_base.contribution_period,
         benefit_base.client_period_contribution,
         benefit_base.total_period_contribution,
+        benefit_base.total_annual_contribution,
         benefit_base.client_employee_contribution_type,
         benefit_base.client_dependent_contribution_type,
         benefit_base.client_employee_contribution_value,
@@ -215,6 +223,8 @@ ba_contract_benefit_base as (
     from benefit_base
         left join contract_base
             on benefit_base.contract_id = contract_base.contract_id
+        left join {{ ref('stg_deel_public__ba_open_enrollments') }} as boe
+            on benefit_base.employee_selected_provider_id = boe.benefit_provider_id
 ),
 
 ba_benefit_dependent_base as (
@@ -228,7 +238,7 @@ ba_benefit_dependent_base as (
         ba_contract_benefit_base.contract_id,
         ba_contract_benefit_base.contract_type,
         contract_dependent.created_at,
-        contract_dependent.updated_at,
+        greatest(contract_dependent.updated_at, dependent.updated_at) as updated_at,
         ba_contract_benefit_base.change_type,
         ba_contract_benefit_base.change_event,
         ba_contract_benefit_base.employee_id,
@@ -260,15 +270,18 @@ ba_benefit_dependent_base as (
         ba_contract_benefit_base.benefit_end_date,
         ba_contract_benefit_base.benefit_type,
         ba_contract_benefit_base.employee_selected_provider_name,
+        ba_contract_benefit_base.employee_selected_provider_currency,
         ba_contract_benefit_base.is_employee_selected_provider_administered_by_deel,
         ba_contract_benefit_base.employee_selected_plan_name,
         ba_contract_benefit_base.employee_period_contribution,
+        ba_contract_benefit_base.client_total_contribution,
         ba_contract_benefit_base.employee_total_contribution,
         ba_contract_benefit_base.employee_contribution_value,
         ba_contract_benefit_base.employee_contribution_type,
         ba_contract_benefit_base.contribution_period,
         ba_contract_benefit_base.client_period_contribution,
         ba_contract_benefit_base.total_period_contribution,
+        ba_contract_benefit_base.total_annual_contribution,
         ba_contract_benefit_base.client_employee_contribution_type,
         ba_contract_benefit_base.client_dependent_contribution_type,
         ba_contract_benefit_base.client_employee_contribution_value,
@@ -280,6 +293,7 @@ ba_benefit_dependent_base as (
         null as qle_status,
         contract_dependent.enrolled_date as enrolled_at,
         contract_dependent.coverage_start_date as coverage_start_at,
+        contract_dependent.dependent_benefit_amount,
         null as billing_ended_at
 
     from {{ ref('stg_deel_public__ba_contract_benefit_dependents') }} as contract_dependent
@@ -322,6 +336,7 @@ final as (
         enrollment_status,
         benefit_type,
         employee_selected_provider_name,
+        employee_selected_provider_currency,
         is_employee_selected_provider_administered_by_deel,
         employee_selected_plan_name,
         employee_contribution_type,
@@ -335,14 +350,17 @@ final as (
         -- Numerics
         salary,
         employee_period_contribution,
+        client_total_contribution,
         employee_total_contribution,
         employee_contribution_value,
         contribution_period,
         client_period_contribution,
         total_period_contribution,
+        total_annual_contribution,
         client_employee_contribution_value,
         client_dependent_contribution_value,
         beneficiary_amount,
+        null as dependent_benefit_amount,
 
         -- Booleans
         is_full_time_student,
@@ -399,6 +417,7 @@ final as (
         enrollment_status,
         benefit_type,
         employee_selected_provider_name,
+        employee_selected_provider_currency,
         is_employee_selected_provider_administered_by_deel,
         employee_selected_plan_name,
         employee_contribution_type,
@@ -412,14 +431,17 @@ final as (
         -- Numerics
         salary,
         employee_period_contribution,
+        client_total_contribution,
         employee_total_contribution,
         employee_contribution_value,
         contribution_period,
         client_period_contribution,
         total_period_contribution,
+        total_annual_contribution,
         client_employee_contribution_value,
         client_dependent_contribution_value,
         beneficiary_amount,
+        dependent_benefit_amount,
 
         -- Booleans
         is_full_time_student,

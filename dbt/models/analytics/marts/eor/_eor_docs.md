@@ -2021,6 +2021,22 @@ Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefi
 Boolean indicating if job title/description was edited by an internal Deel employee to validate quote.
 {% enddocs %}
 
+{% docs dim_eor_contracts__is_job_scope_and_title_from_template %}
+Flag indicating if job scope was filled via a pre-existing template
+{% enddocs %}
+
+{% docs dim_eor_contracts__total_monthly_allowance %}
+Total recurring monthly allowance received in contract currency.
+{% enddocs %}
+
+{% docs dim_eor_contracts__total_non_recurring_allowance %}
+Total non-recurring (one-off) allowance ever received in contract currency.
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_probable_fake_quote %}
+Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate.
+{% enddocs %}
+
 ## Organization EOR Deposit Rules
 
 {% docs organization_eor_deposit_rules__eor_deposit_unique_id %}
@@ -2575,4 +2591,39 @@ List of local providers providing pension benefits in the country
 # dim_employee_contract_additional_info
 {% docs dim_employee_contract_additional_info__years_in_same_position %}
 Provided manually by the employee: number of years worked in a similar job (ie. years of experience)
+{% enddocs %}
+
+# eor_contract_templates
+
+{% docs eor_contract_templates__is_bilingual %}
+Flag indicating if the contract template includes a secondary language
+{% enddocs %}
+
+{% docs eor_contract_templates__legal_owner_name %}
+Name seen in profile of Legal Owner of the template
+{% enddocs %}
+
+{% docs eor_contract_templates__organization_name %}
+Name of organization using the template
+{% enddocs %}
+
+{% docs eor_contract_templates__region_name %}
+Name of region where the template applies
+{% enddocs %}
+
+{% docs eor_contract_templates__template_name %}
+Full name of the template
+{% enddocs %}
+
+{% docs eor_contract_templates__language %}
+Secondary language of template
+{% enddocs %}
+
+# i9_sections_1
+{% docs i9_sections_1__reviewer_name %}
+Name of the user who reviewed the document. This is linked by the user_id of the reviewer.
+{% enddocs %}
+
+{% docs i9_sections_1__reviewer_username %}
+Username of the user who reviewed the document. This is linked by the user_id of the reviewer.
 {% enddocs %}

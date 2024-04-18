@@ -5,7 +5,42 @@
     tags = ['simplesat'],
 ) }}
 
-with jira_nps_promoters_to_filter_out as (
+with nps_surveys as (
+    select *
+    from {{ ref('int_simplesat__hrx_nps_surveys') }}
+),
+
+zd_users as (
+    select *
+    from {{ ref('int_zendesk_support_deel__users') }}
+),
+
+base_organization as (
+    select *
+    from {{ ref('base_organization') }}
+),
+
+profiles as (
+    select
+        nps.customer_email,
+        iff(tp.role is not null, 'client', 'worker') as survey_profile_type,
+        max(iff(tp.role is not null, tp.organization_id, coalesce(aca.organization_id, p.last_organization_id))) as organization_id,
+        max(iff(tp.role is not null, tp.profile_id, p.profile_id)) as profile_id,
+        max(aca.contract_id) as contract_id
+    from
+        nps_surveys as nps
+        left join {{ ref('int_team_profiles') }} as tp
+            on nps.customer_email = lower(tp.email)
+        left join {{ ref('int_profile') }} as p
+            on nps.customer_email = lower(p.email)
+        left join {{ ref('int_all_contracts_activity') }} as aca
+            on
+                p.profile_id = aca.contractor_profile_id
+                and nps.created::date = aca.date
+    {{ dbt_utils.group_by(n=2) }}
+),
+
+jira_nps_promoters_to_filter_out as (
     select
         opsf_simplesat_survey_id,
         opsf_nps_user_turned_promoter,
@@ -31,6 +66,10 @@ final as (
         s.survey_id,
         s.session,
         s.customer_id,
+        p.profile_id,
+        p.organization_id,
+        p.contract_id,
+        zdu.user_id as zd_user_id,
 
         -- Strings
         s.question_title,
@@ -51,6 +90,8 @@ final as (
         s.follow_up_answer_question_title,
         s.follow_up_answer_question_type,
         s.user_category_based_on_support_tickets_count_to_date,
+        p.survey_profile_type,
+        bo.name as organization_name,
 
         -- Numerics
         s.rating,
@@ -69,18 +110,20 @@ final as (
         s.survey_modified,
         s.modified
 
-    -- Variants
+        -- Variants
 
-    -- Custom
+        -- Custom
 
     from
-        {{ ref('int_simplesat__hrx_nps_surveys') }} as s
+        nps_surveys as s
+        left join profiles as p
+            on s.customer_email = p.customer_email
         left join jira_nps_promoters_to_filter_out as n
-            on
-                s.customer_email = n.opsf_customer_email
-                and s.rating = n.opsf_nps_score
-                or s.survey_id = n.opsf_simplesat_survey_id
---where n.opsf_customer_email is null
+            on s.id = n.opsf_simplesat_survey_id
+        left join base_organization as bo
+            on p.organization_id = bo.organization_id
+        left join zd_users as zdu
+            on s.customer_email = zdu.email
 )
 
 select *

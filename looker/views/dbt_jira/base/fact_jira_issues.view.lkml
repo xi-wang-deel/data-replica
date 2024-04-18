@@ -358,6 +358,15 @@ view: fact_jira_issues {
     description: "The email address of the user. Depending on the user’s privacy setting, this may be returned as null."
   }
 
+  dimension: clients_email {
+    type: string
+    sql: ${TABLE}.clients_email ;;
+    description: "Service Desk: Clients Email -
+    label: Clients Email -
+    Source: JIRA  -customfield_10198-
+    Business Owner: ."
+  }
+
   dimension: sla_start_timer_category {
     type: string
     label: "SLA Started at Category"
@@ -1356,6 +1365,30 @@ dimension_group: sla_start_timer{
     description: "Reporter Direct Manager Name defined in the Deel platform"
   }
 
+  dimension: account_owner_department {
+    label: "Account Owner Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_department ;;
+    description: "Account Owner Department defined in the Deel platform"
+  }
+
+  dimension: account_owner_direct_manager_email {
+    label: "Account Owner Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_direct_manager_email ;;
+    description: "Account Owner Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: account_owner_direct_manager_name {
+    label: "Account Owner Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_direct_manager_name ;;
+    description: "Account Owner Direct Manager Name defined in the Deel platform"
+  }
+
 ######################
 #---   SLAs       --#
 ######################
@@ -2275,6 +2308,151 @@ dimension_group: sla_start_timer{
                   Business Owner: Ivan Ivanko."
   }
 
+  dimension: gtm_product_feature {
+    label: "Product Feature"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_feature ;;
+    description: "GTM Project: Product Feature -
+    label: Product Feature
+    Source: JIRA customfield_14664 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_this_ticket_is_related_to {
+    label: "This ticket is related to"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_this_ticket_is_related_to ;;
+    description: "GTM Project: This ticket is related to -
+    label: This ticket is related to
+    Source: JIRA customfield_14698 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_pmm {
+    label: "PMM"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_pmm ;;
+    description: "GTM Project: PMM -
+    label: PMM
+    Source: JIRA customfield_14691 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_ops_pf {
+    label: "Product ops PF"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_ops_pf ;;
+    description: "GTM Project: Product ops PF -
+    label: Product ops PF
+    Source: JIRA customfield_14693 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_head {
+    label: "Product Head"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_head ;;
+    description: "GTM Project: Product Head -
+    label: Product Head
+    Source: JIRA customfield_14684 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_ops_gtm {
+    label: "Product Ops GTM"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_ops_gtm ;;
+    description: "GTM Project: Product Ops GTM -
+    label: Product Ops GTM
+    Source: JIRA customfield_14694 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_data_analyst {
+    label: "Product Data Analyst"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_data_analyst ;;
+    description: "GTM Project: Product Data Analyst -
+    label: Product Data Analyst
+    Source: JIRA customfield_14692 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_engineering_manager {
+    label: "Engineering Manager"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_engineering_manager ;;
+    description: "GTM Project: Engineering Manager -
+    label: Engineering Manager
+    Source: JIRA customfield_14687 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_engineering_director {
+    label: "Engineering Director"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_engineering_director ;;
+    description: "GTM Project: Engineering Director -
+    label: Engineering Director
+    Source: JIRA customfield_14686 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_lead_product_ops {
+    label: "Lead Product Ops"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_lead_product_ops ;;
+    description: "GTM Project: Lead Product Ops -
+    label: Lead Product Ops
+    Source: JIRA customfield_14695 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_designer {
+    label: "Product Designer"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_designer ;;
+    description: "GTM Project: Product Designer -
+    label: Product Designer
+    Source: JIRA customfield_14695 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_lead_designer {
+    label: "Lead Designer"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_lead_designer ;;
+    description: "GTM Project: Lead Designer -
+    label: Lead Designer
+    Source: JIRA customfield_14690 -
+    Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_design_director {
+    label: "Design Director"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_design_director ;;
+    description: "GTM Project: Design Director -
+    label: Design Director
+    Source: JIRA customfield_14688 -
+    Business Owner: Ivan Ivanko."
+  }
+
+
+
   dimension: gtm_success_metric {
     label: "Success Metric"
     group_label: "GTM"
@@ -3067,6 +3245,16 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
   }
 
+  dimension: trend_analysis_category {
+    type: string
+    label: "Trend analysis category"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.trend_analysis_category ;;
+    description: "RR Project: Trend analysis category  -
+    Source: JIRA customfield_14450 -
+    Business Owner: Jaafar Al Tell"
+  }
+
 ################################
 #  PRODUCT FEEDBACK DIMENSIONS  #
 ################################
@@ -3345,6 +3533,28 @@ dimension_group: sla_start_timer{
     description: "Product Feedback Project: Sub-category per PM -
     label: Sub-category per PM -
     Source: JIRA  -customfield_14009 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pf_exception_triggered {
+    type: string
+    label: "PF Exception triggered"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.pf_exception_triggered ;;
+    description: "Product Feedback Project: PF Exception triggered -
+    label: PF Exception triggered -
+    Source: JIRA  -customfield_14672 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pf_impact_calculation {
+    type: string
+    label: "Impact Calculation"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.pf_impact_calculation ;;
+    description: "Product Feedback Project: Impact Calculation-
+    label: Impact Calculation -
+    Source: JIRA  -customfield_14673 -
     Business Owner: ivan.ivanko@deel.com."
   }
 
@@ -3867,6 +4077,227 @@ dimension_group: sla_start_timer{
     Business Owner: Jaafar Al Tell."
   }
 
+  dimension: opsxqa_clear_explanation {
+    type: string
+    label: "Clear Explanation"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_clear_explanation ;;
+    description: "POST OPS Feedback Project: OpsX QA - Clear Explanation -
+    label: OpsX QA - Clear Explanation -
+    Source: JIRA  -customfield_14537 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_expectations {
+    type: string
+    label: "Expectations"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_expectations ;;
+    description: "POST OPS Feedback Project: OpsX QA - Expectations -
+    label: OpsX QA - Expectations -
+    Source: JIRA  -customfield_14488 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_empathy {
+    type: string
+    label: "Empathy"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_empathy ;;
+    description: "POST OPS Feedback Project: OpsX QA - Empathy -
+    label: OpsX QA - Empathy -
+    Source: JIRA  -customfield_14489 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_tone_of_voice {
+    type: string
+    label: "Tone of Voice"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_tone_of_voice ;;
+    description: "POST OPS Feedback Project: OpsX QA - Tone of Voice -
+    label: OpsX QA - Tone of Voice -
+    Source: JIRA  -customfield_14490 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_record_keeping {
+    type: string
+    label: "Record Keeping"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_record_keeping ;;
+    description: "POST OPS Feedback Project: OpsX QA - Record Keeping -
+    label: OpsX QA - Record Keeping -
+    Source: JIRA  -customfield_14491 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_broken_process {
+    type: string
+    label: "Broken Process"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_broken_process ;;
+    description: "POST OPS Feedback Project: OpsX QA - Broken Process -
+    label: OpsX QA - Broken Process -
+    Source: JIRA  -customfield_14492 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_severity_impact {
+    type: number
+    label: "Severity / Impact"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_severity_impact ;;
+    description: "POST OPS Feedback Project: OpsX QA - Severity / Impact -
+    label: OpsX QA - Severity / Impact -
+    Source: JIRA  -customfield_14493 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_remedial_action_required {
+    type: string
+    label: "Remedial Action"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_remedial_action_required ;;
+    description: "POST OPS Feedback Project: OpsX QA - Remedial Action -
+    label: OpsX QA - Remedial Action -
+    Source: JIRA  -customfield_14493 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_employee_profile {
+    type: string
+    label: "Employee Profile"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_employee_profile ;;
+    description: "POST OPS Feedback Project: OpsX QA - Employee Profile -
+    label: OpsX QA - Employee Profile -
+    Source: JIRA  -customfield_14585 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_completed_on_time {
+    type: string
+    label: "Completed on time"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_completed_on_time ;;
+    description: "POST OPS Feedback Project: OpsX QA - Completed on time -
+    label: OpsX QA - Completed on time -
+    Source: JIRA  -customfield_14586 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_activity_link {
+    type: string
+    label: "Activity link"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_activity_link ;;
+    description: "POST OPS Feedback Project: OpsX QA - Activity link -
+    label: OpsX QA - Activity link -
+    Source: JIRA  -customfield_14587 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_activity_on_time {
+    type: string
+    label: "Activity on time"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_activity_on_time ;;
+    description: "POST OPS Feedback Project: OpsX QA - Activity on time -
+    label: OpsX QA - Activity on time -
+    Source: JIRA  -customfield_14588 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_activity_logged {
+    type: string
+    label: "Activity logged"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_activity_logged ;;
+    description: "POST OPS Feedback Project: OpsX QA - Activity logged -
+    label: OpsX QA - Activity logged -
+    Source: JIRA  -customfield_14589 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_gp_pitched {
+    type: string
+    label: "GP pitched"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_gp_pitched ;;
+    description: "POST OPS Feedback Project: OpsX QA - GP pitched -
+    label: OpsX QA - GP pitched -
+    Source: JIRA  -customfield_14590 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_obm_deck_filled {
+    type: string
+    label: "OBM deck filled"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_obm_deck_filled ;;
+    description: "POST OPS Feedback Project: OpsX QA - OBM deck filled -
+    label: OpsX QA - OBM deck filled -
+    Source: JIRA  -customfield_14591 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_go_live_date_admin_date {
+    type: string
+    label: "Go-live date + admin date"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_go_live_date_admin_date ;;
+    description: "POST OPS Feedback Project: OpsX QA - Go-live date + admin date -
+    label: OpsX QA - Go-live date + admin date -
+    Source: JIRA  -customfield_14592 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_date_pushed_activity_logged {
+    type: string
+    label: "Date pushed activity logged"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_date_pushed_activity_logged ;;
+    description: "POST OPS Feedback Project: OpsX QA - Date pushed activity logged -
+    label: OpsX QA - Date pushed activity logged -
+    Source: JIRA  -customfield_14593 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_submission_type {
+    type: string
+    label: "Submission Type"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_submission_type ;;
+    description: "POST OPS Feedback Project: OpsX QA - Submission Type -
+    label: OpsX QA - Submission Type -
+    Source: JIRA  -customfield_14608 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_free_form_question {
+    type: string
+    label: "Free Form Question"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_free_form_question ;;
+    description: "POST OPS Feedback Project: OpsX QA - Free Form Question -
+    label: OpsX QA - Free Form Question -
+    Source: JIRA  -customfield_11187 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_score {
+    type: number
+    label: "Score"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_score ;;
+    value_format_name: percent_1
+    description: "POST OPS Feedback Project: OpsX QA - Score -
+    label: OpsX QA - Score -
+    Source: JIRA  -customfield_14699 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
 
 #####################################
 #  Payroll Service Desk DIMENSIONS  #
@@ -4172,5 +4603,62 @@ dimension_group: sla_start_timer{
     Source: JIRA  -customfield_14422 -
     Business Owner: ivan.ivanko@deel.com."
   }
+
+  dimension: pci_incentive_source {
+    type: string
+    label: "Incentive Source"
+    group_label: "Product Customer Interview"
+    sql: ${TABLE}.pci_incentive_source ;;
+    description: "Product Customer Incentive Source -
+    label: Incentive Source -
+    Source: JIRA  -customfield_14639 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pci_product_client_is_using {
+    type: string
+    label: "Product client is using"
+    group_label: "Product Customer Interview"
+    sql: ${TABLE}.pci_product_client_is_using ;;
+    description: "Product Customer Interview Project: Product client is using -
+    label: PCI - Product client is using -
+    Source: JIRA  -customfield_14665 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pci_marketing_question_1 {
+    type: string
+    label: "Marketing question 1"
+    group_label: "Product Customer Interview"
+    sql: ${TABLE}.pci_marketing_question_1 ;;
+    description: "Product Customer Interview Project: PCI - Marketing question 1 -
+    label: PCI - Marketing question 1 -
+    Source: JIRA  -customfield_14669 -
+    Business Owner: ivan.ivanko@deel.com."
+    }
+
+  dimension: pci_marketing_question_2 {
+    type: string
+    label: "Marketing question 2"
+    group_label: "Product Customer Interview"
+    sql: ${TABLE}.pci_marketing_question_2 ;;
+    description: "Product Customer Interview Project: PCI - Marketing question 2 -
+    label: PCI - Marketing question 2 -
+    Source: JIRA  -customfield_14670 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pci_marketing_question_3 {
+    type: string
+    label: "Marketing question 3"
+    group_label: "Product Customer Interview"
+    sql: ${TABLE}.pci_marketing_question_3 ;;
+    description: "Product Customer Interview Project: PCI - Marketing question 3 -
+    label: PCI - Marketing question 3 -
+    Source: JIRA  -customfield_14671 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+
 
 }

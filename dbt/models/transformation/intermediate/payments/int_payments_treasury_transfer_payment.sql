@@ -67,7 +67,7 @@ with final as (
         exceeded_limits
     from {{ ref('base_deel_payments__payment') }}
     where
-        is_treasury_transfer_payment
+        is_treasury_transfer_payment = true
         -- there are early "test" cases of TMS transfers that have a numeric string for client_ref that we want to filter out
         and try_to_number(client_ref) is null
 )

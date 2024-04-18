@@ -14,8 +14,13 @@ with final as (
         credit_base_rate,
         debit_base_rate,
         to_date(date, 'DD-MON-YY') as date,
-        updated_at
+        updated_at,
+        not coalesce(
+            currency = 'JPY'
+            and debit_base_rate = 0.16, false
+        ) as is_valid -- TODO: remove this column after the fix directly in the data ingestion
     from {{ source('api', 'interest_rates') }}
+    where is_valid = true
 )
 
 select *

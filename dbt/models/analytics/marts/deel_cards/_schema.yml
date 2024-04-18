@@ -167,6 +167,10 @@ models:
         description: |
           {{ doc("stg_deel_cards__cards__created_at") }}
 
+      - name: card_issuer
+        description: |
+          {{ doc("stg_deel_cards__cards__card_issuer") }}  
+
   - name: dim_card_addresses
     description: |
       Data Owner: Matt Chequers, Connectivity & Fintech
@@ -376,6 +380,10 @@ models:
       - name: irs_description
         description: |
           {{ doc("int_deel_card_transactions__irs_description") }}
+
+      - name: card_issuer
+        description: |
+          {{ doc("stg_deel_cards__card_issuers__issuer") }}
 
       - name: transaction_amount
         description: |

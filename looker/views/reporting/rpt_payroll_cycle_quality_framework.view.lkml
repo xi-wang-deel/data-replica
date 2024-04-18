@@ -123,6 +123,13 @@ view: rpt_payroll_cycle_quality_framework {
     description: "The date employees in the payroll cycle got paid"
   }
 
+  dimension: is_embedded_payroll_cycle {
+    type: yesno
+    sql: ${TABLE}.is_embedded_payroll_cycle ;;
+    description: "Boolean field indicates whether the payroll cycle is an embedded payroll cycle"
+
+  }
+
   dimension: was_cycle_accurate {
     type: yesno
     sql: ${TABLE}."WAS_CYCLE_ACCURATE" ;;
@@ -167,6 +174,13 @@ view: rpt_payroll_cycle_quality_framework {
     sql: ${TABLE}.key_driver ;;
     description: "Concatenation of reasons why the payroll cycle was imperfect"
   }
+
+  dimension: imperfect_level {
+    type: string
+    sql: ${TABLE}.imperfect_level ;;
+    description: "The level of their imperfection (ranging from 0 to 6)"
+  }
+
 
   dimension: cycle_quality {
     type: string
@@ -322,6 +336,18 @@ view: rpt_payroll_cycle_quality_framework {
     type: string
     sql: ${TABLE}.task_template_id ;;
     description: "The ID of the last task that was manually completed of the cycle"
+  }
+
+  dimension: cycle_order {
+    type: string
+    sql: ${TABLE}.cycle_order ;;
+    description: "The order of the cycle per entity, for example, 1 refer to the entity's first order"
+  }
+
+  dimension: is_entity_mature {
+    type: yesno
+    sql: ${TABLE}.is_entity_mature ;;
+    description: "Boolean field indicates whether the entity is mature, meaning they have at least 3 or more cycles"
   }
 
 

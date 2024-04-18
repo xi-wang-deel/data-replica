@@ -199,7 +199,9 @@ final as (
         b.status,
         b.modification_category,
         rs.business_unit,
-        rs.new_revenue_type
+        rs.new_revenue_type,
+        rs.revenue_category,
+        rs.new_revenue_stream
     from
         base as b
         left join fake_accounts_definition as fad

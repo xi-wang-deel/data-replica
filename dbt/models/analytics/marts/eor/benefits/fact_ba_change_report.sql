@@ -43,6 +43,7 @@ with final as (
         ben.benefit_type,
         ben.employee_selected_provider_name,
         ben.is_employee_selected_provider_administered_by_deel,
+        ben.employee_selected_provider_currency,
         ben.employee_selected_plan_name,
         ben.employee_contribution_type,
         ben.client_employee_contribution_type,
@@ -55,14 +56,17 @@ with final as (
         -- Numerics
         coalesce(pii.salary, ben.salary) as salary,
         ben.employee_period_contribution,
+        ben.client_total_contribution,
         ben.employee_total_contribution,
         ben.employee_contribution_value,
         ben.contribution_period,
         ben.client_period_contribution,
         ben.total_period_contribution,
+        ben.total_annual_contribution,
         ben.client_employee_contribution_value,
         ben.client_dependent_contribution_value,
         ben.beneficiary_amount,
+        ben.dependent_benefit_amount,
 
         -- Booleans
         ben.is_full_time_student,

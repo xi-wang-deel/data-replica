@@ -90,7 +90,11 @@ view: +agent_handling_time {
     label: "Average hs to Handle"
     sql: ${minutes_to_handle}/60/24;;
     drill_fields: [detail*]
-    description: "Average Hours between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)"
+    tags: ["Relevant KPI"]
+    description: "Average Hours between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)
+    Calculates the time duration between:
+    A) Moment an agent is assigned or the ticket reopens
+    B) Until the ticket's status is changed or ticket is reassigned"
   }
 
   measure: median_hs_to_handle {
@@ -111,7 +115,11 @@ view: +agent_handling_time {
     label: "Average hs to Reponse"
     sql: ${minutes_to_response};;
     drill_fields: [detail*]
-    description: "Average Hours between ticket handling started(Status Open/Assigment) & Response"
+    tags: ["Relevant KPI", "Time Processing"]
+    description: "Average Hours between ticket handling started(Status Open/Assigment) & Response
+    Calculates the time duration between:
+    A) Moment an agent is assigned to a ticket or the ticket reopens
+    B) Until the agent responds publicly in the ticket"
   }
 
   measure: median_hs_to_response {

@@ -309,6 +309,18 @@ Timestamp when the invoice first was in pending status, according to frontend pl
 Min child invoice due date for the parent invoice
 {% enddocs %}
 
+{% docs base_invoices__client_balance_transactions_amount %}
+The amount of invoice paid using client balance
+{% enddocs %}
+
+{% docs base_invoices__invoice_transactions_amount %}
+The sum of pay-in transaction associated with the invoice
+{% enddocs %}
+
+{% docs base_invoices__fee_credit_applied %}
+The amount of invoice paid using Deel billing credits
+{% enddocs %}
+
 # base_organization.sql
 
 {% docs base_organization__organization_id %}
@@ -398,6 +410,10 @@ ID of the sf onboarding manager
 
 {% docs base_organization__engage_billing_status %}
 "billing status for the deel engage app - new, trial, free, activate or inactive"
+{% enddocs %}
+
+{% docs base_organization__engage_apps_active_list %}
+List aggregation of all 'Active' engage plugin apps for a given organization
 {% enddocs %}
 
 {% docs base_organization__first_payment_date_including_deposits %}

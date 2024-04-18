@@ -50,7 +50,7 @@ last_treasury_balance as (
     from date_spine as d
         left join {{ ref('fact_last_treasury_balance_per_day') }} as ltb
             on
-                d.date = ltb.date
+                date_trunc(day, d.date) = date_trunc(day, ltb.date)
                 and d.financial_account_id = ltb.financial_account_id
     qualify
         d.date >= date_trunc(day, d.opening_date)

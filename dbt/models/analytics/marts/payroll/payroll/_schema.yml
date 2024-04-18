@@ -407,6 +407,14 @@ models:
       - name: has_milestone_overdue
         description: |
           {{ doc("fact_payroll_cycles__has_milestone_overdue") }}
+      
+      - name: payroll_setting_deactivated_at
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_setting_deactivated_at") }}
+
+      - name: is_cycle_post_deactivation
+        description: |
+          {{ doc("fact_payroll_cycles__is_cycle_post_deactivation") }}
 
   - name: payroll_packages
     description: |
@@ -1021,6 +1029,22 @@ models:
       - name: deleted_at
         description: |
           {{ doc("deel_payroll_qa_flags__deleted_at") }}
+
+      - name: last_change_log_message
+        description: |
+          {{ doc("deel_payroll_qa_flags__last_change_log_message") }}
+
+      - name: change_log_message_list
+        description: |
+          {{ doc("deel_payroll_qa_flags__change_log_message_list") }}
+
+      - name: change_log_message_created_at_list
+        description: |
+          {{ doc("deel_payroll_qa_flags__change_log_message_created_at_list") }}
+
+      - name: last_change_log_message_created_at
+        description: |
+          {{ doc("deel_payroll_qa_flags__last_change_log_message_created_at") }}
 
   - name: dim_integration_steps_logs
     description: |

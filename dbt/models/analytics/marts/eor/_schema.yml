@@ -2047,6 +2047,26 @@ models:
         description: |
           {{ doc("deel_public_eor_contracts__resubmitted_at") }}
 
+      - name: is_job_scope_and_title_from_template
+        description: |
+          {{ doc("dim_eor_contracts__is_job_scope_and_title_from_template") }}
+
+      - name: total_monthly_allowance
+        description: |
+          {{ doc("dim_eor_contracts__total_monthly_allowance") }}
+
+      - name: total_non_recurring_allowance
+        description: |
+          {{ doc("dim_eor_contracts__total_non_recurring_allowance") }}
+
+      - name: has_background_check
+        description: |
+          {{ doc("int_contracts__has_background_check") }}
+
+      - name: is_probable_fake_quote
+        description: |
+          {{ doc("dim_eor_contracts__is_probable_fake_quote") }}
+
   - name: eor_termination_flows
     description: |
       Data Owner (Ops): Maciej Szturo
@@ -3124,6 +3144,10 @@ models:
       - name: contract_id
         description: "Contract ID - foreign key to contracts table where contract type = 'employee'."
 
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__reviewer_id") }}
+
       - name: i9_representative_invitation_id
         description: "Invitation ID of a I9 representative."
 
@@ -3175,6 +3199,14 @@ models:
       - name: status
         description: "I9 section 2 status"
 
+      - name: reviewer_name
+        description: |
+          {{ doc("i9_sections_1__reviewer_name") }}
+
+      - name: reviewer_username
+        description: |
+          {{ doc("i9_sections_1__reviewer_username") }}
+
       - name: rejected_at
         description: "Timestamp when I9 section 2 was rejected."
 
@@ -3206,6 +3238,10 @@ models:
 
       - name: contract_id
         description: "Contract ID - foreign key to contracts table where contract type = 'employee'."
+
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__reviewer_id") }}
 
       - name: arn_uscis_number
         description: "Alien Registration Number - USCIS"
@@ -3287,6 +3323,14 @@ models:
 
       - name: status
         description: "Status of a I9 section 1."
+
+      - name: reviewer_name
+        description: |
+          {{ doc("i9_sections_1__reviewer_name") }}
+
+      - name: reviewer_username
+        description: |
+          {{ doc("i9_sections_1__reviewer_username") }}
 
       - name: preparer_or_translator
         description: "Is preparer or translator? (T/F)"
@@ -6193,4 +6237,59 @@ models:
       - name: local_providers_pension
         description: |
           {{ doc("dim_ba_benefit_providers_per_country__local_providers_pension") }}
+
+  - name: eor_amendment_settings
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      Shows data on EOR amendment settings per item
+
+    columns:
+      - name: amendment_settings_item_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__amendment_settings_item_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: amendment_settings_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__amendment_settings_id") }}
+
+      - name: item
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__item") }}
+
+      - name: setting_type
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__setting_type") }}
+
+      - name: setting_country
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__country") }}
+
+      - name: is_countersign_enabled
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__countersign_enabled") }}
+
+      - name: is_probation_removal_allowed
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__probation_removal_allowed") }}
+
+      - name: is_backdating_allowed
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__backdating_allowed") }}
+
+      - name: setting_created_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__created_at") }}
+
+      - name: setting_udpated_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__updated_at") }}
+          
+          
 

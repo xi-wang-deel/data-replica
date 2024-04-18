@@ -346,6 +346,46 @@ view: dim_jira_status_duration {
     description: "Hours a ticket was in Getting More info from Reporter Status"
   }
 
+  dimension: total_hours_as_upload_in_progress {
+    type: number
+    sql: ${TABLE}.total_hours_as_upload_in_progress ;;
+    group_label: "Time on status - hours"
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Upload in Progress"
+  }
+
+  dimension: total_hours_as_pending_another_team {
+    type: number
+    sql: ${TABLE}.total_hours_as_pending_another_team ;;
+    group_label: "Time on status - hours"
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Pending Another Team"
+  }
+
+  dimension: total_hours_as_legal_review {
+    type: number
+    sql: ${TABLE}.total_hours_as_legal_review ;;
+    group_label: "Time on status - hours"
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Legal Review"
+  }
+
+  dimension: total_hours_as_pending_entity_setup {
+    type: number
+    sql: ${TABLE}.total_hours_as_pending_entity_setup ;;
+    group_label: "Time on status - hours"
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Pending Entity Setup"
+  }
+
+  dimension: total_hours_as_any_pending_status {
+    type: number
+    sql: ${TABLE}.total_hours_as_any_pending_status ;;
+    group_label: "Time on status - hours"
+    value_format_name: duration_hours
+    description: "Hours a ticket was in any 'Pending' status."
+  }
+
   dimension: total_business_hours_as_new {
     type: number
     sql: ${TABLE}.total_business_hours_as_new ;;
@@ -654,6 +694,46 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     value_format_name: duration_hours
     description: "Business Hours a ticket was in Getting more Info from Reporter Status"
+  }
+
+  dimension: total_business_hours_as_upload_in_progress {
+    type: number
+    sql: ${TABLE}.total_business_hours_as_upload_in_progress ;;
+    group_label: "Time on status - business hours"
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Upload in Progress"
+  }
+
+  dimension: total_business_hours_as_pending_another_team {
+    type: number
+    sql: ${TABLE}.total_business_hours_as_pending_another_team ;;
+    group_label: "Time on status - business hours"
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending Another Team"
+  }
+
+  dimension: total_business_hours_as_legal_review {
+    type: number
+    sql: ${TABLE}.total_business_hours_as_legal_review ;;
+    group_label: "Time on status - business hours"
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Legal Review"
+  }
+
+  dimension: total_business_hours_as_pending_entity_setup {
+    type: number
+    sql: ${TABLE}.total_business_hours_as_pending_entity_setup ;;
+    group_label: "Time on status - business hours"
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending Entity Setup"
+  }
+
+  dimension: total_business_hours_as_any_pending_status {
+    type: number
+    sql: ${TABLE}.total_business_hours_as_any_pending_status ;;
+    group_label: "Time on status - business hours"
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in any 'Pending' status. This is currently any status with 'pending' in the name."
   }
 
   dimension: total_hours_as_new_in_sprint {

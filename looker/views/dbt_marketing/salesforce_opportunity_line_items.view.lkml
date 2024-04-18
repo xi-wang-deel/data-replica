@@ -27,6 +27,7 @@ view: salesforce_opportunity_line_items {
   }
 
   measure: avg_line_item_list_price {
+    hidden: yes
     type: average
     sql: ${TABLE}."LINE_ITEM_LIST_PRICE" ;;
     value_format_name: usd
@@ -47,14 +48,83 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."FIRST_INVOICE_DATE" ;;
   }
 
+  dimension_group: order_form_start {
+    type: time
+    description: "Start date for the order form"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."ORDER_FORM_START_DATE" ;;
+  }
+
+  dimension_group: order_form_end {
+    type: time
+    description: "End date for the order form"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."ORDER_FORM_END_DATE" ;;
+  }
+
   dimension: line_item_name {
     type: string
     sql: ${TABLE}."LINE_ITEM_NAME" ;;
   }
 
+  dimension: order_form_year{
+    description: "Year of the current line item on the order form"
+    type: string
+    sql: ${TABLE}."ORDER_FORM_YEAR" ;;
+  }
+
   dimension: product_name {
     type: string
     sql: ${TABLE}."PRODUCT_NAME" ;;
+  }
+
+  dimension: quantity {
+    description: "Dimension for Line Item Quantity"
+    hidden: yes
+    type: number
+    sql: ${TABLE}."LINE_ITEM_QUANTITY" ;;
+  }
+
+  dimension: quantity_first_pay_cycle {
+    description: "Dimension for Line Item Quantity First Pay Cycle"
+    hidden: yes
+    type: number
+    sql: ${TABLE}."LINE_ITEM_QUANTITY_FIRST_PAY_CYCLE" ;;
+  }
+
+  dimension: stage_name {
+    type: string
+    hidden:  yes
+    description: "Opportunity Stage Name"
+    sql: ${salesforce_opportunities.stage_name} ;;
+  }
+
+  dimension: is_first_start_year {
+    type: yesno
+    description: "True if the year of the order form start date is the first for the opportunity the line item is for"
+    sql: ${TABLE}."IS_FIRST_START_YEAR" ;;
+  }
+
+  dimension: is_first_invoice_year {
+    type: yesno
+    description: "True if the year of the first_invoice_date is the first for the opportunity the line item is for"
+    sql: ${TABLE}."IS_FIRST_INVOICE_YEAR" ;;
   }
 
   measure: line_item_quantity {
@@ -63,39 +133,45 @@ view: salesforce_opportunity_line_items {
   }
 
   measure: line_item_quantity_first_pay_cycle {
+    hidden: yes
     type: sum
     sql: ${TABLE}."LINE_ITEM_QUANTITY_FIRST_PAY_CYCLE" ;;
   }
 
   measure: avg_line_item_unit_price {
+    hidden: yes
     type: average
     sql: ${TABLE}."LINE_ITEM_UNIT_PRICE" ;;
     value_format_name: usd
   }
 
   measure: total_price_first_pay_cycle {
+    hidden: yes
     type: sum
     sql: ${TABLE}."LINE_ITEM_QUANTITY_FIRST_PAY_CYCLE" * ${TABLE}."LINE_ITEM_QUANTITY" ;;
     value_format_name: usd
   }
 
   measure: total_unit_price {
+    hidden: yes
     type: sum
     sql: ${TABLE}."LINE_ITEM_UNIT_PRICE" * ${TABLE}."LINE_ITEM_QUANTITY" ;;
     value_format_name: usd
   }
 
   measure: total_list_price {
+    hidden: yes
     type: sum
     sql: ${TABLE}."LINE_ITEM_LIST_PRICE" * ${TABLE}."LINE_ITEM_QUANTITY" ;;
     value_format_name: usd
   }
 
-  measure: discount {
+  measure: expected_mrr {
     type: sum
-    sql: ${TABLE}."LINE_ITEM_LIST_PRICE" - ${TABLE}."LINE_ITEM_UNIT_PRICE" ;;
+    sql: ${TABLE}."EXPECTED_MRR" ;;
     value_format_name: usd
   }
+
 
   dimension: opportunity_id {
     type: string
@@ -124,6 +200,34 @@ view: salesforce_opportunity_line_items {
     sql: ${opportunity_id} ;;
     description: "Count of total opportunities"
     drill_fields: [salesforce_opportunities.opportunity_name, salesforce_opportunities.opportunity_created_date, salesforce_opportunities.first_demo_date, salesforce_opportunities.sales_qualified_date, salesforce_opportunities.opportunity_close_date, salesforce_opportunities.stage_name, total_unit_price]
+  }
+
+  measure: line_item_list_price {
+    type: sum
+    sql: ${TABLE}."LINE_ITEM_LIST_PRICE" ;;
+    description: "Price the product is listed at (list_price_cpq_c in Salesforce)"
+    value_format_name: usd
+  }
+
+  measure: net_price {
+    type: sum
+    sql: ${TABLE}."NET_PRICE" ;;
+    description: "Net price paid by the customer per unit per month"
+    value_format_name: usd
+  }
+
+  measure: discount {
+    type: sum
+    sql: ${TABLE}."DISCOUNT" ;;
+    description: "1 - net_price / (unit_price / duration)"
+    value_format_name: usd
+  }
+
+  measure: order_form_minimum_payment {
+    type: sum
+    sql: ${TABLE}."ORDER_FORM_MINIMUM_PAYMENT" ;;
+    description: "Minimum payment for the order form"
+    value_format_name: usd
   }
 
 }

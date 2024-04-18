@@ -28,6 +28,7 @@ select
     acquirer_country_code,
     combined_description,
     irs_description,
+    card_issuer,
 
     -- Numerics
     transaction_amount,

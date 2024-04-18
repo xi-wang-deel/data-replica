@@ -316,6 +316,7 @@ select
     t.custom_support_internal_help_request_type,
     t.opening_team_identity,
     t.custom_what_is_your_request_or_inquiry_related_to_,
+    t.what_is_the_target_pod,
     t.custom_why_did_the_user_reach_out,
     t.custom_internal_help_reason,
     t.core_ops_program,
@@ -450,6 +451,7 @@ select
     t.tags_client_profiletype,
     t.tags_employee_profiletype,
     t.tags_contractor_profiletype,
+    t.is_tagged_email_ticket,
     t.is_allow_channelback,
     t.has_incidents,
     t.is_public,
@@ -598,58 +600,11 @@ select
     ame.next_reply_time_breached_at,
     ame.periodic_update_time_breached_at,
     ucab.first_status_update_after_breach_at,
-    ucab.first_comment_after_breach_at,
+    ucab.first_comment_after_breach_at
 
 
     -- Semi-structured data
 
-
-
-    ---Simplesat CX & ZD integration   --- ver si despues puedo mover a tabla intermedia de CSATS
-    coalesce(ur5.name, ur3.name, ur2.name, t.custom_agent_owning_csat) as custom_agent_owning_csat,
-    coalesce(ur5.support_team_lead, ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
-    coalesce(ur5.pod_affiliation, ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
-    coalesce(ur5.user_age, ur3.user_age, ur2.user_age) as csat_agent_age,
-    coalesce(ur5.agent_cohort, ur3.agent_cohort, ur2.agent_cohort) as csat_agent_cohort,
-    coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
-    iff(t.created_at > coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false)
-        as csat_agent_cohort_flag,
-    coalesce(cocx.csat_reason, cocx2.csat_reason, ss.agent_csta_reason, t.custom_csat_reason) as custom_csat_reason,
-    coalesce(ss.agent_resolution, t.custom_agent_resolution) as custom_agent_resolution,
-    coalesce(cocx.csat_other_feedback, cocx2.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
-    coalesce(cocx.csat_followup_answer, cocx2.csat_followup_answer, ss.follow_up_answer, t.custom_agent_csat_followup) as custom_agent_csat_followup,
-    iff(
-        t.last_group_category_ever in ('L1 Support', 'L2 Support'),
-        coalesce(cocx.csat_score, cocx2.csat_score, ss.agent_csat_score, t.custom_agent_csat_score), null
-    ) as cx_csat_score,
-    coalesce(cocx.resolution_question1_seen, cocx2.resolution_question1_seen) as resolution_question1_seen,
-    coalesce(cocx.resolution_question1_answer, cocx2.resolution_question1_answer) as resolution_question1_answer,
-    coalesce(cocx.resolution_question2_seen, cocx2.resolution_question2_seen) as resolution_question2_seen,
-    coalesce(cocx.resolution_question2_answer, cocx2.resolution_question2_answer) as resolution_question2_answer,
-    iff(
-        cx_csat_score is not null,
-        coalesce(t.tag_agent_csat_at, cocx.created_at, cocx2.created_at),
-        null
-    ) as cx_csat_inserted_at,
-    case
-        when coalesce(cocx.csat_status, cocx2.csat_status, cohrx.csat_status, cohrx2.csat_status) is not null then 'Cohere'
-        when coalesce(ss.agent_csat_score, sshrx.agent_csat_score) is not null then 'Simplesat'
-        when t.custom_agent_csat_score is not null then 'Zendesk'
-    end as csat_source,
-    coalesce(cocx.csat_status, cocx2.csat_status) as cohere_csat_status,
-    coalesce(cocx.channel, cocx2.channel) as cohere_channel,
-    coalesce(cocx.enduser_profile_type, cocx2.enduser_profile_type) as cohere_enduser_profile_type,
-
-    ---Simplesat L2 (HRX/Payroll) & ZD integration
-    iff(
-        t.last_group_category_ever not in ('L1 Support', 'L2 Support'),
-        coalesce(cohrx.csat_score, cohrx2.csat_score, sshrx.agent_csat_score, t.custom_agent_csat_score), null
-    ) as l2_csat_score,
-    coalesce(cohrx.csat_followup_answer, cohrx2.csat_followup_answer, sshrx.follow_up_answer) as l2_csat_follow_up_answer,
-    coalesce(ur6.name, sshrx.ticket_team_member_name) as l2_csat_agent_name,
-    coalesce(ur6.email, sshrx.ticket_team_member_email) as l2_csat_agent_email,
-    iff(l2_csat_score is not null, coalesce(t.tag_agent_csat_at, cohrx.created_at, cohrx2.created_at, sshrx.survey_created_at), null)
-        as l2_csat_inserted_at
 
 
 from
@@ -658,14 +613,6 @@ from
         on t.ticket_id = dar.ticket_id
     left join last_comment as lc
         on t.ticket_id = lc.ticket_id
-    left join {{ ref('int_simplesat__cx_csat_surveys') }} as ss
-        on t.ticket_id::string = ss.external_id::string
-    left join {{ ref('int_simplesat__hrx_csat_surveys') }} as sshrx
-        on t.ticket_id::string = sshrx.external_id::string
-    left join {{ ref('int_zendesk_support_deel__users') }} as ur2
-        on t.custom_agent_owning_csat_id = ur2.user_id
-    left join {{ ref('int_zendesk_support_deel__users') }} as ur3
-        on ss.ticket_team_member_email = ur3.email
     left join {{ ref('int_zendesk_support_deel__tickets_abandoned_chats') }} as ab
         on t.ticket_id = ab.ticket_id
     left join {{ ref('int_zendesk_support_deel__tickets_status_duration') }} as tsd
@@ -686,26 +633,6 @@ from
         on t.custom_ticket_escalated_from = ti3.ticket_id
     left join zd_jira_datapoints as jid
         on coalesce(ti.ticket_id, t.ticket_id) = jid.ticket_id
-    left join {{ ref('int_heap_cohere_deel__csat_events') }} as cocx
-        on
-            t.ticket_id = cocx.zendesk_ticket_id
-            and cocx.csat_category = 'cx'
-    left join {{ ref('int_amplitude_cohere_deel__csat_events') }} as cocx2
-        on
-            t.ticket_id = cocx2.zendesk_ticket_id
-            and cocx2.csat_category = 'cx'
-    left join {{ ref('int_heap_cohere_deel__csat_events') }} as cohrx
-        on
-            t.ticket_id = cohrx.zendesk_ticket_id
-            and cohrx.csat_category = 'hrx'
-    left join {{ ref('int_amplitude_cohere_deel__csat_events') }} as cohrx2
-        on
-            t.ticket_id = cohrx2.zendesk_ticket_id
-            and cohrx2.csat_category = 'hrx'
-    left join zd_users as ur5
-        on coalesce(cocx.agent_email, cocx2.agent_email) = ur5.email
-    left join zd_users as ur6
-        on coalesce(cohrx.agent_email, cohrx2.agent_email) = ur6.email
     left join count_reopens as tr
         on t.ticket_id = tr.ticket_id
     left join count_comments as tc

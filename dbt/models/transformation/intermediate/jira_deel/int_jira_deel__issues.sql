@@ -14,7 +14,7 @@ with active_customfields as ( -- noqa: PRS
 issue_multiselect_history as (
     select *
     from {{ ref('stg_jira_deel__issue_multiselect_history') }}
-    where field_id in ('labels', 'customfield_10020')
+    where field_id in ('labels', 'customfield_10020', 'customfield_14706')
 ),
 
 int_jira_changelogs as (
@@ -212,7 +212,9 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         'legal_request_type', 'legal_request_type2', 'gsc_weekly_score_week', 'gsc_weekly_score_week2', 'zd_escalator',
         'oshd_is_bug', 'legal_amount_to_be_refunded', 'legal_issue_category', 'contractor_email1', 'contractor_email2', 'withdrawal_provider',
         'epic_value', 'epic_value2', 'fincrime_type_of_review_requested', 'fincrime_type_of_review_requested2', 'decline_reason', 'decline_reason2',
-        'employment_country', 'all_countries_multiselect_1', 'all_countries_multiselect_2', 'withdrawal_currency', 'gtm_item', 'gtm_item2']) }},
+        'employment_country', 'all_countries_multiselect_1', 'all_countries_multiselect_2', 'withdrawal_currency', 'gtm_item', 'gtm_item2',
+        'gtm_product_ops_manager', 'gtm_product_ops_manager2', 'gtm_product_vertical', 'gtm_product_vertical2', 'gtm_product_team', 'gtm_product_team2',
+        'issue_domain', 'issue_domain2']) }},
         --l2_and_l3_main_or_sub_category logic
         coalesce(
             acf.oshd_subcategory_deleted1,
@@ -320,6 +322,10 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         coalesce(acf.fincrime_type_of_review_requested, acf.fincrime_type_of_review_requested2) as fincrime_type_of_review_requested,
         coalesce(acf.decline_reason, acf.decline_reason2) as decline_reason,
         coalesce(acf.employment_country, acf.all_countries) as employment_country,
+        coalesce(acf.gtm_product_ops_manager, acf.gtm_product_ops_manager2) as gtm_product_ops_manager,
+        coalesce(acf.gtm_product_vertical, acf.gtm_product_vertical2) as gtm_product_vertical,
+        coalesce(acf.gtm_product_team, acf.gtm_product_team2) as gtm_product_team,
+        coalesce(acf.issue_domain, acf.issue_domain2) as issue_domain,
         acf.psd_quality_label_reason as gm_visa_type_array,
         iff(
             acf.all_countries_multiselect_2 is not null,
@@ -556,7 +562,7 @@ first_response_time as (--retrieve aggregated custom FRT/comments after SLA was 
 multiselect_events as (
     select
         multi2.issue_id,
-        array_agg(iff(multi2.field_id = 'labels' and multi2.is_active = true, multi2.value, null)) as labels_array,
+        array_agg(iff(multi2.field_id in ('labels', 'customfield_14706') and multi2.is_active = true, multi2.value, null)) as labels_array,
         min(iff(multi2.value = 'TPT_Breached', multi2.time, null)) as tpt_breached_at,
         min(iff(multi2.value = 'Pending_Requestor_Breached', multi2.time, null)) as pending_requestor_breached_at,
         min(iff(multi2.value = 'l3-sla-breached', multi2.time, null)) as l3_breached_at,
@@ -632,8 +638,21 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_product_team,
         aifhf.gtm_release_type,
         aifhf.gtm_rollout_plan,
+        aifhf.gtm_product_feature,
+        aifhf.gtm_this_ticket_is_related_to,
+        aifhf.gtm_pmm,
         aifhf.gtm_product_director,
+        aifhf.gtm_product_head,
         aifhf.gtm_product_ops_manager,
+        aifhf.gtm_product_ops_gtm,
+        aifhf.gtm_product_ops_pf,
+        aifhf.gtm_product_data_analyst,
+        aifhf.gtm_engineering_manager,
+        aifhf.gtm_engineering_director,
+        aifhf.gtm_lead_product_ops,
+        aifhf.gtm_product_designer,
+        aifhf.gtm_lead_designer,
+        aifhf.gtm_design_director,
         aifhf.gtm_success_metric,
         aifhf.gtm_looker_metric,
         aifhf.gtm_success_status,
@@ -703,6 +722,7 @@ final as ( -- final to combine all CTEs
         aifhf.rr_number_of_due_date_extensions,
         aifhf.rr_score_accuracy,
         aifhf.rr_quality_of_context,
+        aifhf.trend_analysis_category,
 
         --automation_project
         aifhf.cxaa_request_type,
@@ -740,6 +760,8 @@ final as ( -- final to combine all CTEs
         aifhf.pf_product_category,
         aifhf.pf_product_category_per_pm,
         aifhf.pf_product_subcategory_per_pm,
+        aifhf.pf_exception_triggered,
+        aifhf.pf_impact_calculation,
         ijc_fields.pf_times_duedate_updated,
 
         --product_customer_interview_project
@@ -763,6 +785,11 @@ final as ( -- final to combine all CTEs
         aifhf.pci_url3,
         aifhf.pci_url2,
         aifhf.pci_url1,
+        aifhf.pci_product_client_is_using,
+        aifhf.pci_marketing_question_1,
+        aifhf.pci_marketing_question_2,
+        aifhf.pci_marketing_question_3,
+        aifhf.pci_incentive_source,
 
         --ops_feedback_project
         aifhf.opsf_business_unit,
@@ -778,7 +805,8 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_arr,
         try_to_number(aifhf.opsf_org_id) as opsf_org_id,
         aifhf.opsf_admin_org_link,
-        aifhf.opsf_account_owner_manager,
+        user4.user_name as opsf_account_owner_manager,
+        user4.email as opsf_account_owner_email,
         aifhf.opsf_vitally_note_link,
         aifhf.opsf_escalation_outcome,
         aifhf.opsf_employee_full_name,
@@ -818,6 +846,27 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_company_trust_escalation_topic,
         aifhf.opsf_company_trust_severity,
         aifhf.opsf_company_trust_rating,
+        --ops_feedback_project -- OpsXQA
+        aifhf.opsxqa_clear_explanation,
+        aifhf.opsxqa_expectations,
+        aifhf.opsxqa_empathy,
+        aifhf.opsxqa_tone_of_voice,
+        aifhf.opsxqa_record_keeping,
+        aifhf.opsxqa_broken_process,
+        aifhf.opsxqa_severity_impact,
+        aifhf.opsxqa_remedial_action_required,
+        aifhf.opsxqa_employee_profile,
+        aifhf.opsxqa_completed_on_time,
+        aifhf.opsxqa_activity_link,
+        aifhf.opsxqa_activity_on_time,
+        aifhf.opsxqa_activity_logged,
+        aifhf.opsxqa_gp_pitched,
+        aifhf.opsxqa_obm_deck_filled,
+        aifhf.opsxqa_go_live_date_admin_date,
+        aifhf.opsxqa_date_pushed_activity_logged,
+        aifhf.opsxqa_submission_type,
+        aifhf.opsxqa_free_form_question,
+        (replace(aifhf.opsxqa_score, '%', '')::numeric / 100) as opsxqa_score,
         --payroll_project
         aifhf.psd_payroll_root_cause,
         aifhf.psd_initial_ticket_quality,
@@ -967,6 +1016,7 @@ final as ( -- final to combine all CTEs
         coalesce(aifhf.story_points, 1) as story_points,
         aifhf.issue_category,
         coalesce(aifhf.contractor_email1, aifhf.contractor_email2) as contractor_email,
+        aifhf.clients_email,
         aifhf.withdrawal_provider,
         aifhf.zd_escalator,
         aifhf.zd_escalator_team,
@@ -1251,6 +1301,8 @@ final as ( -- final to combine all CTEs
             on ilspr.issue_id = last_comment.issue_id
         left join sla_starting_timer as slast
             on ilspr.issue_id = slast.issue_id
+        left join jira_user as user4
+            on aifhf.opsf_account_owner_manager = user4.id
 )
 
 select *

@@ -900,6 +900,18 @@ models:
         description: |
           {{ doc("base_invoices__first_child_due_date") }}
 
+      - name: client_balance_transactions_amount
+        description: |
+          {{ doc("base_invoices__client_balance_transactions_amount") }}
+
+      - name: invoice_transactions_amount
+        description: |
+          {{ doc("base_invoices__invoice_transactions_amount") }}
+
+      - name: fee_credit_applied
+        description: |
+          {{ doc("base_invoices__fee_credit_applied") }}
+
   - name: fact_saas_fees
     description: "Fact table of SaaS (software as a service) fees"
     Owner: Guillermo Garcia
@@ -1700,6 +1712,10 @@ models:
       - name: eor_early_invoice_currency
         description: |
           {{ doc("deel_public_organization__eor_early_invoice_currency") }}
+
+      - name: engage_apps_active_list
+        description: |
+          {{ doc("base_organization__engage_apps_active_list") }}             
 
       - name: first_payment_date_including_deposits
         description: |

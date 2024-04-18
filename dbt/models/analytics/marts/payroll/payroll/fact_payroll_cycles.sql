@@ -71,6 +71,17 @@ scheduled_publish as (
     from {{ ref('stg_deel_public__auto_publish_settings') }}
 ),
 
+payroll_settings as (
+    select
+        payroll_legal_entity_id,
+        payroll_settings_id,
+        is_payroll_entity_setting_active,
+        created_at,
+        updated_at,
+        deactivated_at
+    from {{ ref('stg_deel_employment__payroll_settings') }}
+),
+
 calendar_comparison as (
     select
         payroll_event_id,
@@ -293,6 +304,7 @@ final as (
         iff(calendar_comparison.payment_receipt_status = 'overdue', true, false) as has_payment_milestone_overdue,
         iff(has_payroll_milestone_due_today = true or has_payment_milestone_due_today = true, true, false) as has_milestone_due_today,
         iff(has_payroll_milestone_overdue = true or has_payment_milestone_overdue = true, true, false) as has_milestone_overdue,
+        coalesce(date_trunc(day, ps.deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
 
         -- Dates
         pe.cycle_start_date,
@@ -323,7 +335,8 @@ final as (
         scheduled_publish.published_at as auto_published_at,
         scheduled_publish.created_at as auto_publish_created_at,
         g2n.g2n_created_at,
-        g2n.g2n_updated_at
+        g2n.g2n_updated_at,
+        ps.deactivated_at as payroll_setting_deactivated_at
 
     from payroll_events as pe
         left join calendar
@@ -342,6 +355,9 @@ final as (
             on pe.global_ledger_log_id = gll.global_ledger_log_id
         left join legal_entity as le
             on pe.payroll_legal_entity_id = le.legal_entity_id
+        left join payroll_settings as ps
+            on
+                pe.payroll_settings_id = ps.payroll_settings_id
 )
 
 select *

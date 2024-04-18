@@ -35,7 +35,7 @@ active_contractors as (
     select
         null as employee_id,
         null as employment_id,
-        ic.contractor_profile_id as profile_id,
+        ic.worker_profile_id as profile_id,
         ic.hris_profile_id,
         null as employee_number,
         ic.contract_id,
@@ -70,13 +70,14 @@ active_contractors as (
         left join latest_ic_work_statement_info as ws
             on ic.contract_id = ws.contract_id
         left join {{ ref('int_profile') }} as e
-            on ic.contractor_profile_id = e.profile_id
+            on ic.worker_profile_id = e.profile_id
         left join {{ ref('int_deel_hr__hris_profiles') }} as hp
             on
                 ic.hris_profile_id = hp.hris_profile_id
                 and ic.organization_id = hp.organization_id
     where
         ic.contract_type_main = 'ic'
+        --and ic.worker_profile_type = 'contractor'
         and ws.status = 'active'
         and hp.is_hris_profile_active = true -- selecting only records only where the matching hris profile is active
         and ic.is_active_now = true

@@ -10,6 +10,7 @@ default_args = {
     "depends_on_past": False,
     "start_date": datetime.datetime(2021, 9, 9),
     "on_failure_callback": slack_alert,
+    "params": {"bash_command": None},
 }
 
 dag = DAG(
@@ -24,5 +25,5 @@ dag = DAG(
 BashOperator(
     dag=dag,
     task_id="adhoc_batch",
-    bash_command="{{ dag_run.conf.get('bash_command', '') }}",
+    bash_command="{{ params.bash_command }}",
 )

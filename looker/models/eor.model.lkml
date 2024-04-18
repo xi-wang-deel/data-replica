@@ -693,6 +693,11 @@ explore: eor_overlapping_contracts {
   }
 }
 
+explore: eor_amendment_settings {
+  from: eor_amendment_settings
+  label: "EOR Amendment Settings"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

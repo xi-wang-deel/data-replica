@@ -163,6 +163,26 @@ Hours a ticket was in Rebranding In Progress Status
 Hours a ticket was in Getting more Info from Reporter Status
 {% enddocs %}
 
+{% docs dim_jira_status_duration__total_hours_as_upload_in_progress %}
+Hours a ticket was in Upload in Progress
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_hours_as_pending_another_team %}
+Hours a ticket was in Pending Another Team
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_hours_as_legal_review %}
+Hours a ticket was in Legal Review
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_hours_as_pending_entity_setup %}
+Hours a ticket was in Pending Entity Setup
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_hours_as_any_pending_status %}
+Hours a ticket was spent in any status where "is_pending_status" is true.
+{% enddocs %}
+
 {% docs dim_jira_status_duration__total_business_hours_as_new %}
 Business Hours a ticket was in New Status
 {% enddocs %}
@@ -319,6 +339,26 @@ Business Hours a ticket was in Rebranding In Progress Status
 Business Hours a ticket was in Getting more Info from Reporter Status
 {% enddocs %}
 
+{% docs dim_jira_status_duration__total_business_hours_as_upload_in_progress %}
+Business Hours a ticket was in Upload in Progress
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_pending_another_team %}
+Business Hours a ticket was in Pending Another Team
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_legal_review %}
+Business Hours a ticket was in Legal Review
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_pending_entity_setup %}
+Business Hours a ticket was in Pending Entity Setup
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_any_pending_status %}
+Business Hours a ticket was spent in any status where "is_pending_status" is true. This includes any status that has "pending" in the name.
+{% enddocs %}
+
 {% docs dim_jira_status_duration__total_hours_as_new_in_sprint %}
 Hours a ticket was in New status only after the issue is added to a sprint
 {% enddocs %}
@@ -452,6 +492,18 @@ Reporter Direct Manager email defined in the Deel platform
 Reporter Direct Manager Name defined in the Deel platform
 {% enddocs %}
 
+{% docs fact_jira_issues__account_owner_department %}
+Account Owner Department defined in the Deel platform
+{% enddocs %}
+
+{% docs fact_jira_issues__account_owner_direct_manager_email %}
+Account Owner Direct Manager email defined in the Deel platform
+{% enddocs %}
+
+{% docs fact_jira_issues__account_owner_direct_manager_name %}
+Account Owner Direct Manager Name defined in the Deel platform
+{% enddocs %}
+
 {% docs fact_jira_issues__assignees %}
 Array containing all ever users assigned to the issue at any point in time
 {% enddocs %}
@@ -488,33 +540,6 @@ Custom logic to flag if an OPS SLA was breached
 {% enddocs %}
 
 {% docs fact_jira_issues__documents_oshd_tier %}
-{% enddocs %}
-
-# fact_jira_issues_changelog
-
-
-{% docs fact_jira_issues_sprint_changelog__was_change_in_sprint %} 
-Boolean to indicate if field was updated on issue within a sprint
-{% enddocs %}
-
-
-# fact_jira_sprint_issue_status_history
-
-
-{% docs fact_jira_sprint_issue_status_history__status_beginning_day %} 
-Issue status at beginning of day
-{% enddocs %}
-
-{% docs fact_jira_sprint_issue_status_history__status_end_day %} 
-Issue status at end of day
-{% enddocs %}
-
-{% docs fact_jira_sprint_issue_status_history__sprint_start_date %} 
-Timestamp for sprint start
-{% enddocs %}
-
-{% docs fact_jira_sprint_issue_status_history__sprint_end_datey %} 
-Timestamp for sprint end
 {% enddocs %}
 
 # jira_roadmap

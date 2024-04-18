@@ -20,6 +20,8 @@ with final as (
         a.index as message_recipient_index,
 
         -- Booleans
+        iff(message_recipient_account like '%.%@deel.com', true, false) as is_deel_recipient,
+        iff(message_recipient_account like '%.%@legalpad.io', true, false) as is_legalpad_recipient,
 
         -- Dates
 

@@ -11,7 +11,7 @@ view: fact_advances {
 
 ## Owner: Bohdan Karasov
 ## Created date: 03/14/24
-## Updated date: 03/14/24
+## Updated date: 04/10/24
 ## Description: Table which stores all Deel Advance requests and their current status.
 
 #}
@@ -121,14 +121,14 @@ view: fact_advances {
     group_label: "4) Buckets and Groups"
     type: string
     sql: ${TABLE}.advance_amount_bucket ;;
-    description: "Advance amount bucket category
-    Advance amounts are bucketed into:
-    1. 0-50
-    2. 51-500
-    3. 501-1000
-    4. 1001-2500
-    5. 2501-5000
-    7. 5000+"
+    description: "Advance amount bucket category"
+  }
+
+  dimension: origin {
+    group_label: "1) Advance Details"
+    type: string
+    sql: ${TABLE}.origin ;;
+    description: "Origin identifier of creation"
   }
 
   dimension: out_of_limit_bucket {
@@ -166,28 +166,28 @@ view: fact_advances {
 
   dimension: advance_amount {
     group_label: "3) Amounts and Counts"
-    type: string
+    type: number
     sql: ${TABLE}.advance_amount ;;
     description: "Total the user would like to borrow in contract's currency"
   }
 
   dimension: discount_amount {
     group_label: "3) Amounts and Counts"
-    type: string
+    type: number
     sql: ${TABLE}.discount_amount ;;
     description: "Total cost of the advance for the user in contract's currency"
   }
 
   dimension: discount_rate {
     group_label: "1) Advance Details"
-    type: string
+    type: number
     sql: ${TABLE}.discount_rate ;;
     description: "Rate of cost of the advance"
   }
 
   dimension: purchased_amount {
     group_label: "3) Amounts and Counts"
-    type: string
+    type: number
     sql: ${TABLE}.purchased_amount ;;
     description: "Total amount the user has to repay in contract's currency"
   }

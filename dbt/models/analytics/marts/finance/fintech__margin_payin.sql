@@ -476,7 +476,7 @@ final as (
             on i.invoice_id = sr.internal_msa_parent_invoice_id
 
     where
-        i.payment_method not in ('internal', 'client_balance')
+        i.payment_method not in ('internal')
 )
 
 select

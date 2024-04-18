@@ -122,6 +122,7 @@ final as (
         cai.custom_amendment_type,
         cai.custom_amendment_context,
         cai.custom_amendment_description,
+        ccr.note_to_employee,
 
         --numerics
         flows.holidays,
@@ -169,6 +170,8 @@ final as (
             on flows.amendment_id = cai.amendment_flow_id
         left join all_amendment_items_aggregated as aia
             on flows.amendment_id = aia.amendment_flow_id
+        left join {{ ref('stg_deel_eor_experience__contract_change_requests') }} as ccr
+            on flows.amendment_id = ccr.amendment_flow_id
 
 )
 

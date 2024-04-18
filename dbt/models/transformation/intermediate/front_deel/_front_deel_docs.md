@@ -32,6 +32,58 @@ For incoming messages, the timestamp of the next outbound reply
 For outgoing messages, the timestamp of the previous incoming message
 {% enddocs %}
 
+{% docs int_front_deel_messages__first_message_in_onboarding_case_created_at %}
+For messages that are part of an onboarding case, the timestamp of the first message in the case
+{% enddocs %}
+
+{% docs int_front_deel_messages__last_message_in_onboarding_case_created_at %}
+For messages that are part of an onboarding case, the timestamp of the last message in the case
+{% enddocs %}
+
+{% docs int_front_deel_messages__is_first_message_in_onboarding_case %}
+Boolean to indicate if the message is the start of a new onboarding case
+{% enddocs %}
+
+{% docs int_front_deel_messages__is_last_message_in_onboarding_case %}
+Boolean to indicate if the message is the end of a onboarding case
+{% enddocs %}
+
+{% docs int_front_deel_messages__message_recipient_count %}
+Count of recipients of the message
+{% enddocs %}
+
+{% docs int_front_deel_messages__onboarding_case_recipient_email %}
+Email address of the person related to the onboarding case
+{% enddocs %}
+
+{% docs int_front_deel_messages__message_from_email %}
+Email address that the message has been sent from
+{% enddocs %}
+
+{% docs int_front_deel_messages__first_message_in_onboarding_case_id %}
+For messages related to an onboarding case, unique identifier of the first message in the case
+{% enddocs %}
+
+{% docs int_front_deel_messages__last_message_in_onboarding_case_id %}
+For messages related to an onboarding case, unique identifier of the last message in the case
+{% enddocs %}
+
+{% docs int_front_deel_messages__onboarding_case_id %}
+For messages related to an onboarding case, unique identifier of the onboarding case. Formed using 'first_message_in_onboarding_case_id' and 'last_message_in_onboarding_case_id'
+{% enddocs %}
+
+{% docs int_front_deel_messages__previous_message_direction %}
+Direction of the previous message in the conversation; inbound or outbound
+{% enddocs %}
+
+{% docs int_front_deel_messages__next_message_direction %}
+Direction of the next message in the conversation; inbound or outbound
+{% enddocs %}
+
+{% docs int_front_deel_messages__attachment_types %}
+List of attachment types on the message
+{% enddocs %}
+
 # int_front_deel__conversation_tag_history
 {% docs int_front_deel_conversation_tag_history__source_teammate_id %}
 Unique Identifier of the teammate who triggered the tag change

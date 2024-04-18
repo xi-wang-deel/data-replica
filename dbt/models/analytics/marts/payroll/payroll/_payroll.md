@@ -375,6 +375,14 @@ TRUE if the payroll cycle has a payment or a payroll milestone due in the curren
 TRUE if the payroll cycle has a payment or a payroll milestone overdue
 {% enddocs %}
 
+{% docs fact_payroll_cycles__payroll_setting_deactivated_at %}
+The timestamp of the the entity deactivated their payroll setting 
+{% enddocs %}
+
+{% docs fact_payroll_cycles__is_cycle_post_deactivation %}
+TRUE if the payroll cycle started after the the payroll setting is already deactivated
+{% enddocs %}
+
 # payroll_packages
 
 {% docs payroll_packages__gp_gl_template_id %}
@@ -589,6 +597,22 @@ Total number of monthly active GP contracts from the all_contracts_activity
 
 {% docs deel_payroll_qa_flags__count_monthly_active_eor_contracts %}
 Total number of monthly active EOR contracts from the all_contracts_activity
+{% enddocs %}
+
+{% docs deel_payroll_qa_flags__last_change_log_message %}
+Message of the last flag status change 
+{% enddocs %}
+
+{% docs deel_payroll_qa_flags__change_log_message_list %}
+List of all messages from all flag status changes, from the first to the last flag change
+{% enddocs %}
+
+{% docs deel_payroll_qa_flags__change_log_message_created_at_list %}
+List of the message creation date of all flag status changes, from the first to the last flag change
+{% enddocs %}
+
+{% docs deel_payroll_qa_flags__last_change_log_message_created_at %}
+Date of creation of the message for the last change to the flag status
 {% enddocs %}
 
 # dim_deel_employment_employments

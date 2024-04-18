@@ -4,14 +4,22 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_api',
-    tags = ['daily']
+    tags = ['bi_daily']
 ) }}
 
 -- active orgs using API per day
-with ingest as (
+with successful_api_requests as (
 
     select distinct
-        *,
+        request_id,
+        organization_id,
+        worker_id,
+        resource,
+        method,
+        api_version,
+        request_type,
+        requested_at,
+
         date_trunc('day', requested_at) as activity_date,
         date_trunc('month', requested_at) as activity_month,
         count(distinct case when resource = 'gp' then worker_id end)
@@ -28,13 +36,15 @@ with ingest as (
 
 ),
 
-final as (
+aggregated as (
+
     select
         activity_date,
         activity_month,
         organization_id,
         resource,
         api_version,
+        request_type,
 
         --count worker id
         count_monthly_distinct_worker_id,
@@ -67,30 +77,51 @@ final as (
 
         array_size(array_unique_agg(resource) over (partition by activity_month, organization_id)) as monthly_unique_resource_used_count
 
-    from ingest
+    from successful_api_requests
 
-    {{ dbt_utils.group_by(7) }}
+    {{ dbt_utils.group_by(8) }} -- noqa
+
+),
+
+final as (
+
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['activity_date', 'organization_id', 'resource', 'api_version', 'request_type']) }} as pk,
+        organization_id,
+
+        -- Strings
+        resource,
+        api_version,
+        request_type,
+
+        -- Numerics
+        count_post,
+        count_patch,
+        count_delete,
+        count_put,
+        count_get,
+        org_monthly_write_counts,
+        org_monthly_get_counts,
+        count_monthly_distinct_worker_id,
+        count_monthly_distinct_gp_worker_id,
+        org_monthly_gp_write_counts,
+        org_monthly_gp_get_counts,
+        monthly_unique_resource_used_count,
+
+        -- Booleans
+        is_org_monthly_active,
+        is_org_monthly_using_gp_endpoint,
+
+        -- Dates
+        activity_date,
+
+        -- Timestamps
+        -- Semi-structured
+        monthly_unique_resource_used_array
+
+    from aggregated
+
 )
 
-select
-    activity_date,
-    organization_id,
-    resource,
-    api_version,
-    count_post,
-    count_patch,
-    count_delete,
-    count_put,
-    count_get,
-    org_monthly_write_counts,
-    org_monthly_get_counts,
-    is_org_monthly_active,
-    count_monthly_distinct_worker_id,
-    count_monthly_distinct_gp_worker_id,
-    org_monthly_gp_write_counts,
-    org_monthly_gp_get_counts,
-    is_org_monthly_using_gp_endpoint,
-    monthly_unique_resource_used_array,
-    monthly_unique_resource_used_count
-
-from final
+select * from final

@@ -122,6 +122,20 @@ view: equity_organization_agreements {
     description: "Boolean returns true if hris profile is an eor equity enabled hris profile"
   }
 
+  dimension: is_enabled_as_deel_grant {
+    type: yesno
+    group_label: "Equity organization agreement"
+    sql: ${TABLE}.is_enabled_as_deel_grant ;;
+    description: "Flag that indicate if the organization is enabled to Equity service"
+  }
+
+  dimension: is_enabled_as_direct_grant {
+    type: yesno
+    group_label: "Equity organization agreement"
+    sql: ${TABLE}.is_enabled_as_direct_grant ;;
+    description: "Flag that indicate if the organization is enabled to Equity service with Direct Grant"
+  }
+
   dimension: price_per_eor {
     type: number
     group_label: "Equity organization agreement"
@@ -129,7 +143,7 @@ view: equity_organization_agreements {
     description: "Price per EOR of the terms_and_conditions agreement type"
   }
 
-  dimension_group: created_at {
+  dimension_group: created {
     type: time
     group_label: "Equity organization agreement"
     timeframes: [
@@ -145,7 +159,71 @@ view: equity_organization_agreements {
     description: "Date when the agreement was created"
   }
 
-  dimension_group: updated_at {
+  dimension_group: enabled_as_direct_grant {
+    type: time
+    group_label: "Equity organization agreement"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.enabled_as_direct_grant_date ;;
+    description: "Date when the organization was enabled to Equity service with Direct Grant"
+  }
+
+  dimension_group: disabled_as_direct_grant {
+    type: time
+    group_label: "Equity organization agreement"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.disabled_as_direct_grant_date ;;
+    description: "Date when the organization was disabled to Equity service with Direct Grant"
+  }
+
+  dimension_group: enabled_as_deel_grant {
+    type: time
+    group_label: "Equity organization agreement"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.enabled_as_deel_grant_date ;;
+    description: "Date when the organization was enabled to Equity service with Deel Grant"
+  }
+
+  dimension_group: disabled_as_deel_grant {
+    type: time
+    group_label: "Equity organization agreement"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.disabled_as_deel_grant_date ;;
+    description: "Date when the organization was disabled to Equity service with Deel Grant"
+  }
+
+  dimension_group: updated {
     type: time
     group_label: "Equity organization agreement"
     timeframes: [
@@ -161,7 +239,7 @@ view: equity_organization_agreements {
     description: "Date when the agreement was last updated"
   }
 
-  dimension_group: signed_at {
+  dimension_group: signed {
     type: time
     group_label: "Equity organization agreement"
     timeframes: [

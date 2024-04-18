@@ -19,7 +19,8 @@ with entities_and_providers as (
             else p.benefit_provider_name
         end as benefit_provider_name,
         p.benefit_type,
-        replace(upper(b.name), ' ', '_') as benefit_name
+        replace(upper(b.name), ' ', '_') as benefit_name,
+        eor.is_internal
     from {{ ref('stg_deel_public__legal_entities') }} as le
         left join {{ ref('stg_deel_public__ba_benefit_providers') }} as p
             on le.legal_entity_id = p.legal_entity_id
@@ -27,6 +28,8 @@ with entities_and_providers as (
             on p.benefit_id = b.benefit_id
         left join {{ ref('countries') }} as c
             on le.country_code = c.alpha_2
+        inner join {{ ref('stg_deel_public_eor__eors') }} as eor
+            on le.legal_entity_id = eor.legal_entity_id
     where
         p.is_active
         and not p.is_visible_to_admin_only
@@ -51,29 +54,30 @@ final as (
         ep.legal_entity_name,
         ep.country_code,
         ep.country_name,
+        ep.is_internal,
         {{ sorted_list( "case when cc.country_count > 1
                          and (ep.benefit_type = 'HEALTHCARE' or ep.benefit_name = 'HEALTHCARE')
                          then ep.benefit_provider_name end" ) }} as global_providers_health,
         {{ sorted_list( "case when cc.country_count > 1
-                         and (ep.benefit_type = 'HEALTHCARE' or ep.benefit_name = 'LIFE_INSURANCE')
+                         and (ep.benefit_type = 'LIFE_INSURANCE' or ep.benefit_name = 'LIFE_INSURANCE')
                          then ep.benefit_provider_name end" ) }} as global_providers_life,
         {{ sorted_list( "case when cc.country_count > 1
-                         and (ep.benefit_type = 'HEALTHCARE' or ep.benefit_name = 'MEAL_VOUCHER')
+                         and (ep.benefit_type = 'MEAL_VOUCHER' or ep.benefit_name = 'MEAL_VOUCHER')
                          then ep.benefit_provider_name end" ) }} as global_providers_meal_voucher,
         {{ sorted_list( "case when cc.country_count > 1
-                         and (ep.benefit_type = 'HEALTHCARE' or ep.benefit_name = 'PENSION')
+                         and (ep.benefit_type = 'PENSION' or ep.benefit_name = 'PENSION')
                          then ep.benefit_provider_name end" ) }} as global_providers_pension,
         {{ sorted_list( "case when cc.country_count = 1
                          and (ep.benefit_type = 'HEALTHCARE' or ep.benefit_name = 'HEALTHCARE')
                          then ep.benefit_provider_name end" ) }} as local_providers_health,
         {{ sorted_list( "case when cc.country_count = 1
-                         and (ep.benefit_type = 'HEALTHCARE' or ep.benefit_name = 'LIFE_INSURANCE')
+                         and (ep.benefit_type = 'LIFE_INSURANCE' or ep.benefit_name = 'LIFE_INSURANCE')
                          then ep.benefit_provider_name end" ) }} as local_providers_life,
         {{ sorted_list( "case when cc.country_count = 1
-                         and (ep.benefit_type = 'HEALTHCARE' or ep.benefit_name = 'MEAL_VOUCHER')
+                         and (ep.benefit_type = 'MEAL_VOUCHER' or ep.benefit_name = 'MEAL_VOUCHER')
                          then ep.benefit_provider_name end" ) }} as local_providers_meal_voucher,
         {{ sorted_list( "case when cc.country_count = 1
-                         and (ep.benefit_type = 'HEALTHCARE' or ep.benefit_name = 'PENSION')
+                         and (ep.benefit_type = 'PENSION' or ep.benefit_name = 'PENSION')
                          then ep.benefit_provider_name end" ) }} as local_providers_pension
     from entities_and_providers as ep
         left join country_counts as cc

@@ -10,6 +10,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: global_payroll_account_owner_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."GLOBAL_PAYROLL_ACCOUNT_OWNER_ID" ;;
+  }
+
   dimension: is_won {
     group_label: "Boolean Filters"
     type: yesno
@@ -231,6 +237,66 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
   }
 
+  dimension: quote_number {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."QUOTE_NUMBER" ;;
+  }
+
+  dimension: missing_product_features {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."MISSING_PRODUCT_FEATURES" ;;
+  }
+
+  dimension: missing_product_features_detail {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."MISSING_PRODUCT_FEATURES_DETAIL" ;;
+  }
+
+  dimension: quote_status {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."QUOTE_STATUS" ;;
+  }
+
+  dimension: quote_agreement_term {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."QUOTE_AGREEMENT_TERM" ;;
+  }
+
+  dimension: discount_justification {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."DISCOUNT_JUSTIFICATION" ;;
+  }
+
+  dimension: discount_rationale {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."DISCOUNT_RATIONALE" ;;
+  }
+
+  dimension: deal_type {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."DEAL_TYPE" ;;
+  }
+
+  dimension: quote_payment_frequency {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."QUOTE_PAYMENT_FREQUENCY" ;;
+  }
+
+  dimension: quote_payment_term {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."QUOTE_PAYMENT_TERM" ;;
+  }
+
   dimension: loss_stage {
     group_label: "Loss Reason/Details"
     type: string
@@ -269,9 +335,9 @@ view: salesforce_opportunities {
     group_label: "Source / Category"
     description: "Horsemen (marketing, ae, sdr or partner) that qualifies opportunity, based on qualifying_source_category"
     type: string
-    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound Product', 'Inbound-Marketing Direct', 'Inbound-Product', 'Marketing Direct', 'Inbound Marketing Influenced Demo') then 'Marketing'
+    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound Product', 'Inbound-Marketing Direct', 'Inbound-Product', 'Marketing Direct') then 'Marketing'
              when ${qualifying_source_category} in ('Outbound AE', 'Outbound-AE') then 'Outbound AE'
-             when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound Partner Influenced', 'Inbound-Marketing Influenced', 'Inbound-Marketing Influenced Demo with Evidence', 'Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
+             when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound Partner Influenced', 'Inbound-Marketing Influenced', 'Inbound Marketing Influenced Demo', 'Inbound-Marketing Influenced Demo with Evidence', 'Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
              when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Partner'
         else 'Other' end;;
   }
@@ -287,10 +353,11 @@ view: salesforce_opportunities {
     group_label: "Source / Category"
     description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
     type: string
-    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound-Marketing Direct', 'Marketing Direct', 'Inbound Marketing Influenced Demo') then 'Inbound Marketing Direct'
+    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound-Marketing Direct', 'Marketing Direct') then 'Inbound Marketing Direct'
              when ${qualifying_source_category} in ('Inbound Product', 'Inbound-Product') then 'Inbound Product'
              when ${qualifying_source_category} in ('Outbound AE', 'Outbound-AE') then 'Outbound AE'
              when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound-Marketing Influenced', 'Inbound-Marketing Influenced Demo with Evidence') then 'Inbound Marketing Influenced'
+             when ${qualifying_source_category} in ('Inbound Marketing Influenced Demo') then 'Inbound Marketing Influenced Demo'
              when ${qualifying_source_category} in ('Inbound Partner Influenced') then 'Inbound Partner Influenced'
              when ${qualifying_source_category} in ('Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
              when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Inbound Partner'
@@ -737,6 +804,14 @@ view: salesforce_opportunities {
     value_format_name: usd
   }
 
+
+  measure: quote_discount {
+    group_label: "ARR/Forecasts"
+    type: sum
+    sql: ${TABLE}."QUOTE_DISCOUNT" ;;
+    value_format_name: usd
+  }
+
   measure: pipeline_arr_generated {
     label: "Pipeline ARR Generated $"
     description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
@@ -982,14 +1057,22 @@ view: salesforce_opportunities {
 
   set: opportunities_dimensions {
     fields: [
+      account_id,
+      is_won,
+      is_no_show,
+      is_order_form,
       opportunity_close_raw,
       opportunity_close_date,
       opportunity_close_week,
       opportunity_close_month,
       opportunity_close_quarter,
       opportunity_close_year,
+      first_invoice_date,
+      first_invoice_week,
+      first_invoice_month,
+      first_invoice_quarter,
+      first_invoice_year,
       opportunity_created_raw,
-      opportunity_created_time,
       opportunity_created_date,
       opportunity_created_week,
       opportunity_created_month,
@@ -1001,36 +1084,90 @@ view: salesforce_opportunities {
       first_demo_quarter,
       first_demo_year,
       sales_qualified_date,
-      sales_qualified_day_of_month,
       sales_qualified_week,
       sales_qualified_month,
       sales_qualified_quarter,
       sales_qualified_year,
-      account_id,
-      is_won,
+      min_pre_qualification_date,
+      min_pre_qualification_week,
+      min_pre_qualification_month,
+      min_pre_qualification_quarter,
+      min_pre_qualification_year,
+      min_proposal_negotiation_date,
+      min_proposal_negotiation_week,
+      min_proposal_negotiation_month,
+      min_proposal_negotiation_quarter,
+      min_proposal_negotiation_year,
+      min_onboarding_date,
+      min_onboarding_week,
+      min_onboarding_month,
+      min_onboarding_quarter,
+      min_onboarding_year,
+      min_mutual_agreement_date,
+      min_mutual_agreement_week,
+      min_mutual_agreement_month,
+      min_mutual_agreement_quarter,
+      min_mutual_agreement_year,
+      min_interest_date,
+      min_interest_week,
+      min_interest_month,
+      min_interest_quarter,
+      min_interest_year,
+      min_evaluation_date,
+      min_evaluation_week,
+      min_evaluation_month,
+      min_evaluation_quarter,
+      min_evaluation_year,
+      forecasting_category,
       opportunity_id,
       opportunity_name,
       opportunity_type,
+      loss_stage,
+      num_days_since_last_stage_change,
+      opportunity_lead_source_category,
       opportunity_lead_source,
+      qualifying_source_type,
+      qualifying_horsemen,
       qualifying_source_category,
+      qualifying_source_category_cleaned,
+      partner_lead_source,
+      qualifying_horsemen,
       lost_reason,
       is_created_from_prospect,
       lost_sub_reason,
+      loss_detail,
       main_challenge,
       main_value,
       competitor,
       competitor_detail,
       product_code_list,
       is_multiple_product,
+      eor_quantity,
+      ic_quantity,
+      gp_quantity,
+      shd_quantity,
+      dhr_quantity,
+      opportunity_owner_id_opportunity_creation,
       opportunity_owner_id,
+      deal_size,
+      deal_size_tier,
+      opportunity_main_contact_id_opportunity_creation,
+      opportunity_sdr_owner_id_opportunity_creation,
+      opportunity_sdr_owner_id,
       stage_name,
-      d_opportunity_created_date,
-      d_opportunity_close_date,
-      period_component,
-      forecasting_category,
-      loss_detail,
-      is_no_show,
-      loss_stage
+      mtd_close_flag,
+      mtd_created_flag,
+      mtd_sales_qualified_flag,
+      quote_number,
+      missing_product_features,
+      missing_product_features_detail,
+      quote_status,
+      quote_agreement_term,
+      discount_justification,
+      discount_rationale,
+      deal_type,
+      quote_payment_frequency,
+      quote_payment_term
       ]
   }
 

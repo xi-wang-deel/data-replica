@@ -16,7 +16,7 @@ with contractor_profiles as (
         max(contractors_client.client_profile_id) is not null as is_contractor_client
 
     from {{ ref('fact_contracts_activity') }} as contracts
-        left join {{ ref('int_contracts') }} as contractors_client
+        left join {{ ref('stg_deel_public__contract') }} as contractors_client
             on contracts.contractor_profile_id = contractors_client.client_profile_id
     where
         contracts.contract_type_main = 'ic'
@@ -27,7 +27,7 @@ with contractor_profiles as (
 
 active_contracts as (
     select
-        contractor_profile_id,
+        worker_profile_id as contractor_profile_id,
         listagg(distinct contract_oid, ', ') within group (order by contract_oid) as currently_active_contract_oids
     from {{ ref('int_contracts') }}
     where
@@ -243,32 +243,46 @@ treasury_reconciliations as (
     group by all
 ),
 
-final as (
+base_repayments as (
+    select
+        r.repayment_id,
+        r.advance_id,
+        sum(f.value::float) as repayment_fee_usd
+    from {{ ref('stg_deel_public__repayments') }} as r,
+        lateral flatten(input => exchange_fees:fees) as f
+    group by all
+),
+
+base_contractors_balance as (
     select
         -- IDs
         cb.transaction_id,
         cb.profile_id,
-
+        ft.advance_id,
+        ft.contract_id,
+        coalesce(ft.advance_id, rp.advance_id) as advance_id_coalesce,
+        ft.repayment_id,
+        fi.invoice_id,
+        fi.parent_invoice_id,
         -- Strings
         dp.email,
         {{ generate_admin_link('user', 'cb.profile_id') }} as admin_link_to_profile,
         cb.transaction_type,
         cb.transaction_currency,
-
+        fi.payment_method,
+        fi.amount_usd as invoice_amount_usd,
         -- Numerics
         cb.amount_local_currency::number(30, 2) as amount_local_currency,
         cb.amount_usd::number(30, 2) as amount_usd,
         cb.cumulative_sum_amount_local_currency::number(30, 2) as cumulative_sum_amount_local_currency,
         cb.cumulative_sum_amount_usd::number(30, 2) as cumulative_sum_amount_usd,
-
         case
             when cumulative_sum_amount_local_currency < 0 then rank()
                 over (partition by cb.profile_id, cb.transaction_currency, cb.cumulative_sum_amount_local_currency < 0 order by cb.created_at)
         end as negative_local_currency_balance_occurrence_counter,
-
         cb.consecutively_negative_balance_in_days,
         datediff('day', dp.profile_blocked_at, current_timestamp()) as blocked_for_days,
-
+        rp.repayment_fee_usd,
         -- Booleans
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at desc) = 1) as is_current_balance,
         row_number()
@@ -277,22 +291,12 @@ final as (
         dp.is_contractor_blocked,
         do.is_trading_company,
         do.name = 'Deel HQ' as is_deel_internal,
+        coalesce(ft.advance_id is not null or ft.repayment_id is not null, false) as is_deel_advance,
         iff(ac.contractor_profile_id is not null, true, false) as has_currently_active_contract,
         ac.currently_active_contract_oids, -- String field, but logically belongs here
-        coalesce(fi.payment_method = 'internal', false) as is_deel_shield,
-        coalesce(r.deel_platform_id is not null, false) as is_deel_card,
-        coalesce(ft.advance_id is not null or ft.repayment_id is not null, false) as is_deel_advance,
-        iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, fmp.invoice_id is not null) as is_paired_margin_model,
-        is_deel_shield or is_deel_card or is_deel_advance or is_paired_margin_model as is_paired_transaction,
-        iff(cb.transaction_type = 'pay_out', cb.amount_usd - cwm.initial_withdrawal_amount_usd < 1, cb.amount_usd - fi.amount_usd < 1)
-            as is_amount_consistent,
-        -- Dates
-
-        -- Timestamps
         cb.created_at,
         dp.profile_blocked_at
 
-        -- Semi-structured data
     from contractor_balances_with_consecutive_negative_balance_counter as cb
         inner join contractor_profiles as cpl
             on cb.profile_id = cpl.contractor_profile_id
@@ -302,23 +306,124 @@ final as (
             on dp.last_organization_id = do.organization_id
         left join active_contracts as ac
             on cb.profile_id = ac.contractor_profile_id
-        left join contractor_withdrawals_fintech_margin as cwm
-            on
-                cb.transaction_id = cwm.transaction_id
-                and cb.transaction_type = 'pay_out'
+        left join {{ ref('fact_transactions') }} as ft
+            on cb.transaction_id = ft.transaction_id
+        left join base_repayments as rp
+            on ft.repayment_id = rp.repayment_id
         left join {{ ref('fact_invoices') }} as fi
             on
                 cb.transaction_id = fi.contractor_tx_id
                 and cb.transaction_type = 'pay_in'
+),
+
+base_deel_advance as (
+    select
+        bt.transaction_id,
+        iff(
+            bt.advance_id is not null,
+            sum(bt.amount_usd) over (partition by bt.advance_id, bt.transaction_type),
+            null
+        ) as total_advance_amount_usd,
+        iff(
+            bt.advance_id is null and bt.transaction_type = 'pay_out',
+            sum(bt.amount_usd) over (partition by bt.advance_id_coalesce, bt.contract_id, bt.transaction_type),
+            null
+        ) as total_repayment_amount_usd,
+        abs(iff(bt.transaction_type = 'pay_in', total_advance_amount_usd - da.advance_amount, null)) as payin_reconciliation,
+        abs(iff(bt.transaction_type = 'pay_out', total_advance_amount_usd + da.repayment_amount, null)) as payout_reconciliation,
+        abs(
+            iff(bt.advance_id is null and bt.transaction_type = 'pay_in', bt.amount_usd - da.advance_amount - coalesce(da.discount_amount, 0), null)
+        ) as payin_null_advance_reconciliation,
+        abs(
+            iff(
+                bt.advance_id is null and bt.transaction_type = 'pay_out',
+                total_repayment_amount_usd + coalesce(da.repayment_amount, 0) + coalesce(bt.repayment_fee_usd, 0),
+                null
+            )
+        ) as payout_null_advance_reconciliation,
+        case
+            when bt.advance_id is not null and bt.transaction_type = 'pay_in' then payin_reconciliation < 1
+            when bt.advance_id is not null and bt.transaction_type = 'pay_out' then payout_reconciliation < 1
+            when bt.advance_id is null and bt.transaction_type = 'pay_in' then payin_null_advance_reconciliation < 1
+            when bt.advance_id is null and bt.transaction_type = 'pay_out' then payout_null_advance_reconciliation < 1
+        end as is_amount_consistent,
+        bt.transaction_type = 'pay_out' and bt.transaction_currency != 'USD' as is_payout_non_usd
+
+    from base_contractors_balance as bt
+        left join {{ ref('int_deel_advances') }} as da
+            on bt.advance_id_coalesce = da.advance_id
+    where
+        bt.is_deel_advance = true
+),
+
+final as (
+    select
+        -- IDs
+        cb.transaction_id,
+        cb.profile_id,
+
+        -- Strings
+        cb.email,
+        cb.admin_link_to_profile,
+        cb.transaction_type,
+        cb.transaction_currency,
+        case
+            when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then 'pay_out withdrawal'
+            when cb.transaction_type = 'pay_out' and cb.is_deel_advance = true then 'pay_out deel advance '
+            when cb.transaction_type = 'pay_in' and fmp.invoice_id is not null then 'pay_in invoice'
+            when cb.transaction_type = 'pay_in' and cb.is_deel_advance = true then 'pay_in deel advance '
+            when cb.transaction_type = 'pay_in' and r.deel_platform_id is not null then 'pay_in deel card'
+            when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
+        end as transaction_subtype,
+        -- Numerics
+        cb.amount_local_currency,
+        cb.amount_usd,
+        cb.cumulative_sum_amount_local_currency,
+        cb.cumulative_sum_amount_usd,
+        cb.negative_local_currency_balance_occurrence_counter,
+        cb.consecutively_negative_balance_in_days,
+        cb.blocked_for_days,
+
+        -- Booleans
+        cb.is_current_balance,
+        cb.is_eod_balance,
+        cb.is_contractor_blocked,
+        cb.is_trading_company,
+        cb.is_deel_internal,
+        cb.has_currently_active_contract,
+        cb.currently_active_contract_oids, -- String field, but logically belongs here
+        coalesce(cb.payment_method = 'internal', false) as is_deel_shield,
+        coalesce(r.deel_platform_id is not null, false) as is_deel_card,
+        cb.is_deel_advance,
+        iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, fmp.invoice_id is not null) as is_paired_margin_model,
+        is_deel_card or cb.is_deel_advance or is_paired_margin_model as is_paired_transaction,
+        case
+            when cb.transaction_type = 'pay_out' and is_paired_margin_model then abs(cb.amount_usd + cwm.initial_withdrawal_amount_usd) < 1
+            when cb.transaction_type = 'pay_in' and is_paired_margin_model then abs(cb.amount_usd - cb.invoice_amount_usd) < 1
+            when cb.is_deel_advance = true then ba.is_amount_consistent
+            when is_deel_card then abs(cb.amount_usd - r.usd_amount) < 1
+        end as is_amount_consistent,
+        -- Dates
+
+        -- Timestamps
+        cb.created_at,
+        cb.profile_blocked_at
+
+        -- Semi-structured data
+    from base_contractors_balance as cb
+        left join contractor_withdrawals_fintech_margin as cwm
+            on
+                cb.transaction_id = cwm.transaction_id
+                and cb.transaction_type = 'pay_out'
         left join fintech__margin_payin as fmp
-            on fi.parent_invoice_id = fmp.invoice_id
+            on cb.parent_invoice_id = fmp.invoice_id
         left join treasury_reconciliations as r
             on
                 cb.transaction_type = 'pay_in'
                 and cb.transaction_id = r.deel_platform_id
                 and r.deel_platform_type = 'Transaction'
-        left join {{ ref('fact_transactions') }} as ft
-            on cb.transaction_id = ft.transaction_id
+        left join base_deel_advance as ba
+            on cb.transaction_id = ba.transaction_id
 )
 
 select *

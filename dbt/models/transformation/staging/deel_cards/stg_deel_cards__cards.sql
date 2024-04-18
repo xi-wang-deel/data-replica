@@ -22,6 +22,7 @@ with final as (
         name,
         pin,
         type,
+        issuer as card_issuer,
 
         -- Numerics
         -- nullif(last4, '----')::int as last_4,

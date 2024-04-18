@@ -9,75 +9,47 @@
   )
 }}
 
-with final as (
+with deel_engage_plugin_installations as (
     select
-        ac.app_connection_id as plugin_installation_id,
-        rc.deel_organization_id as organization_id,
-        rc.slack_team_id,
-        rc.company_id,
-        ap.app_id as plugin_id,
-        ap.app_name,
-        ac.created_at,
-        ac.trial_ends_at,
-        ac.last_sync_finished_at,
-        iff(ac.status in ('expired', 'uninstalled'), ac.last_sync_finished_at, null)::date as plugin_end_date,
-        coalesce(ac.status = 'GOO', false) as is_active,
+        billing.committed_until_cycle_at,
+        billing.created_at,
+        billing.engage_billing_id,
+        billing.planned_stop_on_cycle_at,
+        billing.status_changed_at,
+        installations.organization_id,
+        installations.plugin_id,
+        installations.plugin_installation_id,
+        plugins.app_id,
+        plugins.app_name,
         case
-            when ac.status = 'GOO' then 'active'
-            when ac.status = 'CLO' then 'uninstalled'
-            when ac.status = 'TRI' then 'trial'
-            when ac.status = 'EXP' then 'expired'
+            when installations.install_status = 'GOO' then 'active'
+            when installations.install_status = 'CLO' then 'uninstalled'
+            when installations.install_status = 'TRI' then 'trial'
+            when installations.install_status = 'EXP' then 'expired'
         end as status
     from
-        {{ ref('stg_roots_engage__app_connection') }} as ac
-        left join {{ ref('stg_roots_engage__app_credentials') }} as ap
-            on ap.app_credential_id = ac.app_credentials_id
-        left join {{ ref('stg_roots_engage__company') }} as rc
-            on rc.company_id = ac.company_id
---     where rc.deel_organization_id is not null
+        {{ ref('stg_deel_engage__plugin_installations') }} as installations
+        left join {{ ref('stg_deel_engage__plugins') }} as plugins
+            on installations.plugin_id = plugins.plugin_id
+        left join {{ ref('stg_deel_public__engage_billing') }} as billing
+            on installations.organization_id = billing.organization_id
+),
+
+final as (
+    select
+        plugin_installation_id,
+        organization_id,
+        plugin_id,
+        app_name,
+        status,
+        created_at,
+        planned_stop_on_cycle_at,
+        committed_until_cycle_at,
+        iff(status in ('expired', 'uninstalled'), status_changed_at, null)::date as plugin_end_date,
+        coalesce(status = 'active', false) as is_active
+    from
+        deel_engage_plugin_installations
 )
-
-
--- Temporarily commenting this out due to mismatches between Deel's and Roots' engage tables. As we'll soon mandate every active Roots customer to link or create a Deel account, we'll revert this in the future
-
--- deel_engage_plugin_installations as (
---     select
---         pi.plugin_installation_id,
---         pi.organization_id,
---         p.app_id,
---         pi.plugin_id,
---         p.app_name,
---         case
---             when pi.install_status = 'GOO' then 'active'
---             when pi.install_status = 'CLO' then 'uninstalled'
---             when pi.install_status = 'TRI' then 'trial'
---             when pi.install_status = 'EXP' then 'expired'
---         end as status,
---         coalesce(status = 'active', false) as is_active
---     from
---         {{ ref('stg_deel_engage__plugin_installations') }} as pi
---         left join {{ ref('stg_deel_engage__plugins') }} as p
---             on p.plugin_id = pi.plugin_id
--- ),
-
--- final as (
---     select
---         de.plugin_installation_id,
---         de.organization_id,
---         de.plugin_id,
---         de.app_name,
---         de.status,
---         de.is_active,
---         r.created_at,
---         r.trial_ends_at,
---         r.last_sync_finished_at,
---         iff(de.status in ('expired', 'uninstalled'), r.last_sync_finished_at, null)::date as plugin_end_date
---     from
---         deel_engage_plugin_installations as de
---         left join roots_plugin_connections as r
---             on r.deel_organization_id = de.organization_id
---             and r.app_id = de.app_id
--- )
 
 select *
 from final

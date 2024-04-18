@@ -26,13 +26,13 @@ eor_worker_profiles as (
         profile.*,
         c.contract_id,
         c.contract_type_main
-    from {{ ref('stg_deel_public__contract') }} as c
-        left join {{ ref('stg_deel_public__eor_contracts') }} as eor
-            on c.contract_id = eor.contract_id
+    from worker_profiles as profile
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor2
-            on eor.employee_contract_id = eor2.employee_contract_id
-        left join worker_profiles as profile
-            on eor2.employee_profile_id = profile.profile_id
+            on profile.profile_id = eor2.employee_profile_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eor
+            on eor2.employee_contract_id = eor.employee_contract_id
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on eor.contract_id = c.contract_id
     where c.contract_type_main = 'eor' and profile.worker_profile_type = 'employee'
 ),
 
@@ -42,10 +42,10 @@ other_worker_profiles as (
         profile.*,
         c.contract_id,
         c.contract_type_main
-    from {{ ref('stg_deel_public__contract') }} as c
-        left join worker_profiles as profile
+    from worker_profiles as profile
+        left join {{ ref('stg_deel_public__contract') }} as c
             on c.contractor_profile_id = profile.profile_id
-    where c.contract_type_main != 'eor' and profile.worker_profile_type != 'employee'
+    where c.contract_type_main != 'eor' --and profile.worker_profile_type != 'employee'
 ),
 
 email_onboarded as (
@@ -57,8 +57,6 @@ email_onboarded as (
         current_step_completed_at is not null
     group by 1
 ),
-
-
 
 -- merging all worker profiles
 all_worker_profiles as (

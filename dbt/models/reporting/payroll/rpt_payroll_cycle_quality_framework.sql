@@ -205,7 +205,7 @@ payroll_rejected_events as (
         p.name,
         p.email,
         ide.job_title,
-        coalesce(p.email ilike '%deel.com', false) as was_rejected_by_deel
+        coalesce(p.email ilike '%deel.com%', false) as was_rejected_by_deel
     from {{ ref('stg_deel_employment__payroll_event_versions') }} as e
         left join {{ ref('stg_deel_public__profile') }} as p
             on e.rejected_by = p.user_id
@@ -623,7 +623,9 @@ quality_join as (
         er.last_chat_load_root_cause as contacted_root_cause,
         pcc.last_chat_load_root_cause as contacted_general_inquiry,
         qa.qa_type,
-        qa.flag_type
+        qa.flag_type,
+        row_number() over (partition by pc.payroll_legal_entity_id order by rpt.cycle_start_date asc) as cycle_order
+
     from quality as rpt
         left join payroll_process_status as p
             on
@@ -632,13 +634,13 @@ quality_join as (
         left join payroll_process_concat as cc
             on rpt.payroll_event_id = cc.payroll_event_id
         left join accuracy_status as a
-            on p.payroll_event_id = a.payroll_event_id
+            on rpt.payroll_event_id = a.payroll_event_id
         left join g2n_status as g2n
             on rpt.payroll_event_id = g2n.payroll_event_id
         left join last_pcc as pcc
-            on p.payroll_event_id = pcc.payroll_event_id
+            on rpt.payroll_event_id = pcc.payroll_event_id
         left join last_pcc_error as er
-            on p.payroll_event_id = er.payroll_event_id
+            on rpt.payroll_event_id = er.payroll_event_id
         left join qa_flags as qa
             on rpt.payroll_event_id = qa.payroll_event_id
         left join {{ ref('fact_payroll_cycles') }} as pc
@@ -668,7 +670,8 @@ final as (
         p.task_template_id,
         p.completed_by_email,
         p.completed_by_name,
-        p.completed_by_title
+        p.completed_by_title,
+        coalesce(q.cycle_order >= 3, false) as is_entity_mature
     from quality_join as q
         left join {{ ref('payroll_quality_drivers_mapping') }} as d
             on q.key_driver = d.key_driver

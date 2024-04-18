@@ -1,0 +1,317 @@
+version: 2
+
+models:
+  - name: int_ba_benefits
+    description:  |
+        Data Owner: Maciej Szturo
+        Analytics Engineer: Mikael Alafriz
+        Slack Channel ID: None
+        Dev Owner: Diego Segovia
+
+
+    columns:
+      - name: ba_contract_benefit_id
+        description: |
+          {{ doc("int_ba_benefits__ba_contract_benefit_id") }}
+
+      - name: client_selected_plan_id
+        description: |
+          {{ doc("int_ba_benefits__client_selected_plan_id") }}
+
+      - name: client_selected_provider_id
+        description: |
+          {{ doc("int_ba_benefits__client_selected_provider_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_ba_benefits__contract_id") }}
+
+      - name: employee_selected_plan_id
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_plan_id") }}
+
+      - name: employee_selected_provider_id
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_provider_id") }}
+
+      - name: offered_through_oe_id
+        description: |
+          {{ doc("int_ba_benefits__offered_through_oe_id") }}
+
+      - name: offered_through_qle_id
+        description: |
+          {{ doc("int_ba_benefits__offered_through_qle_id") }}
+
+      - name: benefit_class
+        description: |
+          {{ doc("int_ba_benefits__benefit_class") }}
+
+      - name: benefit_type
+        description: |
+          {{ doc("int_ba_benefits__benefit_type") }}
+
+      - name: client_contribution_type
+        description: |
+          {{ doc("int_ba_benefits__client_contribution_type") }}
+
+      - name: client_contribution_value
+        description: |
+          {{ doc("int_ba_benefits__client_contribution_value") }}
+
+      - name: client_dependent_contribution_type
+        description: |
+          {{ doc("int_ba_benefits__client_dependent_contribution_type") }}
+
+      - name: client_dependent_contribution_value
+        description: |
+          {{ doc("int_ba_benefits__client_dependent_contribution_value") }}
+
+      - name: client_employee_contribution_type
+        description: |
+          {{ doc("int_ba_benefits__client_employee_contribution_type") }}
+
+      - name: client_employee_contribution_value
+        description: |
+          {{ doc("int_ba_benefits__client_employee_contribution_value") }}
+
+      - name: client_max_contribution
+        description: |
+          {{ doc("int_ba_benefits__client_max_contribution") }}
+
+      - name: client_min_contribution
+        description: |
+          {{ doc("int_ba_benefits__client_min_contribution") }}
+
+      - name: client_period_contribution
+        description: |
+          {{ doc("int_ba_benefits__client_period_contribution") }}
+
+      - name: client_selected_plan_description
+        description: |
+          {{ doc("int_ba_benefits__client_selected_plan_description") }}
+
+      - name: client_selected_plan_name
+        description: |
+          {{ doc("int_ba_benefits__client_selected_plan_name") }}
+
+      - name: client_selected_plan_policy_number
+        description: |
+          {{ doc("int_ba_benefits__client_selected_plan_policy_number") }}
+
+      - name: client_selected_plan_price_period
+        description: |
+          {{ doc("int_ba_benefits__client_selected_plan_price_period") }}
+
+      - name: client_selected_provider_billing_period_rule
+        description: |
+          {{ doc("int_ba_benefits__client_selected_provider_billing_period_rule") }}
+
+      - name: client_selected_provider_currency
+        description: |
+          {{ doc("int_ba_benefits__client_selected_provider_currency") }}
+
+      - name: client_selected_provider_eligibility_rule
+        description: |
+          {{ doc("int_ba_benefits__client_selected_provider_eligibility_rule") }}
+
+      - name: client_selected_provider_eligibility_value
+        description: |
+          {{ doc("int_ba_benefits__client_selected_provider_eligibility_value") }}
+
+      - name: client_selected_provider_name
+        description: |
+          {{ doc("int_ba_benefits__client_selected_provider_name") }}
+
+      - name: client_total_contribution
+        description: |
+          {{ doc("int_ba_benefits__client_total_contribution") }}
+
+      - name: confirmed_end_date_dd_mm_yyyy
+        description: |
+          {{ doc("int_ba_benefits__confirmed_end_date_dd_mm_yyyy") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_ba_benefits__contract_type") }}
+
+      - name: contribution_period
+        description: |
+          {{ doc("int_ba_benefits__contribution_period") }}
+
+      - name: cover_all
+        description: |
+          {{ doc("int_ba_benefits__cover_all") }}
+
+      - name: cover_dependents
+        description: |
+          {{ doc("int_ba_benefits__cover_dependents") }}
+
+      - name: coverage_group
+        description: |
+          {{ doc("int_ba_benefits__coverage_group") }}
+
+      - name: dependents_coverage_cost
+        description: |
+          {{ doc("int_ba_benefits__dependents_coverage_cost") }}
+
+      - name: does_allow_dependents
+        description: |
+          {{ doc("int_ba_benefits__does_allow_dependents") }}
+
+      - name: employee_age
+        description: |
+          {{ doc("int_ba_benefits__employee_age") }}
+
+      - name: employee_contribution_type
+        description: |
+          {{ doc("int_ba_benefits__employee_contribution_type") }}
+
+      - name: employee_contribution_value
+        description: |
+          {{ doc("int_ba_benefits__employee_contribution_value") }}
+
+      - name: employee_coverage_cost
+        description: |
+          {{ doc("int_ba_benefits__employee_coverage_cost") }}
+
+      - name: employee_gender
+        description: |
+          {{ doc("int_ba_benefits__employee_gender") }}
+
+      - name: employee_max_contribution
+        description: |
+          {{ doc("int_ba_benefits__employee_max_contribution") }}
+
+      - name: employee_min_contribution
+        description: |
+          {{ doc("int_ba_benefits__employee_min_contribution") }}
+
+      - name: employee_period_contribution
+        description: |
+          {{ doc("int_ba_benefits__employee_period_contribution") }}
+
+      - name: employee_selected_benefit_type
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_benefit_type") }}
+
+      - name: employee_selected_plan_description
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_plan_description") }}
+
+      - name: employee_selected_plan_name
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_plan_name") }}
+
+      - name: employee_selected_plan_policy_number
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_plan_policy_number") }}
+
+      - name: employee_selected_provider_currency
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_provider_currency") }}
+
+      - name: employee_selected_provider_name
+        description: |
+          {{ doc("int_ba_benefits__employee_selected_provider_name") }}
+
+      - name: employee_total_contribution
+        description: |
+          {{ doc("int_ba_benefits__employee_total_contribution") }}
+
+      - name: has_admin_benefit_change
+        description: |
+          {{ doc("int_ba_benefits__has_admin_benefit_change") }}
+
+      - name: has_employee_disability
+        description: |
+          {{ doc("int_ba_benefits__has_employee_disability") }}
+
+      - name: is_employee_tobacco_user
+        description: |
+          {{ doc("int_ba_benefits__is_employee_tobacco_user") }}
+
+      - name: is_hsa_compatible
+        description: |
+          {{ doc("int_ba_benefits__is_hsa_compatible") }}
+
+      - name: is_insurer_list_3_months
+        description: |
+          {{ doc("int_ba_benefits__is_insurer_list_3_months") }}
+
+      - name: provider_country
+        description: |
+          {{ doc("int_ba_benefits__provider_country") }}
+
+      - name: provider_custom_status
+        description: |
+          {{ doc("int_ba_benefits__provider_custom_status") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("int_ba_benefits__rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("int_ba_benefits__status") }}
+
+      - name: total_period_contribution
+        description: |
+          {{ doc("int_ba_benefits__total_period_contribution") }}
+
+      - name: benefit_enrollment_window_ends_at
+        description: |
+          {{ doc("int_ba_benefits__benefit_enrollment_window_ends_at") }}
+
+      - name: benefit_enrollment_window_starts_at
+        description: |
+          {{ doc("int_ba_benefits__benefit_enrollment_window_starts_at") }}
+
+      - name: billing_ended_at
+        description: |
+          {{ doc("int_ba_benefits__billing_ended_at") }}
+
+      - name: coverage_start_at
+        description: |
+          {{ doc("int_ba_benefits__coverage_start_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_ba_benefits__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("int_ba_benefits__deleted_at") }}
+
+      - name: end_at
+        description: |
+          {{ doc("int_ba_benefits__end_at") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("int_ba_benefits__ended_at") }}
+
+      - name: enrolled_at
+        description: |
+          {{ doc("int_ba_benefits__enrolled_at") }}
+
+      - name: first_billing_at
+        description: |
+          {{ doc("int_ba_benefits__first_billing_at") }}
+
+      - name: is_admin_benefit_change_pre_contract_start_date
+        description: |
+          {{ doc("int_ba_benefits__is_admin_benefit_change_pre_contract_start_date") }}
+
+      - name: start_at
+        description: |
+          {{ doc("int_ba_benefits__start_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_ba_benefits__updated_at") }}
+
+      - name: total_annual_contribution
+        description: |
+          {{ doc("int_ba_benefits__total_annual_contribution") }}
+
+

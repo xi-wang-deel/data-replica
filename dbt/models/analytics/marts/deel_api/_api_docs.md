@@ -1,9 +1,9 @@
 # fact_api_org_monthly_activity
 
 {% docs fact_api_org_monthly_activity %}
-**Data Owner**: Kadir Senkaya, Connectivity & Fintech
-**Slack Channel ID**: C05BE04PLTF
-**Dev Owner**: API
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Esteban Canela, API  
 **Model description**: This table returns active months organizations using API. One row per organization_id per month.  
 Active implies that organization is actively using Deel API or has a webhook subscription in a given month.
 {% enddocs %}
@@ -24,6 +24,7 @@ Active usage implies that organization making at least 1 post, patch, put or del
 {% enddocs %}
 
 # fact_api_org_daily_activity
+
 {% docs fact_api_org_daily_activity__resource %}
 platform resource the request is using
 {% enddocs %}
@@ -92,4 +93,20 @@ count monthly distinct worker id; worker id is defined as the first string betwe
 
 {% docs fact_api_org_daily_activity__count_monthly_distinct_gp_worker_id %}
 count monthly distinct worker id; worker id is defined as the first string between the two "/ /" after /workers. E.g. /rest/v1/gp/workers/{worker_id}/payslips
+{% enddocs %}
+
+{% docs fact_api_org_daily_activity__request_type %}
+Type of API request. Can be one of:
+- `direct`: request made without an OAuth client id
+- `indirect`: request made with an OAuth client id
+- `internal`: request having the internal header or internal endpoint
+{% enddocs %}
+
+# fact_webhook_events
+
+{% docs fact_webhook_events %}
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Esteban Canela, API  
+**Model description**: This model returns webhook events, one row per event. Every webhook subscription by the client results in Deel sending events to the url in webhook subscription.
 {% enddocs %}

@@ -126,6 +126,41 @@ seeds:
 ```
 </details>
 
+### Snapshot Documentation
+Snapshots should be documented in `dbt/snapshots/[schema]/[file_name].yml` per snapshot, such as  `dbt/snapshots/deel_mobility/applications.yml`.
+
+All fields should be documented in a single `_[schema]_docs.md` file per schema, such as `_deel_mobility_docs.md`.
+
+<details>
+<summary>Example</summary>
+
+```
+version: 2
+
+snapshots:
+  - name: deel_mobility__applications_snapshot
+    description: |
+      Data Owner: [Data Owner], [Data Team Vertical]
+
+      DEV Owner: [DEV Owner], [DEV Team]
+
+      Model Description: This snapshot is for tracking historical logs from our deel_mobility.applications data source.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_applications__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_mobility_profiles__profile_id") }}
+```
+</details>
+
 ## Testing
 
 Basic assumptions should be tested as early as the staging files. Where the data can only have a certain set of values, have tests deployed for that. Tests should raise an error, or warning, if we receive unexpected values.

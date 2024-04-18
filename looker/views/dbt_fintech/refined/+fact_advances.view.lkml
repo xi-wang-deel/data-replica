@@ -8,7 +8,7 @@ view: +fact_advances {
 
 ## Owner: Bohdan Karasov
 ## Created date: 03/14/24
-## Updated date: 03/14/24
+## Updated date: 04/03/24
 ## Description: Table which stores all Deel Advance requests and their current status.
 
 ##################
@@ -86,6 +86,21 @@ view: +fact_advances {
         end ;;
   }
 
+  dimension_group: return_after_first_approved{
+    group_label: "7) Retention Dimensions"
+    type: duration
+    sql_start: ${dim_advance_user.first_approved_raw} ;;
+    sql_end: ${created_raw} ;;
+    description: "Calculates the difference beetween first approved created date advance and all following created dates"
+  }
+
+  dimension: is_lost_advance {
+    group_label: "5) Booleans"
+    type: yesno
+    sql: ${status} = 'lost' or (${status} = 'overdue' and ${days_in_overdue} >= 17) ;;
+    description: "Custom definition agreed w/ Advances team for the los advance: status = lost or in status = overdue for >= 17 days"
+  }
+
 #}
 
 #################
@@ -106,8 +121,9 @@ view: +fact_advances {
   measure: count_advance_lost {
     type: count_distinct
     group_label: "1) General Measures"
-    sql:  case when ${status} = 'lost' or (${status} = 'overdue' and ${days_in_overdue} >= 17) then ${advance_id} end ;;
+    sql:  ${advance_id};;
     drill_fields: [detail*]
+    filters: [is_lost_advance: "yes"]
     description: "The number of advances with status = lost or in status = overdue for >= 17 days"
   }
 
@@ -272,24 +288,24 @@ view: +fact_advances {
     group_label: "2) Revenue Measures"
     type: sum
     sql: case
-          when ${status} not in ('new', 'pending', 'declined') then ${discount_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${discount_amount} + ifnull(${fx_revenue_usd},0)
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [detail*]
-    description: "Amount of projected revenue"
+    description: "Amount of projected revenue (discount amount + fx revenue)"
   }
 
   measure: total_actual_discount_revenue_amount {
     group_label: "2) Revenue Measures"
     type: sum
     sql: case
-          when ${status} in ('paid') then ${discount_amount}
+          when ${repayment_amount} - ${advance_amount} > 0 then ${repayment_amount} - ${advance_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [detail*]
-    description: "The sum of discount amount where status = paid"
+    description: "The sum of repaid discount amount"
   }
 
   measure: total_purchased_amount_paid {
@@ -297,35 +313,35 @@ view: +fact_advances {
     type: sum
     sql: case
           when ${status} = 'paid' then ${purchased_amount}
-          else 0
+          else coalesce(${repayment_amount}, 0)
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [detail*]
-    description: "The sum of purchased amount where status = paid"
+    description: "The sum of repaid purchased amount"
   }
 
-  measure: total_purchased_amount_active_overdue {
+  measure: total_purchased_amount_active {
     group_label: "1) General Measures"
     type: sum
     sql: case
-          when ${status} in ('active', 'overdue') then ${purchased_amount}
+          when ${status} in ('active') then ${purchased_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [detail*]
-    description: "The sum of purchased amount where status = active or overdue"
+    description: "The sum of purchased amount where status = active"
   }
 
   measure: total_purchased_amount_overdue {
     group_label: "1) General Measures"
     type: sum
     sql: case
-          when ${status} in ('overdue') then ${purchased_amount}
+          when ${status} in ('overdue') then ${purchased_amount} - ${repayment_amount}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [detail*]
-    description: "The sum of purchased amount where status = overdue"
+    description: "The sum of purchased amount where status = overdue minus repaid amount"
   }
 
   measure: total_purchased_amount_paid_late {
@@ -372,7 +388,7 @@ view: +fact_advances {
     type: sum
     group_label: "3) Repayments Measures"
     sql: case
-          when ${status} in ('lost')
+          when ${status} in ('lost') or (${status} = 'overdue' and ${days_in_overdue} >= 17)
             then ${advance_amount} - ${repayment_amount}
           else 0
         end;;
@@ -436,7 +452,7 @@ view: +fact_advances {
     sql:  ${contractor_id} ;;
     filters: [is_new_paying_advance_user: "yes"]
     drill_fields: [detail*]
-    description: "The number of users who paid their 1st advance"
+    description: "The number of users who took not fee-free advance the 1st time"
   }
 
   measure: avg_days_to_repay_since_withdrawn {

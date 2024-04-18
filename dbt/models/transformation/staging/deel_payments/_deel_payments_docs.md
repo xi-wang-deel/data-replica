@@ -182,7 +182,10 @@ Primary key
 {% enddocs %}
 
 {% docs stg_deel_payments__payment__client_ref %}
-References the transaction.id and withdrawal.internal_tx_id from public schema, or transfers.client_ref from treasury schema.
+References:
+* `public.transaction.id` and `public.withdrawal.internal_tx_id` (i.e. a transaction id)
+* or `treasury.transfers.client_ref` when `payments.method.client_type = TREASURY_V1`
+* or `payments_admin.payment_request_parts.request_id` when `payments.method.client_type = GP_V2`
 {% enddocs %}
 
 {% docs stg_deel_payments__payment__provider_ref %}

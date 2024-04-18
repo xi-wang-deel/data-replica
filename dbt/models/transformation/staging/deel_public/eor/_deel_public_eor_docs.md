@@ -562,6 +562,10 @@ Months left to accrue
 {% docs deel_public_eor__eors_is_countersign_enabled %}
 {% enddocs %}
 
+{% docs deel_public_eor__eors_is_deel_or_affiliate %}
+is_deel = true or is_affiliate = true
+{% enddocs %}
+
 {% docs deel_public_eor__eors_payment_due_day %}
 {% enddocs %}
 
@@ -746,5 +750,10 @@ Names for employee, EOR, Organization, and Legal Entity that are used for valida
 
 {% docs stg_deel_public__eor_quote_validation_logs__expires_at %}
 When the data expires, i.e. is removed from Production data
+{% enddocs %}
+
+# I9 Sections 1
+{% docs stg_deel_public__i9_sections_1__reviewer_id %}
+Unique Identifier of the user who reviewed the document. Links to the user_id.
 {% enddocs %}
 

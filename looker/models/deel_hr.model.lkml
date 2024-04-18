@@ -70,7 +70,7 @@ explore: time_off_requests {
   join: fact_contracts {
     type: left_outer
     relationship: one_to_one
-    fields: [fact_contracts.contract_oid, fact_contracts.contract_type, fact_contracts.admin_dash_link, fact_contracts.client_profile_id, fact_contracts.contract_type_group, fact_contracts.country, fact_contracts.effective_date_date, fact_contracts.employee_or_contractor_name]
+    fields: [fact_contracts.contract_oid, fact_contracts.contract_type, fact_contracts.admin_dash_link, fact_contracts.client_profile_id, fact_contracts.contract_type_group, fact_contracts.country, fact_contracts.effective_date_date, fact_contracts.worker_name]
     #JOIN TO BE CHANGED
     sql_on: ${dim_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
   }

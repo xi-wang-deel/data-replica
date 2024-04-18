@@ -28,6 +28,14 @@ total_processing_time as (
     group by 1
 ),
 
+client_confirmation_datetime as (
+    select distinct
+        termination_details_id,
+        created_at as client_confirmed_at
+    from {{ ref('int_hris_termination_step_duration') }}
+    where action = 'CLIENT_CONFIRMED'
+),
+
 prm as (
     select
         termination_details_id,
@@ -80,24 +88,27 @@ final as (
         t.effective_from,
         t.created_at,
         t.last_date_of_work,
-        t.desired_end_date
+        t.desired_end_date,
+        ccd.client_confirmed_at
 
         -- Semi-structured data
 
     from
         {{ ref('stg_deel_public__hris_termination_details') }} as t
         left join {{ ref('stg_deel_public__hris_termination_checks') }} as htc
-            on htc.termination_details_id = t.termination_id
+            on t.termination_id = htc.termination_details_id
         left join prm
-            on prm.termination_details_id = t.termination_id
+            on t.termination_id = prm.termination_details_id
         left join total_processing_time as tpt
-            on tpt.termination_details_id = t.termination_id
+            on t.termination_id = tpt.termination_details_id
         left join {{ ref('stg_deel_public__hris_termination_severance_requests') }} as tsr
-            on tsr.termination_details_id = t.termination_id
+            on t.termination_id = tsr.termination_details_id
         left join {{ ref('stg_deel_public__hris_termination_reasons') }} as htr
-            on htr.termination_reason_id = t.termination_reason_id
+            on t.termination_reason_id = htr.termination_reason_id
         left join time_to_submit_termination_request as tstr
-            on tstr.termination_details_id = t.termination_id
+            on t.termination_id = tstr.termination_details_id
+        left join client_confirmation_datetime as ccd
+            on t.termination_id = ccd.termination_details_id
 )
 
 select *

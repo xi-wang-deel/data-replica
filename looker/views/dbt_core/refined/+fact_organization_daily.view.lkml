@@ -285,7 +285,7 @@ view: +fact_organization_daily {
     group_label: "Deel HR Measures"
     description: "Count of Workflows feature used per date"
     type: sum
-    sql: ${TABLE}.count_workflows ;;
+    sql: ${TABLE}.count_workflows_used ;;
   }
 
   measure: count_custom_fields {
@@ -381,6 +381,14 @@ view: +fact_organization_daily {
     type: count_distinct
     sql: ${organization_id} ;;
     filters: [is_hr_habit_active_on_date: "Yes"]
+  }
+
+  measure: count_organizations_feature_active_on_date {
+    group_label: "Deel HR Measures"
+    description: "Count of Organizations which had any of the Deel HR features used on a given date"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [is_deel_hr_feature_active_on_date: "Yes"]
   }
 
 

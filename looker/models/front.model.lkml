@@ -33,4 +33,10 @@ explore: front_deel__messages {
     sql_on: ${front_deel__teammates.teammate_id} = coalesce(${front_deel__conversations.teammate_id}, ${front_deel__conversations.most_frequent_message_author_id}) ;;
     relationship: many_to_one
   }
+  join: front_deel__onboarding_cases {
+    view_label: "Front Onboarding Cases"
+    type: left_outer
+    sql_on: ${front_deel__messages.onboarding_case_id} = ${front_deel__onboarding_cases.onboarding_case_id} ;;
+    relationship: many_to_one
+  }
 }

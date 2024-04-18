@@ -54,6 +54,10 @@ mountain as (
     select * from {{ ref('int_paid_platforms_mountain') }}
 ),
 
+stackadapt as (
+    select * from {{ ref('int_paid_platforms_stackadapt') }}
+),
+
 unioned as (
     select * from bing
     union all
@@ -78,6 +82,8 @@ unioned as (
     select * from mvfglobal
     union all
     select * from mountain
+    union all
+    select * from stackadapt
 ),
 
 aggregated as (

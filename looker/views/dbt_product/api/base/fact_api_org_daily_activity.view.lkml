@@ -3,7 +3,7 @@ view: fact_api_org_daily_activity {
     -- if dev -- dev_analytics.dbt_deel_api.fact_api_org_daily_activity
     -- if prod -- analytics.dbt_deel_api.fact_api_org_daily_activity
     ;;
-    
+
 ##################
 #---VIEW ADMIN---#
 ##################
@@ -26,7 +26,8 @@ view: fact_api_org_daily_activity {
   set: detail {
     fields: [organization_id,
       resource,
-      api_version
+      api_version,
+      request_type
     ]
   }
 
@@ -69,6 +70,15 @@ view: fact_api_org_daily_activity {
     type: string
     sql: ${TABLE}.api_version ;;
     description: "the api version used e.g. v1, v2, etc"
+  }
+
+  dimension: request_type {
+    type: string
+    sql: ${TABLE}.request_type ;;
+    description: "Type of API request. Can be one of:
+direct: request made without an OAuth client id,
+indirect: request made with an OAuth client id,
+internal: request having the internal header or internal endpoint"
   }
 
   dimension: pk {
@@ -216,7 +226,7 @@ view: fact_api_org_daily_activity {
     drill_fields: [detail*]
   }
 
-  measure: toal_post_requests {
+  measure: total_post_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_post} ;;
@@ -224,7 +234,7 @@ view: fact_api_org_daily_activity {
     drill_fields: [detail*]
   }
 
-  measure: toal_patch_requests {
+  measure: total_patch_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_patch} ;;
@@ -232,7 +242,7 @@ view: fact_api_org_daily_activity {
     drill_fields: [detail*]
   }
 
-  measure: toal_delete_requests {
+  measure: total_delete_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_delete} ;;
@@ -240,7 +250,7 @@ view: fact_api_org_daily_activity {
     drill_fields: [detail*]
   }
 
-  measure: toal_put_requests {
+  measure: total_put_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_put} ;;
@@ -248,7 +258,7 @@ view: fact_api_org_daily_activity {
     drill_fields: [detail*]
   }
 
-  measure: toal_get_requests {
+  measure: total_get_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_get} ;;
@@ -256,7 +266,7 @@ view: fact_api_org_daily_activity {
     drill_fields: [detail*]
   }
 
-  measure: toal_requests {
+  measure: total_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_post} + ${count_patch} + ${count_delete} + ${count_put} + ${count_get} ;;

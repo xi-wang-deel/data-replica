@@ -42,7 +42,7 @@
             ct.contract_termination_id as tech_id,
             fc.contract_oid,
             fc.country,
-            fc.contractor_profile_id,
+            fc.worker_profile_id as contractor_profile_id,
             ct.termination_reason,
             fc.completion_date,
             ct.is_addressable,
@@ -158,6 +158,25 @@
             prev_org_churn_month
         from {{ ref('churn_and_retention') }}
         where organization_activity_type = 'return after churn'
+    ),
+
+    accounting_integration_pending as (
+        select
+            organization_id,
+            creator_profile_id as profile_id,
+            integration_id as tech_id,
+            integration_name,
+            integration_status,
+            integration_category,
+            integration_created_at
+        from {{ ref('stg_deel_accounting__tmp_integrations') }}
+        where
+            integration_status = 'ready'
+            and is_auto_sync_enabled = false -- checks that all 3 product types (eor, ic & shield) have flag set to disabled
+            and integration_created_at >= current_date - interval '2 days'
+	        and integration_created_at <= current_date - interval '1 day'
+            and is_fivetran_deleted = false
+
     ),
 
     -----------------------
@@ -561,6 +580,23 @@
                 'Previous Churn Month', ocr.prev_org_churn_month
             ) as meta_data
         from organization_churn_and_return as ocr
+
+        union all
+
+        select
+            'Accounting Integration Configuration Pending' as event,
+            current_timestamp as timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
+            object_construct(
+                'Integration Name', integration_name,
+                'Integration Status', integration_status,
+                'Integration Category', integration_category,
+                'Integration Creation Timestamp', integration_created_at
+            ) as meta_data
+        from accounting_integration_pending
     )
 
     select

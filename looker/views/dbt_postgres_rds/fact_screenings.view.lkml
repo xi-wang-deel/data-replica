@@ -208,21 +208,21 @@ view: fact_screenings {
   measure: pct_verified {
     type: number
     label: "% Verified"
-    sql: ${count_verified}/${count} ;;
+    sql: div0(${count_verified},${count}) ;;
     drill_fields: [details*]
   }
 
   measure: pct_trusted {
     type: number
     label: "% Trusted"
-    sql: ${count_trusted}/${count} ;;
+    sql: div0(${count_trusted},${count}) ;;
     drill_fields: [details*]
   }
 
   measure: pct_suspected {
     type: number
     label: "% Suspected"
-    sql: ${count_suspected}/${count} ;;
+    sql: div0(${count_suspected},${count}) ;;
     drill_fields: [details*]
   }
 

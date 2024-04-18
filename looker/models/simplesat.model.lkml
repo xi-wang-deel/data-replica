@@ -1,12 +1,15 @@
 connection: "snowflake_analytics"
 
-include: "../views/dbt_simplesat/base/*.view.lkml"
-include: "../views/dbt_simplesat/refined/*.view.lkml"
+# Standard includes
+include: "../views/dbt_simplesat/*/*.view.lkml"
+
+# Specific includes, order alphabetically
+include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/fact_contracts.view.lkml"
-include: "../views/dbt_zendesk/base/*.view.lkml"
-include: "../views/dbt_zendesk/refined/*.view.lkml"
+include: "../views/dbt_zendesk/base/tickets.view.lkml"
+include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -18,48 +21,44 @@ explore: simplesat_hrx_nps_surveys {
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_simplesat/explore_hrx_nps_surveys.md"
   from: simplesat_hrx_nps_surveys
   join:  dim_profile {
+    view_label: "Profile"
     type: left_outer
-    sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${dim_profile.email} ;;
+    sql_on: ${simplesat_hrx_nps_surveys.profile_id} = ${dim_profile.profile_id} ;;
     relationship: many_to_one
-  }
-
-  join: users {
-    view_label: ""
-    from: users
-    type: left_outer
-    sql_on: ${users.email} = ${dim_profile.email} ;;
-    relationship: many_to_one
-    fields: [users.email]
   }
 
   join: tickets {
+    view_label: "Zendesk Tickets"
     from: tickets
     type: left_outer
-    sql_on: ${tickets.requester_id} = ${users.id} ;;
+    sql_on: ${tickets.requester_id} = ${simplesat_hrx_nps_surveys.zd_user_id} ;;
     relationship: many_to_one
-    fields: [tickets.ticket_link, tickets.created_date, tickets.via_channel, tickets.custom_root_cause_support, tickets.domain, tickets.domain_product_team, tickets.count, tickets.HRX_daily_tasks, tickets.side_escalated_tickets, tickets.recipient, tickets.subject, tickets.agent_csat_score]
-  }
-
-  join: fact_contracts {
-    from:  fact_contracts
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_profile.profile_id} = ${fact_contracts.contractor_profile_id} ;;
+    fields: [tickets.ticket_link, tickets.created_date, tickets.via_channel, tickets.custom_root_cause_support, tickets.domain, tickets.domain_product_team, tickets.count, tickets.HRX_daily_tasks, tickets.side_escalated_tickets, tickets.recipient, tickets.subject]
   }
 
   join: organization {
     from: dim_organization
     type: left_outer
-    sql_on: ${fact_contracts.organization_id} = ${organization.id} ;;
+    sql_on: ${simplesat_hrx_nps_surveys.organization_id} = ${organization.id} ;;
     relationship: many_to_one
   }
 
-  join: client {
-    from:  dim_profile
+ join: fact_contracts {
+   from:  fact_contracts
+   type: left_outer
+   relationship: many_to_one
+   sql_on: ${simplesat_hrx_nps_surveys.contract_id} = ${fact_contracts.contract_id} ;;
+ }
+
+  join: account_owner_direct_manager {
+    from:  dim_deel_org_chart_relationships
+    view_label: "Organization"
     type: left_outer
-    relationship: many_to_one
-    sql_on: ${client.profile_id} = ${fact_contracts.client_profile_id} ;;
+    relationship: many_to_many
+    sql_on:  ${account_owner_direct_manager.child_profile_work_email} = ${organization.account_owner_email};;
+    fields: [custom_label_manager_email, custom_label_manager_name]
   }
+
 }
 
 # VALUE FORMATS

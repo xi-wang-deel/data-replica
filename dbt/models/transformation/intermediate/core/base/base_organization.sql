@@ -367,6 +367,15 @@ daily_digest_active as (
             on organiz.organization_id = settings.organization_id
 ),
 
+engage_active_apps as (
+    select
+        organization_id,
+        listagg(distinct app_name, ', ') as engage_apps_active_list
+    from {{ ref('int_deel_engage_plugin_connections') }}
+    where is_active = true
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -430,6 +439,7 @@ final as (
         salesforce_accounts.sf_onboarding_status,
         salesforce_accounts.sf_stage,
         org.eor_early_invoice_currency,
+        eaa.engage_apps_active_list,
 
         -- Numbers
         lepo.count_entities,
@@ -603,6 +613,8 @@ final as (
             on org.organization_id = iomt.organization_id
         left join daily_digest_active as dd_settings
             on org.organization_id = dd_settings.organization_id
+        left join engage_active_apps as eaa
+            on org.organization_id = eaa.organization_id
 )
 
 select *

@@ -11,9 +11,10 @@ with client_for_contractor_pay_ins as (
     select
         tr.transaction_id,
         cont.client_profile_id as client_id,
-        cont.contractor_profile_id as contractor_id,
+        cont.worker_profile_id as contractor_id,
         cont.contract_oid,
         cont.organization_id,
+        cont.client_email,
         tr.invoice_id,
         tr.amount_usd,
         tr.created_at,
@@ -23,14 +24,15 @@ with client_for_contractor_pay_ins as (
         {{ ref('fact_transactions') }} as tr
         left join {{ ref('int_contracts') }} as cont
             on tr.contract_id = cont.contract_id
-        left join {{ ref('dim_profile') }} as prof
-            on tr.profile_id = prof.profile_id
+        left join {{ ref('dim_profile') }} as profco
+            on tr.profile_id = profco.profile_id
         left join {{ ref('dim_organization') }} as dorg
             on cont.organization_id = dorg.organization_id
     where
         tr.transaction_type = 'pay_in'
-        and prof.profile_type = 'contractor'
-        and prof.domain not in ('deel', 'letsdeel')
+        and profco.profile_type = 'contractor'
+        and profco.domain not in ('deel', 'letsdeel')
+        and cont.client_domain not in ('deel', 'letsdeel')
 ),
 
 client_for_contractor_pay_ins_last_month as (
@@ -194,11 +196,13 @@ lifetime_medians as (
 admin_tags as (
     select
         profile_id,
-        coalesce(lower(tag_name) = 'tm-safe', false) as is_safe,
-        coalesce(lower(tag_name) = 'tm-monitor', false) as is_monitor
+        max(coalesce(lower(tag_name) = 'tm-safe', false)) as is_safe,
+        max(coalesce(lower(tag_name) = 'tm-monitor', false)) as is_monitor,
+        max(coalesce(lower(tag_name) = 'deeler', false)) as is_deeler
     from
         {{ ref('product_admin_tags') }}
     where profile_id is not null
+    group by profile_id
 )
 
 select
@@ -212,6 +216,7 @@ select
     mai.company_size_segment,
     mai.cs_customer_tier,
     mai.is_one_off,
+    mai.client_email,
     coalesce(adtco.is_safe, false) as is_contractor_safe,
     coalesce(adtco.is_monitor, false) as is_contractor_monitor,
     coalesce(adtcl.is_safe, false) as is_client_safe,
@@ -262,3 +267,5 @@ from client_for_contractor_pay_ins_last_month as mai
         on mai.contractor_id = adtco.profile_id
     left join admin_tags as adtcl
         on mai.client_id = adtcl.profile_id
+where
+    coalesce(adtcl.is_deeler, false) = false

@@ -7,11 +7,12 @@ from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 class CustomSnowflakeOperator(BaseOperator):
 
-    def __init__(self, sql: str, script_type: str, **kwargs):
+    def __init__(self, sql: str, script_type: str, role: str = None, **kwargs):
         super().__init__(**kwargs)
 
         self.script_type = script_type
         self.query = sql
+        self.role = role
 
     def execute(self, context) -> None:
         if self.script_type == "xcom":
@@ -26,6 +27,8 @@ class CustomSnowflakeOperator(BaseOperator):
 
         if self.query:
             with snowflake_connection() as con:
+                if self.role:
+                    con.cursor().execute(f"use role {self.role}")
                 for qry in self.query.split(";"):
                     print(qry)
                     con.cursor().execute(qry)
