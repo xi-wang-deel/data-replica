@@ -285,7 +285,7 @@ view: +fact_organization_daily {
     group_label: "Deel HR Measures"
     description: "Count of Workflows feature used per date"
     type: sum
-    sql: ${TABLE}.count_workflows ;;
+    sql: ${TABLE}.count_workflows_used ;;
   }
 
   measure: count_custom_fields {
