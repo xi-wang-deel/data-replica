@@ -9,7 +9,7 @@ from airflow.operators.python import PythonOperator
 from deel_custom_packages.utils.slack_utils import slack_alert
 from deel_custom_packages.utils.snowflake_utils import execute_query
 
-DB_LIST = ["TRANSFORMATION", "ANALYTICS", "OUTBOUND_INTEGRATIONS"]
+DB_LIST = ["TRANSFORMATION", "ANALYTICS", "OUTBOUND_INTEGRATIONS", "PEOPLE_ANALYTICS"]
 
 
 def get_individual_dev_environment_prefixes(**ti):
@@ -56,7 +56,11 @@ def generate_individual_dev_environment(prefix: str, db: str):
         prefix = "sand_" + prefix
     if not prefix.lower().endswith("_"):
         prefix += "_"
-
+    role = (
+        "people_analytics_developer"
+        if db.lower() == "people_analytics"
+        else "developer"
+    )
     logging.info(f"Generating {prefix + db}...")
 
     main_query = f"""
@@ -67,11 +71,12 @@ def generate_individual_dev_environment(prefix: str, db: str):
         use warehouse dev;
         create or replace database IDENTIFIER($dev_env) clone IDENTIFIER($db);
 
-        grant usage on database IDENTIFIER($dev_env) to role developer;
-        grant ownership on all schemas in database IDENTIFIER($dev_env) to role developer revoke current grants;
-        grant ownership on all tables in database IDENTIFIER($dev_env) to role developer revoke current grants;
-        grant ownership on all views in database IDENTIFIER($dev_env) to role developer revoke current grants;
-        grant ownership on all functions in database IDENTIFIER($dev_env) to role developer revoke current grants;
+        grant usage on database IDENTIFIER($dev_env) to role {role};
+        grant create schema on database IDENTIFIER($dev_env) to role {role};
+        grant ownership on all schemas in database IDENTIFIER($dev_env) to role {role} revoke current grants;
+        grant ownership on all tables in database IDENTIFIER($dev_env) to role {role} revoke current grants;
+        grant ownership on all views in database IDENTIFIER($dev_env) to role {role} revoke current grants;
+        grant ownership on all functions in database IDENTIFIER($dev_env) to role {role} revoke current grants;
     """
 
     reporter_grants = """
@@ -89,7 +94,7 @@ def generate_individual_dev_environment(prefix: str, db: str):
     # TODO: Review this, Reporter has permisisons on all DEV_ dbs. Should this happen?
     if db.lower() == "analytics":
         main_query += reporter_grants
-    query_list = [query for query in main_query.split(";")[0:-1]]
+    query_list = [query for query in main_query.split(";") if query]
     execute_query(query=query_list)
 
 
@@ -127,6 +132,11 @@ for prefix in configs.get("prefixes", []):
     group_name = f"{prefix}_dbs"
     with TaskGroup(dag=dag, group_id=group_name) as tg:
         for db in configs.get("databases", []):
+
+            # TODO: Rework this DAG and take this info from the snowflake.account_usage.grants_to_users view.
+            if prefix.lower() != "elijahe" and db == "people_analytics":
+                continue
+
             task_name = f"generate_{prefix}_{db}"
             PythonOperator(
                 dag=dag,
