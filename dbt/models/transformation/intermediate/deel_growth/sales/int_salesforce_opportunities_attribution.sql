@@ -30,11 +30,10 @@ opportunities as (
         stage_name,
         product_code_list,
         case
-            when qualifying_source_category = 'Inbound Marketing Direct' then 'Inbound Marketing Direct'
+            when qualifying_source_category in ('Inbound Marketing Direct', 'Inbound Marketing Influenced Demo') then 'Inbound Marketing Direct'
             when
                 qualifying_source_category in (
-                    'Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo',
-                    'Inbound Marketing Influenced Demo with Evidence'
+                    'Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence'
                 ) then 'Inbound Marketing Influenced'
         end as qualifying_source_category,
         opportunity_created_at,
