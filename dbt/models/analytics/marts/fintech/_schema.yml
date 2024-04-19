@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_advances
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -254,7 +254,7 @@ models:
 
   - name: fact_advance_eligibility_intervals
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -361,7 +361,7 @@ models:
 
   - name: dim_advance_user
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 

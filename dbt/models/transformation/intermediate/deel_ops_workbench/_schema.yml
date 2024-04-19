@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_ops_workbench_tasks
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -145,7 +145,7 @@ models:
 
   - name: int_ops_workbench_custom_fields
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 

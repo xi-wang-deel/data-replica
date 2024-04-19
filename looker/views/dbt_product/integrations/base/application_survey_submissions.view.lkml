@@ -13,7 +13,7 @@ view: application_survey_submissions {
 ## Owner:'BOHDAN_KARASOV' ;;
 ## Created date:10/18/23;;
 ## Updated date:10/18/23;;
-## Description:'Data Owner: Matt Chequers, Connectivity & Fintech\n\nSlack Channel ID: C05BE04PLTF\n\nDEV Owner: Connectivity - API\n\nThis model is a joined version of survey submissions with survey applications data.\n\nThe grain of this model is 1 row per app submitted.\n';;
+## Description:'Data Owner: Aaron Hockey, Connectivity & Fintech\n\nSlack Channel ID: C05BE04PLTF\n\nDEV Owner: Connectivity - API\n\nThis model is a joined version of survey submissions with survey applications data.\n\nThe grain of this model is 1 row per app submitted.\n';;
 
 #}
 

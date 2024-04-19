@@ -3,7 +3,7 @@ version: 2
 models:
   - name: base_invoices
     description: |
-      Data Owner: Trevor Pahigian, Elijah Evans, Matt Chequers, Analytics Engineering
+      Data Owner: Trevor Pahigian, Elijah Evans, Aaron Hockey, Analytics Engineering
 
       Slack Channel ID: C04SEHYPA85
 

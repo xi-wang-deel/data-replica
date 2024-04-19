@@ -64,10 +64,10 @@
 /looker/views/dbt_core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
 looker/models/deel_core.model.lkml @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
 
-# All invoice model changes require Trevor, Elijah, or Matt's approval
-/dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @trevor-pahigian-deel @elijah-evans-deel @matt-chequers-deel
-/dbt/models/transformation/base/base_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @matt-chequers-deel
-/dbt/models/analytics/deel_databases/postgres_rds/fact_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @matt-chequers-deel
+# All invoice model changes require Trevor, Elijah, or Aaron's approval
+/dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
+/dbt/models/transformation/base/base_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
+/dbt/models/analytics/deel_databases/postgres_rds/fact_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
 
 # All Looker view changes to EOR require EOR Data Analytics approval
 /looker/views/dbt_eor/ @letsdeel/eor-data-analytics
