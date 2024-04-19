@@ -10,14 +10,9 @@ include: "../views/dbt_marketing/base/*.view.lkml"
 #---EXPLORES---#
 ################
 
-explore: deel_billing_credits {
-  label: "Deel Billing Credits"
-  view_label: "Deel Billing Credits"
-}
-
 explore: fact_fee_balance_transactions {
   label: "Deel Billing Credits Balance"
-  view_label: "Deel Billing Credits Balance"
+  view_label: "» Deel Billing Credits Balance"
   join: organization {
     from: dim_organization
     type: left_outer
@@ -28,6 +23,13 @@ explore: fact_fee_balance_transactions {
     from: salesforce_users
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
+  join: deel_billing_credits {
+    view_label: "CSM Issued DBC Details"
+    from: deel_billing_credits
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_fee_balance_transactions.fee_balance_transaction_id} = ${deel_billing_credits.balance_transaction_id} ;;
   }
 }
 

@@ -34,7 +34,14 @@ view: +fact_fee_balance_transactions  {
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
-
+  dimension: dbc_funding_source {
+    type: string
+    sql: case when ${type} = 'FEE_CREDIT' and ${amount} >= 0 then 'Prepaid Billing Granted'
+              when ${type} = 'DEEL_CREDIT_FUNDING' and ${amount} >= 0 then 'CSM Granted'
+              when ${type} = 'PREPAID_BILLING_FUNDING' and ${amount} >= 0 then 'Prepaid Billing Purchased'
+              when ${amount} >= 0  then 'Undefined Source' end;;
+    description: "Transforms transaction type to the human-readable definition: FEE_CREDIT = Prepaid Billing Granted, DEEL_CREDIT_FUNDING = CSM Granted, PREPAID_BILLING_FUNDING = Prepaid Billing Purchased"
+  }
 
 
 #################
