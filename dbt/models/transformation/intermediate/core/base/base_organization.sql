@@ -440,6 +440,7 @@ final as (
         salesforce_accounts.sf_stage,
         org.eor_early_invoice_currency,
         eaa.engage_apps_active_list,
+        org.screening_status,
 
         -- Numbers
         lepo.count_entities,
@@ -453,6 +454,8 @@ final as (
         org.total_eor_overdue_invoices_amount,
         cps.late_payment_fee as payment_settings_late_payment_fee,
         salesforce_accounts.total_workforce,
+        org.credit_score_probability,
+        org.credit_score,
 
         -- Booleans
         org.has_early_invoice_processing,
@@ -500,6 +503,12 @@ final as (
         coalesce(point.has_deel_hr_interest, false) as has_deel_hr_interest,
         coalesce(point.has_gp_interest, false) as has_gp_interest,
         coalesce(point.has_engage_interest, false) as has_engage_interest,
+
+        -- Booleans - Credit Control
+
+        coalesce(org.is_contractor_payout_blocked, false) as is_contractor_payout_blocked,
+        coalesce(org.is_deposit_refund_blocked, false) as is_deposit_refund_blocked,
+        coalesce(org.credit_score_prediction, false) as credit_score_prediction,
 
         -- Dates
         iff(

@@ -3177,6 +3177,18 @@ Timestamp when the agreement was canceled
 Timestamp when the agreement record was last updated
 {% enddocs %}
 
+{% docs stg_deel_public__client_billing_entity_id %}
+Client legal entity id used for billing
+{% enddocs %}
+
+{% docs stg_deel_public__billing_frequency %}
+The frequency with which the prepaid billing statement is issued
+{% enddocs %}
+
+{% docs stg_deel_public__sync_reference %}
+The Salesforce synchronization reference key to match each contract with its opportunity
+{% enddocs %}
+
 
 # stg_deel_public__hris_termination_requests_prms
 
@@ -4508,7 +4520,29 @@ Time when organization has enabled insights // this is null if insights were ena
 {% docs deel_public_organization__updatedat %}
 {% enddocs %}
 
+{% docs deel_public_organization__is_contractor_payout_blocked %}
+Indicates if contractor payouts are blocked
+{% enddocs %}
 
+{% docs deel_public_organization__is_deposit_refund_blocked %}
+Indicates if deposit refunds are blocked
+{% enddocs %}
+
+{% docs deel_public_organization__credit_score_prediction %}
+Prediction whether an organization will not pay the invoice in the next 3 months. Is visible only for deel admins
+{% enddocs %}
+
+{% docs deel_public_organization__credit_score_probability %}
+Prediction whether an organization will not pay the invoice in the next 3 months. Value between 0 and 1. Is visible only for deel admins
+{% enddocs %}
+
+{% docs deel_public_organization__credit_score %}
+The credit score that deel admins assign for the given organization. Is visible only for deel admins
+{% enddocs %}
+
+{% docs deel_public_organization__screening_status %}
+Indicates the screening result of the organization
+{% enddocs %}
 
 # stg_deel_public__ba_benefit_provider_plan_contribution_rules
 

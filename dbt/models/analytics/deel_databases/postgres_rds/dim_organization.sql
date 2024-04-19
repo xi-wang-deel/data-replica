@@ -286,6 +286,7 @@ final as (
         base_organization.partner_ref_code,
         base_organization.eor_early_invoice_currency,
         base_organization.engage_apps_active_list,
+        base_organization.screening_status,
 
         -- Numbers
         base_organization.count_entities,
@@ -362,6 +363,9 @@ final as (
         organization_revenues_monthly_previous.arr_in_usd as total_arr,
         organization_revenues_monthly_previous.saas_arr_in_usd as total_arr_saas,
         organization_revenues_monthly_previous.non_saas_arr_in_usd as total_arr_non_saas,
+        -- Credit Control
+        base_organization.credit_score_probability,
+        base_organization.credit_score,
 
         -- Boolean
         base_organization.deel_hr_enabled,
@@ -414,6 +418,11 @@ final as (
         -- Booleans - Payroll and Payment Milestones from payroll cycle tracker
         ppm.count_gp_entities_milestone_due_today,
         ppm.count_gp_entities_milestone_overdue,
+
+        -- Booleans - Credit Control
+        base_organization.is_contractor_payout_blocked,
+        base_organization.is_deposit_refund_blocked,
+        base_organization.credit_score_prediction,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
