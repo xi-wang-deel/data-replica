@@ -1,7 +1,6 @@
 view: fact_deel_ai_users_activity {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_ai.fact_deel_ai_users_activity
-    -- if prod -- analytics.dbt_deel_ai.fact_deel_ai_users_activity
+    analytics.dbt_deel_ai.fact_deel_ai_users_activity
     ;;
 
 ##################
@@ -40,7 +39,7 @@ view: fact_deel_ai_users_activity {
     type: string
     primary_key: yes
     hidden: yes
-    sql: ${TABLE}.date_day ;;
+    sql: ${TABLE}.pk ;;
     description: "primary key"
   }
 
@@ -231,7 +230,7 @@ view: fact_deel_ai_users_activity {
     group_label: "Retention Metrics"
     type: number
     drill_fields: [detail*]
-    sql: ${count_30d_retained_active_users}/${count_active_users} ;;
+    sql: div0(${count_30d_retained_active_users},${count_active_users}) ;;
     value_format_name: percent_1
     description: "% users that retained within 30 days after active day"
   }
@@ -240,7 +239,7 @@ view: fact_deel_ai_users_activity {
     group_label: "Retention Metrics"
     type: number
     drill_fields: [detail*]
-    sql: ${count_14d_retained_active_users}/${count_active_users} ;;
+    sql: div0(${count_14d_retained_active_users},${count_active_users}) ;;
     value_format_name: percent_1
     description: "% users that retained within 14 days after active day"
   }
@@ -249,7 +248,7 @@ view: fact_deel_ai_users_activity {
     group_label: "Retention Metrics"
     type: number
     drill_fields: [detail*]
-    sql: ${count_7d_retained_active_users}/${count_active_users} ;;
+    sql: div0(${count_7d_retained_active_users},${count_active_users}) ;;
     value_format_name: percent_1
     description: "% users that retained within 7 days after active day"
   }
