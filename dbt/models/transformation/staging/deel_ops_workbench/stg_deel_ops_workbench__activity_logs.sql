@@ -20,8 +20,11 @@ with final as (
         affected_entity['type']::text as affected_entity_type,
         -- don't show PII user names
         iff(affected_entity_type = 'OpsUser', null, affected_entity_name) as affected_entity_name,
-        array_to_string(old_value, ',') as old_values,
-        array_to_string(new_value, ',') as new_values,
+        -- some records have these old and new values equal to [ null], however, the element isn't actually "null"
+        -- from Snowflake's perspective and gives an error. This change casts to a string and checks the string
+        -- representation to decide what logic to go with
+        iff(old_value::text = '[null]', null, array_to_string(old_value, ',')) as old_values,
+        iff(new_value::text = '[null]', null, array_to_string(new_value, ',')) as new_values,
 
         -- Numerics
         -- Booleans
