@@ -178,7 +178,7 @@ view: fact_deel_ai_users_activity {
     description: "Count of users that are active last 7 days"
   }
 
-  measure: count_active_users {
+  measure: count_distinct_active_users {
     group_label: "Active Users"
     type: count_distinct
     drill_fields: [detail*]
@@ -187,31 +187,44 @@ view: fact_deel_ai_users_activity {
     description: "Count of users that are active on the commencing day"
   }
 
+  measure: count_active_users {
+    group_label: "Active Users"
+    type: count_distinct
+    hidden: yes
+    drill_fields: [detail*]
+    filters: [is_active_today: "yes"]
+    sql: ${pk} ;;
+    description: "Count of occasions when users that are active on the commencing day"
+  }
+
   measure: count_30d_retained_active_users {
     group_label: "Retention Metrics"
+    hidden: yes
     type: count_distinct
     drill_fields: [detail*]
     filters: [is_retained_next_30d: "yes"]
-    sql: ${user_id} ;;
-    description: "Count of users that retained within 30 days after active day"
+    sql: ${pk} ;;
+    description: "Count of occasions where users that retained within 30 days after active day"
   }
 
   measure: count_14d_retained_active_users {
     group_label: "Retention Metrics"
+    hidden: yes
     type: count_distinct
     drill_fields: [detail*]
     filters: [is_retained_next_14d: "yes"]
-    sql: ${user_id} ;;
-    description: "Count of users that retained within 14 days after active day"
+    sql: ${pk} ;;
+    description: "Count of occasions where users that retained within 14 days after active day"
   }
 
   measure: count_7d_retained_active_users {
     group_label: "Retention Metrics"
+    hidden: yes
     type: count_distinct
     drill_fields: [detail*]
     filters: [is_retained_next_7d: "yes"]
-    sql: ${user_id} ;;
-    description: "Count of users that retained within 7 days after active day"
+    sql: ${pk} ;;
+    description: "Count of occasions where users that retained within 7 days after active day"
   }
 
   measure: perc_30d_retained_users {
