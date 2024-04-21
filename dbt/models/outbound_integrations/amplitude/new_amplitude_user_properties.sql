@@ -22,7 +22,7 @@ with users as (
 ),
 
 profiles as (
-    select distinct
+    select
         user_id,
         phone_number
     from {{ ref('dim_profile') }}
