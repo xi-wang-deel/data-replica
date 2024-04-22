@@ -34,6 +34,7 @@ final as (
         profile_id,
         oauth_client_id,
         resource_id,
+        regexp_substr(raw_endpoint, '/contracts/([^/?%&@=_]+)', 1, 1, 'e') as contract_oid,
 
         -- Strings
         base_url,
@@ -54,9 +55,10 @@ final as (
                 then 'time-offs'
             when contains(raw_endpoint, 'invoice-adjustments')
                 then 'invoice-adjustments'
-            when contains(raw_endpoint, 'legal-entities')
-            or contains(raw_endpoint, 'organizations')
-            or contains(raw_endpoint, 'teams')
+            when
+                contains(raw_endpoint, 'legal-entities')
+                or contains(raw_endpoint, 'organizations')
+                or contains(raw_endpoint, 'teams')
                 then 'organizations'
             when contains(raw_endpoint, 'lookups')
                 then 'lookups'
@@ -66,6 +68,11 @@ final as (
             when contains(raw_endpoint, 'contract')
                 then 'contracts'
         end as resource,
+        case
+            when resource = 'internal' then 'internal'
+            when oauth_client_id is null then 'direct'
+            when oauth_client_id is not null then 'indirect'
+        end as request_type,
 
         -- Numerics
         status_code,
