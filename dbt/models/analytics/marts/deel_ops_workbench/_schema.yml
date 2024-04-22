@@ -27,6 +27,10 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__source_id") }}
 
+      - name: assignee_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__assignee_id") }}
+
       - name: assignee_user_id
         description: |
           {{ doc("stg_deel_ops_workbench__ops_users__user_id") }}
@@ -227,3 +231,59 @@ models:
       - name: custom_value_updated_at
         description: |
           {{ doc("stg_deel_ops_workbench__custom_field_values__updated_at") }}
+
+
+  - name: fact_ops_workbench_daily_user_status
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner:
+      
+      This model is for tracking daily user status (i.e. online/offline) durations.
+      The grain of this model is 1 row per day per user.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: ops_users_id
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__ops_users_id") }}
+
+      - name: online_duration_seconds
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__online_duration_seconds") }}
+
+      - name: online_duration_minutes
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__online_duration_minutes") }}
+
+      - name: online_duration_hours
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__online_duration_hours") }}
+
+      - name: offline_duration_seconds
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__offline_duration_seconds") }}
+
+      - name: offline_duration_minutes
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__offline_duration_minutes") }}
+
+      - name: offline_duration_hours
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__offline_duration_hours") }}
+
+      - name: total_duration_seconds
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__total_duration_seconds") }}
+
+      - name: date
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__date") }}
