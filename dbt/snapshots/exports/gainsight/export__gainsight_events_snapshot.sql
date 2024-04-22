@@ -49,7 +49,7 @@
             fc.is_shielded,
             ct.created_at
         from
-            {{ ref('contract_terminations') }} as ct
+            {{ ref('ic_contract_terminations') }} as ct
             inner join {{ ref('int_contracts') }} as fc
                 on ct.contract_id = fc.contract_id
     ),

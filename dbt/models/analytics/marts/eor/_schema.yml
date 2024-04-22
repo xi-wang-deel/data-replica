@@ -2125,6 +2125,10 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_eor_contract_id") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_eor_contracts__contract_id") }}
+
       - name: old_termination_id
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_old_termination_id") }}

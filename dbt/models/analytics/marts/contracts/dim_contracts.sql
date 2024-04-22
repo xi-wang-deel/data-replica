@@ -245,7 +245,7 @@ final as (
         contracts.account_owner_manager_name,
 
         -- Terminations
-        contracts.termination_desciption,
+        contracts.termination_description,
         contracts.termination_reason,
         contracts.is_contract_terminated,
         contracts.is_termination_addressable,

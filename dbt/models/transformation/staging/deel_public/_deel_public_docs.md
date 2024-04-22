@@ -2484,7 +2484,8 @@ Primary key for eor contract
 {% enddocs %}
 
 {% docs deel_public_eor_contracts__employee_contract_id %}
-Link to contracts table for contract between entity and employee
+Link to contracts table for contract between EOR entity (usually Deel) and employee.
+Can be joined to contract_id where contract_type = 'employee'.
 {% enddocs %}
 
 {% docs deel_public_eor_contracts__employee_profile_id %}
@@ -2496,7 +2497,8 @@ Link to healthplan table
 {% enddocs %}
 
 {% docs deel_public_eor_contracts__contract_id %}
-Link to contracts table
+Link to contracts table for contract between EOR entity (usually Deel) and client. 
+Can be joined to contract_id where contract_type = 'eor'.
 {% enddocs %}
 
 {% docs deel_public_eor_contracts__eor_id %}

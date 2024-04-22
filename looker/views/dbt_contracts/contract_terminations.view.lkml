@@ -1,7 +1,7 @@
 view: contract_terminations {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_contracts.contract_terminations
-    -- if prod -- analytics.dbt_contracts.contract_terminations
+    -- if dev -- dev_analytics.dbt_contracts.ic_contract_terminations
+    -- if prod -- analytics.dbt_contracts.ic_contract_terminations
     ;;
 
   dimension: contract_id {

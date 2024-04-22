@@ -1488,7 +1488,7 @@ view: fact_contracts {
   dimension: termination_desciption {
     group_label: "Contract Terminations"
     type: string
-    sql: ${TABLE}.termination_desciption ;;
+    sql: ${TABLE}.termination_description ;;
     description: "Freetext description for termination"
   }
 

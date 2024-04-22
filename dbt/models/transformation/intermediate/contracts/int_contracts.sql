@@ -541,13 +541,12 @@ final as (
         client_profiles.last_login as client_last_login_at,
 
         -- Terminations
-        iff(ct.contract_id is not null or (eor_ct.eor_contract_id is not null and eor_ct.status = 'COMPLETED'), true, false)
-            as is_contract_terminated,
-        coalesce(ct.termination_reason, initcap(replace(eor_ct.request_step__reason, '_', ' '))) as termination_reason,
-        coalesce(ct.description, eor_ct.request_step__reason_detail) as termination_desciption,
-        coalesce(ct.is_addressable, eor_ct.is_addressable) as is_termination_addressable,
-        coalesce(ct.created_at, eor_ct.created_at) as termination_created_at,
-        coalesce(ct.updated_at, eor_ct.updated_at) as termination_updated_at,
+        ct.contract_id is not null as is_contract_terminated, -- To do: Check if status needs to be COMPLETED for EOR
+        ct.termination_reason,
+        ct.termination_description,
+        ct.is_termination_addressable,
+        ct.termination_created_at,
+        ct.termination_updated_at,
 
         -- Account owner
         user.name as account_owner_user_name,
@@ -682,10 +681,6 @@ final as (
             on contracts.contract_id = worker_profiles.contract_id
         left join {{ ref('int_contract_terminations') }} as ct
             on contracts.contract_id = ct.contract_id
-        left join {{ ref('stg_deel_eor_experience__termination_flows') }} as eor_ct
-            on
-                coalesce(eor_contracts.eor_contract_id, eor_emp_contracts.eor_contract_id) = eor_ct.eor_contract_id
-                and eor_ct.status != 'CANCELLED'
         left join {{ ref('int_salesforce_users_daily') }} as user
             on sf_owner.account_owner_id = user.user_id and user.partition_date = user.max_partition_date
         left join {{ ref('int_salesforce_users_daily') }} as mgr
