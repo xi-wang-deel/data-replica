@@ -213,8 +213,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         'oshd_is_bug', 'legal_amount_to_be_refunded', 'legal_issue_category', 'contractor_email1', 'contractor_email2', 'withdrawal_provider',
         'epic_value', 'epic_value2', 'fincrime_type_of_review_requested', 'fincrime_type_of_review_requested2', 'decline_reason', 'decline_reason2',
         'employment_country', 'all_countries_multiselect_1', 'all_countries_multiselect_2', 'withdrawal_currency', 'gtm_item', 'gtm_item2',
-        'gtm_product_ops_manager', 'gtm_product_ops_manager2', 'gtm_product_vertical', 'gtm_product_vertical2', 'gtm_product_team', 'gtm_product_team2',
-        'issue_domain', 'issue_domain2']) }},
+        'gtm_product_ops_manager', 'gtm_product_ops_manager2', 'gtm_product_vertical', 'gtm_product_vertical2', 'pf_product_vertical', 'gtm_product_team',
+        'gtm_product_team2', 'issue_domain', 'issue_domain2']) }},
         --l2_and_l3_main_or_sub_category logic
         coalesce(
             acf.oshd_subcategory_deleted1,
@@ -324,6 +324,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         coalesce(acf.employment_country, acf.all_countries) as employment_country,
         coalesce(acf.gtm_product_ops_manager, acf.gtm_product_ops_manager2) as gtm_product_ops_manager,
         coalesce(acf.gtm_product_vertical, acf.gtm_product_vertical2) as gtm_product_vertical,
+        coalesce(acf.pf_product_vertical, acf.gtm_product_vertical2) as pf_product_vertical,
         coalesce(acf.gtm_product_team, acf.gtm_product_team2) as gtm_product_team,
         coalesce(acf.issue_domain, acf.issue_domain2) as issue_domain,
         acf.psd_quality_label_reason as gm_visa_type_array,
