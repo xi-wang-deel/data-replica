@@ -47,7 +47,7 @@ snapshot_per_month as (
         snapshot.prm,
         snapshot.prm_back_up,
         snapshot.cfm,
-        iff(snapshot.dbt_valid_to is null and date_month = date_trunc('month', current_date()), true, false) as is_current_data
+        iff(snapshot.dbt_valid_to is null and date.date_month = date_trunc('month', current_date()), true, false) as is_current_data
     from date
         inner join snapshot_prm_cfm_countries as snapshot
             on
