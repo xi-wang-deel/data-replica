@@ -60,6 +60,10 @@ Email address of the person related to the onboarding case
 Email address that the message has been sent from
 {% enddocs %}
 
+{% docs int_front_deel_messages__onboarding_case_visa_type %}
+Type of visa being handled by the onboarding case that this message is part of. This is currently one of; 'O-1A', 'O-1B', 'H-1B', 'L-1A', 'L-1B', 'EB-1A', 'EB-1C', 'EB-1', 'EB-2', 'E-3', 'B-1', 'I-485', 'I-539', 'EAD', 'TN', 'AOS', 'F1 STEM OPT', 'STEM OPT', 'Green Card'.
+{% enddocs %}
+
 {% docs int_front_deel_messages__first_message_in_onboarding_case_id %}
 For messages related to an onboarding case, unique identifier of the first message in the case
 {% enddocs %}

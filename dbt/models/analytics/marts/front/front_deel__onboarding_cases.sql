@@ -25,6 +25,7 @@ final as (
         onboarding_case_id,
         first_message_in_onboarding_case_id,
         last_message_in_onboarding_case_id,
+        onboarding_case_visa_type,
         first_value_onboarding_case_recipient_email as onboarding_case_recipient_email,
         {{ datediff_hours_excluding_weekends('first_message_in_onboarding_case_created_at', 'last_message_in_onboarding_case_created_at') }}
             as business_hours_onboarding_case_open_to_closed,
@@ -37,7 +38,7 @@ final as (
     from
         messages
 
-    {{ dbt_utils.group_by(n=8) }}
+    {{ dbt_utils.group_by(n=9) }}
 )
 
 select *

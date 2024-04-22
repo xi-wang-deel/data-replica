@@ -6,6 +6,28 @@
     tags = ['front']
 ) }}
 
+{% set visa_mapping = {
+    'O1A': 'O-1A',
+    'O1B': 'O-1B',
+    'H1B': 'H-1B',
+    'L1A': 'L-1A',
+    'L1B': 'L-1B',
+    'EB1A': 'EB-1A',
+    'EB1C': 'EB-1C',
+    'EB1': 'EB-1',
+    'EB2': 'EB-2',
+    'E3': 'E-3',
+    'B1': 'B-1',
+    'I485': 'I-485',
+    'I539': 'I-539',
+    'EAD': 'EAD',
+    'TN': 'TN',
+    'AOS': 'AOS',
+    'F1STEMOPT': 'F1 STEM OPT',
+    'STEMOPT': 'STEM OPT',
+    'GreenCard': 'Green Card'
+} %}
+
 with messages as (
     select *
     from {{ ref('stg_front_deel__message') }}
@@ -75,6 +97,18 @@ Given that this start and end can be in different conversations, we use the mess
         first_value(iff(m.is_last_message_in_onboarding_case = true, m.message_created_at, null)) ignore nulls
             over (partition by r.contact_id order by m.message_created_at)
             as last_message_in_onboarding_case_created_at,
+        -- standardising the message blurb to take into account typos and excess spaces
+        replace(replace(m.message_blurb, '-'), ' ') as message_blurb_cleaned,
+        -- case statement to search for specific visa types in the text body. These are defined above in the "set" field and take into account spelling errors/typos
+        case
+            {% for search_term, visa in visa_mapping.items() %}
+                when contains(message_blurb_cleaned, '{{ search_term }}')
+                    then '{{ visa }}'
+            {% endfor %}
+        end as visa_type_base,
+        first_value(iff(m.is_first_message_in_onboarding_case = true, visa_type_base, null)) ignore nulls
+            over (partition by r.contact_id order by m.message_created_at)
+            as visa_type,
         case
             -- case ID is only relevant for messages between the start and end date of the case
             when
@@ -129,6 +163,7 @@ final as (
         att.attachment_types,
         c.message_recipient_account as onboarding_case_recipient_email,
         r.message_from_email,
+        c.visa_type as onboarding_case_visa_type,
 
         -- Numerics
         att.attachment_count,

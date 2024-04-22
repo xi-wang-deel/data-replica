@@ -47,6 +47,10 @@ models:
         description: |
           {{ doc("stg_front_deel_conversation__conversation_subject") }}
 
+      - name: conversation_subject_type
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_subject_type") }}
+
       - name: fivetran_synced
         description: |
           {{ doc("stg_front_deel_conversation__fivetran_synced") }}
