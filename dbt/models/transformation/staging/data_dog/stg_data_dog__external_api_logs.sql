@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'data_dog',
-    tags = ['adhoc']
+    tags = ['hourly']
   )
 }}
 with parsed_prod_logs as (
