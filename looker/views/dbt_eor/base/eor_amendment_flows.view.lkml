@@ -182,6 +182,12 @@ Values:
     description: "Declares if ticket went through the legal flow and HRX action is needed for it to proceed"
   }
 
+  dimension: note_to_employee {
+    type: string
+    description: "Note that is visible to both worker and client about the amendment"
+    sql: ${TABLE}.note_to_employee ;;
+  }
+
   dimension_group: effective_date {
     type: time
     timeframes: [
