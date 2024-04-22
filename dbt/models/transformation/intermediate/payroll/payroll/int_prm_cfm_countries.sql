@@ -9,20 +9,12 @@
   )
 }}
 
-/*
-    Pulling PRM data by country for Jan24 and Feb24 from seed file prm_historical_data.csv
- */
-
-with historical_prm_countries as (
-    select
-        date as ingested_date,
-        country_code,
-        country_name,
-        replace(prm, '-', ',') as prm,
-        replace(prm_back_up, '-', ',') as prm_back_up,
-        replace(cfm, '-', ',') as cfm,
-        false as is_current_data
-    from {{ ref('prm_historical_data') }}
+with date as (
+    select distinct date_trunc('month', date) as date_month
+    from {{ ref('dim_date') }}
+    where
+        date >= '2024-03-01' --historical data from seed file ends in Feb-24
+        and date <= current_date()
 ),
 
 /*
@@ -37,8 +29,47 @@ snapshot_prm_cfm_countries as (
         prm,
         prm_back_up,
         cfm,
-        iff(dbt_valid_to is null, true, false) as is_current_data
+        dbt_valid_from,
+        dbt_valid_to
     from {{ ref('google_sheets_deel__master_country_teams_snapshot') }}
+),
+
+/*
+    Transforming the snapshot data to get one row per month
+ */
+
+snapshot_per_month as (
+    select
+        date.date_month,
+        snapshot.ingested_date,
+        snapshot.country_code,
+        snapshot.country_name,
+        snapshot.prm,
+        snapshot.prm_back_up,
+        snapshot.cfm,
+        iff(snapshot.dbt_valid_to is null and date.date_month = date_trunc('month', current_date()), true, false) as is_current_data
+    from date
+        inner join snapshot_prm_cfm_countries as snapshot
+            on
+                month(date.date_month) between month(snapshot.dbt_valid_from) and month(coalesce(snapshot.dbt_valid_to, current_date()))
+                and year(date.date_month) between year(snapshot.dbt_valid_from) and year(coalesce(snapshot.dbt_valid_to, current_date()))
+),
+
+/*
+    Pulling PRM data by country for Jan24 and Feb24 from seed file prm_historical_data.csv
+ */
+
+historical_prm_countries as (
+    select
+        date_trunc('month', date) as date_month,
+        date as ingested_date,
+        country_code,
+        country_name,
+        replace(prm, '-', ',') as prm,
+        replace(prm_back_up, '-', ',') as prm_back_up,
+        replace(cfm, '-', ',') as cfm,
+        false as is_current_data
+    from {{ ref('prm_historical_data') }}
 ),
 
 /*
@@ -48,7 +79,7 @@ snapshot_prm_cfm_countries as (
 join_snapshot_historical_data as (
     select * from historical_prm_countries
     union all
-    select * from snapshot_prm_cfm_countries
+    select * from snapshot_per_month
 ),
 
 /*
@@ -57,6 +88,7 @@ join_snapshot_historical_data as (
 
 split_emails as (
     select
+        jd.date_month,
         jd.ingested_date,
         jd.country_code,
         jd.country_name,
@@ -78,6 +110,7 @@ split_emails as (
 distinct_prm as (
     select distinct
         'prm' as manager_type,
+        date_month,
         ingested_date,
         country_code,
         country_name,
@@ -89,6 +122,7 @@ distinct_prm as (
 distinct_prm_backup as (
     select distinct
         'prm_backup' as manager_type,
+        date_month,
         ingested_date,
         country_code,
         country_name,
@@ -100,6 +134,7 @@ distinct_prm_backup as (
 distinct_cfm as (
     select distinct
         'cfm' as manager_type,
+        date_month,
         ingested_date,
         country_code,
         country_name,
@@ -135,6 +170,7 @@ final as (
         ua.is_current_data,
 
         -- Dates
+        ua.date_month,
         ua.ingested_date
 
         -- Timestamps

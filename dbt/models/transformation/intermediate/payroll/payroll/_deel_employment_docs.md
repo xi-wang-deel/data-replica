@@ -177,6 +177,10 @@ Date when the data is ingested from the Gsheets datasource
 TRUE to indicate that the row has the most up-to-date PRM, backup PRM and CFM per country
 {% enddocs %}
 
+{% docs int_prm_cfm_countries__date_month %}
+Date in format "YYYY-MM-01" to represent the PRM, CFMs and backup PRMs for every month 
+{% enddocs %}
+
 # int_g2n_reports
 
 {% docs int_g2n_reports__client_legal_entity_id %}
