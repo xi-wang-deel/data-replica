@@ -92,6 +92,8 @@ with final as (
         poc_last_name,
         poc_phone_number,
 
+        previous_address,
+
         -- Numerics
 
         -- Booleans
@@ -137,6 +139,7 @@ with final as (
         client_deactivated_at,
         i9_section_1_approved_at,
         i9_section_1_rejected_at,
+        address_updated_at,
 
         employee_accepted_electronic_consent_fill_at,
         employee_acknowledged_wse_notice_at,

@@ -1,0 +1,51 @@
+version: 2
+
+snapshots:
+
+  - name: deel_peo__peo_contracts_snapshot
+    description: |
+      Data Owner: Mikael Alafriz, EOR Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: Ronaldo Rangel, PEO Team
+
+      Snapshot table to store all the data to new hire on PrismaHR
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_peo_contracts__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: deel_contract_id
+        description: |
+          {{ doc("deel_peo_contracts__deel_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: deel_address_id
+        description: |
+          {{ doc("deel_peo_contracts__deel_address_id") }}
+
+      - name: deel_contract_oid
+        description: |
+          {{ doc("deel_peo_contracts__deel_contract_oid") }}
+
+      - name: state_code
+        description: |
+          {{ doc("deel_peo_contracts__state_code") }}
+
+      - name: zip_code
+        description: |
+          {{ doc("deel_peo_contracts__zip_code") }}
+
+      - name: address
+        description: |
+          {{ doc("deel_peo_contracts__address") }}
+
+      - name: city
+        description: |
+          {{ doc("deel_peo_contracts__city") }}
