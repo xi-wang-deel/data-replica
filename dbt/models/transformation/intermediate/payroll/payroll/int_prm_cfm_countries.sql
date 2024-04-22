@@ -10,10 +10,10 @@
 }}
 
 with date as (
-    select
-    distinct date_trunc('month', date) as date_month
+    select distinct date_trunc('month', date) as date_month
     from {{ ref('dim_date') }}
-    where date >= '2024-03-01' --historical data from seed file ends in Feb-24
+    where
+        date >= '2024-03-01' --historical data from seed file ends in Feb-24
         and date <= current_date()
 ),
 
@@ -50,8 +50,9 @@ snapshot_per_month as (
         iff(snapshot.dbt_valid_to is null and date_month = date_trunc('month', current_date()), true, false) as is_current_data
     from date
         inner join snapshot_prm_cfm_countries as snapshot
-            on month(date.date_month) between month(snapshot.dbt_valid_from) and month(coalesce(snapshot.dbt_valid_to, current_date()))
-            and year(date.date_month) between year(snapshot.dbt_valid_from) and year(coalesce(snapshot.dbt_valid_to, current_date()))
+            on
+                month(date.date_month) between month(snapshot.dbt_valid_from) and month(coalesce(snapshot.dbt_valid_to, current_date()))
+                and year(date.date_month) between year(snapshot.dbt_valid_from) and year(coalesce(snapshot.dbt_valid_to, current_date()))
 ),
 
 /*
