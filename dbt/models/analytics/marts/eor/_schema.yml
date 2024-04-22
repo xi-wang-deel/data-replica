@@ -5901,6 +5901,10 @@ models:
         description: |
           {{ doc("eor_amendment_flows__current_statuses_admin_platform_names") }}
 
+      - name: note_to_employee
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__note_to_employee") }}
+
   - name: eor_amendment_flow_items
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team
