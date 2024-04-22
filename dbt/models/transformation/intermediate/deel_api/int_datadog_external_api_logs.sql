@@ -5,7 +5,7 @@
     materialized = 'table',
     unique_key = 'request_id',
     schema = 'deel_api',
-    tags = ['bi_daily']
+    tags = ['hourly']
   )
 }}
 

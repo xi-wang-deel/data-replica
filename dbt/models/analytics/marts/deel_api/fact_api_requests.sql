@@ -6,7 +6,7 @@
     unique_key=['request_id'],
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_api',
-    tags = ['bi_daily']
+    tags = ['hourly']
 ) }}
 
 
