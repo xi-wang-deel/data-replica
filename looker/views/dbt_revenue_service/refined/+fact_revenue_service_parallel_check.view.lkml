@@ -19,6 +19,23 @@ view: +fact_revenue_service_parallel_check {
     sql: (${TABLE}.revenue_fr != 0) or (${TABLE}.revenue_rs != 0) ;;
     description: "Yes if revenue is not $0 in either revenue FR or RS."
   }
+
+  dimension: match_source_category {
+    type: string
+    sql: case
+          when ${revenue_match} and ${source}='both' then '1. Full Match'
+          when ${source}='both' then '2. IDs and Date Match, Revenue Mismatch'
+          when ${source}='fact_revenues' then '3. Only found in Fact Revenues'
+          when ${source}='revenue_service' then '4. Only found in Revenue Service'
+          else 'Other'
+         end ;;
+    description:
+      "Simple string to describe if the revenue matches and the source of the data.
+       CASE 1: Full match is when the 1. Invoice ID, 2. Revenue Stream ID, 3. Revenue Date, 4. Revenue Amount all match.
+       CASE 2: IDs and Date Match is when 1-3 match, but Revenue does not.
+       CASE 3 & 4: Only one source has the details found in 1-3.
+      "
+  }
   #}
 
   ##################

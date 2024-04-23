@@ -25,11 +25,12 @@ view: fact_revenue_service_parallel_check {
 
   set: detail {
     fields: [
-      revenue_unique_key,
       invoice_id,
       revenue_stream_id,
+      revenue_date,
       source,
       revenue_match,
+      fact_revenue_service_parallel_check.match_source_category,
       revenue_fr,
       revenue_rs
     ]
