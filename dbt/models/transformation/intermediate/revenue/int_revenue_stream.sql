@@ -1857,6 +1857,40 @@ with base_stream_union as (
         'Payroll' as business_unit,
         'Services' as new_revenue_type,
         'PYSP - Professional Services' as new_revenue_stream
+
+    union all
+
+    select
+        111 as revenue_stream_id,
+        'Deel Entity Setup Fee' as revenue_stream,
+        'Consulting Services' as revenue_category,
+        'Consulting Services' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Incubation' as business_unit,
+        'Services' as new_revenue_type,
+        'Deel Entity Setup Fee' as new_revenue_stream
+
+    union all
+
+    select
+        112 as revenue_stream_id,
+        'NetX Service Fee' as revenue_stream,
+        'Netx' as revenue_category,
+        'Netx' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2024-02-01' as valid_from,
+        '2999-12-31' as valid_to,
+        'Financial Services' as business_unit,
+        'Client funds Interests' as new_revenue_type,
+        'NetX Service Feee' as new_revenue_stream
 )
 
 
