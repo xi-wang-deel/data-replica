@@ -66,6 +66,7 @@ view: +fact_api_requests {
   measure: count_2xx_requests {
     type: count_distinct
     group_label: "status code count"
+    filters: [is_2xx_status_code: "yes"]
     sql: ${request_id} ;;
     description: "Count number of 2xx status code requests"
   }
@@ -73,6 +74,7 @@ view: +fact_api_requests {
   measure: count_4xx_requests {
     type: count_distinct
     group_label: "status code count"
+    filters: [is_4xx_status_code: "yes"]
     sql: ${request_id} ;;
     description: "Count number of 4xx status code requests"
   }
@@ -80,6 +82,7 @@ view: +fact_api_requests {
   measure: count_5xx_requests {
     type: count_distinct
     group_label: "status code count"
+    filters: [is_5xx_status_code: "yes"]
     sql: ${request_id} ;;
     description: "Count number of 5xx status code requests"
   }
