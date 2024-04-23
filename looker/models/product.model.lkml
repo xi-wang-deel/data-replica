@@ -856,6 +856,13 @@ explore: fact_emails {
     sql_on: ${fact_contracts.contract_oid} = ${fact_emails.email_contract_oid};;
   }
 
+  join: fact_daily_digest_content {
+    from: fact_daily_digest_content
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_daily_digest_content.email_id}::varchar = ${fact_emails.email_id}::varchar;;
+  }
+
 }
 
 explore: growth_tools_events {
