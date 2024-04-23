@@ -117,9 +117,33 @@ Notes:
 </details>
 
 <details>
-<summary> Inline Commenting </summary>
+<summary> Commenting </summary>
 
-* Add comments to your code!
-* Explain complex concepts, reasons for filtering, nuances to the source data, etc.
-  * Document your code under the assumption that someone else will be working with the model 
+* Add comments to explain complex concepts, reasons for filtering, nuances to the source data, etc.
+  * Document your code under the assumption that someone else will be working with the model.
+* Use `/* */`comment syntax
+  * This allows single-line comments to naturally expand into multi-line comments without having to change their syntax.
+ ```sql
+/* Good */
+        
+-- Bad
+        
+/*  Good:  Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+    sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    Dolor sed viverra ipsum nunc aliquet bibendum enim. */
+        
+-- Bad:  Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+-- sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+-- Dolor sed viverra ipsum nunc aliquet bibendum enim.
+
+```
+
+* Use Jinja comments `{# #}` for comments that should not be included in the compiled SQL.
+```sql
+  {# a comment #}
+  {% for user in users %}
+      ...
+  {% endfor %}
+```
+
 </details>
