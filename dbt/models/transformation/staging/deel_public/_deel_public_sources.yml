@@ -282,6 +282,8 @@ sources:
       - name: g2n_report_items_variances
       - name: g2n_report_items_variance_explanations
       - name: engage_billings
+      - name: hris_employments
+      - name: hris_compensations
 
 
 
