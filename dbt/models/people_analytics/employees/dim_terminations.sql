@@ -9,17 +9,12 @@
     )
 }}
 
-with deel_contracts as (
-    select contract_id
-    from {{ ref('int_contracts') }}
-    where organization_id = 3536
-),
-
-final as (
-    select hris.*
-    from {{ ref('fact_hris_termination_details') }} as hris
-        inner join deel_contracts as dc
-            on dc.contract_id = hris.contract_id
+with final as ( --this CTE selects only terminations that have a related contract attached to the Deel org
+    select ict.*
+    from {{ ref('int_contract_terminations') }} as ict
+        left join {{ ref('int_contracts') }} as ic
+            on ic.contract_id = ict.contract_id
+    where ic.organization_id = 3536
 )
 
 select *

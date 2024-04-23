@@ -33,7 +33,7 @@ models:
       Table of all Deel Employee terminations
 
     columns:
-      - name: termination_id
+      - name: contract_id
         description: "Primary key"
         tests:
           - unique
