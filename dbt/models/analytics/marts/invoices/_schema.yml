@@ -350,3 +350,148 @@ models:
       - name: created_at_to
         description: |
           {{ doc("stg_deel_public__invoice_sanity_checks__created_at_to") }}
+
+
+  - name: fact_invoice_summary_reports
+
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Maksim Kobozev, Invoices Team
+      
+      Table for storing comparison between invoice summary report data from the platform and
+      invoice platform data.
+
+    columns:
+      - name: invoice_summary_report_id
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__invoice_summary_report_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__organization_id") }}
+
+      - name: team_ids
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__team_ids") }}
+
+      - name: file_name
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__file_name") }}
+
+      - name: report_timezone
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__report_timezone") }}
+
+      - name: row_limit
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__row_limit") }}
+
+      - name: num_results
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__num_results") }}
+
+      - name: num_rows
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__num_rows") }}
+
+      - name: query_offset
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__query_offset") }}
+
+      - name: num_invoices
+        description: |
+          {{ doc("int_invoice_summary_reports__num_invoices") }}
+
+      - name: is_all_results_lt_eq_limit
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_all_results_lt_eq_limit") }}
+
+      - name: is_invoice_status_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_invoice_status_filter_used") }}
+
+      - name: is_due_date_range_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_due_date_range_filter_used") }}
+
+      - name: is_processed_date_range_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_processed_date_range_filter_used") }}
+
+      - name: is_paid_date_range_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_paid_date_range_filter_used") }}
+
+      - name: is_issued_date_range_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_issued_date_range_filter_used") }}
+
+      - name: is_contract_oids_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_contract_oids_filter_used") }}
+
+      - name: is_contract_ids_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_contract_ids_filter_used") }}
+
+      - name: is_generated_using_custom_field_input
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_generated_using_custom_field_input") }}
+
+      - name: is_counts_equal
+        description: |
+          {{ doc("int_invoice_summary_reports__is_counts_equal") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__created_at") }}
+
+      - name: input_due_date_range_from_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_due_date_range_from_at") }}
+
+      - name: input_due_date_range_to_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_due_date_range_to_at") }}
+
+      - name: input_processed_date_range_from_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_processed_date_range_from_at") }}
+
+      - name: input_processed_date_range_to_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_processed_date_range_to_at") }}
+
+      - name: input_paid_date_range_from_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_paid_date_range_from_at") }}
+
+      - name: input_paid_date_range_to_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_paid_date_range_to_at") }}
+
+      - name: input_issued_date_range_from_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_issued_date_range_from_at") }}
+
+      - name: input_issued_date_range_to_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_issued_date_range_to_at") }}
+
+      - name: input_invoice_statuses
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_invoice_statuses") }}
+
+      - name: input_contract_oids
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_contract_oids") }}
+
+      - name: input_contract_ids
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_contract_ids") }}
