@@ -83,6 +83,30 @@ view: +fact_api_requests {
     sql: ${request_id} ;;
     description: "Count number of 5xx status code requests"
   }
+
+  measure: perc_2xx_requests {
+    type: number
+    group_label: "status code count"
+    sql: ${count_2xx_requests}/${count_requests} ;;
+    value_format_name: "percent_1"
+    description: "percentage requests with 2xx"
+  }
+
+  measure: perc_4xx_requests {
+    type: number
+    group_label: "status code count"
+    sql: ${count_4xx_requests}/${count_requests} ;;
+    value_format_name: "percent_1"
+    description: "percentage requests with 4xx"
+  }
+
+  measure: perc_5xx_requests {
+    type: number
+    group_label: "status code count"
+    sql: ${count_5xx_requests}/${count_requests} ;;
+    value_format_name: "percent_1"
+    description: "percentage requests with 5xx"
+  }
 #}
 
 #########################################
