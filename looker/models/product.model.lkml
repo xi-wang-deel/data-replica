@@ -126,6 +126,27 @@ explore: fact_webhook_events {
 
 }
 
+explore: fact_api_requests {
+  label: "API Activity"
+  view_label: "» Fact API Requests"
+  description: "This model returns API requests (calls) to Deel API, one row per request."
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_api_requests.organization_id};;
+  }
+
+  join: dim_profile {
+    view_label: "Client Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_api_requests.profile_id} = ${dim_profile.profile_id} ;;
+  }
+}
+
+
 explore: data_access_tokens_compliance  {
   hidden: yes
   label: "OAuth Usage"

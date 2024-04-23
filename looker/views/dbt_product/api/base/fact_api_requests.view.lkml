@@ -38,6 +38,7 @@ view: fact_api_requests {
 
   dimension: request_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}.request_id ;;
     description: "ID of the Deel API request.
     An API request is a message sent by a client to Deel's API to request data or perform actions, allowing clients to integrate their internal tools with Deel. This enables customizable integrations for managing payroll and compliance operations more efficiently. For more info [here](https://developer.deel.com/docs/welcome)."
@@ -203,7 +204,7 @@ view: fact_api_requests {
 #{
 
   measure: count {
-    hidden: no
+    hidden: yes
     type: count
     drill_fields: [detail*]
   }
