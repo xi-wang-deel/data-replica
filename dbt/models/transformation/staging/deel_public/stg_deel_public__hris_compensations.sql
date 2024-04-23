@@ -13,7 +13,11 @@ with final as (
         hris_employment_id,
 
         -- Strings
-        scale,
+        case
+            when scale = 'H' then 'hourly'
+            when scale = 'Y' then 'annual'
+            else lower(scale)
+        end as scale,
         currency,
         compensation_type::string as compensation_type,
 
