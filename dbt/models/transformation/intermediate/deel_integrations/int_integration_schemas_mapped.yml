@@ -51,6 +51,10 @@ models:
         description: |
           {{ doc("stg_deel_integrations__integrations__is_notification_plugin_enabled") }}
 
+      - name: is_sso_plugin_enabled
+        description: |
+          {{ doc("stg_deel_integrations__integrations__is_sso_plugin_enabled") }}
+
       - name: is_ms_teams_integration_activated
         description: |
           {{ doc("int_integration_schemas_mapped__is_ms_teams_integration_activated") }}

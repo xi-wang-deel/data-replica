@@ -29,6 +29,10 @@ models:
         description: |
           {{ doc("stg_front_deel_conversation__conversation_subject") }}
 
+      - name: conversation_subject_type
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_subject_type") }}
+
       - name: conversation_status
         description: |
           {{ doc("stg_front_deel_conversation__conversation_status") }}
@@ -133,6 +137,10 @@ models:
       - name: message_from_email
         description: |
           {{ doc("int_front_deel_messages__message_from_email") }}
+
+      - name: onboarding_case_visa_type
+        description: |
+          {{ doc("int_front_deel_messages__onboarding_case_visa_type") }}
 
       - name: attachment_count
         description: |

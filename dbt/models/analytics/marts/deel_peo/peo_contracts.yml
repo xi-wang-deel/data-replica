@@ -424,3 +424,11 @@ models:
       - name: client_name
         description: |
           {{ doc("deel_peo_clients__client_name") }}
+
+      - name: previous_address
+        description: |
+          {{ doc("deel_peo_contracts__previous_address") }}
+
+      - name: address_updated_at
+        description: |
+          {{ doc("deel_peo_contracts__address_updated_at") }}

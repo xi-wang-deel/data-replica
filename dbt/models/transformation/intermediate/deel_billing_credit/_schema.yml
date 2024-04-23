@@ -3,11 +3,11 @@ version: 2
 models:
   - name: int_deel_billing_credits_in
     description: |
-      Data Owner: Dennis Luo & Matt Chequers, Connectivity & Fintech
+      Data Owner: Dennis Luo & Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
-      Dev Owner: Dennis Luo & Matt Chequers
+      Dev Owner: Dennis Luo & Aaron Hockey
 
       This model is an intermediate model to capture logic involving billing credits given to Deel's clients
       This is the data team's source of truth for Deel Billing Credits

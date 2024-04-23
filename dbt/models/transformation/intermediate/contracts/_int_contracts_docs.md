@@ -671,45 +671,45 @@ Total revenue generated from the next contract
 Total revenue generated from the previous contract
 {% enddocs %}
 
- # int_contract_terminations
+ # int_ic_contract_terminations
 
-{% docs int_contract_terminations__contract_id %}
+{% docs int_ic_contract_terminations__contract_id %}
 Numerical contract D from Deel platform
 {% enddocs %}
 
-{% docs int_contract_terminations__contract_termination_id %}
+{% docs int_ic_contract_terminations__contract_termination_id %}
 Numerical ID for the table record
 {% enddocs %}
 
-{% docs int_contract_terminations__initiated_by_profile_id %}
+{% docs int_ic_contract_terminations__initiated_by_profile_id %}
 Profile ID of the user who started the termination
 {% enddocs %}
 
-{% docs int_contract_terminations__organization_id %}
+{% docs int_ic_contract_terminations__organization_id %}
 Numberical ID of the organization
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_file_id %}
+{% docs int_ic_contract_terminations__termination_letter_file_id %}
 File ID for the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_id %}
+{% docs int_ic_contract_terminations__termination_letter_id %}
 id for the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_reason_id %}
+{% docs int_ic_contract_terminations__termination_reason_id %}
 Id for the termination reason
 {% enddocs %}
 
-{% docs int_contract_terminations__cancel_signature_reason %}
+{% docs int_ic_contract_terminations__cancel_signature_reason %}
 reason for cancelling the signature of the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__contract_type %}
+{% docs int_ic_contract_terminations__contract_type %}
 Type of contract (payg tasks, time based, etc.)
 {% enddocs %}
 
-{% docs int_contract_terminations__contract_type_group %}
+{% docs int_ic_contract_terminations__contract_type_group %}
 Shows the type of contract. There are 3 main contract types deel has;
 1. IC
     a. Pay as you go: pay_as_you_go_time_based, payg_tasks
@@ -722,58 +722,85 @@ Shows the type of contract. There are 3 main contract types deel has;
 4. PEO: peo
 {% enddocs %}
 
-{% docs int_contract_terminations__description %}
+{% docs int_ic_contract_terminations__description %}
 Contract description
 {% enddocs %}
 
-{% docs int_contract_terminations__frequency %}
+{% docs int_ic_contract_terminations__frequency %}
 frequency of termination reason (COMMON, MOST_COMMON, LESS_COMMON)
 {% enddocs %}
 
-{% docs int_contract_terminations__initiated_by_side %}
+{% docs int_ic_contract_terminations__initiated_by_side %}
 CONTRACTOR | CLIENT - side who initiate termination
 {% enddocs %}
 
-{% docs int_contract_terminations__is_addressable %}
+{% docs int_ic_contract_terminations__is_addressable %}
 True if the IC termination is addressable
 {% enddocs %}
 
-{% docs int_contract_terminations__is_termination_letter_signed %}
+{% docs int_ic_contract_terminations__is_termination_letter_signed %}
 "If the termination letter has been signed by both parties or does not need a signature"
 {% enddocs %}
 
-{% docs int_contract_terminations__signature_requirement_type %}
+{% docs int_ic_contract_terminations__signature_requirement_type %}
 what type of signature is required from this termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_reason %}
+{% docs int_ic_contract_terminations__termination_reason %}
 name of termination reason
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_type %}
+{% docs int_ic_contract_terminations__termination_type %}
 type of termination reason (BOTH, CLIENT, CONTRACTOR)
 {% enddocs %}
 
-{% docs int_contract_terminations__created_at %}
+{% docs int_ic_contract_terminations__created_at %}
 timestamp for the last time the record was created
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_client_signed_at %}
+{% docs int_ic_contract_terminations__termination_letter_client_signed_at %}
 timestamp for the client signing the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_created_at %}
+{% docs int_ic_contract_terminations__termination_letter_created_at %}
 timestamp for the creation of the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_signed_at %}
+{% docs int_ic_contract_terminations__termination_letter_signed_at %}
 timestamp for both parties signing the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_worker_signed_at %}
+{% docs int_ic_contract_terminations__termination_letter_worker_signed_at %}
 timestamp for the worker signing the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__updated_at %}
+{% docs int_ic_contract_terminations__updated_at %}
 timestamp for the last time the record was updated
+{% enddocs %}
+
+# int_contract_terminations
+
+{% docs int_contract_terminations__contract_id %}
+Contract ID of contract being terminated. 
+For EOR terminations, corresponds to contract where contract_type = 'eor'
+{% enddocs %}
+
+{% docs int_contract_terminations__contract_type_main %}
+Corresponds to contract_type_main on Contracts table ('ic' or 'eor')
+{% enddocs %}
+
+{% docs int_contract_terminations__is_termination_addressable %}
+True if the termination is addressable
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_description %}
+Human-readable termination description
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_reason %}
+Technical name indicating termination reason 
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_created_at %}
+When termination flow was created (requested)
 {% enddocs %}

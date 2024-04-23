@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_ops_workbench__activity_logs
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -42,10 +42,22 @@ models:
       - name: old_values
         description: |
           {{ doc("stg_deel_ops_workbench__activity_logs__old_values") }}
+        tests:
+          - accepted_values:
+              values: ['true', 'false']
+              config:
+                where: "activity_log_type = 'USER_STATUS_CHANGED'"
+                severity: warn
 
       - name: new_values
         description: |
           {{ doc("stg_deel_ops_workbench__activity_logs__new_values") }}
+        tests:
+          - accepted_values:
+              values: ['true', 'false']
+              config:
+                where: "activity_log_type = 'USER_STATUS_CHANGED'"
+                severity: warn
 
       - name: created_at
         description: |

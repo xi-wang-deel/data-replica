@@ -153,7 +153,7 @@ final as (
         iff(t.status in ('COMPLETED'), 1, 0) as is_termination_completed,
         iff(t.created_at < ec.end_of_probation_period, true, false) as has_termination_requested_during_probation_period,
         convert_timezone(ec.timezone, t.desired_end_date) as requested_termination_timezone,
-        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id', 'desired_end_date', 'created_at'],
+        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id', 'contract_id','desired_end_date', 'created_at'],
                           relation_alias = 't', prefix = 'TERMINATION_') }},
 
         -- EOR Tax Reduction Fields

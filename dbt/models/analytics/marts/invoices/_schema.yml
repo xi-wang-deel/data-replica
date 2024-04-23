@@ -4,7 +4,7 @@ models:
   - name: dim_invoicing_service_invoices
 
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -34,7 +34,7 @@ models:
 
   - name: fact_hourly_report
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -181,7 +181,7 @@ models:
 
   - name: fact_invoice_payments_transactions
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -210,7 +210,7 @@ models:
 
   - name: fact_invoices_payment_cycles
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -238,7 +238,7 @@ models:
   - name: fact_paygroup_invoices
 
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -307,7 +307,7 @@ models:
 
   - name: fact_invoice_sanity_checks
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 

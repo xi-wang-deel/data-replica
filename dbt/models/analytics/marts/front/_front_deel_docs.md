@@ -58,6 +58,10 @@ Number of times the "SLA Breach" tag has been applied to the conversation
 Number of times the "SLA Warning" tag has been applied to the conversation
 {% enddocs %}
 
+{% docs front_conversations__visa_types %}
+List of visa types handled in the conversation.
+{% enddocs %}
+
 # front_messages
 
 {% docs front_messages__first_message_in_conversation %}
@@ -112,4 +116,3 @@ Timestamp of when the onboarding case was opened (ie. the first message was sent
 {% docs front_onboarding_cases__onboarding_case_closed_at %} 
 Timestamp of when the onboarding case was closed (ie. the last message was sent)
 {% enddocs %}
-

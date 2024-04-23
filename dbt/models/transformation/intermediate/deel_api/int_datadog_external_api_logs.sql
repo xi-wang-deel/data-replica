@@ -4,8 +4,8 @@
   config(
     materialized = 'table',
     unique_key = 'request_id',
-    schema = 'product',
-    tags = ['bi_daily']
+    schema = 'deel_api',
+    tags = ['hourly']
   )
 }}
 
@@ -15,16 +15,10 @@ with old_logs as (
     select
         *,
         null as worker_id,  -- no worker_id info
-        'v1' as api_version, -- only v1 exists
-        case
-            when resource = 'internal' then 'internal'
-            when oauth_client_id is null then 'direct'
-            when oauth_client_id is not null then 'indirect'
-        end as request_type
+        null as hris_profile_id,
+        'v1' as api_version -- only v1 exists
     from {{ ref('stg_data_dog__external_api_logs') }}
-    where
-        requested_at >= '2022-11-01'
-        and {{ filter_out_test_org_id('organization_id') }}
+    where {{ filter_out_test_org_id('organization_id') }}
 
 ),
 
@@ -33,7 +27,17 @@ new_logs as (
     select
         *,
         regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) as worker_id,
+        regexp_substr(raw_endpoint, '/contracts/([^/?%&@=_]+)', 1, 1, 'e') as contract_oid,
         regexp_substr(raw_endpoint, '\/(v[1-9])', 1, 1, 'i', 1) as api_version,
+
+        -- hris_profile_id must be <=6 if integer, or 36 chars if string
+        regexp_substr(raw_endpoint, '/people/([a-zA-Z0-9\-]+)', 1, 1, 'e') as raw_hris_profile_id,
+        case
+            when
+                length(raw_hris_profile_id) between 1 and 6 and regexp_like(raw_hris_profile_id, '^[0-9]+$')
+                or length(raw_hris_profile_id) = 36 and regexp_like(raw_hris_profile_id, '^[a-zA-Z0-9\-]+$') then raw_hris_profile_id
+        end as hris_profile_id,
+
         case
             when resource = 'internal' then 'internal'
             when oauth_client_id is null then 'direct'
@@ -57,6 +61,8 @@ final as (
         oauth_client_id,
         resource_id,
         worker_id,
+        contract_oid,
+        hris_profile_id,
 
         -- Strings
         base_url,
@@ -78,7 +84,7 @@ final as (
         response_at
 
     from old_logs
-    union
+    union all
     select
         -- IDs
         request_id,
@@ -88,6 +94,8 @@ final as (
         oauth_client_id,
         resource_id,
         worker_id,
+        contract_oid,
+        hris_profile_id,
 
         -- Strings
         base_url,

@@ -65,7 +65,7 @@ contract_terminations as ( -- union contract and EOR terminations into single CT
         ct.created_at::date as created_date,
         c.completed_at::date as end_date
     from
-        {{ ref('int_contract_terminations') }} as ct
+        {{ ref('int_ic_contract_terminations') }} as ct
         inner join {{ ref('int_contracts') }} as c
             on ct.contract_id = c.contract_id
     where c.completed_at is not null

@@ -49,7 +49,7 @@
             fc.is_shielded,
             ct.created_at
         from
-            {{ ref('contract_terminations') }} as ct
+            {{ ref('ic_contract_terminations') }} as ct
             inner join {{ ref('int_contracts') }} as fc
                 on ct.contract_id = fc.contract_id
     ),
@@ -166,7 +166,6 @@
             creator_profile_id as profile_id,
             integration_id as tech_id,
             integration_name,
-            integration_status,
             integration_category,
             integration_created_at
         from {{ ref('stg_deel_accounting__tmp_integrations') }}
@@ -174,11 +173,61 @@
             integration_status = 'ready'
             and is_auto_sync_enabled = false -- checks that all 3 product types (eor, ic & shield) have flag set to disabled
             and integration_created_at >= current_date - interval '2 days'
-	        and integration_created_at <= current_date - interval '1 day'
+            and integration_created_at <= current_date - interval '1 day'
             and is_fivetran_deleted = false
 
     ),
 
+    hris_pto_integration_pending as (
+        select
+            organization_id,
+            creator_profile_id as profile_id,
+            integration_id as tech_id,
+            type as integration_type,
+            created_at as integration_created_at,
+            coalesce(settings:timeOffPlugin:isEnabled::boolean, false) as is_timeoff_plugin_enabled, -- definition differs from stg model
+            coalesce(settings:timeOffGPPlugin:isEnabled::boolean, false) as is_timeoff_gp_plugin_enabled -- definition differs from stg model
+        from {{ ref('stg_deel_hr__integrations') }}
+        /*
+         * There is a central source table storing all types of integrations - stg_deel_integrations__integrations_base.
+         * This central table serves most analytics use cases.
+         * However, the activation definition does not necessary mean that the plugins we watch for were activated.
+         * This information can only be derived from integration settings, which are available in stg_deel_hr__integrations.
+         *
+         * The reason for deriving the definitions from integration settings here and not in stg_deel_hr__integrations
+         * is a deviation in the conditions and legacy model definitions.
+         *
+         * To do: Once stg_deel_hr__integrations undergoes revision, please take into account the metrics from this cte.
+         */
+        where
+            integration_type in ('bamboohr', 'hibob', 'workday', 'personio') -- definition differs from stg model
+            and integration_created_at >= current_date - interval '2 days'
+            and integration_created_at <= current_date - interval '1 day'
+            and status = 'ready'
+            and is_timeoff_plugin_enabled = false
+            and is_timeoff_gp_plugin_enabled = false
+            and deleted_at is null
+
+    ),
+
+    sso_integration_pending as (
+        select
+            organization_id,
+            null as profile_id,
+            integration_id as tech_id,
+            integration_name,
+            integration_type,
+            integration_created_at
+        from {{ ref('int_integration_schemas_mapped') }}
+        where
+            is_active = true
+            and integration_name in ('saml 2.0 connect', 'openid connect')
+            and integration_created_at >= current_date - interval '2 days'
+            and integration_created_at <= current_date - interval '1 day'
+            and is_sso_plugin_enabled = false
+            and integration_deleted_at is null
+
+    ),
     -----------------------
     -----------------------
 
@@ -592,11 +641,42 @@
             'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
             object_construct(
                 'Integration Name', integration_name,
-                'Integration Status', integration_status,
                 'Integration Category', integration_category,
                 'Integration Creation Timestamp', integration_created_at
             ) as meta_data
         from accounting_integration_pending
+
+        union all
+
+        select
+            'HRIS PTO Integration Configuration Pending' as event,
+            current_timestamp as timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
+            object_construct(
+                'Integration Type', integration_type,
+                'Integration Creation Timestamp', integration_created_at
+            ) as meta_data
+        from hris_pto_integration_pending
+
+        union all
+
+        select
+            'SSO Integration Configuration Pending' as event,
+            current_timestamp as timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
+            object_construct(
+                'Integration Name', integration_name,
+                'Integration Type', integration_type,
+                'Integration Creation Timestamp', integration_created_at
+            ) as meta_data
+        from sso_integration_pending
+
     )
 
     select

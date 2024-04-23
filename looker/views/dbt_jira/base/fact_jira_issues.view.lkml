@@ -3365,7 +3365,7 @@ dimension_group: sla_start_timer{
     group_label: "Product Feedback"
     sql: ${TABLE}.pf_product_vertical ;;
     description: "PF Project: Product Vertical  -
-                  Source: JIRA customfield_12732 -
+                  Source: JIRA customfield_12732& customfield_14682 -
                   Business Owner: Jaafar Al Tell"
     }
 

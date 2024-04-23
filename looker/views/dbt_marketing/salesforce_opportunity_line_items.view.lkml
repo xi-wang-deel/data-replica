@@ -129,6 +129,7 @@ view: salesforce_opportunity_line_items {
 
   measure: line_item_quantity {
     type: sum
+    label: "# Quantity"
     sql: ${TABLE}."LINE_ITEM_QUANTITY" ;;
   }
 
@@ -168,6 +169,7 @@ view: salesforce_opportunity_line_items {
 
   measure: expected_mrr {
     type: sum
+    label: "$ Expected MRR"
     sql: ${TABLE}."EXPECTED_MRR" ;;
     value_format_name: usd
   }
@@ -190,12 +192,13 @@ view: salesforce_opportunity_line_items {
   }
 
   measure: num_line_items {
+    label: "# Line Items"
     type: count
     drill_fields: [line_item_name, line_item_country_name]
   }
 
   measure: count_opportunities {
-    hidden: no
+    label: "# Opportunities"
     type: count_distinct
     sql: ${opportunity_id} ;;
     description: "Count of total opportunities"
@@ -204,20 +207,47 @@ view: salesforce_opportunity_line_items {
 
   measure: line_item_list_price {
     type: sum
+    label: "$ List Price"
     sql: ${TABLE}."LINE_ITEM_LIST_PRICE" ;;
     description: "Price the product is listed at (list_price_cpq_c in Salesforce)"
     value_format_name: usd
   }
 
+  measure: avg_list_price {
+    type: number
+    label: "$ Mean List Price"
+    sql: ${line_item_list_price} / nullif(${line_item_quantity}, 0) ;;
+    description: "Average list price per unit per month"
+    value_format_name: usd
+  }
+
   measure: net_price {
     type: sum
+    label: "$ Net Price"
     sql: ${TABLE}."NET_PRICE" ;;
     description: "Net price paid by the customer per unit per month"
     value_format_name: usd
   }
 
+  measure: avg_net_price {
+    type: number
+    label: "$ Mean Net Price"
+    sql: ${net_price} / nullif(${line_item_quantity}, 0) ;;
+    description: "Average net price paid by the customer per unit per month"
+    value_format_name: usd
+  }
+
+  measure: median_net_price {
+    type: median
+    label: "$ Median Net Price"
+    sql: ${TABLE}."NET_PRICE" ;;
+    description: "Median net price paid by the customer per unit per month"
+    value_format_name: usd
+  }
+
   measure: discount {
     type: sum
+    label: "$ Discount"
     sql: ${TABLE}."DISCOUNT" ;;
     description: "1 - net_price / (unit_price / duration)"
     value_format_name: usd
@@ -225,6 +255,7 @@ view: salesforce_opportunity_line_items {
 
   measure: order_form_minimum_payment {
     type: sum
+    label: "$ Order Form Minimal Payment"
     sql: ${TABLE}."ORDER_FORM_MINIMUM_PAYMENT" ;;
     description: "Minimum payment for the order form"
     value_format_name: usd

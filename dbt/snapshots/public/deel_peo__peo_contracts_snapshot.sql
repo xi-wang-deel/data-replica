@@ -1,0 +1,37 @@
+{% snapshot deel_peo__peo_contracts_snapshot %}
+
+{{ config(
+    tags = ['daily', 'deel_snapshot', 'snapshot'],
+    target_schema = 'deel_public',
+    unique_key = 'id',
+    strategy = 'check',
+    check_cols = ['address'],
+  )
+}}
+
+select
+    -- IDs
+    id,
+    deel_contract_id,
+    deel_address_id,
+    deel_contract_oid,
+
+    -- Strings
+    citizen_status,
+    state_code,
+    zip_code,
+    address,
+    city,
+
+    -- Timestamps
+    created_at,
+    updated_at,
+
+    -- Fivetran flags
+    _fivetran_synced,
+    _fivetran_deleted
+
+from {{ source('deel_peo', 'peo_contracts') }}
+
+
+{% endsnapshot %}

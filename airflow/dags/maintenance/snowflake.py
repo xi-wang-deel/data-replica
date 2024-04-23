@@ -4,6 +4,7 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
+
 # from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
@@ -213,16 +214,15 @@ dev_stage = """
     create or replace schema IDENTIFIER($api_schema) clone {db}.api;
 """
 
-grant_sql = """
-
-    --developer
-    grant usage on database IDENTIFIER($dev_env) to role developer;
-    grant ownership on all schemas in database IDENTIFIER($dev_env) to role developer revoke current grants;
-    grant ownership on all tables in database IDENTIFIER($dev_env) to role developer revoke current grants;
-    grant ownership on all views in database IDENTIFIER($dev_env) to role developer revoke current grants;
-    grant ownership on all functions in database IDENTIFIER($dev_env) to role developer revoke current grants;
-
-    -- reporter grants
+developer_grants = """
+    grant usage on database IDENTIFIER($dev_env) to role {role};
+    grant create schema on database IDENTIFIER($dev_env) to role {role};
+    grant ownership on all schemas in database IDENTIFIER($dev_env) to role {role} revoke current grants;
+    grant ownership on all tables in database IDENTIFIER($dev_env) to role {role} revoke current grants;
+    grant ownership on all views in database IDENTIFIER($dev_env) to role {role} revoke current grants;
+    grant ownership on all functions in database IDENTIFIER($dev_env) to role {role} revoke current grants;
+"""
+reporter_grants = """
     grant usage on database IDENTIFIER($dev_env) to role reporter;
 
     grant usage on all schemas in database IDENTIFIER($dev_env) to role reporter;
@@ -233,15 +233,19 @@ grant_sql = """
     grant usage on future schemas in database IDENTIFIER($dev_env) to role reporter;
     grant select on future tables in database IDENTIFIER($dev_env) to role reporter;
     grant select on future views in database IDENTIFIER($dev_env) to role reporter;
-"""
+    """
 
 
 drop_obsolete_tables
 for db in DBS.split(","):
-    if db.lower() != "raw":
-        sql = set_vars + dev_sql + grant_sql
+    role = "developer"
+    if db.lower() == "raw":
+        sql = set_vars + dev_stage + developer_grants + reporter_grants
+    elif db.lower() == "people_analytics":
+        role = "people_analytics_developer"
+        sql = set_vars + dev_sql + developer_grants
     else:
-        sql = set_vars + dev_stage + grant_sql
+        sql = set_vars + dev_sql + developer_grants + reporter_grants
 
     # drop_obsolete_tables >> SnowflakeOperator(
     #     task_id="refresh_dev_" + db,
@@ -254,7 +258,7 @@ for db in DBS.split(","):
         task_id="refresh_dev_" + db,
         dag=dag,
         script_type="query",
-        sql=sql.format(db=db, prefix="dev_"),
+        sql=sql.format(db=db, prefix="dev_", role=role),
     )
 
 SQLTestOperator(dag=dag, task_id="data_quality_tests", test_folders="daily")

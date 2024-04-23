@@ -29,6 +29,7 @@ final as (
         "ledsf.file_id"
         ]) }} as dim_organization_document_status_id,
         le.organization_id,
+        le.legal_entity_id,
         le.created_at as legal_entity_created_at,
         ledr.applicable_at as legal_entity_document_requirements_applicable_stage,
         ledr.created_at as legal_entity_document_requirements_created_at,

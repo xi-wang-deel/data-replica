@@ -172,6 +172,14 @@ Timestamp when the contract was deactivated
 Flag (T/F) indicating if contract is currently active - either before or after start date. 
 {% enddocs %}
 
+{% docs deel_peo_contracts__previous_address %}
+Previous address of contract
+{% enddocs %}
+
+{% docs deel_peo_contracts__address_updated_at %}
+Timestamp when address was updated to its current value
+{% enddocs %}
+
 #stg_deel_peo__peo_clients
 
 {% docs deel_peo_clients__id %}

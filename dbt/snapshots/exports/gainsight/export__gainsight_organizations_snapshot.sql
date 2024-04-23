@@ -138,7 +138,7 @@
             count(distinct iff(c.is_shielded = false, c.contract_id, null)) as count_terminations_ic_requested_last30d,
             count(distinct iff(c.is_shielded = true, c.contract_id, null)) as count_terminations_shield_requested_last30d
         from {{ ref('int_contracts') }} as c
-            inner join {{ ref('int_contract_terminations') }} as ct
+            inner join {{ ref('int_ic_contract_terminations') }} as ct
                 on c.contract_id = ct.contract_id
         where ct.created_at >= current_date - interval '30 days'
         group by 1

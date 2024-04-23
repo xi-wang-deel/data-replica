@@ -1049,6 +1049,10 @@ It does temp storage of change reasons, change reason tracking works based on th
 so we have to do temp storage of the change reasons until amendment activation
 {% enddocs %}
 
+{% docs deel_eor_experience__contract_change_requests__note_to_employee %}
+Note that is visible to both worker and client about the amendment
+{% enddocs %}
+
 -- TEMPLATES
 
 {% docs stg_deel_eor_experience__templates__google_drive_file_id %}

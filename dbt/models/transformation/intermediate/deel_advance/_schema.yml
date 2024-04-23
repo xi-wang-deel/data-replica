@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_deel_advances_repaid_by_failed_invoices
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       DEV Owner: Deel Advance
 
@@ -33,7 +33,7 @@ models:
 
   - name: int_deel_advances
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       DEV Owner: Deel Advance
 

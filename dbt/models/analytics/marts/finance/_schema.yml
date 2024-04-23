@@ -3,7 +3,7 @@ version: 2
 models:
   - name: contractor_balances
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech Team
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
 
       Slack Channel ID: C05BE04PLTF
 

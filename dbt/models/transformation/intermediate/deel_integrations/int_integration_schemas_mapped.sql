@@ -17,6 +17,7 @@ with integrations as (
         organization_id,
         is_active,
         is_notification_plugin_enabled,
+        is_sso_plugin_enabled,
         is_fivetran_deleted,
         integration_created_at,
         integration_updated_at,

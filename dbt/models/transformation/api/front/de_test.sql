@@ -1,7 +1,7 @@
 -- de_test.sql
 
 {{ config(
-  materialized='incremental'
+  materialized='table'
 ) }}
 
 select *

@@ -154,6 +154,9 @@ def create_empty_dbs():
             future_grant_sql.format(db=pr_db, role=role, **grant)
             for grant in grants_dict
         ]
-        qry = [f"create or replace database {pr_db};"] + future_grants
+        qry = [
+            f"create or replace database {pr_db};",
+            f"grant usage on database {pr_db} to role {role};",
+        ] + future_grants
         qry.append("create schema dbt;")
         execute_query(qry)

@@ -1,0 +1,53 @@
+-- fact_api_requests.sql
+
+{{ config(
+    materialized = 'incremental',
+    incremental_strategy='delete+insert',
+    unique_key=['request_id'],
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_api',
+    tags = ['hourly']
+) }}
+
+
+with final as (
+
+    select
+        request_id,
+        organization_id,
+        user_id,
+        profile_id,
+        contract_oid,
+        hris_profile_id,
+        oauth_client_id,
+        resource_id,
+        worker_id,
+
+        resource,
+        method,
+        api_version,
+        request_type,
+        case
+            when status_code like '2%' then '2xx'
+            when status_code like '4%' then '4xx'
+            when status_code like '5%' then '5xx'
+        end as status_code_category,
+        raw_endpoint as api_endpoint,
+
+        status_code,
+
+        is_success,
+
+        requested_at,
+        response_at,
+        {{ dbt.current_timestamp() }} as dbt_processed_at
+
+    from {{ ref('int_datadog_external_api_logs') }}
+
+    {% if is_incremental() %}
+        where requested_at >= (select max(requested_at) from {{ this }})
+    {% endif %}
+
+)
+
+select * from final

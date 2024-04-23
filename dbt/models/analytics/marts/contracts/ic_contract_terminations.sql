@@ -1,4 +1,4 @@
---  contract_terminations.sql
+--  ic_contract_terminations.sql
 
 {{
   config(
@@ -52,7 +52,7 @@ with final as (
 
 
         -- Semi-structured data
-    from {{ ref('int_contract_terminations') }}
+    from {{ ref('int_ic_contract_terminations') }}
 )
 
 select *

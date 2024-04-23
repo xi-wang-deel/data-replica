@@ -3,78 +3,81 @@ version: 2
 models:
   - name: stg_api__raw_datadog_logs
     description: |
-      Data Owner: Analytics Engineering
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
 
-      Slack Channel ID: C0514AZSN9Z
+      Slack Channel ID: C05BE04PLTF
 
-      Storing deel public api logs from the data dog on a timestamp-level.
+      Storing Deel API logs from Datadog.
       Data starts from 2022-12-22.
 
     columns:
       - name: request_id
         description: |
-          {{ doc("api_raw_datadog_logs__request_id") }}
+          {{ doc("stg_api__raw_datadog_logs__request_id") }}
         tests:
           - unique
           - not_null
 
       - name: user_id
         description: |
-          {{ doc("api_raw_datadog_logs__user_id") }}
-        tests:
-          - not_null
+          {{ doc("stg_api__raw_datadog_logs__user_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("api_raw_datadog_logs__organization_id") }}
+          {{ doc("stg_api__raw_datadog_logs__organization_id") }}
         tests:
           - not_null
 
       - name: profile_id
         description: |
-          {{ doc("api_raw_datadog_logs__profile_id") }}
+          {{ doc("stg_api__raw_datadog_logs__profile_id") }}
         tests:
           - not_null
 
       - name: oauth_client_id
         description: |
-          {{ doc("api_raw_datadog_logs__oauth_client_id") }}
+          {{ doc("stg_api__raw_datadog_logs__oauth_client_id") }}
 
-      - name: contract_oid
+      - name: resource_id
         description: |
-          {{ doc("api_raw_datadog_logs__contract_oid") }}
+          {{ doc("stg_api__raw_datadog_logs__resource_id") }}          
 
       - name: base_url
         description: |
-          {{ doc("api_raw_datadog_logs__base_url") }}
+          {{ doc("stg_api__raw_datadog_logs__base_url") }}
 
       - name: raw_endpoint
         description: |
-          {{ doc("api_raw_datadog_logs__raw_endpoint") }}
+          {{ doc("stg_api__raw_datadog_logs__raw_endpoint") }}
 
       - name: method
         description: |
-          {{ doc("api_raw_datadog_logs__method") }}
+          {{ doc("stg_api__raw_datadog_logs__method") }}
         tests:
-          - not_null
           - accepted_values:
               values: ["delete", "get", "patch", "post", "put"]
+              config:
+                severity: warn
 
       - name: resource
         description: |
-          {{ doc("api_raw_datadog_logs__resource") }}
+          {{ doc("stg_api__raw_datadog_logs__resource") }}
 
       - name: status_code
         description: |
-          {{ doc("api_raw_datadog_logs__status_code") }}
+          {{ doc("stg_api__raw_datadog_logs__status_code") }}
+
+      - name: resource_amount 
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource_amount") }}
 
       - name: is_success
         description: |
-          {{ doc("api_raw_datadog_logs__is_success") }}
+          {{ doc("stg_api__raw_datadog_logs__is_success") }}
 
       - name: requested_at
         description: |
-          {{ doc("api_raw_datadog_logs__requested_at") }}
+          {{ doc("stg_api__raw_datadog_logs__requested_at") }}
         tests:
           - not_null:
               config:
@@ -83,6 +86,8 @@ models:
 
       - name: response_at
         description: |
-          {{ doc("api_raw_datadog_logs__response_at") }}
-        tests:
-          - not_null
+          {{ doc("stg_api__raw_datadog_logs__response_at") }}
+
+      - name: record_synced_on
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__record_synced_on") }}

@@ -753,7 +753,7 @@ Business Owner: Jaafar Al Tell.
 {% docs int_jira_deel_issues__pf_product_vertical %}
 Product Feedback Project: Product Vertical -
 label: Product Vertical - 
-Source: JIRA  -customfield_12732 - 
+Source: JIRA  -customfield_12732 & customfield_14682 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 

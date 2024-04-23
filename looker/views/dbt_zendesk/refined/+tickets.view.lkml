@@ -89,7 +89,7 @@ view: +tickets {
   }
 
   set: ticket_detail {
-    fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
+    fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, custom_root_cause_support ]
   }
 
   set: HRX_ticket_detail {

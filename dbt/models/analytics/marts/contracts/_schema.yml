@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: contract_terminations
+  - name: ic_contract_terminations
     description: |
       Data Owner: 
 
@@ -1190,21 +1190,21 @@ models:
         description: |
           {{ doc("int_contracts__is_contract_terminated") }}
 
+      - name: is_termination_addressable
+        description: |
+          {{ doc("int_contract_terminations__is_termination_addressable") }}
+
+      - name: termination_description
+        description: |
+          {{ doc("int_contract_terminations__termination_description") }}
+
       - name: termination_reason
         description: |
-          {{ doc("deel_public_termination_reasons__name") }}
+          {{ doc("int_contract_terminations__termination_reason") }}
 
-      - name: description
+      - name: termination_created_at
         description: |
-          {{ doc("deel_public_contract_terminations__description") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_public_contract_terminations__created_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_public_contract_terminations__updated_at") }}
+          {{ doc("int_contract_terminations__termination_created_at") }}
 
       - name: account_owner_user_name
         description: |
@@ -1353,10 +1353,6 @@ models:
       - name: job_title_group
         description: |
           {{ doc("fact_contracts_activity__job_title_group") }}
-
-      - name: is_termination_addressable
-        description: |
-          {{ doc("deel_public_termination_reasons__is_addressable") }}
 
       - name: has_provided_equipment_active
         description: |

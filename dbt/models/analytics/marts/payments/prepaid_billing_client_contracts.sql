@@ -16,11 +16,14 @@ with final as (
         prepaid_billing_client_contract_id,
         organization_id,
         invoice_id,
+        client_billing_entity_id,
 
         -- Strings
         contract_pdf_url,
         currency,
         status,
+        billing_frequency,
+        sync_reference,
 
         -- Numerics
         prepaid_amount_total,

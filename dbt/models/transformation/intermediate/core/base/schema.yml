@@ -3,7 +3,7 @@ version: 2
 models:
   - name: base_invoices
     description: |
-      Data Owner: Trevor Pahigian, Elijah Evans, Matt Chequers, Analytics Engineering
+      Data Owner: Trevor Pahigian, Elijah Evans, Aaron Hockey, Analytics Engineering
 
       Slack Channel ID: C04SEHYPA85
 
@@ -1165,3 +1165,27 @@ models:
       - name: default_insights_enabled_at
         description: |
           {{ doc("base_organization__default_insights_enabled_at") }}
+
+      - name: is_contractor_payout_blocked
+        description: |
+          {{ doc("deel_public_organization__is_contractor_payout_blocked") }}
+
+      - name: is_deposit_refund_blocked
+        description: |
+          {{ doc("deel_public_organization__is_deposit_refund_blocked") }}
+
+      - name: credit_score_prediction
+        description: |
+          {{ doc("deel_public_organization__credit_score_prediction") }}
+
+      - name: credit_score_probability
+        description: |
+          {{ doc("deel_public_organization__credit_score_probability") }}
+
+      - name: credit_score
+        description: |
+          {{ doc("deel_public_organization__credit_score") }}
+
+      - name: screening_status
+        description: |
+          {{ doc("deel_public_organization__screening_status") }}

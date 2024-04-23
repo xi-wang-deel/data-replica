@@ -2125,6 +2125,10 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_eor_contract_id") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_eor_contracts__contract_id") }}
+
       - name: old_termination_id
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_old_termination_id") }}
@@ -5900,6 +5904,10 @@ models:
       - name: current_statuses_admin_platform_names
         description: |
           {{ doc("eor_amendment_flows__current_statuses_admin_platform_names") }}
+
+      - name: note_to_employee
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__note_to_employee") }}
 
   - name: eor_amendment_flow_items
     description: |
