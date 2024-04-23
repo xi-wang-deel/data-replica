@@ -202,13 +202,6 @@ view: fact_api_requests {
 ##################
 
 #{
-
-  measure: count {
-    hidden: yes
-    type: count
-    drill_fields: [detail*]
-  }
-
 #}
 
 }

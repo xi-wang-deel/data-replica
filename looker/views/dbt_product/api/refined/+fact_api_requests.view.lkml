@@ -57,6 +57,32 @@ view: +fact_api_requests {
 #################
 
 #{
+  measure: count_requests {
+    type: count_distinct
+    sql: ${request_id} ;;
+    description: "Count number of requests"
+  }
+
+  measure: count_2xx_requests {
+    type: count_distinct
+    group_label: "status code count"
+    sql: ${request_id} ;;
+    description: "Count number of 2xx status code requests"
+  }
+
+  measure: count_4xx_requests {
+    type: count_distinct
+    group_label: "status code count"
+    sql: ${request_id} ;;
+    description: "Count number of 4xx status code requests"
+  }
+
+  measure: count_5xx_requests {
+    type: count_distinct
+    group_label: "status code count"
+    sql: ${request_id} ;;
+    description: "Count number of 5xx status code requests"
+  }
 #}
 
 #########################################
