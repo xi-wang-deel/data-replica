@@ -38,7 +38,6 @@ with final as (
         created_at,
         updated_at
 
-
         -- Semi-structured data
 
     from {{ source('deel_public', 'hris_employments') }}
