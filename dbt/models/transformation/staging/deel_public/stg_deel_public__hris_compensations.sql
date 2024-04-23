@@ -29,8 +29,8 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        to_timestamp_ntz(created_at) as created_at,
+        to_timestamp_ntz(updated_at) as updated_at
 
         -- Semi-structured data
 

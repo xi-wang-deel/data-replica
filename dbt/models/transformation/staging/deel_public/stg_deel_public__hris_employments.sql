@@ -34,9 +34,9 @@ with final as (
         start_date,
 
         -- Timestamps
-        completion_date,
-        created_at,
-        updated_at
+        to_timestamp_ntz(completion_date) as completion_date,
+        to_timestamp_ntz(created_at) as created_at,
+        to_timestamp_ntz(updated_at) as updated_at
 
         -- Semi-structured data
 
