@@ -87,26 +87,6 @@ Array of string contract oids used for the summary report input filter
 Array of string numeric contract ids used for the summary report input filter
 {% enddocs %}
 
-{% docs stg_external_tables__invoice_summary_reports__input_custom_field_countries %}
-Array of country strings used for custom filtering.
-TODO: find out more about what type of Deel object these countries belong to, e.g. organizations, etc
-{% enddocs %}
-
-{% docs stg_external_tables__invoice_summary_reports__input_custom_field_departments %}
-Array of department strings used for custom filtering.
-TODO: find out more about what type of Deel object these departments belong to, e.g. organizations, etc
-{% enddocs %}
-
-{% docs stg_external_tables__invoice_summary_reports__input_custom_field_locations %}
-Array of location strings used for custom filtering.
-TODO: find out more about what type of Deel object these locations belong to, e.g. organizations, etc
-{% enddocs %}
-
-{% docs stg_external_tables__invoice_summary_reports__input_custom_field_match_ids %}
-Array of string ids used for custom filtering.
-TODO: find out more about what type of Deel object these match ids belong to, e.g. organizations, etc
-{% enddocs %}
-
 {% docs stg_external_tables__invoice_summary_reports__is_all_results_lt_eq_limit %}
 Whether or not all results returned from the backend are within the summary report limit.
 
@@ -141,18 +121,11 @@ Whether or not a contract oids filter is used to generate summary report
 Whether or not a contract ids filter is used to generate summary report
 {% enddocs %}
 
-{% docs stg_external_tables__invoice_summary_reports__is_custom_field_countries_filter_used %}
-Whether or not a countries custom field filter is used to generate summary report
-{% enddocs %}
+{% docs stg_external_tables__invoice_summary_reports__is_generated_using_custom_field_input %}
+Whether or not the invoice summary report was generated using custom field filters.
 
-{% docs stg_external_tables__invoice_summary_reports__is_custom_field_departments_filter_used %}
-Whether or not a departments custom field filter is used to generate summary report
-{% enddocs %}
+These custom field filters are dynamic and unique to a given organization. 
+Thus, it is complex to model out every potentially possible custom field filter.
 
-{% docs stg_external_tables__invoice_summary_reports__is_custom_field_locations_filter_used %}
-Whether or not a locations custom field filter is used to generate summary report
-{% enddocs %}
-
-{% docs stg_external_tables__invoice_summary_reports__is_custom_field_match_ids_filter_used %}
-Whether or not a match IDs custom field filter is used to generate summary report
+In light of this, we can just flag reports generated using custom fields and filter out downstream if desired.
 {% enddocs %}

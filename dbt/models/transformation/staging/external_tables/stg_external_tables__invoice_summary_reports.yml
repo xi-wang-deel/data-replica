@@ -56,6 +56,10 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_external_tables__invoice_summary_reports__created_at") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
 
       - name: input_due_date_range_from_at
         description: |
@@ -100,22 +104,6 @@ models:
       - name: input_contract_ids
         description: |
           {{ doc("stg_external_tables__invoice_summary_reports__input_contract_ids") }}
-
-      - name: input_custom_field_countries
-        description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__input_custom_field_countries") }}
-
-      - name: input_custom_field_departments
-        description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__input_custom_field_departments") }}
-
-      - name: input_custom_field_locations
-        description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__input_custom_field_locations") }}
-
-      - name: input_custom_field_match_ids
-        description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__input_custom_field_match_ids") }}
 
       - name: is_all_results_lt_eq_limit
         description: |
@@ -177,33 +165,9 @@ models:
               config:
                 severity: warn
 
-      - name: is_custom_field_countries_filter_used
+      - name: is_generated_using_custom_field_input
         description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__is_custom_field_countries_filter_used") }}
-        tests:
-          - not_null:
-              config:
-                severity: warn
-
-      - name: is_custom_field_departments_filter_used
-        description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__is_custom_field_departments_filter_used") }}
-        tests:
-          - not_null:
-              config:
-                severity: warn
-
-      - name: is_custom_field_locations_filter_used
-        description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__is_custom_field_locations_filter_used") }}
-        tests:
-          - not_null:
-              config:
-                severity: warn
-
-      - name: is_custom_field_match_ids_filter_used
-        description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__is_custom_field_match_ids_filter_used") }}
+          {{ doc("stg_external_tables__invoice_summary_reports__is_generated_using_custom_field_input") }}
         tests:
           - not_null:
               config:
