@@ -810,6 +810,26 @@ view: peo_contracts {
     sql: ${TABLE}.is_client_active ;;
   }
 
+  dimension: previous_address {
+    type: string
+    group_label: "Employee details"
+    description: "Previous address of contract"
+    sql: ${TABLE}.previous_address ;;
+  }
+
+  dimension_group: address_updated_at {
+    type: time
+    group_label: "Employee details"
+    description: "Timestamp when address was updated to its current value"
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.address_updated_at ;;
+  }
+
 
 #}
 
