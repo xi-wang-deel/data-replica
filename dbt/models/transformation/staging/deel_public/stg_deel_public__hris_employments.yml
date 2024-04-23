@@ -8,7 +8,7 @@ models:
         Dev Owner: None
         
         Staging model for deel_public.hris_employments source.
-        These records are line items for contracts 
+        These records are line items for employments (contracts) 
 
     columns:
       - name: hris_employment_id
