@@ -1,0 +1,194 @@
+version: 2
+
+models:
+  - name: int_gd_csm_scoring
+    description: |
+      Data Owner: Maciej Szturo, EOR Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner:
+
+      This model aims to assign CSM points.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: points_feature_workflows
+        description: |
+          {{ doc("int_golden_deel__points_feature_workflows") }}
+
+      - name: points_feature_org_chart
+        description: |
+          {{ doc("int_golden_deel__points_feature_org_chart") }}
+
+      - name: points_feature_deel_hr
+        description: |
+          {{ doc("int_golden_deel__points_feature_deel_hr") }}
+
+      - name: points_feature_roles
+        description: |
+          {{ doc("int_golden_deel__points_feature_roles") }}
+
+      - name: points_feature_equipment
+        description: |
+          {{ doc("int_golden_deel__points_feature_equipment") }}
+
+      - name: points_feature_autopay
+        description: |
+          {{ doc("int_golden_deel__points_feature_autopay") }}
+
+      - name: points_feature_documents
+        description: |
+          {{ doc("int_golden_deel__points_feature_documents") }}
+
+      - name: points_feature_travel_insurance
+        description: |
+          {{ doc("int_golden_deel__points_feature_travel_insurance") }}
+
+      - name: points_feature_background_check
+        description: |
+          {{ doc("int_golden_deel__points_feature_background_check") }}
+
+      - name: points_feature_expenses
+        description: |
+          {{ doc("int_golden_deel__points_feature_expenses") }}
+
+      - name: points_feature_equity
+        description: |
+          {{ doc("int_golden_deel__points_feature_equity") }}
+
+      - name: points_feature_time_off
+        description: |
+          {{ doc("int_golden_deel__points_feature_time_off") }}
+
+      - name: points_feature_custom_field
+        description: |
+          {{ doc("int_golden_deel__points_feature_custom_field") }}
+
+      - name: points_feature_benefits
+        description: |
+          {{ doc("int_golden_deel__points_feature_benefits") }}
+
+      - name: points_feature_misclassification_assessment
+        description: |
+          {{ doc("int_golden_deel__points_feature_misclassification_assessment") }}
+
+      - name: points_feature_deel_ai
+        description: |
+          {{ doc("int_golden_deel__points_feature_deel_ai") }}
+
+      - name: points_engagement_referral_made
+        description: |
+          {{ doc("int_golden_deel__points_engagement_referral_made") }}
+
+      - name: points_engagement_referral_closed
+        description: |
+          {{ doc("int_golden_deel__points_engagement_referral_closed") }}
+
+      - name: points_product_gp
+        description: |
+          {{ doc("int_golden_deel__points_product_gp") }}
+
+      - name: points_product_eor
+        description: |
+          {{ doc("int_golden_deel__points_product_eor") }}
+
+      - name: points_product_peo
+        description: |
+          {{ doc("int_golden_deel__points_product_peo") }}
+
+      - name: points_product_ic
+        description: |
+          {{ doc("int_golden_deel__points_product_ic") }}
+
+      - name: points_product_ic_shielded
+        description: |
+          {{ doc("int_golden_deel__points_product_ic_shielded") }}
+
+      - name: points_product_eor_with_mobility
+        description: |
+          {{ doc("int_golden_deel__points_product_eor_with_mobility") }}
+
+      - name: points_product_hourly_eor
+        description: |
+          {{ doc("int_golden_deel__points_product_hourly_eor") }}
+
+      - name: points_product_org_entities
+        description: |
+          {{ doc("int_golden_deel__points_product_org_entities") }}
+
+      - name: points_integration_ats
+        description: |
+          {{ doc("int_golden_deel__points_integration_ats") }}
+
+      - name: points_integration_bookkeepin
+        description: |
+          {{ doc("int_golden_deel__points_integration_bookkeeping") }}
+
+      - name: points_integration_calendar
+        description: |
+          {{ doc("int_golden_deel__points_integration_calendar") }}
+
+      - name: points_integration_company_communications
+        description: |
+          {{ doc("int_golden_deel__points_integration_company_communications") }}
+
+      - name: points_integration_expense_management
+        description: |
+          {{ doc("int_golden_deel__points_integration_expense_management") }}
+
+      - name: points_integration_hris
+        description: |
+          {{ doc("int_golden_deel__points_integration_hris") }}
+
+      - name: points_integration_deel_engage
+        description: |
+          {{ doc("int_golden_deel__points_integration_deel_engage") }}
+
+      - name: points_integration_sso
+        description: |
+          {{ doc("int_golden_deel__points_integration_sso") }}
+
+      - name: feature_points
+        description: |
+          {{ doc("int_golden_deel__feature_points") }}
+
+      - name: product_points
+        description: |
+          {{ doc("int_golden_deel__product_points") }}
+
+      - name: integration_points
+        description: |
+          {{ doc("int_golden_deel__integration_points") }}
+
+      - name: engagement_points
+        description: |
+          {{ doc("int_golden_deel__engagement_points") }}
+
+      - name: total_points
+        description: |
+          {{ doc("int_golden_deel__total_points") }}
+
+      - name: golden_threshold
+        description: |
+          {{ doc("int_golden_deel__golden_threshold") }}
+
+      - name: is_golden_organization
+        description: |
+          {{ doc("int_golden_deel__is_golden_organization") }}
+
+      - name: points_engagement_stakeholder_seniority_finance
+        description: |
+          {{ doc("int_golden_deel__points_engagement_stakeholder_seniority_finance") }}
+
+      - name: points_engagement_stakeholder_seniority_hr
+        description: |
+          {{ doc("int_golden_deel__points_engagement_stakeholder_seniority_hr") }}
+
+      - name: points_integration_api
+        description: |
+          {{ doc("int_golden_deel__points_integration_api") }}
