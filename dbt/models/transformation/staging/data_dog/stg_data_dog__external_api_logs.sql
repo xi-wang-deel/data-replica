@@ -80,6 +80,7 @@ final as (
 
         -- Booleans
         iff(status_code in ('201', '200'), true, false) as is_success,
+        iff(raw_endpoint = '/rest/v1/contracts' and is_success = true and method = 'post', true, null) as is_contract_created,
 
         -- Timestamps
         --missing requested_at for history
