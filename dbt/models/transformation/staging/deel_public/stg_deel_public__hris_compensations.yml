@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_compensations
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Staging model for deel_public.hris_compensations source.
+        These records are line items for employments (contracts)
+
+    columns:
+      - name: hris_compensation_id
+        description: |
+          {{ doc("stg_deel_public__hris_compensations__hris_compensation_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: hris_employment_id
+        description: |
+          {{ doc("stg_deel_public__hris_compensations__hris_employment_id") }}
+
+      - name: compensation_type
+        description: |
+          {{ doc("stg_deel_public__hris_compensations__compensation_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__hris_compensations__currency") }}
+
+      - name: rate
+        description: |
+          {{ doc("stg_deel_public__hris_compensations__rate") }}
+
+      - name: scale
+        description: |
+          {{ doc("stg_deel_public__hris_compensations__scale") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_compensations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__hris_compensations__updated_at") }}

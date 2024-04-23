@@ -1,0 +1,38 @@
+-- stg_deel_public__hris_compensations.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+) }}
+
+with final as (
+    select
+        -- IDs
+        id as hris_compensation_id,
+        hris_employment_id,
+
+        -- Strings
+        scale,
+        currency,
+        compensation_type::string as compensation_type,
+
+        -- Numerics
+        rate,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        created_at,
+        updated_at
+
+        -- Semi-structured data
+
+    from {{ source('deel_public', 'hris_compensations') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final
