@@ -34,7 +34,7 @@ with final as (
         start_date,
 
         -- Timestamps
-        to_timestamp_ntz(completion_date::date) as completion_date,
+        to_timestamp_ntz(completion_date)::date as completion_date,
         to_timestamp_ntz(created_at) as created_at,
         to_timestamp_ntz(updated_at) as updated_at
 
