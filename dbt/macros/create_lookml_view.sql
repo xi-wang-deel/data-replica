@@ -41,7 +41,18 @@
     {% endif %}
 
     {% if lookml_exists != 'none' %}
-        {% set query = "select distinct rtrim(replace(sql, '${TABLE}.', ''), ' ') as dimensions_name, label_short, field_group_label from raw.data_observability.looker_data_dictionary where field_type = 'Dimension' and original_view = '" ~ table_name ~ "' and type not like 'date_%' and lookml_link like '%2Fbase%'" %}
+        {% set query = "select distinct
+                rtrim(replace(sql, '${TABLE}.', ''), ' ') as dimensions_name,
+                case
+                    when type like 'date_%' then ''
+                    when type = 'yesno' then replace(label_short, ' (Yes / No)', '')
+                    else label_short
+                end as label_short,
+                iff(type like 'date_%', replace( field_group_label, ' Date', ''), field_group_label) as field_group_label
+                from raw.data_observability.looker_data_dictionary
+                where field_type = 'Dimension'
+                and original_view = '" ~ table_name ~ "'
+                and lookml_link like '%2Fbase%'" %}
         {% set dimensions_filter_query_result = run_query(query) %}
 
     {% set dimensions_filter = [] %}
