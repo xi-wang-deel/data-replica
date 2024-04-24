@@ -37,7 +37,7 @@ with hris_employments as ( --one row per contract / hris_employment_id
             on he.hris_employment_id = hc.hris_employment_id
 ),
 
-employment_terms as (  --add all employment term status for the same contract
+employment_terms as (  --add all employment terms for the same EOR/GP/PEO contract to track them in the same int model
     select
         et.employment_terms_id,
         e.contract_oid,
@@ -66,7 +66,7 @@ employment_terms as (  --add all employment term status for the same contract
             on e.employment_id = et.employment_id
 ),
 
-ic_details as ( --add all employment term status for the same contract
+ic_details as ( --add all employment terms for the same IC contract to track them in the same int model
     select
         ws.work_statement_id::string as work_statement_id,
         c.contract_oid,
@@ -85,7 +85,7 @@ ic_details as ( --add all employment term status for the same contract
     where c.contract_type_main = 'ic'
 ),
 
-historical_hris_employments as ( --multiples rows per contract / hris_employment_id, one for each employment term status
+historical_hris_employments as ( --multiples rows per contract, one for each employment term
     select
         h.hris_employment_id,
         h.hris_profile_id,
