@@ -83,4 +83,16 @@ view: +prepaid_billing_client_contracts  {
     value_format_name: percent_1
   }
 
+  measure: first_start_date {
+    type: date
+    sql: min(${start_date});;
+    description: "The first contract start date"
+  }
+
+  measure: last_end_date {
+    type: date
+    sql: max(${end_date});;
+    description: "The last contract end date"
+  }
+
 }
