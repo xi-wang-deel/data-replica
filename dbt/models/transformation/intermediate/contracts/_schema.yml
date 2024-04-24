@@ -1812,4 +1812,130 @@ models:
         description: |
           {{ doc("int_contract_terminations__termination_created_at") }}
 
+  - name: int_employment_terms
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        SSoT Intermediate model to query employment term and compensation data for all contract types (EOR, PEO, GP, IC and HRIS).
 
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_employment_terms__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_employment_terms__client_legal_entity_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_employment_terms__contract_oid") }}
+
+      - name: employment_terms_id
+        description: |
+          {{ doc("int_employment_terms__employment_terms_id") }}
+
+      - name: hris_employment_id
+        description: |
+          {{ doc("int_employment_terms__hris_employment_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("int_employment_terms__hris_profile_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("int_employment_terms__team_id") }}
+
+      - name: work_statement_id
+        description: |
+          {{ doc("int_employment_terms__work_statement_id") }}
+
+      - name: annualized_compensation_estimated
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated") }}
+
+      - name: annualized_compensation_estimated_usd
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated_usd") }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc("int_employment_terms__compensation_rate") }}
+
+      - name: compensation_rate_usd
+        description: |
+          {{ doc("int_employment_terms__compensation_rate_usd") }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc("int_employment_terms__compensation_scale") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_employment_terms__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_employment_terms__contract_type_main") }}
+
+      - name: country
+        description: |
+          {{ doc("int_employment_terms__country") }}
+
+      - name: employment_term_status
+        description: |
+          {{ doc("int_employment_terms__employment_term_status") }}
+
+      - name: hiring_status
+        description: |
+          {{ doc("int_employment_terms__hiring_status") }}
+
+      - name: is_active_employment_term
+        description: |
+          {{ doc("int_employment_terms__is_active_employment_term") }}
+
+      - name: is_hourly_compensation
+        description: |
+          {{ doc("int_employment_terms__is_hourly_compensation") }}
+
+      - name: is_primary
+        description: |
+          {{ doc("int_employment_terms__is_primary") }}
+
+      - name: job_title
+        description: |
+          {{ doc("int_employment_terms__job_title") }}
+
+      - name: name
+        description: |
+          {{ doc("int_employment_terms__name") }}
+
+      - name: pay_currency
+        description: |
+          {{ doc("int_employment_terms__pay_currency") }}
+
+      - name: scope
+        description: |
+          {{ doc("int_employment_terms__scope") }}
+
+      - name: state
+        description: |
+          {{ doc("int_employment_terms__state") }}
+
+      - name: employment_term_effective_date
+        description: |
+          {{ doc("int_employment_terms__employment_term_effective_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("int_employment_terms__end_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("int_employment_terms__start_date") }}
