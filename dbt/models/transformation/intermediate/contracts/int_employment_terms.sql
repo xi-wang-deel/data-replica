@@ -30,7 +30,7 @@ with hris_employments as (
         hc.rate,
         he.is_primary,
         he.start_date,
-        he.completion_date
+        he.completion_date as expected_end_date
 
     from {{ ref('stg_deel_public__hris_employments') }} as he
         left join {{ ref('stg_deel_public__hris_compensations') }} as hc
@@ -59,7 +59,7 @@ employment_terms as (
         et.pay_currency,
         et.rate,
         et.start_date,
-        et.end_date,
+        et.end_date as expected_end_date,
         et.effective_date as employment_term_effective_date
     from {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__employment_terms') }} as et
@@ -77,7 +77,7 @@ ic_details as (
         ws.scale,
         ws.cycle_scale,
         ws.job_title_name as job_title,
-        to_timestamp_ntz(ws.completion_date)::date as completion_date,
+        to_timestamp_ntz(ws.completion_date)::date as expected_end_date,
         ws.effective_plain_date
     from {{ ref('int_work_statements') }} as ws
         left join {{ ref('stg_deel_public__contract') }} as c
@@ -108,8 +108,9 @@ historical_hris_employments as (
         coalesce(e.pay_currency, i.currency, h.currency) as pay_currency,
         round(coalesce(e.rate, i.rate, h.rate), 2) as compensation_rate,
         coalesce(e.start_date, h.start_date) as start_date,
-        coalesce(e.end_date, i.completion_date, h.completion_date) as end_date,
-        coalesce(e.employment_term_status, i.status) as employment_term_status,
+        coalesce(e.expected_end_date, i.expected_end_date, h.expected_end_date, c.completion_date::date) as expected_end_date,
+        coalesce(e.employment_term_status, i.status, 'active') as employment_term_status,
+        c.completed_at::date as actual_end_date,
         compensation_scale = 'hourly' as is_hourly_compensation
     from hris_employments as h
         inner join {{ ref('stg_deel_public__contract') }} as c
@@ -207,7 +208,7 @@ final as (
 
         -- Dates
         employment.start_date,
-        employment.end_date,
+        coalesce(employment.actual_end_date, employment.expected_end_date) as end_date,
         employment.employment_term_effective_date
 
     from employment_final as employment
