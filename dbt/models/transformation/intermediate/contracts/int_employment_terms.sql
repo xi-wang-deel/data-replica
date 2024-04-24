@@ -186,9 +186,9 @@ final as (
         employment.contract_type,
         employment.contract_type_main,
         employment.hiring_status,
-        employment.employment_term_status, --no hris
+        employment.employment_term_status,
         employment.name,
-        employment.scope, --no hris
+        employment.scope,
         employment.job_title,
         employment.state,
         employment.country,
