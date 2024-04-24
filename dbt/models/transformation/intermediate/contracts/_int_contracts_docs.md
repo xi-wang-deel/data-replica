@@ -905,7 +905,7 @@ Currency chosen by the contract in the term of employment to receive the money
 {% enddocs %}
 
 {% docs int_employment_terms__scope %}
-Employment scope
+Employment scope. It is null for HRIS contracts
 {% enddocs %}
 
 {% docs int_employment_terms__state %}
@@ -917,7 +917,7 @@ Table PK. Is the concatenation of hris_employment_id, employment_terms_id, work_
 {% enddocs %}
 
 {% docs int_employment_terms__employment_term_effective_date %}
-The first date on which the employment contract takes effect
+The first date on which the employment contract takes effect. It is null for HRIS contract type
 {% enddocs %}
 
 {% docs int_employment_terms__end_date %}
