@@ -203,6 +203,7 @@ final as (
         -- Booleans
         employment.is_primary,
         employment.is_hourly_compensation,
+        employment.employment_term_status = 'active' as is_active_employment_term,
 
         -- Dates
         employment.start_date,
