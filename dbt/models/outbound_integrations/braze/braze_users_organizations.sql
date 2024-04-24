@@ -12,7 +12,7 @@
 -- All user and organization level properties we want to export to Braze
 {% set properties = [
     'profile_type', 'is_eligible_for_advance', 'role', 'first_name', 'last_name', 'salesforce_account_name',
-    'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'max_stage_name', 'csm_name',
+    'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'onboarding_journey_types', 'csm_name',
     'csm_email_alias', 'csm_calendar_link', 'max_num_eors_by_country', 'num_eors_last_30_days', 'has_had_timeoff_request',
     'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'has_active_ic', 'first_contract_start_date',
     'first_shield_contractor_start_date', 'num_active_contracts', 'is_main_poc', 'has_paid_invoice', 'is_scale_control_group',
@@ -49,6 +49,16 @@ salesforce_accounts as (
 salesforce_opportunities as (
     select *
     from {{ ref('stg_salesforce_deel__opportunities') }}
+    where stage_name = 'Onboarding'
+),
+
+salesforce_onboarding_orgs as (
+    select
+        distinct organization_id
+    from
+        salesforce_opportunities so
+        join salesforce_accounts sa
+            on so.account_id = sa.account_id
 ),
 
 salesforce_users as (
@@ -163,14 +173,15 @@ salesforce as (
         salesforce_accounts.current_hris,
         salesforce_accounts.current_contractor_eor_provider,
         salesforce_accounts.current_domestic_payroll_provider,
-        max(salesforce_opportunities.stage_name_ordered) as max_stage_name
+        min(salesforce_opportunities.onboarding_journey_types) as onboarding_journey_types
     from
         salesforce_accounts
         left join salesforce_opportunities
             on
                 salesforce_accounts.account_id = salesforce_opportunities.account_id
-                and salesforce_opportunities.onboarding_journey_types = 'Deel HR - Drip Campaign'
-                and salesforce_opportunities.stage_name = 'Onboarding'
+                and salesforce_opportunities.onboarding_journey_types in (
+                    'IC - Drip Campaign', 'Deel HR - Drip Campaign;IC - Drip Campaign'
+                )
     {{ dbt_utils.group_by(n=10) }}
 ),
 
@@ -231,7 +242,7 @@ organization_properties as (
         split_part(organizations.company_size_segment, ': ', 1) as company_segment,
         salesforce.owned_entities,
         salesforce.account_csm_segment,
-        salesforce.max_stage_name,
+        salesforce.onboarding_journey_types,
         salesforce.current_accounting_software,
         salesforce.current_hris,
         salesforce.current_contractor_eor_provider,
@@ -261,7 +272,7 @@ organization_properties as (
         organization_contracts.first_shield_contractor_start_date
 
     from organizations
-        inner join organization_contracts
+        left join organization_contracts
             on organizations.organization_id = organization_contracts.organization_id
         left join eors_by_country
             on organizations.organization_id = eors_by_country.organization_id
@@ -285,6 +296,11 @@ organization_properties as (
             on organizations.organization_id = gainsight_stages.organization_id
         left join eor_hiring_objectives
             on organizations.organization_id = eor_hiring_objectives.organization_id
+        left join salesforce_onboarding_orgs
+            on organizations.organization_id = salesforce_onboarding_orgs.organization_id
+     where
+        organization_contracts.organization_id is not null
+        or salesforce_onboarding_orgs.organization_id is not null
 ),
 
 roles as (
@@ -334,7 +350,7 @@ users_all_orgs as (
         coalesce(organization_properties.company_segment, '') as company_segment,
         coalesce(organization_properties.owned_entities, '') as owned_entities,
         coalesce(organization_properties.account_csm_segment, '') as account_csm_segment,
-        coalesce(organization_properties.max_stage_name, '') as max_stage_name,
+        coalesce(organization_properties.onboarding_journey_types, '') as onboarding_journey_types,
         coalesce(organization_properties.current_accounting_software, '') as current_accounting_software,
         coalesce(organization_properties.current_hris, '') as current_hris,
         coalesce(organization_properties.current_contractor_eor_provider, '') as current_contractor_eor_provider,
