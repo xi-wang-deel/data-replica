@@ -428,6 +428,14 @@ view: fact_organization_daily {
     sql: ${TABLE}.are_direct_employees_onboarded_on_date ;;
   }
 
+  dimension: are_direct_employees_offboarded_on_date {
+    group_label: "Deel HR Dimensions"
+    description: "Have any Direct Employess been offboared on this date. This way we track if the Offbaording Direct employees feature is being used"
+    type: yesno
+    hidden: no
+    sql: ${TABLE}.are_direct_employees_offboarded_on_date ;;
+  }
+
   dimension: is_time_offs_used_on_date {
     group_label: "Deel HR Dimensions"
     description: "Is the Time off feature been used on this date"
