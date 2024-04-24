@@ -672,6 +672,7 @@ final as ( -- final to combine all CTEs
         iff(aifhf.gtm_release_caused_by_compliance_reason = 'Yes', true, null) as gtm_release_caused_by_compliance_reason,
         aifhf.gtm_compliance_related_details,
         aifhf.gtm_release_impact_scale,
+        try_to_number(aifhf.number_of_questions_processed) as number_of_questions_processed,
 
         --global_mobility_project
         aifhf.gm_contract_id,

@@ -256,6 +256,7 @@ final as (
         issues.gtm_comms_notes,
         issues.gtm_compliance_related_details,
         issues.gtm_release_impact_scale,
+        issues.number_of_questions_processed,
         issues.all_countries,
         issues.payroll_product_area,
         issues.global_payroll_area,

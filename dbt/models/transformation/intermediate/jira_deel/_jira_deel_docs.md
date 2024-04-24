@@ -386,6 +386,13 @@ Source: JIRA customfield_14604 -
 Business Owner: Ivan Ivanko.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__number_of_questions_processed %}
+RSD Project: Number of Questions Processed -
+label: Number of Questions Processed
+Source: JIRA customfield_14708 -
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gm_contract_id %}
 Contract ID for visa being serviced by Global Mobility.
 {% enddocs %}
