@@ -495,3 +495,7 @@ models:
       - name: input_contract_ids
         description: |
           {{ doc("stg_external_tables__invoice_summary_reports__input_contract_ids") }}
+
+      - name: platform_invoice_ids
+        description: |
+          {{ doc("int_invoice_summary_reports__platform_invoice_ids") }}

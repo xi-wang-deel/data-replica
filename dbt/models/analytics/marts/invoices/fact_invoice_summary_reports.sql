@@ -52,5 +52,6 @@ select
     -- Semi-structured data
     input_invoice_statuses,
     input_contract_oids,
-    input_contract_ids
+    input_contract_ids,
+    platform_invoice_ids
 from {{ ref('int_invoice_summary_reports') }}

@@ -209,7 +209,8 @@ final as (
         -- Semi-structured data
         input_invoice_statuses,
         input_contract_oids,
-        input_contract_ids
+        input_contract_ids,
+        array_agg(invoice_id) as platform_invoice_ids
     from joined_and_apply_input_filters
     group by all
 )
