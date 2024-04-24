@@ -40,7 +40,12 @@ child_invoices as (
             else i.status
         end as status_transformed,
         i.created_at,
-        coalesce(i.due_date, i.issued_at) as due_date,
+        -- this is the logic given by engineering
+        -- COALESCE(pc.due, i.money_received_at, i.issued_at, NOW()) AS "dueDate"
+        -- So, there should be a "current_timestamp" at the end of the coalesce. However, since
+        -- we are dealing with historical data, the "current time" is when the invoice summary
+        -- report was generated. We will deal with this in the next CTE.
+        coalesce(pc.due_at, i.money_received_at, i.issued_at) as transformed_due_date,
         i.issued_at,
         i.paid_at,
         i.processed_at
@@ -63,13 +68,14 @@ child_invoices as (
 joined_and_apply_input_filters as (
     select
         sr.*,
+        -- see comment in CTE above about this coalesce
+        coalesce(i.transformed_due_date, sr.created_at) as due_date,
         i.invoice_id,
         i.contract_id,
         i.contract_oid,
         i.organization_id as invoice_organization_id,
         i.team_id as invoice_team_id,
         i.issued_at,
-        i.due_date,
         i.processed_at,
         i.paid_at,
         i.status,
@@ -114,7 +120,7 @@ joined_and_apply_input_filters as (
             sr.is_due_date_range_filter_used = false
             or (
                 sr.is_due_date_range_filter_used = true
-                and i.due_date between sr.input_due_date_range_from_at and sr.input_due_date_range_to_at
+                and due_date between sr.input_due_date_range_from_at and sr.input_due_date_range_to_at
             )
         )
         -- input filter on issued date range
