@@ -27,6 +27,33 @@ with date_spine as (
         and d.date >= dateadd(day, -1, date_trunc(day, a.opening_date))
 ),
 
+funding_tasks as (
+    select distinct financial_account_id
+    from {{ ref('stg_deel_treasury__funding_tasks') }}
+    where
+        product in ('GP', 'EOR')
+),
+
+funding_transfers_destination_transactions_month as (
+    select
+        destination_financial_account_id as financial_account_id,
+        date_trunc(month, created_at) as created_month,
+        count(*) as count_funding_transactions_month
+    from {{ ref('stg_deel_treasury__transfers') }}
+    where
+        status = 'EXECUTED'
+        and creator_type = 'Admin'
+    group by all
+),
+
+funding_account_mappings as (
+    select
+        receiver_financial_account_id,
+        min(created_at) as created_at
+    from {{ ref('stg_deel_treasury__funding_account_mappings') }}
+    group by all
+),
+
 last_treasury_balance as (
     select
         d.financial_account_id,
@@ -45,13 +72,16 @@ last_treasury_balance as (
             when d.date < first_balance_date then null
             when d.date > d.closing_date then null
             else lag_usd_balance
-        end as closing_balance_usd_autofill
+        end as closing_balance_usd_autofill,
+        ft.financial_account_id is not null as is_eor_gp_account
 
     from date_spine as d
         left join {{ ref('fact_last_treasury_balance_per_day') }} as ltb
             on
                 date_trunc(day, d.date) = date_trunc(day, ltb.date)
                 and d.financial_account_id = ltb.financial_account_id
+        left join funding_tasks as ft
+            on d.financial_account_id = ft.financial_account_id
     qualify
         d.date >= date_trunc(day, d.opening_date)
         and d.date >= '2021-01-01'
@@ -157,6 +187,9 @@ final as (
         ftd.tms_balance_diff,
 
         -- Booleans
+        ltb.is_eor_gp_account,
+        fa.receiver_financial_account_id is not null and ltb.is_eor_gp_account = true as is_eor_gp_account_fundable,
+        dtm.count_funding_transactions_month > 0 and is_eor_gp_account_fundable = true as is_eor_gp_account_funded,
 
         -- Dates
         ltb.date as balance_at,
@@ -183,6 +216,14 @@ final as (
                 ltb.currency_code = nim.currency
                 and date_trunc(day, nim.date) < date_trunc(day, ltb.date)
                 and nim.is_last_rate = true
+        left join funding_account_mappings as fa
+            on
+                ltb.financial_account_id = fa.receiver_financial_account_id
+                and ltb.date >= fa.created_at
+        left join funding_transfers_destination_transactions_month as dtm
+            on
+                ltb.financial_account_id = dtm.financial_account_id
+                and date_trunc(month, ltb.date) = date_trunc(month, dtm.created_month)
 )
 
 select *
