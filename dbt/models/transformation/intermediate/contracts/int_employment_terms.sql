@@ -146,9 +146,7 @@ annualized_comp as (
                     case
                         when (cycle_scale = 'biweekly' or cycle_scale = 'semimonthly') then round(52.143 * 2 * compensation_rate, 2)
                         when cycle_scale = 'monthly' then round(12 * compensation_rate, 2)
-                        else null
-                    end
-            else null --custom scale
+                    end --custom scale
         end as annualized_compensation_estimated
 
     from employment_final
