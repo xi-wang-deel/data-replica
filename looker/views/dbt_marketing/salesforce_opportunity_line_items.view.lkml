@@ -216,7 +216,7 @@ view: salesforce_opportunity_line_items {
   measure: avg_list_price {
     type: number
     label: "$ Mean List Price"
-    sql: ${line_item_list_price} / nullif(${line_item_quantity}, 0) ;;
+    sql: ${line_item_list_price} / nullif(${num_line_items}, 0) ;;
     description: "Average list price per unit per month"
     value_format_name: usd
   }
@@ -232,7 +232,7 @@ view: salesforce_opportunity_line_items {
   measure: avg_net_price {
     type: number
     label: "$ Mean Net Price"
-    sql: ${net_price} / nullif(${line_item_quantity}, 0) ;;
+    sql: ${net_price} / nullif(${num_line_items}, 0) ;;
     description: "Average net price paid by the customer per unit per month"
     value_format_name: usd
   }
