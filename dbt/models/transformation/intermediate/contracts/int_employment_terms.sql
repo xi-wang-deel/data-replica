@@ -141,7 +141,7 @@ annualized_comp as (
             when compensation_scale = 'monthly' then round(12 * compensation_rate, 2) --1y= 12 months
             when compensation_scale = 'weekly' then round(52.143 * compensation_rate, 2) --1y= 52.143 weeks
             when compensation_scale = 'annual' then compensation_rate
-            when compensation_scale = 'hourly' and contract_type = 'ongoing_time_based'
+            when compensation_scale = 'hourly' and contract_type = 'ongoing_time_based' --ongoing_time_based contract type has a fixed rate based in cycle_scale instead of the compensation_scale
                 then
                     case
                         when (cycle_scale = 'biweekly' or cycle_scale = 'semimonthly') then round(52.143 * 2 * compensation_rate, 2)
