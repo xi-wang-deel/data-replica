@@ -98,7 +98,8 @@ historical_hris_employments as ( --multiples rows per contract, one for each emp
         h.name,
         h.is_primary,
         i.cycle_scale,
-        coalesce(e.employment_terms_id, i.work_statement_id) as employment_terms_id,
+        e.employment_terms_id,
+        i.work_statement_id,
         coalesce(e.employment_term_effective_date, i.effective_plain_date) as employment_term_effective_date,
         coalesce(e.scope, i.scope) as scope,
         coalesce(e.job_title, i.job_title, h.job_title) as job_title,
@@ -124,7 +125,7 @@ historical_hris_employments as ( --multiples rows per contract, one for each emp
 employment_final as (
     select
         *,
-        {{ dbt_utils.generate_surrogate_key(['hris_employment_id', 'employment_terms_id']) }} as unique_key
+        {{ dbt_utils.generate_surrogate_key(['hris_employment_id', 'employment_terms_id', 'work_statement_id']) }} as unique_key
     from historical_hris_employments
 ),
 
@@ -177,6 +178,8 @@ final as (
         employment.unique_key,
         employment.hris_employment_id,
         employment.hris_profile_id,
+        employment.employment_terms_id,
+        employment.work_statement_id,
         employment.contract_oid,
         employment.client_legal_entity_id,
         employment.team_id,
