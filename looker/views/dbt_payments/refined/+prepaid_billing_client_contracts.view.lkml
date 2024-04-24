@@ -34,6 +34,12 @@ view: +prepaid_billing_client_contracts  {
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
+  dimension: cpq_mode {
+    type: string
+    sql: case when ${sync_reference} is null then 'Manual'
+              else 'Synchronized' end;;
+    description: "Dev logic that helps to understand if upfront billing contract was created automatically"
+  }
 
 #################
 #--- MEASURES ---#
@@ -60,6 +66,21 @@ view: +prepaid_billing_client_contracts  {
     drill_fields: [detail*]
     value_format_name: usd
     description: "The total amount of prepaid DBC"
+  }
+
+  measure: count_contracts_created_automatically {
+    type: count_distinct
+    sql: ${prepaid_billing_client_contract_id};;
+    filters: [cpq_mode: "Synchronized"]
+    description: "The number of Upfront Billing contracts created automatically (sync_reference is not null)"
+  }
+
+  measure: pct_contracts_created_automatically {
+    type: number
+    sql: div0(${count_contracts_created_automatically}, ${count});;
+    drill_fields: [detail*]
+    description: "The % of Upfront Billing contracts created automatically (sync_reference is not null)"
+    value_format_name: percent_1
   }
 
 }
