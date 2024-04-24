@@ -148,7 +148,7 @@ annualized_comp as (
                         else null
                     end
             else null --custom scale
-        end as annualized_compensation
+        end as annualized_compensation_estimated
 
     from employment_final
 ),
@@ -161,7 +161,7 @@ usd_comp as (
     select
         e.unique_key,
         round(e.compensation_rate / fx_t.fx_rate, 2) as compensation_rate_usd,
-        round(a.annualized_compensation / fx_t.fx_rate, 2) as annualized_compensation_usd
+        round(a.annualized_compensation_estimated / fx_t.fx_rate, 2) as annualized_compensation_estimated_usd
 
     from employment_final as e
         left join annualized_comp as a
@@ -197,9 +197,9 @@ final as (
 
         -- Numerics
         employment.compensation_rate,
-        ac.annualized_compensation,
+        ac.annualized_compensation_estimated,
         usd_comp.compensation_rate_usd,
-        usd_comp.annualized_compensation_usd,
+        usd_comp.annualized_compensation_estimated_usd,
 
         -- Booleans
         employment.is_primary,
