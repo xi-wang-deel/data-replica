@@ -2673,6 +2673,16 @@ dimension_group: sla_start_timer{
                 Business Owner: Ivan Ivanko."
   }
 
+  dimension: number_of_questions_processed {
+    label: "Number of Questions Processed "
+    type: number
+    sql: ${TABLE}.number_of_questions_processed;;
+    description: "RSD Project: Number of Questions Processed -
+    label: Number of Questions Processed
+    Source: JIRA customfield_14708 -
+    Business Owner: abdur.siddiqui@deel.com."
+  }
+
   dimension: gtm_stakeholder_governance_closed_tickets {
     label: "Stakeholder Governance Closed Tickets"
     group_label: "GTM"
