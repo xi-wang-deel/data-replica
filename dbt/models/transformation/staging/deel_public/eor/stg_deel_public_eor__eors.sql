@@ -35,6 +35,11 @@ with final as (
         paydaytype as pay_day_type,
         one_off_payment_buffer,
 
+        -- Numerics
+        odp_payroll_processing_sla,
+        odp_payment_processing_sla,
+        odp_payment_settlement_sla,
+
         -- Booleans
         isdeel as is_deel,
         enabled as is_enabled,

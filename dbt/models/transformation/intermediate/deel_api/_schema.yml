@@ -81,6 +81,14 @@ models:
         description: |
           {{ doc("stg_api__raw_datadog_logs__is_success") }}
 
+      - name: is_contract_created
+        description: |
+          {{ doc("int_datadog_external_api_logs__is_contract_created") }}
+
+      - name: is_contract_terminated
+        description: |
+          {{ doc("int_datadog_external_api_logs__is_contract_terminated") }}
+
       - name: requested_at
         description: |
           {{ doc("stg_api__raw_datadog_logs__requested_at") }}

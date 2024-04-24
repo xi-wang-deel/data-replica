@@ -32,6 +32,8 @@ first_date_for_organization_contracts_input as (
             on c.team_id = bt.team_id
         left join {{ ref('int_eor_contract_org_referential') }} as eo
             on c.contract_id = eo.employee_contract_id
+        left join {{ ref('base_eor_contracts') }} as eor_c
+            on c.contract_id = eor_c.contract_id
     where
         c.created_at is not null
     group by 1
@@ -269,6 +271,15 @@ first_and_last_paid_invoice_per_org as (
         max(
             iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null)
         )::date as last_payment_date,
+        min(
+            iff(ins.is_paid = true and ins.type = 'PREPAID_BILLING_FUNDING_STATEMENT', ins.paid_at, null)
+        )::date as first_prepaid_invoice_payment_date,
+        max(
+            iff(ins.is_paid = true and ins.type = 'PREPAID_BILLING_FUNDING_STATEMENT', ins.paid_at, null)
+        )::date as last_prepaid_invoice_payment_date,
+        max(
+            iff(ins.is_paid = true and ins.type in ('PAYMENT', 'EOR_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'SHIELD_DEPOSIT'), ins.paid_at, null)
+        )::date as last_payment_date_including_deposits,
         min(ins.first_due_date) as first_due_date
     from {{ ref('base_invoices') }} as ins
         inner join {{ ref('stg_deel_public__teams') }} as dt
@@ -517,9 +528,12 @@ final as (
             coalesce(falpipo.first_deposit_date, falpipo.first_payment_date),
             least(falpipo.first_deposit_date, falpipo.first_payment_date)
         ) as first_payment_date_including_deposits,
+        falpipo.last_payment_date_including_deposits,
         falpipo.first_deposit_date,
         falpipo.first_payment_date,
         falpipo.last_payment_date,
+        falpipo.first_prepaid_invoice_payment_date,
+        falpipo.last_prepaid_invoice_payment_date,
         ci.last_saas_revenue_date,
         lcm.max_churn_month,
 

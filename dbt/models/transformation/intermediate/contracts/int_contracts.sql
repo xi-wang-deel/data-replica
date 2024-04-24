@@ -91,6 +91,18 @@ payg_work_submitted as (
         and type not in ('deduction', 'time_off')
 ),
 
+first_revenue as (
+    select
+        contract_id,
+        min(revenue_date) as first_revenue_date
+
+    from
+        {{ ref('fact_revenues_base') }}
+    where
+        revenue_in_usd > 0
+    group by 1
+),
+
 -- this is the timestamp of the last invitation sent by the creator of the ic contract (i.e. client or contractor)
 -- to the other signing party (i.e. client or contractor)
 invitation_sent_at as (
@@ -464,6 +476,7 @@ final as (
         eor_pay_dates.eor_expected_pay_date,
         coalesce(ic_paid_work.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month,
         start_date_buffer.start_date_buffer as eor_start_date_buffer,
+        fr.first_revenue_date,
 
         -- Timestamps
         contracts.first_sign,
@@ -709,6 +722,8 @@ final as (
             on contracts.contract_id = ho.contract_id
         left join last_contract_per_worker as lcpw
             on contracts.contract_id = lcpw.contract_id
+        left join first_revenue as fr
+            on contracts.contract_id = fr.contract_id
 )
 
 select *

@@ -14,3 +14,11 @@ ID of the worker (employee) associated with the API request.
 {% docs int_datadog_external_api_logs__hris_profile_id %}
 ID of the HRIS profile, referencing to `id` or `oid` in the `deel_public.hris_profiles` table.
 {% enddocs %}
+
+{% docs int_datadog_external_api_logs__is_contract_created %}
+Flag whether a contract is created via Deel API.
+{% enddocs %}
+
+{% docs int_datadog_external_api_logs__is_contract_terminated %}
+Flag whether a contract is terminated via Deel API.
+{% enddocs %}

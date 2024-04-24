@@ -761,6 +761,18 @@ opening balance in USD, in case of missing balances, it autofill with the previo
 closing_balance_local_currency minus opening_balance_local_currency
 {% enddocs %}
 
+{% docs treasury_fact_treasury_account_balance_diffs__is_eor_gp_account %}
+Checks if financial_account product is EOR or GP
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__is_eor_gp_account_fundable %}
+Checks if financial_account product is EOR or GP AND if financial account can be funded by TMS
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__is_eor_gp_account_funded %}
+Checks if financial_account product is EOR or GP AND if financial account can be funded by TMS AND was funded by TMS in the month
+{% enddocs %}
+
 {% docs treasury_fact_treasury_account_balance_diffs__incoming_amount %}
 dollar amount of incoming transactions
 {% enddocs %}

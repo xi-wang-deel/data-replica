@@ -959,6 +959,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gtm_release_impact_scale") }}
 
+      - name: number_of_questions_processed
+        description: |
+          {{ doc("int_jira_deel_issues__number_of_questions_processed") }}
+
       - name: gm_contract_id
         description: |
           {{ doc("int_jira_deel_issues__gm_contract_id") }}

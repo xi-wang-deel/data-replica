@@ -5,7 +5,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
-    tags = ['daily', 'core']
+    tags = ['daily', 'core'],
+    snowflake_warehouse = 'TRANSFORMING_S',
   )
 }}
 

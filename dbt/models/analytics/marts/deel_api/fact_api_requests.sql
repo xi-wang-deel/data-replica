@@ -6,7 +6,7 @@
     unique_key=['request_id'],
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_api',
-    tags = ['hourly']
+    tags = ['bi_daily']
 ) }}
 
 
@@ -37,6 +37,8 @@ with final as (
         status_code,
 
         is_success,
+        is_contract_created,
+        is_contract_terminated,
 
         requested_at,
         response_at,
@@ -45,7 +47,7 @@ with final as (
     from {{ ref('int_datadog_external_api_logs') }}
 
     {% if is_incremental() %}
-        where requested_at >= (select max(requested_at) from {{ this }})
+        where requested_at >= (select dateadd(day, -1, max(requested_at)::date) from {{ this }})
     {% endif %}
 
 )

@@ -68,6 +68,7 @@ view: salesforce_accounts {
 
   dimension: account_id {
     group_label: "IDs"
+    primary_key: yes
     type: string
     sql: ${TABLE}."ACCOUNT_ID" ;;
     link: {
@@ -286,6 +287,12 @@ view: salesforce_accounts {
     type: count_distinct
     label: "# Accounts"
     sql: ${account_id} ;;
+    drill_fields: [account_name, account_status, account_id, account_created_date]
+  }
+
+  measure: total_workforce {
+    type: sum
+    sql: ${TABLE}.total_workforce ;;
     drill_fields: [account_name, account_status, account_id, account_created_date]
   }
 }

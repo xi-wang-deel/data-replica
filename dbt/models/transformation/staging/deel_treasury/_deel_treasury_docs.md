@@ -776,6 +776,118 @@ Timestamp fivetran deleted
 Timestamp for fivetran sync
 {% enddocs %}
 
+# stg_deel_treasury__funding_account_mappings
+{% docs deel_treasury__funding_account_mappings__funding_account_mappings_id %}
+pk
+{% enddocs %}
+
+{% docs deel_treasury__funding_account_mappings__receiver_financial_account_id %}
+Id of the receiver financial account
+{% enddocs %}
+
+{% docs deel_treasury__funding_account_mappings__sender_financial_account_id %}
+Id of the sender financial account
+{% enddocs %}
+
+{% docs deel_treasury__funding_account_mappings__sender_currency_id %}
+Sender currency used for the transfer
+{% enddocs %}
+
+{% docs deel_treasury__funding_account_mappings__creator_id %}
+Added by
+{% enddocs %}
+
+{% docs deel_treasury__funding_account_mappings__payment_type %}
+Type of payment (JPM_LIQUIDITY_POOL, JPM_SWIFT, WISE, MERCURY, JPM_ACH,BREX)
+{% enddocs %}
+
+{% docs deel_treasury__funding_account_mappings__created_at %}
+Created at
+{% enddocs %}
+
+{% docs deel_treasury__funding_account_mappings__updated_at %}
+Updated at
+{% enddocs %}
+
+# stg_deel_treasury__funding_tasks
+{% docs deel_treasury__funding_tasks__funding_tasks_id %}
+pk
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__financial_account_id %}
+Reference to financial account
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__country_code %}
+FK to country code for the funding task
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__funding_status %}
+The status of the funding (INSUFFICIENT, FUNDED, EXECUTING)
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__funding_type %}
+The type of the funding (INTERNAL, EXTERNAL)
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__payout_type %}
+The payout type of the funding (EOR_OFFCYCLE, GP_LIABILITIES, EOR_SALARY, GP_SALARY, EOR_LIABILITIES)
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__product %}
+The product of the account (EOR, GP)
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__amount_total %}
+Total amount that should be paid from this account for this funding task.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__buffer_percent %}
+Buffer percent used for forecast calculation. Min 0, Max 100.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__funded_amount %}
+The amount funded for this account on this month through the platform.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__external_funded_amount %}
+	
+Buffer percent used for forecast calculation. Min 0, Max 100.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__previous_month_salaries_total %}
+Previous month salaries total paid from this account.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__previous_month_liabilities_total %}
+Previous month liabilities total paid from this account.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__mark_as_funded %}
+Flag to be used to mark account as funded although forecast amount > funded amount.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__cycle %}
+The month for forecasting
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__due_at %}
+The due date when task must be funded.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__external_funded_at %}
+The month for forecasting.
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__created_at %}
+Created at
+{% enddocs %}
+
+{% docs deel_treasury__funding_tasks__updated_at %}
+Updated at
+{% enddocs %}
+
+
 # stg_deel_treasury__fx_orders
 {% docs deel_treasury__fx_orders__fx_orders_id %}
 Fx orders unique id
@@ -1115,6 +1227,71 @@ Timestamp fivetran deleted
 
 {% docs deel_treasury__treasury_tags__fivetran_synced %}
 Timestamp for fivetran sync
+{% enddocs %}
+
+# stg_deel_treasury__transfers
+{% docs deel_treasury__transfers__transfers_id %}
+pk
+{% enddocs %}
+
+{% docs deel_treasury__transfers__authorizer_id %}
+Authorised by
+{% enddocs %}
+
+{% docs deel_treasury__transfers__currency_id %}
+Currency used for the transfer
+{% enddocs %}
+
+{% docs deel_treasury__transfers__creator_id %}
+Added by
+{% enddocs %}
+
+{% docs deel_treasury__transfers__funding_account_mapping_id %}
+Id of the funding account mapping based on which transfer was created
+{% enddocs %}
+
+{% docs deel_treasury__transfers__source_financial_account_id %}
+Id of the sender financial account
+{% enddocs %}
+
+{% docs deel_treasury__transfers__destination_financial_account_id %}
+Id of the receiver financial account
+{% enddocs %}
+
+{% docs deel_treasury__transfers__incoming_financial_transaction_id %}
+Id of the incoming financial transaction
+{% enddocs %}
+
+{% docs deel_treasury__transfers__outgoing_financial_transaction_id %}
+Id of the outgoing financial transaction
+{% enddocs %}
+
+{% docs deel_treasury__transfers__status %}
+Status of the money transfer (EXECUTED, NEW, REJECTED, FAILED, PROCESSING)
+{% enddocs %}
+
+{% docs deel_treasury__transfers__client_ref %}
+Unique, client reference of the transfer, sent to transfer provider and stored in payments.Payment.clientRef
+{% enddocs %}
+
+{% docs deel_treasury__transfers__creator_type %}
+Added by type (Admin, System)
+{% enddocs %}
+
+{% docs deel_treasury__transfers__amount %}
+Amount of money to be transferred
+{% enddocs %}
+
+{% docs deel_treasury__transfers__authorised_at %}
+When the transfer was authorised
+{% enddocs %}
+
+{% docs deel_treasury__transfers__created_at %}
+Created at
+{% enddocs %}
+
+{% docs deel_treasury__transfers__updated_at %}
+Updated at
 {% enddocs %}
 
 # stg_deel_treasury__users

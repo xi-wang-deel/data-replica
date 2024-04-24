@@ -1040,6 +1040,18 @@ models:
         description: |
           {{ doc("treasury_fact_treasury_account_balance_diffs__close_open_diff") }}
 
+      - name: is_eor_gp_account
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__is_eor_gp_account") }}
+
+      - name: is_eor_gp_account_fundable
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__is_eor_gp_account_fundable") }}
+
+      - name: is_eor_gp_account_funded
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__is_eor_gp_account_funded") }}          
+
       - name: incoming_amount
         description: |
           {{ doc("treasury_fact_treasury_account_balance_diffs__incoming_amount") }}

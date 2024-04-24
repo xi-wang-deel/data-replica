@@ -5,7 +5,7 @@
     materialized = 'table',
     unique_key = 'request_id',
     schema = 'deel_api',
-    tags = ['hourly']
+    tags = ['bi_daily']
   )
 }}
 
@@ -16,7 +16,8 @@ with old_logs as (
         *,
         null as worker_id,  -- no worker_id info
         null as hris_profile_id,
-        'v1' as api_version -- only v1 exists
+        'v1' as api_version, -- only v1 exists
+        null as is_contract_terminated
     from {{ ref('stg_data_dog__external_api_logs') }}
     where {{ filter_out_test_org_id('organization_id') }}
 
@@ -42,7 +43,12 @@ new_logs as (
             when resource = 'internal' then 'internal'
             when oauth_client_id is null then 'direct'
             when oauth_client_id is not null then 'indirect'
-        end as request_type
+        end as request_type,
+
+        iff(raw_endpoint in ('/rest/v1/contracts', '/rest/v2/contracts') and is_success = true and method = 'post', true, null)
+            as is_contract_created,
+        iff(contains(raw_endpoint, 'terminations') and is_success = true and method = 'post', true, null) as is_contract_terminated
+
     from {{ ref('stg_api__raw_datadog_logs') }}
     where
         {{ filter_out_test_org_id('organization_id') }}
@@ -78,6 +84,8 @@ final as (
 
         -- Booleans
         is_success,
+        is_contract_created,
+        is_contract_terminated,
 
         -- Timestamps
         requested_at,
@@ -111,6 +119,8 @@ final as (
 
         -- Booleans
         is_success,
+        is_contract_created,
+        is_contract_terminated,
 
         -- Timestamps
         requested_at,
