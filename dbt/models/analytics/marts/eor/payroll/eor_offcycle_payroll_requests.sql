@@ -69,6 +69,10 @@ final as (
         anytime_payroll_fees.anytime_payroll_fee_usd,
         offcycle_payments.total_sla_hours,
         offcycle_payments.half_sla_hours,
+        offcycle_payments.odp_payroll_processing_sla,
+        offcycle_payments.odp_payment_processing_sla,
+        offcycle_payments.odp_payment_settlement_sla,
+        offcycle_payments.odp_total_buffer,
         iff(
             offcycle_payroll_events.cycle_closed_at is null,
             {{ datediff_hours_excluding_weekends('offcycle_payments.submitted_at', 'current_timestamp()') }},
