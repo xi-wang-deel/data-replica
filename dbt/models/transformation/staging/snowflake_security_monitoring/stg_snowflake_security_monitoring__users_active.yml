@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_snowflake_security_monitoring__users_active
+    description: |
+      Data Owner: Data Platform Team
+
+      Stages data on active Deel Snowflake Users.
+
+    columns:
+      - name: name
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__user_name") }}
+        tests:
+          - not_null
+          - unique
