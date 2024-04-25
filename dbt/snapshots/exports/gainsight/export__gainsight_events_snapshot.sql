@@ -207,7 +207,7 @@
             and is_timeoff_plugin_enabled = false
             and is_timeoff_gp_plugin_enabled = false
             and deleted_at is null
-
+            and try_to_number(integration_id) is not null --todo: remove this upon investigation into datatype error for tech_id column
     ),
 
     sso_integration_pending as (
