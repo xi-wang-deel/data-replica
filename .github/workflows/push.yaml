@@ -103,20 +103,20 @@ jobs:
           EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
           CHANGED_DBT_FILES: ${{ env.CHANGED_DBT_FILES }}
         run: |
+          pip3 -q install -r orchestration/build_dbt/requirements.txt
+          dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+          dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
           if [ "${CHANGED_DBT_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            pip3 -q install -r orchestration/build_dbt/requirements.txt
-            dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-            dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
             dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
             dbt docs generate --no-compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
           else
-            echo "Found no dbt files changed/added. Exiting..."
+            echo "Found no dbt files changed/added. Running dbt parse to generate the manifest..."
+            dbt parse --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
           fi
           
       - name: dbt seed
         run: |
           if [ "${CHANGED_DBT_SEEDS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            pip3 -q install -r orchestration/build_dbt/requirements.txt
             export PYTHONPATH=./orchestration
             export DBT_PROFILES_DIR=airflow/dags/dbt
             export DBT_PROJECT_DIR=airflow/dags/dbt
