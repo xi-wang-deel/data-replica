@@ -1814,7 +1814,7 @@ models:
 
   - name: int_employment_terms
     description:  |
-        Data Owner: Joao Ducatti, Payroll
+        Data Owner: AE Contract Team 
         Slack Channel ID: C05BGTUMZ9Q
         Dev Owner: None
         
