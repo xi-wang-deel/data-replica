@@ -836,19 +836,19 @@ Reference to public.workStatements data source
 {% enddocs %}
 
 {% docs int_employment_terms__annualized_compensation_estimated %}
-Estimated annual compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based contract type) and CUSTOM scale 
+Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based contract type) and CUSTOM scale 
 {% enddocs %}
 
 {% docs int_employment_terms__annualized_compensation_estimated_usd %}
-The estimated annual compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based contract type) and CUSTOM scale
+The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based contract type) and CUSTOM scale
 {% enddocs %}
 
 {% docs int_employment_terms__compensation_rate %}
-The compensation rate in contract payment currency
+The compensation rate (gross value) in contract payment currency
 {% enddocs %}
 
 {% docs int_employment_terms__compensation_rate_usd %}
-The compensation rate in USD. The FX rate used for conversion is the most recent value (current_date)
+The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)
 {% enddocs %}
 
 {% docs int_employment_terms__compensation_scale %}
