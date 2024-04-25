@@ -804,3 +804,126 @@ Technical name indicating termination reason
 {% docs int_contract_terminations__termination_created_at %}
 When termination flow was created (requested)
 {% enddocs %}
+
+# int_employment_terms
+
+{% docs int_employment_terms__client_legal_entity_id %}
+Client legal entity ID. Reference to legal entity model
+{% enddocs %}
+
+{% docs int_employment_terms__contract_oid %}
+Hashed ID for the contract, used on Deel Platform
+{% enddocs %}
+
+{% docs int_employment_terms__employment_terms_id %}
+Reference to employment__employment_terms data source
+{% enddocs %}
+
+{% docs int_employment_terms__hris_employment_id %}
+Reference to the public__hris_employment
+{% enddocs %}
+
+{% docs int_employment_terms__hris_profile_id %}
+Reference to profile on public__hris_profiles table
+{% enddocs %}
+
+{% docs int_employment_terms__team_id %}
+Team ID
+{% enddocs %}
+
+{% docs int_employment_terms__work_statement_id %}
+Reference to public.workStatements data source
+{% enddocs %}
+
+{% docs int_employment_terms__annualized_compensation_estimated %}
+Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based contract type) and CUSTOM scale 
+{% enddocs %}
+
+{% docs int_employment_terms__annualized_compensation_estimated_usd %}
+The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based contract type) and CUSTOM scale
+{% enddocs %}
+
+{% docs int_employment_terms__compensation_rate %}
+The compensation rate (gross value) in contract payment currency
+{% enddocs %}
+
+{% docs int_employment_terms__compensation_rate_usd %}
+The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)
+{% enddocs %}
+
+{% docs int_employment_terms__compensation_scale %}
+Contract compensation scale
+{% enddocs %}
+
+{% docs int_employment_terms__contract_type %}
+Type of contract (payg tasks, time based, etc.)
+{% enddocs %}
+
+{% docs int_employment_terms__contract_type_main %}
+Main contract type:
+1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
+2. EOR
+3. GP
+4. HRIS
+5. PEO
+{% enddocs %}
+
+{% docs int_employment_terms__country %}
+Contract country
+{% enddocs %}
+
+{% docs int_employment_terms__employment_term_status %}
+The status of the employment contract
+{% enddocs %}
+
+{% docs int_employment_terms__hiring_status %}
+Employment hiring status
+{% enddocs %}
+
+{% docs int_employment_terms__is_active_employment_term %}
+TRUE if the employment term is ACTIVE
+{% enddocs %}
+
+{% docs int_employment_terms__is_hourly_compensation %}
+TRUE if the compensation scale is HOURLY
+{% enddocs %}
+
+{% docs int_employment_terms__is_primary %}
+Indicates if the employment is the primary one
+{% enddocs %}
+
+{% docs int_employment_terms__job_title %}
+Employment job title
+{% enddocs %}
+
+{% docs int_employment_terms__name %}
+Employment name 
+{% enddocs %}
+
+{% docs int_employment_terms__pay_currency %}
+Currency chosen by the contract in the term of employment to receive the money
+{% enddocs %}
+
+{% docs int_employment_terms__scope %}
+Employment scope. It is null for HRIS contracts
+{% enddocs %}
+
+{% docs int_employment_terms__state %}
+Country state (location) of the contract
+{% enddocs %}
+
+{% docs int_employment_terms__unique_key %}
+Table PK. Is the concatenation of hris_employment_id, employment_terms_id, work_statement_id
+{% enddocs %}
+
+{% docs int_employment_terms__employment_term_effective_date %}
+The first date on which the employment contract takes effect. It is null for HRIS contract type
+{% enddocs %}
+
+{% docs int_employment_terms__end_date %}
+Date when the employment ends
+{% enddocs %}
+
+{% docs int_employment_terms__start_date %}
+Date when the employment starts
+{% enddocs %}

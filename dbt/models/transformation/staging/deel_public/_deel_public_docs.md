@@ -8503,6 +8503,114 @@ Variance explanation created at timestamp
 Variance explanation updated at timestamp
 {% enddocs %}
 
+# stg_deel_public__hris_employments
+
+{% docs stg_deel_public__hris_employments__client_legal_entity_id %}
+Reference to the client legal entity
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__contract_oid %}
+Reference to the contract
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__hris_employment_id %}
+System public id. Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__hris_profile_id %}
+Reference to the hris profile
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__team_id %}
+Reference to Team
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__amendment_status %}
+Employment amendment status
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__contract_coverage %}
+Employment contract coverage
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__country %}
+Employment country
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__hiring_status %}
+Employment hiring status
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__is_primary %}
+Indicates if the employment is the primary one
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__job_title %}
+Employment job title
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__name %}
+Employment name
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__seniority_level %}
+Employment seniority level
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__state %}
+Employment state
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__completion_date %}
+Date when the employment finishes
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__created_at %}
+Date when the entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__start_date %}
+Date when the employment starts
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__updated_at %}
+Date when the entry was last updated
+{% enddocs %}
+
+# stg_deel_public__hris_compensations
+
+{% docs stg_deel_public__hris_compensations__hris_compensation_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__hris_employment_id %}
+Reference to the hris employment
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__compensation_type %}
+Employment compensation type
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__currency %}
+Employment compensation currency
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__rate %}
+Employment compensation rate
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__scale %}
+Employment compensation scale
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__created_at %}
+Date when the entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__updated_at %}
+Date when the entry was last updated
+{% enddocs %}
+
 # stg_deel_public__hourly_report_root_presets
 
 {% docs deel_public__hourly_report_root_presets__hourly_report_root_preset_id %}
@@ -8549,7 +8657,6 @@ Timestamp when the record was updated
 Timestamp when attachment was changed
 {% enddocs %}
 
-
 # stg_deel_public__hourly_report_presets
 
 {% docs deel_public__hourly_report_presets__hourly_report_preset_id %}
@@ -8569,8 +8676,8 @@ Reference to the work statement
 {% enddocs %}
 
 {% docs deel_public__hourly_report_presets__hourly_report_root_preset_id %}
-
 {% enddocs %}
+
 
 {% docs deel_public__hourly_report_presets__title %}
 Title of root preset
@@ -8743,4 +8850,3 @@ Name of the template
 {% docs stg_deel_public__supporting_document_templates__type %}
 Type of the document, e.g. MSA addendum
 {% enddocs %}
-

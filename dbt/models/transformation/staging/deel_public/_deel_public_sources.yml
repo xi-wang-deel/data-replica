@@ -286,6 +286,8 @@ sources:
       - name: hourly_report_presets
       - name: hourly_report_root_presets
       - name: engage_billings
+      - name: hris_employments
+      - name: hris_compensations
 
 
 
