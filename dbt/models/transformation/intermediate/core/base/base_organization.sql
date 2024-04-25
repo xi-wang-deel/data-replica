@@ -465,6 +465,10 @@ final as (
         org.total_eor_overdue_invoices_amount,
         cps.late_payment_fee as payment_settings_late_payment_fee,
         salesforce_accounts.total_workforce,
+        salesforce_accounts.total_workforce_nam,
+        salesforce_accounts.total_workforce_latam,
+        salesforce_accounts.total_workforce_emea,
+        salesforce_accounts.total_workforce_apac,
         org.credit_score_probability,
         org.credit_score,
 

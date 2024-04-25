@@ -191,6 +191,13 @@ All investors according to Crunchbase
 Money raised in last round according to Crunchbase
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__total_workforce %}
+Number of employees in total for the company
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__total_workforce_region %}
+Number of employees in total for the company in the given region (NAM, EMEA, LATAM, APAC)
+{% enddocs %}
 
 # stg_salesforce_deel_opportunities
 
