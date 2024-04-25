@@ -283,6 +283,8 @@ sources:
       - name: fee_balance_transactions
       - name: g2n_report_items_variances
       - name: g2n_report_items_variance_explanations
+      - name: hourly_report_presets
+      - name: hourly_report_root_presets
       - name: engage_billings
 
 
