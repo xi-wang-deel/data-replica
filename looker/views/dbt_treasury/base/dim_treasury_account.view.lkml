@@ -148,26 +148,9 @@ view: dim_treasury_account {
     description: "Describes if financial account name is: roots, legalpad, zeitgold, capbase or deel"
   }
 
-  dimension: total_transactions {
-    type: number
-    sql: ${TABLE}.total_transactions ;;
-    description: ""
-  }
-
-  dimension: total_transactions_before_opening_date {
-    type: number
-    sql: ${TABLE}.total_transactions_before_opening_date ;;
-    description: ""
-  }
-
-  dimension: total_transactions_after_closing_date {
-    type: number
-    sql: ${TABLE}.total_transactions_after_closing_date ;;
-    description: ""
-  }
-
   dimension: is_active {
     type: yesno
+    group_label: " Booleans"
     sql: ${TABLE}.is_active ;;
     description: "Flags if the account is currently active"
   }
