@@ -1,4 +1,5 @@
 archived/.*
 deel_custom_packages/.*
+dbt/.*
 configs/.*
 sql/.*

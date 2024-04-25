@@ -16,7 +16,7 @@ from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import (
     check_snapshot_duplicates,
 )
-from dbt.dbt_core_deel_databases.contract_data import insert_contract_data_changes
+from dbt_dags.dbt_core_deel_databases.contract_data import insert_contract_data_changes
 from deel_custom_packages.utils.slack_utils import (
     slack_alert,
     slack_miss_sla,
