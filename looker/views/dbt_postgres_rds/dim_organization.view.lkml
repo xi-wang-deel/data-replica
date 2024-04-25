@@ -441,6 +441,41 @@ view: dim_organization {
     description: "The credit score that deel admins assign for the given organization. Is visible only for deel admins"
   }
 
+  dimension: total_workforce_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce"
+    sql: ${TABLE}.total_workforce ;;
+  }
+
+  dimension: total_workforce_nam_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - NAM"
+    sql: ${TABLE}.total_workforce_nam ;;
+  }
+
+  dimension: total_workforce_emea_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - EMEA"
+    sql: ${TABLE}.total_workforce_emea ;;
+  }
+
+  dimension: total_workforce_latam_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - LATAM"
+    sql: ${TABLE}.total_workforce_latam ;;
+  }
+
+  dimension: total_workforce_apac_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - APAC"
+    sql: ${TABLE}.total_workforce_apac ;;
+  }
+
   #}
 
   ##################
@@ -2042,6 +2077,41 @@ view: dim_organization {
     group_label: "Product Interest Measures"
     sql: div0(${organizations_with_engage_interest}, ${organizations_with_product_interest});;
     value_format_name: percent_1
+  }
+
+  measure: total_workforce {
+    type: sum
+    group_label: "Workforce Size"
+    label: "# Total Workforce"
+    sql: ${TABLE}.total_workforce ;;
+  }
+
+  measure: total_workforce_nam {
+    type: sum
+    group_label: "Workforce Size"
+    label: "# Total Workforce - NAM"
+    sql: ${TABLE}.total_workforce_nam ;;
+  }
+
+  measure: total_workforce_emea {
+    type: sum
+    group_label: "Workforce Size"
+    label: "# Total Workforce - EMEA"
+    sql: ${TABLE}.total_workforce_emea ;;
+  }
+
+  measure: total_workforce_latam {
+    type: sum
+    group_label: "Workforce Size"
+    label: "# Total Workforce - LATAM"
+    sql: ${TABLE}.total_workforce_latam ;;
+  }
+
+  measure: total_workforce_apac {
+    type: sum
+    group_label: "Workforce Size"
+    label: "# Total Workforce - APAC"
+    sql: ${TABLE}.total_workforce_apac ;;
   }
 
 
