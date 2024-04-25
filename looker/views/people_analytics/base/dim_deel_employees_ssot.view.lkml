@@ -58,6 +58,10 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}."DUTIES" ;;
   }
+    dimension: department {
+    type: string
+    sql: ${TABLE}."DEPARTMENT" ;;
+  }
   dimension: eeo_reporting_classification {
     type: string
     sql: ${TABLE}."EEO_REPORTING_CLASSIFICATION" ;;
@@ -253,29 +257,28 @@ view: dim_deel_employees_ssot {
     type: number
     sql: ${TABLE}."TEAM_ID" ;;
   }
+    dimension: team_name {
+    type: number
+    sql: ${TABLE}."TEAM_NAME" ;;
+  }
   dimension: teams {
     type: string
     sql: ${TABLE}."TEAMS" ;;
   }
-  dimension: terminated_by {
-    type: number
-    sql: ${TABLE}."TERMINATED_BY" ;;
-  }
-  dimension: termination_details {
-    type: string
-    sql: ${TABLE}."TERMINATION_DETAILS" ;;
-  }
-  dimension: termination_impact {
-    type: string
-    sql: ${TABLE}."TERMINATION_IMPACT" ;;
+  dimension: is_termination_addressable {
+    type: yesno
+    sql: ${TABLE}."IS_TERMINATION_ADDRESSABLE" ;;
   }
   dimension: termination_reason {
     type: string
     sql: ${TABLE}."TERMINATION_REASON" ;;
   }
-  dimension: termination_type {
-    type: string
-    sql: ${TABLE}."TERMINATION_TYPE" ;;
+  dimension_group: termination_end_date {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."TERMINATION_END_DATE" ;;
   }
   dimension: timezone {
     type: string
