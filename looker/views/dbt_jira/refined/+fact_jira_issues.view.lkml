@@ -456,6 +456,20 @@ view: +fact_jira_issues {
     description: "CXAA Project Custom Workload Mapping (XS = 1, S = 2, M = 4, L = 8)"
   }
 
+  dimension: cxaa_size_order {
+    type: string
+    label: "Size Order"
+    group_label: "Automations Team"
+    sql: case
+                  when ${size} in ('XS') then '1- XS'
+                  when ${size} in ('S') then '2- S'
+                  when ${size} in ('M') then '3- M'
+                  when ${size} in ('L') then '4- L'
+                  when ${size} in ('XL') then '5- XL'
+              end;;
+    description: "CXAA Project Custom Workload Mapping (XS = 1, S = 2, M = 3, L = 4, XL = 5)"
+  }
+
   dimension_group: time_from_created_to_escalated {
     type: duration
     intervals: [minute,hour,day]
