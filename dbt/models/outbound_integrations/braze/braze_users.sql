@@ -13,7 +13,7 @@
 
 {% set organization_properties = [
     'salesforce_account_name', 'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'csm_name',
-    'csm_email_alias', 'csm_calendar_link', 'max_stage_name', 'max_num_eors_by_country', 'num_eors_last_30_days',
+    'csm_email_alias', 'csm_calendar_link', 'onboarding_journey_types', 'max_num_eors_by_country', 'num_eors_last_30_days',
     'has_had_timeoff_request', 'has_used_workflows', 'deel_hr_enabled', 'has_active_eor','is_main_poc', 'has_active_ic',
     'has_paid_invoice', 'is_scale_control_group', 'has_multiple_entities', 'account_company_hq_country_name',
     'survey_submission_list', 'product_of_interest_list','has_embedded_payroll_enabled', 'has_active_gp',

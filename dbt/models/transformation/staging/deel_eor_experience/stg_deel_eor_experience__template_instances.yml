@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__template_instances
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing EOR Contract Template Instances, i.e. individual files using templates
+
+    columns:
+
+      - name: template_instance_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_instances__template_instance_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: google_drive_file_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_instances__google_drive_file_id") }}
+
+      - name: secondary_language_locale_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_instances__secondary_language_locale_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_instances__template_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_eor_experience__template_instances__country_code") }}
+
+      - name: exported_s3_key
+        description: |
+          {{ doc("stg_deel_eor_experience__template_instances__exported_s3_key") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_eor_experience__template_instances__name") }}
+
+      - name: region_code
+        description: |
+          {{ doc("stg_deel_eor_experience__template_instances__region_code") }}

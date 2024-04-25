@@ -8610,3 +8610,243 @@ Date when the entry was created
 {% docs stg_deel_public__hris_compensations__updated_at %}
 Date when the entry was last updated
 {% enddocs %}
+
+# stg_deel_public__hourly_report_root_presets
+
+{% docs deel_public__hourly_report_root_presets__hourly_report_root_preset_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__public_id %}
+System public id
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__organization_id %}
+Organization reference
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__title %}
+Title of root preset
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__description %}
+Description of root preset
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__status %}
+Current status of root preset
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__attachment_key %}
+Storage key of attachment
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__attachment_filename %}
+Readable name of attachment file
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__created_at %}
+Timestamp when the record was created
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__updated_at %}
+Timestamp when the record was updated
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__attachment_updated_at %}
+Timestamp when attachment was changed
+{% enddocs %}
+
+# stg_deel_public__hourly_report_presets
+
+{% docs deel_public__hourly_report_presets__hourly_report_preset_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__public_id %}
+System public id
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__contract_id %}
+Reference to the contract
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__work_statement_id %}
+Reference to the work statement
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__hourly_report_root_preset_id %}
+{% enddocs %}
+
+
+{% docs deel_public__hourly_report_presets__title %}
+Title of root preset
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__description %}
+Description of root preset
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__attachment_key %}
+Storage key of attachment
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__attachment_filename %}
+Readable name of attachment file
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__rate %}
+Custom rate for connected hourly report
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__created_at %}
+Timestamp when the record was created
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__updated_at %}
+Timestamp when the record was updated
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__attachment_updated_at %}
+Timestamp when attachment was changed
+{% enddocs %}
+
+# stg_deel_public__document_signatures
+
+{% docs stg_deel_public__document_signatures__client_signer_profile_id %}
+The profile who signed as client
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__contractor_signer_profile_id %}
+The profile who signed as contractor, usually Deel
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__document_signature_id %}
+Unique identifier of Document Signature
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__client_job_title %}
+Client job title used in signature
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__client_signature %}
+Signature of the client
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__contractor_job_title %}
+Contractor job title used in signature
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__contractor_signature %}
+Signature of the contractor
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__client_signed_at %}
+Date of signature by client side of the document
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__contractor_signed_at %}
+Date of signature by contractor side of the document, usually Dee
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__signed_at %}
+Source of truth for the last signature date - when document was signed by both parties, should duplicate either client or contractor signed field
+{% enddocs %}
+
+# stg_deel_public__supporting_legal_documents
+
+{% docs stg_deel_public__supporting_legal_documents__client_legal_entity_id %}
+The legal entity of the client who signed this document
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__contractor_legal_entity_id %}
+The legal entity of the contractor who signed this document, usually Deel
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__document_template_id %}
+Reference to the supporting document template
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__old_id %}
+Temp column with EORAddon id to be able to track possible migration bugs
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__related_document_id %}
+Reference to the related document in case the documents are connected with each other
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__signature_id %}
+Join key to document_signatures
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__supporting_legal_document_id %}
+Unique identifier for supporting legal document
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__template_instance_id %}
+Template instance id (references eor_experience.template_instances)
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__attachment %}
+Name of the file attachment, if it is present it means there was a non-standard (custom) file uploaded
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__domains %}
+The domains to which this document belongs
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__file_path %}
+S3 path to the document
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__is_migrated %}
+If the document is migrated from old structure
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__type %}
+Type of the document, e.g. MSA addendum
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__effective_date %}
+The effective date of this document
+{% enddocs %}
+
+# stg_deel_public__contract_supporting_legal_documents
+
+{% docs stg_deel_public__contract_supporting_legal_documents__contract_id %}
+Contract ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract_supporting_legal_documents__contract_supporting_legal_document_id %}
+Unique identifier for the link between Contract and Supporting Legal Document
+{% enddocs %}
+
+{% docs stg_deel_public__contract_supporting_legal_documents__supporting_legal_document_id %}
+Supporting Legal Document ID
+{% enddocs %}
+
+# stg_deel_public__supporting_document_templates
+
+{% docs stg_deel_public__supporting_document_templates__supporting_document_template_id %}
+Unique identifier of supporting document template
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_document_templates__country %}
+Country for which the template is active. Renamed to country_old on prod - to be confirmed if this is deprecated.
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_document_templates__domains %}
+The domains to which this document belongs
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_document_templates__is_active %}
+Specify if the template is currently used
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_document_templates__name %}
+Name of the template
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_document_templates__type %}
+Type of the document, e.g. MSA addendum
+{% enddocs %}

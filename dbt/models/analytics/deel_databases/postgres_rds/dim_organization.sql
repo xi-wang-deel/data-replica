@@ -287,6 +287,10 @@ final as (
         base_organization.churn_predicted_probability,
         base_organization.num_custom_documents,
         base_organization.total_workforce,
+        base_organization.total_workforce_nam,
+        base_organization.total_workforce_latam,
+        base_organization.total_workforce_emea,
+        base_organization.total_workforce_apac,
         base_organization.payment_settings_late_payment_fee,
 
         -- Invoices

@@ -110,6 +110,22 @@ view: +fact_api_requests {
     value_format_name: "percent_1"
     description: "percentage requests with 5xx"
   }
+
+  measure: count_contracts_created {
+    group_label: "contract metrics"
+    type: count_distinct
+    filters: [is_contract_created: "yes"]
+    description: "number of contracts created via Deel API"
+    sql: ${request_id} ;;
+  }
+
+  measure: count_contracts_terminated {
+    group_label: "contract metrics"
+    type: count_distinct
+    filters: [is_contract_terminated: "yes"]
+    description: "number of contracts terminated via Deel API"
+    sql: ${request_id} ;;
+  }
 #}
 
 #########################################

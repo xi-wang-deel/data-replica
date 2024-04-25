@@ -1890,7 +1890,7 @@ with base_stream_union as (
         '2999-12-31' as valid_to,
         'Financial Services' as business_unit,
         'Client funds Interests' as new_revenue_type,
-        'NetX Service Feee' as new_revenue_stream
+        'NetX Service Fee' as new_revenue_stream
 )
 
 

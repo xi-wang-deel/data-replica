@@ -182,7 +182,8 @@
         select
             organization_id,
             creator_profile_id as profile_id,
-            integration_id as tech_id,
+            (regexp_replace(created_at, '[^0-9_]') || organization_id || profile_id)::int as tech_id, -- due to snapshot having tech id as int, we utilize this field as a unique identifier
+            integration_id,
             type as integration_type,
             created_at as integration_created_at,
             coalesce(settings:timeOffPlugin:isEnabled::boolean, false) as is_timeoff_plugin_enabled, -- definition differs from stg model
@@ -657,7 +658,8 @@
             'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
             object_construct(
                 'Integration Type', integration_type,
-                'Integration Creation Timestamp', integration_created_at
+                'Integration Creation Timestamp', integration_created_at,
+                'Integration ID', integration_id
             ) as meta_data
         from hris_pto_integration_pending
 
