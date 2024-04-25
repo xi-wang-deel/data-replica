@@ -116,23 +116,29 @@ employee_cost_country as (
 ),
 
 msa_details as (
+
     select
-        cad.eor_contract_id,
-        ad.addon_id,
-        ad.template_name as msa_template_name,
-        ad.attachment is not null as msa_has_attachment,
-        ad.effective_date as msa_effective_date,
-        ad.deel_signed_at as msa_deel_signed_at,
-        ad.client_signed_at as msa_client_signed_at,
-        ad.template_name in ('deel_shield_msa', 'deel_msa_v202208') as is_offboarding_fee_required
-    from {{ ref('stg_deel_public_eor__eor_contract_addons') }} as cad
-        left join {{ ref('stg_deel_public_eor__eor_addons') }} as ad
-            on cad.addon_id = ad.addon_id
-    where
-        ad.addon_type = 'MSA'
-        and ad.deleted_at is null
-    qualify
-        row_number() over (partition by cad.eor_contract_id order by ad.effective_date desc) = 1
+        csld.contract_id,
+        coalesce(sdt.name, t.name) as msa_template_name,
+        sld.attachment is not null as msa_has_attachment,
+        sld.effective_date as msa_effective_date,
+        ds.contractor_signed_at as msa_deel_signed_at,
+        ds.client_signed_at as msa_client_signed_at,
+        msa_template_name in ('deel_shield_msa', 'deel_msa_v202208') as is_offboarding_fee_required
+    from {{ ref('stg_deel_public__document_signatures') }} as ds
+        left join {{ ref('stg_deel_public__supporting_legal_documents') }} as sld
+            on ds.document_signature_id = sld.signature_id
+        left join {{ ref('stg_deel_public__contract_supporting_legal_documents') }} as csld
+            on sld.supporting_legal_document_id = csld.supporting_legal_document_id
+        left join {{ ref('stg_deel_public__supporting_document_templates') }} as sdt
+            on sld.document_template_id = sdt.supporting_document_template_id
+        left join {{ ref('stg_deel_eor_experience__template_instances') }} as ti
+            on sld.template_instance_id = ti.template_instance_id
+        left join {{ ref('stg_deel_eor_experience__templates') }} as t
+            on ti.template_id = t.template_id
+    where sld.type = 'MSA'
+    qualify row_number() over (partition by csld.contract_id order by sld.effective_date desc) = 1
+
 ),
 
 termination_end_date as (
@@ -780,10 +786,10 @@ final as (
 
         -- Boolean: Is the EOR Contract probably a fake/test quote?
         not is_fully_countersigned and (
-        lower(es.employee_legal_name) like '%test%'
-        or lower(es.employee_email) like '%test%'
-        or lower(ec.quote) like '%test%'
-        or lower(ec.quote_rejection_reason) like '%test%'
+            lower(es.employee_legal_name) like '%test%'
+            or lower(es.employee_email) like '%test%'
+            or lower(ec.quote) like '%test%'
+            or lower(ec.quote_rejection_reason) like '%test%'
         )
             as is_probable_fake_quote
 
@@ -819,7 +825,7 @@ final as (
         left join contract_action_events as cae
             on ec.contract_id = cae.contract_id
         left join msa_details as msa
-            on ec.eor_contract_id = msa.eor_contract_id
+            on ec.contract_id = msa.contract_id
         left join conversion_for_pricing_amount as cfpa
             on c.currency = cfpa.to_currency
         left join grouped_deposits as ed
