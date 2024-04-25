@@ -58,13 +58,18 @@ jobs:
           EMPTY_ARRAY=()
           echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
           changed_dbt_files=()
+          changed_dbt_seeds=()
           for file in ${CHANGED_FILES[@]}; do
             if [[ $file == "dbt/models/"* ]]; then
             changed_dbt_files+=($(echo "$file" | sed 's|^dbt/||'))
             fi
+            if [[ $file == "dbt/data/"* ]]; then
+            changed_dbt_seeds+=($(echo "$file" | sed 's|^dbt/||'))
+            fi
           done
-          echo "Found ${#changed_dbt_files[@]} dbt files."
+          echo "Found ${#changed_dbt_files[@]} dbt files and ${#changed_dbt_files[@]} dbt seeds."
           echo CHANGED_DBT_FILES=${changed_dbt_files[@]} >> $GITHUB_ENV
+          echo CHANGED_DBT_SEEDS=${changed_dbt_seeds[@]} >> $GITHUB_ENV
 
       - name: pre dbt config
         id: pre_dbt_config
@@ -110,13 +115,20 @@ jobs:
           
       - name: dbt seed
         run: |
-          export PYTHONPATH=./orchestration
-          export DBT_PROFILES_DIR=airflow/dags/dbt
-          export DBT_PROJECT_DIR=airflow/dags/dbt
-          python3 orchestration/dbt_seed/dbt_csv_seed.py
+          if [ "${CHANGED_DBT_SEEDS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            pip3 -q install -r orchestration/build_dbt/requirements.txt
+            export PYTHONPATH=./orchestration
+            export DBT_PROFILES_DIR=airflow/dags/dbt
+            export DBT_PROJECT_DIR=airflow/dags/dbt
+            python3 orchestration/dbt_seed/dbt_csv_seed.py
+          else
+            echo "Found no dbt seeds changed/added. Exiting..."
+          fi
         env:
           PRIVATE_KEY_PATH: ./airflow/dags/dbt/rsa_dbt_enc_key.p8
           GITHUB_AUTH_TOKEN: ${{ secrets.GH_PAT }}
+          EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
+          CHANGED_DBT_SEEDS: ${{ env.CHANGED_DBT_SEEDS }}
       - name: set key path
         uses: mikefarah/yq@master
         with:
