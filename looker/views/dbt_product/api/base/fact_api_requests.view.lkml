@@ -150,6 +150,18 @@ view: fact_api_requests {
     description: "Whether the request was successful, true when `status_code` is 201 or 200."
   }
 
+  dimension: is_contract_created {
+    type: yesno
+    sql: ${TABLE}.is_contract_created ;;
+    description: "Flag whether a contract is created via Deel API."
+  }
+
+  dimension: is_contract_terminated {
+    type: yesno
+    sql: ${TABLE}.is_contract_terminated ;;
+    description: "Flag whether a contract is terminated via Deel API."
+  }
+
   dimension_group: requested_at {
     type: time
     timeframes: [
