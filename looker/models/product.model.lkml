@@ -169,17 +169,6 @@ explore: data_access_tokens_compliance  {
   }
 }
 
-explore: integrations {
-  hidden: yes
-  from: fact_integrations
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${integrations.organization_id};;
-  }
-}
-
 explore: integrations_activity {
   hidden: yes
   from: fact_integrations_activity
