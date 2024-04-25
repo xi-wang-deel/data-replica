@@ -46,6 +46,26 @@ jobs:
       #   run: |
       #     aws s3 sync scripts_etl_glue  s3://deel-data/deel-dataetl/scripts --exclude "*.sql" --exclude "*.ipynb"
 
+      - name: Get changed files
+        id: changed-files
+        uses: tj-actions/changed-files@v40
+
+      - name: Get change dbt files
+        id: changed-dbt-files
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+        run: |
+          EMPTY_ARRAY=()
+          echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
+          changed_dbt_files=()
+          for file in ${CHANGED_FILES[@]}; do
+            if [[ $file == "dbt/models/"* ]]; then
+            changed_dbt_files+=($(echo "$file" | sed 's|^dbt/||'))
+            fi
+          done
+          echo "Found ${#changed_dbt_files[@]} dbt files."
+          echo CHANGED_DBT_FILES=${changed_dbt_files[@]} >> $GITHUB_ENV
+
       - name: pre dbt config
         id: pre_dbt_config
         run: |
@@ -74,12 +94,19 @@ jobs:
           cp -a sql/. airflow/dags/sql/
 
       - name: build dbt
+        env:
+          EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
+          CHANGED_DBT_FILES: ${{ env.CHANGED_DBT_FILES }}
         run: |
-          pip3 -q install -r orchestration/build_dbt/requirements.txt
-          dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-          dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-          dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-          dbt docs generate --no-compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+          if [ "${CHANGED_DBT_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            pip3 -q install -r orchestration/build_dbt/requirements.txt
+            dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+            dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+            dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+            dbt docs generate --no-compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+          else
+            echo "Found no dbt files changed/added. Exiting..."
+          fi
           
       - name: dbt seed
         run: |
