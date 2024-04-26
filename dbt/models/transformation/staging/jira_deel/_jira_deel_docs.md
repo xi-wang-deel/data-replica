@@ -802,6 +802,10 @@ User display Name.
 User Name assigned in JIRA.
 {% enddocs %}
 
+{% docs jira_deel_user__is_user_account_deactivated %}
+Flags if the users' account is active or inactive at the moment. 
+{% enddocs %}
+
 {% docs jira_deel_user___fivetran_synced %}
 Fivetran synced timestamp.
 {% enddocs %}

@@ -118,6 +118,10 @@ models:
         description: |
           {{ doc("jira_deel_user__email") }}
 
+      - name: is_assignee_account_deactivated
+        description: |
+          {{ doc("jira_deel_user__is_user_account_deactivated") }}
+
       - name: lead_name
         description: |
           {{ doc("jira_deel_user__username") }}
@@ -133,6 +137,10 @@ models:
       - name: reporter_email
         description: |
           {{ doc("jira_deel_user__email") }}
+
+      - name: is_reporter_account_deactivated
+        description: |
+          {{ doc("jira_deel_user__is_user_account_deactivated") }}
 
       - name: user_group_dev
         description: |
