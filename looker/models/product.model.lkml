@@ -160,28 +160,6 @@ explore: fact_api_requests {
 }
 
 
-explore: data_access_tokens_compliance  {
-  hidden: yes
-  label: "OAuth Usage"
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${data_access_tokens_compliance.organization_id} = ${dim_organization.organization_id} ;;
-  }
-
-  join: data_clients_compliance {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${data_access_tokens_compliance.client_id} = ${data_clients_compliance.client_id};;
-  }
-
-  join: webhooks {
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_organization.organization_id} = ${webhooks.organization_id};;
-  }
-}
-
 explore: integrations_activity {
   hidden: yes
   from: fact_integrations_activity
