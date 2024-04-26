@@ -237,6 +237,7 @@ view: +fact_jira_issues {
   }
 
   dimension: assignee_email {
+    group_label: "Assignee"
     type: string
     sql: substring(${TABLE}.assignee_email, 0, position('@' in ${TABLE}.assignee_email) - 1) || '@deel.com' ;;
     description: "Assignee Email."

@@ -146,24 +146,42 @@ view: fact_jira_issues {
   }
 
   dimension: assignee {
+    group_label: "Assignee"
     type: string
     sql: ${TABLE}.assignee_name ;;
     description: "User Name assigned in JIRA."
   }
 
+  dimension: is_assignee_account_deactivated {
+    group_label: "Assignee"
+    type: yesno
+    sql: ${TABLE}.is_assignee_account_deactivated ;;
+    description: "Flags if the users' account is active or inactive at the moment."
+  }
+
   dimension: reporter {
+    group_label: "Reporter"
     type: string
     sql: ${TABLE}.reporter_name ;;
     description: "User Name assigned in JIRA."
   }
 
   dimension: reporter_email {
+    group_label: "Reporter"
     type: string
     sql: ${TABLE}.reporter_email ;;
     description: "The email address of the user. Depending on the user’s privacy setting, this may be returned as null."
   }
 
+  dimension: is_reporter_account_deactivated {
+    group_label: "Reporter"
+    type: yesno
+    sql: ${TABLE}.is_reporter_account_deactivated;;
+    description: "Flags if the users' account is active or inactive at the moment."
+  }
+
   dimension: reporter_groups {
+    group_label: "Reporter"
     type: string
     sql: ${TABLE}.reporter_groups ;;
     description: "All Groups the user Belongs To"
@@ -176,6 +194,7 @@ view: fact_jira_issues {
   }
 
   dimension: team_lead {
+    group_label: "Team Lead"
     type: string
     sql: ${TABLE}.lead_name ;;
     description: "User Name assigned in JIRA."
@@ -836,7 +855,7 @@ view: fact_jira_issues {
 
   dimension_group: created_at{
     type: time
-    label: "Created At"
+    group_label: "Created At"
     timeframes: [
       raw,
       time,
@@ -857,7 +876,7 @@ view: fact_jira_issues {
 
 dimension_group: sla_start_timer{
   type: time
-  label: "SLA Started At"
+  group_label: "SLA Started At"
   timeframes: [
     raw,
     time,
@@ -878,7 +897,7 @@ dimension_group: sla_start_timer{
 
  dimension_group: first_response_time{
    type: time
-   label: "First Response at"
+   group_label: "First Response at"
    timeframes: [
      raw,
      time,
@@ -898,7 +917,7 @@ dimension_group: sla_start_timer{
 
   dimension_group: first_assigned {
     type: time
-    label: "First Assigned at"
+    group_label: "First Assigned at"
     timeframes: [
       raw,
       time,
@@ -918,7 +937,7 @@ dimension_group: sla_start_timer{
 
   dimension_group: resolved_at{
     type: time
-    label: "Resolved at"
+    group_label: "Resolved at"
     timeframes: [
       raw,
       time,
@@ -936,7 +955,7 @@ dimension_group: sla_start_timer{
 
   dimension_group: due_date{
     type: time
-    label: "Due Date at"
+    group_label: "Due Date at"
     timeframes: [
       raw,
       time,
@@ -2136,7 +2155,7 @@ dimension_group: sla_start_timer{
     dimension_group: latest_release_date_group{
     type: time
     datatype: datetime
-    label: "Latest Release Date"
+    label: "Latest Release"
     group_label: "GTM"
     timeframes: [
       raw,
@@ -2154,7 +2173,7 @@ dimension_group: sla_start_timer{
   dimension_group: first_release_date_group{
     type: time
     datatype: datetime
-    label: "Original Release Date"
+    label: "Original Release"
     group_label: "GTM"
     timeframes: [
       raw,
