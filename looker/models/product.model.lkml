@@ -175,9 +175,10 @@ explore: data_access_tokens_compliance  {
 
   join: webhooks {
     type: left_outer
-    from: fact_webhook_subscriptions_daily
+    from: dim_webhooks
     relationship: one_to_many
-    sql_on: ${dim_organization.organization_id} = ${webhooks.organization_id};;
+    sql_on: ${dim_organization.organization_id} = ${webhooks.organization_id}
+        and ${webhooks.is_webhook_enabled} ;;
   }
 }
 
