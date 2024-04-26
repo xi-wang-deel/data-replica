@@ -1,0 +1,55 @@
+include:  "/looker/views/dbt_product/api/base/fact_webhook_subscriptions_daily.view.lkml"
+view: +fact_webhook_subscriptions_daily {
+
+##################
+#---VIEW ADMIN---#
+##################
+
+## Owner: Marco Mong
+## Created date: 2024-04-26
+## Updated date: yyyy-mm-dd
+
+
+##################
+#---PARAMETERS---#
+##################
+
+#{ -- this enables to expand/collapse the code inside
+#}
+
+############
+#---SETS---#
+############
+
+#{
+#}
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+#{
+
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+  measure: count_distinct_webhook_subscriptions {
+    type: count_distinct
+    sql: ${webhook_id} ;;
+    description: "Count distinct number of webhook subscriptions"
+  }
+
+#}
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+#}
+
+}

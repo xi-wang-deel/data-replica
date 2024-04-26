@@ -126,6 +126,19 @@ explore: fact_webhook_events {
 
 }
 
+explore: fact_webhook_subscriptions_daily {
+  label: "Webhook subscriptions daily"
+  view_label: "» Webhook subscriptions daily"
+  description: "This model returns active webhook subscriptions for each day, with one row per day per webhook."
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_webhook_subscriptions_daily.organization_id};;
+  }
+}
+
 explore: fact_api_requests {
   label: "API Activity"
   view_label: "» Fact API Requests"
