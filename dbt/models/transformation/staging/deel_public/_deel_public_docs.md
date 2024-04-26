@@ -8873,7 +8873,7 @@ The probability that the model defines reason correctly
 Variance explanation created at timestamp
 {% enddocs %}
 
-{% docs stg_deel_public__g2n_report_items_variance_aautomated_explanations__updated_at %}
+{% docs stg_deel_public__g2n_report_items_variance_automated_explanations__updated_at %}
 Variance explanation updated at timestamp
 {% enddocs %}
 
