@@ -263,6 +263,10 @@ models:
         description: |
           {{ doc("stg_deel_payments__withdrawal_notification__is_known_error") }}
 
+      - name: is_linked_to_payment
+        description: |
+          {{ doc("fact_withdrawal_notifications__is_linked_to_payment") }}
+
       - name: eta_at
         description: |
           {{ doc("stg_deel_payments__withdrawal_notification__eta_at") }}
@@ -299,9 +303,9 @@ models:
         description: |
           {{ doc("fact_withdrawal_notifications__first_completion_time") }}
 
-      - name: data
+      - name: linked_payment_created_at
         description: |
-          {{ doc("stg_deel_payments__withdrawal_notification__data") }}
+          {{ doc("fact_withdrawal_notifications__linked_payment_created_at") }}
 
   - name: fact_payments
     description: |
