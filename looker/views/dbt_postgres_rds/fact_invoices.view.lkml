@@ -858,6 +858,34 @@ view: fact_invoices {
     description: "Overdue limit for pending invoices"
   }
 
+  dimension: paid_or_current_date {
+    group_label: "»Credit Control"
+    type: date
+    hidden: yes
+    sql: coalesce(iff(${payment_method_type} = 'pull', ${paid_date}, ${money_received_date}), current_date());;
+  }
+
+  dimension: child_days_since_due_date {
+    group_label: "»Credit Control"
+    type: number
+    sql: datediff(day, ${due_date_date}, ${paid_or_current_date}) ;;
+    description: "Day diff between paid date/current date and due date. <0 == invoice was paid before due date"
+  }
+
+  dimension: child_overdue_days_buckets {
+    group_label: "»Credit Control"
+    type: string
+    sql: case when ${child_days_since_due_date} < 0 then '1. Before due date'
+             when ${child_days_since_due_date} = 0 then '2. On due date'
+             when ${child_days_since_due_date} <= 10 then '3. 1-10'
+             when ${child_days_since_due_date} <= 20 then '4. 11-20'
+             when ${child_days_since_due_date} <= 30 then '5. 21-30'
+             when ${child_days_since_due_date} <= 60 then '6. 31-60'
+             when ${child_days_since_due_date} <= 90 then '7. 61-90'
+             when ${child_days_since_due_date} <= 120 then '8. 91-120'
+             when ${child_days_since_due_date} > 120 then '9. 121+' end;;
+    description: "Buckets based on day diff between paid date/current date and due date."
+  }
 
   dimension: early_payout_fee {
     type: number
@@ -2057,5 +2085,24 @@ view: fact_invoices {
     value_format_name: percent_1
     group_label: "Child Invoice On time measures"
     description: "% Child Invoices that were processed before their due date."
+  }
+
+  measure: sum_amount_overdue_more_30d {
+    type: sum
+    sql: ${amount_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: usd
+    filters: [child_days_since_due_date: ">30"]
+    group_label: "Credit Control measures"
+    description: "The amount of overdue invoices >30 days"
+  }
+
+  measure: pct_amount_overdue_more_30d {
+    type:  number
+    sql: ${sum_amount_overdue_more_30d}/${sum_amount_usd};;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    group_label: "Credit Control measures"
+    description: "% of amount of overdue invoices >30 days out of total invoices amount"
   }
 }
