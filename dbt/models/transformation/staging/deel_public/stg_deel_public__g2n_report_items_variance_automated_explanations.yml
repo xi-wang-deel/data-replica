@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_public__g2n_report_items_variance_automated_explanations
+    description:  |
+        Data Owner: Aleksandra Plentsova, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table presents just automated variance explanation. They are not final, for final explanations please see at stg_deel_public__g2n_report_items_variance_explanations.    
+
+    columns:
+      - name: g2n_item_variance_automated_explanation_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variance_automated_explanations__g2n_item_variance_automated_explanation_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reason_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variance_automated_explanations__reason_id") }}
+
+      - name: variance_id
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variance_automated_explanations__variance_id") }}
+
+      - name: confidence
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variance_automated_explanations__confidence") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variance_automated_explanations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variance_automated_explanations__updated_at") }}
+
+      - name: _fivetran_synced_at
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items_variance_automated_explanations___fivetran_synced") }}

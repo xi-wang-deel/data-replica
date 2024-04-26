@@ -1852,4 +1852,17 @@ models:
       - name: variance_updated_at
         description: |
           {{ doc("fact_g2n_report_item_variances__variance_updated_at") }}
+
+      - name: is_automated_explanation
+        description: |
+          {{ doc("fact_g2n_report_item_variances__is_automated_explanation") }}
+
+      - name: confidence
+        description: |
+          {{ doc("fact_g2n_report_item_variances__confidence") }}
+
+      - name: variance_automated_reason_created_at
+        description: |
+          {{ doc("fact_g2n_report_item_variances__variance_automated_reason_created_at") }}
+          
     

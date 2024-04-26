@@ -1293,3 +1293,15 @@ Variance's reason created at timestamp
 {% docs fact_g2n_report_item_variances__variance_updated_at %}
 Variance's updated at timestamp
 {% enddocs %}
+
+{% docs fact_g2n_report_item_variances__is_automated_explanation %}
+Variance has been explained automatically
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__confidence %}
+Confidence of the model for automated explanations
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_automated_reason_created_at %}
+Confidence of the model for automated explanations
+{% enddocs %}

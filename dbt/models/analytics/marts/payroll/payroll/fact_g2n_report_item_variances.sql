@@ -32,12 +32,17 @@ with final as (
         r.default_note as variance_reason_default_note,
         coalesce(r.is_active = true, false) as is_variance_reason_active,
         coalesce(r.requires_custom_note = true, false) as has_custom_note,
-        r.created_at as variance_reason_created_at
+        r.created_at as variance_reason_created_at,
+        iff(ae.variance_id is not null, true, false) as is_automated_explanation,
+        ae.confidence,
+        ae.created_at as variance_automated_reason_created_at
     from {{ ref('stg_deel_public__g2n_report_items_variances') }} as v
         left join {{ ref('stg_deel_public__g2n_report_items_variance_explanations') }} as e
             on v.g2n_report_item_variance_id = e.variance_id
         left join {{ ref('stg_deel_public__g2n_report_items_variance_reasons') }} as r
             on e.reason_id = r.g2n_report_item_variance_reason_id
+        left join {{ ref('stg_deel_public__g2n_report_items_variance_automated_explanations') }} as ae
+            on e.variance_id = ae.variance_id and e.reason_id = ae.reason_id
 )
 
 select *
