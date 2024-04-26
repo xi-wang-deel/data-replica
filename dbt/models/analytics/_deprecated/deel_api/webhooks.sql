@@ -6,7 +6,8 @@
     unique_key = 'webhook_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_deel_oauth2__tmp_webhooks
+  - name: stg_deel_oauth2__webhooks
     description: |
         {{ doc("stg_deel_oauth2__webhooks") }}
 
