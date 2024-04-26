@@ -1342,6 +1342,13 @@ view: fact_contracts {
     description: "When the organization most recently gained or lost access to HRIS features. Related to hrisEnabled field."
   }
 
+  # Custom dimension requested by Gabriela Guidoli in DR-15196
+  dimension: combined_contract_name_and_type {
+    type: string
+    group_label: "Contract Info"
+    sql: iff(${contract_id} < 0, ${name}, ${contract_type});;
+    description: "When the contract_id is negative —> it shows contract name, otherwise contract type."
+  }
 
 #  dimension: first_payment_date {
 #    type: date

@@ -18,7 +18,7 @@ with dates as (
 enabled_webhooks as (
 
     select *
-    from {{ ref('stg_deel_oauth2__tmp_webhooks') }}
+    from {{ ref('stg_deel_oauth2__webhooks') }}
     where webhook_status = 'enabled'
 
 ),

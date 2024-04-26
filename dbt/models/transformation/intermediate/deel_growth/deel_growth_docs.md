@@ -46,6 +46,10 @@ Unique identifier for a user in Heap, based on browser cookies
 1 if a prospect has reached Sales Working status
 {% enddocs %}
 
+{% docs deel_marketing_int_attribution_opportunities__qualified_meeting %}
+1 if the opportunity has had a qualified meeting, 0 if not
+{% enddocs %}
+
 {% docs deel_marketing_int_attribution_opportunities__sales_qualified %}
 1 if the opportunity has become sales qualified, 0 if not
 {% enddocs %}

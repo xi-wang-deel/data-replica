@@ -126,6 +126,19 @@ explore: fact_webhook_events {
 
 }
 
+explore: fact_webhook_subscriptions_daily {
+  label: "Webhook subscriptions daily"
+  view_label: "» Webhook subscriptions daily"
+  description: "This model returns active webhook subscriptions for each day, with one row per day per webhook."
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_webhook_subscriptions_daily.organization_id};;
+  }
+}
+
 explore: fact_api_requests {
   label: "API Activity"
   view_label: "» Fact API Requests"
@@ -146,9 +159,7 @@ explore: fact_api_requests {
   }
 }
 
-
 explore: data_access_tokens_compliance  {
-  hidden: yes
   label: "OAuth Usage"
   join: dim_organization {
     type: left_outer
@@ -164,8 +175,10 @@ explore: data_access_tokens_compliance  {
 
   join: webhooks {
     type: left_outer
+    from: dim_webhooks
     relationship: one_to_many
-    sql_on: ${dim_organization.organization_id} = ${webhooks.organization_id};;
+    sql_on: ${dim_organization.organization_id} = ${webhooks.organization_id}
+        and ${webhooks.is_webhook_enabled} ;;
   }
 }
 

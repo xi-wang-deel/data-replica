@@ -184,6 +184,14 @@ explore: gross_to_net_payroll_reports {
     sql_on: ${gross_to_net_payroll_reports.client_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
     fields: [dim_gp_entities.is_soft_gp_enabled]
   }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycle"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gross_to_net_payroll_reports.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
 }
 
 explore: fact_payslips {

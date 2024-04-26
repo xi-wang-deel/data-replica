@@ -73,6 +73,7 @@ select
     prospects.sales_ready,
     prospects.demo_occurred,
     prospects.sales_working,
+    opportunities.qualified_meeting,
     opportunities.sales_qualified,
     opportunities.closed_won,
     prospects.downloads,
@@ -90,6 +91,7 @@ select
     prospects.sales_working_at,
     prospects.first_demo_occurred_date,
     opportunities.opportunity_created_at,
+    opportunities.qualified_meeting_date,
     opportunities.sales_qualified_date,
     opportunities.opportunity_close_date
 

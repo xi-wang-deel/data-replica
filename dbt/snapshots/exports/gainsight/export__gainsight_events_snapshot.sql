@@ -182,7 +182,7 @@
         select
             organization_id,
             creator_profile_id as profile_id,
-            (regexp_replace(created_at, '[^0-9_]') || organization_id || profile_id)::int as tech_id, -- due to snapshot having tech id as int, we utilize this field as a unique identifier
+            (regexp_replace(created_at::date, '[^0-9_]') || profile_id)::int as tech_id, -- due to snapshot having tech id as int, we utilize this field as a unique identifier
             integration_id,
             type as integration_type,
             created_at as integration_created_at,

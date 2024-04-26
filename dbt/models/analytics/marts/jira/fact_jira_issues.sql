@@ -583,6 +583,8 @@ final as (
         issues.number_of_impacted_users,
 
         -- Booleans
+        issues.is_assignee_account_deactivated,
+        issues.is_reporter_account_deactivated,
         issues.was_escalated,
         issues.is_reporter_employee_experience,
         issues.is_customer_request,
