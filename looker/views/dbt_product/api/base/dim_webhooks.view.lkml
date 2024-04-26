@@ -38,6 +38,7 @@ view: dim_webhooks {
 
   dimension: webhook_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}.webhook_id ;;
     description: "ID of the webhook."
   }
