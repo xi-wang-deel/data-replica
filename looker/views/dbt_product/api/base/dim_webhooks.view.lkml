@@ -144,7 +144,7 @@ view: dim_webhooks {
   measure: count_webhook_subscriptions {
     type: count_distinct
     sql: ${webhook_id} ;;
-    description: "count distinct number of webhook subscriptions"
+    description: "count distinct number of webhook subscriptions created"
   }
 
   measure: count_active_webhook_subscriptions {
