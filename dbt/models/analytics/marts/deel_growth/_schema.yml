@@ -558,6 +558,10 @@ models:
           For Closed Won opportunities: {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}, null 
           for others
 
+      - name: qualified_meeting_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__qualified_meeting_date") }}
+
       - name: sales_qualified_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
