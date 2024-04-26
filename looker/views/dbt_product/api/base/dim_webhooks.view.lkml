@@ -151,7 +151,7 @@ view: dim_webhooks {
     type: count_distinct
     sql: ${webhook_id} ;;
     filters: [is_webhook_enabled: "yes"]
-    description: "count distinct number of active webhook subscriptions"
+    description: "count distinct number of active webhook subscriptions as of now"
   }
 
 #}
