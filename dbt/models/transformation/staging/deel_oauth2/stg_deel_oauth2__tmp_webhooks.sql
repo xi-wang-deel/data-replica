@@ -1,0 +1,55 @@
+-- stg_deel_oauth2__tmp_webhooks.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_oauth2',
+    tags = ['daily']
+  )
+}}
+
+with final as (
+
+    select
+        -- IDs
+        id::varchar as webhook_id,
+        organization_id::varchar as organization_id,
+
+        -- Strings
+        status as webhook_status,
+        name as webhook_name,
+        api_version,
+        url as webhook_url,
+        events as webhook_events,
+        {{ nullify('description') }} as webhook_description,
+
+        -- Numerics
+        row_number() over (
+            partition by webhook_id
+            order by dbt_valid_from
+        ) as version_number,
+
+
+        -- Booleans
+        internal as is_internal,
+        hidden as is_hidden,
+        dbt_valid_to is null as is_current_version,
+
+        -- Dates
+
+        -- Timestamps
+        created_at::timestamp as created_at,
+        updated_at::timestamp as updated_at,
+        dbt_valid_from::timestamp as valid_from,
+        {{ coalesce_to_infinity('dbt_valid_to') }} as valid_to,
+        _fivetran_synced::timestamp as fivetran_synced_at
+
+        -- Semi-structured data
+    from {{ ref('deel_oauth2__webhooks_snapshot') }}
+    where
+        _fivetran_deleted = false
+        and deleted_at is null
+
+)
+
+select * from final

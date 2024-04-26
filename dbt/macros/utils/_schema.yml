@@ -1,0 +1,17 @@
+version: 2
+
+macros:
+  - name: nullify
+    description: This macro trims strings and replaces empty strings with NULL.
+    arguments:
+      - name: column_name
+        type: string
+        description: The name of the column to nullify.
+  - name: coalesce_to_infinity
+    description: >
+      This macro coalesces NULLs with a future date.
+      It expects a timestamp or a date column.
+    arguments:
+      - name: column_name
+        type: string
+        description: The name of the column to coalesce.

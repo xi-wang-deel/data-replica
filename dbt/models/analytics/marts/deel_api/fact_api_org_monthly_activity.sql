@@ -45,6 +45,17 @@ all_months as (
 
 ),
 
+enabled_webhooks as (
+
+    select
+        organization_id,
+        valid_from,
+        valid_to
+    from {{ ref('stg_deel_oauth2__tmp_webhooks') }}
+    where webhook_status = 'enabled'
+
+),
+
 -- active orgs subscribed to a webhook per month
 active_orgs_webhooks_monthly as (
 
@@ -56,12 +67,11 @@ active_orgs_webhooks_monthly as (
         -- webhook activity is mapped to direct as proxy
         'direct' as request_type
     from all_months
-        left join {{ ref('stg_deel_oauth2__webhooks') }} as webhooks
+        left join enabled_webhooks as webhooks
             on
-                all_months.activity_month >= date_trunc('month', webhooks.created_at)  -- all months after creation month
-                and all_months.activity_month <= coalesce(date_trunc('month', webhooks.deleted_at), date_trunc('month', current_date))  -- before deleted month
+                all_months.activity_month >= date_trunc('month', webhooks.valid_from)
+                and all_months.activity_month < date_trunc('month', webhooks.valid_to)
 
-    where webhooks.status = 'enabled'
     group by 1, 2
 
 ),

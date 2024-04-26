@@ -10,6 +10,7 @@
   )
 }}
 
+-- DEPRECATED: DO NOT USE!
 with final as (
     select
         -- IDs
