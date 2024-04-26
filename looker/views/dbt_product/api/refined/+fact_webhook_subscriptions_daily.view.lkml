@@ -43,6 +43,12 @@ view: +fact_webhook_subscriptions_daily {
     description: "Count distinct number of active webhook subscriptions"
   }
 
+  measure: count_distinct_organization {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "Count distinct number of organization with active webhook subscriptions"
+  }
+
 #}
 
 #########################################
