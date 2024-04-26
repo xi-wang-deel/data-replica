@@ -110,6 +110,20 @@ view: salesforce_opportunities {
     sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
   }
 
+  dimension_group: qualified_meeting {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."QUALIFIED_MEETING_DATE" ;;
+  }
+
   dimension_group: min_pre_qualification {
     view_label: "Pipeline Timing"
     label: "First Pre Qualification"
@@ -686,6 +700,17 @@ view: salesforce_opportunities {
       ]
   }
 
+  measure: num_qualified_meeting_opportunities {
+    type: count
+    label: "# Qualified Meetings"
+    description: "Count of qualified meeting opportunities"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [
+      qualified_meeting_date: "-NULL"
+    ]
+  }
+
   measure: num_sales_qualified_opportunities_mtd {
     type: count
     label: "# SQO MtD"
@@ -882,7 +907,7 @@ view: salesforce_opportunities {
   }
 
   set: drill_set {
-    fields: [opportunity_name, opportunity_created_date, first_demo_date, sales_qualified_date, opportunity_close_date, stage_name, expected_mrr, opportunity_owner_id, opportunity_sdr_owner_id]
+    fields: [opportunity_name, opportunity_created_date, first_demo_date, qualified_meeting_date, sales_qualified_date, opportunity_close_date, stage_name, expected_mrr, opportunity_owner_id, opportunity_sdr_owner_id]
   }
 
 
@@ -1083,6 +1108,11 @@ view: salesforce_opportunities {
       first_demo_month,
       first_demo_quarter,
       first_demo_year,
+      qualified_meeting_date,
+      qualified_meeting_week,
+      qualified_meeting_month,
+      qualified_meeting_quarter,
+      qualified_meeting_year,
       sales_qualified_date,
       sales_qualified_week,
       sales_qualified_month,
