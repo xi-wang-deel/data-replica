@@ -160,7 +160,6 @@ explore: fact_api_requests {
 }
 
 explore: data_access_tokens_compliance  {
-  hidden: yes
   label: "OAuth Usage"
   join: dim_organization {
     type: left_outer
