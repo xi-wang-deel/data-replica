@@ -37,10 +37,10 @@ view: +fact_webhook_subscriptions_daily {
 #################
 
 #{
-  measure: count_distinct_webhook_subscriptions {
+  measure: count_active_webhook_subscriptions {
     type: count_distinct
     sql: ${webhook_id} ;;
-    description: "Count distinct number of webhook subscriptions"
+    description: "Count distinct number of active webhook subscriptions"
   }
 
 #}
