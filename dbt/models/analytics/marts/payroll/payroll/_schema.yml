@@ -1821,6 +1821,10 @@ models:
         description: |
           {{ doc("fact_g2n_report_item_variances__variance_reason_default_note") }}
 
+      - name: variance_reason_is_active
+        description: |
+          {{ doc("fact_g2n_report_item_variances__is_variance_reason_active") }}
+
       - name: variance_reason_title
         description: |
           {{ doc("fact_g2n_report_item_variances__variance_reason_title") }}
