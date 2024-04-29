@@ -1191,6 +1191,13 @@ view: dim_organization {
     sql: ${TABLE}."CREDIT_SCORE_PREDICTION" ;;
   }
 
+  dimension: is_top_nav_initial_release_org{
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."RPT_NAV_USERS" ;;
+    description: "True if organization was in targeted in initial Top Nav release"
+  }
+
 #}
 
 ##################

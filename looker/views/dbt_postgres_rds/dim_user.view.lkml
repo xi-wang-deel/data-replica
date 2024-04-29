@@ -202,6 +202,12 @@ view: dim_user {
     sql: ${TABLE}."IS_BACKUP_EMAIL_VERIFIED" ;;
   }
 
+  dimension: is_user_in_top_nav_initial_release {
+    type: yesno
+    description: "Boolean value to check if the user was included in the Top Nav initial release"
+    sql: ${TABLE}."RPT_NAV_USERS" ;;
+  }
+
   dimension_group: backup_email_verified_at {
     type: time
     description: "The exact timestamp at which the backup email has been verified."
