@@ -15,8 +15,6 @@ with one_off_payment_buffer as (
         max(odp_payment_processing_sla) as odp_payment_processing_sla,
         max(odp_payment_settlement_sla) as odp_payment_settlement_sla
     from {{ ref('stg_deel_public_eor__eors') }}
-    where
-        one_off_payment_buffer is not null
     group by all
 ),
 
