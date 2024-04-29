@@ -8,49 +8,77 @@ view: +eor_offcycle_payroll_requests {
     sql: case when ${request_status} = "REJECTED" then 1 else 0 end;;
   }
 
+  dimension: odp_total_processing_sla {
+    type: number
+    hidden: no
+    sql: (${odp_payroll_processing_sla} + ${odp_payment_processing_sla}) ;;
+    description: "On-demand Payroll total processing SLA (payroll + payment processing) in days"
+  }
+
+  dimension: odp_payroll_processing_sla_hours {
+    type: number
+    hidden: yes
+    sql: ${odp_payroll_processing_sla} * 24;;
+    description: "On-demand Payroll payroll processing time SLA in hours"
+  }
+
+  dimension: odp_payment_processing_sla_hours {
+    type: number
+    hidden: yes
+    sql: ${odp_payment_processing_sla} * 24;;
+    description: "On-demand Payroll payment processing time SLA in hours"
+  }
+
+  dimension: odp_total_processing_sla_hours {
+    type: number
+    hidden: yes
+    sql: ${odp_total_processing_sla} * 24;;
+    description: "On-demand Payroll total processing time SLA in hours"
+  }
+
   dimension: is_prm_sla_met {
     type: yesno
-    sql: ${is_payroll_cycle_closed} = true and ${hours_open_prm} <= ${half_sla_hours} ;;
+    sql: ${is_payroll_cycle_closed} = true and ${hours_open_prm} <= ${odp_payroll_processing_sla_hours} ;;
   }
 
   dimension: is_prm_sla_missed {
     type: yesno
-    sql:  ${hours_open_prm} > ${half_sla_hours};;
+    sql:  ${hours_open_prm} > ${odp_payroll_processing_sla_hours} ;;
   }
 
   dimension: is_payment_sla_met {
     type: yesno
-    sql: ${is_payment_completed} = true and ${hours_open_payment} <= ${half_sla_hours} ;;
+    sql: ${is_payment_completed} = true and ${hours_open_payment} <= ${odp_payment_processing_sla_hours} ;;
   }
 
   dimension: is_payment_sla_missed {
     type: yesno
-    sql:${hours_open_payment} > ${half_sla_hours};;
+    sql:${hours_open_payment} > ${odp_payment_processing_sla_hours} ;;
   }
 
   dimension: is_client_sla_met {
     type: yesno
-    sql: ${is_payment_completed} = true and ${hours_open_total} <= ${total_sla_hours} ;;
+    sql: ${is_payment_completed} = true and ${hours_open_total} <= ${odp_total_processing_sla_hours} ;;
   }
 
   dimension: is_client_sla_missed {
     type: yesno
-    sql: ${hours_open_total} > ${total_sla_hours} ;;
+    sql: ${hours_open_total} > ${odp_total_processing_sla_hours} ;;
   }
 
   dimension: hours_until_prm_sla_breach {
     type: number
-    sql: case when ${is_payroll_cycle_closed} = false or ${payroll_event_state} is null then ${half_sla_hours} - ${hours_open_prm} else 0 end ;;
+    sql: case when ${is_payroll_cycle_closed} = false or ${payroll_event_state} is null then ${odp_payroll_processing_sla_hours} - ${hours_open_prm} else 0 end ;;
   }
 
   dimension: hours_until_payment_sla_breach {
     type: number
-    sql: case when ${is_payment_completed} = false then  ${half_sla_hours} - ${hours_open_payment} else 0 end ;;
+    sql: case when ${is_payment_completed} = false then  ${odp_payment_processing_sla_hours} - ${hours_open_payment} else 0 end ;;
   }
 
   dimension: hours_until_client_sla_breach {
     type: number
-    sql: case when ${is_payment_completed} = false then  ${total_sla_hours} - ${hours_open_total} else 0 end ;;
+    sql: case when ${is_payment_completed} = false then  ${odp_total_processing_sla_hours} - ${hours_open_total} else 0 end ;;
   }
 
   dimension: odp_request_categories {
