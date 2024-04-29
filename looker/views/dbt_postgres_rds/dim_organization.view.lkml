@@ -1194,8 +1194,8 @@ view: dim_organization {
   dimension: is_top_nav_initial_release_org{
     group_label: "2) Organization Booleans"
     type: yesno
-    sql: ${TABLE}."RPT_NAV_USERS" ;;
-    description: "True if organization was in targeted in initial Top Nav release"
+    sql: ${TABLE}."RPT_NAV_ORGANIZATIONS" ;;
+    description: "True if organization was targeted in initial Top Nav release"
   }
 
 #}
