@@ -223,4 +223,16 @@ view: dim_eor_country_data {
     type: number
     sql: ${TABLE}."ONE_OFF_PAYMENT_BUFFER" ;;
   }
+
+  dimension: odp_payroll_processing_sla {
+    type: number
+    sql: ${TABLE}."ODP_PAYROLL_PROCESSING_SLA" ;;
+    description: "On-demand payroll SLAs for processing payroll in specific country in days"
+  }
+
+  dimension: odp_payment_processing_sla {
+    type: number
+    sql: ${TABLE}."ODP_PAYMENT_PROCESSING_SLA" ;;
+    description: "On-demand payroll SLAs for processing payment in specific country in days"
+  }
 }
