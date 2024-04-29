@@ -202,6 +202,33 @@ view: fact_g2n_report_item_variances {
     description: "Variance's reason created at timestamp"
   }
 
+  dimension: is_automated_explanation {
+    type: yesno
+    sql: ${TABLE}.is_automated_explanation ;;
+    description: "Boolean indicates whether the variance has been explained automatically"
+  }
+
+  dimension: confidence {
+    type: number
+    sql: ${TABLE}.confidence ;;
+    description: "Confidence level in automated variance explanation"
+  }
+
+  dimension_group: variance_automated_reason_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.variance_automated_reason_created_at ;;
+    description: "Variance's automated reason created at timestamp"
+  }
+
 #}
 
 ##################
@@ -223,6 +250,33 @@ view: fact_g2n_report_item_variances {
     type: count_distinct
     sql: ${g2n_report_item_variance_reason_id} ;;
     description: "Number of g2n report item variance reasons"
+    drill_fields: [detail*]
+  }
+
+  measure: count_contracts {
+    hidden: no
+    type: count_distinct
+    label: "Count Contracts with Variance"
+    sql: ${contract_id} ;;
+    description: "Number of contracts with variance"
+    drill_fields: [detail*]
+  }
+
+  measure: count_contracts_with_auto_variance_explanation {
+    hidden: no
+    type: count_distinct
+    label: "Count Contracts with Auto Variance Explanation"
+    sql: case when ${is_automated_explanation} = true then ${contract_id} else null end ;;
+    description: "Number of contracts with variance"
+    drill_fields: [detail*]
+  }
+
+  measure: avg_confidence {
+    hidden: no
+    type: average
+    label: "Avg Confidence"
+    sql: ${confidence} ;;
+    description: "Number of confidence for automated variance explanation"
     drill_fields: [detail*]
   }
 
