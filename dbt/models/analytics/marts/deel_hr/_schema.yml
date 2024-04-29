@@ -112,76 +112,96 @@ models:
       Table storing data for hris change requests.
 
     columns:
-      - name: hris_change_request_id
+      - name: change_request_id
         description: |
-          {{ doc("deel_public_hris_change_request_fields__hris_change_request_id") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_id") }}
         tests:
           - unique
           - not_null
 
-      - name: created_by_id
+      - name: change_request_object_id
         description: |
-          {{ doc("deel_public_hris_change_request_fields__created_by_id") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_object_id") }}
 
-      - name: processed_by_id
+      - name: main_object_id
         description: |
-          {{ doc("deel_public_hris_change_request_fields__processed_by_id") }}
+          {{ doc("deel_hr_hris_change_requests__main_object_id") }}
 
-      - name: hris_profile_id
+      - name: reason_id
         description: |
-          {{ doc("deel_public_hris_change_request_fields__hris_profile_id") }}
+          {{ doc("deel_hr_hris_change_requests__reason_id") }}
 
-      - name: transaction_id
+      - name: change_request_initiator
         description: |
-          {{ doc("deel_public_hris_change_request_fields__transaction_id") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_initiator") }}
 
-      - name: status
+      - name: change_request_object_operation
         description: |
-          {{ doc("deel_public_hris_change_request_fields__status") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_object_operation") }}
 
-      - name: name
+      - name: change_request_object_reason
         description: |
-          {{ doc("deel_public_hris_change_request_fields__name") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_object_reason") }}
 
-      - name: value
+      - name: change_request_object_schema
         description: |
-          {{ doc("deel_public_hris_change_request_fields__value") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_object_schema") }}
 
-      - name: previous_value
+      - name: change_request_object_status
         description: |
-          {{ doc("deel_public_hris_change_request_fields__previous_value") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_object_status") }}
 
-      - name: type
+      - name: change_request_object_table_name
         description: |
-          {{ doc("deel_public_hris_change_request_fields__type") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_object_table_name") }}
 
-      - name: on_deny_comment
+      - name: change_request_object_type
         description: |
-          {{ doc("deel_public_hris_change_request_fields__on_deny_comment") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_object_type") }}
 
-      - name: email_sent_to_employee_at
+      - name: change_request_reason
         description: |
-          {{ doc("deel_public_hris_change_request_fields__email_sent_to_employee_at") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_reason") }}
 
-      - name: email_sent_to_creator_at
+      - name: change_request_status
         description: |
-          {{ doc("deel_public_hris_change_request_fields__email_sent_to_creator_at") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_status") }}
 
-      - name: email_sent_to_approvers_at
+      - name: change_request_type
         description: |
-          {{ doc("deel_public_hris_change_request_fields__email_sent_to_approvers_at") }}
+          {{ doc("deel_hr_hris_change_requests__change_request_type") }}
 
-      - name: processed_at
+      - name: effective_time
         description: |
-          {{ doc("deel_public_hris_change_request_fields__processed_at") }}
+          {{ doc("deel_hr_hris_change_requests__effective_time") }}
+
+      - name: json_value
+        description: |
+          {{ doc("deel_hr_hris_change_requests__json_value") }}
+
+      - name: main_object_type
+        description: |
+          {{ doc("deel_hr_hris_change_requests__main_object_type") }}
+
+      - name: public_id_column_name
+        description: |
+          {{ doc("deel_hr_hris_change_requests__public_id_column_name") }}
+
+      - name: public_id_column_type
+        description: |
+          {{ doc("deel_hr_hris_change_requests__public_id_column_type") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_public_hris_change_request_fields__created_at") }}
+          {{ doc("deel_hr_hris_change_requests__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_hris_change_request_fields__updated_at") }}
+          {{ doc("deel_hr_hris_change_requests__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_hr_hris_change_requests___fivetran_synced") }}
 
   - name: deel_hr_hris_workflow_action_types
     description: |
