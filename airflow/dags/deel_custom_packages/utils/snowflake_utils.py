@@ -107,7 +107,7 @@ def get_last_updated_at(
     date_from: str = None,
     default: str = datetime.strptime(
         "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
-        ).replace(tzinfo=timezone.utc)
+    ).replace(tzinfo=timezone.utc),
 ) -> datetime:
     qry = f"select max({date_col}) from {database}.{schema_name}.{table_name}"
 
@@ -460,17 +460,35 @@ def write_dbt_build_log_parser_snowflake(data, context):
         )
 
 
-def execute_query(query, returns_results: bool = False, log: str = "Query successfully executed"):
+def execute_query(
+    query,
+    returns_results: bool = False,
+    log: str = "Query successfully executed",
+    role: str = None,
+    warehouse: str = None,
+    data: list[tuple] = None,
+):
     """
     Executes the given query/queries. If query is a str, the query will be executed and can return results.
     If the query is a list of strings, all the queries will be executed in one session and cannot return results.
+    The role parameter sets the session role to execute the query.
+    If the role is provided, make sure to also provide the warehouse.
+    Make sure the role has privileges on the warehouse.
+    If the data parameter is set, the query string will be executed with executemany().
     Returns a list of dictionaries if returns_results = True
     """
     try:
         with snowflake_connection() as con:
+            cursor = con.cursor()
+            if role:
+                cursor.execute(f"USE ROLE {role}")
+            if warehouse:
+                cursor.execute(f"USE WAREHOUSE {warehouse}")
             if isinstance(query, str):
-                cursor = con.cursor()
-                results = cursor.execute(query)
+                if data:
+                    results = cursor.executemany(query, data)
+                else:
+                    results = cursor.execute(query)
                 if returns_results:
                     rows = results.fetchall()
                     # Get column names from the cursor description
@@ -481,7 +499,6 @@ def execute_query(query, returns_results: bool = False, log: str = "Query succes
                     return result_list
 
             elif isinstance(query, list):
-                cursor = con.cursor()
                 for idx, qry in enumerate(query):
                     cursor.execute(qry)
                     logging.info(f"executed query {idx+1}/{len(query)} successfully")
@@ -495,22 +512,31 @@ def execute_query(query, returns_results: bool = False, log: str = "Query succes
         raise Exception(error)
 
 
-def drop_table(db: str, schema: str, table_name: str):
+def drop_table(
+    db: str, schema: str, table_name: str, role: str = None, warehouse: str = None
+):
     """
     Drops the given table
     """
     drop_qry = f"DROP TABLE IF EXISTS {db}.{schema}.{table_name}"
-    execute_query(query=drop_qry, log=f"{db}.{schema}.{table_name} dropped successfully")
+    execute_query(
+        query=drop_qry,
+        log=f"{db}.{schema}.{table_name} dropped successfully",
+        role=role,
+        warehouse=warehouse,
+    )
 
 
 def create_table(
-        db: str,
-        schema: str,
-        table_name: str,
-        cols_dict: dict = None,
-        csv_file_location: str = None,
-        drop_first: bool = False,
-        ):
+    db: str,
+    schema: str,
+    table_name: str,
+    cols_dict: dict = None,
+    csv_file_location: str = None,
+    drop_first: bool = False,
+    role: str = None,
+    warehouse: str = None,
+):
     """
     Creates a table db.schema.table_name with the following steps
         - Drops the table first if drop_first = True
@@ -544,9 +570,16 @@ def create_table(
             """,
         ]
     if drop_first:
-        drop_table(db=db, schema=schema, table_name=table_name)
+        drop_table(
+            db=db, schema=schema, table_name=table_name, role=role, warehouse=warehouse
+        )
     logging.info(f"Running the query: {qry}")
-    execute_query(query=qry, log=f"{db}.{schema}.{table_name} created/already exists")
+    execute_query(
+        query=qry,
+        log=f"{db}.{schema}.{table_name} created/already exists",
+        role=role,
+        warehouse=warehouse,
+    )
 
 
 def load_delta_table(task_id: str, ti, key: str = "return_value"):
@@ -595,7 +628,9 @@ def bulk_insert(sql: str, values: List[Tuple]):
             cursor = con.cursor()
             cursor.executemany(sql, values)
             con.commit()
-            logging.info(f"Insert query {sql} executed successfully with the values {values}")
+            logging.info(
+                f"Insert query {sql} executed successfully with the values {values}"
+            )
 
     except snowflake.connector.errors.ProgrammingError as e:
         error = f"An error occurred while executing the query: {e}"

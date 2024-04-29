@@ -1,12 +1,24 @@
 import json
 import itertools
+from looker_sdk.sdk.api40.models import LookmlModelExploreField
 from deel_custom_packages.utils.snowflake_utils import (
-    snowflake_connection,
     execute_query,
+    create_table,
 )
 from deel_custom_packages.utils.looker_utils import DeelLooker
 import logging
 from concurrent.futures import ThreadPoolExecutor
+from airflow.models import Variable
+
+IS_PROD = Variable.get("is_prod", "false")
+DB_PREFIX = ""
+ROLE = "LOADER"
+WAREHOUSE = "LOADING"
+
+if IS_PROD == "false":
+    DB_PREFIX = "DEV_"
+    ROLE = "DEVELOPER"
+    WAREHOUSE = "DEV"
 
 
 def slice_iterator(iterator, chunk_size=16384):
@@ -25,6 +37,69 @@ def slice_iterator(iterator, chunk_size=16384):
         if not chunk:
             break
         yield chunk
+
+
+def get_column_dict() -> dict:
+    headers = ["model_name", "explore_name"] + list(
+        vars(LookmlModelExploreField()).keys()
+    )
+    return {col: "varchar" for col in headers}
+
+
+def prepare_table() -> None:
+    """drops and re-creates the looker_data_dictionary table."""
+    cols = get_column_dict()
+    cols["inserted_at"] = "timestamp_ntz default current_timestamp()"
+    create_table(
+        db=f"{DB_PREFIX}raw",
+        schema="data_observability",
+        table_name="looker_data_dictionary",
+        cols_dict=cols,
+        drop_first=True,
+        role=ROLE,
+        warehouse=WAREHOUSE,
+    )
+
+
+def parse_fields(model_name: str, explore_name: str, field: dict) -> tuple[str]:
+    """Parses and formats dimensions/measures fields.
+
+    Converts empty values to None. Serializes 'sql_case' and 'filters' dictionaries to JSON.
+    Converts objects with '__dict__' attribute to string representation.
+
+    Returns a tuple containing model name, explore name, and formatted field values.
+    """
+    for k, v in dict(field).items():
+        if not v:
+            field[k] = None
+        elif k == "sql_case":
+            field[k] = json.dumps(
+                [
+                    {"value": sql_case.value, "condition": sql_case.condition}
+                    for sql_case in v
+                ]
+            )
+        elif k == "filters" and v:
+            field[k] = json.dumps(
+                [{"field": filter.field, "condition": filter.condition} for filter in v]
+            )
+        elif hasattr(v, "__dict__"):
+            field[k] = str(vars(v))
+        else:
+            field[k] = str(v)
+    return (model_name, explore_name, *(field.values()))
+
+
+def get_parsed_fields(
+    model_name: str, explore_name: str, fields_list: list[dict]
+) -> list[tuple]:
+    """
+    Wrapper function to parse measure/dimension fields.
+    Returns a list of tuples representing rows.
+    """
+    return [
+        parse_fields(model_name, explore_name, vars(field)) for field in fields_list
+    ]
 
 
 def get_all_models_and_explores():
@@ -74,109 +149,27 @@ def get_field_values(model_name, explore_name, sdk):
     logging.info(
         f"Getting filed values for model {model_name}, explore: {explore_name}..."
     )
+    # sdk = authenticate()
     fields = sdk.lookml_model_explore(
         model_name, explore_name, fields="id, name, description, fields, filter"
     )
-    dim_fields = [
-        (
-            "Dimension",
-            dim.view_label,
-            dim.label_short,
-            dim.type,
-            dim.description,
-            dim.sql,
-            dim.lookml_link,
-            dim.label_short,
-            dim.label,
-            dim.times_used,
-            dim.original_view,
-            dim.view,
-            dim.view_label,
-            # dim.fields.sql,
-            dim.name,
-            dim.field_group_label,
-            (
-                json.dumps(
-                    [
-                        {"value": sql_case.value, "condition": sql_case.condition}
-                        for sql_case in dim.sql_case
-                    ]
-                )
-                if dim.sql_case
-                else None
-            ),
-            (
-                json.dumps(
-                    [
-                        {"field": filter.field, "condition": filter.condition}
-                        for filter in dim.filters
-                    ]
-                )
-                if dim.filters
-                else None
-            ),
-            # None,
-        )
-        for dim in fields.fields.dimensions
-    ]
-    measure_fields = [
-        (
-            "Measure",
-            measure.view_label,
-            measure.label_short,
-            measure.type,
-            measure.description,
-            measure.sql,
-            measure.lookml_link,
-            measure.label_short,
-            measure.label,
-            measure.times_used,
-            measure.original_view,
-            measure.view,
-            measure.view_label,
-            # measure.fields.sql,
-            measure.name,
-            measure.field_group_label,
-            (
-                json.dumps(
-                    [
-                        {"value": sql_case.value, "condition": sql_case.condition}
-                        for sql_case in measure.sql_case
-                    ]
-                )
-                if measure.sql_case
-                else None
-            ),
-            (
-                json.dumps(
-                    [
-                        {"field": filter.field, "condition": filter.condition}
-                        for filter in measure.filters
-                    ]
-                )
-                if measure.filters
-                else None
-            ),
-            # None,
-        )
-        for measure in fields.fields.measures
-    ]
-    return dim_fields + measure_fields
+
+    measures = get_parsed_fields(model_name, explore_name, fields.fields.measures)
+    dimensions = get_parsed_fields(model_name, explore_name, fields.fields.dimensions)
+
+    return dimensions + measures
 
 
 def insert_snowflake(data):
     """Inserts data into snowflake"""
-    # TODO: We need to create a generic function for this. Also, the snowflake connection should allow us to
-    #       select the role we want to use as well as the warehouse.
-    print("inserting data in snowflake....")
-    with snowflake_connection() as conn:
-        conn.cursor().execute("use role LOADER;")
-        conn.cursor().execute("use warehouse LOADING;")
-        conn.cursor().executemany(
-            """insert into raw.data_observability.looker_data_dictionary
-               values(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, current_timestamp())""",
-            data,
-        )
+
+    logging.info("inserting data in snowflake....")
+    cols = list(get_column_dict().keys())
+    placeholders = placeholders = ",".join(["%s"] * len(cols))
+    column_string = ",".join(cols)
+    sql = f"""insert into {DB_PREFIX}raw.data_observability.looker_data_dictionary({column_string})
+                values({placeholders})"""
+    execute_query(query=sql, data=data, role=ROLE, warehouse=WAREHOUSE)
 
 
 def slice_insert(data, slice_size=16384):
@@ -190,7 +183,6 @@ def slice_insert(data, slice_size=16384):
     Note: Snowflake limits each call to 16384 rows. The function splits the data into
     slices and inserts them using `insert_snowflake`.
     """
-    execute_query(query="truncate table raw.data_observability.looker_data_dictionary")
     for chunk in slice_iterator(data, slice_size):
         insert_snowflake(chunk)
 
@@ -228,6 +220,7 @@ def execute():
     with ThreadPoolExecutor(max_workers=3) as executor:
         res = executor.map(lambda x: get_all_fields_for_models(x, sdk), data)
     flatten_res = (row for ls in res for row in ls)
+    prepare_table()
     slice_insert(flatten_res)
 
 
