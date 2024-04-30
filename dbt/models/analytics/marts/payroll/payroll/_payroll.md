@@ -1305,3 +1305,7 @@ Confidence of the model for automated explanations
 {% docs fact_g2n_report_item_variances__variance_automated_reason_created_at %}
 Confidence of the model for automated explanations
 {% enddocs %}
+
+{% docs fact_g2n_report_item_variances__has_auto_prepopulated_reason %}
+Auto explanation has been proposed for the variance
+{% enddocs %}
