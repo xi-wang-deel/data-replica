@@ -2,27 +2,55 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'incremental',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
-    tags = ['daily', 'core']
+    unique_key = 'unique_key',
+    incremental_strategy='delete+insert',
+    tags = ['daily', 'core', 'weekly_full_refresh']
   )
 }}
+
+/*  This macro is for querying the most recently executed month in the existing table {{ this }}.
+    This date is then utilized for incremental logic in importing CTEs to reduce the volume of records for joins and transformations.
+    During the execution of the model, we will log the date value for reference. */
+
+{%- if is_incremental() -%}
+    {%- set date_query -%}
+        select max(date) - interval '2 months' from {{ this }}
+    {% endset %}
+
+    {%- if execute -%}
+        {%- set date_result = run_query(date_query) -%}
+        {%- set max_date = date_result.columns[0].values()[0] -%}
+
+        {{ log("Max Date Offset (2 Months): " ~ max_date, True) }}
+    {% endif %}
+{% endif %}
 
 -- Importing CTEs --
 with active_org_date_spine as ( -- import date values (month only) for date spine
     select *
     from {{ ref('int_organization_spine_monthly') }}
+    {% if is_incremental() %}
+    where date >= '{{ max_date }}' -- noqa
+    {% endif %}
 ),
 
 organization_daily_stats as ( -- import for data points on organization level
     select *
     from {{ ref('fact_organization_daily') }}
+    {% if is_incremental() %}
+    where date >= '{{ max_date }}' -- noqa
+    {% endif %}
 ),
 
 org_rev_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
     select *
     from {{ ref('int_organization_revenue_monthly') }}
+    {% if is_incremental() %}
+    where date >= '{{ max_date }}' -- noqa
+    {% endif %}
 ),
 
 org_contracts_payable_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
@@ -32,6 +60,9 @@ org_contracts_payable_monthly as ( -- import organization revenue metrics on mon
         business_unit::text as business_unit,
         count(distinct contract_id) as contracts_payable
     from {{ ref('int_contract_payable_monthly') }}
+    {% if is_incremental() %}
+    where date >= '{{ max_date }}' -- noqa
+    {% endif %}
     group by 1, 2, 3
 ),
 
