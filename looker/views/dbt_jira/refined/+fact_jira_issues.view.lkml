@@ -1359,6 +1359,29 @@ measure: count_cs_dev_tickets {
     description: "Average Priority Order for the aggregated JIRA Issues"
   }
 
+  measure: avg_opsxqa_severity_impact {
+    type: average
+    label: " Average Severity / Impact"
+    group_label: "OPS Feedback - OpsX QA"
+    value_format: "0.0"
+    sql: ${opsxqa_severity_impact};;
+    description: "Average Severity Impact Order for the aggregated JIRA Issues
+       Business Owner: emohamed.hamdy@deel.com"
+  }
+
+  measure: avg_opsxqa_score {
+    type: average
+    label: "Average Score"
+    group_label: "OPS Feedback - OpsX QA"
+    value_format: "0.0%"
+    sql: ${opsxqa_score};;
+    description: "Average Score for the aggregated JIRA Issues
+    Business Owner: emohamed.hamdy@deel.com"
+  }
+
+
+
+
 
 #}
 
