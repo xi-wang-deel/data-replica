@@ -57,6 +57,12 @@ view: fact_ops_workbench_tasks {
     description: "First time task was assigned to agent"
   }
 
+  dimension: ops_users_id {
+    type: string
+    sql: ${TABLE}."ASSIGNEE_ID" ;;
+    description: "The ops user that is assigned to the case, null if not assigned. Reference to ops_workbench.ops_users.id"
+  }
+
   dimension: assignee_id {
     type: number
     sql: ${TABLE}."ASSIGNEE_USER_ID" ;;
