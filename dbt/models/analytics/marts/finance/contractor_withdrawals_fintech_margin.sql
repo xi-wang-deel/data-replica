@@ -163,7 +163,11 @@ final as (
         iff(w.is_deel_card, na.payment_provider_name_deel_card, p.provider) as payment_provider_name,
         w.transaction_currency as initial_withdrawal_currency,
         t.type as tms_reconciliation_type,
-        iff(w.is_deel_card, t.currency, p.currency) as final_withdrawal_currency,
+        case
+            when w.is_deel_card then t.currency
+            when p.amount is not null then p.currency
+            when p.amount is null then initial_withdrawal_currency
+        end as final_withdrawal_currency,
         t.currency as cashout_currency,
 
         -- Numerics
@@ -206,11 +210,16 @@ final as (
         ) as calculated_deel_variable_fx_spread_pct,
 
         --------------------------------------------------
-        iff(w.is_deel_card, t.amount, p.amount) as final_withdrawal_amount,
+        case
+            when w.is_deel_card then t.amount
+            when p.amount is not null then p.amount
+            when p.amount is null then w.initial_withdrawal_amount
+        end as final_withdrawal_amount,
         case
             when w.is_deel_card then t.usd_amount
             when p.to_currency = 'USD' then p.to_currency_amount
-            else p.amount / payment_platform_conversion_live_rate
+            when p.amount is not null then p.amount / payment_platform_conversion_live_rate
+            when p.amount is null then w.initial_withdrawal_amount_usd
         end as final_withdrawal_amount_usd,
         case
             when final_withdrawal_currency = t.currency then 1
