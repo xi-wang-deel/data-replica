@@ -18,7 +18,8 @@
 2. EOR
 3. GP
 4. HRIS
-5. PEO"
+5. PEO
+6. CMOD
 {% enddocs %}
 
 {% docs fact_employee_payroll_cycles__has_payment_request_completed %}

@@ -76,6 +76,7 @@ Shows the type of contract. There are 3 main contract types deel has;
 3. Direct Employee
     a. GP: global_payroll
     b. HRIS: hris_direct_employee
+    c. CMOD: contractor_outside_deel
 4. PEO: peo
 {% enddocs %}
 
@@ -86,6 +87,7 @@ Main contract type:
 3. GP
 4. HRIS
 5. PEO
+6. CMOD
 {% enddocs %}
 
 {% docs int_all_contracts_activation_dates__activated_at %}
