@@ -229,6 +229,13 @@ view: fact_g2n_report_item_variances {
     description: "Variance's automated reason created at timestamp"
   }
 
+
+  dimension: has_auto_prepopulated_reason {
+    type: yesno
+    sql: ${TABLE}.has_auto_prepopulated_reason ;;
+    description: "Boolean indicates whether the auto explanation has been prepopulated for the variance"
+  }
+
 #}
 
 ##################
