@@ -1,8 +1,7 @@
 from airflow.decorators import dag, task
 from airflow.operators.python_operator import BranchPythonOperator
 from airflow.utils.dag_parsing_context import get_parsing_context
-from airflow.utils.dates import days_ago
-from datetime import timedelta
+from datetime import timedelta, datetime
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import slack_alert, send_slack_file, send_slack_message_api
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
@@ -28,7 +27,7 @@ for idx, alert in enumerate(alert_configs):
     default_args = {
         "owner": alert["owner"],
         "depends_on_past": False,
-        "start_date": days_ago(1),
+        "start_date": datetime(2024, 1, 1),
         "retries": 1,
         "on_failure_callback": slack_alert,
         "retry_delay": timedelta(minutes=1),
