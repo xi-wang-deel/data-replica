@@ -107,15 +107,24 @@ view: marketing_campaigns {
     sql: ${TABLE}."VENDOR" ;;
   }
 
+  dimension: campaign_name_product {
+    label: "Campaign Name: Product"
+    hidden: no
+    type: string
+    sql: case when ${campaign_name} ilike any ('%Gmobil%','%mobility%') escape '_' then 'mobility'
+          when ${campaign_name} ilike any ('%ghic%','%contractor%','%_ic_%') escape '_' then 'ic'
+            when ${campaign_name} ilike any ('%gheor%','%eor%') escape '_' then 'eor'
+              when ${campaign_name} like any ('%_hr_%','%hris%','%hrms%','%deelhr%') escape '_' then 'hris'
+                when ${campaign_name} like any ('%_peo_%','%usp%','%ghpeo%') escape '_' then 'peo / usp'
+              when ${campaign_name} like any ('%compliance%','%legal%','%_lc_%') escape '_' then 'compliance'
+            when ${campaign_name} like any ('%_gp_%','%payroll%') escape '_' then'gp'
+          else 'general'
+        end;;
+  }
+
   dimension_group: campaign_created {
     type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."CREATED_AT" ;;
@@ -123,13 +132,7 @@ view: marketing_campaigns {
 
   dimension_group: campaign_last_seen {
     type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."LAST_SEEN_AT" ;;
