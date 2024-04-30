@@ -1864,5 +1864,9 @@ models:
       - name: variance_automated_reason_created_at
         description: |
           {{ doc("fact_g2n_report_item_variances__variance_automated_reason_created_at") }}
+
+      - name: has_auto_prepopulated_reason
+        description: |
+          {{ doc("fact_g2n_report_item_variances__has_auto_prepopulated_reason") }}
           
     

@@ -8,7 +8,12 @@
     tags = ['hourly']
 ) }}
 
-with final as (
+with auto_explained_variances as (
+    select distinct variance_id
+    from {{ ref('stg_deel_public__g2n_report_items_variance_automated_explanations') }}
+),
+
+final as (
     select
         {{ dbt_utils.generate_surrogate_key(['v.g2n_report_item_variance_id','r.g2n_report_item_variance_reason_id']) }} as unique_key,
         v.g2n_report_item_variance_id,
@@ -35,7 +40,8 @@ with final as (
         r.created_at as variance_reason_created_at,
         iff(ae.variance_id is not null, true, false) as is_automated_explanation,
         ae.confidence,
-        ae.created_at as variance_automated_reason_created_at
+        ae.created_at as variance_automated_reason_created_at,
+        iff(aev.variance_id is not null, true, false) as has_auto_prepopulated_reason
     from {{ ref('stg_deel_public__g2n_report_items_variances') }} as v
         left join {{ ref('stg_deel_public__g2n_report_items_variance_explanations') }} as e
             on v.g2n_report_item_variance_id = e.variance_id
@@ -43,6 +49,9 @@ with final as (
             on e.reason_id = r.g2n_report_item_variance_reason_id
         left join {{ ref('stg_deel_public__g2n_report_items_variance_automated_explanations') }} as ae
             on e.variance_id = ae.variance_id and e.reason_id = ae.reason_id
+        left join auto_explained_variances as aev
+            on v.g2n_report_item_variance_id = aev.variance_id
+
 )
 
 select *
