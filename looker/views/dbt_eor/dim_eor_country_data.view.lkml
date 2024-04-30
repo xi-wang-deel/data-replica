@@ -235,4 +235,10 @@ view: dim_eor_country_data {
     sql: ${TABLE}."ODP_PAYMENT_PROCESSING_SLA" ;;
     description: "On-demand payroll SLAs for processing payment in specific country in days"
   }
+
+  dimension: odp_payment_settlement_sla {
+    type: number
+    sql: ${TABLE}."ODP_PAYMENT_SETTLEMENT_SLA" ;;
+    description: "On-demand payroll SLAs for settling payment in specific country in days"
+  }
 }
