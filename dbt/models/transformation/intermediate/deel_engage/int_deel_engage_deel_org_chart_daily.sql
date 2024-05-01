@@ -1,4 +1,4 @@
--- int_deel_engage_deel_org_chart_daily.sql
+-- int_deel_engage_deel_org_chart_daily
 
 {{
   config(
