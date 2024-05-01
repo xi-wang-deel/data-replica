@@ -7,3 +7,4 @@ sources:
       - name: fivetran_schemas
       - name: fivetran_tables
       - name: looker_history
+      - name: looker_data_dictionary
