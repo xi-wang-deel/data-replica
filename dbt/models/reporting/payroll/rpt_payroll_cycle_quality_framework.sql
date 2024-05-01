@@ -652,8 +652,6 @@ quality_join as (
     where
         rpt.cycle_end_date between '2023-06-01' and current_date()
         and pc.payroll_event_type = 'REGULAR'
-        and pc.experience_type != 'EOR'
-        and e.legal_entity_name not ilike '%deel%'
 ),
 
 final as (
