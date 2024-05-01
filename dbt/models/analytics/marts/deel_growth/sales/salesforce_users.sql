@@ -8,11 +8,19 @@
   )
 }}
 
-with final as (
+with users as (
+    select * from {{ ref('stg_salesforce_deel__users') }}
+),
+
+final as (
     select
-        {{ dbt_utils.star(from=ref('salesforce_users_daily'), except=['partition_date']) }} --noqa
-    from {{ ref('salesforce_users_daily') }}
-    where partition_date = max_partition_date
+        u.*,
+        m.name as manager_name
+    from
+        users as u
+        left join users as m
+            on
+                u.manager_id = m.user_id
 )
 
 select * from final

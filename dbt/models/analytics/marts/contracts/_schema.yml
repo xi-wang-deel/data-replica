@@ -1013,7 +1013,7 @@ models:
 
       - name: account_owner
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}
+          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: account_csm_segment
         description: |
@@ -1208,11 +1208,11 @@ models:
 
       - name: account_owner_user_name
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}
+          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: account_owner_manager_name
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}
+          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: latest_hourly_report_type
         description: |
@@ -1643,7 +1643,7 @@ models:
 
       - name: account_owner
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}
+          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: account_csm_segment
         description: |
@@ -1706,8 +1706,8 @@ models:
 
       - name: account_owner_manager_name
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}
+          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: account_owner_user_name
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}
+          {{ doc("stg_salesforce_deel_users__name") }}
