@@ -114,13 +114,15 @@ pcc_messages as (
     select
         psm.payroll_event_id,
         count(distinct psm.payroll_support_request_message_id) as count_pcc_messages_per_cycle,
-        count(distinct case when z.last_chat_load_root_cause ilike '%missing%' then psm.payroll_support_request_message_id end)
+        count(distinct case when rc.root_cause is not null then psm.payroll_support_request_message_id end)
             as error_pcc_messages_per_cycle,
         count_pcc_messages_per_cycle / count(distinct psm.affected_employee_contract_id) as count_messages_per_contract_per_cycle
     from
         {{ ref('payroll_support_messages') }} as psm
         left join {{ ref('zendesk_support_deel__tickets') }} as z
             on psm.zendesk_ticket_id = z.ticket_id
+        left join {{ ref('payroll_quality_root_causes') }} as rc
+            on z.last_chat_load_root_cause = rc.root_cause
     where
         psm.payroll_step in ('PAYROLL_PACKAGE', 'PAYROLL_SUBMISSION')
         and psm.affected_employee_contract_id is not null
@@ -487,7 +489,8 @@ pcc_error as (
     from {{ ref('payroll_support_messages') }} as pcc
         left join {{ ref('zendesk_support_deel__tickets') }} as z
             on pcc.zendesk_ticket_id = z.ticket_id
-    where z.last_chat_load_root_cause ilike '%missing%'
+        inner join {{ ref('payroll_quality_root_causes') }} as rc
+            on z.last_chat_load_root_cause = rc.root_cause
 ),
 
 last_pcc_error as (
