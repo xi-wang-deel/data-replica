@@ -17,6 +17,18 @@ view: salesforce_users {
     sql: ${TABLE}."DEEL_DEPARTMENT" ;;
   }
 
+  dimension: user_timezone {
+    group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
+    type: string
+    sql: ${TABLE}."USER_TIMEZONE" ;;
+  }
+
+  dimension: hours_to_utc {
+    group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
+    type: string
+    sql: ${TABLE}."HOURS_TO_UTC" ;;
+  }
+
   dimension: email {
     group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
     type: string
