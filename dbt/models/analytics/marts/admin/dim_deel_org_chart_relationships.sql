@@ -10,6 +10,7 @@
 with final as (
     select
         engage_org_profile_id,
+        slack_user_id,
         deel_work_email,
         name,
         job_title,

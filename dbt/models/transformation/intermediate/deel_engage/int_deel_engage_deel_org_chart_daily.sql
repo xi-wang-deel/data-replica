@@ -13,6 +13,7 @@
 with deel_profiles as (
     select
         p.engage_org_profile_id,
+        p.slack_user_id,
         u.email as deel_work_email,
         p.reports_to_id,
         p.first_name || ' ' || p.last_name as name,
@@ -31,6 +32,7 @@ with deel_profiles as (
 final as (
     select
         f.engage_org_profile_id,
+        f.slack_user_id,
         f2.engage_org_profile_id as manager_engage_org_profile_id,
         f.deel_work_email,
         f.name,

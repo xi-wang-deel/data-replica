@@ -97,6 +97,9 @@ models:
         tests:
           - unique
           - not_null
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_roots_engage_org__profile__slack_user_id") }}
 
   - name: snowflake_table_usage
     description: |
