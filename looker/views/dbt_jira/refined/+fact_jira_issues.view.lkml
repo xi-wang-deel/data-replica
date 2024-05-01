@@ -2197,7 +2197,8 @@ measure: count_cs_dev_tickets {
   measure: count_oshd_l3_processing_time_sla_breached{
     type: count_distinct
     label: "OSHD - L3 Processing time SLA breached"
-    sql: CASE WHEN ${jira_slas.sla_name} = 'L3 Processing Time' and ${jira_slas.is_sla_breached} = 'Yes' then ${issue_key} end;;    filters: [jira_slas.sla_name: "L3 Processing Time", jira_slas.is_sla_breached: "Yes"]
+    sql: ${issue_key};;
+    filters: [jira_slas.sla_name: "L3 Processing Time", jira_slas.is_sla_breached: "Yes"]
     drill_fields: [issue_detail*]
     description: "Count the distinct OSHD tickets for which the L3 processing time was breached"
   }
@@ -2205,7 +2206,7 @@ measure: count_cs_dev_tickets {
   measure: count_oshd_l3_processing_time_sla_not_breached{
     type: count_distinct
     label: "OSHD - L3 Processing time SLA NOT breached"
-    sql: CASE WHEN ${jira_slas.sla_name} = 'L3 Processing Time' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
+    sql: ${issue_key};;
     filters: [jira_slas.sla_name: "L3 Processing Time", jira_slas.is_sla_breached: "No"]
     drill_fields: [issue_detail*]
     description: "Count the distinct OSHD tickets for which the L3 processing time was NOT breached"
@@ -2218,6 +2219,33 @@ measure: count_cs_dev_tickets {
     sql: ${count_oshd_l3_processing_time_sla_breached} / ${count};;
     drill_fields: [issue_detail*]
     description: "Ratio between the OSHD L3 processing time SLA breached and total L3 ticket"
+  }
+
+  measure: count_oshd_l3_total_handling_time_sla_breached{
+    type: count_distinct
+    label: "OSHD - L3 Total Handling Time SLA breached"
+    sql: ${issue_key};;
+    filters: [jira_slas.sla_name: "L3 Total Handling Time", jira_slas.is_sla_breached: "Yes"]
+    drill_fields: [issue_detail*]
+    description: "Count the distinct OSHD tickets for which the L3 Total Handling time was breached"
+  }
+
+  measure: count_oshd_l3_total_handling_time_sla_not_breached{
+    type: count_distinct
+    label: "OSHD - L3 Total Handling Time SLA NOT breached"
+    sql: ${issue_key};;
+    filters: [jira_slas.sla_name: "L3 Total Handling Time", jira_slas.is_sla_breached: "No"]
+    drill_fields: [issue_detail*]
+    description: "Count the distinct OSHD tickets for which the L3 Total Handling Time was NOT breached"
+  }
+
+  measure: l3_total_handling_time_sla_breached_ratio{
+    type: number
+    value_format: "0.0%"
+    label: "OSHD - L3 Total Handling Time SLA breached - Ratio %"
+    sql: ${count_oshd_l3_total_handling_time_sla_breached} / ${count};;
+    drill_fields: [issue_detail*]
+    description: "Ratio between the OSHD L3 Total Handling time SLA breached and total L3 ticket"
   }
 
 
