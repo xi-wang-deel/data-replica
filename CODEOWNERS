@@ -85,3 +85,6 @@ looker/models/deel_core.model.lkml @trevor-pahigian-deel @elijah-evans-deel @pet
 # All Github Actions changes require DE approval
 /.github @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel
 
+# All DBT Model changes to int_organization_deelhr_daily require Orest's approval
+/dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql @orest-tokovenko-deel
+
