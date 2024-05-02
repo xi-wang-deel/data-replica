@@ -18,7 +18,7 @@ csm_scoring as (
         --FEATURE POINTS
         iff(product_hub.workflows_usage_level = 'adopted', 1, 0) as points_feature_workflows,
         iff(product_hub.org_chart_usage_level = 'adopted', 1, 0) as points_feature_org_chart,
-        iff(product_hub.deel_hr_usage_level = 'adopted', 1, 0) as points_feature_deel_hr,
+        iff(product_hub.deel_hr_usage_level = 'adopted', 2, 0) as points_feature_deel_hr,
         iff(product_hub.roles_usage_level = 'adopted', 1, 0) as points_feature_roles,
         iff(product_hub.equipment_usage_level = 'adopted', 1, 0) as points_feature_equipment,
         iff(product_hub.autopay_usage_level = 'adopted', 1, 0) as points_feature_autopay,
