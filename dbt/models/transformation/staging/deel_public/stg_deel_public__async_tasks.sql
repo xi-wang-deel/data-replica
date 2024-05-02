@@ -19,6 +19,7 @@ with final as (
         type as task_type,
         status as task_status,
 
+        /* Obtaining the payroll ID for each type of task related to a payroll run */
         case
             when (
                 type = 'EOR_PAYROLL_REPORT_GENERATION'
