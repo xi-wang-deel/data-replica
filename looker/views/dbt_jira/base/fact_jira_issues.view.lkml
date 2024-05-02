@@ -943,6 +943,7 @@ dimension_group: sla_start_timer{
       raw,
       time,
       hour,
+      hour_of_day,
       date,
       day_of_week,
       week,
