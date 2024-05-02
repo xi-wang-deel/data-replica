@@ -38,11 +38,19 @@ view: fact_webhook_subscriptions_daily {
     description: "The primary key of the table, uniquely identifying each row."
   }
 
-  dimension: date {
-    type: date
+  dimension_group: Activity {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.date ;;
     description: "The day of activity."
   }
+
 
   dimension: webhook_id {
     type: string

@@ -48,6 +48,23 @@ view: paid_marketing_performance {
   }
 #}
 
+  dimension: utm_campaign_product_category {
+    group_label: "Product Category"
+    label: "UTM Campaign: Product)"
+    hidden: yes
+    type: string
+    sql: case when ${utm_campaign} ilike any ('%Gmobil%','%mobility%') escape '_' then 'mobility'
+          when ${utm_campaign} ilike any ('%ghic%','%contractor%','%_ic_%') escape '_' then 'ic'
+            when ${utm_campaign} ilike any ('%gheor%','%eor%') escape '_' then 'eor'
+              when ${utm_campaign} like any ('%_hr_%','%hris%','%hrms%','%deelhr%') escape '_' then 'hris'
+                when ${utm_campaign} like any ('%_peo_%','%usp%','%ghpeo%') escape '_' then 'peo / usp'
+              when ${utm_campaign} like any ('%compliance%','%legal%','%_lc_%') escape '_' then 'compliance'
+            when ${utm_campaign} like any ('%_gp_%','%payroll%') escape '_' then'gp'
+          else 'general'
+        end;;
+  }
+
+
 #marketing_contents{
   dimension: stage_of_ad {
     view_label: "Marketing Contents"
@@ -255,6 +272,7 @@ view: paid_marketing_performance {
     description: "Sum of Amount Spent"
     type: sum
     sql: ${TABLE}."COST" ;;
+    value_format_name: usd
   }
 
   measure: amound_spend_usd_mtd {
@@ -475,6 +493,7 @@ view: paid_marketing_performance {
     description: "Sum of Touchpoints"
     type: sum
     sql: ${TABLE}."NUM_TOUCHPOINTS" ;;
+    value_format_name: decimal_1
   }
 
   measure: touchpoints_mtd {
@@ -483,6 +502,7 @@ view: paid_marketing_performance {
     type: sum
     sql: ${TABLE}."NUM_TOUCHPOINTS" ;;
     filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
   }
 
   measure: d_touchpoints {
@@ -498,6 +518,7 @@ view: paid_marketing_performance {
       {% else %}
         ${touchpoints}
       {% endif %};;
+    value_format_name: decimal_1
   }
 #}
 
@@ -507,6 +528,7 @@ view: paid_marketing_performance {
     description: "Sum of Downloads"
     type: sum
     sql: ${TABLE}."NUM_DOWNLOADS" ;;
+    value_format_name: decimal_1
   }
 
   measure: downloads_mtd {
@@ -515,6 +537,7 @@ view: paid_marketing_performance {
     type: sum
     sql: ${TABLE}."NUM_DOWNLOADS" ;;
     filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
   }
 
   measure: d_downloads {
@@ -529,6 +552,7 @@ view: paid_marketing_performance {
       {% else %}
         ${downloads}
       {% endif %};;
+    value_format_name: decimal_1
   }
 #}
 
@@ -538,6 +562,7 @@ view: paid_marketing_performance {
     description: "Count of Prospect created"
     type: sum
     sql: ${TABLE}."NUM_PROSPECTS" ;;
+    value_format_name: decimal_1
   }
 
   measure: num_prospects_mtd {
@@ -546,6 +571,7 @@ view: paid_marketing_performance {
     type: sum
     sql: ${TABLE}."NUM_PROSPECTS" ;;
     filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
   }
 
   measure: d_num_prospects {
@@ -570,6 +596,7 @@ view: paid_marketing_performance {
     description: "Count of Marketing Qualified Leads"
     type: sum
     sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
+    value_format_name: decimal_1
   }
 
   measure: num_marketing_qualified_mtd {
@@ -578,6 +605,7 @@ view: paid_marketing_performance {
     type: sum
     sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
     filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
   }
 
   measure: d_num_marketing_qualified {
@@ -602,6 +630,7 @@ view: paid_marketing_performance {
     description: "Count of Sales Ready Leads"
     type: sum
     sql: ${TABLE}."NUM_SALES_READY" ;;
+    value_format_name: decimal_1
   }
 
   measure: num_sales_ready_mtd {
@@ -610,6 +639,7 @@ view: paid_marketing_performance {
     type: sum
     sql: ${TABLE}."NUM_SALES_READY" ;;
     filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
   }
 
   measure: d_num_sales_ready {
@@ -634,6 +664,7 @@ view: paid_marketing_performance {
     description: "Count of Demos Occurred"
     type: sum
     sql: ${TABLE}."NUM_DEMO_OCCURRED" ;;
+    value_format_name: decimal_1
   }
 
   measure: num_demo_occurred_mtd {
@@ -642,6 +673,7 @@ view: paid_marketing_performance {
     type: sum
     sql: ${TABLE}."NUM_DEMO_OCCURRED" ;;
     filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
   }
 
   measure: d_num_demo_occurred {
@@ -666,6 +698,7 @@ view: paid_marketing_performance {
     description: "Count of Sales Working Leads"
     type: sum
     sql: ${TABLE}."NUM_SALES_WORKING" ;;
+    value_format_name: decimal_1
   }
 
   measure: num_sales_working_mtd {
@@ -674,6 +707,7 @@ view: paid_marketing_performance {
     type: sum
     sql: ${TABLE}."NUM_SALES_WORKING" ;;
     filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
   }
 
   measure: d_num_sales_working {
@@ -698,6 +732,7 @@ view: paid_marketing_performance {
     description: "Count of Sales Qualified Opportunities"
     type: sum
     sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
+    value_format_name: decimal_1
   }
 
   measure: num_sales_qualified_mtd {
@@ -706,6 +741,7 @@ view: paid_marketing_performance {
     type: sum
     sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
     filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
   }
 
   measure: d_num_sales_qualified {
@@ -730,6 +766,7 @@ view: paid_marketing_performance {
     description: "Count of Closed Won Opportunities"
     type: sum
     sql: ${TABLE}."NUM_CLOSED_WON" ;;
+    value_format_name: decimal_1
   }
 
   measure: num_closed_won_mtd {
@@ -738,6 +775,7 @@ view: paid_marketing_performance {
     type: sum
     sql: ${TABLE}."NUM_CLOSED_WON" ;;
     filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
   }
 
   measure: d_num_closed_won {

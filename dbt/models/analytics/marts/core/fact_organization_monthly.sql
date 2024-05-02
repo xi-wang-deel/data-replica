@@ -2,27 +2,56 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'incremental',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
-    tags = ['daily', 'core']
+    unique_key = 'unique_key',
+    incremental_strategy = 'delete+insert',
+    on_schema_change = 'sync_all_columns',
+    tags = ['daily', 'core', 'weekly_full_refresh']
   )
 }}
+
+/*  This macro is for querying the most recently executed month in the existing table {{ this }}.
+    This date is then utilized for incremental logic in importing CTEs to reduce the volume of records for joins and transformations.
+    During the execution of the model, we will log the date value for reference. */
+
+{%- if is_incremental() -%}
+    {%- set date_query -%}
+        select max(date) - interval '2 months' from {{ this }}
+    {% endset %}
+
+    {%- if execute -%}
+        {%- set date_result = run_query(date_query) -%}
+        {%- set max_date = date_result.columns[0].values()[0] -%}
+
+        {{ log("Max Date Offset (2 Months): " ~ max_date, True) }}
+    {% endif %}
+{% endif %}
 
 -- Importing CTEs --
 with active_org_date_spine as ( -- import date values (month only) for date spine
     select *
     from {{ ref('int_organization_spine_monthly') }}
+    {% if is_incremental() %}
+      where date >= '{{ max_date }}' -- noqa
+    {% endif %}
 ),
 
 organization_daily_stats as ( -- import for data points on organization level
     select *
     from {{ ref('fact_organization_daily') }}
+    {% if is_incremental() %}
+      where date >= '{{ max_date }}' -- noqa
+    {% endif %}
 ),
 
 org_rev_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
     select *
     from {{ ref('int_organization_revenue_monthly') }}
+    {% if is_incremental() %}
+      where date >= '{{ max_date }}' -- noqa
+    {% endif %}
 ),
 
 org_contracts_payable_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
@@ -32,7 +61,34 @@ org_contracts_payable_monthly as ( -- import organization revenue metrics on mon
         business_unit::text as business_unit,
         count(distinct contract_id) as contracts_payable
     from {{ ref('int_contract_payable_monthly') }}
+    {% if is_incremental() %}
+      where date >= '{{ max_date }}' -- noqa
+    {% endif %}
     group by 1, 2, 3
+),
+
+organization_engage_monthly as (
+    select *
+    from {{ ref('int_organization_engage_monthly') }}
+    {% if is_incremental() %}
+      where date >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
+organization_payments_monthly as (
+    select *
+    from {{ ref('int_organization_payments_monthly') }}
+    {% if is_incremental() %}
+      where date >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
+organization_contracts_monthly as (
+    select *
+    from {{ ref('int_organization_contracts_monthly') }}
+    {% if is_incremental() %}
+      where date >= '{{ max_date }}' -- noqa
+    {% endif %}
 ),
 
 organization_monthly_agg as (
@@ -41,27 +97,10 @@ organization_monthly_agg as (
         odc.organization_id,
         odc.business_unit,
 
-        -- contracts
-        sum(iff(odc.is_month_last_day_or_now = true, odc.contracts_active, null)) as contracts_active,
-
-        -- terminations
-        sum(odc.terminations_executed) as terminations_executed,
-        sum(odc.terminations_addressable_executed) as terminations_addressable_executed,
-
-        -- contract migrations
-        sum(odc.eor_contracts_gp_migrated) as eor_contracts_gp_migrated,
-
-        -- contract addons
-        sum(iff(odc.is_month_last_day_or_now = true, odc.addons_active, null)) as addons_active,
-
         -- equity products created
         sum(odc.equities_created) as equities_created,
 
-        -- engage plugins active
-        sum(iff(odc.is_month_last_day_or_now = true, odc.engage_plugins_active, null)) as engage_plugins_active,
-
         -- payment product usage
-        sum(iff(odc.is_month_last_day_or_now = true, odc.deel_cards_active, null)) as deel_cards_active,
         sum(odc.deel_advances_used) as deel_advances_used,
 
         -- api usage
@@ -104,26 +143,26 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.organization_custom_new_status,
 
         -- contracts
-        oacd.contracts_active,
+        ocm.contracts_active,
 
         -- terminations
-        oacd.terminations_executed,
-        oacd.terminations_addressable_executed,
+        ocm.terminations_executed,
+        ocm.terminations_addressable_executed,
 
         -- contract migrations
-        oacd.eor_contracts_gp_migrated,
+        ocm.eor_contracts_gp_migrated,
 
         -- contract addons
-        oacd.addons_active,
+        ocm.addons_active,
 
         -- equity products created
         oacd.equities_created,
 
         -- engage plugins active
-        oacd.engage_plugins_active,
+        oem.engage_plugins_active,
 
         -- payment product usage
-        oacd.deel_cards_active,
+        opm.deel_cards_active,
         oacd.deel_advances_used,
 
         -- api usage
@@ -207,6 +246,21 @@ final as ( -- join all aggregations together and use date spine to represent all
                 acods.date = ocpm.date
                 and acods.organization_id = ocpm.organization_id
                 and acods.business_unit = ocpm.business_unit
+        left join organization_engage_monthly as oem
+            on
+                acods.date = oem.date
+                and acods.organization_id = oem.organization_id
+                and acods.business_unit = oem.business_unit
+        left join organization_payments_monthly as opm
+            on
+                acods.date = opm.date
+                and acods.organization_id = opm.organization_id
+                and acods.business_unit = opm.business_unit
+        left join organization_contracts_monthly as ocm
+            on
+                acods.date = ocm.date
+                and acods.organization_id = ocm.organization_id
+                and acods.business_unit = ocm.business_unit
 )
 
 select *

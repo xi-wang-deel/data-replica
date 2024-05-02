@@ -42,15 +42,13 @@
 
     {% if lookml_exists != 'none' %}
         {% set query = "select distinct
-                rtrim(replace(sql, '${TABLE}.', ''), ' ') as dimensions_name,
-                case
-                    when type like 'date_%' then ''
-                    when type = 'yesno' then replace(label_short, ' (Yes / No)', '')
-                    else label_short
-                end as label_short,
-                iff(type like 'date_%', replace( field_group_label, ' Date', ''), field_group_label) as field_group_label
-                from raw.data_observability.looker_data_dictionary
-                where field_type = 'Dimension'
+                field_name,
+                macro_label_short,
+                macro_field_group_label,
+                iff(is_field_primary_key = true, 'yes', '') as is_field_primary_key,
+                iff(is_field_hidden = true, 'yes', '') as is_field_hidden
+                from transformation.data_team.stg_data_observability__looker_data_dictionary
+                where field_category = 'Dimension'
                 and original_view = '" ~ table_name ~ "'
                 and lookml_link like '%2Fbase%'" %}
         {% set dimensions_filter_query_result = run_query(query) %}
@@ -160,12 +158,22 @@
 
         {% set label_values = [] %}
         {% set group_label_values = [] %}
+        {% set is_pk = [] %}
+        {% set is_hidden = [] %}
         {% if lookml_exists != 'none' %}
         {% for row in dimensions_filter_query_result.rows %}
             {% if row[0] == column.name | lower %}
                 {% set label = row[1] %}
                 {% set group_label = row[2] %}
-                {% set sql_text = row[4] %}
+                {% set pk = row[3] %}
+                {% set hidden = row[4] %}
+                {% set sql_text = row[6] %}
+                {% if is_pk is not none %}
+                    {% do is_pk.append(pk) %}
+                {% endif %}
+                {% if is_hidden is not none %}
+                    {% do is_hidden.append(hidden) %}
+                {% endif %}
                 {% if label_values is not none %}
                     {% do label_values.append(label) %}
                 {% endif %}
@@ -176,6 +184,8 @@
         {% endfor %}
         {% endif %}
 
+        {% set is_pk_str = is_pk | join(', ') %}
+        {% set is_hidden_str = is_hidden | join(', ') %}
         {% set label_values_str = label_values | join(', ') %}
         {% set group_label_values_str = group_label_values | join(', ') %}
 
@@ -197,6 +207,12 @@
         {% endif %}
 
         {% do lookml_view.append('  ' ~ dimension_declaration ~ column.name | lower ~ ' {') %}
+        {% if is_pk_str != '' %}
+            {% do lookml_view.append('    primary_key: ' ~ is_pk_str) %}
+        {% endif %}
+        {% if is_hidden_str != '' %}
+            {% do lookml_view.append('    hidden: ' ~ is_hidden_str) %}
+        {% endif %}
         {% if label_values_str != '' %}
             {% do lookml_view.append('    label: "' ~ label_values_str ~ '"') %}
         {% endif %}

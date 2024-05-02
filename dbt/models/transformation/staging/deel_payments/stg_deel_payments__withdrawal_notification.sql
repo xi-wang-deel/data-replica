@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'deel_payments',
     tags = ['hourly']
   )

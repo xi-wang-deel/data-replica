@@ -666,13 +666,6 @@ view: fact_contracts_activity {
       description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
     }
 
-    dimension: salary_histogram_bucket {
-      type: number
-      group_label: "Payments/Salary"
-      sql: ${TABLE}.salary_histogram_bucket ;;
-      description: "Salary distribution bucket for which the contract's salary fits into"
-    }
-
     dimension_group: latest_hourly_report_reported_at {
       type: time
       group_label: "Payments/Salary"

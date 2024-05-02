@@ -278,6 +278,12 @@ explore: fact_ops_workbench_tasks {
     relationship: one_to_many
     sql_on: ${fact_ops_workbench_tasks.task_id} = ${fact_ops_workbench_custom_fields.task_id} ;;
   }
+  join: fact_ops_workbench_daily_user_status {
+    view_label: "Daily user status"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_ops_workbench_tasks.ops_users_id} = ${fact_ops_workbench_daily_user_status.ops_users_id} ;;
+  }
 }
 
 named_value_format: currency_value_format {

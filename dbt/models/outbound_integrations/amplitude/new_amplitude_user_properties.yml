@@ -17,9 +17,12 @@ models:
       under it.
 
     columns:
-      - name: user_uuid
+      - name: user_id
         description: |
           {{ doc("new_amplitude_users__user_uuid") }}
+        tests:
+          - unique
+          - not_null
 
       - name: user_properties
         description: |

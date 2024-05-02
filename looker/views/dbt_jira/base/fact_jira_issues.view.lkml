@@ -503,6 +503,7 @@ view: fact_jira_issues {
   }
 
   dimension: last_status_updated_by_user {
+    label: "Last Status Updated by"
     type: string
     sql: ${TABLE}.last_status_updated_by_user ;;
     description: "Service Desk:  User who selected the last Status -
@@ -941,7 +942,10 @@ dimension_group: sla_start_timer{
     timeframes: [
       raw,
       time,
+      hour,
+      hour_of_day,
       date,
+      day_of_week,
       week,
       month,
       quarter,
@@ -1126,6 +1130,7 @@ dimension_group: sla_start_timer{
   }
 
   dimension_group: last_field_update_date {
+    label: "Last Status Update At"
     type: time
     timeframes: [
       raw,

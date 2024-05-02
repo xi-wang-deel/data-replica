@@ -38,9 +38,9 @@ view: +fact_revenue_service_parallel_check {
   }
   #}
 
-  ##################
-  #--- MEASURES ---#
-  ##################
+  #########################
+  #--- CUSTOM MEASURES ---#
+  #########################
 
   #{
   measure: pct_revenue_fr_to_rs {

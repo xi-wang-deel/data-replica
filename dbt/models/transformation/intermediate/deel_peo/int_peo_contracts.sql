@@ -11,6 +11,7 @@
 
 with base_contracts as (
     select
+        peo_contracts.id as peo_contract_id,
         peo_contracts.deel_contract_id,
         peo_contracts.deel_address_id,
         peo_contracts.deel_contract_oid,
@@ -280,6 +281,7 @@ final as (
     select
 
     -- IDs
+        base_contracts.peo_contract_id,
         base_contracts.deel_contract_id,
         base_contracts.deel_address_id,
         base_contracts.deel_contract_oid,

@@ -169,17 +169,23 @@ organization_onboarding as (
 connected_integrations as (
     select
         organization_id,
-        min(activated_at)::date as min_integration_date,
-        min(iff(deleted_at is null, created_at, null)) as min_not_deleted_integration_installed_at,
-        min(iff(deleted_at is null, activated_at, null)) as min_not_deleted_integration_activated_at,
-        max(deleted_at) as max_integration_deleted_at,
-        max(iff(deleted_at is not null, activated_at, null)) as max_deleted_integration_activated_at,
+        min(integration_activated_at)::date as min_integration_date,
+        min(iff(integration_deleted_at is null, integration_created_at, null)) as min_not_deleted_integration_installed_at,
+        min(iff(integration_deleted_at is null, integration_activated_at, null)) as min_not_deleted_integration_activated_at,
+        max(integration_deleted_at) as max_integration_deleted_at,
+        max(iff(integration_deleted_at is not null, integration_activated_at, null)) as max_deleted_integration_activated_at,
         count(distinct integration_id) as ever_integrations_count,
-        count(distinct iff(deleted_at is null, integration_id, null)) as integrations_count,
-        count(distinct iff(activated_at is not null, integration_id, null)) as ever_integrations_activated_count,
-        count(distinct iff(activated_at is not null and category = 'hris', integration_id, null)) as ever_hris_integrations_activated_count,
-        count(distinct iff(activated_at is not null and deleted_at is null, integration_id, null)) as integrations_activated_count,
-        count(distinct iff(activated_at is not null and deleted_at is null and category = 'hris', integration_id, null))
+        count(distinct iff(integration_deleted_at is null, integration_id, null)) as integrations_count,
+        count(distinct iff(integration_activated_at is not null, integration_id, null)) as ever_integrations_activated_count,
+        count(distinct iff(integration_activated_at is not null and integration_category = 'hris', integration_id, null))
+            as ever_hris_integrations_activated_count,
+        count(distinct iff(integration_activated_at is not null and integration_deleted_at is null, integration_id, null))
+            as integrations_activated_count,
+        count(
+            distinct iff(
+                integration_activated_at is not null and integration_deleted_at is null and integration_category = 'hris', integration_id, null
+            )
+        )
             as hris_integrations_activated_count,
         ever_integrations_count > 0 as ever_had_integration,
         integrations_count > 0 as has_integration,
@@ -188,6 +194,7 @@ connected_integrations as (
         integrations_activated_count > 0 as has_active_integration,
         hris_integrations_activated_count > 0 as has_active_hris_integration
     from {{ ref('fact_integrations') }}
+    where integration_built_by = 'deel'
     group by 1
 ),
 

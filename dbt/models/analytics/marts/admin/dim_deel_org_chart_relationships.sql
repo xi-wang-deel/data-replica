@@ -4,12 +4,13 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'admin',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with final as (
     select
         engage_org_profile_id,
+        slack_user_id,
         deel_work_email,
         name,
         job_title,

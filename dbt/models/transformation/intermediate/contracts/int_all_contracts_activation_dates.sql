@@ -86,6 +86,20 @@ hris_activation_deactivation as (
         contract_type_main = 'hris'
 ),
 
+cmod_activation_deactivation as (
+    select
+        contract_oid,
+        contract_id,
+        contract_type_group,
+        contract_type_main,
+        created_at as activated_at, -- activation date when contract is loaded to the HR platform
+        to_timestamp_ntz(case when completed_at <= current_timestamp() then completed_at end) as deactivated_at,
+        iff((completed_at is null or completed_at > current_timestamp()) and created_at is not null, true, false) as is_active_now
+    from all_contracts
+    where
+        contract_type_main = 'cmod'
+),
+
 gp_activation_deactivation as (
     select
         c.contract_oid,
@@ -127,6 +141,9 @@ final as (
     union all
     select *
     from hris_activation_deactivation
+    union all
+    select *
+    from cmod_activation_deactivation
     union all
     select *
     from gp_activation_deactivation

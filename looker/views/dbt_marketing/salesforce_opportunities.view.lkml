@@ -124,6 +124,21 @@ view: salesforce_opportunities {
     sql: ${TABLE}."QUALIFIED_MEETING_DATE" ;;
   }
 
+  dimension_group: sales_qualified_or_qualified_meeting {
+    view_label: "Pipeline Timing"
+    label: "Sales Qualified or Qualified Meeting"
+    type: time
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: COALESCE(${TABLE}."SALES_QUALIFIED_DATE", ${TABLE}."QUALIFIED_MEETING_DATE") ;;
+  }
+
   dimension_group: min_pre_qualification {
     view_label: "Pipeline Timing"
     label: "First Pre Qualification"
@@ -575,6 +590,12 @@ view: salesforce_opportunities {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."SALES_QUALIFIED_DATE" )  ;;
   }
 
+  dimension: mtd_sales_qualified_or_qualified_meeting_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', COALESCE(${TABLE}."SALES_QUALIFIED_DATE", ${TABLE}."QUALIFIED_MEETING_DATE") )  ;;
+  }
+
 
   ##########################
   #---DYNAMIC DIMENSIONS---#
@@ -720,6 +741,29 @@ view: salesforce_opportunities {
     filters: [
       sales_qualified_date: "-NULL",
       mtd_sales_qualified_flag: "Yes"
+    ]
+  }
+
+  measure: num_sqo_or_qm_opportunities {
+    type: count
+    label: "# SQO or QM"
+    description: "Count of sales qualified or qualified meeting opportunities"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [
+      sales_qualified_or_qualified_meeting_date: "-NULL"
+    ]
+  }
+
+  measure: num_sqo_or_qm_opportunities_mtd {
+    type: count
+    label: "# SQO or QM MtD"
+    description: "Count of sales qualified or qualified meeting opportunities, month to date"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [
+      sales_qualified_or_qualified_meeting_date: "-NULL",
+      mtd_sales_qualified_or_qualified_meeting_flag: "Yes"
     ]
   }
 

@@ -756,27 +756,6 @@ view: fact_contracts {
       description: "Confidence level from salaryinsights table"
     }
 
-    dimension: is_only_missing_country {
-      group_label: "Payments / Salary"
-      type: string
-      sql: ${TABLE}."IS_ONLY_MISSING_COUNTRY" ;;
-      description: "Boolean flag to identify if contract is missing country data"
-    }
-
-    dimension: is_only_missing_seniority {
-      group_label: "Payments / Salary"
-      type: string
-      sql: ${TABLE}."IS_ONLY_MISSING_SENIORITY" ;;
-      description: "Boolean flag to identify if contract is missing seniority data"
-    }
-
-    dimension: is_only_missing_jobtitle {
-      group_label: "Payments / Salary"
-      type: string
-      sql: ${TABLE}."IS_ONLY_MISSING_JOBTITLE" ;;
-      description: "Boolean flag to identify if contract is missing job title data"
-    }
-
     dimension: month_scaling {
       group_label: "Payments / Salary"
       type: number
@@ -789,13 +768,6 @@ view: fact_contracts {
       type: string
       sql: ${TABLE}."PAYMENT_CYCLE_SCALE" ;;
       description: "Cycle scale from work statements"
-    }
-
-    dimension: salary_histogram_bucket {
-      group_label: "Payments / Salary"
-      type: number
-      sql: ${TABLE}."SALARY_HISTOGRAM_BUCKET" ;;
-      description: "Salary distribution bucket for which the contract's salary fits into"
     }
 
     dimension_group: last_status_updated {
@@ -2020,27 +1992,6 @@ view: fact_contracts {
       type: sum
       group_label: "Salary insight measures"
       sql: case when ${is_salary_insight_match} = 'true' then 1 else 0 end ;;
-      drill_fields: [details*]
-    }
-
-    measure: count_missing_country {
-      type: sum
-      group_label: "Salary insight measures"
-      sql: case when ${is_only_missing_country} = 'true' then 1 else 0 end ;;
-      drill_fields: [details*]
-    }
-
-    measure: count_missing_seniority {
-      type: sum
-      group_label: "Salary insight measures"
-      sql: case when ${is_only_missing_seniority} = 'true' then 1 else 0 end ;;
-      drill_fields: [details*]
-    }
-
-    measure: count_missing_jobtitle {
-      type: sum
-      group_label: "Salary insight measures"
-      sql: case when ${is_only_missing_jobtitle} = 'true' then 1 else 0 end ;;
       drill_fields: [details*]
     }
 

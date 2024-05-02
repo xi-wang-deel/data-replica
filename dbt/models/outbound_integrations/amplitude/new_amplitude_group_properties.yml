@@ -23,6 +23,9 @@ models:
       - name: profile_id
         description: |
           {{ doc("new_amplitude_users__profile_uuid") }}
+        tests:
+          - unique
+          - not_null
 
       - name: is_employee
         description: |

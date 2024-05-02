@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_employee_terminations
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Model Description: Table to store PEO employee terminations. There is a 1:1 relationship between PEO contracts and terminations.
+
+    columns:
+
+      - name: peo_employee_termination_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__peo_employee_termination_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__peo_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__public_id") }}
+
+      - name: termination_impact_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__termination_impact_id") }}
+
+      - name: eligible_for_rehire
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__eligible_for_rehire") }}
+
+      - name: eligible_for_rehire_reason
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__eligible_for_rehire_reason") }}
+
+      - name: has_informed_employee
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__has_informed_employee") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__is_sensitive") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__reason") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__status") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__type") }}
+
+      - name: desired_contract_end_date
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__desired_contract_end_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__updated_at") }}
