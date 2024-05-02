@@ -161,6 +161,7 @@ with DAG(
 
     def send_files(**provider) -> None:
         provider_name = provider["name"]
+        provider_method = provider.get("method").upper()
 
         filename = (
             provider_name
@@ -193,26 +194,27 @@ with DAG(
         )
 
         # No changelog for (S)FTP providers
-        if provider.get("method") in ("FTP", "SFTP", "SSH"):
+        if provider_method in ("FTP", "SFTP", "SSH", "GOANYWHERE"):
             path = provider.get("filepath")
-            host = aws_secret(f"{provider_name}_HOST".upper())
-            username = aws_secret(f"{provider_name}_USERNAME".upper())
-            password = aws_secret(f"{provider_name}_PASSWORD".upper())
-
-            if provider.get("method") == "SFTP":
-                logging.info(
-                    f"SFTP file: {file_paths[0]}, {filename_to_load} to {host}"
-                )
+            if provider_method == "GOANYWHERE":
+                provider_secret = provider_method
+            else:
+                provider_secret = provider_name
+            host = aws_secret(f"{provider_secret}_HOST".upper())
+            username = aws_secret(f"{provider_secret}_USERNAME".upper())
+            password = aws_secret(f"{provider_secret}_PASSWORD".upper())
+            logging.info(
+                f"{provider_method} file: {file_paths[0]}, {filename_to_load} to {host}"
+            )
+            if provider.get("method") in ("SFTP", "GOANYWHERE"):
                 sftp_file(
                     file_paths[0], filename_to_load, host, username, password, path
                 )
             elif provider.get("method") == "FTP":
-                logging.info(f"FTP file: {file_paths[0]}, {filename_to_load} to {host}")
                 ftp_file(
                     file_paths[0], filename_to_load, host, username, password, path
                 )
             else:  # SSH
-                logging.info(f"SSH file: {file_paths[0]}, {filename_to_load} to {host}")
                 ssh_file(
                     file_paths[0],
                     filename_to_load,
