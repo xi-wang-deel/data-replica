@@ -10,6 +10,11 @@ models:
       Table joining multiple staging tables in order to bring all PEO contract related data to one place. This table will be base for PEO contracts data and PEO onboardings.
 
     columns:
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("deel_peo_contracts__id") }}
+
       - name: deel_address_id
         description: |
           {{ doc("deel_peo_contracts__deel_address_id") }}

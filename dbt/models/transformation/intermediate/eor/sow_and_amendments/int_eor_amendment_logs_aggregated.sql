@@ -15,8 +15,7 @@ with logs_with_id as (
     select
         *,
         md5(
-            amendment_flow_id || previous_status_timestamp
-            || next_status_timestamp || amendment_transition_step
+            amendment_flow_id || next_status_timestamp || amendment_transition_step
         ) as transition_log_aggregate_id
     from {{ ref('int_eor_amendment_logs') }}
 
@@ -51,10 +50,7 @@ logs_aggregated as (
         logs_with_id.transition_log_aggregate_id,
         logs_with_id.amendment_flow_id,
         logs_with_id.amendment_transition_step,
-        logs_with_id.previous_status_timestamp,
         logs_with_id.next_status_timestamp,
-        logs_with_id.duration_in_minutes,
-        logs_with_id.duration_in_hours,
         array_sort(array_unique_agg(logs_with_id.previous_status_name)) as previous_statuses,
         array_sort(array_unique_agg(logs_with_id.next_status_name)) as next_statuses,
         array_sort(array_unique_agg(logs_with_id.previous_status_friendly_name)) as previous_statuses_friendly,
@@ -72,7 +68,7 @@ logs_aggregated as (
             on
                 logs_with_id.transition_log_aggregate_id = max_nsh.transition_log_aggregate_id
                 and logs_with_id.next_status_hierarchy = max_nsh.max_next_status_hierarchy
-    {{ dbt_utils.group_by(7) }} --noqa
+    group by all
 
 ),
 
@@ -103,12 +99,7 @@ final as (
         previous_parent_status,
         next_parent_status,
 
-        --numerics
-        duration_in_minutes,
-        duration_in_hours,
-
         --timestamps
-        previous_status_timestamp,
         next_status_timestamp,
 
         --semi structured data

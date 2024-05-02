@@ -59,8 +59,12 @@ with DAG(
                 sql=f"sql/load_{grant_type}.sql",
                 snowflake_conn_id="snowflake_load_conn",
             )
-            archive_type = "query_history" if grant_type == "warehouses" else "grants"
-            if grant_type not in ["access_history", "account_usage_query_history"]:
+            archive_type = "grants"
+            if grant_type not in [
+                "access_history",
+                "account_usage_query_history",
+                "warehouses",
+            ]:
                 load_data = SnowflakeOperator(
                     task_id=f"ingest_{archive_type}_{grant_type}",
                     dag=dag,

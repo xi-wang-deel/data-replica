@@ -6,7 +6,8 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
     unique_key = 'unique_key',
-    incremental_strategy='delete+insert',
+    incremental_strategy = 'delete+insert',
+    on_schema_change = 'sync_all_columns',
     tags = ['daily', 'core', 'weekly_full_refresh']
   )
 }}
@@ -241,9 +242,6 @@ final as ( -- join all activity tables to the data spine
         deel_hr.is_deel_hr_auto_enabled,
         deel_hr.is_deel_hr_enabled,
         deel_hr.is_deel_hr_feature_active_on_date,
-        deel_hr.is_hr_aha_active_on_date,
-        deel_hr.is_hr_habit_active_on_date,
-        deel_hr.is_hr_setup_active_on_date,
         deel_hr.is_mass_edits_used_on_date,
         deel_hr.is_org_chart_used_on_date,
         deel_hr.is_time_offs_used_on_date,

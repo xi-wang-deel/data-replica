@@ -310,10 +310,6 @@ Job seniority level
 Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)
 {% enddocs %}
 
-{% docs int_contracts__salary_histogram_bucket %}
-Salary distribution bucket for which the contract's salary fits into
-{% enddocs %}
-
 {% docs int_contracts__is_shielded %}
 Boolean flag to identify if contract is shielded
 {% enddocs %}
@@ -360,18 +356,6 @@ Boolean flag to identify if the contract had any start date during contract crea
 
 {% docs int_contracts__has_end_date_on_creation %}
 Boolean flag to identify if the contract had any end date during contract creation
-{% enddocs %}
-
-{% docs int_contracts__is_only_missing_country %}
-Boolean flag to identify if contract is missing country data
-{% enddocs %}
-
-{% docs int_contracts__is_only_missing_seniority %}
-Boolean flag to identify if contract is missing seniority data
-{% enddocs %}
-
-{% docs int_contracts__is_only_missing_jobtitle %}
-Boolean flag to identify if contract is missing job title data
 {% enddocs %}
 
 {% docs int_contracts__has_misclassification_signal %}

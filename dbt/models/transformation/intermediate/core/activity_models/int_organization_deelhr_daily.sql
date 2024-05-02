@@ -322,15 +322,6 @@ deel_hr_usage as ( -- import hr records
     from {{ ref('stg_deel_hr__usage') }}
 ),
 
-deel_hr_activation as ( -- import deel_hr activation data
-    select
-        organization_id,
-        setup_date,
-        habit_date,
-        aha_date
-    from {{ ref('deel_hr_activation') }}
-),
-
 organization_events as ( -- import organization events to get the last activation date of deel_hr
     select
         organization_id,
@@ -359,7 +350,7 @@ cross_join as ( -- cross join date_spine with organization ids
         cross join organizations
 ),
 
-joined as (
+final as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.organization_id', 'cross_join.date']) }} as unique_key,
         cross_join.date,
@@ -423,20 +414,6 @@ joined as (
             over (partition by cross_join.organization_id order by cross_join.date),
         organization_events.is_deel_hr_activated) as is_deel_hr_enabled,
 
-        -- calculating the earliest date on which the HR habit, aha and setup became active for each organization
-        min(case when coalesce(deel_hr_activation_habit.habit_date is not null, false) then cross_join.date end) over (
-            partition by cross_join.organization_id
-            order by cross_join.date
-        ) as habit_activation_date,
-        min(case when coalesce(deel_hr_activation_aha.aha_date is not null, false) then cross_join.date end) over (
-            partition by cross_join.organization_id
-            order by cross_join.date
-        ) as aha_activation_date,
-        min(case when coalesce(deel_hr_activation_setup.setup_date is not null, false) then cross_join.date end) over (
-            partition by cross_join.organization_id
-            order by cross_join.date
-        ) as setup_activation_date,
-
         -- checking if at least one of the features are active on the date to get a pulse of the HR feature usage
         iff(
             is_custom_fields_used_on_date
@@ -492,18 +469,6 @@ joined as (
             on
                 cross_join.organization_id = logins.organization_id
                 and cross_join.date = logins.created_date
-        left join deel_hr_activation as deel_hr_activation_habit
-            on
-                cross_join.organization_id = deel_hr_activation_habit.organization_id
-                and cross_join.date = deel_hr_activation_habit.habit_date
-        left join deel_hr_activation as deel_hr_activation_setup
-            on
-                cross_join.organization_id = deel_hr_activation_setup.organization_id
-                and cross_join.date = deel_hr_activation_setup.setup_date
-        left join deel_hr_activation as deel_hr_activation_aha
-            on
-                cross_join.organization_id = deel_hr_activation_aha.organization_id
-                and cross_join.date = deel_hr_activation_aha.aha_date
         left join organization_events
             on
                 cross_join.organization_id = organization_events.organization_id
@@ -523,17 +488,6 @@ joined as (
             on
                 cross_join.organization_id = deel_hr_usage.organization_id
                 and cross_join.date = deel_hr_usage.snapshot_date
-),
-
-final as (
-    select
-        *,
-        -- returning true if the date is greater than or equal to the activation date
-        -- since these features are always active from the activation date
-        coalesce(date >= habit_activation_date, false) as is_hr_habit_active_on_date,
-        coalesce(date >= setup_activation_date, false) as is_hr_setup_active_on_date,
-        coalesce(date >= aha_activation_date, false) as is_hr_aha_active_on_date
-    from joined
 )
 
 select *

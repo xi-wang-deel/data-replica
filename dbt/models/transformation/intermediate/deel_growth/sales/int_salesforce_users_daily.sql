@@ -31,6 +31,10 @@ with final as (
         seniority_level_c as seniority_level,
         products_c as products,
         department,
+        time_zone_sid_key as user_timezone,
+
+        -- Numerics
+        datediff('hour', current_timestamp, convert_timezone('UTC', time_zone_sid_key, current_timestamp)) as hours_to_utc,
 
         -- Booleans
         is_manager_c as is_manager,

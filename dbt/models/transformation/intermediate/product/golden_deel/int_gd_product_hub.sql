@@ -158,7 +158,7 @@ api_per_org as (
     select organization_id
     from {{ ref('fact_api_org_monthly_activity') }}
     where
-        activity_month = date_trunc('month', current_date() - interval '1 day')
+        activity_month = date_trunc('month', current_date() - interval '2 day') -- Applied 2 day lag due to issues with refreshing in the beginning of the month
         and (is_org_subscribed_to_webhook = true or is_org_actively_using_api = true)
     group by 1
 ),

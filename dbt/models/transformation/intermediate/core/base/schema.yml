@@ -755,7 +755,7 @@ models:
 
       - name: account_owner
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}
+          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: account_owner_email
         description: 'Email of the account owner'

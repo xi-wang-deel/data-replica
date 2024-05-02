@@ -168,6 +168,14 @@ explore: salesforce_opportunities {
     sql_on: ${account_partner_relationship.opportunity_id} = ${salesforce_opportunities.opportunity_id};;
   }
 
+  join: partner_account {
+    fields: [account_name]
+    view_label: "Partner Account Name - Partner Relationship"
+    from: salesforce_accounts
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.partner_account_id} = ${partner_account.account_id};;
+  }
+
   join: account_partner_owner_manager{
     fields: [name]
     view_label: "Users"

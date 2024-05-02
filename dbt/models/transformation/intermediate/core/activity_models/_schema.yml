@@ -164,6 +164,23 @@ models:
           - unique
           - not_null
 
+  - name: int_organization_contracts_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a monthly log of Organization level contract metrics at the granularity of month / org id
+
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
+
   - name: int_organization_engage_daily
     description: |
       Data Owner: Analytics Engineering Team
@@ -173,6 +190,23 @@ models:
       DEV Owner: None
 
       This model aggregates a daily log for Deel Engage Plugin usage at the granularity of date / organization id
+
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
+
+  - name: int_organization_engage_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a monthly log for Deel Engage Plugin usage at the granularity of month / organization id
 
     columns:
       - name: unique_key
@@ -241,6 +275,23 @@ models:
       DEV Owner: None
 
       This model aggregates a daily log of payment Product usage by organization at the granularity of date / organization id
+
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
+
+  - name: int_organization_payments_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a monthly log of payment Product usage by organization at the granularity of month / organization id
 
     columns:
       - name: unique_key

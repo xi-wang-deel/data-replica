@@ -225,7 +225,7 @@
   schedule_interval: '0 * * * *'
   channel: C05JUCFC5U0
   message: |
-    :red-siren: Alert! No new Zendesk chats have been created in the last 1hr! Please review the chat queue immediately! :red-siren:
+    :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk chats have been created in the last 1hr! Please review the chat queue immediately! :red-siren:
     
     Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
 
@@ -237,8 +237,18 @@
   schedule_interval: '0 * * * *'
   channel: C05JUCFC5U0
   message: |
-    :red-siren: Alert! No new Zendesk emails have been created in the last 1hr! Please review the chat queue immediately! :red-siren:
+    :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk emails have been created in the last 1hr! Please review the email queue immediately! :red-siren:
     
-     Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
+    Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
 
   query_path: alert_queries/zendesk_no_emails_in_the_last_hour.sql
+
+- name: parallel_payroll_not_approved_last_15_days
+  owner: Lam Dinh
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C071H168V9T
+  message: |
+    :red-siren: Alert! These parallel payroll cycles have not been approved for the last 15 days :red-siren:
+
+  query_path: alert_queries/parallel_payroll_not_approved_last_15_days.sql

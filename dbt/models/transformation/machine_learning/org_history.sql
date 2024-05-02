@@ -593,7 +593,7 @@ active_integrations_metrics as (
         sum(iff(i.integration_category = 'sso', 1, 0)) as count_active_sso_integrations
     from
         org_monthly_analysis as oma
-        left join {{ ref('tmp_fact_integrations') }} as i
+        left join {{ ref('fact_integrations') }} as i
             on
                 i.organization_id::int = oma.organization_id
                 and oma.analysed_month between
