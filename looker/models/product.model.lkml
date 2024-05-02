@@ -399,17 +399,16 @@ explore: fact_connectivity_org_monthly_activity {
 
 }
 
-explore: tmp_fact_integrations {
+explore: fact_integrations {
   view_label: "» fact integrations"
-  description: "This table returns integrations including both Deel-built and partner-built. One row per integration.
-_tmp in the naming indicates temporary. Once the old model is deprecated, and downstream models will be updated by this model, the model will be renamed."
+  description: "This table returns integrations including both Deel-built and partner-built with one row per integration."
 
-  from: tmp_fact_integrations
+  from: fact_integrations
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${tmp_fact_integrations.organization_id};;
+    sql_on: ${organization.id} = ${fact_integrations.organization_id};;
   }
 }
 
