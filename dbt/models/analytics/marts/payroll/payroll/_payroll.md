@@ -1310,3 +1310,91 @@ Confidence of the model for automated explanations
 {% docs fact_g2n_report_item_variances__has_auto_prepopulated_reason %}
 Auto explanation has been proposed for the variance
 {% enddocs %}
+
+# dim_payroll_entities
+
+{% docs dim_payroll_entities__icp_id %}
+FK for ICP database
+{% enddocs %}
+
+{% docs dim_payroll_entities__organization_id %}
+FK for organization model
+{% enddocs %}
+
+{% docs dim_payroll_entities__payroll_legal_entity_id %}
+Entity ID identification. Fk for entity model
+{% enddocs %}
+
+{% docs dim_payroll_entities__country_code %}
+Entity country code, alpha-2 format
+{% enddocs %}
+
+{% docs dim_payroll_entities__cycle_type %}
+The frequency with which payroll occurs. It could be WEEKLY, BIWEEKLY, MONTHLY, BIMONTHLY, etc
+{% enddocs %}
+
+{% docs dim_payroll_entities__is_gp_expenses_enabled %}
+TRUE if gp expenses is enabled for gp entities
+{% enddocs %}
+
+{% docs dim_payroll_entities__is_payroll_entity_active %}
+TRUE if the entity has a payroll cycle created
+{% enddocs %}
+
+{% docs dim_payroll_entities__is_payroll_entity_setting_active %}
+TRUE if entity has a payroll settings active
+{% enddocs %}
+
+{% docs dim_payroll_entities__legal_entity_name %}
+Entity name
+{% enddocs %}
+
+{% docs dim_payroll_entities__payment_method %}
+Payment method for the entity last payroll cycle. The payment method can be changed with each payroll run 
+{% enddocs %}
+
+{% docs dim_payroll_entities__created_at %}
+Entity creation timestamp
+{% enddocs %}
+
+{% docs dim_payroll_entities__first_g2n_variance_created_at %}
+Date of first G2N variance record
+{% enddocs %}
+
+{% docs dim_payroll_entities__switched_to_deel_payment_date %}
+Date of payment switch from SELF to DEEL
+{% enddocs %}
+
+{% docs dim_payroll_entities__updated_at %}
+Date on which the entity's information was last updated
+{% enddocs %}
+
+# fact_g2n_generation
+
+{% docs fact_g2n_generation__async_task_id %}
+Table PK. Identify the task to generate a Deel G2N
+{% enddocs %}
+
+{% docs fact_g2n_generation__payroll_event_id %}
+Reference to payroll events
+{% enddocs %}
+
+{% docs fact_g2n_generation__g2n_generation_description %}
+User friendly description of an individual attempt to generate a Deel G2N
+{% enddocs %}
+
+{% docs fact_g2n_generation__g2n_generation_status %}
+The status of the attempt to generate the Deel G2N
+{% enddocs %}
+
+{% docs fact_g2n_generation__is_last_g2n_generation_in_cycle %}
+TRUE if the attempt is the most recent for each payroll cycle
+{% enddocs %}
+
+{% docs fact_g2n_generation__g2n_generation_ended_at %}
+The time the Deel G2N generation task started executing, can be used to track the time it took to complete the task
+{% enddocs %}
+
+{% docs fact_g2n_generation__g2n_generation_started_at %}
+The time the Deel G2N generation task finished executing, can be used to track the time it took to complete the task
+{% enddocs %}

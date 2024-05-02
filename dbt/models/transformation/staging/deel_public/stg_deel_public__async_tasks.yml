@@ -1,0 +1,54 @@
+version: 2
+
+models:
+    - name: stg_deel_public__async_tasks
+      description: |
+        Data Owner: Joado, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Stores the tasks created and updated by clients of the Async Task Manager 
+
+      columns:
+        - name: async_task_id
+          description: |
+            {{ doc("stg_deel_public__async_tasks__async_task_id") }}
+          tests:
+            - not_null
+            - unique
+
+        - name: payroll_event_id
+          description: |
+            {{ doc("stg_deel_public__async_tasks__payroll_event_id") }}
+
+        - name: public_id
+          description: |
+            {{ doc("stg_deel_public__async_tasks__public_id") }}
+
+        - name: task_description
+          description: |
+            {{ doc("stg_deel_public__async_tasks__task_description") }}
+
+        - name: task_status
+          description: |
+            {{ doc("stg_deel_public__async_tasks__task_status") }}
+
+        - name: task_type
+          description: |
+            {{ doc("stg_deel_public__async_tasks__task_type") }}
+
+        - name: created_at
+          description: |
+            {{ doc("stg_deel_public__async_tasks__created_at") }}
+
+        - name: task_ended_at
+          description: |
+            {{ doc("stg_deel_public__async_tasks__task_ended_at") }}
+
+        - name: task_started_at
+          description: |
+            {{ doc("stg_deel_public__async_tasks__task_started_at") }}
+
+        - name: updated_at
+          description: |
+            {{ doc("stg_deel_public__async_tasks__updated_at") }}

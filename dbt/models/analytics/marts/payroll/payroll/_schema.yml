@@ -1212,59 +1212,68 @@ models:
       Slack Channel ID: C05BGTUMZ9Q
 
       Dev Owner: GP & EOR
+      
+      Analytical table with all entities with payroll settings and therefore a payroll cycle
 
     columns:
       - name: payroll_legal_entity_id
         description: |
-          {{ doc("deel_employment__entities__payroll_legal_entity_id") }}
-
-      - name: payroll_legal_entity_id
-        description: |
-          {{ doc("deel_employment__entities__payroll_legal_entity_id") }}
+          {{ doc("dim_payroll_entities__payroll_legal_entity_id") }}
+        tests:
+          - not_null
+          - unique
 
       - name: icp_id
         description: |
-          {{ doc("deel_employment__entities__icp_id") }}
+          {{ doc("dim_payroll_entities__icp_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("deel_employment__entities__organization_id") }}
-
-      - name: cycle_type
-        description: |
-          {{ doc("deel_employment__entities__cycle_type") }}
-
-      - name: legal_entity_name
-        description: |
-          {{ doc("deel_employment__entities__legal_entity_name") }}
+          {{ doc("dim_payroll_entities__organization_id") }}
 
       - name: country_code
         description: |
-          {{ doc("deel_employment__entities__country_code") }}
+          {{ doc("dim_payroll_entities__country_code") }}
 
-      - name: payment_method
+      - name: cycle_type
         description: |
-          {{ doc("deel_employment__entities__payment_method") }}
+          {{ doc("dim_payroll_entities__cycle_type") }}
 
-      - name: is_payroll_entity_setting_active
+      - name: is_gp_expenses_enabled
         description: |
-          {{ doc("deel_employment__entities__is_payroll_entity_setting_active") }}
+          {{ doc("dim_payroll_entities__is_gp_expenses_enabled") }}
 
       - name: is_payroll_entity_active
         description: |
-          {{ doc("deel_employment__entities__is_payroll_entity_active") }}
+          {{ doc("dim_payroll_entities__is_payroll_entity_active") }}
 
-      - name: switched_to_deel_payment_at
+      - name: is_payroll_entity_setting_active
         description: |
-          {{ doc("deel_employment__entities__switched_to_deel_payment_at") }}
+          {{ doc("dim_payroll_entities__is_payroll_entity_setting_active") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("dim_payroll_entities__legal_entity_name") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("dim_payroll_entities__payment_method") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_employment__entities__created_at") }}
+          {{ doc("dim_payroll_entities__created_at") }}
+
+      - name: first_g2n_variance_created_at
+        description: |
+          {{ doc("dim_payroll_entities__first_g2n_variance_created_at") }}
+
+      - name: switched_to_deel_payment_date
+        description: |
+          {{ doc("dim_payroll_entities__switched_to_deel_payment_date") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_employment__entities__updated_at") }}
+          {{ doc("dim_payroll_entities__updated_at") }}      
 
   - name: payroll_settings_and_schedules
     description: |
@@ -1869,4 +1878,42 @@ models:
         description: |
           {{ doc("fact_g2n_report_item_variances__has_auto_prepopulated_reason") }}
           
-    
+  - name: fact_g2n_generation
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Fact table with all attempt records for Deel G2N generation, which can be successful or not 
+
+    columns:
+      - name: async_task_id
+        description: |
+          {{ doc("fact_g2n_generation__async_task_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_g2n_generation__payroll_event_id") }}
+
+      - name: g2n_generation_description
+        description: |
+          {{ doc("fact_g2n_generation__g2n_generation_description") }}
+
+      - name: g2n_generation_status
+        description: |
+          {{ doc("fact_g2n_generation__g2n_generation_status") }}
+
+      - name: is_last_g2n_generation_in_cycle
+        description: |
+          {{ doc("fact_g2n_generation__is_last_g2n_generation_in_cycle") }}
+
+      - name: g2n_generation_ended_at
+        description: |
+          {{ doc("fact_g2n_generation__g2n_generation_ended_at") }}
+
+      - name: g2n_generation_started_at
+        description: |
+          {{ doc("fact_g2n_generation__g2n_generation_started_at") }}
