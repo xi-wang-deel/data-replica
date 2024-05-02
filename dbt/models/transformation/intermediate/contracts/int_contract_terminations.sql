@@ -10,7 +10,14 @@
 
 with
 
-ic_and_eor as (
+contracts as (
+
+    select *
+    from {{ ref('stg_deel_public__contract') }}
+
+),
+
+ic_eor_and_peo as (
 
     select
         t.contract_id,
@@ -22,7 +29,7 @@ ic_and_eor as (
         t.updated_at as termination_updated_at,
         coalesce(c.completed_at, c.completion_date)::date as termination_end_date
     from {{ ref('int_ic_contract_terminations') }} as t
-        left join {{ ref('stg_deel_public__contract') }} as c
+        left join contracts as c
             on t.contract_id = c.contract_id
 
     union all
@@ -38,6 +45,21 @@ ic_and_eor as (
         end_date::date as termination_end_date
     from {{ ref('int_eor_termination_flows') }}
     where status != 'CANCELLED'
+
+    union all
+
+    select
+        c.deel_contract_id as contract_id,
+        'peo' as contract_type_main,
+        t.reason as termination_reason,
+        null as termination_description,
+        null as is_termination_addressable,
+        t.created_at as termination_created_at,
+        t.updated_at as termination_updated_at,
+        t.desired_contract_end_date as termination_end_date
+    from {{ ref('stg_deel_peo__peo_employee_terminations') }} as t
+        inner join {{ ref('stg_deel_peo__peo_contracts') }} as c
+            on t.peo_contract_id = c.id
 
 ),
 
@@ -80,7 +102,7 @@ final as (
         termination_created_at,
         termination_updated_at,
         termination_end_date
-    from ic_and_eor
+    from ic_eor_and_peo
 
     union all
 
@@ -94,9 +116,9 @@ final as (
         hris.termination_updated_at,
         hris.termination_end_date
     from hris_generic as hris
-        left join ic_and_eor
-            on hris.contract_id = ic_and_eor.contract_id
-    where ic_and_eor.contract_id is null
+        left join ic_eor_and_peo
+            on hris.contract_id = ic_eor_and_peo.contract_id
+    where ic_eor_and_peo.contract_id is null
 
 )
 
