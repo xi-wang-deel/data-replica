@@ -45,7 +45,7 @@ g2n_variance_rollout as (
     from {{ ref('stg_deel_public__g2n_report_items_variances') }} as g2nv
         inner join {{ ref('int_payroll_events') }} as pe
             on g2nv.payroll_event_id = pe.payroll_event_id
-    group by pe.payroll_legal_entity_id
+    group by 1
 ),
 
 final as (
