@@ -1878,4 +1878,42 @@ models:
         description: |
           {{ doc("fact_g2n_report_item_variances__has_auto_prepopulated_reason") }}
           
-    
+  - name: fact_g2n_generation
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Fact table with all attempt records for Deel G2N generation, which can be successful or not 
+
+    columns:
+      - name: async_task_id
+        description: |
+          {{ doc("fact_g2n_generation__async_task_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_g2n_generation__payroll_event_id") }}
+
+      - name: g2n_generation_description
+        description: |
+          {{ doc("fact_g2n_generation__g2n_generation_description") }}
+
+      - name: g2n_generation_status
+        description: |
+          {{ doc("fact_g2n_generation__g2n_generation_status") }}
+
+      - name: is_last_g2n_generation_in_cycle
+        description: |
+          {{ doc("fact_g2n_generation__is_last_g2n_generation_in_cycle") }}
+
+      - name: g2n_generation_ended_at
+        description: |
+          {{ doc("fact_g2n_generation__g2n_generation_ended_at") }}
+
+      - name: g2n_generation_started_at
+        description: |
+          {{ doc("fact_g2n_generation__g2n_generation_started_at") }}
