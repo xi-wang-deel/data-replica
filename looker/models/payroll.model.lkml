@@ -361,6 +361,34 @@ explore: fact_payroll_entities_activity  {
     sql_on: ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
+}
+
+explore: fact_g2n_generation {
+  label: "EOR Deel G2N Generation"
+  view_label: "» EOR Deel G2N Generation"
+  description: "This explore holds all the EOR Deel G2N generation attempts which could be completed or failed per payroll cycle"
+
+  join: gross_to_net_payroll_reports  {
+    view_label: "G2N Report"
+    type: inner
+    relationship: one_to_many
+    sql_on: ${fact_g2n_generation.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_external_id} ;;
+    sql_where: ${gross_to_net_payroll_reports.deleted_at_raw} IS NULL ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_g2n_generation.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_payroll_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
 
 }
 

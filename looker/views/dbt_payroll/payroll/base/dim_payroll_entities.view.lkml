@@ -1,0 +1,184 @@
+view: dim_payroll_entities {
+  label: "dim_payroll_entities"
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_payroll.dim_payroll_entities
+   -- if prod -- analytics.dbt_payroll.dim_payroll_entities
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:Joao Ducatti ;;
+## Created date: 05/02/24;;
+## Updated date: 05/02/24;;
+## Description: Explore with all entities with payroll settings and therefore a payroll cycle ;;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      payroll_legal_entity_id,
+      legal_entity_name,
+      organization_id,
+      country_code
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: payroll_legal_entity_id {
+    type: string
+    primary_key: yes
+    group_label: "IDs"
+    sql: ${TABLE}.payroll_legal_entity_id ;;
+    description: "FK for entity model"
+  }
+
+  dimension: icp_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.icp_id ;;
+    description: "Entity ID identification. Fk for entity model"
+  }
+
+  dimension: organization_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.organization_id ;;
+    description: "FK for organization model"
+  }
+
+  dimension: cycle_type {
+    type: string
+    group_label: "Cycle Information"
+    sql: ${TABLE}.cycle_type ;;
+    description: "The frequency with which payroll occurs. It could be WEEKLY, BIWEEKLY, MONTHLY, BIMONTHLY, etc"
+  }
+
+  dimension: legal_entity_name {
+    type: string
+    group_label: "Entity Information"
+    sql: ${TABLE}.legal_entity_name ;;
+    description: "Entity name"
+  }
+
+  dimension: country_code {
+    type: string
+    group_label: "Entity Information"
+    sql: ${TABLE}.country_code ;;
+    description: "Entity country code, alpha-2 format"
+  }
+
+  dimension: payment_method {
+    type: string
+    group_label: "Cycle Information"
+    sql: ${TABLE}.payment_method ;;
+    description: "Payment method for the entity last payroll cycle. The payment method can be changed with each payroll run"
+  }
+
+  dimension: is_payroll_entity_setting_active {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_payroll_entity_setting_active ;;
+    description: "TRUE if entity has a payroll settings active"
+  }
+
+  dimension: is_payroll_entity_active {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_payroll_entity_active ;;
+    description: "TRUE if the entity has a payroll cycle created"
+  }
+
+  dimension: is_gp_expenses_enabled {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_gp_expenses_enabled ;;
+    description: "TRUE if gp expenses is enabled for gp entities"
+  }
+
+  dimension: switched_to_deel_payment_at {
+    type: date
+    sql: ${TABLE}.switched_to_deel_payment_at ;;
+    description: "Date of payment switch from SELF to DEEL"
+  }
+
+  dimension_group: first_g2n_variance_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_g2n_variance_created_at ;;
+    description: "Date of first G2N variance record"
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "Entity creation timestamp"
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "Date on which the entity's information was last updated"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    label: "# payroll entities"
+    description: "Count of Entities with payroll settings active"
+    type: count
+    drill_fields: [detail*]
+  }
+
+#}
+
+}
