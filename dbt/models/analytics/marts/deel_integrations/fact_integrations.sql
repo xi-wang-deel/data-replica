@@ -1,4 +1,4 @@
--- tmp_fact_integrations.sql
+-- fact_integrations.sql
 
 {{ config(
     materialized = 'table',
