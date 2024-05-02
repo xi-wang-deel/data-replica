@@ -37,7 +37,7 @@ final as (
         task_started_at as g2n_generation_started_at,
         task_ended_at as g2n_generation_ended_at
 
-    from g2n_generation as g
+    from g2n_generation
 )
 
 select *
