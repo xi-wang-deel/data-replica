@@ -779,10 +779,6 @@ models:
         description: |
           {{ doc("int_contracts__month_scaling") }}
 
-      - name: salary_histogram_bucket
-        description: |
-          {{ doc("int_contracts__salary_histogram_bucket") }}
-
       - name: is_active_now
         description: |
           {{ doc("int_all_contracts_activation_dates__is_active_now") }}
@@ -866,18 +862,6 @@ models:
       - name: has_end_date_on_creation
         description: |
           { { doc("int_contracts__has_end_date_on_creation") } }
-
-      - name: is_only_missing_country
-        description: |
-          {{ doc("int_contracts__is_only_missing_country") }}
-
-      - name: is_only_missing_seniority
-        description: |
-          {{ doc("int_contracts__is_only_missing_seniority") }}
-
-      - name: is_only_missing_jobtitle
-        description: |
-          {{ doc("int_contracts__is_only_missing_jobtitle") }}
 
       - name: has_misclassification_signal
         description: |
@@ -1604,10 +1588,6 @@ models:
       - name: industry
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_industry") }}
-
-      - name: salary_histogram_bucket
-        description: |
-          {{ doc("int_contracts__salary_histogram_bucket") }}
 
       - name: payment_cycle_status
         description: |

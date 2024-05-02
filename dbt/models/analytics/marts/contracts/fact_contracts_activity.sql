@@ -215,7 +215,6 @@ final as (
         c.payment_cycle_scale,
         c.payment_cycle_status,
         c.month_scaling,
-        c.salary_histogram_bucket,
         c.latest_hourly_report_reported_at,
         c.first_payment_at,
         c.last_payment_at,

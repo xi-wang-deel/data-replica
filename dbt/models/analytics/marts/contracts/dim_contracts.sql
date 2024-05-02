@@ -187,8 +187,6 @@ final as (
         contracts.client_domain,
         contracts.client_kyc,
 
-        -- Dates
-
         -- Strings
         contracts.client_signed_at,
         contracts.ic_client_invited_at,
@@ -197,22 +195,17 @@ final as (
         contracts.client_last_login_at,
 
         -- Payments / Salary
-
         -- Strings
         contracts.confidence,
         contracts.payment_cycle_scale,
         contracts.payment_cycle_status,
         contracts.month_scaling,
-        contracts.salary_histogram_bucket,
         contracts.latest_hourly_report_type,
         contracts.latest_hourly_report_status,
         -- Booleans
         contracts.ic_paid_work_last_complete_month,
         contracts.has_pending_ws,
         contracts.has_work_submitted_payg,
-        contracts.is_only_missing_country,
-        contracts.is_only_missing_seniority,
-        contracts.is_only_missing_jobtitle,
         contracts.is_salary_insight_match,
         contracts.new_or_renewal_payment,
         -- Timestamps

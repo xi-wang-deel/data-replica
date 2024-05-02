@@ -21,36 +21,6 @@ contract_first_version as (
     qualify row_number() over (partition by contract_id order by dbt_valid_from asc) = 1
 ),
 
-salary_missing_country as (
-    select distinct
-        job_title,
-        seniority_level
-    from {{ ref('stg_deel_public__salary_insights') }}
-),
-
-salary_missing_seniority as (
-    select distinct
-        job_title,
-        country
-    from {{ ref('stg_deel_public__salary_insights') }}
-),
-
-salary_missing_jobtitle as (
-    select distinct
-        seniority_level,
-        country
-    from {{ ref('stg_deel_public__salary_insights') }}
-),
-
-conversion as (
-    select
-        conversion_date,
-        from_currency,
-        to_currency,
-        fx_rate
-    from {{ ref('int_forex') }}
-),
-
 inv_first_last as (
     select
         contract_id,
@@ -390,7 +360,6 @@ final as (
         contracts.termination_notice_days_group,
         hpd.people_list_status,
         tags.current_tags,
-        salary_insights.confidence,
         i9_sections_1.status as i9_sections_1_status,
         i9_sections_2.status as i9_sections_2_status,
         case
@@ -424,8 +393,6 @@ final as (
             when work_statments.scale = 'semimonthly' then 2
             when work_statments.scale = 'monthly' then 1
         end as month_scaling,
-        {{ generate_salary_histogram_bucket('work_statments.rate', 'frxcs.fx_rate',
-            'frxsn.fx_rate', 'month_scaling', 'salary_insights.d1', 'salary_insights.d9') }} as salary_histogram_bucket,
 
         -- Booleans
         contracts.is_main_income,
@@ -446,17 +413,10 @@ final as (
         ws_pending.contract_id is not null as has_pending_ws,
         eligible_for_advance.contractor_id is not null as is_eligible_for_advance,
         iff(contracts.contract_type_group in ('payg'), payg_work_submitted.contract_id is not null, null) as has_work_submitted_payg,
-        case
-            when date(contracts.created_at) < '2021-11-29' then null  -- not in product before this date
-            else iff(salary_insights.job_title is not null, true, false)
-        end as is_salary_insight_match,
         coalesce(required_contracts.is_w9_tax_form_required, false) as is_w9_tax_form_required,
         coalesce(required_contracts.has_w9_tax_form_uploaded, false) as has_w9_tax_form_uploaded,
         iff(contract_first_version.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
         iff(contract_first_version.end_date_on_creation is not null, true, false) as has_end_date_on_creation,
-        iff(salary_missing_country.job_title is not null, true, false) as is_only_missing_country,
-        iff(salary_missing_seniority.job_title is not null, true, false) as is_only_missing_seniority,
-        iff(salary_missing_jobtitle.seniority_level is not null, true, false) as is_only_missing_jobtitle,
         iff(ms.contract_id is not null, true, false) as has_misclassification_signal,
         iff(addons.is_active and addons.product_type = 'nda', true, false) as has_nda_active,
         iff(addons.is_active and addons.product_type = 'dpa', true, false) as has_dpa_active,
@@ -495,7 +455,13 @@ final as (
         last_stat_change.last_status_updated_at,
         ms.latest_misclassification_signal_created_at,
 
-        -- Joins for dim_contracts
+        --Salary insights
+        case
+            when date(contracts.created_at) < '2021-11-29' then null  -- not in product before this date
+            else iff(salary_insights.job_title is not null, true, false)
+        end as is_salary_insight_match,
+        salary_insights.confidence,
+
         -- Organizations
         org.name as company_name,
         org.legal_company_name_clean,
@@ -604,43 +570,17 @@ final as (
             on contracts.contract_oid = sub.contract_oid
         left join contract_po_number as po_number
             on contracts.contract_id = po_number.contract_id
-
-        -- Salary insight joins
-        left join {{ ref('fact_salary_insights') }} as salary_insights
+        left join {{ ref('stg_deel_public__salary_insights') }} as salary_insights
             on
                 lower(salary_insights.job_title) = lower(contracts.job_title_name)
                 and salary_insights.seniority_level = iff(contracts.seniority_id = 34, 2, contracts.seniority_id)
                 and contracts.country = salary_insights.country
                 and date(contracts.created_at) >= '2021-11-29'
                 and contracts.created_at >= salary_insights.created_at
-        -- coverage increases over time for salary insights but we take all-time for missing 1 field
-        left join salary_missing_country as salary_missing_country
-            on
-                lower(salary_missing_country.job_title) = lower(contracts.job_title_name)
-                and contracts.seniority_id = salary_missing_country.seniority_level
-                and date(contracts.created_at) >= '2021-11-29'
-        left join salary_missing_seniority as salary_missing_seniority
-            on
-                lower(salary_missing_seniority.job_title) = lower(contracts.job_title_name)
-                and contracts.country = salary_missing_seniority.country
-                and date(contracts.created_at) >= '2021-11-29'
-        left join salary_missing_jobtitle as salary_missing_jobtitle
-            on
-                contracts.seniority_id = salary_missing_jobtitle.seniority_level
-                and contracts.country = salary_missing_jobtitle.country
-                and date(contracts.created_at) >= '2021-11-29'
         left join {{ ref('stg_deel_public__work_statements') }} as work_statments
             on
                 contracts.contract_id = work_statments.contract_id
                 and work_statments.status = 'active'
-        left join conversion as frxcs
-            on
-                contracts.currency = frxcs.to_currency
-                and frxcs.conversion_date = contracts.created_at::date
-        left join conversion as frxsn
-            on
-                salary_insights.currency = frxsn.to_currency
-                and frxsn.conversion_date = '2021-11-29'
         left join salesforce_owner as sf_owner
             on base_team.organization_id = sf_owner.organization_id
         left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
@@ -651,7 +591,6 @@ final as (
             on
                 contracts.contract_id = ws_pending.contract_id
                 and ws_pending.status = 'pending'
-        --and ws_pending.client_signature is null
         left join tags
             on contracts.contract_id = tags.contract_id
         left join contract_first_version
