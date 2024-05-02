@@ -9,7 +9,14 @@
 
 {% set steps = dbt_utils.get_column_values(
         table=ref('stg_deel_public__organization_events'),
-        column='onboarding_step'
+        column='onboarding_step',
+        where="event_type = 'ONBOARDING_STEP_COMPLETED'"
+) %}
+
+{% set onboarding_steps = dbt_utils.get_column_values(
+        table=ref('int_organization_onboarding_steps'),
+        column='current_step',
+        where="signup_or_onboarding_step = 'onboarding_step'"
 ) %}
 
 with dim_signup_and_onboarding_steps_organizations as (
@@ -49,26 +56,26 @@ completed_signup_but_no_onboarding_started as (
 
 all_signup_and_onboarding_steps as (
     select
-        o.organization_id,
+        organization_id,
+        -- looping through all steps, creating columns out of them and checking if they are completed
         {% for step in steps %}
-            min(case when o.current_step = '{{ step | upper }}' then o.current_step_completed_datetime end) as {{ step }}_step_datetime,
+            min(case when current_step = '{{ step }}' then current_step_completed_datetime end) as {{ step }}_step_datetime,
         {% endfor %}
-        iff(create_a_contract_step_datetime is null, false, true) as is_first_contract_created,
-        iff(first_team_created_step_datetime is null, false, true) as is_first_team_created,
-        -- iff(link_services_step_datetime is null, false, true) as are_services_linked,
-        iff(onboarding_completed_step_datetime is null, false, true) as is_onboarding_completed,
-        iff(first_profile_completed_step_datetime is null, false, true) as is_profile_completed,
-        iff(provide_your_company_details_step_datetime is null, false, true) as are_company_details_provided,
-        iff(set_up_a_payment_method_step_datetime is null, false, true) as is_payment_method_set_up,
+        {% for step in steps %}
+            iff({{ step }}_step_datetime is not null, true, false) as is_{{ step }}_step_completed,
+        {% endfor %}
+        -- checking to see if all onboarding steps are created
         iff(
-            is_profile_completed = true
-            and are_company_details_provided = true
-            and is_first_contract_created = true
-            and is_payment_method_set_up = true, true, false
+            {% for step in onboarding_steps %}
+                is_{{ step }}_step_completed = true
+                {% if not loop.last %}
+                    AND
+                {% endif %}
+            {% endfor %}
+            , true, false -- noqa: LT04
         ) as all_onboarding_steps_completed
     from
-        dim_signup_and_onboarding_steps_organizations as o
-    where o.profile_type = 'organization'
+        dim_signup_and_onboarding_steps_organizations
     group by 1
 ),
 
@@ -102,14 +109,12 @@ final as (
         {% for step in steps %}
             aso.{{ step }}_step_datetime,
         {% endfor %}
-        aso.is_first_team_created,
-        -- aso.are_services_linked,
-        aso.is_profile_completed,
-        aso.are_company_details_provided,
-        aso.is_first_contract_created,
-        aso.is_payment_method_set_up,
-        aso.is_onboarding_completed,
-        aso.all_onboarding_steps_completed
+        {% for step in steps %}
+            is_{{ step }}_step_completed
+            {% if not loop.last %}
+                    ,
+                {% endif %}
+        {% endfor %}
     from dim_signup_and_onboarding_steps_organizations as dso
         left join signup_and_onboarding_completed_at as soc
             on dso.organization_id = soc.organization_id
@@ -119,9 +124,15 @@ final as (
             on dso.organization_id = nos.organization_id
         left join all_signup_and_onboarding_steps as aso
             on dso.organization_id = aso.organization_id
-        left join remove_orgs_with_deel_accounts as rda
-            on dso.organization_id = rda.organization_id
-    where rda.organization_id is null -- removing orgs with deel client accounts (not created by a deel user and test accounts)
+    -- removing orgs with deel client accounts (not created by a deel user and test accounts)
+    where
+        dso.organization_id not in (select organization_id from remove_orgs_with_deel_accounts)
+        -- removing orgs with signup completed but no onboarding started, ~4000
+        and (
+            soc.signup_completed_datetime is null
+            and soc.onboarding_completed_datetime is not null
+            and soc.onboarding_completed_datetime < '2023-01-01'
+        )
 )
 
 select * from final
