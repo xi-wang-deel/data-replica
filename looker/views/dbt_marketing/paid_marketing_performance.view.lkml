@@ -160,6 +160,7 @@ view: paid_marketing_performance {
     allowed_value: {label: "Week" value: "Week"}
     allowed_value: {label: "Month" value: "Month"}
     allowed_value: {label: "Quarter" value: "Quarter"}
+    default_value: "Day"
   }
 
   parameter: utm_component {
@@ -173,13 +174,14 @@ view: paid_marketing_performance {
 
   dimension: d_traffic_date {
     group_label: "Dynamic Dimension"
+    type: date
     description: "Dynamic traffic date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then to_char(${traffic_date})
-        when {% parameter period_component %} = 'Week' then to_char(${traffic_week})
-        when {% parameter period_component %} = 'Month' then to_char(${traffic_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${traffic_quarter})
+        when {% parameter period_component %} = 'Day' then date_trunc(day, ${TABLE}."TRAFFIC_DATE")
+        when {% parameter period_component %} = 'Week' then date_trunc(week, ${TABLE}."TRAFFIC_DATE")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."TRAFFIC_DATE")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."TRAFFIC_DATE")
       end ;;
   }
 
@@ -922,7 +924,28 @@ view: paid_marketing_performance {
   }
 #}
 
-#cost_per_metrics{
+
+## Efficiency Metrics
+  measure: roi {
+    type:  number
+    group_label: "Efficiency"
+    label: "ROI [%]"
+    description: "Estimated ARR [$] / Total Marketing Cost [$]"
+    sql:  ${d_estimated_sqo_arr_forecast} / nullif(${d_amount_spend_usd},0);;
+    value_format_name: percent_0
+  }
+
+  measure: roi_acq {
+    type:  number
+    group_label: "Efficiency"
+    label: "ROI [%]: Acq"
+    description: "Estimated ARR [$] / Total Marketing Cost [$] (Acqusition Campaigns)"
+    sql:  ${d_estimated_sqo_arr_forecast} / nullif(${d_amount_spend_usd_acq},0);;
+    value_format_name: percent_0
+  }
+
+#cost_per_metrics
+
   measure: CPC {
     type:  number
     group_label: "Cost per Metric"
