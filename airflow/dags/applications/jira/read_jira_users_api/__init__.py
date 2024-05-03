@@ -4,6 +4,7 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
+from airflow.operators.python_operator import BranchPythonOperator
 from deel_custom_packages.operators.jira import JiraApiOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import (
@@ -14,7 +15,8 @@ from deel_custom_packages.utils.snowflake_utils import (
     create_table,
     drop_table,
     load_delta_table,
-    insert_delta_data
+    insert_delta_data,
+    execute_query
 )
 import logging
 
@@ -26,6 +28,15 @@ default_args = {
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
 }
+
+
+def check_day_of_week_fn():
+    today = datetime.datetime.today()
+    if today.weekday() == 6:
+        return 'sunday'
+    else:
+        return 'not_sunday'
+
 
 dag = DAG(
     dag_id=get_current_folder_name(),  # read_jira_users_api
@@ -60,21 +71,41 @@ jira_users_table = "jira_users"
 cursor = Variable.get("jira_api_user_cursor", None)
 
 
-def set_cursor(**kwargs):
+def set_cursor(drop_cursor: bool = False, **kwargs):
     """
     Pulls new cursor value and sets it as an Airflow variable
     """
-    ti = kwargs['ti']
-    cursor = ti.xcom_pull(task_ids='get_data', key='last_known_cursor')
+    if drop_cursor:
+        cursor = None
+    else:
+        ti = kwargs['ti']
+        cursor = ti.xcom_pull(task_ids='get_data', key='last_known_cursor')
     logging.info(f"Setting jira_api_user_cursor variable value to {cursor}")
     Variable.set('jira_api_user_cursor', cursor)
 
 
 start_task = DummyOperator(task_id='start_task', dag=dag)
 end_task = DummyOperator(task_id='end_task', dag=dag)
+sunday = DummyOperator(task_id='sunday', dag=dag)
+not_sunday = DummyOperator(task_id='not_sunday', dag=dag)
+
+
+check_day_of_week = BranchPythonOperator(
+    task_id='check_day_of_week',
+    python_callable=check_day_of_week_fn,
+)
+
+drop_cursor = PythonOperator(
+    dag=dag,
+    task_id='drop_cursor',
+    python_callable=set_cursor,
+    provide_context=True,
+    op_kwargs={"drop_cursor": True}
+)
 
 get_data = JiraApiOperator(
     task_id="get_data",
+    trigger_rule="one_success",
     dataset=jira_users_table,
     cursor=cursor,
     execution_timeout=timedelta(minutes=60),
@@ -117,8 +148,17 @@ users_load_delta = PythonOperator(
     op_kwargs={"task_id": "get_data"},
 )
 
+truncate_target_table = PythonOperator(
+    dag=dag,
+    task_id="truncate_target_table",
+    python_callable=execute_query,
+    provide_context=True,
+    op_args={f"truncate table {raw_db}.api.{jira_users_table}"},
+)
+
 users_merge_data = PythonOperator(
     dag=dag,
+    trigger_rule="one_success",
     task_id="merge_data",
     python_callable=insert_delta_data,
     provide_context=True,
@@ -140,7 +180,7 @@ users_set_cursor = PythonOperator(
     provide_context=True,
 )
 
-start_task >> [
-    get_data, users_create_delta
-    ] >> users_load_delta >> users_merge_data >> users_drop_delta >> users_set_cursor >> end_task
-start_task >> users_create_table >> users_merge_data >> users_drop_delta >> users_set_cursor >> end_task
+start_task >> users_create_table >> check_day_of_week >> [sunday, not_sunday]
+not_sunday >> get_data >> users_create_delta >> users_load_delta >> users_merge_data
+sunday >> drop_cursor >> get_data >> users_create_delta >> users_load_delta >> truncate_target_table >> users_merge_data
+users_merge_data >> users_drop_delta >> users_set_cursor >> end_task
