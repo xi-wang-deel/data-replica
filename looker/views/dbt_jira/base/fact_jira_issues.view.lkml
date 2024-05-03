@@ -425,6 +425,15 @@ view: fact_jira_issues {
     Business Owner: jaafar.altell@deel.com."
   }
 
+  dimension: embedded_payroll_root_cause {
+    type: string
+    sql: ${TABLE}.embedded_payroll_root_cause ;;
+    description: "Service Desk: Embedded Payroll Root Cause -
+    label: Embedded Payroll Root Cause
+    Source: JIRA  - 'customfield_147230' -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
   dimension: oshd_subcategory {
     type: string
     sql: ${TABLE}.oshd_subcategory ;;
