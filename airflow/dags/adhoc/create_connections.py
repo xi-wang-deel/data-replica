@@ -82,9 +82,9 @@ def create_snowflake_connections():
 
 
 dag = DAG(
-    dag_id="create_connections",
+    dag_id="adhoc_create_connections",
     schedule_interval=None,
-    tags=["manual", "connections"],
+    tags=["manual", "connections", "adhoc"],
     default_args=default_args,
     description="Adhoc dag loads, manual executions only",
     catchup=False,
