@@ -2512,6 +2512,13 @@ Source: JIRA  - 'customfield_10919', 'customfield_10920' -
 Business Owner: jaafar.altell@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__embedded_payroll_root_cause %}
+Service Desk: Embedded Payroll Root Cause - 
+label: Embedded Payroll Root Cause
+Source: JIRA  - 'customfield_147230' - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
 Source: JIRA  -customfield_13517- 

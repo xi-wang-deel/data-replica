@@ -1054,6 +1054,7 @@ final as ( -- final to combine all CTEs
 
         ---Other projects multiselect
         aifhf.all_countries_multiselect,
+        aifhf.embedded_payroll_root_cause,
 
         -----issue_field_history_fields
         ijc_fields.first_assigned_at,

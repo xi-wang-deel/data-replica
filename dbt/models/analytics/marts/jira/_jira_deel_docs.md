@@ -179,6 +179,10 @@ Hours a ticket was in Legal Review
 Hours a ticket was in Pending Entity Setup
 {% enddocs %}
 
+{% docs dim_jira_status_duration__total_hours_as_rfp_team_to_execute %}
+Hours a ticket was in RFP Team to Execute
+{% enddocs %}
+
 {% docs dim_jira_status_duration__total_hours_as_any_pending_status %}
 Hours a ticket was spent in any status where "is_pending_status" is true.
 {% enddocs %}
@@ -353,6 +357,10 @@ Business Hours a ticket was in Legal Review
 
 {% docs dim_jira_status_duration__total_business_hours_as_pending_entity_setup %}
 Business Hours a ticket was in Pending Entity Setup
+{% enddocs %}
+
+{% docs dim_jira_status_duration__total_business_hours_as_rfp_team_to_execute %}
+Business Hours a ticket was in RFP Team to Execute
 {% enddocs %}
 
 {% docs dim_jira_status_duration__total_business_hours_as_any_pending_status %}

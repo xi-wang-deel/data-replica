@@ -99,6 +99,7 @@ status_duration as (
         sum(case when status = 'Pending Another Team' then date_diff_hours else 0 end) as total_hours_as_pending_another_team,
         sum(case when status = 'Legal Review' then date_diff_hours else 0 end) as total_hours_as_legal_review,
         sum(case when lower(status) = 'pending entity setup' then date_diff_hours else 0 end) as total_hours_as_pending_entity_setup,
+        sum(case when status = 'RFP Team to Execute' then date_diff_hours else 0 end) as total_hours_as_rfp_team_to_execute,
         sum(case when is_pending_status then date_diff_hours else 0 end) as total_hours_as_any_pending_status,
 
         -- MORE STATUSES TO ADD HERE.
@@ -152,6 +153,7 @@ status_duration as (
         sum(case when status = 'Legal Review' then date_diff_business_hours else 0 end) as total_business_hours_as_legal_review,
         sum(case when lower(status) = 'pending entity setup' then date_diff_business_hours else 0 end)
             as total_business_hours_as_pending_entity_setup,
+        sum(case when status = 'RFP Team to Execute' then date_diff_business_hours else 0 end) as total_business_hours_as_rfp_team_to_execute,
         sum(case when is_pending_status then date_diff_business_hours else 0 end) as total_business_hours_as_any_pending_status,
 
         -- MORE STATUSES TO ADD HERE.

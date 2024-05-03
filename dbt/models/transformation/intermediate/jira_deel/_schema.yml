@@ -1943,6 +1943,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__all_countries_multiselect") }}
 
+      - name: embedded_payroll_root_cause
+        description: |
+          {{ doc("int_jira_deel_issues__embedded_payroll_root_cause") }}
+
       - name: has_linked_dr_issues
         description: |
           {{ doc("int_jira_deel_issues__has_linked_dr_issues") }}

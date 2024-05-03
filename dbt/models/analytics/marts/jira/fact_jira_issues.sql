@@ -580,6 +580,7 @@ final as (
         issues.timespent_on_ticket,
         issues.issue_urgency,
         issues.all_countries_multiselect,
+        issues.embedded_payroll_root_cause,
         issues.number_of_impacted_users,
 
         -- Booleans

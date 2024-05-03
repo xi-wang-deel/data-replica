@@ -241,6 +241,10 @@ models:
         description: |
           {{ doc("dim_jira_status_duration__total_hours_as_pending_entity_setup") }}
 
+      - name: total_hours_as_rfp_team_to_execute
+        description: |
+          {{ doc("dim_jira_status_duration__total_hours_as_rfp_team_to_execute") }}
+
       - name: total_hours_as_any_pending_status
         description: |
           {{ doc("dim_jira_status_duration__total_hours_as_any_pending_status") }}
@@ -420,6 +424,10 @@ models:
       - name: total_business_hours_as_pending_entity_setup
         description: |
           {{ doc("dim_jira_status_duration__total_business_hours_as_pending_entity_setup") }}
+
+      - name: total_business_hours_as_rfp_team_to_execute
+        description: |
+          {{ doc("dim_jira_status_duration__total_business_hours_as_rfp_team_to_execute") }}
 
       - name: total_business_hours_as_any_pending_status
         description: |
@@ -2455,6 +2463,10 @@ models:
       - name: all_countries_multiselect
         description: |
           {{ doc("int_jira_deel_issues__all_countries_multiselect") }}
+
+      - name: embedded_payroll_root_cause
+        description: |
+          {{ doc("int_jira_deel_issues__embedded_payroll_root_cause") }}
 
       - name: has_linked_dr_issues
         description: |
