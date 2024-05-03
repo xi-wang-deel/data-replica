@@ -8,12 +8,12 @@
 ) }}
 
 
-with active_orgs as (
+with active_orgs_monthly as (
 
     select distinct
         organization_id,
         date as activity_month
-    from {{ ref('fact_organization_monthly') }}
+    from {{ ref('int_organization_contracts_monthly') }}
     where contracts_active > 0
 
 ),
@@ -37,7 +37,7 @@ active_orgs_api_monthly as (
 
 all_months as (
 
-    select distinct date_trunc('month', date) as activity_month
+    select distinct first_day_of_month as activity_month
     from {{ ref('dim_date') }}
     where
         date between '2022-11-04' -- minimum created_at of webhooks
@@ -108,10 +108,10 @@ final as (
         min(api_activity.activity_month) over (partition by api_activity.organization_id) as first_active_month,
         max(api_activity.activity_month) over (partition by api_activity.organization_id) as last_active_month
     from api_activity
-        inner join active_orgs
+        inner join active_orgs_monthly
             on
-                api_activity.organization_id = active_orgs.organization_id
-                and api_activity.activity_month = active_orgs.activity_month
+                api_activity.organization_id = active_orgs_monthly.organization_id
+                and api_activity.activity_month = active_orgs_monthly.activity_month
 
 )
 
