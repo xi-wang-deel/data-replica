@@ -3,8 +3,8 @@
 {{
   config(
     materialized = 'table',
-    unique_key = 'time_off_activity_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    unique_key = 'time_off_activity_id',
     schema = 'deel_time_off',
     tags = ['hourly']
   )
@@ -30,6 +30,8 @@ orgs_with_integrations as ( -- in order to exclude all orgs who have had a time 
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['db.date', 'time_offs.organization_id', 'time_offs.contract_type']) }}
+            as time_off_activity_id,
         db.date,
         time_offs.contract_type,
         time_offs.organization_id,
@@ -58,6 +60,7 @@ final as (
         time_offs.contract_type in ('employee', 'global_payroll')
         and time_offs.organization_id not in (select organization_id from orgs_with_integrations)
     group by
+        time_off_activity_id,
         db.date,
         time_offs.contract_type,
         time_offs.organization_id,
