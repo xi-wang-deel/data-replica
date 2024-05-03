@@ -1443,6 +1443,13 @@ view: fact_invoices {
     description: "Invoice paid with correct amount (actual_amount_paid is null)"
   }
 
+  dimension: has_corresponding_transactions {
+    group_label: "»Parent invoice dimensions"
+    type: yesno
+    sql: ${invoice_transactions_amount} is not null ;;
+    description: "True if invoice has corresponding pay in transaction(s)"
+  }
+
   ############
   #---SETS---#
   ############
@@ -1566,6 +1573,14 @@ view: fact_invoices {
     type: count_distinct
     sql: ${invoice_id};;
     filters: [is_paid_on_time: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_with_corresponding_transactions {
+    description: "Count of invoices that have correspongdin pay-in transaction(s)"
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [has_corresponding_transactions: "yes"]
     drill_fields: [detail*]
   }
 
@@ -1908,6 +1923,15 @@ view: fact_invoices {
     drill_fields: [detail*]
     value_format_name: percent_1
     description: "% of paid parent invoices that paid on-time"
+  }
+
+  measure: pct_with_corresponding_transactions_invoices {
+    group_label: "»Parent invoice measures"
+    type: number
+    sql: DIV0(${count_with_corresponding_transactions}, ${count});;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "% of parent invoices that have corresponding pay-in transaction(s)"
   }
 
 ###############################################
