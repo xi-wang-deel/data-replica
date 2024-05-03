@@ -31,7 +31,7 @@ default_args = {
 
 
 def check_day_of_week_fn():
-    today = datetime.datetime.today()
+    today = datetime.today()
     if today.weekday() == 6:
         return 'sunday'
     else:
@@ -182,5 +182,5 @@ users_set_cursor = PythonOperator(
 
 start_task >> users_create_table >> check_day_of_week >> [sunday, not_sunday]
 not_sunday >> get_data >> users_create_delta >> users_load_delta >> users_merge_data
-sunday >> drop_cursor >> get_data >> users_create_delta >> users_load_delta >> truncate_target_table >> users_merge_data
+sunday >> drop_cursor >> truncate_target_table >> get_data >> users_create_delta >> users_load_delta >> users_merge_data
 users_merge_data >> users_drop_delta >> users_set_cursor >> end_task
