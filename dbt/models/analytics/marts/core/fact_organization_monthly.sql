@@ -127,6 +127,19 @@ organization_monthly_agg as (
         sum(odc.gmv_pending_amount_usd) as gmv_pending_amount_usd,
         sum(odc.gmv_open_amount_usd) as gmv_open_amount_usd,
 
+        -- hr
+        count(distinct case when odc.count_custom_data_reports > 0 then 'count_custom_data_reports' end) +
+        count(distinct case when odc.count_custom_fields > 0 then 'count_custom_fields' end) +
+        count(distinct case when odc.count_dashboards > 0 then 'count_dashboards' end) +
+        count(distinct case when odc.count_direct_employees_logged_in > 0 then 'count_direct_employees_logged_in' end) +
+        count(distinct case when odc.count_direct_employees_offboarded > 0 then 'count_direct_employees_offboarded' end) +
+        count(distinct case when odc.count_direct_employees_onboarded > 0 then 'count_direct_employees_onboarded' end) +
+        count(distinct case when odc.count_mass_edits > 0 then 'count_mass_edits' end) +
+        count(distinct case when odc.count_number_of_workers_mass_edited > 0 then 'count_number_of_workers_mass_edited' end) +
+        count(distinct case when odc.count_org_chart > 0 then 'count_org_chart' end) +
+        count(distinct case when odc.count_time_offs > 0 then 'count_time_offs' end) +
+        count(distinct case when odc.count_workflows_used > 0 then 'count_workflows_used' end) as sum_features_used,
+
         -- boolean check
         boolor_agg(odc.is_organization_active) as is_organization_active
 
@@ -199,6 +212,10 @@ final as ( -- join all aggregations together and use date spine to represent all
         round(rc.revenue_usd, 2) as revenue_usd,
         round(rc.mrr_usd, 2) as mrr_usd,
         round(rc.arr_usd, 2) as arr_usd,
+
+        -- hr
+
+        oacd.sum_features_used,
 
         -- CLV 12m
         round(rc.mrr_trailing_12m, 2) as mrr_trailing_12m,
