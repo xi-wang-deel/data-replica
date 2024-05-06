@@ -1539,6 +1539,20 @@ Source: JIRA  -customfield_14699 -
 Business Owner: erica.hoffman@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__opsxqa_client_id %}
+POST OPS Feedback Project: OpsX QA - Client ID -
+label: OpsX QA - Client ID -
+Source: JIRA  -customfield_14617 -
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_employee_id %}
+POST OPS Feedback Project: OpsX QA - Employee ID -
+label: OpsX QA - Employee ID -
+Source: JIRA  -customfield_14618 -
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__psd_payroll_root_cause %}
 PSD Payroll Service Desk: Payroll Root Cause -
 label: Payroll Root Cause - 

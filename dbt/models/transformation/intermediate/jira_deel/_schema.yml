@@ -1123,6 +1123,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__opsxqa_score") }}
 
+      - name: opsxqa_client_id
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_client_id") }}
+
+      - name: opsxqa_employee_id
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_employee_id") }}
+
       - name: psd_payroll_root_cause
         description: |
           {{ doc("int_jira_deel_issues__psd_payroll_root_cause") }}

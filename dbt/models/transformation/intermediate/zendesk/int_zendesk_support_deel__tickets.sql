@@ -521,6 +521,8 @@ select
     tg.ih_reason_enablement_opportunity,
     tg.incorrect_level_raise_reason,
     tg.long_process as long_process_category,
+    tg.is_tagged_cx_dsat_followup_created,
+    tg.is_tagged_phone_support_dsat_ticket,
     case
         when long_process_category = 'Credit Control Client Chasers' then 'Credit Control'
         when long_process_category = 'RFIs' then 'FinCrime Ops'

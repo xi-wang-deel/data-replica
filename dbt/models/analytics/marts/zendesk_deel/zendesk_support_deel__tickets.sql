@@ -44,6 +44,12 @@ group_members as (
     from {{ ref('stg_zendesk_support_deel__groups_members') }}
 ),
 
+successful_calls as (
+    select ticket_id
+    from {{ ref('int_zendesk_support_deel__calls_metrics') }}
+    group by 1
+),
+
 deel_decision_on_root_cause as (----esto deberia ser en mart
     select
         t.ticket_id,
@@ -547,6 +553,7 @@ select
     t.has_scheduled_call_tag,
     t.has_cx_transfer_to_another_pod_tag,
     rpt.requester_previous_ticket_has_autoclosed_tag,
+    iff(sc.ticket_id is not null, true, false) as is_call_successful,
 
     -- Dates
     t.internal_help_requester_cohort,
@@ -661,3 +668,5 @@ from
         on t.ticket_id = rpt.ticket_id
     left join first_status_update__and_comment_after_breach as ucab
         on t.ticket_id = ucab.ticket_id
+    left join successful_calls as sc
+        on t.ticket_id = sc.ticket_id
