@@ -34,6 +34,17 @@ template as (
     from {{ ref('stg_deel_employment__payroll_report_item_templates') }}
 ),
 
+entities as (
+    select
+        le.legal_entity_id,
+        le.name as legal_entity_name,
+        le.organization_id,
+        o.name as organization_name
+    from {{ ref('stg_deel_public__legal_entities') }} as le
+        left join {{ ref('base_organization') }} as o
+            on le.organization_id = o.organization_id
+),
+
 final as (
     select
         -- IDs
@@ -41,12 +52,15 @@ final as (
         tr.payroll_report_column_id,
         tr.payroll_report_item_template_id,
         t.payroll_legal_entity_id,
+        e.organization_id,
 
         -- Strings
         t.template_name,
         t.number_separator,
         t.header_position,
         tr.column_name,
+        e.legal_entity_name,
+        e.organization_name,
 
         -- Numerics
         t.header_rows,
@@ -65,6 +79,8 @@ final as (
     from template_rows as tr
         left join template as t
             on tr.payroll_report_item_template_id = t.payroll_report_item_template_id
+        left join entities as e
+            on t.payroll_legal_entity_id = e.legal_entity_id
 )
 
 select *

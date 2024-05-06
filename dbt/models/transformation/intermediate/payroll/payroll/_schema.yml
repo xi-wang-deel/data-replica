@@ -762,3 +762,19 @@ models:
       - name: template_row_created_at
         description: |
           {{ doc("int_payroll_report_template_rows__template_row_created_at") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_payroll_report_template_rows__legal_entity_name") }}
+      
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_payroll_report_template_rows__payroll_legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_payroll_report_template_rows__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_payroll_report_template_rows__organization_name") }}

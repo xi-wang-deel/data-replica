@@ -426,3 +426,16 @@ Template creation date
 {% docs int_payroll_report_template_rows__template_row_created_at %}
 Template last update date
 {% enddocs %}
+
+{% docs int_payroll_report_template_rows__organization_id %}
+Reference to organization model
+{% enddocs %}
+
+{% docs int_payroll_report_template_rows__legal_entity_name %}
+Legal entity name
+
+{% enddocs %}
+{% docs int_payroll_report_template_rows__organization_name %}
+Organization name
+{% enddocs %}
+
