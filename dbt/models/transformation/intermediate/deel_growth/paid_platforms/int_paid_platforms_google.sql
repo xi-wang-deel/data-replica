@@ -48,7 +48,7 @@ campaign_stats_formatted as (
         campaign_stats.cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
-        null as num_platform_calculate_conversions,
+        case when campaign_stats.campaign_name ilike '%calculate%' then campaign_stats.num_conversions end as num_platform_calculate_conversions,
         null as num_platform_video_views,
         null as num_platform_video_views_75
     from campaign_stats
