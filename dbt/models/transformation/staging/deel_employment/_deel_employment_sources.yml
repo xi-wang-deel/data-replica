@@ -30,3 +30,5 @@ sources:
       - name: global_ledger_logs
       - name: third_parties
       - name: third_parties_settings
+      - name: payroll_report_item_templates
+      - name: payroll_report_item_template_rows
