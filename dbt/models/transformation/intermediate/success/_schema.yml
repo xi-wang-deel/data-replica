@@ -8,7 +8,7 @@ models:
     description: |
       Data Owner: CS Analytics Engineering      
 
-      This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model account for SaaS revenues where a contract_id is present and not present (contract_id is null). A row in this table represent a contract per organization per month.
+      This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model account for SaaS revenues where a contract_id is present (unless it's a Deel Engage then contract id = null). A row in this table represent a contract per organization per month.
     columns:
       - name: unique_key
         description: |
