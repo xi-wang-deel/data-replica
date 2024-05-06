@@ -155,3 +155,12 @@ models:
       - name: weekdays_in_cycle
         description: |
           {{ doc("int_deel_time_tracking__weekdays_in_cycle") }}
+
+    models:
+      - name: int_deel_time_tracking_new
+      - columns:
+        - name: deel_time_tracking_id
+          description: "unique key"
+          tests:
+            - unique
+            - not_null
