@@ -728,7 +728,7 @@ Table PK
 Column name in the template payroll report template file
 {% enddocs %}
 
-{% docs stg_deel_employment__payroll_report_item_template_rows__is_deleted %}
+{% docs stg_deel_employment__payroll_report_item_template_rows__is_template_row_deleted %}
 TRUE if the record was deleted in data source
 {% enddocs %}
 
@@ -736,7 +736,7 @@ TRUE if the record was deleted in data source
 TRUE if the record should not be mapped to the G2N report
 {% enddocs %}
 
-{% docs stg_deel_employment__payroll_report_item_template_rows__created_at %}
+{% docs stg_deel_employment__payroll_report_item_template_rows__template_row_created_at %}
 Template row creation date
 {% enddocs %}
 
@@ -744,7 +744,7 @@ Template row creation date
 Timestamp to identify when the lines were ingested at the snowflake using Fivetran
 {% enddocs %}
 
-{% docs stg_deel_employment__payroll_report_item_template_rows__updated_at %}
+{% docs stg_deel_employment__payroll_report_item_template_rows__template_row_updated_at %}
 Template row last update date
 {% enddocs %}
 

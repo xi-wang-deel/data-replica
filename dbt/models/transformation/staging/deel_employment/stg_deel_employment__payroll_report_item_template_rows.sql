@@ -22,13 +22,13 @@ with final as (
 
         -- Booleans
         should_not_map,
-        _fivetran_deleted as is_deleted,
+        _fivetran_deleted as is_template_row_deleted,
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at as template_row_created_at,
+        updated_at as template_row_updated_at,
         _fivetran_synced::timestamp_ntz as record_synced_at
 
         -- Semi-structured data
