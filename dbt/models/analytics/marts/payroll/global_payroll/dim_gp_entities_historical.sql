@@ -256,28 +256,40 @@ final as (
             when
                 --entity run at least one approved regular cycle (already onboarded) before the previous complete month 
                 frce.first_regular_payroll_approved_at::date < date_trunc(month, current_date()) - interval '1 months'
-                --entity run the last approved cycle in the month immediately before the previous complete month
-                and date_trunc(month, mrc.most_recent_approved_cycle_start_date) = date_trunc(month, current_date()) - interval '2 months'
                 --entity has no approved cycle run in the previous complete month
                 and mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '1 months'
                 then true
             else false
         end as is_gp_soft_churn,
         case
-            when is_gp_soft_churn then mrc.most_recent_approved_cycle_end_date
+            --we identify an entity as soft churn a month after the last approved cycle
+            when is_gp_soft_churn then mrc.most_recent_approved_cycle_end_date + interval '1 months'
         end as gp_soft_churn_date,
         case
             when mrc.most_recent_approved_cycle_start_date is null then null
             when
                 --entity run at least one approved regular cycle (already onboarded) before the previous 2 complete month
                 frce.first_regular_payroll_approved_at::date < date_trunc(month, current_date()) - interval '2 months'
-                --entity has no approved cycle run in the previous 2 complete month
-                and mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '2 months'
+                and (
+                    -- entity deactivated 
+                    not settings.is_payroll_entity_setting_active
+                    --entity has no approved cycle run in the previous 2 complete month
+                    or mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '2 months'
+                )
                 then true
             else false
         end as is_gp_hard_churn,
         case
-            when is_gp_hard_churn then mrc.most_recent_approved_cycle_end_date
+            /*
+            --use the earliest of "deactivated date" or "when entity was identified as hard churn"
+            --we identify an entity as hard churn 2 months after the last approved cycle
+            */
+            when is_gp_hard_churn then to_date(
+                array_min(
+                    array_construct(settings.deactivated_at::date, mrc.most_recent_approved_cycle_end_date + interval '2 months')
+                )
+            )
+        -- coalesce(settings.deactivated_at::date, mrc.most_recent_approved_cycle_end_date + interval '2 months')
         end as gp_hard_churn_date,
 
         fr.funding_request_g2n_feature_enabled_at,
