@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_report_item_template_rows
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Global Payroll - Experience
+        
+        Staging model replicating data from the source employment.payroll_report_item_template_rows in PostgreSQL
+
+    columns:
+      - name: payroll_report_item_template_row_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_template_rows__payroll_report_item_template_row_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_template_rows__payroll_report_column_id") }}
+
+      - name: payroll_report_item_template_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_template_rows__payroll_report_item_template_id") }}
+
+      - name: column_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_template_rows__column_name") }}
+
+      - name: is_deleted
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_template_rows__is_deleted") }}
+
+      - name: should_not_map
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_template_rows__should_not_map") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_template_rows__created_at") }}
+
+      - name: record_synced_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_template_rows__record_synced_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_template_rows__updated_at") }}
