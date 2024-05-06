@@ -1,3 +1,11 @@
+"""
+read jira users API
+
+This dag gets data from the Jira users API. The API is paginated using a cursor, and the value of the next cursor is
+passed for every request. User data is regularly updated but we dont have a date column to use to know if a row changes.
+Also, since it is cursor paginated, we don't have a way of knowing the page for users who's details have changed. For
+this reason, once a week (Sunday) we truncate the table and populate it afresh.
+"""
 import os
 from datetime import datetime, timedelta
 from airflow import DAG
@@ -5,6 +13,7 @@ from airflow.models import Variable
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from airflow.operators.python_operator import BranchPythonOperator
+from airflow.utils.task_group import TaskGroup
 from deel_custom_packages.operators.jira import JiraApiOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import (
@@ -33,9 +42,11 @@ default_args = {
 def check_day_of_week_fn():
     today = datetime.today()
     if today.weekday() == 6:
-        return 'sunday'
+        logging.info("It's Sunday, going to the Sunday workflow")
+        return 'sunday_workflow.drop_cursor'
     else:
-        return 'not_sunday'
+        logging.info("It's not Sunday, going to the non-Sunday workflow")
+        return 'non_sunday_workflow.get_data'
 
 
 dag = DAG(
@@ -47,6 +58,8 @@ dag = DAG(
     max_active_runs=1,
     dagrun_timeout=timedelta(minutes=60),
     catchup=False,
+    on_failure_callback=send_task_failure_alert,
+    doc_md=__doc__,
 )
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
@@ -76,7 +89,7 @@ def set_cursor(drop_cursor: bool = False, **kwargs):
     Pulls new cursor value and sets it as an Airflow variable
     """
     if drop_cursor:
-        cursor = None
+        cursor = ""
     else:
         ti = kwargs['ti']
         cursor = ti.xcom_pull(task_ids='get_data', key='last_known_cursor')
@@ -86,31 +99,11 @@ def set_cursor(drop_cursor: bool = False, **kwargs):
 
 start_task = DummyOperator(task_id='start_task', dag=dag)
 end_task = DummyOperator(task_id='end_task', dag=dag)
-sunday = DummyOperator(task_id='sunday', dag=dag)
-not_sunday = DummyOperator(task_id='not_sunday', dag=dag)
 
 
 check_day_of_week = BranchPythonOperator(
     task_id='check_day_of_week',
     python_callable=check_day_of_week_fn,
-)
-
-drop_cursor = PythonOperator(
-    dag=dag,
-    task_id='drop_cursor',
-    python_callable=set_cursor,
-    provide_context=True,
-    op_kwargs={"drop_cursor": True}
-)
-
-get_data = JiraApiOperator(
-    task_id="get_data",
-    trigger_rule="one_success",
-    dataset=jira_users_table,
-    cursor=cursor,
-    execution_timeout=timedelta(minutes=60),
-    dag=dag,
-    on_failure_callback=send_task_failure_alert,
 )
 
 users_create_table = PythonOperator(
@@ -140,35 +133,64 @@ users_create_delta = PythonOperator(
     },
 )
 
-users_load_delta = PythonOperator(
-    dag=dag,
-    task_id="load_delta",
-    python_callable=load_delta_table,
-    provide_context=True,
-    op_kwargs={"task_id": "get_data"},
-)
 
-truncate_target_table = PythonOperator(
-    dag=dag,
-    task_id="truncate_target_table",
-    python_callable=execute_query,
-    provide_context=True,
-    op_args={f"truncate table {raw_db}.api.{jira_users_table}"},
-)
+workflows = ["sunday_workflow", "non_sunday_workflow"]
+workflow_groups = []
+for workflow in workflows:
+    with TaskGroup(group_id=workflow, dag=dag) as grp:
+        get_data = JiraApiOperator(
+            task_id="get_data",
+            dataset=jira_users_table,
+            cursor=cursor,
+            execution_timeout=timedelta(minutes=60),
+            dag=dag,
+        )
 
-users_merge_data = PythonOperator(
-    dag=dag,
-    trigger_rule="one_success",
-    task_id="merge_data",
-    python_callable=insert_delta_data,
-    provide_context=True,
-    op_kwargs={"db": raw_db, "table_name": jira_users_table, "unique_key": "account_id"},
-)
+        users_load_delta = PythonOperator(
+            dag=dag,
+            task_id="load_delta",
+            python_callable=load_delta_table,
+            provide_context=True,
+            op_kwargs={"task_id": "get_data"},
+        )
+
+        users_merge_data = PythonOperator(
+            dag=dag,
+            task_id="merge_data",
+            python_callable=insert_delta_data,
+            provide_context=True,
+            op_kwargs={"db": raw_db, "table_name": jira_users_table, "unique_key": "account_id"},
+        )
+
+        if workflow == "sunday_workflow":
+            drop_cursor = PythonOperator(
+                dag=dag,
+                task_id='drop_cursor',
+                python_callable=set_cursor,
+                provide_context=True,
+                op_kwargs={"drop_cursor": True}
+            )
+            truncate_target_table = PythonOperator(
+                dag=dag,
+                task_id="truncate_target_table",
+                python_callable=execute_query,
+                provide_context=True,
+                op_args={f"truncate table {raw_db}.api.{jira_users_table}"},
+            )
+
+            drop_cursor >> get_data >> users_load_delta >> truncate_target_table >> users_merge_data
+
+        elif workflow == "non_sunday_workflow":
+            get_data >> users_load_delta >> users_merge_data
+
+        workflow_groups.append(grp)
+
 
 users_drop_delta = PythonOperator(
     dag=dag,
     task_id="drop_delta",
     provide_context=True,
+    trigger_rule="one_success",
     python_callable=drop_table,
     op_kwargs={"db": raw_db, "schema": "api", "table_name": f"{jira_users_table}_delta"},
 )
@@ -180,7 +202,12 @@ users_set_cursor = PythonOperator(
     provide_context=True,
 )
 
-start_task >> users_create_table >> check_day_of_week >> [sunday, not_sunday]
-not_sunday >> get_data >> users_create_delta >> users_load_delta >> users_merge_data
-sunday >> drop_cursor >> truncate_target_table >> get_data >> users_create_delta >> users_load_delta >> users_merge_data
-users_merge_data >> users_drop_delta >> users_set_cursor >> end_task
+(
+    start_task
+    >> [users_create_table, users_create_delta]
+    >> check_day_of_week
+    >> workflow_groups
+    >> users_drop_delta
+    >> users_set_cursor
+    >> end_task
+)
