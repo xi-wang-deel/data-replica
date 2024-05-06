@@ -1,4 +1,4 @@
---stg_deel_revenue__revenue_entries.sql
+--stg_deel_revenue__revenue_service_entries.sql
 {{
   config(
     materialized = 'view',

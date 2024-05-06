@@ -61,7 +61,7 @@ base as (
         count(*) over (partition by r.revenue_stream_id, to_char(r.revenue_date, 'YYYY-MM')) as rows_in_mth_per_rev_stream
     from
         {{ ref('int_revenue_union') }} as r
-        left join {{ ref('int_revenue_stream') }} as rs
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on r.revenue_stream_id = rs.revenue_stream_id
         left join account_owners as a
             on
@@ -216,7 +216,7 @@ final as (
             on
                 b.account_id = fpao.account_id
                 and fpao.mth = to_char(b.revenue_date, 'YYYY-MM')
-        left join {{ ref('int_revenue_stream') }} as rs
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on b.revenue_stream_id = rs.revenue_stream_id
 )
 

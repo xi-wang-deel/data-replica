@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_deel_revenue__revenue_entries
+  - name: stg_deel_revenue__revenue_service_entries
     description: |
       Data Owner: Kevyn Borges, GTM Analytics team
       Slack Channel ID: C04SEHYPA85

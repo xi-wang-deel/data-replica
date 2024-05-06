@@ -98,7 +98,7 @@ churn_input as (
         max(fr.revenue_date) as last_saas_revenue_date
     from
         {{ ref('fact_revenues_base') }} as fr
-        inner join {{ ref('int_revenue_stream') }} as rs
+        inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
     where
         rs.is_saas = true

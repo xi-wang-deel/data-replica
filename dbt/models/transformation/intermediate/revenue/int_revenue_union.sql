@@ -1917,7 +1917,7 @@ final as (
             on
                 revenue_union.invoice_id = manual_shift.invoice_id
                 and revenue_union.revenue_stream_id = manual_shift.revenue_stream_id
-        left join {{ ref('int_revenue_stream') }} as rs
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on revenue_union.revenue_stream_id = rs.revenue_stream_id
 
     where

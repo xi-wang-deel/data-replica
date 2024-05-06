@@ -1,4 +1,4 @@
---stg_deel_revenue__revenue_categories
+--stg_deel_revenue__revenue_service_categories.aql
 {{
   config(
     materialized = 'view',
