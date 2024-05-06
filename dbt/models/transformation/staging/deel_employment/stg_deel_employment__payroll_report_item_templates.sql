@@ -1,0 +1,42 @@
+-- stg_deel_employment__payroll_report_item_templates.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_employment',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as payroll_report_item_template_id,
+        payroll_legal_entity_id,
+
+        -- Strings
+        name as template_name,
+        number_separator,
+        header_position,
+        employee_number_column_name,
+
+        -- Numerics
+        header_rows,
+
+        -- Booleans
+        _fivetran_deleted as is_deleted,
+
+        -- Dates
+
+        -- Timestamps
+        created_at,
+        updated_at,
+        _fivetran_synced::timestamp_ntz as record_synced_at
+
+        -- Semi-structured data
+
+    from {{ source('deel_employment', 'payroll_report_item_templates') }}
+)
+
+select *
+from final
