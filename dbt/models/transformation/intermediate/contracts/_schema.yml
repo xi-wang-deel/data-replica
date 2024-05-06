@@ -1923,3 +1923,79 @@ models:
       - name: start_date
         description: |
           {{ doc("int_employment_terms__start_date") }}
+
+  - name: int_fake_contracts
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing hard-coded rules for detecting probable fake contracts / test quotes.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contains_example
+        description: |
+          {{ doc("int_fake_contracts__contains_example") }}
+
+      - name: contains_fake
+        description: |
+          {{ doc("int_fake_contracts__contains_fake") }}
+
+      - name: contains_sample
+        description: |
+          {{ doc("int_fake_contracts__contains_sample") }}
+
+      - name: contains_tbc
+        description: |
+          {{ doc("int_fake_contracts__contains_tbc") }}
+
+      - name: contains_tbd
+        description: |
+          {{ doc("int_fake_contracts__contains_tbd") }}
+
+      - name: contains_test
+        description: |
+          {{ doc("int_fake_contracts__contains_test") }}
+
+      - name: employee_address
+        description: |
+          {{ doc("int_fake_contracts__employee_address") }}
+
+      - name: is_manually_reviewed_fake_contract
+        description: |
+          {{ doc("int_fake_contracts__is_manually_reviewed_fake_contract") }}
+
+      - name: is_probable_fake_contract
+        description: |
+          {{ doc("int_fake_contracts__is_probable_fake_contract") }}
+
+      - name: job_title
+        description: |
+          {{ doc("int_fake_contracts__job_title") }}
+
+      - name: quote
+        description: |
+          {{ doc("int_fake_contracts__quote") }}
+
+      - name: quote_rejection_reason
+        description: |
+          {{ doc("int_fake_contracts__quote_rejection_reason") }}
+
+      - name: scope
+        description: |
+          {{ doc("int_fake_contracts__scope") }}
+
+      - name: worker_email
+        description: |
+          {{ doc("int_fake_contracts__worker_email") }}
+
+      - name: worker_name
+        description: |
+          {{ doc("int_fake_contracts__worker_name") }}

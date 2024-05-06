@@ -785,12 +785,7 @@ final as (
         ma.total_non_recurring_allowance,
 
         -- Boolean: Is the EOR Contract probably a fake/test quote?
-        not is_fully_countersigned and (
-            lower(es.employee_legal_name) like '%test%'
-            or lower(es.employee_email) like '%test%'
-            or lower(ec.quote) like '%test%'
-            or lower(ec.quote_rejection_reason) like '%test%'
-        )
+        coalesce(not is_fully_countersigned and (fake.is_probable_fake_contract or fake.is_manually_reviewed_fake_contract), false)
             as is_probable_fake_quote
 
     from
@@ -886,6 +881,8 @@ final as (
                 and trim(es.scope) = scopes.content
         left join monthly_allowances as ma
             on es.eor_sow_id = ma.eor_sow_id
+        left join {{ ref('int_fake_contracts') }} as fake
+            on ec.contract_id = fake.contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
 )
