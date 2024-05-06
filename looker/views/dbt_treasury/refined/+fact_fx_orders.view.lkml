@@ -43,17 +43,26 @@ view: +fact_fx_orders {
     description: "Count of fx_orders"
     sql: ${fx_orders_id} ;;
   }
-  measure: total_tms_executed_fx_orders {
+  measure: total_admin_fx_trades {
     type: count_distinct
     value_format_name: decimal_0
+    label: "Total Admin FX Trades"
+    description: "count of creator_type = 'Admin'"
+    sql: iff(${creator_type} = 'Admin', ${fx_orders_id}, null) ;;
+  }
+  measure: total_admin_executed_fx_trades {
+    type: count_distinct
+    value_format_name: decimal_0
+    label: "Total Admin Executed FX Trades"
     description: "count of is_fx_tms_executed = true"
     sql: iff(${is_fx_tms_executed}, ${fx_orders_id}, null) ;;
   }
-  measure: perc_tms_executed_fx_orders {
+  measure: perc_admin_executed_fx_trades {
     type: number
-    description: "total_tms_executed_fx_orders / total_fx_orders"
+    label: "% Admin Executed FX trades"
+    description: "total_admin_executed_fx_trades / total_admin_fx_trades"
     value_format_name: percent_2
-    sql: ${total_tms_executed_fx_orders} / ${total_fx_orders} ;;
+    sql: div0(${total_admin_executed_fx_trades}, ${total_admin_fx_trades}) ;;
   }
 #}
 
