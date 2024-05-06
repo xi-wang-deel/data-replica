@@ -126,6 +126,13 @@ view: +fact_api_requests {
     description: "number of contracts terminated via Deel API"
     sql: ${request_id} ;;
   }
+
+  measure: count_employee_cost_calculator_used {
+    type: count_distinct
+    filters: [is_employee_cost_calculator: "yes"]
+    description: "number of times the employee cost calculator is used via Deel API"
+    sql: ${request_id} ;;
+  }
 #}
 
 #########################################

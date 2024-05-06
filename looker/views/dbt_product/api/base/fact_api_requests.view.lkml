@@ -162,6 +162,12 @@ view: fact_api_requests {
     description: "Flag whether a contract is terminated via Deel API."
   }
 
+  dimension: is_employee_cost_calculator {
+    type: yesno
+    sql: ${TABLE}.is_employee_cost_calculator ;;
+    description: "Flag whether the employee cost calculator is used via Deel API."
+  }
+
   dimension_group: requested_at {
     type: time
     timeframes: [
