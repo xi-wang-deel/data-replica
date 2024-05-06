@@ -39,6 +39,7 @@ with final as (
         is_success,
         is_contract_created,
         is_contract_terminated,
+        is_employee_cost_calculator,
 
         requested_at,
         response_at,

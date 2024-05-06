@@ -17,7 +17,8 @@ with old_logs as (
         null as worker_id,  -- no worker_id info
         null as hris_profile_id,
         'v1' as api_version, -- only v1 exists
-        null as is_contract_terminated
+        null as is_contract_terminated,
+        null as is_employee_cost_calculator
     from {{ ref('stg_data_dog__external_api_logs') }}
     where {{ filter_out_test_org_id('organization_id') }}
 
@@ -47,7 +48,8 @@ new_logs as (
 
         iff(raw_endpoint in ('/rest/v1/contracts', '/rest/v2/contracts') and is_success = true and method = 'post', true, null)
             as is_contract_created,
-        iff(contains(raw_endpoint, 'terminations') and is_success = true and method = 'post', true, null) as is_contract_terminated
+        iff(contains(raw_endpoint, 'terminations') and is_success = true and method = 'post', true, null) as is_contract_terminated,
+        iff(contains(raw_endpoint, 'employment_cost') and is_success = true and method = 'post', true, null) as is_employee_cost_calculator
 
     from {{ ref('stg_api__raw_datadog_logs') }}
     where
@@ -86,6 +88,7 @@ final as (
         is_success,
         is_contract_created,
         is_contract_terminated,
+        is_employee_cost_calculator,
 
         -- Timestamps
         requested_at,
@@ -106,7 +109,7 @@ final as (
         hris_profile_id,
 
         -- Strings
-        base_url,
+        {{ nullify('base_url') }} as base_url,
         raw_endpoint,
         method,
         resource,
@@ -121,6 +124,7 @@ final as (
         is_success,
         is_contract_created,
         is_contract_terminated,
+        is_employee_cost_calculator,
 
         -- Timestamps
         requested_at,

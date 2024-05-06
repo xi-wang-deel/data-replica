@@ -37,7 +37,7 @@ final as (
         regexp_substr(raw_endpoint, '/contracts/([^/?%&@=_]+)', 1, 1, 'e') as contract_oid,
 
         -- Strings
-        base_url,
+        {{ nullify('base_url') }} as base_url,
         raw_endpoint,
         lower(method) as method,
         case

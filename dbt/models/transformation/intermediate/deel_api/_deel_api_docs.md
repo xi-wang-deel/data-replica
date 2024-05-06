@@ -22,3 +22,8 @@ Flag whether a contract is created via Deel API.
 {% docs int_datadog_external_api_logs__is_contract_terminated %}
 Flag whether a contract is terminated via Deel API.
 {% enddocs %}
+
+{% docs int_datadog_external_api_logs__is_employee_cost_calculator %}
+Flag whether the employee cost calculator is used via Deel API.  
+This feature helps clients figure out the total cost of hiring someone, including their salary, benefits, and other employer expenses. For more info [here](https://developer.deel.com/docs/employee-cost-calculator).
+{% enddocs %}
