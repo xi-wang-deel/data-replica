@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'deel_revenue',
-    tags = ['seed']
+    tags = ['hourly']
 ) }}
 
 with final as (
