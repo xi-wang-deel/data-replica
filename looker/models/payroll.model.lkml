@@ -708,6 +708,14 @@ explore: fact_payroll_cycles {
     fields: [dim_organization.company_name]
   }
 
+  join: fact_payment_requests {
+    view_label: "Payment Requests"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payment_requests.payroll_event_id} ;;
+    fields: [fact_payment_requests.count_packages]
+  }
+
   join: dim_gp_client_input_files {
     view_label: "GP Client Upload Files"
     type: left_outer
