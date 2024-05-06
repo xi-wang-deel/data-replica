@@ -23,6 +23,7 @@ with contract_revenue_main as ( -- main revenue data grouped by month
             on r.revenue_stream_id = rs.revenue_stream_id
     where
         rs.is_saas = true
+        and (r.contract_id is not null or rs.revenue_category = 'Deel Engage') -- Deel Engage don't have contract_id associated to it
     group by 1, 2, 3
 ),
 
