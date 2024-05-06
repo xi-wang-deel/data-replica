@@ -770,7 +770,7 @@ Identify the position of the template header
 ""
 {% enddocs %}
 
-{% docs stg_deel_employment__payroll_report_item_templates__is_deleted %}
+{% docs stg_deel_employment__payroll_report_item_templates__is_templated_deleted %}
 TRUE if the record was deleted in data source
 {% enddocs %}
 
@@ -782,7 +782,7 @@ Template separator in the csv file
 Name of the template to be downloaded
 {% enddocs %}
 
-{% docs stg_deel_employment__payroll_report_item_templates__created_at %}
+{% docs stg_deel_employment__payroll_report_item_templates__template_created_at %}
 Template creation date
 {% enddocs %}
 
@@ -790,6 +790,6 @@ Template creation date
 Timestamp to identify when the lines were ingested at the snowflake using Fivetran
 {% enddocs %}
 
-{% docs stg_deel_employment__payroll_report_item_templates__updated_at %}
+{% docs stg_deel_employment__payroll_report_item_templates__template_updated_at %}
 Template last update date
 {% enddocs %}

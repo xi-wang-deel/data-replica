@@ -33,9 +33,9 @@ models:
         description: |
           {{ doc("stg_deel_employment__payroll_report_item_templates__header_rows") }}
 
-      - name: is_deleted
+      - name: is_templated_deleted
         description: |
-          {{ doc("stg_deel_employment__payroll_report_item_templates__is_deleted") }}
+          {{ doc("stg_deel_employment__payroll_report_item_templates__is_templated_deleted") }}
 
       - name: number_separator
         description: |
@@ -45,14 +45,14 @@ models:
         description: |
           {{ doc("stg_deel_employment__payroll_report_item_templates__template_name") }}
 
-      - name: created_at
+      - name: template_created_at
         description: |
-          {{ doc("stg_deel_employment__payroll_report_item_templates__created_at") }}
+          {{ doc("stg_deel_employment__payroll_report_item_templates__template_created_at") }}
 
       - name: record_synced_at
         description: |
           {{ doc("stg_deel_employment__payroll_report_item_templates__record_synced_at") }}
 
-      - name: updated_at
+      - name: template_updated_at
         description: |
-          {{ doc("stg_deel_employment__payroll_report_item_templates__updated_at") }}
+          {{ doc("stg_deel_employment__payroll_report_item_templates__template_updated_at") }}

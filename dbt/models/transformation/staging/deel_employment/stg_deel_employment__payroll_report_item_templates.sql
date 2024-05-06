@@ -24,13 +24,13 @@ with final as (
         header_rows,
 
         -- Booleans
-        _fivetran_deleted as is_deleted,
+        _fivetran_deleted as is_templated_deleted,
 
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at as template_created_at,
+        updated_at as template_updated_at,
         _fivetran_synced::timestamp_ntz as record_synced_at
 
         -- Semi-structured data
