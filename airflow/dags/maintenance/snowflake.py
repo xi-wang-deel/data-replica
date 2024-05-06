@@ -211,6 +211,7 @@ dev_stage = """
     use warehouse dev;
     create database if not exists IDENTIFIER($dev_env);
     grant ownership on database IDENTIFIER($dev_env) to role cloner revoke current grants;
+    grant ownership on all schemas in database IDENTIFIER($dev_env) to role cloner revoke current grants;
     create schema if not exists IDENTIFIER($api_schema) clone {db}.api;
 """
 
