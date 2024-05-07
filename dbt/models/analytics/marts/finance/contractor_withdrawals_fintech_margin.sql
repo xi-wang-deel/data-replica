@@ -160,7 +160,11 @@ final as (
         iff(w.is_deel_card, trx.transaction_country, w.country) as withdrawal_country,
         iff(w.is_deel_card, cards.status, p.status) as status,
         t.provider as tms_provider_name,
-        iff(w.is_deel_card, na.payment_provider_name_deel_card, p.provider) as payment_provider_name,
+        case
+            when w.is_deel_card then na.payment_provider_name_deel_card
+            when p.provider is not null then p.provider
+            when p.provider is null then t.provider
+        end as payment_provider_name,
         w.transaction_currency as initial_withdrawal_currency,
         t.type as tms_reconciliation_type,
         case
@@ -240,13 +244,11 @@ final as (
             when t.provider in ('dlocal') then tms_conversion_live_rate
         end as provider_live_rate,
         case
-            when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at < '2023-05-01' then 0.01 * total_cashout_lc
-            when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at >= '2023-05-01' then least(0.01 * total_cashout_lc, 6)
+            when tms_provider_name = 'paysend' then 0
             else t.fee
         end as tms_provider_fixed_fee,
         case
-            when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at < '2023-05-01' then 0.01 * total_cashout_usd
-            when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at >= '2023-05-01' then least(0.01 * total_cashout_usd, 6)
+            when tms_provider_name = 'paysend' then 0
             else t.fee * (t.usd_amount / t.amount)
         end as tms_provider_fixed_fee_usd,
         coalesce(t.provider_tax_fee, 0) as tms_provider_tax_fee,
