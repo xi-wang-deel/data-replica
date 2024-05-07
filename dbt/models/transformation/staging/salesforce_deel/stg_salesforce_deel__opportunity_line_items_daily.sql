@@ -18,7 +18,7 @@ with final as (
         not is_deleted
         and not _fivetran_deleted
         {% if is_incremental() %}
-        and current_date > (select max(partition_date) from {{ this }}) + 1
+            and current_date > (select max(partition_date) from {{ this }}) + 1
         {% endif %}
 )
 
