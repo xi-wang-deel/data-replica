@@ -278,6 +278,6 @@ explore: time_off_activity {
     view_label: "Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_organization.organization_id} =  ${time_off_activity.organization_id} ;;
+    sql_on: ${time_off_activity.organization_id} = ${dim_organization.organization_id};;
   }
 }
