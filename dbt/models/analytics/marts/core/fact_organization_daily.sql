@@ -19,7 +19,7 @@
 
 {%- if is_incremental() -%}
     {%- set date_query -%}
-        select max(date) - interval '1 day' from {{ this }}
+        select date_trunc(month, max(date)) - interval '1 month' from {{ this }}
     {% endset %}
 
     {%- if execute -%}
@@ -77,7 +77,7 @@ revenue_by_org_by_day as (
     select *
     from {{ ref('int_organization_revenue_daily') }}
     {% if is_incremental() %}
-      where date >= date_trunc(month, '{{ max_date }}'::date) - interval '1 month' -- noqa
+      where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -117,7 +117,7 @@ gmv_by_org_by_day as (
     select *
     from {{ ref('int_organization_gmv_daily') }}
     {% if is_incremental() %}
-      where date >= date_trunc(month, '{{ max_date }}'::date) - interval '1 month' -- noqa
+      where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -215,9 +215,9 @@ final as ( -- join all activity tables to the data spine
         round(gmv.gmv_open_amount_usd, 2) as gmv_open_amount_usd,
 
         -- revenues, MRR, & ARR
-        round(rod.revenue_usd, 2) as revenue_usd,
-        round(rod.mrr_usd, 2) as mrr_usd,
-        round(rod.arr_usd, 2) as arr_usd,
+        rod.revenue_usd,
+        rod.mrr_usd,
+        rod.arr_usd,
 
         -- boolean check
         rod.revenue_usd > 0 or caod.contracts_active > 0 as is_organization_active,

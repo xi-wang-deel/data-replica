@@ -19,7 +19,7 @@
 
 {%- if is_incremental() -%}
     {%- set date_query -%}
-        select max(date) - interval '2 months' from {{ this }}
+        select max(date) - interval '1 month' from {{ this }}
     {% endset %}
 
     {%- if execute -%}
@@ -209,9 +209,9 @@ final as ( -- join all aggregations together and use date spine to represent all
         rc.contracts_revenue_contributing,
 
         -- revenues, MRR, & ARR
-        round(rc.revenue_usd, 2) as revenue_usd,
-        round(rc.mrr_usd, 2) as mrr_usd,
-        round(rc.arr_usd, 2) as arr_usd,
+        rc.revenue_usd,
+        rc.mrr_usd,
+        rc.arr_usd,
 
         -- hr
 
