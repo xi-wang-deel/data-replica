@@ -12,7 +12,7 @@ with contract_revenue_main as ( -- main revenue data grouped by month
     select
         date_trunc('month', r.revenue_date) as mth,
         r.organization_id,
-        iff(r.contract_id is null, null, r.contract_id) as contract_id,
+        r.contract_id,
         listagg(distinct r.revenue_stream_id, ', ') within group (order by r.revenue_stream_id) as revenue_stream,
         listagg(distinct r.currency, ', ') within group (order by r.currency) as currency,
         round(sum(r.revenue_in_usd), 2) as revenue_in_usd,
