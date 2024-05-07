@@ -5,6 +5,8 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_payments/*.view.lkml"
+include: "../views/dbt_payroll/payroll/base/fact_payslips.view.lkml"
+include: "../views/dbt_payroll/payroll/refined/+fact_payslips.view.lkml"
 include: "../views/dbt_treasury/base/*.view.lkml"
 include: "../views/dbt_treasury/refined/*.view.lkml"
 
@@ -47,10 +49,18 @@ explore: financial_account {
   }
   join: fact_invoices {
     type: left_outer
-    view_label: "05. Fact Invoices"
+    view_label: "05.01 Fact Invoices"
     relationship: many_to_one
     sql_on: lower(${reconciliations.deel_platform_type}) = 'invoice'
       and ${reconciliations.deel_platform_id} = ${fact_invoices.invoice_id};;
+  }
+  join: fact_payslips {
+    type: left_outer
+    view_label: "05.02 Fact Payslips"
+    relationship: many_to_one
+    sql_on: lower(${reconciliations.deel_platform_type}) = 'payslip'
+      and ${reconciliations.deel_platform_id} = ${fact_payslips.payslip_id};;
+    fields: [payslip_id, status]
   }
   join: fact_contracts {
     type: left_outer
@@ -60,14 +70,14 @@ explore: financial_account {
   }
   join: withdrawals {
     type: left_outer
-    view_label: "07. Withdrawals"
+    view_label: "05.03 Withdrawals"
     relationship: many_to_one
     sql_on: lower(${reconciliations.deel_platform_type}) = 'withdrawal'
       and ${reconciliations.deel_platform_id} = ${withdrawals.withdrawal_id};;
   }
   join: payments {
     type: left_outer
-    view_label: "08. Payments"
+    view_label: "05.03.01 Withdrawals Payments"
     relationship: many_to_one
     sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
   }
@@ -87,7 +97,7 @@ explore: financial_account {
   }
   join: withdrawal_notifications {
     from: withdrawal_notifications
-    view_label: "07.01. Withdrawal Notifications"
+    view_label: "05.03.02 Withdrawal Notifications"
     type: left_outer
     relationship: many_to_one
     sql_on: ${withdrawal_notifications.payment_id} = ${payments.payment_id};;
