@@ -36,6 +36,15 @@ client_confirmation_datetime as (
     where action = 'CLIENT_CONFIRMED'
 ),
 
+prm_confirmation_datetime as (
+    select
+        termination_details_id,
+        min(created_at) as prm_confirmed_at
+    from {{ ref('int_hris_termination_step_duration') }}
+    where action = 'MOVED_TO_CONFIRMED'
+    group by all
+),
+
 prm as (
     select
         termination_details_id,
@@ -89,7 +98,8 @@ final as (
         t.created_at,
         t.last_date_of_work,
         t.desired_end_date,
-        ccd.client_confirmed_at
+        ccd.client_confirmed_at,
+        pcd.prm_confirmed_at
 
         -- Semi-structured data
 
@@ -109,6 +119,8 @@ final as (
             on t.termination_id = tstr.termination_details_id
         left join client_confirmation_datetime as ccd
             on t.termination_id = ccd.termination_details_id
+        left join prm_confirmation_datetime as pcd
+            on t.termination_id = pcd.termination_details_id
 )
 
 select *
