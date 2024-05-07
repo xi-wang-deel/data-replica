@@ -37,11 +37,12 @@ client_confirmation_datetime as (
 ),
 
 prm_confirmation_datetime as (
-    select distinct
+    select
         termination_details_id,
-        created_at as prm_confirmed_at
+        min(created_at) as prm_confirmed_at
     from {{ ref('int_hris_termination_step_duration') }}
     where action = 'MOVED_TO_CONFIRMED'
+    group by all
 ),
 
 prm as (
