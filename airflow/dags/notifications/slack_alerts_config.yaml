@@ -1,21 +1,30 @@
-- name: test_1
+- name: test_send_query_results
   owner: Martin
   type: send_query_results
   schedule_interval: '@weekly'
-  channel: U0665F70PL0
+  channel: C06E8Q1SF1R
   message: 'OMG! Okay, its happening, everybody stay calm!'
-  query_path: alert_queries/example_1.sql
+  query_path: alert_queries/examples/send_query_results.sql
+  slack_users_column: slack_user_id
 
-- name: test_1
+- name: test_send_if_true
   owner: Martin
   type: send_if_true
   schedule_interval: '5 4 * * Mon-Fri'
-  channel: U0665F70PL0
+  channel: C06E8Q1SF1R
   message: |
     OMG! Okay, its happening, everybody stay calm!
     What's the procedure?
     Everybody stay calm!
-  query_path: alert_queries/example_2.sql
+  query_path: alert_queries/examples/send_if_true.sql
+
+- name: test_query_output_to_message
+  owner: Martin
+  type: query_output_to_message
+  schedule_interval: '@weekly'
+  channel: C06E8Q1SF1R
+  message: ''
+  query_path: alert_queries/examples/query_output_to_message.sql
 
 - name: gp_missing_price
   owner: Leo
