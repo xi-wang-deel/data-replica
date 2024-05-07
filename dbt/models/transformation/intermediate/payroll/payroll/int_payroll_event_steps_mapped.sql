@@ -69,7 +69,7 @@ payroll_approval as (
         min(created_at) as first_payroll_approved_at,
         iff(max(created_at) = min(created_at), null, max(created_at)) as last_payroll_approved_at
     from payroll_event_steps
-    where action in ('SELF_PAYMENT', 'DEEL_PAYMENT')
+    where action in ('SELF_PAYMENT', 'DEEL_PAYMENT', 'CLIENT_APPROVE')
     group by 1
 ),
 
@@ -97,18 +97,18 @@ final as (
         payroll_approval.last_payroll_approved_at
 
     from payroll_event_with_steps
-    left join payroll_submission
-        on payroll_event_with_steps.payroll_event_id = payroll_submission.payroll_event_id
-    left join payroll_uploaded
-        on payroll_event_with_steps.payroll_event_id = payroll_uploaded.payroll_event_id
-    left join payroll_published
-        on payroll_event_with_steps.payroll_event_id = payroll_published.payroll_event_id
-    left join payroll_approval
-        on payroll_event_with_steps.payroll_event_id = payroll_approval.payroll_event_id
-    left join payroll_events
-        on payroll_event_with_steps.payroll_event_id = payroll_events.payroll_event_id
-    left join payroll_settings
-        on payroll_events.payroll_settings_id = payroll_settings.payroll_settings_id
+        left join payroll_submission
+            on payroll_event_with_steps.payroll_event_id = payroll_submission.payroll_event_id
+        left join payroll_uploaded
+            on payroll_event_with_steps.payroll_event_id = payroll_uploaded.payroll_event_id
+        left join payroll_published
+            on payroll_event_with_steps.payroll_event_id = payroll_published.payroll_event_id
+        left join payroll_approval
+            on payroll_event_with_steps.payroll_event_id = payroll_approval.payroll_event_id
+        left join payroll_events
+            on payroll_event_with_steps.payroll_event_id = payroll_events.payroll_event_id
+        left join payroll_settings
+            on payroll_events.payroll_settings_id = payroll_settings.payroll_settings_id
 )
 
 select *
