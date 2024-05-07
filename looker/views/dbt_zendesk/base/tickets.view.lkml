@@ -2862,6 +2862,13 @@ view: tickets{
     description: "Indicates the Requesters' previous Ticket Recipient"
   }
 
+  dimension: is_call_successful {
+    label: "Is Call Successful (CX Voice)?"
+    type: yesno
+    sql: ${TABLE}.is_call_successful ;;
+    description: "Is true if a call was registered for this ticket"
+  }
+
 #}
 
 }

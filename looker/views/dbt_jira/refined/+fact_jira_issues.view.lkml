@@ -1379,6 +1379,144 @@ measure: count_cs_dev_tickets {
     Business Owner: emohamed.hamdy@deel.com"
   }
 
+  measure: count_opsxqa_clear_explanation_no {
+    label: "Count No Clear Explanation"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count_distinct
+    sql:  ${opsxqa_clear_explanation} ;;
+    filters: {
+      field: opsxqa_clear_explanation
+      value: "No"
+    }
+    drill_fields: [issue_detail*]
+    description: "Total Issues with no Clear Explanation"
+  }
+
+  measure: count_perc_opsxqa_clear_explanation_no {
+    label: "% No Clear Explanation"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_clear_explanation_no}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*]
+    description: "% of Issues with no Clear Explanation"
+  }
+
+  measure: count_opsxqa_expectations_no {
+    label: "Count No Clear Expectations"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count_distinct
+    sql:  ${opsxqa_expectations} ;;
+    filters: {
+      field: opsxqa_expectations
+      value: "No"
+    }
+    drill_fields: [issue_detail*]
+    description: "Total Issues with no Clear Expectations"
+  }
+
+  measure: count_perc_opsxqa_expectations_no {
+    label: "% No Clear Expectations"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_expectations_no}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*]
+    description: "% of Issues with no Clear Expectations"
+  }
+
+  measure: count_opsxqa_empathy_no {
+    label: "Count No Empathy"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count_distinct
+    sql:  ${opsxqa_empathy} ;;
+    filters: {
+      field: opsxqa_empathy
+      value: "No"
+    }
+    drill_fields: [issue_detail*]
+    description: "Total Issues with no Empathy"
+  }
+
+  measure: count_perc_opsxqa_empathy_no {
+    label: "% No Empathy"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_empathy_no}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*]
+    description: "% of Issues with no Empathy"
+  }
+
+  measure: count_opsxqa_tone_of_voice_no {
+    label: "Count Incorrect Tone of Voice"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count_distinct
+    sql:  ${opsxqa_tone_of_voice} ;;
+    filters: {
+      field: opsxqa_tone_of_voice
+      value: "No"
+    }
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Incorrect Tone of Voice"
+  }
+
+  measure: count_perc_opsxqa_tone_of_voice_no {
+    label: "% Incorrect Tone of Voice"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_tone_of_voice_no}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*]
+    description: "% of Issues with Incorrect Tone of Voice"
+  }
+
+  measure: count_opsxqa_record_keeping_no {
+    label: "Count Incorrect Record Keeping/Documentation"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count_distinct
+    sql:  ${opsxqa_record_keeping} ;;
+    filters: {
+      field: opsxqa_record_keeping
+      value: "No"
+    }
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Incorrect Documentation"
+  }
+
+  measure: count_perc_opsxqa_record_keeping_no {
+    label: "% Incorrect Record Keeping/Documentation"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_record_keeping_no}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*]
+    description: "% of Issues with Incorrect Documentation"
+  }
+
+  measure: count_opsxqa_broken_process_yes {
+    label: "Count Broken Processes"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count_distinct
+    sql:  ${opsxqa_broken_process} ;;
+    filters: {
+      field: opsxqa_broken_process
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Broken Processes"
+  }
+
+  measure: count_perc_opsxqa_broken_process_yes {
+    label: "% Broken Processes"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_broken_process_yes}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*]
+    description: "% of Issues with Broken Processes"
+  }
+
 
 
 
