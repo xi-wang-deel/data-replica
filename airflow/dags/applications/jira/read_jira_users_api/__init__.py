@@ -151,7 +151,7 @@ for workflow in workflows:
             task_id="load_delta",
             python_callable=load_delta_table,
             provide_context=True,
-            op_kwargs={"task_id": "get_data"},
+            op_kwargs={"task_id": f"{workflow}.get_data"},
         )
 
         users_merge_data = PythonOperator(
