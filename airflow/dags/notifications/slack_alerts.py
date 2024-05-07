@@ -4,7 +4,7 @@ from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import slack_alert, send_slack_file, send_slack_message_api
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import execute_query
 import logging
 import os
 import subprocess
@@ -92,57 +92,51 @@ for idx, alert in enumerate(alert_configs):
             print("Skipping dbt run sice no dbt command provided")
 
         @task(trigger_rule="one_success")
-        def execute_query(query_path: str):
+        def run_query(query_path: str):
             """
             Takes in a query path and returns a df of the results
             """
             abs_query_path = os.path.join(current_dir, query_path)
             with open(abs_query_path, 'r') as query:
                 query = query.read()
-            try:
-                conn = snowflake_connection()
-                cursor = conn.cursor()
-                logging.info(f"executing the query below\n {query}")
-                result = cursor.execute(query).fetch_pandas_all()
-                logging.info("query executed")
+                result = execute_query(query, returns_results=True)
+
                 return result
 
-            except Exception as error:
-                print('There was an error connecting to Snowflake: ', error)
+        @task
+        def send_slack_alert(alert_type, comment, channel, file_name, tagged_users, **context):
+            """
+            Sends a slack message
+            """
+            ti = context["ti"]
+            query_results = ti.xcom_pull(task_ids="run_query")
 
-            finally:
-                cursor.close()
-                conn.close()
-
-        if alert["type"] == "send_query_results":
-            @task
-            def send_slack_alert(comment, channel, file_name, **context):
-                """
-                Sends a slack message with an attached file
-                """
-                ti = context["ti"]
+            if alert_type == "send_query_results":
+                import pandas as pd
                 file_name = f"{file_name}.csv"
-                results = ti.xcom_pull(task_ids="execute_query")
+                results = pd.DataFrame(query_results)
                 if not results.empty:
+                    if tagged_users:
+                        tagged_users_column = tagged_users.upper()
+                        logging.info("Preparing to tag users")
+                        users = results[tagged_users_column].unique().tolist()
+                        results = results.drop(tagged_users_column, axis=1)
+                        formatted_users = ", ".join(f"<@{user}>" for user in users)
+                        comment += f"\n cc {formatted_users}"
+
                     results.to_csv(file_name, index=False)
                     send_slack_file(
                         file_path=file_name, comment=comment, connections=channel
                     )
                 else:
                     logging.info("Query produced no results. Exiting without sending alert.")
-        elif alert["type"] == "send_if_true":
-            @task
-            def send_slack_alert(comment, channel, file_name, **context):
-                """
-                Sends a slack message with an attached file
-                """
-                ti = context["ti"]
-                results = ti.xcom_pull(task_ids="execute_query")
-                results = results.values.tolist()
-                if results[0][0] is True:
+
+            elif alert_type == "send_if_true":
+                results = list(query_results[0].values())[0]
+                if results is True:
                     print(context.get("dag"))
                     send_slack_message_api(message=comment, channel=channel, context=context)
-                elif results[0][0] is False:
+                elif results is False:
                     return "Query returned False. Not going to trigger the alert but Dag successful"
                 else:
                     raise ValueError(
@@ -151,9 +145,12 @@ for idx, alert in enumerate(alert_configs):
                         This needs to be the case for alert_type = send_if_true.
                         """
                         )
+            elif alert_type == "query_output_to_message":
+                results = list(query_results[0].values())[0]
+                send_slack_message_api(message=results, channel=channel, context=context)
 
-        else:
-            raise ValueError("Slack alert type unknown")
+            else:
+                raise ValueError("Slack alert type unknown")
 
         @task
         def end_task():
@@ -165,14 +162,16 @@ for idx, alert in enumerate(alert_configs):
         t_start_task = start_task()
         t_run_dbt = run_dbt(alert.get("dbt_command"))
         t_skip_dbt = skip_dbt()
-        t_execute_query = execute_query(alert["query_path"])
+        t_run_query = run_query(alert["query_path"])
         t_send_alert = send_slack_alert(
+            alert_type=alert["type"],
             comment=alert["message"],
             channel=alert["channel"],
+            tagged_users=alert.get("slack_users_column"),
             file_name=alert["name"]
         )
         t_end_task = end_task()
 
-        t_start_task >> branch_task >> [t_run_dbt, t_skip_dbt] >> t_execute_query >> t_send_alert >> t_end_task
+        t_start_task >> branch_task >> [t_run_dbt, t_skip_dbt] >> t_run_query >> t_send_alert >> t_end_task
 
     slack_alerts_dag()
