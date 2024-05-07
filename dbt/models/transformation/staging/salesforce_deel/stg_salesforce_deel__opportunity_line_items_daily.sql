@@ -14,7 +14,8 @@ with final as (
         *,
         current_date - 1 as partition_date
     from {{ source('salesforce', 'opportunity_line_item') }}
-    where not is_deleted
+    where
+        not is_deleted
         and not _fivetran_deleted
         and current_date > (select max(partition_date) from {{ this }}) + 1
 )
