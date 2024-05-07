@@ -43,7 +43,7 @@ view: time_off_activity {
     description: "unique primary key"
   }
 
-  dimension_group: date {
+  dimension_group: activity {
     type: time
     timeframes: [
       raw,
@@ -54,50 +54,50 @@ view: time_off_activity {
       quarter,
       year
     ]
-    description: "rolling 90 day window"
-    sql: ${TABLE}."SPINE_DATE";;
+    description: "Activity date"
+    sql: ${TABLE}.date ;;
+  }
+
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}.contract_type ;;
+    description: "Contract type to which the Time Off activity belongs to"
   }
 
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;
-    description: "FK to public.Organizations.id"
+    description: "Organization to which the time off activity belongs to"
   }
 
-  dimension: org_churn_month {
-    type: date
-    sql: ${TABLE}.org_churn_month ;;
-    description: "the date at which the organization churned (regardless of whether they are active now), if null, the organization never churned"
+  dimension: company_size_segment {
+    type: string
+    sql: ${TABLE}.company_size_segment ;;
+    description: "Company size segment to which the Time Off activity belongs to"
   }
 
-  dimension: id {
+  dimension: months_since_onboarding {
+    type: string
+    sql: ${TABLE}.time_since_onboarding ;;
+    description: "Months since organization has been onboarded"
+  }
+
+  dimension: active_workers_on_date {
     type: number
-    sql: ${TABLE}.id ;;
-    description: "id of the profile that requested the time off"
+    sql: ${TABLE}.count_active_workers_on_date ;;
+    description: "Number of active workers on a given date for an organization"
   }
 
-  dimension: time_off_id {
+  dimension: requestors_last_3_months {
     type: number
-    sql: ${TABLE}.time_off_id ;;
-    description: "Id for each time off record in table"
+    sql: ${TABLE}.count_requestors_last_3_months ;;
+    description: "For a given date, this dimension shows the number of requestors that existed in the prior 3 months for a given org"
   }
 
-  dimension: requested_at {
-    type: date
-    sql: ${TABLE}.requested_at ;;
-    description: "Timestamp of when time off was requested by requestor"
-  }
-
-  dimension: active_on_day {
-    type: yesno
-    sql: ${TABLE}.active_on_day ;;
-    description: "a boolean that indiciates if a time off request was made on that date"
-  }
-
-  dimension: active_on_90_following_days {
-    type: yesno
-    sql: ${TABLE}.active_on_90_following_days ;;
-    description: "a boolean that indicates if a time off request was made on the spine date or within the following 90 days"
+  dimension: requestor_to_active_ratio {
+    type: number
+    sql: ${TABLE}.ratio ;;
+    description: "The ratio of requestors to active workers on a given date for a given org"
   }
 
 #}
