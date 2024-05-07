@@ -85,15 +85,6 @@
       - Only consider tables that have a minimum of 30K MAR
   query_path: alert_queries/data_platform/fivetran_mar_delta_over_25_perc.sql
 
-- name: on_call_weekly_summary
-  owner: Trevor
-  type: query_output_to_message
-  schedule_interval: '0 11 * * 0'
-  channel: U03800LM7QD
-  message: ''
-  query_path: alert_queries/data_platform/on_call_weekly_summary.sql
-  dbt_command: "dbt seed --full-refresh -s ae_pipeline_schedule"
-
 - name: dbt_model_freshness
   owner: Trevor
   type: send_query_results
@@ -270,3 +261,12 @@
     :red-siren: Alert! These parallel payroll cycles have not been approved for the last 15 days :red-siren:
 
   query_path: alert_queries/parallel_payroll_not_approved_last_15_days.sql
+
+- name: on_call_weekly_summary
+  owner: Trevor
+  type: query_output_to_message
+  schedule_interval: '0 11 * * 0'
+  channel: C06E8Q1SF1R
+  message: ''
+  query_path: alert_queries/data_platform/on_call_weekly_summary.sql
+  dbt_command: "dbt seed --full-refresh -s ae_pipeline_schedule"
