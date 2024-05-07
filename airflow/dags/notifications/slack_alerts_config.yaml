@@ -266,7 +266,7 @@
   owner: Trevor
   type: query_output_to_message
   schedule_interval: '0 11 * * 0'
-  channel: C06E8Q1SF1R
+  channel: C06BXR86VJ7
   message: ''
   query_path: alert_queries/data_platform/on_call_weekly_summary.sql
   dbt_command: "dbt seed --full-refresh -s ae_pipeline_schedule"
