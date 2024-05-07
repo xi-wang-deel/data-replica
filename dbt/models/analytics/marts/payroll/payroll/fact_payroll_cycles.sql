@@ -39,6 +39,7 @@ gross_to_net as (
     where
         has_blocking_errors = false
         and g2n_deleted_at is null
+qualify row_number() over (partition by payroll_event_external_id order by created_at desc) = 1
 ),
 
 client_report_contracts as (
