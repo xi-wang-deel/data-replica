@@ -28,9 +28,12 @@ view: fact_payroll_cycles {
     fields: [
       payroll_event_id,
       payroll_legal_entity_id,
+      cycle_start_date,
+      cycle_end_date,
       cycle_type,
       experience_type,
-      payroll_event_type
+      payroll_event_type,
+      dim_legal_entity.legal_entity_name
     ]
   }
 
