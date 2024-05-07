@@ -67,7 +67,7 @@ final as (
 
         -- Booleans
         tr.should_not_map,
-        t.is_templated_deleted,
+        coalesce(t.is_templated_deleted, true) as is_templated_deleted,
         tr.is_template_row_deleted,
 
         -- Dates
