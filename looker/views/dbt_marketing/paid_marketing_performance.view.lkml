@@ -393,6 +393,7 @@ view: paid_marketing_performance {
       {% else %}
         ${num_platform_calculate_conversions}
       {% endif %};;
+    value_format_name: decimal_0
   }
 #}
 
