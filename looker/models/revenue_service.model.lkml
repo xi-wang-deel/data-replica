@@ -20,7 +20,7 @@ explore: revenue_service_parallel_check {
     type:  left_outer
     sql_on: ${fact_revenue_service_parallel_check.revenue_stream_id} = ${dim_revenue_stream.revenue_stream_id} ;;
     relationship: many_to_one
-    fields: [revenue_stream_id, revenue_stream, revenue_category, business_unit, new_revenue_type, new_revenue_stream]
+    fields: [revenue_stream_id, revenue_stream, revenue_category, business_unit, new_revenue_type, new_revenue_stream, dim_revenue_stream.is_manual]
   }
 
   join: fact_invoices {
