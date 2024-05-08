@@ -50,7 +50,7 @@ cum_feature_template as (
 adoption_feature_template as (
     select
         cft.date,
-        round(cft.cum_template_gp_entities/gpe.count_active_gp_entities, 4) as adoption_rate,
+        round(cft.cum_template_gp_entities / gpe.count_active_gp_entities, 4) as adoption_rate,
         'Payroll report item template' as feature_name,
         'GP entity adoption' as adoption_metric_name,
         'client' as feature_users
