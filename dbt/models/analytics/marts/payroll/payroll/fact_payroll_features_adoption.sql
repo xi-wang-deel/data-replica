@@ -33,7 +33,7 @@ active_gp_entities as (
 feature_template as (
     select
         t.template_created_at::date as template_created_date,
-        count(distinct iff(t.is_templated_deleted = false, t.payroll_legal_entity_id, null)) as count_template_gp_entities
+        count(distinct t.payroll_legal_entity_id) as count_gp_entities_template_created
     from {{ ref('int_payroll_report_template_rows') }} as t
     group by 1
 ),
@@ -41,7 +41,7 @@ feature_template as (
 cum_feature_template as (
     select
         dim_date.date,
-        sum(feature_template.count_template_gp_entities) over (order by dim_date.date) as cum_template_gp_entities
+        sum(feature_template.count_gp_entities_template_created) over (order by dim_date.date) as cum_gp_entities_template_created
     from dim_date
         left join feature_template
             on dim_date.date = feature_template.template_created_date
@@ -50,8 +50,8 @@ cum_feature_template as (
 adoption_feature_template as (
     select
         cft.date,
-        round(cft.cum_template_gp_entities / gpe.count_active_gp_entities, 4) as adoption_rate,
-        cft.cum_template_gp_entities as adoption_rate_numerator,
+        round(cft.cum_gp_entities_template_created / gpe.count_active_gp_entities, 4) as adoption_rate,
+        cft.cum_gp_entities_template_created as adoption_rate_numerator,
         gpe.count_active_gp_entities as adoption_rate_denominator,
         'Payroll report item template' as feature_name,
         'GP active entity adoption rate' as adoption_metric_name,
