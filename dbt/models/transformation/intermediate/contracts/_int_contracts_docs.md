@@ -771,6 +771,14 @@ Contract ID of contract being terminated.
 For EOR terminations, corresponds to contract where contract_type = 'eor'
 {% enddocs %}
 
+{% docs int_contract_terminations__termination_id %}
+Termination id
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_type %}
+Type of the termination
+{% enddocs %} 
+
 {% docs int_contract_terminations__contract_type_main %}
 Corresponds to contract_type_main on Contracts table ('ic' or 'eor')
 {% enddocs %}
@@ -790,6 +798,10 @@ Technical name indicating termination reason
 {% docs int_contract_terminations__termination_created_at %}
 When termination flow was created (requested)
 {% enddocs %}
+
+{% docs int_contract_terminations__termination_reason_id %}
+Id of the termination reason. Doesn't exist for eor contracts.
+{% enddocs %} 
 
 # int_employment_terms
 

@@ -238,12 +238,25 @@ final as (
         contracts.account_owner_manager_name,
 
         -- Terminations
-        contracts.termination_description,
+        contracts.termination_id,
+        contracts.termination_reason_id,
         contracts.termination_reason,
+        contracts.ic_termination_initiated_by_side,
+        contracts.termination_type,
+        contracts.termination_description,
+        contracts.hris_termination_status,
         contracts.is_contract_terminated,
         contracts.is_termination_addressable,
         contracts.termination_created_at,
         contracts.termination_updated_at,
+        contracts.ic_termination_letter_created_at,
+        contracts.ic_termination_letter_signed_at,
+        contracts.ic_termination_letter_client_signed_at,
+        contracts.ic_termination_letter_worker_signed_at,
+        contracts.hris_termination_effective_from,
+        contracts.hris_termination_desired_end_date,
+        contracts.hris_termination_last_date_of_work,
+        contracts.hris_termination_client_confirmed_at,
 
         -- Edd screenings
         contracts.latest_cdd1_status,

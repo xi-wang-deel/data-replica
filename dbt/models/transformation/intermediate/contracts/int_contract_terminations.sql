@@ -1,4 +1,4 @@
--- int_contract_terminations.sql
+--int_contract_terminations.sql
 
 {{
   config(
@@ -20,9 +20,12 @@ contracts as (
 ic_eor_and_peo as (
 
     select
+        t.contract_termination_id as termination_id,
+        t.termination_reason_id,
         t.contract_id,
         'ic' as contract_type_main,
         t.termination_reason,
+        t.termination_type,
         t.description as termination_description,
         t.is_addressable as is_termination_addressable,
         t.created_at as termination_created_at,
@@ -35,9 +38,12 @@ ic_eor_and_peo as (
     union all
 
     select
+        termination_id,
+        null as termination_reason_id,
         contract_id,
         'eor' as contract_type_main,
         initcap(replace(request_step__reason, '_', ' ')) as termination_reason,
+        type as termination_type,
         request_step__reason_detail as termination_description,
         is_addressable as is_termination_addressable,
         created_at as termination_created_at,
@@ -49,9 +55,12 @@ ic_eor_and_peo as (
     union all
 
     select
+        t.peo_employee_termination_id as termination_id,
+        null as termination_reason_id,
         c.deel_contract_id as contract_id,
         'peo' as contract_type_main,
         t.reason as termination_reason,
+        t.type as termination_type,
         null as termination_description,
         null as is_termination_addressable,
         t.created_at as termination_created_at,
@@ -66,9 +75,12 @@ ic_eor_and_peo as (
 hris_generic as (
 
     select
+        t.termination_id,
+        t.termination_reason_id,
         t.contract_id,
         c.contract_type_main,
         htr.termination_reason,
+        t.type as termination_type,
         null as termination_description,
         null as is_termination_addressable,
         t.created_at as termination_created_at,
@@ -94,9 +106,12 @@ hris_generic as (
 final as (
 
     select
+        termination_id,
+        termination_reason_id,
         contract_id,
         contract_type_main,
         termination_reason,
+        termination_type,
         termination_description,
         is_termination_addressable,
         termination_created_at,
@@ -107,9 +122,12 @@ final as (
     union all
 
     select
+        hris.termination_id,
+        hris.termination_reason_id,
         hris.contract_id,
         hris.contract_type_main,
         hris.termination_reason,
+        hris.termination_type,
         hris.termination_description,
         hris.is_termination_addressable,
         hris.termination_created_at,
