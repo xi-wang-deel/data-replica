@@ -2023,6 +2023,14 @@ models:
         description: |
           {{ doc("fact_payroll_features_adoption__adoption_rate") }}
 
+      - name: adoption_rate_denominator
+        description: |
+          {{ doc("fact_payroll_features_adoption__adoption_rate_denominator") }}
+
+      - name: adoption_rate_numerator
+        description: |
+          {{ doc("fact_payroll_features_adoption__adoption_rate_numerator") }}
+
       - name: count_active_gp_entities
         description: |
           {{ doc("fact_payroll_features_adoption__count_active_gp_entities") }}

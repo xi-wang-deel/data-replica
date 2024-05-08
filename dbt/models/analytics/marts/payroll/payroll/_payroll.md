@@ -1479,6 +1479,14 @@ Name of the metric shown in the adoption_rate column
 Value of the adoption metric shown in adoption_metric_name column
 {% enddocs %}
 
+{% docs fact_payroll_features_adoption__adoption_rate_denominator %}
+Denominator value used in adoption_rate calculation
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__adoption_rate_numerator %}
+Numerator value used in adoption_rate calculation
+{% enddocs %}
+
 {% docs fact_payroll_features_adoption__count_active_gp_entities %}
 Number of active gp entities per day. Active GP entities means the GP entity is running a global payroll cycle in the selected day.
 Last day show the actual number of active GP entities.
