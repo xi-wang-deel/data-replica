@@ -15,6 +15,7 @@ if Variable.get("is_prod", "false") != "true":  # dev env
     os.environ["DBT_PROFILES_DIR"] = "/usr/local/deel_user_files"
     os.environ["DBT_TARGET_PATH"] = "/tmp/dbt_target"
     os.environ["DBT_LOG_PATH"] = "/tmp/dbt_log"
+    os.environ["IS_PROD_AIRFLOW"] = "false"
 else:
     DBT_HOME = Variable.get("dbt_home")
     db_prefix = ""
@@ -22,6 +23,7 @@ else:
     os.environ["DBT_PROFILES_DIR"] = DBT_HOME
     os.environ["DBT_TARGET_PATH"] = "/tmp/dbt_target"
     os.environ["DBT_LOG_PATH"] = "/tmp/dbt_log"
+    os.environ["IS_PROD_AIRFLOW"] = "true"
 
 os.environ["SNOWFLAKE_ANALYTICS_DB"] = f"{db_prefix}ANALYTICS"
 os.environ["SNOWFLAKE_TRANSFORMATION_DB"] = f"{db_prefix}TRANSFORMATION"
