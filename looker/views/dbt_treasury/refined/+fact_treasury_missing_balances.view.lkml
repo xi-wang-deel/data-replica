@@ -62,6 +62,33 @@ view: +fact_treasury_missing_balances {
     sql: datediff(day, ${ref_date}, current_date()) ;;
   }
 
+  dimension: is_missing_balance {
+    type: yesno
+    group_label: "Booelans"
+    description: "Balances missing"
+    sql: iff(${balance_creation_status} = 'missing_balance',true,false) ;;
+  }
+
+  dimension: is_late_balance {
+    type: yesno
+    group_label: "Booelans"
+    description: "Balances created 7 or more days after the balance date"
+    sql: iff(${balance_creation_status} = 'balance_created_after_reference_date_after_7_or_more_days',true,false) ;;
+  }
+
+  dimension: is_missing_or_late_balance {
+    type: yesno
+    group_label: "Booelans"
+    description: "Balances missing or created 7 or more days after the balance date"
+    sql: iff(${balance_creation_status} = 'missing_balance' or ${balance_creation_status} = 'balance_created_after_reference_date_after_7_or_more_days',true,false) ;;
+  }
+
+  dimension: is_on_time_balance {
+    type: yesno
+    group_label: "Booelans"
+    description: "Balance created on time"
+    sql: iff(${balance_creation_status} != 'missing_balance' and ${balance_creation_status} != 'balance_created_after_reference_date_after_7_or_more_days',true,false) ;;
+  }
 #}
 
 #################
@@ -88,8 +115,7 @@ view: +fact_treasury_missing_balances {
     type: count_distinct
     group_label: "Count of balances"
     description: "Count of missing or late balances"
-    sql: iff(${balance_creation_status} = 'missing_balance'
-      OR ${balance_creation_status} = 'balance_created_after_reference_date_after_7_or_more_days',${balance_id_financial_account_id_date},null) ;;
+    sql: iff(${is_missing_or_late_balance} = 'Yes',${balance_id_financial_account_id_date},null) ;;
     drill_fields: [detail*]
   }
 
@@ -97,7 +123,7 @@ view: +fact_treasury_missing_balances {
     type: count_distinct
     group_label: "Count of balances"
     description: "Count of missing balances"
-    sql: iff(${balance_creation_status} = 'missing_balance',${balance_id_financial_account_id_date},null) ;;
+    sql: iff(${is_missing_balance} = 'Yes',${balance_id_financial_account_id_date},null) ;;
     drill_fields: [detail*]
   }
 
@@ -105,7 +131,7 @@ view: +fact_treasury_missing_balances {
     type: count_distinct
     group_label: "Count of balances"
     description: "Count of late balances"
-    sql: iff(${balance_creation_status} = 'balance_created_after_reference_date_after_7_or_more_days',${balance_id_financial_account_id_date},null) ;;
+    sql: iff(${is_late_balance} = 'Yes',${balance_id_financial_account_id_date},null) ;;
     drill_fields: [detail*]
   }
 
