@@ -221,6 +221,7 @@ final as (
         end as final_withdrawal_amount,
         case
             when w.is_deel_card then t.usd_amount
+            when final_withdrawal_currency = 'USD' then final_withdrawal_amount
             when p.to_currency = 'USD' then p.to_currency_amount
             when p.amount is not null then p.amount / payment_platform_conversion_live_rate
             when p.amount is null then w.initial_withdrawal_amount_usd
@@ -259,7 +260,7 @@ final as (
             when p.currency = t.currency then 0
             when t.is_provider_dlocal then p.amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(provider_live_rate, 0))
             when
-                t.provider in ('jpmorgan', 'revolut', 'paysend', 'payoneer')
+                t.provider in ('jpmorgan', 'paysend', 'payoneer')
                 then p.amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
             else 0
         end as provider_fx_spread_fee,
