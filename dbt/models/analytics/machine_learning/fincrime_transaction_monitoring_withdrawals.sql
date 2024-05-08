@@ -158,6 +158,7 @@ withdrawals as (
             on withdraw.withdrawer_profile_id = grwi.withdrawer_profile_id
     where
         withdraw.created_at >= dateadd(day, -30, current_timestamp())
+        and withdraw.purpose != 'client_refund'
 ),
 
 -- (2) Retrieve records where risky payment methods were used for the first time within the last month.
