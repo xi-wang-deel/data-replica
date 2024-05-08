@@ -274,14 +274,17 @@
 - name: cs_eor_unescalated_termination
   owner: Monika Pavlova
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_interval: '0 9,14 * * *'
   channel: C05F0U6NLJ3
   message: |
+    Your client, listed below, triggered an addressable EOR off-boarding.
+
     We couldn't find a relevant Gainsight contraction note or escalation for that EOR off-boarding.
     
     Needed actions:
-    1. Populate plan as activity into Gainsight
-    2. Reply to this message with the plan set to address this off-boarding
+    1. Review the table below to see the relevant client and termination reason 
+    2. Populate plan as activity into Gainsight
+    3. Reply to this message with the plan set to address this off-boarding
 
   query_path: alert_queries/cs_eor_unescalated_termination.sql
   slack_users_column: slack_user_id
