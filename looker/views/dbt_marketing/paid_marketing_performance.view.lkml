@@ -50,7 +50,7 @@ view: paid_marketing_performance {
 
   dimension: utm_campaign_product_category {
     group_label: "Product Category"
-    label: "UTM Campaign: Product)"
+    label: "UTM Campaign: Product"
     hidden: yes
     type: string
     sql: case when ${utm_campaign} ilike any ('%Gmobil%','%mobility%') escape '_' then 'mobility'
@@ -63,6 +63,29 @@ view: paid_marketing_performance {
           else 'general'
         end;;
   }
+
+  dimension: utm_ad_product_category {
+    group_label: "Product Category"
+    label: "UTM Content: Product"
+    hidden: yes
+    type: string
+    sql: case when ${utm_content} ilike any ('%Gmobil%','%mobility%') escape '_' then 'mobility'
+          when ${utm_content} ilike any ('%ghic%','%contractor%','%_ic_%') escape '_' then 'ic'
+            when ${utm_content} ilike any ('%gheor%','%eor%') escape '_' then 'eor'
+              when ${utm_content} like any ('%_hr_%','%hris%','%hrms%','%deelhr%') escape '_' then 'hris'
+                when ${utm_content} like any ('%_peo_%','%usp%','%ghpeo%') escape '_' then 'peo / usp'
+              when ${utm_content} like any ('%compliance%','%legal%','%_lc_%') escape '_' then 'compliance'
+            when ${utm_content} like any ('%_gp_%','%payroll%') escape '_' then'gp'
+          else 'general'
+        end;;
+  }
+
+  dimension: product_category {
+    view_label: "Marketing Contents"
+    type: string
+    sql: case when ${utm_ad_product_category} != 'general' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
+  }
+
 
 
 #marketing_contents{

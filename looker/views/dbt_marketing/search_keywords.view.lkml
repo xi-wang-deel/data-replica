@@ -44,10 +44,23 @@ view: search_keywords {
       sql: ${TABLE}."PAGE" ;;
     }
 
-  dimension: position {
-    type: number
-    sql: ${TABLE}."POSITION" ;;
-    value_format_name: decimal_2
+    dimension: position {
+      type: number
+      sql: ${TABLE}."POSITION" ;;
+      value_format_name: decimal_2
+    }
+
+  dimension: product_category {
+    type: string
+    sql: case when lower(${keyword}) ilike any ('%eor%','%employer of record%','%global hiring%','%employee of record%','%global hiring%','%hiring in%','%hire%','%hiring%') then 'eor'
+          when lower(${keyword}) ilike any ('%contractor%','%ghic%') then 'ic'
+            when lower(${keyword}) ilike any ('%payroll%','%pay%') then 'gp'
+              when lower(${keyword}) ilike any ('%mobility%','%immigration%','%visa%','%relocate%','%relocation%') then 'mobility'
+                when lower(${keyword}) ilike any ('%peo%','%professional employer organization%','%professional employee organization%') then 'peo / usp'
+              when lower(${keyword}) ilike any ('%legal%','%compliance%') then 'compliance'
+            when lower(${keyword}) ilike any ('%hr%') then 'hris
+          else 'general'
+        end;;
   }
 
     ################
