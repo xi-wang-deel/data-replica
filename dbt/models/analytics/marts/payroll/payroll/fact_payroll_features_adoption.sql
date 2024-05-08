@@ -51,6 +51,8 @@ adoption_feature_template as (
     select
         cft.date,
         round(cft.cum_template_gp_entities / gpe.count_active_gp_entities, 4) as adoption_rate,
+        cft.cum_template_gp_entities as adoption_rate_numerator,
+        gpe.count_active_gp_entities as adoption_rate_denominator,
         'Payroll report item template' as feature_name,
         'GP entity adoption' as adoption_metric_name,
         'client' as feature_users
@@ -61,10 +63,12 @@ adoption_feature_template as (
 
 /* UNION ALL FEATURES
     Right now, table only have one feature.
-    So the union all will be created when adding the second feature
+    So the union all will be created with next feature data
     Union columns should be:
         - date from dim_date
-        - adoption rate
+        - adoption_rate
+        - adoption_rate_numerator
+        - adoption_rate_denominator
         - feature_name
         - adoption_metric_name
 */
@@ -77,34 +81,30 @@ union_all_features as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['uaf.date', 'uaf.feature_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['date', 'feature_name']) }} as unique_key,
 
         -- Strings
-        uaf.feature_name,
-        uaf.adoption_metric_name,
-        uaf.feature_users,
+        feature_name,
+        adoption_metric_name,
+        feature_users,
 
         -- Numerics
-        gpe.count_active_gp_entities,
-        coalesce(cft.cum_template_gp_entities, 0) as cum_template_gp_entities,
-        coalesce(uaf.adoption_rate, 0.0000) as adoption_rate,
+        coalesce(adoption_rate, 0.0000) as adoption_rate,
+        coalesce(adoption_rate_numerator, 0.00) as adoption_rate_numerator,
+        coalesce(adoption_rate_denominator, 0.00) as adoption_rate_denominator,
 
         -- Booleans
-        uaf.date = last_day(uaf.date, 'week') as is_last_day_week,
-        uaf.date = last_day(uaf.date, 'month') as is_last_day_month,
-        uaf.date = last_day(uaf.date, 'quarter') as is_last_day_quarter,
-        uaf.date = last_day(uaf.date, 'year') as is_last_day_year,
+        date = last_day(date, 'week') as is_last_day_week,
+        date = last_day(date, 'month') as is_last_day_month,
+        date = last_day(date, 'quarter') as is_last_day_quarter,
+        date = last_day(date, 'year') as is_last_day_year,
 
         -- Dates
-        uaf.date
+        date
 
         -- Timestamps
 
-    from union_all_features as uaf
-        left join active_gp_entities as gpe
-            on uaf.date = gpe.date
-        left join cum_feature_template as cft
-            on uaf.date = cft.date
+    from union_all_features
 )
 
 select *
