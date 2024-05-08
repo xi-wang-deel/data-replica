@@ -90,8 +90,8 @@ final as (
         coalesce(uaf.adoption_rate, 0.0000) as adoption_rate,
 
         -- Booleans
-        uaf.date = last_day(uaf.date, 'month') as is_last_day_month,
         uaf.date = last_day(uaf.date, 'week') as is_last_day_week,
+        uaf.date = last_day(uaf.date, 'month') as is_last_day_month,
         uaf.date = last_day(uaf.date, 'quarter') as is_last_day_quarter,
         uaf.date = last_day(uaf.date, 'year') as is_last_day_year,
 
