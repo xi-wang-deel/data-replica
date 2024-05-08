@@ -99,6 +99,7 @@ final as (
         -- Booleans
         s.is_primary,
         s.is_converted_customer,
+        n.issue_key,
         n.is_opsf_nps_ai_response_related_to_phone_support,
         n.opsf_nps_user_turned_promoter,
 

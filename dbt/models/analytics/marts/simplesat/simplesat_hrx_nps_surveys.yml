@@ -147,6 +147,10 @@ models:
         description: |
           {{ doc("int_simplesat_cx_csat_surveys__is_converted_customer") }}
 
+      - name: issue_key
+        description: |
+          {{ doc("jira_deel_issue__key") }}
+
       - name: is_opsf_nps_ai_response_related_to_phone_support
         description: |
           {{ doc("int_jira_deel_issues__is_opsf_nps_ai_response_related_to_phone_support") }}
