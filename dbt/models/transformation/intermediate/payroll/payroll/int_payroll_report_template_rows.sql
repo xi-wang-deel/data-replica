@@ -77,9 +77,9 @@ final as (
         tr.template_row_created_at
 
     from template_rows as tr
-        left join template as t
+        inner join template as t
             on tr.payroll_report_item_template_id = t.payroll_report_item_template_id
-        left join entities as e
+        inner join entities as e
             on t.payroll_legal_entity_id = e.legal_entity_id
 )
 

@@ -36,6 +36,7 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_employment', 'payroll_report_item_templates') }}
+    where name != 'Test'
 )
 
 select *
