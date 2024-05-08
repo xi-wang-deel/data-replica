@@ -1186,6 +1186,58 @@ models:
         description: |
           {{ doc("int_contract_terminations__termination_reason") }}
 
+      - name: termination_reason_id
+        description: |
+          {{ doc("int_contract_terminations__termination_reason_id") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("int_contract_terminations__termination_type") }}
+
+      - name: termination_id
+        description: |
+          {{ doc("int_contract_terminations__termination_id") }}
+
+      - name: ic_termination_initiated_by_side
+        description: |
+          {{ doc("contract_terminations__initiated_by_side") }}
+
+      - name: ic_termination_letter_created_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_created_at") }}
+
+      - name: ic_termination_letter_signed_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_signed_at") }}
+
+      - name: ic_termination_letter_client_signed_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_client_signed_at") }}
+
+      - name: ic_termination_letter_worker_signed_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_worker_signed_at") }}
+
+      - name: hris_termination_effective_from
+        description: |
+          {{ doc("deel_public_hris_termination_details__effective_from") }}
+
+      - name: hris_termination_desired_end_date
+        description: |
+          {{ doc("deel_public_hris_termination_details__desired_end_date") }}
+
+      - name: hris_termination_last_date_of_work
+        description: |
+          {{ doc("deel_public_hris_termination_details__last_date_of_work") }}
+
+      - name: hris_termination_client_confirmed_at
+        description: |
+          {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
+
+      - name: hris_termination_status
+        description: |
+          {{ doc("deel_public_hris_termination_details__status") }}
+
       - name: termination_created_at
         description: |
           {{ doc("int_contract_terminations__termination_created_at") }}

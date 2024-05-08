@@ -7,6 +7,7 @@ include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_sales/customer_success_manager.view.lkml"
 include: "../views/dbt_postgres_rds/fact_contracts.view.lkml"
 include: "../views/dbt_zendesk/base/tickets.view.lkml"
 include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
@@ -41,6 +42,15 @@ explore: simplesat_hrx_nps_surveys {
     type: left_outer
     sql_on: ${simplesat_hrx_nps_surveys.organization_id} = ${organization.id} ;;
     relationship: many_to_one
+  }
+
+  join: customer_success_manager   {
+    view_label: "Organization"
+    from: customer_success_manager
+    type: left_outer
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
+    relationship: many_to_one
+    fields: [customer_success_manager.csm_region]
   }
 
  join: fact_contracts {

@@ -1299,6 +1299,10 @@ models:
         description: |
           {{ doc("deel_public_eor__eors_is_countersign_enabled") }}
 
+      - name: eor_is_employee_agreement_countersign_enabled
+        description: |
+          {{ doc("deel_public_eor__is_employee_agreement_countersign_enabled") }}
+
       - name: eor_payment_due_day
         description: |
           {{ doc("deel_public_eor__eors_payment_due_day") }}
@@ -4365,6 +4369,10 @@ models:
 
       - name: core_ops_country_owner_email
         description: "Core OPS Country owner email from Deel Platform - EOR -> EOR Dashboard -> Select Country -> Select EOR -> Additional Data -> Core OPS"
+
+      - name: is_employee_agreement_countersign_enabled
+        description: |
+          {{ doc("deel_public_eor__is_employee_agreement_countersign_enabled") }}
 
   - name: dim_eor_country_data
     description: |

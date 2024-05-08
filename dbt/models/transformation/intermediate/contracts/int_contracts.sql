@@ -313,6 +313,26 @@ last_contract_per_worker as (
             on c.contract_id = wp.contract_id
 ),
 
+hris_termination_fields as (
+    select
+        contract_id,
+        status as hris_termination_status,
+        -- Assign numeric values to each status for the purpose of ordering
+        case
+            when status = 'EXECUTED' then 0
+            when status = 'PENDING' then 1
+            when status = 'REQUESTED' then 2
+            else 3
+        end as status_custom_order,
+        effective_from as hris_termination_effective_from,
+        desired_end_date as hris_termination_desired_end_date,
+        last_date_of_work as hris_termination_last_date_of_work,
+        client_confirmed_at as hris_termination_client_confirmed_at
+    from {{ ref('int_hris_termination_details') }}
+    where status != 'CANCELED'
+    qualify row_number() over (partition by contract_id order by status_custom_order) = 1
+),
+
 final as (
     select
         -- IDs
@@ -520,12 +540,25 @@ final as (
         client_profiles.last_login as client_last_login_at,
 
         -- Terminations
-        ct.contract_id is not null as is_contract_terminated, -- To do: Check if status needs to be COMPLETED for EOR
+        ct.termination_id,
+        ct.termination_reason_id,
         ct.termination_reason,
+        ict.initiated_by_side as ic_termination_initiated_by_side,
+        ct.termination_type,
         ct.termination_description,
+        hrisct.hris_termination_status,
+        ct.contract_id is not null as is_contract_terminated, -- To do: Check if status needs to be COMPLETED for EOR
         ct.is_termination_addressable,
         ct.termination_created_at,
         ct.termination_updated_at,
+        ict.termination_letter_created_at as ic_termination_letter_created_at,
+        ict.termination_letter_signed_at as ic_termination_letter_signed_at,
+        ict.termination_letter_client_signed_at as ic_termination_letter_client_signed_at,
+        ict.termination_letter_worker_signed_at as ic_termination_letter_worker_signed_at,
+        hrisct.hris_termination_effective_from,
+        hrisct.hris_termination_desired_end_date,
+        hrisct.hris_termination_last_date_of_work,
+        hrisct.hris_termination_client_confirmed_at,
 
         -- Account owner
         user.name as account_owner_user_name,
@@ -633,6 +666,10 @@ final as (
             on contracts.contract_id = worker_profiles.contract_id
         left join {{ ref('int_contract_terminations') }} as ct
             on contracts.contract_id = ct.contract_id
+        left join {{ ref('int_ic_contract_terminations') }} as ict
+            on contracts.contract_id = ict.contract_id
+        left join hris_termination_fields as hrisct
+            on contracts.contract_id = hrisct.contract_id
         left join {{ ref('int_salesforce_users_daily') }} as user
             on sf_owner.account_owner_id = user.user_id and user.partition_date = user.max_partition_date
         left join {{ ref('int_salesforce_users_daily') }} as mgr

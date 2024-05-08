@@ -270,3 +270,18 @@
   message: ''
   query_path: alert_queries/data_platform/on_call_weekly_summary.sql
   dbt_command: "dbt seed --full-refresh -s ae_pipeline_schedule"
+
+- name: cs_eor_unescalated_termination
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C05F0U6NLJ3
+  message: |
+    We couldn't find a relevant Gainsight contraction note or escalation for that EOR off-boarding.
+    
+    Needed actions:
+    1. Populate plan as activity into Gainsight
+    2. Reply to this message with the plan set to address this off-boarding
+
+  query_path: alert_queries/cs_eor_unescalated_termination.sql
+  slack_users_column: slack_user_id
