@@ -497,6 +497,17 @@ view: +fact_jira_issues {
     description: "Total Time since the prospect confirmed until the ticket was resolved"
   }
 
+  dimension_group: time_from_created_to_compliance_release_date {
+    type: duration
+    intervals: [day]
+    sql_start: ${created_at_date} ;;
+    sql_end: ${ec_compliance_release_date};;
+    description: "Total Time from ticket was created to 'Compliance Release Date' Status
+    COMPSD Service Desk -
+    Source: JIRA  - customfield_14335 -
+    Business Owner: samuel.james@deel.com"
+  }
+
   dimension_group: time_from_opened_to_resolved {
     type: duration
     label: "Time from Opened to Ticket Resolved"
@@ -1382,8 +1393,7 @@ measure: count_cs_dev_tickets {
   measure: count_opsxqa_clear_explanation_yes {
     label: "Count Clear Explanation"
     group_label: "OPS Feedback - OpsX QA"
-    type: count_distinct
-    sql:  ${opsxqa_clear_explanation} ;;
+    type: count
     filters: {
       field: opsxqa_clear_explanation
       value: "Yes"
@@ -1405,8 +1415,7 @@ measure: count_cs_dev_tickets {
   measure: count_opsxqa_expectations_yes {
     label: "Count Clear Expectations"
     group_label: "OPS Feedback - OpsX QA"
-    type: count_distinct
-    sql:  ${opsxqa_expectations} ;;
+    type: count
     filters: {
       field: opsxqa_expectations
       value: "Yes"
@@ -1428,8 +1437,7 @@ measure: count_cs_dev_tickets {
   measure: count_opsxqa_empathy_yes {
     label: "Count Positive Empathy"
     group_label: "OPS Feedback - OpsX QA"
-    type: count_distinct
-    sql:  ${opsxqa_empathy} ;;
+    type: count
     filters: {
       field: opsxqa_empathy
       value: "Yes"
@@ -1451,8 +1459,7 @@ measure: count_cs_dev_tickets {
   measure: count_opsxqa_tone_of_voice_yes {
     label: "Count Correct Tone of Voice"
     group_label: "OPS Feedback - OpsX QA"
-    type: count_distinct
-    sql:  ${opsxqa_tone_of_voice} ;;
+    type: count
     filters: {
       field: opsxqa_tone_of_voice
       value: "Yes"
@@ -1474,8 +1481,7 @@ measure: count_cs_dev_tickets {
   measure: count_opsxqa_record_keeping_yes {
     label: "Count Correct Record Keeping/Documentation"
     group_label: "OPS Feedback - OpsX QA"
-    type: count_distinct
-    sql:  ${opsxqa_record_keeping} ;;
+    type: count
     filters: {
       field: opsxqa_record_keeping
       value: "Yes"
@@ -1497,8 +1503,7 @@ measure: count_cs_dev_tickets {
   measure: count_opsxqa_broken_process_no {
     label: "Count No Broken Processes"
     group_label: "OPS Feedback - OpsX QA"
-    type: count_distinct
-    sql:  ${opsxqa_broken_process} ;;
+    type: count
     filters: {
       field: opsxqa_broken_process
       value: "No"
@@ -1981,9 +1986,9 @@ measure: count_cs_dev_tickets {
       label: "Hours since last update"
       group_label: "Time since last update"
       value_format: "0.0"
-      sql: datediff('minute', greatest(${last_field_update_date_raw},${last_comment_date_raw}), coalesce(${resolved_at_raw},CURRENT_TIMESTAMP::TIMESTAMP))/60 ;;
+      sql: datediff('minute', greatest(${last_field_update_date_raw},${last_comment_date_raw}), CURRENT_TIMESTAMP::TIMESTAMP)/60 ;;
       drill_fields: [issue_detail*]
-      description: "Hours since last issue update - last field update or comment."
+      description: "Hours since last issue update - last field update or comment. This field mimics the last update timestamp indicated in the ticket."
     }
 
     dimension: days_since_last_update {
@@ -1991,9 +1996,9 @@ measure: count_cs_dev_tickets {
       label: "Days since last update"
       group_label: "Time since last update"
       value_format: "0.0"
-      sql: datediff('hour', greatest(${last_field_update_date_raw},${last_comment_date_raw}), coalesce(${resolved_at_raw},CURRENT_TIMESTAMP::TIMESTAMP))/24 ;;
+      sql: datediff('hour', greatest(${last_field_update_date_raw},${last_comment_date_raw}), CURRENT_TIMESTAMP::TIMESTAMP)/24 ;;
       drill_fields: [issue_detail*]
-      description: "Days since last issue update - last field update or comment."
+      description: "Days since last issue update - last field update or comment. This field mimics the last update timestamp indicated in the ticket."
     }
 
     measure: avg_hours_since_last_update {
@@ -2034,6 +2039,30 @@ measure: count_cs_dev_tickets {
       sql: median(${days_since_last_update}) ;;
       drill_fields: [issue_detail*]
       description: "Median days elapsed since the last update in Issue(last field update or comment)"
+    }
+
+
+      ### TIME FROM New TO Compliance Release Date ###
+
+
+    measure: avg_days_between_created_and_compliance_release {
+      type: average
+      label: "Average days between Created & Compliance Release"
+      group_label: "Time between Created & Compliance Release"
+      value_format: "0.0"
+      sql: ${days_time_from_created_to_compliance_release_date} ;;
+      drill_fields: [issue_detail*]
+      description: "Average days elapsed between the ticket was created and the indicated Compliance Release Date"
+    }
+
+    measure: median_days_between_created_and_compliance_release {
+      type: number
+      label: "Median days between Created & Compliance Release"
+      group_label: "Time between Created & Compliance Release"
+      value_format: "0.0"
+      sql: median(${days_time_from_created_to_compliance_release_date}) ;;
+      drill_fields: [issue_detail*]
+      description: "Median days elapsed between the ticket was created and the indicated Compliance Release Date"
     }
 
 #}
