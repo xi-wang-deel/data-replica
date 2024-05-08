@@ -65,6 +65,7 @@ with DAG(
                 "account_usage_query_history",
                 "warehouses",
                 "users",  # TODO: Added because we have lots of users and it should be reduced before removing it
+                "roles",  # TODO: Added because we have lots of roles and timing out
             ]:
                 load_data = SnowflakeOperator(
                     task_id=f"ingest_{archive_type}_{grant_type}",
