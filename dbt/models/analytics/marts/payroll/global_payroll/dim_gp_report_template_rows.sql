@@ -1,4 +1,4 @@
--- dim_gp_report_template_rows
+-- dim_gp_report_template_rows.sql
 
 {{ config(
     materialized = 'table',
