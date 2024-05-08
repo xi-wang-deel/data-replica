@@ -13,7 +13,7 @@ with final as (
         -- IDs
         id as payroll_event_bulk_update_log_id,
         payroll_event_id,
-        uploaded_by::string as uploaded_by,
+        uploaded_by::string as uploader_id,
 
         -- Strings
         replace(uploaded_data['fileName'], '"', '') as file_name_uploaded,

@@ -812,7 +812,7 @@ Reference to payroll event model
 Name of the file uploaded in the payroll report bulk edit flow
 {% enddocs %}
 
-{% docs stg_deel_employment__payroll_event_bulk_update_log__uploaded_by %}
+{% docs stg_deel_employment__payroll_event_bulk_update_log__uploader_id %}
 Client user ID  
 {% enddocs %}
 

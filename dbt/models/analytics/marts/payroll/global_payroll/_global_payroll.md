@@ -538,7 +538,7 @@ Reference to payroll event model
 Name of the file uploaded in the payroll report bulk edit flow
 {% enddocs %}
 
-{% docs fact_gp_payroll_event_bulk_update__uploaded_by %}
+{% docs fact_gp_payroll_event_bulk_update__uploader_id %}
 Client user ID
 {% enddocs %}
 

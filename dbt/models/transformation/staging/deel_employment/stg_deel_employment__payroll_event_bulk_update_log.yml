@@ -25,9 +25,9 @@ models:
         description: |
           {{ doc("stg_deel_employment__payroll_event_bulk_update_log__file_name_uploaded") }}
 
-      - name: uploaded_by
+      - name: uploader_id
         description: |
-          {{ doc("stg_deel_employment__payroll_event_bulk_update_log__uploaded_by") }}
+          {{ doc("stg_deel_employment__payroll_event_bulk_update_log__uploader_id") }}
 
       - name: created_at
         description: |

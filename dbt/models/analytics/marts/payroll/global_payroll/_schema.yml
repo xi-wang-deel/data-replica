@@ -980,9 +980,9 @@ models:
         description: |
           {{ doc("fact_gp_payroll_event_bulk_update__file_name_uploaded") }}
 
-      - name: uploaded_by
+      - name: uploader_id
         description: |
-          {{ doc("fact_gp_payroll_event_bulk_update__uploaded_by") }}
+          {{ doc("fact_gp_payroll_event_bulk_update__uploader_id") }}
 
       - name: created_at
         description: |

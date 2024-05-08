@@ -13,7 +13,7 @@ with final as (
         -- IDs
         payroll_event_bulk_update_log_id,
         payroll_event_id,
-        uploaded_by,
+        uploader_id,
 
         -- Strings
         file_name_uploaded,
