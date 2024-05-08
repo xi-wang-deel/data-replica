@@ -8,12 +8,7 @@
     tags = ['hourly']
 ) }}
 
-with template_rows as (
-    select *
-    from {{ ref('int_gp_report_template_rows') }}
-),
-
-final as (
+with final as (
     select
         -- IDs
         payroll_report_item_template_row_id,
@@ -45,7 +40,7 @@ final as (
         template_row_created_at,
         template_deleted_at
 
-    from template_rows
+    from {{ ref('int_gp_report_template_rows') }}
 )
 
 select *
