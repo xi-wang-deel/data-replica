@@ -10,7 +10,7 @@
 
 with template_rows as (
     select *
-    from {{ ref('int_payroll_report_template_rows') }}
+    from {{ ref('int_gp_report_template_rows') }}
 ),
 
 final as (
