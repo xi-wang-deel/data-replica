@@ -54,7 +54,7 @@ adoption_feature_template as (
         cft.cum_template_gp_entities as adoption_rate_numerator,
         gpe.count_active_gp_entities as adoption_rate_denominator,
         'Payroll report item template' as feature_name,
-        'GP entity adoption' as adoption_metric_name,
+        'GP active entity adoption rate' as adoption_metric_name,
         'client' as feature_users
     from cum_feature_template as cft
         left join active_gp_entities as gpe
