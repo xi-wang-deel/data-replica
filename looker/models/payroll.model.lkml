@@ -713,7 +713,7 @@ explore: fact_payroll_cycles {
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payment_requests.payroll_event_id} ;;
-    fields: [fact_payment_requests.count_packages]
+    fields: [fact_payment_requests.count_packages, fact_payment_requests.package_id]
   }
 
   join: dim_gp_client_input_files {
