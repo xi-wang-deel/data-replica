@@ -73,6 +73,9 @@ jira_tickets as (
         project_key,
         case
             when gm_request_type is null then 'other'
+            when gm_request_type = 'WAV' then 'Document Review'
+            when gm_request_type = 'VIA' then 'Assessment'
+            when gm_request_type = 'Visa To Do' then 'Application'
             else lower(gm_request_type)
         end as process,
         created_at,
@@ -90,6 +93,32 @@ jira_tickets as (
         and created_at >= '2023-03-13'
 ),
 
+processes as (
+    select
+        process.process_id,
+        contracts.contract_id,
+        cases.applicant_id,
+        profile.name as agent_name,
+        profile.email as agent_email,
+        lower(process.process_status_name) as status,
+        case
+            when process.process_type_name = 'WORK_AUTHORIZATION_VERIFICATION' then 'Document Review'
+            when process.process_type_name = 'VISA_IMMIGRATION_ASSESSMENT' then 'Assessment'
+            when process.process_type_name = 'VISA_APPLICATION' then 'Application'
+        end as process_type,
+        process.created_at,
+        process.closed_at,
+        concat('https://admin.deel.network/mobility/case-management/cases/', cases.case_id) as ticket_url
+    from
+        {{ ref('deel_mobility_processes') }} as process
+        left join {{ ref('deel_mobility_cases') }} as cases
+            on process.case_id = cases.case_id
+        left join {{ ref('dim_profile') }} as profile
+            on process.gm_agent_id::varchar = profile.profile_id::varchar
+        left join {{ ref('dim_contracts') }} as contracts
+            on cases.contract_oid = contracts.contract_oid
+),
+
 final as (
     select
         cast(id as string) as id,
@@ -98,7 +127,7 @@ final as (
         agent_name,
         agent_email,
         'platform' as type,
-        'wav' as process,
+        'Document Review' as process,
         null as project_key,
         ticket_url,
         status,
@@ -116,7 +145,7 @@ final as (
         agent_name,
         agent_email,
         'platform' as type,
-        'via' as process,
+        'Assessment' as process,
         null as project_key,
         ticket_url,
         status,
@@ -134,7 +163,7 @@ final as (
         agent_name,
         agent_email,
         'platform' as type,
-        'visa' as process,
+        'Application' as process,
         null as project_key,
         ticket_url,
         status,
@@ -160,6 +189,25 @@ final as (
         cast(created_at as date) as created_date,
         cast(close_date as date) as close_date
     from jira_tickets
+
+    union
+
+    select
+        cast(process_id as string) as process_id,
+        applicant_id,
+        contract_id,
+        agent_name,
+        agent_email,
+        'cases' as type,
+        process_type,
+        null as project_key,
+        ticket_url,
+        status,
+        null as reporter_name,
+        cast(created_at as date) as created_date,
+        cast(closed_at as date) as close_date
+    from
+        processes
 )
 
 select
