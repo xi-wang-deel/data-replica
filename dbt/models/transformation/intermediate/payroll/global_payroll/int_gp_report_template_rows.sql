@@ -1,4 +1,4 @@
--- int_payroll_report_template_rows.sql
+-- int_gp_report_template_rows.sql
 
 {{
   config(
