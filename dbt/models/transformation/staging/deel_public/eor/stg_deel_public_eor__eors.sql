@@ -52,6 +52,7 @@ with final as (
         is_countersign_enabled,
         is_auto_quote_validation_enabled,
         isdeel = true or isaffiliate = true as is_deel_or_affiliate,
+        is_employee_agreement_countersign_enabled,
 
         -- Dates
         paymentdueday as payment_due_day,

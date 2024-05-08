@@ -67,6 +67,7 @@ with final as (
         is_invoice_breakdown_enabled,
         is_countersign_enabled,
         is_auto_quote_validation_enabled,
+        is_employee_agreement_countersign_enabled,
 
         -- Timestamps
         auto_quote_validation_enabled_at
