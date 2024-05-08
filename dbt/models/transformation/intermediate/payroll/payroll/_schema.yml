@@ -763,6 +763,10 @@ models:
         description: |
           {{ doc("int_payroll_report_template_rows__template_row_created_at") }}
 
+      - name: template_deleted_at
+        description: |
+          {{ doc("int_payroll_report_template_rows__template_deleted_at") }}          
+
       - name: legal_entity_name
         description: |
           {{ doc("int_payroll_report_template_rows__legal_entity_name") }}

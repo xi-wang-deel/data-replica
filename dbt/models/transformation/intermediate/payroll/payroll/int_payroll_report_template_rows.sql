@@ -30,7 +30,8 @@ template as (
         header_position,
         header_rows,
         is_templated_deleted,
-        template_created_at
+        template_created_at,
+        template_deleted_at
     from {{ ref('stg_deel_employment__payroll_report_item_templates') }}
 ),
 
@@ -74,7 +75,8 @@ final as (
 
         -- Timestamps
         t.template_created_at,
-        tr.template_row_created_at
+        tr.template_row_created_at,
+        t.template_deleted_at
 
     from template_rows as tr
         inner join template as t

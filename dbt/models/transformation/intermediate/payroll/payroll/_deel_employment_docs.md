@@ -427,6 +427,10 @@ Template creation date
 Template last update date
 {% enddocs %}
 
+{% docs int_payroll_report_template_rows__template_deleted_at %}
+Template deletion date
+{% enddocs %}
+
 {% docs int_payroll_report_template_rows__organization_id %}
 Reference to organization model
 {% enddocs %}

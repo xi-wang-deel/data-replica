@@ -1469,6 +1469,10 @@ Template creation date
 Template last update date
 {% enddocs %}
 
+{% docs dim_payroll_report_template_rows__template_deleted_at %}
+Template deletion date
+{% enddocs %}
+
 # fact_payroll_features_adoption
 
 {% docs fact_payroll_features_adoption__adoption_metric_name %}

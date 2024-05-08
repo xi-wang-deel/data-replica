@@ -794,6 +794,10 @@ Timestamp to identify when the lines were ingested at the snowflake using Fivetr
 Template last update date
 {% enddocs %}
 
+{% docs stg_deel_employment__payroll_report_item_templates__template_deleted_at %}
+Template deletion date
+{% enddocs %}
+
 # stg_deel_employment__payroll_event_bulk_update_log
 
 {% docs stg_deel_employment__payroll_event_bulk_update_log__payroll_event_bulk_update_log_id %}

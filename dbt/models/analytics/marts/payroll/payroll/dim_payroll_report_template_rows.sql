@@ -42,7 +42,8 @@ final as (
 
         -- Timestamps
         template_created_at,
-        template_row_created_at
+        template_row_created_at,
+        template_deleted_at
 
     from template_rows
 )

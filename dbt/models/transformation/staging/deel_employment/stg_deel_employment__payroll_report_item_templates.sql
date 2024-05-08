@@ -31,7 +31,8 @@ with final as (
         -- Timestamps
         created_at as template_created_at,
         updated_at as template_updated_at,
-        _fivetran_synced::timestamp_ntz as record_synced_at
+
+        iff(_fivetran_deleted, _fivetran_synced::timestamp_ntz, null) as template_deleted_at
 
         -- Semi-structured data
 

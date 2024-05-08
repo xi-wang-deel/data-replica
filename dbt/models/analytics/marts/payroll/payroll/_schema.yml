@@ -1994,6 +1994,10 @@ models:
         description: |
           {{ doc("dim_payroll_report_template_rows__template_created_at") }}
 
+      - name: template_deleted_at
+        description: |
+          {{ doc("dim_payroll_report_template_rows__template_deleted_at") }}
+
       - name: template_row_created_at
         description: |
           {{ doc("dim_payroll_report_template_rows__template_row_created_at") }}
