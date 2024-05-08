@@ -3,6 +3,7 @@
 {{ config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    unique_key = 'payroll_event_bulk_update_log_id',
     schema = 'payroll',
     tags = ['hourly']
 ) }}
