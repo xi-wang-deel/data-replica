@@ -16,6 +16,7 @@ with final as (
         uploaded_by::string as uploaded_by,
 
         -- Strings
+        replace(uploaded_data['fileName'], '"', '') as file_name_uploaded,
 
         -- Numerics
 
@@ -24,10 +25,9 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
+        created_at
 
         -- Semi-structured data
-        replace(uploaded_data['fileName'], '"', '') as file_name_uploaded
 
     from {{ source('deel_employment', 'payroll_event_bulk_update_log') }}
     where _fivetran_deleted = false
