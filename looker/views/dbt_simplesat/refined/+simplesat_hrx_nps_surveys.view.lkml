@@ -137,6 +137,14 @@ view: +simplesat_hrx_nps_surveys {
     description: " Custom Survey Name by Step Order. Possible values: Onboarding, First Pay , 6 Months, 12 Months, Offboarding or Not Assigned"
   }
 
+  dimension: issue_key {
+    label: "Jira Link"
+    type: string
+    sql: ${TABLE}.issue_key  ;;
+    html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+    description: "JIRA Issue Hyperlink"
+  }
+
 
 #}
 
