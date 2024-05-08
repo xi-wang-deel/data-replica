@@ -34,7 +34,7 @@ feature_template as (
     select
         t.template_created_at::date as template_created_date,
         count(distinct t.payroll_legal_entity_id) as count_gp_entities_template_created
-    from {{ ref('int_payroll_report_template_rows') }} as t
+    from {{ ref('int_gp_report_template_rows') }} as t
     group by 1
 ),
 
