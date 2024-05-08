@@ -1398,3 +1398,156 @@ The time the Deel G2N generation task started executing, can be used to track th
 {% docs fact_g2n_generation__g2n_generation_started_at %}
 The time the Deel G2N generation task finished executing, can be used to track the time it took to complete the task
 {% enddocs %}
+
+# fact_payroll_features_adoption
+
+{% docs fact_payroll_features_adoption__adoption_metric_name %}
+Name of the metric shown in the adoption_rate column 
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__adoption_rate %}
+Value of the adoption metric shown in adoption_metric_name column
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__adoption_rate_denominator %}
+Denominator value used in adoption_rate calculation
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__adoption_rate_numerator %}
+Numerator value used in adoption_rate calculation
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__count_active_gp_entities %}
+Number of active gp entities per day. Active GP entities means the GP entity is running a global payroll cycle in the selected day.
+Last day show the actual number of active GP entities.
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__cum_template_gp_entities %}
+Cumulative number of gp entities with at least one payroll report template created. Feature name: Payroll report item template
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__date %}
+The date value (calendar date)
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__feature_name %}
+Name of the feature
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__feature_users %}
+Users who are affected by the feature. They can be external users, e.g. customers, or internal users, e.g. PRMs
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__is_last_day_month %}
+TRUE if the date is the last day of the respective month
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__is_last_day_quarter %}
+TRUE if the date is the last day of the respective quarter
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__is_last_day_week %}
+TRUE if the date is the last day of the respective week
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__is_last_day_year %}
+TRUE if the date is the last day of the respective year
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__unique_key %}
+Table PK. Concat of date and feature name
+{% enddocs %}
+
+# dim_payroll_report_columns
+
+{% docs dim_payroll_report_columns__payroll_legal_entity_id %}
+Reference to legal entity model
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__payroll_report_column_id %}
+Table PK
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__appears_on_g2n %}
+Whether this column can appear on G2N or not
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__can_be_recurring %}
+Indicates can item be recurring
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__client_payroll_report_label %}
+Will replace label on client report if provided
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__countries %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__description %}
+Item description
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__employer_cost_type %}
+Embedded Payroll Funding Breakdown Employer Cost Type
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_added_to_employer_cost %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_adjustable %}
+Whether this column is adjustable or not
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_client_enabled %}
+Specify if adjustment can be requested by client for off-cycle payment
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_deel_enabled %}
+Specify if adjustment can be enabled by deel-admin for off-cycle payment
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_global %}
+Whether this column is system generated or not
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_included_in_g2n_report %}
+Indicates if column should be included in the Deel G2N report file
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_supported_in_payroll_report %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__item_order %}
+Item order in report hierarchy
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__label %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__system_name %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__tooltip %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__type %}
+Report type
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__unit_of_measure %}
+Unit measure of the payroll report column
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__created_at %}
+Payroll report column creation date
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__updated_at %}
+Payroll report column last update date
+{% enddocs %}

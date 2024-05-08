@@ -1917,3 +1917,176 @@ models:
       - name: g2n_generation_started_at
         description: |
           {{ doc("fact_g2n_generation__g2n_generation_started_at") }}
+
+  - name: fact_payroll_features_adoption
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Table to register daily adoption rate for selected GP features. 
+        The table identifies the feature, users of the feature, name of the metric and the metric itself per day 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_payroll_features_adoption__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: adoption_metric_name
+        description: |
+          {{ doc("fact_payroll_features_adoption__adoption_metric_name") }}
+
+      - name: adoption_rate
+        description: |
+          {{ doc("fact_payroll_features_adoption__adoption_rate") }}
+
+      - name: adoption_rate_denominator
+        description: |
+          {{ doc("fact_payroll_features_adoption__adoption_rate_denominator") }}
+
+      - name: adoption_rate_numerator
+        description: |
+          {{ doc("fact_payroll_features_adoption__adoption_rate_numerator") }}
+
+      - name: count_active_gp_entities
+        description: |
+          {{ doc("fact_payroll_features_adoption__count_active_gp_entities") }}
+
+      - name: cum_template_gp_entities
+        description: |
+          {{ doc("fact_payroll_features_adoption__cum_template_gp_entities") }}
+
+      - name: date
+        description: |
+          {{ doc("fact_payroll_features_adoption__date") }}
+
+      - name: feature_name
+        description: |
+          {{ doc("fact_payroll_features_adoption__feature_name") }}
+
+      - name: feature_users
+        description: |
+          {{ doc("fact_payroll_features_adoption__feature_users") }}
+
+      - name: is_last_day_month
+        description: |
+          {{ doc("fact_payroll_features_adoption__is_last_day_month") }}
+
+      - name: is_last_day_quarter
+        description: |
+          {{ doc("fact_payroll_features_adoption__is_last_day_quarter") }}
+
+      - name: is_last_day_week
+        description: |
+          {{ doc("fact_payroll_features_adoption__is_last_day_week") }}
+
+      - name: is_last_day_year
+        description: |
+          {{ doc("fact_payroll_features_adoption__is_last_day_year") }}
+
+  - name: dim_payroll_report_columns
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Table with payroll report column dimensions
+
+    columns:
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("dim_payroll_report_columns__payroll_report_column_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("dim_payroll_report_columns__payroll_legal_entity_id") }}
+
+      - name: appears_on_g2n
+        description: |
+          {{ doc("dim_payroll_report_columns__appears_on_g2n") }}
+
+      - name: can_be_recurring
+        description: |
+          {{ doc("dim_payroll_report_columns__can_be_recurring") }}
+
+      - name: client_payroll_report_label
+        description: |
+          {{ doc("dim_payroll_report_columns__client_payroll_report_label") }}
+
+      - name: countries
+        description: |
+          {{ doc("dim_payroll_report_columns__countries") }}
+
+      - name: description
+        description: |
+          {{ doc("dim_payroll_report_columns__description") }}
+
+      - name: employer_cost_type
+        description: |
+          {{ doc("dim_payroll_report_columns__employer_cost_type") }}
+
+      - name: is_added_to_employer_cost
+        description: |
+          {{ doc("dim_payroll_report_columns__is_added_to_employer_cost") }}
+
+      - name: is_adjustable
+        description: |
+          {{ doc("dim_payroll_report_columns__is_adjustable") }}
+
+      - name: is_client_enabled
+        description: |
+          {{ doc("dim_payroll_report_columns__is_client_enabled") }}
+
+      - name: is_deel_enabled
+        description: |
+          {{ doc("dim_payroll_report_columns__is_deel_enabled") }}
+
+      - name: is_global
+        description: |
+          {{ doc("dim_payroll_report_columns__is_global") }}
+
+      - name: is_included_in_g2n_report
+        description: |
+          {{ doc("dim_payroll_report_columns__is_included_in_g2n_report") }}
+
+      - name: is_supported_in_payroll_report
+        description: |
+          {{ doc("dim_payroll_report_columns__is_supported_in_payroll_report") }}
+
+      - name: item_order
+        description: |
+          {{ doc("dim_payroll_report_columns__item_order") }}
+
+      - name: label
+        description: |
+          {{ doc("dim_payroll_report_columns__label") }}
+
+      - name: system_name
+        description: |
+          {{ doc("dim_payroll_report_columns__system_name") }}
+
+      - name: tooltip
+        description: |
+          {{ doc("dim_payroll_report_columns__tooltip") }}
+
+      - name: type
+        description: |
+          {{ doc("dim_payroll_report_columns__type") }}
+
+      - name: unit_of_measure
+        description: |
+          {{ doc("dim_payroll_report_columns__unit_of_measure") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_payroll_report_columns__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_payroll_report_columns__updated_at") }}
