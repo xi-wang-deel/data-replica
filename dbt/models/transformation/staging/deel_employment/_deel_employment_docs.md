@@ -793,3 +793,25 @@ Timestamp to identify when the lines were ingested at the snowflake using Fivetr
 {% docs stg_deel_employment__payroll_report_item_templates__template_updated_at %}
 Template last update date
 {% enddocs %}
+
+# stg_deel_employment__payroll_event_bulk_update_log
+
+{% docs stg_deel_employment__payroll_event_bulk_update_log__payroll_event_bulk_update_log_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_event_bulk_update_log__payroll_event_id %}
+Reference to payroll event model 
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_event_bulk_update_log__file_name_uploaded %}
+Name of the file uploaded in the payroll report bulk edit flow
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_event_bulk_update_log__uploaded_by %}
+Client user ID  
+{% enddocs %}
+
+{% docs stg_deel_employment__payroll_event_bulk_update_log__created_at %}
+Timestamp of when the payroll report volume was uploaded by the client
+{% enddocs %}

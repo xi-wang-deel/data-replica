@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_event_bulk_update_log
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Global Payroll - Experience
+        
+        Staging model replicating data from the source employment.payroll_event_bulk_update_log in PostgreSQL 
+
+    columns:
+      - name: payroll_event_bulk_update_log_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_bulk_update_log__payroll_event_bulk_update_log_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_bulk_update_log__payroll_event_id") }}
+
+      - name: file_name_uploaded
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_bulk_update_log__file_name_uploaded") }}
+
+      - name: uploaded_by
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_bulk_update_log__uploaded_by") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_bulk_update_log__created_at") }}
