@@ -3,7 +3,9 @@ This framework enables data folks to create and own slack alerts. It depends on 
 Currently, there are two types of slack alerts. 
 
 - `send_query_results` - this runs the query and sends the results of a query to the given channel in `.csv` format. It will always send the results when it runs. if the query has no results, the alert won't be sent, but you can be sure that it did run by checking the DAG in airflow. 
+  - Note, we have a functionality to *dynamically tag slack users* in a `cc:` section of the Slack message. You can include a column in the query output for `slack_user_id`, then specify that column naming for the `slack_users_column:` argument in the `slack_alerts_config.yml`. The alert will aggregate all unique values to a list and format properly to apply Slack tags for each user. This list of users will be appended to the alert message as a `cc: @user1, @user2`.
 - `send_if_true` - this expects a query that returns a boolean and fires the alert if the results are true and does nothing if the query returns false.
+- `query_output_to_message` - this type will output a Slack message that contains ONLY the value of a SQL query output. No message is included, however you can dynamically send custom messaging through SELECT statements.
 
 ## alert config
 To create an alert, update `data/airflow/dags/notifications/slack_alerts_config.yaml` with your alert parameters. Below is an example of a slack alert parameters.
