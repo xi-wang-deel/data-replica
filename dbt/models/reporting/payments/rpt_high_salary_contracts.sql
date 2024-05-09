@@ -66,7 +66,7 @@ gp_contracts as (
         ec.employment_country,
         'global_payroll' as contract_type,
         ec.contract_status,
-        iff(et.scale = 'YEAR', et.rate / forex.fx, (et.rate / forex.fx) * 12) as annual_rate_usd,
+        iff(et.scale = 'annual', et.rate / forex.fx, (et.rate / forex.fx) * 12) as annual_rate_usd,
         ec.created_at,
         et.effective_date,
         ec.admin_dash_link
@@ -81,7 +81,7 @@ gp_contracts as (
     where
         emp.employment_status = 'ACTIVE'
         and et.status = 'ACTIVE'
-        and et.scale in ('YEAR', 'MONTH')
+        and et.scale in ('annual', 'monthly')
         and ec.organization_name not ilike ('%Deel%')
         and emp.gp_contract_id is not null
         and annual_rate_usd > 300000
