@@ -5,7 +5,7 @@ import logging
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
-# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from fivetran_provider_async.operators import FivetranOperator
 
 from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
@@ -25,7 +25,6 @@ from deel_custom_packages.utils.snowflake_utils import (
     drop_table,
 )
 from configs.customer_support import TABLES
-from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
 """
 To rerun a given ticket set var zendesk_api_rerun_ticket_id.
@@ -89,21 +88,12 @@ zd_audits = ZendeskApiOperator(
     dag=dag,
 )
 
-# stage_audits = SnowflakeOperator(
-#     task_id="stage_audits_api",
-#     snowflake_conn_id="snowflake_load_conn",
-#     sql="{{ task_instance.xcom_pull(task_ids='zd_audits.fetch_audit_history') }}",
-#     execution_timeout=timedelta(minutes=60),
-#     task_group=zd_audit_group,
-#     dag=dag,
-# )
-
-stage_audits = CustomSnowflakeOperator(
+stage_audits = SnowflakeOperator(
     task_id="stage_audits_api",
-    script_type="xcom",
-    sql="zd_audits.fetch_audit_history",
-    task_group=zd_audit_group,
+    snowflake_conn_id="snowflake_load_conn",
+    sql="{{ task_instance.xcom_pull(task_ids='zd_audits.fetch_audit_history') }}",
     execution_timeout=timedelta(minutes=60),
+    task_group=zd_audit_group,
     dag=dag,
 )
 
@@ -116,24 +106,14 @@ zd_jira_links = ZendeskApiOperator(
     dag=dag,
 )
 
-# stage_links = SnowflakeOperator(
-#     task_id="stage_links_api",
-#     execution_timeout=timedelta(minutes=60),
-#     snowflake_conn_id="snowflake_load_conn",
-#     sql="{{ task_instance.xcom_pull(task_ids='zd_links.fetch_jira_links') }}",
-#     task_group=zd_link_group,
-#     dag=dag,
-# )
-
-stage_links = CustomSnowflakeOperator(
+stage_links = SnowflakeOperator(
     task_id="stage_links_api",
-    script_type="xcom",
-    sql="zd_links.fetch_jira_links",
-    task_group=zd_link_group,
     execution_timeout=timedelta(minutes=60),
+    snowflake_conn_id="snowflake_load_conn",
+    sql="{{ task_instance.xcom_pull(task_ids='zd_links.fetch_jira_links') }}",
+    task_group=zd_link_group,
     dag=dag,
 )
-
 
 zd_metric_events = ZendeskApiOperator(
     task_id="fetch_metric_events",
@@ -143,22 +123,13 @@ zd_metric_events = ZendeskApiOperator(
     dag=dag,
 )
 
-# stage_metric_events = SnowflakeOperator(
-#     task_id="stage_metric_events",
-#     execution_timeout=timedelta(minutes=60),
-#     snowflake_conn_id="snowflake_load_conn",
-#     sql="{{ task_instance.xcom_pull(task_ids='zd_metric_events.fetch_metric_events') "
-#     "}}",
-#     task_group=zd_metric_events_group,
-#     dag=dag,
-# )
-
-stage_metric_events = CustomSnowflakeOperator(
+stage_metric_events = SnowflakeOperator(
     task_id="stage_metric_events",
-    script_type="xcom",
-    sql="zd_metric_events.fetch_metric_events",
-    task_group=zd_metric_events_group,
     execution_timeout=timedelta(minutes=60),
+    snowflake_conn_id="snowflake_load_conn",
+    sql="{{ task_instance.xcom_pull(task_ids='zd_metric_events.fetch_metric_events') "
+    "}}",
+    task_group=zd_metric_events_group,
     dag=dag,
 )
 
@@ -169,23 +140,15 @@ call_playvox = PlayvoxOperator(
     dag=dag,
 )
 
-# stage_playvox = SnowflakeOperator(
-#     task_id="stage_playvox_data",
-#     execution_timeout=timedelta(minutes=60),
-#     snowflake_conn_id="snowflake_load_conn",
-#     sql="{{ task_instance.xcom_pull(task_ids='playvox.fetch_playvox_data') }}",
-#     task_group=playvox_group,
-#     dag=dag,
-# )
-
-stage_playvox = CustomSnowflakeOperator(
+stage_playvox = SnowflakeOperator(
     task_id="stage_playvox_data",
-    script_type="xcom",
-    sql="playvox.fetch_playvox_data",
-    task_group=playvox_group,
     execution_timeout=timedelta(minutes=60),
+    snowflake_conn_id="snowflake_load_conn",
+    sql="{{ task_instance.xcom_pull(task_ids='playvox.fetch_playvox_data') }}",
+    task_group=playvox_group,
     dag=dag,
 )
+
 
 tags = " tag:".join(
     ["zendesk_support", "zendesk_api_audits", "zendesk_api_links", "playvox"]
