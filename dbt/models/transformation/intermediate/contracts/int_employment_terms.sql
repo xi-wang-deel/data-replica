@@ -249,6 +249,9 @@ employment_terms as (
             on aet.contract_oid = c.contract_oid
         left join hris_employments as he
             on aet.contract_oid = he.contract_oid
+
+    --removing 2 duplicates cases. Duplication caused by missing contract.hris_profile_id
+    qualify row_number() over (partition by aet.contract_oid order by aet.employment_term_effective_date asc) = 1
 ),
 
 /*
@@ -274,7 +277,6 @@ annualized_comp as ( -- hourly EOR contracts have annual comp in public.hris_emp
 
     from employment_terms
     where concat(contract_type_main, '-', compensation_scale) != 'eor-hourly'
---         and compensation_scale != 'hourly'
 ),
 
 hourly_eor_annualized_comp as (
