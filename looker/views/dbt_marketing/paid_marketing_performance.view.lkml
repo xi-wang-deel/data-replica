@@ -69,15 +69,14 @@ view: paid_marketing_performance {
     label: "UTM Content: Product"
     hidden: yes
     type: string
-    sql: case when ${utm_content} ilike any ('%Gmobil%','%mobility%') escape '_' then 'mobility'
-          when ${utm_content} ilike any ('%ghic%','%contractor%','%_ic_%') escape '_' then 'ic'
-            when ${utm_content} ilike any ('%gheor%','%eor%') escape '_' then 'eor'
-              when ${utm_content} like any ('%_hr_%','%hris%','%hrms%','%deelhr%') escape '_' then 'hris'
-                when ${utm_content} like any ('%_peo_%','%usp%','%ghpeo%') escape '_' then 'peo / usp'
-              when ${utm_content} like any ('%compliance%','%legal%','%_lc_%') escape '_' then 'compliance'
-            when ${utm_content} like any ('%_gp_%','%payroll%') escape '_' then'gp'
-          else 'general'
-        end;;
+    sql: case when lower(${utm_content}) like any ('%gmobil%','%mobility%') escape '_' then 'mobility'
+          when lower(${utm_content}) like any ('%ghic%','%contractor%','%\_ic_\%','%ic-rtgall%') escape '_' then 'ic'
+            when lower(${utm_content}) like any ('%gheor%','%eor%','%countryhire%') escape '_' then 'eor'
+              when lower(${utm_content}) like any ('%\_hr-\%','%\_hr_\%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%') escape '_' then 'hris'
+                when lower(${utm_content}) like any ('%\_peo_\%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') escape '_' then 'peo / usp'
+              when lower(${utm_content}) like any ('%compliance%','%legal%','%\_lc_\%','%lc-rtgall%') escape '_' then 'compliance'
+            when lower(${utm_content}) like any ('%\_gp_\%','%payroll%','%gp-rtgall%') escape '_' then 'gp'
+          else 'general' end;;
   }
 
   dimension: product_category {

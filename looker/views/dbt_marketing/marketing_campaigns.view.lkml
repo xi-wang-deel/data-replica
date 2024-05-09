@@ -111,15 +111,14 @@ view: marketing_campaigns {
     label: "Campaign Name: Product"
     hidden: no
     type: string
-    sql: case when ${campaign_name} ilike any ('%Gmobil%','%mobility%') escape '_' then 'mobility'
-          when ${campaign_name} ilike any ('%ghic%','%contractor%','%_ic_%') escape '_' then 'ic'
-            when ${campaign_name} ilike any ('%gheor%','%eor%') escape '_' then 'eor'
-              when ${campaign_name} like any ('%_hr_%','%hris%','%hrms%','%deelhr%') escape '_' then 'hris'
-                when ${campaign_name} like any ('%_peo_%','%usp%','%ghpeo%') escape '_' then 'peo / usp'
-              when ${campaign_name} like any ('%compliance%','%legal%','%_lc_%') escape '_' then 'compliance'
-            when ${campaign_name} like any ('%_gp_%','%payroll%') escape '_' then'gp'
-          else 'general'
-        end;;
+    sql: case when lower(${campaign_name}) like any ('%gmobil%','%mobility%') escape '_' then 'mobility'
+          when lower(${campaign_name}) like any ('%ghic%','%contractor%','%\_ic_\%','%ic-rtgall%') escape '_' then 'ic'
+            when lower(${campaign_name}) like any ('%gheor%','%eor%','%countryhire%') escape '_' then 'eor'
+              when lower(${campaign_name}) like any ('%\_hr-\%','%\_hr_\%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%') escape '_' then 'hris'
+                when lower(${campaign_name}) like any ('%\_peo_\%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') escape '_' then 'peo / usp'
+              when lower(${campaign_name}) like any ('%compliance%','%legal%','%\_lc_\%','%lc-rtgall%') escape '_' then 'compliance'
+            when lower(${campaign_name}) like any ('%\_gp_\%','%payroll%','%gp-rtgall%') escape '_' then 'gp'
+          else 'general' end;;
   }
 
   dimension_group: campaign_created {
