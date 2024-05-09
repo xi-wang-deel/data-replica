@@ -168,6 +168,21 @@ view: fintech_payout_payslip {
     description: "Bool that indicates if payslip_id is duplicate in model"
   }
 
+  dimension_group: payslip_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.payslip_created_at ;;
+    description: "Payslip creation timestamp"
+  }
+
   dimension_group: tms_created_at {
     type: time
     timeframes: [

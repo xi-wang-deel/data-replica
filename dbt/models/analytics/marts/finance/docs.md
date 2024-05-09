@@ -676,8 +676,12 @@ List of contract oids pertaining to currently active contracts connected to the 
 boolean to check if transaction is deel shield (invoice payment_method = 'internal')
 {% enddocs %}
 
-{% docs contractor_balances__is_deel_card %}
-boolean to check if transaction is deel_card (transaction has deel card financial transaction)
+{% docs contractor_balances__is_early_payout_revenue %}
+boolean to check if transaction is early payout revenue from fact_revenues
+{% enddocs %}
+
+{% docs contractor_balances__is_funding_transaction %}
+boolean to check if contractor balance transaction is funding transaction 
 {% enddocs %}
 
 {% docs contractor_balances__is_deel_advance %}
@@ -689,7 +693,7 @@ boolean to check if transaction is paired with margin model
 {% enddocs %}
 
 {% docs contractor_balances__is_paired_transaction %}
-boolean to check if transaction is_deel_shield or is_deel_card or is_deel_advance or is_paired_margin_model
+boolean to check if transaction is_deel_shield or is_early_payout_revenue or is_funding_transaction or is_deel_advance or is_paired_margin_model
 {% enddocs %}
 
 {% docs contractor_balances__is_amount_consistent %}
@@ -729,6 +733,10 @@ Payslip netpay
 
 {% docs fintech_payout_payslip__payslip_tms_type %}
 Indicates the data quality join between platform (payslip) and tms
+{% enddocs %}
+
+{% docs fintech_payout_payslip__payslip_created_at %}
+"Payslip creation timestamp"
 {% enddocs %}
 
 {% docs fintech_payout_payslip__tms_created_at %}

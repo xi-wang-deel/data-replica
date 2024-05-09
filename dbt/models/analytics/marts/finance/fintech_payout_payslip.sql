@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'finance',
-    tags = ['bi_daily']
+    tags = ['hourly']
 ) }}
 
 with payslip_no_event as (-- to be replaced once we have the net pay in the payslip model
@@ -33,6 +33,7 @@ base_payslip as ( -- to be replaced once we have the net pay in the payslip mode
         p.contract_id,
         p.eor_contract_id,
         p.payslip_id,
+        p.created_at,
         coalesce(p.payroll_event_external_id, pp.payroll_event_external_id, payslip_no_event.payroll_event_external_id) as payroll_event_external_id,
         p.cycle_start,
         p.cycle_end,
@@ -136,6 +137,7 @@ final as (
 
         -- Dates
         -- Timestamps
+        p.created_at as payslip_created_at,
         t.created_at as tms_created_at
 
         -- Semi-structured data

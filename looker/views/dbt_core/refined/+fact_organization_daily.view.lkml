@@ -394,30 +394,6 @@ view: +fact_organization_daily {
     filters: [are_direct_employees_logged_in_on_date: "Yes"]
   }
 
-  measure: count_organizations_setup_active_on_date {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations where that had already reached Setup Moment on a given date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_hr_setup_active_on_date: "Yes"]
-  }
-
-  measure: count_organizations_aha_active_on_date {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations where that had already reached AHA Moment on a given date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_hr_aha_active_on_date: "Yes"]
-  }
-
-  measure: count_organizations_habit_active_on_date {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations where that had already reached AHA Moment on a given date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_hr_habit_active_on_date: "Yes"]
-  }
-
   measure: count_organizations_feature_active_on_date {
     group_label: "Deel HR Measures"
     description: "Count of Organizations which had any of the Deel HR features used on a given date"

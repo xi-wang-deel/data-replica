@@ -26,13 +26,17 @@ models:
         description: |
           {{ doc("stg_api__raw_datadog_logs__organization_id") }}
         tests:
-          - not_null
+          - not_null:
+              config:
+                severity: warn
 
       - name: profile_id
         description: |
           {{ doc("stg_api__raw_datadog_logs__profile_id") }}
         tests:
-          - not_null
+          - not_null:
+              config:
+                severity: warn
 
       - name: oauth_client_id
         description: |

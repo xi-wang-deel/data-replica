@@ -16,7 +16,7 @@ from
         on r.deel_work_email = do.csm_email
 where ec.is_termination_in_progress = 1
 and ec.termination_is_addressable = true
-and ec.termination_requested_at::date >= current_date - interval '6 day'
+and ec.termination_requested_at::date = current_date - interval '1 day'
 and do.csm is not null
 
 ),
