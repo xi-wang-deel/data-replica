@@ -14,6 +14,7 @@ with one_off_payments as (
         one_off_payment_id,
         eor_contract_id,
         invoice_id,
+        payroll_event_id,
         submitted_by_profile_id,
         status,
         is_active,
@@ -75,8 +76,8 @@ final as (
         one_off_payments.one_off_payment_id,
         one_off_payments.eor_contract_id,
         one_off_payments.invoice_id,
+        one_off_payments.payroll_event_id,
         one_off_payments.submitted_by_profile_id,
-        adjustment_request.payroll_event_id,
         contract.contract_oid,
 
         -- Strings
