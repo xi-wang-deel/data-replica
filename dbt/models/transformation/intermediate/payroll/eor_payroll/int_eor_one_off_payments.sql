@@ -70,6 +70,14 @@ contract as (
     from {{ ref('stg_deel_public__contract') }}
 ),
 
+payout_request as (
+    select
+        payroll_event_id,
+        contract_oid,
+        deleted_at
+    from {{ ref('stg_deel_employment__payout_requests') }}
+),
+
 final as (
     select distinct
         -- IDs
@@ -103,7 +111,8 @@ final as (
         one_off_payments.deel_reviewed_at,
         one_off_payments.submitted_at,
         one_off_payments.created_at,
-        one_off_payments.updated_at
+        one_off_payments.updated_at,
+        payout_request.deleted_at as payout_request_deleted_at
     from one_off_payments
         left join adjustment_request
             on one_off_payments.one_off_payment_id = adjustment_request.one_off_payment_id
@@ -114,6 +123,9 @@ final as (
             on eor_contracts.eor_id = eor.eor_id
         left join contract
             on eor_contracts.contract_id = contract.contract_id
+        left join payout_request
+            on one_off_payments.payroll_event_id = payout_request.payroll_event_id
+            and contract.contract_oid = payout_request.contract_oid
     where one_off_payments.one_off_payment_id != '103'
 )
 
