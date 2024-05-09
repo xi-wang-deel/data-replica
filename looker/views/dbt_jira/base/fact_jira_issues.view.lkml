@@ -434,6 +434,16 @@ view: fact_jira_issues {
     Business Owner: salome.schwarz@deel.com."
   }
 
+  dimension: oshd_level {
+    type: string
+    sql: ${TABLE}.oshd_level ;;
+    description: "OSHD SD: Indicates the Level of the OSHD request. -
+    label: OSHD Level
+    Source: JIRA customfield_14152 -
+    Business Owner: deniz.kilinc@deel.com."
+  }
+
+
   dimension: oshd_subcategory {
     type: string
     sql: ${TABLE}.oshd_subcategory ;;
