@@ -69,13 +69,13 @@ view: paid_marketing_performance {
     label: "UTM Content: Product"
     hidden: yes
     type: string
-    sql: case when lower(${utm_content}) like any ('%gmobil%','%mobility%') escape '_' then 'mobility'
-          when lower(${utm_content}) like any ('%ghic%','%contractor%','%\_ic_\%','%ic-rtgall%') escape '_' then 'ic'
-            when lower(${utm_content}) like any ('%gheor%','%eor%','%countryhire%') escape '_' then 'eor'
-              when lower(${utm_content}) like any ('%\_hr-\%','%\_hr_\%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%') escape '_' then 'hris'
-                when lower(${utm_content}) like any ('%\_peo_\%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') escape '_' then 'peo / usp'
-              when lower(${utm_content}) like any ('%compliance%','%legal%','%\_lc_\%','%lc-rtgall%') escape '_' then 'compliance'
-            when lower(${utm_content}) like any ('%\_gp_\%','%payroll%','%gp-rtgall%') escape '_' then 'gp'
+    sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'mobility'
+          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'ic'
+            when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'eor'
+              when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'hris'
+                when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'peo / usp'
+              when lower(replace(${utm_content},'_','-')) like any ('%compliance%','%legal%','%-lc-%','%lc-rtgall%') then 'compliance'
+            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'gp'
           else 'general' end;;
   }
 
