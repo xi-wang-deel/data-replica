@@ -8,7 +8,7 @@
 
 with active_customfields as ( -- noqa: PRS
     select *
-    from {{ ref('int_jira_deel__base_customfields') }}
+    from {{ ref('base_jira_deel__customfields') }}
 ),
 
 issue_multiselect_history as (
@@ -17,16 +17,25 @@ issue_multiselect_history as (
     where field_id in ('labels', 'customfield_10020', 'customfield_14706')
 ),
 
+issue as (
+    select *
+    from {{ ref('stg_jira_deel__issue') }}
+    where _fivetran_deleted = false
+),
+
 int_jira_changelogs as (
     select
-        *,
+        ch.*,
         iff(
-            field_name = 'Status' and created_at != field_updated_at,
-            rank() over (partition by issue_id, field_name order by field_updated_at asc),
+            ch.field_name = 'Status' and i.created_at != ch.field_updated_at,
+            rank() over (partition by ch.issue_id, ch.field_name order by ch.field_updated_at asc),
             null
         ) as status_update_order_asc,
-        iff(field_name = 'Status', rank() over (partition by issue_id, field_name order by field_updated_at desc), null) as status_update_order_desc
-    from {{ ref('int_jira_deel__changelogs') }}
+        iff(ch.field_name = 'Status', rank() over (partition by ch.issue_id, ch.field_name order by ch.field_updated_at desc), null)
+            as status_update_order_desc
+    from {{ ref('base_jira_deel__field_history') }} as ch
+        left join issue as i
+            on ch.issue_id = i.issue_id
 ),
 
 jira_user as (
@@ -37,12 +46,6 @@ jira_user as (
 jira_user_group as (
     select *
     from {{ ref('stg_jira_deel__user_group') }}
-),
-
-issue as (
-    select *
-    from {{ ref('stg_jira_deel__issue') }}
-    where _fivetran_deleted = false
 ),
 
 status as (
@@ -208,7 +211,7 @@ issues_preliminary as ( --preliminary issues join to use key fields in other CTE
 
 active_issue_field_history_fields as ( --retrieve all active_issue_field_history fields
     select
-        {{ dbt_utils.star(from=ref('int_jira_deel__base_customfields'),
+        {{ dbt_utils.star(from=ref('base_jira_deel__customfields'),
             except=['current_release_date', 'opsf_simplesat_survey_id', 'organization_id', 'gsc_okr_type', 'gsc_okr_type2', 'gsc_weekly_score', 'gsc_weekly_score2',
         'goisd_additional_score_1', 'goisd_additional_score_1_b', 'goisd_additional_score_2', 'goisd_additional_score_2_b', 'has_code_changes',
         'legal_request_type', 'legal_request_type2', 'gsc_weekly_score_week', 'gsc_weekly_score_week2', 'zd_escalator',
@@ -347,93 +350,101 @@ int_jira_changelogs_fields as (--retrieve all int_jira_changelogs fields
         ijc_fields.issue_id,
         min(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update_order_asc = 2, ijc_fields.field_updated_at, null))
             as first_status_update_at,
-        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update_order_asc = 2, ijc_fields.status_update, null)) as first_status_update,
-        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update_order_asc = 2, ijc_fields.user_name, null))
+        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update_order_asc = 2, ijc_fields.field_value_name, null))
+            as first_status_update,
+        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update_order_asc = 2, ijc_fields.author_name, null))
             as first_status_updated_by_user,
-        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update_order_desc = 1, ijc_fields.user_name, null))
+        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update_order_desc = 1, ijc_fields.author_name, null))
             as last_status_updated_by_user,
-        min(iff(ijc_fields.field_name = 'Status' and lower(ijc_fields.status_update) != 'to do', ijc_fields.field_updated_at, null))
+        min(iff(ijc_fields.field_name = 'Status' and lower(ijc_fields.field_value_name) != 'To Do', ijc_fields.field_updated_at, null))
             as custom_mobility_status_start_at,
-        max(iff(ijc_fields.status_update in ('Done', 'Closed', 'Released', 'Resolved'), ijc_fields.field_updated_at, null))
+        max(
+            iff(
+                ijc_fields.field_name = 'Status' and ijc_fields.field_value_name in ('Done', 'Closed', 'Released', 'Resolved'),
+                ijc_fields.field_updated_at,
+                null
+            )
+        )
             as custom_mobility_status_done_at,
         min(
             iff(
-                ijc_fields.field_name = 'Escalated to' and ijc_fields.update_is_active = 'TRUE' and ijc_fields.field_option_name is not null,
-                ijc_fields.field_option_name,
+                ijc_fields.field_name = 'Escalated to' and ijc_fields.is_update_active = true and ijc_fields.field_value_name is not null,
+                ijc_fields.field_value_name,
                 null
             )
         ) as escalated_to,
-        min(iff(ijc_fields.field_name = 'High Value' and ijc_fields.field_option_name is not null, ijc_fields.field_option_name, null)) as high_value,
+        min(iff(ijc_fields.field_name = 'High Value' and ijc_fields.field_value_name is not null, ijc_fields.field_value_name, null)) as high_value,
         min(
             iff(
                 ijc_fields.field_name = 'Main-category - Payments'
-                and ijc_fields.update_is_active = 'TRUE'
-                and ijc_fields.field_option_name is not null,
-                ijc_fields.field_option_name,
+                and ijc_fields.is_update_active = true
+                and ijc_fields.field_value_name is not null,
+                ijc_fields.field_value_name,
                 null
             )
         ) as main_category__payments,
         min(
             iff(
-                ijc_fields.field_name = 'Team Handling' and ijc_fields.update_is_active = 'TRUE' and ijc_fields.field_option_name is not null,
-                ijc_fields.field_option_name,
+                ijc_fields.field_name = 'Team Handling' and ijc_fields.is_update_active = true and ijc_fields.field_value_name is not null,
+                ijc_fields.field_value_name,
                 null
             )
         ) as team_handling,
         min(
             iff(
-                ijc_fields.field_name = 'Team  Handling' and ijc_fields.update_is_active = 'TRUE' and ijc_fields.field_option_name is not null,
-                ijc_fields.field_option_name,
+                ijc_fields.field_name = 'Team  Handling' and ijc_fields.is_update_active = true and ijc_fields.field_value_name is not null,
+                ijc_fields.field_value_name,
                 null
             )
         ) as team__handling,
         min(
             iff(
-                ijc_fields.field_name = 'Team Handling' and ijc_fields.update_is_active = 'TRUE' and ijc_fields.field_option_name is not null,
-                ijc_fields.field_option_name,
+                ijc_fields.field_name = 'Team Handling' and ijc_fields.is_update_active = true and ijc_fields.field_value_name is not null,
+                ijc_fields.field_value_name,
                 null
             )
         ) as team_handling_last_update_at,
         min(
             iff(
-                ijc_fields.field_name = 'Team  Handling' and ijc_fields.update_is_active = 'TRUE' and ijc_fields.field_option_name is not null,
-                ijc_fields.field_option_name,
+                ijc_fields.field_name = 'Team  Handling' and ijc_fields.is_update_active = true and ijc_fields.field_value_name is not null,
+                ijc_fields.field_value_name,
                 null
             )
         ) as team__handling_last_update_at,
-        count(distinct iff(ijc_fields.field_name = 'Assignee' and ijc_fields.field_value_updated is not null, ijc_fields.field_value_updated, null))
+        count(distinct iff(ijc_fields.field_name = 'Assignee' and ijc_fields.field_value_name is not null, ijc_fields.field_value_name, null))
             as number_of_assignees,
-        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update = 'Escalated', ijc_fields.status_update, null))
+        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name = 'Escalated', ijc_fields.field_value_name, null))
             as escalated_status_update,
-        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update = 'Escalated', ijc_fields.field_updated_at, null))
+        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name = 'Escalated', ijc_fields.field_updated_at, null))
             as escalated_status_update_at,
         max(ijc_fields.field_updated_at) as last_field_update_date,
-        max(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update ilike 'reopened', ijc_fields.field_updated_at, null)) as last_reopening,
-        sum(iff(ijc_fields.field_name = 'Status' and ijc_fields.status_update ilike 'reopened', 1, null)) as times_reopened,
-        min(iff(ijc_fields.status_update = 'Enquiry', true, null)) as was_ever_on_3rd_party_enquiry_status,
-        min(iff(ijc_fields.field_name = 'Release date GTM', ijc_fields.field_value_updated, null))::date as first_release_date,
-        sum(iff(ijc_fields.field_name = 'Due date' and ijc_fields.field_value_updated is not null, 1, null)) as pf_times_duedate_updated,
+        max(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name ilike 'reopened', ijc_fields.field_updated_at, null))
+            as last_reopening,
+        sum(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name ilike 'reopened', 1, null)) as times_reopened,
+        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name = 'Enquiry', true, null)) as was_ever_on_3rd_party_enquiry_status,
+        min(iff(ijc_fields.field_name = 'Release date GTM', ijc_fields.field_value_name, null))::date as first_release_date,
+        sum(iff(ijc_fields.field_name = 'Due date' and ijc_fields.field_value_name is not null, 1, null)) as pf_times_duedate_updated,
 
         min(iff(
-            ijc_fields.field_name = 'What is lacking' and ijc_fields.update_is_active = 'TRUE',
-            ijc_fields.user_name, null
+            ijc_fields.field_name = 'What is lacking' and ijc_fields.is_update_active = true,
+            ijc_fields.author_name, null
         )) as what_is_lacking_author_name,
         min(iff(
-            ijc_fields.field_name = 'What type of Access is required?' and ijc_fields.update_is_active = 'TRUE',
-            ijc_fields.user_name, null
+            ijc_fields.field_name = 'What type of Access is required?' and ijc_fields.is_update_active = true,
+            ijc_fields.author_name, null
         )) as what_type_of_access_is_required_author_name,
         min(iff(
-            ijc_fields.field_name = 'Reason for hand over' and ijc_fields.update_is_active = 'TRUE',
-            ijc_fields.user_name, null
+            ijc_fields.field_name = 'Reason for hand over' and ijc_fields.is_update_active = true,
+            ijc_fields.author_name, null
         )) as reasons_for_handover_author_name,
-        min(iff(ijc_fields.field_name = 'Due date' and ijc_fields.update_is_active = true, ijc_fields.field_value_updated, null)) as pf_due_date,
-        min(iff(ijc_fields.field_name = 'Time Spent' and ijc_fields.update_is_active = true, ijc_fields.field_value_updated, null))
+        min(iff(ijc_fields.field_name = 'Due date' and ijc_fields.is_update_active = true, ijc_fields.field_value_name, null)) as pf_due_date,
+        min(iff(ijc_fields.field_name = 'Time Spent' and ijc_fields.is_update_active = true, ijc_fields.field_value_name, null))
             as timespent_on_ticket,
-        min(iff(ijc_fields.field_name = 'Description' and ijc_fields.update_is_active = true, ijc_fields.field_value_updated, null))
+        min(iff(ijc_fields.field_name = 'Description' and ijc_fields.is_update_active = true, ijc_fields.field_value_name, null))
             as pf_description,
-        min(iff(ijc_fields.field_name = 'Assignee' and ijc_fields.field_value_updated is not null, ijc_fields.field_updated_at, null))
+        min(iff(ijc_fields.field_name = 'Assignee' and ijc_fields.field_value_name is not null, ijc_fields.field_updated_at, null))
             as first_assigned_at,
-        min(iff(ijc_fields.field_name = 'On Hold on other team' and ijc_fields.status_update = '3rd Party', true, null))
+        min(iff(ijc_fields.field_name = 'On Hold on other team' and ijc_fields.field_value_name = '3rd Party', true, null))
             as was_ever_onhold_on_3rd_party
 
     from

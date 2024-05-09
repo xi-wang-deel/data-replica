@@ -51,23 +51,23 @@ with active_issue_field_history as ( -- noqa: PRS
 int_jira_changelogs_fields as (
     select
         ijc.issue_id,
-        min(iff(ijc.field_name = 'Main-category - Payments', ijc.field_option_name, null)) as main_category__payments,
-        min(iff(ijc.field_name = 'Team Handling', ijc.field_option_name, null)) as team_handling,
-        min(iff(ijc.field_name = 'Team  Handling', ijc.field_option_name, null)) as team__handling,
-        min(iff(ijc.field_name = 'Team Handling', ijc.field_option_name, null)) as team_handling_last_update_at,
-        min(iff(ijc.field_name = 'Team  Handling', ijc.field_option_name, null)) as team__handling_last_update_at,
-        min(iff(ijc.field_name = 'Team resolved the issue', ijc.field_option_name, null)) as team_resolved_the_issue,
-        min(iff(ijc.field_name = 'Team', ijc.field_option_name, null)) as team,
-        min(iff(ijc.field_name = 'Domain', ijc.field_option_name, null)) as domain,
-        min(iff(ijc.field_name = 'L1<>L2 Domain Custom Field', ijc.field_option_name, null)) as l1_l2_domain_custom_field
-    from {{ ref('int_jira_deel__changelogs') }} as ijc
+        min(iff(ijc.field_name = 'Main-category - Payments', ijc.field_value_name, null)) as main_category__payments,
+        min(iff(ijc.field_name = 'Team Handling', ijc.field_value_name, null)) as team_handling,
+        min(iff(ijc.field_name = 'Team  Handling', ijc.field_value_name, null)) as team__handling,
+        min(iff(ijc.field_name = 'Team Handling', ijc.field_value_name, null)) as team_handling_last_update_at,
+        min(iff(ijc.field_name = 'Team  Handling', ijc.field_value_name, null)) as team__handling_last_update_at,
+        min(iff(ijc.field_name = 'Team resolved the issue', ijc.field_value_name, null)) as team_resolved_the_issue,
+        min(iff(ijc.field_name = 'Team', ijc.field_value_name, null)) as team,
+        min(iff(ijc.field_name = 'Domain', ijc.field_value_name, null)) as domain,
+        min(iff(ijc.field_name = 'L1<>L2 Domain Custom Field', ijc.field_value_name, null)) as l1_l2_domain_custom_field
+    from {{ ref('base_jira_deel__field_history') }} as ijc
     where
         ijc.field_name in (
             'Main-category - Payments', 'Team Handling', 'Team  Handling', 'Team Handling', 'Team  Handling',
             'Team resolved the issue', 'Team', 'Domain', 'L1<>L2 Domain Custom Field'
         )
-        and ijc.update_is_active = 'TRUE'
-        and ijc.field_option_name is not null
+        and ijc.is_update_active = true
+        and ijc.field_value_name is not null
     group by 1
 ),
 

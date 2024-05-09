@@ -1,7 +1,75 @@
 version: 2
 
 models:
-  - name: int_jira_deel__changelogs
+  - name: base_jira_deel__field_history
+    description: |
+      Data Owner: Javier Gamboa
+
+      Model Description: Incremental Base Table to track fields historical changes in JIRA and the user that triggered the update. The table stores the value update and the readable assigned value as well as a miscellaneous column storing specific readable value grouping as well as the user that triggered the change.
+
+    columns:
+      - name: unique_pk_id
+        description: |
+          {{ doc("base_jira_deel_field_history__unique_pk_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: field_id
+        description: |
+          {{ doc("jira_deel_field__id") }}
+
+      - name: field_name
+        description: |
+          {{ doc("jira_deel_field__name") }}
+
+      - name: field_updated_at
+        description: |
+          {{ doc("jira_deel_issue_field_history__field_updated_at") }}
+
+      - name: is_update_active
+        description: |
+          {{ doc("jira_deel_issue_field_history__is_active") }}
+
+      - name: field_value_raw
+        description: |
+          {{ doc("jira_deel_issue_field_history__value") }}
+
+      - name: field_value_name
+        description: |
+          {{ doc("jira_deel_field_option__name") }}
+
+      - name: author_id
+        description: |
+          {{ doc("jira_deel_user__id") }}
+
+      - name: author_name
+        description: |
+          {{ doc("jira_deel_user__name") }}
+
+      - name: build_source
+        description: |
+          {{ doc("base_jira_deel_field_history__build_source") }}
+
+  - name: base_jira_deel__customfields
+    description: |
+      Data Owner: Javier Gamboa
+
+      Model Description: This model is for storing manual mappings between customfields and looker fields defined by endusers.This table stores manual mappings automatized through a macro ingested from this link: https://docs.google.com/spreadsheets/d/1seJv660TuglDcnmOLxmA8eMAImec6aWqapBXu1JwI30/edit#gid=563289971
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: int_jira_deel__events_history
     description: |
       Data Owner: Javier Gamboa
 
@@ -9,48 +77,91 @@ models:
 
       DEV Owner: N/A
 
-      Custom Table to track fields historical changes.
+      Model Description: Intermediate Table to track key fields historical changes validity in JIRA and the user that triggered the update. Usecase: monitor and optimize the handling time, response time for resolving JIRA issues within a team by analyzing historical events recorded in the JIRA system to identify patterns and bottlenecks in the workflow.
 
     columns:
+      - name: unique_pk_id
+        description: |
+          {{ doc("base_jira_deel_field_history__unique_pk_id") }}
+        tests:
+          - unique
+          - not_null
+
       - name: issue_id
         description: |
           {{ doc("jira_deel_issue__id") }}
 
-      - name: created_at
+      - name: event_category
         description: |
-          {{ doc("jira_deel_issue__created") }}
+          {{ doc("int_jira_deel_events_history__event_category") }}
 
-      - name: field_name
+      - name: author_name
         description: |
-          {{ doc("jira_deel_field__name") }}
+          {{ doc("int_jira_deel_events_history__author_name") }}
 
-      - name: status_update
+      - name: event_starting_name
         description: |
-          {{ doc("jira_deel_status__name") }}
+          {{ doc("int_jira_deel_events_history__event_starting_name") }}
 
-      - name: field_updated_at
-        description: |
-          {{ doc("jira_deel_issue_field_history__field_updated_at") }}
-
-      - name: update_is_active
-        description: |
-          {{ doc("jira_deel_issue_field_history__is_active") }}
-
-      - name: field_value_updated
+      - name: event_starting_value_raw
         description: |
           {{ doc("jira_deel_issue_field_history__value") }}
 
-      - name: field_option_name
+      - name: event_starting_value_name
         description: |
-          {{ doc("jira_deel_field_option__name") }}
+          {{ doc("int_jira_deel_events_history__event_starting_value_name") }}
 
-      - name: field_misc_name
+      - name: event_ending_name
         description: |
-          {{ doc("int_jira_deel_changelogs__field_misc_name") }}
+          {{ doc("int_jira_deel_events_history__event_ending_name") }}
 
-      - name: user_name
+      - name: event_ending_value_raw
         description: |
-          {{ doc("jira_deel_user__name") }}
+          {{ doc("int_jira_deel_events_history__event_ending_value_raw") }}
+
+      - name: event_ending_value_name
+        description: |
+          {{ doc("int_jira_deel_events_history__event_ending_value_name") }}
+
+      - name: event_status
+        description: |
+          {{ doc("int_jira_deel_events_history__event_status") }}
+
+      - name: event_assignee
+        description: |
+          {{ doc("int_jira_deel_events_history__event_assignee") }}
+
+      - name: event_category_activity_sequence_order
+        description: |
+          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order") }}
+
+      - name: is_event_category_first_activity
+        description: |
+          {{ doc("int_jira_deel_events_history__is_event_category_first_activity") }}
+
+      - name: is_event_category_last_activity
+        description: |
+          {{ doc("int_jira_deel_events_history__is_event_category_last_activity") }}
+
+      - name: event_started_at
+        description: |
+          {{ doc("int_jira_deel_events_history__event_started_at") }}
+
+      - name: event_ended_at
+        description: |
+          {{ doc("int_jira_deel_events_history__event_ended_at") }}
+
+      - name: response_time_at
+        description: |
+          {{ doc("int_jira_deel_events_history__response_time_at") }}
+
+      - name: event_duration_in_seconds
+        description: |
+          {{ doc("int_jira_deel_events_history__event_duration_in_seconds") }}
+
+      - name: response_time_in_seconds
+        description: |
+          {{ doc("int_jira_deel_events_history__response_time_in_seconds") }}
 
   - name: int_jira_deel__issues
     description: |
@@ -60,7 +171,7 @@ models:
 
       DEV Owner: N/A
 
-      Table with all JIRA issues current details.
+      Model Description: Captures the current dimensions of JIRA issues, including custom fields and specific adhocs.
 
     columns:
       - name: issue_id
@@ -166,6 +277,10 @@ models:
         description: |
           {{ doc("jira_deel_issue__issue_type") }}
 
+      - name: parent_id
+        description: |
+          {{ doc("jira_deel_issue__parent_id") }}
+
       - name: reporter_groups
         description: |
           {{ doc("jira_deel_user_group__group_name") }}
@@ -187,6 +302,10 @@ models:
           {{ doc("int_jira_deel_issues__days_open") }}
 
       - name: hours_to_resolution
+        description: |
+          {{ doc("int_jira_deel_issues__hours_to_resolution") }}
+
+      - name: days_to_resolution
         description: |
           {{ doc("int_jira_deel_issues__hours_to_resolution") }}
 
@@ -906,6 +1025,10 @@ models:
       - name: opsf_account_owner_manager
         description: |
           {{ doc("int_jira_deel_issues__opsf_account_owner_manager") }}
+
+      - name: opsf_account_owner_email
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_account_owner_email") }}
 
       - name: opsf_vitally_note_link
         description: |
@@ -2250,20 +2373,6 @@ models:
       - name: issue_added_during_sprint
         description: |
           {{ doc("int_jira_deel_sprints_history__issue_added_during_sprint") }}
-
-  - name: int_jira_deel__base_customfields
-    description: |
-      Data Owner: OPS Analytics Engineering
-
-      This model is for storing manual mappings between customfields and looker fields defined by endusers.
-
-    columns:
-      - name: issue_id
-        description: |
-          {{ doc("jira_deel_issue__id") }}
-        tests:
-          - unique
-          - not_null
 
   - name: int_jira_escalations_daily
     description: |

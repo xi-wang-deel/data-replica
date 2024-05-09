@@ -8,15 +8,15 @@
 with base as (
     select
         changelogs.issue_id,
-        changelogs.created_at,
+        issues.created_at,
         changelogs.field_name,
-        changelogs.status_update,
+        changelogs.field_value_name,
         changelogs.field_updated_at,
-        changelogs.update_is_active,
-        iff(changelogs.status_update ilike 'pending%', true, false) as is_pending_status,
+        changelogs.is_update_active,
+        iff(changelogs.field_value_name ilike 'pending%', true, false) as is_pending_status,
         issues.legal_request_type,
         issues.first_sprint_added_time
-    from {{ ref('int_jira_deel__changelogs') }} as changelogs
+    from {{ ref('base_jira_deel__field_history') }} as changelogs
         left join {{ ref('int_jira_deel__issues') }} as issues
             on changelogs.issue_id = issues.issue_id
     where
@@ -31,13 +31,13 @@ date_diff_calculation as (
         created_at,
         field_name,
         first_sprint_added_time,
-        status_update as status,
+        field_value_name as status,
         field_updated_at as status_updated_at,
         greatest(field_updated_at, first_sprint_added_time) as status_updated_at_after_sprint_add,
-        update_is_active,
+        is_update_active,
         is_pending_status,
         lag(field_updated_at) over (partition by issue_id order by field_updated_at desc) as next_status_updated_at,
-        lag(status_update) over (partition by issue_id order by field_updated_at desc) as next_status,
+        lag(field_value_name) over (partition by issue_id order by field_updated_at desc) as next_status,
         coalesce(next_status_updated_at, current_timestamp()) as next_status_updated_at_or_now,
         datediff(minutes, status_updated_at, next_status_updated_at_or_now) / 60 as date_diff_hours,
         iff(

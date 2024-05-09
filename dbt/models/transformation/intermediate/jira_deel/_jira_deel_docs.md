@@ -1,8 +1,90 @@
-# int_jira_deel_changelogs
+# base_jira_deel_field_history
 
-{% docs int_jira_deel_changelogs__field_misc_name %}
-Dimension coalescing value names for all other miscellaneous fields that have a dedicated table
+{% docs base_jira_deel_field_history__unique_pk_id %}
+Primary Key for Changelogs Model.
 {% enddocs %}
+
+{% docs base_jira_deel_field_history__build_source %}
+Indicates if record was built in full refresh or in incremental run.
+{% enddocs %}
+
+# base_jira_deel__customfields
+This table stores manual mappings automatized through a macro ingested from this link: https://docs.google.com/spreadsheets/d/1seJv660TuglDcnmOLxmA8eMAImec6aWqapBXu1JwI30/edit#gid=563289971
+All details for the mappings are stored and explained in the gsheet.
+
+# int_jira_deel__events_history
+
+{% docs int_jira_deel_events_history__event_category %}
+Category to identify the event tracked
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_type %}
+Type of event within each category.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__author_name %}
+The name of the user who triggered the event.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_starting_name %}
+The name or type of event we are tracking. An events can be a simple field change like for e.g: (status change, assignment change) or can track custom events like for e.g: (Hanlding).
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_starting_value_name %}
+The value associated with the event. Useful specially for custom events to identify the nature of the starting event.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_ending_name %}
+The event type associated with the subsequent event.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_ending_value_raw %}
+The value associated with the subsequent event.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_ending_value_name %}
+The Event Name associated with the subsequent event.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__event_status %}
+The status of the JIRA issue for the event.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__event_assignee %}
+The assignee of the JIRA issue for the event.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__event_category_activity_sequence_order %}
+Specifies the chronological order within an Event Category, based on the time the subevent took place in the Category.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__is_event_category_first_activity %}
+Returns True if the event marks the initial occurrence within its category for the associated JIRA ticket.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__is_event_category_last_activity %}
+Returns True if the event marks the last occurrence within its category for the associated JIRA ticket.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_started_at %}
+The timestamp when the event started.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_ended_at %}
+The timestamp when the event ended.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__response_time_at %}
+The timestamp when the response was submitted within each event.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__event_duration_in_seconds %}
+The duration of the event in seconds. Time between event_started_at & event_ended_at.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__response_time_in_seconds %}
+The response time (duration between event initiation and response initiation) in seconds.
+{% enddocs %} 
 
 
 # int_jira_deel_issues
@@ -1155,6 +1237,13 @@ Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__opsf_account_owner_manager %}
+POST OPS Feedback Project: Account Owner/Manager -
+label: Account Owner/Manager - 
+Source: JIRA  -customfield_13706 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsf_account_owner_email %}
 POST OPS Feedback Project: Account Owner/Manager -
 label: Account Owner/Manager - 
 Source: JIRA  -customfield_13706 - 
@@ -2947,69 +3036,91 @@ Business Owner: mateus.meneghini@deel.com.
 # int_jira_deel_oshd_tier_mapping
 
 {% docs int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_team %}
+Fintech and Connectivity Team linked to the OSHD TIER Mapping.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_oshd_tier %}
+OSHD Tier Mapping for Fintech and Connectivity Team, indicating the severity and impact level of related issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__payin_oshd_tier %}
+OSHD Tier Mapping for Pay-in related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__payin_oshd_tier_3 %}
+OSHD Tier Mapping for Pay-in related JIRA Issues with a higher severity level, indicating potential critical issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__payouts_contractors_oshd_tier %}
+OSHD Tier Mapping for Payouts to Contractors, categorizing the related JIRA Issues based on their impact and severity.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__payouts_eor_gp_payouts_oshd_tier %}
+OSHD Tier Mapping for Payouts to EOR and GP Payouts, indicating the severity and impact level of related issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__payout_oshd_tier_3 %}
+OSHD Tier Mapping for Payout related JIRA Issues with a higher severity level, indicating potential critical issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier %}
+OSHD Tier Mapping for Deel Advance related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier %}
+OSHD Tier Mapping for Deel Card related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier_3 %}
+OSHD Tier Mapping for Deel Advance related JIRA Issues with a higher severity level, indicating potential critical issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier_3 %}
+OSHD Tier Mapping for Deel Card related JIRA Issues with a higher severity level, indicating potential critical issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__deel_undefined_card_and_advance_oshd_tier_3 %}
+OSHD Tier Mapping for undefined Deel Card and Advance related JIRA Issues with a higher severity level, indicating potential critical issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__onboarding_oshd_tier %}
+OSHD Tier Mapping for Onboarding related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__platform_oshd_tier %}
+OSHD Tier Mapping for Platform related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__contracts_core_oshd_tier %}
+OSHD Tier Mapping for Core Contracts related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__extra_oshd_tier %}
+OSHD Tier Mapping for Extra JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__shield_oshd_tier %}
+OSHD Tier Mapping for Shield related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__integrations_oshd_tier %}
+OSHD Tier Mapping for Integrations related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__api_oshd_tier %}
+OSHD Tier Mapping for API related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__eor_oshd_tier %}
+OSHD Tier Mapping for EOR related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__documents_oshd_tier %}
+OSHD Tier Mapping for Documents related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__verification_oshd_tier %}
+OSHD Tier Mapping for Verification related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 # int_jira_deel_slas

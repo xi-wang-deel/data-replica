@@ -1,4 +1,4 @@
--- int_jira_deel__base_customfields.sql
+-- base_jira_deel__customfields.sql
 
 {{ config(
     materialized = 'table',

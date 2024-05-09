@@ -550,6 +550,14 @@ Custom logic to flag if an OPS SLA was breached
 {% docs fact_jira_issues__documents_oshd_tier %}
 {% enddocs %}
 
+
+
+# jira_deel__events_history
+
+{% docs jira_deel_events_history__event_subcategory %}
+Subcategory event within each category.
+{% enddocs %}
+
 # jira_roadmap
 
 
