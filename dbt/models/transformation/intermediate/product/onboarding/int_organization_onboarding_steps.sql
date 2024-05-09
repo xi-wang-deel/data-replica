@@ -12,7 +12,7 @@
     'PROVIDE_YOUR_COMPANY_DETAILS',
     'CREATE_A_CONTRACT',
     'SET_UP_A_PAYMENT_METHOD',
-    'ONBOARDING_COMPLETED'
+    'ONBOARDING_COMPLETED',
     'LINK_SERVICES',
     'VERIFY_YOUR_IDENTITY',
     'UPLOAD_COMPLIANCE_DOCUMENTS',
@@ -24,8 +24,8 @@
 
 {% set signup_steps = [
     'FIRST_TEAM_CREATED',
-    'USER_VERIFIED',
-    'PROFILE_COMPLETED',
+    'FIRST_USER_VERIFIED',
+    'FIRST_PROFILE_COMPLETED',
     'CONFIGURE_YOUR_ORGANIZATION',
     'FIRST_PERSONAL_DETAILS_COMPLETED',
     'SUBMIT_ADDITIONAL_DETAILS'
@@ -52,6 +52,8 @@ with org_events as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['oe.organization_id','oe.current_step','onboarding_step_completed_by_profile_id']) }}
+            as onboarding_step_id,
         oe.organization_id,
         dor.created_at as created_date,
         ios.cs_customer_tier,
