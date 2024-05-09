@@ -111,7 +111,7 @@ final as (
         offcycle_payroll_events.cycle_closed_at,
         payment_request.request_created_at as payment_created_at,
         payment_request.request_completed_at as payment_completed_at,
-        offcycle_payments.payout_request_deleted_at,
+        offcycle_payments.last_payout_request_deleted_at,
         ted.created_at as termination_requested_at,
         ted.end_date::timestamp_ntz as termination_completed_end_date
 

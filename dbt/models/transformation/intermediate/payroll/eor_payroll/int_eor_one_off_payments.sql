@@ -74,8 +74,9 @@ payout_request as (
     select
         payroll_event_id,
         contract_oid,
-        deleted_at
+        max(deleted_at) as last_payout_request_deleted_at
     from {{ ref('stg_deel_employment__payout_requests') }}
+    group by payroll_event_id, contract_oid
 ),
 
 final as (
@@ -112,7 +113,7 @@ final as (
         one_off_payments.submitted_at,
         one_off_payments.created_at,
         one_off_payments.updated_at,
-        payout_request.deleted_at as payout_request_deleted_at
+        payout_request.last_payout_request_deleted_at
     from one_off_payments
         left join adjustment_request
             on one_off_payments.one_off_payment_id = adjustment_request.one_off_payment_id
