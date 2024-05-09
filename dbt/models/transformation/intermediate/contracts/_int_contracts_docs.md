@@ -946,6 +946,10 @@ Date when the employment is expected to end
 Date when the employment ends
 {% enddocs %}
 
+{% docs int_employment_terms__scope %}
+Employment scope
+{% enddocs %}
+
 # int_fake_contracts
 
 {% docs int_fake_contracts__contains_example %}

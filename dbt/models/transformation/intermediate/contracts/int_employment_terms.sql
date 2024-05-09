@@ -57,6 +57,7 @@ base_employment_terms as ( --could have multiples rows per contract
         s_et.employment_terms_id,
         s_e.contract_oid,
         lower(s_et.status) as employment_term_status,
+        s_et.scope,
         s_et.scale as compensation_scale,
         s_et.pay_currency as compensation_currency,
         s_et.rate as compensation_rate,
@@ -74,6 +75,7 @@ base_work_statements as ( --could have multiples rows per contract
         i_ws.contract_id,
         c.contract_oid,
         c.contract_type_main,
+        i_ws.scope,
         i_ws.status as employment_term_status,
         i_ws.currency as compensation_currency,
         i_ws.rate as compensation_rate,
@@ -126,6 +128,7 @@ hris_employments as ( --CTE with only one row per contract
         b_he.name,
         b_he.state,
         b_he.country,
+        coalesce(b_et.scope, b_ws.scope) as scope,
         coalesce(b_heor.compensation_scale, b_he.compensation_scale) as compensation_scale, --getting scale for eor_hourly from time_tracking
         b_he.compensation_currency,
         coalesce(b_heor.compensation_rate, b_he.compensation_rate) as compensation_rate, --getting rate for eor_hourly from time_tracking
@@ -164,7 +167,8 @@ all_employment_terms as (
         compensation_scale,
         compensation_currency,
         employment_term_effective_date,
-        employment_term_status
+        employment_term_status,
+        scope
     from hris_employments
     union all
     select --historical term for eor, gp and peo from source employment_terms
@@ -175,7 +179,8 @@ all_employment_terms as (
         compensation_scale,
         compensation_currency,
         employment_term_effective_date,
-        employment_term_status
+        employment_term_status,
+        scope
     from base_employment_terms
     where employment_term_status != 'active'
     union all
@@ -187,7 +192,8 @@ all_employment_terms as (
         compensation_scale,
         compensation_currency,
         employment_term_effective_date,
-        employment_term_status
+        employment_term_status,
+        scope
     from base_work_statements
     where
         contract_type_main = 'ic'
@@ -201,7 +207,8 @@ all_employment_terms as (
         null as compensation_scale,
         null as compensation_currency,
         null as employment_term_effective_date,
-        null as employment_term_status
+        null as employment_term_status,
+        null as scope
     from missing_contracts
 ),
 
@@ -216,6 +223,7 @@ employment_terms as (
         aet.compensation_currency,
         aet.employment_term_effective_date,
         aet.employment_term_status,
+        aet.scope,
 
         -- HRIS EMPLOYMENT TERMS DIMENSIONS
         he.hris_employment_id,
@@ -339,6 +347,7 @@ final as (
         employment_terms.employment_term_status,
         employment_terms.name,
         employment_terms.job_title,
+        employment_terms.scope,
         employment_terms.state,
         employment_terms.country,
         employment_terms.compensation_scale,

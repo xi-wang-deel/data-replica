@@ -1976,6 +1976,10 @@ models:
         description: |
           {{ doc("int_employment_terms__job_title") }}
 
+      - name: scope
+        description: |
+          {{ doc("int_employment_terms__scope") }}
+
       - name: name
         description: |
           {{ doc("int_employment_terms__name") }}
