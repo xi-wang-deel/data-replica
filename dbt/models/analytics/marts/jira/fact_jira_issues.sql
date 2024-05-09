@@ -179,6 +179,7 @@ final as (
         issues.oshd_cause,
         issues.oshd_notes,
         issues.oshd_issue_sub_category,
+        issues.oshd_level,
         issues.oshd_subcategory,
         issues.oshd_subcategory_2,
         issues.oshd_gap_type,

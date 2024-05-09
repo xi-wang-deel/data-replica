@@ -723,6 +723,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__hours_to_resolution") }}
 
+      - name: oshd_level
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_level") }}
+
       - name: oshd_subcategory
         description: |
           {{ doc("int_jira_deel_issues__oshd_subcategory") }}
