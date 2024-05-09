@@ -111,13 +111,13 @@ view: marketing_campaigns {
     label: "Campaign Name: Product"
     hidden: no
     type: string
-    sql: case when lower(${campaign_name}) like any ('%gmobil%','%mobility%') escape '_' then 'mobility'
-          when lower(${campaign_name}) like any ('%ghic%','%contractor%','%\_ic_\%','%ic-rtgall%') escape '_' then 'ic'
-            when lower(${campaign_name}) like any ('%gheor%','%eor%','%countryhire%') escape '_' then 'eor'
-              when lower(${campaign_name}) like any ('%\_hr-\%','%\_hr_\%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%') escape '_' then 'hris'
-                when lower(${campaign_name}) like any ('%\_peo_\%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') escape '_' then 'peo / usp'
-              when lower(${campaign_name}) like any ('%compliance%','%legal%','%\_lc_\%','%lc-rtgall%') escape '_' then 'compliance'
-            when lower(${campaign_name}) like any ('%\_gp_\%','%payroll%','%gp-rtgall%') escape '_' then 'gp'
+    sql: case when lower(replace(${campaign_name},'_','-')) like any ('%gmobil%','%mobility%') then 'mobility'
+          when lower(replace(${campaign_name},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'ic'
+            when lower(replace(${campaign_name},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'eor'
+              when lower(replace(${campaign_name},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'hris'
+                when lower(replace(${campaign_name},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'peo / usp'
+              when lower(replace(${campaign_name},'_','-')) like any ('%compliance%','%legal%','%-lc-%','%lc-rtgall%') then 'compliance'
+            when lower(replace(${campaign_name},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'gp'
           else 'general' end;;
   }
 
