@@ -693,6 +693,11 @@ explore: eor_overlapping_contracts {
   }
 }
 
+explore: eor_contract_templates {
+  from: eor_contract_templates
+  label: "EOR Template Manager"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
