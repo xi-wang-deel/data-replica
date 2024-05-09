@@ -4,8 +4,7 @@ import logging
 
 from datetime import datetime
 from airflow.decorators import dag, task
-# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, aws_secret
@@ -101,11 +100,12 @@ def audit_logs():
     # SnowflakeOperator(
     #     task_id="load_data", snowflake_conn_id="snowflake_load_conn", sql=copy_sql
     # )
-    load_data = CustomSnowflakeOperator(
+    load_data = SnowflakeOperator(
         task_id="load_data",
-        script_type="xcom",
-        sql="get_audit_data_to_s3",
+        snowflake_conn_id="snowflake_load_conn",
+        sql="{{ task_instance.xcom_pull(task_ids='get_audit_data_to_s3') }}",
     )
+
     get_audit_data_to_s3(last_date) >> load_data
 
 

@@ -1,8 +1,7 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.airflow_utils import exe_cmd
 from deel_custom_packages.utils.slack_utils import slack_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -133,21 +132,13 @@ for table, configs in TABLES_TO_EXPORT.items():
         },
     )
 
-    # unload_to_s3 = SnowflakeOperator(
-    #     dag=dag,
-    #     task_id=f"unload_{table}_to_s3",
-    #     sql=f"{{{{ti.xcom_pull('{extract_task_id}')}}}}",
-    #     snowflake_conn_id="snowflake_load_conn",
-    #     database="RAW" if Variable.get("is_prod") == "true" else "DEV_RAW",
-    #     schema="API",
-    #     execution_timeout=timedelta(minutes=60),
-    # )
-
-    unload_to_s3 = CustomSnowflakeOperator(
+    unload_to_s3 = SnowflakeOperator(
         dag=dag,
         task_id=f"unload_{table}_to_s3",
-        script_type="xcom",
-        sql=extract_task_id,
+        sql=f"{{{{ti.xcom_pull('{extract_task_id}')}}}}",
+        snowflake_conn_id="snowflake_load_conn",
+        database="RAW" if Variable.get("is_prod") == "true" else "DEV_RAW",
+        schema="API",
         execution_timeout=timedelta(minutes=60),
     )
 
