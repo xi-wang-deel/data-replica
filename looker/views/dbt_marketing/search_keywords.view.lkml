@@ -58,7 +58,7 @@ view: search_keywords {
               when lower(${keyword}) ilike any ('%mobility%','%immigration%','%visa%','%relocate%','%relocation%') then 'mobility'
                 when lower(${keyword}) ilike any ('%peo%','%professional employer organization%','%professional employee organization%') then 'peo / usp'
               when lower(${keyword}) ilike any ('%legal%','%compliance%') then 'compliance'
-            when lower(${keyword}) ilike any ('%hr%') then 'hris
+            when lower(${keyword}) ilike any ('%hr%') then 'hris'
           else 'general'
         end;;
   }
