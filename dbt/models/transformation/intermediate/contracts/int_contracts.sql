@@ -192,21 +192,6 @@ employment_terms as (
   where is_active_employment_term
 ),
 
--- gp_contract_start_date as (
---     select
---         employments.contract_oid,
---         employment_terms.start_date as gp_start_date,
---         employment_terms.rate
---     from
---         {{ ref('stg_deel_employment__employments') }} as employments
---         left join {{ ref('stg_deel_employment__employment_terms') }} as employment_terms
---             on employments.employment_id = employment_terms.employment_id
---     where
---         employments.gp_contract_id is not null
---         and employment_terms.status = 'ACTIVE'
---     qualify row_number() over (partition by employments.contract_oid order by employment_terms.created_at desc) = 1
--- ),
-
 eligible_for_advance as (
     select distinct
         contractor_id,
@@ -314,17 +299,6 @@ provided_equipments as (
     from {{ ref('int_provided_equipments') }}
     group by 1
 ),
-
--- time_tracking as (
---
---     select
---         pc.contract_id,
---         max(c.is_hourly) as is_hourly -- Should only have 1 value per contract, but the group by enforces uniqueness
---     from {{ ref('stg_deel_time_tracking__contracts') }} as c
---         left join {{ ref('stg_deel_public__contract') }} as pc
---             on c.contract_oid = pc.contract_oid
---     group by 1
--- ),
 
 last_contract_per_worker as (
     select

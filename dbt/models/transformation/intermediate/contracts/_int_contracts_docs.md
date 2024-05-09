@@ -306,10 +306,6 @@ Category for contract creation date (created in the last 30 days or +30 days ago
 Job seniority level
 {% enddocs %}
 
-{% docs int_contracts__month_scaling %}
-Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)
-{% enddocs %}
-
 {% docs int_contracts__is_shielded %}
 Boolean flag to identify if contract is shielded
 {% enddocs %}
@@ -399,6 +395,34 @@ Boolean flag to identify contacts with benefits
 Name from the tags object
 {% enddocs %}
 
+{% docs int_contracts__compensation_currency %} 
+Currency chosen by the contract in the term of employment to receive the money
+{% enddocs %}
+
+{% docs int_contracts__compensation_scale %} 
+Contract compensation scale
+{% enddocs %}
+
+{% docs int_contracts__compensation_rate %} 
+The compensation rate (gross value) in contract payment currency
+{% enddocs %}
+
+{% docs int_contracts__annualized_compensation_estimated_usd %} 
+The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale
+{% enddocs %}
+
+{% docs int_contracts__annualized_compensation_estimated %} 
+Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale
+{% enddocs %}
+
+{% docs int_contracts__compensation_rate_usd %} 
+The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)
+{% enddocs %}
+
+{% docs int_contracts__is_hourly_compensation %} 
+TRUE if the compensation scale is hourly
+{% enddocs %}
+
 {% docs int_contracts__confidence %} 
 Confidence level from salaryinsights table
 {% enddocs %}
@@ -411,20 +435,32 @@ Cycle scale from work statements
 Shows the status of the payment, whether it is a new or a renewal.
 {% enddocs %}
 
-{% docs int_contracts__rate %} 
-Rate from employment terms for gp
-{% enddocs %}
-
 {% docs int_contracts__ic_paid_work_last_complete_month %} 
 Total amount paid to the contractor for the submitted work in the last complete month (USD)
 {% enddocs %}
 
-{% docs int_contracts__gp_start_date %} 
-Start date written in employment terms for gp
-{% enddocs %}
-
 {% docs int_contracts__ic_contractor_invited_at %} 
 Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)
+{% enddocs %}
+
+{% docs int_contracts__start_date %} 
+Date when the employment starts
+{% enddocs %}
+
+{% docs int_contracts__expected_end_date %} 
+Date when the employment is expected to end
+{% enddocs %}
+
+{% docs int_contracts__actual_end_date %} 
+Date when the employment ends
+{% enddocs %}
+
+{% docs int_contracts__end_date %} 
+Date when the employment ends. In case of missing the end date, the expected end date will be stored
+{% enddocs %}
+
+{% docs int_contracts__employment_term_effective_date %} 
+The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts
 {% enddocs %}
 
 {% docs int_contracts__ic_client_invited_at %} 
