@@ -3,21 +3,223 @@
 {{
  config(
    materialized = 'table',
-   unique_key = 'employment_id',
+   unique_key = 'unique_key',
    schema = 'contracts',
    tags = ['hourly']
  )
 }}
 
 /*
-    CTEs with employment data
+    CTEs with data sources
  */
 
-with hris_employments as ( --one row per contract / hris_employment_id
+/* MAIN SOURCE WITH ACTIVE EMPLOYMENT TERM FOR ALL CONTRACTS: HRIS, PEO, GP, IC AND EOR */
+with base_hris_employments as ( --one row per contract / hris_employment_id
     select
+        s_he.hris_employment_id,
+        s_he.hris_profile_id,
+        s_he.contract_oid,
+        s_he.team_id,
+        s_he.client_legal_entity_id,
+        s_he.job_title,
+        s_he.hiring_status,
+        s_he.name,
+        s_he.state,
+        s_he.country,
+        s_hc.scale as compensation_scale,
+        s_hc.currency as compensation_currency,
+        s_hc.rate as compensation_rate,
+        s_he.is_primary,
+        s_he.start_date,
+        s_he.completion_date as expected_end_date,
+        to_timestamp_ntz(s_hc.created_at) as hris_compensation_created_at
+    from {{ ref('stg_deel_public__hris_employments') }} as s_he
+        left join {{ ref('stg_deel_public__hris_compensations') }} as s_hc
+            on s_he.hris_employment_id = s_hc.hris_employment_id
+),
+
+contracts as (
+    select
+        contract_oid,
+        contract_id,
+        status as contract_status,
+        hris_profile_id,
+        contract_type_main,
+        contract_type,
+        completion_date::date as completion_date,
+        completed_at::date as actual_end_date
+    from {{ ref('stg_deel_public__contract') }}
+),
+
+/* ALL EMPLOYMENT TERMS FOR EOR, GP AND PEO */
+base_employment_terms as ( --could have multiples rows per contract
+    select
+        s_et.employment_terms_id,
+        s_e.contract_oid,
+        lower(s_et.status) as employment_term_status,
+        s_et.scale as compensation_scale,
+        s_et.pay_currency as compensation_currency,
+        s_et.rate as compensation_rate,
+        s_et.effective_date as employment_term_effective_date,
+        row_number() over (partition by s_e.employment_id order by s_et.created_at desc, s_et.rate desc) as rn
+    from {{ ref('stg_deel_employment__employments') }} as s_e
+        left join {{ ref('stg_deel_employment__employment_terms') }} as s_et
+            on s_e.employment_id = s_et.employment_id
+),
+
+/* ALL WORK STATEMENT TERMS FOR ALL CONTRACT TYPES, EXCEPT HRIS */
+base_work_statements as ( --could have multiples rows per contract
+    select
+        i_ws.work_statement_id::string as work_statement_id,
+        i_ws.contract_id,
+        c.contract_oid,
+        c.contract_type_main,
+        i_ws.status as employment_term_status,
+        i_ws.currency as compensation_currency,
+        i_ws.rate as compensation_rate,
+        i_ws.scale as compensation_scale,
+        i_ws.cycle_scale as payment_cycle_scale,
+        to_timestamp_ntz(i_ws.completion_date)::date as expected_end_date,
+        i_ws.effective_plain_date as employment_term_effective_date
+    from {{ ref('int_work_statements') }} as i_ws
+        left join contracts as c
+            on i_ws.contract_id = c.contract_id
+),
+
+base_hourly_eor as ( --to be fix scale and rate for HOURLY EOR contracts
+    select
+        contract_oid,
+        contract_hourly_rate as compensation_rate,
+        'hourly' as compensation_scale
+    from {{ ref('stg_deel_time_tracking__contracts') }}
+    where
+        contract_type = 'EOR'
+        and is_hourly
+),
+
+/* Getting the missing OIDs in public.hris_employments */
+missing_contracts as (
+    select contracts.contract_oid
+    from contracts
+        left join base_hris_employments
+            on contracts.hris_profile_id = base_hris_employments.hris_profile_id
+    where
+        base_hris_employments.hris_profile_id is null
+        -- removing contract types that are not employment (workers)
+        and contracts.contract_type not in ('gp_client_agreement', 'hris_service_agreement', 'commission')
+),
+
+/*
+    CTEs with transformation
+ */
+
+/* DEFINING THE MOST RECENT RECORD FOR ALL CONTRACTS */
+hris_employments as ( --CTE with only one row per contract
+    select
+        b_he.hris_employment_id,
+        b_he.hris_profile_id,
+        b_he.contract_oid,
+        b_he.team_id,
+        b_he.client_legal_entity_id,
+        b_he.job_title,
+        b_he.hiring_status,
+        b_he.name,
+        b_he.state,
+        b_he.country,
+        coalesce(b_heor.compensation_scale, b_he.compensation_scale) as compensation_scale, --getting scale for eor_hourly from time_tracking
+        b_he.compensation_currency,
+        coalesce(b_heor.compensation_rate, b_he.compensation_rate) as compensation_rate, --getting rate for eor_hourly from time_tracking
+        b_he.is_primary,
+        b_he.start_date,
+        b_he.expected_end_date,
+        b_he.hris_compensation_created_at,
+        b_ws.payment_cycle_scale,
+        b_ws.work_statement_id,
+        b_et.employment_terms_id,
+        coalesce(b_et.employment_term_effective_date, b_ws.employment_term_effective_date, b_he.hris_compensation_created_at)
+            as employment_term_effective_date,
+        'active' as employment_term_status
+    from base_hris_employments as b_he
+        left join base_work_statements as b_ws
+            on
+                b_he.contract_oid = b_ws.contract_oid
+                and b_ws.employment_term_status = 'active'
+        left join base_employment_terms as b_et
+            on
+                b_he.contract_oid = b_et.contract_oid
+                and b_et.rn = 1
+        left join base_hourly_eor as b_heor
+            on b_he.contract_oid = b_heor.contract_oid
+),
+
+/* ALL EMPLOYMENT TERMS FOR EACH CONTRACT TYPE, EXCEPT HRIS
+    AND MISSING CONTRACTS
+*/
+all_employment_terms as (
+    select --actual term for all contracts from source hris_employment
+        contract_oid,
+        employment_terms_id,
+        work_statement_id,
+        compensation_rate,
+        compensation_scale,
+        compensation_currency,
+        employment_term_effective_date,
+        employment_term_status
+    from hris_employments
+    union all
+    select --historical term for eor, gp and peo from source employment_terms
+        contract_oid,
+        employment_terms_id,
+        null as work_statement_id,
+        compensation_rate,
+        compensation_scale,
+        compensation_currency,
+        employment_term_effective_date,
+        employment_term_status
+    from base_employment_terms
+    where employment_term_status != 'active'
+    union all
+    select --historical term for ic from work_statements
+        contract_oid,
+        null as employment_terms_id,
+        work_statement_id,
+        compensation_rate,
+        compensation_scale,
+        compensation_currency,
+        employment_term_effective_date,
+        employment_term_status
+    from base_work_statements
+    where
+        contract_type_main = 'ic'
+        and employment_term_status != 'active'
+    union all
+    select
+        contract_oid,
+        null as employment_terms_id,
+        null as work_statement_id,
+        null as compensation_rate,
+        null as compensation_scale,
+        null as compensation_currency,
+        null as employment_term_effective_date,
+        null as employment_term_status
+    from missing_contracts
+),
+
+employment_terms as (
+    select
+        -- UNION DIMENSIONS
+        aet.contract_oid,
+        aet.employment_terms_id,
+        aet.work_statement_id,
+        aet.compensation_rate,
+        aet.compensation_scale,
+        aet.compensation_currency,
+        aet.employment_term_effective_date,
+        aet.employment_term_status,
+
+        -- HRIS EMPLOYMENT TERMS DIMENSIONS
         he.hris_employment_id,
         he.hris_profile_id,
-        he.contract_oid,
         he.team_id,
         he.client_legal_entity_id,
         he.job_title,
@@ -25,132 +227,74 @@ with hris_employments as ( --one row per contract / hris_employment_id
         he.name,
         he.state,
         he.country,
-        hc.scale,
-        hc.currency,
-        hc.rate,
         he.is_primary,
         he.start_date,
-        he.completion_date as expected_end_date
+        he.expected_end_date,
+        he.payment_cycle_scale,
+        he.hris_employment_id is null as is_missing_contract,
 
-    from {{ ref('stg_deel_public__hris_employments') }} as he
-        left join {{ ref('stg_deel_public__hris_compensations') }} as hc
-            on he.hris_employment_id = hc.hris_employment_id
-),
-
-employment_terms as (  --add all employment terms for the same EOR/GP/PEO contract to track them in the same int model
-    select
-        et.employment_terms_id,
-        e.contract_oid,
-        e.employment_country,
-        e.employment_state,
-        et.job_title,
-        et.scope,
-        lower(et.status) as employment_term_status,
-        -- putting scale in the same words of scale in public.hris_compensations
-        case
-            when et.scale = 'WEEK' then 'weekly'
-            when et.scale = 'MONTH' then 'monthly'
-            when et.scale = 'TWO_WEEK' then 'biweekly'
-            when et.scale = 'BI_MONTHLY' then 'semimonthly'
-            when et.scale = 'HOUR' then 'hourly'
-            when et.scale = 'DAY' then 'daily'
-            when et.scale = 'YEAR' then 'annual'
-        end as scale,
-        et.pay_currency,
-        et.rate,
-        et.start_date,
-        et.end_date as expected_end_date,
-        et.effective_date as employment_term_effective_date
-    from {{ ref('stg_deel_employment__employments') }} as e
-        left join {{ ref('stg_deel_employment__employment_terms') }} as et
-            on e.employment_id = et.employment_id
-),
-
-ic_details as ( --add all employment terms for the same IC contract to track them in the same int model
-    select
-        ws.work_statement_id::string as work_statement_id,
-        c.contract_oid,
-        ws.scope,
-        ws.status,
-        ws.currency,
-        ws.rate,
-        ws.scale,
-        ws.cycle_scale,
-        ws.job_title_name as job_title,
-        to_timestamp_ntz(ws.completion_date)::date as expected_end_date,
-        ws.effective_plain_date
-    from {{ ref('int_work_statements') }} as ws
-        left join {{ ref('stg_deel_public__contract') }} as c
-            on ws.contract_id = c.contract_id
-    where c.contract_type_main = 'ic'
-),
-
-historical_hris_employments as ( --multiples rows per contract, one for each employment term
-    select
-        h.hris_employment_id,
-        h.hris_profile_id,
-        h.contract_oid,
+        -- CONTRACTS DIMENSIONS
+        c.contract_id,
         c.contract_type,
         c.contract_type_main,
-        h.client_legal_entity_id,
-        h.team_id,
-        h.hiring_status,
-        h.name,
-        h.is_primary,
-        i.cycle_scale,
-        e.employment_terms_id,
-        i.work_statement_id,
-        coalesce(e.employment_term_effective_date, i.effective_plain_date) as employment_term_effective_date,
-        coalesce(e.scope, i.scope) as scope,
-        coalesce(e.job_title, i.job_title, h.job_title) as job_title,
-        coalesce(e.employment_state, h.state) as state,
-        coalesce(e.employment_country, h.country) as country,
-        coalesce(e.scale, i.scale, h.scale) as compensation_scale,
-        coalesce(e.pay_currency, i.currency, h.currency) as pay_currency,
-        round(coalesce(e.rate, i.rate, h.rate), 2) as compensation_rate,
-        coalesce(e.start_date, h.start_date) as start_date,
-        coalesce(e.expected_end_date, i.expected_end_date, h.expected_end_date, c.completion_date::date) as expected_end_date,
-        coalesce(e.employment_term_status, i.status, 'active') as employment_term_status,
-        c.completed_at::date as actual_end_date,
-        compensation_scale = 'hourly' as is_hourly_compensation
-    from hris_employments as h
-        inner join {{ ref('stg_deel_public__contract') }} as c
-            on h.contract_oid = c.contract_oid
-        left join employment_terms as e
-            on h.contract_oid = e.contract_oid
-        left join ic_details as i
-            on h.contract_oid = i.contract_oid
-),
+        c.actual_end_date,
+        c.contract_status,
 
-employment_final as (
-    select
-        *,
-        {{ dbt_utils.generate_surrogate_key(['hris_employment_id', 'employment_terms_id', 'work_statement_id']) }} as unique_key
-    from historical_hris_employments
+        -- UK
+        {{ dbt_utils.generate_surrogate_key(['he.hris_employment_id', 'aet.employment_terms_id', 'aet.work_statement_id', 'aet.contract_oid']) }}
+            as unique_key
+
+    from all_employment_terms as aet
+        inner join contracts as c
+            on aet.contract_oid = c.contract_oid
+        left join hris_employments as he
+            on aet.contract_oid = he.contract_oid
 ),
 
 /*
     CTEs for annualized compensation/salary in local
  */
 
-annualized_comp as (
+annualized_comp as ( -- hourly EOR contracts have annual comp in public.hris_employments
     select
         unique_key,
         case
-            when (compensation_scale = 'biweekly' or compensation_scale = 'semimonthly') then round(52.143 * 2 * compensation_rate, 2) --1y= 52.143 weeks x 2
+            when (compensation_scale = 'biweekly' or compensation_scale = 'semimonthly') then round(52.143 / 2 * compensation_rate, 2) --1y= 52.143 weeks x 2
             when compensation_scale = 'daily' then round(260 * compensation_rate, 2) --1y= 260 working days excluding public holidays
             when compensation_scale = 'monthly' then round(12 * compensation_rate, 2) --1y= 12 months
             when compensation_scale = 'weekly' then round(52.143 * compensation_rate, 2) --1y= 52.143 weeks
             when compensation_scale = 'annual' then compensation_rate
-            when compensation_scale = 'hourly' and contract_type = 'ongoing_time_based' --ongoing_time_based contract type has a fixed rate based in cycle_scale instead of the compensation_scale
+            when compensation_scale = 'hourly' and contract_type = 'ongoing_time_based' --ongoing_time_based contract type has a fixed rate based in payment_frequency instead of the compensation_scale
                 then
                     case
-                        when (cycle_scale = 'biweekly' or cycle_scale = 'semimonthly') then round(52.143 * 2 * compensation_rate, 2)
-                        when cycle_scale = 'monthly' then round(12 * compensation_rate, 2)
+                        when (payment_cycle_scale = 'biweekly' or payment_cycle_scale = 'semimonthly') then round(52.143 * 2 * compensation_rate, 2)
+                        when payment_cycle_scale = 'monthly' then round(12 * compensation_rate, 2)
                     end --custom scale
         end as annualized_compensation_estimated
 
-    from employment_final
+    from employment_terms
+    where concat(contract_type_main, '-', compensation_scale) != 'eor-hourly'
+--         and compensation_scale != 'hourly'
+),
+
+hourly_eor_annualized_comp as (
+    select
+        employment_terms.unique_key,
+        base_hris_employments.compensation_rate as annualized_compensation_estimated
+    from employment_terms
+        left join base_hris_employments
+            on employment_terms.hris_employment_id = base_hris_employments.hris_employment_id
+    where
+        employment_terms.contract_type_main = 'eor'
+        and employment_terms.compensation_scale = 'hourly'
+),
+
+union_annualized_comp as (
+    select *
+    from annualized_comp
+    union all
+    select *
+    from hourly_eor_annualized_comp
 ),
 
 /*
@@ -163,61 +307,66 @@ usd_comp as (
         round(e.compensation_rate / fx_t.fx_rate, 2) as compensation_rate_usd,
         round(a.annualized_compensation_estimated / fx_t.fx_rate, 2) as annualized_compensation_estimated_usd
 
-    from employment_final as e
-        left join annualized_comp as a
+    from employment_terms as e
+        left join union_annualized_comp as a
             on e.unique_key = a.unique_key
         left join {{ ref('int_forex') }} as fx_t
             on
                 current_date() = fx_t.conversion_date
-                and e.pay_currency = fx_t.to_currency
+                and e.compensation_currency = fx_t.to_currency
 ),
 
 final as (
     select
         -- IDs
-        employment.unique_key,
-        employment.hris_employment_id,
-        employment.hris_profile_id,
-        employment.employment_terms_id,
-        employment.work_statement_id,
-        employment.contract_oid,
-        employment.client_legal_entity_id,
-        employment.team_id,
+        employment_terms.unique_key,
+        employment_terms.hris_employment_id,
+        employment_terms.hris_profile_id,
+        employment_terms.employment_terms_id,
+        employment_terms.work_statement_id,
+        employment_terms.contract_id,
+        employment_terms.contract_oid,
+        employment_terms.client_legal_entity_id,
+        employment_terms.team_id,
 
         -- Strings
-        employment.contract_type,
-        employment.contract_type_main,
-        employment.hiring_status,
-        employment.employment_term_status,
-        employment.name,
-        employment.scope,
-        employment.job_title,
-        employment.state,
-        employment.country,
-        employment.compensation_scale,
-        employment.pay_currency,
+        employment_terms.contract_type,
+        employment_terms.contract_type_main,
+        employment_terms.hiring_status,
+        employment_terms.contract_status,
+        employment_terms.employment_term_status,
+        employment_terms.name,
+        employment_terms.job_title,
+        employment_terms.state,
+        employment_terms.country,
+        employment_terms.compensation_scale,
+        employment_terms.payment_cycle_scale,
+        employment_terms.compensation_currency,
 
         -- Numerics
-        employment.compensation_rate,
+        employment_terms.compensation_rate,
         ac.annualized_compensation_estimated,
         usd_comp.compensation_rate_usd,
         usd_comp.annualized_compensation_estimated_usd,
 
         -- Booleans
-        employment.is_primary,
-        employment.is_hourly_compensation,
-        employment.employment_term_status = 'active' as is_active_employment_term,
+        coalesce(employment_terms.is_primary, false) as is_primary,
+        coalesce(employment_terms.compensation_scale = 'hourly', false) as is_hourly_compensation,
+        iff(employment_terms.employment_term_status = 'active', true, false) as is_active_employment_term,
+        employment_terms.is_missing_contract,
 
         -- Dates
-        employment.start_date,
-        coalesce(employment.actual_end_date, employment.expected_end_date) as end_date,
-        employment.employment_term_effective_date
+        employment_terms.start_date,
+        employment_terms.expected_end_date,
+        employment_terms.actual_end_date,
+        coalesce(employment_terms.actual_end_date, employment_terms.expected_end_date) as end_date,
+        employment_terms.employment_term_effective_date
 
-    from employment_final as employment
-        left join annualized_comp as ac
-            on employment.unique_key = ac.unique_key
+    from employment_terms
+        left join union_annualized_comp as ac
+            on employment_terms.unique_key = ac.unique_key
         left join usd_comp
-            on employment.unique_key = usd_comp.unique_key
+            on employment_terms.unique_key = usd_comp.unique_key
 )
 
 select *
