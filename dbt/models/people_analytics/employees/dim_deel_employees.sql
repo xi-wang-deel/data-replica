@@ -112,17 +112,13 @@ active_employments as (
         -- note we are selecting the Active Employment Term for this Employment_id
         et.job_title,
         emp.deel_payroll_start_date,
---         et.start_date,
         c.start_date,
         et.status,
         c.compensation_scale as scale,
---         et.scale,
         et.type,
         et.pay_type,
         c.compensation_currency as pay_currency,
---         et.pay_currency,
         c.compensation_rate as rate
---         et.rate,
         et.effective_date,
         et.amended_items
     from
