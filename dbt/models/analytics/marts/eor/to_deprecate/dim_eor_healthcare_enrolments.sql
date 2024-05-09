@@ -56,7 +56,7 @@ select
     coninfo.national_insurance_number,
     coninfo.tax_payer_number,
     ec.employment_type,
-    c.currency,
+    c.compensation_currency as currency,
     ec.salary,
     ec.salary_effective_at,
 
