@@ -124,8 +124,9 @@ final as (
         left join contract
             on eor_contracts.contract_id = contract.contract_id
         left join payout_request
-            on one_off_payments.payroll_event_id = payout_request.payroll_event_id
-            and contract.contract_oid = payout_request.contract_oid
+            on
+                one_off_payments.payroll_event_id = payout_request.payroll_event_id
+                and contract.contract_oid = payout_request.contract_oid
     where one_off_payments.one_off_payment_id != '103'
 )
 
