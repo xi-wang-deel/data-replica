@@ -66,6 +66,13 @@ view: +contractor_balances {
 #################
 
 #{
+
+  measure: count_transactions {
+    type: count_distinct
+    sql: ${transaction_id} ;;
+    description: "Count distinct transaction_id"
+    drill_fields: [details*]
+  }
   measure: count_distinct_profiles {
     type: count_distinct
     sql: ${profile_id} ;;
@@ -98,6 +105,39 @@ view: +contractor_balances {
     sql: iff(${transaction_type} = 'pay_out', ${amount_usd},0) ;;
     description: "Average pay-out amount"
     drill_fields: [details*]
+  }
+
+  # data quality
+
+  measure: count_paired_transactions {
+    type: count_distinct
+    filters: [is_paired_transaction: "Yes"]
+    group_label: " Data Quality"
+    sql: ${transaction_id} ;;
+    description: "Count distinct transaction_id, where is_paired_transaction = true"
+    drill_fields: [details*]
+  }
+  measure: perc_paired_transactions {
+    type: number
+    sql: ${count_paired_transactions} / ${count_transactions} ;;
+    value_format_name: percent_1
+    group_label: " Data Quality"
+    description: "count_paired_transactions / count_transactions"
+  }
+  measure: count_amount_consistent_transactions {
+    type: count_distinct
+    filters: [is_amount_consistent: "Yes"]
+    group_label: " Data Quality"
+    sql: ${transaction_id} ;;
+    description: "Count distinct transaction_id, where is_amount_consistent = true"
+    drill_fields: [details*]
+  }
+  measure: perc_amount_consistent_transactions {
+    type: number
+    sql: ${count_amount_consistent_transactions} / ${count_transactions} ;;
+    value_format_name: percent_1
+    group_label: " Data Quality"
+    description: "count_amount_consistent_transactions / count_transactions"
   }
 #}
 

@@ -955,7 +955,7 @@ models:
 
       - name: sf_owner_id
         description: |
-          {{ doc("int_salesforce_users_daily__user_id") }}
+          {{ doc("stg_salesforce_deel_users__user_id") }}
 
       - name: organization_id
         description: |
@@ -1076,7 +1076,7 @@ models:
 
       - name: sf_owner_id
         description: |
-          {{ doc("int_salesforce_users_daily__user_id") }}
+          {{ doc("stg_salesforce_deel_users__user_id") }}
 
       - name: success_plan_id
         description: |
@@ -1297,7 +1297,7 @@ models:
 
       - name: sf_owner_id
         description: |
-          {{ doc("int_salesforce_users_daily__user_id") }}
+          {{ doc("stg_salesforce_deel_users__user_id") }}
 
       - name: entity_id
         description: |

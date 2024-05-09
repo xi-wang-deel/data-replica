@@ -22,6 +22,8 @@ models:
       - name: benefit_provider_id
         description: |
           {{ doc("stg_deel_public__ba_open_enrollments__benefit_provider_id") }}
+        tests:
+          - unique
 
       - name: email_reminder_custom_message
         description: |

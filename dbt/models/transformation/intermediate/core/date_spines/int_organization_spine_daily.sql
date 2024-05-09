@@ -75,8 +75,7 @@ final as (
             on d.date between org.created_at and current_date()
         left join distinct_business_unit as dbu
     where
-        d.date between '2018-11-14' and current_date()
-        --         and organization_id in ('3742', '4936', '64939', '24695', 'no_organization_attributed')
+        d.date between '2018-11-14' and (current_date() - interval '1 day')
 )
 
 select *

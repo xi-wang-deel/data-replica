@@ -50,7 +50,6 @@ organization_revenues_monthly_current as ( -- pull in latest month for running t
     where is_latest_month = true
 ),
 
-
 --------- Contract CTEs ---------------
 contracts_input as (
     select
@@ -66,11 +65,39 @@ contracts_input as (
         count_if(fact_contracts.contract_type = 'eor') as total_eor_contracts_ever,
         count_if(fact_contracts.has_work_visa = true) as total_contracts_ever_w_work_visa,
         count_if(fact_contracts.has_background_check = true) as total_contracts_ever_w_bgc,
+        min(case
+            when
+            --If a contract is EOR with the deposit paid and also first payment, get the minimum date between them
+                fact_contracts.contract_type = 'eor'
+                and fact_eor_contracts.first_deposit_paid_at is not null
+                and fact_contracts.first_payment_at is not null
+                then least(fact_contracts.first_payment_at, fact_eor_contracts.first_deposit_paid_at)
+            when
+            --If any of those payments above is not made, consider the deposit paid or the sow effective date
+                fact_contracts.contract_type = 'eor'
+                and (fact_eor_contracts.first_deposit_paid_at is not null or fact_contracts.first_payment_at is not null)
+                then coalesce(fact_eor_contracts.first_deposit_paid_at, fact_eor_contracts.sow_effective_date)
+            when
+            --If both first payment and deposit are not paid but the contract is signed, consider the sow effective date
+                fact_contracts.contract_type = 'eor'
+                and fact_eor_contracts.first_deposit_paid_at is null
+                and fact_contracts.first_payment_at is null
+                and fact_contracts.contractor_signed_at is not null
+                and fact_contracts.client_signed_at is not null
+                then fact_eor_contracts.sow_effective_date
+            when fact_contracts.contract_type != 'eor' then fact_contracts.first_payment_at
+            --If a contract is not EOR, just consider the first payment of a contract.
+            --The minimum date will be the credit window start for a given company
+        end)::date as crediting_window_start_date,
+        min(fact_contracts.first_revenue_date) as first_revenue_date,
         count(*) as total_contracts_ever
     from
         {{ ref('int_contracts') }} as fact_contracts
         left join {{ ref('fact_eor_contracts') }} as fact_eor_contracts
             on fact_contracts.contract_id = fact_eor_contracts.contract_id
+    where
+        fact_contracts.organization_id is not null
+        and fact_contracts.contract_type not in ('commission', 'employee', 'unknown')
     group by 1
 ),
 
@@ -104,41 +131,6 @@ active_contract_stats as (
     where
         to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and aca.is_month_last_day_or_now = 1
-    group by 1
-),
-
-sales_crediting_window_input as ( -- DTSD-282
-    select
-        fact_contracts.organization_id,
-        to_date(min(
-            case
-                when
-                    fact_contracts.contract_type = 'eor'
-                    and fact_eor_contracts.first_deposit_paid_at is not null
-                    and fact_contracts.first_payment_at is not null
-                    then
-                        least(fact_eor_contracts.first_deposit_paid_at, fact_contracts.first_payment_at)
-                when
-                    fact_contracts.contract_type = 'eor'
-                    and (fact_eor_contracts.first_deposit_paid_at is not null or fact_contracts.first_payment_at is not null)
-                    then coalesce(fact_eor_contracts.first_deposit_paid_at, fact_eor_contracts.sow_effective_date)
-                when
-                    fact_contracts.contract_type = 'eor'
-                    and fact_eor_contracts.first_deposit_paid_at is null
-                    and fact_contracts.first_payment_at is null
-                    and fact_contracts.contractor_signed_at is not null
-                    and fact_contracts.client_signed_at is not null
-                    then fact_eor_contracts.sow_effective_date
-                when fact_contracts.contract_type != 'eor' then fact_contracts.first_payment_at
-            end
-        )) as crediting_window_start_dt
-    from
-        {{ ref('int_contracts') }} as fact_contracts
-        left outer join {{ ref('fact_eor_contracts') }} as fact_eor_contracts
-            on fact_contracts.contract_id = fact_eor_contracts.contract_id
-    where
-        fact_contracts.organization_id is not null
-        and fact_contracts.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll')
     group by 1
 ),
 
@@ -177,17 +169,23 @@ organization_onboarding as (
 connected_integrations as (
     select
         organization_id,
-        min(activated_at)::date as min_integration_date,
-        min(iff(deleted_at is null, created_at, null)) as min_not_deleted_integration_installed_at,
-        min(iff(deleted_at is null, activated_at, null)) as min_not_deleted_integration_activated_at,
-        max(deleted_at) as max_integration_deleted_at,
-        max(iff(deleted_at is not null, activated_at, null)) as max_deleted_integration_activated_at,
+        min(integration_activated_at)::date as min_integration_date,
+        min(iff(integration_deleted_at is null, integration_created_at, null)) as min_not_deleted_integration_installed_at,
+        min(iff(integration_deleted_at is null, integration_activated_at, null)) as min_not_deleted_integration_activated_at,
+        max(integration_deleted_at) as max_integration_deleted_at,
+        max(iff(integration_deleted_at is not null, integration_activated_at, null)) as max_deleted_integration_activated_at,
         count(distinct integration_id) as ever_integrations_count,
-        count(distinct iff(deleted_at is null, integration_id, null)) as integrations_count,
-        count(distinct iff(activated_at is not null, integration_id, null)) as ever_integrations_activated_count,
-        count(distinct iff(activated_at is not null and category = 'hris', integration_id, null)) as ever_hris_integrations_activated_count,
-        count(distinct iff(activated_at is not null and deleted_at is null, integration_id, null)) as integrations_activated_count,
-        count(distinct iff(activated_at is not null and deleted_at is null and category = 'hris', integration_id, null))
+        count(distinct iff(integration_deleted_at is null, integration_id, null)) as integrations_count,
+        count(distinct iff(integration_activated_at is not null, integration_id, null)) as ever_integrations_activated_count,
+        count(distinct iff(integration_activated_at is not null and integration_category = 'hris', integration_id, null))
+            as ever_hris_integrations_activated_count,
+        count(distinct iff(integration_activated_at is not null and integration_deleted_at is null, integration_id, null))
+            as integrations_activated_count,
+        count(
+            distinct iff(
+                integration_activated_at is not null and integration_deleted_at is null and integration_category = 'hris', integration_id, null
+            )
+        )
             as hris_integrations_activated_count,
         ever_integrations_count > 0 as ever_had_integration,
         integrations_count > 0 as has_integration,
@@ -196,6 +194,7 @@ connected_integrations as (
         integrations_activated_count > 0 as has_active_integration,
         hris_integrations_activated_count > 0 as has_active_hris_integration
     from {{ ref('fact_integrations') }}
+    where integration_built_by = 'deel'
     group by 1
 ),
 
@@ -285,6 +284,8 @@ final as (
         base_organization.netx_status,
         base_organization.partner_ref_code,
         base_organization.eor_early_invoice_currency,
+        base_organization.engage_apps_active_list,
+        base_organization.screening_status,
 
         -- Numbers
         base_organization.count_entities,
@@ -293,6 +294,10 @@ final as (
         base_organization.churn_predicted_probability,
         base_organization.num_custom_documents,
         base_organization.total_workforce,
+        base_organization.total_workforce_nam,
+        base_organization.total_workforce_latam,
+        base_organization.total_workforce_emea,
+        base_organization.total_workforce_apac,
         base_organization.payment_settings_late_payment_fee,
 
         -- Invoices
@@ -361,6 +366,9 @@ final as (
         organization_revenues_monthly_previous.arr_in_usd as total_arr,
         organization_revenues_monthly_previous.saas_arr_in_usd as total_arr_saas,
         organization_revenues_monthly_previous.non_saas_arr_in_usd as total_arr_non_saas,
+        -- Credit Control
+        base_organization.credit_score_probability,
+        base_organization.credit_score,
 
         -- Boolean
         base_organization.deel_hr_enabled,
@@ -414,16 +422,26 @@ final as (
         ppm.count_gp_entities_milestone_due_today,
         ppm.count_gp_entities_milestone_overdue,
 
+        -- Booleans - Credit Control
+        base_organization.is_contractor_payout_blocked,
+        base_organization.is_deposit_refund_blocked,
+        base_organization.credit_score_prediction,
+
         -- Dates
         base_organization.first_payment_date_including_deposits,
+        base_organization.last_payment_date_including_deposits,
         base_organization.first_deposit_date,
         base_organization.first_payment_date,
         base_organization.last_payment_date,
+        base_organization.first_prepaid_invoice_payment_date,
+        base_organization.last_prepaid_invoice_payment_date,
+        contracts_input.crediting_window_start_date,
+        contracts_input.first_revenue_date,
         org_ic_discount_end_dates.max_discount_ic_end_at,
-        sales_crediting_window_input.crediting_window_start_dt,
         connected_integrations.min_integration_date,
         base_organization.last_saas_revenue_date,
         base_organization.max_churn_month,
+
 
         -- Timestamps
         oo.onboarding_check_list_completed_at,
@@ -465,8 +483,6 @@ final as (
             on base_organization.organization_id = organization_saas_revenue_latest_6months.organization_id
         left join contracts_input
             on base_organization.organization_id = contracts_input.organization_id
-        left join sales_crediting_window_input
-            on base_organization.organization_id = sales_crediting_window_input.organization_id
         left join active_contract_stats
             on base_organization.organization_id = active_contract_stats.organization_id
         left join organization_revenues_monthly_previous

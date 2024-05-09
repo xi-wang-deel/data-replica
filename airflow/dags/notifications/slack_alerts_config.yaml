@@ -1,12 +1,13 @@
-- name: test_1
+- name: test_send_query_results
   owner: Martin
   type: send_query_results
-  schedule_interval: '@daily'
-  channel: U0665F70PL0
+  schedule_interval: '@weekly'
+  channel: C06E8Q1SF1R
   message: 'OMG! Okay, its happening, everybody stay calm!'
-  query_path: alert_queries/example_1.sql
+  query_path: alert_queries/examples/send_query_results.sql
+  slack_users_column: slack_user_id
 
-- name: test_1
+- name: test_send_if_true
   owner: Martin
   type: send_if_true
   schedule_interval: '5 4 * * Mon-Fri'
@@ -15,7 +16,15 @@
     OMG! Okay, its happening, everybody stay calm!
     What's the procedure?
     Everybody stay calm!
-  query_path: alert_queries/example_2.sql
+  query_path: alert_queries/examples/send_if_true.sql
+
+- name: test_query_output_to_message
+  owner: Martin
+  type: query_output_to_message
+  schedule_interval: '@weekly'
+  channel: C06E8Q1SF1R
+  message: ''
+  query_path: alert_queries/examples/query_output_to_message.sql
 
 - name: gp_missing_price
   owner: Leo
@@ -192,11 +201,90 @@
     List of Zendesk assignees in the Payroll group with PTO in last 7 days
   query_path: alert_queries/payroll_zd_agent_pto.sql
 
-- name: gainsight_null_churn_reasons
+- name: cs_gainsight_null_churn_reasons
   owner: Monika Pavlova
   type: send_query_results
   schedule_interval: '0 8 * * 1'
   channel: U06R38CLCP7
   message: |
     See Gainsight Churn Reasons with NULL values below:
-  query_path: alert_queries/gainsight_null_churn_reasons.sql
+  query_path: alert_queries/cs_gainsight_null_churn_reasons.sql
+
+- name: cs_eor_active_contracts_without_csm
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '0 11 * * 1'
+  channel: C06U1FVDHTP
+  message: |
+   :red-siren: EOR Active Contract(s): No Segment or CSM assigned
+  query_path: alert_queries/cs_eor_active_contracts_without_csm.sql
+
+- name: cs_incorrect_segment_assigned_scale_pooled
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '0 11 * * 1'
+  channel: C06U1FVDHTP
+  message: |
+    :red-siren: Incorrect Segment Assigned: Scale Pooled
+  query_path: alert_queries/cs_incorrect_segment_assigned_scale_pooled.sql
+
+- name: zendesk_no_chats_in_last_hour
+  owner: Javier Gamboa
+  type: send_if_true
+  schedule_interval: '0 * * * *'
+  channel: C05JUCFC5U0
+  message: |
+    :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk chats have been created in the last 1hr! Please review the chat queue immediately! :red-siren:
+    
+    Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
+
+  query_path: alert_queries/zendesk_no_chats_in_the_last_hour.sql
+
+- name: zendesk_no_emails_in_last_hour
+  owner: Javier Gamboa
+  type: send_if_true
+  schedule_interval: '0 * * * *'
+  channel: C05JUCFC5U0
+  message: |
+    :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk emails have been created in the last 1hr! Please review the email queue immediately! :red-siren:
+    
+    Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
+
+  query_path: alert_queries/zendesk_no_emails_in_the_last_hour.sql
+
+- name: parallel_payroll_not_approved_last_15_days
+  owner: Lam Dinh
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C071H168V9T
+  message: |
+    :red-siren: Alert! These parallel payroll cycles have not been approved for the last 15 days :red-siren:
+
+  query_path: alert_queries/parallel_payroll_not_approved_last_15_days.sql
+
+- name: on_call_weekly_summary
+  owner: Trevor
+  type: query_output_to_message
+  schedule_interval: '0 11 * * 0'
+  channel: C06BXR86VJ7
+  message: ''
+  query_path: alert_queries/data_platform/on_call_weekly_summary.sql
+  dbt_command: "dbt seed --full-refresh -s ae_pipeline_schedule"
+
+- name: cs_eor_unescalated_termination
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '0 9,14 * * *'
+  channel: C05F0U6NLJ3
+  message: |
+    Your client, listed below, triggered an addressable EOR off-boarding.
+
+    We couldn't find a relevant Gainsight contraction note or escalation for that EOR off-boarding.
+    
+    Needed actions:
+    1. Review the table below to see the relevant client and termination reason 
+    2. Populate plan as activity into Gainsight
+    3. Reply to this message with the plan set to address this off-boarding
+
+  query_path: alert_queries/cs_eor_unescalated_termination.sql
+  slack_users_column: slack_user_id

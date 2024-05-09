@@ -15,6 +15,7 @@ with final as (
         campaign_name,
         clicks as num_clicks,
         impressions as num_impressions,
+        conversions as num_conversions,
         cost_micros / 1000000.0 as cost
     from {{ source('google_ads_new_api','user_location_campaign_view') }}
 )

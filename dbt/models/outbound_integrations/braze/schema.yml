@@ -89,8 +89,17 @@ models:
       - name: num_eors_last_30_days
         description: ""
 
-      - name: max_num_eors_by_country
-        description: ""
+      - name: active_eor_country_list
+        description: |
+          {{ doc("braze_users_organizations__active_eor_country_list") }}
+
+      - name: active_ic_country_list
+        description: |
+          {{ doc("braze_users_organizations__active_ic_country_list") }}
+
+      - name: active_gp_country_list
+        description: |
+          {{ doc("braze_users_organizations__active_gp_country_list") }}
 
       - name: has_had_timeoff_request
         description: ""

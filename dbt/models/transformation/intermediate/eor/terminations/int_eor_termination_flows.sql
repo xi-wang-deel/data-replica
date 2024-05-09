@@ -43,6 +43,7 @@ base_termination_flows as (
         termination_flows.requester_id,
         termination_flows.ex_assignee_id,
         termination_flows.eor_contract_id,
+        ec.contract_id,
         termination_flows.old_termination_id,
         termination_flows.xstate_template_id,
         termination_flows.resignation_template_id,
@@ -189,6 +190,8 @@ base_termination_flows as (
             on termination_flows.termination_id = termination_statuses.termination_flow_id
         left join termination_logs
             on termination_flows.termination_id = termination_logs.termination_flow_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as ec
+            on termination_flows.eor_contract_id = ec.eor_contract_id
 ),
 
 termination_steps_confirmation_dates as (
@@ -632,6 +635,7 @@ final as (
         base_termination_flows.requester_id,
         base_termination_flows.ex_assignee_id,
         base_termination_flows.eor_contract_id,
+        base_termination_flows.contract_id,
         base_termination_flows.old_termination_id,
         base_termination_flows.xstate_template_id,
         base_termination_flows.resignation_template_id,

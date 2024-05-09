@@ -270,8 +270,16 @@ object has its own field (also called activity_date) which is used here, and can
 Name of the user's manager, based on manager_id in Salesforce
 {% enddocs %}
 
-# horseman_subregion_sqo_targets
+# salesforce_opportunity_line_items
+{% docs salesforce_opportunity_line_items__is_first_start_year %}
+True if the year of the order form start date is the first for the opportunity the line item is for
+{% enddocs %}
 
+{% docs salesforce_opportunity_line_items__is_first_invoice_year %}
+True if the year of the first_invoice_date is the first for the opportunity the line item is for
+{% enddocs %}
+
+# horseman_subregion_sqo_targets
 {% docs horseman_subregion_sqo_targets__horseman_subregion_month_id %}
 Primary key
 {% enddocs %}

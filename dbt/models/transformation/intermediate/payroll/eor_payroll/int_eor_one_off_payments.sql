@@ -49,7 +49,16 @@ eor_contracts as (
 eor as (
     select
         eor_id,
-        one_off_payment_buffer
+        one_off_payment_buffer,
+        --new On-demand payroll SLAs
+        odp_payroll_processing_sla,
+        odp_payment_processing_sla,
+        odp_payment_settlement_sla,
+        iff(
+            (odp_payroll_processing_sla + odp_payment_processing_sla + odp_payment_settlement_sla) = 0,
+            1,
+            (odp_payroll_processing_sla + odp_payment_processing_sla + odp_payment_settlement_sla)
+        ) as odp_total_buffer
     from {{ ref('stg_deel_public_eor__eors') }}
 ),
 
@@ -78,6 +87,10 @@ final as (
         -- Numerics
         eor.one_off_payment_buffer * 24 as total_sla_hours,
         eor.one_off_payment_buffer * 12 as half_sla_hours,
+        eor.odp_payroll_processing_sla,
+        eor.odp_payment_processing_sla,
+        eor.odp_payment_settlement_sla,
+        eor.odp_total_buffer,
 
         -- Booleans
         one_off_payments.is_active,
@@ -91,15 +104,15 @@ final as (
         one_off_payments.created_at,
         one_off_payments.updated_at
     from one_off_payments
-    left join adjustment_request
-        on one_off_payments.one_off_payment_id = adjustment_request.one_off_payment_id
-    -- TODO: add one_off_payment_buffer and contract_oid to base_eor_contracts and use just one join
-    left join eor_contracts
-        on one_off_payments.eor_contract_id = eor_contracts.eor_contract_id
-    left join eor
-        on eor_contracts.eor_id = eor.eor_id
-    left join contract
-        on eor_contracts.contract_id = contract.contract_id
+        left join adjustment_request
+            on one_off_payments.one_off_payment_id = adjustment_request.one_off_payment_id
+        -- TODO: add one_off_payment_buffer and contract_oid to base_eor_contracts and use just one join
+        left join eor_contracts
+            on one_off_payments.eor_contract_id = eor_contracts.eor_contract_id
+        left join eor
+            on eor_contracts.eor_id = eor.eor_id
+        left join contract
+            on eor_contracts.contract_id = contract.contract_id
     where one_off_payments.one_off_payment_id != '103'
 )
 

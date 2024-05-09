@@ -39,3 +39,32 @@ The last month of activity.
 {% docs common_fields__pk %}
 The primary key of the table, uniquely identifying each row.
 {% enddocs %}
+
+{% docs common_fields__dbt_processed_at %}
+Timestamp when the row was processed by dbt.
+{% enddocs %}
+
+{% docs common_fields__dbt_scd_id %}
+A unique key generated for each snapshotted record.
+{% enddocs %}
+
+{% docs common_fields__dbt_updated_at %}
+The timestamp of the source record when this snapshot row was inserted.
+{% enddocs %}
+
+{% docs common_fields__dbt_valid_from %}
+The timestamp when this snapshot row was first inserted.
+{% enddocs %}
+
+{% docs common_fields__dbt_valid_to %}
+The timestamp when this row became invalidated.
+{% enddocs %}
+
+{% docs common_fields__is_current_version %}
+Flag for the current (most recent) version of a record.
+{% enddocs %}
+
+{% docs common_fields__version_number %}
+The version number of a record.
+{% enddocs %}
+

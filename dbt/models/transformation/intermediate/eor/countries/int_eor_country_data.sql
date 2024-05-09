@@ -9,10 +9,12 @@
 with one_off_payment_buffer as (
     select
         country as country_code,
-        max(one_off_payment_buffer) as one_off_payment_buffer
+        max(one_off_payment_buffer) as one_off_payment_buffer,
+        --new On-demand payroll SLAs: same for each country
+        max(odp_payroll_processing_sla) as odp_payroll_processing_sla,
+        max(odp_payment_processing_sla) as odp_payment_processing_sla,
+        max(odp_payment_settlement_sla) as odp_payment_settlement_sla
     from {{ ref('stg_deel_public_eor__eors') }}
-    where
-        one_off_payment_buffer is not null
     group by all
 ),
 
@@ -58,6 +60,9 @@ final as (
         sd.additional_info as additional_info_review_lead_time,
         sd.sign_contract as ea_signing_lead_time,
         pb.one_off_payment_buffer,
+        pb.odp_payroll_processing_sla,
+        pb.odp_payment_processing_sla,
+        pb.odp_payment_settlement_sla,
 
         -- Booleans
         cd.is_change_request_limited_to_vacations,

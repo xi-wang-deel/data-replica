@@ -1,5 +1,12 @@
 -- int_deel_time_tracking.sql
 
+-- Deprecation Notice:
+-- This is the original `int_deel_time_tracking` model currently under review for deprecation.
+-- As part of our refactoring process, this model has been temporarily replaced by
+-- `int_deel_time_tracking_new`. Once we validate that all functionalities and dependencies
+-- have been seamlessly transitioned to the new model, this legacy model will be deprecated.
+-- Further updates and the final deprecation notice will follow once approvals are secured.
+
 {{ config(
     materialized = 'table',
     schema = 'deel_time_tracking',

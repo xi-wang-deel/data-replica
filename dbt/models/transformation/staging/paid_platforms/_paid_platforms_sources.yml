@@ -108,3 +108,14 @@ sources:
 
     freshness:
       warn_after: { count: 24, period: hour }
+
+
+  - name: stackadapt
+    database: RAW
+    tables:
+      - name: stats_delivery
+      - name: campaign
+
+    freshness:
+      warn_after: { count: 24, period: hour }
+

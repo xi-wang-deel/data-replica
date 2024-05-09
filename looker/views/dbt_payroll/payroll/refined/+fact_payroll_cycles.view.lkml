@@ -420,5 +420,21 @@ view: +fact_payroll_cycles {
     filters: [has_milestone_overdue: "Yes"]
   }
 
+  measure: first_cycle_end {
+    label: "The first cycle end date"
+    type: time
+    datatype: datetime
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    sql: MIN(${cycle_end_raw}) ;;
+    description: "This is the first cycle end date"
+  }
+
 
 }

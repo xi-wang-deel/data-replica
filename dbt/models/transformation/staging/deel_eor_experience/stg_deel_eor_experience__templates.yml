@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__templates
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: None
+      
+      Table containing data on EOR contract templates
+
+    columns:
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__template_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: google_drive_file_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__google_drive_file_id") }}
+
+      - name: legal_owner_profile_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__legal_owner_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__organization_id") }}
+
+      - name: origin_template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__origin_template_id") }}
+
+      - name: review_jira_ticket_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__review_jira_ticket_id") }}
+
+      - name: secondary_language_locale_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__secondary_language_locale_id") }}
+
+      - name: type_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__type_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__contract_type") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__country_code") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__name") }}
+
+      - name: prefix
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__prefix") }}
+
+      - name: region_code
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__region_code") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__status") }}
+
+      - name: suffix
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__suffix") }}

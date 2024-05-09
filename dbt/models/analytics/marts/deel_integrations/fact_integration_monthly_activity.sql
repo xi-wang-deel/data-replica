@@ -7,12 +7,12 @@
     tags = ['bi_daily']
 ) }}
 
-with active_orgs as (
+with active_orgs_monthly as (
 
     select distinct
         organization_id,
         date as activity_month
-    from {{ ref('fact_organization_monthly') }}
+    from {{ ref('int_organization_contracts_monthly') }}
     where contracts_active > 0
 
 ),
@@ -49,10 +49,10 @@ final as (
         integration_activity.deleted_month
 
     from integration_activity
-        inner join active_orgs
+        inner join active_orgs_monthly
             on  -- only active orgs of each month are included
-                integration_activity.organization_id = active_orgs.organization_id
-                and integration_activity.activity_month = active_orgs.activity_month
+                integration_activity.organization_id = active_orgs_monthly.organization_id
+                and integration_activity.activity_month = active_orgs_monthly.activity_month
     -- keeping only rows after first_active_month
     qualify integration_activity.activity_month >= first_active_month
 

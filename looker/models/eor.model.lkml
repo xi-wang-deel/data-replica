@@ -699,6 +699,11 @@ explore: eor_contract_templates {
   description: "This explore contains information about the Template Manager, an internal system that Legal/HRX team use to draft and publish internal templates like EOR EA and MSA."
 }
 
+explore: eor_amendment_settings {
+  from: eor_amendment_settings
+  label: "EOR Amendment Settings"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

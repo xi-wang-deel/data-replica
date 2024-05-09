@@ -3,7 +3,7 @@ version: 2
 models:
   - name: contractor_balances
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech Team
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
 
       Slack Channel ID: C05BE04PLTF
 
@@ -96,9 +96,13 @@ models:
         description: |
           {{ doc("contractor_balances__is_deel_shield") }}
 
-      - name: is_deel_card
+      - name: is_early_payout_revenue
         description: |
-          {{ doc("contractor_balances__is_deel_card") }}
+          {{ doc("contractor_balances__is_early_payout_revenue") }}          
+
+      - name: is_funding_transaction
+        description: |
+          {{ doc("contractor_balances__is_funding_transaction") }}
 
       - name: is_deel_advance
         description: |
@@ -1364,6 +1368,105 @@ models:
       - name: paid_at
         description: |
           {{ doc("stg_deel_public__invoice__paid_at") }}
+
+  - name: fintech_payout_payslip
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+
+      Slack Channel ID: C03Q130KANL
+
+      Dev Owner: Felix Weizman
+
+      Table description: Capturing the financial transaction for payslips payouts
+
+    columns:
+      - name: payout_payslip_id
+        description: |
+          {{ doc("deposit_liabilities__deposits_liability_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_payslips__contract_oid") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__financial_account_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("gross_to_net_payroll_reports__g2n_report_id") }}
+
+      - name: payslip_id
+        description: |
+          {{ doc("deel_public__payslips_payslip_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__reconciliation_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__amount") }}
+
+      - name: base_salary
+        description: |
+          {{ doc("fintech_payout_payslip__base_salary") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__creator_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__currency") }}
+
+      - name: direction
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__direction") }}
+
+      - name: fee
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__fee") }}
+
+      - name: is_duplicate_payslip
+        description: |
+          {{ doc("fintech_payout_payslip__is_duplicate_payslip") }}
+
+      - name: is_reconciled
+        description: |
+          {{ doc("treasury_fact_treasury_unreconciled_transactions__is_reconciled") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("fintech_payout_payslip__net_pay") }}
+
+      - name: payslip_tms_type
+        description: |
+          {{ doc("fintech_payout_payslip__payslip_tms_type") }}
+
+      - name: payslip_type
+        description: |
+          {{ doc("fact_payslips__payslip_type") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__usd_amount") }}
+
+      - name: payslip_created_at
+        description: |
+          {{ doc("fintech_payout_payslip__payslip_created_at") }}
+
+      - name: tms_created_at
+        description: |
+          {{ doc("fintech_payout_payslip__tms_created_at") }}
+
 
   - name: deposit_liabilities
     description: |

@@ -8,6 +8,8 @@
   )
 }}
 
+-- DEPRECATED, DO NOT USE!
+
 -- hr workflow actions for Slack and Jira
 with hr_workflow_actions as (
 

@@ -21,6 +21,13 @@ models:
 
       - name: integration_name
         description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
+        tests:
+          - relationships:
+              to: ref('integration_categories')
+              field: integration_name
+              config:
+                where: "integration_built_by = 'deel'"
+                severity: warn
 
       - name: integration_category
         description: '{{ doc("stg_deel_integrations__integrations__integration_category") }}'

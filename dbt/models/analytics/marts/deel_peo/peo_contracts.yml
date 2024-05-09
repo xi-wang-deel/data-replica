@@ -7,9 +7,14 @@ models:
       Slack Channel ID: C05C6K760TA
       Dev Owner: Ronaldo Rangel, PEO Team
 
-      Table contains all PEO contract related data. This table is base for PEO contracts data and PEO onboardings.
+      Model Description: Table contains all PEO contract related data. This table is base for PEO contracts data and PEO onboardings.
 
     columns:
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("deel_peo_contracts__id") }}
+
       - name: deel_address_id
         description: |
           {{ doc("deel_peo_contracts__deel_address_id") }}
@@ -424,3 +429,79 @@ models:
       - name: client_name
         description: |
           {{ doc("deel_peo_clients__client_name") }}
+
+      - name: previous_address
+        description: |
+          {{ doc("deel_peo_contracts__previous_address") }}
+
+      - name: address_updated_at
+        description: |
+          {{ doc("deel_peo_contracts__address_updated_at") }}
+
+      - name: organization_application_is_new_entity_creation_required
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_new_entity_creation_required") }}
+
+      - name: organization_application_has_epli_insurance
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__has_epli_insurance") }}
+
+      - name: organization_application_services
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__services") }}
+
+      - name: organization_application_status
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__status") }}
+
+      - name: termination_eligible_for_rehire
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__eligible_for_rehire") }}
+
+      - name: termination_eligible_for_rehire_reason
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__eligible_for_rehire_reason") }}
+
+      - name: termination_has_informed_employee
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__has_informed_employee") }}
+
+      - name: termination_is_sensitive
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__is_sensitive") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__reason") }}
+
+      - name: termination_status
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__status") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__type") }}
+
+      - name: organization_application_created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__created_at") }}
+
+      - name: organization_application_peo_start_date
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__peo_start_date") }}
+
+      - name: organization_application_updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__updated_at") }}
+
+      - name: termination_created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__created_at") }}
+
+      - name: termination_desired_contract_end_date
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__desired_contract_end_date") }}
+
+      - name: termination_updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__updated_at") }}

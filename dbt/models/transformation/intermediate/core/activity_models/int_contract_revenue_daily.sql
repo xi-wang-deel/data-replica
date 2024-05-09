@@ -25,11 +25,6 @@ revenues as ( -- get all revenues records
     from {{ ref('fact_revenues_base') }}
 ),
 
-revenue_streams as ( -- import stream info
-    select *
-    from {{ ref('int_revenue_stream') }}
-),
-
 revenue_metrics_daily as ( -- group by day and list key revenue KPIs at contract level
     select
         coalesce(r.contract_id::int::text, 'no_contract_attributed') as contract_id,

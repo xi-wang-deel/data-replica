@@ -11,6 +11,7 @@
 
 with base_contracts as (
     select
+        peo_contracts.id as peo_contract_id,
         peo_contracts.deel_contract_id,
         peo_contracts.deel_address_id,
         peo_contracts.deel_contract_oid,
@@ -262,10 +263,25 @@ onboarding_steps as (
     group by 1
 ),
 
+address_history as (
+
+    select
+        snap.deel_contract_id,
+        max_by(snap.address, snap.dbt_valid_to) as previous_address,
+
+        -- address_updated_at currently works if snapshot is configured to check_cols = ['address'] only.
+        -- Otherwise, handle edge-case where address changes to a previous value (from A -> to B -> to A)
+        min(case when snap.dbt_valid_to is null then snap.dbt_updated_at end) as address_updated_at
+    from {{ ref('deel_peo__peo_contracts_snapshot') }} as snap
+    group by 1
+
+),
+
 final as (
     select
 
     -- IDs
+        base_contracts.peo_contract_id,
         base_contracts.deel_contract_id,
         base_contracts.deel_address_id,
         base_contracts.deel_contract_oid,
@@ -344,6 +360,8 @@ final as (
         vitally_accounts.poc_last_name,
         vitally_accounts.poc_phone_number,
 
+        ah.previous_address,
+
         -- Numerics
 
         -- Booleans
@@ -389,6 +407,7 @@ final as (
         base_contracts.client_deactivated_at,
         i9sec1.i9_section_1_approved_at,
         i9sec1.i9_section_1_rejected_at,
+        ah.address_updated_at,
 
         peo_employees.employee_accepted_electronic_consent_fill_at,
         peo_employees.employee_acknowledged_wse_notice_at,
@@ -424,6 +443,8 @@ final as (
             on base_contracts.deel_contract_id = onboarding_steps.deel_contract_id
         left join {{ ref('stg_deel_public__i9_representative_invitations') }} as i9ri
             on base_contracts.deel_contract_id = i9ri.contract_id
+        left join address_history as ah
+            on base_contracts.deel_contract_id = ah.deel_contract_id
 )
 
 select *

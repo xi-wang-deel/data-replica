@@ -3,73 +3,84 @@ version: 2
 models:
   - name: stg_deel_revenue__revenue_streams
     description: |
-      Data Owner: Kevyn Borges, GTM Analytics team
+      Data Owner: Kevyn Borges, GTM Data Analytics 
+
       Slack Channel ID: C04SEHYPA85
+      
+      Dev Owner: None
 
-      DEV Owner: Cezar Manea, Revenue
-
-      This model is for storing the current records of revenue streams.
+      This table has the purpose to be the current source of truth of the revenue streams descriptions and documentation.
+      It's a provisory solution once it will be deprecated by the revenue service in the future.
 
     columns:
       - name: revenue_stream_id
         description: |
-          {{ doc("deel_revenue__revenue_stream_id") }}
+          {{ doc("stg_deel_revenue__revenue_stream_id") }}
         tests:
-          - not_null
           - unique
-
-      - name: revenue_stream_category_id
-        description: |
-          {{ doc("deel_revenue__revenue_stream_category_id") }}
-        tests:
           - not_null
 
       - name: revenue_stream
         description: |
-          {{ doc("deel_revenue__revenue_stream") }}
+          {{ doc("stg_deel_revenue__revenue_stream") }}
         tests:
+          - unique
           - not_null
 
-      - name: general_description
+      - name: description
         description: |
-          {{ doc("deel_revenue__general_description") }}
-
-      - name: pricing_description
-        description: |
-          {{ doc("deel_revenue__pricing_description") }}
+          {{ doc("stg_deel_revenue__description") }}
 
       - name: revenue_category
         description: |
-          {{ doc("deel_revenue__revenue_category") }}
-        tests:
-          - not_null
+          {{ doc("stg_deel_revenue__revenue_category") }}
+
+      - name: bod_revenue_category
+        description: |
+          {{ doc("stg_deel_revenue__bod_revenue_category") }}
+
+      - name: revenue_type
+        description: |
+          {{ doc("stg_deel_revenue__revenue_type") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_deel_revenue__business_unit") }}
+
+      - name: new_revenue_type
+        description: |
+          {{ doc("stg_deel_revenue__new_revenue_type") }}
+
+      - name: new_revenue_stream
+        description: |
+          {{ doc("stg_deel_revenue__new_revenue_stream") }}
+
+      - name: active
+        description: |
+          {{ doc("stg_deel_revenue__active") }}
 
       - name: is_saas
         description: |
-          {{ doc("deel_revenue__revenue_category") }}
-        tests:
-          - not_null
+          {{ doc("stg_deel_revenue__is_saas") }}
 
       - name: is_mrr
         description: |
-          {{ doc("deel_revenue__is_mrr") }}
-        tests:
-          - not_null
+          {{ doc("stg_deel_revenue__is_mrr") }}
 
       - name: is_arr
         description: |
-          {{ doc("deel_revenue__is_arr") }}
-        tests:
-          - not_null
+          {{ doc("stg_deel_revenue__is_arr") }}
 
-      - name: created_at
+      - name: valid_from
         description: |
-          {{ doc("deel_revenue__created_at") }}
-        tests:
-          - not_null
+          {{ doc("stg_deel_revenue__valid_from") }}
 
-      - name: updated_at
+      - name: valid_to
         description: |
-          {{ doc("deel_revenue__updated_at") }}
+          {{ doc("stg_deel_revenue__valid_to") }}
+
+      - name: is_manual
+        description: |
+          {{ doc("stg_deel_revenue__is_manual") }}
         tests:
           - not_null

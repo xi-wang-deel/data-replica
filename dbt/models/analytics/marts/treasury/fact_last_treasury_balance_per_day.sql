@@ -1,3 +1,5 @@
+-- fact_last_treasury_balance_per_day.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -52,3 +54,5 @@ select
 
 from
     {{ ref('stg_deel_treasury__date_balances') }}
+qualify
+    row_number() over (partition by financial_account_id, date_trunc(day, date) order by date desc) = 1

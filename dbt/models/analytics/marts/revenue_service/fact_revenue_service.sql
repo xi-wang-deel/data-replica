@@ -37,7 +37,7 @@ with final as (
         -- Booleans
 
         --JSON
-    from {{ ref('stg_deel_revenue__revenue_entries') }}
+    from {{ ref('stg_deel_revenue__revenue_service_entries') }}
 )
 
 select *

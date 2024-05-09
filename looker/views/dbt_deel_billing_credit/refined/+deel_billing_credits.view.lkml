@@ -11,7 +11,7 @@ view: +deel_billing_credits {
     sql: ${TABLE}.credit_amount ;;
     description: "The sum of Deel Billing Credits issued"
     drill_fields: [organization_name,credit_owner,granted_reason]
-    value_format_name: currency_value_format
+    value_format_name: usd
   }
 
 }

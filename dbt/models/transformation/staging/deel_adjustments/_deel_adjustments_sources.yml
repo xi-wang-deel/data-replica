@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: deel_adjustments
+    database: RAW
+    tables:
+      - name: adjustment_categories
+      - name: adjustment_category_contract_types
+      - name: adjustment_category_groups
+      - name: adjustment_histories
+      - name: adjustment_reviews
+      - name: adjustments
+      - name: payroll_event_adjustments
+      - name: vendors

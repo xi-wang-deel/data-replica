@@ -543,7 +543,6 @@ view: +cs_activity_monthly {
 
   measure: sum_mrr_retained {
     group_label: "Retention Measures"
-    hidden: yes
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}.mrr_retained ;;
@@ -552,7 +551,6 @@ view: +cs_activity_monthly {
 
   measure: sum_mrr_upsell {
     group_label: "Retention Measures"
-    hidden: yes
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}.mrr_upsell ;;
@@ -561,7 +559,6 @@ view: +cs_activity_monthly {
 
   measure: sum_mrr_price_up {
     group_label: "Retention Measures"
-    hidden: yes
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}.mrr_price_up ;;
@@ -570,7 +567,6 @@ view: +cs_activity_monthly {
 
   measure: sum_mrr_price_down {
     group_label: "Retention Measures"
-    hidden: yes
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}.mrr_price_down ;;
@@ -579,7 +575,6 @@ view: +cs_activity_monthly {
 
   measure: sum_mrr_flat {
     group_label: "Retention Measures"
-    hidden: yes
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}.mrr_flat ;;
@@ -588,7 +583,6 @@ view: +cs_activity_monthly {
 
   measure: sum_mrr_at_risk {
     group_label: "Retention Measures"
-    hidden: yes
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}.mrr_at_risk ;;
@@ -597,7 +591,6 @@ view: +cs_activity_monthly {
 
   measure: sum_mrr_no_payment {
     group_label: "Retention Measures"
-    hidden: yes
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}.mrr_no_payment ;;
@@ -606,7 +599,6 @@ view: +cs_activity_monthly {
 
   measure: sum_mrr_realized {
     group_label: "Retention Measures"
-    hidden: yes
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${TABLE}.mrr_realized ;;

@@ -394,3 +394,11 @@ True if the country is in the European Union
 {% docs dim_country__region_tier %}
 True if the country is in the European Union
 {% enddocs %}
+
+
+
+# dim_snowflake_users
+
+{% docs dim_snowflake_users__query_last_3m %}
+The number of snowflake queries executed in the last 3 completed months for a given user
+{% enddocs %}

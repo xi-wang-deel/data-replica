@@ -133,6 +133,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__first_demo_date") }}
 
+      - name: qualified_meeting_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__qualified_meeting_date") }}
+
       - name: sales_qualified_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}

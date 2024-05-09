@@ -32,6 +32,8 @@ first_date_for_organization_contracts_input as (
             on c.team_id = bt.team_id
         left join {{ ref('int_eor_contract_org_referential') }} as eo
             on c.contract_id = eo.employee_contract_id
+        left join {{ ref('base_eor_contracts') }} as eor_c
+            on c.contract_id = eor_c.contract_id
     where
         c.created_at is not null
     group by 1
@@ -191,7 +193,7 @@ churn_input as (
         max(revenues.revenue_date) as last_saas_revenue_date
     from
         {{ ref('fact_revenues_base') }} as revenues
-        inner join {{ ref('int_revenue_stream') }} as r_stream
+        inner join {{ ref('stg_deel_revenue__revenue_streams') }} as r_stream
             on
                 revenues.revenue_stream_id = r_stream.revenue_stream_id
     where
@@ -269,6 +271,15 @@ first_and_last_paid_invoice_per_org as (
         max(
             iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null)
         )::date as last_payment_date,
+        min(
+            iff(ins.is_paid = true and ins.type = 'PREPAID_BILLING_FUNDING_STATEMENT', ins.paid_at, null)
+        )::date as first_prepaid_invoice_payment_date,
+        max(
+            iff(ins.is_paid = true and ins.type = 'PREPAID_BILLING_FUNDING_STATEMENT', ins.paid_at, null)
+        )::date as last_prepaid_invoice_payment_date,
+        max(
+            iff(ins.is_paid = true and ins.type in ('PAYMENT', 'EOR_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'SHIELD_DEPOSIT'), ins.paid_at, null)
+        )::date as last_payment_date_including_deposits,
         min(ins.first_due_date) as first_due_date
     from {{ ref('base_invoices') }} as ins
         inner join {{ ref('stg_deel_public__teams') }} as dt
@@ -367,6 +378,15 @@ daily_digest_active as (
             on organiz.organization_id = settings.organization_id
 ),
 
+engage_active_apps as (
+    select
+        organization_id,
+        listagg(distinct app_name, ', ') as engage_apps_active_list
+    from {{ ref('int_deel_engage_plugin_connections') }}
+    where is_active = true
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -430,6 +450,8 @@ final as (
         salesforce_accounts.sf_onboarding_status,
         salesforce_accounts.sf_stage,
         org.eor_early_invoice_currency,
+        eaa.engage_apps_active_list,
+        org.screening_status,
 
         -- Numbers
         lepo.count_entities,
@@ -443,6 +465,12 @@ final as (
         org.total_eor_overdue_invoices_amount,
         cps.late_payment_fee as payment_settings_late_payment_fee,
         salesforce_accounts.total_workforce,
+        salesforce_accounts.total_workforce_nam,
+        salesforce_accounts.total_workforce_latam,
+        salesforce_accounts.total_workforce_emea,
+        salesforce_accounts.total_workforce_apac,
+        org.credit_score_probability,
+        org.credit_score,
 
         -- Booleans
         org.has_early_invoice_processing,
@@ -491,6 +519,12 @@ final as (
         coalesce(point.has_gp_interest, false) as has_gp_interest,
         coalesce(point.has_engage_interest, false) as has_engage_interest,
 
+        -- Booleans - Credit Control
+
+        coalesce(org.is_contractor_payout_blocked, false) as is_contractor_payout_blocked,
+        coalesce(org.is_deposit_refund_blocked, false) as is_deposit_refund_blocked,
+        coalesce(org.credit_score_prediction, false) as credit_score_prediction,
+
         -- Dates
         iff(
             falpipo.first_deposit_date is null
@@ -498,9 +532,12 @@ final as (
             coalesce(falpipo.first_deposit_date, falpipo.first_payment_date),
             least(falpipo.first_deposit_date, falpipo.first_payment_date)
         ) as first_payment_date_including_deposits,
+        falpipo.last_payment_date_including_deposits,
         falpipo.first_deposit_date,
         falpipo.first_payment_date,
         falpipo.last_payment_date,
+        falpipo.first_prepaid_invoice_payment_date,
+        falpipo.last_prepaid_invoice_payment_date,
         ci.last_saas_revenue_date,
         lcm.max_churn_month,
 
@@ -603,6 +640,8 @@ final as (
             on org.organization_id = iomt.organization_id
         left join daily_digest_active as dd_settings
             on org.organization_id = dd_settings.organization_id
+        left join engage_active_apps as eaa
+            on org.organization_id = eaa.organization_id
 )
 
 select *

@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_benefit_groups
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Model Description: Table that maps PEO clients to Benefit Groups retrieved from Prism. A single client can have multiple Benefit Groups.
+
+    columns:
+      - name: peo_benefit_group_id
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_groups__peo_benefit_group_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: peo_client_id
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_groups__peo_client_id") }}
+
+      - name: prism_group_id
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_groups__prism_group_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_groups__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_groups__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_groups__updated_at") }}

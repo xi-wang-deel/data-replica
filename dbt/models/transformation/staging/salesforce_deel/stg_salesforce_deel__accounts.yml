@@ -128,6 +128,26 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__owned_entities") }}
 
+      - name: total_workforce
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce") }}
+
+      - name: total_workforce_nam
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: total_workforce_latam
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: total_workforce_emea
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: total_workforce_apac
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
       - name: crunchbase_latest_round_date
         description: |
           {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_date") }}

@@ -191,6 +191,13 @@ All investors according to Crunchbase
 Money raised in last round according to Crunchbase
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__total_workforce %}
+Number of employees in total for the company
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__total_workforce_region %}
+Number of employees in total for the company in the given region (NAM, EMEA, LATAM, APAC)
+{% enddocs %}
 
 # stg_salesforce_deel_opportunities
 
@@ -347,6 +354,10 @@ The time of when the opportunity was created
 
 {% docs stg_salesforce_deel_opportunities__first_demo_date %}
 The date of the first demo being held for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__qualified_meeting_date %}
+The date of the first meeting where the opportunity was qualified, typically between demo and Sales qualified 
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__sales_qualified_date %}
@@ -773,4 +784,106 @@ Payment term:
 
 {% docs stg_salesforce_deel_quotes__quote_discount %}
 Total discount for a quote, in USD
+{% enddocs %}
+
+# stg_salesforce_deel__users
+
+{% docs stg_salesforce_deel_users__user_id %}
+Identifier of an internal user on Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__manager_id %}
+ID of the user's manager
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__name %}
+Name of the user
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__email %}
+The user's Deel email address
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__title %}
+The user's title
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__country %}
+Country where the user is based
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__region %}
+The sales region the user is supporting
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__sub_region %}
+Sales subregion the user is supporting
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__region_tier %}
+Tier of the user's region
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__deel_department %}
+Internal department of the user
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__sub_department %}
+The user's sub-department
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__segment %}
+Segment the user is supporting
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__sales_lead %}
+Sales lead of the user's team
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__manager %}
+Deprecated field for manager, mixes IDs and names. TODO: Clean up Looker content depending on this field and delete
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__seniority_level %}
+The user's seniority level
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__role %}
+The user's role in Deel
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__products %}
+List of Products the user is supporting 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__department %}
+Internal department of the user
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__user_timezone %}
+Internal department of the user, e.g. "America/Los_Angeles" 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__hours_to_utc %}
+Time diff in hours from a user's time zone and UTC (e.g. -7 for "America/Los_Angeles" )
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__user_created_at %}
+Time when the user was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__is_manager %}
+True if the user is currently a people manager
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__is_currently_active %}
+True if the user is currently employed at Deel (for analysis of old cohorts we include past employees as well in our datasets)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__user_last_modified_at %}
+Time when the user was last modified in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__team %}
+Team the user is in
 {% enddocs %}

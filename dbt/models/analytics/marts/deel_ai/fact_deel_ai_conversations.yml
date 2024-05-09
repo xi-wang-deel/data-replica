@@ -152,3 +152,7 @@ models:
       - name: channel
         description: |
           {{ doc("deel_wiki_conversations__channel") }}
+
+      - name: worker_type
+        description: |
+          {{ doc("deel_wiki_conversations__worker_type") }}

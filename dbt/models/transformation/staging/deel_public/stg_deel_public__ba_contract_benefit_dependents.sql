@@ -16,6 +16,7 @@ with final as (
         contract_benefit_id as ba_contract_benefit_id,
         -- Strings
         -- Numerics
+        assigned_value as dependent_benefit_amount,
         -- Booleans
         -- Dates
         coverage_start_date,

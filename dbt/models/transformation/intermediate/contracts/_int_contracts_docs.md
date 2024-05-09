@@ -76,6 +76,7 @@ Shows the type of contract. There are 3 main contract types deel has;
 3. Direct Employee
     a. GP: global_payroll
     b. HRIS: hris_direct_employee
+    c. CMOD: contractor_outside_deel
 4. PEO: peo
 {% enddocs %}
 
@@ -86,6 +87,7 @@ Main contract type:
 3. GP
 4. HRIS
 5. PEO
+6. CMOD
 {% enddocs %}
 
 {% docs int_all_contracts_activation_dates__activated_at %}
@@ -273,11 +275,11 @@ PO number attached to the contract from contract custom fields.
 {% enddocs %}
 
 {% docs int_contracts__hiring_objective %}
-Reason for hiring the given IC contract
+Reason for hiring the given IC or EOR contract. Applies to IC and EOR only.
 {% enddocs %}
 
 {% docs int_contracts__hiring_objective_details %}
-Extended details on the reason for hiring the given IC contract (nullable field)
+Extended details on the reason for hiring the given IC or EOR contract (nullable field). Applies to IC and EOR only.
 {% enddocs %}
 
 {% docs int_contracts__seniority_name %}
@@ -308,10 +310,6 @@ Job seniority level
 Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)
 {% enddocs %}
 
-{% docs int_contracts__salary_histogram_bucket %}
-Salary distribution bucket for which the contract's salary fits into
-{% enddocs %}
-
 {% docs int_contracts__is_shielded %}
 Boolean flag to identify if contract is shielded
 {% enddocs %}
@@ -320,7 +318,7 @@ Boolean flag to identify if contract is shielded
 Boolean flag to identify if contract is premium
 {% enddocs %}
 
-{% docs int_contracts__is_latest_contract_for_contractor %}
+{% docs int_contracts__is_latest_contract_for_worker %}
 Boolean flag (true/false) to identify if contract is latest contract
 {% enddocs %}
 
@@ -360,24 +358,8 @@ Boolean flag to identify if the contract had any start date during contract crea
 Boolean flag to identify if the contract had any end date during contract creation
 {% enddocs %}
 
-{% docs int_contracts__is_only_missing_country %}
-Boolean flag to identify if contract is missing country data
-{% enddocs %}
-
-{% docs int_contracts__is_only_missing_seniority %}
-Boolean flag to identify if contract is missing seniority data
-{% enddocs %}
-
-{% docs int_contracts__is_only_missing_jobtitle %}
-Boolean flag to identify if contract is missing job title data
-{% enddocs %}
-
 {% docs int_contracts__has_misclassification_signal %}
 Boolean flag to identify if contract has a missclassification signal
-{% enddocs %}
-
-{% docs int_contracts__contractor_signed_at_updated_date %}
-Updated contractor signature date
 {% enddocs %}
 
 {% docs int_contracts__first_payment_at %}
@@ -441,11 +423,11 @@ Total amount paid to the contractor for the submitted work in the last complete 
 Start date written in employment terms for gp
 {% enddocs %}
 
-{% docs int_contracts__contractor_invited_at %} 
+{% docs int_contracts__ic_contractor_invited_at %} 
 Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)
 {% enddocs %}
 
-{% docs int_contracts__client_invited_at %} 
+{% docs int_contracts__ic_client_invited_at %} 
 Timestamp of the last invitation sent by the creator of the contract (contractor) to the other signing party (client)
 {% enddocs %}
 
@@ -675,45 +657,45 @@ Total revenue generated from the next contract
 Total revenue generated from the previous contract
 {% enddocs %}
 
- # int_contract_terminations
+ # int_ic_contract_terminations
 
-{% docs int_contract_terminations__contract_id %}
+{% docs int_ic_contract_terminations__contract_id %}
 Numerical contract D from Deel platform
 {% enddocs %}
 
-{% docs int_contract_terminations__contract_termination_id %}
+{% docs int_ic_contract_terminations__contract_termination_id %}
 Numerical ID for the table record
 {% enddocs %}
 
-{% docs int_contract_terminations__initiated_by_profile_id %}
+{% docs int_ic_contract_terminations__initiated_by_profile_id %}
 Profile ID of the user who started the termination
 {% enddocs %}
 
-{% docs int_contract_terminations__organization_id %}
+{% docs int_ic_contract_terminations__organization_id %}
 Numberical ID of the organization
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_file_id %}
+{% docs int_ic_contract_terminations__termination_letter_file_id %}
 File ID for the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_id %}
+{% docs int_ic_contract_terminations__termination_letter_id %}
 id for the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_reason_id %}
+{% docs int_ic_contract_terminations__termination_reason_id %}
 Id for the termination reason
 {% enddocs %}
 
-{% docs int_contract_terminations__cancel_signature_reason %}
+{% docs int_ic_contract_terminations__cancel_signature_reason %}
 reason for cancelling the signature of the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__contract_type %}
+{% docs int_ic_contract_terminations__contract_type %}
 Type of contract (payg tasks, time based, etc.)
 {% enddocs %}
 
-{% docs int_contract_terminations__contract_type_group %}
+{% docs int_ic_contract_terminations__contract_type_group %}
 Shows the type of contract. There are 3 main contract types deel has;
 1. IC
     a. Pay as you go: pay_as_you_go_time_based, payg_tasks
@@ -726,58 +708,283 @@ Shows the type of contract. There are 3 main contract types deel has;
 4. PEO: peo
 {% enddocs %}
 
-{% docs int_contract_terminations__description %}
+{% docs int_ic_contract_terminations__description %}
 Contract description
 {% enddocs %}
 
-{% docs int_contract_terminations__frequency %}
+{% docs int_ic_contract_terminations__frequency %}
 frequency of termination reason (COMMON, MOST_COMMON, LESS_COMMON)
 {% enddocs %}
 
-{% docs int_contract_terminations__initiated_by_side %}
+{% docs int_ic_contract_terminations__initiated_by_side %}
 CONTRACTOR | CLIENT - side who initiate termination
 {% enddocs %}
 
-{% docs int_contract_terminations__is_addressable %}
+{% docs int_ic_contract_terminations__is_addressable %}
 True if the IC termination is addressable
 {% enddocs %}
 
-{% docs int_contract_terminations__is_termination_letter_signed %}
+{% docs int_ic_contract_terminations__is_termination_letter_signed %}
 "If the termination letter has been signed by both parties or does not need a signature"
 {% enddocs %}
 
-{% docs int_contract_terminations__signature_requirement_type %}
+{% docs int_ic_contract_terminations__signature_requirement_type %}
 what type of signature is required from this termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_reason %}
+{% docs int_ic_contract_terminations__termination_reason %}
 name of termination reason
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_type %}
+{% docs int_ic_contract_terminations__termination_type %}
 type of termination reason (BOTH, CLIENT, CONTRACTOR)
 {% enddocs %}
 
-{% docs int_contract_terminations__created_at %}
+{% docs int_ic_contract_terminations__created_at %}
 timestamp for the last time the record was created
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_client_signed_at %}
+{% docs int_ic_contract_terminations__termination_letter_client_signed_at %}
 timestamp for the client signing the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_created_at %}
+{% docs int_ic_contract_terminations__termination_letter_created_at %}
 timestamp for the creation of the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_signed_at %}
+{% docs int_ic_contract_terminations__termination_letter_signed_at %}
 timestamp for both parties signing the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__termination_letter_worker_signed_at %}
+{% docs int_ic_contract_terminations__termination_letter_worker_signed_at %}
 timestamp for the worker signing the termination letter
 {% enddocs %}
 
-{% docs int_contract_terminations__updated_at %}
+{% docs int_ic_contract_terminations__updated_at %}
 timestamp for the last time the record was updated
+{% enddocs %}
+
+# int_contract_terminations
+
+{% docs int_contract_terminations__contract_id %}
+Contract ID of contract being terminated. 
+For EOR terminations, corresponds to contract where contract_type = 'eor'
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_id %}
+Termination id
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_type %}
+Type of the termination
+{% enddocs %} 
+
+{% docs int_contract_terminations__contract_type_main %}
+Corresponds to contract_type_main on Contracts table ('ic' or 'eor')
+{% enddocs %}
+
+{% docs int_contract_terminations__is_termination_addressable %}
+True if the termination is addressable
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_description %}
+Human-readable termination description
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_reason %}
+Technical name indicating termination reason 
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_created_at %}
+When termination flow was created (requested)
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_reason_id %}
+Id of the termination reason. Doesn't exist for eor contracts.
+{% enddocs %} 
+
+# int_employment_terms
+
+{% docs int_employment_terms__client_legal_entity_id %}
+Client legal entity ID. Reference to legal entity model
+{% enddocs %}
+
+{% docs int_employment_terms__contract_oid %}
+Hashed ID for the contract, used on Deel Platform
+{% enddocs %}
+
+{% docs int_employment_terms__employment_terms_id %}
+Reference to employment__employment_terms data source
+{% enddocs %}
+
+{% docs int_employment_terms__hris_employment_id %}
+Reference to the public__hris_employment
+{% enddocs %}
+
+{% docs int_employment_terms__hris_profile_id %}
+Reference to profile on public__hris_profiles table
+{% enddocs %}
+
+{% docs int_employment_terms__team_id %}
+Team ID
+{% enddocs %}
+
+{% docs int_employment_terms__work_statement_id %}
+Reference to public.workStatements data source
+{% enddocs %}
+
+{% docs int_employment_terms__annualized_compensation_estimated %}
+Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based contract type) and CUSTOM scale 
+{% enddocs %}
+
+{% docs int_employment_terms__annualized_compensation_estimated_usd %}
+The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based contract type) and CUSTOM scale
+{% enddocs %}
+
+{% docs int_employment_terms__compensation_rate %}
+The compensation rate (gross value) in contract payment currency
+{% enddocs %}
+
+{% docs int_employment_terms__compensation_rate_usd %}
+The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)
+{% enddocs %}
+
+{% docs int_employment_terms__compensation_scale %}
+Contract compensation scale
+{% enddocs %}
+
+{% docs int_employment_terms__contract_type %}
+Type of contract (payg tasks, time based, etc.)
+{% enddocs %}
+
+{% docs int_employment_terms__contract_type_main %}
+Main contract type:
+1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
+2. EOR
+3. GP
+4. HRIS
+5. PEO
+{% enddocs %}
+
+{% docs int_employment_terms__country %}
+Contract country
+{% enddocs %}
+
+{% docs int_employment_terms__employment_term_status %}
+The status of the employment contract
+{% enddocs %}
+
+{% docs int_employment_terms__hiring_status %}
+Employment hiring status
+{% enddocs %}
+
+{% docs int_employment_terms__is_active_employment_term %}
+TRUE if the employment term is ACTIVE
+{% enddocs %}
+
+{% docs int_employment_terms__is_hourly_compensation %}
+TRUE if the compensation scale is HOURLY
+{% enddocs %}
+
+{% docs int_employment_terms__is_primary %}
+Indicates if the employment is the primary one
+{% enddocs %}
+
+{% docs int_employment_terms__job_title %}
+Employment job title
+{% enddocs %}
+
+{% docs int_employment_terms__name %}
+Employment name 
+{% enddocs %}
+
+{% docs int_employment_terms__pay_currency %}
+Currency chosen by the contract in the term of employment to receive the money
+{% enddocs %}
+
+{% docs int_employment_terms__scope %}
+Employment scope. It is null for HRIS contracts
+{% enddocs %}
+
+{% docs int_employment_terms__state %}
+Country state (location) of the contract
+{% enddocs %}
+
+{% docs int_employment_terms__unique_key %}
+Table PK. Is the concatenation of hris_employment_id, employment_terms_id, work_statement_id
+{% enddocs %}
+
+{% docs int_employment_terms__employment_term_effective_date %}
+The first date on which the employment contract takes effect. It is null for HRIS contract type
+{% enddocs %}
+
+{% docs int_employment_terms__end_date %}
+Date when the employment ends
+{% enddocs %}
+
+{% docs int_employment_terms__start_date %}
+Date when the employment starts
+{% enddocs %}
+
+# int_fake_contracts
+
+{% docs int_fake_contracts__contains_example %}
+Flag indicating if any important contract fields contain the substring "example"
+{% enddocs %}
+
+{% docs int_fake_contracts__contains_fake %}
+Flag indicating if any important contract fields contain the substring "fake"
+{% enddocs %}
+
+{% docs int_fake_contracts__contains_sample %}
+Flag indicating if any important contract fields contain the substring "sample"
+{% enddocs %}
+
+{% docs int_fake_contracts__contains_tbc %}
+Flag indicating if any important contract fields contain the substring "TBC"
+{% enddocs %}
+
+{% docs int_fake_contracts__contains_tbd %}
+Flag indicating if any important contract fields contain the substring "TBD"
+{% enddocs %}
+
+{% docs int_fake_contracts__contains_test %}
+Flag indicating if any important contract fields contain the substring "test"
+{% enddocs %}
+
+{% docs int_fake_contracts__employee_address %}
+Consolidated address of contract
+{% enddocs %}
+
+{% docs int_fake_contracts__is_manually_reviewed_fake_contract %}
+Flag indicating if contract has been flagged as fake upon manual review.
+{% enddocs %}
+
+{% docs int_fake_contracts__is_probable_fake_contract %}
+Flag indicating if contract is probably fake based on having hit one of the hard-coded rules
+(i.e. containing at least one of the substrings "test", "TBD", "TBC", "sample", "example", "fake")
+{% enddocs %}
+
+{% docs int_fake_contracts__job_title %}
+Consolidated job title of contract
+{% enddocs %}
+
+{% docs int_fake_contracts__quote %}
+Name of quote pdf provided
+{% enddocs %}
+
+{% docs int_fake_contracts__quote_rejection_reason %}
+Quote rejection reason of EOR contract
+{% enddocs %}
+
+{% docs int_fake_contracts__scope %}
+Consolidated job scope of contract
+{% enddocs %}
+
+{% docs int_fake_contracts__worker_email %}
+Consolidated email of employee
+{% enddocs %}
+
+{% docs int_fake_contracts__worker_name %}
+Consolidated full name of employee
 {% enddocs %}

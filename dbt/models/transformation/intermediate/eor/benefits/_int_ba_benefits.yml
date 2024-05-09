@@ -309,3 +309,9 @@ models:
       - name: updated_at
         description: |
           {{ doc("int_ba_benefits__updated_at") }}
+
+      - name: total_annual_contribution
+        description: |
+          {{ doc("int_ba_benefits__total_annual_contribution") }}
+
+

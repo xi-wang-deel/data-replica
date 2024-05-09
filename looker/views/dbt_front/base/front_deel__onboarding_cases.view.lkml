@@ -91,6 +91,12 @@ view: front_deel__onboarding_cases {
     description: "Boolean to indicate if the onboarding case is closed (the 'closing' message has been sent)"
   }
 
+  dimension: onboarding_case_visa_type {
+    type: string
+    sql: ${TABLE}.onboarding_case_visa_type ;;
+    description: "Type of visa being handled by the onboarding case that this message is part of. This is currently one of; 'O-1A', 'O-1B', 'H-1B', 'L-1A', 'L-1B', 'EB-1A', 'EB-1C', 'EB-1', 'EB-2', 'E-3', 'B-1', 'I-485', 'I-539', 'EAD', 'TN', 'AOS', 'F1 STEM OPT', 'STEM OPT', 'Green Card'."
+  }
+
   dimension_group: onboarding_case_opened_at {
     type: time
     timeframes: [

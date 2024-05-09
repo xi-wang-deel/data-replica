@@ -28,3 +28,6 @@ with final as (
 
 select *
 from final
+{% if is_incremental() %}
+  where partition_date > (select max(partition_date) from {{ this }}) -- add this condition to avoid duplicates on consecutive runs for the daily DAG
+{% endif %}

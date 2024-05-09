@@ -4,48 +4,52 @@
   config(
     materialized = 'view',
     schema = 'deel_oauth2',
-    tags = ['hourly']
+    tags = ['daily']
   )
 }}
 
 with final as (
+
     select
         -- IDs
-        id::string as webhook_id,
-        organization_id::integer as organization_id,
-        signing_key::string as signing_key,
+        id::varchar as webhook_id,
+        organization_id::varchar as organization_id,
 
         -- Strings
-        description::string as description,
-        api_version::string as api_version,
-        url::string as url,
-        name::string as name,
-        events::string as events,
-        status::string as status,
+        status as webhook_status,
+        name as webhook_name,
+        api_version,
+        url as webhook_url,
+        events as webhook_events,
+        {{ nullify('description') }} as webhook_description,
 
         -- Numerics
+        row_number() over (
+            partition by webhook_id
+            order by dbt_valid_from
+        ) as version_number,
+
 
         -- Booleans
-        internal::boolean as is_internal,
-        hidden::boolean as is_hidden,
+        internal as is_internal,
+        hidden as is_hidden,
+        dbt_valid_to is null as is_current_version,
 
         -- Dates
 
         -- Timestamps
         created_at::timestamp as created_at,
         updated_at::timestamp as updated_at,
-        deleted_at::timestamp as deleted_at,
-         _fivetran_synced::timestamp as _fivetran_synced
+        dbt_valid_from::timestamp as valid_from,
+        {{ coalesce_to_infinity('dbt_valid_to') }} as valid_to,
+        _fivetran_synced::timestamp as fivetran_synced_at
 
         -- Semi-structured data
-    from {{ source('oauth2_webhooks', 'webhooks') }}
+    from {{ ref('deel_oauth2__webhooks_snapshot') }}
     where
-        true
-        and _fivetran_deleted = false
+        _fivetran_deleted = false
+        and deleted_at is null
+
 )
 
-select *
-from final
-
-
-
+select * from final

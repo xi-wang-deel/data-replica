@@ -138,3 +138,27 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_organization__updatedat") }}
+
+      - name: is_contractor_payout_blocked
+        description: |
+          {{ doc("deel_public_organization__is_contractor_payout_blocked") }}
+
+      - name: is_deposit_refund_blocked
+        description: |
+          {{ doc("deel_public_organization__is_deposit_refund_blocked") }}
+
+      - name: credit_score_prediction
+        description: |
+          {{ doc("deel_public_organization__credit_score_prediction") }}
+
+      - name: credit_score_probability
+        description: |
+          {{ doc("deel_public_organization__credit_score_probability") }}
+
+      - name: credit_score
+        description: |
+          {{ doc("deel_public_organization__credit_score") }}
+
+      - name: screening_status
+        description: |
+          {{ doc("deel_public_organization__screening_status") }}

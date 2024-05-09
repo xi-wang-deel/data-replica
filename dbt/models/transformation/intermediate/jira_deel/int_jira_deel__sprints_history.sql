@@ -12,6 +12,7 @@ with sprint_field_history as (
         sprint.sprint_id as sprint_id,
         sprint.start_date as sprint_start_date,
         sprint.end_date as sprint_end_date,
+        sprint.complete_date as sprint_complete_date,
         coalesce(
             try_to_number(split_part(replace(sprint.name, 'Sprint '), ' ', 1)),
             try_to_number(split_part(replace(sprint.name, 'Sprint '), ' ', 2)),
@@ -42,9 +43,10 @@ issue_last_status_in_sprint as (
         sprint_h.sprint_id,
         sprint_h.sprint_start_date,
         sprint_h.sprint_end_date,
+        sprint_h.sprint_complete_date,
         sprint_h.sprint_name,
         iff(
-            current_date() between sprint_h.sprint_start_date and sprint_h.sprint_end_date,
+            current_date() between sprint_h.sprint_start_date and sprint_h.sprint_complete_date,
             'Current sprint', sprint_h.sprint_name::text
         ) as sprint_name_or_current,
         sprint_h.sprint_goal,
@@ -58,7 +60,7 @@ issue_last_status_in_sprint as (
         issues.project_name,
         issues.issue_key,
         case
-            when issues.resolved_at between sprint_h.sprint_start_date and sprint_h.sprint_end_date
+            when issues.resolved_at between sprint_h.sprint_start_date and sprint_h.sprint_complete_date
                 then 'Closed'
         end as issue_sprint_status_closed,
         case
@@ -73,24 +75,24 @@ issue_last_status_in_sprint as (
             when (
                 issues.created_at <= sprint_h.sprint_start_date
                 and issues.resolved_at >= sprint_h.sprint_start_date
-                and issues.resolved_at >= sprint_h.sprint_end_date
+                and issues.resolved_at >= sprint_h.sprint_complete_date
             )
                 then 'Open'
             -- opened in a sprint, but resolved in next sprint
             when (
-                issues.created_at between sprint_h.sprint_start_date and sprint_h.sprint_end_date
-                and issues.resolved_at >= sprint_h.sprint_end_date
+                issues.created_at between sprint_h.sprint_start_date and sprint_h.sprint_complete_date
+                and issues.resolved_at >= sprint_h.sprint_complete_date
             )
                 then 'Open'
         end as issue_sprint_status_open,
         case
-            when issues.created_at between sprint_h.sprint_start_date and sprint_h.sprint_end_date
+            when issues.created_at between sprint_h.sprint_start_date and sprint_h.sprint_complete_date
                 then 'Created'
         end as issue_sprint_status_created,
         issues.first_sprint_added_time,
         coalesce(
             issues.first_sprint_added_time between
-            timeadd(hour, 1, sprint_h.sprint_start_date) and sprint_h.sprint_end_date, false
+            timeadd(hour, 1, sprint_h.sprint_start_date) and sprint_h.sprint_complete_date, false
         ) as issue_added_during_sprint
     from
         sprint_field_history as sprint_h

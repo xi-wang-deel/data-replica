@@ -70,7 +70,13 @@ view: front_deel__conversations {
   dimension: conversation_subject {
     type: string
     sql: ${TABLE}.conversation_subject ;;
-    description: "THe subject line of the first message of the conversation"
+    description: "The subject line of the first message of the conversation"
+  }
+
+  dimension: conversation_subject_type {
+    type: string
+    sql: ${TABLE}.conversation_subject_type ;;
+    description: "Conversation subject separated into predetermined types, as discussed with the team. Currently this includes; 'ready_for_assignment', 'welcome', 'automatic_legalpad_invite', 'case_initiation_production', 'automatic_followup', 'immigration_team_intro', 'pending_team_review', 'post_intake_review', 'automatic_legalpad_collaborator_invite', 'client_response'."
   }
 
   dimension: conversation_inbox_names {
@@ -95,6 +101,12 @@ view: front_deel__conversations {
     type: string
     sql: ${TABLE}.inbox_type ;;
     description: "Inbox type depending on the channel (i.e:gmail)"
+  }
+
+  dimension: visa_types {
+    type: string
+    sql: ${TABLE}.visa_types ;;
+    description: "List of visa types handled in the conversation"
   }
 
   dimension: conversation_initiation_direction {

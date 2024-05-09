@@ -28,9 +28,12 @@ view: fact_payroll_cycles {
     fields: [
       payroll_event_id,
       payroll_legal_entity_id,
+      cycle_start_date,
+      cycle_end_date,
       cycle_type,
       experience_type,
-      payroll_event_type
+      payroll_event_type,
+      dim_legal_entity.legal_entity_name
     ]
   }
 
@@ -179,6 +182,12 @@ view: fact_payroll_cycles {
     type: yesno
     sql: ${TABLE}.is_gpgl_report_uploaded ;;
     description: "Boolean to identify if the payroll cycle has General Ledger report generated"
+  }
+
+  dimension: is_cycle_post_deactivation {
+    type: yesno
+    sql: ${TABLE}.is_cycle_post_deactivation ;;
+    description: "Boolean for if cycle started after the payroll setting has been deactivated."
   }
 
   dimension: total_recurring_items {

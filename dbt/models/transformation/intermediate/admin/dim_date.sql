@@ -1,3 +1,5 @@
+-- dim_date.sql
+
 {{ config(
     materialized = 'table',
     tags = ['daily']
@@ -16,10 +18,19 @@ final as (
         quarter(my_date) as quarter,
         month(my_date) as month,
         monthname(my_date) as month_name,
+        dayname(my_date) as day_name,
         weekofyear(my_date) as week_of_year,
         day(my_date) as day,
         dayofweek(my_date) as day_of_week,
         dayofyear(my_date) as day_of_year,
+        trunc(to_date(my_date), 'week') as first_day_of_week,
+        last_day(my_date, 'week') as last_day_of_week,
+        trunc(to_date(my_date), 'month') as first_day_of_month,
+        last_day(my_date, 'month') as last_day_of_month,
+        trunc(to_date(my_date), 'quarter') as first_day_of_quarter,
+        last_day(my_date, 'quarter') as last_day_of_quarter,
+        trunc(to_date(my_date), 'year') as first_day_of_year,
+        last_day(my_date, 'year') as last_day_of_year,
         {{ is_last_day_or_now('week') }},
         {{ is_last_day_or_now('month') }},
         {{ is_last_day_or_now('quarter') }},

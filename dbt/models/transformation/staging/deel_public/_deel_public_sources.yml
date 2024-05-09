@@ -17,6 +17,7 @@ sources:
       - name: contractfiles
       - name: contractorfiles
       - name: contractrequirements
+      - name: contract_supporting_legal_documents
       - name: contract_terminations
       - name: customdatareports
       - name: customfields
@@ -29,6 +30,7 @@ sources:
       - name: customer_deliverable_legal_entities
       - name: deposits
       - name: depositaccruals
+      - name: document_signatures
       - name: draft_contracts
       - name: eorcontracts
       - name: eors
@@ -114,6 +116,8 @@ sources:
       - name: shieldagreementdata
       - name: shieldagreementdatumcontractconnections
       - name: spreadsheet_import_rows
+      - name: supporting_document_templates
+      - name: supporting_legal_documents
       - name: taxforms
       - name: taxformextras
       - name: taxform1099s
@@ -279,6 +283,13 @@ sources:
       - name: fee_balance_transactions
       - name: g2n_report_items_variances
       - name: g2n_report_items_variance_explanations
+      - name: hourly_report_presets
+      - name: hourly_report_root_presets
+      - name: engage_billings
+      - name: hris_employments
+      - name: hris_compensations
+      - name: g2n_report_items_variance_automated_explanations
+      - name: async_tasks
 
 
 

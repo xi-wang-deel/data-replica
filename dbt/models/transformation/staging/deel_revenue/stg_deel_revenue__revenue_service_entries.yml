@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_deel_revenue__revenue_service_entries
+    description: |
+      Data Owner: Kevyn Borges, GTM Analytics team
+      Slack Channel ID: C04SEHYPA85
+
+      DEV Owner: Cezar Manea, Revenue
+
+      This model is for storing all the revenue recognized.
+
+    columns:
+      - name: revenue_entry_id
+        description: |
+          {{ doc("deel_revenue__revenue_entry_id") }}
+        tests:
+          - not_null
+
+      - name: revenue_key
+        description: |
+          {{ doc("deel_revenue__revenue_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: currency
+        description: |
+          {{ doc("deel_revenue__currency") }}
+        tests:
+          - not_null
+
+      - name: recognition_type
+        description: |
+          {{ doc("deel_revenue__recognition_type") }}
+        tests:
+          - not_null
+
+      - name: revenue_in_local_currency
+        description: |
+          {{ doc("deel_revenue__revenue_in_local_currency") }}
+        tests:
+          - not_null
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("deel_revenue__revenue_in_usd") }}
+        tests:
+          - not_null
+
+      - name: finance_recognition_date
+        description: |
+          {{ doc("deel_revenue__recognition_date") }}
+
+      - name: sales_recognition_date
+        description: |
+          {{ doc("deel_revenue__recognition_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_revenue__created_at") }}
+        tests:
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_revenue__organization_id") }}

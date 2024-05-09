@@ -68,6 +68,7 @@ view: salesforce_accounts {
 
   dimension: account_id {
     group_label: "IDs"
+    primary_key: yes
     type: string
     sql: ${TABLE}."ACCOUNT_ID" ;;
     link: {
@@ -287,5 +288,75 @@ view: salesforce_accounts {
     label: "# Accounts"
     sql: ${account_id} ;;
     drill_fields: [account_name, account_status, account_id, account_created_date]
+  }
+
+  dimension: total_workforce_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce"
+    sql: ${TABLE}.total_workforce ;;
+  }
+
+  dimension: total_workforce_nam_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - NAM"
+    sql: ${TABLE}.total_workforce_nam ;;
+  }
+
+  dimension: total_workforce_emea_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - EMEA"
+    sql: ${TABLE}.total_workforce_emea ;;
+  }
+
+  dimension: total_workforce_latam_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - LATAM"
+    sql: ${TABLE}.total_workforce_latam ;;
+  }
+
+  dimension: total_workforce_apac_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - APAC"
+    sql: ${TABLE}.total_workforce_apac ;;
+  }
+
+  measure: total_workforce {
+    type: sum
+    label: "# Total Workforce"
+    sql: ${TABLE}.total_workforce ;;
+    drill_fields: [account_name, account_status, account_id, account_created_date]
+  }
+
+  measure: total_workforce_nam {
+    type: sum
+    label: "# Total Workforce - NAM"
+    sql: ${TABLE}.total_workforce_nam ;;
+    drill_fields: [account_name, account_status, account_id, account_created_date]
+  }
+
+  measure: total_workforce_emea {
+    type: sum
+    label: "# Total Workforce - EMEA"
+    sql: ${TABLE}.total_workforce_emea ;;
+    drill_fields: [account_name, account_status, account_id, account_created_date]
+  }
+
+  measure: total_workforce_latam {
+    type: sum
+    label: "# Total Workforce - LATAM"
+    sql: ${TABLE}.total_workforce_latam ;;
+    drill_fields: [account_name, account_status, account_id, account_created_date]
+  }
+
+  measure: total_workforce_apac {
+    type: sum
+    label: "# Total Workforce - APAC"
+    sql: ${TABLE}.total_workforce_apac ;;
+
   }
 }

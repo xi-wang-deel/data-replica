@@ -1,0 +1,111 @@
+-- braze_organizations_salesforce_gainsight.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'braze_cloud_ingestion',
+    tags = ['daily']
+) }}
+
+with organizations as (
+    select * from {{ ref('dim_organization') }}
+),
+
+salesforce_accounts as (
+    select *
+    from {{ ref('stg_salesforce_deel__accounts') }}
+),
+
+salesforce_opportunities as (
+    select *
+    from {{ ref('stg_salesforce_deel__opportunities') }}
+    where stage_name = 'Onboarding'
+),
+
+salesforce_onboarding_orgs as (
+    select distinct sa.organization_id
+    from
+        salesforce_opportunities as so
+        inner join salesforce_accounts as sa
+            on so.account_id = sa.account_id
+),
+
+salesforce_users as (
+    select *
+    from {{ ref('salesforce_users_daily') }}
+    where partition_date = max_partition_date
+),
+
+gainsight_users as (
+    select *
+    from {{ ref('stg_gainsight_deel__user') }}
+),
+
+gainsight_company as (
+    select *
+    from {{ ref('stg_gainsight_deel__company') }}
+),
+
+salesforce as (
+    select
+        salesforce_accounts.organization_id,
+        salesforce_accounts.csm_id,
+        salesforce_accounts.account_name as salesforce_account_name,
+        salesforce_accounts.account_csm_segment,
+        salesforce_accounts.owned_entities,
+        salesforce_accounts.account_company_hq_country_name,
+        salesforce_accounts.current_accounting_software,
+        salesforce_accounts.current_hris,
+        salesforce_accounts.current_contractor_eor_provider,
+        salesforce_accounts.current_domestic_payroll_provider,
+        min(salesforce_opportunities.onboarding_journey_types) as onboarding_journey_types
+    from
+        salesforce_accounts
+        left join salesforce_opportunities
+            on
+                salesforce_accounts.account_id = salesforce_opportunities.account_id
+                and salesforce_opportunities.onboarding_journey_types in (
+                    'IC - Drip Campaign', 'Deel HR - Drip Campaign;IC - Drip Campaign' -- noqa: RF01
+                )
+    {{ dbt_utils.group_by(n=10) }} -- noqa
+),
+
+csm as (
+    select
+        salesforce_users.user_id,
+        salesforce_users.name as csm_name,
+        split_part(salesforce_users.email, '@', 1) as csm_email_alias,
+        gainsight_users.calendar_link as csm_calendar_link
+    from
+        salesforce_users
+        left join gainsight_users
+            on salesforce_users.user_id = gainsight_users.sf_user_id
+
+),
+
+gainsight_stages as (
+    select
+        organization_id,
+        gs_onboarding_stage = 'Onboarding' as is_in_onboarding
+    from gainsight_company
+),
+
+final as (
+    select
+        salesforce.*,
+        csm.* exclude user_id,
+        gainsight_stages.* exclude organization_id,
+        salesforce_onboarding_orgs.organization_id is not null as has_onboarding_opportunity
+    from
+        organizations
+        left join salesforce
+            on organizations.organization_id = salesforce.organization_id
+        left join csm
+            on salesforce.csm_id = csm.user_id
+        left join gainsight_stages
+            on organizations.organization_id = gainsight_stages.organization_id
+        left join salesforce_onboarding_orgs
+            on organizations.organization_id = salesforce_onboarding_orgs.organization_id
+)
+
+select * from final

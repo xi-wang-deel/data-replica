@@ -92,24 +92,24 @@ select
     coalesce(final.points_feature_org_chart, 0) = 0
     and coalesce(history_month.points_feature_org_chart, 0) = 1 as is_org_churned_adopter_of_feature_org_chart_month,
     --_feature_deel_hr
-    coalesce(final.points_feature_deel_hr, 0) = 1
-    and coalesce(history_day.points_feature_deel_hr, 0) = 1 as is_org_ongoing_adopter_of_feature_deel_hr_day,
-    coalesce(final.points_feature_deel_hr, 0) = 1
+    coalesce(final.points_feature_deel_hr, 0) >= 1
+    and coalesce(history_day.points_feature_deel_hr, 0) >= 1 as is_org_ongoing_adopter_of_feature_deel_hr_day,
+    coalesce(final.points_feature_deel_hr, 0) >= 1
     and coalesce(history_day.points_feature_deel_hr, 0) = 0 as is_org_new_adopter_of_feature_deel_hr_day,
     coalesce(final.points_feature_deel_hr, 0) = 0
-    and coalesce(history_day.points_feature_deel_hr, 0) = 1 as is_org_churned_adopter_of_feature_deel_hr_day,
-    coalesce(final.points_feature_deel_hr, 0) = 1
-    and coalesce(history_week.points_feature_deel_hr, 0) = 1 as is_org_ongoing_adopter_of_feature_deel_hr_week,
-    coalesce(final.points_feature_deel_hr, 0) = 1
+    and coalesce(history_day.points_feature_deel_hr, 0) >= 1 as is_org_churned_adopter_of_feature_deel_hr_day,
+    coalesce(final.points_feature_deel_hr, 0) >= 1
+    and coalesce(history_week.points_feature_deel_hr, 0) >= 1 as is_org_ongoing_adopter_of_feature_deel_hr_week,
+    coalesce(final.points_feature_deel_hr, 0) >= 1
     and coalesce(history_week.points_feature_deel_hr, 0) = 0 as is_org_new_adopter_of_feature_deel_hr_week,
     coalesce(final.points_feature_deel_hr, 0) = 0
-    and coalesce(history_week.points_feature_deel_hr, 0) = 1 as is_org_churned_adopter_of_feature_deel_hr_week,
-    coalesce(final.points_feature_deel_hr, 0) = 1
-    and coalesce(history_month.points_feature_deel_hr, 0) = 1 as is_org_ongoing_adopter_of_feature_deel_hr_month,
-    coalesce(final.points_feature_deel_hr, 0) = 1
+    and coalesce(history_week.points_feature_deel_hr, 0) >= 1 as is_org_churned_adopter_of_feature_deel_hr_week,
+    coalesce(final.points_feature_deel_hr, 0) >= 1
+    and coalesce(history_month.points_feature_deel_hr, 0) >= 1 as is_org_ongoing_adopter_of_feature_deel_hr_month,
+    coalesce(final.points_feature_deel_hr, 0) >= 1
     and coalesce(history_month.points_feature_deel_hr, 0) = 0 as is_org_new_adopter_of_feature_deel_hr_month,
     coalesce(final.points_feature_deel_hr, 0) = 0
-    and coalesce(history_month.points_feature_deel_hr, 0) = 1 as is_org_churned_adopter_of_feature_deel_hr_month,
+    and coalesce(history_month.points_feature_deel_hr, 0) >= 1 as is_org_churned_adopter_of_feature_deel_hr_month,
     --_feature_roles
     coalesce(final.points_feature_roles, 0) = 1 and coalesce(history_day.points_feature_roles, 0) = 1 as is_org_ongoing_adopter_of_feature_roles_day,
     coalesce(final.points_feature_roles, 0) = 1 and coalesce(history_day.points_feature_roles, 0) = 0 as is_org_new_adopter_of_feature_roles_day,

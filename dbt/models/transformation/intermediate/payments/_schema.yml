@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_withdrawals
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -185,7 +185,7 @@ models:
 
   - name: fact_withdrawal_notifications
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -263,6 +263,10 @@ models:
         description: |
           {{ doc("stg_deel_payments__withdrawal_notification__is_known_error") }}
 
+      - name: is_linked_to_payment
+        description: |
+          {{ doc("fact_withdrawal_notifications__is_linked_to_payment") }}
+
       - name: eta_at
         description: |
           {{ doc("stg_deel_payments__withdrawal_notification__eta_at") }}
@@ -299,13 +303,13 @@ models:
         description: |
           {{ doc("fact_withdrawal_notifications__first_completion_time") }}
 
-      - name: data
+      - name: linked_payment_created_at
         description: |
-          {{ doc("stg_deel_payments__withdrawal_notification__data") }}
+          {{ doc("fact_withdrawal_notifications__linked_payment_created_at") }}
 
   - name: fact_payments
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -496,7 +500,7 @@ models:
 
   - name: int_w9_required_profiles
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -594,7 +598,7 @@ models:
 
   - name: int_client_balance_transactions
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -660,7 +664,7 @@ models:
 
   - name: int_payments_method
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -747,7 +751,7 @@ models:
   - name: int_transactions
     description: |
 
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -837,7 +841,7 @@ models:
 
   - name: int_payments_payment
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -1024,7 +1028,7 @@ models:
 
   - name: int_payments_treasury_transfer_payment
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 

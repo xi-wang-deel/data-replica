@@ -9,8 +9,8 @@
   )
 }}
 
-with joined_with_timestamps as (
-    select
+with final as (
+    select distinct
 
         --primary key
         trans_logs.transition_log_id,
@@ -34,9 +34,8 @@ with joined_with_timestamps as (
         statuses_next.status_hierarchy as next_status_hierarchy,
 
         --timestamps
-        trans_logs.created_at as next_status_timestamp,
-        -- Get last timestamp before the current log (see: trans_logs_prev.created_at < trans_logs.created_at)
-        max(iff(trans_logs_prev.created_at is not null, trans_logs_prev.created_at, flows.created_at)) as previous_status_timestamp
+        trans_logs.created_at as next_status_timestamp
+
 
     from
         {{ ref('stg_deel_eor_experience__amendment_transition_logs') }} as trans_logs
@@ -53,22 +52,6 @@ with joined_with_timestamps as (
         left join {{ ref('int_eor_amendment_statuses') }} as statuses_next
             on trans_logs.next_status_id = statuses_next.status_id
 
-        -- Join on previous log to get previous status timestamp (alternative to lag)
-        left join {{ ref('stg_deel_eor_experience__amendment_transition_logs') }} as trans_logs_prev
-            on
-                trans_logs.previous_status_id = trans_logs_prev.next_status_id
-                and trans_logs.amendment_flow_id = trans_logs_prev.amendment_flow_id
-                and trans_logs_prev.created_at < trans_logs.created_at
-    {{ dbt_utils.group_by(16) }} -- noqa
-),
-
-
-final as (
-    select
-        *,
-        datediff(minutes, previous_status_timestamp, next_status_timestamp) as duration_in_minutes,
-        round(datediff(minutes, previous_status_timestamp, next_status_timestamp) / 60, 2) as duration_in_hours
-    from joined_with_timestamps
 )
 
 select *

@@ -4,26 +4,24 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_ai',
-    tags = ['daily']
+    tags = ['bi_daily']
 ) }}
 
--- conversation per user, org , user_category and date
+-- conversation per user, org, user_category, worker_type and date
 with conversations as (
 
     select
         conversation_id,
-        user_ref as user_id,
+        user_id,
+        organization_id,
         user_category,
-        iff(user_category = 'internal', 0, organization_id) as organization_id,
+        worker_type,
         true as has_activity,
         created_at::date as activity_date
     from {{ ref('stg_deel_wiki__conversations') }}
-    where
-        not (user_category != 'internal' and organization_id = 0) --exclude non internal users but org_id = 0
+    where organization_id is not null
     qualify
-        row_number()
-            over (partition by user_id, iff(user_category = 'internal', 0, organization_id), activity_date, user_category order by activity_date)
-        = 1
+        row_number() over (partition by user_id, organization_id, user_category, worker_type, activity_date order by activity_date) = 1
 
 ),
 
@@ -43,9 +41,10 @@ user_first_active_day as (
         user_id,
         organization_id,
         user_category,
+        worker_type,
         min(activity_date) as first_active_day
     from conversations
-    group by 1, 2, 3
+    group by 1, 2, 3, 4
 
 ),
 
@@ -56,6 +55,7 @@ spined as (
         user_first_active_day.user_id,
         user_first_active_day.organization_id,
         user_first_active_day.user_category,
+        user_first_active_day.worker_type,
         all_days.date_day
     from user_first_active_day
         left join all_days
@@ -66,31 +66,59 @@ spined as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['spined.date_day', 'spined.user_id','spined.organization_id','spined.user_category']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['spined.date_day', 'spined.user_id', 'spined.organization_id',
+            'spined.user_category', 'spined.worker_type']) }} as pk,
         spined.date_day,
         spined.user_id,
         spined.organization_id,
         spined.user_category,
+        spined.worker_type,
 
         coalesce(conversations.has_activity, false) as is_active_today,
 
         max(is_active_today) over (
-            partition by spined.user_id
+            partition by spined.user_id, spined.user_category, spined.worker_type
             order by spined.date_day
             rows between 6 preceding and current row
         ) as is_active_l7_days,
 
         max(is_active_today) over (
-            partition by spined.user_id
+            partition by spined.user_id, spined.user_category, spined.worker_type
             order by spined.date_day
             rows between 13 preceding and current row
         ) as is_active_l14_days,
 
         max(is_active_today) over (
-            partition by spined.user_id
+            partition by spined.user_id, spined.user_category, spined.worker_type
             order by spined.date_day
             rows between 29 preceding and current row
-        ) as is_active_l30_days
+        ) as is_active_l30_days,
+
+        is_active_today and max(is_active_today)
+            over (
+                partition by spined.user_id, spined.user_category, spined.worker_type
+                order by spined.date_day
+                rows between 1 following and 7 following
+            )
+            as is_retained_next_7d,
+
+
+        is_active_today and max(is_active_today)
+            over (
+                partition by spined.user_id, spined.user_category, spined.worker_type
+                order by spined.date_day
+                rows between 1 following and 14 following
+            )
+            as is_retained_next_14d,
+
+
+        is_active_today and max(is_active_today)
+            over (
+                partition by spined.user_id, spined.user_category, spined.worker_type
+                order by spined.date_day
+                rows between 1 following and 30 following
+            )
+            as is_retained_next_30d
 
     from spined
 
@@ -100,6 +128,7 @@ final as (
                 and spined.user_id = conversations.user_id
                 and spined.organization_id = conversations.organization_id
                 and spined.user_category = conversations.user_category
+                and spined.worker_type = conversations.worker_type
 
 )
 

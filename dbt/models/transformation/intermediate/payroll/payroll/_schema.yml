@@ -483,6 +483,10 @@ models:
         description: |
           {{ doc("int_prm_cfm_countries__is_current_data") }}
 
+      - name: date_month
+        description: |
+          {{ doc("int_prm_cfm_countries__date_month") }}
+
   - name: int_g2n_reports
     description: |
       Data Owner: Joao Ducatti, Payroll

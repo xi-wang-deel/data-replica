@@ -21,6 +21,10 @@ models:
       - name: contract_id
         description: "Contract ID - foreign key to contracts table where contract type = 'employee'."
 
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__reviewer_id") }}
+
       - name: arn_uscis_number
         description: "Alien Registration Number - USCIS"
 

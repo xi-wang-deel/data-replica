@@ -109,9 +109,9 @@ final as ( -- combine date spine and key revenue metrics at organization level
         rods.business_unit,
 
         rcm.contracts_revenue_contributing,
-        rmd.revenue_usd,
-        rmd.mrr_usd,
-        rmd.arr_usd,
+        round(rmd.revenue_usd, 2) as revenue_usd,
+        round(rmd.mrr_usd, 2) as mrr_usd,
+        round(rmd.arr_usd, 2) as arr_usd,
 
         -- CLV 12m
         rr.mrr_trailing_12m,

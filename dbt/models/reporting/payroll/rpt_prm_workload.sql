@@ -119,15 +119,17 @@ csat_table as (
     select
         date_trunc('month', tickets_history_fact.solved) as date_month,
         employee_country.alpha_2 as country_code,
-        avg(tickets.l2_csat_score) as avg_l2_csat_score,
-        count(distinct case when tickets.l2_csat_score in ('4', '5') then tickets.ticket_id end)
-        / nullif(coalesce(sum(case when tickets.l2_csat_score is not null then 1 else 0 end), 0), 0) as avg_l2_csat_score_positive
+        avg(sat_rat.l2_csat_score) as avg_l2_csat_score,
+        count(distinct case when sat_rat.l2_csat_score in ('4', '5') then tickets.ticket_id end)
+        / nullif(coalesce(sum(case when sat_rat.l2_csat_score is not null then 1 else 0 end), 0), 0) as avg_l2_csat_score_positive
     from
         {{ ref('zendesk_support_deel__tickets') }} as tickets
         left join {{ ref('zendesk_support_deel__users') }} as requester
             on tickets.requester_id = requester.user_id
         left join {{ ref('zendesk_support_deel__tickets_history_fact') }} as tickets_history_fact
             on tickets.ticket_id = tickets_history_fact.ticket_id
+        left join {{ ref('zendesk_support_deel__satisfaction_rating') }} as sat_rat
+            on tickets.ticket_id = sat_rat.ticket_id
         left join {{ ref('zendesk_support_deel__groups') }} as groups
             on tickets.group_id = groups.group_id
         left join {{ ref('dim_country') }} as employee_country

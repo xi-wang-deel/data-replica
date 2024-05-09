@@ -103,7 +103,7 @@ explore: dim_deel_employment_employments {
     from: time_off_requests
     type: left_outer
     relationship: one_to_many
-    sql_on: ${dim_eor_contracts.employee_profile_id} = ${time_off_requests.requestor_profile_id} or ${contract.contractor_profile_id} = ${time_off_requests.requestor_profile_id};;
+    sql_on: ${dim_eor_contracts.employee_profile_id} = ${time_off_requests.requestor_profile_id} or ${contract.worker_profile_id} = ${time_off_requests.requestor_profile_id};;
   }
 
   join: dim_legal_entity {

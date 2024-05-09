@@ -146,24 +146,42 @@ view: fact_jira_issues {
   }
 
   dimension: assignee {
+    group_label: "Assignee"
     type: string
     sql: ${TABLE}.assignee_name ;;
     description: "User Name assigned in JIRA."
   }
 
+  dimension: is_assignee_account_deactivated {
+    group_label: "Assignee"
+    type: yesno
+    sql: ${TABLE}.is_assignee_account_deactivated ;;
+    description: "Flags if the users' account is active or inactive at the moment."
+  }
+
   dimension: reporter {
+    group_label: "Reporter"
     type: string
     sql: ${TABLE}.reporter_name ;;
     description: "User Name assigned in JIRA."
   }
 
   dimension: reporter_email {
+    group_label: "Reporter"
     type: string
     sql: ${TABLE}.reporter_email ;;
     description: "The email address of the user. Depending on the user’s privacy setting, this may be returned as null."
   }
 
+  dimension: is_reporter_account_deactivated {
+    group_label: "Reporter"
+    type: yesno
+    sql: ${TABLE}.is_reporter_account_deactivated;;
+    description: "Flags if the users' account is active or inactive at the moment."
+  }
+
   dimension: reporter_groups {
+    group_label: "Reporter"
     type: string
     sql: ${TABLE}.reporter_groups ;;
     description: "All Groups the user Belongs To"
@@ -176,6 +194,7 @@ view: fact_jira_issues {
   }
 
   dimension: team_lead {
+    group_label: "Team Lead"
     type: string
     sql: ${TABLE}.lead_name ;;
     description: "User Name assigned in JIRA."
@@ -406,6 +425,15 @@ view: fact_jira_issues {
     Business Owner: jaafar.altell@deel.com."
   }
 
+  dimension: embedded_payroll_root_cause {
+    type: string
+    sql: ${TABLE}.embedded_payroll_root_cause ;;
+    description: "Service Desk: Embedded Payroll Root Cause -
+    label: Embedded Payroll Root Cause
+    Source: JIRA  - 'customfield_147230' -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
   dimension: oshd_subcategory {
     type: string
     sql: ${TABLE}.oshd_subcategory ;;
@@ -484,6 +512,7 @@ view: fact_jira_issues {
   }
 
   dimension: last_status_updated_by_user {
+    label: "Last Status Updated by"
     type: string
     sql: ${TABLE}.last_status_updated_by_user ;;
     description: "Service Desk:  User who selected the last Status -
@@ -836,7 +865,7 @@ view: fact_jira_issues {
 
   dimension_group: created_at{
     type: time
-    label: "Created At"
+    group_label: "Created At"
     timeframes: [
       raw,
       time,
@@ -857,7 +886,7 @@ view: fact_jira_issues {
 
 dimension_group: sla_start_timer{
   type: time
-  label: "SLA Started At"
+  group_label: "SLA Started At"
   timeframes: [
     raw,
     time,
@@ -878,7 +907,7 @@ dimension_group: sla_start_timer{
 
  dimension_group: first_response_time{
    type: time
-   label: "First Response at"
+   group_label: "First Response at"
    timeframes: [
      raw,
      time,
@@ -898,7 +927,7 @@ dimension_group: sla_start_timer{
 
   dimension_group: first_assigned {
     type: time
-    label: "First Assigned at"
+    group_label: "First Assigned at"
     timeframes: [
       raw,
       time,
@@ -918,11 +947,14 @@ dimension_group: sla_start_timer{
 
   dimension_group: resolved_at{
     type: time
-    label: "Resolved at"
+    group_label: "Resolved at"
     timeframes: [
       raw,
       time,
+      hour,
+      hour_of_day,
       date,
+      day_of_week,
       week,
       month,
       quarter,
@@ -936,7 +968,7 @@ dimension_group: sla_start_timer{
 
   dimension_group: due_date{
     type: time
-    label: "Due Date at"
+    group_label: "Due Date at"
     timeframes: [
       raw,
       time,
@@ -1107,6 +1139,7 @@ dimension_group: sla_start_timer{
   }
 
   dimension_group: last_field_update_date {
+    label: "Last Status Update At"
     type: time
     timeframes: [
       raw,
@@ -1363,6 +1396,30 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.reporter_direct_manager_name ;;
     description: "Reporter Direct Manager Name defined in the Deel platform"
+  }
+
+  dimension: account_owner_department {
+    label: "Account Owner Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_department ;;
+    description: "Account Owner Department defined in the Deel platform"
+  }
+
+  dimension: account_owner_direct_manager_email {
+    label: "Account Owner Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_direct_manager_email ;;
+    description: "Account Owner Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: account_owner_direct_manager_name {
+    label: "Account Owner Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.account_owner_direct_manager_name ;;
+    description: "Account Owner Direct Manager Name defined in the Deel platform"
   }
 
 ######################
@@ -2112,7 +2169,7 @@ dimension_group: sla_start_timer{
     dimension_group: latest_release_date_group{
     type: time
     datatype: datetime
-    label: "Latest Release Date"
+    label: "Latest Release"
     group_label: "GTM"
     timeframes: [
       raw,
@@ -2130,7 +2187,7 @@ dimension_group: sla_start_timer{
   dimension_group: first_release_date_group{
     type: time
     datatype: datetime
-    label: "Original Release Date"
+    label: "Original Release"
     group_label: "GTM"
     timeframes: [
       raw,
@@ -2647,6 +2704,16 @@ dimension_group: sla_start_timer{
                 label: Release impact scale
                 Source: JIRA customfield_14604 -
                 Business Owner: Ivan Ivanko."
+  }
+
+  dimension: number_of_questions_processed {
+    label: "Number of Questions Processed "
+    type: number
+    sql: ${TABLE}.number_of_questions_processed;;
+    description: "RSD Project: Number of Questions Processed -
+    label: Number of Questions Processed
+    Source: JIRA customfield_14708 -
+    Business Owner: abdur.siddiqui@deel.com."
   }
 
   dimension: gtm_stakeholder_governance_closed_tickets {
@@ -3341,7 +3408,7 @@ dimension_group: sla_start_timer{
     group_label: "Product Feedback"
     sql: ${TABLE}.pf_product_vertical ;;
     description: "PF Project: Product Vertical  -
-                  Source: JIRA customfield_12732 -
+                  Source: JIRA customfield_12732& customfield_14682 -
                   Business Owner: Jaafar Al Tell"
     }
 
@@ -4051,6 +4118,249 @@ dimension_group: sla_start_timer{
     label: Company Trust Rating -
     Source: JIRA  -customfield_14251 -
     Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: opsxqa_clear_explanation {
+    type: string
+    label: "Clear Explanation"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_clear_explanation ;;
+    description: "POST OPS Feedback Project: OpsX QA - Clear Explanation -
+    label: OpsX QA - Clear Explanation -
+    Source: JIRA  -customfield_14537 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_expectations {
+    type: string
+    label: "Expectations"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_expectations ;;
+    description: "POST OPS Feedback Project: OpsX QA - Expectations -
+    label: OpsX QA - Expectations -
+    Source: JIRA  -customfield_14488 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_empathy {
+    type: string
+    label: "Empathy"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_empathy ;;
+    description: "POST OPS Feedback Project: OpsX QA - Empathy -
+    label: OpsX QA - Empathy -
+    Source: JIRA  -customfield_14489 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_tone_of_voice {
+    type: string
+    label: "Tone of Voice"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_tone_of_voice ;;
+    description: "POST OPS Feedback Project: OpsX QA - Tone of Voice -
+    label: OpsX QA - Tone of Voice -
+    Source: JIRA  -customfield_14490 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_record_keeping {
+    type: string
+    label: "Record Keeping"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_record_keeping ;;
+    description: "POST OPS Feedback Project: OpsX QA - Record Keeping -
+    label: OpsX QA - Record Keeping -
+    Source: JIRA  -customfield_14491 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_broken_process {
+    type: string
+    label: "Broken Process"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_broken_process ;;
+    description: "POST OPS Feedback Project: OpsX QA - Broken Process -
+    label: OpsX QA - Broken Process -
+    Source: JIRA  -customfield_14492 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_severity_impact {
+    type: number
+    label: "Severity / Impact"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_severity_impact ;;
+    description: "POST OPS Feedback Project: OpsX QA - Severity / Impact -
+    label: OpsX QA - Severity / Impact -
+    Source: JIRA  -customfield_14493 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_remedial_action_required {
+    type: string
+    label: "Remedial Action"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_remedial_action_required ;;
+    description: "POST OPS Feedback Project: OpsX QA - Remedial Action -
+    label: OpsX QA - Remedial Action -
+    Source: JIRA  -customfield_14493 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_employee_profile {
+    type: string
+    label: "Employee Profile"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_employee_profile ;;
+    description: "POST OPS Feedback Project: OpsX QA - Employee Profile -
+    label: OpsX QA - Employee Profile -
+    Source: JIRA  -customfield_14585 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_completed_on_time {
+    type: string
+    label: "Completed on time"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_completed_on_time ;;
+    description: "POST OPS Feedback Project: OpsX QA - Completed on time -
+    label: OpsX QA - Completed on time -
+    Source: JIRA  -customfield_14586 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_activity_link {
+    type: string
+    label: "Activity link"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_activity_link ;;
+    description: "POST OPS Feedback Project: OpsX QA - Activity link -
+    label: OpsX QA - Activity link -
+    Source: JIRA  -customfield_14587 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_activity_on_time {
+    type: string
+    label: "Activity on time"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_activity_on_time ;;
+    description: "POST OPS Feedback Project: OpsX QA - Activity on time -
+    label: OpsX QA - Activity on time -
+    Source: JIRA  -customfield_14588 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_activity_logged {
+    type: string
+    label: "Activity logged"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_activity_logged ;;
+    description: "POST OPS Feedback Project: OpsX QA - Activity logged -
+    label: OpsX QA - Activity logged -
+    Source: JIRA  -customfield_14589 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_gp_pitched {
+    type: string
+    label: "GP pitched"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_gp_pitched ;;
+    description: "POST OPS Feedback Project: OpsX QA - GP pitched -
+    label: OpsX QA - GP pitched -
+    Source: JIRA  -customfield_14590 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_obm_deck_filled {
+    type: string
+    label: "OBM deck filled"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_obm_deck_filled ;;
+    description: "POST OPS Feedback Project: OpsX QA - OBM deck filled -
+    label: OpsX QA - OBM deck filled -
+    Source: JIRA  -customfield_14591 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_go_live_date_admin_date {
+    type: string
+    label: "Go-live date + admin date"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_go_live_date_admin_date ;;
+    description: "POST OPS Feedback Project: OpsX QA - Go-live date + admin date -
+    label: OpsX QA - Go-live date + admin date -
+    Source: JIRA  -customfield_14592 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_date_pushed_activity_logged {
+    type: string
+    label: "Date pushed activity logged"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_date_pushed_activity_logged ;;
+    description: "POST OPS Feedback Project: OpsX QA - Date pushed activity logged -
+    label: OpsX QA - Date pushed activity logged -
+    Source: JIRA  -customfield_14593 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_submission_type {
+    type: string
+    label: "Submission Type"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_submission_type ;;
+    description: "POST OPS Feedback Project: OpsX QA - Submission Type -
+    label: OpsX QA - Submission Type -
+    Source: JIRA  -customfield_14608 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_free_form_question {
+    type: string
+    label: "Free Form Question"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_free_form_question ;;
+    description: "POST OPS Feedback Project: OpsX QA - Free Form Question -
+    label: OpsX QA - Free Form Question -
+    Source: JIRA  -customfield_11187 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_score {
+    type: number
+    label: "Score"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_score ;;
+    value_format_name: percent_1
+    description: "POST OPS Feedback Project: OpsX QA - Score -
+    label: OpsX QA - Score -
+    Source: JIRA  -customfield_14699 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_client_id {
+    type: number
+    label: "Client ID"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_score ;;
+    description: "POST OPS Feedback Project: OpsX QA - Client ID -
+    label: OpsX QA - Client ID -
+    Source: JIRA  -customfield_14617 -
+    Business Owner: erica.hoffman@deel.com."
+  }
+
+  dimension: opsxqa_employee_id {
+    type: number
+    label: "Employee ID"
+    group_label: "OPS Feedback - OpsX QA"
+    sql: ${TABLE}.opsxqa_score ;;
+    description: "POST OPS Feedback Project: OpsX QA - Employee ID -
+    label: OpsX QA - Employee ID -
+    Source: JIRA  -customfield_14618 -
+    Business Owner: erica.hoffman@deel.com."
   }
 
 

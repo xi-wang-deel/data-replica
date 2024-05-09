@@ -43,6 +43,12 @@ view: dim_cards {
     description: "Physical or virtual."
   }
 
+  dimension: card_issuer {
+    type: string
+    sql: ${TABLE}."CARD_ISSUER" ;;
+    description: "Identifies if issuer is NIUM (1) or Airwallex (2)."
+  }
+
   dimension_group: created {
     type: time
     timeframes: [

@@ -110,6 +110,35 @@ view: salesforce_opportunities {
     sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
   }
 
+  dimension_group: qualified_meeting {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."QUALIFIED_MEETING_DATE" ;;
+  }
+
+  dimension_group: sales_qualified_or_qualified_meeting {
+    view_label: "Pipeline Timing"
+    label: "Sales Qualified or Qualified Meeting"
+    type: time
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: COALESCE(${TABLE}."SALES_QUALIFIED_DATE", ${TABLE}."QUALIFIED_MEETING_DATE") ;;
+  }
+
   dimension_group: min_pre_qualification {
     view_label: "Pipeline Timing"
     label: "First Pre Qualification"
@@ -335,9 +364,9 @@ view: salesforce_opportunities {
     group_label: "Source / Category"
     description: "Horsemen (marketing, ae, sdr or partner) that qualifies opportunity, based on qualifying_source_category"
     type: string
-    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound Product', 'Inbound-Marketing Direct', 'Inbound-Product', 'Marketing Direct', 'Inbound Marketing Influenced Demo') then 'Marketing'
+    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound Product', 'Inbound-Marketing Direct', 'Inbound-Product', 'Marketing Direct') then 'Marketing'
              when ${qualifying_source_category} in ('Outbound AE', 'Outbound-AE') then 'Outbound AE'
-             when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound Partner Influenced', 'Inbound-Marketing Influenced', 'Inbound-Marketing Influenced Demo with Evidence', 'Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
+             when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound Partner Influenced', 'Inbound-Marketing Influenced', 'Inbound Marketing Influenced Demo', 'Inbound-Marketing Influenced Demo with Evidence', 'Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
              when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Partner'
         else 'Other' end;;
   }
@@ -353,10 +382,11 @@ view: salesforce_opportunities {
     group_label: "Source / Category"
     description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
     type: string
-    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound-Marketing Direct', 'Marketing Direct', 'Inbound Marketing Influenced Demo') then 'Inbound Marketing Direct'
+    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound-Marketing Direct', 'Marketing Direct') then 'Inbound Marketing Direct'
              when ${qualifying_source_category} in ('Inbound Product', 'Inbound-Product') then 'Inbound Product'
              when ${qualifying_source_category} in ('Outbound AE', 'Outbound-AE') then 'Outbound AE'
              when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound-Marketing Influenced', 'Inbound-Marketing Influenced Demo with Evidence') then 'Inbound Marketing Influenced'
+             when ${qualifying_source_category} in ('Inbound Marketing Influenced Demo') then 'Inbound Marketing Influenced Demo'
              when ${qualifying_source_category} in ('Inbound Partner Influenced') then 'Inbound Partner Influenced'
              when ${qualifying_source_category} in ('Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
              when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Inbound Partner'
@@ -560,6 +590,12 @@ view: salesforce_opportunities {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."SALES_QUALIFIED_DATE" )  ;;
   }
 
+  dimension: mtd_sales_qualified_or_qualified_meeting_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', COALESCE(${TABLE}."SALES_QUALIFIED_DATE", ${TABLE}."QUALIFIED_MEETING_DATE") )  ;;
+  }
+
 
   ##########################
   #---DYNAMIC DIMENSIONS---#
@@ -685,6 +721,17 @@ view: salesforce_opportunities {
       ]
   }
 
+  measure: num_qualified_meeting_opportunities {
+    type: count
+    label: "# Qualified Meetings"
+    description: "Count of qualified meeting opportunities"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [
+      qualified_meeting_date: "-NULL"
+    ]
+  }
+
   measure: num_sales_qualified_opportunities_mtd {
     type: count
     label: "# SQO MtD"
@@ -694,6 +741,29 @@ view: salesforce_opportunities {
     filters: [
       sales_qualified_date: "-NULL",
       mtd_sales_qualified_flag: "Yes"
+    ]
+  }
+
+  measure: num_sqo_or_qm_opportunities {
+    type: count
+    label: "# SQO or QM"
+    description: "Count of sales qualified or qualified meeting opportunities"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [
+      sales_qualified_or_qualified_meeting_date: "-NULL"
+    ]
+  }
+
+  measure: num_sqo_or_qm_opportunities_mtd {
+    type: count
+    label: "# SQO or QM MtD"
+    description: "Count of sales qualified or qualified meeting opportunities, month to date"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [
+      sales_qualified_or_qualified_meeting_date: "-NULL",
+      mtd_sales_qualified_or_qualified_meeting_flag: "Yes"
     ]
   }
 
@@ -881,7 +951,7 @@ view: salesforce_opportunities {
   }
 
   set: drill_set {
-    fields: [opportunity_name, opportunity_created_date, first_demo_date, sales_qualified_date, opportunity_close_date, stage_name, expected_mrr, opportunity_owner_id, opportunity_sdr_owner_id]
+    fields: [opportunity_name, opportunity_created_date, first_demo_date, qualified_meeting_date, sales_qualified_date, opportunity_close_date, stage_name, expected_mrr, opportunity_owner_id, opportunity_sdr_owner_id]
   }
 
 
@@ -1082,6 +1152,11 @@ view: salesforce_opportunities {
       first_demo_month,
       first_demo_quarter,
       first_demo_year,
+      qualified_meeting_date,
+      qualified_meeting_week,
+      qualified_meeting_month,
+      qualified_meeting_quarter,
+      qualified_meeting_year,
       sales_qualified_date,
       sales_qualified_week,
       sales_qualified_month,

@@ -634,6 +634,18 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: total_monthly_allowance {
+    type: number
+    sql: ${TABLE}.total_monthly_allowance ;;
+    description: "Total recurring monthly allowance received in contract currency."
+  }
+
+  dimension: total_non_recurring_allowance {
+    type: number
+    sql: ${TABLE}.total_non_recurring_allowance ;;
+    description: "Total non-recurring (one-off) allowance ever received in contract currency."
+  }
+
   dimension: is_internal {
     type: yesno
     sql: ${TABLE}.is_internal ;;
@@ -4559,6 +4571,21 @@ view: dim_eor_contracts {
     type: yesno
     description: "Controls the automatic countersignature by Deel on the Employment Agreement docs"
     sql: ${TABLE}."EOR_IS_EMPLOYEE_AGREEMENT_COUNTERSIGN_ENABLED" ;;
+  }
+  dimension: has_background_check {
+    type: yesno
+    description: "True if the contract is associated with a background check."
+    sql: ${TABLE}."HAS_BACKGROUND_CHECK" ;;
+  }
+  dimension: is_job_scope_and_title_from_template {
+    type: yesno
+    description: "Flag indicating if job scope was filled via a pre-existing template."
+    sql: ${TABLE}."IS_JOB_SCOPE_AND_TITLE_FROM_TEMPLATE" ;;
+  }
+  dimension: is_probable_fake_quote {
+    type: yesno
+    description: "Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate."
+    sql: ${TABLE}."IS_PROBABLE_FAKE_QUOTE" ;;
   }
 
 #}

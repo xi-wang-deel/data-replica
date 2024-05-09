@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_cards__cards
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 
@@ -90,3 +90,8 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_cards__cards___fivetran_synced") }}
+
+      - name: card_issuer
+        description: |
+          {{ doc("stg_deel_cards__cards__card_issuer") }}    
+      

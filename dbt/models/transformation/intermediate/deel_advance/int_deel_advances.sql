@@ -82,6 +82,8 @@ advances_decorated as (
         adv.approval_required_reason,
         adv.limit_version,
         adv.tos_version,
+        adv.advance_amount_bucket,
+        adv.origin,
         adv.exchange_currency,
 
         adv.advance_amount,
@@ -113,7 +115,6 @@ advances_decorated as (
             when adv.approved_at is not null and adv.pending_at is null then 'auto_approved'
             when adv.approved_at is not null and adv.pending_at is not null then 'manual_approval'
         end as approval_type,
-        adv.advance_amount_bucket,
         div0(adv.advance_amount, adv.limit_amount) as out_of_limit_pct,
         case
             when out_of_limit_pct < 0.25 then '1. <25%'
@@ -182,6 +183,7 @@ final as (
         adv.tos_version,
         adv.approval_type,
         adv.advance_amount_bucket,
+        adv.origin,
         adv.out_of_limit_bucket,
         adv.created_date_category,
         adv.custom_status,

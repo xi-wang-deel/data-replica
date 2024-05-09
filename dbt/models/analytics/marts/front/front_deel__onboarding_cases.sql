@@ -10,12 +10,13 @@
 with messages as (
     select
         *,
-        row_number() over (partition by onboarding_case_id order by onboarding_case_recipient_email) as onboarding_case_rank
+        -- surfacing only one recipient email per case but using first value as we still want to include all these messages in the counts in the final CTE
+        first_value(onboarding_case_recipient_email)
+            over (partition by onboarding_case_id order by onboarding_case_recipient_email)
+            as first_value_onboarding_case_recipient_email
     from {{ ref('int_front_deel__messages') }}
 
     where onboarding_case_id is not null
-
-    qualify onboarding_case_rank = 1
 ),
 
 final as (
@@ -24,7 +25,8 @@ final as (
         onboarding_case_id,
         first_message_in_onboarding_case_id,
         last_message_in_onboarding_case_id,
-        onboarding_case_recipient_email,
+        onboarding_case_visa_type,
+        first_value_onboarding_case_recipient_email as onboarding_case_recipient_email,
         {{ datediff_hours_excluding_weekends('first_message_in_onboarding_case_created_at', 'last_message_in_onboarding_case_created_at') }}
             as business_hours_onboarding_case_open_to_closed,
         iff(last_message_in_onboarding_case_created_at is not null, true, false) as is_onboarding_case_closed,
@@ -36,15 +38,7 @@ final as (
     from
         messages
 
-    group by
-        onboarding_case_id,
-        first_message_in_onboarding_case_id,
-        last_message_in_onboarding_case_id,
-        onboarding_case_recipient_email,
-        business_hours_onboarding_case_open_to_closed,
-        is_onboarding_case_closed,
-        onboarding_case_opened_at,
-        onboarding_case_closed_at
+    {{ dbt_utils.group_by(n=9) }}
 )
 
 select *

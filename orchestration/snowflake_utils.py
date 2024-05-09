@@ -126,7 +126,37 @@ def clone_db_for_pull_request() -> str:
 
 def create_empty_dbs():
     """Creates empty dbs from the prod databases"""
+
+    # grant future grants for allowing developer to
+    future_grant_sql = (
+        "grant {privilege} on future {object_type} in database {db} to role {role};"
+    )
+
+    grants_dict = [
+        {
+            "object_type": "schemas",
+            "privilege": "usage",
+        },
+        {
+            "object_type": "tables",
+            "privilege": "select",
+        },
+        {
+            "object_type": "views",
+            "privilege": "select",
+        },
+    ]
+
     for db in PROD_DBS:
         pr_db = DB_PREFIX + db
-        qry = [f"create or replace database {pr_db};", "create schema dbt;"]
+        role = "developer" if db != "people_analytics" else "people_analytics_developer"
+        future_grants = [
+            future_grant_sql.format(db=pr_db, role=role, **grant)
+            for grant in grants_dict
+        ]
+        qry = [
+            f"create or replace database {pr_db};",
+            f"grant usage on database {pr_db} to role {role};",
+        ] + future_grants
+        qry.append("create schema dbt;")
         execute_query(qry)

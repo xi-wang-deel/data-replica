@@ -12,11 +12,15 @@ sources:
       - name: financial_accounts
       - name: financial_institutions
       - name: financial_transactions
+      - name: fx_orders
       - name: reconciliation_transaction_tags
       - name: forecast_facts
       - name: forecasts
+      - name: funding_account_mappings
+      - name: funding_tasks
       - name: reconciliations
       - name: tags
+      - name: transfers
       - name: users
       - name: financial_account_balances_transactions_diffs
       - name: financial_account_locks

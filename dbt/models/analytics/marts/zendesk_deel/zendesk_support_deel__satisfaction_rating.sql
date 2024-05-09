@@ -13,7 +13,17 @@ with zd_users as (
 ),
 
 zd_tickets as (
-    select *
+    select
+        ticket_id,
+        created_at,
+        custom_agent_csat_score,
+        custom_agent_resolution,
+        custom_other_feedback,
+        tag_agent_csat_at,
+        last_group_category_ever,
+        custom_ticket_escalated_from,
+        is_tagged_cx_dsat_followup_created,
+        is_tagged_phone_support_dsat_ticket
     from {{ ref('int_zendesk_support_deel__tickets') }}
 ),
 
@@ -91,7 +101,7 @@ final as (
 
         -- IDs
         t.ticket_id,
-        t.created_at,
+        t.custom_ticket_escalated_from,
         coalesce(history_l1_csats.csat_group_assigned_category, history_l2_csats.csat_group_assigned_category) as csat_group_assigned_category,
 
         -- Strings
@@ -142,6 +152,8 @@ final as (
 
 
         -- Booleans
+        t.is_tagged_cx_dsat_followup_created,
+        t.is_tagged_phone_support_dsat_ticket,
         iff(
             t.created_at
             > l1_users.agent_cohort_starting_flag
@@ -237,6 +249,19 @@ final as (
     where csat_source is not null and coalesce(l1_csat_score, l2_csat_score) is not null
 )
 
-select *
+select
+    f.*,
+    remediation_ticket.l1_csat_score as dsat_followup_new_csat_score,
+    iff(
+        remediation_ticket.l1_csat_score in ('4', '5')
+        and f.is_tagged_cx_dsat_followup_created = true and remediation_ticket.is_tagged_phone_support_dsat_ticket = true,
+        true, false
+    ) as is_dsat_remediated_in_followup,
+    iff(f.l1_csat_score in ('4', '5') and f.is_tagged_phone_support_dsat_ticket = true, true, false) as is_successfull_dsat_followup_remediation
+
 from
-    final
+    final as f
+    left join final as remediation_ticket
+        on
+            f.ticket_id = remediation_ticket.custom_ticket_escalated_from
+            and remediation_ticket.is_tagged_phone_support_dsat_ticket = true
