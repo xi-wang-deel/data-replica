@@ -696,6 +696,7 @@ explore: eor_overlapping_contracts {
 explore: eor_contract_templates {
   from: eor_contract_templates
   label: "EOR Template Manager"
+  description: "This explore contains information about the Template Manager, an internal system that Legal/HRX team use to draft and publish internal templates like EOR EA and MSA."
 }
 
 # VALUE FORMATS
