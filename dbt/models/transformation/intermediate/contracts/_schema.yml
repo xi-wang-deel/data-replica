@@ -789,6 +789,46 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
 
+      - name: msa_unique_key
+        description: |
+          {{ doc("int_contract_msa__msa_unique_key") }}
+
+      - name: msa_contract_id
+        description: |
+          {{ doc("int_contract_msa__msa_contract_id") }}
+
+      - name: msa_document_id
+        description: |
+          {{ doc("int_contract_msa__msa_document_id") }}
+
+      - name: msa_admin_dash_link
+        description: |
+          {{ doc("int_contract_msa__msa_admin_dash_link") }}
+
+      - name: msa_type
+        description: |
+          {{ doc("int_contract_msa__msa_type") }}
+
+      - name: msa_client_signed_at
+        description: |
+          {{ doc("int_contract_msa__msa_client_signed_at") }}
+
+      - name: msa_created_at
+        description: |
+          {{ doc("int_contract_msa__msa_created_at") }}
+
+      - name: msa_deel_signed_at
+        description: |
+          {{ doc("int_contract_msa__msa_deel_signed_at") }}
+
+      - name: msa_effective_date
+        description: |
+          {{ doc("int_contract_msa__msa_effective_date") }}
+
+      - name: msa_updated_at
+        description: |
+          {{ doc("int_contract_msa__msa_updated_at") }}
+
   - name: int_ic_contract_terminations
     description: |
       Data Owner: 
@@ -1818,7 +1858,7 @@ models:
         Slack Channel ID: C05C6K760TA
         Dev Owner: None
         
-        Table description 
+        Table containing data on Contract Terminations for all contract types.
 
     columns:
       - name: contract_id
@@ -2012,6 +2052,71 @@ models:
         description: |
           {{ doc("int_employment_terms__start_date") }}
 
+  - name: int_contract_msa
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing data on MSA's (Master Service Agreements) per Contract
+
+    columns:
+      - name: msa_unique_key
+        description: |
+          {{ doc("int_contract_msa__msa_unique_key") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_msa__contract_id") }}
+
+      - name: msa_contract_id
+        description: |
+          {{ doc("int_contract_msa__msa_contract_id") }}
+
+      - name: msa_document_id
+        description: |
+          {{ doc("int_contract_msa__msa_document_id") }}
+
+      - name: is_offboarding_fee_required
+        description: |
+          {{ doc("int_contract_msa__is_offboarding_fee_required") }}
+
+      - name: msa_admin_dash_link
+        description: |
+          {{ doc("int_contract_msa__msa_admin_dash_link") }}
+
+      - name: msa_has_attachment
+        description: |
+          {{ doc("int_contract_msa__msa_has_attachment") }}
+
+      - name: msa_template_name
+        description: |
+          {{ doc("int_contract_msa__msa_template_name") }}
+
+      - name: msa_type
+        description: |
+          {{ doc("int_contract_msa__msa_type") }}
+
+      - name: msa_client_signed_at
+        description: |
+          {{ doc("int_contract_msa__msa_client_signed_at") }}
+
+      - name: msa_created_at
+        description: |
+          {{ doc("int_contract_msa__msa_created_at") }}
+
+      - name: msa_deel_signed_at
+        description: |
+          {{ doc("int_contract_msa__msa_deel_signed_at") }}
+
+      - name: msa_effective_date
+        description: |
+          {{ doc("int_contract_msa__msa_effective_date") }}
+
+      - name: msa_updated_at
+        description: |
+          {{ doc("int_contract_msa__msa_updated_at") }}
+          
   - name: int_hris_termination_details
     description: |
       Data Owner: 
@@ -2024,22 +2129,6 @@ models:
       - name: termination_id
         description: |
           {{ doc("deel_public_hris_termination_details__id") }}
-
-  - name: int_fake_contracts
-    description:  |
-        Data Owner: Mikael Alafriz, EOR
-        Slack Channel ID: C05C6K760TA
-        Dev Owner: None
-        
-        Table containing hard-coded rules for detecting probable fake contracts / test quotes.
-
-    columns:
-      - name: contract_id
-        description: |
-          {{ doc("stg_deel_public__contract__contract_id") }}
-        tests:
-          - unique
-          - not_null
 
       - name: profile_id
         description: |
@@ -2139,6 +2228,22 @@ models:
       - name: client_confirmed_at
         description: |
           {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
+          
+  - name: int_fake_contracts
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing hard-coded rules for detecting probable fake contracts / test quotes.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: contains_example
         description: |

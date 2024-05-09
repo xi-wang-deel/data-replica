@@ -613,6 +613,7 @@ final as ( -- final to combine all CTEs
         datediff('day', ilspr.created_at, ilspr.resolved_at) as days_to_resolution,
 
         ---OSHD_subcategory & SOP fields
+        aifhf.oshd_level,
         aifhf.oshd_subcategory as oshd_subcategory,
         aifhf.oshd_subcategory_2,
         aifhf.issue_domain,

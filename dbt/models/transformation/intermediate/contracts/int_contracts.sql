@@ -350,7 +350,6 @@ final as (
         contracts.template_id,
         contracts.custom_template_id,
         contracts.national_register_number,
-        shield_aggreements.msa_contract_id as shield_msa_contract_id,
         sf_owner.account_owner_id as owner_id,
 
 
@@ -423,7 +422,7 @@ final as (
         contracts.is_paid_outside_of_deel,
         activation_dates.is_active_now, -- this includes internal eors as well
         iff(contracts.invited_contractor_email is not null, 1, 0) as is_contractor_invited,
-        shield_contracts.contract_id is not null as is_shielded,
+        msa.msa_type = 'shield_msa' as is_shielded,
         premium_contracts.contract_id is not null as is_premium,
         coalesce(eor_contracts.has_work_visa, eor_emp_contracts.has_work_visa) as has_work_visa,
         coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,
@@ -577,7 +576,23 @@ final as (
         -- cdd2 screenings
         cdd2.latest_cdd2_status,
         cdd2.latest_cdd2_created_at,
-        cdd2.latest_cdd2_updated_at
+        cdd2.latest_cdd2_updated_at,
+
+        -- MSA Data
+        msa.msa_unique_key,
+        msa.msa_contract_id,
+        -- To Do: Deprecate shield_msa_contract_id. Keeping it for now in case it is still used.
+        iff(msa.msa_type = 'shield_msa', msa.msa_contract_id, null) as shield_msa_contract_id,
+        msa.msa_document_id,
+        msa.msa_type,
+        msa.msa_admin_dash_link,
+        msa.msa_effective_date,
+        msa.msa_deel_signed_at,
+        msa.msa_client_signed_at,
+        msa.msa_created_at,
+        msa.msa_updated_at
+
+
 
     from
         contracts as contracts
@@ -616,10 +631,6 @@ final as (
                 and work_statments.status = 'active'
         left join salesforce_owner as sf_owner
             on base_team.organization_id = sf_owner.organization_id
-        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
-            on contracts.contract_id = shield_contracts.contract_id
-        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
-            on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
         left join {{ ref('stg_deel_public__work_statements') }} as ws_pending
             on
                 contracts.contract_id = ws_pending.contract_id
@@ -700,6 +711,8 @@ final as (
             on contracts.contract_id = lcpw.contract_id
         left join first_revenue as fr
             on contracts.contract_id = fr.contract_id
+        left join {{ ref('int_contract_msa') }} as msa
+            on contracts.contract_id = msa.contract_id
 )
 
 select *

@@ -92,7 +92,9 @@ def set_cursor(drop_cursor: bool = False, **kwargs):
         cursor = ""
     else:
         ti = kwargs['ti']
-        cursor = ti.xcom_pull(task_ids='get_data', key='last_known_cursor')
+        sunday_cursor = ti.xcom_pull(task_ids='sunday_workflow.get_data', key='last_known_cursor')
+        non_sunday_cursor = ti.xcom_pull(task_ids='non_sunday_workflow.get_data', key='last_known_cursor')
+        cursor = sunday_cursor or non_sunday_cursor
     logging.info(f"Setting jira_api_user_cursor variable value to {cursor}")
     Variable.set('jira_api_user_cursor', cursor)
 

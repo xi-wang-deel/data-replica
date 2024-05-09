@@ -31,10 +31,14 @@ final as (
         contracts.hris_profile_id,
         contracts.template_id,
         contracts.custom_template_id,
-        contracts.shield_msa_contract_id,
         contracts.team_id, -- For EOR type take this info from employee contract
         contracts.job_title_id,
         contracts.seniority_id,
+        contracts.msa_unique_key,
+        contracts.msa_contract_id,
+        contracts.shield_msa_contract_id,
+        contracts.msa_document_id,
+
         -- Strings
         contracts.admin_dash_link,
         contracts.name,
@@ -213,6 +217,15 @@ final as (
         contracts.first_payment_at,
         contracts.last_payment_at,
         contracts.next_payment_due_at,
+
+        -- MSA Data
+        contracts.msa_type,
+        contracts.msa_admin_dash_link,
+        contracts.msa_effective_date,
+        contracts.msa_deel_signed_at,
+        contracts.msa_client_signed_at,
+        contracts.msa_created_at,
+        contracts.msa_updated_at,
 
         -- Organization info
         contracts.organization_id,

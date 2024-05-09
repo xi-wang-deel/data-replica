@@ -27,6 +27,13 @@ Custom calculation for unresolved issues: days between creation until now.
 Custom calculation for resolved issues: hours between creation until resolved.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__oshd_level %}
+OSHD SD: Indicates the Level of the OSHD request. -
+label: OSHD Level
+Source: JIRA customfield_14152 -
+Business Owner: deniz.kilinc@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__oshd_subcategory %}
 Indicates the type of request from OSHD subcategory customfield.
 {% enddocs %}
