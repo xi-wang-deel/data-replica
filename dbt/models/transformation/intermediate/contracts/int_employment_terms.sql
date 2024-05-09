@@ -139,7 +139,7 @@ hris_employments as ( --CTE with only one row per contract
         b_ws.payment_cycle_scale,
         b_ws.work_statement_id,
         b_et.employment_terms_id,
-        coalesce(b_et.employment_term_effective_date, b_ws.employment_term_effective_date, b_he.hris_compensation_created_at)
+        coalesce(b_et.employment_term_effective_date, b_ws.employment_term_effective_date, b_he.hris_compensation_created_at::date)
             as employment_term_effective_date,
         'active' as employment_term_status
     from base_hris_employments as b_he
