@@ -118,7 +118,7 @@ active_employments as (
         et.type,
         et.pay_type,
         c.compensation_currency as pay_currency,
-        c.compensation_rate as rate
+        c.compensation_rate as rate,
         et.effective_date,
         et.amended_items
     from
