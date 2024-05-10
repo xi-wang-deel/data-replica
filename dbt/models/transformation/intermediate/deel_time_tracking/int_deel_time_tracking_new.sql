@@ -34,7 +34,15 @@ with payroll_events as (
 ),
 */
 
-with final as (
+with contract_had_a_shift_submission_in_the_last_month as (
+    select
+        contract_id,
+        datediff(day, max(shift_created_at), current_date) <= 31 as has_shift_in_last_month
+    from {{ ref('stg_deel_time_tracking__shifts') }}
+    group by 1
+),
+
+final as (
     select
         {{ dbt_utils.generate_surrogate_key(['contracts.contract_oid', 'shifts.shift_id', 'schedules.schedule_id']) }} as deel_time_tracking_id,
         contracts.internal_contract_id,
@@ -70,7 +78,8 @@ with final as (
         schedules.is_salaried_direct_employee_payroll,
         schedules.is_hourly_direct_employee_payroll,
         schedules.is_hourly_eor_employee,
-        schedules.schedule_id
+        schedules.schedule_id,
+        shift_in_last_month.has_shift_in_last_month
         /*
         pe.payroll_event_id,
         pe.days_in_cycle,
@@ -87,6 +96,8 @@ with final as (
             on contracts.contract_oid = shifts.contract_id
         left join {{ ref('stg_deel_time_tracking__schedules') }} as schedules
             on contracts.schedule_id = schedules.schedule_id
+        left join contract_had_a_shift_submission_in_the_last_month as shift_in_last_month
+            on contracts.contract_oid = shift_in_last_month.contract_id
 -- left join payroll_events as pe
 --     on ttc.contract_oid = pe.contract_oid
 )
