@@ -186,7 +186,7 @@ select
     fq.fx_rate,
     fq.previous_fx_rate
 from final_q as fq
-        join {{ ref('int_contracts') }} as fc
+    inner join {{ ref('int_contracts') }} as fc
         on fq.contract_id = fc.contract_id
     left join payment_cycle_input as pci
         on
