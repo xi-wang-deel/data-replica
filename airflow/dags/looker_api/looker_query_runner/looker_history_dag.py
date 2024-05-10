@@ -1,3 +1,4 @@
+import os
 import logging as log
 from datetime import datetime, timedelta
 from airflow.decorators import dag, task
@@ -7,6 +8,7 @@ from looker_api.looker_query_runner.utils.looker_history import (
     LookerRunInlineQuery,
     append_delta_rows,
     prepare_query,
+    apply_schema_changes,
 )
 
 default_args = {
@@ -17,9 +19,9 @@ default_args = {
     "retries": 1,
     "retry_delay": timedelta(minutes=5),
 }
-
-SOURCE_TABLE = "RAW.API.LOOKER_HISTORY"
-DESTINATION_TABLE = "RAW.DATA_OBSERVABILITY.LOOKER_HISTORY"
+RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
+SOURCE_TABLE = f"{RAW_DB}.API.LOOKER_HISTORY_DELTA"
+DESTINATION_TABLE = f"{RAW_DB}.DATA_OBSERVABILITY.LOOKER_HISTORY"
 
 """
 Loads looker history onto Snowflake.
@@ -43,7 +45,7 @@ In order to run the dag in backfill mode, execute the dag with the below config:
 )
 def looker_history_dag():
 
-    @task
+    @task(multiple_outputs=True)
     def get_data_and_load_to_s3(**context):
 
         table_name = "looker_history"
@@ -60,7 +62,9 @@ def looker_history_dag():
                 batch_size = context["dag_run"].conf.get("batch_size", 7)
                 qry = prepare_query("")
                 func_kwargs["body"] = qry
-                looker_qry_runner = LookerRunInlineQuery(func, func_kwargs, table_name, batch_size)
+                looker_qry_runner = LookerRunInlineQuery(
+                    func, func_kwargs, table_name, batch_size
+                )
                 return looker_qry_runner.backfill(
                     start_date=start_date, end_date=end_date, batch_size=batch_size
                 )
@@ -84,20 +88,30 @@ def looker_history_dag():
             looker_qry_runner = LookerRunInlineQuery(func, func_kwargs, table_name)
             return looker_qry_runner.load()
 
+    @task
+    def check_table_schemas(headers):
+        apply_schema_changes([SOURCE_TABLE, DESTINATION_TABLE], headers)
+
+    get_data = get_data_and_load_to_s3()
+
     load_delta = SnowflakeOperator(
         task_id="load_delta_table",
         execution_timeout=timedelta(minutes=60),
         snowflake_conn_id="snowflake_load_conn",
-        sql="{{ task_instance.xcom_pull(task_ids='get_data_and_load_to_s3') }}",
+        sql="{{ task_instance.xcom_pull(task_ids='get_data_and_load_to_s3', key='query') }}",
     )
 
+    # get_data["query"],
     @task
     def load_destination():
-        append_delta_rows(
-            SOURCE_TABLE, DESTINATION_TABLE, ["history_id"]
-        )
+        append_delta_rows(SOURCE_TABLE, DESTINATION_TABLE, ["history_id"])
 
-    (get_data_and_load_to_s3() >> load_delta >> load_destination())
+    (
+        get_data
+        >> check_table_schemas(get_data["headers"])
+        >> load_delta
+        >> load_destination()
+    )
 
 
 looker_history_dag()
