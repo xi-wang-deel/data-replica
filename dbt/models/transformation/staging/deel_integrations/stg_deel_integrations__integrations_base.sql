@@ -47,7 +47,7 @@ final as (
         lower(trim(integrations.name)) as integration_name,
         coalesce(categories.integration_category, 'unknown') as integration_category,
         case
-            when lower(integration_name) like 'deel%' then 'deel'
+            when integration_name in ('deel community', 'deel engage') then 'deel'
             else lower(integrations.built_by)
         end as integration_built_by,
         case
