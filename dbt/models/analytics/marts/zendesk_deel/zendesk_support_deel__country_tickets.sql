@@ -18,8 +18,8 @@ with counts as (
             on case
                 when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee')
                     then
-                        d.date >= c.created_at
-                        and (c.created_at is not null)
+                        d.date >= c.actual_end_date
+                        and (c.actual_end_date is not null)
                 else
                     greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
                     and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
@@ -27,11 +27,11 @@ with counts as (
             and c.contract_id > 0
             and ((
                 c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                and c.completed_at is null
+                and c.actual_end_date is null
             )
             or (
                 c.status in ('completed', 'cancelled', 'user_cancelled')
-                and d.date <= c.completed_at
+                and d.date <= c.actual_end_date
             ))
         left join {{ ref('eor_contract_snapshot') }} as ec
             on c.contract_id = ec.contract_id
