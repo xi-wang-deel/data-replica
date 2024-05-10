@@ -172,24 +172,24 @@ has_background_check as (
 
 -- SSoT ref for employment terms fields
 employment_terms as (
-  select
-      hris_employment_id,
-      contract_id,
-      start_date,
-      actual_end_date,
-      expected_end_date,
-      end_date,
-      employment_term_effective_date,
-      compensation_scale,
-      payment_cycle_scale,
-      is_hourly_compensation,
-      compensation_currency,
-      compensation_rate,
-      compensation_rate_usd,
-      annualized_compensation_estimated,
-      annualized_compensation_estimated_usd
-  from {{ ref('int_employment_terms') }}
-  where is_active_employment_term
+    select
+        hris_employment_id,
+        contract_id,
+        start_date,
+        actual_end_date,
+        expected_end_date,
+        end_date,
+        employment_term_effective_date,
+        compensation_scale,
+        payment_cycle_scale,
+        is_hourly_compensation,
+        compensation_currency,
+        compensation_rate,
+        compensation_rate_usd,
+        annualized_compensation_estimated,
+        annualized_compensation_estimated_usd
+    from {{ ref('int_employment_terms') }}
+    where is_active_employment_term
 ),
 
 eligible_for_advance as (
