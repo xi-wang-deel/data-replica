@@ -17,7 +17,7 @@ with enriched_contracts as (
         do.name as organization_name,
         fc.country as employment_country,
         fc.contract_type_group,
-        fc.currency,
+        fc.compensation_currency as currency,
         fc.status as contract_status,
         fc.created_at,
         fc.effective_date,
