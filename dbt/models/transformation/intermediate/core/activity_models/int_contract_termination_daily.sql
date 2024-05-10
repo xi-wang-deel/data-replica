@@ -68,7 +68,7 @@ contract_terminations as ( -- union contract and EOR terminations into single CT
         {{ ref('int_ic_contract_terminations') }} as ct
         inner join {{ ref('int_contracts') }} as c
             on ct.contract_id = c.contract_id
-    where c.completed_at is not null
+    where c.actual_end_date is not null
 ),
 
 final as ( -- use date spine to create a table with a record per termination on day of execution
