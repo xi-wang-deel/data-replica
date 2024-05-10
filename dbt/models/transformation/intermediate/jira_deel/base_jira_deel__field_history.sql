@@ -92,7 +92,7 @@ final as (
         left join field_option as field_option
             on
                 cast(field_option.id as int) = try_cast(field_history.value as int) -- use only numeric values
-                and field_history.field_id not in ('status', 'issuetype')
+                and field_history.field_id not in ('status', 'issuetype', 'timespent')
         left join user as user_inserted
             on field_history.value = user_inserted.id
         left join user as author

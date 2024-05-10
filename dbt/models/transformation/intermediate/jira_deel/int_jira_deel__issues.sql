@@ -287,7 +287,7 @@ int_jira_changelogs_fields as (--retrieve all int_jira_changelogs fields
             ijc_fields.author_name, null
         )) as reasons_for_handover_author_name,
         min(iff(ijc_fields.field_name = 'Due date' and ijc_fields.is_update_active = true, ijc_fields.field_value_name, null)) as pf_due_date,
-        min(iff(ijc_fields.field_name = 'Time Spent' and ijc_fields.is_update_active = true, ijc_fields.field_value_name, null))
+        min(iff(ijc_fields.field_name = 'Time Spent' and ijc_fields.is_update_active = true, ijc_fields.field_value_raw, null))
             as timespent_on_ticket,
         min(iff(ijc_fields.field_name = 'Description' and ijc_fields.is_update_active = true, ijc_fields.field_value_name, null))
             as pf_description,
