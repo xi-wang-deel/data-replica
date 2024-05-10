@@ -73,11 +73,11 @@ contracts as (
         ec.employment_country,
         ta.financial_account_id,
         ta.name as financial_account_name,
-        c.currency,
+        c.compensation_currency as currency,
         ec.eor_id,
         eor.payroll_cycle_type,
         coalesce(ec.actual_start_date, c.effective_date)::date as contract_start_date,
-        coalesce(term.end_date, c.completed_at)::date as contract_end_date,
+        coalesce(term.end_date, c.actual_end_date)::date as contract_end_date,
         round(coalesce(ec.first_month_salary, 0), 2) as first_month_salary,
         round(coalesce(ec.first_month_employer_cost, 0), 2) as first_month_employer_cost,
         round(coalesce(ec.signing_bonus, 0), 2) as signing_bonus,
@@ -109,7 +109,7 @@ contracts as (
             and term.status != 'CANCELLED'
             and term.cancelled_at is null
         left join conversion fx
-            on c.currency = fx.to_currency
+            on c.compensation_currency = fx.to_currency
         left join {{ ref('dim_eors') }} eor
             on eor.eor_id = ec.eor_id
         left join treasury_entities tde
