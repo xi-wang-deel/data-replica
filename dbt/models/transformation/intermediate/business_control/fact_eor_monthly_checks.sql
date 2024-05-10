@@ -16,7 +16,7 @@ with invoices_contracts as (
         fi.currency,
         fc.created_at::date as contract_creation_date,
         fc.effective_date::date as contract_effective_date,
-        fc.completion_date::date as contract_completion_date,
+        fc.expected_end_date::date as contract_completion_date,
         fc.contract_id,
         fc.contract_oid,
         fc.status as contract_status,
