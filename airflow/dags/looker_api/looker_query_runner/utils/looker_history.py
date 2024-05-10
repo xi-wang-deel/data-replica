@@ -71,7 +71,7 @@ class LookerRunInlineQuery(DeelLooker):
         path = self._write_csv(self.file_name, headers, data)
 
         # Prepare the S3 copy query
-        qry = prep_copy_file(S3Interface(), [path], "looker_history")
+        qry = prep_copy_file(S3Interface(), [path], "looker_history", destination_table="looker_history_delta")
         return {"query": qry, "headers": headers}
 
     def backfill(self, start_date, end_date, batch_size=7):
@@ -82,8 +82,9 @@ class LookerRunInlineQuery(DeelLooker):
         We need to review the S3 interface lib to make things a bit more flexible.
         """
         raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+        table_name = self.file_name + "_delta"
         copy_sql = (
-            f"use schema {raw_db}.api; truncate table {raw_db}.api.{self.file_name}; "
+            f"use schema {raw_db}.api; truncate table {raw_db}.api.{table_name}; "
         )
         start_date = parse(start_date)
         end_date = parse(end_date)
@@ -114,7 +115,7 @@ class LookerRunInlineQuery(DeelLooker):
             )
             copy_sql += f"""
 
-                copy into {raw_db}.api.{self.file_name}({headers})
+                copy into {raw_db}.api.{table_name}({headers})
                 from @s3_stage/{self.file_name}_backfill/{file_name}
                 file_format = (format_name = csv_format skip_header = 1
                     FIELD_OPTIONALLY_ENCLOSED_BY = '"');
