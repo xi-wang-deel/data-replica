@@ -119,13 +119,13 @@ final as (
                 and term.type = 'TERMINATION'
                 then '1.1.2) Termination'
             when level_2 = '1.1) No payment'
-                and to_char(fc.completed_at, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
+                and to_char(fc.actual_end_date, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
                 then '1.1.3) Contract ended'
             when level_2 = '1.1) No payment'
-                and fc.completed_at is not null
+                and fc.actual_end_date is not null
                 and fc.status in ('user_cancelled') then '1.1.1) Resignation'
             when level_2 = '1.1) No payment'
-                and fc.completed_at is not null
+                and fc.actual_end_date is not null
                 and fc.status in ('cancelled') then '1.1.2) Termination'
             when level_2 = '1.1) No payment'
                 and fc.status in ('in_progress', 'processing_payment') then '1.1.5) No invoice issued'
