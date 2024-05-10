@@ -760,14 +760,13 @@ final as ( -- Reorder the model columns to match the spreadsheet order
         -- Termination Related Events
         -- String
         -- Number
-        organization_has_visited_faq_page_last_week,
-        organization_has_visited_faq_page_last_30_days,
         organization_deel_ai_conversations_last_week,
         organization_deel_ai_conversations_30_days,
         organization_deel_ai_questions_last_week,
         organization_deel_ai_questions_30_days,
         -- Boolean
-        organization_has_visited_faq_page,
+        organization_has_visited_faq_page_last_week,
+        organization_has_visited_faq_page_last_30_days,
         organization_has_asked_deel_ai_last_week,
         organization_has_asked_deel_ai_last_30days
     from consolidated
