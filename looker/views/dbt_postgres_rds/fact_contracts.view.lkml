@@ -2145,6 +2145,7 @@ view: fact_contracts {
     #   description: "The number of workers eligible for deel advance"
     # }
 
+
     measure: count_i9_section_2_approved {
       type: count
       group_label: "I9 measures - US only"
