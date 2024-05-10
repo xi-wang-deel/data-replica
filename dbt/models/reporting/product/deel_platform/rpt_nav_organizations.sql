@@ -16,6 +16,7 @@ with top_nav_orgs as (
 amplitude_orgs as (
     select distinct organization_id
     from {{ ref('int_amplitude_events') }}
+    where feature = 'Navigation - New' and event_at >= '2024-02-01'
 ),
 
 final as (
