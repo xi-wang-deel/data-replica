@@ -193,6 +193,13 @@ view: fact_contracts_activity {
       description: "Boolean showing whether the contract is after effective date"
     }
 
+    dimension: is_hourly_compensation {
+      type: yesno
+      group_label: "Contract fields"
+      sql: ${TABLE}.is_hourly_compensation ;;
+      description: "Boolean showing whether the contract compensation scale hourly"
+    }
+
     dimension: is_msa {
       type: yesno
       group_label: "Contract fields"
@@ -271,7 +278,7 @@ view: fact_contracts_activity {
         quarter,
         year
       ]
-      sql: ${TABLE}.completed_date ;;
+      sql: ${TABLE}.actual_end_date ;;
       description: "Date of (actual) contract completion"
     }
 
@@ -641,7 +648,7 @@ view: fact_contracts_activity {
     dimension: annual_salary_usd {
       type: string
       group_label: "Payments/Salary"
-      sql: ${TABLE}.annual_salary_usd ;;
+      sql: ${TABLE}.annualized_compensation_estimated_usd ;;
       description: "Annual salary in USD"
     }
 
@@ -649,7 +656,14 @@ view: fact_contracts_activity {
       type: string
       group_label: "Payments/Salary"
       sql: ${TABLE}.payment_cycle_scale ;;
-      description: "Cycle scale from work statements"
+      description: "Frequency of compensation payments"
+    }
+
+    dimension: compensation_scale {
+      type: string
+      group_label: "Payments/Salary"
+      sql: ${TABLE}.compensation_scale ;;
+      description: "Contract compensation scale"
     }
 
     dimension: payment_cycle_status {
