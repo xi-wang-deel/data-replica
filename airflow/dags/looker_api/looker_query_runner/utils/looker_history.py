@@ -54,7 +54,7 @@ class LookerRunInlineQuery(DeelLooker):
     def _write_csv(self, file_name, headers, data):
         path = f"/tmp/{file_name}.csv"
         with open(path, "w") as f:
-            writer = csv.writer(f)
+            writer = csv.writer(f, escapechar="\\", quoting=csv.QUOTE_ALL)
             writer.writerow(headers)
             writer.writerows(data)
         return path
@@ -71,7 +71,12 @@ class LookerRunInlineQuery(DeelLooker):
         path = self._write_csv(self.file_name, headers, data)
 
         # Prepare the S3 copy query
-        qry = prep_copy_file(S3Interface(), [path], "looker_history", destination_table="looker_history_delta")
+        qry = prep_copy_file(
+            S3Interface(),
+            [path],
+            "looker_history",
+            destination_table="looker_history_delta",
+        )
         return {"query": qry, "headers": headers}
 
     def backfill(self, start_date, end_date, batch_size=7):
