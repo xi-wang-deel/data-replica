@@ -1363,6 +1363,18 @@ CSAT internal score
 CSAT empathy score
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__csat_answer1 %} 
+Captures the CSAT first answer related to the main driver for the score.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__csat_answer2 %} 
+Captures the CSAT second answer related to the main driver for the score.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__csat_additional_feedback %} 
+CSAT freetext additional feedback.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__custom_manager_involved %} 
 HRX Form to flag if Manager was Involved
 {% enddocs %}
