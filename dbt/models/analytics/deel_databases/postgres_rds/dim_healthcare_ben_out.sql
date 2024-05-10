@@ -36,7 +36,7 @@ final as (
             employee_contract_additional_info.cpr_social_security_number, employee_contract_additional_info.cpr_social_security_number,
             employee_contract_additional_info.id_number)
         as national_insurance_number_ben,
-        c.currency as contract_currency,
+        c.compensation_currency as contract_currency,
         case
             when (eor.is_internal) = false then ecb.salary
             else -1
