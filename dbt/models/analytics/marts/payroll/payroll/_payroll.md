@@ -1256,7 +1256,7 @@ Variance's label
 {% enddocs %}
 
 {% docs fact_g2n_report_item_variances__variance_percentual_difference %}
-Variance purcentual difference
+Variance percentual difference
 {% enddocs %}
 
 {% docs fact_g2n_report_item_variances__variance_reason_default_note %}
@@ -1304,11 +1304,15 @@ Confidence of the model for automated explanations
 {% enddocs %}
 
 {% docs fact_g2n_report_item_variances__variance_automated_reason_created_at %}
-Confidence of the model for automated explanations
+Creation date of the automated explanation
 {% enddocs %}
 
 {% docs fact_g2n_report_item_variances__has_auto_prepopulated_reason %}
 Auto explanation has been proposed for the variance
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_explained_at %}
+Explanation (non automated) creation date 
 {% enddocs %}
 
 # dim_payroll_entities
