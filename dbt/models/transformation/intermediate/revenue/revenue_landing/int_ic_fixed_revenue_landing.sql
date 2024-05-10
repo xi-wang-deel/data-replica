@@ -22,7 +22,7 @@ contracts as (
         contract_id,
         team_id,
         date_trunc('month', effective_date) as effective_month,
-        date_trunc('month', coalesce(completed_at, '2030-01-01')) as completed_month,
+        date_trunc('month', coalesce(actual_end_date, '2030-01-01')) as completed_month,
         contract_type
     from {{ ref('int_contracts') }}
     where contract_type = 'ongoing_time_based'
