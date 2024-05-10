@@ -155,10 +155,10 @@ select
         when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
     end as level_2,
     case
-        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('completed') then '1.1.1) Contract ended'
-        when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('user_cancelled', 'cancelled') then '1.1.2) Client or contractor cancelled contract'
-        when level_2 = '1.1) No payment' and fc.completed_at is null and pci.contract_id is null and oci.contract_id is null then '1.1.3) No work submitted'
-        when level_2 = '1.1) No payment' and fc.completed_at is null and fc.status in ('cancelled', 'user_cancelled') then '1.1.4) Contract ended before start'
+        when level_2 = '1.1) No payment' and fc.actual_end_date is not null and fc.status in ('completed') then '1.1.1) Contract ended'
+        when level_2 = '1.1) No payment' and fc.actual_end_date is not null and fc.status in ('user_cancelled', 'cancelled') then '1.1.2) Client or contractor cancelled contract'
+        when level_2 = '1.1) No payment' and fc.actual_end_date is null and pci.contract_id is null and oci.contract_id is null then '1.1.3) No work submitted'
+        when level_2 = '1.1) No payment' and fc.actual_end_date is null and fc.status in ('cancelled', 'user_cancelled') then '1.1.4) Contract ended before start'
         when level_2 = '1.1) No payment' then '1.1.5) Unknown'
     end as level_3,
     1 as count_number_of_contracts,
