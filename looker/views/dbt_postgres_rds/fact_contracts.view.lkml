@@ -2136,14 +2136,15 @@ view: fact_contracts {
       drill_fields: [detail*]
     }
 
-    measure: count_eligible_workers_for_advance {
-      group_label: "Worker Info measures"
-      type: count_distinct
-      sql: ${worker_profile_id} ;;
-      drill_fields: [detail*]
-      filters: [is_eligible_for_advance: "yes"]
-      description: "The number of workers eligible for deel advance"
-    }
+    # measure: count_eligible_workers_for_advance {
+    #   group_label: "Worker Info measures"
+    #   type: count_distinct
+    #   sql: ${worker_profile_id} ;;
+    #   drill_fields: [detail*]
+    #   filters: [is_eligible_for_advance: "yes"]
+    #   description: "The number of workers eligible for deel advance"
+    # }
+
 
     measure: count_i9_section_2_approved {
       type: count
