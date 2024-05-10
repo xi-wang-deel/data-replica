@@ -591,7 +591,7 @@ consolidated as ( -- Consolidates the final table with dimensions, label and fea
             on
                 s.organization_id = e.organization_id
                 and s.contract_oid = e.contract_oid
-                and s.analyzed_week = e.event_week
+                and s.analyzed_week = e.analyzed_week
 
         left join contract_invoice_features as i
             on
