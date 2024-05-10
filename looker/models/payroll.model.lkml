@@ -1007,6 +1007,40 @@ explore: rpt_invoice_and_credit_score {
   }
 }
 
+explore: dim_gp_report_template_rows {
+  label: "GP Report Template"
+  view_label: "» GP Report Template"
+  description: "Explore with global payroll report CUSTOM template created by client to bulk edit payroll report"
+
+  join: dim_payroll_report_columns {
+    view_label: "Payroll Report Columns"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_report_template_rows.payroll_report_column_id} = ${dim_payroll_report_columns.payroll_report_column_id} ;;
+  }
+
+}
+
+explore: fact_gp_payroll_event_bulk_update {
+  label: "GP Bulk Edit"
+  view_label: "» GP Bulk Edit"
+  description: "Explore with global payroll events with payroll report EDITED by client using the bulk update flow"
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_gp_payroll_event_bulk_update.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_gp_report_template_rows {
+    view_label: "GP report template"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_gp_report_template_rows.payroll_legal_entity_id} ;;
+  }
+}
+
 explore: rpt_general_ledger_churn {
   label: "Deel General Ledger Churn"
   view_label: "» Deel General Ledger Churn"
