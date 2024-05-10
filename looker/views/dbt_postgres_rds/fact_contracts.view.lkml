@@ -311,32 +311,11 @@ view: fact_contracts {
         else 'other' end;;
     }
 
-    dimension_group: completed_at {
-      group_label: "Contract Info"
-      type: time
-      sql: ${TABLE}."COMPLETED_AT" ;;
-      description: "Date of (actual) contract completion"
-    }
-
-    dimension_group: completion_date {
-      group_label: "Contract Info"
-      type: time
-      sql: ${TABLE}."COMPLETION_DATE" ;;
-      description: "Date of (estimated) contract completion"
-    }
-
     dimension_group: effective_date {
       group_label: "Contract Info"
       type: time
       sql: ${TABLE}."EFFECTIVE_DATE" ;;
       description: "Date when contract becomes effective (start date)"
-    }
-
-    dimension_group: initial_effective_date {
-      group_label: "Contract Info"
-      type: time
-      sql: ${TABLE}."INITIAL_EFFECTIVE_DATE" ;;
-      description: "The start date when the contract was first signed"
     }
 
     dimension_group: client_signed {
@@ -410,7 +389,7 @@ view: fact_contracts {
     dimension: currency {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."CURRENCY" ;;
+      sql: ${TABLE}."COMPENSATION_CURRENCY" ;;
       description: "Payment currency of the contract"
     }
 
@@ -756,13 +735,6 @@ view: fact_contracts {
       description: "Confidence level from salaryinsights table"
     }
 
-    dimension: month_scaling {
-      group_label: "Payments / Salary"
-      type: number
-      sql: ${TABLE}."MONTH_SCALING" ;;
-      description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
-    }
-
     dimension: payment_cycle_scale {
       group_label: "Payments / Salary"
       type: string
@@ -784,6 +756,22 @@ view: fact_contracts {
       ]
       sql: CAST(${TABLE}."LAST_STATUS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
       description: "Date of the last status update."
+    }
+
+    dimension_group: start_date {
+      group_label: "Contract Info"
+      type: time
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      sql: CAST(${TABLE}."START_DATE" AS TIMESTAMP_NTZ) ;;
+      description: "Contract start date"
     }
 
     dimension: eor_start_date_buffer {
@@ -880,7 +868,7 @@ view: fact_contracts {
     dimension: is_hourly {
       group_label: "Contract Info"
       type: yesno
-      sql: ${TABLE}.is_hourly ;;
+      sql: ${TABLE}.is_hourly_compensation ;;
       description: "Shows whether the contract is an hourly (time tracking) contract."
     }
 
@@ -924,22 +912,6 @@ view: fact_contracts {
       type: string
       sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
       description: "Category for contract creation date (created in the last 30 days or +30 days ago)"
-    }
-
-    dimension_group: gp_start {
-      group_label: "Global payroll"
-      type: time
-      timeframes: [
-        raw,
-        time,
-        date,
-        week,
-        month,
-        quarter,
-        year
-      ]
-      sql: CAST(${TABLE}."GP_START_DATE" AS TIMESTAMP_NTZ) ;;
-      description: "Date of GP contract start."
     }
 
   dimension: account_csm_segment {
@@ -1642,8 +1614,7 @@ view: fact_contracts {
         updated_at_time,
         effective_date_time,
         client_signed_time,
-        contractor_signed_time,
-        completed_at_time,
+        contractor_signed_time
       ]
     }
 
@@ -1922,7 +1893,7 @@ view: fact_contracts {
       type: yesno
       sql: case
           when ${contract_type} = 'employee' and ${client_signed_date} >= '2023-08-01'::date then true
-          when ${contract_type} = 'global_payroll' and ${gp_start_date} >= '2023-08-16'::date then true
+          when ${contract_type} = 'global_payroll' and ${start_date} >= '2023-08-16'::date then true
           else false
          end
           ;;
@@ -1940,7 +1911,7 @@ view: fact_contracts {
       sql: case
             when ${country} = 'US' and ${is_new_i9_process} = 'no' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then '2023-08-31'::date
             when ${contract_type} = 'employee' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${client_signed_date}::date)
-            when ${contract_type} = 'global_payroll' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${gp_start_date}::date)
+            when ${contract_type} = 'global_payroll' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${start_date}::date)
          end;;
     }
 
