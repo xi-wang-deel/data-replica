@@ -107,6 +107,7 @@ missing_contracts as (
             on contracts.hris_profile_id = base_hris_employments.hris_profile_id
     where
         base_hris_employments.hris_profile_id is null
+        and contracts.hris_profile_id is not null
         -- removing contract types that are not employment (workers)
         and contracts.contract_type not in ('gp_client_agreement', 'hris_service_agreement', 'commission')
 ),
@@ -257,9 +258,6 @@ employment_terms as (
             on aet.contract_oid = c.contract_oid
         left join hris_employments as he
             on aet.contract_oid = he.contract_oid
-
-    --removing 2 duplicates cases. Duplication caused by missing contract.hris_profile_id
-    qualify row_number() over (partition by aet.contract_oid order by aet.employment_term_effective_date asc) = 1
 ),
 
 /*
