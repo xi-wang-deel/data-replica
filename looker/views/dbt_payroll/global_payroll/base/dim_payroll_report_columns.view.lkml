@@ -205,7 +205,7 @@ view: dim_payroll_report_columns {
     description: ""
   }
 
-  dimension_group: created_at {
+  dimension_group: created {
     type: time
     timeframes: [
       raw,
@@ -220,7 +220,7 @@ view: dim_payroll_report_columns {
     description: "Payroll report column creation date"
   }
 
-  dimension_group: updated_at {
+  dimension_group: updated {
     type: time
     timeframes: [
       raw,

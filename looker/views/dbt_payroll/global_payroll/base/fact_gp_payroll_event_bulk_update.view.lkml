@@ -65,7 +65,7 @@ view: fact_gp_payroll_event_bulk_update {
     description: "Name of the file uploaded in the payroll report bulk edit flow"
   }
 
-  dimension_group: created_at {
+  dimension_group: created {
     type: time
     timeframes: [
       raw,

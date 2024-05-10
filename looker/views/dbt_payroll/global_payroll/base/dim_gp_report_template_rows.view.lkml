@@ -30,7 +30,7 @@ view: dim_gp_report_template_rows {
       payroll_legal_entity_id,
       organization_name,
       template_name,
-      template_created_at_date
+      template_created_date
     ]
   }
 
@@ -147,7 +147,7 @@ view: dim_gp_report_template_rows {
     description: "TRUE if the record was deleted in data source"
   }
 
-  dimension_group: template_created_at {
+  dimension_group: template_created {
     type: time
     timeframes: [
       raw,
@@ -162,7 +162,7 @@ view: dim_gp_report_template_rows {
     description: "Template creation date"
   }
 
-  dimension_group: template_row_created_at {
+  dimension_group: template_row_created {
     type: time
     timeframes: [
       raw,
@@ -177,7 +177,7 @@ view: dim_gp_report_template_rows {
     description: "Template last update date"
   }
 
-  dimension_group: template_deleted_at {
+  dimension_group: template_deleted {
     type: time
     timeframes: [
       raw,
