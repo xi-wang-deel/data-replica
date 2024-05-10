@@ -20,23 +20,6 @@ with active_eor_payrolls as (
         and p.eor_contract_id is not null
 ),
 
-conversion as (
-    select
-        conversion_date,
-        from_currency,
-        to_currency,
-        fx_rate
-    from {{ ref('int_forex') }}
-),
-
-invoices as (
-    select
-        contract_id,
-        avg(amount) as average_invoice_amount
-    from {{ ref('base_invoices') }}
-    group by 1
-),
-
 contract_addons as (
     select
         date,
