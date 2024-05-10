@@ -117,9 +117,7 @@ final as (
         -- Addon/Feature
         contracts.is_shielded,
         contracts.is_premium,
-        contracts.may_have_equity,
         contracts.has_mobility_management_fee_subscription,
-        contracts.is_eligible_for_advance,
         contracts.has_nda_active,
         contracts.has_dpa_active,
         contracts.has_hofy_active,

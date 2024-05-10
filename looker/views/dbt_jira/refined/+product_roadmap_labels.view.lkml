@@ -34,7 +34,7 @@ view: +product_roadmap_labels {
       project_category,
       assignee_name,
       lead_name,
-      user_group_dev,
+      is_user_group_dev,
       priority,
       status_category,
       label_tag,

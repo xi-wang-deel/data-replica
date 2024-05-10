@@ -589,13 +589,6 @@ view: fact_contracts {
       description: "Boolean flag (true/false) to identify if contract is latest contract"
     }
 
-    dimension: may_have_equity {
-      group_label: "Addon/Feature"
-      type: string
-      sql: ${TABLE}."MAY_HAVE_EQUITY" ;;
-      description: "Boolean flag to identify if contract could have equity"
-    }
-
     dimension: description {
       group_label: "Contract Info"
       type: string
@@ -840,13 +833,6 @@ view: fact_contracts {
       type: yesno
       sql: ${TABLE}."HAS_W9_TAX_FORM_UPLOADED" ;;
       description: "Boolean flag to identify if w9 tax form is uploaded"
-    }
-
-    dimension: is_eligible_for_advance {
-      group_label: "Addon/Feature"
-      type: yesno
-      sql: ${TABLE}."IS_ELIGIBLE_FOR_ADVANCE" ;;
-      description: "True if contractor is eligible for deel advance"
     }
 
     dimension: has_nda_active {

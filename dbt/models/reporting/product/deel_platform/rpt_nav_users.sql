@@ -16,6 +16,7 @@ with top_nav_users as (
 amplitude_users as (
     select distinct user_id
     from {{ ref('int_amplitude_events') }}
+    where feature = 'Navigation - New' and event_at >= '2024-02-01'
 ),
 
 final as (

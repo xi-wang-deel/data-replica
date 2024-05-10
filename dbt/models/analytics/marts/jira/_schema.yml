@@ -675,9 +675,9 @@ models:
         description: |
           {{ doc("jira_deel_user__is_user_account_deactivated") }}
 
-      - name: user_group_dev
+      - name: is_user_group_dev
         description: |
-          {{ doc("int_jira_deel_issues__user_group_dev") }}
+          {{ doc("base_jira_deel_issues__is_user_group_dev") }}
 
       - name: priority
         description: |
@@ -709,7 +709,7 @@ models:
 
       - name: is_reporter_employee_experience
         description: |
-          {{ doc("int_jira_deel_issues__is_reporter_employee_experience") }}
+          {{ doc("base_jira_deel_issues__is_reporter_employee_experience") }}
 
       - name: created_date_category
         description: |
@@ -2290,11 +2290,11 @@ models:
 
       - name: first_sprint_added_time
         description: |
-          {{ doc("int_jira_deel_issues__first_sprint_added_time") }}
+          {{ doc("base_jira_deel_issues__first_sprint_added_time") }}
 
       - name: labels_array
         description: |
-          {{ doc("int_jira_deel_issues__labels_array") }}
+          {{ doc("base_jira_deel_issues__labels_array") }}
 
       - name: is_l3_escalated
         description: |
@@ -2382,15 +2382,15 @@ models:
 
       - name: tpt_breached_at
         description: |
-          {{ doc("int_jira_deel_issues__tpt_breached_at") }}
+          {{ doc("base_jira_deel_issues__tpt_breached_at") }}
 
       - name: pending_requestor_breached_at
         description: |
-          {{ doc("int_jira_deel_issues__pending_requestor_breached_at") }}
+          {{ doc("base_jira_deel_issues__pending_requestor_breached_at") }}
 
       - name: l3_breached_at
         description: |
-          {{ doc("int_jira_deel_issues__l3_breached_at") }}
+          {{ doc("base_jira_deel_issues__l3_breached_at") }}
 
       - name: epic_name
         description: |
@@ -2987,9 +2987,9 @@ models:
         description: |
           {{ doc("jira_deel_user__username") }}
 
-      - name: user_group_dev
+      - name: is_user_group_dev
         description: |
-          {{ doc("int_jira_deel_issues__user_group_dev") }}
+          {{ doc("base_jira_deel_issues__is_user_group_dev") }}
 
       - name: priority
         description: |
@@ -3001,7 +3001,7 @@ models:
 
       - name: label_tag
         description: |
-          {{ doc("int_jira_deel_issues__labels_array") }}
+          {{ doc("base_jira_deel_issues__labels_array") }}
 
       - name: status_name
         description: |
@@ -3133,7 +3133,7 @@ models:
 
       - name: epic_label_tag
         description: |
-          {{ doc("int_jira_deel_issues__labels_array") }}
+          {{ doc("base_jira_deel_issues__labels_array") }}
 
       - name: epic_impact_field
         description: |
@@ -3153,11 +3153,11 @@ models:
 
       - name: epic_label
         description: |
-          {{ doc("int_jira_deel_issues__labels_array") }}
+          {{ doc("base_jira_deel_issues__labels_array") }}
 
       - name: issues_label
         description: |
-          {{ doc("int_jira_deel_issues__labels_array") }}
+          {{ doc("base_jira_deel_issues__labels_array") }}
 
       - name: components_health
         description: |

@@ -17,18 +17,6 @@ view: fact_jira_deel__events_history {
 
 #}
 
-##################
-#------SETS------#
-##################
-
-#{
-
-  set: detail {
-    fields: [fact_jira_issues.jira_issue_link, event_category, event_starting_value_name, author_name, event_started_at_time
-    ]
-  }
-
-#}
 
 ##################
 #---DIMENSIONS---#
@@ -198,19 +186,6 @@ view: fact_jira_deel__events_history {
     ]
     sql: ${TABLE}.response_time_at ;;
     description: "The timestamp when the response was submitted within each event."
-  }
-
-#}
-
-##################
-#----MEASURES----#
-##################
-
-#{
-
-  measure: count {
-    type: count
-    drill_fields: [detail*]
   }
 
 #}

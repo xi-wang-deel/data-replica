@@ -435,6 +435,7 @@ view: fact_jira_issues {
   }
 
   dimension: oshd_level {
+    label: "OSHD Level"
     type: string
     sql: ${TABLE}.oshd_level ;;
     description: "OSHD SD: Indicates the Level of the OSHD request. -

@@ -46,7 +46,10 @@ final as (
         -- Strings
         lower(trim(integrations.name)) as integration_name,
         coalesce(categories.integration_category, 'unknown') as integration_category,
-        lower(integrations.built_by) as integration_built_by,
+        case
+            when integration_name in ('deel community', 'deel engage') then 'deel'
+            else lower(integrations.built_by)
+        end as integration_built_by,
         case
             when
                 integration_name in ('calendar', 'carta', 'jira', 'jumpcloud', 'googleworkspace', 'open_id', 'saml2', 'microsoft_teams')

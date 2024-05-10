@@ -12,6 +12,46 @@ Indicates if record was built in full refresh or in incremental run.
 This table stores manual mappings automatized through a macro ingested from this link: https://docs.google.com/spreadsheets/d/1seJv660TuglDcnmOLxmA8eMAImec6aWqapBXu1JwI30/edit#gid=563289971
 All details for the mappings are stored and explained in the gsheet.
 
+# base_jira_deel__issues
+
+{% docs base_jira_deel_issues__is_user_group_dev %}
+Indicates if user is in DEV user group
+{% enddocs %}
+
+{% docs base_jira_deel_issues__is_reporter_employee_experience %}
+True if user is in HRX group
+{% enddocs %}
+
+{% docs base_jira_deel_issues__labels_array %}
+Service Desk:  Array with all Labels -
+Source: JIRA  - labels aggregated in an array in issue_multiselect_history - 
+Business Owner: .
+{% enddocs %}
+
+{% docs base_jira_deel_issues__tpt_breached_at %}
+Service Desk:  Timestamp when label TPT_Breached is inserted -
+Source: JIRA  - Timestamp when label TPT_Breached is inserted in issue_multiselect_history - 
+Business Owner: Mateus Meneghini.
+{% enddocs %}
+
+{% docs base_jira_deel_issues__pending_requestor_breached_at %}
+Service Desk:  Timestamp when label Pending_Requestor_Breached is inserted -
+Source: JIRA  - Timestamp when label Pending_Requestor_Breached is inserted in issue_multiselect_history - 
+Business Owner: Mateus Meneghini.
+{% enddocs %}
+
+{% docs base_jira_deel_issues__l3_breached_at %}
+Service Desk:  Timestamp when label l3-sla-breached is inserted -
+Source: JIRA  - Timestamp when label l3-sla-breached is inserted in issue_multiselect_history - 
+Business Owner: Mateus Meneghini.
+{% enddocs %}
+
+{% docs base_jira_deel_issues__first_sprint_added_time %}
+Service Desk:  The first time an issue was added to a sprint -
+Source: JIRA  -1st customfield_10020 time in issue_multiselect_history - 
+Business Owner: .
+{% enddocs %}
+
 # int_jira_deel__events_history
 
 {% docs int_jira_deel_events_history__event_category %}
@@ -88,14 +128,6 @@ The response time (duration between event initiation and response initiation) in
 
 
 # int_jira_deel_issues
-
-{% docs int_jira_deel_issues__user_group_dev %}
-Indicates if user is in DEV user group
-{% enddocs %}
-
-{% docs int_jira_deel_issues__is_reporter_employee_experience %}
-True if user is in HRX group
-{% enddocs %}
 
 {% docs int_jira_deel_issues__created_date_category %}
 Custom category that classifies an issue by: Creation Date for the last 30days or 30 days +.
@@ -2775,18 +2807,6 @@ Source: JIRA  -User who selected the last Status in int_jira_deel_changelogs -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_deel_issues__first_sprint_added_time %}
-Service Desk:  The first time an issue was added to a sprint -
-Source: JIRA  -1st customfield_10020 time in issue_multiselect_history - 
-Business Owner: .
-{% enddocs %}
-
-{% docs int_jira_deel_issues__labels_array %}
-Service Desk:  Array with all Labels -
-Source: JIRA  - labels aggregated in an array in issue_multiselect_history - 
-Business Owner: .
-{% enddocs %}
-
 {% docs int_jira_deel_issues__is_l3_escalated %}
 Service Desk:  Yes if is escalated-l3 inside JIRA (Issue has tag escalated-l3) -
 Source: JIRA  - label escalated-l3 in issue_multiselect_history - 
@@ -2917,24 +2937,6 @@ Business Owner: .
 Service Desk:  Last Comments after SLA_start_timer field started -
 Source: JIRA  - Last Comments after coalesce(rs.last_reopening, ji.created_at) - 
 Business Owner: .
-{% enddocs %}
-
-{% docs int_jira_deel_issues__tpt_breached_at %}
-Service Desk:  Timestamp when label TPT_Breached is inserted -
-Source: JIRA  - Timestamp when label TPT_Breached is inserted in issue_multiselect_history - 
-Business Owner: Mateus Meneghini.
-{% enddocs %}
-
-{% docs int_jira_deel_issues__pending_requestor_breached_at %}
-Service Desk:  Timestamp when label Pending_Requestor_Breached is inserted -
-Source: JIRA  - Timestamp when label Pending_Requestor_Breached is inserted in issue_multiselect_history - 
-Business Owner: Mateus Meneghini.
-{% enddocs %}
-
-{% docs int_jira_deel_issues__l3_breached_at %}
-Service Desk:  Timestamp when label l3-sla-breached is inserted -
-Source: JIRA  - Timestamp when label l3-sla-breached is inserted in issue_multiselect_history - 
-Business Owner: Mateus Meneghini.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__epic_name %}

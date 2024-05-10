@@ -11,16 +11,9 @@ with active_customfields as ( -- noqa: PRS
     from {{ ref('base_jira_deel__customfields') }}
 ),
 
-issue_multiselect_history as (
-    select *
-    from {{ ref('stg_jira_deel__issue_multiselect_history') }}
-    where field_id in ('labels', 'customfield_10020', 'customfield_14706')
-),
-
 issue as (
     select *
-    from {{ ref('stg_jira_deel__issue') }}
-    where _fivetran_deleted = false
+    from {{ ref('base_jira_deel__issues') }}
 ),
 
 int_jira_changelogs as (
@@ -43,22 +36,12 @@ jira_user as (
     from {{ ref('stg_jira_deel__user') }}
 ),
 
-jira_user_group as (
-    select *
-    from {{ ref('stg_jira_deel__user_group') }}
-),
-
-status as (
-    select *
-    from {{ ref('stg_jira_deel__status') }}
-),
-
 source_epic as (
     select source_epic.*
     from {{ ref('stg_jira_deel__epic') }} as source_epic
         left join issue as issues
             on source_epic.epic_issue_id = issues.issue_id
-    where issues._fivetran_deleted = false
+    where issues.issue_id is not null
 ),
 
 comment as (
@@ -73,140 +56,6 @@ comment as (
 issue_link as (
     select *
     from {{ ref('stg_jira_deel__issue_link') }}
-),
-
-resolution as (
-    select *
-    from {{ ref('stg_jira_deel__resolution') }}
-),
-
-project as (
-    select *
-    from {{ ref('stg_jira_deel__project') }}
-),
-
-project_category as (
-    select *
-    from {{ ref('stg_jira_deel__project_category') }}
-),
-
-priority as (
-    select *
-    from {{ ref('stg_jira_deel__priority') }}
-),
-
-status_category as (
-    select *
-    from {{ ref('stg_jira_deel__status_category') }}
-),
-
-issue_type as (
-    select *
-    from {{ ref('stg_jira_deel__issue_type') }}
-),
-
-request as (
-    select *
-    from {{ ref('stg_jira_deel__request') }}
-),
-
-request_type as (
-    select *
-    from {{ ref('stg_jira_deel__request_type') }}
-),
-
-user_group_array as (
-    select
-        jira_user.id as user_id,
-        listagg(jira_user_group.group_name, ', ') as user_groups
-    from
-        jira_user as jira_user
-        left join jira_user_group as jira_user_group
-            on jira_user.id = jira_user_group.user_id
-    where
-        jira_user_group.group_name in (
-            'Customer Support', 'product', 'Payroll Managers', 'Sales', 'Customer Success', 'Expansion Operations',
-            'FinCrime Operations', 'Business Operation', 'People Team', 'Finance', 'FinTech & Platform Ops', 'Data & Analytics', 'Growth Team',
-            'CX App & Automation Ops',
-            'Legal Operations',
-            'Core Ops',
-            'Global Mobility',
-            'Employee Experience',
-            'HR Experience',
-            'Revenue Operations',
-            'Technical Operations', 'CS', 'salesss'
-        )
-    group by 1
-),
-
-issues_preliminary as ( --preliminary issues join to use key fields in other CTEs before final join
-    select
-        issues.issue_id,
-        issues.created_at,
-        issues.due_date as due_date,
-        issues.key as issue_key,
-        issues.summary as issue_summary,
-        issues.description as issue_description,
-        iff(status_category.name = 'Done', coalesce(issues.resolved, issues.status_category_changed), issues.resolved) as resolved_at,
-        issues.parent_id,
-        resolution.name as resolution,
-        project.key as project_key,
-        project.project_name,
-        iff(project.name in ('Home', 'Treasury'), 'Product', proca.name) as project_category,
-        coalesce(priority.priority, 'No priority') as priority,
-        coalesce(priority.priority_order, '5) No priority') as priority_order,
-        status_category.name as status_category,
-        status.status_name,
-        issue_type.issue_type,
-        user1.user_name as assignee_name,
-        user1.email as assignee_email,
-        user1.is_user_account_deactivated as is_assignee_account_deactivated,
-        user3.id as reporter_id,
-        user2.user_name as lead_name,
-        user3.user_name as reporter_name,
-        user3.email as reporter_email,
-        user3.is_user_account_deactivated as is_reporter_account_deactivated,
-        jira_user_group.group_name as user_group_dev,
-        iff(jira_user_group3.group_name in ('Employee Experience', 'HR Experience'), true, false) as is_reporter_employee_experience,
-        uga_rep.user_groups as reporter_groups,
-        request_type.name as form_name
-
-    from -- noqa: PRS
-        issue as issues
-        left join resolution as resolution
-            on issues.resolution = resolution.id
-        left join project as project
-            on issues.project = project.id
-        left join project_category as proca
-            on project.project_category_id = proca.id
-        left join priority as priority
-            on issues.priority = priority.id
-        left join status as status
-            on issues.status = status.id
-        left join status_category as status_category
-            on status.status_category_id = status_category.id
-        left join issue_type as issue_type
-            on issues.issue_type = issue_type.id
-        left join jira_user as user1
-            on issues.assignee = user1.id
-        left join jira_user as user2
-            on project.lead_id = user2.id
-        left join jira_user as user3
-            on issues.reporter = user3.id
-        left join jira_user_group as jira_user_group
-            on
-                user1.id = jira_user_group.user_id
-                and lower(jira_user_group.group_name) = 'dev'
-        left join jira_user_group as jira_user_group3
-            on
-                user3.id = jira_user_group3.user_id
-                and jira_user_group3.group_name in ('Employee Experience', 'HR Experience')
-        left join request as request
-            on issues.issue_id = request.issue_id
-        left join request_type as request_type
-            on request.request_type_id = request_type.request_id
-        left join user_group_array as uga_rep
-            on issues.reporter = uga_rep.user_id
 ),
 
 active_issue_field_history_fields as ( --retrieve all active_issue_field_history fields
@@ -467,7 +316,7 @@ linked_issues_fields as (--retrieve all issue_link fields
         issue_link as issue_link
         left join active_issue_field_history_fields as aifhf
             on issue_link.related_issue_id = aifhf.issue_id
-        left join issues_preliminary as issues_p
+        left join issue as issues_p
             on issue_link.related_issue_id = issues_p.issue_id
     group by 1
 ),
@@ -481,7 +330,7 @@ parent_child_issues_fields as (--retrieve all aggregations by parent_id
         max(ijc_fields.custom_mobility_status_done_at) as epic_child_latest_end_date
 
     from
-        issues_preliminary as issues
+        issue as issues
         left join int_jira_changelogs_fields as ijc_fields
             on issues.issue_id = ijc_fields.issue_id
     group by 1
@@ -497,17 +346,17 @@ epics_fields as (--retrieve all Epics info by epic_key/child&parent
         source_epic1.epic_key as epic_value_key,
         source_epic1.epic_name as epic_value_name,
         issues4.issue_id as epic_issue_id2,
-        issues4.key as epic_key2,
+        issues4.issue_key as epic_key2,
         coalesce(issues.issue_id, issues2.issue_id, issues3.issue_id, issues4.issue_id) as top_epic_issue_id,
-        coalesce(issues.key, issues2.key, issues3.key, issues4.key) as top_epic_key,
-        issues4.summary as epic_parent_id_summary,
+        coalesce(issues.issue_key, issues2.issue_key, issues3.issue_key, issues4.issue_key) as top_epic_key,
+        issues4.issue_summary as epic_parent_id_summary,
         source_epic2.name as epic_parent1_epic_name,
         ijc_fields.high_value
 
     from
         issue as issues0
         left join source_epic as source_epic
-            on issues0.key = source_epic.epic_key
+            on issues0.issue_key = source_epic.epic_key
         left join active_issue_field_history_fields as aifhf
             on issues0.issue_id = aifhf.issue_id
         left join source_epic as source_epic1
@@ -529,7 +378,7 @@ epics_fields as (--retrieve all Epics info by epic_key/child&parent
                 issues2.parent_id = issues.issue_id
                 and issues2.parent_id is not null
         left join source_epic as source_epic2
-            on source_epic2.epic_key = coalesce(issues.key, issues2.key, issues3.key, issues4.key)
+            on source_epic2.epic_key = coalesce(issues.issue_key, issues2.issue_key, issues3.issue_key, issues4.issue_key)
         left join int_jira_changelogs_fields as ijc_fields
             on ijc_fields.issue_id = coalesce(try_cast(aifhf.epic_value as integer), issues4.issue_id, source_epic.epic_issue_id)
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
@@ -553,7 +402,7 @@ sla_starting_timer as (--retrieve SLA info
             to_char(coalesce(ijc_fields.last_reopening, issues.created_at), 'yyyy-mm-dd')
         ) as sla_starting_timer_category
     from
-        issues_preliminary as issues
+        issue as issues
         left join int_jira_changelogs_fields as ijc_fields
             on issues.issue_id = ijc_fields.issue_id
 ),
@@ -571,20 +420,6 @@ first_response_time as (--retrieve aggregated custom FRT/comments after SLA was 
     where
         issues.sla_starting_timer < comments.created
     group by 1, 2
-),
-
-multiselect_events as (
-    select
-        multi2.issue_id,
-        array_agg(iff(multi2.field_id in ('labels', 'customfield_14706') and multi2.is_active = true, multi2.value, null)) as labels_array,
-        min(iff(multi2.value = 'TPT_Breached', multi2.time, null)) as tpt_breached_at,
-        min(iff(multi2.value = 'Pending_Requestor_Breached', multi2.time, null)) as pending_requestor_breached_at,
-        min(iff(multi2.value = 'l3-sla-breached', multi2.time, null)) as l3_breached_at,
-        min(iff(multi2.field_id = 'customfield_10020' and multi2.value is not null, multi2.time, null)) as first_sprint_added_time
-
-    from
-        issue_multiselect_history as multi2
-    group by 1
 ),
 
 final as ( -- final to combine all CTEs
@@ -608,7 +443,7 @@ final as ( -- final to combine all CTEs
         ilspr.reporter_name,
         ilspr.reporter_email,
         ilspr.is_reporter_account_deactivated,
-        ilspr.user_group_dev,
+        ilspr.is_user_group_dev,
         ilspr.priority,
         ilspr.priority_order,
         ilspr.status_category,
@@ -823,8 +658,8 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_arr,
         try_to_number(aifhf.opsf_org_id) as opsf_org_id,
         aifhf.opsf_admin_org_link,
-        user4.user_name as opsf_account_owner_manager,
-        user4.email as opsf_account_owner_email,
+        account_owner_manager.user_name as opsf_account_owner_manager,
+        account_owner_manager.email as opsf_account_owner_email,
         aifhf.opsf_vitally_note_link,
         aifhf.opsf_escalation_outcome,
         aifhf.opsf_employee_full_name,
@@ -1088,16 +923,16 @@ final as ( -- final to combine all CTEs
         ijc_fields.first_status_update,
         ijc_fields.first_status_updated_by_user,
         ijc_fields.last_status_updated_by_user,
-        mebti.first_sprint_added_time,
+        ilspr.first_sprint_added_time,
 
         --Others
-        mebti.labels_array,
-        iff(mebti.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated,
-        iff(mebti.labels_array::text ilike '%escalated-engineering%', true, null) as label_was_escalated_to_engineering,
-        iff(mebti.labels_array::text ilike '%escalated-fintech-ops%', true, null) as label_was_escalated_to_fintechops,
-        iff(mebti.labels_array::text ilike '%escalated-tech-ops%', true, null) as label_was_escalated_to_techops,
-        iff(mebti.labels_array::text ilike '%Declined%', true, null) as label_was_declined,
-        iff(mebti.labels_array::text ilike '%re-opened%', true, null) as label_was_reopened,
+        ilspr.labels_array,
+        iff(ilspr.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated,
+        iff(ilspr.labels_array::text ilike '%escalated-engineering%', true, null) as label_was_escalated_to_engineering,
+        iff(ilspr.labels_array::text ilike '%escalated-fintech-ops%', true, null) as label_was_escalated_to_fintechops,
+        iff(ilspr.labels_array::text ilike '%escalated-tech-ops%', true, null) as label_was_escalated_to_techops,
+        iff(ilspr.labels_array::text ilike '%Declined%', true, null) as label_was_declined,
+        iff(ilspr.labels_array::text ilike '%re-opened%', true, null) as label_was_reopened,
 
         linked_if.caused_by_issue_financial_implications,
         iff(linked_if.caused_by_issue_ids = [], null, linked_if.caused_by_issue_ids) as caused_by_issue_ids,
@@ -1115,9 +950,9 @@ final as ( -- final to combine all CTEs
         frtime.first_response_time,
         coalesce(frtime.number_of_comments, 0) as number_of_comments,
         last_comment.last_comment_date,
-        mebti.tpt_breached_at,
-        mebti.pending_requestor_breached_at,
-        mebti.l3_breached_at,
+        ilspr.tpt_breached_at,
+        ilspr.pending_requestor_breached_at,
+        ilspr.l3_breached_at,
         case
             when ilspr.issue_type = 'Epic' and epic_fs.epic_name is null then ilspr.issue_summary
             when epic_fs.epic_name is null and epic_fs.epic_value_name is null then epic_fs.epic_parent_id_summary
@@ -1242,7 +1077,7 @@ final as ( -- final to combine all CTEs
         end as off_platform_redlining_level,
         case
             --when oid.organization_id is not null then oid.organization_id
-            when ilspr.issue_description not ilike '%admin.deel.training%' and mebti.labels_array::text ilike '%Redlining%'
+            when ilspr.issue_description not ilike '%admin.deel.training%' and ilspr.labels_array::text ilike '%Redlining%'
                 then
                     substring(
                         regexp_substr(ilspr.issue_description, 'https://admin.deel.network/organizations\\W+\\w+'),
@@ -1251,7 +1086,7 @@ final as ( -- final to combine all CTEs
         end as ea_redlining_organization_id,
         case
             --when coid.contract_oid is not null then coid.contract_oid
-            when ilspr.issue_description not ilike '%admin.deel.training%' and mebti.labels_array::text ilike '%Redlining%'
+            when ilspr.issue_description not ilike '%admin.deel.training%' and ilspr.labels_array::text ilike '%Redlining%'
                 then
                     substring(
                         regexp_substr(ilspr.issue_description, 'https://admin.deel.network/contracts\\W+\\w+'),
@@ -1303,7 +1138,7 @@ final as ( -- final to combine all CTEs
 
 
     from
-        issues_preliminary as ilspr
+        issue as ilspr
         left join active_issue_field_history_fields as aifhf
             on ilspr.issue_id = aifhf.issue_id
         left join int_jira_changelogs_fields as ijc_fields
@@ -1312,8 +1147,6 @@ final as ( -- final to combine all CTEs
             on ilspr.issue_id = linked_if.issue_id
         left join parent_child_issues_fields as pcifs
             on ilspr.issue_id = pcifs.parent_id
-        left join multiselect_events as mebti
-            on ilspr.issue_id = mebti.issue_id
         left join epics_fields as epic_fs
             on ilspr.issue_id = epic_fs.epic_issue_id
         left join first_response_time as frtime
@@ -1322,8 +1155,8 @@ final as ( -- final to combine all CTEs
             on ilspr.issue_id = last_comment.issue_id
         left join sla_starting_timer as slast
             on ilspr.issue_id = slast.issue_id
-        left join jira_user as user4
-            on aifhf.opsf_account_owner_manager = user4.id
+        left join jira_user as account_owner_manager
+            on aifhf.opsf_account_owner_manager = account_owner_manager.id
 )
 
 select *
