@@ -54,7 +54,7 @@ class LookerRunInlineQuery(DeelLooker):
     def _write_csv(self, file_name, headers, data):
         path = f"/tmp/{file_name}.csv"
         with open(path, "w") as f:
-            writer = csv.writer(f, escapechar="\\", quoting=csv.QUOTE_ALL)
+            writer = csv.writer(f, escapechar="\\")
             writer.writerow(headers)
             writer.writerows(data)
         return path
