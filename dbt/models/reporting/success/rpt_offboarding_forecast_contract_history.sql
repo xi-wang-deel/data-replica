@@ -567,7 +567,6 @@ consolidated as ( -- Consolidates the final table with dimensions, label and fea
         coalesce(t.last_30days_resignations, 0) as organization_last_30days_resignations,
         coalesce(t.last_90days_resignations, 0) as organization_last_90days_resignations,
         pa.non_payable_contracts as organization_non_payable_contracts,
-        coalesce(fq.number_faq_visits, 0) as organization_number_faq_visits,
         cs.latest_csat as organization_latest_csat,
         cs.lifetime_avg_csat as organization_lifetime_avg_csat,
         cs.avg_last_30day_csat as organization_avg_last_30day_csat,
