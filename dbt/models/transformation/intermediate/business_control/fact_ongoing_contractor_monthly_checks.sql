@@ -67,7 +67,7 @@ base as (
             on contract_fee.team_id = contracts.team_id
             and date_trunc('month', dd.date)::date
                 between date_trunc('month', contracts.effective_date)
-                    and ifnull(date_trunc('month', contracts.completed_at), current_date())
+                    and ifnull(date_trunc('month', contracts.actual_end_date), current_date())
             and contracts.contract_type = 'ongoing_time_based'
         left join fee
             on fee.contract_id = contracts.contract_id
