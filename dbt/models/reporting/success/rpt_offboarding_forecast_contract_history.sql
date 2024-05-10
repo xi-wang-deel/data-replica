@@ -122,7 +122,7 @@ contract_attributes as ( -- Get Dim Contract attributes
 --------------------------------------------
 -- [CONTRACT LEVEL] OFFBOARDING CALCULATOR & REQUEST
 contract_client_termination_events as ( -- Get platform events related to termination
-    select distinct
+    select
         organization_id,
         contract_oid,
         event_at::date as event_date,
@@ -136,15 +136,15 @@ contract_client_termination_events as ( -- Get platform events related to termin
 
 contract_client_termination_events_features as ( -- join on day spine to create features
     select
-        analyzed_week,
+        s.analyzed_week,
         cte.organization_id,
         cte.contract_oid,
-        boolor_agg(has_used_offboarding_cost_estimate and event_date >= dateadd('week', -1, analyzed_week))
+        boolor_agg(cte.has_used_offboarding_cost_estimate and cte.event_date >= dateadd('week', -1, s.analyzed_week))
             as has_used_offboarding_cost_estimate_last_week,
-        boolor_agg(has_used_offboarding_cost_estimate and event_date >= dateadd('day', -30, analyzed_week))
+        boolor_agg(cte.has_used_offboarding_cost_estimate and cte.event_date >= dateadd('day', -30, s.analyzed_week))
             as has_used_offboarding_cost_estimate_last_30_days,
-        boolor_agg(has_used_ending_assistant and event_date >= dateadd('week', -1, analyzed_week)) as has_used_ending_assistant_last_week,
-        boolor_agg(has_used_ending_assistant and event_date >= dateadd('day', -30, analyzed_week)) as has_used_ending_assistant_last_30_days
+        boolor_agg(cte.has_used_ending_assistant and cte.event_date >= dateadd('week', -1, s.analyzed_week)) as has_used_ending_assistant_last_week,
+        boolor_agg(cte.has_used_ending_assistant and cte.event_date >= dateadd('day', -30, s.analyzed_week)) as has_used_ending_assistant_last_30_days
     from spine as s
         left join contract_client_termination_events as cte
             on
@@ -294,11 +294,11 @@ organization_eor_fees_by_country as ( -- Get monthly and annual EOR fees per ent
             date_trunc('month', r.revenue_date) as revenue_month,
             r.organization_id,
             c.country,
-            sum(revenue_in_usd) as monthly_eor_fee
+            sum(r.revenue_in_usd) as monthly_eor_fee
         from fact_revenue as r
             left join dim_contracts as c
                 on r.contract_id = c.contract_id
-        where new_revenue_stream = 'EOR Monthly Fee'
+        where r.new_revenue_stream = 'EOR Monthly Fee'
         group by all
     )
 ),
@@ -355,7 +355,7 @@ organization_non_payable_contracts as ( -- gets number of non-payable IC contrac
 --------------------------------------------
 -- [ORGANIZATION LEVEL] FAQ PAGE VISIT
 organization_faq_page_visit as ( -- Get platform events related to termination
-    select distinct
+    select
         organization_id,
         event_at::date as event_date,
         dateadd('week', 1, date_trunc('week', event_at::date)) as event_week,
@@ -371,10 +371,10 @@ organization_faq_page_visit as ( -- Get platform events related to termination
 
 organization_faq_page_visit_features as ( -- join on day spine to create features
     select
-        analyzed_week,
+        s.analyzed_week,
         fp.organization_id,
-        boolor_agg(is_faq_page_visited and event_date >= dateadd('week', -1, analyzed_week)) as is_faq_page_visited_last_week,
-        boolor_agg(is_faq_page_visited and event_date >= dateadd('day', -30, analyzed_week)) as is_faq_page_visited_last_30_days
+        boolor_agg(fp.is_faq_page_visited and fp.event_date >= dateadd('week', -1, s.analyzed_week)) as is_faq_page_visited_last_week,
+        boolor_agg(fp.is_faq_page_visited and fp.event_date >= dateadd('day', -30, s.analyzed_week)) as is_faq_page_visited_last_30_days
     from spine as s
         left join organization_faq_page_visit as fp
             on
@@ -392,7 +392,7 @@ organization_csat as (
         date_trunc('week', submitted_at::date) as survey_week,
         organization_id,
         sum(iff(question_id in ('f3VMW8jTgp2X', 'vqwz8NfBUhnE', 'umvmvDM2yA1s', 'JiPLxZCWthEX'), answer_value, null)) as csat_rate
-    from analytics.dbt_success.csat_typeform
+    from csat_typeform
     where organization_id is not null
     group by all
     having csat_rate is not null
@@ -501,7 +501,8 @@ consolidated as ( -- Consolidates the final table with dimensions, label and fea
     select
         -- Label
         s.is_offboarded,
-        (is_offboarded::boolean and (row_number() over (partition by s.contract_id, s.is_offboarded order by s.analyzed_week) = 1)) as is_first_true,
+        (s.is_offboarded::boolean and (row_number() over (partition by s.contract_id, s.is_offboarded order by s.analyzed_week) = 1))
+            as is_first_true,
 
         -- Dimensions
         s.analyzed_week,
