@@ -334,10 +334,6 @@ True if the contract is associated with a background check
 Boolean flag to identify if the contract has pending work statement
 {% enddocs %}
 
-{% docs int_contracts__is_eligible_for_advance %}
-True if contractor is eligible for deel advance
-{% enddocs %}
-
 {% docs int_contracts__is_salary_insight_match %}
 Boolean flag to identify if contract is match for salary insights product
 {% enddocs %}

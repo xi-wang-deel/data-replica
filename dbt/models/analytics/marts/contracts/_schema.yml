@@ -803,10 +803,6 @@ models:
         description: |
           {{ doc("int_contracts__is_latest_contract_for_worker") }}
 
-      - name: may_have_equity
-        description: |
-          {{ doc("stg_deel_public__contract__may_have_equity") }}
-
       - name: has_work_visa
         description: |
           {{ doc("int_contracts__has_work_visa") }}
@@ -830,10 +826,6 @@ models:
       - name: has_pending_ws
         description: |
           {{ doc("int_contracts__has_pending_ws") }}
-
-      - name: is_eligible_for_advance
-        description: |
-          {{ doc("int_contracts__is_eligible_for_advance") }}
 
       - name: has_work_submitted_payg
         description: |

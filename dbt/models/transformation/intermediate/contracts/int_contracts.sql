@@ -185,15 +185,6 @@ gp_contract_start_date as (
     qualify row_number() over (partition by employments.contract_oid order by employment_terms.created_at desc) = 1
 ),
 
-eligible_for_advance as (
-    select distinct
-        contractor_id,
-        validity_start_at::date as validity_start_date,
-        validity_end_at::date as validity_end_date
-    from {{ ref('stg_deel_public__advance_eligibility_intervals') }}
-    where validity_end_at is null
-),
-
 salesforce_owner as (
     select
         account_owner_id,
@@ -416,13 +407,11 @@ final as (
         -- Booleans
         contracts.is_main_income,
         lcpw.is_latest_contract_for_worker,
-        contracts.may_have_equity,
         contracts.has_required_docs,
         contracts.country_specific_check_items_done,
         contracts.is_paid_outside_of_deel,
         activation_dates.is_active_now, -- this includes internal eors as well
         iff(contracts.invited_contractor_email is not null, 1, 0) as is_contractor_invited,
-        msa.msa_type = 'shield_msa' as is_shielded,
         premium_contracts.contract_id is not null as is_premium,
         coalesce(eor_contracts.has_work_visa, eor_emp_contracts.has_work_visa) as has_work_visa,
         coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,
@@ -430,19 +419,21 @@ final as (
         coalesce(was_mass_upload.was_in_mass_upload, false) as was_in_mass_upload,
         coalesce(has_background_check.has_background_check, false) as has_background_check,
         ws_pending.contract_id is not null as has_pending_ws,
-        eligible_for_advance.contractor_id is not null as is_eligible_for_advance,
         iff(contracts.contract_type_group in ('payg'), payg_work_submitted.contract_id is not null, null) as has_work_submitted_payg,
         coalesce(required_contracts.is_w9_tax_form_required, false) as is_w9_tax_form_required,
         coalesce(required_contracts.has_w9_tax_form_uploaded, false) as has_w9_tax_form_uploaded,
         iff(contract_first_version.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
         iff(contract_first_version.end_date_on_creation is not null, true, false) as has_end_date_on_creation,
         iff(ms.contract_id is not null, true, false) as has_misclassification_signal,
-        iff(addons.is_active and addons.product_type = 'nda', true, false) as has_nda_active,
-        iff(addons.is_active and addons.product_type = 'dpa', true, false) as has_dpa_active,
-        iff(addons.is_active and addons.product_type = 'hofy', true, false) as has_hofy_active,
-        iff(addons.is_active and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
-        iff(addons.is_active and addons.product_type = 'we_work', true, false) as has_wework_active,
-        iff(addons.is_active and addons.product_type = 'provided_equipment', true, false) as has_provided_equipment_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'nda', true, false)) as has_nda_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'dpa', true, false)) as has_dpa_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'hofy', true, false)) as has_hofy_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'travel_insurance', true, false))
+            as has_travel_insurance_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'we_work', true, false)) as has_wework_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'provided_equipment', true, false))
+            as has_provided_equipment_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'shield', true, false)) as is_shielded,
         iff(tt.is_hourly, true, false) as is_hourly,
 
 
@@ -663,8 +654,6 @@ final as (
             on contracts.contract_id = i9_sections_1.contract_id
         left join gp_contract_start_date as gp_contracts
             on contracts.contract_oid = gp_contracts.contract_oid
-        left join eligible_for_advance as eligible_for_advance
-            on contracts.contractor_profile_id = eligible_for_advance.contractor_id
         left join hris_profile_dimensions as hpd
             on
                 contracts.hris_profile_id = hpd.hris_profile_id
