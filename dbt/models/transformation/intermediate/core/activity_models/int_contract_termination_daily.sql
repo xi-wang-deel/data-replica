@@ -63,7 +63,7 @@ contract_terminations as ( -- union contract and EOR terminations into single CT
         ct.is_addressable,
         c.is_shielded,
         ct.created_at::date as created_date,
-        c.completed_at::date as end_date
+        c.actual_end_date::date as end_date
     from
         {{ ref('int_ic_contract_terminations') }} as ct
         inner join {{ ref('int_contracts') }} as c
