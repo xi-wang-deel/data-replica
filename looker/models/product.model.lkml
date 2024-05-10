@@ -182,57 +182,9 @@ explore: data_access_tokens_compliance  {
   }
 }
 
-explore: integrations_activity {
-  hidden: yes
-  from: fact_integrations_activity
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${integrations_activity.organization_id};;
-  }
-  join: customer_success_manager {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
-
-  join: fact_resources_slack {
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${fact_resources_slack.integration_id} = ${integrations_activity.integration_id} ;;
-  }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-  }
-
-explore: integrations_churn_and_retention{
-  hidden: yes
-  from: fact_integrations_churn_and_retention
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${integrations_churn_and_retention.organization_id};;
-  }
-}
-
-
 explore: fact_organization_activity {
   hidden: yes
   label: "Integrations Contracts"
-  join: fact_integrations_activity {
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${fact_organization_activity.activity_month} = ${fact_integrations_activity.date_month}
-        and ${fact_organization_activity.organization_id} = ${fact_integrations_activity.organization_id}
-        and ${fact_integrations_activity.is_month_last_day_or_now} = true;;
-  }
 
   join: fact_integrations_org_activity {
     type: left_outer
@@ -364,19 +316,6 @@ explore: revenues {
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
 }
-
-# to be depreacted below this line ----------------
-explore: integrations_usage_expense_management {
-  hidden: yes
-  from: fact_resources_expense
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${integrations_usage_expense_management.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
-# to be depreacted above this line ----------------
 
 explore: fact_connectivity_org_monthly_activity {
   label: "Connectivity Org Monthly Activity"
