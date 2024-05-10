@@ -85,7 +85,7 @@ final as (
               when (cast(benefits.ended_at as timestamp_ntz)) is not null then (cast(benefits.ended_at as timestamp_ntz))
               when (eor_termination_flows.status) = 'CANCELLED' then null
               when (ecb.end_date) < current_date() then coalesce((eor_termination_flows.end_date), (ecb.end_date))
-              else coalesce((eor_termination_flows.end_date), (to_char(date_trunc('second', c.completed_at), 'YYYY-MM-DD HH24:MI:SS')))
+              else coalesce((eor_termination_flows.end_date), (to_char(date_trunc('second', c.actual_end_date), 'YYYY-MM-DD HH24:MI:SS')))
             end
             )) >= current_date()
               or (c.status) in ('in_progress', 'processing_payment')
