@@ -125,7 +125,6 @@ contracts as (
         and empc.client_signed_at is not null
         and empc.contractor_signed_at is not null
         and c.status in ('in_progress', 'processing_payment', 'user_cancelled', 'cancelled', 'completed')
-    order by c.contract_id
 ),
 
 -- Hourly Reports
