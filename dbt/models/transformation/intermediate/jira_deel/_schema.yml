@@ -69,6 +69,153 @@ models:
           - unique
           - not_null
 
+  - name: base_jira_deel__issues
+    description: |
+      Data Owner: Javier Gamboa
+
+      Model Description: Base Issues table with basic joins to use key datapoints in intermediate tables & downstream models.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("jira_deel_issue__created") }}
+
+      - name: issue_key
+        description: |
+          {{ doc("jira_deel_issue__key") }}
+
+      - name: issue_summary
+        description: |
+          {{ doc("jira_deel_issue__summary") }}
+
+      - name: issue_description
+        description: |
+          {{ doc("jira_deel_issue__description") }}
+
+      - name: resolution
+        description: |
+          {{ doc("jira_deel_issue__resolution") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("jira_deel_issue__resolved") }}
+
+      - name: due_date
+        description: |
+          {{ doc("jira_deel_issue__due_date") }}
+
+      - name: project_key
+        description: |
+          {{ doc("jira_deel_project__key") }}
+
+      - name: project_name
+        description: |
+          {{ doc("jira_deel_project__name") }}
+
+      - name: project_category
+        description: |
+          {{ doc("jira_deel_project_category__name") }}
+
+      - name: assignee_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("jira_deel_user__email") }}
+
+      - name: is_assignee_account_deactivated
+        description: |
+          {{ doc("jira_deel_user__is_user_account_deactivated") }}
+
+      - name: lead_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: reporter_id
+        description: |
+          {{ doc("jira_deel_user__id") }}
+
+      - name: reporter_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: reporter_email
+        description: |
+          {{ doc("jira_deel_user__email") }}
+
+      - name: is_reporter_account_deactivated
+        description: |
+          {{ doc("jira_deel_user__is_user_account_deactivated") }}
+
+      - name: is_user_group_dev
+        description: |
+          {{ doc("base_jira_deel_issues__is_user_group_dev") }}
+
+      - name: priority
+        description: |
+          {{ doc("jira_deel_issue__priority") }}
+
+      - name: priority_order
+        description: |
+          {{ doc("jira_deel_priority__priority_order") }}
+
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status_category__name") }}
+
+      - name: status_name
+        description: |
+          {{ doc("jira_deel_status__name") }}
+
+      - name: issue_type
+        description: |
+          {{ doc("jira_deel_issue__issue_type") }}
+
+      - name: parent_id
+        description: |
+          {{ doc("jira_deel_issue__parent_id") }}
+
+      - name: reporter_groups
+        description: |
+          {{ doc("jira_deel_user_group__group_name") }}
+
+      - name: form_name
+        description: |
+          {{ doc("jira_deel_request_type__name") }}
+
+      - name: is_reporter_employee_experience
+        description: |
+          {{ doc("base_jira_deel_issues__is_reporter_employee_experience") }}
+
+      - name: labels_array
+        description: |
+          {{ doc("base_jira_deel_issues__labels_array") }}
+
+      - name: tpt_breached_at
+        description: |
+          {{ doc("base_jira_deel_issues__tpt_breached_at") }}
+
+      - name: pending_requestor_breached_at
+        description: |
+          {{ doc("base_jira_deel_issues__pending_requestor_breached_at") }}
+
+      - name: l3_breached_at
+        description: |
+          {{ doc("base_jira_deel_issues__l3_breached_at") }}
+
+      - name: first_sprint_added_time
+        description: |
+          {{ doc("base_jira_deel_issues__first_sprint_added_time") }}
+
+
   - name: int_jira_deel__events_history
     description: |
       Data Owner: Javier Gamboa
@@ -253,9 +400,9 @@ models:
         description: |
           {{ doc("jira_deel_user__is_user_account_deactivated") }}
 
-      - name: user_group_dev
+      - name: is_user_group_dev
         description: |
-          {{ doc("int_jira_deel_issues__user_group_dev") }}
+          {{ doc("base_jira_deel_issues__is_user_group_dev") }}
 
       - name: priority
         description: |
@@ -291,7 +438,7 @@ models:
 
       - name: is_reporter_employee_experience
         description: |
-          {{ doc("int_jira_deel_issues__is_reporter_employee_experience") }}
+          {{ doc("base_jira_deel_issues__is_reporter_employee_experience") }}
 
       - name: created_date_category
         description: |
@@ -1892,11 +2039,11 @@ models:
 
       - name: first_sprint_added_time
         description: |
-          {{ doc("int_jira_deel_issues__first_sprint_added_time") }}
+          {{ doc("base_jira_deel_issues__first_sprint_added_time") }}
 
       - name: labels_array
         description: |
-          {{ doc("int_jira_deel_issues__labels_array") }}
+          {{ doc("base_jira_deel_issues__labels_array") }}
 
       - name: is_l3_escalated
         description: |
@@ -1984,15 +2131,15 @@ models:
 
       - name: tpt_breached_at
         description: |
-          {{ doc("int_jira_deel_issues__tpt_breached_at") }}
+          {{ doc("base_jira_deel_issues__tpt_breached_at") }}
 
       - name: pending_requestor_breached_at
         description: |
-          {{ doc("int_jira_deel_issues__pending_requestor_breached_at") }}
+          {{ doc("base_jira_deel_issues__pending_requestor_breached_at") }}
 
       - name: l3_breached_at
         description: |
-          {{ doc("int_jira_deel_issues__l3_breached_at") }}
+          {{ doc("base_jira_deel_issues__l3_breached_at") }}
 
       - name: epic_name
         description: |

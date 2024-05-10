@@ -26,16 +26,9 @@ with changelogs as (
 ),
 
 issues as (
-    select
-        issues.issue_id,
-        iff(status_category.name = 'Done', coalesce(issues.resolved, issues.status_category_changed), issues.resolved) as resolved_at
+    select *
     from
-        {{ ref('stg_jira_deel__issue') }} as issues
-        left join {{ ref('stg_jira_deel__status') }} as status
-            on issues.status = status.id
-        left join {{ ref('stg_jira_deel__status_category') }} as status_category
-            on status.status_category_id = status_category.id
-    where issues._fivetran_deleted = false
+        {{ ref('base_jira_deel__issues') }}
 ),
 
 comments as (
