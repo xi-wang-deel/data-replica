@@ -1,3 +1,4 @@
+
 # Slack Notification System
 
 ## Intro
@@ -15,7 +16,7 @@ Our Slack Notification System is created through a python script. This script re
 | Argument             | Required | Description                                                                                           | Notes                                                                                                                                                                                                                                                |
 |----------------------|----------|-------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `name`               | ✔        | This is the name of the alert and the Airflow DAG to run the alert                                    | To keep all alert dags together and at the bottom of the dags list, all slack alerts dag have the prefix `z_alert_{some_integer}` added to the dag name. This name should be unique in this file. This prefix will be added on the name you provide. |
-| `owner`              | ✔        | The name of the author of the alert                                                                   | Useful if we need to reach out to you and to identify your dags on Airflow UI.                                                                                                                                                                       |
+| `owner`              | ✔        | The first and last name of the author of the alert                                                    | Useful if we need to reach out to you and to identify your dags on Airflow UI.                                                                                                                                                                       |
 | `schedule_interval`  | ✔        | This is the schedule interval to run the dag in cron syntax                                           | We recommend using `@hourly`, `@daily`, `@weekly`, `@monthly` or refer to [cron guru](https://crontab.guru/) for a more specific schedule.                                                                                                           |
 | `type`               | ✔        | A valid slack alert type.                                                                             | See types below.                                                                                                                                                                                                                                     |
 | `channel`*           | ✔        | This is the channel ID where you want to send the alert. If you are still testing, use your slack ID. | To get your slack ID, click on your profile in slack and copy Member ID as shown below. Be sure it is an eleven charecter long string starting with U.                                                                                               |
@@ -43,7 +44,7 @@ Using the arguments, we dynamically trigger different types of alerts to send to
 Below is the configuration for an example alert. This is specified in the `slack_alerts_config.yaml`.
 <pre>
     - name: test_send_if_true
-      owner: Martin
+      owner: Martin Wanjiru 
       type: send_if_true
       schedule_interval: '5 4 * * Mon-Fri'
       channel: C06E8Q1SF1R
@@ -70,7 +71,7 @@ This alert has a query specified as <a href="https://github.com/letsdeel/data/bl
   * In this example we specify `slack_user_id`, which means that we will aggregate all unique values to a list and format properly to apply Slack tags for each user. This list of users will be appended to the alert message as a `cc: @user1, @user2`.
 <pre>
     - name: test_send_query_results
-      owner: Martin
+      owner: Martin Wanjiru 
       type: send_query_results
       schedule_interval: '@weekly'
       channel: C06E8Q1SF1R
@@ -81,7 +82,7 @@ This alert has a query specified as <a href="https://github.com/letsdeel/data/bl
 
 Here is an image of the query in the above example, see that there is a <code>slack_user_id</code> column, as well as a <code>name</code>. 
 <img width="577" alt="Screenshot 2024-05-09 at 4 37 51 PM" src="https://github.com/letsdeel/data/assets/102390158/be9b38b1-1225-4969-9cc6-2662c111816f">
-
+<br>
 On execution, all the columns except the <code>slack_user_id</code> are sent in the <code>.csv</code> file.
 <img width="623" alt="Screenshot 2024-05-09 at 4 38 08 PM" src="https://github.com/letsdeel/data/assets/102390158/edf87fc4-9c27-4a4d-84b1-900da0c5d8c4">
 <br><br>
@@ -94,7 +95,7 @@ On execution, all the columns except the <code>slack_user_id</code> are sent in 
 In the example below, we have an alert configured to send the output of the query. The message argument is left as an empty string, as the query output will represent the message.
 <pre>
     - name: test_query_output_to_message
-      owner: Martin
+      owner: Martin Wanjiru 
       type: query_output_to_message
       schedule_interval: '@weekly'
       channel: C06E8Q1SF1R
@@ -102,8 +103,12 @@ In the example below, we have an alert configured to send the output of the quer
       query_path: alert_queries/examples/query_output_to_message.sql
 </pre>
 See here for the <a href="https://github.com/letsdeel/data/blob/master/airflow/dags/notifications/alert_queries/examples/query_output_to_message.sql">example query</a>, in which we utilize CTEs to grab dynamic values, and a final <code>SELECT</code> statement to print a string output.
-Upon execution, the Slack message keeps the formatting specified in the SQL query.
+Upon execution, the Slack message keeps the formatting specified in the SQL query. 
 <img width="864" alt="Screenshot 2024-05-09 at 4 56 49 PM" src="https://github.com/letsdeel/data/assets/102390158/a47580d6-89ce-41c4-a245-64169608f133">
+<hr>
+Here is a 🎥 <a href="https://github.com/letsdeel/data/assets/102390158/15bd6540-9ad5-4609-a06a-920ad73d2cff">demo video</a> for how to create a custom text output. See below for the output from the demo.
+ <img width="746" alt="Screenshot 2024-05-09 at 4 38 38 PM" src="https://github.com/letsdeel/data/assets/102390158/4adcc13e-acf9-4f98-9b79-1269ec405f91">
+
 <br><br>
 </details>
 
