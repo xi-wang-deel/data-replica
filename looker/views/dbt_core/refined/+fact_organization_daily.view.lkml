@@ -110,13 +110,6 @@ view: +fact_organization_daily {
     sql: ${TABLE}.terminations_addressable_executed ;;
   }
 
-  measure: count_eor_contracts_gp_migrated {
-    group_label: "Contract Measures"
-    description: "Count of EOR contracts migrated to GP for an organization, we utilize the migration date to capture this activity"
-    type: sum
-    sql: ${TABLE}.eor_contracts_gp_migrated ;;
-  }
-
   measure: count_deel_cards_active {
     group_label: "Product Usage Measures"
     description: ""
@@ -646,8 +639,6 @@ view: +fact_organization_daily {
         ${sum_gmv_amount_usd}
       {% elsif fact_organization_kpi_selector._parameter_value == "organizations_active" %}
         ${count_unique_organizations_active}
-      {% elsif fact_organization_kpi_selector._parameter_value == "gp_migrations" %}
-        ${count_eor_contracts_gp_migrated}
       {% elsif fact_organization_kpi_selector._parameter_value == "contracts_active" %}
         ${count_contracts_active_dynamic}
       {% elsif fact_organization_kpi_selector._parameter_value == "equities_created" %}

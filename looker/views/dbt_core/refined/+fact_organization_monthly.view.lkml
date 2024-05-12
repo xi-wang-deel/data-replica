@@ -30,13 +30,6 @@ view: +fact_organization_monthly {
     sql: ${TABLE}.terminations_addressable_executed ;;
   }
 
-  measure: count_eor_contracts_gp_migrated {
-    group_label: "Contract Measures"
-    description: "Count of EOR contracts migrated to GP for an organization, we utilize the migration date to capture this activity"
-    type: sum
-    sql: ${TABLE}.eor_contracts_gp_migrated ;;
-  }
-
   measure: count_addons_active {
     group_label: "Contract Measures"
     description: "Count of contracts with an active Benefits Add-on for an organization"
