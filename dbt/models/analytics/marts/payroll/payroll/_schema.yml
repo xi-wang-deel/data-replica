@@ -416,6 +416,14 @@ models:
         description: |
           {{ doc("fact_payroll_cycles__is_cycle_post_deactivation") }}
 
+      - name: first_g2n_variance_created_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_g2n_variance_created_at") }}
+
+      - name: first_g2n_variance_explained_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_g2n_variance_explained_at") }}          
+
   - name: payroll_packages
     description: |
       Data Owner: Joao Ducatti, Payroll

@@ -384,6 +384,14 @@ The timestamp of the the entity deactivated their payroll setting
 TRUE if the payroll cycle started after the the payroll setting is already deactivated
 {% enddocs %}
 
+{% docs first_g2n_variance_created_at %}
+The timestamp of the first variance created at for that payroll cycle
+{% enddocs %}
+
+{% docs first_g2n_variance_explained_at %}
+The timestamp of the first variance explained at for that payroll cycle
+{% enddocs %}
+
 # payroll_packages
 
 {% docs payroll_packages__gp_gl_template_id %}
