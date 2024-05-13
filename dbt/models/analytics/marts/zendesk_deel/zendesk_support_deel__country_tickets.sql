@@ -18,8 +18,8 @@ with counts as (
             on case
                 when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee')
                     then
-                        d.date >= c.actual_end_date
-                        and (c.actual_end_date is not null)
+                        d.date >= c.created_at
+                        and (c.created_at is not null)
                 else
                     greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
                     and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
