@@ -27,6 +27,9 @@ final as (
         -- IDs
         contracts.contract_id,
         contracts.contract_oid,
+        contracts.eor_contract_id,
+        contracts.eor_employee_contract_id,
+        contracts.eor_employee_contract_oid,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
         contracts.template_id,
@@ -41,6 +44,7 @@ final as (
 
         -- Strings
         contracts.admin_dash_link,
+        contracts.eor_employee_contract_admin_dash_link,
         contracts.name,
         contracts.contract_type_main,
         contracts.contract_type_group,
@@ -70,6 +74,7 @@ final as (
         contracts.seniority_name,
         contracts.seniority_level,
         contracts.contractor_signature,
+        contracts.eor_signature_on_sow,
         -- Numbers
         contracts.national_register_number,
         contracts.contract_po_number,
@@ -77,6 +82,7 @@ final as (
         contracts.days_to_start_bucket,
         contracts.termination_notice_days_group,
         contracts.time_to_countersign,
+        contracts.time_to_countersign_eor_ea,
         contracts.days_to_start,
         contracts.termination_notice_days,
         contracts.withholding_tax_percentage,
@@ -103,6 +109,8 @@ final as (
         contracts.first_sign,
         -- Timestamps
         contracts.contractor_signed_at,
+        contracts.eor_signed_sow_at,
+        contracts.eor_signed_ea_at,
         contracts.ic_contractor_invited_at,
         contracts.additional_information_reviewed_at,
         contracts.latest_misclassification_signal_created_at,
@@ -180,6 +188,7 @@ final as (
         contracts.client_profile_type,
         contracts.client_name,
         contracts.client_signature,
+        contracts.eor_signature_on_ea,
         contracts.client_job_title,
         contracts.client_email,
         contracts.invited_client_email,
