@@ -449,6 +449,7 @@ final as (
         salesforce_accounts.main_poc_territory,
         salesforce_accounts.sf_onboarding_status,
         salesforce_accounts.sf_stage,
+        salesforce_accounts.csm_journey,
         org.eor_early_invoice_currency,
         eaa.engage_apps_active_list,
         org.screening_status,

@@ -815,6 +815,10 @@ models:
       - name: csm
         description: "User name of the CSM agent/team"
 
+      - name: csm_journey
+        description: |
+          {{ doc("base_organization__csm_journey") }}
+
       - name: csm_email
         description: |
           {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}

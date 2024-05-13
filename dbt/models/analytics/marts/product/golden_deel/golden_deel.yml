@@ -90,6 +90,10 @@ models:
         description: |
           {{ doc("int_golden_deel__csm") }}
 
+      - name: csm_journey
+        description: |
+          {{ doc("base_organization__csm_journey") }}
+
       - name: workflows_usage_level
         description: |
           {{ doc("int_golden_deel__workflows_usage_level") }}
