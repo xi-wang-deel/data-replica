@@ -2,7 +2,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
-    tags = ['daily']
+    tags = ['daily'] -- this will be on daily tag for temporarily (~ 1 week)
 ) }}
 
 with
