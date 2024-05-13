@@ -1,13 +1,28 @@
--- stg_deel_public__invoice.sql
+-- stg_deel_public__invoice_test.sql
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'incremental',
     unique_key = 'invoice_id',
+    incremental_strategy = 'merge',
     schema = 'deel_public',
-    tags = ['hourly']
+    tags = ['hourly'],
+    post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
   )
 }}
+
+{%- if is_incremental() -%}
+    {%- set date_query -%}
+        select max(_fivetran_synced) from {{ this }}
+    {% endset %}
+
+    {%- if execute -%}
+        {%- set date_result = run_query(date_query) -%}
+        {%- set max_date = date_result.columns[0].values()[0] -%}
+
+        {{ log("Max Date: " ~ max_date, True) }} -- noqa
+    {% endif %}
+{% endif %}
 
 {% set pull_payment_methods = (
     'stripe_ach',
@@ -144,8 +159,9 @@ with final as (
     from {{ source('deel_public', 'invoice') }}
     where
         true
-        and deleted_at is null
-        and _fivetran_deleted = false
+        {% if is_incremental() %}
+        and _fivetran_synced >= '{{ max_date }}' -- noqa
+        {% endif %}
         and {{ filter_out_test_profile_id('contractor_id') }}
         and {{ filter_out_test_profile_id('user_id') }}
         and {{ filter_out_test_contract_id('contract_id') }}
