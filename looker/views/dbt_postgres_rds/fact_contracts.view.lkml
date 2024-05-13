@@ -311,6 +311,20 @@ view: fact_contracts {
         else 'other' end;;
     }
 
+    dimension_group: completed_at {
+      group_label: "Contract Info"
+      type: time
+      sql: ${TABLE}."ACTUAL_END_DATE" ;;
+      description: "Date of (actual) contract completion"
+    }
+
+    dimension_group: completion_date {
+      group_label: "Contract Info"
+      type: time
+      sql: ${TABLE}."EXPECTED_END_DATE" ;;
+      description: "Date of (estimated) contract completion"
+    }
+
     dimension_group: effective_date {
       group_label: "Contract Info"
       type: time
