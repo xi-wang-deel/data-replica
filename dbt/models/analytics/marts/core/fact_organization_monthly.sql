@@ -53,7 +53,7 @@
 with active_org_date_spine as ( -- import date values (month only) for date spine
     select *
     from {{ ref('int_organization_spine_monthly') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -61,7 +61,7 @@ with active_org_date_spine as ( -- import date values (month only) for date spin
 organization_daily_stats as ( -- import for data points on organization level
     select *
     from {{ ref('fact_organization_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -69,7 +69,7 @@ organization_daily_stats as ( -- import for data points on organization level
 org_rev_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
     select *
     from {{ ref('int_organization_revenue_monthly') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -81,7 +81,7 @@ org_contracts_payable_monthly as ( -- import organization revenue metrics on mon
         business_unit::text as business_unit,
         count(distinct contract_id) as contracts_payable
     from {{ ref('int_contract_payable_monthly') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
     group by 1, 2, 3
@@ -90,7 +90,7 @@ org_contracts_payable_monthly as ( -- import organization revenue metrics on mon
 organization_engage_monthly as (
     select *
     from {{ ref('int_organization_engage_monthly') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -98,7 +98,7 @@ organization_engage_monthly as (
 organization_payments_monthly as (
     select *
     from {{ ref('int_organization_payments_monthly') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -106,7 +106,7 @@ organization_payments_monthly as (
 organization_contracts_monthly as (
     select *
     from {{ ref('int_organization_contracts_monthly') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
