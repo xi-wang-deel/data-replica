@@ -2075,6 +2075,22 @@ models:
         description: |
           {{ doc("dim_eor_contracts__is_probable_fake_quote") }}
 
+      - name: org_first_eor_contract_onboarded_at
+        description: |
+          {{ doc("dim_eor_contracts__org_first_eor_contract_onboarded_at") }}
+
+      - name: is_org_first_eor_contract_onboarded
+        description: |
+          {{ doc("dim_eor_contracts__is_org_first_eor_contract_onboarded") }}
+
+      - name: org_first_eor_contract_created_at
+        description: |
+          {{ doc("dim_eor_contracts__org_first_eor_contract_created_at") }}
+
+      - name: is_org_first_eor_contract_created
+        description: |
+          {{ doc("dim_eor_contracts__is_org_first_eor_contract_created") }}
+
   - name: eor_termination_flows
     description: |
       Data Owner (Ops): Maciej Szturo

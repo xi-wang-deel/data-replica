@@ -2041,6 +2041,22 @@ Total non-recurring (one-off) allowance ever received in contract currency.
 Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate.
 {% enddocs %}
 
+{% docs dim_eor_contracts__org_first_eor_contract_onboarded_at %}
+Timestamp when the contract's organization had its first EOR contract onboarding completed
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_org_first_eor_contract_onboarded %}
+Flag indicating if the contract is its organization's first EOR contract that completed onboarding
+{% enddocs %}
+
+{% docs dim_eor_contracts__org_first_eor_contract_created_at %}
+Timestamp when the contract's organization created its first EOR contract.
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_org_first_eor_contract_created %}
+Flag indicating if the contract is its organization's first EOR contract created.
+{% enddocs %}
+
 ## Organization EOR Deposit Rules
 
 {% docs organization_eor_deposit_rules__eor_deposit_unique_id %}
