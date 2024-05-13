@@ -147,17 +147,17 @@ organization_monthly_agg as (
         sum(odc.gmv_open_amount_usd) as gmv_open_amount_usd,
 
         -- hr
-        count(distinct case when odc.count_custom_data_reports > 0 then 'count_custom_data_reports' end) +
-        count(distinct case when odc.count_custom_fields > 0 then 'count_custom_fields' end) +
-        count(distinct case when odc.count_dashboards > 0 then 'count_dashboards' end) +
-        count(distinct case when odc.count_direct_employees_logged_in > 0 then 'count_direct_employees_logged_in' end) +
-        count(distinct case when odc.count_direct_employees_offboarded > 0 then 'count_direct_employees_offboarded' end) +
-        count(distinct case when odc.count_direct_employees_onboarded > 0 then 'count_direct_employees_onboarded' end) +
-        count(distinct case when odc.count_mass_edits > 0 then 'count_mass_edits' end) +
-        count(distinct case when odc.count_number_of_workers_mass_edited > 0 then 'count_number_of_workers_mass_edited' end) +
-        count(distinct case when odc.count_org_chart > 0 then 'count_org_chart' end) +
-        count(distinct case when odc.count_time_offs > 0 then 'count_time_offs' end) +
-        count(distinct case when odc.count_workflows_used > 0 then 'count_workflows_used' end) as sum_features_used,
+        count(distinct case when odc.count_custom_data_reports > 0 then 'count_custom_data_reports' end)
+        + count(distinct case when odc.count_custom_fields > 0 then 'count_custom_fields' end)
+        + count(distinct case when odc.count_dashboards > 0 then 'count_dashboards' end)
+        + count(distinct case when odc.count_direct_employees_logged_in > 0 then 'count_direct_employees_logged_in' end)
+        + count(distinct case when odc.count_direct_employees_offboarded > 0 then 'count_direct_employees_offboarded' end)
+        + count(distinct case when odc.count_direct_employees_onboarded > 0 then 'count_direct_employees_onboarded' end)
+        + count(distinct case when odc.count_mass_edits > 0 then 'count_mass_edits' end)
+        + count(distinct case when odc.count_number_of_workers_mass_edited > 0 then 'count_number_of_workers_mass_edited' end)
+        + count(distinct case when odc.count_org_chart > 0 then 'count_org_chart' end)
+        + count(distinct case when odc.count_time_offs > 0 then 'count_time_offs' end)
+        + count(distinct case when odc.count_workflows_used > 0 then 'count_workflows_used' end) as sum_features_used,
 
         -- boolean check
         boolor_agg(odc.is_organization_active) as is_organization_active
@@ -233,35 +233,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         rc.arr_usd,
 
         -- hr
-
         oacd.sum_features_used,
-
-        -- CLV 12m
-        round(rc.mrr_trailing_12m, 2) as mrr_trailing_12m,
-        -- NRR 1m, 3m, 12m
-        round(rc.mrr_prev_1m, 2) as mrr_prev_1m,
-        round(rc.mrr_qual_1m, 2) as mrr_qual_1m,
-        round(rc.mrr_prev_3m, 2) as mrr_prev_3m,
-        round(rc.mrr_qual_3m, 2) as mrr_qual_3m,
-        round(rc.mrr_prev_12m, 2) as mrr_prev_12m,
-        round(rc.mrr_qual_12m, 2) as mrr_qual_12m,
-        -- organization retention & churn
-        rc.is_organization_qual_1m,
-        rc.is_organization_retained_1m,
-        rc.is_organization_churn_1m,
-        rc.is_organization_new_1m,
-        rc.is_organization_qual_3m,
-        rc.is_organization_retained_3m,
-        rc.is_organization_churn_3m,
-        rc.is_organization_new_3m,
-        rc.is_organization_qual_12m,
-        rc.is_organization_retained_12m,
-        rc.is_organization_churn_12m,
-        rc.is_organization_new_12m,
-
-        rc.is_organization_new_or_returning_1m,
-        rc.is_organization_new_or_returning_3m,
-        rc.is_organization_new_or_returning_12m,
 
         rc.contracts_revenue_contributing > 0 as is_organization_revenue_contributing,
         oacd.is_organization_active
