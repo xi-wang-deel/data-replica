@@ -45,7 +45,7 @@ with final as (
         -- Timestamps
         variance_created_at,
         variance_updated_at,
-        variance_explained_at,
+        variance_explanation_created_at,
         variance_automated_reason_created_at,
         variance_reason_created_at
 

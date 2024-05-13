@@ -1319,7 +1319,7 @@ Creation date of the automated explanation
 Auto explanation has been proposed for the variance
 {% enddocs %}
 
-{% docs fact_g2n_report_item_variances__variance_explained_at %}
+{% docs fact_g2n_report_item_variances__variance_explanation_created_at %}
 Explanation (non automated) creation date 
 {% enddocs %}
 
