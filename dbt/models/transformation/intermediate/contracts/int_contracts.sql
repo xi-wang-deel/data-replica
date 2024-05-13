@@ -584,6 +584,7 @@ final as (
         iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'shield', true, false)) as is_shielded,
         et.is_hourly_compensation,
 
+
         -- Dates
         contracts.signed_completion_date,
         contracts.effective_date,
