@@ -1,7 +1,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'success'
+    schema = 'success',
     tags = ['adhoc']
 ) }}
 
