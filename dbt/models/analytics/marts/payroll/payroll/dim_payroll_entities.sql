@@ -38,16 +38,6 @@ active_entities as (
         and date = current_date - 1
 ),
 
-g2n_variance_rollout as (
-    select
-        pe.payroll_legal_entity_id,
-        min(g2nv.created_at) as first_g2n_variance_created_at
-    from {{ ref('stg_deel_public__g2n_report_items_variances') }} as g2nv
-        inner join {{ ref('int_payroll_events') }} as pe
-            on g2nv.payroll_event_id = pe.payroll_event_id
-    group by 1
-),
-
 final as (
     select
         -- IDs
@@ -70,7 +60,6 @@ final as (
         payment_method_update.switched_to_deel_payment_date,
 
         -- Timestamps
-        g.first_g2n_variance_created_at,
         entities.created_at,
         entities.updated_at
 
@@ -81,8 +70,6 @@ final as (
             on entity_settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
         left join payment_method_update
             on entity_settings.payroll_legal_entity_id = payment_method_update.legal_entity_id
-        left join g2n_variance_rollout as g
-            on entity_settings.payroll_legal_entity_id = g.payroll_legal_entity_id
 )
 
 select *

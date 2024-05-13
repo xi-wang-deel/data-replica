@@ -1369,10 +1369,6 @@ Payment method for the entity last payroll cycle. The payment method can be chan
 Entity creation timestamp
 {% enddocs %}
 
-{% docs dim_payroll_entities__first_g2n_variance_created_at %}
-Date of first G2N variance record
-{% enddocs %}
-
 {% docs dim_payroll_entities__switched_to_deel_payment_date %}
 Date of payment switch from SELF to DEEL
 {% enddocs %}

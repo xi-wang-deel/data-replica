@@ -1271,10 +1271,6 @@ models:
         description: |
           {{ doc("dim_payroll_entities__created_at") }}
 
-      - name: first_g2n_variance_created_at
-        description: |
-          {{ doc("dim_payroll_entities__first_g2n_variance_created_at") }}
-
       - name: switched_to_deel_payment_date
         description: |
           {{ doc("dim_payroll_entities__switched_to_deel_payment_date") }}
