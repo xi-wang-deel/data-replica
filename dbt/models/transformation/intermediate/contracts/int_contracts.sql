@@ -575,14 +575,17 @@ final as (
         iff(contract_first_version.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
         iff(contract_first_version.end_date_on_creation is not null, true, false) as has_end_date_on_creation,
         iff(ms.contract_id is not null, true, false) as has_misclassification_signal,
-        iff(addons.is_active and addons.product_type = 'nda', true, false) as has_nda_active,
-        iff(addons.is_active and addons.product_type = 'dpa', true, false) as has_dpa_active,
-        iff(addons.is_active and addons.product_type = 'hofy', true, false) as has_hofy_active,
-        iff(addons.is_active and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
-        iff(addons.is_active and addons.product_type = 'we_work', true, false) as has_wework_active,
-        iff(addons.is_active and addons.product_type = 'provided_equipment', true, false) as has_provided_equipment_active,
-        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'shield', true, false)) as is_shielded,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'nda', true, false)) as has_nda_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'dpa', true, false)) as has_dpa_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'hofy', true, false)) as has_hofy_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'travel_insurance', true, false))
+            as has_travel_insurance_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'we_work', true, false)) as has_wework_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'provided_equipment', true, false))
+            as has_provided_equipment_active,
+        shield_contracts.contract_id is not null as is_shielded,
         et.is_hourly_compensation,
+   
 
         -- Dates
         contracts.signed_completion_date,
@@ -724,7 +727,7 @@ final as (
         msa.msa_unique_key,
         msa.msa_contract_id,
         -- To Do: Deprecate shield_msa_contract_id. Keeping it for now in case it is still used.
-        iff(msa.msa_type = 'shield_msa', msa.msa_contract_id, null) as shield_msa_contract_id,
+        shield_aggreements.msa_contract_id as shield_msa_contract_id,
         msa.msa_document_id,
         msa.msa_type,
         msa.msa_admin_dash_link,
@@ -851,6 +854,10 @@ final as (
             on
                 contracts.contract_id = et.contract_id
                 and et.is_active_employment_term
+        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
+            on contracts.contract_id = shield_contracts.contract_id
+        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
+            on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
 )
 
 select *

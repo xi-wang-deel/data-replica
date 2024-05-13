@@ -167,16 +167,6 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, sum_gmv_open_amount_usd]
   }
 
-  measure: sum_gmv_amount_usd_new {
-    group_label: "GMV Measures"
-    description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open; Only considering organization where organization_custom_new_status = 'new'"
-    type: sum
-    filters: [organization_custom_new_status: "new"]
-    value_format_name: currency_value_format
-    sql: ${TABLE}.gmv_amount_usd ;;
-    drill_fields: [detail*, sum_gmv_amount_usd_new]
-  }
-
   measure: sum_revenue_usd {
     group_label: "Revenue Measures"
     description: "Sum of revenue recognized for an organization"
@@ -184,16 +174,6 @@ view: +fact_organization_monthly {
     value_format_name: currency_value_format
     sql: ${TABLE}.revenue_usd ;;
     drill_fields: [detail*, sum_revenue_usd]
-  }
-
-  measure: sum_revenue_usd_new {
-    group_label: "Revenue Measures"
-    description: "Sum of revenue recognized for an organization; Only considering organization where organization_custom_new_status = 'new'"
-    type: sum
-    filters: [organization_custom_new_status: "new"]
-    value_format_name: currency_value_format
-    sql: ${TABLE}.revenue_usd ;;
-    drill_fields: [detail*, sum_revenue_usd_new]
   }
 
   measure: sum_mrr_usd {
@@ -205,16 +185,6 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, sum_mrr_usd]
   }
 
-  measure: sum_mrr_new {
-    group_label: "Revenue Measures"
-    description: "Sum of MRR recognized for an organization, revenue where is_mrr = true; Only considering organization where organization_custom_new_status = 'new'"
-    type: sum
-    filters: [organization_custom_new_status: "new"]
-    value_format_name: currency_value_format
-    sql: ${TABLE}.mrr_usd ;;
-    drill_fields: [detail*, sum_mrr_new]
-  }
-
   measure: sum_arr_usd {
     group_label: "Revenue Measures"
     description: "Sum of ARR recognized for an organization, revenue where is_arr = true and multiplied by 12"
@@ -222,16 +192,6 @@ view: +fact_organization_monthly {
     value_format_name: currency_value_format
     sql: ${TABLE}.arr_usd ;;
     drill_fields: [detail*, sum_arr_usd]
-  }
-
-  measure: sum_arr_usd_new {
-    group_label: "Revenue Measures"
-    description: "Sum of ARR recognized for an organization, revenue where is_arr = true and multiplied by 12; Only considering organization where organization_custom_new_status = 'new'"
-    type: sum
-    filters: [organization_custom_new_status: "new"]
-    value_format_name: currency_value_format
-    sql: ${TABLE}.arr_usd ;;
-    drill_fields: [detail*, sum_arr_usd_new]
   }
 
   measure: count_organizations_revenue_contributing {
@@ -250,15 +210,6 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, count_contracts_revenue_contributing]
   }
 
-  measure: count_contracts_revenue_contributing_new {
-    group_label: "Revenue Measures"
-    description: "Sum of contracts that generated revenue above $0 in a given month; Only considering organization where organization_custom_new_status = 'new'"
-    type: sum
-    filters: [organization_custom_new_status: "new"]
-    sql: ${TABLE}.contracts_revenue_contributing ;;
-    drill_fields: [detail*, count_contracts_revenue_contributing]
-  }
-
   measure: count_orgs_active {
     group_label: "Organization Measures"
     description: "Count of organizations that had either revenue above $0 or an active contract - counted per month"
@@ -266,15 +217,6 @@ view: +fact_organization_monthly {
     type: count_distinct
     sql: ${organization_id} ;;
     drill_fields: [detail*, count_orgs_active]
-  }
-
-  measure: count_orgs_new {
-    group_label: "Organization Measures"
-    description: "Count of organizations that are currently within the first 3 months of revenue"
-    filters: [organization_custom_new_status: "Yes"]
-    type: count_distinct
-    sql: ${organization_id} ;;
-    drill_fields: [detail*, count_orgs_new]
   }
 
   measure: count_orgs_active_contracts {
