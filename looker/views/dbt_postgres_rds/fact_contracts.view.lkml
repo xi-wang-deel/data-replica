@@ -1785,7 +1785,7 @@ view: fact_contracts {
         effective_date_time,
         client_signed_time,
         contractor_signed_time,
-        completed_at_time,
+        completed_at_time
       ]
     }
 
