@@ -568,13 +568,6 @@ view: fact_contracts {
       description: "Boolean flag (true/false) to identify if contract is latest contract"
     }
 
-    dimension: may_have_equity {
-      group_label: "Addon/Feature"
-      type: string
-      sql: ${TABLE}."MAY_HAVE_EQUITY" ;;
-      description: "Boolean flag to identify if contract could have equity"
-    }
-
     dimension: description {
       group_label: "Contract Info"
       type: string
@@ -831,9 +824,9 @@ view: fact_contracts {
     }
 
     dimension: is_eligible_for_advance {
-      group_label: "Addon/Feature"
+      group_label: "Worker"
       type: yesno
-      sql: ${TABLE}."IS_ELIGIBLE_FOR_ADVANCE" ;;
+      sql: ${TABLE}.is_eligible_for_advance ;;
       description: "True if contractor is eligible for deel advance"
     }
 
@@ -1443,11 +1436,32 @@ view: fact_contracts {
     description: "Freetext description for termination"
   }
 
+  dimension: termination_id {
+    group_label: "Contract Terminations"
+    type: number
+    sql: ${TABLE}.termination_id ;;
+    description: "Termination id"
+  }
+
+  dimension: termination_reason_id {
+    group_label: "Contract Terminations"
+    type: number
+    sql: ${TABLE}.termination_reason_id ;;
+    description: "Id of the termination reason. Doesn't exist for eor contracts."
+  }
+
   dimension: termination_reason {
     group_label: "Contract Terminations"
     type: string
     sql: ${TABLE}.termination_reason ;;
     description: "name of termination reason"
+  }
+
+  dimension: termination_type {
+    group_label: "Contract Terminations"
+    type: string
+    sql: ${TABLE}.termination_type ;;
+    description: "Type of the termination"
   }
 
   dimension_group: termination_created_at {
@@ -1480,6 +1494,148 @@ view: fact_contracts {
     ]
     sql: ${TABLE}.termination_updated_at ;;
     description: "Timestamp for the termination update"
+  }
+
+  dimension: ic_termination_initiated_by_side {
+    group_label: "Contract Terminations"
+    type: string
+    sql: ${TABLE}.ic_termination_initiated_by_side ;;
+    description: "CONTRACTOR | CLIENT - side who initiate termination"
+  }
+
+  dimension_group: ic_termination_letter_created_at {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ic_termination_letter_created_at ;;
+    description: "timestamp for the creation of the termination letter"
+  }
+
+  dimension_group: ic_termination_letter_signed_at {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ic_termination_letter_signed_at ;;
+    description: "timestamp for both parties signing the termination letter"
+  }
+
+  dimension_group: ic_termination_letter_client_signed_at {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ic_termination_letter_client_signed_at ;;
+    description: "timestamp for the client signing the termination letter"
+  }
+
+  dimension_group: ic_termination_letter_worker_signed_at {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ic_termination_letter_worker_signed_at ;;
+    description: "timestamp for the worker signing the termination letter"
+  }
+
+  dimension_group: hris_termination_effective_from {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_termination_effective_from ;;
+    description: "termination date"
+  }
+
+  dimension_group: hris_termination_desired_end_date {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_termination_desired_end_date ;;
+    description: "desired end date"
+  }
+
+  dimension_group: hris_termination_last_date_of_work {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_termination_last_date_of_work ;;
+    description: "date of the last work day"
+  }
+
+  dimension_group: hris_termination_client_confirmed_at {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_termination_client_confirmed_at ;;
+    description: "Datetime when client confirmed contract termination. Action = 'CLIENT_CONFIRMED'"
+  }
+
+  dimension: hris_termination_status {
+    group_label: "Contract Terminations"
+    type: string
+    sql: ${TABLE}.hris_termination_status ;;
+    description: "HRIS Termination Status"
   }
 
   dimension: contract_id_next {
@@ -2121,14 +2277,15 @@ view: fact_contracts {
       drill_fields: [detail*]
     }
 
-    measure: count_eligible_workers_for_advance {
-      group_label: "Worker Info measures"
-      type: count_distinct
-      sql: ${worker_profile_id} ;;
-      drill_fields: [detail*]
-      filters: [is_eligible_for_advance: "yes"]
-      description: "The number of workers eligible for deel advance"
-    }
+    # measure: count_eligible_workers_for_advance {
+    #   group_label: "Worker Info measures"
+    #   type: count_distinct
+    #   sql: ${worker_profile_id} ;;
+    #   drill_fields: [detail*]
+    #   filters: [is_eligible_for_advance: "yes"]
+    #   description: "The number of workers eligible for deel advance"
+    # }
+
 
     measure: count_i9_section_2_approved {
       type: count

@@ -384,6 +384,14 @@ The timestamp of the the entity deactivated their payroll setting
 TRUE if the payroll cycle started after the the payroll setting is already deactivated
 {% enddocs %}
 
+{% docs fact_payroll_cycles__first_g2n_variance_created_at %}
+The timestamp of the first variance created at for that payroll cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__first_g2n_variance_explained_at %}
+The timestamp of the first variance explained at for that payroll cycle
+{% enddocs %}
+
 # payroll_packages
 
 {% docs payroll_packages__gp_gl_template_id %}
@@ -1256,7 +1264,7 @@ Variance's label
 {% enddocs %}
 
 {% docs fact_g2n_report_item_variances__variance_percentual_difference %}
-Variance purcentual difference
+Variance percentual difference
 {% enddocs %}
 
 {% docs fact_g2n_report_item_variances__variance_reason_default_note %}
@@ -1304,11 +1312,15 @@ Confidence of the model for automated explanations
 {% enddocs %}
 
 {% docs fact_g2n_report_item_variances__variance_automated_reason_created_at %}
-Confidence of the model for automated explanations
+Creation date of the automated explanation
 {% enddocs %}
 
 {% docs fact_g2n_report_item_variances__has_auto_prepopulated_reason %}
 Auto explanation has been proposed for the variance
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_explanation_created_at %}
+Explanation (non automated) creation date 
 {% enddocs %}
 
 # dim_payroll_entities
@@ -1355,10 +1367,6 @@ Payment method for the entity last payroll cycle. The payment method can be chan
 
 {% docs dim_payroll_entities__created_at %}
 Entity creation timestamp
-{% enddocs %}
-
-{% docs dim_payroll_entities__first_g2n_variance_created_at %}
-Date of first G2N variance record
 {% enddocs %}
 
 {% docs dim_payroll_entities__switched_to_deel_payment_date %}

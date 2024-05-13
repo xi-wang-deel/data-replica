@@ -110,6 +110,10 @@ models:
 
       - name: is_paired_margin_model
         description: |
+          {{ doc("contractor_balances__is_payin_card") }}
+
+      - name: is_paired_margin_model
+        description: |
           {{ doc("contractor_balances__is_paired_margin_model") }}
 
       - name: is_paired_transaction
@@ -479,6 +483,10 @@ models:
       - name: issued_at
         description: |
           {{ doc("fintech_margin_payin__issued_at") }}
+
+      - name: shield_invoice_paid_at
+        description: |
+          {{ doc("fintech_margin_payin__shield_invoice_paid_at") }}                    
 
       - name: reconciled_at
         description: |

@@ -36,7 +36,7 @@ invoice_data_orgs as (
 signup_and_onboarding_completed_at as (
     select
         organization_id,
-        max(case when current_step = upper('profile_completed') then current_step_completed_datetime end) as signup_completed_datetime,
+        max(case when current_step = upper('first_profile_completed') then current_step_completed_datetime end) as signup_completed_datetime,
         max(case when current_step = upper('onboarding_completed') then current_step_completed_datetime end) as onboarding_completed_datetime,
         datediff(minute, signup_completed_datetime, onboarding_completed_datetime) as minutes_in_onboarding
     from dim_signup_and_onboarding_steps_organizations
@@ -46,7 +46,7 @@ signup_and_onboarding_completed_at as (
 completed_signup_but_no_onboarding_started as (
     select
         organization_id,
-        count(case when current_step = upper('profile_completed') then current_step end) as signup_completed,
+        count(case when current_step = upper('first_profile_completed') then current_step end) as signup_completed,
         count(case when signup_or_onboarding_step = 'onboarding_step' then current_step end) as onboarding_steps,
         true as completed_signup_no_onboarding_started
     from dim_signup_and_onboarding_steps_organizations
@@ -127,11 +127,17 @@ final as (
     -- removing orgs with deel client accounts (not created by a deel user and test accounts)
     where
         dso.organization_id not in (select organization_id from remove_orgs_with_deel_accounts)
-        -- removing orgs with signup completed but no onboarding started, ~4000
-        and (
+        -- removing orgs with signup not completed but onboarding is completed from before 2023, ~4000
+        and not (
             soc.signup_completed_datetime is null
             and soc.onboarding_completed_datetime is not null
             and soc.onboarding_completed_datetime < '2023-01-01'
+        )
+        -- removing orgs with first paid invoice before 2023 and no onboarding completed, ~900
+        and not (
+            ido.first_paid_invoice_at is not null
+            and soc.onboarding_completed_datetime is null
+            and ido.first_paid_invoice_at < '2023-01-01'
         )
 )
 

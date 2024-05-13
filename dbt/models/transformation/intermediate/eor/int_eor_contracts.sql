@@ -158,7 +158,8 @@ pivoted_onboarding_steps as (
         max(case when name = 'sign_contract' then status end) as step_sign_contract,
         max(case when name = 'sign_up' then status end) as step_sign_up,
         min(case when name = 'sign_up' and status = 'done' then created_at end) as step_signup_at,
-        max(case when name = 'signing_bonus' then status end) as step_signing_bonus
+        max(case when name = 'signing_bonus' then status end) as step_signing_bonus,
+        max(case when name = 'verify_your_identity' then status end) as step_verify_your_identity
     from {{ ref('stg_deel_public__employee_onboarding_steps') }}
     group by 1
 ),
@@ -604,6 +605,7 @@ final as (
         pos.step_sign_up,
         pos.step_signup_at,
         pos.step_signing_bonus,
+        pos.step_verify_your_identity,
 
         -- Adjustment Requests
         iff(eoradj.adjustments_needing_approval > 0, true, false) as has_adjs_to_approve,
@@ -933,6 +935,7 @@ select
     step_sign_contract,
     step_sign_up,
     step_signing_bonus,
+    step_verify_your_identity,
     proof_of_work_status,
     severance_accrual_status,
     hiring_objective,

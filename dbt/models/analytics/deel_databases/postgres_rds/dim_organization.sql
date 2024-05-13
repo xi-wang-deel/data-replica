@@ -279,6 +279,7 @@ final as (
         base_organization.main_poc_territory,
         base_organization.sf_onboarding_status,
         base_organization.sf_stage,
+        base_organization.csm_journey,
         base_organization.netx_description,
         base_organization.netx_type,
         base_organization.netx_status,

@@ -873,6 +873,14 @@ view: salesforce_opportunities {
     value_format_name: usd
   }
 
+  measure: mrr_per_sqo {
+    label: "MRR per SQO"
+    group_label: "MRR per SQO"
+    type: number
+    sql:${expected_mrr} / nullif(${num_sales_qualified_opportunities}, 0)   ;;
+    value_format_name: usd
+  }
+
 
   measure: quote_discount {
     group_label: "ARR/Forecasts"

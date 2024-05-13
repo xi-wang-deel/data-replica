@@ -281,6 +281,18 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_agent_empathy_score") }}
 
+      - name: csat_answer1
+        description: |
+          {{ doc("zendesk_support_deel_tickets__csat_answer1") }}
+
+      - name: csat_answer2
+        description: |
+          {{ doc("zendesk_support_deel_tickets__csat_answer2") }}
+
+      - name: csat_additional_feedback
+        description: |
+          {{ doc("zendesk_support_deel_tickets__csat_additional_feedback") }}
+
       - name: custom_manager_involved
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_manager_involved") }}

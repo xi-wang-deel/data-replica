@@ -79,21 +79,10 @@ field_option as (
 issue as (
     select
         issue_id,
-        key,
+        issue_key,
         issue_type,
-        project
-    from {{ ref('stg_jira_deel__issue') }}
-    where _fivetran_deleted = false
-),
-
-project as (
-    select *
-    from {{ ref('stg_jira_deel__project') }}
-),
-
-issue_type as (
-    select *
-    from {{ ref('stg_jira_deel__issue_type') }}
+        project_key
+    from {{ ref('base_jira_deel__issues') }}
 ),
 
 issue_domain as (
@@ -150,45 +139,20 @@ sop_l2_escalation_subcategory as (
 issues as (
     select
         ji.issue_id,
-        ji.key as issue_key,
-        pr.key as project_key,
-        it.issue_type,
+        ji.issue_key,
+        ji.project_key,
+        ji.issue_type,
         ido.issue_domain,
-        l2sub.l2_and_l3_main_or_sub_category
+        l2sub.l2_and_l3_main_or_sub_category,
+        iff(ji.project_key = 'OSHD', 'OSHD', 'INTSD') as project_key_category
 
     from -- noqa: PRS
         issue as ji
-        left join project as pr
-            on ji.project = pr.id
-        left join issue_type as it
-            on ji.issue_type = it.id
         left join issue_domain as ido
             on ji.issue_id = ido.issue_id
         left join sop_l2_escalation_subcategory as l2sub
             on ji.issue_id = l2sub.issue_id
-    where pr.key = 'OSHD'
-),
-
-intsd_issues as (
-    select
-        ji.issue_id,
-        ji.key as issue_key,
-        pr.key as project_key,
-        it.issue_type,
-        ido.issue_domain,
-        l2sub.l2_and_l3_main_or_sub_category
-
-    from -- noqa: PRS
-        issue as ji
-        left join project as pr
-            on ji.project = pr.id
-        left join issue_type as it
-            on ji.issue_type = it.id
-        left join issue_domain as ido
-            on ji.issue_id = ido.issue_id
-        left join sop_l2_escalation_subcategory as l2sub
-            on ji.issue_id = l2sub.issue_id
-    where pr.key = 'INTSD'
+    where ji.project_key in ('OSHD', 'INTSD')
 ),
 
 active_issue_field_history_fields as ( --active_issue_field_history
@@ -228,7 +192,9 @@ payin_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
 ),
 
 payout_oshd_tier as (
@@ -269,7 +235,9 @@ payout_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
 ),
 
 updated_oshd_tiers as (
@@ -320,6 +288,7 @@ updated_oshd_tiers as (
         issues as i
         left join active_issue_field_history_fields as aifhf ---
             on i.issue_id = aifhf.issue_id
+    where i.project_key_category = 'OSHD'
 ),
 
 deel_card_oshd_tier as (
@@ -341,7 +310,9 @@ deel_card_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
 ),
 
 deel_advance_oshd_tier as (
@@ -363,7 +334,9 @@ deel_advance_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
 ),
 
 onboarding_oshd_tier as (
@@ -527,7 +500,9 @@ onboarding_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
 ),
 
 platform_oshd_tier as (
@@ -691,7 +666,9 @@ platform_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
 ),
 
 contracts_core_oshd_tier as (
@@ -840,7 +817,9 @@ contracts_core_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
         left join active_issue_field_history_fields as aifhf
             on i.issue_id = aifhf.issue_id
 ),
@@ -907,7 +886,9 @@ extra_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
         left join active_issue_field_history_fields as aifhf
             on i.issue_id = aifhf.issue_id
 ),
@@ -952,7 +933,9 @@ shield_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
         left join active_issue_field_history_fields as aifhf
             on i.issue_id = aifhf.issue_id
 ),
@@ -963,7 +946,7 @@ integrations_oshd_tier as (
         -- Here, TIER 3 should take precedence (for OSHD tickets) as per Guilherme Viana
         coalesce(
             -- TIER 2 definitions (for INTSD):
-            case when (ii.issue_type = 'TechOps - Integrations') then 'Tier 2' end,
+            case when (i.issue_type = 'TechOps - Integrations') then 'Tier 2' end,
             -- TIER 3 definition:
             case
                 when (i.issue_type = 'TechOps - Integrations' and th.team_handling in ('Integrations Team')) or th.team = 'Integrations' then 'Tier 3'
@@ -979,9 +962,7 @@ integrations_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
-        left join intsd_issues as ii
-            on th.issue_id = ii.issue_id
+            on th.issue_id = i.issue_id --both OSHD & INTSD
 ),
 
 api_oshd_tier as (
@@ -1000,7 +981,9 @@ api_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
 ),
 
 eor_oshd_tier as (
@@ -1139,7 +1122,9 @@ eor_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
 ),
 
 verification_oshd_tier as (
@@ -1158,7 +1143,9 @@ verification_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
 ),
 
 documents_oshd_tier as (
@@ -1177,14 +1164,9 @@ documents_oshd_tier as (
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
-),
-
--- This CTE unions OSHD and INTSD issues
-unioned_issues as (
-    select * from issues
-    union all
-    select * from intsd_issues
+            on
+                th.issue_id = i.issue_id
+                and i.project_key_category = 'OSHD'
 ),
 
 combine as (
@@ -1267,7 +1249,7 @@ combine as (
         -- Documents
         dot.documents_oshd_tier
     from
-        unioned_issues as ilsp
+        issues as ilsp
         left join payin_oshd_tier as piot
             on ilsp.issue_id = piot.issue_id
         left join updated_oshd_tiers as uot

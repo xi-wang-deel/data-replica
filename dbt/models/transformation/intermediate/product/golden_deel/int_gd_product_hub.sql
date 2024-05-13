@@ -38,6 +38,7 @@ products_per_organization as (
         org.company_segment,
         org.account_csm_segment,
         org.csm,
+        org.csm_journey,
         org.industry,
         org.is_churn as is_organization_churned,
 
@@ -507,6 +508,7 @@ aggregates as (
         org.company_segment,
         org.account_csm_segment,
         org.csm,
+        org.csm_journey,
         org.industry,
         org.is_organization_churned,
         org.total_active_contracts,
@@ -829,6 +831,7 @@ final as (
         account_csm_segment,
         industry,
         csm,
+        csm_journey,
 
         workflows_usage_level,
         org_chart_usage_level,

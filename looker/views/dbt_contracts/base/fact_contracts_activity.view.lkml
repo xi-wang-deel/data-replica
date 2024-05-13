@@ -646,7 +646,7 @@ view: fact_contracts_activity {
     }
 
     dimension: annual_salary_usd {
-      type: string
+      type: number
       group_label: "Payments/Salary"
       sql: ${TABLE}.annualized_compensation_estimated_usd ;;
       description: "Annual salary in USD"

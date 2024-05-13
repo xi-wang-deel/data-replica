@@ -141,6 +141,7 @@ def prep_copy_file(
     archive: bool = True,
     do_truncate=True,
     add_column_quotes=False,
+    destination_table: str = None,
 ):
     # Remove the default after rebooking airflow
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
@@ -152,7 +153,9 @@ def prep_copy_file(
         s3.stage(file_path)
 
         filename = os.path.basename(file_path)
-        table_name = filename.replace(".csv", "")
+        table_name = (
+            destination_table if destination_table else filename.replace(".csv", "")
+        )
         headers = get_csv_headers(file_path, add_column_quotes=add_column_quotes)
         s3_stage = "s3_stage"
         sql_truncate = (

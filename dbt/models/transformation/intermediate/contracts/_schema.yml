@@ -307,10 +307,6 @@ models:
         description: |
           {{ doc("int_contracts__is_latest_contract_for_worker") }}
 
-      - name: may_have_equity
-        description: |
-          {{ doc("stg_deel_public__contract__may_have_equity") }}
-
       - name: has_work_visa
         description: |
           {{ doc("int_contracts__has_work_visa") }}
@@ -334,10 +330,6 @@ models:
       - name: has_pending_ws
         description: |
           {{ doc("int_contracts__has_pending_ws") }}
-
-      - name: is_eligible_for_advance
-        description: |
-          {{ doc("int_contracts__is_eligible_for_advance") }}
 
       - name: has_work_submitted_payg
         description: |
@@ -809,6 +801,38 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
 
+      - name: eor_employee_contract_id
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_id") }}
+
+      - name: eor_employee_contract_oid
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_oid") }}
+
+      - name: eor_employee_contract_admin_dash_link
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_admin_dash_link") }}
+
+      - name: eor_signature_on_ea
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signature_on_ea") }}
+
+      - name: eor_signature_on_sow
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signature_on_sow") }}
+
+      - name: time_to_countersign_eor_ea
+        description: |
+          {{ doc("int_eor_contract_mapping__time_to_countersign_eor_ea") }}
+
+      - name: eor_signed_sow_at
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signed_sow_at") }}
+
+      - name: eor_signed_ea_at
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signed_ea_at") }}
+
       - name: msa_unique_key
         description: |
           {{ doc("int_contract_msa__msa_unique_key") }}
@@ -848,6 +872,7 @@ models:
       - name: msa_updated_at
         description: |
           {{ doc("int_contract_msa__msa_updated_at") }}
+
 
   - name: int_ic_contract_terminations
     description: |
@@ -2324,3 +2349,298 @@ models:
       - name: worker_name
         description: |
           {{ doc("int_fake_contracts__worker_name") }}
+
+  - name: int_eor_contract_mapping
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: 
+
+      This model is for consolidating EOR contract data into one row per contract.
+      In the source table (public.contract), each EOR contract exists in two rows: One with contract_type = 'employee' and the other with contract_type = 'eor'.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: eor_employee_contract_id
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_id") }}
+
+      - name: eor_employee_contract_oid
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_oid") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_legal_entity_id") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_profile_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
+
+      - name: creator_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__creator_profile_id") }}
+
+      - name: custom_template_id
+        description: |
+          {{ doc("stg_deel_public__contract__custom_template_id") }}
+
+      - name: eor_team_id
+        description: |
+          {{ doc("stg_deel_public__contract__eor_team_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__hris_profile_id") }}
+
+      - name: job_title_id
+        description: |
+          {{ doc("stg_deel_public__contract__job_title_id") }}
+
+      - name: seniority_id
+        description: |
+          {{ doc("stg_deel_public__contract__seniority_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__contract__team_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_public__contract__template_id") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("stg_deel_public__contract__admin_dash_link") }}
+
+      - name: eor_employee_contract_admin_dash_link
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_admin_dash_link") }}
+
+      - name: approves
+        description: |
+          {{ doc("stg_deel_public__contract__approves") }}
+
+      - name: attachment
+        description: |
+          {{ doc("stg_deel_public__contract__attachment") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public__contract__client_signature") }}
+
+      - name: eor_signature_on_ea
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signature_on_ea") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signature") }}
+
+      - name: eor_signature_on_sow
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signature_on_sow") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__contract__country") }}
+
+      - name: country_specific_check_items_done
+        description: |
+          {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__contract__currency") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_public__contract__data") }}
+
+      - name: days_to_start
+        description: |
+          {{ doc("stg_deel_public__contract__days_to_start") }}
+
+      - name: days_to_start_bucket
+        description: |
+          {{ doc("stg_deel_public__contract__days_to_start_bucket") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__contract__description") }}
+
+      - name: first_sign
+        description: |
+          {{ doc("stg_deel_public__contract__first_sign") }}
+
+      - name: gender
+        description: |
+          {{ doc("stg_deel_public__contract__gender") }}
+
+      - name: has_required_docs
+        description: |
+          {{ doc("stg_deel_public__contract__has_required_docs") }}
+
+      - name: invited_client_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_client_email") }}
+
+      - name: invited_contractor_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_contractor_email") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("stg_deel_public__contract__is_active_now") }}
+
+      - name: is_contractor_invited
+        description: |
+          {{ doc("stg_deel_public__contract__is_contractor_invited") }}
+
+      - name: is_main_income
+        description: |
+          {{ doc("stg_deel_public__contract__is_main_income") }}
+
+      - name: job_title_name
+        description: |
+          {{ doc("stg_deel_public__contract__job_title_name") }}
+
+      - name: may_have_equity
+        description: |
+          {{ doc("stg_deel_public__contract__may_have_equity") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__contract__name") }}
+
+      - name: national_register_number
+        description: |
+          {{ doc("stg_deel_public__contract__national_register_number") }}
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_public__contract__note") }}
+
+      - name: pdf
+        description: |
+          {{ doc("stg_deel_public__contract__pdf") }}
+
+      - name: special_clause
+        description: |
+          {{ doc("stg_deel_public__contract__special_clause") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_public__contract__state") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: termination_notice_days
+        description: |
+          {{ doc("stg_deel_public__contract__termination_notice_days") }}
+
+      - name: termination_notice_days_group
+        description: |
+          {{ doc("stg_deel_public__contract__termination_notice_days_group") }}
+
+      - name: time_to_countersign
+        description: |
+          {{ doc("stg_deel_public__contract__time_to_countersign") }}
+
+      - name: time_to_countersign_eor_ea
+        description: |
+          {{ doc("int_eor_contract_mapping__time_to_countersign_eor_ea") }}
+
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public__contract__timezone") }}
+
+      - name: who_reports
+        description: |
+          {{ doc("stg_deel_public__contract__who_reports") }}
+
+      - name: withholding_tax_percentage
+        description: |
+          {{ doc("stg_deel_public__contract__withholding_tax_percentage") }}
+
+      - name: additional_information_reviewed_at
+        description: |
+          {{ doc("stg_deel_public__contract__additional_information_reviewed_at") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_deel_public__contract__client_signed_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__contract__completed_at") }}
+
+      - name: completion_date
+        description: |
+          {{ doc("stg_deel_public__contract__completion_date") }}
+
+      - name: contractor_signed_at
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signed_at") }}
+
+      - name: eor_signed_sow_at
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signed_sow_at") }}
+
+      - name: eor_signed_ea_at
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signed_ea_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_public__contract__effective_date") }}
+
+      - name: initial_effective_date
+        description: |
+          {{ doc("stg_deel_public__contract__initial_effective_date") }}
+
+      - name: signed_completion_date
+        description: |
+          {{ doc("stg_deel_public__contract__signed_completion_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__contract__updated_at") }}
+
+      - name: is_paid_outside_of_deel
+        description: |
+          {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}

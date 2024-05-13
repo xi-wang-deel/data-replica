@@ -1,5 +1,5 @@
 - name: test_send_query_results
-  owner: Martin
+  owner: Martin Wanjiru
   type: send_query_results
   schedule_interval: '@weekly'
   channel: C06E8Q1SF1R
@@ -8,7 +8,7 @@
   slack_users_column: slack_user_id
 
 - name: test_send_if_true
-  owner: Martin
+  owner: Martin Wanjiru
   type: send_if_true
   schedule_interval: '5 4 * * Mon-Fri'
   channel: C06E8Q1SF1R
@@ -19,7 +19,7 @@
   query_path: alert_queries/examples/send_if_true.sql
 
 - name: test_query_output_to_message
-  owner: Martin
+  owner: Martin Wanjiru
   type: query_output_to_message
   schedule_interval: '@weekly'
   channel: C06E8Q1SF1R
@@ -27,7 +27,7 @@
   query_path: alert_queries/examples/query_output_to_message.sql
 
 - name: gp_missing_price
-  owner: Leo
+  owner: Leonardo Correia Henriques
   type: send_query_results
   schedule_interval: '0 0 * * *'
   channel: C060NDGGN7M
@@ -37,7 +37,7 @@
   query_path: alert_queries/gp_missing_price_query.sql
 
 - name: high_volume_payouts
-  owner: Leo
+  owner: Leonardo Correia Henriques
   type: send_query_results
   schedule_interval: '0 */2 * * *'
   channel: C05D7EYDFNH
@@ -45,7 +45,7 @@
   query_path: alert_queries/high_volume_payouts_query.sql
 
 - name: risky_payment
-  owner: Leo
+  owner: Leonardo Correia Henriques
   type: send_query_results
   schedule_interval: '0 1 * * *'
   channel: C05LP08MY2E
@@ -56,7 +56,7 @@
   dbt_command: "dbt --use-experimental-parser build -s tag:risky_payments"
 
 - name: wf_new_payroll_entity
-  owner: Leo
+  owner: Leonardo Correia Henriques
   type: send_query_results
   schedule_interval: '0 9 * * *'
   channel: C05FR1B6220
@@ -64,7 +64,7 @@
   query_path: alert_queries/wf_new_payroll_entity_query.sql
 
 - name: dbt_worst_performers
-  owner: Trevor
+  owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 8 * * 1'
   channel: C06FPFFQKS9
@@ -75,7 +75,7 @@
   query_path: alert_queries/data_platform/dbt_worst_performers.sql
 
 - name: fivetran_mar_delta_over_25_perc
-  owner: Trevor
+  owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 8 * * *'
   channel: C06FPFFQKS9
@@ -86,7 +86,7 @@
   query_path: alert_queries/data_platform/fivetran_mar_delta_over_25_perc.sql
 
 - name: dbt_model_freshness
-  owner: Trevor
+  owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 8 * * *'
   channel: C06FPFFQKS9
@@ -97,7 +97,7 @@
   query_path: alert_queries/data_platform/dbt_model_freshness.sql
 
 - name: dbt_model_freshness_today
-  owner: Trevor
+  owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 */3 * * 1-5'
   channel: C06FPFFQKS9
@@ -109,7 +109,7 @@
   query_path: alert_queries/data_platform/dbt_model_freshness_today.sql
 
 - name: empty_utm_mediums
-  owner: Petter
+  owner: Petter Premberg
   type: send_if_true
   schedule_interval: '0 6 * * *'
   channel: C04SEHYPA85
@@ -123,7 +123,7 @@
   dbt_command: "dbt --use-experimental-parser build --select empty_utm_mediums"
 
 - name: finance_payin_margin_high_reconciliations
-  owner: Akio
+  owner: Akio Miyamoto
   type: send_query_results
   schedule_interval: '0 8 * * *'
   channel: C06KMN02ZBN
@@ -134,7 +134,7 @@
   query_path: alert_queries/finance_payin_margin_high_reconciliations.sql
 
 - name: finance_contractor_withdrawal_margin_high_reconciliations
-  owner: Akio
+  owner: Akio Miyamoto
   type: send_query_results
   schedule_interval: '0 8 * * *'
   channel: C06KMN02ZBN
@@ -263,7 +263,7 @@
   query_path: alert_queries/parallel_payroll_not_approved_last_15_days.sql
 
 - name: on_call_weekly_summary
-  owner: Trevor
+  owner: Trevor Pahigian
   type: query_output_to_message
   schedule_interval: '0 11 * * 0'
   channel: C06BXR86VJ7

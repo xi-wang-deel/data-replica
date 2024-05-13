@@ -19,6 +19,9 @@ zd_tickets as (
         custom_agent_csat_score,
         custom_agent_resolution,
         custom_other_feedback,
+        csat_answer1,
+        csat_answer2,
+        csat_additional_feedback,
         tag_agent_csat_at,
         last_group_category_ever,
         custom_ticket_escalated_from,
@@ -132,6 +135,9 @@ final as (
             history_l1_csats.csat_agent_csat_followup
         )
             as l1_csat_agent_csat_followup,
+        t.csat_answer1,
+        t.csat_answer2,
+        t.csat_additional_feedback,
 
         coalesce(
             cohere_l2_csat.csat_followup_answer,
