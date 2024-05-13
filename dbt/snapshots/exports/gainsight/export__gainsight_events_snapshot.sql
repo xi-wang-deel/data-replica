@@ -44,7 +44,7 @@
             fc.country,
             fc.worker_profile_id as contractor_profile_id,
             ct.termination_reason,
-            fc.completion_date,
+            fc.expected_end_date as completion_date,
             ct.is_addressable,
             fc.is_shielded,
             ct.created_at
