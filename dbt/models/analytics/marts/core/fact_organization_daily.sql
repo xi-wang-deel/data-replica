@@ -9,7 +9,7 @@
     unique_key = 'unique_key',
     incremental_strategy = 'delete+insert',
     on_schema_change = 'sync_all_columns',
-    tags = ['daily', 'core', 'weekly_full_refresh']
+    tags = ['daily', 'core']
   )
 }}
 
@@ -41,7 +41,7 @@
     {%- set current_day_of_week = current_day_of_week_results.columns[0].values()[0] -%}
 {% endif %}
 
-{%- if current_day_of_week != 0 -%}
+{%- if execute and current_day_of_week != 0 -%}
     {{ log("Utilizing incremental materialization with date filtering.", True) }}
     {{ log("Date Filter Value: " ~ max_date, True) }}
 {% else %}
@@ -185,7 +185,6 @@ final as ( -- join all activity tables to the data spine
         dos.account_id,
         coalesce(aood.owner_id, fao.owner_id, 'no_owner_found') as account_owner_id,
         dos.business_unit,
-        dos.organization_custom_new_status,
 
         -- contracts
         caod.contracts_active,
