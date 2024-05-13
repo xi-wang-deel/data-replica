@@ -7,8 +7,182 @@
 ) }}
 
 with contracts as (
-    select *
-    from {{ ref('stg_deel_public__contract') }}
+
+    select
+
+        -- IDs
+        c.contract_id,
+        c.contract_oid,
+        null as eor_contract_id,
+        null as eor_employee_contract_id,
+        null as eor_employee_contract_oid,
+        c.contract_id as employee_contract_id, -- Temporary field for joining
+        c.client_legal_entity_id,
+        c.client_profile_id,
+        c.contractor_profile_id,
+        c.creator_profile_id,
+        c.eor_team_id,
+        c.hris_profile_id,
+        c.team_id,
+        c.template_id,
+        c.job_title_id,
+        c.seniority_id,
+        c.custom_template_id,
+
+        -- Strings
+        c.admin_dash_link,
+        null as eor_employee_contract_admin_dash_link,
+        c.status,
+        c.name,
+        c.state,
+        c.job_title_name,
+        c.contract_type,
+        c.contract_type_group,
+        c.contract_type_main,
+        c.first_sign,
+        c.currency,
+        c.country,
+        c.timezone,
+        c.invited_client_email,
+        c.note,
+        c.who_reports,
+        c.invited_contractor_email,
+        c.description,
+        c.special_clause,
+        c.client_signature,
+        null as eor_signature_on_ea,
+        c.pdf,
+        c.attachment,
+        c.contractor_signature,
+        null as eor_signature_on_sow,
+        c.national_register_number,
+        c.termination_notice_days_group,
+        c.days_to_start,
+
+        -- Numbers
+        c.termination_notice_days,
+        c.withholding_tax_percentage,
+        c.approves,
+        c.time_to_countersign,
+        null as time_to_countersign_eor_ea,
+        c.days_to_start_bucket,
+
+        -- Booleans
+        c.is_contractor_invited,
+        c.may_have_equity,
+        c.is_main_income,
+        c.country_specific_check_items_done,
+        c.has_required_docs,
+        c.is_paid_outside_of_deel,
+
+        -- Dates
+        c.completed_at,
+        c.completion_date,
+        c.effective_date,
+        c.initial_effective_date,
+        c.signed_completion_date,
+
+        -- Timestamps
+        c.client_signed_at,
+        c.contractor_signed_at,
+        null as eor_signed_sow_at,
+        null as eor_signed_ea_at,
+        c.additional_information_reviewed_at,
+        c.created_at,
+        c.updated_at
+
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('int_eor_contract_mapping') }} as eor
+            on c.contract_id = eor.contract_id
+    where eor.contract_id is null
+
+    union all
+
+    select
+
+        -- IDs
+        contract_id,
+        contract_oid,
+        eor_contract_id,
+        eor_employee_contract_id,
+        eor_employee_contract_oid,
+        eor_employee_contract_id as employee_contract_id, -- Temporary field for joining
+        client_legal_entity_id,
+        client_profile_id,
+        contractor_profile_id,
+        creator_profile_id,
+        eor_team_id,
+        hris_profile_id,
+        team_id,
+        template_id,
+        job_title_id,
+        seniority_id,
+        custom_template_id,
+
+        -- Strings
+        admin_dash_link,
+        eor_employee_contract_admin_dash_link,
+        status,
+        name,
+        state,
+        job_title_name,
+        contract_type,
+        contract_type_group,
+        contract_type_main,
+        first_sign,
+        currency,
+        country,
+        timezone,
+        invited_client_email,
+        note,
+        who_reports,
+        invited_contractor_email,
+        description,
+        special_clause,
+        client_signature,
+        eor_signature_on_ea,
+        pdf,
+        attachment,
+        contractor_signature,
+        eor_signature_on_sow,
+        national_register_number,
+        termination_notice_days_group,
+        days_to_start,
+
+        -- Numbers
+        termination_notice_days,
+        withholding_tax_percentage,
+        approves,
+        time_to_countersign,
+        time_to_countersign_eor_ea,
+        days_to_start_bucket,
+
+        -- Booleans
+        is_contractor_invited,
+        may_have_equity,
+        is_main_income,
+        country_specific_check_items_done,
+        has_required_docs,
+        is_paid_outside_of_deel,
+
+        -- Dates
+        completed_at,
+        completion_date,
+        effective_date,
+        initial_effective_date,
+        signed_completion_date,
+
+        -- Timestamps
+        client_signed_at,
+        contractor_signed_at,
+        eor_signed_sow_at,
+        eor_signed_ea_at,
+        additional_information_reviewed_at,
+        created_at,
+        updated_at
+
+    from {{ ref('int_eor_contract_mapping') }}
+
 ),
 
 -- Todo: deprecate this cte, these columns are not used anywhere in dbt or in looker
@@ -170,28 +344,6 @@ has_background_check as (
             on contract.contract_oid = background_checks.contract_oid
 ),
 
--- SSoT ref for employment terms fields
-employment_terms as (
-    select
-        hris_employment_id,
-        contract_id,
-        start_date,
-        actual_end_date,
-        expected_end_date,
-        end_date,
-        employment_term_effective_date,
-        compensation_scale,
-        payment_cycle_scale,
-        is_hourly_compensation,
-        compensation_currency,
-        compensation_rate,
-        compensation_rate_usd,
-        annualized_compensation_estimated,
-        annualized_compensation_estimated_usd
-    from {{ ref('int_employment_terms') }}
-    where is_active_employment_term
-),
-
 eligible_for_advance as (
     select distinct
         contractor_id,
@@ -334,6 +486,9 @@ final as (
         -- IDs
         contracts.contract_id,
         contracts.contract_oid,
+        contracts.eor_contract_id,
+        contracts.eor_employee_contract_id,
+        contracts.eor_employee_contract_oid,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
         coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
@@ -350,7 +505,8 @@ final as (
 
 
         -- Strings
-        'https://admin.deel.network/contracts/' || contracts.contract_oid as admin_dash_link,
+        contracts.admin_dash_link,
+        contracts.eor_employee_contract_admin_dash_link,
         contracts.name,
         contracts.job_title_name,
         seniority.seniority_name as seniority_name,
@@ -373,6 +529,7 @@ final as (
         contracts.pdf,
         contracts.attachment,
         contracts.contractor_signature,
+        contracts.eor_signature_on_sow,
         contracts.days_to_start_bucket,
         contracts.termination_notice_days_group,
         hpd.people_list_status,
@@ -395,6 +552,7 @@ final as (
 
         -- Numbers
         contracts.time_to_countersign,
+        contracts.time_to_countersign_eor_ea,
         contracts.days_to_start,
         contracts.termination_notice_days,
         contracts.withholding_tax_percentage,
@@ -441,9 +599,9 @@ final as (
         contracts.signed_completion_date,
         contracts.effective_date,
         et.start_date,
-        et.actual_end_date,
-        et.expected_end_date,
-        et.end_date,
+        coalesce(et.actual_end_date, contracts.completed_at) as actual_end_date,
+        coalesce(et.expected_end_date, contracts.completion_date) as expected_end_date,
+        coalesce(actual_end_date, expected_end_date) as end_date,
         et.employment_term_effective_date,
         eor_pay_dates.eor_expected_pay_date,
         coalesce(ic_paid_work.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month,
@@ -453,6 +611,8 @@ final as (
         -- Timestamps
         contracts.first_sign,
         contracts.contractor_signed_at,
+        contracts.eor_signed_sow_at,
+        contracts.eor_signed_ea_at,
         contracts.additional_information_reviewed_at,
         contracts.created_at,
         contracts.updated_at,
@@ -524,6 +684,7 @@ final as (
         client_profiles.domain as client_domain,
         client_profiles.kyc as client_kyc,
         contracts.client_signature,
+        contracts.eor_signature_on_ea,
         contracts.client_signed_at,
         contracts.invited_client_email,
         client_profiles.created_at as client_created_at,
@@ -648,9 +809,9 @@ final as (
         left join {{ ref('int_all_contracts_activation_dates') }} as activation_dates
             on contracts.contract_oid = activation_dates.contract_oid
         left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_sections_2
-            on contracts.contract_id = i9_sections_2.contract_id
+            on contracts.employee_contract_id = i9_sections_2.contract_id
         left join {{ ref('stg_deel_public__i9_sections_1') }} as i9_sections_1
-            on contracts.contract_id = i9_sections_1.contract_id
+            on contracts.employee_contract_id = i9_sections_1.contract_id
         left join eligible_for_advance as eligible_for_advance
             on contracts.contractor_profile_id = eligible_for_advance.contractor_id
         left join hris_profile_dimensions as hpd
@@ -699,8 +860,9 @@ final as (
             on contracts.contract_id = fr.contract_id
         left join {{ ref('int_contract_msa') }} as msa
             on contracts.contract_id = msa.contract_id
-        left join employment_terms as et
+        left join {{ ref('int_employment_terms') }} as et
             on contracts.contract_id = et.contract_id
+            and is_active_employment_term
 )
 
 select *
