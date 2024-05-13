@@ -701,7 +701,7 @@ models:
         Slack Channel ID: C05BGTUMZ9Q
         Dev Owner: None
         
-        Intermediate model withh all g2n report items variances and their reasons. 
+        Intermediate model with all g2n report items variances and their reasons. 
 
     columns:
       - name: unique_key
