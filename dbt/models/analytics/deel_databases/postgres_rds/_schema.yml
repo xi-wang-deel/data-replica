@@ -1325,6 +1325,10 @@ models:
       - name: sf_stage
         description: ""
 
+      - name: csm_journey
+        description: |
+          {{ doc("base_organization__csm_journey") }}
+
       - name: netx_description
         description: |
           {{ doc("deel_public_organization_payment_terms__description") }}
