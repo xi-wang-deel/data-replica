@@ -118,21 +118,6 @@ view: dim_payroll_entities {
     description: "Date of payment switch from SELF to DEEL"
   }
 
-  dimension_group: first_g2n_variance_created_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_g2n_variance_created_at ;;
-    description: "Date of first G2N variance record"
-  }
-
   dimension_group: created_at {
     type: time
     timeframes: [

@@ -957,6 +957,30 @@ view: fact_payroll_cycles {
     group_label: "G2N Timestamps"
   }
 
+  dimension_group: first_g2n_variance_created {
+    type: time
+    datatype: datetime
+    timeframes: [
+      date,
+      time
+    ]
+    sql: ${TABLE}.first_g2n_variance_created_at ;;
+    description: "First G2N variance date created for each payroll cycle"
+    group_label: "G2N Timestamps"
+  }
+
+  dimension_group: first_g2n_variance_explained {
+    type: time
+    datatype: datetime
+    timeframes: [
+      date,
+      time
+    ]
+    sql: ${TABLE}.first_g2n_variance_explained_at ;;
+    description: "First G2N variance explanation created by PRM for each payroll cycle"
+    group_label: "G2N Timestamps"
+  }
+
 #}
 
 ##################

@@ -744,6 +744,20 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payslips.payroll_event_external_id} ;;
   }
 
+  join: fact_g2n_generation {
+    view_label: "G2N Generation"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_g2n_generation.payroll_event_id} ;;
+  }
+
+  join: fact_gp_payroll_event_bulk_update {
+    view_label: "Payroll Event Bulk Update"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_payroll_event_bulk_update.payroll_event_id} ;;
+  }
+
 }
 
 explore: dim_gp_countries {
