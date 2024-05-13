@@ -418,6 +418,12 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: step_verify_your_identity {
+    type: string
+    sql: ${TABLE}.step_verify_your_identity ;;
+    description: "Identity verification step in the onboarding process"
+  }
+
   dimension: proof_of_work_status {
     type: string
     sql: ${TABLE}.proof_of_work_status ;;
