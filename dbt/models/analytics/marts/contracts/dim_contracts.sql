@@ -100,12 +100,10 @@ final as (
         contracts.has_misclassification_signal,
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
         contracts.is_paid_outside_of_deel,
-        --         contracts.is_hourly,
         contracts.is_hourly_compensation,
         contracts.is_latest_contract_for_worker,
         -- Dates
         contracts.signed_completion_date,
-        --         contracts.initial_effective_date,
         contracts.effective_date,
         contracts.first_sign,
         -- Timestamps
@@ -116,8 +114,6 @@ final as (
         contracts.additional_information_reviewed_at,
         contracts.latest_misclassification_signal_created_at,
         contracts.last_status_updated_at,
-        --         contracts.completion_date,
-        --         contracts.completed_at,
         contracts.start_date,
         contracts.expected_end_date,
         contracts.actual_end_date,
@@ -156,10 +152,6 @@ final as (
         contracts.has_work_visa,
         contracts.has_benefits,
         contracts.eor_expected_pay_date,
-
-        -- GP fields
-        --         contracts.rate,
-        --         contracts.gp_start_date,
 
         -- Worker (Workers of all contract types)
         -- IDs
@@ -222,7 +214,6 @@ final as (
         contracts.compensation_rate_usd,
         contracts.annualized_compensation_estimated,
         contracts.annualized_compensation_estimated_usd,
-        --         contracts.month_scaling,
         contracts.latest_hourly_report_type,
         contracts.latest_hourly_report_status,
         -- Booleans
