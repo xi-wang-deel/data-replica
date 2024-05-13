@@ -179,6 +179,7 @@ fact_invoices as (
 fx_shield_revenue_usd as (
     select
         fi.parent_invoice_id as internal_msa_parent_invoice_id,
+        date_trunc(month, i.paid_at) as shield_invoice_paid_at,
         sum(revenue.fintech_revenue_usd) as fintech_fx_shield_revenue_usd
 
     from fact_invoices as i
@@ -464,6 +465,7 @@ final as (
         -- Timestamps
         i.issued_at,
         i.paid_at,
+        sr.shield_invoice_paid_at,
         t.reconciled_at,
         i.money_received_at
 
@@ -588,6 +590,7 @@ select
     -- Timestamps
     issued_at,
     paid_at,
+    shield_invoice_paid_at,
     reconciled_at,
     money_received_at
 from final

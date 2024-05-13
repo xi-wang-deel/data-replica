@@ -299,6 +299,10 @@ Boolean to check if invoice has more than 1 reconciliation
 Invoice issue date, as per platform (given that we are listing parent_invoices, this date should be the date the payment is initiated by the client)
 {% enddocs %}
 
+{% docs fintech_margin_payin__shield_invoice_paid_at %}
+Date of payment, shield msa invoice. 
+{% enddocs %}
+
 {% docs fintech_margin_payin__paid_at %}
 Date of payment, as per platform
 {% enddocs %}
@@ -686,6 +690,10 @@ boolean to check if contractor balance transaction is funding transaction
 
 {% docs contractor_balances__is_deel_advance %}
 boolean to check if transaction is deel_advance (pay-in or pay-out) 
+{% enddocs %}
+
+{% docs contractor_balances__is_payin_card %}
+boolean to check if transaction is paired with fact_cards
 {% enddocs %}
 
 {% docs contractor_balances__is_paired_margin_model %}
