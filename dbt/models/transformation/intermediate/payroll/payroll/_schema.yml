@@ -807,9 +807,9 @@ models:
         description: |
           {{ doc("int_g2n_report_items_variance__variance_created_at") }}
 
-      - name: variance_explained_at
+      - name: variance_explanation_created_at
         description: |
-          {{ doc("int_g2n_report_items_variance__variance_explained_at") }}
+          {{ doc("int_g2n_report_items_variance__variance_explanation_created_at") }}
 
       - name: variance_reason_created_at
         description: |

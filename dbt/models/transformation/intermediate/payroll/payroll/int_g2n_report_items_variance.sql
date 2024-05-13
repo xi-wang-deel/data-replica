@@ -52,7 +52,7 @@ final as (
         -- Timestamps
         v.created_at as variance_created_at,
         v.updated_at as variance_updated_at,
-        e.created_at as variance_explained_at,
+        e.created_at as variance_explanation_created_at,
         ae.created_at as variance_automated_reason_created_at,
         r.created_at as variance_reason_created_at
 

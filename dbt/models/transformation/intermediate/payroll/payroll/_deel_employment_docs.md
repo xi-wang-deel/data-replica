@@ -471,7 +471,7 @@ Automated explanation creation date
 Variance created at timestamp
 {% enddocs %}
 
-{% docs int_g2n_report_items_variance__variance_explained_at %}
+{% docs int_g2n_report_items_variance__variance_explanation_created_at %}
 Explanation (non automated) creation date 
 {% enddocs %}
 
