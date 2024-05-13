@@ -154,14 +154,6 @@ view: fact_organization_daily {
     sql: ${TABLE}.terminations_addressable ;;
   }
 
-  dimension: eor_contracts_gp_migrated {
-    group_label: "Contract Dimensions"
-    description: "Number of EOR contracts migrated to GP for an organization, we utilize the migration date to capture this activity"
-    type: number
-    hidden: yes
-    sql: ${TABLE}.eor_contracts_gp_migrated ;;
-  }
-
   dimension: engage_plugins_active {
     group_label: "Product Usage Dimensions"
     description: "Number of Deel Engage Plugins active"

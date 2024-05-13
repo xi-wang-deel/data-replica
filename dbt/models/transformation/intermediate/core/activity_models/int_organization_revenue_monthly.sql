@@ -19,11 +19,6 @@ revenues as ( -- get all revenues records
     from {{ ref('int_organization_revenue_daily') }}
 ),
 
-revenue_retention as ( -- get all revenue retention records at monthly level
-    select *
-    from {{ ref('int_organization_retention_monthly') }}
-),
-
 distinct_bu as ( -- todo: move business unit mapping upstream
     select distinct business_unit
     from revenues
@@ -35,15 +30,6 @@ revenue_org_ranges_unioned as ( -- union all sources with min and max date -- ge
         min(date)::date as start_date,
         max(date)::date as end_date
     from revenues
-    group by 1
-
-    union all
-
-    select
-        organization_id,
-        min(date)::date as start_date,
-        max(date)::date as end_date
-    from revenue_retention
     group by 1
 ),
 
@@ -75,7 +61,7 @@ revenue_org_date_spine as ( -- create spine using start and end dates for each o
             on d.date::date between ror.start_date::date and ror.end_date::date
             -- use start and end date so that we have a record for each day in between
         left join distinct_bu as burm -- todo: move business unit mapping upstream
-            -- no join key
+-- no join key
 ),
 
 revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at organization level
@@ -111,35 +97,7 @@ final as ( -- combine date spine and key revenue metrics at organization level
         rcm.contracts_revenue_contributing,
         round(rmd.revenue_usd, 2) as revenue_usd,
         round(rmd.mrr_usd, 2) as mrr_usd,
-        round(rmd.arr_usd, 2) as arr_usd,
-
-        -- CLV 12m
-        rr.mrr_trailing_12m,
-        -- NRR 1m, 3m, 12m
-        rr.mrr_prev_1m,
-        rr.mrr_qual_1m,
-        rr.mrr_prev_3m,
-        rr.mrr_qual_3m,
-        rr.mrr_prev_12m,
-        rr.mrr_qual_12m,
-        -- organization retention & churn
-        rr.is_organization_qual_1m,
-        rr.is_organization_retained_1m,
-        rr.is_organization_churn_1m,
-        rr.is_organization_new_1m,
-        rr.is_organization_qual_3m,
-        rr.is_organization_retained_3m,
-        rr.is_organization_churn_3m,
-        rr.is_organization_new_3m,
-        rr.is_organization_qual_12m,
-        rr.is_organization_retained_12m,
-        rr.is_organization_churn_12m,
-        rr.is_organization_new_12m,
-
-        rr.is_organization_new_or_returning_1m,
-        rr.is_organization_new_or_returning_3m,
-        rr.is_organization_new_or_returning_12m
-
+        round(rmd.arr_usd, 2) as arr_usd
     from
         revenue_org_date_spine as rods
         left join revenue_metrics_monthly as rmd
@@ -152,11 +110,6 @@ final as ( -- combine date spine and key revenue metrics at organization level
                 rods.business_unit = rcm.business_unit
                 and rods.date = rcm.date
                 and rods.organization_id = rcm.organization_id
-        left join revenue_retention as rr
-            on
-                rods.business_unit = rr.business_unit
-                and rods.date = rr.date
-                and rods.organization_id = rr.organization_id
 )
 
 select *

@@ -1373,6 +1373,10 @@ Sign-up step in the onboarding process
 Signing bonus step in the onboarding process
 {% enddocs %}
 
+{% docs dim_eor_contracts__step_verify_your_identity %}
+Identity verification step in the onboarding process
+{% enddocs %}
+
 {% docs dim_eor_contracts__supports_automatic_quote_generation %}
 Flag indicating if automatic quote generation is supported
 {% enddocs %}
