@@ -613,7 +613,7 @@ final as (
         iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'we_work', true, false)) as has_wework_active,
         iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'provided_equipment', true, false))
             as has_provided_equipment_active,
-        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'shield', true, false)) as is_shielded,
+        shield_contracts.contract_id is not null as is_shielded,
         iff(tt.is_hourly, true, false) as is_hourly,
 
 
@@ -756,7 +756,7 @@ final as (
         msa.msa_unique_key,
         msa.msa_contract_id,
         -- To Do: Deprecate shield_msa_contract_id. Keeping it for now in case it is still used.
-        iff(msa.msa_type = 'shield_msa', msa.msa_contract_id, null) as shield_msa_contract_id,
+        shield_aggreements.msa_contract_id as shield_msa_contract_id,
         msa.msa_document_id,
         msa.msa_type,
         msa.msa_admin_dash_link,
@@ -885,6 +885,10 @@ final as (
             on contracts.contract_id = fr.contract_id
         left join {{ ref('int_contract_msa') }} as msa
             on contracts.contract_id = msa.contract_id
+        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
+            on contracts.contract_id = shield_contracts.contract_id
+        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
+            on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
 )
 
 select *
