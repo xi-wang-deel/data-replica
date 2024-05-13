@@ -850,7 +850,7 @@ final as (
         left join {{ ref('int_employment_terms') }} as et
             on
                 contracts.contract_id = et.contract_id
-                and is_active_employment_term
+                and et.is_active_employment_term
 )
 
 select *
