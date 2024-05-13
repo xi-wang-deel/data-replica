@@ -1,7 +1,9 @@
+-- this will be on daily tag for temporarily (~ 1 week)
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'success'
+    schema = 'success',
+    tags = ['daily'] 
 ) }}
 
 with
