@@ -581,9 +581,8 @@ final as (
         iff(addons.is_active and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
         iff(addons.is_active and addons.product_type = 'we_work', true, false) as has_wework_active,
         iff(addons.is_active and addons.product_type = 'provided_equipment', true, false) as has_provided_equipment_active,
-        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'shield', true, false)) as is_shielded,
+        shield_contracts.contract_id is not null as is_shielded,
         et.is_hourly_compensation,
-
 
         -- Dates
         contracts.signed_completion_date,
@@ -725,7 +724,7 @@ final as (
         msa.msa_unique_key,
         msa.msa_contract_id,
         -- To Do: Deprecate shield_msa_contract_id. Keeping it for now in case it is still used.
-        iff(msa.msa_type = 'shield_msa', msa.msa_contract_id, null) as shield_msa_contract_id,
+        shield_aggreements.msa_contract_id as shield_msa_contract_id,
         msa.msa_document_id,
         msa.msa_type,
         msa.msa_admin_dash_link,

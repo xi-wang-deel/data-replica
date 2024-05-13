@@ -187,6 +187,14 @@ vitally_accounts as (
                 vda.poc_profile_id = dpp.profile_id
 ),
 
+first_revenue_per_org as (
+    select
+        organization_id,
+        min(revenue_date) as min_revenue_date
+    from {{ ref('fact_revenues_base') }}
+    group by 1
+),
+
 churn_input as (
     select
         revenues.organization_id,
@@ -541,6 +549,7 @@ final as (
         falpipo.last_prepaid_invoice_payment_date,
         ci.last_saas_revenue_date,
         lcm.max_churn_month,
+        frpo.min_revenue_date,
 
         -- Timestamps
         ocp.churn_predicted_at,
@@ -643,6 +652,8 @@ final as (
             on org.organization_id = dd_settings.organization_id
         left join engage_active_apps as eaa
             on org.organization_id = eaa.organization_id
+        left join first_revenue_per_org as frpo
+            on org.organization_id = frpo.organization_id
 )
 
 select *

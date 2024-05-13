@@ -115,13 +115,6 @@ view: fact_organization_daily {
     sql: ${TABLE}.date ;;
   }
 
-  dimension: organization_custom_new_status {
-    # group_label: "Organization Dimensions"
-    description: "Custom status for an organization, dependent on first revenue date. * pre_new - prior to the date of first revenue recorded * new - within the first three months of revenue recorded * existing - activity is after the third month since the first revenue recorded"
-    type: string
-    sql: ${TABLE}.organization_custom_new_status ;;
-  }
-
   dimension: business_unit {
     # group_label: "Organization Dimensions"
     description: "Business unit derived from custom mapping"
