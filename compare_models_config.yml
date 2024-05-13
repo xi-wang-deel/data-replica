@@ -1,10 +1,10 @@
 # Specify the production model to test against
-database: analytics
-schema: postgres_rds
-model: fact_client_activity
+database:
+schema:
+model:
 
 # Specify the development model - this will find the database and schema automatically
-dev_model: fact_client_activity
+dev_model:
 
 # Specify the primary key for both models, the naming here needs to be identical
 pk:
