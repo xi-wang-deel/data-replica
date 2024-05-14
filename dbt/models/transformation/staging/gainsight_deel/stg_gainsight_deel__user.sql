@@ -55,7 +55,8 @@ with final as (
             '1P019XF2KPYLTZI3R0E6GJL0MCUU3SORF11N',
             '1P019XF2KPYLTZI3R0KOWSZOCU4G41PGVS3W',
             '1P019XF2KPYLTZI3R0KOY3N79NS2JE4WRNJX',
-            '1P019XF2KPYLTZI3R09WEB6SLBWN34HSYSO9' -- todo: temporary remove one of V.B. duplicated accounts
+            '1P019XF2KPYLTZI3R09WEB6SLBWN34HSYSO9', -- todo: temporary remove one of V.B. duplicated accounts
+            '1P019XF2KPYLTZI3R0IEWDEKK4K9UCZI56K1'
         )
 )
 
