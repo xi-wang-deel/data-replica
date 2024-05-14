@@ -1,6 +1,7 @@
 import json
 import itertools
-from looker_sdk.sdk.api40.models import LookmlModelExploreField
+from functools import reduce
+from looker_sdk.sdk.api40.models import LookmlModelExploreField, LookmlModelExploreJoins
 from deel_custom_packages.utils.snowflake_utils import (
     execute_query,
     create_table,
@@ -9,6 +10,7 @@ from deel_custom_packages.utils.looker_utils import DeelLooker
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from airflow.models import Variable
+
 
 IS_PROD = Variable.get("is_prod", "false")
 DB_PREFIX = ""
@@ -19,6 +21,17 @@ if IS_PROD == "false":
     DB_PREFIX = "DEV_"
     ROLE = "DEVELOPER"
     WAREHOUSE = "DEV"
+
+CONFIGS = {
+    "fields": {
+        "table_name": f"{DB_PREFIX}RAW.data_observability.looker_data_dictionary",
+        "looker_column_model": LookmlModelExploreField,
+    },
+    "joins": {
+        "table_name": f"{DB_PREFIX}RAW.data_observability.looker_model_explore_joins",
+        "looker_column_model": LookmlModelExploreJoins,
+    },
+}
 
 
 def slice_iterator(iterator, chunk_size=16384):
@@ -39,21 +52,22 @@ def slice_iterator(iterator, chunk_size=16384):
         yield chunk
 
 
-def get_column_dict() -> dict:
-    headers = ["model_name", "explore_name"] + list(
-        vars(LookmlModelExploreField()).keys()
-    )
+def get_column_dict(looker_column_model) -> dict:
+    """Takes a looker model and creates a column dict with {col_name : data_type}"""
+    headers = ["model_name", "explore_name"] + list(vars(looker_column_model()).keys())
     return {col: "varchar" for col in headers}
 
 
-def prepare_table() -> None:
-    """drops and re-creates the looker_data_dictionary table."""
-    cols = get_column_dict()
+def prepare_table(table_config) -> None:
+    """Drops and recreates the destination tables"""
+    logging.info(f"Preparing table {table_config['table_name']}...")
+    cols = get_column_dict(table_config["looker_column_model"])
     cols["inserted_at"] = "timestamp_ntz default current_timestamp()"
+    table_name_parts = table_config["table_name"].split(".")
     create_table(
-        db=f"{DB_PREFIX}raw",
-        schema="data_observability",
-        table_name="looker_data_dictionary",
+        db=table_name_parts[0],
+        schema=table_name_parts[1],
+        table_name=table_name_parts[2],
         cols_dict=cols,
         drop_first=True,
         role=ROLE,
@@ -149,30 +163,28 @@ def get_field_values(model_name, explore_name, sdk):
     logging.info(
         f"Getting filed values for model {model_name}, explore: {explore_name}..."
     )
-    # sdk = authenticate()
     fields = sdk.lookml_model_explore(
-        model_name, explore_name, fields="id, name, description, fields, filter"
+        model_name, explore_name, fields="id, name, description, fields, filter, joins"
     )
 
     measures = get_parsed_fields(model_name, explore_name, fields.fields.measures)
     dimensions = get_parsed_fields(model_name, explore_name, fields.fields.dimensions)
+    joins = get_parsed_fields(model_name, explore_name, fields.joins)
 
-    return dimensions + measures
+    return {"fields": dimensions + measures, "joins": joins}
 
 
-def insert_snowflake(data):
+def insert_snowflake(table_configs, data: list[tuple]) -> None:
     """Inserts data into snowflake"""
-
     logging.info("inserting data in snowflake....")
-    cols = list(get_column_dict().keys())
+    cols = list(get_column_dict(table_configs["looker_column_model"]).keys())
     placeholders = placeholders = ",".join(["%s"] * len(cols))
     column_string = ",".join(cols)
-    sql = f"""insert into {DB_PREFIX}raw.data_observability.looker_data_dictionary({column_string})
-                values({placeholders})"""
+    sql = f"insert into {table_configs['table_name']}({column_string}) values({placeholders})"
     execute_query(query=sql, data=data, role=ROLE, warehouse=WAREHOUSE)
 
 
-def slice_insert(data, slice_size=16384):
+def slice_insert(load, slice_size=16384):
     """
     Inserts data into Snowflake, handling the 16384-row limitation.
 
@@ -183,8 +195,9 @@ def slice_insert(data, slice_size=16384):
     Note: Snowflake limits each call to 16384 rows. The function splits the data into
     slices and inserts them using `insert_snowflake`.
     """
-    for chunk in slice_iterator(data, slice_size):
-        insert_snowflake(chunk)
+    logging.info("Slicing data before insert...")
+    for chunk in slice_iterator(load["data"], slice_size):
+        insert_snowflake(load["configs"], chunk)
 
 
 def get_all_fields_for_models(data, sdk):
@@ -209,8 +222,18 @@ def get_all_fields_for_models(data, sdk):
         res = executor.map(
             lambda x: get_field_values(data.name, x.name, sdk), data.explores
         )
-    res_flatten = (tup for l in res for tup in l)
-    return res_flatten
+    res = list(res)
+    # Because each explore generates a list of fields/joins, we want to flatten them.
+    # That way, we end up with a list for each model, containing all fields/joins for all explores.
+    flatten_fields = reduce(lambda a, b: a + b["fields"], res, [])
+    flatten_joins = reduce(lambda a, b: a + b["joins"], res, [])
+    return {"fields": flatten_fields, "joins": flatten_joins}
+
+
+def load_snowflake(load: dict) -> None:
+    logging.info("Loading into Snowflake...")
+    prepare_table(load["configs"])
+    slice_insert(load)
 
 
 def execute():
@@ -219,9 +242,17 @@ def execute():
     data = get_all_models_and_explores()
     with ThreadPoolExecutor(max_workers=3) as executor:
         res = executor.map(lambda x: get_all_fields_for_models(x, sdk), data)
-    flatten_res = (row for ls in res for row in ls)
-    prepare_table()
-    slice_insert(flatten_res)
+    res = list(res)
+    final_dict = {}
+    for k, v in CONFIGS.items():
+        final_dict[k] = {
+            "configs": v,
+            "data": iter(
+                reduce(lambda a, b: a + b[k], res, [])  # Final Flattening of the data
+            ),
+        }
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        res = executor.map(lambda x: load_snowflake(final_dict[x]), final_dict.keys())
 
 
 if __name__ == "__main__":
