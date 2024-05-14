@@ -1,4 +1,4 @@
--- int_paid_platforms_mountain.sql
+-- int_paid_platforms_stackadapt.sql
 
 {{ config(
     schema = 'marketing',
