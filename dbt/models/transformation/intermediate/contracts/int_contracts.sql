@@ -505,9 +505,9 @@ final as (
         contracts.contract_type_group,
         contracts.contract_type,
         contracts.status,
-        et.compensation_currency,
+        coalesce(et.compensation_currency, contracts.currency) as compensation_currency, ----coalesce for missing contracts in employment_terms
         et.compensation_scale,
-        et.payment_cycle_scale,
+        coalesce(et.payment_cycle_scale, work_statments.cycle_scale) as payment_cycle_scale, --coalesce for missing contracts in employment_terms
         contracts.state,
         contracts.country,
         contracts.timezone,
@@ -584,8 +584,7 @@ final as (
         iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'provided_equipment', true, false))
             as has_provided_equipment_active,
         shield_contracts.contract_id is not null as is_shielded,
-        et.is_hourly_compensation,
-   
+        coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
 
         -- Dates
         contracts.signed_completion_date,
