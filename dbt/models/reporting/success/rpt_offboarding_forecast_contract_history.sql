@@ -720,7 +720,7 @@ final as ( -- Reorder the model columns to match the spreadsheet order
         contract_avg_nps_rating_last_3_months,
         contract_days_since_last_nps_survey,
         -- Boolean
-        has_nps_response,
+        contract_has_nps_response,
 
         -- Termination Related Events
         -- Boolean
@@ -744,7 +744,7 @@ final as ( -- Reorder the model columns to match the spreadsheet order
         organization_avg_last_30day_csat,
 
         -- Boolean
-        has_csat_response,
+        organization_has_csat_response,
 
         -- Escalations
         -- Number
@@ -757,7 +757,7 @@ final as ( -- Reorder the model columns to match the spreadsheet order
         organization_avg_last_90day_days_to_resolution,
 
         -- Boolean
-        has_escalations,
+        organization_has_escalations,
 
         -- Organization Activity
         -- Number
