@@ -202,6 +202,7 @@ contract_nps as ( -- Gets a snapshot of every submitted NPS survey per contract 
         n.survey_id,
         n.created::date as survey_date,
         n.rating,
+        iff(n.created is not null, true, false) as has_nps_response,
         rank() over (partition by s.analyzed_week, n.contract_id order by n.created desc) as rank_surveys
     from spine as s
         left join simplesat_hrx_nps_surveys as n
@@ -213,6 +214,7 @@ contract_nps_features as ( -- Calculates NPS related features
     select
         analyzed_week,
         contract_id,
+        boolor_agg(has_nps_response) as has_nps_response,
         avg(iff(rank_surveys = 1, rating, null)) as latest_rating,
         avg(iff(survey_date >= dateadd('month', -3, analyzed_week), rating, null)) as avg_rating_last_3_months,
         datediff('day', max(survey_date), analyzed_week) as days_since_last_survey
@@ -393,6 +395,7 @@ organization_csat as (
         submitted_at,
         date_trunc('week', submitted_at::date) as survey_week,
         organization_id,
+        iff(submitted_at is not null, true, false) as has_csat_response,
         sum(iff(question_id in ('f3VMW8jTgp2X', 'vqwz8NfBUhnE', 'umvmvDM2yA1s', 'JiPLxZCWthEX'), answer_value, null)) as csat_rate
     from csat_typeform
     where organization_id is not null
@@ -407,7 +410,8 @@ organization_csat_spine as (
         first_value(c.csat_rate) over (partition by c.organization_id, s.analyzed_week order by c.submitted_at desc) as latest_csat,
         c.survey_id,
         c.submitted_at,
-        c.csat_rate
+        c.csat_rate,
+        c.has_csat_response
     from spine as s
         left join organization_csat as c
             on s.organization_id = c.organization_id
@@ -418,6 +422,7 @@ organization_csat_features as (
     select
         analyzed_week,
         organization_id,
+        boolor_agg(has_csat_response) as has_csat_response,
         max(latest_csat) as latest_csat,
         avg(csat_rate) as lifetime_avg_csat,
         avg(iff(submitted_at::date >= dateadd('day', -30, analyzed_week), csat_rate, null)) as avg_last_30day_csat
@@ -434,6 +439,7 @@ organization_escalations as (
         j.issue_id,
         j.created_at,
         j.priority,
+        iff(j.submitted_at is not null, true, false) as has_escalations,
         (j.resolution is null and j.resolved_at is null) as is_open,
         iff((j.resolution is null and j.resolved_at is null), datediff('day', j.created_at, s.analyzed_week), null) as days_open,
         datediff('day', j.created_at, j.resolved_at) as days_to_resolution
@@ -447,6 +453,7 @@ organization_escalations_features as (
     select
         analyzed_week,
         organization_id,
+        boolor_agg(has_escalations) as has_escalations,
         count(distinct iff(is_open, issue_id, null)) as open_escalations,
         count(distinct iff(is_open and priority = 'High', issue_id, null)) as high_priority_open_escalations,
         count(distinct issue_id) as total_lifetime_escalations,
@@ -551,9 +558,10 @@ consolidated as ( -- Consolidates the final table with dimensions, label and fea
         coalesce(i.max_days_overdue, 0) as contract_max_days_overdue,
         coalesce(i.past_invoices_paid_overdue, 0) as contract_past_invoices_paid_overdue,
         coalesce(i.avg_days_overdue, 0) as contract_avg_days_overdue,
-        n.latest_rating as contract_latest_rating,
-        n.avg_rating_last_3_months as contract_avg_rating_last_3_months,
-        n.days_since_last_survey as contract_days_since_last_survey,
+        n.has_nps_response,
+        n.latest_rating as contract_latest_nps_rating,
+        n.avg_rating_last_3_months as contract_avg_nps_rating_last_3_months,
+        n.days_since_last_survey as contract_days_since_last_nps_survey,
         tr.days_since_termination_request as contract_days_since_termination_request,
         tr.days_to_termination_date as contract_days_to_termination_date,
         -- Organization
@@ -569,9 +577,11 @@ consolidated as ( -- Consolidates the final table with dimensions, label and fea
         coalesce(t.last_30days_resignations, 0) as organization_last_30days_resignations,
         coalesce(t.last_90days_resignations, 0) as organization_last_90days_resignations,
         pa.non_payable_contracts as organization_non_payable_contracts,
+        cs.has_csat_response,
         cs.latest_csat as organization_latest_csat,
         cs.lifetime_avg_csat as organization_lifetime_avg_csat,
         cs.avg_last_30day_csat as organization_avg_last_30day_csat,
+        es.has_escalations,
         es.open_escalations as organization_open_escalations,
         es.high_priority_open_escalations as organization_high_priority_open_escalations,
         es.total_lifetime_escalations as organization_total_lifetime_escalations,
@@ -706,9 +716,11 @@ final as ( -- Reorder the model columns to match the spreadsheet order
 
         -- NPS
         -- Number
-        contract_latest_rating,
-        contract_avg_rating_last_3_months,
-        contract_days_since_last_survey,
+        contract_latest_nps_rating,
+        contract_avg_nps_rating_last_3_months,
+        contract_days_since_last_nps_survey,
+        -- Boolean
+        has_nps_response,
 
         -- Termination Related Events
         -- Boolean
@@ -731,6 +743,9 @@ final as ( -- Reorder the model columns to match the spreadsheet order
         organization_lifetime_avg_csat,
         organization_avg_last_30day_csat,
 
+        -- Boolean
+        has_csat_response,
+
         -- Escalations
         -- Number
         organization_open_escalations,
@@ -740,6 +755,9 @@ final as ( -- Reorder the model columns to match the spreadsheet order
         organization_escalations_max_days_open,
         organization_avg_lifetime_days_to_resolution,
         organization_avg_last_90day_days_to_resolution,
+
+        -- Boolean
+        has_escalations,
 
         -- Organization Activity
         -- Number
