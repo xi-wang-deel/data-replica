@@ -810,7 +810,93 @@ view: peo_contracts {
     sql: ${TABLE}.is_client_active ;;
   }
 
+  dimension: termination_reason {
+    type: string
+    group_label: "Termination details"
+    description: "Reason of the employee termination"
+    sql: ${TABLE}.termination_reason ;;
+  }
 
+  dimension: termination_type {
+    type: string
+    group_label: "Termination details"
+    description: "Type of the termination"
+    sql: ${TABLE}.termination_type ;;
+  }
+
+  dimension: termination_status {
+    type: string
+    group_label: "Termination details"
+    description: "Status of the termination"
+    sql: ${TABLE}.termination_status ;;
+  }
+
+  dimension: termination_eligible_for_rehire {
+    type: string
+    group_label: "Termination details"
+    description: "The flag to indicate if the employee is eligible for rehire"
+    sql: ${TABLE}.termination_eligible_for_rehire ;;
+  }
+
+  dimension: termination_eligible_for_rehire_reason {
+    type: string
+    group_label: "Termination details"
+    description: "The reason why the option eligible for rehire was selected"
+    sql: ${TABLE}.termination_eligible_for_rehire_reason ;;
+  }
+
+  dimension: termination_has_informed_employee {
+    type: yesno
+    group_label: "Termination details"
+    description: "Flag indicating if employee has been informed of termination"
+    sql: ${TABLE}.termination_has_informed_employee ;;
+  }
+
+  dimension: termination_is_sensitive {
+    type: yesno
+    group_label: "Termination details"
+    description: "Flag indiciating if termination contains sensitive details"
+    sql: ${TABLE}.termination_is_sensitive ;;
+  }
+
+  dimension: termination_desired_contract_end_date {
+    type: date
+    group_label: "Termination details"
+    description: "Date of the desire end contract"
+    sql: ${TABLE}.termination_desired_contract_end_date ;;
+  }
+
+  dimension_group: termination_created_at {
+    label: ""
+    type: time
+    timeframes: [
+      time,
+      date,
+      month,
+      week,
+      week_of_year,
+      day_of_week
+    ]
+    group_label: "Termination Created at"
+    description: "Timestamp when PEO Termination was created"
+    sql: ${TABLE}.termination_created_at ;;
+  }
+
+  dimension_group: termination_updated_at {
+    label: ""
+    type: time
+    timeframes: [
+      time,
+      date,
+      month,
+      week,
+      week_of_year,
+      day_of_week
+    ]
+    group_label: "Termination Updated at"
+    description: "Timestamp when PEO Termination was updated"
+    sql: ${TABLE}.termination_updated_at ;;
+  }
 #}
 
 }
