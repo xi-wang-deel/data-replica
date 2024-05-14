@@ -4555,6 +4555,42 @@ view: dim_eor_contracts {
     description: "Boolean field to determine if contract currency for early invoice is activated."
     sql: ${TABLE}."IS_EARLY_INVOICE_IN_CONTRACT_CURRENCY" ;;
   }
+  dimension_group: org_first_eor_contract_onboarded_at {
+    type: time
+    description: "Timestamp when the contract's organization had its first EOR contract onboarding completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."ORG_FIRST_EOR_CONTRACT_ONBOARDED_AT" ;;
+  }
+  dimension: is_org_first_eor_contract_onboarded {
+    type: yesno
+    description: "Flag indicating if the contract is its organization's first EOR contract that completed onboarding."
+    sql: ${TABLE}."IS_ORG_FIRST_EOR_CONTRACT_ONBOARDED" ;;
+  }
+  dimension_group: org_first_eor_contract_created_at {
+    type: time
+    description: "Timestamp when the contract's organization created its first EOR contract."
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."ORG_FIRST_EOR_CONTRACT_CREATED_AT" ;;
+  }
+  dimension: is_org_first_eor_contract_created {
+    type: yesno
+    description: "Flag indicating if the contract is its organization's first EOR contract created."
+    sql: ${TABLE}."IS_ORG_FIRST_EOR_CONTRACT_CREATED" ;;
+  }
 
 #}
 
