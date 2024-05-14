@@ -168,7 +168,8 @@ base_payin as (
         payin_provider_fixed_revenue_usd,
         currency,
         payment_currency,
-        payment_amount_usd
+        payment_amount_usd,
+        shield_invoice_paid_at
     from {{ ref('fintech__margin_payin') }}
     qualify
         row_number() over (partition by invoice_id order by paid_at desc) = 1
@@ -179,12 +180,29 @@ payin as (
         date_trunc('month', paid_at) as month,
         provider as provider,
         round(sum(payment_amount_usd), 2) as total_volumes_usd,
-        round(sum(fintech_revenue_usd + coalesce(fintech_fx_shield_revenue_usd, 0) - coalesce(late_payment_fee_revenue_usd, 0)), 2) as revenue_usd,
+        round(sum(fintech_revenue_usd - coalesce(late_payment_fee_revenue_usd, 0)), 2) as revenue_usd,
         round(sum(tms_fees_usd), 2) as cost_usd,
-        round(sum(fintech_margin_usd + coalesce(fintech_fx_shield_revenue_usd, 0) - coalesce(late_payment_fee_revenue_usd, 0)), 2) as margin_usd,
+        round(sum(fintech_margin_usd - coalesce(late_payment_fee_revenue_usd, 0)), 2) as margin_usd,
         round(sum(payin_provider_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
         round(sum(iff(currency = payment_currency, 0, payment_amount_usd)), 2) as fx_final_usd_amount,
         count(distinct invoice_id) as count_transactions,
+        false as is_not_paid_revenue
+
+    from base_payin
+    group by 1, 2
+),
+
+payin_shield as (
+    select
+        date_trunc('month', shield_invoice_paid_at) as month,
+        provider as provider,
+        round(sum(0), 2) as total_volumes_usd,
+        round(sum(coalesce(fintech_fx_shield_revenue_usd, 0)), 2) as revenue_usd,
+        0 as cost_usd,
+        round(sum(coalesce(fintech_fx_shield_revenue_usd, 0)), 2) as margin_usd,
+        0 as payment_exchange_fixed_revenue_usd,
+        0 as fx_final_usd_amount,
+        0 as count_transactions,
         false as is_not_paid_revenue
 
     from base_payin
@@ -388,6 +406,25 @@ unioned as (
         is_not_paid_revenue
 
     from payin
+    where month is not null
+
+    union all
+
+    select
+        'payin_margin' as type,
+        'shield' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
+    from payin_shield
     where month is not null
 
     union all

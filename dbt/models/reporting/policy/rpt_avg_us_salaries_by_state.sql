@@ -102,9 +102,9 @@ emp_salary_data as ( -- this cte gets salary data for both EOR and GP as both ar
         et.pay_currency,
         et.scale,
         case
-            when et.scale = 'YEAR' then et.rate
-            when et.scale = 'MONTH' then et.rate * 12
-            when et.scale = 'TWO_WEEK' then et.rate * 24
+            when et.scale = 'annual' then et.rate
+            when et.scale = 'monthly' then et.rate * 12
+            when et.scale = 'biweekly' then et.rate * 24
         end as annualized_salary_usd
     from
         {{ ref('stg_deel_employment__employments') }} as em
@@ -124,7 +124,7 @@ emp_salary_data as ( -- this cte gets salary data for both EOR and GP as both ar
         (a.country = 'US' or ec.contract_oid is not null)
         and em.employment_status = 'ACTIVE'
         and et.pay_currency = 'USD'
-        and et.scale in ('MONTH', 'YEAR', 'TWO_WEEK')
+        and et.scale in ('monthly', 'annual', 'biweekly')
     group by all
 ),
 

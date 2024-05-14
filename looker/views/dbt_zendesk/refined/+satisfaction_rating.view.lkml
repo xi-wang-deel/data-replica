@@ -20,13 +20,13 @@ view: +satisfaction_rating {
 #{
 
  set: l1_csat_detail {
-   fields: [ticket_id , tickets.created_date, tickets.status, csat_source, tickets.via_channel, tickets.subject, l1_csat_agent_name, l1_csat_score, l1_csat_reason, l1_csat_agent_csat_followup, l1_csat_other_feedback]
+   fields: [ticket_id , tickets.created_date, tickets.status, csat_source, tickets.via_channel, tickets.subject, l1_csat_agent_name, l1_csat_score, csat_answer1, csat_answer2, csat_additional_feedback, is_dsat_remediated_in_followup]
  }
 
  set: l2_csat_detail {
    fields: [
      ticket_id,tickets.created_date, tickets.status, tickets.via_channel, requester.name, tickets.subject, assignee.name, groups.name,
-     l2_csat_score, l2_csat_follow_up_answer, l2_csat_agent_email
+     l2_csat_score, l2_csat_agent_email, csat_answer1, csat_answer2, csat_additional_feedback, is_dsat_remediated_in_followup
    ]
  }
 

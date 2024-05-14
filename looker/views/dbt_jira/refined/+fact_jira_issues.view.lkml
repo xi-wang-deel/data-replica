@@ -293,7 +293,7 @@ view: +fact_jira_issues {
 
   dimension: user_is_dev {
     type: yesno
-    sql: ${TABLE}.user_group_dev in ('dev')  ;;
+    sql: ${TABLE}.is_user_group_dev ;;
     description: "Is true if user is from dev group"
   }
 
@@ -1352,6 +1352,7 @@ measure: count_cs_dev_tickets {
     label: "Sum Workload"
     group_label: "Automations Team"
     sql: ${cxaa_size_workload};;
+    drill_fields: [issue_detail*, cxaa_size_workload]
     description: "Displays the Total Workload for the aggregated JIRA Issues"
   }
 
@@ -1376,6 +1377,7 @@ measure: count_cs_dev_tickets {
     group_label: "OPS Feedback - OpsX QA"
     value_format: "0.0"
     sql: ${opsxqa_severity_impact};;
+    drill_fields: [issue_detail*, opsxqa_severity_impact]
     description: "Average Severity Impact Order for the aggregated JIRA Issues
        Business Owner: emohamed.hamdy@deel.com"
   }
@@ -1386,6 +1388,7 @@ measure: count_cs_dev_tickets {
     group_label: "OPS Feedback - OpsX QA"
     value_format: "0.0%"
     sql: ${opsxqa_score};;
+    drill_fields: [issue_detail*, opsxqa_score]
     description: "Average Score for the aggregated JIRA Issues
     Business Owner: emohamed.hamdy@deel.com"
   }
@@ -1398,7 +1401,7 @@ measure: count_cs_dev_tickets {
       field: opsxqa_clear_explanation
       value: "Yes"
     }
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_clear_explanation]
     description: "Total Issues with Clear Explanation"
   }
 
@@ -1408,7 +1411,7 @@ measure: count_cs_dev_tickets {
     type: number
     value_format: "0.0%"
     sql: ${count_opsxqa_clear_explanation_yes}* 1.0 /NULLIF(${count},0);;
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_clear_explanation]
     description: "% of Issues with Clear Explanation"
   }
 
@@ -1420,7 +1423,7 @@ measure: count_cs_dev_tickets {
       field: opsxqa_expectations
       value: "Yes"
     }
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_expectations]
     description: "Total Issues with Clear Expectations"
   }
 
@@ -1430,7 +1433,7 @@ measure: count_cs_dev_tickets {
     type: number
     value_format: "0.0%"
     sql: ${count_opsxqa_expectations_yes}* 1.0 /NULLIF(${count},0);;
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_expectations]
     description: "% of Issues with Clear Expectations"
   }
 
@@ -1442,7 +1445,7 @@ measure: count_cs_dev_tickets {
       field: opsxqa_empathy
       value: "Yes"
     }
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_empathy]
     description: "Total Issues with Empathy"
   }
 
@@ -1452,7 +1455,7 @@ measure: count_cs_dev_tickets {
     type: number
     value_format: "0.0%"
     sql: ${count_opsxqa_empathy_yes}* 1.0 /NULLIF(${count},0);;
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_empathy]
     description: "% of Issues with positive Empathy"
   }
 
@@ -1464,7 +1467,7 @@ measure: count_cs_dev_tickets {
       field: opsxqa_tone_of_voice
       value: "Yes"
     }
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_tone_of_voice]
     description: "Total Issues with Correct Tone of Voice"
   }
 
@@ -1474,7 +1477,7 @@ measure: count_cs_dev_tickets {
     type: number
     value_format: "0.0%"
     sql: ${count_opsxqa_tone_of_voice_yes}* 1.0 /NULLIF(${count},0);;
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_tone_of_voice]
     description: "% of Issues with Correct Tone of Voice"
   }
 
@@ -1486,7 +1489,7 @@ measure: count_cs_dev_tickets {
       field: opsxqa_record_keeping
       value: "Yes"
     }
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_record_keeping]
     description: "Total Issues with Correct Documentation"
   }
 
@@ -1496,7 +1499,7 @@ measure: count_cs_dev_tickets {
     type: number
     value_format: "0.0%"
     sql: ${count_opsxqa_record_keeping_yes}* 1.0 /NULLIF(${count},0);;
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_record_keeping]
     description: "% of Issues with Correct Documentation"
   }
 
@@ -1508,7 +1511,7 @@ measure: count_cs_dev_tickets {
       field: opsxqa_broken_process
       value: "No"
     }
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_broken_process]
     description: "Total Issues with no Broken Processes"
   }
 
@@ -1518,7 +1521,7 @@ measure: count_cs_dev_tickets {
     type: number
     value_format: "0.0%"
     sql: ${count_opsxqa_broken_process_no}* 1.0 /NULLIF(${count},0);;
-    drill_fields: [issue_detail*]
+    drill_fields: [issue_detail*, opsxqa_broken_process]
     description: "% of Issues with no Broken Processes"
   }
 
@@ -2047,22 +2050,22 @@ measure: count_cs_dev_tickets {
 
     measure: avg_days_between_created_and_compliance_release {
       type: average
-      label: "Average days between Created & Compliance Release"
-      group_label: "Time between Created & Compliance Release"
+      label: "Average days from Created to Compliance Release"
+      group_label: "Time from Created & Compliance Release"
       value_format: "0.0"
-      sql: ${days_time_from_created_to_compliance_release_date} ;;
+      sql: iff(${days_time_from_created_to_compliance_release_date} < 0, 0, ${days_time_from_created_to_compliance_release_date})  ;;
       drill_fields: [issue_detail*]
-      description: "Average days elapsed between the ticket was created and the indicated Compliance Release Date"
+      description: "Average days elapsed between the ticket was created and the indicated Compliance Release Date. If the Compliance Release Date is previous to the Create Date, the time is considered as 0 days"
     }
 
     measure: median_days_between_created_and_compliance_release {
       type: number
-      label: "Median days between Created & Compliance Release"
-      group_label: "Time between Created & Compliance Release"
+      label: "Median days from Created to Compliance Release"
+      group_label: "Time from Created to Compliance Release"
       value_format: "0.0"
-      sql: median(${days_time_from_created_to_compliance_release_date}) ;;
+      sql: median(iff(${days_time_from_created_to_compliance_release_date} < 0, 0, ${days_time_from_created_to_compliance_release_date})) ;;
       drill_fields: [issue_detail*]
-      description: "Median days elapsed between the ticket was created and the indicated Compliance Release Date"
+      description: "Median days elapsed between the ticket was created and the indicated Compliance Release Date. If the Compliance Release Date is previous to the Create Date, the time is considered as 0 days"
     }
 
 #}

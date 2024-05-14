@@ -803,10 +803,6 @@ models:
         description: |
           {{ doc("int_contracts__is_latest_contract_for_worker") }}
 
-      - name: may_have_equity
-        description: |
-          {{ doc("stg_deel_public__contract__may_have_equity") }}
-
       - name: has_work_visa
         description: |
           {{ doc("int_contracts__has_work_visa") }}
@@ -830,10 +826,6 @@ models:
       - name: has_pending_ws
         description: |
           {{ doc("int_contracts__has_pending_ws") }}
-
-      - name: is_eligible_for_advance
-        description: |
-          {{ doc("int_contracts__is_eligible_for_advance") }}
 
       - name: has_work_submitted_payg
         description: |
@@ -995,7 +987,7 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_name") }}
 
-      - name: account_owner
+      - name: account_owner_name
         description: |
           {{ doc("stg_salesforce_deel_users__name") }}
 
@@ -1003,7 +995,7 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
-      - name: csm
+      - name: csm_name
         description: "User name of the CSM agent/team"
 
       - name: csm_email
@@ -1242,10 +1234,6 @@ models:
         description: |
           {{ doc("int_contract_terminations__termination_created_at") }}
 
-      - name: account_owner_user_name
-        description: |
-          {{ doc("stg_salesforce_deel_users__name") }}
-
       - name: account_owner_manager_name
         description: |
           {{ doc("stg_salesforce_deel_users__name") }}
@@ -1397,6 +1385,79 @@ models:
       - name: is_paid_outside_of_deel
         description: |
           {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
+
+      - name: eor_employee_contract_id
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_id") }}
+
+      - name: eor_employee_contract_oid
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_oid") }}
+
+      - name: eor_employee_contract_admin_dash_link
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_admin_dash_link") }}
+
+      - name: eor_signature_on_ea
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signature_on_ea") }}
+
+      - name: eor_signature_on_sow
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signature_on_sow") }}
+
+      - name: time_to_countersign_eor_ea
+        description: |
+          {{ doc("int_eor_contract_mapping__time_to_countersign_eor_ea") }}
+
+      - name: eor_signed_sow_at
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signed_sow_at") }}
+
+      - name: eor_signed_ea_at
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signed_ea_at") }}
+
+      - name: msa_unique_key
+        description: |
+          {{ doc("int_contract_msa__msa_unique_key") }}
+
+      - name: msa_contract_id
+        description: |
+          {{ doc("int_contract_msa__msa_contract_id") }}
+
+      - name: msa_document_id
+        description: |
+          {{ doc("int_contract_msa__msa_document_id") }}
+
+      - name: msa_admin_dash_link
+        description: |
+          {{ doc("int_contract_msa__msa_admin_dash_link") }}
+
+      - name: msa_type
+        description: |
+          {{ doc("int_contract_msa__msa_type") }}
+
+      - name: msa_client_signed_at
+        description: |
+          {{ doc("int_contract_msa__msa_client_signed_at") }}
+
+      - name: msa_created_at
+        description: |
+          {{ doc("int_contract_msa__msa_created_at") }}
+
+      - name: msa_deel_signed_at
+        description: |
+          {{ doc("int_contract_msa__msa_deel_signed_at") }}
+
+      - name: msa_effective_date
+        description: |
+          {{ doc("int_contract_msa__msa_effective_date") }}
+
+      - name: msa_updated_at
+        description: |
+          {{ doc("int_contract_msa__msa_updated_at") }}
+
 
   - name: fact_contracts_activity
     description: |
@@ -1716,7 +1777,7 @@ models:
         description: |
           {{ doc("int_contracts__first_payment_at") }}
 
-      - name: owner_id
+      - name: account_owner_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
 

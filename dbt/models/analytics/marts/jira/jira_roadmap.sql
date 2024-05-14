@@ -40,7 +40,7 @@ select
     issues.project_category,
     issues.assignee_name,
     issues.lead_name,
-    issues.user_group_dev,
+    issues.is_user_group_dev,
     issues.priority,
     issues.status_category,
     multi_issue.value as label_tag,

@@ -19,9 +19,10 @@ invoices as ( -- import invoices for gmv calcs
     select *
     from {{ ref('base_invoices') }}
     where
-        type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+        (type not in ('REFUND_STATEMENT', 'CREDIT_NOTE') or type is null)
         and status in ('paid', 'processing', 'pending', 'open')
-        and contract_id not in ('-223', '-200')
+        and status is not null
+        and (contract_id not in ('-223', '-200') or contract_id is null)
 ),
 
 invoice_gmv_metrics as ( -- define KPIs for gmv metrics

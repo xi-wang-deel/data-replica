@@ -27,16 +27,24 @@ final as (
         -- IDs
         contracts.contract_id,
         contracts.contract_oid,
+        contracts.eor_contract_id,
+        contracts.eor_employee_contract_id,
+        contracts.eor_employee_contract_oid,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
         contracts.template_id,
         contracts.custom_template_id,
-        contracts.shield_msa_contract_id,
         contracts.team_id, -- For EOR type take this info from employee contract
         contracts.job_title_id,
         contracts.seniority_id,
+        contracts.msa_unique_key,
+        contracts.msa_contract_id,
+        contracts.shield_msa_contract_id,
+        contracts.msa_document_id,
+
         -- Strings
         contracts.admin_dash_link,
+        contracts.eor_employee_contract_admin_dash_link,
         contracts.name,
         contracts.contract_type_main,
         contracts.contract_type_group,
@@ -66,6 +74,7 @@ final as (
         contracts.seniority_name,
         contracts.seniority_level,
         contracts.contractor_signature,
+        contracts.eor_signature_on_sow,
         -- Numbers
         contracts.national_register_number,
         contracts.contract_po_number,
@@ -73,6 +82,7 @@ final as (
         contracts.days_to_start_bucket,
         contracts.termination_notice_days_group,
         contracts.time_to_countersign,
+        contracts.time_to_countersign_eor_ea,
         contracts.days_to_start,
         contracts.termination_notice_days,
         contracts.withholding_tax_percentage,
@@ -99,6 +109,8 @@ final as (
         contracts.first_sign,
         -- Timestamps
         contracts.contractor_signed_at,
+        contracts.eor_signed_sow_at,
+        contracts.eor_signed_ea_at,
         contracts.ic_contractor_invited_at,
         contracts.additional_information_reviewed_at,
         contracts.latest_misclassification_signal_created_at,
@@ -113,9 +125,7 @@ final as (
         -- Addon/Feature
         contracts.is_shielded,
         contracts.is_premium,
-        contracts.may_have_equity,
         contracts.has_mobility_management_fee_subscription,
-        contracts.is_eligible_for_advance,
         contracts.has_nda_active,
         contracts.has_dpa_active,
         contracts.has_hofy_active,
@@ -178,6 +188,7 @@ final as (
         contracts.client_profile_type,
         contracts.client_name,
         contracts.client_signature,
+        contracts.eor_signature_on_ea,
         contracts.client_job_title,
         contracts.client_email,
         contracts.invited_client_email,
@@ -214,6 +225,15 @@ final as (
         contracts.last_payment_at,
         contracts.next_payment_due_at,
 
+        -- MSA Data
+        contracts.msa_type,
+        contracts.msa_admin_dash_link,
+        contracts.msa_effective_date,
+        contracts.msa_deel_signed_at,
+        contracts.msa_client_signed_at,
+        contracts.msa_created_at,
+        contracts.msa_updated_at,
+
         -- Organization info
         contracts.organization_id,
         contracts.company_name,
@@ -226,16 +246,15 @@ final as (
         contracts.deel_hr_access_status_changed_at,
 
         -- Salesforce fields
-        contracts.owner_id,
         contracts.account_id,
+        contracts.account_owner_id,
         contracts.account_name,
-        contracts.account_owner,
+        contracts.account_owner_name,
+        contracts.account_owner_manager_name,
         contracts.account_csm_segment,
-        contracts.csm,
+        contracts.csm_name,
         contracts.csm_email,
         contracts.cs_customer_tier,
-        contracts.account_owner_user_name,
-        contracts.account_owner_manager_name,
 
         -- Terminations
         contracts.termination_id,

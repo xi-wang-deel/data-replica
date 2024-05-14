@@ -1373,6 +1373,10 @@ Sign-up step in the onboarding process
 Signing bonus step in the onboarding process
 {% enddocs %}
 
+{% docs dim_eor_contracts__step_verify_your_identity %}
+Identity verification step in the onboarding process
+{% enddocs %}
+
 {% docs dim_eor_contracts__supports_automatic_quote_generation %}
 Flag indicating if automatic quote generation is supported
 {% enddocs %}
@@ -2035,6 +2039,22 @@ Total non-recurring (one-off) allowance ever received in contract currency.
 
 {% docs dim_eor_contracts__is_probable_fake_quote %}
 Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate.
+{% enddocs %}
+
+{% docs dim_eor_contracts__org_first_eor_contract_onboarded_at %}
+Timestamp when the contract's organization had its first EOR contract onboarding completed
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_org_first_eor_contract_onboarded %}
+Flag indicating if the contract is its organization's first EOR contract that completed onboarding
+{% enddocs %}
+
+{% docs dim_eor_contracts__org_first_eor_contract_created_at %}
+Timestamp when the contract's organization created its first EOR contract.
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_org_first_eor_contract_created %}
+Flag indicating if the contract is its organization's first EOR contract created.
 {% enddocs %}
 
 ## Organization EOR Deposit Rules

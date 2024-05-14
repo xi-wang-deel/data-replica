@@ -24,7 +24,7 @@ with int_jira_changelogs as (
         issue_id,
         field_updated_at
     from
-        {{ ref('int_jira_deel__changelogs') }}
+        {{ ref('base_jira_deel__field_history') }}
     where field_name = 'Status'
 ),
 

@@ -87,3 +87,8 @@ L1 Csat Insertion Timestamp
 {% docs zendesk_support_deel__satisfaction_rating__l2_csat_inserted_at %}
 L2 Csat Insertion Timestamp
 {% enddocs %}
+
+# zendesk_support_deel__events_history
+{% docs zendesk_support_deel_events_history__event_subcategory %}
+A more detailed breakdown of the event category which highlights the "initial" event, the "last" event, and other general updates.
+{% enddocs %}

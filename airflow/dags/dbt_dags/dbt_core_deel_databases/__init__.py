@@ -6,8 +6,7 @@ from airflow.exceptions import AirflowException
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from fivetran_provider_async.operators import FivetranOperator
 
-# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
 from deel_custom_packages.utils.airflow_utils import exe_cmd
@@ -98,23 +97,14 @@ dbt_build = BranchPythonOperator(
     on_failure_callback=send_dbt_failure_alert,
 )
 
-# delete_dups = SnowflakeOperator(
-#     dag=dag,
-#     task_id="delete_dups",
-#     snowflake_conn_id="snowflake_dbt_conn",
-#     sql=Variable.get("delete_dups_query"),
-#     database=os.getenv("SNOWFLAKE_TRANSFORMATION_DB"),
-#     execution_timeout=datetime.timedelta(minutes=60),
-#     schema="public",
-# )
-
-delete_dups = CustomSnowflakeOperator(
+delete_dups = SnowflakeOperator(
     dag=dag,
     task_id="delete_dups",
-    script_type="query",
+    snowflake_conn_id="snowflake_dbt_conn",
     sql=Variable.get("delete_dups_query"),
-    role="TRANSFORMER",
+    database=os.getenv("SNOWFLAKE_TRANSFORMATION_DB"),
     execution_timeout=datetime.timedelta(minutes=60),
+    schema="public",
 )
 
 contract_changes = PythonOperator(

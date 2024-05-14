@@ -8,7 +8,27 @@
     on_schema_change='sync_all_columns',
 ) }}
 
-with dates as (
+with issues as (
+    select
+        issue_id,
+        created_at,
+        tpt_breached_at::timestamp as tpt_breached_at,
+        pending_requestor_breached_at::timestamp as pending_requestor_breached_at,
+        l3_breached_at::timestamp as l3_breached_at
+    from
+        {{ ref('int_jira_deel__issues') }}
+),
+
+status_category as (
+    select
+        st.id as status_id,
+        stc.name as status_category_name
+    from {{ ref('stg_jira_deel__status') }} as st
+        left join {{ ref('stg_jira_deel__status_category') }} as stc
+            on st.status_category_id = stc.id
+),
+
+dates as (
     select
         dates.date as d_date,
         dates.day as d_day_number
@@ -23,14 +43,14 @@ issues_sla_metrics as (
         slas_.issue_id,
         slas_.sla_name,
         case
-            when slas_.sla_name = 'Total Processing Time' then issues.tpt_breached_at::timestamp
-            when slas_.sla_name = 'Pending Requestor SLA' then issues.pending_requestor_breached_at::timestamp
-            when slas_.sla_name = 'L3 Processing Time' then issues.l3_breached_at::timestamp
+            when slas_.sla_name = 'Total Processing Time' then issues.tpt_breached_at
+            when slas_.sla_name = 'Pending Requestor SLA' then issues.pending_requestor_breached_at
+            when slas_.sla_name = 'L3 Processing Time' then issues.l3_breached_at
         end as sla_breached_at
 
     from
         {{ ref('int_jira_deel__slas') }} as slas_
-        left join {{ ref('int_jira_deel__issues') }} as issues
+        left join issues as issues
             on slas_.issue_id = issues.issue_id
     where
         slas_.sla_name in ('Total Processing Time', 'Pending Requestor SLA', 'L3 Processing Time')
@@ -42,18 +62,23 @@ daily_valid_snapshot as (
     select
         changelogs.issue_id,
         changelogs.field_name,
-        changelogs.created_at,
+        issues.created_at,
         changelogs.field_updated_at,
-        changelogs.status_update,
-        changelogs.field_value_updated,
-        changelogs.field_option_name,
-        changelogs.field_misc_name,
+        changelogs.field_value_raw,
+        changelogs.field_value_name,
+        status_category.status_category_name,
         date_trunc('day', changelogs.field_updated_at) as valid_from,
         lead(date_trunc('day', changelogs.field_updated_at))
             over (partition by changelogs.issue_id, changelogs.field_name order by changelogs.field_updated_at asc) as valid_to
 
     from
-        {{ ref('int_jira_deel__changelogs') }} as changelogs
+        {{ ref('base_jira_deel__field_history') }} as changelogs
+        left join issues as issues
+            on changelogs.issue_id = issues.issue_id
+        left join status_category as status_category
+            on
+                changelogs.field_value_raw::string = status_category.status_id::string
+                and changelogs.field_name = 'Status'
     where changelogs.field_name in ('Status', 'Assignee', 'Team owning the request', 'Issue Type')
     qualify
         row_number() over (
@@ -71,14 +96,14 @@ daily_aggregation as (
         dates.d_day_number,
         valid_s.issue_id,
         max(valid_s.created_at) as created_at,
-        max(iff(valid_s.field_name = 'Status', valid_s.status_update, null)) as last_daily_status,
-        max(iff(valid_s.field_name = 'Status', valid_s.field_misc_name, null)) as last_daily_status_category,
-        max(iff(valid_s.field_name = 'Assignee', valid_s.field_value_updated, null)) as last_daily_assignee_id,
-        max(iff(valid_s.field_name = 'Reporter', valid_s.field_value_updated, null)) as last_daily_reporter_id,
-        max(iff(valid_s.field_name = 'Assignee', valid_s.field_misc_name, null)) as last_daily_assignee,
-        max(iff(valid_s.field_name = 'Reporter', valid_s.field_misc_name, null)) as last_daily_reporter,
-        max(iff(valid_s.field_name = 'Team owning the request', valid_s.field_option_name, null)) as last_daily_team_assigned,
-        max(iff(valid_s.field_name = 'Issue Type', valid_s.field_misc_name, null)) as last_daily_issue_type
+        max(iff(valid_s.field_name = 'Status', valid_s.field_value_name, null)) as last_daily_status,
+        max(iff(valid_s.field_name = 'Status', valid_s.status_category_name, null)) as last_daily_status_category,
+        max(iff(valid_s.field_name = 'Assignee', valid_s.field_value_raw, null)) as last_daily_assignee_id,
+        max(iff(valid_s.field_name = 'Reporter', valid_s.field_value_name, null)) as last_daily_reporter_id,
+        max(iff(valid_s.field_name = 'Assignee', valid_s.field_value_name, null)) as last_daily_assignee,
+        max(iff(valid_s.field_name = 'Reporter', valid_s.field_value_name, null)) as last_daily_reporter,
+        max(iff(valid_s.field_name = 'Team owning the request', valid_s.field_value_name, null)) as last_daily_team_assigned,
+        max(iff(valid_s.field_name = 'Issue Type', valid_s.field_value_name, null)) as last_daily_issue_type
 
     from
         dates

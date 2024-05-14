@@ -104,6 +104,27 @@
     description: "Customer freetext feedback"
   }
 
+  dimension: csat_answer1 {
+    group_label: "CSAT"
+    type: string
+    sql: ${TABLE}.csat_answer1 ;;
+    description: "Enduser First Question Answer"
+  }
+
+  dimension: csat_answer2 {
+    group_label: "CSAT"
+    type: string
+    sql: ${TABLE}.csat_answer2 ;;
+    description: "Enduser Second Question Answer"
+  }
+
+  dimension: csat_additional_feedback {
+    group_label: "CSAT"
+    type: string
+    sql: ${TABLE}.csat_additional_feedback ;;
+    description: "Enduser Freetext Additional Feeddbackr"
+  }
+
   dimension: l2_csat_follow_up_answer {
     group_label: "L2 CSAT"
     type: string

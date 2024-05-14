@@ -234,7 +234,10 @@ treasury_reconciliations as (
     select
         r.deel_platform_id,
         r.deel_platform_type,
-        sum(iff(t.direction = 'INCOMING', t.usd_amount, t.usd_amount * -1)) as usd_amount
+        sum(iff(t.direction = 'INCOMING', t.usd_amount, t.usd_amount * -1)) as usd_amount,
+        sum(iff(t.direction = 'INCOMING', t.fee * t.usd_amount / t.amount, t.fee * t.usd_amount / t.amount * -1)) as usd_fee,
+        sum(iff(t.direction = 'INCOMING', t.amount, t.amount * -1)) as amount,
+        sum(iff(t.direction = 'INCOMING', t.fee, t.fee * -1)) as fee
     from {{ ref('fact_treasury_reconciliations') }} as r
         left join {{ ref('fact_treasury_transactions') }} as t
             on r.reconciliation_id = t.reconciliation_id
@@ -255,6 +258,20 @@ base_revenue as (
     from {{ ref('transactional_revenue') }}
     where
         revenue_stream_id = 8 --earlyPayout
+),
+
+base_cards as (
+    select
+        c.card_transaction_id,
+        c.contractor_id,
+        c.transaction_currency,
+        c.status,
+        c.transaction_amount,
+        t.transaction_id
+
+    from {{ ref('fact_cards') }} as c
+        inner join {{ ref('fact_transactions') }} as t
+            on c.card_transaction_id = t.card_transaction_id
 ),
 
 base_repayments as (
@@ -387,6 +404,7 @@ final as (
             when cb.transaction_type = 'pay_out' and br.transaction_id = true then 'pay_out early payout revenue'
             when cb.transaction_type = 'pay_in' and fmp.invoice_id is not null then 'pay_in invoice'
             when cb.transaction_type = 'pay_in' and cb.is_deel_advance = true then 'pay_in deel advance'
+            when cb.transaction_type = 'pay_in' and bc.transaction_id is not null then 'pay_in deel cards'
             when cb.transaction_type = 'pay_in' and r.deel_platform_id is not null then 'pay_in funding transaction'
             when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
         end as transaction_subtype,
@@ -410,13 +428,15 @@ final as (
         coalesce(cb.payment_method = 'internal', false) as is_deel_shield,
         coalesce(br.transaction_id is not null, false) as is_early_payout_revenue,
         coalesce(r.deel_platform_id is not null, false) as is_funding_transaction,
+        coalesce(bc.transaction_id is not null, false) as is_payin_card,
         cb.is_deel_advance,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, fmp.invoice_id is not null) as is_paired_margin_model,
-        is_funding_transaction or cb.is_deel_advance or is_paired_margin_model or is_early_payout_revenue as is_paired_transaction,
+        is_payin_card or is_funding_transaction or cb.is_deel_advance or is_paired_margin_model or is_early_payout_revenue as is_paired_transaction,
         case
             when cb.transaction_type = 'pay_out' and is_paired_margin_model then abs(cb.amount_usd + cwm.initial_withdrawal_amount_usd) < 1
             when cb.transaction_type = 'pay_in' and is_paired_margin_model then abs(cb.amount_usd - cb.invoice_amount_usd) < 1
             when cb.is_deel_advance = true then ba.is_amount_consistent
+            when is_payin_card then abs(cb.amount_local_currency - bc.transaction_amount) < 1
             when is_funding_transaction then abs(cb.amount_usd - r.usd_amount) < 1
             when is_early_payout_revenue then abs(cb.amount_usd + br.revenue_usd) < 1
         end as is_amount_consistent,
@@ -446,6 +466,10 @@ final as (
                 cb.transaction_id = br.transaction_id
                 and cb.profile_id = br.profile_id
                 and cb.transaction_type = 'pay_out'
+        left join base_cards as bc
+            on
+                cb.transaction_id = bc.transaction_id
+                and cb.transaction_type = 'pay_in'
 )
 
 select *

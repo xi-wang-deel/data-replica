@@ -14,8 +14,13 @@
         "query.slug",
         "query.fields",
         "query.explore",
+        "query.filters",
+        "query.formatted_pivots",
+        "query.model",
+        "query.view",
         "user.name",
-        "user.email"
+        "user.email",
+        "result_maker.id"
     ],
     "filters": {
         "history.created_date": "<placeholder will be replaced in script>"

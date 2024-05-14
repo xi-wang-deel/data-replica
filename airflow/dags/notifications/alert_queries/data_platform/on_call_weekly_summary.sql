@@ -10,7 +10,7 @@ with dag_stats as ( -- get dag stats for last completed week
         round(round(count_if(state = 'success') / nullif(count(*), 0), 2) * 100, 0) || '%' as success_rate
     from transformation.dbt_internal_metrics.airflow_logs
     where
-        date_trunc('week', execution_date) = date_trunc('week', current_date) - interval '1 week'
+        date_trunc('week', execution_date) = date_trunc('week', current_date)
         and dag_id in ('dbt_core_midnight', 'dbt_core_deel_databases')
         and task_id = 'dbt_build'
     group by all
@@ -37,7 +37,7 @@ weekly_assignments as ( -- get weekly assignments for pipeline (current week)
         max(assignment_end_date) as assignment_end_date,
         listagg('<@' || slack_user_id || '>', ' and ') as assignees
     from transformation.dbt.ae_pipeline_schedule
-    where date_trunc(week, assignment_start_date) = date_trunc(week, current_date)
+    where date_trunc(week, assignment_start_date) = date_trunc(week, current_date + interval '1 day')
 ),
 
 final as ( -- turn into a single row of data to pull from in message output

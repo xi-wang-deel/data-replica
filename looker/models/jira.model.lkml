@@ -77,6 +77,13 @@ explore: fact_jira_issues {
     relationship: one_to_one
   }
 
+  join: issues_events_history {
+    from: fact_jira_deel__events_history
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${issues_events_history.issue_id} ;;
+    relationship: one_to_many
+  }
+
   join: jira_subtasks {
     from: fact_jira_issues
     type: left_outer

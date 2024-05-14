@@ -111,6 +111,7 @@ final as (
         offcycle_payroll_events.cycle_closed_at,
         payment_request.request_created_at as payment_created_at,
         payment_request.request_completed_at as payment_completed_at,
+        offcycle_payments.last_payout_request_deleted_at,
         ted.created_at as termination_requested_at,
         ted.end_date::timestamp_ntz as termination_completed_end_date
 
@@ -123,8 +124,7 @@ final as (
         left join payment_request
             on
                 offcycle_payments.contract_oid = payment_request.beneficiary_id
-                and offcycle_payroll_events.cycle_start_date = payment_request.payroll_cycle_start
-                and offcycle_payroll_events.cycle_end_date = payment_request.payroll_cycle_end
+                and offcycle_payments.payroll_event_id = payment_request.payroll_event_id
         left join termination_end_date as ted
             on offcycle_payments.eor_contract_id = ted.eor_contract_id
 )

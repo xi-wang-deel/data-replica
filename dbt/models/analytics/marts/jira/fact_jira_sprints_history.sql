@@ -13,10 +13,10 @@ with status_snapshot as (
         changelogs.field_updated_at as valid_from,
         coalesce(lead(changelogs.field_updated_at)
             over (partition by changelogs.issue_id, changelogs.field_name order by changelogs.field_updated_at asc), current_timestamp) as valid_to,
-        changelogs.status_update
+        changelogs.field_value_name as status_update
 
     from
-        {{ ref('int_jira_deel__changelogs') }} as changelogs
+        {{ ref('base_jira_deel__field_history') }} as changelogs
     where changelogs.field_name in ('Status')
     order by 1, 2 desc
 ),

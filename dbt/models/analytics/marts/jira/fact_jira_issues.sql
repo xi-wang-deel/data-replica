@@ -138,7 +138,7 @@ final as (
         issues.reporter_groups,
         issues.form_name,
         issues.lead_name,
-        issues.user_group_dev,
+        issues.is_user_group_dev,
         issues.priority,
         issues.priority_order,
         issues.status_category,

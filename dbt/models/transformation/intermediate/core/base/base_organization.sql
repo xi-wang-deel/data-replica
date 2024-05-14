@@ -1,4 +1,4 @@
--- base_organization.sql
+-- base_organization
 
 {{ config(
     materialized = 'table',
@@ -185,6 +185,14 @@ vitally_accounts as (
         left join {{ ref('stg_deel_public__profile') }} as dpp
             on
                 vda.poc_profile_id = dpp.profile_id
+),
+
+first_revenue_per_org as (
+    select
+        organization_id,
+        min(revenue_date) as min_revenue_date
+    from {{ ref('fact_revenues_base') }}
+    group by 1
 ),
 
 churn_input as (
@@ -449,6 +457,7 @@ final as (
         salesforce_accounts.main_poc_territory,
         salesforce_accounts.sf_onboarding_status,
         salesforce_accounts.sf_stage,
+        salesforce_accounts.csm_journey,
         org.eor_early_invoice_currency,
         eaa.engage_apps_active_list,
         org.screening_status,
@@ -540,6 +549,7 @@ final as (
         falpipo.last_prepaid_invoice_payment_date,
         ci.last_saas_revenue_date,
         lcm.max_churn_month,
+        frpo.min_revenue_date,
 
         -- Timestamps
         ocp.churn_predicted_at,
@@ -642,6 +652,8 @@ final as (
             on org.organization_id = dd_settings.organization_id
         left join engage_active_apps as eaa
             on org.organization_id = eaa.organization_id
+        left join first_revenue_per_org as frpo
+            on org.organization_id = frpo.organization_id
 )
 
 select *

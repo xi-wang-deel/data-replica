@@ -509,11 +509,6 @@ Shows the custom dropdown value index in the Ticket - Tickets can have multiple 
 
 
 
-
-
-
-
-
 # stg_zendesk_support_deel__tickets_field_history
 
 {% docs zendesk_support_deel_tickets_field_history__field_name %} 
@@ -524,11 +519,13 @@ Shows the name for the updated field
 Timestamp for the moment the update happened
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets_field_history__is_update_active %} 
+Boolean indicating if this field update is still active
+{% enddocs %}
 
-
-
-
-
+{% docs zendesk_support_deel_tickets_field_history__user_id %} 
+Unique identifier of the user that triggered the change
+{% enddocs %}
 
 
 # stg_zendesk_support_deel__tickets_field_option
@@ -548,12 +545,6 @@ Shows the value option - how it shows in Database
 {% docs zendesk_support_deel_tickets_field_option__ticket_custom_field_id %} 
 Related custom field id to this option field
 {% enddocs %}
-
-
-
-
-
-
 
 # stg_zendesk_support_deel__tickets_field_profile_type
 
@@ -1370,6 +1361,18 @@ CSAT internal score
 
 {% docs zendesk_support_deel_tickets__custom_agent_empathy_score %} 
 CSAT empathy score
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__csat_answer1 %} 
+Captures the CSAT first answer related to the main driver for the score.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__csat_answer2 %} 
+Captures the CSAT second answer related to the main driver for the score.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__csat_additional_feedback %} 
+CSAT freetext additional feedback.
 {% enddocs %}
 
 {% docs zendesk_support_deel_tickets__custom_manager_involved %} 

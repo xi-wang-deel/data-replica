@@ -418,6 +418,12 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: step_verify_your_identity {
+    type: string
+    sql: ${TABLE}.step_verify_your_identity ;;
+    description: "Identity verification step in the onboarding process"
+  }
+
   dimension: proof_of_work_status {
     type: string
     sql: ${TABLE}.proof_of_work_status ;;
@@ -4566,6 +4572,11 @@ view: dim_eor_contracts {
     type: yesno
     description: "Boolean field to determine if contract currency for early invoice is activated."
     sql: ${TABLE}."IS_EARLY_INVOICE_IN_CONTRACT_CURRENCY" ;;
+  }
+  dimension: eor_is_employee_agreement_countersign_enabled {
+    type: yesno
+    description: "Controls the automatic countersignature by Deel on the Employment Agreement docs"
+    sql: ${TABLE}."EOR_IS_EMPLOYEE_AGREEMENT_COUNTERSIGN_ENABLED" ;;
   }
   dimension: has_background_check {
     type: yesno

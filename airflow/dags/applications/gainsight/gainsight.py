@@ -2,7 +2,8 @@ from datetime import datetime, timedelta
 from airflow import DAG
 import pendulum
 
-# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+
 # from airflow.operators.bash import BashOperator
 
 from deel_custom_packages.operators.gainsight import GainsightApiOperator
@@ -10,7 +11,6 @@ from deel_custom_packages.utils.slack_utils import slack_alert
 
 # from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from airflow.utils.task_group import TaskGroup
-from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
 
 default_args = {
@@ -51,12 +51,12 @@ with DAG(
     catchup=False,
 ) as dag:
 
-    # create_schema = SnowflakeOperator(
-    #     task_id="create_schema",
-    #     dag=dag,
-    #     sql="ddl/create_schema.sql",
-    #     snowflake_conn_id="snowflake_load_conn",
-    # )
+    create_schema = SnowflakeOperator(
+        task_id="create_schema",
+        dag=dag,
+        sql="ddl/create_schema.sql",
+        snowflake_conn_id="snowflake_load_conn",
+    )
 
     # transform = BashOperator(
     #     dag=dag,
@@ -80,16 +80,11 @@ with DAG(
                 page_size="{{ params.page_size }}",
             )
 
-            # load = SnowflakeOperator(
-            #     task_id="stage",
-            #     snowflake_conn_id="snowflake_load_conn",
-            #     sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
-            # )
-            load = CustomSnowflakeOperator(
+            load = SnowflakeOperator(
                 task_id="stage",
-                script_type="xcom",
-                sql=f"{endpoint}.fetch",
+                snowflake_conn_id="snowflake_load_conn",
+                sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
             )
 
-            extract >> load
+            create_schema >> extract >> load
             groups.append(tg)

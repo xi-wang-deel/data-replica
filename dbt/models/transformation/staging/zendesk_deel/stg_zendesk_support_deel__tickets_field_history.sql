@@ -20,6 +20,7 @@ with final as (
         -- Numerics
 
         -- Booleans
+        iff(lead(t.updated) over (partition by t.ticket_id, t.field_name order by t.updated) is null, true, false) as is_update_active,
 
         -- Dates
 

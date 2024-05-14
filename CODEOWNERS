@@ -82,9 +82,11 @@ looker/models/deel_core.model.lkml @trevor-pahigian-deel @elijah-evans-deel @pet
 # All ad hoc sql queries require DE approval
 /airflow/dags/sql/adhoc/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel
 
+# All slack notifications / alerts require data-platform approval
+airflow/dags/notifications/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
+
 # All Github Actions changes require DE approval
 /.github @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel
 
 # All DBT Model changes to int_organization_deelhr_daily require Orest's approval
 /dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql @orest-tokovenko-deel
-

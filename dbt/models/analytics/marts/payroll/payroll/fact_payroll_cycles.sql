@@ -217,6 +217,15 @@ legal_entity as (
     from {{ ref('dim_legal_entity') }}
 ),
 
+first_g2n_variance as (
+    select
+        payroll_event_id,
+        min(variance_created_at) as first_g2n_variance_created_at,
+        min(variance_explanation_created_at) as first_g2n_variance_explained_at
+    from {{ ref('int_g2n_report_items_variance') }}
+    group by payroll_event_id
+),
+
 final as (
     select
         -- IDs
@@ -337,6 +346,8 @@ final as (
         scheduled_publish.created_at as auto_publish_created_at,
         g2n.g2n_created_at,
         g2n.g2n_updated_at,
+        g2nv.first_g2n_variance_created_at,
+        g2nv.first_g2n_variance_explained_at,
         ps.deactivated_at as payroll_setting_deactivated_at
 
     from payroll_events as pe
@@ -357,8 +368,10 @@ final as (
         left join legal_entity as le
             on pe.payroll_legal_entity_id = le.legal_entity_id
         left join payroll_settings as ps
-            on
-                pe.payroll_settings_id = ps.payroll_settings_id
+            on pe.payroll_settings_id = ps.payroll_settings_id
+        left join first_g2n_variance as g2nv
+            on pe.payroll_event_id = g2nv.payroll_event_id
+
 )
 
 select *

@@ -7,8 +7,182 @@
 ) }}
 
 with contracts as (
-    select *
-    from {{ ref('stg_deel_public__contract') }}
+
+    select
+
+        -- IDs
+        c.contract_id,
+        c.contract_oid,
+        null as eor_contract_id,
+        null as eor_employee_contract_id,
+        null as eor_employee_contract_oid,
+        c.contract_id as employee_contract_id, -- Temporary field for joining
+        c.client_legal_entity_id,
+        c.client_profile_id,
+        c.contractor_profile_id,
+        c.creator_profile_id,
+        c.eor_team_id,
+        c.hris_profile_id,
+        c.team_id,
+        c.template_id,
+        c.job_title_id,
+        c.seniority_id,
+        c.custom_template_id,
+
+        -- Strings
+        c.admin_dash_link,
+        null as eor_employee_contract_admin_dash_link,
+        c.status,
+        c.name,
+        c.state,
+        c.job_title_name,
+        c.contract_type,
+        c.contract_type_group,
+        c.contract_type_main,
+        c.first_sign,
+        c.currency,
+        c.country,
+        c.timezone,
+        c.invited_client_email,
+        c.note,
+        c.who_reports,
+        c.invited_contractor_email,
+        c.description,
+        c.special_clause,
+        c.client_signature,
+        null as eor_signature_on_ea,
+        c.pdf,
+        c.attachment,
+        c.contractor_signature,
+        null as eor_signature_on_sow,
+        c.national_register_number,
+        c.termination_notice_days_group,
+        c.days_to_start,
+
+        -- Numbers
+        c.termination_notice_days,
+        c.withholding_tax_percentage,
+        c.approves,
+        c.time_to_countersign,
+        null as time_to_countersign_eor_ea,
+        c.days_to_start_bucket,
+
+        -- Booleans
+        c.is_contractor_invited,
+        c.may_have_equity,
+        c.is_main_income,
+        c.country_specific_check_items_done,
+        c.has_required_docs,
+        c.is_paid_outside_of_deel,
+
+        -- Dates
+        c.completed_at,
+        c.completion_date,
+        c.effective_date,
+        c.initial_effective_date,
+        c.signed_completion_date,
+
+        -- Timestamps
+        c.client_signed_at,
+        c.contractor_signed_at,
+        null as eor_signed_sow_at,
+        null as eor_signed_ea_at,
+        c.additional_information_reviewed_at,
+        c.created_at,
+        c.updated_at
+
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('int_eor_contract_mapping') }} as eor
+            on c.contract_id = eor.contract_id
+    where eor.contract_id is null
+
+    union all
+
+    select
+
+        -- IDs
+        contract_id,
+        contract_oid,
+        eor_contract_id,
+        eor_employee_contract_id,
+        eor_employee_contract_oid,
+        eor_employee_contract_id as employee_contract_id, -- Temporary field for joining
+        client_legal_entity_id,
+        client_profile_id,
+        contractor_profile_id,
+        creator_profile_id,
+        eor_team_id,
+        hris_profile_id,
+        team_id,
+        template_id,
+        job_title_id,
+        seniority_id,
+        custom_template_id,
+
+        -- Strings
+        admin_dash_link,
+        eor_employee_contract_admin_dash_link,
+        status,
+        name,
+        state,
+        job_title_name,
+        contract_type,
+        contract_type_group,
+        contract_type_main,
+        first_sign,
+        currency,
+        country,
+        timezone,
+        invited_client_email,
+        note,
+        who_reports,
+        invited_contractor_email,
+        description,
+        special_clause,
+        client_signature,
+        eor_signature_on_ea,
+        pdf,
+        attachment,
+        contractor_signature,
+        eor_signature_on_sow,
+        national_register_number,
+        termination_notice_days_group,
+        days_to_start,
+
+        -- Numbers
+        termination_notice_days,
+        withholding_tax_percentage,
+        approves,
+        time_to_countersign,
+        time_to_countersign_eor_ea,
+        days_to_start_bucket,
+
+        -- Booleans
+        is_contractor_invited,
+        may_have_equity,
+        is_main_income,
+        country_specific_check_items_done,
+        has_required_docs,
+        is_paid_outside_of_deel,
+
+        -- Dates
+        completed_at,
+        completion_date,
+        effective_date,
+        initial_effective_date,
+        signed_completion_date,
+
+        -- Timestamps
+        client_signed_at,
+        contractor_signed_at,
+        eor_signed_sow_at,
+        eor_signed_ea_at,
+        additional_information_reviewed_at,
+        created_at,
+        updated_at
+
+    from {{ ref('int_eor_contract_mapping') }}
+
 ),
 
 -- Todo: deprecate this cte, these columns are not used anywhere in dbt or in looker
@@ -185,15 +359,6 @@ gp_contract_start_date as (
     qualify row_number() over (partition by employments.contract_oid order by employment_terms.created_at desc) = 1
 ),
 
-eligible_for_advance as (
-    select distinct
-        contractor_id,
-        validity_start_at::date as validity_start_date,
-        validity_end_at::date as validity_end_date
-    from {{ ref('stg_deel_public__advance_eligibility_intervals') }}
-    where validity_end_at is null
-),
-
 salesforce_owner as (
     select
         account_owner_id,
@@ -338,6 +503,9 @@ final as (
         -- IDs
         contracts.contract_id,
         contracts.contract_oid,
+        contracts.eor_contract_id,
+        contracts.eor_employee_contract_id,
+        contracts.eor_employee_contract_oid,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
         coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
@@ -350,12 +518,10 @@ final as (
         contracts.template_id,
         contracts.custom_template_id,
         contracts.national_register_number,
-        shield_aggreements.msa_contract_id as shield_msa_contract_id,
-        sf_owner.account_owner_id as owner_id,
-
 
         -- Strings
-        'https://admin.deel.network/contracts/' || contracts.contract_oid as admin_dash_link,
+        contracts.admin_dash_link,
+        contracts.eor_employee_contract_admin_dash_link,
         contracts.name,
         contracts.job_title_name,
         seniority.seniority_name as seniority_name,
@@ -376,6 +542,7 @@ final as (
         contracts.pdf,
         contracts.attachment,
         contracts.contractor_signature,
+        contracts.eor_signature_on_sow,
         contracts.days_to_start_bucket,
         contracts.termination_notice_days_group,
         hpd.people_list_status,
@@ -399,6 +566,7 @@ final as (
 
         -- Numbers
         contracts.time_to_countersign,
+        contracts.time_to_countersign_eor_ea,
         contracts.days_to_start,
         contracts.termination_notice_days,
         contracts.withholding_tax_percentage,
@@ -417,13 +585,11 @@ final as (
         -- Booleans
         contracts.is_main_income,
         lcpw.is_latest_contract_for_worker,
-        contracts.may_have_equity,
         contracts.has_required_docs,
         contracts.country_specific_check_items_done,
         contracts.is_paid_outside_of_deel,
         activation_dates.is_active_now, -- this includes internal eors as well
         iff(contracts.invited_contractor_email is not null, 1, 0) as is_contractor_invited,
-        shield_contracts.contract_id is not null as is_shielded,
         premium_contracts.contract_id is not null as is_premium,
         coalesce(eor_contracts.has_work_visa, eor_emp_contracts.has_work_visa) as has_work_visa,
         coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,
@@ -431,19 +597,21 @@ final as (
         coalesce(was_mass_upload.was_in_mass_upload, false) as was_in_mass_upload,
         coalesce(has_background_check.has_background_check, false) as has_background_check,
         ws_pending.contract_id is not null as has_pending_ws,
-        eligible_for_advance.contractor_id is not null as is_eligible_for_advance,
         iff(contracts.contract_type_group in ('payg'), payg_work_submitted.contract_id is not null, null) as has_work_submitted_payg,
         coalesce(required_contracts.is_w9_tax_form_required, false) as is_w9_tax_form_required,
         coalesce(required_contracts.has_w9_tax_form_uploaded, false) as has_w9_tax_form_uploaded,
         iff(contract_first_version.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
         iff(contract_first_version.end_date_on_creation is not null, true, false) as has_end_date_on_creation,
         iff(ms.contract_id is not null, true, false) as has_misclassification_signal,
-        iff(addons.is_active and addons.product_type = 'nda', true, false) as has_nda_active,
-        iff(addons.is_active and addons.product_type = 'dpa', true, false) as has_dpa_active,
-        iff(addons.is_active and addons.product_type = 'hofy', true, false) as has_hofy_active,
-        iff(addons.is_active and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
-        iff(addons.is_active and addons.product_type = 'we_work', true, false) as has_wework_active,
-        iff(addons.is_active and addons.product_type = 'provided_equipment', true, false) as has_provided_equipment_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'nda', true, false)) as has_nda_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'dpa', true, false)) as has_dpa_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'hofy', true, false)) as has_hofy_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'travel_insurance', true, false))
+            as has_travel_insurance_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'we_work', true, false)) as has_wework_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'provided_equipment', true, false))
+            as has_provided_equipment_active,
+        shield_contracts.contract_id is not null as is_shielded,
         iff(tt.is_hourly, true, false) as is_hourly,
 
 
@@ -461,6 +629,8 @@ final as (
         -- Timestamps
         contracts.first_sign,
         contracts.contractor_signed_at,
+        contracts.eor_signed_sow_at,
+        contracts.eor_signed_ea_at,
         contracts.additional_information_reviewed_at,
         contracts.completed_at,
         contracts.created_at,
@@ -489,13 +659,6 @@ final as (
         org.company_segment,
         org.industry,
         org.legal_entity_country_code,
-        org.account_id,
-        org.account_name,
-        org.account_owner,
-        org.account_csm_segment,
-        org.csm,
-        org.csm_email,
-        org.cs_customer_tier,
         org.deel_hr_access_status_changed_at,
         org.first_payment_date,
 
@@ -533,6 +696,7 @@ final as (
         client_profiles.domain as client_domain,
         client_profiles.kyc as client_kyc,
         contracts.client_signature,
+        contracts.eor_signature_on_ea,
         contracts.client_signed_at,
         contracts.invited_client_email,
         client_profiles.created_at as client_created_at,
@@ -560,9 +724,16 @@ final as (
         hrisct.hris_termination_last_date_of_work,
         hrisct.hris_termination_client_confirmed_at,
 
-        -- Account owner
-        user.name as account_owner_user_name,
+        -- Salesforce
+        org.account_id,
+        sf_owner.account_owner_id,
+        org.account_name,
+        org.account_owner as account_owner_name,
         mgr.name as account_owner_manager_name,
+        org.account_csm_segment,
+        org.csm as csm_name,
+        org.csm_email,
+        org.cs_customer_tier,
 
         -- Hourly report
         hr.latest_hourly_report_type,
@@ -577,7 +748,23 @@ final as (
         -- cdd2 screenings
         cdd2.latest_cdd2_status,
         cdd2.latest_cdd2_created_at,
-        cdd2.latest_cdd2_updated_at
+        cdd2.latest_cdd2_updated_at,
+
+        -- MSA Data
+        msa.msa_unique_key,
+        msa.msa_contract_id,
+        -- To Do: Deprecate shield_msa_contract_id. Keeping it for now in case it is still used.
+        shield_aggreements.msa_contract_id as shield_msa_contract_id,
+        msa.msa_document_id,
+        msa.msa_type,
+        msa.msa_admin_dash_link,
+        msa.msa_effective_date,
+        msa.msa_deel_signed_at,
+        msa.msa_client_signed_at,
+        msa.msa_created_at,
+        msa.msa_updated_at
+
+
 
     from
         contracts as contracts
@@ -616,10 +803,10 @@ final as (
                 and work_statments.status = 'active'
         left join salesforce_owner as sf_owner
             on base_team.organization_id = sf_owner.organization_id
-        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
-            on contracts.contract_id = shield_contracts.contract_id
-        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
-            on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
+        left join {{ ref('stg_salesforce_deel__users') }} as user
+            on sf_owner.account_owner_id = user.user_id
+        left join {{ ref('stg_salesforce_deel__users') }} as mgr
+            on user.manager_id = mgr.user_id
         left join {{ ref('stg_deel_public__work_statements') }} as ws_pending
             on
                 contracts.contract_id = ws_pending.contract_id
@@ -647,13 +834,11 @@ final as (
         left join {{ ref('int_all_contracts_activation_dates') }} as activation_dates
             on contracts.contract_oid = activation_dates.contract_oid
         left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_sections_2
-            on contracts.contract_id = i9_sections_2.contract_id
+            on contracts.employee_contract_id = i9_sections_2.contract_id
         left join {{ ref('stg_deel_public__i9_sections_1') }} as i9_sections_1
-            on contracts.contract_id = i9_sections_1.contract_id
+            on contracts.employee_contract_id = i9_sections_1.contract_id
         left join gp_contract_start_date as gp_contracts
             on contracts.contract_oid = gp_contracts.contract_oid
-        left join eligible_for_advance as eligible_for_advance
-            on contracts.contractor_profile_id = eligible_for_advance.contractor_id
         left join hris_profile_dimensions as hpd
             on
                 contracts.hris_profile_id = hpd.hris_profile_id
@@ -670,10 +855,6 @@ final as (
             on contracts.contract_id = ict.contract_id
         left join hris_termination_fields as hrisct
             on contracts.contract_id = hrisct.contract_id
-        left join {{ ref('int_salesforce_users_daily') }} as user
-            on sf_owner.account_owner_id = user.user_id and user.partition_date = user.max_partition_date
-        left join {{ ref('int_salesforce_users_daily') }} as mgr
-            on user.manager_id = mgr.user_id and mgr.partition_date = mgr.max_partition_date
         left join latest_hourly_report as hr
             on contracts.contract_id = hr.contract_id
         left join latest_cdd1_screenings as cdd1
@@ -700,6 +881,12 @@ final as (
             on contracts.contract_id = lcpw.contract_id
         left join first_revenue as fr
             on contracts.contract_id = fr.contract_id
+        left join {{ ref('int_contract_msa') }} as msa
+            on contracts.contract_id = msa.contract_id
+        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
+            on contracts.contract_id = shield_contracts.contract_id
+        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
+            on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
 )
 
 select *

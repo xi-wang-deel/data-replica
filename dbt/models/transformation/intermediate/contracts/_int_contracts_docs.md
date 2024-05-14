@@ -334,10 +334,6 @@ True if the contract is associated with a background check
 Boolean flag to identify if the contract has pending work statement
 {% enddocs %}
 
-{% docs int_contracts__is_eligible_for_advance %}
-True if contractor is eligible for deel advance
-{% enddocs %}
-
 {% docs int_contracts__is_salary_insight_match %}
 Boolean flag to identify if contract is match for salary insights product
 {% enddocs %}
@@ -813,20 +809,28 @@ Client legal entity ID. Reference to legal entity model
 Hashed ID for the contract, used on Deel Platform
 {% enddocs %}
 
+{% docs int_employment_terms__contract_id %}
+Reference to contract model
+{% enddocs %}
+
 {% docs int_employment_terms__employment_terms_id %}
-Reference to employment__employment_terms data source
+Reference to employment.employment_terms data source
 {% enddocs %}
 
 {% docs int_employment_terms__hris_employment_id %}
-Reference to the public__hris_employment
+Reference to the public.hris_employment data source. All records except the missing contracts, is_missing_contracts = TRUE, have a hris_employment_id 
 {% enddocs %}
 
 {% docs int_employment_terms__hris_profile_id %}
-Reference to profile on public__hris_profiles table
+Reference to profile on public.hris_profiles table data source
 {% enddocs %}
 
 {% docs int_employment_terms__team_id %}
 Team ID
+{% enddocs %}
+
+{% docs int_employment_terms__compensation_currency %}
+Currency chosen by the contract in the term of employment to receive the money
 {% enddocs %}
 
 {% docs int_employment_terms__work_statement_id %}
@@ -834,11 +838,15 @@ Reference to public.workStatements data source
 {% enddocs %}
 
 {% docs int_employment_terms__annualized_compensation_estimated %}
-Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based contract type) and CUSTOM scale 
+Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale 
+{% enddocs %}
+
+{% docs int_employment_terms__payment_cycle_scale %}
+Frequency of compensation payments
 {% enddocs %}
 
 {% docs int_employment_terms__annualized_compensation_estimated_usd %}
-The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based contract type) and CUSTOM scale
+The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale
 {% enddocs %}
 
 {% docs int_employment_terms__compensation_rate %}
@@ -849,12 +857,16 @@ The compensation rate (gross value) in contract payment currency
 The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)
 {% enddocs %}
 
+{% docs int_employment_terms__contract_status %}
+Contract status from contract model
+{% enddocs %}
+
 {% docs int_employment_terms__compensation_scale %}
 Contract compensation scale
 {% enddocs %}
 
 {% docs int_employment_terms__contract_type %}
-Type of contract (payg tasks, time based, etc.)
+Type of contract (payg tasks, time based, etc.) from contract model
 {% enddocs %}
 
 {% docs int_employment_terms__contract_type_main %}
@@ -871,11 +883,11 @@ Contract country
 {% enddocs %}
 
 {% docs int_employment_terms__employment_term_status %}
-The status of the employment contract
+The status of the employment contract. Active means the records refers to the most current employment term, even for an inactive contract
 {% enddocs %}
 
 {% docs int_employment_terms__hiring_status %}
-Employment hiring status
+Employment hiring status from public.hris_employments data source
 {% enddocs %}
 
 {% docs int_employment_terms__is_active_employment_term %}
@@ -884,6 +896,10 @@ TRUE if the employment term is ACTIVE
 
 {% docs int_employment_terms__is_hourly_compensation %}
 TRUE if the compensation scale is HOURLY
+{% enddocs %}
+
+{% docs int_employment_terms__is_missing_contract %}
+TRUE if the contract is missing in public.hris_employments data source (source of the active employment term records)
 {% enddocs %}
 
 {% docs int_employment_terms__is_primary %}
@@ -898,32 +914,94 @@ Employment job title
 Employment name 
 {% enddocs %}
 
-{% docs int_employment_terms__pay_currency %}
-Currency chosen by the contract in the term of employment to receive the money
-{% enddocs %}
-
-{% docs int_employment_terms__scope %}
-Employment scope. It is null for HRIS contracts
-{% enddocs %}
-
 {% docs int_employment_terms__state %}
 Country state (location) of the contract
 {% enddocs %}
 
 {% docs int_employment_terms__unique_key %}
-Table PK. Is the concatenation of hris_employment_id, employment_terms_id, work_statement_id
+Table PK
 {% enddocs %}
 
 {% docs int_employment_terms__employment_term_effective_date %}
-The first date on which the employment contract takes effect. It is null for HRIS contract type
+The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts
 {% enddocs %}
 
 {% docs int_employment_terms__end_date %}
-Date when the employment ends
+Date when the employment ends. In case of missing the end date, the expected end date will be stored
 {% enddocs %}
 
 {% docs int_employment_terms__start_date %}
 Date when the employment starts
+{% enddocs %}
+
+{% docs int_employment_terms__expected_end_date %}
+Date when the employment is expected to end
+{% enddocs %}
+
+{% docs int_employment_terms__actual_end_date %}
+Date when the employment ends
+{% enddocs %}
+
+{% docs int_employment_terms__scope %}
+Employment scope
+{% enddocs %}
+
+# int_contract_msa
+
+{% docs int_contract_msa__msa_unique_key %}
+Unique key consisting of the Contract ID and its corresponding MSA (Master Service Agreement)
+{% enddocs %}
+
+{% docs int_contract_msa__contract_id %}
+Contract ID corresponding to the MSA
+{% enddocs %}
+
+{% docs int_contract_msa__msa_contract_id %}
+ID of the MSA contract. Can be joined to stg_deel_public__contract. Not available for EOR MSA's.
+{% enddocs %}
+
+{% docs int_contract_msa__msa_document_id %}
+Document ID of the MSA contract. Can be joined to stg_deel_public__supporting_legal_documents. Only available for IC (Shield) and EOR MSA's.
+{% enddocs %}
+
+{% docs int_contract_msa__is_offboarding_fee_required %}
+Flag (T/F) whether MSA template is either deel_shield_msa or deel_msa_v202208. In both templates, offboarding fees are required.
+{% enddocs %}
+
+{% docs int_contract_msa__msa_admin_dash_link %}
+URL of MSA contract on Admin.
+{% enddocs %}
+
+{% docs int_contract_msa__msa_has_attachment %}
+Flag (T/F) whether there is an attachment to the latest MSA.
+{% enddocs %}
+
+{% docs int_contract_msa__msa_template_name %}
+Name of the MSA template.
+{% enddocs %}
+
+{% docs int_contract_msa__msa_type %}
+Type of MSA (shield_msa, eor_msa, gp_client_agreement, or peo_csa)
+{% enddocs %}
+
+{% docs int_contract_msa__msa_client_signed_at %}
+Timestamp when the MSA was signed by client.
+{% enddocs %}
+
+{% docs int_contract_msa__msa_created_at %}
+Timestamp when MSA was created
+{% enddocs %}
+
+{% docs int_contract_msa__msa_deel_signed_at %}
+Timestamp when MSA was signed by Deel.
+{% enddocs %}
+
+{% docs int_contract_msa__msa_effective_date %}
+Timestamp when the latest MSA is effective from.
+{% enddocs %}
+
+{% docs int_contract_msa__msa_updated_at %}
+Timestamp when MSA was last updated
 {% enddocs %}
 
 # int_fake_contracts
@@ -987,4 +1065,38 @@ Consolidated email of employee
 
 {% docs int_fake_contracts__worker_name %}
 Consolidated full name of employee
+{% enddocs %}
+
+# int_eor_contract_mapping 
+
+{% docs int_eor_contract_mapping__eor_employee_contract_id %}
+Contract ID of EOR Employee contract. Can be joined to public.contract where contract_type = 'employee'
+{% enddocs %}
+
+{% docs int_eor_contract_mapping__eor_employee_contract_oid %}
+Contract OID of EOR Employee contract.
+{% enddocs %}
+
+{% docs int_eor_contract_mapping__eor_employee_contract_admin_dash_link %}
+Link to admin platform for EOR Employee contract.
+{% enddocs %}
+
+{% docs int_eor_contract_mapping__eor_signature_on_ea %}
+Signature of EOR (usually Deel) on Employment Agreement (EA)
+{% enddocs %}
+
+{% docs int_eor_contract_mapping__eor_signature_on_sow %}
+Signature of EOR (usually Deel) on Statement of Work (SOW)
+{% enddocs %}
+
+{% docs int_eor_contract_mapping__time_to_countersign_eor_ea %}
+Time for EOR (usually Deel) to countersign Employment Agreement (EA)
+{% enddocs %}
+
+{% docs int_eor_contract_mapping__eor_signed_sow_at %}
+Timestamp when EOR (usually Deel) signed Statement of Work (SOW)
+{% enddocs %}
+
+{% docs int_eor_contract_mapping__eor_signed_ea_at %}
+Timestamp when EOR (usually Deel) signed Employment Agreement (EA)
 {% enddocs %}

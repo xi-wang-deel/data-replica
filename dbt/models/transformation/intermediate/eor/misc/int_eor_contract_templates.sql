@@ -17,7 +17,7 @@ with final as (
 
         -- Strings
         t.prefix || ' ' || t.name || ' ' || t.suffix as template_name,
-        t.name as template_type,
+        tt.name as template_type,
         t.status,
         t.country_code,
         r.region_name,

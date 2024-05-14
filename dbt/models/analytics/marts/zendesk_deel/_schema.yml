@@ -581,3 +581,107 @@ models:
     description: |
       Table with aggregations to see tickets by support rate by different ratios.
       Table highlights how many support tickets are raised per different ratios
+
+  - name: zendesk_support_deel__events_history
+    description: |
+      Data Owner: Hannah Webb
+
+      This model surfaces only the relevant field changes and creates the concept of 'events'; an event is something significant that happens on a ticket. So far, we have created the following events
+      - 'assign': when the assignee on the ticket changes. THe event starts and ends with an assignee change and the duration of the event indicates how long the ticket was assigned to an agent for.
+      - 'status': when the status on the ticket changes. The event starts and ends with a status change and the duration of the event indicates how long the ticket was in a particular status for.
+      - 'handling': this is custom event and can start and end with either a status change or an assignee change. A 'handling' is considered to be the period of time that a ticket is being actively handled by an agent, therefore not all status changes are included in the handling events. For example, tickets that move from 'hold' to 'open' are not considered a handling event, as during this time the ticket was in a 'waiting' status so was not being actively handled by an agent.
+      
+      More event categories may be added later on.
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+        tests:
+          - not_null
+
+      - name: author_user_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets_field_history__user_id") }}
+
+      - name: event_history_unique_id
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_history_unique_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: event_assigned_agent_id
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_assigned_agent_id") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_category") }}
+
+      - name: event_subcategory
+        description: |
+          {{ doc("zendesk_support_deel_events_history__event_subcategory") }}
+
+      - name: event_starting_name
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_starting_name") }}
+
+      - name: event_ending_name
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_ending_name") }}
+
+      - name: event_starting_value_name
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_starting_value_name") }}
+
+      - name: event_ending_value_name
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_ending_value_name") }}
+
+      - name: author_name
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_name") }}
+
+      - name: author_role
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_role") }}
+
+      - name: event_group_assigned
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_group_assigned") }}
+
+      - name: event_status
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_status") }}
+
+      - name: event_category_activity_rank
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_category_activity_rank") }}
+
+      - name: is_event_category_first_activity
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__is_event_category_first_activity") }}
+
+      - name: is_event_category_last_activity
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__is_event_category_last_activity") }}
+
+      - name: event_started_at
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_started_at") }}
+
+      - name: event_ended_at
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_ended_at") }}
+
+      - name: event_duration_in_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_duration_in_seconds") }}
+
+      - name: response_time_in_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__response_time_in_seconds") }}
+
+      - name: response_at
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__response_at") }}

@@ -115,32 +115,6 @@ employee_cost_country as (
     qualify row_number() over (partition by country_code order by updated_at desc) = 1 -- workaround for a bug where there can be two active country_codes
 ),
 
-msa_details as (
-
-    select
-        csld.contract_id,
-        coalesce(sdt.name, t.name) as msa_template_name,
-        sld.attachment is not null as msa_has_attachment,
-        sld.effective_date as msa_effective_date,
-        ds.contractor_signed_at as msa_deel_signed_at,
-        ds.client_signed_at as msa_client_signed_at,
-        msa_template_name in ('deel_shield_msa', 'deel_msa_v202208') as is_offboarding_fee_required
-    from {{ ref('stg_deel_public__document_signatures') }} as ds
-        left join {{ ref('stg_deel_public__supporting_legal_documents') }} as sld
-            on ds.document_signature_id = sld.signature_id
-        left join {{ ref('stg_deel_public__contract_supporting_legal_documents') }} as csld
-            on sld.supporting_legal_document_id = csld.supporting_legal_document_id
-        left join {{ ref('stg_deel_public__supporting_document_templates') }} as sdt
-            on sld.document_template_id = sdt.supporting_document_template_id
-        left join {{ ref('stg_deel_eor_experience__template_instances') }} as ti
-            on sld.template_instance_id = ti.template_instance_id
-        left join {{ ref('stg_deel_eor_experience__templates') }} as t
-            on ti.template_id = t.template_id
-    where sld.type = 'MSA'
-    qualify row_number() over (partition by csld.contract_id order by sld.effective_date desc) = 1
-
-),
-
 termination_end_date as (
     select
         eor_contract_id,
@@ -184,7 +158,8 @@ pivoted_onboarding_steps as (
         max(case when name = 'sign_contract' then status end) as step_sign_contract,
         max(case when name = 'sign_up' then status end) as step_sign_up,
         min(case when name = 'sign_up' and status = 'done' then created_at end) as step_signup_at,
-        max(case when name = 'signing_bonus' then status end) as step_signing_bonus
+        max(case when name = 'signing_bonus' then status end) as step_signing_bonus,
+        max(case when name = 'verify_your_identity' then status end) as step_verify_your_identity
     from {{ ref('stg_deel_public__employee_onboarding_steps') }}
     group by 1
 ),
@@ -630,6 +605,7 @@ final as (
         pos.step_sign_up,
         pos.step_signup_at,
         pos.step_signing_bonus,
+        pos.step_verify_your_identity,
 
         -- Adjustment Requests
         iff(eoradj.adjustments_needing_approval > 0, true, false) as has_adjs_to_approve,
@@ -819,7 +795,7 @@ final as (
             on ec.employment_country = ecc.country_code
         left join contract_action_events as cae
             on ec.contract_id = cae.contract_id
-        left join msa_details as msa
+        left join {{ ref('int_contract_msa') }} as msa
             on ec.contract_id = msa.contract_id
         left join conversion_for_pricing_amount as cfpa
             on c.currency = cfpa.to_currency
@@ -959,6 +935,7 @@ select
     step_sign_contract,
     step_sign_up,
     step_signing_bonus,
+    step_verify_your_identity,
     proof_of_work_status,
     severance_accrual_status,
     hiring_objective,
