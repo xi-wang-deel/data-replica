@@ -67,6 +67,7 @@ with base_contracts as (
         peo_contracts.prism_employee_id is not null as is_prism_employee_profile_created,
         peo_contracts.prism_client_id is not null as is_prism_client_profile_created,
 
+        peo_clients.id as peo_client_id,
         peo_clients.client_name,
         peo_clients.activated_at as client_activated_at,
         peo_clients.deactivated_at as client_deactivated_at,
@@ -273,6 +274,7 @@ final as (
         base_contracts.prism_employee_id,
         base_contracts.peo_employee_profile_id,
         base_contracts.organization_id,
+        base_contracts.peo_client_id,
 
         -- Strings
         base_contracts.i9_alien_registration_number,
