@@ -170,7 +170,7 @@ view: +fact_payroll_cycles {
     label: "Count Payroll Approved Late"
     description: "Volume of payroll events with approval status late or overdue"
     filters: [payroll_approval_status: "late, overdue"]
-    drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name]
+    drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_approved_date]
   }
 
   measure: payroll_approved_late_rate {
