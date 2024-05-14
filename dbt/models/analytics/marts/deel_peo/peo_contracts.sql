@@ -12,16 +12,6 @@
 
 with final as (
     select
-  
-        -- IDs
-        deel_contract_id,
-        deel_address_id,
-        deel_contract_oid,
-        prism_client_id,
-        prism_employee_id,
-        peo_employee_profile_id,
-        organization_id,
-        peo_client_id,
 
         -- Base Contracts
         contracts.*,
