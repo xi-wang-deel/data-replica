@@ -47,8 +47,8 @@ explore: peo_contracts {
     from: peo_benefit_groups
     view_label: "PEO Benefit Groups"
     type: left_outer
-    relationship: one_to_many
-    sql_on: ${peo_benefit_groups.peo_client_id} = ${peo_contracts.prism_client_id} ;;
+    relationship: many_to_many
+    sql_on: ${peo_benefit_groups.peo_client_id} = ${peo_contracts.peo_client_id} ;;
   }
 
   join: peo_organization_applications {

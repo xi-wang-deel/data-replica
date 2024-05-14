@@ -501,6 +501,20 @@ view: peo_contracts {
     description: "Phone number of an organization POC"
   }
 
+  dimension: peo_client_id {
+    type: number
+    group_label: "Organization details"
+    sql: ${TABLE}.peo_client_id ;;
+    description: "ID of the PEO client"
+  }
+
+  dimension: client_name {
+    type: string
+    group_label: "Organization details"
+    sql: ${TABLE}.client_name ;;
+    description: "Name of the client"
+  }
+
   dimension: is_employee_profile_created {
     type: yesno
     group_label: "Flags"
