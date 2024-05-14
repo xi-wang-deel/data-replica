@@ -115,7 +115,7 @@ missing_contracts as (
         base_employment_terms.employment_term_status
     from contracts
         left join base_hris_employments
-               on contracts.contract_oid = base_hris_employments.contract_oid
+            on contracts.contract_oid = base_hris_employments.contract_oid
         left join base_employment_terms
             on contracts.contract_oid = base_employment_terms.contract_oid
     where
