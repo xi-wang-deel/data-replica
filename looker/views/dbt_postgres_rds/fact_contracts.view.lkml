@@ -146,7 +146,7 @@ view: fact_contracts {
       group_label: "Salesforce"
       type: number
       hidden: yes
-      sql: ${TABLE}."OWNER_ID" ;;
+      sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
       description: "User ID of the account owner, mapping to Salesforce Users"
     }
 
@@ -959,7 +959,7 @@ view: fact_contracts {
   dimension: account_owner {
     group_label: "Salesforce"
     type: string
-    sql: ${TABLE}.account_owner ;;
+    sql: ${TABLE}.account_owner_name ;;
     description: "The user's name          "
   }
 
@@ -973,7 +973,7 @@ view: fact_contracts {
   dimension: account_owner_user_name {
     group_label: "Salesforce"
     type: string
-    sql: ${TABLE}.account_owner_user_name ;;
+    sql: ${TABLE}.account_owner_name ;;
     description: "The user's name"
   }
 
@@ -1280,7 +1280,7 @@ view: fact_contracts {
   dimension: csm {
     group_label: "Salesforce"
     type: string
-    sql: ${TABLE}.csm ;;
+    sql: ${TABLE}.csm_name ;;
     description: "CSM name."
   }
 

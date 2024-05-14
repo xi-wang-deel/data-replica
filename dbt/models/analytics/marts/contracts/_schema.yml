@@ -987,7 +987,7 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_name") }}
 
-      - name: account_owner
+      - name: account_owner_name
         description: |
           {{ doc("stg_salesforce_deel_users__name") }}
 
@@ -995,7 +995,7 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
-      - name: csm
+      - name: csm_name
         description: "User name of the CSM agent/team"
 
       - name: csm_email
@@ -1233,10 +1233,6 @@ models:
       - name: termination_created_at
         description: |
           {{ doc("int_contract_terminations__termination_created_at") }}
-
-      - name: account_owner_user_name
-        description: |
-          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: account_owner_manager_name
         description: |
@@ -1781,7 +1777,7 @@ models:
         description: |
           {{ doc("int_contracts__first_payment_at") }}
 
-      - name: owner_id
+      - name: account_owner_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
 

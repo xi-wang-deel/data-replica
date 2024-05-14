@@ -18,42 +18,57 @@ with contracts as (
         sfdc_user.sub_region,
         case
             when fc.contract_type = 'eor' then 'eor'
-            when (dt.name like '%Shield%'
+            when (
+                dt.name like '%Shield%'
                 or dt.is_deel_shield = true
-                or fc.contract_type = 'shield_msa') then 'shield'
-            when fc.contract_type in
-                 ('payg_milestones',
-                  'milestones',
-                  'ongoing_time_based',
-                  'time_based',
-                  'pay_as_you_go_time_based',
-                  'payg_tasks') then 'contractor'
+                or fc.contract_type = 'shield_msa'
+            ) then 'shield'
+            when
+                fc.contract_type in
+                (
+                    'payg_milestones',
+                    'milestones',
+                    'ongoing_time_based',
+                    'time_based',
+                    'pay_as_you_go_time_based',
+                    'payg_tasks'
+                ) then 'contractor'
             when fc.contract_type = 'global_payroll' then 'global payroll'
             when fc.contract_type = 'other' then 'other'
             else 'other'
         end as contract_category,
         case
-            when fc.contract_type = 'eor'
-                and (dim_eor.eor_type = 'deel'
-                    or ((dim_eor.eor_type = 'partner' or dim_eor.eor_type = 'affiliate')
-                    and (dim_eor.country = 'DE' or dim_eor.country = 'IL')))
+            when
+                fc.contract_type = 'eor'
+                and (
+                    dim_eor.eor_type = 'deel'
+                    or (
+                        (dim_eor.eor_type = 'partner' or dim_eor.eor_type = 'affiliate')
+                        and (dim_eor.country = 'DE' or dim_eor.country = 'IL')
+                    )
+                )
                 and fec.exclusivity_end is null then 'deel_eor'
-            when fc.contract_type = 'eor'
+            when
+                fc.contract_type = 'eor'
                 and (dim_eor.country != 'DE' or dim_eor.country != 'IL')
                 and dim_eor.eor_type = 'partner' then 'partner_eor'
-            when fc.contract_type = 'eor'
+            when
+                fc.contract_type = 'eor'
                 and dim_eor.eor_type = 'affiliate'
                 and (dim_eor.country != 'DE' or dim_eor.country != 'IL') then 'affiliate_eor'
-            when fc.contract_type = 'eor'
+            when
+                fc.contract_type = 'eor'
                 and fec.exclusivity_end is not null then 'free_eor'
             else fc.contract_type
         end as contract_type,
         fc.is_shielded,
-        iff(contract_category = 'eor', fec.management_fee_usd,
-            ifnull(dt.amount_flat,0)
-            + ifnull(dt.amount_free,0)
-            + ifnull(dt.amount_per_contract,0)
-            + ifnull(dt.amount_per_equipment,0)) as total_price_per_month,
+        iff(
+            contract_category = 'eor', fec.management_fee_usd,
+            coalesce(dt.amount_flat, 0)
+            + coalesce(dt.amount_free, 0)
+            + coalesce(dt.amount_per_contract, 0)
+            + coalesce(dt.amount_per_equipment, 0)
+        ) as total_price_per_month,
         fc.first_payment_at,
         fc.effective_date,
         fec.exclusivity_end,
@@ -71,7 +86,7 @@ with contracts as (
         left join {{ ref('dim_organization') }} as dor
             on fc.organization_id = dor.organization_id
         left join {{ ref('dim_salesforce_user') }} as sfdc_user
-            on sfdc_user.user_id = fc.owner_id
+            on fc.account_owner_id = sfdc_user.user_id
         left join {{ ref('dim_eors') }} as dim_eor
             on fec.eor_id = dim_eor.eor_id
     where
@@ -95,7 +110,7 @@ modeling_rev_table_without_eor as (
         left outer join {{ ref('base_invoices') }} as fi
             on fr.invoice_id = fi.invoice_id
     where
-        fr.revenue_stream_id in (5,28, 29, 34)
+        fr.revenue_stream_id in (5, 28, 29, 34)
 
     union all
 
@@ -125,15 +140,17 @@ eor_rev_table as (
         'EorRevenue' as revenue_stream,
         case
             when tc.contract_type = 'free_eor' then coalesce(tc.total_price_per_month, 0) * .5
-            when tc.first_deposit_paid_at is not null
+            when
+                tc.first_deposit_paid_at is not null
                 and tc.contract_type in ('partner_eor', 'affiliate_eor') then 250
-            when tc.first_deposit_paid_at is not null
+            when
+                tc.first_deposit_paid_at is not null
                 and tc.contract_type not in ('free_eor', 'partner_eor', 'affiliate_eor') then coalesce(tc.total_price_per_month, 0)
             when tc.contract_category = 'eor' and tc.first_deposit_paid_at is null then 0
         end as rev_in_usd,
         1 as payment_rank
-    from contracts tc
-    qualify dense_rank() over (partition by contract_id order by revenue_date) = 1
+    from contracts as tc
+    qualify dense_rank() over (partition by tc.contract_id order by revenue_date) = 1
 ),
 
 rev_table_without_eor_final as (
@@ -141,11 +158,11 @@ rev_table_without_eor_final as (
         *,
         case
             when revenue_stream_id = 5 and rev_in_usd = 0
-            then null
+                then null
             when revenue_stream_id = 5 and rev_in_usd > 0
-            then dense_rank() over (partition by contract_id,revenue_stream_id order by revenue_date, invoice_id)
+                then dense_rank() over (partition by contract_id, revenue_stream_id order by revenue_date, invoice_id)
             when revenue_stream_id != 5
-            then dense_rank() over (partition by contract_id, revenue_stream_id order by revenue_date, invoice_id)
+                then dense_rank() over (partition by contract_id, revenue_stream_id order by revenue_date, invoice_id)
             else 0
         end as payment_rank
     from
@@ -183,25 +200,26 @@ revenues as (
 
 final as (
     select
-       tc.organization_id,
-       tc.account_name,
-       tc.contract_id,
-       tc.account_owner,
-       tc.manager_name,
-       tc.team,
-       tc.segment,
-       tc.region,
-       tc.sub_region,
-       case
+        tc.organization_id,
+        tc.account_name,
+        tc.contract_id,
+        tc.account_owner,
+        tc.manager_name,
+        tc.team,
+        tc.segment,
+        tc.region,
+        tc.sub_region,
+        case
             when tc.contract_category = 'eor' then to_date(coalesce(tc.first_deposit_paid_at, tc.actual_start_date))
-            else tr.revenue_date end as payment_received_date,
-       case
+            else tr.revenue_date
+        end as payment_received_date,
+        case
             when tr.revenue_stream_id = 9 then 'EOR'
-            when tr.revenue_stream_id in (28,29) then 'IC'
+            when tr.revenue_stream_id in (28, 29) then 'IC'
             when tr.revenue_stream_id = 34 then 'Premium'
             when tr.revenue_stream_id = 5 then 'Shield'
-       end as product,
-       tr.rev_in_usd
+        end as product,
+        tr.rev_in_usd
     from
         contracts as tc
         left join revenues as tr

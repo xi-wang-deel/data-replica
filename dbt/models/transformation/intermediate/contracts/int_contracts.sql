@@ -518,8 +518,6 @@ final as (
         contracts.template_id,
         contracts.custom_template_id,
         contracts.national_register_number,
-        sf_owner.account_owner_id as owner_id,
-
 
         -- Strings
         contracts.admin_dash_link,
@@ -661,13 +659,6 @@ final as (
         org.company_segment,
         org.industry,
         org.legal_entity_country_code,
-        org.account_id,
-        org.account_name,
-        org.account_owner,
-        org.account_csm_segment,
-        org.csm,
-        org.csm_email,
-        org.cs_customer_tier,
         org.deel_hr_access_status_changed_at,
         org.first_payment_date,
 
@@ -733,9 +724,16 @@ final as (
         hrisct.hris_termination_last_date_of_work,
         hrisct.hris_termination_client_confirmed_at,
 
-        -- Account owner
-        user.name as account_owner_user_name,
+        -- Salesforce
+        org.account_id,
+        sf_owner.account_owner_id,
+        org.account_name,
+        org.account_owner as account_owner_name,
         mgr.name as account_owner_manager_name,
+        org.account_csm_segment,
+        org.csm as csm_name,
+        org.csm_email,
+        org.cs_customer_tier,
 
         -- Hourly report
         hr.latest_hourly_report_type,
@@ -805,6 +803,10 @@ final as (
                 and work_statments.status = 'active'
         left join salesforce_owner as sf_owner
             on base_team.organization_id = sf_owner.organization_id
+        left join {{ ref('stg_salesforce_deel__users') }} as user
+            on sf_owner.account_owner_id = user.user_id
+        left join {{ ref('stg_salesforce_deel__users') }} as mgr
+            on user.manager_id = mgr.user_id
         left join {{ ref('stg_deel_public__work_statements') }} as ws_pending
             on
                 contracts.contract_id = ws_pending.contract_id
@@ -853,10 +855,6 @@ final as (
             on contracts.contract_id = ict.contract_id
         left join hris_termination_fields as hrisct
             on contracts.contract_id = hrisct.contract_id
-        left join {{ ref('int_salesforce_users_daily') }} as user
-            on sf_owner.account_owner_id = user.user_id and user.partition_date = user.max_partition_date
-        left join {{ ref('int_salesforce_users_daily') }} as mgr
-            on user.manager_id = mgr.user_id and mgr.partition_date = mgr.max_partition_date
         left join latest_hourly_report as hr
             on contracts.contract_id = hr.contract_id
         left join latest_cdd1_screenings as cdd1
