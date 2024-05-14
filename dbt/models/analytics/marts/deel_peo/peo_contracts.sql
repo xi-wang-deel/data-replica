@@ -21,6 +21,7 @@ with final as (
         prism_employee_id,
         peo_employee_profile_id,
         organization_id,
+        peo_client_id,
 
         -- Strings
         i9_alien_registration_number,
