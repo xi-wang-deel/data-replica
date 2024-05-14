@@ -198,7 +198,7 @@ churn_input as (
                 revenues.revenue_stream_id = r_stream.revenue_stream_id
     where
         r_stream.is_saas = true
-        and revenues.contract_id is not null
+        and (revenues.contract_id is not null or r_stream.revenue_category = 'Deel Engage')  -- Deel Engage (soon to be renamed Deel Plugins) don't have contract_id associated to it
     group by 1
 ),
 

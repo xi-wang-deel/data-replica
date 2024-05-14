@@ -12,7 +12,7 @@ with contract_revenue_main as ( -- main revenue data grouped by month
     select
         date_trunc('month', r.revenue_date) as mth,
         r.organization_id,
-        r.contract_id,
+        iff(r.contract_id is null, -1, r.contract_id) as contract_id, -- Deel Engage (soon to be renamed Deel Plugins) assigned contract_id = -1
         listagg(distinct r.revenue_stream_id, ', ') within group (order by r.revenue_stream_id) as revenue_stream,
         listagg(distinct r.currency, ', ') within group (order by r.currency) as currency,
         round(sum(r.revenue_in_usd), 2) as revenue_in_usd,
@@ -23,7 +23,7 @@ with contract_revenue_main as ( -- main revenue data grouped by month
             on r.revenue_stream_id = rs.revenue_stream_id
     where
         rs.is_saas = true
-        and (r.contract_id is not null or rs.revenue_category = 'Deel Engage') -- Deel Engage don't have contract_id associated to it
+        and (r.contract_id is not null or rs.revenue_category = 'Deel Engage') -- Deel Engage (soon to be renamed Deel Plugins) don't have contract_id associated to it
     group by 1, 2, 3
 ),
 
@@ -359,7 +359,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['c.analysed_month', 'c.contract_id', 'c.organization_id']) }} as unique_key,
         c.analysed_month,
         c.contract_id,
-        c.contract_activity_type,
+        iff(c.contract_id = -1, 'no contract', c.contract_activity_type) as contract_activity_type,
         case
             when
                 c.contract_activity_type = 'no payment'
@@ -370,6 +370,7 @@ final as (
                 and clm.latest_contract_churn_month = c.analysed_month
                 and clnp.is_contract_latest_churn = true
                 then true
+            when c.contract_id = -1 then null
         end as is_contract_churn_final,
         o.organization_activity_type,
         case
@@ -378,27 +379,27 @@ final as (
                 then false
             when o.organization_activity_type = 'churn' and olm.latest_org_churn_month = c.analysed_month and olc.is_org_latest_churn = true then true
         end as is_org_churn_final,
-        c.is_contract_free,
+        iff(c.contract_id = -1, null, c.is_contract_free) as is_contract_free,
         c.is_discount_end,
-        c.contract_first_month,
-        c.is_contract_first_month,
-        c.is_contract_saved,
+        iff(c.contract_id = -1, null, c.contract_first_month) as contract_first_month,
+        iff(c.contract_id = -1, null, c.is_contract_first_month) as is_contract_first_month,
+        iff(c.contract_id = -1, null, c.is_contract_saved) as is_contract_saved,
         c.organization_id,
         c.org_first_month,
         c.is_org_first_month,
         o.prev_org_churn_month,
         c.revenue_stream,
         c.local_currency,
-        c.contracts_expected,
-        c.contracts_new,
-        c.contracts_upsell,
-        c.contracts_price_up,
-        c.contracts_flat,
-        c.contracts_price_down,
-        c.contracts_at_risk,
-        c.contracts_no_payment,
-        c.contracts_realized,
-        c.contracts_retained,
+        iff(c.contract_id = -1, null, c.contracts_expected) as contracts_expected,
+        iff(c.contract_id = -1, null, c.contracts_new) as contracts_new,
+        iff(c.contract_id = -1, null, c.contracts_upsell) as contracts_upsell,
+        iff(c.contract_id = -1, null, c.contracts_price_up) as contracts_price_up,
+        iff(c.contract_id = -1, null, c.contracts_flat) as contracts_flat,
+        iff(c.contract_id = -1, null, c.contracts_price_down) as contracts_price_down,
+        iff(c.contract_id = -1, null, c.contracts_at_risk) as contracts_at_risk,
+        iff(c.contract_id = -1, null, c.contracts_no_payment) as contracts_no_payment,
+        iff(c.contract_id = -1, null, c.contracts_realized) as contracts_realized,
+        iff(c.contract_id = -1, null, c.contracts_retained) as contracts_retained,
         c.mrr_expected,
         c.mrr_new,
         c.mrr_upsell,
