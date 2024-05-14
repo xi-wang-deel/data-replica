@@ -879,6 +879,7 @@ view: salesforce_opportunities {
     group_label: "MRR / ARR / Forecasts"
     type: number
     sql: ${expected_mrr}*12;;
+  }
 
   measure: mrr_per_sqo {
     label: "MRR per SQO"
