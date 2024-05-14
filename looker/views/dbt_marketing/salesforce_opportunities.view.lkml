@@ -518,7 +518,7 @@ view: salesforce_opportunities {
   }
 
   dimension: deal_size {
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     description: "Total Expected MRR for the opportunity"
     type: number
     sql:${TABLE}."EXPECTED_MRR" ;;
@@ -527,7 +527,7 @@ view: salesforce_opportunities {
 
   dimension: deal_size_tier {
     type: string
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     sql: case when ${deal_size} < 500 then '< $500'
           when ${deal_size} < 1000 then '$500 - $1000'
           when ${deal_size} < 2000 then '$1000 - $2000'
@@ -866,12 +866,19 @@ view: salesforce_opportunities {
   }
 
   measure: expected_mrr {
-    label: "Expected MRR"
-    group_label: "ARR/Forecasts"
+    label: "Expected MRR $"
+    group_label: "MRR / ARR / Forecasts"
     type: sum
     sql:${TABLE}."EXPECTED_MRR" ;;
     value_format_name: usd
   }
+
+  measure: expected_arr {
+    label: "Expected ARR $"
+    description: "'Expected MRR $' * 12"
+    group_label: "MRR / ARR / Forecasts"
+    type: number
+    sql: ${expected_mrr}*12;;
 
   measure: mrr_per_sqo {
     label: "MRR per SQO"
@@ -883,7 +890,7 @@ view: salesforce_opportunities {
 
 
   measure: quote_discount {
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     type: sum
     sql: ${TABLE}."QUOTE_DISCOUNT" ;;
     value_format_name: usd
@@ -892,7 +899,7 @@ view: salesforce_opportunities {
   measure: pipeline_arr_generated {
     label: "Pipeline ARR Generated $"
     description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     type: sum
     sql: ${TABLE}."PIPELINE_ARR_GENERATED" ;;
     value_format_name: usd_0
@@ -901,7 +908,7 @@ view: salesforce_opportunities {
   measure: pipeline_arr_open{
     label: "Pipeline ARR $ Open"
     description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     type: sum
     sql: ${TABLE}."PIPELINE_ARR_OPEN" ;;
     value_format_name: usd_0
@@ -910,7 +917,7 @@ view: salesforce_opportunities {
   measure: closed_won_arr_forecast{
     label: "Closed Won ARR $"
     description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     type: sum
     sql: ${TABLE}."CLOSED_WON_ARR_FORECAST" ;;
     value_format_name: usd_0
@@ -919,7 +926,7 @@ view: salesforce_opportunities {
   measure: closed_lost_arr_forecast{
     label: "Closed Lost ARR $"
     description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Lost opportunities"
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     type: sum
     sql: ${TABLE}."CLOSED_LOST_ARR_FORECAST" ;;
     value_format_name: usd_0
@@ -927,7 +934,7 @@ view: salesforce_opportunities {
 
   measure: realized_revenue {
     label: "Realized Revenue $"
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     type: sum
     sql: ${TABLE}."REALIZED_REVENUE" ;;
     value_format_name: usd_0
@@ -936,7 +943,7 @@ view: salesforce_opportunities {
   measure: estimated_sqo_arr_forecast {
     label: "Estimated ARR Forecast $"
     description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     type: sum
     sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" ;;
     value_format_name: usd_0
@@ -944,7 +951,7 @@ view: salesforce_opportunities {
 
   measure: arr_fulfillment_ratio {
     label: "ARR Fulfillment %"
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     type: number
     sql: 1.0 * ${realized_revenue} / nullif(${closed_won_arr_forecast}, 0) ;;
     value_format_name: percent_1
@@ -952,7 +959,7 @@ view: salesforce_opportunities {
 
   measure: avg_closed_won_arr_forecast{
     label: "Average ARR Forecast $"
-    group_label: "ARR/Forecasts"
+    group_label: "MRR / ARR / Forecasts"
     type: number
     sql: 1.0 * ${closed_won_arr_forecast} / nullif(${num_closed_won_opportunities}, 0) ;;
     value_format_name: usd_0
