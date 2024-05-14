@@ -230,6 +230,10 @@ The client fedId number
 The client name on PrismHR
 {% enddocs %}
 
+{% docs deel_peo_clients__peo_client_id %}
+ID of the PEO Client
+{% enddocs %}
+
 {% docs deel_peo_clients__legal_name %}
 The legal name on PrismHR
 {% enddocs %}
