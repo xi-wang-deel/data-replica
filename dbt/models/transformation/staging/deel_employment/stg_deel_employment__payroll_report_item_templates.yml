@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_report_item_templates
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Global Payroll - Experience
+        
+        Staging model replicating data from the source employment.payroll_report_item_templates in PostgreSQL 
+
+    columns:
+      - name: payroll_report_item_template_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__payroll_report_item_template_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__payroll_legal_entity_id") }}
+
+      - name: employee_number_column_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__employee_number_column_name") }}
+
+      - name: header_position
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__header_position") }}
+
+      - name: header_rows
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__header_rows") }}
+
+      - name: is_templated_deleted
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__is_templated_deleted") }}
+
+      - name: number_separator
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__number_separator") }}
+
+      - name: template_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__template_name") }}
+
+      - name: template_created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__template_created_at") }}
+
+      - name: record_synced_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__record_synced_at") }}
+
+      - name: template_updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__template_updated_at") }}
+
+      - name: template_deleted_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_item_templates__template_deleted_at") }}    

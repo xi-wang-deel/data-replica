@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_deel_dos__change_request_objects
+    description: |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Yago Dorea
+        
+        Model Description: This staging file is for preparing the change_request_objects data for downstream data modeling
+
+    columns:
+      - name: change_request_object_id
+        description: "unique key"
+        tests:
+          - unique
+          - not_null

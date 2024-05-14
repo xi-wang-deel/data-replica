@@ -7,16 +7,18 @@
     tags = ['jira'],
 ) }}
 
-with sprint_beg_end_status as (
+with status_snapshot as (
     select
-        sprint_id,
-        issue_id,
-        max(case when date = sprint_start_date::date then status_beginning_day end) as status_beginning_sprint,
-        max(case when date = sprint_end_date::date then status_end_day end) as status_end_sprint
+        changelogs.issue_id,
+        changelogs.field_updated_at as valid_from,
+        coalesce(lead(changelogs.field_updated_at)
+            over (partition by changelogs.issue_id, changelogs.field_name order by changelogs.field_updated_at asc), current_timestamp) as valid_to,
+        changelogs.field_value_name as status_update
+
     from
-        {{ ref('fact_jira_sprint_issue_status_history') }}
-    group by
-        1, 2
+        {{ ref('base_jira_deel__field_history') }} as changelogs
+    where changelogs.field_name in ('Status')
+    order by 1, 2 desc
 ),
 
 final as (
@@ -26,6 +28,7 @@ final as (
         spr_h.sprint_id,
         spr_h.sprint_start_date,
         spr_h.sprint_end_date,
+        spr_h.sprint_complete_date,
         spr_h.sprint_name,
         spr_h.sprint_name_or_current,
         spr_h.sprint_goal,
@@ -35,14 +38,18 @@ final as (
         spr_h.issue_sprint_status_created,
         spr_h.diff_to_newest_sprint,
         spr_h.issue_added_during_sprint,
-        sprint_beg_end_status.status_beginning_sprint,
-        sprint_beg_end_status.status_end_sprint
+        status_b.status_update as status_beginning_sprint,
+        status_e.status_update as status_end_sprint
     from
         {{ ref('int_jira_deel__sprints_history') }} as spr_h
-        left join sprint_beg_end_status
+        left join status_snapshot as status_b
             on
-                spr_h.issue_id = sprint_beg_end_status.issue_id
-                and spr_h.sprint_id = sprint_beg_end_status.sprint_id
+                spr_h.issue_id = status_b.issue_id
+                and spr_h.sprint_start_date between status_b.valid_from and status_b.valid_to
+        left join status_snapshot as status_e
+            on
+                spr_h.issue_id = status_e.issue_id
+                and spr_h.sprint_complete_date between status_e.valid_from and status_e.valid_to
 )
 
 select *

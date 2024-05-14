@@ -45,6 +45,4 @@ def update_dbt_profile(file_path: str, db_prefix: str = "") -> str:
 def set_db_env_variables(db_prefix: str = ""):
     for db in PROD_DBS:
         os.environ["SNOWFLAKE_" + db.upper() + "_DB"] = db_prefix + db.upper()
-    # TODO: REMOVE THE BELOW AFTER FIXING CI FOR PEOPLE ANALYTICS
-    os.environ["SNOWFLAKE_PEOPLE_ANALYTICS_DB"] = "SAND_ELIJAHE_ANALYTICS"
     return

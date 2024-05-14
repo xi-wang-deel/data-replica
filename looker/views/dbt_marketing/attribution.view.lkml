@@ -516,6 +516,17 @@ view: attribution {
     sql: ${TABLE}."SALES_QUALIFIED_DATE";;
   }
 
+  dimension_group: qualified_meeting {
+    view_label: "Milestones"
+    description: "The date the prospect's furthest advanced opportunity had a qualified meeting, if it did"
+    type: time
+    timeframes: [day_of_week, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."QUALIFIED_MEETING_DATE";;
+  }
+
+
   dimension_group: opportunity_close {
     view_label: "Milestones"
     description: "The date when the prospect's furthest advanced opportunity was closed"
@@ -809,7 +820,7 @@ view: attribution {
 #{
   set: drill_set {
     fields: [contact_id, lead_id, opportunity_id, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
-      touched_date, marketing_qualified_date, sales_ready_date, demo_occurred_date, sales_qualified_date, opportunity_close_date,
+      touched_date, marketing_qualified_date, sales_ready_date, demo_occurred_date, qualified_meeting_date, sales_qualified_date, opportunity_close_date,
       num_downloads, num_marketing_qualified, num_sales_ready, num_demo, num_sales_qualified, num_closed_won]
   }
 #}
@@ -1139,6 +1150,16 @@ view: attribution {
     value_format_name: decimal_1
     filters: [mtd_sqo_flag: "yes"]
   }
+
+  measure: num_qualified_meetings {
+    description: "Count of Qualified Meeting Opportunities"
+    label: "# Qualified Meeting"
+    type: sum
+    sql: ${TABLE}."QUALIFIED_MEETING" * ${opportunity_multiplier} ;;
+    value_format_name: decimal_1
+    filters: [qualified_meeting_date: "-NULL"]
+  }
+
 
   measure: d_num_sales_qualified {
     label: "# SQO"

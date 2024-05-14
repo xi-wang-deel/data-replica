@@ -16,7 +16,7 @@ with final as (
         -- Strings
         product_code,
         name as line_item_name,
-        location_c as line_item_country_name,
+        country_c as line_item_country_name,
         year_c as order_form_year,
 
         -- Numerics

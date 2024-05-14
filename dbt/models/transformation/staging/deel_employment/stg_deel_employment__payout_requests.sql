@@ -35,7 +35,8 @@ with final as (
         payroll_start::timestamp_ntz as payroll_event_start,
         payroll_end::timestamp_ntz as payroll_event_end,
         created_at::timestamp_ntz as created_at,
-        updated_at::timestamp_ntz as updated_at
+        updated_at::timestamp_ntz as updated_at,
+        deleted_at::timestamp_ntz as deleted_at
 
         -- Semi-structured data
 

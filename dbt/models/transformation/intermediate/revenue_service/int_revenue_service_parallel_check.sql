@@ -29,7 +29,7 @@ rs_data as (
         invoice_id,
         date_trunc(day, finance_recognition_date) as revenue_date,
         sum(revenue_in_usd) as invoice_revenue
-    from {{ ref('stg_deel_revenue__revenue_entries') }}
+    from {{ ref('stg_deel_revenue__revenue_service_entries') }}
     where
         date_trunc(month, finance_recognition_date) >= '2023-12-01'
         and recognition_type = 'FINANCE'

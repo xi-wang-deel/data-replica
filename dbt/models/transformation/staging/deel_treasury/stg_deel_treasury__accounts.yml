@@ -30,6 +30,10 @@ models:
         description: |
           {{ doc("deel_treasury__accounts__financial_institution_id") }}
 
+      - name: netsuite_account_id
+        description: |
+          {{ doc("deel_treasury__accounts__netsuite_account_id") }}          
+
       - name: account_use
         description: |
           {{ doc("deel_treasury__accounts__account_use") }}

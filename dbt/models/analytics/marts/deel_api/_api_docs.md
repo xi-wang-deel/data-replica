@@ -1,9 +1,9 @@
 # fact_api_org_monthly_activity
 
 {% docs fact_api_org_monthly_activity %}
-**Data Owner**: Kadir Senkaya, Connectivity & Fintech
-**Slack Channel ID**: C05BE04PLTF
-**Dev Owner**: API
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Dmytro Soliannyk, API  
 **Model description**: This table returns active months organizations using API. One row per organization_id per month.  
 Active implies that organization is actively using Deel API or has a webhook subscription in a given month.
 {% enddocs %}
@@ -30,7 +30,7 @@ platform resource the request is using
 {% enddocs %}
 
 {% docs fact_api_org_daily_activity__api_version %}
-the api version used e.g. v1, v2, etc
+The API version used e.g. v1, v2 or v3.
 {% enddocs %}
 
 {% docs fact_api_org_daily_activity__count_post %}
@@ -100,4 +100,49 @@ Type of API request. Can be one of:
 - `direct`: request made without an OAuth client id
 - `indirect`: request made with an OAuth client id
 - `internal`: request having the internal header or internal endpoint
+{% enddocs %}
+
+# fact_webhook_events
+
+{% docs fact_webhook_events %}
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Dmytro Soliannyk, API  
+**Model description**: This model returns webhook events, one row per event. Every webhook subscription by the client results in Deel sending events to the url in webhook subscription.
+{% enddocs %}
+
+
+# fact_api_requests
+
+{% docs fact_api_requests %}
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Dmytro Soliannyk, API  
+**Model description**: This model returns API requests (calls) to Deel API, one row per request.
+{% enddocs %}
+
+{% docs fact_api_requests__status_code_category %}
+Category of HTTP status codes.
+- 2xx: successful responses
+- 4xx: client-side errors
+- 5xx: server-side errors
+{% enddocs %}
+
+# fact_webhook_subscriptions_daily
+
+{% docs fact_webhook_subscriptions_daily %}
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Dmytro Soliannyk, API  
+**Model description**: This model returns active webhook subscriptions for each day, with one row per day per webhook.
+{% enddocs %}
+
+# dim_webhooks
+
+{% docs dim_webhooks %}
+**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
+**Slack Channel ID**: C05BE04PLTF  
+**Dev Owner**: Dmytro Soliannyk, API  
+**Model description**: This model returns webhooks created on Deel API.  
+Webhooks are automated messages sent by Deel in response to platform events, enabling clients to subscribe to data changes and receive notifications. Typical uses include sending Slack notifications or real-time updates to HRIS. For more info [here](https://developer.deel.com/docs/webhooks).
 {% enddocs %}

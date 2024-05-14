@@ -12,7 +12,7 @@ view: dim_treasury_account {
 
 ## Owner:'HENRIQUE_MIYAMOTO' ;;
 ## Created date:01/24/24;;
-## Updated date:01/24/24;;
+## Updated date:04/17/24;;
 ## Description:'TMS financial accounts';;
 
 #}
@@ -55,6 +55,13 @@ view: dim_treasury_account {
     type: number
     group_label: " IDs"
     sql: ${TABLE}.treasury_legal_entity_id ;;
+    description: "Unique identifier for the LE the financial account is linked to"
+  }
+
+  dimension: netsuite_account_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.netsuite_account_id ;;
     description: "Unique identifier for the LE the financial account is linked to"
   }
 
@@ -135,26 +142,15 @@ view: dim_treasury_account {
     description: "Account internal name"
   }
 
-  dimension: total_transactions {
-    type: number
-    sql: ${TABLE}.total_transactions ;;
-    description: ""
-  }
-
-  dimension: total_transactions_before_opening_date {
-    type: number
-    sql: ${TABLE}.total_transactions_before_opening_date ;;
-    description: ""
-  }
-
-  dimension: total_transactions_after_closing_date {
-    type: number
-    sql: ${TABLE}.total_transactions_after_closing_date ;;
-    description: ""
+  dimension: account_deel_group {
+    type: string
+    sql: ${TABLE}.account_deel_group ;;
+    description: "Describes if financial account name is: roots, legalpad, zeitgold, capbase or deel"
   }
 
   dimension: is_active {
     type: yesno
+    group_label: " Booleans"
     sql: ${TABLE}.is_active ;;
     description: "Flags if the account is currently active"
   }

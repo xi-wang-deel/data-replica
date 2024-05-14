@@ -35,6 +35,11 @@ with final as (
         paydaytype as pay_day_type,
         one_off_payment_buffer,
 
+        -- Numerics
+        odp_payroll_processing_sla,
+        odp_payment_processing_sla,
+        odp_payment_settlement_sla,
+
         -- Booleans
         isdeel as is_deel,
         enabled as is_enabled,
@@ -47,6 +52,7 @@ with final as (
         is_countersign_enabled,
         is_auto_quote_validation_enabled,
         isdeel = true or isaffiliate = true as is_deel_or_affiliate,
+        is_employee_agreement_countersign_enabled,
 
         -- Dates
         paymentdueday as payment_due_day,

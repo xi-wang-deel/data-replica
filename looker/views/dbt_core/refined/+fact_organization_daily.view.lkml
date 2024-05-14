@@ -7,6 +7,22 @@ view: +fact_organization_daily {
 ##################
 
 #{
+  measure: count_organizations {
+    group_label: "Organization Measures"
+    description: "Total count of organizations"
+    type: count
+    drill_fields: [detail*]
+  }
+
+  measure: count_distinct_organizations {
+    group_label: "Organization Measures"
+    description: "Unique count of organizations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [detail*]
+  }
+
+
   measure: count_unique_organizations_active {
     group_label: "Organization Measures"
     description: "Unique number of organizations that are active in a specified period. Active is defined as having revenue or contracts active > 0."
@@ -92,13 +108,6 @@ view: +fact_organization_daily {
     description: "Count of terminations completed, and having a value of TRUE for is_addressable"
     type: sum
     sql: ${TABLE}.terminations_addressable_executed ;;
-  }
-
-  measure: count_eor_contracts_gp_migrated {
-    group_label: "Contract Measures"
-    description: "Count of EOR contracts migrated to GP for an organization, we utilize the migration date to capture this activity"
-    type: sum
-    sql: ${TABLE}.eor_contracts_gp_migrated ;;
   }
 
   measure: count_deel_cards_active {
@@ -207,9 +216,28 @@ view: +fact_organization_daily {
 
 #}
 
-##########################
-#----Deel HR MEASURES----#
-##########################
+###############################################
+#----Deel HR MEASURES & Custom Dimensions ----#
+###############################################
+
+  dimension: number_of_features_used {
+    group_label: "Deel HR Dimensions"
+    description: "How many features an organization used in the specified period"
+    type: number
+    sql:  (
+          iff(${fact_organization_daily.is_custom_data_reports_used_on_date} = 'yes',1,0)+
+          iff(${fact_organization_daily.is_custom_fields_used_on_date}='yes',1,0)+
+          iff(${fact_organization_daily.is_dashboards_used_on_date}='yes',1,0)+
+          iff(${fact_organization_daily.is_org_chart_used_on_date}='yes',1,0)+
+          iff(${fact_organization_daily.is_time_offs_used_on_date}='yes',1,0)+
+          iff(${fact_organization_daily.is_workflow_used_on_date}='yes',1,0)+
+          iff(${fact_organization_daily.is_mass_edits_used_on_date}='yes',1,0)+
+          iff(${fact_organization_daily.are_direct_employees_onboarded_on_date}='yes',1,0)+
+          iff(${fact_organization_daily.are_direct_employees_logged_in_on_date}='yes',1,0)+
+          iff(${fact_organization_daily.are_direct_employees_offboarded_on_date}='yes',1,0)
+          ) ;;
+  }
+
 
   measure: count_direct_employees_onboarded {
     group_label: "Deel HR Measures"
@@ -285,7 +313,7 @@ view: +fact_organization_daily {
     group_label: "Deel HR Measures"
     description: "Count of Workflows feature used per date"
     type: sum
-    sql: ${TABLE}.count_workflows ;;
+    sql: ${TABLE}.count_workflows_used ;;
   }
 
   measure: count_custom_fields {
@@ -359,28 +387,12 @@ view: +fact_organization_daily {
     filters: [are_direct_employees_logged_in_on_date: "Yes"]
   }
 
-  measure: count_organizations_setup_active_on_date {
+  measure: count_organizations_feature_active_on_date {
     group_label: "Deel HR Measures"
-    description: "Count of Organizations where that had already reached Setup Moment on a given date"
+    description: "Count of Organizations which had any of the Deel HR features used on a given date"
     type: count_distinct
     sql: ${organization_id} ;;
-    filters: [is_hr_setup_active_on_date: "Yes"]
-  }
-
-  measure: count_organizations_aha_active_on_date {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations where that had already reached AHA Moment on a given date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_hr_aha_active_on_date: "Yes"]
-  }
-
-  measure: count_organizations_habit_active_on_date {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations where that had already reached AHA Moment on a given date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_hr_habit_active_on_date: "Yes"]
+    filters: [is_deel_hr_feature_active_on_date: "Yes"]
   }
 
 
@@ -627,8 +639,6 @@ view: +fact_organization_daily {
         ${sum_gmv_amount_usd}
       {% elsif fact_organization_kpi_selector._parameter_value == "organizations_active" %}
         ${count_unique_organizations_active}
-      {% elsif fact_organization_kpi_selector._parameter_value == "gp_migrations" %}
-        ${count_eor_contracts_gp_migrated}
       {% elsif fact_organization_kpi_selector._parameter_value == "contracts_active" %}
         ${count_contracts_active_dynamic}
       {% elsif fact_organization_kpi_selector._parameter_value == "equities_created" %}

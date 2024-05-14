@@ -57,6 +57,7 @@ final as (
         financial_poc_email,
         churn_status,
         engage_billing_status,
+        engage_apps_active_list,
 
         -- Numbers
         -- Misc

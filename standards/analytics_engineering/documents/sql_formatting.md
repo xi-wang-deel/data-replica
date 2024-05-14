@@ -17,8 +17,8 @@ Below you can find a range of formatting guides. Please adhere to these during d
 <details>
 <summary> Column Naming </summary>
 
-* Any **ID** columns should have a suffix `_id` 
-  * Example: `user_id`
+* Ambiguous field names such as `id`, `name`, `type` or `status` should be prefixed with what they identify.
+  * Example: `user_id`, `user_name`, `user_type`, `user_status`
 * Name **boolean** columns with prefix `is_`, `has_`, or `was_`
   * Example: `is_active`, `has_hr_integration`
 * Name **date** columns with proper suffix: `_date`, `_month`, etc.
@@ -102,10 +102,66 @@ Notes:
 
 * Segment your code into dedicated CTEs per source at the top of the model
   * This makes it very easy for a developer to understand what datasets contribute to a model
+* Where performance allows, CTEs should perform a single, logical unit of work
+* Use descriptive names for CTEs to clearly convey their purpose. e.g. prefer `user_events_filtered` over shorter alternatives like `events` or `user_events`. (they could be good model names, but do not describe a specific function or transformation)
+* Apply filtering as early as possible in CTEs, so that we limit the amount of data we run transformations on
 * In your importing CTEs, select only the columns you need
   * If you need more than 10 columns, just use `select *` 
-* Apply filtering to source models so that we limit the amount of data we run transformations on
 * Comment about the purpose of each CTE and any nuances worth noting
+* If CTEs are duplicated across models, extract them into separate intermediate models to avoid redundancy and promote reusability. Look for repeated logic that can be refactored into its own model
+
+Example:
+```sql
+with user_events_filtered as (
+
+    select
+        event_id,
+        user_id,
+        event_name,
+        event_created_at
+
+    from {{ ref('events') }}
+
+    where
+        event_created_at >= '2022-01-01'
+        and event_type = 'user'
+
+),
+
+active_users as (
+
+    select
+        user_id,
+        user_email,
+        user_country
+
+    from {{ ref('users') }}
+
+    where is_active = true
+
+),
+
+final as (
+
+    select
+        user_events_filtered.event_id,
+        user_events_filtered.user_id,
+        user_events_filtered.event_name,
+        active_users.user_email,
+        active_users.user_country,
+        user_events_filtered.event_created_at
+
+    from
+        user_events_filtered
+        inner join active_users
+            on user_events_filtered.user_id = active_users.user_id
+
+)
+
+select *
+from final
+
+```
 </details>
 
 <details>
@@ -117,9 +173,33 @@ Notes:
 </details>
 
 <details>
-<summary> Inline Commenting </summary>
+<summary> Commenting </summary>
 
-* Add comments to your code!
-* Explain complex concepts, reasons for filtering, nuances to the source data, etc.
-  * Document your code under the assumption that someone else will be working with the model 
+* Add comments to explain complex concepts, reasons for filtering, nuances to the source data, etc.
+  * Document your code under the assumption that someone else will be working with the model.
+* Use `/* */`comment syntax
+  * This allows single-line comments to naturally expand into multi-line comments without having to change their syntax.
+ ```sql
+/* Good */
+        
+-- Bad
+        
+/*  Good:  Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+    sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    Dolor sed viverra ipsum nunc aliquet bibendum enim. */
+        
+-- Bad:  Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+-- sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+-- Dolor sed viverra ipsum nunc aliquet bibendum enim.
+
+```
+
+* Use Jinja comments `{# #}` for comments that should not be included in the compiled SQL.
+```sql
+  {# a comment #}
+  {% for user in users %}
+      ...
+  {% endfor %}
+```
+
 </details>

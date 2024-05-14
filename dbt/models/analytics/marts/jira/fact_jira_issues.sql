@@ -138,7 +138,7 @@ final as (
         issues.reporter_groups,
         issues.form_name,
         issues.lead_name,
-        issues.user_group_dev,
+        issues.is_user_group_dev,
         issues.priority,
         issues.priority_order,
         issues.status_category,
@@ -171,6 +171,7 @@ final as (
         issues.decline_reason,
         issues.assigned_region_legal,
         issues.contractor_email,
+        issues.clients_email,
         issues.sla_starting_timer_category,
         issues.team_owning_the_request,
         issues.oshd_tier,
@@ -178,6 +179,7 @@ final as (
         issues.oshd_cause,
         issues.oshd_notes,
         issues.oshd_issue_sub_category,
+        issues.oshd_level,
         issues.oshd_subcategory,
         issues.oshd_subcategory_2,
         issues.oshd_gap_type,
@@ -255,6 +257,7 @@ final as (
         issues.gtm_comms_notes,
         issues.gtm_compliance_related_details,
         issues.gtm_release_impact_scale,
+        issues.number_of_questions_processed,
         issues.all_countries,
         issues.payroll_product_area,
         issues.global_payroll_area,
@@ -326,6 +329,7 @@ final as (
         issues.pf_product_category_per_pm,
         issues.pf_product_subcategory_per_pm,
         issues.pf_exception_triggered,
+        issues.pf_impact_calculation,
         issues.pci_interview_type,
         issues.pci_product_vertical,
         issues.pci_product_team_list,
@@ -348,6 +352,7 @@ final as (
         issues.pci_marketing_question_1,
         issues.pci_marketing_question_2,
         issues.pci_marketing_question_3,
+        issues.pci_incentive_source,
         issues.pf_reporter_team,
         issues.pf_product_team,
         issues.pf_closed_lost_deal_link,
@@ -384,6 +389,28 @@ final as (
         issues.opsf_company_trust_escalation_topic,
         issues.opsf_company_trust_severity,
         issues.opsf_company_trust_rating,
+        issues.opsxqa_clear_explanation,
+        issues.opsxqa_expectations,
+        issues.opsxqa_empathy,
+        issues.opsxqa_tone_of_voice,
+        issues.opsxqa_record_keeping,
+        issues.opsxqa_broken_process,
+        issues.opsxqa_severity_impact,
+        issues.opsxqa_remedial_action_required,
+        issues.opsxqa_employee_profile,
+        issues.opsxqa_completed_on_time,
+        issues.opsxqa_activity_link,
+        issues.opsxqa_activity_on_time,
+        issues.opsxqa_activity_logged,
+        issues.opsxqa_gp_pitched,
+        issues.opsxqa_obm_deck_filled,
+        issues.opsxqa_go_live_date_admin_date,
+        issues.opsxqa_date_pushed_activity_logged,
+        issues.opsxqa_submission_type,
+        issues.opsxqa_free_form_question,
+        issues.opsxqa_score,
+        issues.opsxqa_client_id,
+        issues.opsxqa_employee_id,
         issues.psd_payroll_root_cause,
         issues.psd_initial_ticket_quality,
         issues.psd_quality_label_reason,
@@ -456,6 +483,9 @@ final as (
         report_org.department as reporter_department,
         report_org.manager_deel_work_email as reporter_direct_manager_email,
         report_org.manager_name as reporter_direct_manager_name,
+        account_owner_org.department as account_owner_department,
+        account_owner_org.manager_deel_work_email as account_owner_direct_manager_email,
+        account_owner_org.manager_name as account_owner_direct_manager_name,
         agg_epics_childs.assignees,
         case
             when
@@ -536,6 +566,7 @@ final as (
         issues.rr_number_of_due_date_extensions,
         issues.rr_score_accuracy,
         issues.rr_quality_of_context,
+        issues.trend_analysis_category,
         issues.count_linked_hoesd_issues,
         issues.opsf_nps_score,
         issues.opsf_arr,
@@ -552,9 +583,12 @@ final as (
         issues.timespent_on_ticket,
         issues.issue_urgency,
         issues.all_countries_multiselect,
+        issues.embedded_payroll_root_cause,
         issues.number_of_impacted_users,
 
         -- Booleans
+        issues.is_assignee_account_deactivated,
+        issues.is_reporter_account_deactivated,
         issues.was_escalated,
         issues.is_reporter_employee_experience,
         issues.is_customer_request,
@@ -653,6 +687,8 @@ final as (
             on issues.assignee_email = assig_org.deel_work_email
         left join {{ ref('int_deel_engage_deel_org_chart') }} as report_org
             on issues.reporter_email = report_org.deel_work_email
+        left join {{ ref('int_deel_engage_deel_org_chart') }} as account_owner_org
+            on issues.opsf_account_owner_email = account_owner_org.deel_work_email
         left join zd_escalated_domain as zd_domain
             on issues.issue_id = zd_domain.jira_issue_id
         left join core_ops_slas as core_ops_slas

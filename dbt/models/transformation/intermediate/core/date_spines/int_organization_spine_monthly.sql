@@ -2,77 +2,71 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'incremental',
+    snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'core',
+    unique_key = 'unique_key',
+    incremental_strategy = 'delete+insert',
+    on_schema_change = 'sync_all_columns',
     tags = ['daily', 'core']
   )
 }}
 
--- todo: this should be on a monthly schedule
+/*  The macro below is for our incremental modeling for core models.
+    We execute two sets to establish variables:
+        - current day of the week
+        - lookback value of one rolling month from the max date in the existing table.
 
-with date_base as ( -- import date values (month only) for date spine
-    select distinct date_trunc(month, date) as date
-    from {{ ref('dim_date') }}
-    where date between '2018-11-14' and current_date()
-),
+    We utilize the current day of the week to either build the model with or without a date filter.
+    In the case that the current day of the week is Sunday/0 then we will not run the model with any incremental condition.
+    This will mimic a full refresh of the data source.
 
-distinct_bu as ( -- import business units
-    select distinct business_unit
-    from {{ ref('business_unit_revenue_mapping') }}
-),
+    In the case that the day of the week is not Sunday, we execute an incremental build using the lookback date value on each importing CTE to reduce the volume of records for joins and transformations.
+    During the execution of the model, we will log the date value for reference. */
 
-first_revenue_month_per_org as ( -- todo: move to dim_org
-    select
-        coalesce(organization_id::text, 'no_organization_attributed') as organization_id,
-        min(revenue_date) as min_revenue_date
-    from {{ ref('fact_revenues_base') }}
-    group by 1
-),
+{%- set date_query -%}
+    select max(date)::date from {{ this }}
+{% endset %}
 
-organization_daily_stats as ( -- import for data points on organization level
+{%- set current_day_of_week_query -%}
+    select dayofweek(current_date)
+{% endset %}
+
+{%- if execute -%}
+    {%- set date_result = run_query(date_query) -%}
+    {%- set max_date = date_result.columns[0].values()[0] -%}
+
+    {%- set current_day_of_week_results = run_query(current_day_of_week_query) -%}
+    {%- set current_day_of_week = current_day_of_week_results.columns[0].values()[0] -%}
+{% endif %}
+
+{%- if execute and current_day_of_week != 0 -%}
+    {{ log("Utilizing incremental materialization with date filtering.", True) }}
+    {{ log("Date Filter Value: " ~ max_date, True) }}
+{% else %}
+    {{ log("The current day of week is Sunday [" ~ current_day_of_week ~ "], materializing with NO date filtering (full refresh).", True) }}
+{% endif %}
+
+------------
+
+with organization_spine_daily as (
     select *
-    from {{ ref('fact_organization_daily') }}
+    from {{ ref('int_organization_spine_daily') }}
+
+    {% if is_incremental() and current_day_of_week != 0 %} -- noqa
+    /* utilize incremental flag for the date import, this way we ingest only data for the current month to perform transformations and insert */
+      where date >= '{{ max_date }}' --noqa
+    {% endif %}
 ),
 
-active_org_ranges as ( -- Union all datasets with start and end date per object
+final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['date_trunc(month, date)', 'organization_id', 'business_unit']) }} as unique_key,
+        date_trunc(month, date) as date,
         organization_id,
-        min(date)::date as start_date,
-        max(date)::date as end_date
-    from organization_daily_stats
-    group by 1
-),
-
-enhanced_active_org_ranges as (
-    select
-        aor.organization_id,
-        date_trunc(month, aor.start_date)::date as start_date,
-        date_trunc(month, aor.end_date)::date as end_date,
-        frmpo.min_revenue_date
-    from
-        active_org_ranges as aor
-        left join first_revenue_month_per_org as frmpo
-            on aor.organization_id = frmpo.organization_id
-),
-
-final as ( -- create spine using start and end dates for each org
-    select
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'cor.organization_id', 'burm.business_unit']) }} as unique_key,
-        d.date,
-        cor.organization_id,
-        burm.business_unit,
-        case  -- todo: move to dim_org
-            when date_trunc(month, d.date) between cor.min_revenue_date and cor.min_revenue_date + interval '2 months' then 'new'
-            when date_trunc(month, d.date) > cor.min_revenue_date + interval '2 months' then 'existing'
-            else 'pre_new'
-        end as organization_custom_new_status
-    from
-        date_base as d
-        left join enhanced_active_org_ranges as cor
-            on d.date::date between cor.start_date::date and cor.end_date::date
-            -- use start and end date so that we have a record for each day in between
-        left join distinct_bu as burm
--- no join key
+        business_unit
+    from organization_spine_daily
+    group by all
 )
 
 select *

@@ -483,6 +483,10 @@ models:
         description: |
           {{ doc("int_prm_cfm_countries__is_current_data") }}
 
+      - name: date_month
+        description: |
+          {{ doc("int_prm_cfm_countries__date_month") }}
+
   - name: int_g2n_reports
     description: |
       Data Owner: Joao Ducatti, Payroll
@@ -690,3 +694,127 @@ models:
       - name: province_state
         description: |
           {{ doc("int_third_parties__province_state") }}
+
+  - name: int_g2n_report_items_variance
+    description:  |
+        Data Owner: Joao Ducatt, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Intermediate model with all g2n report items variances and their reasons. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_g2n_report_items_variance__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("int_g2n_report_items_variance__contract_id") }}
+
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("int_g2n_report_items_variance__g2n_report_item_id") }}
+
+      - name: g2n_report_item_variance_id
+        description: |
+          {{ doc("int_g2n_report_items_variance__g2n_report_item_variance_id") }}
+
+      - name: g2n_report_item_variance_reason_id
+        description: |
+          {{ doc("int_g2n_report_items_variance__g2n_report_item_variance_reason_id") }}
+
+      - name: last_g2n_report_item_id
+        description: |
+          {{ doc("int_g2n_report_items_variance__last_g2n_report_item_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_g2n_report_items_variance__payroll_event_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("int_g2n_report_items_variance__payroll_report_column_id") }}
+
+      - name: confidence
+        description: |
+          {{ doc("int_g2n_report_items_variance__confidence") }}
+
+      - name: has_auto_prepopulated_reason
+        description: |
+          {{ doc("int_g2n_report_items_variance__has_auto_prepopulated_reason") }}
+
+      - name: has_custom_note
+        description: |
+          {{ doc("int_g2n_report_items_variance__has_custom_note") }}
+
+      - name: is_automated_explanation
+        description: |
+          {{ doc("int_g2n_report_items_variance__is_automated_explanation") }}
+
+      - name: is_variance_reason_active
+        description: |
+          {{ doc("int_g2n_report_items_variance__is_variance_reason_active") }}
+
+      - name: last_variance_value
+        description: |
+          {{ doc("int_g2n_report_items_variance__last_variance_value") }}
+
+      - name: variance_category
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_category") }}
+
+      - name: variance_difference
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_difference") }}
+
+      - name: variance_label
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_label") }}
+
+      - name: variance_percentual_difference
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_percentual_difference") }}
+
+      - name: variance_reason_default_note
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_reason_default_note") }}
+
+      - name: variance_reason_title
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_reason_title") }}
+
+      - name: variance_status
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_status") }}
+
+      - name: variance_subcategory
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_subcategory") }}
+
+      - name: variance_value
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_value") }}
+
+      - name: variance_automated_reason_created_at
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_automated_reason_created_at") }}
+
+      - name: variance_created_at
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_created_at") }}
+
+      - name: variance_explanation_created_at
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_explanation_created_at") }}
+
+      - name: variance_reason_created_at
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_reason_created_at") }}
+
+      - name: variance_updated_at
+        description: |
+          {{ doc("int_g2n_report_items_variance__variance_updated_at") }}

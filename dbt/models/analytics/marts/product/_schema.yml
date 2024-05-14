@@ -20,13 +20,7 @@ models:
 
   - name: webhooks
     description: |
-      Data Owner: Kadir Senkaya, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: 
-
-      This model is for storing information about webhooks.
+      DEPRECATED: DO NOT USE!
 
     columns:
       - name: webhook_id
@@ -38,7 +32,7 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("deel_oauth2__webhooks__organization_id") }}
+          {{ doc("deel_public_organization__id") }}
 
       - name: signing_key
         description: |
@@ -54,7 +48,7 @@ models:
 
       - name: description
         description: |
-          {{ doc("deel_oauth2__webhooks__description") }}
+          {{ doc("deel_oauth2__webhooks__webhook_description") }}
 
       - name: api_version
         description: |
@@ -62,27 +56,27 @@ models:
 
       - name: url
         description: |
-          {{ doc("deel_oauth2__webhooks__url") }}
+          {{ doc("deel_oauth2__webhooks__webhook_url") }}
 
       - name: name
         description: |
-          {{ doc("deel_oauth2__webhooks__name") }}
+          {{ doc("deel_oauth2__webhooks__webhook_name") }}
 
       - name: events
         description: |
-          {{ doc("deel_oauth2__webhooks__events") }}
+          {{ doc("deel_oauth2__webhooks__webhook_events") }}
 
       - name: status
         description: |
-          {{ doc("deel_oauth2__webhooks__status") }}
+          {{ doc("deel_oauth2__webhooks__webhook_status") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_oauth2__webhooks__created_at") }}
+          {{ doc("common_fields__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_oauth2__webhooks__updated_at") }}
+          {{ doc("common_fields__updated_at") }}
 
   - name: data_access_tokens_compliance
     description: |

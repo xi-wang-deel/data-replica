@@ -10,8 +10,16 @@ The user's role in the organization, e.g. ORGANIZATION_ADMIN
 True if the profile is eligible for Deel advance
 {% enddocs %}
 
-{% docs braze_users_organizations__num_eors_last_30_days %}
-Number of EORs that have been added to the account in the last 30 days 
+{% docs braze_users_organizations__active_eor_country_list %}
+List of countries where the organization has at least one active EOR contract 
+{% enddocs %}
+
+{% docs braze_users_organizations__active_ic_country_list %}
+List of countries where the organization has at least one active IC contract 
+{% enddocs %}
+
+{% docs braze_users_organizations__active_gp_country_list %}
+List of countries where the organization has at least one active GP contract 
 {% enddocs %}
 
 {% docs braze_users_organizations__max_num_eors_by_country %}

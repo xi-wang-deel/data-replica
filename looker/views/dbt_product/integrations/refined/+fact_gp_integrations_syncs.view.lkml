@@ -97,6 +97,14 @@
       drill_fields: [detail*]
     }
 
+    measure: accumulative_count_gp_errors {
+      group_label: "GP errors"
+      type: running_total
+      description: "running total of gp sync errors"
+      sql: ${count_gp_errors} ;;
+      drill_fields: [detail*]
+    }
+
     measure: pct_gp_syncs_failed {
       type: number
       description: "pct of gp syncs failed"

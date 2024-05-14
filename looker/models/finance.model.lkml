@@ -10,6 +10,7 @@ include: "../views/dbt_finance/base/contractor_balances_daily.view.lkml"
 include: "../views/dbt_finance/base/deposit_liabilities.view.lkml"
 include: "../views/dbt_finance/base/eor_deposits.view.lkml"
 include: "../views/dbt_finance/base/fintech__margin_payin.view.lkml"
+include: "../views/dbt_finance/base/fintech_payout_payslip.view.lkml"
 include: "../views/dbt_finance/base/intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/base/monthly_fintech_margin.view.lkml"
 include: "../views/dbt_finance/refined/+contractor_withdrawals_fintech_margin.view.lkml"
@@ -17,6 +18,7 @@ include: "../views/dbt_finance/refined/+contractor_balances_daily.view.lkml"
 include: "../views/dbt_finance/refined/+deposit_liabilities.view.lkml"
 include: "../views/dbt_finance/refined/+eor_deposits.view.lkml"
 include: "../views/dbt_finance/refined/+fintech__margin_payin.view.lkml"
+include: "../views/dbt_finance/refined/+fintech_payout_payslip.view.lkml"
 include: "../views/dbt_finance/refined/+intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/refined/+monthly_fintech_margin.view.lkml"
 
@@ -92,6 +94,10 @@ explore: contractor_balances_daily {
 }
 
 explore: eor_deposits {
+  description: "Fact table for historical deposits/refunds"
+}
+
+explore: fintech_payout_payslip {
   description: "Fact table for historical deposits/refunds"
 }
 

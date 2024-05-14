@@ -49,6 +49,9 @@ with final as (
         additional_info_review_lead_time,
         ea_signing_lead_time,
         one_off_payment_buffer,
+        odp_payroll_processing_sla,
+        odp_payment_processing_sla,
+        odp_payment_settlement_sla,
 
         -- Booleans
         is_change_request_limited_to_vacations,

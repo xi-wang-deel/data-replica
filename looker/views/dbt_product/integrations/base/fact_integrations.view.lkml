@@ -1,165 +1,235 @@
 view: fact_integrations {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.fact_integrations
-    -- if prod -- analytics.dbt_product.fact_integrations
+    -- if dev -- dev_analytics.dbt_deel_integrations.fact_integrations
+    -- if prod -- analytics.dbt_deel_integrations.fact_integrations
     ;;
+##################
+#---VIEW ADMIN---#
+##################
 
-  dimension_group: activated {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+#{
+
+## Owner:'MARCO_MONG' ;;
+## Created date:03/06/24;;
+## Updated date:03/06/24;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      integration_id,
+      organization_id,
+      gp_legal_entity_ids,
+      integration_name,
+      integration_built_by,
+      integration_managed_by,
+      build_method,
+      is_activated,
+      is_gp_synced,
+      is_invoice_synced_within_first_week_since_created,
+      integration_created_at_date,
+      integration_activated_at_date,
+      integration_deleted_at_date
     ]
-    sql: CAST(${TABLE}."ACTIVATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: category {
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: pk {
+    primary_key: yes
+    hidden: yes
     type: string
-    sql: ${TABLE}."CATEGORY" ;;
-  }
-
-  dimension_group: created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension: creator_profile_id {
-    type: string
-    sql: ${TABLE}."CREATOR_PROFILE_ID" ;;
-  }
-
-  dimension_group: deleted {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}.pk ;;
+    description: "The unique ID of the table."
   }
 
   dimension: integration_id {
     type: string
-    sql: ${TABLE}."INTEGRATION_ID" ;;
+    sql: ${TABLE}.integration_id ;;
+    description: "UUID of the integration."
   }
 
-  dimension: integration_surrogate_key {
+  dimension: organization_uuid {
     type: string
-    sql: ${TABLE}."INTEGRATION_SURROGATE_KEY" ;;
-  }
-
-  dimension: is_activated_same_month {
-    type: yesno
-    sql: ${TABLE}."IS_ACTIVATED_SAME_MONTH" ;;
+    sql: ${TABLE}.organization_uuid ;;
+    description: "The UUID of each organization in the Deel platform."
   }
 
   dimension: organization_id {
-    type: number
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
-  }
-
-  dimension: status {
     type: string
-    sql: ${TABLE}."STATUS" ;;
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of each organization in the Deel platform"
   }
 
-  dimension: sync_status {
+  dimension: gp_legal_entity_ids {
     type: string
-    sql: ${TABLE}."SYNC_STATUS" ;;
+    sql: ${TABLE}.gp_legal_entity_ids ;;
+    description: "The IDs of legal entitites in array, associated with the integration."
   }
 
-  dimension: is_enabled_notification_plugin {
-    type: yesno
-    sql: ${TABLE}."IS_ENABLED_NOTIFICATION_PLUGIN" ;;
-  }
-
-  dimension: is_adjustment_pending_for_approval_enabled {
-    type: yesno
-    sql: ${TABLE}."IS_ADJUSTMENT_PENDING_FOR_APPROVAL_ENABLED" ;;
-  }
-
-  dimension: is_contract_amendment_ready_to_sign_enabled {
-    type: yesno
-    sql: ${TABLE}."IS_CONTRACT_AMENDMENT_READY_TO_SIGN_ENABLED" ;;
-  }
-
-  dimension: is_adjustment_contract_ready_to_sign_enabled {
-    type: yesno
-    sql: ${TABLE}."IS_ADJUSTMENT_CONTRACT_READY_TO_SIGN_ENABLED" ;;
-  }
-
-  dimension: is_integration_installed_and_not_deleted_and_not_activated_same_day {
-    type: yesno
-    sql: ${TABLE}."IS_INTEGRATION_INSTALLED_AND_NOT_DELETED_AND_NOT_ACTIVATED_SAME_DAY" ;;
-    description: "Whether or not the integration was installed and not deleted and not activated during the same day"
-  }
-
-  dimension: is_integration_activated_and_not_deleted_same_day {
-    type: yesno
-    sql: ${TABLE}."IS_INTEGRATION_ACTIVATED_AND_NOT_DELETED_SAME_DAY" ;;
-    description: "Whether or not the integration was activated and not deleted during the same day"
-  }
-
-  dimension: is_integration_installed_and_activated_and_not_deleted_same_day {
-    type: yesno
-    sql: ${TABLE}."IS_INTEGRATION_INSTALLED_AND_ACTIVATED_AND_NOT_DELETED_SAME_DAY" ;;
-    description: "Whether or not the integration was activated and installed and not deleted during the same day"
-  }
-
-  dimension: is_integration_installed_and_not_deleted_and_not_activated_same_week {
-    type: yesno
-    sql: ${TABLE}."IS_INTEGRATION_INSTALLED_AND_NOT_DELETED_AND_NOT_ACTIVATED_SAME_WEEK" ;;
-    description: "Whether or not the integration was installed and not deleted and not activated during the same week"
-  }
-
-  dimension: is_integration_activated_and_not_deleted_same_week {
-    type: yesno
-    sql: ${TABLE}."IS_INTEGRATION_ACTIVATED_AND_NOT_DELETED_SAME_WEEK" ;;
-    description: "Whether or not the integration was activated and not deleted during the same week"
-  }
-
-  dimension: is_integration_installed_and_activated_and_not_deleted_same_week {
-    type: yesno
-    sql: ${TABLE}."IS_INTEGRATION_INSTALLED_AND_ACTIVATED_AND_NOT_DELETED_SAME_WEEK" ;;
-    description: "Whether or not the integration was activated and installed and not deleted during the same week"
-  }
-
-  dimension: is_orgs_most_recent_first_integration {
-    type: yesno
-    sql: ${TABLE}."IS_ORGS_MOST_RECENT_FIRST_INTEGRATION" ;;
-    description: "Whether or not the integration is the organization's most recent first integration (installed and not deleted ever)"
-  }
-
-  dimension: time_to_activation_minute {
-    type: number
-    sql: ${TABLE}."TIME_TO_ACTIVATION_MINUTE" ;;
-  }
-
-  dimension: type {
+  dimension: integration_name {
     type: string
-    sql: ${TABLE}."TYPE" ;;
+    sql: ${TABLE}.integration_name ;;
+    description: "The name of the integration. e.g. `slack`, `bamboohr`, `xero` etc."
   }
 
-  measure: count {
-    type: count
-    drill_fields: []
+  dimension: integration_category {
+    type: string
+    sql: ${TABLE}.integration_category ;;
+    description: "The category of the integration.
+    Can be one of: `ats`, `accounting`, `calendar`, `company communications`, `equity`, `expense management`, `hris`, `sso` or `unknown`."
   }
+
+  dimension: integration_built_by {
+    type: string
+    sql: ${TABLE}.integration_built_by ;;
+    description: "Who built the integration. Can be `deel` or `partner`."
+  }
+
+  dimension: integration_managed_by {
+    type: string
+    sql: ${TABLE}.integration_managed_by ;;
+    description: "The team associated with the integration. Can be one of `api`, `connectors`, `strategic integrations`."
+  }
+
+  dimension: build_method {
+    type: string
+    sql: ${TABLE}.build_method ;;
+    description: "The build method indicating the infrastructure used to build the integration.
+    - `connectors`: using connectors infra
+    - `direct`: the partner's public API
+    - `partner based`: the partner using Deel API"
+  }
+
+  dimension: is_activated {
+    type: yesno
+    sql: ${TABLE}.is_activated ;;
+    description: "Flag whether the integration is activated."
+  }
+
+  dimension: is_gp_synced {
+    type: yesno
+    sql: ${TABLE}.is_gp_synced ;;
+    description: "Flag whether the integration is synced any GP item. Note that only hris integrations can sync GP items."
+  }
+
+  dimension: is_invoice_synced_within_first_week_since_created {
+    type: yesno
+    sql: ${TABLE}.is_invoice_synced_within_first_week_since_created ;;
+    description: "Flag whether integration was synced an invoice within first week since it was created."
+  }
+
+  dimension_group: integration_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.integration_created_at ;;
+    description: "The timestamp when the row was created."
+  }
+
+  dimension_group: integration_connected_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.integration_connected_at ;;
+    description: "Timestamp when the integration was connected."
+  }
+
+  dimension_group: integration_activated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.integration_activated_at ;;
+    description: "The timestamp when the integration was activated (first used)."
+  }
+
+  dimension_group: integration_deleted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.integration_deleted_at ;;
+    description: "The timestamp when the row was deleted in the source table."
+  }
+
+  dimension_group: fivetran_synced_at {
+    hidden: yes
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.fivetran_synced_at ;;
+    description: "The UTC timestamp when Fivetran last successfully synced the row."
+  }
+
+  dimension: integration_details {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.integration_details ;;
+    description: "Details of the integration in json, storing data for audit purposes."
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count_integration {
+    type: count_distinct
+    description: "count unique integrations"
+    sql: ${integration_id};;
+    drill_fields: [detail*]
+  }
+
+#}
+
 }

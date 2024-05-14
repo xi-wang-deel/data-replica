@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 
@@ -134,7 +134,7 @@ active_contractor_advances as (
         (
             select max(f.organization_id)
             from {{ ref('int_contracts') }} as f
-            where f.contractor_profile_id = a.contractor_id and f.created_at <= d.date
+            where f.worker_profile_id = a.contractor_id and f.created_at <= d.date
         )
             as organization_id,
         count(*) as count_total_advances_active,

@@ -184,6 +184,14 @@ explore: gross_to_net_payroll_reports {
     sql_on: ${gross_to_net_payroll_reports.client_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
     fields: [dim_gp_entities.is_soft_gp_enabled]
   }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycle"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gross_to_net_payroll_reports.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
 }
 
 explore: fact_payslips {
@@ -353,6 +361,34 @@ explore: fact_payroll_entities_activity  {
     sql_on: ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
+}
+
+explore: fact_g2n_generation {
+  label: "EOR Deel G2N Generation"
+  view_label: "» EOR Deel G2N Generation"
+  description: "This explore holds all the EOR Deel G2N generation attempts which could be completed or failed per payroll cycle"
+
+  join: gross_to_net_payroll_reports  {
+    view_label: "G2N Report"
+    type: inner
+    relationship: one_to_many
+    sql_on: ${fact_g2n_generation.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_external_id} ;;
+    sql_where: ${gross_to_net_payroll_reports.deleted_at_raw} IS NULL ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_g2n_generation.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_payroll_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
 
 }
 
@@ -573,6 +609,13 @@ explore: fact_gp_employments_activity {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_employments_activity.payroll_event_id};;
   }
 
+  join: fact_screenings {
+    view_label: "Screenings"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_employments.contractor_profile_id} = ${fact_screenings.entity_id} ;;
+  }
+
 
 }
 
@@ -665,6 +708,14 @@ explore: fact_payroll_cycles {
     fields: [dim_organization.company_name]
   }
 
+  join: fact_payment_requests {
+    view_label: "Payment Requests"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payment_requests.payroll_event_id} ;;
+    fields: [fact_payment_requests.count_packages, fact_payment_requests.package_id]
+  }
+
   join: dim_gp_client_input_files {
     view_label: "GP Client Upload Files"
     type: left_outer
@@ -691,6 +742,20 @@ explore: fact_payroll_cycles {
     type:  left_outer
     relationship: one_to_many
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payslips.payroll_event_external_id} ;;
+  }
+
+  join: fact_g2n_generation {
+    view_label: "G2N Generation"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_g2n_generation.payroll_event_id} ;;
+  }
+
+  join: fact_gp_payroll_event_bulk_update {
+    view_label: "Payroll Event Bulk Update"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_payroll_event_bulk_update.payroll_event_id} ;;
   }
 
 }
@@ -857,13 +922,6 @@ explore: dim_gp_pricing {
   }
 }
 
-explore: dim_eor_country_data {
-  label: "EOR Country data"
-  view_label: "EOR Country data"
-  description: "EOR Country Data"
-
-}
-
 explore: rpt_payroll_efficiency_detail {
   label: "Core Payroll Efficiency country detail"
   view_label: "» Core Payroll Efficiency country detail"
@@ -961,4 +1019,44 @@ explore: rpt_invoice_and_credit_score {
     relationship: one_to_one
     sql_on: ${rpt_invoice_and_credit_score.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+}
+
+explore: dim_gp_report_template_rows {
+  label: "GP Report Template"
+  view_label: "» GP Report Template"
+  description: "Explore with global payroll report CUSTOM template created by client to bulk edit payroll report"
+
+  join: dim_payroll_report_columns {
+    view_label: "Payroll Report Columns"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_report_template_rows.payroll_report_column_id} = ${dim_payroll_report_columns.payroll_report_column_id} ;;
+  }
+
+}
+
+explore: fact_gp_payroll_event_bulk_update {
+  label: "GP Bulk Edit"
+  view_label: "» GP Bulk Edit"
+  description: "Explore with global payroll events with payroll report EDITED by client using the bulk update flow"
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_gp_payroll_event_bulk_update.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_gp_report_template_rows {
+    view_label: "GP report template"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_gp_report_template_rows.payroll_legal_entity_id} ;;
+  }
+}
+
+explore: rpt_general_ledger_churn {
+  label: "Deel General Ledger Churn"
+  view_label: "» Deel General Ledger Churn"
+  description: "Report to analyze the adoption of the general ledger payroll document generated by deel gl builder by GP entity and GP payroll cycle"
 }

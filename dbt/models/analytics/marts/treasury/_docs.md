@@ -71,6 +71,10 @@ Unique identifier for the routing number
 Account internal name
 {% enddocs %}
 
+{% docs treasury_dim_treasury_account__account_deel_group %}
+Describes if financial account name is: roots, legalpad, zeitgold, capbase or deel 
+{% enddocs %}
+
 {% docs treasury_dim_treasury_account__opening_date %}
 Timestamp with the account opening date
 {% enddocs %}
@@ -262,6 +266,20 @@ Shows the current  fx exchange rate for that given day and currencies combinatio
 
 {% docs treasury_fact_fx_exposure__total_exposure_in_usd %}
 Shows the exposure for each currency in USD
+{% enddocs %}
+
+## fact_fx_orders
+{% docs treasury_fact_fx_orders__destination_currency_code %}
+Destination currency code
+{% enddocs %}
+
+{% docs treasury_fact_fx_orders__source_currency_code %}
+Source currency code
+{% enddocs %}
+
+{% docs treasury_fact_fx_orders__is_fx_tms_executed %}
+Checks if FX order was executed using tms. 
+Logic: execute_trade_result is not null and creator_type = 'Admin'
 {% enddocs %}
 
 ## fact_last_treasury_balance_per_day
@@ -741,6 +759,18 @@ opening balance in USD, in case of missing balances, it autofill with the previo
 
 {% docs treasury_fact_treasury_account_balance_diffs__close_open_diff %}
 closing_balance_local_currency minus opening_balance_local_currency
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__is_eor_gp_account %}
+Checks if financial_account product is EOR or GP
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__is_eor_gp_account_fundable %}
+Checks if financial_account product is EOR or GP AND if financial account can be funded by TMS
+{% enddocs %}
+
+{% docs treasury_fact_treasury_account_balance_diffs__is_eor_gp_account_funded %}
+Checks if financial_account product is EOR or GP AND if financial account can be funded by TMS AND was funded by TMS in the month
 {% enddocs %}
 
 {% docs treasury_fact_treasury_account_balance_diffs__incoming_amount %}

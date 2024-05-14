@@ -82,7 +82,7 @@ profiles_with_contracts as (
     from
         profiles as p
         left join {{ ref('int_contracts') }} as c
-            on p.profile_id = c.contractor_profile_id
+            on p.profile_id = c.worker_profile_id
     where
         c.contract_type_group != 'eor'
 ),

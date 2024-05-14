@@ -343,6 +343,10 @@ Total number of employees associated with the company
 "Vitally ID for the team member that is the account's CSM"
 {% enddocs %}
 
+{% docs base_organization__csm_journey %}
+"The account's csm journey which is a filter between Escalations Only / CSM Owned accounts"
+{% enddocs %}
+
 {% docs base_organization__gs_company_id %}
 "Unique GSID of the Company, this Relationship is associated with"
 {% enddocs %}
@@ -410,6 +414,10 @@ ID of the sf onboarding manager
 
 {% docs base_organization__engage_billing_status %}
 "billing status for the deel engage app - new, trial, free, activate or inactive"
+{% enddocs %}
+
+{% docs base_organization__engage_apps_active_list %}
+List aggregation of all 'Active' engage plugin apps for a given organization
 {% enddocs %}
 
 {% docs base_organization__first_payment_date_including_deposits %}

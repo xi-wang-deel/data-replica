@@ -26,7 +26,7 @@ contract_activation_details as (
         ad.contract_id,
         c.client_profile_id,
         c.client_legal_entity_id,
-        c.contractor_profile_id,
+        c.worker_profile_id as contractor_profile_id,
         c.organization_id,
         ad.contract_type_main,
         ad.contract_type_group,

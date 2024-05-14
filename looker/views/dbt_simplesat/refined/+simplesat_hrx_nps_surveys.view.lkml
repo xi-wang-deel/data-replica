@@ -25,6 +25,8 @@ view: +simplesat_hrx_nps_surveys {
   set: details {
     fields: [ id,
       simplesat_survey_link,
+      admin_link_to_organization,
+      admin_link_to_profile,
       customer_name,
       customer_company_name,
       survey_name,
@@ -95,6 +97,20 @@ view: +simplesat_hrx_nps_surveys {
     description: "Previous Customers' Simplesat Survey Hyperlink"
   }
 
+  dimension: admin_link_to_profile {
+    type: string
+    sql: ${profile_id} ;;
+    html: <a href="https://admin.deel.network/users/{{ value }}/profile" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "Admin url link to the profile of the survey responder"
+  }
+
+  dimension: admin_link_to_organization {
+    type: string
+    sql: ${organization_id} ;;
+    html: <a href="https://admin.deel.network/organizations/{{ value }}/overview" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "Admin url link to the organization of the survey responder"
+  }
+
   dimension: is_nps_score_positive {
     type: yesno
     hidden: yes
@@ -115,9 +131,18 @@ view: +simplesat_hrx_nps_surveys {
     sql: case when contains(${survey_name}, 'Onboarding') = true  then '1 - Onboarding'
           when contains(${survey_name}, 'First') = true then '2 - First Pay'
           when contains(${survey_name}, '6 months') = true then '3 - 6 Months'
-          when contains(${survey_name}, 'Offboarding') = true then '4 - Offboarding'
+          when contains(lower(${survey_name}), '12 months') = true then '4 - 12 Months'
+          when contains(${survey_name}, 'Offboarding') = true then '5 - Offboarding'
           else 'Other' end ;;
-    description: " Custom Survey Name by Step Order. Possible values: Onboarding, First Pay , 6 Months, Offboarding or Not Assigned"
+    description: " Custom Survey Name by Step Order. Possible values: Onboarding, First Pay , 6 Months, 12 Months, Offboarding or Not Assigned"
+  }
+
+  dimension: issue_key {
+    label: "Jira Link"
+    type: string
+    sql: ${TABLE}.issue_key  ;;
+    html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+    description: "JIRA Issue Hyperlink"
   }
 
 

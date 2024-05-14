@@ -1,94 +1,143 @@
--- int_contract_terminations.sql
+--int_contract_terminations.sql
 
 {{
   config(
     materialized = 'table',
-    unique_key = 'contract_termination_id',
     schema = 'contracts',
     tags = ['hourly']
   )
 }}
 
-with contract_terminations as (
-    select *
-    from {{ ref('stg_deel_public__contract_terminations') }}
-),
-
-termination_reasons as (
-    select *
-    from {{ ref('stg_deel_public__termination_reasons') }}
-),
+with
 
 contracts as (
+
     select *
     from {{ ref('stg_deel_public__contract') }}
+
 ),
 
-teams as (
-    select *
-    from {{ ref('base_team') }}
+ic_eor_and_peo as (
+
+    select
+        t.contract_termination_id as termination_id,
+        t.termination_reason_id,
+        t.contract_id,
+        'ic' as contract_type_main,
+        t.termination_reason,
+        t.termination_type,
+        t.description as termination_description,
+        t.is_addressable as is_termination_addressable,
+        t.created_at as termination_created_at,
+        t.updated_at as termination_updated_at,
+        coalesce(c.completed_at, c.completion_date)::date as termination_end_date
+    from {{ ref('int_ic_contract_terminations') }} as t
+        left join contracts as c
+            on t.contract_id = c.contract_id
+
+    union all
+
+    select
+        termination_id,
+        null as termination_reason_id,
+        contract_id,
+        'eor' as contract_type_main,
+        initcap(replace(request_step__reason, '_', ' ')) as termination_reason,
+        type as termination_type,
+        request_step__reason_detail as termination_description,
+        is_addressable as is_termination_addressable,
+        created_at as termination_created_at,
+        updated_at as termination_updated_at,
+        end_date::date as termination_end_date
+    from {{ ref('int_eor_termination_flows') }}
+    where status != 'CANCELLED'
+
+    union all
+
+    select
+        t.peo_employee_termination_id as termination_id,
+        null as termination_reason_id,
+        c.deel_contract_id as contract_id,
+        'peo' as contract_type_main,
+        t.reason as termination_reason,
+        t.type as termination_type,
+        null as termination_description,
+        null as is_termination_addressable,
+        t.created_at as termination_created_at,
+        t.updated_at as termination_updated_at,
+        t.desired_contract_end_date as termination_end_date
+    from {{ ref('stg_deel_peo__peo_employee_terminations') }} as t
+        inner join {{ ref('stg_deel_peo__peo_contracts') }} as c
+            on t.peo_contract_id = c.id
+
 ),
 
-letters as (
-    select *
-    from {{ ref('stg_deel_public__termination_letters') }}
+hris_generic as (
+
+    select
+        t.termination_id,
+        t.termination_reason_id,
+        t.contract_id,
+        c.contract_type_main,
+        htr.termination_reason,
+        t.type as termination_type,
+        null as termination_description,
+        null as is_termination_addressable,
+        t.created_at as termination_created_at,
+        t.updated_at as termination_updated_at,
+        t.last_date_of_work::date as termination_end_date,
+        -- Assign numeric values to each status for the purpose of ordering
+        case
+            when t.status = 'EXECUTED' then 0
+            when t.status = 'PENDING' then 1
+            when t.status = 'REQUESTED' then 2
+            else 3
+        end as status_custom_order
+    from {{ ref('stg_deel_public__hris_termination_details') }} as t
+        left join {{ ref('stg_deel_public__hris_termination_reasons') }} as htr
+            on t.termination_reason_id = htr.termination_reason_id
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on t.contract_id = c.contract_id
+    where t.status != 'CANCELED'
+    qualify row_number() over (partition by t.contract_id order by status_custom_order) = 1
+
 ),
 
 final as (
+
     select
-        -- IDs
-        contract_terminations.contract_termination_id,
-        termination_reasons.termination_reason_id,
-        teams.organization_id,
-        contract_terminations.initiated_by_profile_id,
-        contract_terminations.contract_id,
-        contract_terminations.termination_letter_id,
-        letters.file_id as termination_letter_file_id,
+        termination_id,
+        termination_reason_id,
+        contract_id,
+        contract_type_main,
+        termination_reason,
+        termination_type,
+        termination_description,
+        is_termination_addressable,
+        termination_created_at,
+        termination_updated_at,
+        termination_end_date
+    from ic_eor_and_peo
 
-        -- Strings
-        contracts.contract_type,
-        contracts.contract_type_group,
-        termination_reasons.termination_reason,
-        termination_reasons.termination_type,
-        termination_reasons.frequency,
-        contract_terminations.initiated_by_side,
-        contract_terminations.description,
-        letters.signature_requirement_type,
-        letters.cancel_signature_reason,
+    union all
 
+    select
+        hris.termination_id,
+        hris.termination_reason_id,
+        hris.contract_id,
+        hris.contract_type_main,
+        hris.termination_reason,
+        hris.termination_type,
+        hris.termination_description,
+        hris.is_termination_addressable,
+        hris.termination_created_at,
+        hris.termination_updated_at,
+        hris.termination_end_date
+    from hris_generic as hris
+        left join ic_eor_and_peo
+            on hris.contract_id = ic_eor_and_peo.contract_id
+    where ic_eor_and_peo.contract_id is null
 
-        -- Numerics
-
-        -- Booleans
-        coalesce(termination_reasons.is_addressable, false) as is_addressable, -- coalesce so terms with no reason are not addressable
-        case
-            when letters.signature_requirement_type in ('NOT_REQUIRED', 'LETTER_ALREADY_SIGNED') then true
-            else
-                coalesce(letters.client_signed_at is not null and letters.worker_signed_at is not null, false)
-        end as is_termination_letter_signed,
-
-        -- Dates
-
-        -- Timestamps
-        contract_terminations.created_at,
-        contract_terminations.updated_at,
-        letters.created_at as termination_letter_created_at,
-        letters.client_signed_at as termination_letter_client_signed_at,
-        letters.worker_signed_at as termination_letter_worker_signed_at,
-        greatest(letters.client_signed_at, letters.worker_signed_at) as termination_letter_signed_at
-
-        -- Semi-structured data
-
-    from
-        contract_terminations
-        left join termination_reasons
-            on contract_terminations.termination_reason_id = termination_reasons.termination_reason_id
-        left join contracts
-            on contract_terminations.contract_id = contracts.contract_id
-        left join teams
-            on contracts.team_id = teams.team_id
-        left join letters
-            on contract_terminations.termination_letter_id = letters.termination_letter_id
 )
 
 select *

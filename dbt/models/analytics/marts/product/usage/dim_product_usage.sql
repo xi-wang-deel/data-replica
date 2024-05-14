@@ -254,17 +254,19 @@ integrations as (
         integration_id::string as product_id,
         'organization' as product_level,
         'integration' as product_category,
-        concat('integration', '_', lower(type)) as product_type,
+        concat('integration', '_', lower(integration_name)) as product_type,
         'ongoing' as service_type,
         null as is_active,
-        activated_at::timestamp_ntz as activated_at,
+        integration_activated_at::timestamp_ntz as activated_at,
         null as deactivated_at,
         null as was_migrated,
         null as migrated_at,
         null as migrated_to
     from
         {{ ref('fact_integrations') }}
-    where organization_id is not null
+    where
+        organization_id is not null
+        and integration_built_by = 'deel'
 ),
 
 api_usage_base as (

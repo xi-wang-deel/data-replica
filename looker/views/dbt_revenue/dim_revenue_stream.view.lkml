@@ -52,6 +52,18 @@ view: dim_revenue_stream {
     sql: ${TABLE}."IS_SAAS" ;;
   }
 
+  dimension: is_manual {
+    type: yesno
+    sql: ${TABLE}."IS_MANUAL" ;;
+    description: "Yes if the stream's revenue is manually inserted into our revenue table, usually after the month is over."
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}."DESCRIPTION" ;;
+    description: "WIP field. Describes what the revenue stream is and how it functions."
+  }
+
   dimension: business_unit {
     type: string
     sql:${TABLE}."BUSINESS_UNIT" ;;

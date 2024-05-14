@@ -99,6 +99,10 @@ final as (
         accounts.crunchbase_latest_round_money_raised_in_usd,
         accounts.crunchbase_number_of_acquisitions,
         accounts.total_workforce,
+        accounts.total_workforce_nam,
+        accounts.total_workforce_latam,
+        accounts.total_workforce_emea,
+        accounts.total_workforce_apac,
 
         -- Booleans
         accounts.is_reseller,

@@ -37,26 +37,20 @@ conversation_tags as (
 
 final as (
     select
-        -- IDs
         c.conversation_id,
         c.teammate_id,
 
-        -- Strings
         c.conversation_recipient,
         c.conversation_status,
         c.conversation_subject,
+        c.conversation_subject_type,
+
+        c.conversation_created_at,
+
         listagg(distinct i.inbox_name, ', ') within group (order by i.inbox_name) as conversation_inbox_names,
         listagg(distinct i.inbox_sender_account, ', ') within group (order by i.inbox_sender_account) as conversation_inbox_sender_accounts,
         listagg(distinct t.tag_name, ', ') within group (order by t.tag_name) as conversation_tag_names,
-        max(i.inbox_type) as inbox_type,
-
-        -- Numerics
-        -- Booleans
-        -- Dates
-        -- Timestamps
-        c.conversation_created_at
-
-        -- Semi-structured data
+        max(i.inbox_type) as inbox_type
 
     from
         conversations as c
@@ -70,7 +64,7 @@ final as (
             on ct.tag_id = t.tag_id
 
 
-    group by 1, 2, 3, 4, 5, 10
+    {{ dbt_utils.group_by(n=7) }}
 )
 
 select *

@@ -89,6 +89,20 @@ view: +dim_treasury_account {
     sql:
       iff(${financial_account_id} = 5547, 'JPM Lux - USD - Deel Inc - Cash Pooling - 3557', ${name}) ;;
   }
+
+  dimension: is_finance_analytics_tracked {
+    type: yesno
+    group_label: " Booleans"
+    description: " Temporary field. Exclude financial accounts the finance analytics team is not tracking."
+    sql:
+      case
+        when ${financial_account_id} in (1302, 3107, 8140, 2285) then false
+        when ${name} like 'ALVIERE - USD - Subledger%' then false
+        when ${name} like 'GoCardless%' then false
+        else true
+      end;;
+
+    }
 #}
 
 #################

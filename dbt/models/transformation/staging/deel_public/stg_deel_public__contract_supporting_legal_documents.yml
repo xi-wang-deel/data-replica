@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract_supporting_legal_documents
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Dmitry Shamshurin
+
+      This table links contracts with supporting legal documents
+
+    columns:
+
+      - name: contract_supporting_legal_document_id
+        description: |
+          {{ doc("stg_deel_public__contract_supporting_legal_documents__contract_supporting_legal_document_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract_supporting_legal_documents__contract_id") }}
+
+      - name: supporting_legal_document_id
+        description: |
+          {{ doc("stg_deel_public__contract_supporting_legal_documents__supporting_legal_document_id") }}

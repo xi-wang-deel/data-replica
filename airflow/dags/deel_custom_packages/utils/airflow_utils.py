@@ -15,6 +15,16 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 
 
+def is_prod() -> bool:
+    """
+    Check if the environment variable 'is_prod' is set to 'true'.
+
+    Returns:
+        bool: True if 'is_prod' is set to 'true', False otherwise.
+    """
+    return os.environ.get("is_prod", "false") == "true"
+
+
 def make_request(
     url: str, headers: dict = None, params: dict = None, req_timeout=60, **kwargs
 ) -> requests.models.Response:

@@ -115,13 +115,6 @@ view: fact_organization_daily {
     sql: ${TABLE}.date ;;
   }
 
-  dimension: organization_custom_new_status {
-    # group_label: "Organization Dimensions"
-    description: "Custom status for an organization, dependent on first revenue date. * pre_new - prior to the date of first revenue recorded * new - within the first three months of revenue recorded * existing - activity is after the third month since the first revenue recorded"
-    type: string
-    sql: ${TABLE}.organization_custom_new_status ;;
-  }
-
   dimension: business_unit {
     # group_label: "Organization Dimensions"
     description: "Business unit derived from custom mapping"
@@ -152,14 +145,6 @@ view: fact_organization_daily {
     type: number
     hidden: yes
     sql: ${TABLE}.terminations_addressable ;;
-  }
-
-  dimension: eor_contracts_gp_migrated {
-    group_label: "Contract Dimensions"
-    description: "Number of EOR contracts migrated to GP for an organization, we utilize the migration date to capture this activity"
-    type: number
-    hidden: yes
-    sql: ${TABLE}.eor_contracts_gp_migrated ;;
   }
 
   dimension: engage_plugins_active {
@@ -360,26 +345,6 @@ view: fact_organization_daily {
     sql: ${TABLE}.is_deel_hr_feature_active_on_date ;;
   }
 
-  dimension: is_hr_setup_active_on_date {
-    group_label: "Deel HR Dimensions"
-    description: "If this organization had reached the Setup moment for this date.
-    We consider Setup moment for Deel HR when the org had onboarded most of their workforce on Deel HR.
-    Setup moment is the 2d step of the Deel HR funnel"
-    type: yesno
-    hidden: no
-    sql: ${TABLE}.is_hr_setup_active_on_date ;;
-  }
-
-  dimension: is_hr_habit_active_on_date {
-    group_label: "Deel HR Dimensions"
-    description: "If this organization had reached the Habit moment for this date.
-    We consider Habit moment for Deel HR, when the org had onboarded more than 3 workers on Deel HR.
-    Habit moment is the 4th step of the Deel HR funnel, which means that Enablement, Setup and Aha have to done before Habit moment is considered active"
-    type: yesno
-    hidden: no
-    sql: ${TABLE}.is_hr_habit_active_on_date ;;
-  }
-
   dimension: is_custom_fields_used_on_date {
     group_label: "Deel HR Dimensions"
     description: "Is the Custom fields feature been used on this date"
@@ -428,23 +393,20 @@ view: fact_organization_daily {
     sql: ${TABLE}.are_direct_employees_onboarded_on_date ;;
   }
 
+  dimension: are_direct_employees_offboarded_on_date {
+    group_label: "Deel HR Dimensions"
+    description: "Have any Direct Employess been offboared on this date. This way we track if the Offbaording Direct employees feature is being used"
+    type: yesno
+    hidden: no
+    sql: ${TABLE}.are_direct_employees_offboarded_on_date ;;
+  }
+
   dimension: is_time_offs_used_on_date {
     group_label: "Deel HR Dimensions"
     description: "Is the Time off feature been used on this date"
     type: yesno
     hidden: no
     sql: ${TABLE}.is_time_offs_used_on_date ;;
-  }
-
-  dimension: is_hr_aha_active_on_date {
-    group_label: "Deel HR Dimensions"
-    description: "Did the organization reach Aha (activated) moment.The Aha moment is the 3d step of the Deel HR funnel.
-    Aha moment is defined as:
-    1. One approved Time off
-    2. The organization has reached Setup moment."
-    type: yesno
-    hidden: no
-    sql: ${TABLE}.is_hr_aha_active_on_date ;;
   }
 
   dimension: is_org_chart_used_on_date {

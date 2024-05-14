@@ -9,7 +9,7 @@ models:
 
       DEV Owner: Deel AI
 
-      This table returns one row per user per user category per organization per day since user was active.
+      This table returns one row per user, user category, organization, and worker type for each day since user was active.
       User activity refers that a user had a conversation with Deel AI.
 
     columns:
@@ -17,6 +17,7 @@ models:
         description: '{{ doc("common_fields__pk") }}'
         tests:
           - unique
+          - not_null
 
       - name: date_day
         description: '{{ doc("common_fields__date_day") }}'
@@ -24,11 +25,14 @@ models:
       - name: user_id
         description: '{{ doc("deel_wiki_conversations__user_ref") }}'
 
+      - name: organization_id
+        description: '{{ doc("deel_wiki_conversations__organization_id") }}'
+
       - name: user_category
         description: '{{ doc("deel_wiki_conversations__user_category") }}'
 
-      - name: organization_id
-        description: '{{ doc("deel_wiki_conversations__organization_id") }}'
+      - name: worker_type
+        description: '{{ doc("deel_wiki_conversations__worker_type") }}'
 
       - name: is_active_today
         description: '{{ doc("fact_deel_ai_users_activity__is_active_today") }}'
@@ -41,3 +45,12 @@ models:
 
       - name: is_active_l30_days
         description: '{{ doc("fact_deel_ai_users_activity__is_active_l30_days") }}'
+
+      - name: is_retained_next_7d
+        description: '{{ doc("fact_deel_ai_users_activity__is_retained_next_7d") }}'
+
+      - name: is_retained_next_14d
+        description: '{{ doc("fact_deel_ai_users_activity__is_retained_next_14d") }}'
+
+      - name: is_retained_next_30d
+        description: '{{ doc("fact_deel_ai_users_activity__is_retained_next_30d") }}'

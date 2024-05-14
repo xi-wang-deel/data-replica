@@ -18,7 +18,11 @@ equity_enabled_eor_profiles as (
     select
         ahp.hris_profile_id,
         iff(eep.hris_profile_id is null, false, true) as is_equity_enabled_eor_profile,
-        eep.created_at as eor_equity_enabled_at
+        eep.enabled_as_type as eor_equity_enabled_as_type,
+        eep.is_enabled as is_eor_equity_enabled,
+        eep.enabled_at as eor_equity_enabled_at,
+        eep.disabled_at as eor_equity_disabled_at,
+        eep.created_at as eor_equity_created_at
     from active_hris_profiles as ahp
         left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as eep
             on ahp.hris_profile_id = eep.hris_profile_id
@@ -102,10 +106,12 @@ final as (
         hp.nationality,
         ma.assessment_status as missclassification_status,
         ma.misclassification_assessment_result,
+        eeep.eor_equity_enabled_as_type,
 
         -- Booleans
         iff(ahp.hris_profile_id is not null, true, false) as is_hris_profile_active,
         eep.is_hris_profile_equity_eligible,
+        eeep.is_eor_equity_enabled,
         maep.is_hris_profile_misclass_assesment_eligible,
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
         eeep.is_equity_enabled_eor_profile,
@@ -118,6 +124,8 @@ final as (
 
         -- Timestamps
         eeep.eor_equity_enabled_at,
+        eeep.eor_equity_disabled_at,
+        eeep.eor_equity_created_at,
         hp.created_at,
         hp.updated_at
 

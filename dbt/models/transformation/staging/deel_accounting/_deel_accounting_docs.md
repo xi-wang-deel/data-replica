@@ -34,8 +34,7 @@ Settings of the integration in JSON.
 **Data Owner:** Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID:** C05BE04PLTF  
 **DEV Owner:** Integrations  
-**Model description:** This table returns resource sync attempts against integrations. One row for each resource.  
-_tmp in the naming indicates temporary. Once the old models are deprecated, and downstream models will be updated by this model, the model will be renamed.
+**Model description:** This table returns resource sync attempts against integrations. One row for each resource.
 {% enddocs %}
 
 {% docs stg_deel_accounting__resources__invoice_id %}

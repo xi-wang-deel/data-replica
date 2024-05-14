@@ -297,6 +297,30 @@ view: +fact_treasury_account_balance_diffs {
     sql: iff(${notional_pool_interest_usd}<0, ${notional_pool_interest_usd}, 0);;
   }
 
+  measure: count_gp_eor_accounts_fundable {
+    type: count_distinct
+    group_label: " Funding"
+    description: "is_fundable_eor_gp_account = true"
+    value_format_name: decimal_0
+    sql: iff(${is_eor_gp_account_fundable} = 'Yes', ${financial_account_id}, null);;
+  }
+
+  measure: count_gp_eor_accounts_funded {
+    type: count_distinct
+    group_label: " Funding"
+    description: "is_eor_gp_account_funded = true"
+    value_format_name: decimal_0
+    sql: iff(${is_eor_gp_account_funded} = 'Yes', ${financial_account_id}, null);;
+  }
+
+  measure: pct_gp_eor_accounts_funded {
+    type: number
+    group_label: " Funding"
+    description: "is_eor_gp_account_funded / count_gp_eor_accounts_fundable"
+    value_format_name: percent_2
+    sql: div0(${count_gp_eor_accounts_funded}, ${count_gp_eor_accounts_fundable});;
+  }
+
 #}
 
 #########################################

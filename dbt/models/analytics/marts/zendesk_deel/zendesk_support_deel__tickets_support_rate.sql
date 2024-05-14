@@ -178,16 +178,16 @@ card_tickets_ever_escalated_to as ( -- CTE for Fintech card users - they wanna c
         date_trunc('month', jcl.field_updated_at) as month,
         sum(
             case
-                when (jcl.field_option_name in ('Technical Operations Team', 'Technical Operations Team', 'Payments Engineering Team')) then 1 else 0
+                when (jcl.field_value_name in ('Technical Operations Team', 'Technical Operations Team', 'Payments Engineering Team')) then 1 else 0
             end
         ) as zd_cards_escalated,
-        sum(case when (jcl.field_option_name = 'Technical Operations Team') then 1 else 0 end) as zd_cards_escalated_to_techops,
-        sum(case when (jcl.field_option_name = 'FinTech Operations Team') then 1 else 0 end) as zd_cards_escalated_to_fintech,
-        sum(case when (jcl.field_option_name = 'Payments Engineering Team') then 1 else 0 end) as zd_cards_escalated_to_payments_eng
+        sum(case when (jcl.field_value_name = 'Technical Operations Team') then 1 else 0 end) as zd_cards_escalated_to_techops,
+        sum(case when (jcl.field_value_name = 'FinTech Operations Team') then 1 else 0 end) as zd_cards_escalated_to_fintech,
+        sum(case when (jcl.field_value_name = 'Payments Engineering Team') then 1 else 0 end) as zd_cards_escalated_to_payments_eng
     from {{ ref('fact_jira_issues') }} as ji
         left join {{ ref('int_zendesk_support_deel__jira_links') }} as jl
             on ji.issue_id = jl.jira_issue_id
-        left join {{ ref('int_jira_deel__changelogs') }} as jcl
+        left join {{ ref('base_jira_deel__field_history') }} as jcl
             on ji.issue_id = jcl.issue_id
     where
         ji.issue_type = 'FinTech - Deel Card'

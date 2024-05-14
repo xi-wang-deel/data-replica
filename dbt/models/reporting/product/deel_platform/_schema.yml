@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: rpt_nav_organizations
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
+
+    columns:
+      - name: organization_id
+        description: "primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: rpt_nav_users
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
+
+    columns:
+      - name: user_id
+        description: "primary key"
+        tests:
+          - unique
+          - not_null

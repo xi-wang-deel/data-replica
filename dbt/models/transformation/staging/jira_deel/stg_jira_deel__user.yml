@@ -36,6 +36,10 @@ models:
         description: |
           {{ doc("jira_deel_user__username") }}
 
+      - name: is_user_account_deactivated
+        description: |
+          {{ doc("jira_deel_user__is_user_account_deactivated") }}
+
       - name: _fivetran_synced
         description: |
           {{ doc("jira_deel_user___fivetran_synced") }}

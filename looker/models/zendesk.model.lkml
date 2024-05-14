@@ -1,16 +1,22 @@
 connection: "snowflake_analytics"
 
+
 # Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_aml/*.view.lkml"
-include: "../views/dbt_jira/*/*.view.lkml"
-include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_zendesk/*/*.view.lkml"
-include: "../views/dbt_playvox/*/*.view.lkml"
+
+# Specific includes, order alphabetically
+include: "../views/dbt/dim_country.view.lkml"
+include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
+include: "../views/dbt_eor/dim_core_ops_country_owner.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_sales/customer_success_manager.view.lkml"
+
+include: "../views/dbt_jira/*/fact_jira_issues.view.lkml"
+include: "../views/dbt_jira/*/+fact_jira_issues.view.lkml"
+include: "../views/dbt_jira/*/fact_jira_slas.view.lkml"
+include: "../views/dbt_jira/*/+fact_jira_slas.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -68,7 +74,7 @@ explore: zendesk_agg_daily_backlog {
     type: left_outer
     sql_on: ${users.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
     relationship: many_to_one
-    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+    fields: [dim_deel_org_chart_relationships.view_pure_set*]
   }
 
 }
@@ -165,7 +171,6 @@ explore: tickets {
     type: left_outer
     sql_on: ${satisfaction_rating.ticket_id} = ${tickets.id} ;;
     relationship: one_to_one
-    fields: []#to hide until we replace csats
   }
 
   join: organization {
@@ -198,14 +203,6 @@ explore: tickets {
     sql_on: ${zendesk_support_deel__tickets_support_rate.ticket_id} = ${tickets.id} ;;
     relationship: one_to_one
   }
-
- #join: tickets_escalations_to_emp_exp {
- #  from: tickets_escalations
- #  view_label: "Escalations to EX team"
- #  type: left_outer
- #  sql_on: ${tickets.id} = ${tickets_escalations_to_emp_exp.ticket_id} ;;
- #  relationship: one_to_one
- #}
 
   join: tickets_status_duration {
     from: tickets_status_duration

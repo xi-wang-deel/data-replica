@@ -16,7 +16,7 @@ with final as (
         eor_contract_id,
         invoice_id,
         submitted_by as submitted_by_profile_id,
-
+        payrolleventid as payroll_event_id,
 
         -- Strings
         status,

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-AIRFLOW_VERSION=2_6
+AIRFLOW_VERSION=2_8
 DOCKER_COMPOSE_PROJECT_NAME=aws-mwaa-local-runner-$AIRFLOW_VERSION
 
 display_help() {
@@ -116,16 +116,16 @@ help)
 import-vars)
    echo "Importing Deel vars..."
    setup_deel_folder
-   FERNET_KEY=$(docker exec aws-mwaa-local-runner-2_6-local-runner-1 cat /usr/local/etc/airflow_fernet_key)
-   docker cp "deel-airflow/airflow_variables.json" aws-mwaa-local-runner-2_6-local-runner-1:"/usr/local/airflow/"
-   docker exec -e FERNET_KEY=$FERNET_KEY aws-mwaa-local-runner-2_6-local-runner-1 airflow variables import airflow_variables.json
+   FERNET_KEY=$(docker exec aws-mwaa-local-runner-2_8-local-runner-1 cat /usr/local/etc/airflow_fernet_key)
+   docker cp "deel-airflow/airflow_variables.json" aws-mwaa-local-runner-2_8-local-runner-1:"/usr/local/airflow/"
+   docker exec -e FERNET_KEY=$FERNET_KEY aws-mwaa-local-runner-2_8-local-runner-1 airflow variables import airflow_variables.json
    ;;
 import-connections)
    echo "Importing Deel connections..."
    setup_deel_folder
-   FERNET_KEY=$(docker exec aws-mwaa-local-runner-2_6-local-runner-1 cat /usr/local/etc/airflow_fernet_key)
-   docker cp "deel-airflow/airflow_connections.json" aws-mwaa-local-runner-2_6-local-runner-1:"/usr/local/airflow/"
-   docker exec -e FERNET_KEY=$FERNET_KEY aws-mwaa-local-runner-2_6-local-runner-1 airflow connections import airflow_connections.json
+   FERNET_KEY=$(docker exec aws-mwaa-local-runner-2_8-local-runner-1 cat /usr/local/etc/airflow_fernet_key)
+   docker cp "deel-airflow/airflow_connections.json" aws-mwaa-local-runner-2_8-local-runner-1:"/usr/local/airflow/"
+   docker exec -e FERNET_KEY=$FERNET_KEY aws-mwaa-local-runner-2_8-local-runner-1 airflow connections import airflow_connections.json
    ;;
 *)
    echo "No command specified, displaying help"

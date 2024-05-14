@@ -18,7 +18,8 @@
 2. EOR
 3. GP
 4. HRIS
-5. PEO"
+5. PEO
+6. CMOD
 {% enddocs %}
 
 {% docs fact_employee_payroll_cycles__has_payment_request_completed %}
@@ -383,6 +384,14 @@ The timestamp of the the entity deactivated their payroll setting
 TRUE if the payroll cycle started after the the payroll setting is already deactivated
 {% enddocs %}
 
+{% docs fact_payroll_cycles__first_g2n_variance_created_at %}
+The timestamp of the first variance created at for that payroll cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__first_g2n_variance_explained_at %}
+The timestamp of the first variance explained at for that payroll cycle
+{% enddocs %}
+
 # payroll_packages
 
 {% docs payroll_packages__gp_gl_template_id %}
@@ -597,6 +606,22 @@ Total number of monthly active GP contracts from the all_contracts_activity
 
 {% docs deel_payroll_qa_flags__count_monthly_active_eor_contracts %}
 Total number of monthly active EOR contracts from the all_contracts_activity
+{% enddocs %}
+
+{% docs deel_payroll_qa_flags__last_change_log_message %}
+Message of the last flag status change 
+{% enddocs %}
+
+{% docs deel_payroll_qa_flags__change_log_message_list %}
+List of all messages from all flag status changes, from the first to the last flag change
+{% enddocs %}
+
+{% docs deel_payroll_qa_flags__change_log_message_created_at_list %}
+List of the message creation date of all flag status changes, from the first to the last flag change
+{% enddocs %}
+
+{% docs deel_payroll_qa_flags__last_change_log_message_created_at %}
+Date of creation of the message for the last change to the flag status
 {% enddocs %}
 
 # dim_deel_employment_employments
@@ -1239,7 +1264,7 @@ Variance's label
 {% enddocs %}
 
 {% docs fact_g2n_report_item_variances__variance_percentual_difference %}
-Variance purcentual difference
+Variance percentual difference
 {% enddocs %}
 
 {% docs fact_g2n_report_item_variances__variance_reason_default_note %}
@@ -1276,4 +1301,261 @@ Variance's reason created at timestamp
 
 {% docs fact_g2n_report_item_variances__variance_updated_at %}
 Variance's updated at timestamp
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__is_automated_explanation %}
+Variance has been explained automatically
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__confidence %}
+Confidence of the model for automated explanations
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_automated_reason_created_at %}
+Creation date of the automated explanation
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__has_auto_prepopulated_reason %}
+Auto explanation has been proposed for the variance
+{% enddocs %}
+
+{% docs fact_g2n_report_item_variances__variance_explanation_created_at %}
+Explanation (non automated) creation date 
+{% enddocs %}
+
+# dim_payroll_entities
+
+{% docs dim_payroll_entities__icp_id %}
+FK for ICP database
+{% enddocs %}
+
+{% docs dim_payroll_entities__organization_id %}
+FK for organization model
+{% enddocs %}
+
+{% docs dim_payroll_entities__payroll_legal_entity_id %}
+Entity ID identification. Fk for entity model
+{% enddocs %}
+
+{% docs dim_payroll_entities__country_code %}
+Entity country code, alpha-2 format
+{% enddocs %}
+
+{% docs dim_payroll_entities__cycle_type %}
+The frequency with which payroll occurs. It could be WEEKLY, BIWEEKLY, MONTHLY, BIMONTHLY, etc
+{% enddocs %}
+
+{% docs dim_payroll_entities__is_gp_expenses_enabled %}
+TRUE if gp expenses is enabled for gp entities
+{% enddocs %}
+
+{% docs dim_payroll_entities__is_payroll_entity_active %}
+TRUE if the entity has a payroll cycle created
+{% enddocs %}
+
+{% docs dim_payroll_entities__is_payroll_entity_setting_active %}
+TRUE if entity has a payroll settings active
+{% enddocs %}
+
+{% docs dim_payroll_entities__legal_entity_name %}
+Entity name
+{% enddocs %}
+
+{% docs dim_payroll_entities__payment_method %}
+Payment method for the entity last payroll cycle. The payment method can be changed with each payroll run 
+{% enddocs %}
+
+{% docs dim_payroll_entities__created_at %}
+Entity creation timestamp
+{% enddocs %}
+
+{% docs dim_payroll_entities__switched_to_deel_payment_date %}
+Date of payment switch from SELF to DEEL
+{% enddocs %}
+
+{% docs dim_payroll_entities__updated_at %}
+Date on which the entity's information was last updated
+{% enddocs %}
+
+# fact_g2n_generation
+
+{% docs fact_g2n_generation__async_task_id %}
+Table PK. Identify the task to generate a Deel G2N
+{% enddocs %}
+
+{% docs fact_g2n_generation__payroll_event_id %}
+Reference to payroll events
+{% enddocs %}
+
+{% docs fact_g2n_generation__g2n_generation_description %}
+User friendly description of an individual attempt to generate a Deel G2N
+{% enddocs %}
+
+{% docs fact_g2n_generation__g2n_generation_status %}
+The status of the attempt to generate the Deel G2N
+{% enddocs %}
+
+{% docs fact_g2n_generation__is_last_g2n_generation_in_cycle %}
+TRUE if the attempt is the most recent for each payroll cycle
+{% enddocs %}
+
+{% docs fact_g2n_generation__g2n_generation_ended_at %}
+The time the Deel G2N generation task started executing, can be used to track the time it took to complete the task
+{% enddocs %}
+
+{% docs fact_g2n_generation__g2n_generation_started_at %}
+The time the Deel G2N generation task finished executing, can be used to track the time it took to complete the task
+{% enddocs %}
+
+# fact_payroll_features_adoption
+
+{% docs fact_payroll_features_adoption__adoption_metric_name %}
+Name of the metric shown in the adoption_rate column 
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__adoption_rate %}
+Value of the adoption metric shown in adoption_metric_name column
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__adoption_rate_denominator %}
+Denominator value used in adoption_rate calculation
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__adoption_rate_numerator %}
+Numerator value used in adoption_rate calculation
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__count_active_gp_entities %}
+Number of active gp entities per day. Active GP entities means the GP entity is running a global payroll cycle in the selected day.
+Last day show the actual number of active GP entities.
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__cum_template_gp_entities %}
+Cumulative number of gp entities with at least one payroll report template created. Feature name: Payroll report item template
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__date %}
+The date value (calendar date)
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__feature_name %}
+Name of the feature
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__feature_users %}
+Users who are affected by the feature. They can be external users, e.g. customers, or internal users, e.g. PRMs
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__is_last_day_month %}
+TRUE if the date is the last day of the respective month
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__is_last_day_quarter %}
+TRUE if the date is the last day of the respective quarter
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__is_last_day_week %}
+TRUE if the date is the last day of the respective week
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__is_last_day_year %}
+TRUE if the date is the last day of the respective year
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__unique_key %}
+Table PK. Concat of date and feature name
+{% enddocs %}
+
+# dim_payroll_report_columns
+
+{% docs dim_payroll_report_columns__payroll_legal_entity_id %}
+Reference to legal entity model
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__payroll_report_column_id %}
+Table PK
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__appears_on_g2n %}
+Whether this column can appear on G2N or not
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__can_be_recurring %}
+Indicates can item be recurring
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__client_payroll_report_label %}
+Will replace label on client report if provided
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__countries %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__description %}
+Item description
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__employer_cost_type %}
+Embedded Payroll Funding Breakdown Employer Cost Type
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_added_to_employer_cost %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_adjustable %}
+Whether this column is adjustable or not
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_client_enabled %}
+Specify if adjustment can be requested by client for off-cycle payment
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_deel_enabled %}
+Specify if adjustment can be enabled by deel-admin for off-cycle payment
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_global %}
+Whether this column is system generated or not
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_included_in_g2n_report %}
+Indicates if column should be included in the Deel G2N report file
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__is_supported_in_payroll_report %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__item_order %}
+Item order in report hierarchy
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__label %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__system_name %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__tooltip %}
+""
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__type %}
+Report type
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__unit_of_measure %}
+Unit measure of the payroll report column
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__created_at %}
+Payroll report column creation date
+{% enddocs %}
+
+{% docs dim_payroll_report_columns__updated_at %}
+Payroll report column last update date
 {% enddocs %}

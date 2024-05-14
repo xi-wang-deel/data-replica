@@ -65,9 +65,9 @@ view: +tickets {
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
       is_hold, is_pending, is_new, is_open, is_closed , is_deleted, deel_advance_decision, poa_decision, eor_quote_decision, is_deel_advance_approved, is_poa_approved, is_eor_quote_approved, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_poa_tag, has_advance_tag, has_eor_quote_tag, has_eor_amendment_tag, has_eor_quote_or_amendment_tag, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
       first_assignee_age, count_incorrectly_escalated, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, has_tags_l2_misescalated, has_tags_l2_confirmed, has_tags_frt_is_breached, incorrect_level_raise_reason, was_incorrectly_escalated, has_incorrect_level_raise_reason,
-      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx, agent_csat_score, agent_csat_score_categories, agent_owning_csat, avg_agent_csat_score_positive, csat_agent_pod, csat_agent_team_lead, cx_csat_inserted_at_month, is_client_pod, is_norah, weeks_csat_cohort_week_number
+      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx, is_client_pod, is_norah
 
-    ]
+    ] #, weeks_csat_cohort_week_number, agent_csat_score, agent_csat_score_categories, agent_owning_csat, avg_agent_csat_score_positive, csat_agent_pod, csat_agent_team_lead, cx_csat_inserted_at_month
   }
 
   set: detail {
@@ -89,7 +89,7 @@ view: +tickets {
   }
 
   set: ticket_detail {
-    fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name ]
+    fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, custom_root_cause_support ]
   }
 
   set: HRX_ticket_detail {
@@ -124,9 +124,9 @@ view: +tickets {
     ]
   }
 
-  set: score_detail {
-    fields: [ticket_link , created_date, status, csat_source, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback]
-  }
+ # set: score_detail {
+ #   fields: [ticket_link , created_date, status, csat_source, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback]
+ # }
 
   set: response_detail {
     fields: [
@@ -206,12 +206,12 @@ view: +tickets {
     ]
   }
 
-  set: l2_csat_score {
-    fields: [
-      ticket_link,created_date, status, via_channel, requester.name, subject, assignee.name, groups.name,
-      l2_csat_score, l2_csat_follow_up_answer, l2_csat_agent_email
-    ]
-  }
+ #set: l2_csat_score {
+ #  fields: [
+ #    ticket_link,created_date, status, via_channel, requester.name, subject, assignee.name, groups.name,
+ #    l2_csat_score, l2_csat_follow_up_answer, l2_csat_agent_email
+ #  ]
+ #}
 
   #}
 
@@ -1440,163 +1440,163 @@ view: +tickets {
     description: "Date of ticket being assigned for the first time to EX agent."
   }
 
-  dimension_group: csat_cohort_week_number {
-    group_label: "CX CSAT"
-    type: duration
-    intervals: [week]
-    sql_start: ${csat_cohort_starting_flag_raw};;
-    sql_end: ${created_raw};;
-    description: "The week age between the Agent finished Oboarding and the tickets creation"
-  }
+# dimension_group: csat_cohort_week_number {
+#   group_label: "CX CSAT"
+#   type: duration
+#   intervals: [week]
+#   sql_start: ${csat_cohort_starting_flag_raw};;
+#   sql_end: ${created_raw};;
+#   description: "The week age between the Agent finished Oboarding and the tickets creation"
+# }
 
-  dimension: csat_agent_cohort_flag_solved {
-    group_label: "CX CSAT"
-    type: yesno
-    sql:  ${TABLE}.csat_cohort_starting_flag > ${tickets_history_fact.solved_raw};;
-    description: "True if Cohort starting timestamp for agent who received the CSAT is before the ticket was solved(3 weeks bandwith)"
-  }
-
-
-  measure: count_l2_csat_responses {
-    group_label: "L2 CSAT"
-    type: sum
-    sql: case when ${l2_csat_score} is not null then 1 else 0 end ;;
-    drill_fields: [l2_csat_score*]
-  }
-
-  measure: avg_l2_csat_score {
-    group_label: "L2 CSAT"
-    type: average
-    sql: ${l2_csat_score} ;;
-    value_format_name: decimal_1
-    drill_fields: [l2_csat_score*]
-  }
-
-  measure: pct_l2_csat_responses {
-    group_label: "L2 CSAT"
-    label: "% L2 CSAT response rate"
-    type: number
-    sql: ${count_l2_csat_responses} / nullif(${count}, 0) ;;
-    value_format_name: percent_1
-    drill_fields: [l2_csat_score*]
-  }
-
-  dimension: is_l2_csat_score_1_or_2 {
-    group_label: "L2 CSAT"
-    type: yesno
-    hidden: yes
-    sql: ${l2_csat_score} in ('1','2');;
-    drill_fields: [l2_csat_score*]
-    description: "Flags if L2 Csat score is negative"
-  }
-
-  dimension: is_l2_csat_score_3 {
-    group_label: "L2 CSAT"
-    type: yesno
-    hidden: yes
-    sql: ${l2_csat_score} in ('3');;
-    drill_fields: [l2_csat_score*]
-    description: "Flags if L2 Csat score is neutral"
-  }
+# dimension: csat_agent_cohort_flag_solved {
+#   group_label: "CX CSAT"
+#   type: yesno
+#   sql:  ${TABLE}.csat_cohort_starting_flag > ${tickets_history_fact.solved_raw};;
+#   description: "True if Cohort starting timestamp for agent who received the CSAT is before the ticket was solved(3 weeks bandwith)"
+# }
 
 
-  dimension: is_l2_csat_score_4_or_5 {
-    group_label: "L23 CSAT"
-    type: yesno
-    hidden: yes
-    sql: ${l2_csat_score} in ('4','5');;
-    drill_fields: [l2_csat_score*]
-    description: "Flags if L2 Csat score is positive"
-  }
+# measure: count_l2_csat_responses {
+#   group_label: "L2 CSAT"
+#   type: sum
+#   sql: case when ${l2_csat_score} is not null then 1 else 0 end ;;
+#   drill_fields: [l2_csat_score*]
+# }
 
-  dimension: is_l2_csat_non_positive {
-    group_label: "L2 CSAT"
-    type: yesno
-    hidden: yes
-    sql: ${l2_csat_score} in ('1', '2', '3');;
-    drill_fields: [score_detail*]
-    description: "Count tickets with CSAT score of 1, 2 or 3"
-  }
+# measure: avg_l2_csat_score {
+#   group_label: "L2 CSAT"
+#   type: average
+#   sql: ${l2_csat_score} ;;
+#   value_format_name: decimal_1
+#   drill_fields: [l2_csat_score*]
+# }
 
-  measure: count_l2_csat_score_1_or_2  {
-    group_label: "L2 CSAT"
-    label: "Count L2 w/Csat 1 or 2"
-    type: count_distinct
-    filters: {
-      field: is_l2_csat_score_1_or_2
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [l2_csat_score*]
-    description: "Counts if L2 Csat score is negative"
-  }
+# measure: pct_l2_csat_responses {
+#   group_label: "L2 CSAT"
+#   label: "% L2 CSAT response rate"
+#   type: number
+#   sql: ${count_l2_csat_responses} / nullif(${count}, 0) ;;
+#   value_format_name: percent_1
+#   drill_fields: [l2_csat_score*]
+# }
 
-  measure: count_l2_csat_score_3  {
-    group_label: "L2 CSAT"
-    label: "Count L2 w/Csat 3"
-    type: count_distinct
-    filters: {
-      field: is_l2_csat_score_3
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [l2_csat_score*]
-    description: "Counts if L2 Csat score is neutral"
-  }
+# dimension: is_l2_csat_score_1_or_2 {
+#   group_label: "L2 CSAT"
+#   type: yesno
+#   hidden: yes
+#   sql: ${l2_csat_score} in ('1','2');;
+#   drill_fields: [l2_csat_score*]
+#   description: "Flags if L2 Csat score is negative"
+# }
 
-  measure: count_l2_csat_score_4_or_5  {
-    group_label: "L2 CSAT"
-    label: "Count L2 w/Csat 4 or 5"
-    type: count_distinct
-    filters: {
-      field: is_l2_csat_score_4_or_5
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [l2_csat_score*]
-    description: "Counts if L3 Csat score is positive"
-  }
-
-  measure: count_l2_csat_score_1_2_or_3  {
-    group_label: "L2 CSAT"
-    label: "Count L2 w/Csat Non-Positive (1,2,3)"
-    type: count_distinct
-    filters: {
-      field: is_l2_csat_non_positive
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [score_detail*]
-    description: "Count distinct tickets with CSAT score of 1, 2 or 3"
-  }
+# dimension: is_l2_csat_score_3 {
+#   group_label: "L2 CSAT"
+#   type: yesno
+#   hidden: yes
+#   sql: ${l2_csat_score} in ('3');;
+#   drill_fields: [l2_csat_score*]
+#   description: "Flags if L2 Csat score is neutral"
+# }
 
 
-  measure: avg_l2_csat_score_negative {
-    group_label: "L2 CSAT"
-    label: "Avg % L2 w/Csat 1 or 2"
-    value_format_name: percent_1
-    type: number
-    sql: ${count_l2_csat_score_1_or_2}/nullif(${count_l2_csat_responses},0) ;;
-    drill_fields: [l2_csat_score*]
-  }
+# dimension: is_l2_csat_score_4_or_5 {
+#   group_label: "L23 CSAT"
+#   type: yesno
+#   hidden: yes
+#   sql: ${l2_csat_score} in ('4','5');;
+#   drill_fields: [l2_csat_score*]
+#   description: "Flags if L2 Csat score is positive"
+# }
 
-  measure: avg_l2_csat_score_neutral {
-    group_label: "L2 CSAT"
-    label: "Avg % L2 w/Csat 3"
-    value_format_name: percent_1
-    type: number
-    sql: ${count_l2_csat_score_3}/nullif(${count_l2_csat_responses},0) ;;
-    drill_fields: [l2_csat_score*]
-  }
+# dimension: is_l2_csat_non_positive {
+#   group_label: "L2 CSAT"
+#   type: yesno
+#   hidden: yes
+#   sql: ${l2_csat_score} in ('1', '2', '3');;
+#   drill_fields: [score_detail*]
+#   description: "Count tickets with CSAT score of 1, 2 or 3"
+# }
 
-  measure: avg_l2_csat_score_positive {
-    group_label: "L2 CSAT"
-    label: "Avg % L2 w/Csat 4 or 5"
-    value_format_name: percent_1
-    type: number
-    sql: ${count_l2_csat_score_4_or_5}/nullif(${count_l2_csat_responses},0) ;;
-    drill_fields: [l2_csat_score*]
-  }
+# measure: count_l2_csat_score_1_or_2  {
+#   group_label: "L2 CSAT"
+#   label: "Count L2 w/Csat 1 or 2"
+#   type: count_distinct
+#   filters: {
+#     field: is_l2_csat_score_1_or_2
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [l2_csat_score*]
+#   description: "Counts if L2 Csat score is negative"
+# }
+
+# measure: count_l2_csat_score_3  {
+#   group_label: "L2 CSAT"
+#   label: "Count L2 w/Csat 3"
+#   type: count_distinct
+#   filters: {
+#     field: is_l2_csat_score_3
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [l2_csat_score*]
+#   description: "Counts if L2 Csat score is neutral"
+# }
+
+# measure: count_l2_csat_score_4_or_5  {
+#   group_label: "L2 CSAT"
+#   label: "Count L2 w/Csat 4 or 5"
+#   type: count_distinct
+#   filters: {
+#     field: is_l2_csat_score_4_or_5
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [l2_csat_score*]
+#   description: "Counts if L3 Csat score is positive"
+# }
+
+# measure: count_l2_csat_score_1_2_or_3  {
+#   group_label: "L2 CSAT"
+#   label: "Count L2 w/Csat Non-Positive (1,2,3)"
+#   type: count_distinct
+#   filters: {
+#     field: is_l2_csat_non_positive
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [score_detail*]
+#   description: "Count distinct tickets with CSAT score of 1, 2 or 3"
+# }
+
+
+# measure: avg_l2_csat_score_negative {
+#   group_label: "L2 CSAT"
+#   label: "Avg % L2 w/Csat 1 or 2"
+#   value_format_name: percent_1
+#   type: number
+#   sql: ${count_l2_csat_score_1_or_2}/nullif(${count_l2_csat_responses},0) ;;
+#   drill_fields: [l2_csat_score*]
+# }
+
+# measure: avg_l2_csat_score_neutral {
+#   group_label: "L2 CSAT"
+#   label: "Avg % L2 w/Csat 3"
+#   value_format_name: percent_1
+#   type: number
+#   sql: ${count_l2_csat_score_3}/nullif(${count_l2_csat_responses},0) ;;
+#   drill_fields: [l2_csat_score*]
+# }
+
+# measure: avg_l2_csat_score_positive {
+#   group_label: "L2 CSAT"
+#   label: "Avg % L2 w/Csat 4 or 5"
+#   value_format_name: percent_1
+#   type: number
+#   sql: ${count_l2_csat_score_4_or_5}/nullif(${count_l2_csat_responses},0) ;;
+#   drill_fields: [l2_csat_score*]
+# }
 
 
 
@@ -2728,143 +2728,143 @@ view: +tickets {
 ##############################################################
 #                         CX MEASURES                        #
 ##############################################################
-  measure: count_agent_csat_responses {
-    type: count_distinct
-    group_label: "CX CSAT"
-    sql: case
-            when ${agent_csat_score} is not null then ${id}
-         end ;;
-    drill_fields: [score_detail*]
-    description: "Count tickets with CSAT score"
-  }
+# measure: count_agent_csat_responses {
+#   type: count_distinct
+#   group_label: "CX CSAT"
+#   sql: case
+#           when ${agent_csat_score} is not null then ${id}
+#        end ;;
+#   drill_fields: [score_detail*]
+#   description: "Count tickets with CSAT score"
+# }
 
-  dimension: is_agent_csat_score_1_or_2 {
-    group_label: "CX CSAT"
-    type: yesno
-    hidden: yes
-    sql: ${agent_csat_score} in ('1','2');;
-    drill_fields: [score_detail*]
-    description: "Count tickets with CSAT score of 1 or 2"
-  }
+# dimension: is_agent_csat_score_1_or_2 {
+#   group_label: "CX CSAT"
+#   type: yesno
+#   hidden: yes
+#   sql: ${agent_csat_score} in ('1','2');;
+#   drill_fields: [score_detail*]
+#   description: "Count tickets with CSAT score of 1 or 2"
+# }
 
-  dimension: is_agent_csat_score_3 {
-    group_label: "CX CSAT"
-    type: yesno
-    hidden: yes
-    sql: ${agent_csat_score} in ('3');;
-    drill_fields: [score_detail*]
-    description: "Count tickets with CSAT score of 3"
-  }
+# dimension: is_agent_csat_score_3 {
+#   group_label: "CX CSAT"
+#   type: yesno
+#   hidden: yes
+#   sql: ${agent_csat_score} in ('3');;
+#   drill_fields: [score_detail*]
+#   description: "Count tickets with CSAT score of 3"
+# }
 
-  dimension: is_agent_csat_score_4_or_5 {
-    group_label: "CX CSAT"
-    type: yesno
-    hidden: yes
-    sql: ${agent_csat_score} in ('4','5');;
-    drill_fields: [score_detail*]
-    description: "Count tickets with CSAT score of 4 or 5"
-  }
+# dimension: is_agent_csat_score_4_or_5 {
+#   group_label: "CX CSAT"
+#   type: yesno
+#   hidden: yes
+#   sql: ${agent_csat_score} in ('4','5');;
+#   drill_fields: [score_detail*]
+#   description: "Count tickets with CSAT score of 4 or 5"
+# }
 
-  dimension: is_agent_csat_non_positive {
-    group_label: "CX CSAT"
-    type: yesno
-    hidden: yes
-    sql: ${agent_csat_score} in ('1', '2', '3');;
-    drill_fields: [score_detail*]
-    description: "Count tickets with CSAT score of 1, 2 or 3"
-  }
+# dimension: is_agent_csat_non_positive {
+#   group_label: "CX CSAT"
+#   type: yesno
+#   hidden: yes
+#   sql: ${agent_csat_score} in ('1', '2', '3');;
+#   drill_fields: [score_detail*]
+#   description: "Count tickets with CSAT score of 1, 2 or 3"
+# }
 
-  measure: count_agent_csat_score_1_or_2  {
-    group_label: "CX CSAT"
-    label: "Count CX w/Csat 1 or 2"
-    type: count_distinct
-    filters: {
-      field: is_agent_csat_score_1_or_2
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [score_detail*]
-    description: "Count distinct tickets with CSAT score of 1 or 2"
-  }
+# measure: count_agent_csat_score_1_or_2  {
+#   group_label: "CX CSAT"
+#   label: "Count CX w/Csat 1 or 2"
+#   type: count_distinct
+#   filters: {
+#     field: is_agent_csat_score_1_or_2
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [score_detail*]
+#   description: "Count distinct tickets with CSAT score of 1 or 2"
+# }
 
-  measure: count_agent_csat_score_3  {
-    group_label: "CX CSAT"
-    label: "Count CX w/Csat 3"
-    type: count_distinct
-    filters: {
-      field: is_agent_csat_score_3
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [score_detail*]
-    description: "Count distinct tickets with CSAT score of 3"
-  }
+# measure: count_agent_csat_score_3  {
+#   group_label: "CX CSAT"
+#   label: "Count CX w/Csat 3"
+#   type: count_distinct
+#   filters: {
+#     field: is_agent_csat_score_3
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [score_detail*]
+#   description: "Count distinct tickets with CSAT score of 3"
+# }
 
-  measure: count_agent_csat_score_4_or_5  {
-    group_label: "CX CSAT"
-    label: "Count CX w/Csat 4 or 5"
-    type: count_distinct
-    filters: {
-      field: is_agent_csat_score_4_or_5
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [score_detail*]
-    description: "Count distinct tickets with CSAT score of 4 or 5"
-  }
+# measure: count_agent_csat_score_4_or_5  {
+#   group_label: "CX CSAT"
+#   label: "Count CX w/Csat 4 or 5"
+#   type: count_distinct
+#   filters: {
+#     field: is_agent_csat_score_4_or_5
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [score_detail*]
+#   description: "Count distinct tickets with CSAT score of 4 or 5"
+# }
 
-  measure: count_agent_csat_score_1_2_or_3  {
-    group_label: "CX CSAT"
-    label: "Count CX w/Csat Non-Positive (1,2,3)"
-    type: count_distinct
-    filters: {
-      field: is_agent_csat_non_positive
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [score_detail*]
-    description: "Count distinct tickets with CSAT score of 1, 2 or 3"
-  }
+# measure: count_agent_csat_score_1_2_or_3  {
+#   group_label: "CX CSAT"
+#   label: "Count CX w/Csat Non-Positive (1,2,3)"
+#   type: count_distinct
+#   filters: {
+#     field: is_agent_csat_non_positive
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [score_detail*]
+#   description: "Count distinct tickets with CSAT score of 1, 2 or 3"
+# }
 
-  measure: avg_agent_csat_score_negative {
-    group_label: "CX CSAT"
-    label: "% CX w/Csat 1 or 2"
-    value_format: "0.00\%"
-    type: number
-    sql: 1.00 * ${count_agent_csat_score_1_or_2}/nullif(${count_agent_csat_responses},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Percentage total tickets with CSAT score of 1 or 2"
-  }
+# measure: avg_agent_csat_score_negative {
+#   group_label: "CX CSAT"
+#   label: "% CX w/Csat 1 or 2"
+#   value_format: "0.00\%"
+#   type: number
+#   sql: 1.00 * ${count_agent_csat_score_1_or_2}/nullif(${count_agent_csat_responses},0) * 100 ;;
+#   drill_fields: [score_detail*]
+#   description: "Percentage total tickets with CSAT score of 1 or 2"
+# }
 
-  measure: avg_agent_csat_score_neutral {
-    group_label: "CX CSAT"
-    label: "% CX w/Csat 3"
-    value_format: "0.00\%"
-    type: number
-    sql: 1.00 * ${count_agent_csat_score_3}/nullif(${count_agent_csat_responses},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Percentage total tickets with CSAT score of 3"
-  }
+# measure: avg_agent_csat_score_neutral {
+#   group_label: "CX CSAT"
+#   label: "% CX w/Csat 3"
+#   value_format: "0.00\%"
+#   type: number
+#   sql: 1.00 * ${count_agent_csat_score_3}/nullif(${count_agent_csat_responses},0) * 100 ;;
+#   drill_fields: [score_detail*]
+#   description: "Percentage total tickets with CSAT score of 3"
+# }
 
-  measure: avg_agent_csat_score_positive {
-    group_label: "CX CSAT"
-    label: "% CX w/Csat 4 or 5"
-    value_format: "0.00\%"
-    type: number
-    sql: 1.00 * ${count_agent_csat_score_4_or_5}/nullif(${count_agent_csat_responses},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Percentage total tickets with CSAT score of 4 or 5"
-  }
+# measure: avg_agent_csat_score_positive {
+#   group_label: "CX CSAT"
+#   label: "% CX w/Csat 4 or 5"
+#   value_format: "0.00\%"
+#   type: number
+#   sql: 1.00 * ${count_agent_csat_score_4_or_5}/nullif(${count_agent_csat_responses},0) * 100 ;;
+#   drill_fields: [score_detail*]
+#   description: "Percentage total tickets with CSAT score of 4 or 5"
+# }
 
-  measure: avg_agent_csat_non_positive {
-    group_label: "CX CSAT"
-    label: "% CX w/Csat Non-Positive (1,2,3)"
-    value_format: "0.00\%"
-    type: number
-    sql: 1.00 * ${count_agent_csat_score_1_2_or_3}/nullif(${count_agent_csat_responses},0) * 100 ;;
-    drill_fields: [score_detail*]
-    description: "Percentage total tickets with CSAT score of 1, 2 or 3"
-  }
+# measure: avg_agent_csat_non_positive {
+#   group_label: "CX CSAT"
+#   label: "% CX w/Csat Non-Positive (1,2,3)"
+#   value_format: "0.00\%"
+#   type: number
+#   sql: 1.00 * ${count_agent_csat_score_1_2_or_3}/nullif(${count_agent_csat_responses},0) * 100 ;;
+#   drill_fields: [score_detail*]
+#   description: "Percentage total tickets with CSAT score of 1, 2 or 3"
+# }
 
   dimension: is_dts_difficult {
     group_label: "CX DTS"

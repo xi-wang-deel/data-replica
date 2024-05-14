@@ -1,4 +1,4 @@
--- gainsight_events
+-- gainsight_events.sql
 
 {{ config(
     materialized = 'table',

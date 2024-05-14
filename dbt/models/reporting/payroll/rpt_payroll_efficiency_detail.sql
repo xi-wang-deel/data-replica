@@ -21,8 +21,8 @@ with active_contracts as (
 ),
 
 prms as (
-    select
-        date_trunc('month', ingested_date) as prm_month,
+    select distinct
+        date_month as prm_month,
         country_code,
         manager_type,
         deel_work_email
@@ -30,9 +30,7 @@ prms as (
     where
         --prm_backup will be included when checking prm tickets but not in efficiency calculation
         manager_type in ('prm', 'prm_backup')
-        and deel_work_email != 'country_without_prm'
-    -- selects 1 prm record per month and country with the most recent ingested_date
-    qualify row_number() over (partition by prm_month, country_code, deel_work_email order by ingested_date desc) = 1
+        and deel_work_email not in ('country_without_prm', 'country_without_prm_backup')
 ),
 
 prms_agg as (

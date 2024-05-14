@@ -33,3 +33,11 @@ models:
       - name: backdating_allowed
         description: |
           {{ doc("deel_eor_experience__amendment_settings__backdating_allowed") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__updated_at") }}

@@ -362,6 +362,13 @@ view: dim_organization {
     sql: ${TABLE}."EOR_EARLY_INVOICE_CURRENCY" ;;
   }
 
+  dimension: screening_status {
+    group_label: "1) Organization Dimensions"
+    description: "Indicates the screening result of the organization"
+    type: string
+    sql: ${TABLE}."SCREENING_STATUS" ;;
+  }
+
 #}
 
 ##################
@@ -418,6 +425,55 @@ view: dim_organization {
     value_format_name: percent_4
     sql: ${TABLE}."PAYMENT_SETTINGS_LATE_PAYMENT_FEE" / 100.0 ;;
     description: "Late payment fee percent, from the 'Customized Fees' section in Admin. This is the percent we charge every day for a late payment. Data is only populated for clients where the late payment fee is different than the 'standard'/default fee that Deel charges."
+  }
+
+  dimension: credit_score_probability {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}."CREDIT_SCORE_PROBABILITY" ;;
+    description: "Prediction whether an organization will not pay the invoice in the next 3 months. Value between 0 and 1. Is visible only for deel admins"
+  }
+
+  dimension: credit_score {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}."CREDIT_SCORE" ;;
+    description: "The credit score that deel admins assign for the given organization. Is visible only for deel admins"
+  }
+
+  dimension: total_workforce_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce"
+    sql: ${TABLE}.total_workforce ;;
+  }
+
+  dimension: total_workforce_nam_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - NAM"
+    sql: ${TABLE}.total_workforce_nam ;;
+  }
+
+  dimension: total_workforce_emea_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - EMEA"
+    sql: ${TABLE}.total_workforce_emea ;;
+  }
+
+  dimension: total_workforce_latam_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - LATAM"
+    sql: ${TABLE}.total_workforce_latam ;;
+  }
+
+  dimension: total_workforce_apac_d {
+    group_label: "Workforce Size"
+    type: number
+    label: "# Total Workforce - APAC"
+    sql: ${TABLE}.total_workforce_apac ;;
   }
 
   #}
@@ -1112,6 +1168,34 @@ view: dim_organization {
     type: yesno
     description: "Boolean retuns true if org showed interest in engage on the product of interest signup step."
     sql: ${TABLE}."HAS_ENGAGE_INTEREST" ;;
+  }
+
+  dimension: is_contractor_payout_blocked {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Indicates if contractor payouts are blocked."
+    sql: ${TABLE}."IS_CONTRACTOR_PAYOUT_BLOCKED" ;;
+  }
+
+  dimension: is_deposit_refund_blocked {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Indicates if deposit refunds are blocked."
+    sql: ${TABLE}."IS_DEPOSIT_REFUND_BLOCKED" ;;
+  }
+
+  dimension: credit_score_prediction {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Prediction whether an organization will not pay the invoice in the next 3 months. Is visible only for deel admins."
+    sql: ${TABLE}."CREDIT_SCORE_PREDICTION" ;;
+  }
+
+  dimension: is_top_nav_initial_release_org{
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."RPT_NAV_ORGANIZATIONS" ;;
+    description: "True if organization was targeted in initial Top Nav release"
   }
 
 #}
@@ -2000,6 +2084,41 @@ view: dim_organization {
     group_label: "Product Interest Measures"
     sql: div0(${organizations_with_engage_interest}, ${organizations_with_product_interest});;
     value_format_name: percent_1
+  }
+
+  measure: total_workforce {
+    type: sum
+    group_label: "Workforce Size"
+    label: "# Total Workforce"
+    sql: ${TABLE}.total_workforce ;;
+  }
+
+  measure: total_workforce_nam {
+    type: sum
+    group_label: "Workforce Size"
+    label: "# Total Workforce - NAM"
+    sql: ${TABLE}.total_workforce_nam ;;
+  }
+
+  measure: total_workforce_emea {
+    type: sum
+    group_label: "Workforce Size"
+    label: "# Total Workforce - EMEA"
+    sql: ${TABLE}.total_workforce_emea ;;
+  }
+
+  measure: total_workforce_latam {
+    type: sum
+    group_label: "Workforce Size"
+    label: "# Total Workforce - LATAM"
+    sql: ${TABLE}.total_workforce_latam ;;
+  }
+
+  measure: total_workforce_apac {
+    type: sum
+    group_label: "Workforce Size"
+    label: "# Total Workforce - APAC"
+    sql: ${TABLE}.total_workforce_apac ;;
   }
 
 

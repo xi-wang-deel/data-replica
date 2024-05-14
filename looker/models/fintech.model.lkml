@@ -106,8 +106,8 @@ explore: fact_cards {
   join: fact_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on:${contractor.profile_id} = ${fact_contracts.contractor_profile_id}
-      AND ${fact_contracts.is_latest_contract_for_contractor} = true;;
+    sql_on:${contractor.profile_id} = ${fact_contracts.worker_profile_id}
+      AND ${fact_contracts.is_latest_contract_for_worker} = true;;
   }
 
   join: contractor_country {

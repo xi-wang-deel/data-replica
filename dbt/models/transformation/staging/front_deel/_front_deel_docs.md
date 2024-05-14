@@ -186,6 +186,10 @@ The status of the conversation; assigned, unassigned, archived or deleted
 THe subject line of the first message of the conversation
 {% enddocs %}
 
+{% docs stg_front_deel_conversation__conversation_subject_type %}
+Conversation subject separated into predetermined types, as discussed with the team. Currently this includes; 'ready_for_assignment', 'welcome', 'automatic_legalpad_invite', 'case_initiation_production', 'automatic_followup', 'immigration_team_intro', 'pending_team_review', 'post_intake_review', 'automatic_legalpad_collaborator_invite', 'client_response'
+{% enddocs %}
+
 {% docs stg_front_deel_conversation__conversation_recipient_role %}
 Recipient Role: to or from
 {% enddocs %}

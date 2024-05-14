@@ -120,6 +120,7 @@ final as (
         eor.is_invoice_breakdown_enabled,
         eor.is_countersign_enabled,
         eor.is_auto_quote_validation_enabled,
+        eor.is_employee_agreement_countersign_enabled,
 
         -- Timestamps
         eor.auto_quote_validation_enabled_at

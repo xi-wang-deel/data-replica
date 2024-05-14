@@ -119,6 +119,46 @@ explore: fact_api_org_daily_activity {
   }
 }
 
+explore: fact_webhook_events {
+  label: "Webhook Activity"
+  view_label: "» Fact Webhook Events"
+  description: "This model returns webhook events, one row per event. Every webhook subscription by the client results in Deel sending events to the url in webhook subscription."
+
+}
+
+explore: fact_webhook_subscriptions_daily {
+  label: "Webhook subscriptions daily"
+  view_label: "» Webhook subscriptions daily"
+  description: "This model returns active webhook subscriptions for each day, with one row per day per webhook."
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_webhook_subscriptions_daily.organization_id};;
+  }
+}
+
+explore: fact_api_requests {
+  label: "API Activity"
+  view_label: "» Fact API Requests"
+  description: "This model returns API requests (calls) to Deel API, one row per request."
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_api_requests.organization_id};;
+  }
+
+  join: dim_profile {
+    view_label: "Client Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_api_requests.profile_id} = ${dim_profile.profile_id} ;;
+  }
+}
+
 explore: data_access_tokens_compliance  {
   label: "OAuth Usage"
   join: dim_organization {
@@ -135,73 +175,16 @@ explore: data_access_tokens_compliance  {
 
   join: webhooks {
     type: left_outer
+    from: dim_webhooks
     relationship: one_to_many
-    sql_on: ${dim_organization.organization_id} = ${webhooks.organization_id};;
+    sql_on: ${dim_organization.organization_id} = ${webhooks.organization_id}
+        and ${webhooks.is_webhook_enabled} ;;
   }
 }
-
-explore: integrations {
-  hidden: yes
-  from: fact_integrations
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${integrations.organization_id};;
-  }
-}
-
-explore: integrations_activity {
-  hidden: yes
-  from: fact_integrations_activity
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${integrations_activity.organization_id};;
-  }
-  join: customer_success_manager {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
-
-  join: fact_resources_slack {
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${fact_resources_slack.integration_id} = ${integrations_activity.integration_id} ;;
-  }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-  }
-
-explore: integrations_churn_and_retention{
-  hidden: yes
-  from: fact_integrations_churn_and_retention
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${integrations_churn_and_retention.organization_id};;
-  }
-}
-
 
 explore: fact_organization_activity {
   hidden: yes
   label: "Integrations Contracts"
-  join: fact_integrations_activity {
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${fact_organization_activity.activity_month} = ${fact_integrations_activity.date_month}
-        and ${fact_organization_activity.organization_id} = ${fact_integrations_activity.organization_id}
-        and ${fact_integrations_activity.is_month_last_day_or_now} = true;;
-  }
 
   join: fact_integrations_org_activity {
     type: left_outer
@@ -334,92 +317,6 @@ explore: revenues {
   }
 }
 
-# to be depreacted below this line ----------------
-explore: integrations_usage_expense_management {
-  hidden: yes
-  from: fact_resources_expense
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${integrations_usage_expense_management.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
-explore: integrations_usage_bookkeeping {
-  hidden: yes
-  from: fact_resources_bookkeeping
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${integrations_usage_bookkeeping.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
-explore: integrations_usage_ats {
-  hidden: yes
-  from: fact_resources_ats
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${integrations_usage_ats.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
-explore: integrations_usage_hris {
-  hidden: yes
-  from: fact_resources_hris
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${integrations_usage_hris.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
-explore: integrations_expense_hourly_report {
-  hidden: yes
-  from: fact_hourly_report_expense
-}
-
-explore: integrations_ats_draft_contracts {
-  hidden: yes
-  from: fact_draft_contracts_ats
-}
-
-explore: integrations_hris_time_offs {
-  hidden: yes
-  from: fact_time_offs_hris
-}
-
-explore: fact_integration_sync_attempts {
-  hidden: yes
-  view_label: "Integration sync attempts (to deprecate - do not use)"
-  description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
-
-  from: fact_integration_sync_attempts
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_integration_sync_attempts.organization_id};;
-  }
-}
-
-explore: fact_gp_integrations_sync_attempts {
-  hidden: yes
-  view_label: "Integration (Global Payroll) sync attempts  (to deprecate - do not use)"
-  description: "This table returns sync attempts of integrations for global payroll (GP). One row per sync attempt."
-
-  from: fact_gp_integrations_sync_attempts
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_gp_integrations_sync_attempts.organization_id};;
-  }
-}
-
-# to be depreacted above this line ----------------
-
 explore: fact_connectivity_org_monthly_activity {
   label: "Connectivity Org Monthly Activity"
   description: "This table returns active months of organizations using Connectivity products with one row per organization_id per month.
@@ -441,17 +338,16 @@ explore: fact_connectivity_org_monthly_activity {
 
 }
 
-explore: tmp_fact_integrations {
+explore: fact_integrations {
   view_label: "» fact integrations"
-  description: "This table returns integrations including both Deel-built and partner-built. One row per integration.
-_tmp in the naming indicates temporary. Once the old model is deprecated, and downstream models will be updated by this model, the model will be renamed."
+  description: "This table returns integrations including both Deel-built and partner-built with one row per integration."
 
-  from: tmp_fact_integrations
+  from: fact_integrations
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${tmp_fact_integrations.organization_id};;
+    sql_on: ${organization.id} = ${fact_integrations.organization_id};;
   }
 }
 
@@ -480,6 +376,37 @@ It is designed to find GP sync errors of employees to report on outstanding (unr
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_gp_integration_syncs.organization_id};;
   }
+}
+
+explore: fact_eod_gp_integration_errors_daily {
+  view_label: "» Daily GP integration errors Eod"
+  description: "This table returns the accumulative GP integration sync errors per day."
+
+  from: dim_date
+  always_filter: {
+    filters:[date_time_month : "after 2023-07-01",
+      date_time_date : "before today"
+      ]}
+  join: error_created {
+    from: fact_gp_integration_syncs
+    type: left_outer
+    fields: [error_created.count_gp_errors,error_created.accumulative_count_gp_errors]
+    relationship: many_to_one
+    sql_on: ${error_created.sync_created_at_date} = ${fact_eod_gp_integration_errors_daily.date_time_date}
+        and ${error_created.rank_error_group} = 1
+        and ${error_created.is_outstanding} = 1;;
+  }
+  join: error_resolved {
+    from: fact_gp_integration_syncs
+    type: left_outer
+    fields: [error_resolved.count_gp_errors,error_resolved.accumulative_count_gp_errors]
+    relationship: many_to_one
+    sql_on: ${error_resolved.resolved_at_date} = ${fact_eod_gp_integration_errors_daily.date_time_date}
+        and ${error_resolved.rank_error_group} = 1
+        and ${error_resolved.is_outstanding} = 1
+        and ${error_resolved.is_resolved} = 1 ;;
+
+    }
 }
 
 explore: fact_integration_monthly_activity {
@@ -817,6 +744,13 @@ explore: fact_emails {
     sql_on: ${fact_contracts.contract_oid} = ${fact_emails.email_contract_oid};;
   }
 
+  join: fact_daily_digest_content {
+    from: fact_daily_digest_content
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_daily_digest_content.email_id}::varchar = ${fact_emails.email_id}::varchar;;
+  }
+
 }
 
 explore: growth_tools_events {
@@ -1129,7 +1063,7 @@ explore: tax_form_summaries {
     type: left_outer
     fields: [contracts.is_shielded, contracts.csm, contracts.csm_email]
     relationship: many_to_one
-    sql_on: ${tax_form_summaries.contractor_id} = ${contracts.contractor_profile_id};;
+    sql_on: ${tax_form_summaries.contractor_id} = ${contracts.worker_profile_id};;
   }
 
   join: profiles {
@@ -1137,7 +1071,7 @@ explore: tax_form_summaries {
     type: left_outer
     fields: [profiles.tax_residence_country, profiles.citizen_country, profiles.company_type, profiles.profile_type]
     relationship: many_to_one
-    sql_on: ${contracts.contractor_profile_id} = ${profiles.profile_id};;
+    sql_on: ${contracts.worker_profile_id} = ${profiles.profile_id};;
   }
 }
 
@@ -1245,7 +1179,7 @@ explore: contract {
     view_label: "SP Profile"
     type:  full_outer
     relationship: many_to_many
-    sql_on:  ${contract.contractor_profile_id} = ${dim_profile.profile_id};;
+    sql_on:  ${contract.worker_profile_id} = ${dim_profile.profile_id};;
   }
 
   join: signup_and_onboarding {
@@ -1434,7 +1368,7 @@ explore: contract_doc {
     view_label: "SP Profile"
     type:  full_outer
     relationship: many_to_many
-    sql_on:  ${contract_doc.contractor_profile_id} = ${dim_profile.profile_id};;
+    sql_on:  ${contract_doc.worker_profile_id} = ${dim_profile.profile_id};;
   }
 
     join: dim_user {
@@ -1457,7 +1391,7 @@ explore: contract_doc {
     view_label: "DOC Contractor Document Compliance"
     type:  left_outer
     relationship: many_to_one
-    sql_on:  ${contract_doc.contractor_profile_id} = ${contractor_document_compliance.contractor_profile_id};;
+    sql_on:  ${contract_doc.worker_profile_id} = ${contractor_document_compliance.contractor_profile_id};;
   }
 
   join: contractor_document_requirements_and_uploads {

@@ -8,59 +8,83 @@
     tags = ['hourly', 'eor']
 ) }}
 
-with final as (
+with i9_sections_1 as (
+    select *
+    from {{ ref('stg_deel_public__i9_sections_1') }}
+),
+
+profiles as (
+    select
+        user_id,
+        name,
+        username,
+        row_number() over (partition by user_id order by created_at desc) as user_id_rank
+
+    from
+        {{ ref('int_profile') }}
+
+    qualify user_id_rank = 1
+),
+
+final as (
     select
 
         -- IDs
-        id,
-        contract_id,
+        i.id,
+        i.contract_id,
+        i.reviewer_id,
 
         -- Strings
-        arn_uscis_number,
-        preparer_or_translator_zip,
-        city,
-        us_ssn,
-        signature,
-        i94_number,
-        additional_document_type,
-        preparer_or_translator_address,
-        preparer_or_translator_city,
-        street,
-        rejection_reason,
-        state,
-        legal_status,
-        first_name,
-        email,
-        zip,
-        last_name,
-        middle_name,
-        other_last_name,
-        preparer_or_translator_first_name,
-        preparer_or_translator_state,
-        phone,
-        preparer_or_translator_last_name,
-        passport_number,
-        passport_issuing_country,
-        apartment,
-        status,
+        i.arn_uscis_number,
+        i.preparer_or_translator_zip,
+        i.city,
+        i.us_ssn,
+        i.signature,
+        i.i94_number,
+        i.additional_document_type,
+        i.preparer_or_translator_address,
+        i.preparer_or_translator_city,
+        i.street,
+        i.rejection_reason,
+        i.state,
+        i.legal_status,
+        i.first_name,
+        i.email,
+        i.zip,
+        i.last_name,
+        i.middle_name,
+        i.other_last_name,
+        i.preparer_or_translator_first_name,
+        i.preparer_or_translator_state,
+        i.phone,
+        i.preparer_or_translator_last_name,
+        i.passport_number,
+        i.passport_issuing_country,
+        i.apartment,
+        i.status,
+        p.name as reviewer_name,
+        p.username as reviewer_username,
+
 
         -- Numerics
 
         -- Booleans
-        preparer_or_translator,
+        i.preparer_or_translator,
 
         -- Dates
-        dob,
+        i.dob,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        approved_at,
-        rejected_at,
-        authorized_to_work_until
+        i.created_at,
+        i.updated_at,
+        i.approved_at,
+        i.rejected_at,
+        i.authorized_to_work_until
 
     from
-        {{ ref('stg_deel_public__i9_sections_1') }}
+        i9_sections_1 as i
+        left join profiles as p
+            on i.reviewer_id = p.user_id
 )
 
 select *

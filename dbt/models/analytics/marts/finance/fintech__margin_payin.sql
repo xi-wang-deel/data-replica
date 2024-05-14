@@ -57,7 +57,7 @@ base_outstanding_balance as (
     select
         ir.invoice_id,
         sum(ir.invoice_payment_amount) over (partition by ir.financial_transaction_id) as total_invoice_payment_amount,
-        ir.invoice_payment_amount / total_invoice_payment_amount as ratio,
+        ir.invoice_payment_amount / nullif(total_invoice_payment_amount, 0) as ratio,
         /*
         For outstanding_balance_payment_usd from invoices with InvoicePaymentTransaction financial_transaction,
         it is necessary to proportionally distribute the amount to all the invoices that are linked through
@@ -179,6 +179,7 @@ fact_invoices as (
 fx_shield_revenue_usd as (
     select
         fi.parent_invoice_id as internal_msa_parent_invoice_id,
+        date_trunc(month, i.paid_at) as shield_invoice_paid_at,
         sum(revenue.fintech_revenue_usd) as fintech_fx_shield_revenue_usd
 
     from fact_invoices as i
@@ -292,7 +293,8 @@ tms_base_table as (
         tmt.net_payment_amount,
         tmt.net_payment_amount_usd,
         sum(tmt.net_payment_amount) over (partition by tmt.deel_platform_id, tmt.deel_platform_type) as total_invoice_payment_amount,
-        iff(tmt.deel_platform_type = 'InvoicePaymentTransaction', tmt.net_payment_amount / total_invoice_payment_amount, 1) as transaction_ratio,
+        iff(tmt.deel_platform_type = 'InvoicePaymentTransaction', tmt.net_payment_amount / nullif(total_invoice_payment_amount, 0), 1)
+            as transaction_ratio,
         /*
         for reconciliations deel_platform_type = 'InvoicePaymentTransaction' it's possible for a transaction to have more than 1 invoice.
         for these cases, it's necesssary to apply a normalization to calculate the proportion that was paid for each invoice
@@ -368,7 +370,7 @@ final as (
         -- Numerics
         coalesce(
             t.net_tms_cashin_usd / nullif(t.net_tms_cashin, 0),
-            i.payment_amount_usd / i.payment_amount
+            i.payment_amount_usd / nullif(i.payment_amount, 0)
         ) as tms_fx_rate,
         i.amount,
         i.amount_usd,
@@ -463,6 +465,7 @@ final as (
         -- Timestamps
         i.issued_at,
         i.paid_at,
+        sr.shield_invoice_paid_at,
         t.reconciled_at,
         i.money_received_at
 
@@ -587,6 +590,7 @@ select
     -- Timestamps
     issued_at,
     paid_at,
+    shield_invoice_paid_at,
     reconciled_at,
     money_received_at
 from final

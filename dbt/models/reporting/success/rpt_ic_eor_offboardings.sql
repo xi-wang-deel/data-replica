@@ -130,7 +130,7 @@ ic_offboardings as ( -- grab all ic contracts with a completion date in any give
         null as management_fee_usd,
         null as eor_management_commission
     from {{ ref('int_contracts') }} as fact_c
-        left join {{ ref('contract_terminations') }} as c_term
+        left join {{ ref('ic_contract_terminations') }} as c_term
             on c_term.contract_id = fact_c.contract_id
     where
         fact_c.contract_type_main = 'ic' and date_trunc('month', fact_c.completion_date) is not null
