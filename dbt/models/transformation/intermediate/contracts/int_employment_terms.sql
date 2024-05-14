@@ -120,6 +120,7 @@ missing_contracts as (
             on contracts.contract_oid = base_employment_terms.contract_oid
     where
         base_hris_employments.hris_profile_id is null
+        and base_employment_terms.employment_term_status = 'active'
         and contracts.contract_type not in ('gp_client_agreement', 'hris_service_agreement', 'commission')
         and base_employment_terms.rn = 1
 ),
