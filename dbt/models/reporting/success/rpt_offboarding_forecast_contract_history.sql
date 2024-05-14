@@ -439,7 +439,7 @@ organization_escalations as (
         j.issue_id,
         j.created_at,
         j.priority,
-        iff(j.submitted_at is not null, true, false) as has_escalations,
+        iff(j.created_at is not null, true, false) as has_escalations,
         (j.resolution is null and j.resolved_at is null) as is_open,
         iff((j.resolution is null and j.resolved_at is null), datediff('day', j.created_at, s.analyzed_week), null) as days_open,
         datediff('day', j.created_at, j.resolved_at) as days_to_resolution
