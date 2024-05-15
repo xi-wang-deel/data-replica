@@ -505,6 +505,32 @@ view: dim_gp_entities {
     sql: CAST(${TABLE}."GP_HARD_CHURN_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_payroll_setting_created {
+    group_label: "Activation Date Fields"
+    description: "The first time a payroll setting has been created for the gp entity. This is the gp activation date for the entity"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      month,
+      quarter
+    ]
+    sql: ${TABLE}.first_payroll_setting_created_at ;;
+  }
+
+  dimension_group: last_payroll_setting_created {
+    group_label: "Activation Date Fields"
+    description: "Last time a payroll setting was created for the gp entity. Can be considered the final and most recent activation of gp for the entity"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      month,
+      quarter
+    ]
+    sql: ${TABLE}.last_payroll_setting_created_at ;;
+  }
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
