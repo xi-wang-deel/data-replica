@@ -303,20 +303,6 @@ explore: fact_contracts {
     sql_on: ${fact_contracts.contract_id} = ${work_statements.contract_id} ;;
     relationship: one_to_many
   }
-  join: contract_terminations {
-    from: contract_terminations
-    view_label: "IC Contract Terminations"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} =  ${contract_terminations.contract_id};;
-  }
-  join: fact_hris_termination_details {
-    from: fact_hris_termination_details
-    view_label: "HRIS and GP Contract Terminations"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} =  ${fact_hris_termination_details.contract_id};;
-  }
   join: fact_saas_fees {
     from: fact_saas_fees
     type: left_outer
