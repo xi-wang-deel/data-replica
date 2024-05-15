@@ -68,6 +68,10 @@ Public id
 Input category
 {% enddocs %}
 
+{% docs stg_deel_payroll_processing_api__payslip_item_templates__input_sub_category %}
+Input sub category
+{% enddocs %}
+
 {% docs stg_deel_payroll_processing_api__payslip_item_templates__input_unit_of_measure %}
 Input unit of measure (e.g. currency)
 {% enddocs %}
@@ -114,6 +118,10 @@ Boolean indicates whether the item template is supported in payroll report
 
 {% docs stg_deel_payroll_processing_api__payslip_item_templates__item_type %}
 Item template type
+{% enddocs %}
+
+{% docs stg_deel_payroll_processing_api__payslip_item_templates__item_category %}
+Item template category
 {% enddocs %}
 
 {% docs stg_deel_payroll_processing_api__payslip_item_templates__name %}

@@ -14,11 +14,11 @@ with final as (
 
         -- Strings
         name,
-        item_category
-            as item_type,
+        item_category,
+        item_type,
         input_category,
-        input_sub_category
-            as input_unit_of_measure,
+        input_sub_category,
+        input_unit_of_measure,
 
         -- Numerics
         -- Booleans

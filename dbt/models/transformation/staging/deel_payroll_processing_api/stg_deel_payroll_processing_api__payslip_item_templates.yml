@@ -24,7 +24,7 @@ models:
       - name: input_category
         description: |
           {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__input_category") }}
-
+      
       - name: input_unit_of_measure
         description: |
           {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__input_unit_of_measure") }}
@@ -72,6 +72,14 @@ models:
       - name: item_type
         description: |
           {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__item_type") }}
+
+      - name: item_category
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__item_category") }}
+
+      - name: input_sub_category
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__input_sub_category") }}
 
       - name: name
         description: |
