@@ -10,9 +10,11 @@ include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_payroll/payroll/base/*.view.lkml"
 include: "../views/dbt_payroll/payroll/refined/*.view.lkml"
+include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/reporting/*.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -118,6 +120,13 @@ explore: dim_deel_employment_employments {
     type: left_outer
     relationship: one_to_one
     sql_on: ${contract.contract_oid} = ${dim_integration_steps_logs.contract_oid} ;;
+  }
+
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_organization.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 }
 

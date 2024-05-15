@@ -17,6 +17,8 @@ include: "../views/dbt_jira/*/+fact_jira_issues.view.lkml"
 include: "../views/dbt_jira/*/fact_jira_slas.view.lkml"
 include: "../views/dbt_jira/*/+fact_jira_slas.view.lkml"
 
+include: "../views/dbt_product/*.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -303,6 +305,13 @@ explore: tickets {
     type: left_outer
     relationship: one_to_one
     sql_on: ${tickets.id} = ${beehive_metrics.l1_root_ticket} ;;
+  }
+
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${organizations.id} = ${fact_admin_tags.organization_id}  ;;
   }
 
 

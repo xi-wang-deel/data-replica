@@ -32,6 +32,8 @@ include: "../views/dbt_zendesk/*/+users.view.lkml"
 include: "../views/dbt_zendesk/*/zendesk_support_deel__tickets_support_rate.view.lkml"
 include: "../views/dbt_zendesk/*/+zendesk_support_deel__tickets_support_rate.view.lkml"
 
+include: "../views/dbt_product/*.view.lkml"
+
 
 
 ################
@@ -287,6 +289,13 @@ explore: fact_jira_issues {
            and ${questions.scorecard_id} = ${sections.scorecard_id}
            and ${questions.section_id} = ${sections.section_id} ;;
     relationship: one_to_one
+  }
+
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${contract_organization.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
 }
