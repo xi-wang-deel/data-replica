@@ -112,7 +112,7 @@ models:
       Table storing data for hris change requests.
 
     columns:
-      - name: change_request_id
+      - name: unique_key
         description: |
           {{ doc("deel_hr_hris_change_requests__change_request_id") }}
         tests:

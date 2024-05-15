@@ -56,7 +56,7 @@ with date_base as (
         date >= '2018-11-11'
         and date <= current_date() - interval '1 day'
 
-        {% if current_day_of_week != 0 %}
+        {% if is_incremental() and current_day_of_week != 0 %}
         /* utilize incremental flag for the date import, this way we ingest only a single day to perform transformations and insert */
           and date >= '{{ max_date }}' --noqa
         {% endif %}
@@ -94,7 +94,9 @@ distinct_business_unit as (
 ),
 
 orgs_enhanced as (
-    select *
+    select
+        orgs_with_placeholder.*,
+        distinct_business_unit.*
     from
         orgs_with_placeholder
         left join distinct_business_unit

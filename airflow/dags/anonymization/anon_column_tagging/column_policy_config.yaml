@@ -1,0 +1,21 @@
+databases:
+  - name: raw
+    schemas:
+      - name: deel_public
+        tables:
+          - name: profile
+            columns:
+              - name: email
+                policy: pii
+              - name: first_name
+                policy: pii
+      - name: deel_cards
+        tables:
+          - name: addresses
+            columns:
+              - name: address1
+                policy: pii
+              - name: address2
+                policy: pii
+              - name: tax_id
+                policy: pii

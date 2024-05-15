@@ -9,6 +9,8 @@ include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_fintech/base/*.view.lkml"
 include: "../views/dbt_fintech/refined/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
+include: "../views/dbt_deel_pricing/base/*.view.lkml"
+include: "../views/dbt_deel_pricing/refined/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -227,4 +229,30 @@ explore: invoices {
 explore: invoices_sanity_checks {
   from: fact_invoice_sanity_checks
   description: "This model save results from the sanity check comparing data between Backend DB and Invoicing DB."
+}
+
+explore: fact_pricing_applied {
+  from: fact_pricing_applied
+  view_label: "» Pricing"
+  label: "Pricing"
+  join: dim_user {
+    from:  dim_user
+    view_label: "Creator User Data"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_pricing_applied.creator_id} = ${dim_user.user_id} ;;
+    fields: [dim_user.email]
+  }
+  join: dim_organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_pricing_applied.organization_id} = ${dim_organization.id} ;;
+  }
+  join: dim_legal_entity {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_pricing_applied.legal_entity_id} = ${dim_legal_entity.id} ;;
+  }
 }

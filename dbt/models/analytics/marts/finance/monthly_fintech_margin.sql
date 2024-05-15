@@ -171,6 +171,8 @@ base_payin as (
         payment_amount_usd,
         shield_invoice_paid_at
     from {{ ref('fintech__margin_payin') }}
+    where
+        status = 'paid'
     qualify
         row_number() over (partition by invoice_id order by paid_at desc) = 1
 ),
@@ -275,7 +277,9 @@ payin_late_payment_fee as (
                 fi.invoice_id = tr.invoice_id
                 and tr.revenue_stream = 'late_payment_fee'
         left join {{ ref('fintech__margin_payin') }} as fm
-            on fi.parent_invoice_id = fm.invoice_id
+            on
+                fi.parent_invoice_id = fm.invoice_id
+                and fi.status = 'paid'
     group by all
 ),
 

@@ -136,15 +136,14 @@ final as (
         c.deel_hr_access_status_changed_at,
 
         -- Salesforce fields
-        c.owner_id,
+        c.account_owner_id,
         c.account_id,
         c.account_name,
-        c.account_owner,
+        c.account_owner_name,
         c.account_csm_segment,
-        c.csm,
+        c.csm_name,
         c.csm_email,
         c.cs_customer_tier,
-        c.account_owner_user_name,
         c.account_owner_manager_name,
 
         -- Payments / Salary

@@ -161,7 +161,7 @@ final as (
         iff(w.is_deel_card, cards.status, p.status) as status,
         t.provider as tms_provider_name,
         case
-            when w.is_deel_card then na.payment_provider_name_deel_card
+            when w.is_deel_card then coalesce(na.payment_provider_name_deel_card, t.provider)
             when p.provider is not null then p.provider
             when p.provider is null then t.provider
         end as payment_provider_name,
@@ -229,8 +229,8 @@ final as (
         case
             when final_withdrawal_currency = t.currency then 1
             when t.is_provider_dlocal then t.provider_fx_rate
-            when t.provider = 'paysend' then (p.amount / t.amount)
-            when t.currency = 'USD' then (p.amount / (t.amount - t.fee))
+            when t.provider = 'paysend' then (final_withdrawal_amount / t.amount)
+            when t.currency = 'USD' then (final_withdrawal_amount / (t.amount - t.fee))
             else t.provider_fx_rate
         end as provider_applied_rate,
         t.amount as total_cashout_lc,
@@ -258,10 +258,10 @@ final as (
         iff(final_withdrawal_currency = t.currency, false, true) as is_provider_running_fx_conversion,
         case
             when p.currency = t.currency then 0
-            when t.is_provider_dlocal then p.amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(provider_live_rate, 0))
+            when t.is_provider_dlocal then final_withdrawal_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(provider_live_rate, 0))
             when
                 t.provider in ('jpmorgan', 'paysend', 'payoneer')
-                then p.amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+                then final_withdrawal_amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
             else 0
         end as provider_fx_spread_fee,
         case
@@ -274,27 +274,33 @@ final as (
         end as calculated_provider_variable_fx_spread_pct,
         case
             when p.currency = t.currency then 0
-            when t.is_provider_dlocal then p.amount * (1 / nullif(provider_live_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
-            when t.provider in ('wise', 'revolut') then p.amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+            when t.is_provider_dlocal then final_withdrawal_amount * (1 / nullif(provider_live_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+            when
+                t.provider in ('wise', 'revolut')
+                then final_withdrawal_amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
             else 0
         end as provider_fx_fee_diff_live_rate,
         case
             when final_withdrawal_currency = 'USD' then 0
-            when is_provider_running_fx_conversion = true then p.amount * (1 / tms_conversion_live_rate - 1 / payment_platform_conversion_live_rate)
-            when t.provider in ('wise', 'revolut') then p.amount * ((t.usd_amount / t.amount) - (1 / payment_platform_conversion_live_rate))
+            when
+                is_provider_running_fx_conversion = true
+                then final_withdrawal_amount * (1 / tms_conversion_live_rate - 1 / payment_platform_conversion_live_rate)
+            when
+                t.provider in ('wise', 'revolut')
+                then final_withdrawal_amount * ((t.usd_amount / t.amount) - (1 / payment_platform_conversion_live_rate))
             else 0
         end as impact_diff_rate_platform_vs_tms,
         iff(
             w.is_deel_card,
-            rcard.revenue_in_usd,
-            iff(r.revenue_in_usd > 0, r.revenue_in_usd, 0)
+            coalesce(rcard.revenue_in_usd, 0),
+            iff(r.revenue_in_usd > 0, coalesce(r.revenue_in_usd, 0), 0)
         ) as fintech_revenue_usd,
         (
-            tms_provider_fixed_fee_usd
-            + tms_provider_tax_fee_usd
-            + provider_fx_spread_fee
-            + provider_fx_fee_diff_live_rate
-            + impact_diff_rate_platform_vs_tms
+            coalesce(tms_provider_fixed_fee_usd, 0)
+            + coalesce(tms_provider_tax_fee_usd, 0)
+            + coalesce(provider_fx_spread_fee, 0)
+            + coalesce(provider_fx_fee_diff_live_rate, 0)
+            + coalesce(impact_diff_rate_platform_vs_tms, 0)
         ) as fintech_cost_usd,
         (coalesce(fintech_revenue_usd, 0) - coalesce(fintech_cost_usd, 0)) as fintech_margin_usd,
         round(coalesce(w.initial_withdrawal_amount_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_revenue_usd, 0), 2)

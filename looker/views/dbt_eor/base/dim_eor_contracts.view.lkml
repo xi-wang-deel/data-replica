@@ -285,19 +285,32 @@ view: dim_eor_contracts {
 
   dimension: employee_legal_name {
     type: string
-    sql: ${TABLE}.employee_legal_name ;;
+    sql:
+      case
+        when ${organization_id} = '3536' then sha2(${TABLE}.employee_legal_name, 224)
+        else ${TABLE}.employee_legal_name
+      end ;;
     description: ""
   }
 
   dimension: employee_email {
     type: string
-    sql: ${TABLE}.employee_email ;;
+    sql:
+      case
+         when ${organization_id} = '3536' then sha2(${TABLE}.employee_email, 224)
+        else ${TABLE}.employee_email
+      end
+     ;;
     description: ""
   }
 
   dimension: employee_address {
     type: string
-    sql: ${TABLE}.employee_address ;;
+    sql:
+      case
+         when ${organization_id} = '3536' then sha(${TABLE}.employee_address, 224)
+        else ${TABLE}.employee_address
+      end  ;;
     description: ""
   }
 
@@ -1622,13 +1635,21 @@ view: dim_eor_contracts {
 
   dimension: sow_eor_employee_signature {
     type: string
-    sql: ${TABLE}.sow_eor_employee_signature ;;
+    sql:
+      case
+        when ${organization_id} = '3536' then sha2(${TABLE}.sow_eor_employee_signature, 224)
+        else ${TABLE}.sow_eor_employee_signature
+      end ;;
     description: ""
   }
 
   dimension: sow_employee_signature {
     type: string
-    sql: ${TABLE}.sow_employee_signature ;;
+    sql:
+      case
+        when ${organization_id} = '3536' then sha2(${TABLE}.sow_employee_signature, 224)
+        else ${TABLE}.sow_employee_signature
+      end ;;
     description: ""
   }
 
@@ -4573,6 +4594,42 @@ view: dim_eor_contracts {
     description: "Boolean field to determine if contract currency for early invoice is activated."
     sql: ${TABLE}."IS_EARLY_INVOICE_IN_CONTRACT_CURRENCY" ;;
   }
+  dimension_group: org_first_eor_contract_onboarded_at {
+    type: time
+    description: "Timestamp when the contract's organization had its first EOR contract onboarding completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."ORG_FIRST_EOR_CONTRACT_ONBOARDED_AT" ;;
+  }
+  dimension: is_org_first_eor_contract_onboarded {
+    type: yesno
+    description: "Flag indicating if the contract is its organization's first EOR contract that completed onboarding."
+    sql: ${TABLE}."IS_ORG_FIRST_EOR_CONTRACT_ONBOARDED" ;;
+  }
+  dimension_group: org_first_eor_contract_created_at {
+    type: time
+    description: "Timestamp when the contract's organization created its first EOR contract."
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."ORG_FIRST_EOR_CONTRACT_CREATED_AT" ;;
+  }
+  dimension: is_org_first_eor_contract_created {
+    type: yesno
+    description: "Flag indicating if the contract is its organization's first EOR contract created."
+    sql: ${TABLE}."IS_ORG_FIRST_EOR_CONTRACT_CREATED" ;;
+  } 
   dimension: eor_is_employee_agreement_countersign_enabled {
     type: yesno
     description: "Controls the automatic countersignature by Deel on the Employment Agreement docs"

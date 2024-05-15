@@ -1278,5 +1278,4 @@ view: paid_marketing_performance {
     value_format_name: percent_2
   }
 #}
-#}
 }

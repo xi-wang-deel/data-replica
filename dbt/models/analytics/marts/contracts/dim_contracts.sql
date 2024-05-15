@@ -249,16 +249,15 @@ final as (
         contracts.deel_hr_access_status_changed_at,
 
         -- Salesforce fields
-        contracts.owner_id,
         contracts.account_id,
+        contracts.account_owner_id,
         contracts.account_name,
-        contracts.account_owner,
+        contracts.account_owner_name,
+        contracts.account_owner_manager_name,
         contracts.account_csm_segment,
-        contracts.csm,
+        contracts.csm_name,
         contracts.csm_email,
         contracts.cs_customer_tier,
-        contracts.account_owner_user_name,
-        contracts.account_owner_manager_name,
 
         -- Terminations
         contracts.termination_id,

@@ -33,3 +33,4 @@ sources:
       - name: payroll_report_item_templates
       - name: payroll_report_item_template_rows
       - name: payroll_event_bulk_update_log
+      - name: payroll_report_configurations

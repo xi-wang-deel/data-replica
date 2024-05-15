@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_processing_api__output_payroll_report_columns
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Juliano Bosco
+        
+        This table stores all ouput payroll report columns 
+
+    columns:
+      - name: output_payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__output_payroll_report_columns__output_payroll_report_column_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: input_payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__output_payroll_report_columns__input_payroll_report_column_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__output_payroll_report_columns__legal_entity_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__output_payroll_report_columns__payroll_report_column_id") }}
+
+      - name: payslip_item_rule_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__output_payroll_report_columns__payslip_item_rule_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__output_payroll_report_columns__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__output_payroll_report_columns__updated_at") }}

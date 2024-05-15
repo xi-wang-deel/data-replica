@@ -199,7 +199,7 @@ explore: fact_contracts {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.owner_id} = ${account_owner.user_id} ;;
+    sql_on: ${fact_contracts.account_owner_id} = ${account_owner.user_id} ;;
   }
 
   join: customer_success_manager {
@@ -259,13 +259,6 @@ explore: fact_contracts {
     sql_on: ${client_activity.client_id} = ${client.profile_id} ;;
   }
 
-  join: fact_draft_contracts{
-    view_label: "Integrations Draft Contracts"
-    type: full_outer
-    relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} = ${fact_draft_contracts.contract_id} ;;
-  }
-
   join: fact_cdd1_screenings {
     from: fact_cdd1_screenings
     type: left_outer
@@ -302,20 +295,6 @@ explore: fact_contracts {
     from: fact_work_statements
     sql_on: ${fact_contracts.contract_id} = ${work_statements.contract_id} ;;
     relationship: one_to_many
-  }
-  join: contract_terminations {
-    from: contract_terminations
-    view_label: "IC Contract Terminations"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} =  ${contract_terminations.contract_id};;
-  }
-  join: fact_hris_termination_details {
-    from: fact_hris_termination_details
-    view_label: "HRIS and GP Contract Terminations"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} =  ${fact_hris_termination_details.contract_id};;
   }
   join: fact_saas_fees {
     from: fact_saas_fees
@@ -1640,6 +1619,12 @@ explore: organization {
   join: dim_email_notification_settings {
     type: left_outer
     sql_on: ${dim_profile.profile_id} = ${dim_email_notification_settings.profile_id};;
+    relationship: one_to_many
+  }
+
+  join: rpt_product_adoption_date {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${rpt_product_adoption_date.organization_id};;
     relationship: one_to_many
   }
 

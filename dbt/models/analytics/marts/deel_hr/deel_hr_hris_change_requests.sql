@@ -11,6 +11,8 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['change_requests.change_request_id', 'change_request_objects.change_request_object_id']) }}
+            as unique_key,
         change_requests.*,
         change_request_objects.change_request_object_id,
         change_request_objects.public_id_column_type,

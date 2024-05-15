@@ -192,6 +192,13 @@ explore: gross_to_net_payroll_reports {
     sql_on: ${gross_to_net_payroll_reports.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_gp_entities.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
 }
 
 explore: fact_payslips {
@@ -231,6 +238,13 @@ explore: fact_payslips {
       dim_gp_entities.has_customer_deliverable_document,
       dim_gp_entities.is_soft_gp_enabled,
       dim_gp_entities.is_gp_customer_deliverables_enabled]
+  }
+
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
 }
@@ -275,6 +289,13 @@ explore: payroll_packages {
     fields: [dim_organization.legal_company_name, dim_organization.company_name]
   }
 
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
 }
 
 explore: payroll_qa_flags {
@@ -303,6 +324,13 @@ explore: payroll_qa_flags {
       dim_organization.organization_id,
       dim_organization.legal_company_name,
       dim_organization.company_name]
+  }
+
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
 
@@ -359,6 +387,13 @@ explore: fact_payroll_entities_activity  {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
 }
@@ -553,6 +588,13 @@ explore: dim_gp_entities {
     ]
   }
 
+  join:  fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_gp_entities.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
 }
 
 explore: fact_gp_employments_activity {
@@ -614,6 +656,13 @@ explore: fact_gp_employments_activity {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_employments.contractor_profile_id} = ${fact_screenings.entity_id} ;;
+  }
+
+  join:  fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_gp_employments_activity.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
 
@@ -758,6 +807,13 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_payroll_event_bulk_update.payroll_event_id} ;;
   }
 
+  join:  fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
 }
 
 explore: dim_gp_countries {
@@ -791,6 +847,13 @@ explore: dim_gp_general_ledger {
     relationship: many_to_one
     sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join:  fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_gp_entities.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
 }
 
 explore: gp_zendesk_tickets_per_gp_contract_in_onboarding {
@@ -814,6 +877,13 @@ explore: rpt_payroll_cycle_quality_framework {
     type: left_outer
     relationship: many_to_one
     sql_on: ${rpt_payroll_cycle_quality_framework.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join:  fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 }
 

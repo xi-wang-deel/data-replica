@@ -59,7 +59,7 @@ with account_owner_by_org_by_day as (
         first_account_owner_id,
         {{ dbt_utils.generate_surrogate_key(['partition_date', 'organization_id']) }} as unique_key
     from {{ ref('int_salesforce_accounts_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where partition_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -79,7 +79,7 @@ first_account_owners as (
 organization_spine_daily as ( -- bring in organization daily spine
     select *
     from {{ ref('int_organization_spine_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -87,7 +87,7 @@ organization_spine_daily as ( -- bring in organization daily spine
 contracts_active_by_org_by_day as (
     select *
     from {{ ref('int_organization_contracts_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -95,7 +95,7 @@ contracts_active_by_org_by_day as (
 revenue_by_org_by_day as (
     select *
     from {{ ref('int_organization_revenue_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -103,7 +103,7 @@ revenue_by_org_by_day as (
 invoices_paid_by_org_by_day as (
     select *
     from {{ ref('int_organization_invoices_paid_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -111,7 +111,7 @@ invoices_paid_by_org_by_day as (
 csat_ratings_by_org_by_day as (
     select *
     from {{ ref('int_organization_csat_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -119,7 +119,7 @@ csat_ratings_by_org_by_day as (
 payments_by_org_by_day as (
     select *
     from {{ ref('int_organization_payments_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -127,7 +127,7 @@ payments_by_org_by_day as (
 zd_tickets_by_org_by_day as (
     select *
     from {{ ref('int_organization_zd_tickets_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -135,7 +135,7 @@ zd_tickets_by_org_by_day as (
 gmv_by_org_by_day as (
     select *
     from {{ ref('int_organization_gmv_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -143,7 +143,7 @@ gmv_by_org_by_day as (
 engage_plugins_by_org_by_day as (
     select *
     from {{ ref('int_organization_engage_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -151,7 +151,7 @@ engage_plugins_by_org_by_day as (
 equities_by_org_by_day as (
     select *
     from {{ ref('int_organization_equities_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -159,7 +159,7 @@ equities_by_org_by_day as (
 api_usage_by_org_by_day as (
     select *
     from {{ ref('int_organization_api_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
@@ -167,7 +167,7 @@ api_usage_by_org_by_day as (
 deel_hr_by_org_by_day as (
     select *
     from {{ ref('int_organization_deelhr_daily') }}
-    {% if current_day_of_week != 0 %}
+    {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),

@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: stg_deel_public__compliance_docs_validation_logs
+    description: |
+      Data Owner: Hannah Webb
+      
+      Stg file for compliance_docs_validation_logs source in Postgres
+
+    columns:
+      - name: compliance_doc_validation_id
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__compliance_doc_validation_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__contract_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__public_id") }}
+
+      - name: s3_key
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__s3_key") }}
+
+      - name: document_type
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__document_type") }}
+
+      - name: is_submitted_with_failure
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__is_submitted_with_failure") }}
+
+      - name: is_validation_passed
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__is_validation_passed") }}
+
+      - name: is_rejected_for_wrong_document
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__is_rejected_for_wrong_document") }}
+
+      - name: is_rejected_for_poor_quality
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__is_rejected_for_poor_quality") }}
+
+      - name: is_rejected_for_poor_quality
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__is_rejected_for_document_expired") }}
+
+      - name: is_rejected_for_inaccurate_data
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__is_rejected_for_inaccurate_data") }}
+
+      - name: has_valid_date_of_birth
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__has_valid_date_of_birth") }}
+
+      - name: has_valid_first_name
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__has_valid_first_name") }}
+
+      - name: has_valid_last_name
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__has_valid_last_name") }}
+
+      - name: has_valid_nationality
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__has_valid_nationality") }}
+
+      - name: validation_expires_at
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__validation_expires_at") }}
+
+      - name: request_started_at
+
+      - name: request_ended_at
+
+      - name: validation_updated_at
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__validation_updated_at") }}
+
+      - name: validation_created_at
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__validation_created_at") }}
+
+      - name: rejection_reasons
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__rejection_reasons") }}
+
+      - name: verification_response
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__verification_response") }}

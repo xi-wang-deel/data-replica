@@ -485,6 +485,7 @@ def execute_query(
             if warehouse:
                 cursor.execute(f"USE WAREHOUSE {warehouse}")
             if isinstance(query, str):
+                logging.info(query)
                 if data:
                     results = cursor.executemany(query, data)
                 else:
@@ -500,6 +501,7 @@ def execute_query(
 
             elif isinstance(query, list):
                 for idx, qry in enumerate(query):
+                    logging.info(qry)
                     cursor.execute(qry)
                     logging.info(f"executed query {idx+1}/{len(query)} successfully")
             else:

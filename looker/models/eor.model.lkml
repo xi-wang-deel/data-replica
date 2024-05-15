@@ -49,7 +49,7 @@ explore: eor_contracts_base {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contract.owner_id} = ${account_owner.user_id} ;;
+    sql_on: ${contract.account_owner_id} = ${account_owner.user_id} ;;
   }
   join: client {
     from: dim_profile
@@ -553,7 +553,11 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id} ;;
   }
-
+  join: fact_compliance_docs_validation_logs {
+    view_label: "Compliance Docs Validation Logs"
+    relationship: one_to_many
+    sql_on: ${fact_compliance_docs_validation_logs.contract_id} = ${eor_contracts_base.employee_contract_id} ;;
+  }
 }
 
 explore: eor_payslip_approvals {

@@ -53,10 +53,10 @@ with organization_spine_daily as (
     select *
     from {{ ref('int_organization_spine_daily') }}
 
-        {% if current_day_of_week != 0 %}
-        /* utilize incremental flag for the date import, this way we ingest only data for the current month to perform transformations and insert */
-          where date >= '{{ max_date }}' --noqa
-        {% endif %}
+    {% if is_incremental() and current_day_of_week != 0 %} -- noqa
+    /* utilize incremental flag for the date import, this way we ingest only data for the current month to perform transformations and insert */
+      where date >= '{{ max_date }}' --noqa
+    {% endif %}
 ),
 
 final as (

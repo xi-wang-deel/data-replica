@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: deel_amendments
+    database: RAW
+    tables:
+      - name: amendments
+
+
+

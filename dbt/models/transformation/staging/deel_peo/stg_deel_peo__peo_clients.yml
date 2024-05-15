@@ -65,6 +65,10 @@ models:
         description: |
           {{ doc("deel_peo_clients__client_name") }}
 
+      - name: peo_client_id
+        description: |
+          {{ doc("deel_peo_clients__peo_client_id") }}
+
       - name: legal_name
         description: |
           {{ doc("deel_peo_clients__legal_name") }}

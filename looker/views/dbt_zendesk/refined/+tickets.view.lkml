@@ -2145,6 +2145,18 @@ view: +tickets {
     description: "90 percentile of tickets in time from created to solved"
   }
 
+  measure: hours_to_solve_p90 {
+    type: percentile
+    percentile: 90
+    label: "Hours to Solve p90"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve}/60;;
+    value_format_name: decimal_2
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail3*]
+    description: "90 percentile of tickets in time from created to solved"
+  }
+
   measure: days_to_solve_p90 {
     type: percentile
     percentile: 90
@@ -2329,7 +2341,8 @@ view: +tickets {
 
   measure: avg_hours_to_solve {
     type: average
-    sql:  1.00 * ${hours_to_solve} ;;
+    sql:  ${minutes_to_solve}/60 ;;
+    filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
     description: "Average hours from initially assigned to solved or closed"
@@ -2338,6 +2351,7 @@ view: +tickets {
   measure: avg_hours_to_solve_excluding_onhold {
     type: average
     sql:  1.00 * ${hours_to_solve_excluding_onhold} ;;
+    filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
     description: "Average hours from initially assigned to solved or closed excluding the time in 'hold'"
@@ -2348,6 +2362,7 @@ view: +tickets {
     label: "AVG Hours to solve after Escalation to L2 Support"
     type: average
     sql:  1.00 * ${hours_between_escalated_to_l2_support_and_first_solved} ;;
+    filters: [is_solved: "Yes"]
     value_format_name: duration_hours
     drill_fields: [response_detail*]
     description: "Average Hours from Escalation to L2 Support until first Solved"

@@ -59,7 +59,7 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__team_id") }}
 
-      - name: owner_id
+      - name: account_owner_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
 
@@ -495,7 +495,7 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_name") }}
 
-      - name: account_owner
+      - name: account_owner_name
         description: |
           {{ doc("stg_salesforce_deel_users__name") }}
 
@@ -503,7 +503,7 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
-      - name: csm
+      - name: csm_name
         description: "User name of the CSM agent/team"
 
       - name: csm_email
@@ -728,10 +728,6 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_contract_terminations__updated_at") }}
-
-      - name: account_owner_user_name
-        description: |
-          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: account_owner_manager_name
         description: |

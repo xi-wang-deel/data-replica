@@ -142,11 +142,11 @@ view: fact_contracts {
       description: "Related id to organization table"
     }
 
-    dimension: owner_id {
+    dimension: account_owner_id {
       group_label: "Salesforce"
       type: number
       hidden: yes
-      sql: ${TABLE}."OWNER_ID" ;;
+      sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
       description: "User ID of the account owner, mapping to Salesforce Users"
     }
 
@@ -199,7 +199,11 @@ view: fact_contracts {
     dimension: name {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."NAME" ;;
+      sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}."NAME", 224)
+          else ${TABLE}."NAME"
+        end ;;
       description: "Contract(or) Name"
     }
 
@@ -525,7 +529,12 @@ view: fact_contracts {
     dimension: invited_contractor_email {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."INVITED_CONTRACTOR_EMAIL" ;;
+      sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}."INVITED_CONTRACTOR_EMAIL", 224)
+          else ${TABLE}."INVITED_CONTRACTOR_EMAIL"
+        end
+       ;;
       description: "Contractor email when sending invitation"
     }
 
@@ -550,14 +559,24 @@ view: fact_contracts {
     dimension: invited_employee_or_contractor_email {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."INVITED_EMPLOYEE_OR_CONTRACTOR_EMAIL" ;;
+      sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}."INVITED_EMPLOYEE_OR_CONTRACTOR_EMAIL", 224)
+          else ${TABLE}."INVITED_EMPLOYEE_OR_CONTRACTOR_EMAIL"
+        end
+       ;;
       description: "Contractor email when sending invitation"
     }
 
     dimension: worker_name {
       group_label: "Worker"
       type: string
-      sql: ${TABLE}."WORKER_NAME" ;;
+      sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}."WORKER_NAME", 224)
+          else ${TABLE}."WORKER_NAME"
+        end
+       ;;
       description: "Name of the employee or contractor"
     }
 
@@ -634,7 +653,12 @@ view: fact_contracts {
     dimension: contractor_signature {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."CONTRACTOR_SIGNATURE" ;;
+      sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}."CONTRACTOR_SIGNATURE", 224)
+          else ${TABLE}."CONTRACTOR_SIGNATURE"
+        end
+       ;;
       description: "Contractor signature"
     }
 
@@ -942,13 +966,6 @@ view: fact_contracts {
     description: "Name of an account in Salesforce"
   }
 
-  dimension: account_owner {
-    group_label: "Salesforce"
-    type: string
-    sql: ${TABLE}.account_owner ;;
-    description: "The user's name          "
-  }
-
   dimension: account_owner_manager_name {
     group_label: "Salesforce"
     type: string
@@ -956,10 +973,10 @@ view: fact_contracts {
     description: "The user's name "
   }
 
-  dimension: account_owner_user_name {
+  dimension: account_owner_name {
     group_label: "Salesforce"
     type: string
-    sql: ${TABLE}.account_owner_user_name ;;
+    sql: ${TABLE}.account_owner_name ;;
     description: "The user's name"
   }
 
@@ -1127,7 +1144,12 @@ view: fact_contracts {
   dimension: worker_email {
     group_label: "Worker"
     type: string
-    sql: ${TABLE}.worker_email ;;
+    sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}.worker_email, 224)
+          else ${TABLE}.worker_email
+        end
+     ;;
     description: "user email address (not being used anymore)"
   }
 
@@ -1150,21 +1172,34 @@ view: fact_contracts {
   dimension: worker_job_title {
     group_label: "Worker"
     type: string
-    sql: ${TABLE}.worker_job_title ;;
+    sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}.worker_job_title, 224)
+          else ${TABLE}.worker_job_title
+        end ;;
     description: "Worker job title"
   }
 
   dimension: worker_first_name {
     group_label: "Worker"
     type: string
-    sql: ${TABLE}.worker_first_name ;;
+    sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}.worker_first_name, 224)
+          else ${TABLE}.worker_first_name
+        end
+     ;;
     description: "first name"
   }
 
   dimension: worker_last_name {
     group_label: "Worker"
     type: string
-    sql: ${TABLE}.worker_last_name ;;
+    sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}.worker_last_name, 224)
+          else ${TABLE}.worker_last_name
+        end;;
     description: "last name/ surname / family name"
   }
 
@@ -1263,10 +1298,10 @@ view: fact_contracts {
     description: "Tier value captured in the sfdc.CS_Customer_Tier__c field"
   }
 
-  dimension: csm {
+  dimension: csm_name {
     group_label: "Salesforce"
     type: string
-    sql: ${TABLE}.csm ;;
+    sql: ${TABLE}.csm_name ;;
     description: "CSM name."
   }
 
@@ -1443,7 +1478,7 @@ view: fact_contracts {
     description: "Country code of the legal entity of the organization with the most active contracts"
   }
 
-  dimension: termination_desciption {
+  dimension: termination_description {
     group_label: "Contract Terminations"
     type: string
     sql: ${TABLE}.termination_description ;;
