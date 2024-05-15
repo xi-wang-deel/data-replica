@@ -1622,6 +1622,12 @@ explore: organization {
     relationship: one_to_many
   }
 
+  join: rpt_product_adoption_date {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${rpt_product_adoption_date.organization_id};;
+    relationship: one_to_many
+  }
+
 }
 
 
