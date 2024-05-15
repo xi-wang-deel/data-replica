@@ -156,6 +156,13 @@ explore: employee_tax_documents {
     fields: [first_approver_profile.email, first_approver_profile.name]
   }
 
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
 }
 
 explore: gross_to_net_payroll_reports {

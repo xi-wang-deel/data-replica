@@ -542,6 +542,13 @@ explore: fact_csat_ratings {
     sql_on: ${profiles.last_organization_id} = ${organization.id} ;;
   }
 
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${organization.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
 }
 
 explore: fact_admin_csat_ratings {
