@@ -945,6 +945,22 @@ view: fact_contracts {
       description: "Category for contract creation date (created in the last 30 days or +30 days ago)"
     }
 
+    dimension_group: start {
+      group_label: "Contract Info"
+      type: time
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      sql: CAST(${TABLE}."START_DATE" AS TIMESTAMP_NTZ) ;;
+      description: "Date of contract start."
+    }
+
   dimension: account_csm_segment {
     group_label: "Salesforce"
     type: string
