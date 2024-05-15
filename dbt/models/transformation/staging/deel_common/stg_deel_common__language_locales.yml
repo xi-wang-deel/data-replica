@@ -1,0 +1,35 @@
+version: 2
+
+models:
+
+  - name: stg_deel_common__language_locales
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing language names and their respective locales 
+
+    columns:
+      - name: language_locale_id
+        description: |
+          {{ doc("stg_deel_common__language_locales__language_locale_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_common__language_locales__is_active") }}
+
+      - name: language
+        description: |
+          {{ doc("stg_deel_common__language_locales__language") }}
+
+      - name: locale
+        description: |
+          {{ doc("stg_deel_common__language_locales__locale") }}
+
+
+
+

@@ -4,7 +4,9 @@
     materialized = 'table',
     schema = 'base',
     tags = ['hourly', 'invoices'],
-) }}
+    snowflake_warehouse = 'TRANSFORMING_S',
+    )
+}}
 
 -- Just select * here since most, if not all, columns are used in this base model
 with invoices as (

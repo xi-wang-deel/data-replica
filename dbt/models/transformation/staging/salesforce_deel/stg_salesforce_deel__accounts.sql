@@ -70,6 +70,10 @@ with final as (
         crunchbase_latest_round_money_raised_in_usd_c as crunchbase_latest_round_money_raised_in_usd,
         crunchbase_number_of_acquisitions_c as crunchbase_number_of_acquisitions,
         enr_employee_count_c as total_workforce,
+        enr_nam_employee_count_c as total_workforce_nam,
+        enr_latam_employee_count_c as total_workforce_latam,
+        enr_emea_employee_count_c as total_workforce_emea,
+        enr_apac_employee_count_c as total_workforce_apac,
 
         -- Booleans
         is_reseller_c as is_reseller,

@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hourly_report_presets
+    description: |
+      Data Owner: Isin Pesch, Contractors
+
+      Slack Channel ID: C0609TD9C6N
+
+      Dev Owner: Aliaksei Shytkin, Contracts Core Team
+
+      Staging model storing contract and work statement specific settings for multiple rates.
+
+    columns:
+      - name: hourly_report_preset_id
+        description: |
+          {{ doc("deel_public__hourly_report_presets__hourly_report_preset_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public__hourly_report_presets__public_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public__hourly_report_presets__contract_id") }}
+
+      - name: work_statement_id
+        description: |
+          {{ doc("deel_public__hourly_report_presets__work_statement_id") }}
+
+      - name: hourly_report_root_preset_id
+        description: |
+          {{ doc("deel_public__hourly_report_presets__hourly_report_root_preset_id") }}
+
+      - name: title
+        description: |
+          {{ doc("deel_public__hourly_report_presets__title") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public__hourly_report_presets__description") }}
+
+      - name: attachment_key
+        description: |
+          {{ doc("deel_public__hourly_report_presets__attachment_key") }}
+
+      - name: attachment_filename
+        description: |
+          {{ doc("deel_public__hourly_report_presets__attachment_filename") }}
+
+      - name: rate
+        description: |
+          {{ doc("deel_public__hourly_report_presets__rate") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__hourly_report_presets__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public__hourly_report_presets__updated_at") }}
+
+      - name: attachment_updated_at
+        description: |
+          {{ doc("deel_public__hourly_report_presets__attachment_updated_at") }}

@@ -20,6 +20,7 @@ with final as (
         requester_id,
         ex_assignee_id,
         eor_contract_id,
+        contract_id,
         old_termination_id,
         xstate_template_id,
         resignation_template_id,

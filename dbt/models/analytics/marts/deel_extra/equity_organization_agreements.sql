@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_extra',
-    tags = ['daily'],
+    tags = ['hourly'],
 ) }}
 
 with final as (
@@ -29,9 +29,17 @@ with final as (
 
         -- Booleans
         hris.is_equity_enabled_eor_profile,
+        eeo.is_enabled_as_deel_grant,
+        eeo.is_enabled_as_direct_grant,
 
         -- Numbers
         eoa.price_per_eor,
+
+        -- Dates
+        eeo.enabled_as_direct_grant_date,
+        eeo.disabled_as_direct_grant_date,
+        eeo.enabled_as_deel_grant_date,
+        eeo.disabled_as_deel_grant_date,
 
         -- Timestamps
         eoa.created_at,
@@ -44,6 +52,8 @@ with final as (
             on eoa.equity_organization_agreement_id = eoahp.equity_organization_agreement_id
         left join {{ ref('int_deel_hr__hris_profiles') }} as hris
             on eoahp.hris_profile_id = hris.hris_profile_id
+        left join {{ ref('stg_deel_public__equity_enabled_organizations') }} as eeo
+            on eoa.organization_id = eeo.organization_id
 )
 
 select *

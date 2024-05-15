@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__eor_employee_agreement_template_details
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing details on templates for EOR Employee Agreements
+
+    columns:
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_employee_agreement_template_details__template_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: deel_entity_id
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_employee_agreement_template_details__deel_entity_id") }}
+
+      - name: is_auto_send_out_enabled
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_employee_agreement_template_details__is_auto_send_out_enabled") }}

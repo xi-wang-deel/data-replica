@@ -40,6 +40,7 @@ with final as (
         -- Timestamps
         effective_from,
         creation_date as created_at,
+        _fivetran_synced as updated_at,
         last_date_of_work,
         desired_end_date
 

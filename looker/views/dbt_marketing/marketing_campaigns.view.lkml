@@ -107,15 +107,23 @@ view: marketing_campaigns {
     sql: ${TABLE}."VENDOR" ;;
   }
 
+  dimension: campaign_name_product {
+    label: "Campaign Name: Product"
+    hidden: no
+    type: string
+    sql: case when lower(replace(${campaign_name},'_','-')) like any ('%gmobil%','%mobility%') then 'mobility'
+          when lower(replace(${campaign_name},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'ic'
+            when lower(replace(${campaign_name},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'eor'
+              when lower(replace(${campaign_name},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'hris'
+                when lower(replace(${campaign_name},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'peo / usp'
+              when lower(replace(${campaign_name},'_','-')) like any ('%compliance%','%legal%','%-lc-%','%lc-rtgall%') then 'compliance'
+            when lower(replace(${campaign_name},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'gp'
+          else 'general' end;;
+  }
+
   dimension_group: campaign_created {
     type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."CREATED_AT" ;;
@@ -123,13 +131,7 @@ view: marketing_campaigns {
 
   dimension_group: campaign_last_seen {
     type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."LAST_SEEN_AT" ;;

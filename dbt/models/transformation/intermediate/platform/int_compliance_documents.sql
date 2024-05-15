@@ -61,18 +61,18 @@ with contract_files as (
 
 latest_created_contract_per_contractor as (
     select
-        coalesce(employee_profile_id, contractor_profile_id) as profile_id,
+        worker_profile_id as profile_id,
         contract_id,
         contract_type,
         contract_type_group,
         contract_type_main,
-        rank() over (partition by employee_profile_id order by created_at desc) as latest_created
+        rank() over (partition by worker_profile_id order by created_at desc) as latest_created
     from {{ ref('int_contracts') }}
 ),
 
 profile_related_info as (
     select
-        coalesce(c.employee_profile_id, c.contractor_profile_id) as profile_id,
+        c.worker_profile_id as profile_id,
         max(case when f.is_submitted = true then true end) as is_submitted_on_platform,
         max(case when f.custom_fillable_document_id is not null then true end) as is_custom_fillable_document
     from {{ ref('int_contracts') }} as c

@@ -24,6 +24,7 @@ with final as (
         tos_version,
         approval_type,
         advance_amount_bucket,
+        origin,
         out_of_limit_bucket,
         created_date_category,
         custom_status,

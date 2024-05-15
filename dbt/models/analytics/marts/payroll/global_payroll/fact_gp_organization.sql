@@ -84,21 +84,19 @@ gainsight_projects as (
 --1st regular gp cycles
 first_regular_cycles as (
     select
-        le.organization_id,
+        pc.organization_id,
         pc.cycle_start_date as first_regular_cycle_start_date,
         count(distinct pc.payroll_legal_entity_id) as count_gp_entity_onboarded,
         sum(pc.g2n_total_employees) as count_gp_employees_onboarded
-    from analytics.dbt_payroll.fact_payroll_cycles as pc
-        left join analytics.dbt_postgres_rds.dim_legal_entity as le
-            on pc.payroll_legal_entity_id = le.legal_entity_id
+    from {{ ref('fact_payroll_cycles') }} as pc
     where
         pc.payroll_event_type = 'REGULAR'
         and pc.experience_type = 'GP'
         --removes future regular cycles
-        and pc.cycle_end_date <= current_date
+        and pc.cycle_start_date <= current_date
     group by all
     -- gets first regular cycle: rank to capture where multiple entities onboarded
-    qualify rank() over (partition by le.organization_id order by pc.cycle_start_date asc) = 1
+    qualify rank() over (partition by pc.organization_id order by pc.cycle_start_date asc) = 1
 ),
 
 final as (

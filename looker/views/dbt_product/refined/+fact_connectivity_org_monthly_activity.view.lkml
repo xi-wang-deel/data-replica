@@ -46,7 +46,7 @@ view: +fact_connectivity_org_monthly_activity {
 
   dimension: has_adopted_calendar {
      type: yesno
-     sql: contains(${product_category},"calendar") ;;
+     sql: contains(${product_category},'calendar') ;;
      group_label: "product category flags"
      description: "yes if organization has adopted calendar as product category"
  }

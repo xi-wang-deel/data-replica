@@ -1,0 +1,61 @@
+--zendesk_support_deel__events_history.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
+) }}
+
+with final as (
+    select
+        -- IDs
+        event_history_unique_id,
+        ticket_id,
+        author_user_id,
+        event_assigned_agent_id,
+
+        -- Strings
+        event_category,
+        event_starting_name,
+        event_starting_value_name,
+        event_ending_name,
+        event_ending_value_name,
+        author_name,
+        author_role,
+        event_group_assigned,
+        event_status,
+        case
+            when is_event_category_first_activity = true then concat('initial ', event_starting_name)
+            when
+                is_event_category_first_activity = false
+                and is_event_category_last_activity = false
+                then concat(event_starting_name, ' update')
+            when is_event_category_last_activity = true then concat('last ', event_starting_name)
+        end as event_subcategory,
+
+        -- Numerics
+        event_category_activity_rank,
+        event_duration_in_seconds,
+        response_time_in_seconds,
+
+        -- Booleans
+        is_event_category_first_activity,
+        is_event_category_last_activity,
+
+        -- Dates
+
+        -- Timestamps
+        event_started_at,
+        event_ended_at,
+        response_at
+
+        -- Semi-structured data
+
+    from
+        {{ ref('int_zendesk_support_deel__events_history') }}
+)
+
+select *
+from
+    final

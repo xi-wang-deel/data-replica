@@ -47,7 +47,10 @@ conversation_messages as (
         count(distinct iff(message_direction = 'inbound', message_id, null)) over (partition by conversation_id) as inbound_message_count,
         count(distinct iff(message_direction = 'outbound', message_id, null)) over (partition by conversation_id) as outbound_message_count,
         max(message_type) over (partition by conversation_id) as message_type,
-        max(message_created_at) over (partition by conversation_id) as last_message_created_at
+        max(message_created_at) over (partition by conversation_id) as last_message_created_at,
+        listagg(distinct onboarding_case_visa_type, ', ') within group (order by onboarding_case_visa_type)
+            over (partition by conversation_id)
+            as visa_types
 
     from
         messages
@@ -78,9 +81,11 @@ final as (
         c.conversation_recipient,
         c.conversation_status,
         c.conversation_subject,
-        c.conversation_inbox_names,
-        c.conversation_inbox_sender_accounts,
-        c.conversation_tag_names,
+        c.conversation_subject_type,
+        nullif(c.conversation_inbox_names, '') as conversation_inbox_names,
+        nullif(c.conversation_inbox_sender_accounts, '') as conversation_inbox_sender_accounts,
+        nullif(c.conversation_tag_names, '') as conversation_tag_names,
+        nullif(cm.visa_types, '') as visa_types,
         c.inbox_type,
         cm.first_message_direction as conversation_initiation_direction,
         cm.last_message_direction,

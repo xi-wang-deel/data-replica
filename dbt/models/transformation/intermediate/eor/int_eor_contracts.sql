@@ -115,26 +115,6 @@ employee_cost_country as (
     qualify row_number() over (partition by country_code order by updated_at desc) = 1 -- workaround for a bug where there can be two active country_codes
 ),
 
-msa_details as (
-    select
-        cad.eor_contract_id,
-        ad.addon_id,
-        ad.template_name as msa_template_name,
-        ad.attachment is not null as msa_has_attachment,
-        ad.effective_date as msa_effective_date,
-        ad.deel_signed_at as msa_deel_signed_at,
-        ad.client_signed_at as msa_client_signed_at,
-        ad.template_name in ('deel_shield_msa', 'deel_msa_v202208') as is_offboarding_fee_required
-    from {{ ref('stg_deel_public_eor__eor_contract_addons') }} as cad
-        left join {{ ref('stg_deel_public_eor__eor_addons') }} as ad
-            on cad.addon_id = ad.addon_id
-    where
-        ad.addon_type = 'MSA'
-        and ad.deleted_at is null
-    qualify
-        row_number() over (partition by cad.eor_contract_id order by ad.effective_date desc) = 1
-),
-
 termination_end_date as (
     select
         eor_contract_id,
@@ -178,7 +158,8 @@ pivoted_onboarding_steps as (
         max(case when name = 'sign_contract' then status end) as step_sign_contract,
         max(case when name = 'sign_up' then status end) as step_sign_up,
         min(case when name = 'sign_up' and status = 'done' then created_at end) as step_signup_at,
-        max(case when name = 'signing_bonus' then status end) as step_signing_bonus
+        max(case when name = 'signing_bonus' then status end) as step_signing_bonus,
+        max(case when name = 'verify_your_identity' then status end) as step_verify_your_identity
     from {{ ref('stg_deel_public__employee_onboarding_steps') }}
     group by 1
 ),
@@ -624,6 +605,7 @@ final as (
         pos.step_sign_up,
         pos.step_signup_at,
         pos.step_signing_bonus,
+        pos.step_verify_your_identity,
 
         -- Adjustment Requests
         iff(eoradj.adjustments_needing_approval > 0, true, false) as has_adjs_to_approve,
@@ -776,7 +758,11 @@ final as (
 
         -- Fixed Allowance Fields
         ma.total_monthly_allowance,
-        ma.total_non_recurring_allowance
+        ma.total_non_recurring_allowance,
+
+        -- Boolean: Is the EOR Contract probably a fake/test quote?
+        coalesce(not is_fully_countersigned and (fake.is_probable_fake_contract or fake.is_manually_reviewed_fake_contract), false)
+            as is_probable_fake_quote
 
     from
         -- Primary Joins
@@ -809,8 +795,8 @@ final as (
             on ec.employment_country = ecc.country_code
         left join contract_action_events as cae
             on ec.contract_id = cae.contract_id
-        left join msa_details as msa
-            on ec.eor_contract_id = msa.eor_contract_id
+        left join {{ ref('int_contract_msa') }} as msa
+            on ec.contract_id = msa.contract_id
         left join conversion_for_pricing_amount as cfpa
             on c.currency = cfpa.to_currency
         left join grouped_deposits as ed
@@ -871,9 +857,10 @@ final as (
                 and trim(es.scope) = scopes.content
         left join monthly_allowances as ma
             on es.eor_sow_id = ma.eor_sow_id
+        left join {{ ref('int_fake_contracts') }} as fake
+            on ec.contract_id = fake.contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
-
 )
 
 -- Order columns by type
@@ -948,6 +935,7 @@ select
     step_sign_contract,
     step_sign_up,
     step_signing_bonus,
+    step_verify_your_identity,
     proof_of_work_status,
     severance_accrual_status,
     hiring_objective,
@@ -1051,6 +1039,7 @@ select
     was_job_title_or_scope_edited_by_deel_employee,
     is_early_invoice_in_contract_currency,
     is_job_scope_and_title_from_template,
+    is_probable_fake_quote,
 
     -- Dates
     contract_effective_date,

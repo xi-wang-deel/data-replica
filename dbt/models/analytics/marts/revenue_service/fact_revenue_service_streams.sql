@@ -30,8 +30,8 @@ with final as (
         --JSON
 
     from
-        {{ ref('stg_deel_revenue__revenue_streams') }} as rs
-        left join {{ ref('stg_deel_revenue__revenue_categories') }} as rc
+        {{ ref('stg_deel_revenue__revenue_service_streams') }} as rs
+        left join {{ ref('stg_deel_revenue__revenue_service_categories') }} as rc
             on rc.revenue_stream_category_id = rs.revenue_stream_category_id
 )
 

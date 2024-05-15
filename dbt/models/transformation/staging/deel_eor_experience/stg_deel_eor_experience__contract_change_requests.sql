@@ -22,6 +22,7 @@ with final as (
 
         -- Strings
         client_confirm_signature,
+        note_to_employee,
 
         -- Timestamps
         created_at,

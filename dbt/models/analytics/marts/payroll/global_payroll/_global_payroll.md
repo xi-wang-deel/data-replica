@@ -449,3 +449,99 @@ Date when the legal entity created the payroll document
 {% docs fact_gp_employments_activity__start_effective_date %}
 "Start date of the contract. A contract may have a payroll days after its effective date and therefore not be considered active by this model on these days"
 {% enddocs %}
+
+# dim_gp_report_template_rows
+
+{% docs dim_gp_report_template_rows__organization_id %}
+Reference to organization model
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__payroll_legal_entity_id %}
+Reference for entity model
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__payroll_report_column_id %}
+Reference to payroll report column model
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__payroll_report_item_template_id %}
+Table PK. Identify the payroll report template
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__payroll_report_item_template_row_id %}
+Table PK
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__column_name %}
+Column name in the template payroll report template file
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__header_position %}
+Identify the position of the template header
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__header_rows %}
+""
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__is_template_row_deleted %}
+TRUE if the record was deleted in data source
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__is_templated_deleted %}
+TRUE if the record was deleted in data source
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__legal_entity_name %}
+Legal entity name
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__number_separator %}
+Template separator in the csv file
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__organization_name %}
+Organization name
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__should_not_map %}
+TRUE if the record should not be mapped to the G2N report
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__template_name %}
+Name of the template to be downloaded
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__template_created_at %}
+Template creation date
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__template_row_created_at %}
+Template last update date
+{% enddocs %}
+
+{% docs dim_gp_report_template_rows__template_deleted_at %}
+Template deletion date
+{% enddocs %}
+
+# fact_gp_payroll_event_bulk_update
+
+{% docs fact_gp_payroll_event_bulk_update__payroll_event_bulk_update_log_id %}
+Table PK
+{% enddocs %}
+
+{% docs fact_gp_payroll_event_bulk_update__payroll_event_id %}
+Reference to payroll event model
+{% enddocs %}
+
+{% docs fact_gp_payroll_event_bulk_update__file_name_uploaded %}
+Name of the file uploaded in the payroll report bulk edit flow
+{% enddocs %}
+
+{% docs fact_gp_payroll_event_bulk_update__uploader_id %}
+Client user ID
+{% enddocs %}
+
+{% docs fact_gp_payroll_event_bulk_update__created_at %}
+Timestamp of when the payroll report volume was uploaded by the client
+{% enddocs %}

@@ -10,6 +10,7 @@ include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_revops/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_product/fact_admin_tags.view.lkml"
 
 ##############
 #---ACCESS---#
@@ -59,6 +60,15 @@ explore: fact_organization_activity {
     relationship: one_to_many
     sql_on: ${legal_entity.organization_id} = ${fact_organization_activity.organization_id}
       and ${legal_entity.created_at_month} <= ${fact_organization_activity.activity_month};;
+  }
+
+  join: fact_admin_tags {
+    view_label: "Admin Tags"
+    from: fact_admin_tags
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_organization_activity.organization_id} = ${fact_admin_tags.organization_id} ;;
+
   }
 
 }

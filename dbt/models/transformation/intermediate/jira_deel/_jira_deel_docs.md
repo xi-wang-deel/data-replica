@@ -1,19 +1,133 @@
-# int_jira_deel_changelogs
+# base_jira_deel_field_history
 
-{% docs int_jira_deel_changelogs__field_misc_name %}
-Dimension coalescing value names for all other miscellaneous fields that have a dedicated table
+{% docs base_jira_deel_field_history__unique_pk_id %}
+Primary Key for Changelogs Model.
 {% enddocs %}
 
+{% docs base_jira_deel_field_history__build_source %}
+Indicates if record was built in full refresh or in incremental run.
+{% enddocs %}
 
-# int_jira_deel_issues
+# base_jira_deel__customfields
+This table stores manual mappings automatized through a macro ingested from this link: https://docs.google.com/spreadsheets/d/1seJv660TuglDcnmOLxmA8eMAImec6aWqapBXu1JwI30/edit#gid=563289971
+All details for the mappings are stored and explained in the gsheet.
 
-{% docs int_jira_deel_issues__user_group_dev %}
+# base_jira_deel__issues
+
+{% docs base_jira_deel_issues__is_user_group_dev %}
 Indicates if user is in DEV user group
 {% enddocs %}
 
-{% docs int_jira_deel_issues__is_reporter_employee_experience %}
+{% docs base_jira_deel_issues__is_reporter_employee_experience %}
 True if user is in HRX group
 {% enddocs %}
+
+{% docs base_jira_deel_issues__labels_array %}
+Service Desk:  Array with all Labels -
+Source: JIRA  - labels aggregated in an array in issue_multiselect_history - 
+Business Owner: .
+{% enddocs %}
+
+{% docs base_jira_deel_issues__tpt_breached_at %}
+Service Desk:  Timestamp when label TPT_Breached is inserted -
+Source: JIRA  - Timestamp when label TPT_Breached is inserted in issue_multiselect_history - 
+Business Owner: Mateus Meneghini.
+{% enddocs %}
+
+{% docs base_jira_deel_issues__pending_requestor_breached_at %}
+Service Desk:  Timestamp when label Pending_Requestor_Breached is inserted -
+Source: JIRA  - Timestamp when label Pending_Requestor_Breached is inserted in issue_multiselect_history - 
+Business Owner: Mateus Meneghini.
+{% enddocs %}
+
+{% docs base_jira_deel_issues__l3_breached_at %}
+Service Desk:  Timestamp when label l3-sla-breached is inserted -
+Source: JIRA  - Timestamp when label l3-sla-breached is inserted in issue_multiselect_history - 
+Business Owner: Mateus Meneghini.
+{% enddocs %}
+
+{% docs base_jira_deel_issues__first_sprint_added_time %}
+Service Desk:  The first time an issue was added to a sprint -
+Source: JIRA  -1st customfield_10020 time in issue_multiselect_history - 
+Business Owner: .
+{% enddocs %}
+
+# int_jira_deel__events_history
+
+{% docs int_jira_deel_events_history__event_category %}
+Category to identify the event tracked
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_type %}
+Type of event within each category.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__author_name %}
+The name of the user who triggered the event.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_starting_name %}
+The name or type of event we are tracking. An events can be a simple field change like for e.g: (status change, assignment change) or can track custom events like for e.g: (Hanlding).
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_starting_value_name %}
+The value associated with the event. Useful specially for custom events to identify the nature of the starting event.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_ending_name %}
+The event type associated with the subsequent event.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_ending_value_raw %}
+The value associated with the subsequent event.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_ending_value_name %}
+The Event Name associated with the subsequent event.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__event_status %}
+The status of the JIRA issue for the event.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__event_assignee %}
+The assignee of the JIRA issue for the event.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__event_category_activity_sequence_order %}
+Specifies the chronological order within an Event Category, based on the time the subevent took place in the Category.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__is_event_category_first_activity %}
+Returns True if the event marks the initial occurrence within its category for the associated JIRA ticket.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__is_event_category_last_activity %}
+Returns True if the event marks the last occurrence within its category for the associated JIRA ticket.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_started_at %}
+The timestamp when the event started.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__event_ended_at %}
+The timestamp when the event ended.
+{% enddocs %}
+
+{% docs int_jira_deel_events_history__response_time_at %}
+The timestamp when the response was submitted within each event.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__event_duration_in_seconds %}
+The duration of the event in seconds. Time between event_started_at & event_ended_at.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__response_time_in_seconds %}
+The response time (duration between event initiation and response initiation) in seconds.
+{% enddocs %} 
+
+
+# int_jira_deel_issues
 
 {% docs int_jira_deel_issues__created_date_category %}
 Custom category that classifies an issue by: Creation Date for the last 30days or 30 days +.
@@ -25,6 +139,13 @@ Custom calculation for unresolved issues: days between creation until now.
 
 {% docs int_jira_deel_issues__hours_to_resolution %}
 Custom calculation for resolved issues: hours between creation until resolved.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__oshd_level %}
+OSHD SD: Indicates the Level of the OSHD request. -
+label: OSHD Level
+Source: JIRA customfield_14152 -
+Business Owner: deniz.kilinc@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__oshd_subcategory %}
@@ -384,6 +505,13 @@ GTM Project: Release impact scale -
 label: Release impact scale
 Source: JIRA customfield_14604 -
 Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__number_of_questions_processed %}
+RSD Project: Number of Questions Processed -
+label: Number of Questions Processed
+Source: JIRA customfield_14708 -
+Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__gm_contract_id %}
@@ -753,7 +881,7 @@ Business Owner: Jaafar Al Tell.
 {% docs int_jira_deel_issues__pf_product_vertical %}
 Product Feedback Project: Product Vertical -
 label: Product Vertical - 
-Source: JIRA  -customfield_12732 - 
+Source: JIRA  -customfield_12732 & customfield_14682 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
@@ -1147,6 +1275,13 @@ Source: JIRA  -customfield_13706 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__opsf_account_owner_email %}
+POST OPS Feedback Project: Account Owner/Manager -
+label: Account Owner/Manager - 
+Source: JIRA  -customfield_13706 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__opsf_vitally_note_link %}
 POST OPS Feedback Project: Vitally Note Link -
 label: Vitally Note Link - 
@@ -1390,7 +1525,161 @@ POST OPS Feedback Project: Company Trust Rating -
 label: Company Trust Rating - 
 Source: JIRA  -customfield_14251 - 
 Business Owner: Jaafar Al Tell.
-{% enddocs %} 
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_clear_explanation %}
+POST OPS Feedback Project: OpsX QA - Clear Explanation -
+label: OpsX QA - Clear Explanation - 
+Source: JIRA  -customfield_14537 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_expectations %}
+POST OPS Feedback Project: OpsX QA - Expectations -
+label: OpsX QA - Expectations - 
+Source: JIRA  -customfield_14488 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_empathy %}
+POST OPS Feedback Project: OpsX QA - Empathy -
+label: OpsX QA - Empathy - 
+Source: JIRA  -customfield_14489 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_tone_of_voice %}
+POST OPS Feedback Project: OpsX QA - Tone of Voice -
+label: OpsX QA - EmpatTone of Voice - 
+Source: JIRA  -customfield_14490 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_record_keeping %}
+POST OPS Feedback Project: OpsX QA - Record Keeping -
+label: OpsX QA - Record Keeping - 
+Source: JIRA  -customfield_14491 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_broken_process %}
+POST OPS Feedback Project: OpsX QA - Broken Process -
+label: OpsX QA - Broken Process - 
+Source: JIRA  -customfield_14492 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_severity_impact %}
+POST OPS Feedback Project: OpsX QA - Severity / Impact -
+label: OpsX QA - Severity / Impact - 
+Source: JIRA  -customfield_14493 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_remedial_action_required %}
+POST OPS Feedback Project: OpsX QA - Remedial Action -
+label: OpsX QA - Remedial Action - 
+Source: JIRA  -customfield_14494 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_employee_profile %}
+POST OPS Feedback Project: OpsX QA - Employee Profile -
+label: OpsX QA - Employee Profile - 
+Source: JIRA  -customfield_14585 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_completed_on_time %}
+POST OPS Feedback Project: OpsX QA - Completed on time -
+label: OpsX QA - Completed on time - 
+Source: JIRA  -customfield_14586 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_activity_link %}
+POST OPS Feedback Project: OpsX QA - Activity link -
+label: OpsX QA - Activity link - 
+Source: JIRA  -customfield_14587 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_activity_on_time %}
+POST OPS Feedback Project: OpsX QA - Activity on time -
+label: OpsX QA - Activity on time - 
+Source: JIRA  -customfield_14588 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_activity_logged %}
+POST OPS Feedback Project: OpsX QA - Activity logged -
+label: OpsX QA - Activity logged - 
+Source: JIRA  -customfield_14589 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_gp_pitched %}
+POST OPS Feedback Project: OpsX QA - GP pitched -
+label: OpsX QA - GP pitched - 
+Source: JIRA  -customfield_14590 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_obm_deck_filled %}
+POST OPS Feedback Project: OpsX QA - OBM deck filled -
+label: OpsX QA - OBM deck filled - 
+Source: JIRA  -customfield_14591 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_go_live_date_admin_date %}
+POST OPS Feedback Project: OpsX QA - Go-live date + admin date -
+label: OpsX QA - Go-live date + admin date - 
+Source: JIRA  -customfield_14592 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_date_pushed_activity_logged %}
+POST OPS Feedback Project: OpsX QA - Date pushed activity logged -
+label: OpsX QA - Date pushed activity logged - 
+Source: JIRA  -customfield_14593 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_submission_type %}
+POST OPS Feedback Project: OpsX QA - Submission Type -
+label: OpsX QA - Submission Type - 
+Source: JIRA  -customfield_14608 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_free_form_question %}
+POST OPS Feedback Project: OpsX QA - Free Form Question -
+label: OpsX QA - Free Form Question - 
+Source: JIRA  -customfield_11187 - 
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_score %}
+POST OPS Feedback Project: OpsX QA - Score -
+label: OpsX QA - Score -
+Source: JIRA  -customfield_14699 -
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_client_id %}
+POST OPS Feedback Project: OpsX QA - Client ID -
+label: OpsX QA - Client ID -
+Source: JIRA  -customfield_14617 -
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__opsxqa_employee_id %}
+POST OPS Feedback Project: OpsX QA - Employee ID -
+label: OpsX QA - Employee ID -
+Source: JIRA  -customfield_14618 -
+Business Owner: erica.hoffman@deel.com.
+{% enddocs %}
 
 {% docs int_jira_deel_issues__psd_payroll_root_cause %}
 PSD Payroll Service Desk: Payroll Root Cause -
@@ -2365,6 +2654,13 @@ Source: JIRA  - 'customfield_10919', 'customfield_10920' -
 Business Owner: jaafar.altell@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__embedded_payroll_root_cause %}
+Service Desk: Embedded Payroll Root Cause - 
+label: Embedded Payroll Root Cause
+Source: JIRA  - 'customfield_147230' - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
 Source: JIRA  -customfield_13517- 
@@ -2511,18 +2807,6 @@ Source: JIRA  -User who selected the last Status in int_jira_deel_changelogs -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_deel_issues__first_sprint_added_time %}
-Service Desk:  The first time an issue was added to a sprint -
-Source: JIRA  -1st customfield_10020 time in issue_multiselect_history - 
-Business Owner: .
-{% enddocs %}
-
-{% docs int_jira_deel_issues__labels_array %}
-Service Desk:  Array with all Labels -
-Source: JIRA  - labels aggregated in an array in issue_multiselect_history - 
-Business Owner: .
-{% enddocs %}
-
 {% docs int_jira_deel_issues__is_l3_escalated %}
 Service Desk:  Yes if is escalated-l3 inside JIRA (Issue has tag escalated-l3) -
 Source: JIRA  - label escalated-l3 in issue_multiselect_history - 
@@ -2655,24 +2939,6 @@ Source: JIRA  - Last Comments after coalesce(rs.last_reopening, ji.created_at) -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_deel_issues__tpt_breached_at %}
-Service Desk:  Timestamp when label TPT_Breached is inserted -
-Source: JIRA  - Timestamp when label TPT_Breached is inserted in issue_multiselect_history - 
-Business Owner: Mateus Meneghini.
-{% enddocs %}
-
-{% docs int_jira_deel_issues__pending_requestor_breached_at %}
-Service Desk:  Timestamp when label Pending_Requestor_Breached is inserted -
-Source: JIRA  - Timestamp when label Pending_Requestor_Breached is inserted in issue_multiselect_history - 
-Business Owner: Mateus Meneghini.
-{% enddocs %}
-
-{% docs int_jira_deel_issues__l3_breached_at %}
-Service Desk:  Timestamp when label l3-sla-breached is inserted -
-Source: JIRA  - Timestamp when label l3-sla-breached is inserted in issue_multiselect_history - 
-Business Owner: Mateus Meneghini.
-{% enddocs %}
-
 {% docs int_jira_deel_issues__epic_name %}
 Service Desk:  Combination of Epic Issue Name + Customization to retrieve gaps in JIRA proper usage -
 Source: JIRA  - Many - 
@@ -2772,69 +3038,91 @@ Business Owner: mateus.meneghini@deel.com.
 # int_jira_deel_oshd_tier_mapping
 
 {% docs int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_team %}
+Fintech and Connectivity Team linked to the OSHD TIER Mapping.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_oshd_tier %}
+OSHD Tier Mapping for Fintech and Connectivity Team, indicating the severity and impact level of related issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__payin_oshd_tier %}
+OSHD Tier Mapping for Pay-in related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__payin_oshd_tier_3 %}
+OSHD Tier Mapping for Pay-in related JIRA Issues with a higher severity level, indicating potential critical issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__payouts_contractors_oshd_tier %}
+OSHD Tier Mapping for Payouts to Contractors, categorizing the related JIRA Issues based on their impact and severity.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__payouts_eor_gp_payouts_oshd_tier %}
+OSHD Tier Mapping for Payouts to EOR and GP Payouts, indicating the severity and impact level of related issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__payout_oshd_tier_3 %}
+OSHD Tier Mapping for Payout related JIRA Issues with a higher severity level, indicating potential critical issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier %}
+OSHD Tier Mapping for Deel Advance related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier %}
+OSHD Tier Mapping for Deel Card related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier_3 %}
+OSHD Tier Mapping for Deel Advance related JIRA Issues with a higher severity level, indicating potential critical issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier_3 %}
+OSHD Tier Mapping for Deel Card related JIRA Issues with a higher severity level, indicating potential critical issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__deel_undefined_card_and_advance_oshd_tier_3 %}
+OSHD Tier Mapping for undefined Deel Card and Advance related JIRA Issues with a higher severity level, indicating potential critical issues.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__onboarding_oshd_tier %}
+OSHD Tier Mapping for Onboarding related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__platform_oshd_tier %}
+OSHD Tier Mapping for Platform related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__contracts_core_oshd_tier %}
+OSHD Tier Mapping for Core Contracts related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__extra_oshd_tier %}
+OSHD Tier Mapping for Extra JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__shield_oshd_tier %}
+OSHD Tier Mapping for Shield related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__integrations_oshd_tier %}
+OSHD Tier Mapping for Integrations related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__api_oshd_tier %}
+OSHD Tier Mapping for API related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__eor_oshd_tier %}
+OSHD Tier Mapping for EOR related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__documents_oshd_tier %}
+OSHD Tier Mapping for Documents related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 {% docs int_jira_deel_oshd_tier_mapping__verification_oshd_tier %}
+OSHD Tier Mapping for Verification related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
 # int_jira_deel_slas
@@ -2911,6 +3199,10 @@ Sprint start timestamp.
 
 {% docs int_jira_deel_sprints_history__sprint_end_date %}
 Sprint end timestamp.
+{% enddocs %}
+
+{% docs int_jira_deel_sprints_history__sprint_complete_date %}
+Sprint Completiont timestamp.
 {% enddocs %}
 
 {% docs int_jira_deel_sprints_history__sprint_name %}

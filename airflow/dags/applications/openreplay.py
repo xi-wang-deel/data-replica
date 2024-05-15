@@ -1,8 +1,7 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.operators.openreplay import OpenReplayOpperator
 from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -28,16 +27,10 @@ dag = DAG(
 
 extract = OpenReplayOpperator(task_id="fetch_endpoints", dag=dag)
 
-# load = SnowflakeOperator(
-#     task_id="stage_data",
-#     snowflake_conn_id="snowflake_load_conn",
-#     sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
-#     dag=dag,
-# )
-load = CustomSnowflakeOperator(
+load = SnowflakeOperator(
     task_id="stage_data",
-    script_type="xcom",
-    sql="fetch_endpoints",
+    snowflake_conn_id="snowflake_load_conn",
+    sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
     dag=dag,
 )
 

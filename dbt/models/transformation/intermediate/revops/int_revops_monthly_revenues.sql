@@ -17,7 +17,7 @@ with fact_revenues as (
         r.revenue_in_usd
 
     from {{ ref('fact_revenues_base') }} as r
-        left join {{ ref('int_revenue_stream') }} as rs
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on r.revenue_stream_id = rs.revenue_stream_id
     where
         rs.revenue_category in ('EOR', 'Contractor fees', 'Deel shield', 'Premium', 'EOR immigration fees', 'Background Checks Fee', 'PEO Revenues')

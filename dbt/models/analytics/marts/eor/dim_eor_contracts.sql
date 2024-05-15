@@ -47,6 +47,15 @@ terminations as (
     qualify row_number() over (partition by t.eor_contract_id order by t.created_at desc) = 1
 ),
 
+org_first_eor_contract_activity as (
+    select
+        organization_id,
+        min(deel_countersign_ea_at) as org_first_eor_contract_onboarded_at,
+        min(created_at) as org_first_eor_contract_created_at
+    from {{ ref('int_eor_contracts') }}
+    group by 1
+),
+
 final as (
     select
         ec.*,
@@ -57,6 +66,13 @@ final as (
             coalesce(c.current_tags, []),
             coalesce(empc.current_tags, [])
         ) as current_tags,
+        coalesce(c.has_background_check, false) as has_background_check,
+
+        -- Organization-wide Activity Fields
+        org_act.org_first_eor_contract_onboarded_at,
+        coalesce(ec.deel_countersign_ea_at = org_act.org_first_eor_contract_onboarded_at, false) as is_org_first_eor_contract_onboarded,
+        org_act.org_first_eor_contract_created_at,
+        coalesce(ec.created_at = org_act.org_first_eor_contract_created_at, false) as is_org_first_eor_contract_created,
 
         -- Mobility Fields
         mob.has_mobility_revenue,
@@ -152,7 +168,7 @@ final as (
         iff(t.status in ('COMPLETED'), 1, 0) as is_termination_completed,
         iff(t.created_at < ec.end_of_probation_period, true, false) as has_termination_requested_during_probation_period,
         convert_timezone(ec.timezone, t.desired_end_date) as requested_termination_timezone,
-        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id', 'desired_end_date', 'created_at'],
+        {{ dbt_utils.star(from=ref('int_eor_termination_flows'), except=['eor_contract_id', 'contract_id','desired_end_date', 'created_at'],
                           relation_alias = 't', prefix = 'TERMINATION_') }},
 
         -- EOR Tax Reduction Fields
@@ -212,6 +228,8 @@ final as (
             on ec.contract_id = mob.contract_id
         left join benefits_flags as bf
             on ec.contract_id = bf.contract_id
+        left join org_first_eor_contract_activity as org_act
+            on ec.organization_id = org_act.organization_id
 
 )
 

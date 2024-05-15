@@ -20,15 +20,46 @@ view: +satisfaction_rating {
 #{
 
  set: l1_csat_detail {
-   fields: [ticket_id , tickets.created_date, tickets.status, csat_source, tickets.via_channel, tickets.subject, l1_csat_agent_name, l1_csat_score, l1_csat_reason, l1_csat_agent_csat_followup, l1_csat_other_feedback]
+   fields: [ticket_id , tickets.created_date, tickets.status, csat_source, tickets.via_channel, tickets.subject, l1_csat_agent_name, l1_csat_score, csat_answer1, csat_answer2, csat_additional_feedback, is_dsat_remediated_in_followup]
  }
 
  set: l2_csat_detail {
    fields: [
      ticket_id,tickets.created_date, tickets.status, tickets.via_channel, requester.name, tickets.subject, assignee.name, groups.name,
-     l2_csat_score, l2_csat_follow_up_answer, l2_csat_agent_email
+     l2_csat_score, l2_csat_agent_email, csat_answer1, csat_answer2, csat_additional_feedback, is_dsat_remediated_in_followup
    ]
  }
+
+#}
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_l1_inserted_at {
+    group_label: "L1 CSAT"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${l1_csat_inserted_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${l1_csat_inserted_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${l1_csat_inserted_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${l1_csat_inserted_at_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - L1 Inserted At."
+  }
+
 
 #}
 
@@ -101,6 +132,17 @@ view: +satisfaction_rating {
     description: "Flags if L1 CSAT score of 1, 2 or 3"
   }
 
+  dimension: l2_csat_score_categories {
+    group_label: "L2 CSAT"
+    type: number
+    sql: case
+            when ${l2_csat_score} in ('1','2') then 'Negative'
+            when ${l2_csat_score} in ('3') then 'Neutral'
+            when ${l2_csat_score} in ('4','5') then 'Positive'
+            end;;
+    description: "Defines Negative, Neutral & Positive Categories for L2 CSAT"
+  }
+
   dimension: is_l2_csat_score_1_or_2 {
     group_label: "L2 CSAT"
     type: yesno
@@ -153,9 +195,9 @@ view: +satisfaction_rating {
   }
 
   measure: count_l1_csat_responses {
-    type: count
+    type: sum
     group_label: "L1 CSAT"
-    filters: [l1_csat_score: "NOT NULL"]
+    sql: case when ${l1_csat_score} is not null then 1 else 0 end;;
     drill_fields: [l1_csat_detail*]
     description: "Count tickets with CSAT score"
   }
@@ -233,7 +275,7 @@ view: +satisfaction_rating {
     group_label: "L1 CSAT"
     label: "% L1 w/Csat 1 or 2"
     type: number
-    sql: ${count_l1_csat_score_1_or_2}/nullif(${count_l1_csat_responses},0);;
+    sql: ${count_l1_csat_score_1_or_2}/nullif(${count_l1_csat_responses},0) *100;;
     value_format_name: decimal_1
     drill_fields: [l1_csat_detail*]
     description: "Percentage total tickets with CSAT score of 1 or 2"
@@ -243,7 +285,7 @@ view: +satisfaction_rating {
     group_label: "L1 CSAT"
     label: "% L1 w/Csat 3"
     type: number
-    sql: ${count_l1_csat_score_3}/nullif(${count_l1_csat_responses},0) ;;
+    sql: ${count_l1_csat_score_3}/nullif(${count_l1_csat_responses},0) *100;;
     value_format_name: decimal_1
     drill_fields: [l1_csat_detail*]
     description: "Percentage total tickets with CSAT score of 3"
@@ -253,7 +295,7 @@ view: +satisfaction_rating {
     group_label: "L1 CSAT"
     label: "% L1 w/Csat 4 or 5"
     type: number
-    sql: ${count_l1_csat_score_4_or_5}/nullif(${count_l1_csat_responses},0) ;;
+    sql: ${count_l1_csat_score_4_or_5}/nullif(${count_l1_csat_responses},0) *100;;
     value_format_name: decimal_1
     drill_fields: [l1_csat_detail*]
     description: "Percentage total tickets with CSAT score of 4 or 5"
@@ -263,19 +305,18 @@ view: +satisfaction_rating {
     group_label: "L1 CSAT"
     label: "% L1 w/Csat Non-Positive (1,2,3)"
     type: number
-    sql:${count_l1_csat_score_1_2_or_3}/nullif(${count_l1_csat_responses},0) ;;
+    sql:${count_l1_csat_score_1_2_or_3}/nullif(${count_l1_csat_responses},0) *100;;
     value_format_name: decimal_1
     drill_fields: [l1_csat_detail*]
     description: "Percentage total tickets with CSAT score of 1, 2 or 3"
   }
 
-
   measure: count_l2_csat_responses {
-    group_label: "L2 CSAT"
-    type: count
-    filters: [l2_csat_score: "NOT NULL"]
-    drill_fields: [l2_csat_detail*]
-  }
+   group_label: "L2 CSAT"
+   type: sum
+   sql: case when ${l2_csat_score} is not null then 1 else 0 end ;;
+   drill_fields: [l2_csat_detail*]
+ }
 
   measure: avg_l2_csat_score {
     group_label: "L2 CSAT"

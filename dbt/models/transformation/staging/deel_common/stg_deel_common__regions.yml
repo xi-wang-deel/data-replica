@@ -1,0 +1,33 @@
+version: 2
+
+models:
+
+  - name: stg_deel_common__regions
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table for storing all regions/states/provinces
+
+    columns:
+      - name: region_id
+        description: |
+          {{ doc("stg_deel_common__regions__region_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_common__regions__country_code") }}
+
+      - name: region_code
+        description: |
+          {{ doc("stg_deel_common__regions__region_code") }}
+
+      - name: region_name
+        description: |
+          {{ doc("stg_deel_common__regions__region_name") }}
+
+

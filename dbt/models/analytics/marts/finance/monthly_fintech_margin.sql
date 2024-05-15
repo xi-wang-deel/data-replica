@@ -24,7 +24,50 @@ with payout as (
     from {{ ref('contractor_withdrawals_fintech_margin') }}
     where
         not is_deel_card
-        and tms_provider_name != 'coinbase'
+        and tms_provider_name not in ('coinbase', 'paysend')
+    group by 1, 2
+),
+
+paysend_contractor_withdrawal as (
+    select
+        c.withdrawal_paid_at,
+        c.tms_provider_name,
+        c.fintech_revenue_usd,
+        c.fintech_margin_usd,
+        c.payout_exchange_fixed_revenue_usd,
+        c.initial_withdrawal_currency,
+        c.final_withdrawal_currency,
+        c.final_withdrawal_amount_usd,
+        c.transaction_id,
+        case
+            when
+                c.tms_provider_name = 'paysend' and c.cashout_currency = 'USD' and c.tms_transaction_date < '2023-05-01'
+                then 0.01 * c.total_cashout_usd
+            when
+                c.tms_provider_name = 'paysend' and c.cashout_currency = 'USD' and c.tms_transaction_date >= '2023-05-01'
+                then least(0.01 * c.total_cashout_usd, 6)
+        end as paysend_tms_provider_fixed_fee_usd,
+        c.fintech_cost_usd
+
+    from {{ ref('contractor_withdrawals_fintech_margin') }} as c
+    where
+        not c.is_deel_card
+        and c.tms_provider_name = 'paysend'
+),
+
+payout_paysend as (
+    select
+        date_trunc('month', withdrawal_paid_at) as month,
+        tms_provider_name as provider,
+        round(sum(final_withdrawal_amount_usd), 2) as total_volumes_usd,
+        round(sum(fintech_revenue_usd), 2) as revenue_usd,
+        round(sum(fintech_cost_usd + paysend_tms_provider_fixed_fee_usd), 2) as cost_usd,
+        round(sum(fintech_margin_usd - paysend_tms_provider_fixed_fee_usd), 2) as margin_usd,
+        round(sum(payout_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
+        round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
+        count(distinct transaction_id) as count_transactions,
+        false as is_not_paid_revenue
+    from paysend_contractor_withdrawal
     group by 1, 2
 ),
 
@@ -125,7 +168,8 @@ base_payin as (
         payin_provider_fixed_revenue_usd,
         currency,
         payment_currency,
-        payment_amount_usd
+        payment_amount_usd,
+        shield_invoice_paid_at
     from {{ ref('fintech__margin_payin') }}
     qualify
         row_number() over (partition by invoice_id order by paid_at desc) = 1
@@ -136,12 +180,29 @@ payin as (
         date_trunc('month', paid_at) as month,
         provider as provider,
         round(sum(payment_amount_usd), 2) as total_volumes_usd,
-        round(sum(fintech_revenue_usd + coalesce(fintech_fx_shield_revenue_usd, 0) - coalesce(late_payment_fee_revenue_usd, 0)), 2) as revenue_usd,
+        round(sum(fintech_revenue_usd - coalesce(late_payment_fee_revenue_usd, 0)), 2) as revenue_usd,
         round(sum(tms_fees_usd), 2) as cost_usd,
-        round(sum(fintech_margin_usd + coalesce(fintech_fx_shield_revenue_usd, 0) - coalesce(late_payment_fee_revenue_usd, 0)), 2) as margin_usd,
+        round(sum(fintech_margin_usd - coalesce(late_payment_fee_revenue_usd, 0)), 2) as margin_usd,
         round(sum(payin_provider_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
         round(sum(iff(currency = payment_currency, 0, payment_amount_usd)), 2) as fx_final_usd_amount,
         count(distinct invoice_id) as count_transactions,
+        false as is_not_paid_revenue
+
+    from base_payin
+    group by 1, 2
+),
+
+payin_shield as (
+    select
+        date_trunc('month', shield_invoice_paid_at) as month,
+        provider as provider,
+        round(sum(0), 2) as total_volumes_usd,
+        round(sum(coalesce(fintech_fx_shield_revenue_usd, 0)), 2) as revenue_usd,
+        0 as cost_usd,
+        round(sum(coalesce(fintech_fx_shield_revenue_usd, 0)), 2) as margin_usd,
+        0 as payment_exchange_fixed_revenue_usd,
+        0 as fx_final_usd_amount,
+        0 as count_transactions,
         false as is_not_paid_revenue
 
     from base_payin
@@ -269,6 +330,25 @@ unioned as (
         count_transactions,
         is_not_paid_revenue
 
+    from payout_paysend
+    where month is not null
+
+    union all
+
+    select
+        'payout_margin' as type,
+        'contractor_withdrawals_margin' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
     from payout_coinbase
     where month is not null
 
@@ -326,6 +406,25 @@ unioned as (
         is_not_paid_revenue
 
     from payin
+    where month is not null
+
+    union all
+
+    select
+        'payin_margin' as type,
+        'shield' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
+    from payin_shield
     where month is not null
 
     union all

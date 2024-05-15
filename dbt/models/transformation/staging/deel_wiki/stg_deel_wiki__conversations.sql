@@ -4,32 +4,39 @@
   config(
     materialized = 'view',
     schema = 'deel_wiki',
-    tags = ['daily']
+    tags = ['bi_daily']
   )
 }}
 
 with final as (
+
     select
 
         -- IDs
-        id as conversation_id,
-        organization_id,
-        profile_id,
+        id::varchar as conversation_id,
+        user_ref::varchar as user_id,
+
+        -- internal users mapped to org_id 0
+        iff(lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user'), 0, organization_id)::varchar as organization_id,
+
+        -- no profile_id before 2024-31-0 in the source, filling in with last non-null value
+        last_value(profile_id ignore nulls) over (partition by user_id order by created_at)::varchar as profile_id,
 
         -- Strings
         user_type,
+        lower(user_email) as user_email,
         title,
-        profile_type,
+        nullif(profile_type, 'missing') as profile_type_nullified,
+        last_value(profile_type_nullified ignore nulls) over (partition by user_id order by created_at) as profile_type_filled,
+
         case
             when
                 lower(user_type) in ('deel_user', 'slack_external_user')
-                and (profile_type is null or profile_type = 'client') then 'client'
-
+                and (profile_type_filled is null or profile_type_filled = 'client') then 'client'
+            when lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user') then 'deel_internal'
             when
-                lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user') then 'internal'
-
-            when lower(user_type) = 'deel_user' and profile_type = 'employee' then 'employee'
-
+                lower(user_type) = 'deel_user'
+                and profile_type_filled in ('employee', 'direct_employee', 'peo_employee') then 'worker'
             else 'unknown'
         end as user_category,
 
@@ -40,20 +47,29 @@ with final as (
             else 'app'
         end as channel,
 
+        case
+            when profile_type_filled = 'client' then 'client'
+            when profile_type_filled = 'deel' or user_category = 'deel_internal' then 'deel_internal'
+            when profile_type_filled = 'direct_employee' then 'gp'
+            when profile_type_filled = 'employee' then 'eor'
+            when profile_type_filled = 'peo_employee' then 'peo_employee'
+            else 'unknown'
+        end as worker_type,
+
         -- Numerics
-        user_ref,
-        user_email,
-
         -- Booleans
-
         -- Dates
 
         -- Timestamps
-        created_at
+        created_at::timestamp as created_at
 
     from {{ source('wiki_deel', 'conversations') }}
     where not _fivetran_deleted
+
 )
 
-select *
+select
+    *
+    exclude (profile_type_nullified)
+    rename (profile_type_filled as profile_type)
 from final

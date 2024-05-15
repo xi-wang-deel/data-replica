@@ -572,6 +572,10 @@ is_deel = true or is_affiliate = true
 {% docs deel_public_eor__eors_pay_day %}
 {% enddocs %}
 
+{% docs deel_public_eor__is_employee_agreement_countersign_enabled %}
+Controls the automatic countersignature by Deel on the Employment Agreement docs
+{% enddocs %}
+
 {% docs deel_public_eor_contracts__cancellation_reason %}
 A reason behind contract onboarding cancellation.
 {% enddocs %}
@@ -750,5 +754,10 @@ Names for employee, EOR, Organization, and Legal Entity that are used for valida
 
 {% docs stg_deel_public__eor_quote_validation_logs__expires_at %}
 When the data expires, i.e. is removed from Production data
+{% enddocs %}
+
+# I9 Sections 1
+{% docs stg_deel_public__i9_sections_1__reviewer_id %}
+Unique Identifier of the user who reviewed the document. Links to the user_id.
 {% enddocs %}
 

@@ -14,6 +14,11 @@ dim_country as (
     select * from {{ ref('dim_country') }}
 ),
 
+manual_inputs as (
+    select distinct platform_source
+    from {{ ref('stg_paid_platforms__paid_platforms_manual_inputs') }}
+),
+
 aggregated as (
     select
         attribution.touched_at::date as touched_date,
@@ -23,23 +28,17 @@ aggregated as (
         case
             when
                 attribution.utm_source in (
-                    'facebook', 'linkedin', 'tiktok', 'quora', 'producthunt',
-                    'selectsoftwarereviews', 'shortlister', 'techno-advice', 'peoplemanagingpeople', 'mvf-global'
+                    'facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global'
                 )
-                or attribution.utm_medium in (
-                    'paid-content-syndication', 'paid-lead-buy', 'sponsored-newsletter', 'sponsored-post'
-                )
+                or manual_inputs.platform_source is not null
                 then lower(attribution.utm_content)
         end as utm_content,
         case
             when
                 attribution.utm_source in (
-                    'linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok', 'mvf-global',
-                    'producthunt', 'recruiterslineup', 'selectsoftwarereviews', 'shortlister', 'techno-advice'
+                    'linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok', 'mvf-global'
                 )
-                or attribution.utm_medium in (
-                    'paid-content-syndication', 'paid-lead-buy', 'sponsored-newsletter', 'sponsored-post'
-                )
+                or manual_inputs.platform_source is not null
                 then null
             else dim_country.alpha_2
         end as iso_country_code_2,
@@ -66,13 +65,15 @@ aggregated as (
         attribution
         left join dim_country
             on attribution.prospect_country_name = dim_country.name
+        left join manual_inputs
+            on attribution.utm_source = manual_inputs.platform_source
     where
         attribution.utm_medium in (
             'article', 'ctv', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle',
             'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'print-ad', 'sponsored-newsletter',
             'sponsored-post'
         )
-    {{ dbt_utils.group_by(n=6) }}
+    {{ dbt_utils.group_by(n=6) }} --noqa
 ),
 
 final as (

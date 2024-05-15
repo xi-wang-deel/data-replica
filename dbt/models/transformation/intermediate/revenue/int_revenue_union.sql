@@ -1760,6 +1760,37 @@ with revenue_union as (
     where
         issued_at >= '2024-02-01'
         and global_hr_monthly_fee_usd > 0
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        case
+            when type = 'deel_entity_setup_fee' then 111
+            when type = 'netx_fee' then 112
+        end as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
+        type,
+        currency,
+        miscellaneous_fee_usd as amount_usd,
+        miscellaneous_fee_usd as amount_in_local_currency,
+        fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_miscellaneous_fees') }}
+    where
+        issued_at >= '2024-02-01'
+        and miscellaneous_fee_usd > 0
 ),
 
 profiles_to_split_input as ( -- prevention in case base_profile_team_mapping will have refresh issues
@@ -1886,7 +1917,7 @@ final as (
             on
                 revenue_union.invoice_id = manual_shift.invoice_id
                 and revenue_union.revenue_stream_id = manual_shift.revenue_stream_id
-        left join {{ ref('int_revenue_stream') }} as rs
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on revenue_union.revenue_stream_id = rs.revenue_stream_id
 
     where

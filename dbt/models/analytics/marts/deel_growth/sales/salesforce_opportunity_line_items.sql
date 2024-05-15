@@ -39,6 +39,16 @@ final as (
         oli.order_form_minimum_payment,
         oli.order_form_duration,
 
+        -- Booleans
+        rank() over (
+            partition by oli.opportunity_id, oli.product_code
+            order by date_trunc('year', oli.order_form_start_date)
+        ) = 1 as is_first_start_year,
+        rank() over (
+            partition by oli.opportunity_id, oli.product_code
+            order by date_trunc('year', oli.first_invoice_date)
+        ) = 1 as is_first_invoice_year,
+
         -- Dates
         oli.first_invoice_date,
         oli.order_form_start_date,
@@ -51,7 +61,7 @@ final as (
     from
         {{ ref('stg_salesforce_deel__opportunity_line_items') }} as oli
         left join product_codes as pn
-            on pn.product_code = oli.product_code
+            on oli.product_code = pn.product_code
 )
 
 select * from final

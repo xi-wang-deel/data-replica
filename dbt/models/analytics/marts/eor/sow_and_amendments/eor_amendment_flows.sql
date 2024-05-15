@@ -39,6 +39,7 @@ with final as (
         custom_amendment_type,
         custom_amendment_context,
         custom_amendment_description,
+        note_to_employee,
 
         --numerics
         holidays,

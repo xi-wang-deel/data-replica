@@ -34,7 +34,7 @@ class NodeDeps(BaseModel):
 
 # create base class for node config
 class NodeConfig(BaseModel):
-    materialized: Optional[DbtMaterializationType]
+    materialized: Optional[DbtMaterializationType] = None
 
 
 # create base class for Node model
@@ -43,7 +43,7 @@ class Node(BaseModel):
     path: str
     resource_type: DbtResourceType
     description: str
-    depends_on: Optional[NodeDeps]
+    depends_on: Optional[NodeDeps] = None
     config: NodeConfig
 
 

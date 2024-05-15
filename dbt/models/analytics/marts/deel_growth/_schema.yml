@@ -14,87 +14,107 @@ models:
     columns:
       - name: user_id
         description: |
-          {{ doc("int_salesforce_users_daily__user_id") }}
+          {{ doc("stg_salesforce_deel_users__user_id") }}
+
+      - name: manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_users__manager_id") }}
 
       - name: name
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}
+          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: email
         description: |
-          {{ doc("int_salesforce_users_daily__email") }}
+          {{ doc("stg_salesforce_deel_users__email") }}
 
       - name: title
         description: |
-          {{ doc("int_salesforce_users_daily__title") }}
+          {{ doc("stg_salesforce_deel_users__title") }}
 
       - name: country
         description: |
-          {{ doc("int_salesforce_users_daily__country") }}
+          {{ doc("stg_salesforce_deel_users__country") }}
 
       - name: region
         description: |
-          {{ doc("int_salesforce_users_daily__region") }}
+          {{ doc("stg_salesforce_deel_users__region") }}
 
       - name: sub_region
         description: |
-          {{ doc("int_salesforce_users_daily__sub_region") }}
+          {{ doc("stg_salesforce_deel_users__sub_region") }}
 
       - name: region_tier
         description: |
-          {{ doc("int_salesforce_users_daily__region_tier") }}
+          {{ doc("stg_salesforce_deel_users__region_tier") }}
 
       - name: deel_department
         description: |
-          {{ doc("int_salesforce_users_daily__deel_department") }}
+          {{ doc("stg_salesforce_deel_users__deel_department") }}
 
       - name: sub_department
         description: |
-          {{ doc("int_salesforce_users_daily__sub_department") }}
+          {{ doc("stg_salesforce_deel_users__sub_department") }}
 
       - name: segment
         description: |
-          {{ doc("int_salesforce_users_daily__segment") }}
-
-      - name: team
-        description: |
-          {{ doc("int_salesforce_users_daily__team") }}
+          {{ doc("stg_salesforce_deel_users__segment") }}
 
       - name: sales_lead
         description: |
-          {{ doc("int_salesforce_users_daily__sales_lead") }}
+          {{ doc("stg_salesforce_deel_users__sales_lead") }}
 
       - name: manager
         description: |
-          {{ doc("int_salesforce_users_daily__manager") }}
+          {{ doc("stg_salesforce_deel_users__manager") }}
 
       - name: role
         description: |
-          {{ doc("int_salesforce_users_daily__role") }}
+          {{ doc("stg_salesforce_deel_users__role") }}
 
       - name: seniority_level
         description: |
-          {{ doc("int_salesforce_users_daily__seniority_level") }}
+          {{ doc("stg_salesforce_deel_users__seniority_level") }}
 
       - name: products
         description: |
-          {{ doc("int_salesforce_users_daily__products") }}
+          {{ doc("stg_salesforce_deel_users__products") }}
+
+      - name: department
+        description: |
+          {{ doc("stg_salesforce_deel_users__department") }}
+
+      - name: user_timezone
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_timezone") }}
+
+      - name: hours_to_utc
+        description: |
+          {{ doc("stg_salesforce_deel_users__hours_to_utc") }}
 
       - name: is_manager
         description: |
-          {{ doc("int_salesforce_users_daily__is_manager") }}
+          {{ doc("stg_salesforce_deel_users__is_manager") }}
 
-      - name: created_at
+      - name: is_currently_active
         description: |
-          {{ doc("int_salesforce_users_daily__user_created_at") }}
+          {{ doc("stg_salesforce_deel_users__is_currently_active") }}
 
-      - name: last_modified_at
+      - name: user_created_at
         description: |
-          {{ doc("int_salesforce_users_daily__user_last_modified_at") }}
+          {{ doc("stg_salesforce_deel_users__user_created_at") }}
+
+      - name: user_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_last_modified_at") }}
 
       - name: partition_date
         description: |
           {{ doc("stg_salesforce_deel__partition_date") }}
+
+      - name: manager_name
+        description: |
+          {{ doc("salesforce_users__manager_name") }}   
 
   - name: salesforce_users
     description: |
@@ -102,92 +122,108 @@ models:
 
       Slack Channel ID: C04SEHYPA85
 
-      View on top of salesforce_users_daily, can be joined in if we just want to get the latest record for each user
+      Information about the current state of users on Salesforce (internal employees)
 
     columns:
       - name: user_id
         description: |
-          {{ doc("int_salesforce_users_daily__user_id") }}
+          {{ doc("stg_salesforce_deel_users__user_id") }}
+
+      - name: manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_users__manager_id") }}
 
       - name: name
         description: |
-          {{ doc("int_salesforce_users_daily__name") }}
+          {{ doc("stg_salesforce_deel_users__name") }}
 
       - name: email
         description: |
-          {{ doc("int_salesforce_users_daily__email") }}
+          {{ doc("stg_salesforce_deel_users__email") }}
 
       - name: title
         description: |
-          {{ doc("int_salesforce_users_daily__title") }}
+          {{ doc("stg_salesforce_deel_users__title") }}
 
       - name: country
         description: |
-          {{ doc("int_salesforce_users_daily__country") }}
+          {{ doc("stg_salesforce_deel_users__country") }}
 
       - name: region
         description: |
-          {{ doc("int_salesforce_users_daily__region") }}
+          {{ doc("stg_salesforce_deel_users__region") }}
 
       - name: sub_region
         description: |
-          {{ doc("int_salesforce_users_daily__sub_region") }}
+          {{ doc("stg_salesforce_deel_users__sub_region") }}
 
       - name: region_tier
         description: |
-          {{ doc("int_salesforce_users_daily__region_tier") }}
+          {{ doc("stg_salesforce_deel_users__region_tier") }}
 
       - name: deel_department
         description: |
-          {{ doc("int_salesforce_users_daily__deel_department") }}
+          {{ doc("stg_salesforce_deel_users__deel_department") }}
 
       - name: sub_department
         description: |
-          {{ doc("int_salesforce_users_daily__sub_department") }}
+          {{ doc("stg_salesforce_deel_users__sub_department") }}
 
       - name: segment
         description: |
-          {{ doc("int_salesforce_users_daily__segment") }}
-
-      - name: team
-        description: |
-          {{ doc("int_salesforce_users_daily__team") }}
+          {{ doc("stg_salesforce_deel_users__segment") }}
 
       - name: sales_lead
         description: |
-          {{ doc("int_salesforce_users_daily__sales_lead") }}
+          {{ doc("stg_salesforce_deel_users__sales_lead") }}
 
       - name: manager
         description: |
-          {{ doc("int_salesforce_users_daily__manager") }}
+          {{ doc("stg_salesforce_deel_users__manager") }}
 
       - name: role
         description: |
-          {{ doc("int_salesforce_users_daily__role") }}
+          {{ doc("stg_salesforce_deel_users__role") }}
 
       - name: seniority_level
         description: |
-          {{ doc("int_salesforce_users_daily__seniority_level") }}
+          {{ doc("stg_salesforce_deel_users__seniority_level") }}
 
       - name: products
         description: |
-          {{ doc("int_salesforce_users_daily__products") }}
+          {{ doc("stg_salesforce_deel_users__products") }}
+
+      - name: department
+        description: |
+          {{ doc("stg_salesforce_deel_users__department") }}
+
+      - name: user_timezone
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_timezone") }}
+
+      - name: hours_to_utc
+        description: |
+          {{ doc("stg_salesforce_deel_users__hours_to_utc") }}
 
       - name: is_manager
         description: |
-          {{ doc("int_salesforce_users_daily__is_manager") }}
+          {{ doc("stg_salesforce_deel_users__is_manager") }}
 
-      - name: created_at
+      - name: is_currently_active
         description: |
-          {{ doc("int_salesforce_users_daily__user_created_at") }}
+          {{ doc("stg_salesforce_deel_users__is_currently_active") }}
 
-      - name: last_modified_at
+      - name: user_created_at
         description: |
-          {{ doc("int_salesforce_users_daily__user_last_modified_at") }}
+          {{ doc("stg_salesforce_deel_users__user_created_at") }}
+
+      - name: user_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_last_modified_at") }}
 
       - name: manager_name
         description: |
-          {{ doc("salesforce_users__manager_name") }}
+          {{ doc("salesforce_users__manager_name") }}          
 
   - name: salesforce_accounts
     description: |
@@ -410,6 +446,43 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}
 
+      - name: is_first_start_year
+        description: |
+          {{ doc("salesforce_opportunity_line_items__is_first_start_year") }}  
+
+      - name: is_first_invoice_year
+        description: |
+          {{ doc("salesforce_opportunity_line_items__is_first_invoice_year") }}            
+
+      - name: order_form_year
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_year") }}
+
+      - name: net_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__net_price") }}
+
+      - name: expected_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__expected_mrr") }}
+
+      - name: order_form_minimum_payment
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_minimum_payment") }}
+
+      - name: order_form_duration
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_duration") }}
+
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_start_date") }}
+
+      - name: expected_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_end_date") }}
+          
+
   - name: salesforce_opportunities
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
@@ -520,6 +593,10 @@ models:
         description: |
           For Closed Won opportunities: {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}, null 
           for others
+
+      - name: qualified_meeting_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__qualified_meeting_date") }}
 
       - name: sales_qualified_date
         description: |

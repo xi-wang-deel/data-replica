@@ -49,7 +49,7 @@ explore: eor_contracts_base {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contract.owner_id} = ${account_owner.user_id} ;;
+    sql_on: ${contract.account_owner_id} = ${account_owner.user_id} ;;
   }
   join: client {
     from: dim_profile
@@ -691,6 +691,17 @@ explore: eor_overlapping_contracts {
     relationship: many_to_one
     sql_on: ${organization_second.id} = ${eor_contracts_second.organization_id} ;;
   }
+}
+
+explore: eor_contract_templates {
+  from: eor_contract_templates
+  label: "EOR Template Manager"
+  description: "This explore contains information about the Template Manager, an internal system that Legal/HRX team use to draft and publish internal templates like EOR EA and MSA."
+}
+
+explore: eor_amendment_settings {
+  from: eor_amendment_settings
+  label: "EOR Amendment Settings"
 }
 
 # VALUE FORMATS

@@ -440,3 +440,10 @@ models:
 
       - name: is_organization_revenue_contributing
         description: "Returns TRUE if an organization had at least one contract contributing revenue in a given month"
+
+      - name: sum_features_used
+        description: "sum of all features used in a given month"
+        tests:
+         - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 11

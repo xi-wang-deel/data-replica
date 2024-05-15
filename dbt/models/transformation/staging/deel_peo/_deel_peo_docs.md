@@ -1,7 +1,7 @@
 #stg_deel_peo__peo_contracts
 
 {% docs deel_peo_contracts__id %}
-Table row identification value
+Technical unique identifier of PEO Contract. Cannot be joined with Deel contracts data; use deel_contract_id for this.
 {% enddocs %}
 
 {% docs deel_peo_contracts__deel_contract_id %}
@@ -172,6 +172,14 @@ Timestamp when the contract was deactivated
 Flag (T/F) indicating if contract is currently active - either before or after start date. 
 {% enddocs %}
 
+{% docs deel_peo_contracts__previous_address %}
+Previous address of contract
+{% enddocs %}
+
+{% docs deel_peo_contracts__address_updated_at %}
+Timestamp when address was updated to its current value
+{% enddocs %}
+
 #stg_deel_peo__peo_clients
 
 {% docs deel_peo_clients__id %}
@@ -220,6 +228,10 @@ The client fedId number
 
 {% docs deel_peo_clients__client_name %}
 The client name on PrismHR
+{% enddocs %}
+
+{% docs deel_peo_clients__peo_client_id %}
+ID of the PEO Client
 {% enddocs %}
 
 {% docs deel_peo_clients__legal_name %}
@@ -419,4 +431,154 @@ approval date of this document
 when the submission was archived
 {% enddocs %}
 
+# stg_deel_peo__peo_benefit_groups
 
+{% docs stg_deel_peo__peo_benefit_groups__peo_benefit_group_id %}
+Unique identifier of PEO Benefit Group
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_benefit_groups__peo_client_id %}
+Client id to which this benefit group belongs
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_benefit_groups__prism_group_id %}
+The group Id on PrismHR
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_benefit_groups__name %}
+The group name on PrismHR
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_benefit_groups__created_at %}
+When benefit group was created
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_benefit_groups__updated_at %}
+When benefit group was last updated
+{% enddocs %}
+
+# stg_deel_peo__peo_organization_applications
+
+{% docs stg_deel_peo__peo_organization_applications__legal_entity_public_id %}
+Legal Entity Public Id. Can be joined to Legal Entities table.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__organization_id %}
+Organization id to have the relation between the backend Deel organization and the prisma application
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__peo_organization_application_id %}
+Unique identifier for PEO Organization Application
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__is_new_entity_creation_required %}
+Needs a new entity creation
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__has_epli_insurance %}
+Has EPLI Insurance (Employment Practices Liability Insurance)
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__services %}
+PEO services
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__status %}
+Client Application status
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__peo_start_date %}
+Date of the PEO start
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__created_at %}
+Timestamp when PEO Organization Application was created
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__updated_at %}
+Timestamp when PEO Organization Application was last updated
+{% enddocs %}
+
+# stg_deel_peo__peo_employee_terminations
+
+{% docs stg_deel_peo__peo_employee_terminations__peo_contract_id %}
+Foreign key related to a peo contract
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__peo_employee_termination_id %}
+Unique identifier for PEO Employee Termination
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__public_id %}
+Record public unique id
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__termination_impact_id %}
+The termination impact of this termination. Can be joined to termination_impacts table.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__eligible_for_rehire %}
+The flag to indicate if the employee is eligible for rehire
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__eligible_for_rehire_reason %}
+The reason why the option eligible for rehire was selected
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__has_informed_employee %}
+Flag indicating if employee has been informed of termination
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__is_sensitive %}
+Flag indiciating if termination contains sensitive details
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__reason %}
+Reason of the employee termination
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__status %}
+Status of the termination
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__type %}
+Type of the termination
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__desired_contract_end_date %}
+Date of the desire end contract
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__created_at %}
+Timestamp when PEO Termination was created
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__updated_at %}
+Timestamp when PEO Termination was updated
+{% enddocs %}
+
+# stg_deel_peo__prism_resource_requests
+
+{% docs stg_deel_peo__prism_resource_requests__external_entity_id %}
+Deel’s Legal Entity public id that this prism field request belongs
+{% enddocs %}
+
+{% docs stg_deel_peo__prism_resource_requests__prism_resource_request_id %}
+Unique identifier of Prism Resource Request
+{% enddocs %}
+
+{% docs stg_deel_peo__prism_resource_requests__public_id %}
+Unique public identifier for the record
+{% enddocs %}
+
+{% docs stg_deel_peo__prism_resource_requests__description %}	
+Description from the resource
+{% enddocs %}
+
+{% docs stg_deel_peo__prism_resource_requests__resource %}
+Resource that request from prism
+{% enddocs %}
+
+{% docs stg_deel_peo__prism_resource_requests__status %}
+The status for the request
+{% enddocs %}

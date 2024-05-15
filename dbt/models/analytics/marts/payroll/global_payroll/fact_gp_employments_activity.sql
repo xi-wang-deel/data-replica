@@ -26,7 +26,7 @@ gp_employments as (
         payroll.payroll_event_type,
         payroll.payroll_event_type = 'PARALLEL' as is_parallel_payroll,
         contracts.organization_id,
-        contracts.contractor_profile_id,
+        contracts.worker_profile_id as contractor_profile_id,
         contracts.effective_date
     from {{ ref('int_deel_employment_payroll_events_joined') }} as payroll
         inner join {{ ref('int_contracts') }} as contracts

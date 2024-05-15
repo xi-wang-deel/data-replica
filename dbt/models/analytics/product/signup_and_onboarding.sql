@@ -163,7 +163,7 @@ contractor_contracts as (
         fc.created_at as contract_created_at,
         fc.updated_at,
         fc.status
-    from {{ ref('int_contracts') }} as fc
+    from {{ ref('stg_deel_public__contract') }} as fc
         inner join {{ ref('dim_profile') }} as dp on fc.contractor_profile_id = dp.profile_id and dp.is_employee = 'false'
     where fc.contractor_profile_id > 0
     qualify row_number() over (partition by fc.contractor_profile_id order by fc.created_at asc) = 1
@@ -179,7 +179,7 @@ eor_contracts as (
         fc.created_at as contract_created_at,
         fc.updated_at,
         fc.status
-    from {{ ref('int_contracts') }} as fc
+    from {{ ref('stg_deel_public__contract') }} as fc
         inner join {{ ref('dim_profile') }} as dp on fc.contractor_profile_id = dp.profile_id and dp.is_employee = 'true'
     where fc.contractor_profile_id > 0
     qualify row_number() over (partition by fc.contractor_profile_id order by fc.created_at asc) = 1

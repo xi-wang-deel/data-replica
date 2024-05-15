@@ -199,15 +199,14 @@ final as (
         c.deel_hr_access_status_changed_at,
 
         -- Salesforce fields
-        c.owner_id,
+        c.account_owner_id,
         c.account_id,
         c.account_name,
-        c.account_owner,
+        c.account_owner_name,
         c.account_csm_segment,
-        c.csm,
+        c.csm_name,
         c.csm_email,
         c.cs_customer_tier,
-        c.account_owner_user_name,
         c.account_owner_manager_name,
 
         -- Payments / Salary
@@ -215,7 +214,6 @@ final as (
         c.payment_cycle_scale,
         c.payment_cycle_status,
         c.month_scaling,
-        c.salary_histogram_bucket,
         c.latest_hourly_report_reported_at,
         c.first_payment_at,
         c.last_payment_at,

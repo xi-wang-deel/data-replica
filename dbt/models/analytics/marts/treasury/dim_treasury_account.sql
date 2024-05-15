@@ -21,7 +21,7 @@ treasury__accounts_agg as (
         {{ ref('stg_deel_treasury__accounts') }} as tfa
         left join {{ ref('fact_treasury_transactions') }} as ftt
             on tfa.financial_account_id = ftt.financial_account_id
-    group by 1,2,3
+    group by 1, 2, 3
     order by 1
 )
 
@@ -30,6 +30,7 @@ select
     tfa.financial_account_id,
     tfa.financial_institution_id,
     tfa.treasury_legal_entity_id,
+    tfa.netsuite_account_id,
     tfa.iban,
     tfa.swift,
     tfa.account_number,
@@ -42,6 +43,15 @@ select
     tfa.account_type,
     tfa.account_status,
     tfa.name,
+    case
+        when lower(tfa.name) like '%roots%' then 'roots'
+        when lower(tfa.name) like '%legalpad%' then 'legalpad'
+        when lower(tfa.name) like '%paygroup%' then 'paygroup'
+        when lower(tfa.name) like '%zeitgold%' then 'zeitgold'
+        when lower(tfa.name) like '%capbase%' then 'capbase'
+        else 'deel'
+    end as account_deel_group,
+
     -- Numerics
     taa.total_transactions,
     taa.total_transactions_before_opening_date,
@@ -55,9 +65,8 @@ select
     tfa.created_at
     -- Semi-structured data
 
-from {{ ref('stg_deel_treasury__accounts') }} tfa
-    left join {{ ref('stg_deel_treasury__currencies') }} tc
-        on tc.currency_id = tfa.currency_id
+from {{ ref('stg_deel_treasury__accounts') }} as tfa
+    left join {{ ref('stg_deel_treasury__currencies') }} as tc
+        on tfa.currency_id = tc.currency_id
     left join treasury__accounts_agg as taa
         on tfa.financial_account_id = taa.financial_account_id
-order by tfa.financial_account_id

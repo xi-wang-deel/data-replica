@@ -63,17 +63,6 @@ Timestamp of the snapshot that the change occurred at
 {% enddocs %}
 
 
-# withdrawal_notifications
-
-{% docs withdrawal_notifications__is_linked_to_payment %}
-Whether or not withdrawal notification is actually linked to a payment
-{% enddocs %}
-
-{% docs withdrawal_notifications__linked_payment_created_at %}
-Timestamp when the linked payment was created
-{% enddocs %}
-
-
 # fact_payment_rfis
 
 {% docs fact_payment_rfis__rfi_id %}

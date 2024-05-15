@@ -13,6 +13,7 @@ with final as (
         task_id,
         source_id,
         task_configuration_id,
+        assignee_id,
         assignee_user_id,
         requester_profile_id,
         created_by_user_id,

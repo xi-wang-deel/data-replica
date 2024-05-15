@@ -85,13 +85,6 @@ view: fact_organization_monthly {
     sql: ${TABLE}.is_organization_active ;;
   }
 
-  dimension: organization_custom_new_status {
-    # group_label: "Organization Dimensions"
-    description: "Custom status for an organization, dependent on first revenue date. * pre_new - prior to the date of first revenue recorded * new - within the first three months of revenue recorded * existing - activity is after the third month since the first revenue recorded"
-    type: string
-    sql: ${TABLE}.organization_custom_new_status ;;
-  }
-
   dimension: contracts_active {
     group_label: "Contract Dimensions"
     description: "Total number of contracts active for an organization"
@@ -114,14 +107,6 @@ view: fact_organization_monthly {
     hidden: yes
     type: number
     sql: ${TABLE}.terminations_addressable_executed ;;
-  }
-
-  dimension: eor_contracts_gp_migrated {
-    group_label: "Contract Dimensions"
-    description: "Number of EOR contracts migrated to GP for an organization, we utilize the migration date to capture this activity"
-    hidden: yes
-    type: number
-    sql: ${TABLE}.eor_contracts_gp_migrated ;;
   }
 
   dimension: addons_active {
@@ -307,104 +292,6 @@ view: fact_organization_monthly {
     hidden: yes
     type: number
     sql: ${TABLE}.contracts_revenue_contributing ;;
-  }
-
-#}
-
-##################
-#--- Churn Dimensions---#
-##################
-
-#{
-
-  dimension: is_organization_qual_1m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_qual_1m ;;
-  }
-
-  dimension: is_organization_retained_1m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_retained_1m ;;
-  }
-
-  dimension: is_organization_churn_1m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_churn_1m ;;
-  }
-
-  dimension: is_organization_new_1m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_1m ;;
-  }
-
-  dimension: is_organization_qual_3m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_qual_3m ;;
-  }
-
-  dimension: is_organization_retained_3m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_retained_3m ;;
-  }
-
-  dimension: is_organization_churn_3m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_churn_3m ;;
-  }
-
-  dimension: is_organization_new_3m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_3m ;;
-  }
-
-  dimension: is_organization_qual_12m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_qual_12m ;;
-  }
-
-  dimension: is_organization_retained_12m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_retained_12m ;;
-  }
-
-  dimension: is_organization_churn_12m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_churn_12m ;;
-  }
-
-  dimension: is_organization_new_12m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_12m ;;
-  }
-
-  dimension: is_organization_new_or_returning_1m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_or_returning_1m ;;
-  }
-
-  dimension: is_organization_new_or_returning_3m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_or_returning_3m ;;
-  }
-
-  dimension: is_organization_new_or_returning_12m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_or_returning_12m ;;
   }
 
 #}

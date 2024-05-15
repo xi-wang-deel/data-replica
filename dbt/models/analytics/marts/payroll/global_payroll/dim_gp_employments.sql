@@ -62,7 +62,7 @@ gp_emails_aggregated as (
 gp_contracts as (
     select
         fc.contract_oid,
-        fc.contractor_profile_id,
+        fc.worker_profile_id as contractor_profile_id,
         fc.status,
         fc.people_list_status,
         fc.organization_id,
@@ -73,7 +73,7 @@ gp_contracts as (
     from
         {{ ref('int_contracts') }} as fc
         left join onboarding_completed_timestamps as o
-            on o.profile_id = fc.contractor_profile_id
+            on o.profile_id = fc.worker_profile_id
     where fc.contract_type = 'global_payroll'
 ),
 

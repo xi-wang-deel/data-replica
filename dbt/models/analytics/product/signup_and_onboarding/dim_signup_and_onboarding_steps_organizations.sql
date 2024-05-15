@@ -78,7 +78,6 @@ final as (
         final_agg.previous_step_completed_datetime,
         final_agg.seconds_spent_at_each_step,
         final_agg.minutes_spent_at_each_step,
-        final_agg.funnel_steps_number,
         final_agg.signup_or_onboarding_step,
         sum(coalesce(final_agg.minutes_spent_at_each_step, 0)) over (partition by final_agg.organization_id) as total_time_spent_on_all_steps,
         final_agg.groups_minutes_spent_on_each_step,

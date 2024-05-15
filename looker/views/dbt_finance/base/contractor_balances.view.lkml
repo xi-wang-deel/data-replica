@@ -180,11 +180,18 @@ view: contractor_balances {
     sql: ${TABLE}.is_deel_shield ;;
   }
 
-  dimension: is_deel_card {
+  dimension: is_early_payout_revenue {
     type: yesno
     group_label: " Booleans"
-    description: "boolean to check if transaction is deel_card (transaction has deel card financial transaction)"
-    sql: ${TABLE}.is_deel_card ;;
+    description: "boolean to check if transaction is early payout revenue from fact_revenues"
+    sql: ${TABLE}.is_early_payout_revenue ;;
+  }
+
+  dimension: is_funding_transaction {
+    type: yesno
+    group_label: " Booleans"
+    description: "boolean to check if contractor balance transaction is funding transaction"
+    sql: ${TABLE}.is_funding_transaction ;;
   }
 
   dimension: is_deel_advance {
@@ -197,7 +204,7 @@ view: contractor_balances {
   dimension: is_paired_transaction {
     type: yesno
     group_label: " Booleans"
-    description: "boolean to check if transaction is_deel_shield or is_deel_card or is_deel_advance or is_paired_margin_model"
+    description: "boolean to check if transaction is_deel_shield or is_early_payout_revenue or is_funding_transaction or is_deel_advance or is_paired_margin_model"
     sql: ${TABLE}.is_paired_transaction ;;
   }
 
@@ -245,6 +252,15 @@ view: contractor_balances {
     sql: ${TABLE}."TRANSACTION_TYPE" ;;
   }
 
+  dimension: transaction_subtype {
+    type: string
+    description:
+    "Add more granularity for the transaction type.
+      Pay-out: withdrawal or deel advance
+      Pay-in: invoice, deel advance or deel cards"
+    sql: ${TABLE}.transaction_subtype ;;
+  }
+
 #}
 
 ##################
@@ -254,6 +270,7 @@ view: contractor_balances {
 #{
   measure: count {
     type: count
+    hidden: yes
     drill_fields: [details*]
   }
 #}

@@ -14,15 +14,18 @@ with final as (
         id::int as prepaid_billing_client_contract_id,
         organization_id::int as organization_id,
         invoice_id::int as invoice_id,
+        client_billing_entity_id::int as client_billing_entity_id,
 
         -- Strings
         contract_pdf_url::varchar(1000) as contract_pdf_url,
         currency::varchar(4) as currency,
         status as status,
+        billing_frequency,
+        sync_reference,
 
         -- Numerics
-        prepaid_amount_total::number(16,2) as prepaid_amount_total,
-        amount_granted::number(10,2) as amount_granted,
+        prepaid_amount_total::number(16, 2) as prepaid_amount_total,
+        amount_granted::number(10, 2) as amount_granted,
 
         -- Booleans
 

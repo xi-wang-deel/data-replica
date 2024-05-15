@@ -2080,19 +2080,19 @@ view: tickets{
     description: "Identifier for Sunshine conversation"
   }
 
-  dimension: agent_csat_score {
-    group_label: "CX CSAT"
-    type: number
-    sql: ${TABLE}.cx_csat_score ;;
-    description: "Score given by customer to agent"
-  }
+ #dimension: agent_csat_score {
+ #  group_label: "CX CSAT"
+ #  type: number
+ #  sql: ${TABLE}.cx_csat_score ;;
+ #  description: "Score given by customer to agent"
+ #}
 
-  dimension: csat_source {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.csat_source ;;
-    description: "Indicates the tool the score is coming from"
-  }
+ #dimension: csat_source {
+ #  group_label: "CX CSAT"
+ #  type: string
+ #  sql: ${TABLE}.csat_source ;;
+ #  description: "Indicates the tool the score is coming from"
+ #}
 
  #dimension: cohere_csat_status {
  #  group_label: "CX CSAT"
@@ -2115,44 +2115,44 @@ view: tickets{
  #  description: "Indicates the cohere enduser profile in the CSAT"
  #}
 
-  dimension: agent_csat_score_categories {
-    group_label: "CX CSAT"
-    type: number
-    sql: case
-            when ${TABLE}.cx_csat_score in ('1','2') then 'Negative'
-            when ${TABLE}.cx_csat_score in ('3') then 'Neutral'
-            when ${TABLE}.cx_csat_score in ('4','5') then 'Positive'
-            end;;
-    description: "Defines Negative, Neutral & Positive Categories for CSAT"
-  }
+# dimension: agent_csat_score_categories {
+#   group_label: "CX CSAT"
+#   type: number
+#   sql: case
+#           when ${TABLE}.cx_csat_score in ('1','2') then 'Negative'
+#           when ${TABLE}.cx_csat_score in ('3') then 'Neutral'
+#           when ${TABLE}.cx_csat_score in ('4','5') then 'Positive'
+#           end;;
+#   description: "Defines Negative, Neutral & Positive Categories for CSAT"
+# }
 
-  dimension: csat_reason {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.custom_csat_reason ;;
-    description: "Indicates reason behind CSAT score"
-  }
+# dimension: csat_reason {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.custom_csat_reason ;;
+#   description: "Indicates reason behind CSAT score"
+# }
 
-  dimension: agent_resolution {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.custom_agent_resolution ;;
-    description: "Indicates deel agent resolution score"
-  }
+# dimension: agent_resolution {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.custom_agent_resolution ;;
+#   description: "Indicates deel agent resolution score"
+# }
 
-  dimension: csat_other_feedback {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.custom_other_feedback ;;
-    description: "Indicates csat other feedback"
-  }
+# dimension: csat_other_feedback {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.custom_other_feedback ;;
+#   description: "Indicates csat other feedback"
+# }
 
-  dimension: agent_csat_followup {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.custom_agent_csat_followup ;;
-    description: "Indicates csat followup"
-  }
+# dimension: agent_csat_followup {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.custom_agent_csat_followup ;;
+#   description: "Indicates csat followup"
+# }
 
  #dimension: csat_resolved_question_seen {
  #  group_label: "CX CSAT"
@@ -2184,134 +2184,134 @@ view: tickets{
  #  description: "Answer if the enduser answers the question 'We're sorry to hear that. Would you like to chat with another agent?'"
  #}
 
-  dimension: agent_owning_csat {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.custom_agent_owning_csat ;;
-    description: "Agent who received the CSAT score"
-  }
+# dimension: agent_owning_csat {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.custom_agent_owning_csat ;;
+#   description: "Agent who received the CSAT score"
+# }
 
-  dimension: csat_agent_team_lead {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.csat_agent_team_lead ;;
-    description: "Team who received the CSAT score"
-  }
+# dimension: csat_agent_team_lead {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.csat_agent_team_lead ;;
+#   description: "Team who received the CSAT score"
+# }
 
-  dimension: csat_agent_pod {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.csat_agent_pod ;;
-    description: "POD who received the CSAT score"
-  }
+# dimension: csat_agent_pod {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.csat_agent_pod ;;
+#   description: "POD who received the CSAT score"
+# }
 
-  dimension: csat_agent_age {
-    group_label: "CX CSAT"
-    type: string
-    sql: ${TABLE}.csat_agent_age ;;
-    description: "Age of Agent who received the CSAT score"
-  }
+# dimension: csat_agent_age {
+#   group_label: "CX CSAT"
+#   type: string
+#   sql: ${TABLE}.csat_agent_age ;;
+#   description: "Age of Agent who received the CSAT score"
+# }
 
-  dimension_group: csat_agent_cohort {
-    group_label: "CX CSAT"
-    type: time
-    sql: ${TABLE}.csat_agent_cohort ;;
-    description: "Cohort of Agent who received the CSAT score"
-  }
+# dimension_group: csat_agent_cohort {
+#   group_label: "CX CSAT"
+#   type: time
+#   sql: ${TABLE}.csat_agent_cohort ;;
+#   description: "Cohort of Agent who received the CSAT score"
+# }
 
-  dimension_group: csat_cohort_starting_flag {
-    group_label: "CX CSAT"
-    type: time
-    sql: ${TABLE}.csat_cohort_starting_flag ;;
-    description: "Time when agents' cohort training period ends"
-  }
+# dimension_group: csat_cohort_starting_flag {
+#   group_label: "CX CSAT"
+#   type: time
+#   sql: ${TABLE}.csat_cohort_starting_flag ;;
+#   description: "Time when agents' cohort training period ends"
+# }
 
-  dimension: csat_agent_cohort_flag_created {
-    group_label: "CX CSAT"
-    type: yesno
-    sql: ${TABLE}.csat_agent_cohort_flag ;;
-    description: "Custom Filter to capture tickets handled by agent once the cohort training period ends. True if Cohort starting timestamp for agent who received the CSAT is before the ticket was created (3 weeks bandwith)"
-  }
+# dimension: csat_agent_cohort_flag_created {
+#   group_label: "CX CSAT"
+#   type: yesno
+#   sql: ${TABLE}.csat_agent_cohort_flag ;;
+#   description: "Custom Filter to capture tickets handled by agent once the cohort training period ends. True if Cohort starting timestamp for agent who received the CSAT is before the ticket was created (3 weeks bandwith)"
+# }
 
-  dimension_group: cx_csat_inserted_at {
-    label: "CX CSAT Inserted at"
-    group_label: "CX CSAT"
-    type: time
-    datatype: timestamp
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      week_of_year,
-      month,
-      quarter,
-      year,
-      hour_of_day,
-      day_of_week,
-      day_of_month,
-      month_name
-    ]
-    sql: ${TABLE}.cx_csat_inserted_at ;;
-    description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
-  }
+# dimension_group: cx_csat_inserted_at {
+#   label: "CX CSAT Inserted at"
+#   group_label: "CX CSAT"
+#   type: time
+#   datatype: timestamp
+#   timeframes: [
+#     raw,
+#     time,
+#     date,
+#     week,
+#     week_of_year,
+#     month,
+#     quarter,
+#     year,
+#     hour_of_day,
+#     day_of_week,
+#     day_of_month,
+#     month_name
+#   ]
+#   sql: ${TABLE}.cx_csat_inserted_at ;;
+#   description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
+# }
 
   ###### HRX CSAT ########
 
-  dimension: l2_csat_score {
-    group_label: "L2 CSAT"
-    type: number
-    sql: ${TABLE}.l2_csat_score ;;
-    description: "L2 CSAT Score"
-  }
+# dimension: l2_csat_score {
+#   group_label: "L2 CSAT"
+#   type: number
+#   sql: ${TABLE}.l2_csat_score ;;
+#   description: "L2 CSAT Score"
+# }
 
-  dimension: l2_agent_csat_score_categories {
-    group_label: "L2 CSAT"
-    type: string
-    sql: case
-            when ${l2_csat_score} in ('1','2') then 'Negative'
-            when ${l2_csat_score} in ('3') then 'Neutral'
-            when ${l2_csat_score} in ('4','5') then 'Positive'
-            end;;
-    description: "L2 CSAT Categories: Negative, Neutral & Positive"
-  }
+# dimension: l2_agent_csat_score_categories {
+#   group_label: "L2 CSAT"
+#   type: string
+#   sql: case
+#           when ${l2_csat_score} in ('1','2') then 'Negative'
+#           when ${l2_csat_score} in ('3') then 'Neutral'
+#           when ${l2_csat_score} in ('4','5') then 'Positive'
+#           end;;
+#   description: "L2 CSAT Categories: Negative, Neutral & Positive"
+# }
 
-  dimension: l2_csat_agent_email {
-    group_label: "L2 CSAT"
-    type: string
-    sql: ${TABLE}.l2_csat_agent_email ;;
-    description: "Agent who received the L2 CSAT score"
-  }
+# dimension: l2_csat_agent_email {
+#   group_label: "L2 CSAT"
+#   type: string
+#   sql: ${TABLE}.l2_csat_agent_email ;;
+#   description: "Agent who received the L2 CSAT score"
+# }
 
-  dimension: l2_csat_follow_up_answer {
-    group_label: "L2 CSAT"
-    type: string
-    sql: ${TABLE}.l2_csat_follow_up_answer ;;
-    description: "L2 CSAT followup answer score"
-  }
+# dimension: l2_csat_follow_up_answer {
+#   group_label: "L2 CSAT"
+#   type: string
+#   sql: ${TABLE}.l2_csat_follow_up_answer ;;
+#   description: "L2 CSAT followup answer score"
+# }
 
-  dimension_group: l2_csat_inserted_at {
-    label: "L2 CSAT Inserted at"
-    group_label: "L2 CSAT"
-    type: time
-    datatype: timestamp
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      week_of_year,
-      month,
-      quarter,
-      year,
-      hour_of_day,
-      day_of_week,
-      day_of_month,
-      month_name
-    ]
-    sql: ${TABLE}.l2_csat_inserted_at ;;
-    description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
-  }
+# dimension_group: l2_csat_inserted_at {
+#   label: "L2 CSAT Inserted at"
+#   group_label: "L2 CSAT"
+#   type: time
+#   datatype: timestamp
+#   timeframes: [
+#     raw,
+#     time,
+#     date,
+#     week,
+#     week_of_year,
+#     month,
+#     quarter,
+#     year,
+#     hour_of_day,
+#     day_of_week,
+#     day_of_month,
+#     month_name
+#   ]
+#   sql: ${TABLE}.l2_csat_inserted_at ;;
+#   description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
+# }
 
   ##############
 
@@ -2636,51 +2636,51 @@ view: tickets{
                   'deescalate_to_support_info_available', 'l1_incorrect_level_raise_info_available' =>'Info Available'"
   }
 
-  dimension: long_process_category{
-    group_label: "OPS Long Process"
-    label: "Long Process Category"
-    type: string
-    sql: ${TABLE}.long_process_category;;
-    description: "Custom Categories created for Tickets that have any of the following conditions:
-        when t.group_id = '5788425565329' then 'Credit Control Client Chasers'
-        when t.group_id = '1900001077433' and tg.tags_fintech_rfi = true then 'RFIs'
-        when t.group_id = '19609455137297' then 'Mobility Sales Processes'
-        when t.group_id = '10029852602001' and tg.tags_tax_advice_marketplace = true then 'Tax Advisor Requests'
-        when tg.tags_outbound_ticket = true then 'Outbound'
-        when req.email like '%people20%' or req.email like '%goglobalgeo%' or req.email like '%lemonde-apres%' then 'Partner operation with (GoGlobal,LMA, captal)'
-        when req.email like '%Automation for Jira%' and leg.last_group_category_ever = 'CSM Scale' then 'Terminations - Scale'
-        when tia.tag_jira_escalated_at is not null and leg.last_group_category_ever = 'CSM Scale' then 'Scale - JIRA Escalations'
-        when tg.tags_auto_comms_termination_client = true then 'Terminations'
-        when tg.tags_employee_onboarding = true or tg.tags_eor_onboarding_2 = true  then 'Onboarding'
-        when tg.tags_inbound_mobility = true or tg.tags_outbound_mobility = true  then 'On Going Visa Comms'
-        when tg.tags_pay_in_notifications = true or tg.tags_pay_in_overdue_invoices = true  then 'Client Reconciliations'
-        when tg.tags_document_dropoff = true then 'Document Dropoff'
-        when tg.tags_multi_country_l1_ticket = true then 'Multi Country tickets'
-        when tg.tag_cx_escalated = true then 'Support Escalations'"
-  }
-
-  dimension: long_process_team{
-    group_label: "OPS Long Process"
-    label: "Long Process Team"
-    type: string
-    sql: ${TABLE}.long_process_team;;
-    description: "Custom Categories created for Tickets that have any of the following conditions:
-        when long_process_category = 'Credit Control Client Chasers' then 'Credit Control'
-        when long_process_category = 'RFIs' then 'FinCrime Ops'
-        when long_process_category = 'Mobility Sales Processes' then 'Mobility'
-        when long_process_category = 'Tax Advisor Requests' then 'Sorted'
-        when long_process_category = 'Outbound' then 'Outbound'
-        when long_process_category = 'Partner operation with (GoGlobal,LMA, captal)' then 'Scale'
-        when long_process_category = 'Terminations - Scale' then 'Scale'
-        when long_process_category = 'Scale - JIRA Escalations' then 'Scale'
-        when long_process_category = 'Terminations' then 'HRX'
-        when long_process_category = 'Onboarding' then 'HRX'
-        when long_process_category = 'On Going Visa Comms' then 'Mobility'
-        when long_process_category = 'Client Reconciliations' then 'Payment Ops'
-        when long_process_category = 'Document Dropoff' then 'Payroll'
-        when long_process_category = 'Multi Country tickets' then 'Support L1'
-        when long_process_category = 'Support Escalations' then 'Support L1'"
-  }
+ # dimension: long_process_category{
+ #   group_label: "OPS Long Process"
+ #   label: "Long Process Category"
+ #   type: string
+ #   sql: ${TABLE}.long_process_category;;
+ #   description: "Custom Categories created for Tickets that have any of the following conditions:
+ #       when t.group_id = '5788425565329' then 'Credit Control Client Chasers'
+ #       when t.group_id = '1900001077433' and tg.tags_fintech_rfi = true then 'RFIs'
+ #       when t.group_id = '19609455137297' then 'Mobility Sales Processes'
+ #       when t.group_id = '10029852602001' and tg.tags_tax_advice_marketplace = true then 'Tax Advisor Requests'
+ #       when tg.tags_outbound_ticket = true then 'Outbound'
+ #       when req.email like '%people20%' or req.email like '%goglobalgeo%' or req.email like '%lemonde-apres%' then 'Partner operation with (GoGlobal,LMA, captal)'
+ #       when req.email like '%Automation for Jira%' and leg.last_group_category_ever = 'CSM Scale' then 'Terminations - Scale'
+ #       when tia.tag_jira_escalated_at is not null and leg.last_group_category_ever = 'CSM Scale' then 'Scale - JIRA Escalations'
+ #       when tg.tags_auto_comms_termination_client = true then 'Terminations'
+ #       when tg.tags_employee_onboarding = true or tg.tags_eor_onboarding_2 = true  then 'Onboarding'
+ #       when tg.tags_inbound_mobility = true or tg.tags_outbound_mobility = true  then 'On Going Visa Comms'
+ #       when tg.tags_pay_in_notifications = true or tg.tags_pay_in_overdue_invoices = true  then 'Client Reconciliations'
+ #       when tg.tags_document_dropoff = true then 'Document Dropoff'
+ #       when tg.tags_multi_country_l1_ticket = true then 'Multi Country tickets'
+ #       when tg.tag_cx_escalated = true then 'Support Escalations'"
+ # }
+#
+ # dimension: long_process_team{
+ #   group_label: "OPS Long Process"
+ #   label: "Long Process Team"
+ #   type: string
+ #   sql: ${TABLE}.long_process_team;;
+ #   description: "Custom Categories created for Tickets that have any of the following conditions:
+ #       when long_process_category = 'Credit Control Client Chasers' then 'Credit Control'
+ #       when long_process_category = 'RFIs' then 'FinCrime Ops'
+ #       when long_process_category = 'Mobility Sales Processes' then 'Mobility'
+ #       when long_process_category = 'Tax Advisor Requests' then 'Sorted'
+ #       when long_process_category = 'Outbound' then 'Outbound'
+ #       when long_process_category = 'Partner operation with (GoGlobal,LMA, captal)' then 'Scale'
+ #       when long_process_category = 'Terminations - Scale' then 'Scale'
+ #       when long_process_category = 'Scale - JIRA Escalations' then 'Scale'
+ #       when long_process_category = 'Terminations' then 'HRX'
+ #       when long_process_category = 'Onboarding' then 'HRX'
+ #       when long_process_category = 'On Going Visa Comms' then 'Mobility'
+ #       when long_process_category = 'Client Reconciliations' then 'Payment Ops'
+ #       when long_process_category = 'Document Dropoff' then 'Payroll'
+ #       when long_process_category = 'Multi Country tickets' then 'Support L1'
+ #       when long_process_category = 'Support Escalations' then 'Support L1'"
+ # }
 
   dimension: is_this_a_long_process {
     group_label: "OPS Long Process"
@@ -2860,6 +2860,13 @@ view: tickets{
     type: string
     sql: ${TABLE}.requester_previous_ticket_recipient ;;
     description: "Indicates the Requesters' previous Ticket Recipient"
+  }
+
+  dimension: is_call_successful {
+    label: "Is Call Successful (CX Voice)?"
+    type: yesno
+    sql: ${TABLE}.is_call_successful ;;
+    description: "Is true if a call was registered for this ticket"
   }
 
 #}

@@ -118,9 +118,9 @@ view: product_roadmap_labels {
     description: "User Name assigned in JIRA."
   }
 
-  dimension: user_group_dev {
+  dimension: is_user_group_dev {
     type: string
-    sql: ${TABLE}.user_group_dev;;
+    sql: ${TABLE}.is_user_group_dev;;
     description: "Indicates if user is in DEV user group"
   }
 

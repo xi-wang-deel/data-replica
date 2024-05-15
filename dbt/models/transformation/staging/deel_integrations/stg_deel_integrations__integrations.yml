@@ -43,6 +43,10 @@ models:
         description: |
           '{{ doc("stg_deel_integrations__integrations__is_notification_plugin_enabled") }}'
 
+      - name: is_sso_plugin_enabled
+        description: |
+          {{ doc("stg_deel_integrations__integrations__is_sso_plugin_enabled") }}
+
       - name: is_fivetran_deleted
         description: |
           '{{ doc("common_fields__is_fivetran_deleted") }}'

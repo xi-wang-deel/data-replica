@@ -1,66 +1,79 @@
 version: 2
 
 models:
-  - name: int_jira_deel__changelogs
+  - name: base_jira_deel__field_history
     description: |
       Data Owner: Javier Gamboa
 
-      Slack Channel ID: 
-
-      DEV Owner: N/A
-
-      Custom Table to track fields historical changes.
+      Model Description: Incremental Base Table to track fields historical changes in JIRA and the user that triggered the update. The table stores the value update and the readable assigned value as well as a miscellaneous column storing specific readable value grouping as well as the user that triggered the change.
 
     columns:
+      - name: unique_pk_id
+        description: |
+          {{ doc("base_jira_deel_field_history__unique_pk_id") }}
+        tests:
+          - unique
+          - not_null
+
       - name: issue_id
         description: |
           {{ doc("jira_deel_issue__id") }}
 
-      - name: created_at
+      - name: field_id
         description: |
-          {{ doc("jira_deel_issue__created") }}
+          {{ doc("jira_deel_field__id") }}
 
       - name: field_name
         description: |
           {{ doc("jira_deel_field__name") }}
 
-      - name: status_update
-        description: |
-          {{ doc("jira_deel_status__name") }}
-
       - name: field_updated_at
         description: |
           {{ doc("jira_deel_issue_field_history__field_updated_at") }}
 
-      - name: update_is_active
+      - name: is_update_active
         description: |
           {{ doc("jira_deel_issue_field_history__is_active") }}
 
-      - name: field_value_updated
+      - name: field_value_raw
         description: |
           {{ doc("jira_deel_issue_field_history__value") }}
 
-      - name: field_option_name
+      - name: field_value_name
         description: |
           {{ doc("jira_deel_field_option__name") }}
 
-      - name: field_misc_name
+      - name: author_id
         description: |
-          {{ doc("int_jira_deel_changelogs__field_misc_name") }}
+          {{ doc("jira_deel_user__id") }}
 
-      - name: user_name
+      - name: author_name
         description: |
           {{ doc("jira_deel_user__name") }}
 
-  - name: int_jira_deel__issues
+      - name: build_source
+        description: |
+          {{ doc("base_jira_deel_field_history__build_source") }}
+
+  - name: base_jira_deel__customfields
     description: |
       Data Owner: Javier Gamboa
 
-      Slack Channel ID: 
+      Model Description: This model is for storing manual mappings between customfields and looker fields defined by endusers.This table stores manual mappings automatized through a macro ingested from this link: https://docs.google.com/spreadsheets/d/1seJv660TuglDcnmOLxmA8eMAImec6aWqapBXu1JwI30/edit#gid=563289971
 
-      DEV Owner: N/A
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - unique
+          - not_null
 
-      Table with all JIRA issues current details.
+  - name: base_jira_deel__issues
+    description: |
+      Data Owner: Javier Gamboa
+
+      Model Description: Base Issues table with basic joins to use key datapoints in intermediate tables & downstream models.
 
     columns:
       - name: issue_id
@@ -118,6 +131,10 @@ models:
         description: |
           {{ doc("jira_deel_user__email") }}
 
+      - name: is_assignee_account_deactivated
+        description: |
+          {{ doc("jira_deel_user__is_user_account_deactivated") }}
+
       - name: lead_name
         description: |
           {{ doc("jira_deel_user__username") }}
@@ -134,9 +151,13 @@ models:
         description: |
           {{ doc("jira_deel_user__email") }}
 
-      - name: user_group_dev
+      - name: is_reporter_account_deactivated
         description: |
-          {{ doc("int_jira_deel_issues__user_group_dev") }}
+          {{ doc("jira_deel_user__is_user_account_deactivated") }}
+
+      - name: is_user_group_dev
+        description: |
+          {{ doc("base_jira_deel_issues__is_user_group_dev") }}
 
       - name: priority
         description: |
@@ -158,6 +179,10 @@ models:
         description: |
           {{ doc("jira_deel_issue__issue_type") }}
 
+      - name: parent_id
+        description: |
+          {{ doc("jira_deel_issue__parent_id") }}
+
       - name: reporter_groups
         description: |
           {{ doc("jira_deel_user_group__group_name") }}
@@ -168,7 +193,252 @@ models:
 
       - name: is_reporter_employee_experience
         description: |
-          {{ doc("int_jira_deel_issues__is_reporter_employee_experience") }}
+          {{ doc("base_jira_deel_issues__is_reporter_employee_experience") }}
+
+      - name: labels_array
+        description: |
+          {{ doc("base_jira_deel_issues__labels_array") }}
+
+      - name: tpt_breached_at
+        description: |
+          {{ doc("base_jira_deel_issues__tpt_breached_at") }}
+
+      - name: pending_requestor_breached_at
+        description: |
+          {{ doc("base_jira_deel_issues__pending_requestor_breached_at") }}
+
+      - name: l3_breached_at
+        description: |
+          {{ doc("base_jira_deel_issues__l3_breached_at") }}
+
+      - name: first_sprint_added_time
+        description: |
+          {{ doc("base_jira_deel_issues__first_sprint_added_time") }}
+
+
+  - name: int_jira_deel__events_history
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: Intermediate Table to track key fields historical changes validity in JIRA and the user that triggered the update. Usecase: monitor and optimize the handling time, response time for resolving JIRA issues within a team by analyzing historical events recorded in the JIRA system to identify patterns and bottlenecks in the workflow.
+
+    columns:
+      - name: unique_pk_id
+        description: |
+          {{ doc("base_jira_deel_field_history__unique_pk_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_jira_deel_events_history__event_category") }}
+
+      - name: author_name
+        description: |
+          {{ doc("int_jira_deel_events_history__author_name") }}
+
+      - name: event_starting_name
+        description: |
+          {{ doc("int_jira_deel_events_history__event_starting_name") }}
+
+      - name: event_starting_value_raw
+        description: |
+          {{ doc("jira_deel_issue_field_history__value") }}
+
+      - name: event_starting_value_name
+        description: |
+          {{ doc("int_jira_deel_events_history__event_starting_value_name") }}
+
+      - name: event_ending_name
+        description: |
+          {{ doc("int_jira_deel_events_history__event_ending_name") }}
+
+      - name: event_ending_value_raw
+        description: |
+          {{ doc("int_jira_deel_events_history__event_ending_value_raw") }}
+
+      - name: event_ending_value_name
+        description: |
+          {{ doc("int_jira_deel_events_history__event_ending_value_name") }}
+
+      - name: event_status
+        description: |
+          {{ doc("int_jira_deel_events_history__event_status") }}
+
+      - name: event_assignee
+        description: |
+          {{ doc("int_jira_deel_events_history__event_assignee") }}
+
+      - name: event_category_activity_sequence_order
+        description: |
+          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order") }}
+
+      - name: is_event_category_first_activity
+        description: |
+          {{ doc("int_jira_deel_events_history__is_event_category_first_activity") }}
+
+      - name: is_event_category_last_activity
+        description: |
+          {{ doc("int_jira_deel_events_history__is_event_category_last_activity") }}
+
+      - name: event_started_at
+        description: |
+          {{ doc("int_jira_deel_events_history__event_started_at") }}
+
+      - name: event_ended_at
+        description: |
+          {{ doc("int_jira_deel_events_history__event_ended_at") }}
+
+      - name: response_time_at
+        description: |
+          {{ doc("int_jira_deel_events_history__response_time_at") }}
+
+      - name: event_duration_in_seconds
+        description: |
+          {{ doc("int_jira_deel_events_history__event_duration_in_seconds") }}
+
+      - name: response_time_in_seconds
+        description: |
+          {{ doc("int_jira_deel_events_history__response_time_in_seconds") }}
+
+  - name: int_jira_deel__issues
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: Captures the current dimensions of JIRA issues, including custom fields and specific adhocs.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("jira_deel_issue__created") }}
+
+      - name: issue_key
+        description: |
+          {{ doc("jira_deel_issue__key") }}
+
+      - name: issue_summary
+        description: |
+          {{ doc("jira_deel_issue__summary") }}
+
+      - name: issue_description
+        description: |
+          {{ doc("jira_deel_issue__description") }}
+
+      - name: resolution
+        description: |
+          {{ doc("jira_deel_issue__resolution") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("jira_deel_issue__resolved") }}
+
+      - name: due_date
+        description: |
+          {{ doc("jira_deel_issue__due_date") }}
+
+      - name: project_key
+        description: |
+          {{ doc("jira_deel_project__key") }}
+
+      - name: project_name
+        description: |
+          {{ doc("jira_deel_project__name") }}
+
+      - name: project_category
+        description: |
+          {{ doc("jira_deel_project_category__name") }}
+
+      - name: assignee_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("jira_deel_user__email") }}
+
+      - name: is_assignee_account_deactivated
+        description: |
+          {{ doc("jira_deel_user__is_user_account_deactivated") }}
+
+      - name: lead_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: reporter_id
+        description: |
+          {{ doc("jira_deel_user__id") }}
+
+      - name: reporter_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: reporter_email
+        description: |
+          {{ doc("jira_deel_user__email") }}
+
+      - name: is_reporter_account_deactivated
+        description: |
+          {{ doc("jira_deel_user__is_user_account_deactivated") }}
+
+      - name: is_user_group_dev
+        description: |
+          {{ doc("base_jira_deel_issues__is_user_group_dev") }}
+
+      - name: priority
+        description: |
+          {{ doc("jira_deel_issue__priority") }}
+
+      - name: priority_order
+        description: |
+          {{ doc("jira_deel_priority__priority_order") }}
+
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status_category__name") }}
+
+      - name: status_name
+        description: |
+          {{ doc("jira_deel_status__name") }}
+
+      - name: issue_type
+        description: |
+          {{ doc("jira_deel_issue__issue_type") }}
+
+      - name: parent_id
+        description: |
+          {{ doc("jira_deel_issue__parent_id") }}
+
+      - name: reporter_groups
+        description: |
+          {{ doc("jira_deel_user_group__group_name") }}
+
+      - name: form_name
+        description: |
+          {{ doc("jira_deel_request_type__name") }}
+
+      - name: is_reporter_employee_experience
+        description: |
+          {{ doc("base_jira_deel_issues__is_reporter_employee_experience") }}
 
       - name: created_date_category
         description: |
@@ -181,6 +451,14 @@ models:
       - name: hours_to_resolution
         description: |
           {{ doc("int_jira_deel_issues__hours_to_resolution") }}
+
+      - name: days_to_resolution
+        description: |
+          {{ doc("int_jira_deel_issues__hours_to_resolution") }}
+
+      - name: oshd_level
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_level") }}
 
       - name: oshd_subcategory
         description: |
@@ -433,6 +711,10 @@ models:
       - name: gtm_release_impact_scale
         description: |
           {{ doc("int_jira_deel_issues__gtm_release_impact_scale") }}
+
+      - name: number_of_questions_processed
+        description: |
+          {{ doc("int_jira_deel_issues__number_of_questions_processed") }}
 
       - name: gm_contract_id
         description: |
@@ -891,6 +1173,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__opsf_account_owner_manager") }}
 
+      - name: opsf_account_owner_email
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_account_owner_email") }}
+
       - name: opsf_vitally_note_link
         description: |
           {{ doc("int_jira_deel_issues__opsf_vitally_note_link") }}
@@ -1030,6 +1316,94 @@ models:
       - name: opsf_company_trust_rating
         description: |
           {{ doc("int_jira_deel_issues__opsf_company_trust_rating") }}
+
+      - name: opsxqa_clear_explanation
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_clear_explanation") }}
+
+      - name: opsxqa_expectations
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_expectations") }}
+
+      - name: opsxqa_empathy
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_empathy") }}
+
+      - name: opsxqa_tone_of_voice
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_tone_of_voice") }}
+
+      - name: opsxqa_record_keeping
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_record_keeping") }}
+
+      - name: opsxqa_broken_process
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_broken_process") }}
+
+      - name: opsxqa_severity_impact
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_severity_impact") }}
+
+      - name: opsxqa_remedial_action_required
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_remedial_action_required") }}
+
+      - name: opsxqa_employee_profile
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_employee_profile") }}
+
+      - name: opsxqa_completed_on_time
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_completed_on_time") }}
+
+      - name: opsxqa_activity_link
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_activity_link") }}
+
+      - name: opsxqa_activity_on_time
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_activity_on_time") }}
+
+      - name: opsxqa_activity_logged
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_activity_logged") }}
+
+      - name: opsxqa_gp_pitched
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_gp_pitched") }}
+
+      - name: opsxqa_obm_deck_filled
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_obm_deck_filled") }}
+
+      - name: opsxqa_go_live_date_admin_date
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_go_live_date_admin_date") }}
+
+      - name: opsxqa_date_pushed_activity_logged
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_date_pushed_activity_logged") }}
+
+      - name: opsxqa_submission_type
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_submission_type") }}
+
+      - name: opsxqa_free_form_question
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_free_form_question") }}
+
+      - name: opsxqa_score
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_score") }}
+
+      - name: opsxqa_client_id
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_client_id") }}
+
+      - name: opsxqa_employee_id
+        description: |
+          {{ doc("int_jira_deel_issues__opsxqa_employee_id") }}
 
       - name: psd_payroll_root_cause
         description: |
@@ -1665,11 +2039,11 @@ models:
 
       - name: first_sprint_added_time
         description: |
-          {{ doc("int_jira_deel_issues__first_sprint_added_time") }}
+          {{ doc("base_jira_deel_issues__first_sprint_added_time") }}
 
       - name: labels_array
         description: |
-          {{ doc("int_jira_deel_issues__labels_array") }}
+          {{ doc("base_jira_deel_issues__labels_array") }}
 
       - name: is_l3_escalated
         description: |
@@ -1757,15 +2131,15 @@ models:
 
       - name: tpt_breached_at
         description: |
-          {{ doc("int_jira_deel_issues__tpt_breached_at") }}
+          {{ doc("base_jira_deel_issues__tpt_breached_at") }}
 
       - name: pending_requestor_breached_at
         description: |
-          {{ doc("int_jira_deel_issues__pending_requestor_breached_at") }}
+          {{ doc("base_jira_deel_issues__pending_requestor_breached_at") }}
 
       - name: l3_breached_at
         description: |
-          {{ doc("int_jira_deel_issues__l3_breached_at") }}
+          {{ doc("base_jira_deel_issues__l3_breached_at") }}
 
       - name: epic_name
         description: |
@@ -1850,6 +2224,10 @@ models:
       - name: all_countries_multiselect
         description: |
           {{ doc("int_jira_deel_issues__all_countries_multiselect") }}
+
+      - name: embedded_payroll_root_cause
+        description: |
+          {{ doc("int_jira_deel_issues__embedded_payroll_root_cause") }}
 
       - name: has_linked_dr_issues
         description: |
@@ -2067,6 +2445,10 @@ models:
         description: |
           {{ doc("int_jira_deel_sprints_history__sprint_end_date") }}
 
+      - name: sprint_complete_date
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_complete_date") }}
+
       - name: sprint_name
         description: |
           {{ doc("int_jira_deel_sprints_history__sprint_name") }}
@@ -2138,20 +2520,6 @@ models:
       - name: issue_added_during_sprint
         description: |
           {{ doc("int_jira_deel_sprints_history__issue_added_during_sprint") }}
-
-  - name: int_jira_deel__base_customfields
-    description: |
-      Data Owner: OPS Analytics Engineering
-
-      This model is for storing manual mappings between customfields and looker fields defined by endusers.
-
-    columns:
-      - name: issue_id
-        description: |
-          {{ doc("jira_deel_issue__id") }}
-        tests:
-          - unique
-          - not_null
 
   - name: int_jira_escalations_daily
     description: |

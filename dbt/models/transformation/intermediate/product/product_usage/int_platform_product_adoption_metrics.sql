@@ -82,7 +82,7 @@ termination_letter_adoption as (
         organization_id,
         count(distinct termination_letter_id) as num_termination_letters
     from
-        {{ ref('int_contract_terminations') }}
+        {{ ref('int_ic_contract_terminations') }}
     group by
         1, 2
 ),

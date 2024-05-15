@@ -293,6 +293,9 @@ select
     t.custom_other_feedback,
     t.custom_agent_csat_followup,
     t.custom_agent_csat_score,
+    t.csat_answer1,
+    t.csat_answer2,
+    t.csat_additional_feedback,
     t.core_ops_program,
     t.custom_timezone,
     t.was_manager_involved,
@@ -521,6 +524,8 @@ select
     tg.ih_reason_enablement_opportunity,
     tg.incorrect_level_raise_reason,
     tg.long_process as long_process_category,
+    tg.is_tagged_cx_dsat_followup_created,
+    tg.is_tagged_phone_support_dsat_ticket,
     case
         when long_process_category = 'Credit Control Client Chasers' then 'Credit Control'
         when long_process_category = 'RFIs' then 'FinCrime Ops'

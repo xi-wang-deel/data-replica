@@ -16,6 +16,22 @@ view: +dim_gp_entities {
     sql:${TABLE}."FIRST_PARALLEL_PAYROLL_CYCLE_GENERATED_AT" IS NOT NULL;;
   }
 
+  dimension:  count_gp_contracts{
+    hidden: yes
+    type: number
+    description: "Count active GP contracts"
+    sql: ${TABLE}.count_active_gp_contracts  ;;
+  }
+
+  measure: median_count_gp_contracts {
+    group_label: "Count metrics"
+    type: number
+    label: "Median # current active gp contracts"
+    description: "Median number of currently active GP contracts"
+    value_format: "0"
+    sql: median(${count_gp_contracts} );;
+  }
+
   measure: count_organizations {
     group_label: "Count metrics"
     type: count_distinct

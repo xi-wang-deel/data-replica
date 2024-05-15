@@ -64,6 +64,7 @@ final as (
         slide_name,
         article_name,
         contract_oid,
+        feature,
 
         -- Booleans
         is_deel_internal,

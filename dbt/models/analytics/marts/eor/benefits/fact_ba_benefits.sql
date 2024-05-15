@@ -58,6 +58,7 @@ with final as (
         employee_max_contribution,
         employee_min_contribution,
         client_total_contribution,
+        total_annual_contribution,
         employee_age,
         is_employee_tobacco_user,
         has_employee_disability,

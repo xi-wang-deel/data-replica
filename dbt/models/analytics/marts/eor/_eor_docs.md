@@ -1373,6 +1373,10 @@ Sign-up step in the onboarding process
 Signing bonus step in the onboarding process
 {% enddocs %}
 
+{% docs dim_eor_contracts__step_verify_your_identity %}
+Identity verification step in the onboarding process
+{% enddocs %}
+
 {% docs dim_eor_contracts__supports_automatic_quote_generation %}
 Flag indicating if automatic quote generation is supported
 {% enddocs %}
@@ -2033,6 +2037,26 @@ Total recurring monthly allowance received in contract currency.
 Total non-recurring (one-off) allowance ever received in contract currency.
 {% enddocs %}
 
+{% docs dim_eor_contracts__is_probable_fake_quote %}
+Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate.
+{% enddocs %}
+
+{% docs dim_eor_contracts__org_first_eor_contract_onboarded_at %}
+Timestamp when the contract's organization had its first EOR contract onboarding completed
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_org_first_eor_contract_onboarded %}
+Flag indicating if the contract is its organization's first EOR contract that completed onboarding
+{% enddocs %}
+
+{% docs dim_eor_contracts__org_first_eor_contract_created_at %}
+Timestamp when the contract's organization created its first EOR contract.
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_org_first_eor_contract_created %}
+Flag indicating if the contract is its organization's first EOR contract created.
+{% enddocs %}
+
 ## Organization EOR Deposit Rules
 
 {% docs organization_eor_deposit_rules__eor_deposit_unique_id %}
@@ -2587,4 +2611,39 @@ List of local providers providing pension benefits in the country
 # dim_employee_contract_additional_info
 {% docs dim_employee_contract_additional_info__years_in_same_position %}
 Provided manually by the employee: number of years worked in a similar job (ie. years of experience)
+{% enddocs %}
+
+# eor_contract_templates
+
+{% docs eor_contract_templates__is_bilingual %}
+Flag indicating if the contract template includes a secondary language
+{% enddocs %}
+
+{% docs eor_contract_templates__legal_owner_name %}
+Name seen in profile of Legal Owner of the template
+{% enddocs %}
+
+{% docs eor_contract_templates__organization_name %}
+Name of organization using the template
+{% enddocs %}
+
+{% docs eor_contract_templates__region_name %}
+Name of region where the template applies
+{% enddocs %}
+
+{% docs eor_contract_templates__template_name %}
+Full name of the template
+{% enddocs %}
+
+{% docs eor_contract_templates__language %}
+Secondary language of template
+{% enddocs %}
+
+# i9_sections_1
+{% docs i9_sections_1__reviewer_name %}
+Name of the user who reviewed the document. This is linked by the user_id of the reviewer.
+{% enddocs %}
+
+{% docs i9_sections_1__reviewer_username %}
+Username of the user who reviewed the document. This is linked by the user_id of the reviewer.
 {% enddocs %}

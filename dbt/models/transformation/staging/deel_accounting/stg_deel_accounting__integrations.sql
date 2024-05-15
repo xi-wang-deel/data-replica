@@ -6,6 +6,8 @@
     tags = ['hourly']
 ) }}
 
+-- DEPRECATED, DO NOT USE!
+
 -- CTE for grabbing the first timestamp where an integration was updated to ready status (historical data present since 2022-11-21), only used here for old integrations
 with integration_activation as (
     select

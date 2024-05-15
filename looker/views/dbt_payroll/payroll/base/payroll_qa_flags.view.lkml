@@ -13,8 +13,8 @@ view: payroll_qa_flags {
 
 ## Owner: Joao Ducatti ;;
 ## Created date: 2023-10-18;;
-## Updated date: 2023-10-24;;
-## Description: 'Data Owner: Joao Ducatti, Payroll and GP Team\n\nSlack Channel ID: C05BGTUMZ9Q\n\nDev Owner: TBD\n\nThis model is for storing the source records for the deel_payroll_qa flags database\n';;
+## Updated date: 2024-04-11;;
+## Description: 'Data for Payroll QA flags and flag changelog;;
 
 #}
 
@@ -31,7 +31,9 @@ view: payroll_qa_flags {
       country,
       flag_type,
       qa_type,
-      target
+      target,
+      last_change_log_message,
+      last_change_log_message_created_at_time
     ]
   }
 
@@ -190,6 +192,28 @@ view: payroll_qa_flags {
     description: "The status of the QA flag. Could be PENDING, SOLVED or OVERRULED"
   }
 
+  dimension: last_change_log_message {
+    type: string
+    group_label: "Flag Status Change"
+    sql: ${TABLE}.last_change_log_message ;;
+    description: "Message of the last flag status change "
+  }
+
+  dimension: change_log_message_list {
+    type: string
+    group_label: "Flag Status Change"
+    sql: ${TABLE}.change_log_message_list ;;
+    description: "List of all messages from all flag status changes, from the first to the last flag change"
+  }
+
+  dimension: change_log_message_created_at_list {
+    type: string
+    group_label: "Flag Status Change"
+    sql: ${TABLE}.change_log_message_created_at_list ;;
+    description: "List of the message creation date of all flag status changes, from the first to the last flag change"
+  }
+
+
   dimension_group: lock_date {
     type: time
     timeframes: [date, week, month, quarter, year]
@@ -247,6 +271,23 @@ view: payroll_qa_flags {
     description: "The date on which the flag was deleted, if any"
   }
 
+  dimension_group: last_change_log_message_created_at {
+    type: time
+    group_label: "Date Fields"
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_change_log_message_created_at ;;
+    description: "Date of creation of the message for the last change to the flag status"
+  }
+
   dimension: dynamic_created_at {
     type: string
     label: "Dynamic Created At"
@@ -260,6 +301,7 @@ view: payroll_qa_flags {
       {% else %} ${created_at_date}
       {% endif %};;
   }
+
 
   dimension: count_daily_active_gp_contracts {
     hidden: yes

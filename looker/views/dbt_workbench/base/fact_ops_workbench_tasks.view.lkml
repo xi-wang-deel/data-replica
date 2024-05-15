@@ -57,6 +57,12 @@ view: fact_ops_workbench_tasks {
     description: "First time task was assigned to agent"
   }
 
+  dimension: ops_users_id {
+    type: string
+    sql: ${TABLE}."ASSIGNEE_ID" ;;
+    description: "The ops user that is assigned to the case, null if not assigned. Reference to ops_workbench.ops_users.id"
+  }
+
   dimension: assignee_id {
     type: number
     sql: ${TABLE}."ASSIGNEE_USER_ID" ;;
@@ -84,7 +90,7 @@ view: fact_ops_workbench_tasks {
 
   dimension_group: created {
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year, day_of_week, day_of_month]
+    timeframes: [raw, time, hour, hour_of_day, date, week, month, quarter, year, day_of_week, day_of_month]
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
     description: "Time when task was created"
   }

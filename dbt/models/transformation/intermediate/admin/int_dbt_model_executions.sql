@@ -3,7 +3,8 @@
 {{ config(
     schema = 'admin',
     materialized = 'table',
-    tags = ['daily']
+    tags = ['daily'],
+    snowflake_warehouse = 'TRANSFORMING_S'
 ) }}
 
 with model_executions as (

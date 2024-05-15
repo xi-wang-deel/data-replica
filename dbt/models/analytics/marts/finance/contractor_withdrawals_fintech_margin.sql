@@ -39,13 +39,13 @@ with withdrawals_revenues as (
 
 cte_to_flag_deel_contractors as (
     select
-        contractor_profile_id,
+        worker_profile_id as contractor_profile_id,
         boolor_agg(organization_id in (3536, 72564, 5650, 3940, 17757, 39203)) as is_internal_deel_contractor
 
     from
         {{ ref('int_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
     group by
-        contractor_profile_id
+        worker_profile_id
 ),
 
 tms_base_table as (
@@ -160,10 +160,18 @@ final as (
         iff(w.is_deel_card, trx.transaction_country, w.country) as withdrawal_country,
         iff(w.is_deel_card, cards.status, p.status) as status,
         t.provider as tms_provider_name,
-        iff(w.is_deel_card, na.payment_provider_name_deel_card, p.provider) as payment_provider_name,
+        case
+            when w.is_deel_card then na.payment_provider_name_deel_card
+            when p.provider is not null then p.provider
+            when p.provider is null then t.provider
+        end as payment_provider_name,
         w.transaction_currency as initial_withdrawal_currency,
         t.type as tms_reconciliation_type,
-        iff(w.is_deel_card, t.currency, p.currency) as final_withdrawal_currency,
+        case
+            when w.is_deel_card then t.currency
+            when p.amount is not null then p.currency
+            when p.amount is null then initial_withdrawal_currency
+        end as final_withdrawal_currency,
         t.currency as cashout_currency,
 
         -- Numerics
@@ -206,11 +214,17 @@ final as (
         ) as calculated_deel_variable_fx_spread_pct,
 
         --------------------------------------------------
-        iff(w.is_deel_card, t.amount, p.amount) as final_withdrawal_amount,
+        case
+            when w.is_deel_card then t.amount
+            when p.amount is not null then p.amount
+            when p.amount is null then w.initial_withdrawal_amount
+        end as final_withdrawal_amount,
         case
             when w.is_deel_card then t.usd_amount
+            when final_withdrawal_currency = 'USD' then final_withdrawal_amount
             when p.to_currency = 'USD' then p.to_currency_amount
-            else p.amount / payment_platform_conversion_live_rate
+            when p.amount is not null then p.amount / payment_platform_conversion_live_rate
+            when p.amount is null then w.initial_withdrawal_amount_usd
         end as final_withdrawal_amount_usd,
         case
             when final_withdrawal_currency = t.currency then 1
@@ -231,13 +245,11 @@ final as (
             when t.provider in ('dlocal') then tms_conversion_live_rate
         end as provider_live_rate,
         case
-            when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at < '2023-05-01' then 0.01 * total_cashout_lc
-            when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at >= '2023-05-01' then least(0.01 * total_cashout_lc, 6)
+            when tms_provider_name = 'paysend' then 0
             else t.fee
         end as tms_provider_fixed_fee,
         case
-            when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at < '2023-05-01' then 0.01 * total_cashout_usd
-            when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at >= '2023-05-01' then least(0.01 * total_cashout_usd, 6)
+            when tms_provider_name = 'paysend' then 0
             else t.fee * (t.usd_amount / t.amount)
         end as tms_provider_fixed_fee_usd,
         coalesce(t.provider_tax_fee, 0) as tms_provider_tax_fee,
@@ -248,7 +260,7 @@ final as (
             when p.currency = t.currency then 0
             when t.is_provider_dlocal then p.amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(provider_live_rate, 0))
             when
-                t.provider in ('jpmorgan', 'revolut', 'paysend', 'payoneer')
+                t.provider in ('jpmorgan', 'paysend', 'payoneer')
                 then p.amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
             else 0
         end as provider_fx_spread_fee,

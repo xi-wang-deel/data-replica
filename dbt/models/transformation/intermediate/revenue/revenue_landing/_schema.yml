@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_ic_fixed_revenue_landing
+    description: |
+      Data Owner: Kevyn Borges, GTM Analytics team
+      Slack Channel ID: C04SEHYPA85
+
+      DEV Owner: 
+
+      Int model dedicated to the transformations for revenue landing to preview how revenue is gonna land for IC Contractors Fixed
+
+    columns:
+      - name: month
+        description: |
+          {{ doc("int_ic_fixed_revenue_landing__month") }}
+        tests:
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_ic_fixed_revenue_landing__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_ic_fixed_revenue_landing__organization_id") }}
+
+      - name: pricing_plan_fee
+        description: |
+          {{ doc("int_ic_fixed_revenue_landing__pricing_plan_fee") }}
+
+      - name: payment_rate
+        description: |
+          {{ doc("int_ic_fixed_revenue_landing__payment_rate") }}

@@ -46,7 +46,10 @@ final as (
         -- Strings
         lower(trim(integrations.name)) as integration_name,
         coalesce(categories.integration_category, 'unknown') as integration_category,
-        lower(integrations.built_by) as integration_built_by,
+        case
+            when integration_name in ('deel community', 'deel engage') then 'deel'
+            else lower(integrations.built_by)
+        end as integration_built_by,
         case
             when
                 integration_name in ('calendar', 'carta', 'jira', 'jumpcloud', 'googleworkspace', 'open_id', 'saml2', 'microsoft_teams')
@@ -67,11 +70,11 @@ final as (
         integrations.activated_at is not null as is_activated,
 
         -- Timestamps
-        cast(integrations.created_at as timestamp) as integration_created_at,
-        cast(integrations.connected_at as timestamp) as integration_connected_at,
-        cast(integrations.activated_at as timestamp) as integration_activated_at,
-        cast(integrations.deleted_at as timestamp) as integration_deleted_at,
-        cast(integrations._fivetran_synced as timestamp) as fivetran_synced_at
+        integrations.created_at::timestamp as integration_created_at,
+        integrations.connected_at::timestamp as integration_connected_at,
+        integrations.activated_at::timestamp as integration_activated_at,
+        integrations.deleted_at::timestamp as integration_deleted_at,
+        integrations._fivetran_synced::timestamp as fivetran_synced_at
 
     from integrations
         left join {{ ref('integration_categories') }} as categories on lower(integrations.name) = categories.integration_name

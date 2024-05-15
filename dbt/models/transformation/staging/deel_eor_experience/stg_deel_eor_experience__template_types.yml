@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__template_types
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing EOR Contract Template Types
+
+    columns:
+      - name: template_type_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_types__template_type_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: base_file_google_drive_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_types__base_file_google_drive_id") }}
+
+      - name: code
+        description: |
+          {{ doc("stg_deel_eor_experience__template_types__code") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_eor_experience__template_types__description") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_eor_experience__template_types__name") }}
+
+      - name: review_jira_project_key
+        description: |
+          {{ doc("stg_deel_eor_experience__template_types__review_jira_project_key") }}

@@ -349,7 +349,7 @@ models:
 
   - name: fact_invoices
     description: |
-      Data Owner: Trevor Pahigian, Elijah Evans, Matt Chequers, Analytics Engineering
+      Data Owner: Trevor Pahigian, Elijah Evans, Aaron Hockey, Analytics Engineering
 
       Slack Channel ID: C04SEHYPA85
 
@@ -1325,6 +1325,10 @@ models:
       - name: sf_stage
         description: ""
 
+      - name: csm_journey
+        description: |
+          {{ doc("base_organization__csm_journey") }}
+
       - name: netx_description
         description: |
           {{ doc("deel_public_organization_payment_terms__description") }}
@@ -1713,6 +1717,10 @@ models:
         description: |
           {{ doc("deel_public_organization__eor_early_invoice_currency") }}
 
+      - name: engage_apps_active_list
+        description: |
+          {{ doc("base_organization__engage_apps_active_list") }}             
+
       - name: first_payment_date_including_deposits
         description: |
           {{ doc("base_organization__first_payment_date_including_deposits") }}
@@ -1831,6 +1839,30 @@ models:
       - name: count_gp_entities_milestone_overdue
         description: |
           {{ doc("deel_public_organization__count_gp_entities_milestone_overdue") }}
+
+      - name: is_contractor_payout_blocked
+        description: |
+          {{ doc("deel_public_organization__is_contractor_payout_blocked") }}
+
+      - name: is_deposit_refund_blocked
+        description: |
+          {{ doc("deel_public_organization__is_deposit_refund_blocked") }}
+
+      - name: credit_score_prediction
+        description: |
+          {{ doc("deel_public_organization__credit_score_prediction") }}
+
+      - name: credit_score_probability
+        description: |
+          {{ doc("deel_public_organization__credit_score_probability") }}
+
+      - name: credit_score
+        description: |
+          {{ doc("deel_public_organization__credit_score") }}
+
+      - name: screening_status
+        description: |
+          {{ doc("deel_public_organization__screening_status") }}
 
   - name: dim_profile
     description: |

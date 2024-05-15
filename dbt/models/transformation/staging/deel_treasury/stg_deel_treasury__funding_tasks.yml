@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__funding_tasks
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+
+      Slack Channel ID: C05BE04PLTF  
+
+      DEV Owner: Felix Weizman, R&D - Engineering 
+
+      Description: Contains the information about the funding tasks per month per financial account and product. 
+
+    columns:
+      - name: funding_tasks_id
+        description: |
+          {{ doc("deel_treasury__funding_tasks__funding_tasks_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("deel_treasury__funding_tasks__financial_account_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("deel_treasury__funding_tasks__country_code") }}
+
+      - name: funding_status
+        description: |
+          {{ doc("deel_treasury__funding_tasks__funding_status") }}
+
+      - name: funding_type
+        description: |
+          {{ doc("deel_treasury__funding_tasks__funding_type") }}
+
+      - name: payout_type
+        description: |
+          {{ doc("deel_treasury__funding_tasks__payout_type") }}
+
+      - name: product
+        description: |
+          {{ doc("deel_treasury__funding_tasks__product") }}
+
+      - name: amount_total
+        description: |
+          {{ doc("deel_treasury__funding_tasks__amount_total") }}
+
+      - name: buffer_percent
+        description: |
+          {{ doc("deel_treasury__funding_tasks__buffer_percent") }}
+
+      - name: funded_amount
+        description: |
+          {{ doc("deel_treasury__funding_tasks__funded_amount") }}
+
+      - name: external_funded_amount
+        description: |
+          {{ doc("deel_treasury__funding_tasks__external_funded_amount") }}
+
+      - name: previous_month_salaries_total
+        description: |
+          {{ doc("deel_treasury__funding_tasks__previous_month_salaries_total") }}
+
+      - name: previous_month_liabilities_total
+        description: |
+          {{ doc("deel_treasury__funding_tasks__previous_month_liabilities_total") }}
+
+      - name: mark_as_funded
+        description: |
+          {{ doc("deel_treasury__funding_tasks__mark_as_funded") }}
+
+      - name: cycle
+        description: |
+          {{ doc("deel_treasury__funding_tasks__cycle") }}
+
+      - name: due_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__due_at") }}
+
+      - name: external_funded_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__external_funded_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__updated_at") }}

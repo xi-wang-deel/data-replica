@@ -64,7 +64,7 @@ final as (
         d.gp_contract_id,
         d.hris_contract_id,
         d.peo_contract_id,
-        c.contractor_profile_id,
+        c.worker_profile_id as contractor_profile_id,
         c.employee_profile_id,
         d.tax_document_package_id,
         dp.client_legal_entity_id,

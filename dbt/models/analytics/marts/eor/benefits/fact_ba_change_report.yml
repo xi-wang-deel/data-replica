@@ -226,3 +226,11 @@ models:
         description: |
           {{ doc("int_ba_benefits__employee_selected_provider_currency") }}
 
+      - name: dependent_benefit_amount
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefit_dependents__dependent_benefit_amount") }}
+
+      - name: total_annual_contribution
+        description: |
+          {{ doc("int_ba_benefits__total_annual_contribution") }}
+

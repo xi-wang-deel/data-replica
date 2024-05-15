@@ -1,16 +1,38 @@
 connection: "snowflake_analytics"
 
 # Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_product/*.view.lkml"
-# Specific includes, order alphabetically
 include: "../views/dbt_jira/*/*.view.lkml"
-include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_zendesk/*/*.view.lkml"
-include: "../views/dbt_playvox/*/*.view.lkml"
+
+# Specific includes, order alphabetically
+include: "../views/dbt/dim_country.view.lkml"
+include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
+include: "../views/dbt_admin/master_country_teams.view.lkml"
+include: "../views/dbt_eor/dim_core_ops_country_owner.view.lkml"
+include: "../views/dbt_eor/eor_redline_requests.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_postgres_rds/fact_contracts.view.lkml"
+include: "../views/dbt_sales/customer_success_manager.view.lkml"
+
+include: "../views/dbt_playvox/*/playvox_deel__evaluations.view.lkml"
+include: "../views/dbt_playvox/*/+playvox_deel__evaluations.view.lkml"
+include: "../views/dbt_playvox/*/playvox_deel__sections.view.lkml"
+include: "../views/dbt_playvox/*/+playvox_deel_sections.view.lkml"
+include: "../views/dbt_playvox/*/playvox_deel__questions.view.lkml"
+include: "../views/dbt_playvox/*/+playvox_deel_questions.view.lkml"
+
+include: "../views/dbt_zendesk/*/groups.view.lkml"
+include: "../views/dbt_zendesk/*/satisfaction_rating.view.lkml"
+include: "../views/dbt_zendesk/*/+satisfaction_rating.view.lkml"
+include: "../views/dbt_zendesk/*/tickets.view.lkml"
+include: "../views/dbt_zendesk/*/+tickets.view.lkml"
+include: "../views/dbt_zendesk/*/tickets_jira_links.view.lkml"
+include: "../views/dbt_zendesk/*/users.view.lkml"
+include: "../views/dbt_zendesk/*/+users.view.lkml"
+include: "../views/dbt_zendesk/*/zendesk_support_deel__tickets_support_rate.view.lkml"
+include: "../views/dbt_zendesk/*/+zendesk_support_deel__tickets_support_rate.view.lkml"
+
+
 
 ################
 #---EXPLORES---#
@@ -53,6 +75,13 @@ explore: fact_jira_issues {
     type: left_outer
     sql_on: ${fact_jira_issues.id} = ${jira_status_duration.issue_id} ;;
     relationship: one_to_one
+  }
+
+  join: issues_events_history {
+    from: fact_jira_deel__events_history
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${issues_events_history.issue_id} ;;
+    relationship: one_to_many
   }
 
   join: jira_subtasks {
@@ -117,6 +146,15 @@ explore: fact_jira_issues {
     sql_on: ${contract_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
+  join: account_owner_direct_manager {
+    from:  dim_deel_org_chart_relationships
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_many
+    sql_on:  ${account_owner_direct_manager.child_profile_work_email} = ${contract_organization.account_owner_email};;
+    fields: [custom_label_manager_email, custom_label_manager_name]
+  }
+
   join: zd_jira_links {
     view_label: "Ι Linked ZD Tickets"
     type: left_outer
@@ -130,6 +168,14 @@ explore: fact_jira_issues {
     sql_on: ${zd_jira_links.ticket_id} = ${tickets.id} ;;
     relationship: many_to_one
     fields: [tickets_view_pure_set*]
+  }
+
+  join: satisfaction_rating {
+    view_label: "Ι Linked ZD Tickets"
+    type: left_outer
+    sql_on: ${satisfaction_rating.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+    fields: [l1_csat_score]
   }
 
     join: assignee {
@@ -263,14 +309,6 @@ explore: fact_jira_sprints_history {
     relationship: one_to_many
   }
 
-  join: jira_issue_status_history {
-    from:fact_jira_sprint_issue_status_history
-    type: left_outer
-    sql_on: ${fact_jira_sprints_history.issue_id} = ${jira_issue_status_history.issue_id}
-    and ${fact_jira_sprints_history.sprint_id} = ${jira_issue_status_history.sprint_id} ;;
-    relationship: one_to_many
-  }
-
   join: product_roadmap_labels {
     from: product_roadmap_labels
     type: left_outer
@@ -313,7 +351,7 @@ explore: fact_jira_sprints_history {
       type: left_outer
       sql_on: ${jira_agg_daily_backlog.assignee_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
       relationship: many_to_one
-      fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+      fields: [dim_deel_org_chart_relationships.view_pure_set*]
     }
 
   }
