@@ -19,7 +19,7 @@ with fee as ( -- noqa: PRS
     from
         {{ ref('base_invoices') }} as fi
         left join
-        {{ ref('int_contracts') }} as contracts
+            {{ ref('int_contracts') }} as contracts
             on split_part(fi.description, 'for contract ', 2) = contracts.contract_oid
     where
         fi.contract_id = -208 --filtering by this contract to get all contractor fees invoices
@@ -55,28 +55,32 @@ base as (
         --first, once the contract it's created, it will check month over month to if we charged correctly
         --so for that we to join the creation date with the date in dim_date
             on date_trunc('month', contract_fee.created_at)::date <= date_trunc('month', dd.date)::date
-        --second, the snapshot valid to has to be higher or equal than the date in dim_date. that means we are getting the version
-        --that was active in that specific month. If null means the version is still active and we'll use the current date
-            and (ifnull(contract_fee.dbt_valid_to, current_date()) >= dd.date::date
-                    and contract_fee.dbt_valid_from::date < dd.date::date)
-        --to complement this join, the valid from has to be smaller than the date in dim_date. that allow us to have the dim_date
-        --inside of the period between valid from and valid to.
+            --second, the snapshot valid to has to be higher or equal than the date in dim_date. that means we are getting the version
+            --that was active in that specific month. If null means the version is still active and we'll use the current date
+            and (
+                coalesce(contract_fee.dbt_valid_to, current_date()) >= dd.date::date
+                and contract_fee.dbt_valid_from::date < dd.date::date
+            )
+            --to complement this join, the valid from has to be smaller than the date in dim_date. that allow us to have the dim_date
+            --inside of the period between valid from and valid to.
             and contract_fee.type != 'per_equipment'
         --here we are adding the type different than per_equipment to make sure we are not bringing equipment fee
         left join {{ ref('int_contracts') }} as contracts
-            on contract_fee.team_id = contracts.team_id
-            and date_trunc('month', dd.date)::date
+            on
+                contract_fee.team_id = contracts.team_id
+                and date_trunc('month', dd.date)::date
                 between date_trunc('month', contracts.effective_date)
-                    and ifnull(date_trunc('month', contracts.completed_at), current_date())
-            and contracts.contract_type = 'ongoing_time_based'
+                and coalesce(date_trunc('month', contracts.actual_end_date), current_date())
+                and contracts.contract_type = 'ongoing_time_based'
         left join fee
-            on fee.contract_id = contracts.contract_id
-            and date_trunc('month', dd.date)::date = date_trunc('month', fee.issued_at)::date
+            on
+                contracts.contract_id = fee.contract_id
+                and date_trunc('month', dd.date)::date = date_trunc('month', fee.issued_at)::date
         left join {{ ref('dim_organization') }} as do
-            on do.organization_id = contracts.organization_id
+            on contracts.organization_id = do.organization_id
     where
         dd.date between contracts.effective_date
-                    and date_trunc('month', current_date()) - 1
+        and date_trunc('month', current_date()) - 1
     order by 1
 ),
 
@@ -96,7 +100,7 @@ final as (
         saas_fee_contract_amount,
         charged_saas_fee,
         description,
-        ifnull(impact, -saas_fee_contract_amount) as total_impact,
+        coalesce(impact, -saas_fee_contract_amount) as total_impact,
         standard_price_deviation,
         case
             when description ilike '%January%' then 'January'
@@ -113,15 +117,18 @@ final as (
             when description ilike '%December%' then 'December'
         end as month_description,
         case
-            when impact = 0
+            when
+                impact = 0
                 and invoice_id is not null then 'Correct'
-            when impact < 0
+            when
+                impact < 0
                 and invoice_id is not null then 'Undercharged'
-            when impact > 0
+            when
+                impact > 0
                 and invoice_id is not null then 'Overcharged'
             else 'Not charged'
         end as checking_flag
     from base
 )
 
-    select * from final
+select * from final

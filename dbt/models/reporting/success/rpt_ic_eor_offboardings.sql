@@ -69,7 +69,7 @@ rolling_6_month_contract_revenue as ( -- grab saas revenue from last 6 months (a
 
 eor_offboardings as ( -- grab all EOR contracts with an expected end_date for any given month. Join for information around terminations on those EOR contracts
     select
-        date_trunc('month', fact_c.completion_date) as completion_month_date,
+        date_trunc('month', fact_c.expected_end_date) as completion_month_date,
         fact_c.organization_id,
         eor_term.termination_id,
         eor_term.termination_id is not null as is_terminated,
@@ -85,7 +85,7 @@ eor_offboardings as ( -- grab all EOR contracts with an expected end_date for an
         eor_term.end_date,
         eor_term.desired_end_date,
         coalesce(eor_term.end_date, fact_eor.end_date) as eor_anticipated_or_realized_end_date,
-        fact_c.completion_date,
+        fact_c.expected_end_date as completion_date,
         eor_term.request_step__reason as request_step_reason,
         fact_eor.employment_country,
         fact_eor.management_fee_usd,
@@ -102,13 +102,13 @@ eor_offboardings as ( -- grab all EOR contracts with an expected end_date for an
     where
         true
         and fact_eor.is_fully_countersigned = true
-        and date_trunc('month', fact_c.completion_date) is not null
+        and date_trunc('month', fact_c.expected_end_date) is not null
 ),
 
 
 ic_offboardings as ( -- grab all ic contracts with a completion date in any given month and group by month
     select
-        date_trunc('month', fact_c.completion_date) as completion_month_date,
+        date_trunc('month', fact_c.expected_end_date) as completion_month_date,
         fact_c.organization_id,
         c_term.contract_termination_id as termination_id,
         c_term.contract_termination_id is not null as is_terminated,
@@ -124,7 +124,7 @@ ic_offboardings as ( -- grab all ic contracts with a completion date in any give
         null as end_date,
         null as desired_end_date,
         null as eor_anticipated_or_realized_end_date,
-        fact_c.completion_date,
+        fact_c.expected_end_date as completion_date,
         c_term.termination_reason,
         fact_c.country,
         null as management_fee_usd,
@@ -133,7 +133,7 @@ ic_offboardings as ( -- grab all ic contracts with a completion date in any give
         left join {{ ref('ic_contract_terminations') }} as c_term
             on c_term.contract_id = fact_c.contract_id
     where
-        fact_c.contract_type_main = 'ic' and date_trunc('month', fact_c.completion_date) is not null
+        fact_c.contract_type_main = 'ic' and date_trunc('month', fact_c.expected_end_date) is not null
 ),
 
 unioned_offboardings as ( -- union ic and ic offboarding contract level data

@@ -69,7 +69,7 @@ gp_contracts as (
         fc.name,
         o.onboarding_completed_at,
         fc.created_at,
-        fc.completion_date
+        fc.expected_end_date as completion_date
     from
         {{ ref('int_contracts') }} as fc
         left join onboarding_completed_timestamps as o

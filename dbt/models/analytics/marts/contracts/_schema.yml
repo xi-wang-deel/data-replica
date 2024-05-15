@@ -611,6 +611,26 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__job_title_name") }}
 
+      - name: compensation_scale
+        description: |
+          {{ doc("int_contracts__compensation_scale") }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc("int_contracts__compensation_rate") }}
+
+      - name: compensation_rate_usd
+        description: |
+          {{ doc("int_contracts__compensation_rate_usd") }} 
+
+      - name: annualized_compensation_estimated
+        description: |
+          {{ doc("int_contracts__annualized_compensation_estimated") }}
+
+      - name: annualized_compensation_estimated_usd
+        description: |
+          {{ doc("int_contracts__annualized_compensation_estimated_usd") }}          
+
       - name: seniority_name
         description: |
           {{ doc("int_contracts__seniority_name") }}
@@ -635,9 +655,29 @@ models:
         description: |
           {{ doc("int_contracts__people_list_status") }}
 
-      - name: currency
+      - name: compensation_currency
         description: |
-          {{ doc("stg_deel_public__contract__currency") }}
+          {{ doc("int_contracts__compensation_currency") }}
+
+      - name: start_date
+        description: |
+          {{ doc("int_contracts__start_date") }}  
+
+      - name: expected_end_date
+        description: |
+          {{ doc("int_contracts__expected_end_date") }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc("int_contracts__actual_end_date") }} 
+
+      - name: end_date
+        description: |
+          {{ doc("int_contracts__end_date") }}
+
+      - name: employment_term_effective_date
+        description: |
+          {{ doc("int_contracts__employment_term_effective_date") }}          
 
       - name: state
         description: |
@@ -771,14 +811,6 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__approves") }}
 
-      - name: rate
-        description: |
-          {{ doc("int_contracts__rate") }}
-
-      - name: month_scaling
-        description: |
-          {{ doc("int_contracts__month_scaling") }}
-
       - name: is_active_now
         description: |
           {{ doc("int_all_contracts_activation_dates__is_active_now") }}
@@ -798,6 +830,10 @@ models:
       - name: is_premium
         description: |
           {{ doc("int_contracts__is_premium") }}
+
+      - name: is_hourly_compensation
+        description: |
+          {{ doc("int_contracts__is_hourly_compensation") }}          
 
       - name: is_latest_contract_for_worker
         description: |
@@ -867,21 +903,9 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__signed_completion_date") }}
 
-      - name: initial_effective_date
-        description: |
-          {{ doc("stg_deel_public__contract__initial_effective_date") }}
-
       - name: effective_date
         description: |
           {{ doc("stg_deel_public__contract__effective_date") }}
-
-      - name: gp_start_date
-        description: |
-          {{ doc("int_contracts__gp_start_date") }}
-
-      - name: completion_date
-        description: |
-          {{ doc("stg_deel_public__contract__completion_date") }}
 
       - name: eor_expected_pay_date
         description: |
@@ -922,10 +946,6 @@ models:
       - name: deactivated_at
         description: |
           {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
-
-      - name: completed_at
-        description: |
-          {{ doc("stg_deel_public__contract__completed_at") }}
 
       - name: created_at
         description: |
@@ -1518,9 +1538,9 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__admin_dash_link") }}
 
-      - name: annual_salary_usd
+      - name: annualized_compensation_estimated_usd
         description: |
-          {{ doc("fact_contracts_activity__annual_salary_usd") }}
+          {{ doc("fact_contracts_activity__annualized_compensation_estimated_usd") }}
 
       - name: client_country
         description: |
@@ -1638,6 +1658,10 @@ models:
         description: |
           {{ doc("int_contracts__is_shielded") }}
 
+      - name: is_hourly_compensation
+        description: |
+          {{ doc("fact_contracts_activity__is_hourly_compensation") }}    
+
       - name: job_title
         description: |
           {{ doc("stg_deel_public__profile__job_title") }}
@@ -1661,10 +1685,6 @@ models:
       - name: deactivated_at
         description: |
           {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
-
-      - name: completed_date
-        description: |
-          {{ doc("stg_deel_public__contract__completed_at") }}
 
       - name: start_date
         description: |
@@ -1709,6 +1729,10 @@ models:
       - name: payment_cycle_scale
         description: |
           {{ doc("int_contracts__payment_cycle_scale") }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc("fact_contracts_activity__compensation_scale") }}
 
       - name: last_payment_at
         description: |
@@ -1768,10 +1792,6 @@ models:
       - name: first_payment_date
         description: |
           {{ doc("base_organization__first_payment_date") }}
-
-      - name: month_scaling
-        description: |
-          {{ doc("int_contracts__month_scaling") }}
 
       - name: first_payment_at
         description: |

@@ -32,7 +32,7 @@ eor_contracts_by_user as (
         dp.user_id,
         sum(case when ec.deel_countersign_ea_at is not null and fc.status not in ('in_progress', 'processing_payment') then 1 else 0 end)
             as count_completed_eor_contracts,
-        sum(case when fc.status in ('in_progress', 'processing_payment') and fc.completed_at is null then 1 else 0 end)
+        sum(case when fc.status in ('in_progress', 'processing_payment') and fc.actual_end_date is null then 1 else 0 end)
             as count_in_progress_eor_contracts
     from
         {{ ref('stg_deel_public__profile') }} as dp
