@@ -63,26 +63,28 @@ view: +fact_treasury_reconciliations {
 
 #{
   measure: count_reconciled {
-    type: sum
-    sql: case when ${is_reconciled} = true then 1 else 0 end ;;
-    drill_fields: [detail*]
+    type: count_distinct
+    value_format_name: decimal_0
+    sql: iff(${is_reconciled} = true,  ${reconciliation_id}, null) ;;
+    # drill_fields: [detail*]
   }
   measure: count_not_reconciled {
-    type: sum
-    sql: case when ${is_reconciled} = false then 1 else 0 end ;;
-    drill_fields: [detail*]
+    type: count_distinct
+    value_format_name: decimal_0
+    sql: iff(${is_reconciled} = false,  ${reconciliation_id}, null);;
+    # drill_fields: [detail*]
   }
   measure: pct_reconciled {
     type: number
     value_format_name: percent_1
     sql: DIV0(${count_reconciled}, ${count}) ;;
-    drill_fields: [detail*]
+    # drill_fields: [detail*]
   }
   measure: pct_not_reconciled {
     type: number
     value_format_name: percent_1
     sql: DIV0(${count_not_reconciled}, ${count}) ;;
-    drill_fields: [detail*]
+    # drill_fields: [detail*]
   }
 #}
 

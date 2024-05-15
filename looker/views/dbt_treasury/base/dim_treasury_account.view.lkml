@@ -151,7 +151,7 @@ view: dim_treasury_account {
   dimension: is_active {
     type: yesno
     group_label: " Booleans"
-    sql: ${TABLE}.is_active ;;
+    sql: to_boolean(coalesce(${TABLE}.is_active, false)) ;;
     description: "Flags if the account is currently active"
   }
 
