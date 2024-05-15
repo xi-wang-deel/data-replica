@@ -666,13 +666,6 @@ view: fact_contracts_activity {
       description: "Contract's payment cycle status"
     }
 
-    dimension: month_scaling {
-      type: number
-      group_label: "Payments/Salary"
-      sql: ${TABLE}.month_scaling ;;
-      description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
-    }
-
     dimension_group: latest_hourly_report_reported_at {
       type: time
       group_label: "Payments/Salary"
