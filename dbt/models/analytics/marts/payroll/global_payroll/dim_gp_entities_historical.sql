@@ -250,6 +250,7 @@ final as (
         end, 2) as time_to_onboard_entity_days,
         entities.created_at,
         entities.updated_at,
+        settings.created_at as entity_setting_created_at,
         aes.first_payroll_setting_created_at,
         aes.last_payroll_setting_created_at,
         settings.deactivated_at,
