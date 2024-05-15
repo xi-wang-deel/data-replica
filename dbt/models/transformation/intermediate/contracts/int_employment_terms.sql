@@ -395,6 +395,9 @@ final as (
             on employment_terms.unique_key = ac.unique_key
         left join usd_comp
             on employment_terms.unique_key = usd_comp.unique_key
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on employment_terms.client_legal_entity_id = le.legal_entity_id
+    where organization_id != '3536'
 )
 
 select *
