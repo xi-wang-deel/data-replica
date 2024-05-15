@@ -25,6 +25,7 @@ sources:
       - name: compliance_deel_fillable_documents
       - name: compliance_deel_fillable_templates
       - name: compliance_documents_rejection_logs
+      - name: compliance_docs_validation_logs
       - name: customer_deliverables
       - name: customer_deliverable_document_types
       - name: customer_deliverable_legal_entities
