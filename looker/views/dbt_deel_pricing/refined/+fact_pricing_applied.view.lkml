@@ -46,20 +46,45 @@ view: +fact_pricing_applied {
 
 #{
 
-  measure: count_pricings_synced_from_cpq {
+  measure: count_pricings_applied_synced_from_cpq {
     type: count_distinct
     sql: ${pricing_applied_id} ;;
     drill_fields: [detail*]
     filters: [pricing_plan_name: "Pricing synced from CPQ"]
-    description: "Count pricings synced from CPQ"
+    description: "Count pricings applied and synced from CPQ"
   }
 
-  measure: pct_pricings_synced_from_cpq {
-    type: number
-    label: "Share of Pricings Synced From CPQ"
-    sql: div0(${count_pricings_synced_from_cpq}, ${count}) ;;
+  measure: count_pricings_created_synced_from_cpq {
+    type: count_distinct
+    sql: ${pricing_id} ;;
     drill_fields: [detail*]
-    description: "The share of pricings synced from CPQ"
+    filters: [pricing_plan_name: "Pricing synced from CPQ"]
+    description: "Count pricings created and synced from CPQ"
+  }
+
+  measure: count_pricings_created {
+    type: count_distinct
+    sql: ${pricing_id} ;;
+    drill_fields: [detail*]
+    description: "Count pricings created"
+  }
+
+  measure: pct_pricings_applied_synced_from_cpq {
+    type: number
+    label: "Share of Pricings Applied Synced From CPQ"
+    sql: div0(${count_pricings_applied_synced_from_cpq}, ${count}) ;;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "The share of pricings applied and synced from CPQ"
+  }
+
+  measure: pct_pricings_created_synced_from_cpq {
+    type: number
+    label: "Share of Pricings Created Synced From CPQ"
+    sql: div0(${count_pricings_created_synced_from_cpq}, ${count_pricings_created}) ;;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    description: "The share of pricings created and synced from CPQ"
   }
 
 #}

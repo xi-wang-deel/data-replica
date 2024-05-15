@@ -233,6 +233,7 @@ explore: invoices_sanity_checks {
 
 explore: fact_pricing_applied {
   from: fact_pricing_applied
+  view_label: "» Pricing"
   label: "Pricing"
   join: dim_user {
     from:  dim_user

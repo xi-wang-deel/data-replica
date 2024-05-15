@@ -45,120 +45,140 @@ view: fact_pricing_applied {
   }
 
   dimension: pricing_id {
+    group_label: "1) Pricing Configuration"
     type: number
     sql: ${TABLE}.pricing_id ;;
-    description: "Table PK"
+    description: "The id of pricing configuration"
   }
 
   dimension: creator_id {
+    group_label: "1) Pricing Configuration"
     type: number
     sql: ${TABLE}.creator_id ;;
     description: "Person who created the pricing"
   }
 
   dimension: fallback_pricing_id {
+    group_label: "1) Pricing Configuration"
     type: number
     sql: ${TABLE}.fallback_pricing_id ;;
     description: ""
   }
 
   dimension: pricing_applied_id {
+    group_label: "2) Pricing Applied Dimensions"
     type: number
     sql: ${TABLE}.pricing_applied_id ;;
     description: ""
   }
 
   dimension: legal_entity_id {
+    group_label: "2) Pricing Applied Dimensions"
     type: number
     sql: ${TABLE}.legal_entity_id ;;
     description: ""
   }
 
   dimension: organization_id {
+    group_label: "2) Pricing Applied Dimensions"
     type: number
     sql: ${TABLE}.organization_id ;;
     description: ""
   }
 
   dimension: team_id {
+    group_label: "2) Pricing Applied Dimensions"
     type: number
     sql: ${TABLE}.team_id ;;
     description: ""
   }
 
   dimension: agreement_id {
+    group_label: "2) Pricing Applied Dimensions"
     type: number
     sql: ${TABLE}.agreement_id ;;
     description: ""
   }
 
   dimension: description {
+    group_label: "1) Pricing Configuration"
     type: string
     sql: ${TABLE}.description ;;
     description: "Friendly description of the pricing plan for display purpose"
   }
 
   dimension: fee_type {
+    group_label: "1) Pricing Configuration"
     type: string
     sql: ${TABLE}.fee_type ;;
     description: "Type of the fee, FLAT, PER_CONTRACT, et"
   }
 
   dimension: type {
+    group_label: "1) Pricing Configuration"
     type: string
     sql: ${TABLE}.type ;;
     description: "Type of the pricing plan, can be either PRESET or CUSTOM"
   }
 
   dimension: product_type {
+    group_label: "1) Pricing Configuration"
     type: string
     sql: ${TABLE}.product_type ;;
     description: "Type of the product that the pricing applies, like EOR, CONTRACTOR, etc"
   }
 
   dimension: pricing_plan_name {
+    group_label: "1) Pricing Configuration"
     type: string
     sql: ${TABLE}.pricing_plan_name ;;
     description: "Name of the pricing plan'"
   }
 
   dimension: pricing_plan_fee {
+    group_label: "1) Pricing Configuration"
     type: number
     sql: ${TABLE}.pricing_plan_fee ;;
     description: "Fee in usd of the pricing plan"
   }
 
   dimension: salary_fee {
+    group_label: "1) Pricing Configuration"
     type: number
     sql: ${TABLE}.salary_fee ;;
     description: ""
   }
 
   dimension: expires_after {
+    group_label: "1) Pricing Configuration"
     type: number
     sql: ${TABLE}.expires_after ;;
     description: "Number of months when the trial period will expire"
   }
 
   dimension: trial_expires_after {
+    group_label: "1) Pricing Configuration"
     type: number
     sql: ${TABLE}.trial_expires_after ;;
     description: "Number of months when the trial period will expire"
   }
 
   dimension: warranty_amount {
+    group_label: "1) Pricing Configuration"
     type: number
     sql: ${TABLE}.warranty_amount ;;
     description: "Warranty amount for the pricing plan"
   }
 
   dimension: is_standard {
+    group_label: "1) Pricing Configuration"
     type: yesno
     sql: ${TABLE}.is_standard ;;
     description: ""
   }
 
   dimension: was_applied {
+    group_label: "2) Pricing Applied Dimensions"
     type: yesno
     sql: ${TABLE}.was_applied ;;
     description: "True if pricing was applied."
