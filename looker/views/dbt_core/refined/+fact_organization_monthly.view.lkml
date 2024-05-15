@@ -37,39 +37,11 @@ view: +fact_organization_monthly {
     sql: ${TABLE}.addons_active ;;
   }
 
-  measure: count_equities_created {
-    group_label: "Product Usage Measures"
-    description: "Count of Equity records created in the specified period"
-    type: sum
-    sql: ${TABLE}.equities_created ;;
-  }
-
   measure: count_engage_plugins_active {
     group_label: "Product Usage Measures"
     description: "Count of Deel Engage Plugins active"
     type: sum
     sql: ${TABLE}.engage_plugins_active ;;
-  }
-
-  measure: count_deel_cards_active {
-    group_label: "Product Usage Measures"
-    description: ""
-    type: sum
-    sql: ${TABLE}.deel_cards_active ;;
-  }
-
-  measure: count_deel_advances_used {
-    group_label: "Product Usage Measures"
-    description: ""
-    type: sum
-    sql: ${TABLE}.deel_advances_used ;;
-  }
-
-  measure: count_api_calls_requested {
-    group_label: "Product Usage Measures"
-    description: "Count of API calls made by an organization"
-    type: sum
-    sql: ${TABLE}.api_calls_requested ;;
   }
 
   measure: count_zd_tickets_created {

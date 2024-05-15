@@ -116,14 +116,6 @@ csat_ratings_by_org_by_day as (
     {% endif %}
 ),
 
-payments_by_org_by_day as (
-    select *
-    from {{ ref('int_organization_payments_daily') }}
-    {% if is_incremental() and current_day_of_week != 0 %}
-      where date >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
 zd_tickets_by_org_by_day as (
     select *
     from {{ ref('int_organization_zd_tickets_daily') }}
@@ -151,14 +143,6 @@ engage_plugins_by_org_by_day as (
 equities_by_org_by_day as (
     select *
     from {{ ref('int_organization_equities_daily') }}
-    {% if is_incremental() and current_day_of_week != 0 %}
-      where date >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-api_usage_by_org_by_day as (
-    select *
-    from {{ ref('int_organization_api_daily') }}
     {% if is_incremental() and current_day_of_week != 0 %}
       where date >= '{{ max_date }}' -- noqa
     {% endif %}
@@ -204,13 +188,6 @@ final as ( -- join all activity tables to the data spine
 
         -- engage plugins active
         ep.engage_plugins_active,
-
-        -- payment product usage
-        payments.deel_cards_active,
-        payments.deel_advances_used,
-
-        -- api usage
-        api.api_calls_requested,
 
         -- zd tickets
         zd_tickets.zd_tickets_created,
@@ -297,11 +274,6 @@ final as ( -- join all activity tables to the data spine
                 dos.date::date = csat.date::date
                 and dos.organization_id = csat.organization_id
                 and dos.business_unit = csat.business_unit
-        left join payments_by_org_by_day as payments
-            on
-                payments.date::date = dos.date::date
-                and dos.organization_id = payments.organization_id
-                and dos.business_unit = payments.business_unit
         left join zd_tickets_by_org_by_day as zd_tickets
             on
                 zd_tickets.date::date = dos.date::date
@@ -322,11 +294,6 @@ final as ( -- join all activity tables to the data spine
                 dos.date::date = equ.date::date
                 and dos.organization_id = equ.organization_id
                 and dos.business_unit = equ.business_unit
-        left join api_usage_by_org_by_day as api
-            on
-                dos.date::date = api.date::date
-                and dos.organization_id = api.organization_id
-                and dos.business_unit = api.business_unit
         left join deel_hr_by_org_by_day as deel_hr
             on
                 dos.date = deel_hr.date
