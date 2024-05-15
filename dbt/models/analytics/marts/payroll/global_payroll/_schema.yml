@@ -418,6 +418,14 @@ models:
         description: |
           Number of active GP contracts
 
+      - name: last_payroll_setting_created_at
+        description: |
+          Last time a payroll setting was created for the gp entity. Can be considered the final and most recent activation of gp for the entity
+
+      - name: first_payroll_setting_created_at
+        description: |
+          The first time a payroll setting has been created for the gp entity. This is the gp activation date for the entity
+
       - name: count_cost_centers
         description: |
           Number of all time cost centers created
