@@ -14,6 +14,15 @@ with gp_entity_settings as (
     where experience_type = 'GP'
 ),
 
+agg_entity_settings as (
+    select
+        payroll_legal_entity_id,
+        min(created_at) as first_payroll_setting_created_at,
+        max(created_at) as last_payroll_setting_created_at
+    from gp_entity_settings
+    group by 1
+),
+
 icp as (
     select *
     from {{ ref('stg_deel_public__icps') }}
@@ -241,6 +250,8 @@ final as (
         end, 2) as time_to_onboard_entity_days,
         entities.created_at,
         entities.updated_at,
+        aes.first_payroll_setting_created_at,
+        aes.last_payroll_setting_created_at,
         settings.created_at as entity_setting_created_at,
         settings.deactivated_at,
         frce.first_regular_payroll_cycle_generated_at,
@@ -301,6 +312,8 @@ final as (
     from gp_entity_settings as settings
         inner join entities
             on settings.payroll_legal_entity_id = entities.legal_entity_id
+        left join agg_entity_settings as aes
+            on settings.payroll_legal_entity_id = aes.payroll_legal_entity_id
         left join active_entities
             on settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
         left join active_contracts
