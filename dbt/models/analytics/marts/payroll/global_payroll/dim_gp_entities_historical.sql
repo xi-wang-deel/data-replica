@@ -252,7 +252,6 @@ final as (
         entities.updated_at,
         aes.first_payroll_setting_created_at,
         aes.last_payroll_setting_created_at,
-        settings.created_at as entity_setting_created_at,
         settings.deactivated_at,
         frce.first_regular_payroll_cycle_generated_at,
         frce.first_regular_payroll_cycle_completed_at,
