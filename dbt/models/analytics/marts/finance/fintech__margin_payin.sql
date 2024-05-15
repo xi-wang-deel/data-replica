@@ -173,7 +173,7 @@ fact_invoices as (
     where
         (i.is_parent_invoice = true or (i.is_parent_invoice = false and i.parent_invoice_id is null))
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-        and i.status = 'paid'
+        and i.status in ('paid', 'processing')
 ),
 
 fx_shield_revenue_usd as (
