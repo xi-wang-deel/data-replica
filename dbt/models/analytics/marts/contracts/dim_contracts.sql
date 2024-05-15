@@ -51,7 +51,6 @@ final as (
         contracts.contract_type,
         contracts.status,
         contracts.people_list_status,
-        contracts.compensation_currency,
         contracts.state,
         contracts.country,
         contracts.timezone,
@@ -100,7 +99,6 @@ final as (
         contracts.has_misclassification_signal,
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
         contracts.is_paid_outside_of_deel,
-        contracts.is_hourly_compensation,
         contracts.is_latest_contract_for_worker,
         -- Dates
         contracts.signed_completion_date,
@@ -206,6 +204,7 @@ final as (
         -- Payments / Salary
         -- Strings
         contracts.confidence,
+        contracts.compensation_currency,
         contracts.compensation_scale,
         contracts.payment_cycle_scale,
         contracts.payment_cycle_status,
@@ -217,6 +216,7 @@ final as (
         contracts.latest_hourly_report_type,
         contracts.latest_hourly_report_status,
         -- Booleans
+        contracts.is_hourly_compensation,
         contracts.ic_paid_work_last_complete_month,
         contracts.has_pending_ws,
         contracts.has_work_submitted_payg,
