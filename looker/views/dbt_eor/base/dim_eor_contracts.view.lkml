@@ -285,19 +285,32 @@ view: dim_eor_contracts {
 
   dimension: employee_legal_name {
     type: string
-    sql: ${TABLE}.employee_legal_name ;;
+    sql:
+      case
+        when ${organization_id} = '3536' then sha2(${TABLE}.employee_legal_name, 224)
+        else ${TABLE}.employee_legal_name
+      end ;;
     description: ""
   }
 
   dimension: employee_email {
     type: string
-    sql: ${TABLE}.employee_email ;;
+    sql:
+      case
+         when ${organization_id} = '3536' then sha2(${TABLE}.employee_email, 224)
+        else ${TABLE}.employee_email
+      end
+     ;;
     description: ""
   }
 
   dimension: employee_address {
     type: string
-    sql: ${TABLE}.employee_address ;;
+    sql:
+      case
+         when ${organization_id} = '3536' then sha(${TABLE}.employee_address, 224)
+        else ${TABLE}.employee_address
+      end  ;;
     description: ""
   }
 
@@ -1622,13 +1635,21 @@ view: dim_eor_contracts {
 
   dimension: sow_eor_employee_signature {
     type: string
-    sql: ${TABLE}.sow_eor_employee_signature ;;
+    sql:
+      case
+        when ${organization_id} = '3536' then sha2(${TABLE}.sow_eor_employee_signature, 224)
+        else ${TABLE}.sow_eor_employee_signature
+      end ;;
     description: ""
   }
 
   dimension: sow_employee_signature {
     type: string
-    sql: ${TABLE}.sow_employee_signature ;;
+    sql:
+      case
+        when ${organization_id} = '3536' then sha2(${TABLE}.sow_employee_signature, 224)
+        else ${TABLE}.sow_employee_signature
+      end ;;
     description: ""
   }
 
