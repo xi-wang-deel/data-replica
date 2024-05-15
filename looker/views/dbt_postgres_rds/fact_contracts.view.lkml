@@ -142,7 +142,7 @@ view: fact_contracts {
       description: "Related id to organization table"
     }
 
-    dimension: owner_id {
+    dimension: account_owner_id {
       group_label: "Salesforce"
       type: number
       hidden: yes
@@ -956,13 +956,6 @@ view: fact_contracts {
     description: "Name of an account in Salesforce"
   }
 
-  dimension: account_owner {
-    group_label: "Salesforce"
-    type: string
-    sql: ${TABLE}.account_owner_name ;;
-    description: "The user's name          "
-  }
-
   dimension: account_owner_manager_name {
     group_label: "Salesforce"
     type: string
@@ -970,7 +963,7 @@ view: fact_contracts {
     description: "The user's name "
   }
 
-  dimension: account_owner_user_name {
+  dimension: account_owner_name {
     group_label: "Salesforce"
     type: string
     sql: ${TABLE}.account_owner_name ;;
@@ -1277,7 +1270,7 @@ view: fact_contracts {
     description: "Tier value captured in the sfdc.CS_Customer_Tier__c field"
   }
 
-  dimension: csm {
+  dimension: csm_name {
     group_label: "Salesforce"
     type: string
     sql: ${TABLE}.csm_name ;;
@@ -1457,7 +1450,7 @@ view: fact_contracts {
     description: "Country code of the legal entity of the organization with the most active contracts"
   }
 
-  dimension: termination_desciption {
+  dimension: termination_description {
     group_label: "Contract Terminations"
     type: string
     sql: ${TABLE}.termination_description ;;

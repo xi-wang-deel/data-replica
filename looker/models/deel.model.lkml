@@ -199,7 +199,7 @@ explore: fact_contracts {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.owner_id} = ${account_owner.user_id} ;;
+    sql_on: ${fact_contracts.account_owner_id} = ${account_owner.user_id} ;;
   }
 
   join: customer_success_manager {

@@ -49,7 +49,7 @@ explore: eor_contracts_base {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contract.owner_id} = ${account_owner.user_id} ;;
+    sql_on: ${contract.account_owner_id} = ${account_owner.user_id} ;;
   }
   join: client {
     from: dim_profile
