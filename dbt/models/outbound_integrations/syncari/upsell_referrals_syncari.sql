@@ -19,7 +19,7 @@ with amplitude_events as (
 upsell_referrals as (
     select
         {{ dbt_utils.generate_surrogate_key(['sf.sf_account_id', 'a.event_at']) }} as unique_key,
-        a.organization_id,
+        org.organization_id,
         a.profile_id as details,
         sf.sf_account_id,
         a.slide_name as referral_name,
@@ -28,8 +28,10 @@ upsell_referrals as (
         a.event_at,
         current_timestamp as updated_at
     from amplitude_events as a
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on a.organization_uuid = org.organization_uuid
         left join {{ ref('stg_deel_public__salesforce_accounts') }} as sf
-            on a.organization_id = sf.organization_id
+            on org.organization_id = sf.organization_id
     where
         a.event_action = 'CTA'
         and a.event_product = 'Educational Modal'

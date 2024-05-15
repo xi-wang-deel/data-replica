@@ -30,6 +30,7 @@ final as (
         -- replace(user_id, '@', '') as user_id,
         user_id as user_uuid,
         replace(user_properties['deel_user_id'], '@') as user_id,
+        user_properties['organization_uuid'] as organization_uuid,
 
         -- Strings
         country,
