@@ -8,6 +8,7 @@
     unique_key = 'primary_key',
     strategy = 'check',
     check_cols = ['contract_id', 'salary', 'salary_effective_at', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider', 'residential_country_code', 'employee_email'],
+    enabled = False
 ) }}
 
 /*

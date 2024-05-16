@@ -939,9 +939,13 @@ models:
         description: |
           {{ doc("treasury_fact_treasury_missing_balances__has_system_creator_type") }}
 
-      - name: delayed_date
+      - name: balance_at
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__delayed_date") }}
+          {{ doc("treasury_fact_treasury_missing_balances__balance_at") }}
+
+      - name: balance_created_at
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_created_at") }}          
 
       - name: first_system_creator_type_at
         description: |

@@ -103,6 +103,10 @@ models:
         description: |
           {{ doc("int_contracts__seniority_name") }}
 
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}          
+
       - name: contract_type_main
         description: |
           {{ doc("stg_deel_public__contract__contract_type_main") }}
@@ -720,6 +724,10 @@ models:
       - name: termination_created_at
         description: |
           {{ doc("int_contract_terminations__termination_created_at") }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("int_contract_terminations__termination_end_date") }}
 
       - name: created_at
         description: |
@@ -1700,26 +1708,28 @@ models:
 
       DEV Owner: Herman Havrysh, Contractor Team
 
-      Unified activity model for all contract types activity table. Each row is: day + id of the contract that was active on that day.
+      Unified activity model for all contract types activity table. Each row represents a single row per contract ID and day. 
+      
+      We provide records of activity between a contracts creation_date and either termination_end_date or deactivation_date.
 
       Activity rules for contract types (agreed with product teams):
       (More info -> https://docs.google.com/document/d/1HkM1Vo3c27ekheivobUVoaseitcItxmccpxnCXoTzN4/edit?pli=1)
 
       1. IC Contracts ( Fixed term contract, Pay as you go, Milestone, Shield)
-        Activity start criteria: Signed by both the client and the contractor
-        Activity end criteria: The contract has a completed date
+        Actvation criteria: Signed by both the client and the contractor
+        Deactivation criteria: The contract has a completed date
 
       2. EOR Contracts
-        Activity start criteria: Contract is both signed by the client and the employee.
-        Activity end criteria: Contract is terminated or ended
+        Actvation criteria: Contract is both signed by the client and the employee.
+        Deactivation criteria: Contract is terminated or ended
 
       3. Direct Employee Contracts
         a. Global Payroll
-          Activity start criteria: start date of employee’s first payroll cycle at deel
-          Activity end criteria: last day of the month of employee's last generated payroll cycle at deel, including one-off payments.
+          Actvation criteria: start date of employee’s first payroll cycle at deel
+          Deactivation criteria: last day of the month of employee's last generated payroll cycle at deel, including one-off payments.
         b. HRIS
-          Activity start criteria: Contract is onboarded to the deel HR platform.
-          Activity end criteria: Contract is ended or terminated
+          Actvation criteria: Contract is onboarded to the deel HR platform.
+          Deactivation criteria: Contract is ended or terminated
 
       4. PEO Contracts
         Activation and deactivation dates are directly read from peo_contracts table.
@@ -1769,6 +1779,34 @@ models:
       - name: is_internal
         description: |
           {{ doc("int_all_contracts_activity__is_internal") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_all_contracts_activity__is_active") }}
+
+      - name: is_first_day_of_work
+        description: |
+          {{ doc("int_all_contracts_activity__is_first_day_of_work") }}
+
+      - name: is_last_day_of_work
+        description: |
+          {{ doc("int_all_contracts_activity__is_last_day_of_work") }}          
+
+      - name: is_new
+        description: |
+          {{ doc("int_all_contracts_activity__is_new") }}        
+
+      - name: is_terminated
+        description: |
+          {{ doc("int_all_contracts_activity__is_terminated") }}                  
+
+      - name: is_termination_addressable
+        description: |
+          {{ doc("int_all_contracts_activity__is_termination_addressable") }}        
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}
 
       - name: contract_type_group
         description: |

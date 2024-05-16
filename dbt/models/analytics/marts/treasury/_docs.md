@@ -707,8 +707,12 @@ boolean flag which indicates if a financial account balance is missing for a giv
 boolean flag which indicates if a financial account had a creator_type = 'System'
 {% enddocs %}
 
-{% docs treasury_fact_treasury_missing_balances__delayed_date %}
-Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables. Requested 7 days delayed
+{% docs treasury_fact_treasury_missing_balances__balance_at %}
+Balance at date. It will autocomplete for missing balances
+{% enddocs %}
+
+{% docs treasury_fact_treasury_missing_balances__balance_created_at %}
+Date the balance was created.
 {% enddocs %}
 
 {% docs treasury_fact_treasury_missing_balances__first_system_creator_type_at %}

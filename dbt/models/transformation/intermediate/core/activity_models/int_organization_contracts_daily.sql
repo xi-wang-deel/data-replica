@@ -23,22 +23,12 @@ distinct_business_unit as ( -- get all revenues records
 -- Importing CTEs for different activity models
 active_contracts as (
     select *
-    from {{ ref('int_contract_active_daily') }}
+    from {{ ref('int_all_contracts_activity') }}
 ),
 
 active_contract_addons as (
     select *
     from {{ ref('int_contract_addon_daily') }}
-),
-
-contract_terminations as (
-    select *
-    from {{ ref('int_contract_termination_daily') }}
-),
-
-contract_migrations as (
-    select *
-    from {{ ref('int_contract_migrations_daily') }}
 ),
 
 active_org_ranges as ( -- Union all datasets with start and end date per object
@@ -56,24 +46,6 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
         min(date)::date as start_date,
         max(date)::date as end_date
     from active_contracts
-    group by 1
-
-    union all
-
-    select
-        organization_id,
-        min(date)::date as start_date,
-        max(date)::date as end_date
-    from contract_terminations
-    group by 1
-
-    union all
-
-    select
-        organization_id,
-        min(date)::date as start_date,
-        max(date)::date as end_date
-    from contract_migrations
     group by 1
 ),
 
@@ -106,30 +78,11 @@ org_active_contracts_daily as ( -- aggregate and define KPIs for organization ac
         ac.date,
         ac.organization_id,
         ac.business_unit,
-        count(distinct ac.contract_id) as contracts_active
+        count(distinct iff(ac.is_active = true, ac.contract_id, null)) as contracts_active,
+        count(distinct iff(ac.is_active = true and ac.is_new = true, ac.contract_id, null)) as contracts_new,
+        count(distinct iff(ac.is_terminated = true, ac.contract_id, null)) as terminations_executed,
+        count(distinct iff(ac.is_termination_addressable = true, ac.contract_id, null)) as terminations_addressable_executed
     from active_contracts as ac
-    group by 1, 2, 3
-),
-
-org_terminations_daily as ( -- aggregate and define KPIs for organization terminated contracts
-    select
-        ct.date,
-        ct.organization_id,
-        ct.business_unit,
-        count(distinct ct.termination_id) as terminations_executed,
-        count(distinct iff(ct.is_addressable = true, ct.termination_id, null)) as terminations_addressable_executed
-    from contract_terminations as ct
-    group by 1, 2, 3
-),
-
-org_eor_to_gp_migrations_daily as ( -- aggregate and define KPIs for organization eor contracts migrated to gp
-    select
-        cm.date,
-        cm.organization_id,
-        cm.business_unit,
-        count(distinct cm.contract_oid) as eor_contracts_gp_migrated
-    from contract_migrations as cm
-    where cm.migration_type = 'eor_to_gp'
     group by 1, 2, 3
 ),
 
@@ -152,10 +105,10 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.is_month_last_day_or_now,
         acods.business_unit,
         oacd.contracts_active,
+        oacd.contracts_new,
         oacad.addons_active,
-        otd.terminations_executed,
-        otd.terminations_addressable_executed,
-        oegm.eor_contracts_gp_migrated
+        oacd.terminations_executed,
+        oacd.terminations_addressable_executed
     from
         active_org_date_spine as acods
         left join org_active_contracts_daily as oacd
@@ -168,16 +121,6 @@ final as ( -- join all aggregations together and use date spine to represent all
                 acods.date::date = oacad.date::date
                 and acods.organization_id = oacad.organization_id
                 and acods.business_unit = oacad.business_unit
-        left join org_terminations_daily as otd
-            on
-                acods.date::date = otd.date::date
-                and acods.organization_id = otd.organization_id
-                and acods.business_unit = otd.business_unit
-        left join org_eor_to_gp_migrations_daily as oegm
-            on
-                acods.date::date = oegm.date::date
-                and acods.organization_id = oegm.organization_id
-                and acods.business_unit = oegm.business_unit
 )
 
 select *

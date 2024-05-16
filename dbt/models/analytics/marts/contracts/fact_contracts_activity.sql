@@ -197,6 +197,7 @@ final as (
                 and aca.date = addons.date
     where
         aca.contract_id > 0
+        and aca.is_active = true
 )
 
 select *

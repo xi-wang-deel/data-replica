@@ -177,6 +177,50 @@ models:
         description: |
           {{ doc("rpt_false_positive_reconciliations__created_at") }}
 
+  - name: rpt_financial_account_missing_balances_backlog
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: None
+
+      Table description : Table to calculate the amount of missing balance for each day of the month 
+
+    columns:
+      - name: missing_balance_backlog_id
+        description: |
+          {{ doc("rpt_financial_account_missing_balances_backlog__missing_balance_backlog_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__financial_account_id") }}
+
+      - name: balance_id
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_id") }}
+
+      - name: balance_creation_status
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status") }}
+
+      - name: is_eom
+        description: |
+          {{ doc("rpt_financial_account_missing_balances_backlog__is_eom") }}
+
+      - name: ref_date
+        description: |
+          {{ doc("rpt_financial_account_missing_balances_backlog__ref_date") }}
+
+      - name: balance_at
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_at") }}     
+
+      - name: balance_created_at
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_created_at") }}            
+
   - name: rpt_reconciliation_metric
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team

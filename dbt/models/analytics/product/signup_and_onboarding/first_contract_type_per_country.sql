@@ -15,23 +15,29 @@ with final as (
         fact_contracts.country,
         min(int_all_contracts_activation_dates.activated_at) as first_contract_activated_at,
         min(case
-                when int_all_contracts_activation_dates.contract_type_group = 'hris'
-                    then int_all_contracts_activation_dates.activated_at end) as hris_first_contract_activated_at,
+            when int_all_contracts_activation_dates.contract_type_group = 'hris'
+                then int_all_contracts_activation_dates.activated_at
+        end) as hris_first_contract_activated_at,
         min(case
-                when int_all_contracts_activation_dates.contract_type_group = 'gp'
-                    then int_all_contracts_activation_dates.activated_at end) as gp_first_contract_activated_at,
+            when int_all_contracts_activation_dates.contract_type_group = 'gp'
+                then int_all_contracts_activation_dates.activated_at
+        end) as gp_first_contract_activated_at,
         min(case
-                when int_all_contracts_activation_dates.contract_type_group = 'eor'
-                    then int_all_contracts_activation_dates.activated_at end) as eor_first_contract_activated_at,
+            when int_all_contracts_activation_dates.contract_type_group = 'eor'
+                then int_all_contracts_activation_dates.activated_at
+        end) as eor_first_contract_activated_at,
         min(case
-                when int_all_contracts_activation_dates.contract_type_group not in
-                    ('hris', 'gp', 'eor')
-                    then int_all_contracts_activation_dates.activated_at end) as ic_first_contract_activated_at
+            when
+                int_all_contracts_activation_dates.contract_type_group not in
+                ('hris', 'gp', 'eor')
+                then int_all_contracts_activation_dates.activated_at
+        end) as ic_first_contract_activated_at
     from {{ ref('int_all_contracts_activity') }} as all_contracts_activity
         inner join {{ ref('int_all_contracts_activation_dates') }} as int_all_contracts_activation_dates
-            on int_all_contracts_activation_dates.contract_oid = all_contracts_activity.contract_oid
+            on all_contracts_activity.contract_oid = int_all_contracts_activation_dates.contract_oid
         inner join {{ ref('int_contracts') }} as fact_contracts
             on all_contracts_activity.contract_id = fact_contracts.contract_id
+    where all_contracts_activity.is_active = true
     group by
         all_contracts_activity.organization_id,
         fact_contracts.country,

@@ -47,6 +47,10 @@ TABLES_TO_EXPORT = {
         "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles/fincrime_chargeback_scoring_full",
         "is_delta": False,
     },
+    "s3_product_recs_v1": {
+        "s3_path": "external_data/product_recommendations",
+        "is_delta": False,
+    }
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.

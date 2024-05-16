@@ -140,10 +140,7 @@ organization_monthly_agg as (
         + count(distinct case when odc.count_number_of_workers_mass_edited > 0 then 'count_number_of_workers_mass_edited' end)
         + count(distinct case when odc.count_org_chart > 0 then 'count_org_chart' end)
         + count(distinct case when odc.count_time_offs > 0 then 'count_time_offs' end)
-        + count(distinct case when odc.count_workflows_used > 0 then 'count_workflows_used' end) as sum_features_used,
-
-        -- boolean check
-        boolor_agg(odc.is_organization_active) as is_organization_active
+        + count(distinct case when odc.count_workflows_used > 0 then 'count_workflows_used' end) as sum_features_used
 
     from organization_daily_stats as odc
     group by 1, 2, 3
@@ -159,13 +156,11 @@ final as ( -- join all aggregations together and use date spine to represent all
 
         -- contracts
         ocm.contracts_active,
+        ocm.contracts_new,
 
         -- terminations
         ocm.terminations_executed,
         ocm.terminations_addressable_executed,
-
-        -- contract migrations
-        ocm.eor_contracts_gp_migrated,
 
         -- contract addons
         ocm.addons_active,
@@ -208,7 +203,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         oacd.sum_features_used,
 
         rc.contracts_revenue_contributing > 0 as is_organization_revenue_contributing,
-        oacd.is_organization_active
+        rc.revenue_usd > 0 or ocm.contracts_active > 0 as is_organization_active
 
     from
         active_org_date_spine as acods

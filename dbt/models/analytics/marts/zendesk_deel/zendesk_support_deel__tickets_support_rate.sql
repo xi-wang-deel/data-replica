@@ -126,7 +126,9 @@ active_contracts as (
     from {{ ref('int_all_contracts_activity') }} as aca
         inner join {{ ref('int_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
-    where aca.is_month_last_day_or_now = 1
+    where
+        aca.is_month_last_day_or_now = 1
+        and aca.is_active = true
     group by 1
     order by 1 desc
 ),
@@ -136,6 +138,7 @@ active_clients as (
         date_trunc('month', date) as month,
         count(distinct client_profile_id) as total_active_clients
     from {{ ref('int_all_contracts_activity') }}
+    where is_active = true
     group by 1
 ),
 
@@ -146,7 +149,10 @@ active_contractors as (
     from {{ ref('int_all_contracts_activity') }} as aca
         full outer join contractor_invoices_paid_at as i
             on aca.contract_id = i.contract_id and aca.date = i.date
-    where aca.contract_type_main = 'ic' and i.count_total_invoices_paid_at > 0
+    where
+        aca.contract_type_main = 'ic'
+        and i.count_total_invoices_paid_at > 0
+        and aca.is_active = true
     group by 1
 ),
 

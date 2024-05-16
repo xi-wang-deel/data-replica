@@ -185,6 +185,13 @@ with contracts as (
 
 ),
 
+business_unit_contract_mapping as (
+    select distinct
+        contract_type_main,
+        business_unit
+    from {{ ref('business_unit_contract_mapping') }}
+),
+
 -- Todo: deprecate this cte, these columns are not used anywhere in dbt or in looker
 contract_first_version as (
     select
@@ -498,6 +505,7 @@ final as (
         contracts.name,
         contracts.job_title_name,
         seniority.seniority_name as seniority_name,
+        bucm.business_unit,
         contracts.contract_type_main,
         contracts.contract_type_group,
         contracts.contract_type,
@@ -682,6 +690,7 @@ final as (
         hrisct.hris_termination_status,
         ct.contract_id is not null as is_contract_terminated, -- To do: Check if status needs to be COMPLETED for EOR
         ct.is_termination_addressable,
+        ct.termination_end_date,
         ct.termination_created_at,
         ct.termination_updated_at,
         ict.termination_letter_created_at as ic_termination_letter_created_at,
@@ -735,6 +744,8 @@ final as (
 
     from
         contracts as contracts
+        left join business_unit_contract_mapping as bucm
+            on contracts.contract_type_main = bucm.contract_type_main
         left join {{ ref('base_team') }} as base_team
             on contracts.team_id = base_team.team_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts

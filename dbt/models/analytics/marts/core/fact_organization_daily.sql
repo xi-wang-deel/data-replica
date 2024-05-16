@@ -164,13 +164,11 @@ final as ( -- join all activity tables to the data spine
 
         -- contracts
         caod.contracts_active,
+        caod.contracts_new,
 
         -- terminations
         caod.terminations_executed,
         caod.terminations_addressable_executed,
-
-        -- contract migrations
-        caod.eor_contracts_gp_migrated,
 
         -- contract addons
         caod.addons_active,
@@ -205,7 +203,6 @@ final as ( -- join all activity tables to the data spine
 
         -- boolean check
         rod.revenue_usd > 0 or caod.contracts_active > 0 as is_organization_active,
-
 
         -- deel hr
         deel_hr.count_custom_data_reports,
