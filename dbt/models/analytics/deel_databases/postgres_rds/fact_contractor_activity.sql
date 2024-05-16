@@ -46,6 +46,7 @@ with active_contractor_contracts as (
             on aca.contract_id = ec.contract_id
     where
         aca.contractor_profile_id is not null
+        and aca.is_active = true
     group by 1, 2, 3
     order by 1, 2
 ),

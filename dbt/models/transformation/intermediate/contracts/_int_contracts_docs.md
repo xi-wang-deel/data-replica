@@ -595,6 +595,32 @@ Boolean flag to identify if contract is shielded. Only IC contracts can be shiel
 Boolean flag to identify if contract is deel internal eor contract.
 {% enddocs %}
 
+{% docs int_all_contracts_activity__is_active %}
+Boolean flag to identify if a contract is active on a given date. Note that we count a contract as active on the day of deactivation.
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_new %}
+Boolean flag to identify if a contract is new. We count contracts as new during the first calendar month of activation. For example, if a contract is activated on the 15th, they will be considered new until the end of the month.
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_terminated %}
+Boolean flag to identify if a contract is terminated on a given date. We utilize the termination_end_date to capture the actual termination record.
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_first_day_of_work %}
+Boolean flag to identify if a contract began work on a given day. This field correlates to the start_date value associated with the contract.
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_last_day_of_work %}
+Boolean flag to identify if a contract stopped work on a given day. This field correlates to the end_date value associated with the contract.
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_termination_addressable %}
+Boolean flag to identify if the termination that occurred on a given date was due to an addressable reason. 
+{% enddocs %}
+
+
+
 
 # int_contract_movements
 {% docs int_contract_movements__unique_key %}
@@ -833,7 +859,11 @@ When termination flow was created (requested)
 
 {% docs int_contract_terminations__termination_reason_id %}
 Id of the termination reason. Doesn't exist for eor contracts.
-{% enddocs %} 
+{% enddocs %}
+
+{% docs int_contract_terminations__termination_end_date %}
+Actual end date associated with the termination object for the contract
+{% enddocs %}
 
 # int_employment_terms
 

@@ -203,7 +203,9 @@ hris_direct_employees as ( -- calculating the number of hris direct employees ac
         contracts_activity.date as date,
         count(contracts_activity.contract_id) as count_direct_employees
     from {{ ref('int_all_contracts_activity') }} as contracts_activity
-    where contracts_activity.contract_type_group = 'hris'
+    where
+        contracts_activity.contract_type_group = 'hris'
+        and contracts_activity.is_active = true
     group by contracts_activity.organization_id, contracts_activity.date
 ),
 

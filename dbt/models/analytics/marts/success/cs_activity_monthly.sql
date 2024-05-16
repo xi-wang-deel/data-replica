@@ -59,20 +59,7 @@ success_plan_daily as (
 ),
 --------------------
 
----------- Contract CTEs -- Todo: Can we define a monthly model where we store each calc one - this falls into CORE development
--- Todo: We join on cs_assignments_monthly in a number of CTEs - should we move this join upstream?
-contract_termination_daily as (
-    select
-        ct.*,
-        cam.account_csm_id as sf_owner_id
-    from {{ ref('int_contract_termination_daily') }} as ct
-        left join cs_assignments_monthly as cam -- move join upstream
-            on
-                date_trunc(month, ct.date) = cam.date
-                and ct.organization_id = cam.organization_id
-),
-
-contracts_active as (
+contracts_activity as (
     select
         cd.*,
         cam.account_csm_id as sf_owner_id
@@ -207,16 +194,6 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
     select
         organization_id,
         sf_owner_id,
-        min(date)::date as start_date,
-        max(date)::date as end_date
-    from contract_termination_daily
-    group by 1, 2
-
-    union all
-
-    select
-        organization_id,
-        sf_owner_id,
         min(analysed_month)::date as start_date,
         max(analysed_month)::date as end_date
     from churn_and_retention
@@ -239,7 +216,7 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
         sf_owner_id,
         min(date)::date as start_date,
         max(date)::date as end_date
-    from contracts_active
+    from contracts_activity
     group by 1, 2
 
     union all
@@ -399,49 +376,57 @@ contract_termination_daily_agg as ( -- aggregate and define KPIs for organizatio
         date_trunc(month, date) as date,
         organization_id,
         sf_owner_id,
-        count(distinct termination_id) as terminations_total,
         count(
             distinct iff(
-                contract_type_main = 'eor', termination_id, null
+                is_terminated = true, contract_id, null
+            )
+        ) as terminations_total,
+        count(
+            distinct iff(
+                contract_type_main = 'eor'
+                and is_terminated = true, contract_id, null
             )
         ) as terminations_eor,
         count(
             distinct iff(
                 contract_type_main = 'eor'
-                and is_addressable = true, termination_id, null
+                and is_termination_addressable = true, contract_id, null
             )
         ) as terminations_eor_addressable,
         count(
             distinct iff(
                 contract_type_main = 'ic'
-                and coalesce(is_shielded, false) = false, termination_id, null
+                and coalesce(is_shielded, false) = false
+                and is_terminated = true, contract_id, null
             )
         ) as terminations_ic,
         count(
             distinct iff(
                 contract_type_main = 'ic'
                 and coalesce(is_shielded, false) = false
-                and is_addressable = true, termination_id, null
+                and is_termination_addressable = true, contract_id, null
             )
         ) as terminations_ic_addressable,
         count(
             distinct iff(
                 contract_type_main = 'ic'
-                and is_shielded = true, termination_id, null
+                and is_shielded = true
+                and is_terminated = true, contract_id, null
             )
         ) as terminations_shielded,
         count(
             distinct iff(
                 contract_type_main = 'ic'
                 and is_shielded = true
-                and is_addressable = true, termination_id, null
+                and is_termination_addressable = true, contract_id, null
             )
         ) as terminations_shielded_addressable,
         count(
-            distinct iff(is_addressable = true, termination_id, null
+            distinct iff(
+                is_termination_addressable = true, contract_id, null
             )
         ) as terminations_total_addressable
-    from contract_termination_daily
+    from contracts_activity
     group by 1, 2, 3
 ),
 
@@ -489,7 +474,8 @@ contracts_active_agg as (
         ) as contracts_active_shielded,
         count(distinct iff(contract_type_main = 'gp', contract_oid, null)) > 0 as has_active_gp_contracts,
         count(distinct iff(contract_type_main = 'hris', contract_oid, null)) > 0 as has_active_hris_contracts
-    from contracts_active
+    from contracts_activity
+    where is_active = true
     group by 1, 2, 3
 ),
 

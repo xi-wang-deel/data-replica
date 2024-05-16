@@ -62,6 +62,7 @@ eor_volume as (
         aca.date >= '2023-01-01'
         and aca.date <= current_date
         and aca.contract_type_main = 'eor'
+        and aca.is_active = true
         and aca.is_month_last_day_or_now = 1
         and (
             p.eor_contract_id is not null
@@ -81,6 +82,7 @@ global_payroll as (
         {{ ref('int_all_contracts_activity') }} as gpa
         left join {{ ref('dim_gp_entities') }} as ee
             on gpa.client_legal_entity_id = ee.payroll_legal_entity_id
+    where gpa.is_active = true
     group by 1, 2
 ),
 

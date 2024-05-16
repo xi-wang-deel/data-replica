@@ -1,4 +1,4 @@
--- int_contract_active_daily.sql
+-- temp_contract_profile_org_mapping.sql
 
 {{
   config(
@@ -8,6 +8,8 @@
   )
 }}
 
+-- todo: DELETE this model - do NOT update or utilize this model in downstream models
+
 with date_base as ( -- import date values for date spine
     select
         date,
@@ -15,7 +17,7 @@ with date_base as ( -- import date values for date spine
     from {{ ref('dim_date') }}
 ),
 
-business_unit_contract_mapping as ( -- todo: move upstream
+business_unit_contract_mapping as (
     select distinct
         contract_type_main,
         business_unit

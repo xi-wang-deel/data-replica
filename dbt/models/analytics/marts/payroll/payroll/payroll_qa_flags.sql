@@ -46,6 +46,7 @@ active_contracts as (
         (ca.is_internal = false or ca.is_internal is null)
         and ca.date >= '2023-08-16' -- first data in payroll QA flag
         and ca.contract_type_main in ('gp', 'eor')
+        and ca.is_active = true
 ),
 
 daily_active_contracts as (

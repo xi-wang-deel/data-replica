@@ -37,6 +37,7 @@ profiles as (
             on
                 p.profile_id = aca.contractor_profile_id
                 and nps.created::date = aca.date
+                and aca.is_active = true
     {{ dbt_utils.group_by(n=2) }}
 ),
 
