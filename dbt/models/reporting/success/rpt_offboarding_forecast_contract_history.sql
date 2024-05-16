@@ -59,7 +59,7 @@ agg_contract_end_and_churn as ( -- Gets all contracts
         c.contract_id,
         c.contract_oid,
         c.effective_date::date as contract_effective_date,
-        c.completed_at::date as contract_completed_date,
+        c.end_date as contract_completed_date,
         dateadd('month', -1, rc.analysed_month) as revenue_churn_month -- Takes first day of previous month given we take 2 months to assign revenue based churn
     from dim_contracts as c
         left join revenue_churn as rc
@@ -117,7 +117,7 @@ contract_attributes as ( -- Get Dim Contract attributes
         effective_date::date as effective_date,
         coalesce((hiring_objective = 'TEMP_EOR_OPENING_ENTITY'), false) as is_temp_eor_hire,
         job_title_group,
-        completion_date
+        end_date as completion_date
     from dim_contracts
 ),
 
