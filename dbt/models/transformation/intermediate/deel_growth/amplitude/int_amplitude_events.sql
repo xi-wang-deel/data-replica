@@ -30,6 +30,7 @@ final as (
         organization_uuid,
         user_uuid,
         user_id,
+        profile_uuid,
         contractor_profile_uuid,
         client_profile_uuid,
         employee_profile_uuid,
