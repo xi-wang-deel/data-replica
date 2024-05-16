@@ -128,7 +128,7 @@ opportunities_closed as (
         opportunity_owner_id as owner_id,
         count(case when stage_name = 'Closed Won' then 1 end) as num_opportunities_closed_won,
         count(case when stage_name = 'Closed Lost' then 1 end) as num_opportunities_closed_lost,
-        count(distinct account_id) as num_accounts_closed_won,
+        count(distinct case when stage_name = 'Closed Won' then account_id end) as num_accounts_closed_won,
         count(*) as num_opportunities_due_to_close,
         count(case when stage_name not in ('Closed Won', 'Closed Lost') then 1 end) as num_opportunities_not_yet_closed,
         sum(closed_won_arr_forecast) / 12 as mrr_closed_won,
