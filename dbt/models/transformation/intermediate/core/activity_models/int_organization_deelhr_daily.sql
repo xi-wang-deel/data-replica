@@ -18,7 +18,7 @@ with date_base as ( -- import date values for date spine
 
 amplitude_events as (
     select
-        coalesce(try_to_number(contractor_profile_uuid::varchar), try_to_number(client_profile_uuid::varchar), profile_id) as profile_id,
+        combined_profile_id as profile_id,
         event_uuid,
         event_type,
         event_at,
@@ -28,7 +28,7 @@ amplitude_events as (
         page_url
     from {{ ref('int_amplitude_events') }}
     where
-        coalesce(try_to_number(contractor_profile_uuid::varchar), try_to_number(client_profile_uuid::varchar), profile_id) is not null
+        combined_profile_id is not null
         and is_deel_internal = false
 ),
 
