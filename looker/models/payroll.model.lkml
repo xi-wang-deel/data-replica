@@ -1061,7 +1061,7 @@ explore: dim_third_parties {
   join: fact_payroll_cycles {
     view_label: "Payroll Cycles"
     type: left_outer
-    relationship: many_to_many
+    relationship: many_to_one
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
