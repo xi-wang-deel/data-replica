@@ -382,42 +382,21 @@ latest_hourly_report as (
 
 latest_cdd1_screenings as (
     select
-        profile_id,
-        max(status) as latest_cdd1_status,
-        max(created_at) as latest_cdd1_created_at,
-        max(updated_at) as latest_cdd1_updated_at
-    from {{ ref('stg_deel_public__cdd1_screenings') }}
-    group by 1
-),
-
-gp_latest_cdd1_screenings as (
-    select
         organization_id,
-        max(status) as latest_cdd1_status,
-        max(created_at) as latest_cdd1_created_at,
-        max(updated_at) as latest_cdd1_updated_at
+        status as latest_cdd1_status,
+        created_at as latest_cdd1_created_at,
+        updated_at as latest_cdd1_updated_at
     from {{ ref('stg_deel_public__cdd1_screenings') }}
-    group by 1
 ),
 
 latest_cdd2_screenings as (
     select
-        profile_id,
-        max(status) as latest_cdd2_status,
-        max(created_at) as latest_cdd2_created_at,
-        max(updated_at) as latest_cdd2_updated_at
-    from {{ ref('stg_deel_public__cdd2_screenings') }}
-    group by 1
-),
-
-gp_latest_cdd2_screenings as (
-    select
         organization_id,
-        max(status) as latest_cdd2_status,
-        max(created_at) as latest_cdd2_created_at,
-        max(updated_at) as latest_cdd2_updated_at
+        status as latest_cdd2_status,
+        created_at as latest_cdd2_created_at,
+        updated_at as latest_cdd2_updated_at
     from {{ ref('stg_deel_public__cdd2_screenings') }}
-    group by 1
+    where is_active
 ),
 
 last_status_change as (
@@ -731,14 +710,14 @@ final as (
         hr.latest_hourly_report_reported_at,
 
         -- cdd1 screenings
-        coalesce(cdd1.latest_cdd1_status, gp_cdd1.latest_cdd1_status) as latest_cdd1_status,
-        coalesce(cdd1.latest_cdd1_created_at, gp_cdd1.latest_cdd1_created_at) as latest_cdd1_created_at,
-        coalesce(cdd1.latest_cdd1_updated_at, gp_cdd1.latest_cdd1_updated_at) as latest_cdd1_updated_at,
+        cdd1.latest_cdd1_status,
+        cdd1.latest_cdd1_created_at,
+        cdd1.latest_cdd1_updated_at,
 
         -- cdd2 screenings
-        coalesce(cdd2.latest_cdd2_status, gp_cdd2.latest_cdd2_status) as latest_cdd2_status,
-        coalesce(cdd2.latest_cdd2_created_at, gp_cdd2.latest_cdd2_created_at) as latest_cdd2_created_at,
-        coalesce(cdd2.latest_cdd2_updated_at, gp_cdd2.latest_cdd2_updated_at) as latest_cdd2_updated_at,
+        cdd2.latest_cdd2_status,
+        cdd2.latest_cdd2_created_at,
+        cdd2.latest_cdd2_updated_at,
 
         -- MSA Data
         msa.msa_unique_key,
@@ -844,13 +823,9 @@ final as (
         left join latest_hourly_report as hr
             on contracts.contract_id = hr.contract_id
         left join latest_cdd1_screenings as cdd1
-            on contracts.client_profile_id = cdd1.profile_id
+            on org.organization_id = cdd1.organization_id
         left join latest_cdd2_screenings as cdd2
-            on contracts.client_profile_id = cdd2.profile_id
-        left join gp_latest_cdd1_screenings as gp_cdd1
-            on org.organization_id = gp_cdd1.organization_id
-        left join gp_latest_cdd2_screenings as gp_cdd2
-            on org.organization_id = gp_cdd2.organization_id
+            on org.organization_id = cdd2.organization_id
         left join last_status_change as last_stat_change
             on contracts.contract_id = last_stat_change.contract_id
         left join start_date_buffer as start_date_buffer
