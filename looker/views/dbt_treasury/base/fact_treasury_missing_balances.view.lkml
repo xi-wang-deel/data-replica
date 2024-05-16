@@ -63,9 +63,9 @@ view: fact_treasury_missing_balances {
     sql: ${TABLE}."CURRENCY" ;;
   }
 
-  dimension_group: delayed {
+  dimension_group: balance_at {
     type: time
-    description: "Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables. Requested 7 days delayed"
+    description: "Balance at date. It will autocomplete for missing balances"
     timeframes: [
       raw,
       time,
@@ -75,12 +75,12 @@ view: fact_treasury_missing_balances {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."DELAYED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.balance_at AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: ref {
+  dimension_group: balance_created_at {
     type: time
-    description: "Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables"
+    description: "Balance at date. It will autocomplete for missing balances"
     timeframes: [
       raw,
       time,
@@ -90,7 +90,7 @@ view: fact_treasury_missing_balances {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."REF_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.balance_created_at AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: first_system_creator_type_at {
