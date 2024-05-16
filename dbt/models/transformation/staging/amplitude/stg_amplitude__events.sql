@@ -73,7 +73,7 @@ final as (
         event_properties['slide_name']::varchar as slide_name,
         event_properties['article_name']::varchar as article_name,
         event_properties['organization_id']::varchar as organization_id,
-        event_properties['profile_uuid'] as profile_uuid,
+        event_properties['profile_uuid']::varchar as profile_uuid,
         event_properties['feature']::varchar as feature,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
 
