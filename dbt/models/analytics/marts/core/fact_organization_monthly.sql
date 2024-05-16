@@ -44,7 +44,7 @@
 {%- if execute and current_day_of_week != 0 -%}
     {{ log("Utilizing incremental materialization with date filtering.", True) }}
     {{ log("Date Filter Value: " ~ max_date, True) }}
-{% else %}
+{% elif execute %}
     {{ log("The current day of week is Sunday [" ~ current_day_of_week ~ "], materializing with NO date filtering (full refresh).", True) }}
 {% endif %}
 
