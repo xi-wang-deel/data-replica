@@ -13,6 +13,7 @@ with final as (
         -- Ids
         id as screening_id,
         profileid as profile_id,
+        organization_id,
 
         -- Strings
         status,
