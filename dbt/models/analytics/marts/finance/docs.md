@@ -696,6 +696,10 @@ boolean to check if transaction is deel_advance (pay-in or pay-out)
 boolean to check if transaction is paired with fact_cards
 {% enddocs %}
 
+{% docs contractor_balances__is_payout_client_refund %}
+boolean to check if transaction is paired with refund transaction invoice
+{% enddocs %}
+
 {% docs contractor_balances__is_paired_margin_model %}
 boolean to check if transaction is paired with margin model
 {% enddocs %}

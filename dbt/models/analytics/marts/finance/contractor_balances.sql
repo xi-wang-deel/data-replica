@@ -284,6 +284,20 @@ base_repayments as (
     group by all
 ),
 
+base_refunds as (
+    select
+        fi.amount,
+        fi.amount_usd,
+        fi.payment_amount,
+        fi.payment_amount_usd,
+        ft.transaction_id
+    from {{ ref('fintech_margin_refund_payin') }} as rp
+        left join {{ ref('fact_invoices') }} as fi
+            on rp.invoice_id = fi.parent_invoice_id
+        left join {{ ref('fact_transactions') }} as ft
+            on fi.invoice_id = ft.invoice_id
+),
+
 base_contractors_balance as (
     select
         -- IDs
@@ -402,6 +416,7 @@ final as (
             when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then 'pay_out withdrawal'
             when cb.transaction_type = 'pay_out' and cb.is_deel_advance = true then 'pay_out deel advance'
             when cb.transaction_type = 'pay_out' and br.transaction_id = true then 'pay_out early payout revenue'
+            when cb.transaction_type = 'pay_out' and re.transaction_id = true then 'payout client refund'
             when cb.transaction_type = 'pay_in' and fmp.invoice_id is not null then 'pay_in invoice'
             when cb.transaction_type = 'pay_in' and cb.is_deel_advance = true then 'pay_in deel advance'
             when cb.transaction_type = 'pay_in' and bc.transaction_id is not null then 'pay_in deel cards'
@@ -429,13 +444,20 @@ final as (
         coalesce(br.transaction_id is not null, false) as is_early_payout_revenue,
         coalesce(r.deel_platform_id is not null, false) as is_funding_transaction,
         coalesce(bc.transaction_id is not null, false) as is_payin_card,
+        coalesce(re.transaction_id is not null, false) as is_payout_client_refund,
         cb.is_deel_advance,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, fmp.invoice_id is not null) as is_paired_margin_model,
-        is_payin_card or is_funding_transaction or cb.is_deel_advance or is_paired_margin_model or is_early_payout_revenue as is_paired_transaction,
+        is_payout_client_refund
+        or is_payin_card
+        or is_funding_transaction
+        or cb.is_deel_advance
+        or is_paired_margin_model
+        or is_early_payout_revenue as is_paired_transaction,
         case
             when cb.transaction_type = 'pay_out' and is_paired_margin_model then abs(cb.amount_usd + cwm.initial_withdrawal_amount_usd) < 1
             when cb.transaction_type = 'pay_in' and is_paired_margin_model then abs(cb.amount_usd - cb.invoice_amount_usd) < 1
             when cb.is_deel_advance = true then ba.is_amount_consistent
+            when is_payout_client_refund = true then abs(cb.amount_local_currency - re.amount) < 1
             when is_payin_card then abs(cb.amount_local_currency - bc.transaction_amount) < 1
             when is_funding_transaction then abs(cb.amount_usd - r.usd_amount) < 1
             when is_early_payout_revenue then abs(cb.amount_usd + br.revenue_usd) < 1
@@ -470,6 +492,10 @@ final as (
             on
                 cb.transaction_id = bc.transaction_id
                 and cb.transaction_type = 'pay_in'
+        left join base_refunds as re
+            on
+                cb.transaction_id = re.transaction_id
+                and cb.transaction_type = 'pay_out'
 )
 
 select *

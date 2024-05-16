@@ -30,8 +30,12 @@ treasury_balances as (
             when date_trunc(day, date) = date_trunc(day, created_at) then 'balance_created_on_the_same_day_or_the_day_after'
             when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) = 1 then 'balance_created_on_the_same_day_or_the_day_after'
             when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) < 0 then 'balance_created_before_reference_date'
-            when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) < 7 then 'balance_created_after_reference_date_between_2_and_6_days'
-            when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) >= 7 then 'balance_created_after_reference_date_after_7_or_more_days'
+            when
+                datediff(day, date_trunc(day, date), date_trunc(day, created_at)) < 7
+                then 'balance_created_after_reference_date_between_2_and_6_days'
+            when
+                datediff(day, date_trunc(day, date), date_trunc(day, created_at)) >= 7
+                then 'balance_created_after_reference_date_after_7_or_more_days'
             else 'check'
         end as balance_creation_status,
         case
@@ -40,7 +44,7 @@ treasury_balances as (
             when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) < 0 then 'balance_created_before_reference_date'
             when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) < 7 then 'balance_ok'
             when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) >= 7 then 'balance_not_ok'
-                else 'check'
+            else 'check'
         end as balance_creation_status_agg,
         currency,
         usd_balance,
@@ -63,6 +67,7 @@ treasury_first_creator_type as (
 final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['ds.financial_account_id', 'ds.date_spine']) }} as missing_balance_id,
         ds.financial_account_id,
         tb.balance_id,
 
@@ -83,10 +88,10 @@ final as (
         iff(dateadd(day, 7, ds.date_spine) >= treasury_first_creator_type.first_system_creator_type_at, true, false) as has_system_creator_type,
 
         -- Dates
-        ds.date_spine as delayed_date,
+        --         dateadd(day, -7, ds.date_spine) as delayed_date,
         treasury_first_creator_type.first_system_creator_type_at,
-        dateadd(day, 7, ds.date_spine) as ref_date
-
+        ds.date_spine as balance_at,
+        tb.created_at as balance_created_at
         -- Timestamps
 
         -- Semi-structured data
@@ -94,13 +99,13 @@ final as (
     from
         date_spine as ds
         left join treasury_balances as tb
-            on delayed_date = tb.delayed_date_at
-            and ds.financial_account_id = tb.financial_account_id
+            on
+                ds.date_spine = tb.date
+                and ds.financial_account_id = tb.financial_account_id
         left join treasury_first_creator_type
             on ds.financial_account_id = treasury_first_creator_type.financial_account_id
-    where delayed_date <= (select max(delayed_date_at) from treasury_balances)
-    order by
-        ds.date_spine desc
+    where
+        ds.date_spine <= (select max(date) from treasury_balances)
 )
 
 select *
