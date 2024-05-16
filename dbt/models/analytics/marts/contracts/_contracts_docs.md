@@ -149,7 +149,7 @@ Flag to identify if the day of activity is the last day of the quarter or the cu
 Flag to identify if the day of activity is the last day of the month or the current day
 {% enddocs %}
 
-{% docs fact_contracts_activity__annual_salary_usd %}
+{% docs fact_contracts_activity__annualized_compensation_estimated_usd %}
 Annual salary in USD
 {% enddocs %}
 
@@ -185,6 +185,10 @@ Boolean showing whether the contract is after effective date
 Boolean showing whether the contract type has msa
 {% enddocs %}
 
+{% docs fact_contracts_activity__is_hourly_compensation %}
+TRUE if the contract has hourly compensation scale
+{% enddocs %}
+
 {% docs fact_contracts_activity__is_new_contract %}
 Boolean showing whether the contract is a new contract
 {% enddocs %}
@@ -199,4 +203,8 @@ Grouping of the job title family
 
 {% docs fact_contracts_activity__start_date %}
 Start date of the employee/contractor
+{% enddocs %}
+
+{% docs fact_contracts_activity__compensation_scale %}
+Contract compensation scale
 {% enddocs %}

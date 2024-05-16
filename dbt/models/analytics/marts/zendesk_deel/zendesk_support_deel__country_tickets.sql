@@ -27,11 +27,11 @@ with counts as (
             and c.contract_id > 0
             and ((
                 c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                and c.completed_at is null
+                and c.actual_end_date is null
             )
             or (
                 c.status in ('completed', 'cancelled', 'user_cancelled')
-                and d.date <= c.completed_at
+                and d.date <= c.actual_end_date
             ))
         left join {{ ref('eor_contract_snapshot') }} as ec
             on c.contract_id = ec.contract_id

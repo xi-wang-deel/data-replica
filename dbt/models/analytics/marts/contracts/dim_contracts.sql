@@ -51,7 +51,6 @@ final as (
         contracts.contract_type,
         contracts.status,
         contracts.people_list_status,
-        contracts.currency,
         contracts.state,
         contracts.country,
         contracts.timezone,
@@ -100,11 +99,9 @@ final as (
         contracts.has_misclassification_signal,
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
         contracts.is_paid_outside_of_deel,
-        contracts.is_hourly,
         contracts.is_latest_contract_for_worker,
         -- Dates
         contracts.signed_completion_date,
-        contracts.initial_effective_date,
         contracts.effective_date,
         contracts.first_sign,
         -- Timestamps
@@ -115,12 +112,15 @@ final as (
         contracts.additional_information_reviewed_at,
         contracts.latest_misclassification_signal_created_at,
         contracts.last_status_updated_at,
-        contracts.completion_date,
-        contracts.completed_at,
+        contracts.start_date,
+        contracts.expected_end_date,
+        contracts.actual_end_date,
+        contracts.end_date,
         contracts.created_at,
         contracts.updated_at,
         contracts.activated_at,
         contracts.deactivated_at,
+        contracts.employment_term_effective_date,
 
         -- Addon/Feature
         contracts.is_shielded,
@@ -150,10 +150,6 @@ final as (
         contracts.has_work_visa,
         contracts.has_benefits,
         contracts.eor_expected_pay_date,
-
-        -- GP fields
-        contracts.rate,
-        contracts.gp_start_date,
 
         -- Worker (Workers of all contract types)
         -- IDs
@@ -208,12 +204,19 @@ final as (
         -- Payments / Salary
         -- Strings
         contracts.confidence,
+        contracts.compensation_currency,
+        contracts.compensation_scale,
         contracts.payment_cycle_scale,
         contracts.payment_cycle_status,
-        contracts.month_scaling,
+        -- Numbers
+        contracts.compensation_rate,
+        contracts.compensation_rate_usd,
+        contracts.annualized_compensation_estimated,
+        contracts.annualized_compensation_estimated_usd,
         contracts.latest_hourly_report_type,
         contracts.latest_hourly_report_status,
         -- Booleans
+        contracts.is_hourly_compensation,
         contracts.ic_paid_work_last_complete_month,
         contracts.has_pending_ws,
         contracts.has_work_submitted_payg,

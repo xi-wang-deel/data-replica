@@ -20,69 +20,6 @@ with active_eor_payrolls as (
         and p.eor_contract_id is not null
 ),
 
-conversion as (
-    select
-        conversion_date,
-        from_currency,
-        to_currency,
-        fx_rate
-    from {{ ref('int_forex') }}
-),
-
-invoices as (
-    select
-        contract_id,
-        avg(amount) as average_invoice_amount
-    from {{ ref('base_invoices') }}
-    group by 1
-),
-
-contract_salaries as (
-    select
-        c.contract_id,
-        case
-            when coalesce(ws.rate, 0) = 0 then i.average_invoice_amount
-            else ws.rate
-        end as ws_rate,
-        case
-            when
-                coalesce(ws.rate, 0) = 0
-                or ws.scale = 'custom'
-                or ws.scale is null then ws.cycle_scale
-            else ws.scale
-        end as ws_scale,
-        case
-            when ws_scale = 'hourly' then 2048  -- 8 hours in a day
-            when ws_scale = 'daily' then 256
-            when ws_scale = 'weekly' then 52
-            when ws_scale = 'biweekly' then 26
-            when ws_scale = 'semimonthly' then 24
-            when ws_scale = 'monthly' then 12
-            when ws_scale = 'annual' then 1
-        end as month_scaling,
-        coalesce(ec.salary, ws_rate * month_scaling) / fxcs.fx_rate as annual_salary_in_usd,
-        case
-            -- Remove > $2M (want trends) and payg skew
-            when c.contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'payg_milestones') and annual_salary_in_usd >= 1000000 then null
-            when annual_salary_in_usd >= 2000000 then null
-            else annual_salary_in_usd
-        end as annual_salary_usd
-    from
-        {{ ref('int_contracts') }} as c
-        left join {{ ref('base_eor_contracts') }} as ec
-            on c.contract_id = ec.contract_id
-        left join {{ ref('stg_deel_public__work_statements') }} as ws
-            on
-                c.contract_id = ws.contract_id
-                and ws.status = 'active'
-        left join conversion as fxcs
-            on
-                c.currency = fxcs.to_currency
-                and fxcs.conversion_date = c.created_at::date
-        left join invoices as i
-            on c.contract_id = i.contract_id
-),
-
 contract_addons as (
     select
         date,
@@ -117,7 +54,7 @@ final as (
         c.job_title_name,
         c.country,
         c.state,
-        c.currency,
+        c.compensation_currency as currency,
         aca.is_effective,
         iff(c.contract_type in ('employee', 'shield_msa'), true, false) as is_msa,
         case
@@ -139,7 +76,7 @@ final as (
         c.has_misclassification_signal,
         c.is_paid_outside_of_deel,
         coalesce(ec.late_start_date, ec.start_date, c.effective_date) as start_date,
-        c.completed_at as completed_date,
+        c.actual_end_date,
         aca.activated_at,
         aca.deactivated_at,
 
@@ -210,10 +147,11 @@ final as (
         c.account_owner_manager_name,
 
         -- Payments / Salary
-        csal.annual_salary_usd,
+        c.annualized_compensation_estimated_usd,
+        c.is_hourly_compensation,
+        c.compensation_scale,
         c.payment_cycle_scale,
         c.payment_cycle_status,
-        c.month_scaling,
         c.latest_hourly_report_reported_at,
         c.first_payment_at,
         c.last_payment_at,
@@ -240,8 +178,6 @@ final as (
             on
                 ec.eor_contract_id = p.eor_contract_id
                 and aca.date = p.date
-        left join contract_salaries as csal
-            on aca.contract_id = csal.contract_id
         left join {{ ref('eor_termination_flows') }} as et
             on
                 ec.eor_contract_id = et.eor_contract_id

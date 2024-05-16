@@ -344,21 +344,6 @@ has_background_check as (
             on contract.contract_oid = background_checks.contract_oid
 ),
 
-gp_contract_start_date as (
-    select
-        employments.contract_oid,
-        employment_terms.start_date as gp_start_date,
-        employment_terms.rate
-    from
-        {{ ref('stg_deel_employment__employments') }} as employments
-        left join {{ ref('stg_deel_employment__employment_terms') }} as employment_terms
-            on employments.employment_id = employment_terms.employment_id
-    where
-        employments.gp_contract_id is not null
-        and employment_terms.status = 'ACTIVE'
-    qualify row_number() over (partition by employments.contract_oid order by employment_terms.created_at desc) = 1
-),
-
 salesforce_owner as (
     select
         account_owner_id,
@@ -478,17 +463,6 @@ provided_equipments as (
     group by 1
 ),
 
-time_tracking as (
-
-    select
-        pc.contract_id,
-        max(c.is_hourly) as is_hourly -- Should only have 1 value per contract, but the group by enforces uniqueness
-    from {{ ref('stg_deel_time_tracking__contracts') }} as c
-        left join {{ ref('stg_deel_public__contract') }} as pc
-            on c.contract_oid = pc.contract_oid
-    group by 1
-),
-
 last_contract_per_worker as (
     select
         c.contract_id,
@@ -549,7 +523,9 @@ final as (
         contracts.contract_type_group,
         contracts.contract_type,
         contracts.status,
-        contracts.currency,
+        coalesce(et.compensation_currency, contracts.currency) as compensation_currency, ----coalesce for missing contracts in employment_terms
+        et.compensation_scale,
+        coalesce(et.payment_cycle_scale, work_statments.cycle_scale) as payment_cycle_scale, --coalesce for missing contracts in employment_terms
         contracts.state,
         contracts.country,
         contracts.timezone,
@@ -574,7 +550,6 @@ final as (
             when date_trunc('month', inv_first_last.first_payment_at) = date_trunc('month', current_date) then 'new'
             else 'renewal'
         end as new_or_renewal_payment,
-        work_statments.cycle_scale as payment_cycle_scale,
         payment_cycle.payment_cycle_status,
         case
             when datediff('day', contracts.created_at, current_date()) > 30 then ' 30 days +'
@@ -592,15 +567,10 @@ final as (
         contracts.withholding_tax_percentage,
         contracts.approves,
         seniority.seniority_level,
-        gp_contracts.rate,
-        case
-            when work_statments.scale = 'hourly' then 240
-            when work_statments.scale = 'daily' then 30
-            when work_statments.scale = 'weekly' then 4
-            when work_statments.scale = 'biweekly' then 2
-            when work_statments.scale = 'semimonthly' then 2
-            when work_statments.scale = 'monthly' then 1
-        end as month_scaling,
+        et.compensation_rate,
+        et.compensation_rate_usd,
+        et.annualized_compensation_estimated,
+        et.annualized_compensation_estimated_usd,
 
         -- Booleans
         contracts.is_main_income,
@@ -632,15 +602,16 @@ final as (
         iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'provided_equipment', true, false))
             as has_provided_equipment_active,
         shield_contracts.contract_id is not null as is_shielded,
-        iff(tt.is_hourly, true, false) as is_hourly,
-
+        coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
 
         -- Dates
         contracts.signed_completion_date,
-        contracts.initial_effective_date,
         contracts.effective_date,
-        contracts.completion_date,
-        gp_contracts.gp_start_date,
+        et.start_date,
+        coalesce(et.actual_end_date, contracts.completed_at) as actual_end_date,
+        coalesce(et.expected_end_date, contracts.completion_date) as expected_end_date,
+        coalesce(actual_end_date, expected_end_date) as end_date,
+        et.employment_term_effective_date,
         eor_pay_dates.eor_expected_pay_date,
         coalesce(ic_paid_work.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month,
         start_date_buffer.start_date_buffer as eor_start_date_buffer,
@@ -652,7 +623,6 @@ final as (
         contracts.eor_signed_sow_at,
         contracts.eor_signed_ea_at,
         contracts.additional_information_reviewed_at,
-        contracts.completed_at,
         contracts.created_at,
         contracts.updated_at,
         activation_dates.activated_at,
@@ -784,8 +754,6 @@ final as (
         msa.msa_created_at,
         msa.msa_updated_at
 
-
-
     from
         contracts as contracts
         left join {{ ref('base_team') }} as base_team
@@ -857,8 +825,6 @@ final as (
             on contracts.employee_contract_id = i9_sections_2.contract_id
         left join {{ ref('stg_deel_public__i9_sections_1') }} as i9_sections_1
             on contracts.employee_contract_id = i9_sections_1.contract_id
-        left join gp_contract_start_date as gp_contracts
-            on contracts.contract_oid = gp_contracts.contract_oid
         left join hris_profile_dimensions as hpd
             on
                 contracts.hris_profile_id = hpd.hris_profile_id
@@ -897,8 +863,6 @@ final as (
             on contracts.contract_id = addons.contract_id
         left join provided_equipments as pe
             on contracts.contract_id = pe.contract_id
-        left join time_tracking as tt
-            on contracts.contract_id = tt.contract_id
         left join {{ ref('int_contract_hiring_objectives') }} as ho
             on contracts.contract_id = ho.contract_id
         left join last_contract_per_worker as lcpw
@@ -907,6 +871,10 @@ final as (
             on contracts.contract_id = fr.contract_id
         left join {{ ref('int_contract_msa') }} as msa
             on contracts.contract_id = msa.contract_id
+        left join {{ ref('int_employment_terms') }} as et
+            on
+                contracts.contract_id = et.contract_id
+                and et.is_active_employment_term
         left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
             on contracts.contract_id = shield_contracts.contract_id
         left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements

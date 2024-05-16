@@ -44,7 +44,7 @@
 {%- if execute and current_day_of_week != 0 -%}
     {{ log("Utilizing incremental materialization with date filtering.", True) }}
     {{ log("Date Filter Value: " ~ max_date, True) }}
-{% else %}
+{% elif execute %}
     {{ log("The current day of week is Sunday [" ~ current_day_of_week ~ "], materializing with NO date filtering (full refresh).", True) }}
 {% endif %}
 
@@ -95,14 +95,6 @@ organization_engage_monthly as (
     {% endif %}
 ),
 
-organization_payments_monthly as (
-    select *
-    from {{ ref('int_organization_payments_monthly') }}
-    {% if is_incremental() and current_day_of_week != 0 %}
-      where date >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
 organization_contracts_monthly as (
     select *
     from {{ ref('int_organization_contracts_monthly') }}
@@ -116,15 +108,6 @@ organization_monthly_agg as (
         date_trunc(month, odc.date) as date,
         odc.organization_id,
         odc.business_unit,
-
-        -- equity products created
-        sum(odc.equities_created) as equities_created,
-
-        -- payment product usage
-        sum(odc.deel_advances_used) as deel_advances_used,
-
-        -- api usage
-        sum(odc.api_calls_requested) as api_calls_requested,
 
         -- count zd tickets
         sum(odc.zd_tickets_created) as zd_tickets_created,
@@ -187,18 +170,8 @@ final as ( -- join all aggregations together and use date spine to represent all
         -- contract addons
         ocm.addons_active,
 
-        -- equity products created
-        oacd.equities_created,
-
         -- engage plugins active
         oem.engage_plugins_active,
-
-        -- payment product usage
-        opm.deel_cards_active,
-        oacd.deel_advances_used,
-
-        -- api usage
-        oacd.api_calls_requested,
 
         -- count zd tickets
         oacd.zd_tickets_created,
@@ -259,11 +232,6 @@ final as ( -- join all aggregations together and use date spine to represent all
                 acods.date = oem.date
                 and acods.organization_id = oem.organization_id
                 and acods.business_unit = oem.business_unit
-        left join organization_payments_monthly as opm
-            on
-                acods.date = opm.date
-                and acods.organization_id = opm.organization_id
-                and acods.business_unit = opm.business_unit
         left join organization_contracts_monthly as ocm
             on
                 acods.date = ocm.date

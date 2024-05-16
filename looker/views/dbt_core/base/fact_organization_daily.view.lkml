@@ -155,44 +155,12 @@ view: fact_organization_daily {
     sql: ${TABLE}.engage_plugins_active ;;
   }
 
-  dimension: equities_created {
-    group_label: "Product Usage Dimensions"
-    description: "Number of Equity records created in the specified period"
-    type: number
-    hidden: yes
-    sql: ${TABLE}.equities_created ;;
-  }
-
-  dimension: api_calls_requested {
-    group_label: "Product Usage Dimensions"
-    description: "Number of API calls made by an organization"
-    type: number
-    hidden: yes
-    sql: ${TABLE}.api_calls_requested ;;
-  }
-
   dimension: addons_active {
     group_label: "Contract Dimensions"
     description: "Number of contracts with an active Add-on for an organization"
     type: number
     hidden: yes
     sql: ${TABLE}.addons_active ;;
-  }
-
-  dimension: deel_cards_active {
-    group_label: "Product Usage Dimensions"
-    description: ""
-    type: number
-    hidden: yes
-    sql: ${TABLE}.deel_cards_active ;;
-  }
-
-  dimension: deel_advances_used {
-    group_label: "Product Usage Dimensions"
-    description: ""
-    type: number
-    hidden: yes
-    sql: ${TABLE}.deel_advances_used ;;
   }
 
   dimension: zd_tickets_created {

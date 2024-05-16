@@ -78,7 +78,7 @@ org_first_ic_contract_per_country as (
         worker_name as first_contractor_name,
         concat(country, ': ', first_ic_contract_oid, ', ', first_contractor_name) as country_first_ic_contract_oid_contractor_name,
         created_at as first_ic_created_at,
-        completed_at as first_ic_completed_at,
+        actual_end_date as first_ic_completed_at,
         is_shielded as first_ic_is_shielded,
         count(distinct country) over (partition by organization_id) as org_ic_countries
     from contracts

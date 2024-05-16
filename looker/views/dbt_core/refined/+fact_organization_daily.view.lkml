@@ -22,7 +22,6 @@ view: +fact_organization_daily {
     drill_fields: [detail*]
   }
 
-
   measure: count_unique_organizations_active {
     group_label: "Organization Measures"
     description: "Unique number of organizations that are active in a specified period. Active is defined as having revenue or contracts active > 0."
@@ -44,20 +43,6 @@ view: +fact_organization_daily {
     description: "Count of Deel Engage Plugins active"
     type: sum
     sql: ${TABLE}.engage_plugins_active ;;
-  }
-
-  measure: count_equities_created {
-    group_label: "Product Usage Measures"
-    description: "Count of Equity records created in the specified period"
-    type: sum
-    sql: ${TABLE}.equities_created ;;
-  }
-
-  measure: count_api_calls_requested {
-    group_label: "Product Usage Measures"
-    description: "Count of API calls made by an organization"
-    type: sum
-    sql: ${TABLE}.api_calls_requested ;;
   }
 
   measure: count_addons_active {
@@ -108,20 +93,6 @@ view: +fact_organization_daily {
     description: "Count of terminations completed, and having a value of TRUE for is_addressable"
     type: sum
     sql: ${TABLE}.terminations_addressable_executed ;;
-  }
-
-  measure: count_deel_cards_active {
-    group_label: "Product Usage Measures"
-    description: ""
-    type: sum
-    sql: ${TABLE}.deel_cards_active ;;
-  }
-
-  measure: count_deel_advances_used {
-    group_label: "Product Usage Measures"
-    description: ""
-    type: sum
-    sql: ${TABLE}.deel_advances_used ;;
   }
 
   measure: count_zd_tickets_created {
@@ -595,14 +566,6 @@ view: +fact_organization_daily {
       value: "contracts_active"
     }
     allowed_value: {
-      label: "Equities Created"
-      value: "equities_created"
-    }
-    allowed_value: {
-      label: "API Requests"
-      value: "api_requests"
-    }
-    allowed_value: {
       label: "Engage Plugins Active"
       value: "enagge_plugins_active"
     }
@@ -620,8 +583,6 @@ view: +fact_organization_daily {
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'organizations_active' %}Organizations Active{%
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'gp_migrations' %}GP Migrations{%
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'contracts_active' %}Contracts Active{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'equities_created' %}Equities Created{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'api_requests' %}API Requests{%
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'enagge_plugins_active' %}Engage Plugins Active{%
     else %}KPI Dynamic{%
     endif %}"
@@ -641,10 +602,6 @@ view: +fact_organization_daily {
         ${count_unique_organizations_active}
       {% elsif fact_organization_kpi_selector._parameter_value == "contracts_active" %}
         ${count_contracts_active_dynamic}
-      {% elsif fact_organization_kpi_selector._parameter_value == "equities_created" %}
-        ${count_equities_created}
-      {% elsif fact_organization_kpi_selector._parameter_value == "api_requests" %}
-        ${count_api_calls_requested}
       {% elsif fact_organization_kpi_selector._parameter_value == "enagge_plugins_active" %}
         ${count_enage_plugins_active_dynamic}
       {% else %}

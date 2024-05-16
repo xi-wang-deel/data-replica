@@ -17,7 +17,7 @@ with enriched_contracts as (
         do.name as organization_name,
         fc.country as employment_country,
         fc.contract_type_group,
-        fc.currency,
+        fc.compensation_currency as currency,
         fc.status as contract_status,
         fc.created_at,
         fc.effective_date,
@@ -25,7 +25,7 @@ with enriched_contracts as (
     from
         {{ ref('int_contracts') }} as fc
         left join {{ ref('dim_organization') }} as do
-            on do.organization_id = fc.organization_id
+            on fc.organization_id = do.organization_id
     where
         fc.status not in ('user_cancelled', 'cancelled', 'completed', 'rejected')
         and fc.is_active_now = true
@@ -50,14 +50,14 @@ final as (
     from
         {{ ref('eor_offcycle_payroll_requests') }} as pr
         left join {{ ref('eor_adjustment_requests') }} as ear
-            on ear.one_off_payment_id = pr.one_off_payment_id
+            on pr.one_off_payment_id = ear.one_off_payment_id
         left join enriched_contracts as ec
-            on ec.contract_oid = pr.contract_oid
+            on pr.contract_oid = ec.contract_oid
     where ear.amount_usd > 40000
 )
 
 select *
 from final
 {% if is_incremental() %}
-where created_at > (select max(created_at) from {{ this }})
+    where created_at > (select max(created_at) from {{ this }})
 {% endif %}

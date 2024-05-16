@@ -62,7 +62,8 @@ base_employment_terms as ( --could have multiples rows per contract
         s_et.pay_currency as compensation_currency,
         s_et.rate as compensation_rate,
         s_et.effective_date as employment_term_effective_date,
-        row_number() over (partition by s_e.employment_id order by s_et.created_at desc, s_et.rate desc) as rn
+        -- some contracts have the same created_at, fivetran_synced_at and status. Need to order by multiples fields
+        row_number() over (partition by s_e.employment_id order by s_et.created_at desc, employment_term_status asc, s_et.rate desc) as rn
     from {{ ref('stg_deel_employment__employments') }} as s_e
         left join {{ ref('stg_deel_employment__employment_terms') }} as s_et
             on s_e.employment_id = s_et.employment_id
@@ -99,16 +100,29 @@ base_hourly_eor as ( --to be fix scale and rate for HOURLY EOR contracts
         and is_hourly
 ),
 
-/* Getting the missing OIDs in public.hris_employments */
+/* Getting the missing OIDs in public.hris_employments
+    Mainly contracts with cancelled and user_cancelled status
+*/
 missing_contracts as (
-    select contracts.contract_oid
+    select
+        contracts.contract_oid,
+        base_employment_terms.employment_terms_id,
+        base_employment_terms.scope,
+        base_employment_terms.compensation_scale,
+        base_employment_terms.compensation_currency,
+        base_employment_terms.compensation_rate,
+        base_employment_terms.employment_term_effective_date,
+        base_employment_terms.employment_term_status
     from contracts
         left join base_hris_employments
-            on contracts.hris_profile_id = base_hris_employments.hris_profile_id
+            on contracts.contract_oid = base_hris_employments.contract_oid
+        left join base_employment_terms
+            on contracts.contract_oid = base_employment_terms.contract_oid
     where
         base_hris_employments.hris_profile_id is null
-        -- removing contract types that are not employment (workers)
+        and base_employment_terms.employment_term_status = 'active'
         and contracts.contract_type not in ('gp_client_agreement', 'hris_service_agreement', 'commission')
+        and base_employment_terms.rn = 1
 ),
 
 /*
@@ -139,7 +153,7 @@ hris_employments as ( --CTE with only one row per contract
         b_ws.payment_cycle_scale,
         b_ws.work_statement_id,
         b_et.employment_terms_id,
-        coalesce(b_et.employment_term_effective_date, b_ws.employment_term_effective_date, b_he.hris_compensation_created_at)
+        coalesce(b_et.employment_term_effective_date, b_ws.employment_term_effective_date, b_he.hris_compensation_created_at::date)
             as employment_term_effective_date,
         'active' as employment_term_status
     from base_hris_employments as b_he
@@ -170,7 +184,9 @@ all_employment_terms as (
         employment_term_status,
         scope
     from hris_employments
+
     union all
+
     select --historical term for eor, gp and peo from source employment_terms
         contract_oid,
         employment_terms_id,
@@ -183,7 +199,9 @@ all_employment_terms as (
         scope
     from base_employment_terms
     where employment_term_status != 'active'
+
     union all
+
     select --historical term for ic from work_statements
         contract_oid,
         null as employment_terms_id,
@@ -198,17 +216,19 @@ all_employment_terms as (
     where
         contract_type_main = 'ic'
         and employment_term_status != 'active'
+
     union all
-    select
+
+    select -- cte to get values for missing contracts in hris_employments (mainly cancelled contracts)
         contract_oid,
-        null as employment_terms_id,
+        employment_terms_id,
         null as work_statement_id,
-        null as compensation_rate,
-        null as compensation_scale,
-        null as compensation_currency,
-        null as employment_term_effective_date,
-        null as employment_term_status,
-        null as scope
+        compensation_rate,
+        compensation_scale,
+        compensation_currency,
+        employment_term_effective_date,
+        employment_term_status,
+        scope
     from missing_contracts
 ),
 
@@ -257,9 +277,6 @@ employment_terms as (
             on aet.contract_oid = c.contract_oid
         left join hris_employments as he
             on aet.contract_oid = he.contract_oid
-
-    --removing 2 duplicates cases. Duplication caused by missing contract.hris_profile_id
-    qualify row_number() over (partition by aet.contract_oid order by aet.employment_term_effective_date asc) = 1
 ),
 
 /*
@@ -378,6 +395,9 @@ final as (
             on employment_terms.unique_key = ac.unique_key
         left join usd_comp
             on employment_terms.unique_key = usd_comp.unique_key
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on employment_terms.client_legal_entity_id = le.legal_entity_id
+    where le.organization_id != '3536'
 )
 
 select *

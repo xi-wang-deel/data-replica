@@ -117,44 +117,12 @@ view: fact_organization_monthly {
     sql: ${TABLE}.addons_active ;;
   }
 
-  dimension: equities_created {
-    group_label: "Product Usage Dimensions"
-    description: "Number of Equity records created in the specified period"
-    hidden: yes
-    type: number
-    sql: ${TABLE}.equities_created ;;
-  }
-
   dimension: engage_plugins_active {
     group_label: "Product Usage Dimensions"
     description: "Number of Deel Engage Plugins active"
     hidden: yes
     type: number
     sql: ${TABLE}.engage_plugins_active ;;
-  }
-
-  dimension: deel_cards_active {
-    group_label: "Product Usage Dimensions"
-    description: ""
-    hidden: yes
-    type: number
-    sql: ${TABLE}.deel_cards_active ;;
-  }
-
-  dimension: deel_advances_used {
-    group_label: "Product Usage Dimensions"
-    description: ""
-    hidden: yes
-    type: number
-    sql: ${TABLE}.deel_advances_used ;;
-  }
-
-  dimension: api_calls_requested {
-    group_label: "Product Usage Dimensions"
-    description: "Number of API calls made by an organization"
-    hidden: yes
-    type: number
-    sql: ${TABLE}.api_calls_requested ;;
   }
 
   dimension: zd_tickets_created {
