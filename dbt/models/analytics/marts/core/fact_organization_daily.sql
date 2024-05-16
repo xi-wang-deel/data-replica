@@ -140,14 +140,6 @@ engage_plugins_by_org_by_day as (
     {% endif %}
 ),
 
-equities_by_org_by_day as (
-    select *
-    from {{ ref('int_organization_equities_daily') }}
-    {% if is_incremental() and current_day_of_week != 0 %}
-      where date >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
 deel_hr_by_org_by_day as (
     select *
     from {{ ref('int_organization_deelhr_daily') }}
@@ -182,9 +174,6 @@ final as ( -- join all activity tables to the data spine
 
         -- contract addons
         caod.addons_active,
-
-        -- equity products created
-        equ.equities_created,
 
         -- engage plugins active
         ep.engage_plugins_active,
@@ -289,11 +278,6 @@ final as ( -- join all activity tables to the data spine
                 dos.date::date = ep.date::date
                 and dos.organization_id = ep.organization_id
                 and dos.business_unit = ep.business_unit
-        left join equities_by_org_by_day as equ
-            on
-                dos.date::date = equ.date::date
-                and dos.organization_id = equ.organization_id
-                and dos.business_unit = equ.business_unit
         left join deel_hr_by_org_by_day as deel_hr
             on
                 dos.date = deel_hr.date

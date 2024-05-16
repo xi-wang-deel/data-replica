@@ -109,9 +109,6 @@ organization_monthly_agg as (
         odc.organization_id,
         odc.business_unit,
 
-        -- equity products created
-        sum(odc.equities_created) as equities_created,
-
         -- count zd tickets
         sum(odc.zd_tickets_created) as zd_tickets_created,
 
@@ -172,9 +169,6 @@ final as ( -- join all aggregations together and use date spine to represent all
 
         -- contract addons
         ocm.addons_active,
-
-        -- equity products created
-        oacd.equities_created,
 
         -- engage plugins active
         oem.engage_plugins_active,
