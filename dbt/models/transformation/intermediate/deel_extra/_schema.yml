@@ -377,6 +377,10 @@ models:
         description: |
           {{ doc("stg_deel_public__equities__updated_at") }}
 
+      - name: is_under_risk
+        description: |
+          {{ doc("int_equities__is_under_risk") }}
+
   - name: int_equities_with_contracts
     description: |
       Data Owner: Isin Pesch, Contractors

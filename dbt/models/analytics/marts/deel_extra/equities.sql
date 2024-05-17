@@ -41,6 +41,9 @@ with final as (
         tranches,
         cliff_period,
 
+        -- Booleans
+        is_under_risk,
+
         -- Dates
         grant_date,
         option_expiration,

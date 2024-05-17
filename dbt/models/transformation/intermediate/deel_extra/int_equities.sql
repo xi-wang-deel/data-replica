@@ -25,13 +25,11 @@ with final as (
         e.value_currency,
         e.exercise_price_currency,
         e.source,
-
         -- these are only valid for new records, equity_id > 4466
         et.name as equity_type_name,
         et.order_number as equity_type_order_number,
         egt.name as equity_grant_type_name,
         egt.order_number as equity_grant_type_number,
-
 
         -- Numerics
         e.value,
@@ -40,6 +38,9 @@ with final as (
         e.vesting_length,
         e.tranches,
         e.cliff_period,
+
+        -- Booleans
+        iff(eep.hris_profile_id is not null and eep.disabled_at >= current_date, true, false) as is_under_risk,
 
         -- Dates
         e.grant_date,
@@ -56,6 +57,9 @@ with final as (
             on e.equity_type_id = et.equity_type_id
         left join {{ ref('stg_deel_public__equity_grant_types') }} as egt --these are only valid for new records, equity_id > 4466
             on e.equity_grant_type_id = egt.equity_grant_type_id
+        left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as eep
+            on e.hris_profile_id = eep.hris_profile_id
+
 )
 
 select *
