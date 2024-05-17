@@ -254,10 +254,10 @@ core_crediting as (
             when ct.contract_category = 'eor' and ct.netx_status = 'ACTIVE'
                 then least_ignore_nulls(ct.eor_first_deposit_paid_at, ct.first_payroll_at, ct.first_payment_at)
             -- EOR w/ Early Invoicing
-            when contract_category = 'eor' and ct.has_early_invoice_processing
+            when ct.contract_category = 'eor' and ct.has_early_invoice_processing
                 then ct.first_payroll_at
             -- EOR Deposit Waived
-            when contract_category = 'eor' and (ct.eor_first_deposit_paid_at is null or ct.first_payroll_at < ct.eor_first_deposit_paid_at)
+            when ct.contract_category = 'eor' and (ct.eor_first_deposit_paid_at is null or ct.first_payroll_at < ct.eor_first_deposit_paid_at)
                 then ct.first_payroll_at
             -- EOR (+ Exclusvity & Partner/Affiliate)
             when contract_category = 'eor'
@@ -294,9 +294,9 @@ core_crediting as (
             on
                 rp.sales_revenue_date = credit_at::date
                 and ct.contract_id = rp.contract_id
-                and rp.product = contract_category
+                and rp.product = ct.contract_category
     where
-        contract_category != 'other'
+        ct.contract_category != 'other'
         and credit_at is not null
         and crediting_value_rule != 'shield_payg'
 ),
