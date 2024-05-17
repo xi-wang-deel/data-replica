@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: rpt_sales_crediting_arr
+    description: |
+      Data Owner: Juliano Garcia, GTM Analytics
+      Slack Channel ID: U06MAQTMF40
+
+      Description: Query for  Sales Crediting ARR values used in commisisons calculation.
+      Business Owner: Austing Kiessig
+
+    columns:
+      - name: CREDITING_MONTH
+        description: |
+            {{ doc("rpt_sales_crediting_arr__crediting_month") }}
+
+      - name: ACCOUNT_ID
+        description: |
+            {{ doc("rpt_sales_crediting_arr__account_id") }}
+
+      - name: COMPANY_NAME
+        description: |
+            {{ doc("rpt_sales_crediting_arr__company_name") }}
+
+      - name: CREDITED_OWNER_ID
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_id") }}
+
+      - name: ORGANIZATION_ID
+        description: |
+            {{ doc("rpt_sales_crediting_arr__organization_id") }}
+
+      - name: CONTRACT_ID
+        description: |
+            {{ doc("rpt_sales_crediting_arr__contract_id") }}
+
+      - name: CONTRACT_CATEGORY
+        description: |
+            {{ doc("rpt_sales_crediting_arr__contract_category") }}
+
+      - name: CREDITING_VALUE_RULE
+        description: |
+            {{ doc("rpt_sales_crediting_arr__crediting_value_rule") }}
+
+      - name: REVENUE_STREAM_ID
+        description: |
+            {{ doc("rpt_sales_crediting_arr__revenue_stream_id") }}
+
+      - name: CREDITING_WINDOW_START
+        description: |
+            {{ doc("rpt_sales_crediting_arr__crediting_window_start") }}
+
+      - name: CREDITING_WINDOW_END
+        description: |
+            {{ doc("rpt_sales_crediting_arr__crediting_window_end") }}
+
+      - name: CREDIT_AT
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credit_at") }}
+
+      - name: CREDITED_MRR
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_mrr") }}
+
+      - name: CREDITED_ARR
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_arr") }}
+
+      - name: SEGMENT
+        description: |
+            {{ doc("rpt_sales_crediting_arr__segment") }}
+
+      - name: REGION
+        description: |
+            {{ doc("rpt_sales_crediting_arr__region") }}
+
+      - name: SUB_REGION
+        description: |
+            {{ doc("rpt_sales_crediting_arr__sub_region") }}
+
+      - name: CREDITED_OWNER_TEAM
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_team") }}
+
+      - name: CREDITED_OWNER_NAME
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_name") }}
+ 
+      - name: CREDITED_OWNER_EMAIL
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_email") }}
+
+      - name: CREDITED_OWNER_MANAGER
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_manager") }}
+
+      - name: CREDIT_STATUS
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credit_status") }}
