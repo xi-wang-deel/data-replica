@@ -8,10 +8,21 @@
 
 with ticket_field_history_base as (
     select *
-    from {{ ref('base__zendesk_support_deel__tickets_field_history') }}
+    from {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }}
 
     where
         field_name in ('status', 'assignee_id', 'group_id')
+),
+
+base_conversation as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
+),
+
+agent_ooo as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__tickets_tag_history') }}
+    where tag = 'agent_ooo'
 ),
 
 tickets_field_history_window_functions as (
@@ -20,17 +31,6 @@ tickets_field_history_window_functions as (
     */
     select
         *,
-        -- current values at time of event
-        last_value(iff(field_name = 'group_id', field_value, null) ignore nulls)
-            over (partition by ticket_id order by field_updated_at rows between unbounded preceding and current row)
-            as group_assigned,
-        last_value(iff(field_name = 'assignee_id', field_value_raw, null) ignore nulls)
-            over (partition by ticket_id order by field_updated_at, field_value_raw rows between unbounded preceding and current row)
-            as assigned_agent_id,
-        last_value(iff(field_name = 'status', field_value, null) ignore nulls)
-            over (partition by ticket_id order by field_updated_at rows between unbounded preceding and current row)
-            as status_at_event_time,
-        -- additional calculations
         lag(field_value) over (partition by ticket_id, field_name order by field_updated_at) as previous_field_value,
         count(iff(field_value = 'open', field_value, null))
             over (partition by ticket_id order by field_updated_at rows between unbounded preceding and current row)
@@ -40,36 +40,34 @@ tickets_field_history_window_functions as (
         ticket_field_history_base
 ),
 
-base_conversation as (
-    select *
-    from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
-    where role = 'agent'
-),
-
 ticket_field_events as (
     select
         --IDs
         ticket_id,
         tickets_field_history_unique_id,
         user_id as author_user_id,
-        assigned_agent_id as event_assigned_agent_id,
+        assigned_user_id as event_assigned_agent_id,
 
         -- Strings
         iff(field_name = 'assignee_id', 'assign', 'status') as event_category,
         event_category as event_starting_name,
         iff(is_update_active = true, null, event_category) as event_ending_name,
-        iff(
-            field_value = 'open' and count_open_ticket > 1 and previous_field_value in ('hold', 'solved'),
-            'reopened',
-            field_value)
-            as event_starting_value_name,
+        case
+            when field_value = 'open' and count_open_ticket > 1 and previous_field_value in ('hold', 'solved')
+                then 'reopened'
+            when field_value = 'open' and count_open_ticket = 1
+                then 'first_opened'
+            else field_value
+        end as event_starting_value_name,
         lead(event_starting_value_name) over (partition by ticket_id, event_category order by field_updated_at) as event_ending_value_name,
         field_value_raw as event_starting_value_raw,
         lead(field_value_raw) over (partition by ticket_id, event_category order by field_updated_at) as event_ending_value_raw,
         updated_by_user_name as author_name,
         updated_by_user_role as author_role,
-        group_assigned as event_group_assigned,
-        status_at_event_time as event_status,
+        assigned_group_name as event_group_assigned,
+        assigned_group_category as event_group_category,
+        ticket_status as event_status,
+        previous_field_value,
 
         -- Timestamps
         field_updated_at as event_started_at,
@@ -109,7 +107,9 @@ custom_events as (
         author_name,
         author_role,
         event_group_assigned,
+        event_group_category,
         event_status,
+        previous_field_value,
 
         -- Timestamps
         event_started_at,
@@ -148,6 +148,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(
             ['ranked_activity.ticket_id', 'ranked_activity.event_category', 'ranked_activity.event_started_at', 'ranked_activity.event_starting_name']) }}
             as event_history_unique_id,
+        ranked_activity.tickets_field_history_unique_id,
         ranked_activity.ticket_id,
         ranked_activity.author_user_id,
         ranked_activity.event_assigned_agent_id,
@@ -162,21 +163,55 @@ final as (
         ranked_activity.author_name,
         ranked_activity.author_role,
         ranked_activity.event_group_assigned,
+        ranked_activity.event_group_category,
         ranked_activity.event_status,
+        ranked_activity.previous_field_value,
 
         ranked_activity.event_category_activity_rank_asc as event_category_activity_rank,
 
         iff(ranked_activity.event_category_activity_rank_asc = 1, true, false) as is_event_category_first_activity,
         iff(ranked_activity.event_category_activity_rank_desc = 1, true, false) as is_event_category_last_activity,
+        iff(agent_ooo.tag is not null, true, false) as is_agent_ooo,
 
         ranked_activity.event_started_at,
         ranked_activity.event_ended_at,
 
         timestampdiff('seconds', ranked_activity.event_started_at, coalesce(ranked_activity.event_ended_at, current_timestamp))
             as event_duration_in_seconds,
-        greatest(timestampdiff('seconds', ranked_activity.event_started_at, min(conversation.created)), 0) as response_time_in_seconds,
 
-        min(conversation.created) as response_at
+        min(iff(conversation.role = 'agent', conversation.created, null)) as agent_response_at,
+        min(iff(conversation.role = 'end-user', conversation.created, null)) as end_user_response_at,
+
+        greatest(timestampdiff('seconds', ranked_activity.event_started_at, agent_response_at), 0) as agent_response_time_in_seconds,
+
+        -- below field indicates whether a ticket moving to "open" should be counted towards CX volume
+        -- false for all groups other than CX (L1 and L2 Support) and any status changes that aren't "open"
+        iff(
+            ranked_activity.event_starting_value_name not in ('reopened', 'first_opened')
+            or ranked_activity.event_group_category not in ('L1 Support', 'L2 Support'),
+            false,
+            -- below case statement defaults to false unless the following cases are true
+            case
+                -- first_opened always counts
+                when ranked_activity.event_starting_value_name = 'first_opened'
+                    then true
+                -- reopenings from 'solved' by admin/agent where the user is not JIRA (specified IDs are JIRA users)
+                when
+                    ranked_activity.author_role in ('admin', 'agent') and ranked_activity.previous_field_value = 'solved'
+                    and ranked_activity.author_user_id not in ('384010408438', '9663047298449')
+                    then true
+                -- reopenings by end-user or when no user is recorded AND end user left a comment after the reopening
+                when coalesce(ranked_activity.author_role, 'end-user') = 'end-user' and end_user_response_at is not null
+                    then true
+                -- reopenings by Jira automations/users
+                -- JIRA users used to also include '384005931138', '4957301690897' but these haven't been used for over a year
+                when ranked_activity.author_user_id in ('384010408438', '9663047298449')
+                    then true
+                -- in all other cases then it IS NOT CX volume
+                else
+                    false
+            end
+        ) as is_cx_volume
 
     from
         ranked_activity
@@ -190,8 +225,16 @@ final as (
                     and ranked_activity.event_ended_at >= conversation.created
                 )
 
-    {{ dbt_utils.group_by(n=21) }}
+        left join agent_ooo
+            on
+                ranked_activity.ticket_id = agent_ooo.ticket_id
+                -- filters only for tags added at the same time that the field was changed
+                and ranked_activity.event_started_at = agent_ooo.updated
+
+    {{ dbt_utils.group_by(n=25) }}
 )
 
-select *
+select
+    *
+    exclude previous_field_value
 from final

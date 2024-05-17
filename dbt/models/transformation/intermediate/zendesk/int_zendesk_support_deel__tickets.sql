@@ -319,6 +319,9 @@ select
     t.ai_sentiment,
     t.ai_sentiment_reasoning,
     t.ai_sentiment_comment_count,
+    t.vensure_issue_reporter_name_and_department,
+    t.vensure_escalation_topic,
+    t.vensure_issue_urgency,
     t.manual_long_process_category,
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
@@ -523,26 +526,10 @@ select
     tg.ih_reason_coaching_opportunity,
     tg.ih_reason_enablement_opportunity,
     tg.incorrect_level_raise_reason,
-    tg.long_process as long_process_category,
     tg.is_tagged_cx_dsat_followup_created,
     tg.is_tagged_phone_support_dsat_ticket,
-    case
-        when long_process_category = 'Credit Control Client Chasers' then 'Credit Control'
-        when long_process_category = 'RFIs' then 'FinCrime Ops'
-        when long_process_category = 'Mobility Sales Processes' then 'Mobility'
-        when long_process_category = 'Tax Advisor Requests' then 'Sorted'
-        when long_process_category = 'Outbound' then 'Outbound'
-        when long_process_category = 'Partner operation with (GoGlobal,LMA, captal)' then 'Scale'
-        when long_process_category = 'Terminations - Scale' then 'Scale'
-        when long_process_category = 'Scale - JIRA Escalations' then 'Scale'
-        when long_process_category = 'Terminations' then 'HRX'
-        when long_process_category = 'Onboarding' then 'HRX'
-        when long_process_category = 'On Going Visa Comms' then 'Mobility'
-        when long_process_category = 'Client Reconciliations' then 'Payment Ops'
-        when long_process_category = 'Document Dropoff' then 'Payroll'
-        when long_process_category = 'Multi Country tickets' then 'Support L1'
-        when long_process_category = 'Support Escalations' then 'Support L1'
-    end as long_process_team,
+    tg.is_tagged_dsat,
+
     {{ dbt_greatest(['tg.is_tagged_norah_pod_max_at', 'tg.is_tagged_client_pod_max_at', 'tg.is_tagged_country_pod_max_at',
                     'tg.is_tagged_core_pod_max_at', 'tg.is_tagged_reviews_pod_max_at']) }} as pod_max_tagged_at,--noqa
     iff(
@@ -713,31 +700,3 @@ from
     left join first_solved_after_escalated_to_l2_support as tia2
         on t.ticket_id = tia2.ticket_id
 where tg.is_tagged_sunshine_error is null
-
-
-
-
-
-
-
-
-
--- IDs
-
-
--- Strings
-
-
--- Numerics
-
-
--- Booleans
-
-
--- Dates
-
-
--- Timestamps
-
-
--- Semi-structured data

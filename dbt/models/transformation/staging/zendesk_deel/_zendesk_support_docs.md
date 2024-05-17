@@ -1426,3 +1426,15 @@ AI assigns a reason for the sentiment it assigned to the customer messages in th
 {% docs zendesk_support_deel_tickets__ai_sentiment_comment_count%} 
 Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. 
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__vensure_issue_reporter_name_and_department%} 
+Vensure Form Customfield to identify Reporter & Department
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__vensure_escalation_topic%} 
+Vensure Form Customfield to identify escalation topic
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__vensure_issue_urgency%} 
+Vensure Form Customfield to identify issue urgency
+{% enddocs %}

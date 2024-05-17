@@ -666,6 +666,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel_events_history__is_event_category_last_activity") }}
 
+      - name: is_agent_ooo
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__is_agent_ooo") }}
+
+      - name: is_cx_volume
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__is_cx_volume") }}
+
       - name: event_started_at
         description: |
           {{ doc("int_zendesk_support_deel_events_history__event_started_at") }}
@@ -680,8 +688,8 @@ models:
 
       - name: response_time_in_seconds
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__response_time_in_seconds") }}
+          {{ doc("int_zendesk_support_deel_events_history__agent_response_time_in_seconds") }}
 
       - name: response_at
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__response_at") }}
+          {{ doc("int_zendesk_support_deel_events_history__agent_response_at") }}

@@ -19,7 +19,7 @@ zd_users as (
 
 zd_tickets_field_history as (
     select *
-    from {{ ref('int_zendesk_support_deel__tickets_field_history') }}
+    from {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }}
 ),
 
 zd_tickets_comments as (
@@ -44,6 +44,12 @@ group_members as (
     from {{ ref('stg_zendesk_support_deel__groups_members') }}
 ),
 
+events_history as (
+    select *
+    from {{ ref('int_zendesk_support_deel__events_history') }}
+    where event_category = 'status'
+),
+
 successful_calls as (
     select ticket_id
     from {{ ref('int_zendesk_support_deel__calls_metrics') }}
@@ -53,16 +59,16 @@ successful_calls as (
 deel_decision_on_root_cause as (----esto deberia ser en mart
     select
         t.ticket_id,
-        max(iff(t.field_name = '1900004961013', t.value, null)) as deel_advance_decision,
-        max(iff(t.field_name = '1900004963053', t.value, null)) as poa_decision,
-        max(iff(t.field_name = 'EOR Quotes - Root Cause', t.value, null)) as eor_quote_decision, -- is a custom_field, already joined in field_history
-        max(iff(t.field_name = 'Product Area', t.value, null)) as product_area,
-        max(iff(t.field_name = 'What is your request or inquiry related to?', t.value, null)) as request_type
+        max(iff(t.field_name = '1900004961013', t.field_value_raw, null)) as deel_advance_decision,
+        max(iff(t.field_name = '1900004963053', t.field_value_raw, null)) as poa_decision,
+        max(iff(t.field_name = 'EOR Quotes - Root Cause', t.field_value_raw, null)) as eor_quote_decision, -- is a custom_field, already joined in field_history
+        max(iff(t.field_name = 'Product Area', t.field_value_raw, null)) as product_area,
+        max(iff(t.field_name = 'What is your request or inquiry related to?', t.field_value_raw, null)) as request_type
     from
         zd_tickets_field_history as t
     where
         t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause', 'Product Area', 'What is your request or inquiry related to?')
-        and t.is_update_active = 'Yes'
+        and t.is_update_active = true
     group by 1
 ),
 
@@ -81,7 +87,7 @@ agents_filling_in_ticket as (
         )) as agent_filling_if_article,
         max(iff(t.field_name = 'Link to OpenDeel article used', t.user_id, null)) as agent_filling_article_link,
         max(iff(t.field_name = 'Was screen sharing used?', t.user_id, null)) as agent_filling_screemsharing,
-        max(iff(t.field_name = 'Incident Type', t.agent_assigned_id, null)) as agent_assigned_atm_incident_raised
+        max(iff(t.field_name = 'Incident Type', t.assigned_user_id, null)) as agent_assigned_atm_incident_raised
 
     from
         zd_tickets_field_history as t
@@ -94,7 +100,7 @@ agents_filling_in_ticket as (
             'Was screen sharing used?',
             'Incident Type'
         )
-        and t.is_update_active = 'Yes'
+        and t.is_update_active = true
     group by 1
 ),
 
@@ -164,7 +170,7 @@ zd_all_metrics_events as (
 first_status_update__and_comment_after_breach as (
     select
         b.ticket_id,
-        min(tfh.updated) as first_status_update_after_breach_at,
+        min(tfh.field_updated_at) as first_status_update_after_breach_at,
         min(com.created) as first_comment_after_breach_at
     from
         zd_all_metrics_events as b
@@ -172,7 +178,7 @@ first_status_update__and_comment_after_breach as (
             on
                 b.ticket_id = tfh.ticket_id
                 and tfh.field_name = 'status'
-                and b.requester_wait_time_breached_at <= tfh.updated
+                and b.requester_wait_time_breached_at <= tfh.field_updated_at
         left join zd_tickets_comments as com
             on
                 b.ticket_id = com.ticket_id
@@ -196,8 +202,8 @@ count_reopens as (
     select
         ticket_id,
         count(*) as times_reopened
-    from zd_tickets_field_history
-    where was_reopened = true
+    from events_history
+    where is_cx_volume = true
     group by 1
     having times_reopened > 0
 ),
@@ -209,7 +215,7 @@ count_l2_escalated_tickets as (
     from zd_tickets_field_history
     where
         field_name in ('Payroll Escalated ticket', 'Ex escalated ticket')
-        and value != ''
+        and field_value_raw != ''
     group by 1
     having times_l2_escalated > 0
 ),
@@ -374,6 +380,9 @@ select
     t.choose_the_stakeholder,
     t.ai_sentiment,
     t.ai_sentiment_reasoning,
+    t.vensure_issue_reporter_name_and_department,
+    t.vensure_escalation_topic,
+    t.vensure_issue_urgency,
     t.manual_long_process_category,
     ur7.name as agent_filling_ticket_name,
     ur7.support_team_lead as agent_filling_ticket_team,
@@ -508,8 +517,6 @@ select
     t.ih_reason_coaching_opportunity,
     t.ih_reason_enablement_opportunity,
     t.incorrect_level_raise_reason,
-    t.long_process_category,
-    t.long_process_team,
     t.tagged_pod,
     t.ticket_absorbed_by,
     t.is_handoff_breached,

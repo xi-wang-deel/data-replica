@@ -37,18 +37,19 @@ with final as (
         -- Numerics
         event_category_activity_rank,
         event_duration_in_seconds,
-        response_time_in_seconds,
+        agent_response_time_in_seconds as response_time_in_seconds,
 
         -- Booleans
         is_event_category_first_activity,
         is_event_category_last_activity,
+        is_cx_volume,
 
         -- Dates
 
         -- Timestamps
         event_started_at,
         event_ended_at,
-        response_at
+        agent_response_at as response_at
 
         -- Semi-structured data
 

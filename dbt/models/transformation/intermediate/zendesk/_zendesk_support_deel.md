@@ -82,6 +82,10 @@ Boolean to indicate whether this is the first activity in this event category on
 Boolean to indicate whether this is the last activity in this event category on the ticket.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel_events_history__is_agent_ooo %} 
+Boolean to indicate whether the 'agent ooo' tag was added to the ticket at the time of the event
+{% enddocs %}
+
 {% docs int_zendesk_support_deel_events_history__event_started_at %} 
 Timestamp of the event starting ie. when the field change was made
 {% enddocs %}
@@ -90,14 +94,52 @@ Timestamp of the event starting ie. when the field change was made
 Timestamp of the event ending ie. when the following field change was made
 {% enddocs %}
 
-{% docs int_zendesk_support_deel_events_history__response_at %} 
-Timestamp of the first response to the ticket (ie. a comment was left) after the event started
+{% docs int_zendesk_support_deel_events_history__agent_response_at %} 
+Timestamp of the first response to the ticket (ie. a comment was left) by an agent after the event started
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__end_user_response_at %} 
+Timestamp of the first response to the ticket (ie. a comment was left) by an end user after the event started
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__event_duration_in_seconds %} 
 Number of seconds between "event started at" and "event ended at"
 {% enddocs %}
 
-{% docs int_zendesk_support_deel_events_history__response_time_in_seconds %} 
-Number of seconds between "event started at" and "response at"
+{% docs int_zendesk_support_deel_events_history__agent_response_time_in_seconds %} 
+Number of seconds between "event started at" and "agent response at"
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__is_cx_volume %} 
+Indicates if a 'reopening' of a ticket should be counted in cx volume metrics. For L1 and L2 Support groups, this is true in the following cases:
+- when the ticket is first_opened
+- reopenings from 'solved' by admin/agent where the user is not JIRA (specified IDs are JIRA users)
+- reopenings by end-user or when no user is recorded AND end user left a comment after the reopening
+- reopenings by Jira automations/users
+Other cases will default to 'false'
+{% enddocs %}
+
+# int_zendesk_support_deel__tickets_field_history_rf
+{% docs int_zendesk_support_deel_tickets_field_history__assigned_group_id %} 
+Unique Identifier of the group assigned to the ticket at the time of the field update.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets_field_history__assigned_group_name %} 
+Name of the group assigned to the ticket at the time of the field update.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets_field_history__assigned_group_category %} 
+Category of the group assigned to the ticket at the time of the field update.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets_field_history__assigned_user_id %} 
+Unique Identifier of the user assigned to the ticket at the time of the field update.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets_field_history__assigned_user_name %} 
+Name of the user assigned to the ticket at the time of the field update.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets_field_history__ticket_status %} 
+Status of the ticket at the time of the field update.
 {% enddocs %}

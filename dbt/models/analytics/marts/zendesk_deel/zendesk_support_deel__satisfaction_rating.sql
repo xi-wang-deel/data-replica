@@ -26,7 +26,8 @@ zd_tickets as (
         last_group_category_ever,
         custom_ticket_escalated_from,
         is_tagged_cx_dsat_followup_created,
-        is_tagged_phone_support_dsat_ticket
+        is_tagged_phone_support_dsat_ticket,
+        is_tagged_dsat
     from {{ ref('int_zendesk_support_deel__tickets') }}
 ),
 
@@ -50,44 +51,50 @@ amplitude_csat_events as (
     from {{ ref('int_amplitude_cohere_deel__csat_events') }}
 ),
 
+tickets_field_history_base as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }}
+    where
+        field_name in ('Agent CSAT Score', 'Agent CSAT Followup', 'CSAT Issue Type', 'Negative CSAT')
+        and field_value_raw != ''
+),
+
 zd_tickets_field_history as (
     select
         tfh.ticket_id,
-        tfh.updated,
-        last_value(iff(tfh.field_name = 'Agent CSAT Score', tfh.group_assigned_category, null) ignore nulls)
-            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+        tfh.field_updated_at,
+        last_value(iff(tfh.field_name = 'Agent CSAT Score', tfh.assigned_group_category, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.field_updated_at, tfh.field_value rows between unbounded preceding and current row)
             as csat_group_assigned_category,
         last_value(iff(tfh.field_name = 'Agent CSAT Score', u.email, null) ignore nulls)
-            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+            over (partition by tfh.ticket_id order by tfh.field_updated_at, tfh.field_value rows between unbounded preceding and current row)
             as csat_agent_email,
-        last_value(iff(tfh.field_name = 'Agent CSAT Score', tfo.name, null) ignore nulls)
-            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+        last_value(iff(tfh.field_name = 'Agent CSAT Score', tfh.field_value, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.field_updated_at, tfh.field_value rows between unbounded preceding and current row)
             as csat_score,
-        last_value(iff(tfh.field_name = 'Agent CSAT Followup', tfh.value, null) ignore nulls)
-            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+        last_value(iff(tfh.field_name = 'Agent CSAT Followup', tfh.field_value_raw, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.field_updated_at, tfh.field_value rows between unbounded preceding and current row)
             as csat_agent_csat_followup,
-        last_value(iff(tfh.field_name = 'CSAT Issue Type', tfo.name, null) ignore nulls)
-            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+        last_value(iff(tfh.field_name = 'CSAT Issue Type', tfh.field_value, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.field_updated_at, tfh.field_value rows between unbounded preceding and current row)
             as csat_reason,
-        last_value(iff(tfh.field_name = 'Negative CSAT', tfo.name, null) ignore nulls)
-            over (partition by tfh.ticket_id order by tfh.updated, tfh.value rows between unbounded preceding and current row)
+        last_value(iff(tfh.field_name = 'Negative CSAT', tfh.field_value, null) ignore nulls)
+            over (partition by tfh.ticket_id order by tfh.field_updated_at, tfh.field_value rows between unbounded preceding and current row)
             as is_negative_csat
 
     from
-        {{ ref('int_zendesk_support_deel__tickets_field_history') }} as tfh
-        left join {{ ref('stg_zendesk_support_deel__tickets_field_option') }} as tfo
-            on tfh.value::string = tfo.value::string
+        tickets_field_history_base as tfh
         left join zd_users as u
-            on tfh.agent_assigned_id = u.user_id
-    where
-        tfh.field_name in (
-            'Agent Owning CSAT',
-            'Agent CSAT Score',
-            'Agent CSAT Followup',
-            'Negative CSAT',
-            'CSAT Issue Type'
-        )
-        and tfh.value != ''
+            on tfh.assigned_user_id = u.user_id
+--     where
+--         tfh.field_name in (
+--             'Agent Owning CSAT',
+--             'Agent CSAT Score',
+--             'Agent CSAT Followup',
+--             'Negative CSAT',
+--             'CSAT Issue Type'
+--         )
+--         and tfh.value != ''
 ),
 
 field_history_filtered_csats as (
@@ -95,7 +102,7 @@ field_history_filtered_csats as (
     from
         zd_tickets_field_history
     where csat_score is not null
-    qualify row_number() over (partition by ticket_id order by updated desc) = 1
+    qualify row_number() over (partition by ticket_id order by field_updated_at desc) = 1
 ),
 
 final as (
@@ -114,7 +121,7 @@ final as (
                     cohere_l1_csat.csat_status, amplitude_l1_csat.csat_status, cohere_l2_csat.csat_status, amplitude_l2_csat.csat_status
                 ) is not null
                 then 'Cohere'
-            when coalesce(simplesat_l1_csat.agent_csat_score, simplesat_l1_csat.agent_csat_score) is not null then 'Simplesat'
+            when coalesce(simplesat_l1_csat.agent_csat_score, simplesat_l2_csat.agent_csat_score) is not null then 'Simplesat'
             when t.custom_agent_csat_score is not null then 'Zendesk'
         end as csat_source,
 
@@ -160,6 +167,7 @@ final as (
         -- Booleans
         t.is_tagged_cx_dsat_followup_created,
         t.is_tagged_phone_support_dsat_ticket,
+        t.is_tagged_dsat,
         iff(
             t.created_at
             > l1_users.agent_cohort_starting_flag
@@ -255,19 +263,19 @@ final as (
     where csat_source is not null and coalesce(l1_csat_score, l2_csat_score) is not null
 )
 
-select
+select distinct
     f.*,
     remediation_ticket.l1_csat_score as dsat_followup_new_csat_score,
     iff(
         remediation_ticket.l1_csat_score in ('4', '5')
-        and f.is_tagged_cx_dsat_followup_created = true and remediation_ticket.is_tagged_phone_support_dsat_ticket = true,
+        and f.is_tagged_cx_dsat_followup_created = true and remediation_ticket.is_tagged_dsat = true,
         true, false
     ) as is_dsat_remediated_in_followup,
-    iff(f.l1_csat_score in ('4', '5') and f.is_tagged_phone_support_dsat_ticket = true, true, false) as is_successfull_dsat_followup_remediation
+    iff(f.l1_csat_score in ('4', '5') and f.is_tagged_dsat = true, true, false) as is_successfull_dsat_followup_remediation
 
 from
     final as f
     left join final as remediation_ticket
         on
             f.ticket_id = remediation_ticket.custom_ticket_escalated_from
-            and remediation_ticket.is_tagged_phone_support_dsat_ticket = true
+            and remediation_ticket.is_tagged_dsat = true

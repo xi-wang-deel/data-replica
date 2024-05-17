@@ -8,9 +8,9 @@
 with zd_solved_at as (
     select
         t.ticket_id,
-        max(case when t.field_name = 'status' and t.value = 'solved' then t.updated end) as solved_at
+        max(case when t.field_name = 'status' and t.field_value_raw = 'solved' then t.field_updated_at end) as solved_at
     from
-        {{ ref('int_zendesk_support_deel__tickets_field_history') }} as t
+        {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }} as t
     group by 1
 )
 

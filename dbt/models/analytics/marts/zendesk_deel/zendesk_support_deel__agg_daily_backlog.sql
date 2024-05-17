@@ -18,6 +18,11 @@ with dates as (
     where d.date between '2023-06-14' and dateadd(day, -1, current_date())
 ),
 
+tickets_field_history as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }}
+),
+
 ticket_sla_metrics as (
     select
         ticket_id,
@@ -34,18 +39,20 @@ ticket_sla_metrics as (
 
 daily_valid_snapshot as (
     select
-        t.ticket_id,
-        t.field_name,
-        t.created_at,
-        t.updated,
-        t.value as last_daily_update,
-        date_trunc('day', t.updated) as valid_from,
-        lead(date_trunc('day', t.updated)) over (partition by t.ticket_id, t.field_name order by t.updated asc) as valid_to
+        ticket_id,
+        field_name,
+        min(field_updated_at) over (partition by ticket_id) as created_at,
+        field_updated_at,
+        field_value as last_daily_update,
+        field_value_raw as last_daily_update_raw,
+        assigned_group_category,
+        date_trunc('day', field_updated_at) as valid_from,
+        lead(date_trunc('day', field_updated_at)) over (partition by ticket_id, field_name order by field_updated_at asc) as valid_to
 
     from
-        {{ ref('int_zendesk_support_deel__tickets_field_history') }} as t
-    where t.field_name in ('status', 'assignee_id', 'group_id')
-    qualify row_number() over (partition by t.ticket_id, t.field_name, date_trunc('day', t.updated) order by t.updated desc) = 1
+        tickets_field_history
+    where field_name in ('status', 'assignee_id', 'group_id')
+    qualify row_number() over (partition by ticket_id, field_name, date_trunc('day', field_updated_at) order by field_updated_at desc) = 1
     order by 1, 2, 3
 ),
 
@@ -57,14 +64,17 @@ daily_aggregation as (
         max(sv.created_at) as created_at,
         max(iff(sv.field_name = 'status', sv.last_daily_update, null)) as last_daily_status,
         max(iff(sv.field_name = 'group_id', sv.last_daily_update, null)) as last_daily_group,
-        max(iff(sv.field_name = 'assignee_id', sv.last_daily_update, null)) as last_daily_assignee
+        max(iff(sv.field_name = 'group_id', sv.last_daily_update_raw, null)) as last_daily_group_id,
+        max(iff(sv.field_name = 'group_id', sv.assigned_group_category, null)) as last_daily_group_category,
+        max(iff(sv.field_name = 'assignee_id', sv.last_daily_update, null)) as last_daily_assignee,
+        max(iff(sv.field_name = 'assignee_id', try_cast(sv.last_daily_update_raw as number), null)) as last_daily_assignee_id
 
     from
         dates
         left join daily_valid_snapshot as sv
             on sv.valid_from < dateadd(day, 1, dates.d_date) and (dates.d_date < sv.valid_to or sv.valid_to is null)
     group by 1, 2, 3
-    having last_daily_status not in ('closed', 'solved', 'deleted')
+    -- having last_daily_status not in ('closed', 'solved', 'deleted') --noqa
     order by 1 asc, 3 desc
 ),
 
@@ -74,17 +84,15 @@ zd_tickets as (
         p.d_day_number,
         p.ticket_id,
         p.last_daily_status as status,
-        g.name as group_assigned,
-        g.group_category as group_assigned_category,
-        u.user_id as assigned_agent_id,
-        u.name as assigned_agent,
+        lag(p.last_daily_status)
+            over (partition by p.ticket_id order by p.d_date asc) as previous_status,
+        p.last_daily_group as group_assigned,
+        p.last_daily_group_category as group_assigned_category,
+        p.last_daily_assignee_id as assigned_agent_id,
+        p.last_daily_assignee as assigned_agent,
         datediff('days', p.created_at, p.d_date) as days_since_created,
         iff(ts.sla_breached_at is not null, 1, 0) as is_tpt_sla_breached
     from daily_aggregation as p
-        left join {{ ref('stg_zendesk_support_deel__groups') }} as g
-            on p.last_daily_group = g.group_id
-        left join {{ ref('int_zendesk_support_deel__users') }} as u
-            on p.last_daily_assignee = u.user_id
         left join ticket_sla_metrics as ts
             on
                 p.ticket_id = ts.ticket_id
@@ -115,6 +123,10 @@ final as (
 
         -- Booleans
         is_tpt_sla_breached,
+        iff(previous_status is null, true, null) as is_created,
+        iff(status not in ('closed', 'solved', 'deleted') and previous_status in ('closed', 'solved', 'deleted'), true, null) as is_reopened,
+        iff(status not in ('closed', 'solved', 'deleted'), true, null) as is_backlog,
+        iff(status in ('closed', 'solved', 'deleted'), true, null) as is_solved,
 
 
         -- Dates
@@ -129,6 +141,10 @@ final as (
 
     from
         zd_tickets
+    where
+        previous_status is null
+        or (status in ('closed', 'solved', 'deleted') and previous_status not in ('closed', 'solved', 'deleted'))
+        or status not in ('closed', 'solved', 'deleted')
     order by d_date asc, ticket_id asc--noqa: AM06
 )
 
