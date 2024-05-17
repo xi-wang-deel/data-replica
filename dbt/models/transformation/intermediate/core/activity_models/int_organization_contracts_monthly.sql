@@ -22,7 +22,7 @@ distinct_business_unit as ( -- get all revenues records
 -- Importing CTEs for different activity models
 active_contracts as (
     select *
-    from {{ ref('int_contract_active_daily') }}
+    from {{ ref('int_all_contracts_activity') }}
 ),
 
 active_contract_addons as (
@@ -90,7 +90,10 @@ org_active_contracts_monthly as ( -- aggregate and define KPIs for organization 
         date_trunc(month, ac.date) as date,
         coalesce(ac.organization_id::int::text, 'no_organization_attributed') as organization_id,
         ac.business_unit,
-        count(distinct ac.contract_id) as contracts_active
+        count(distinct iff(ac.is_active = true, ac.contract_id, null)) as contracts_active,
+        count(distinct iff(ac.is_active = true and ac.is_new = true, ac.contract_id, null)) as contracts_new,
+        count(distinct iff(ac.is_terminated = true, ac.contract_id, null)) as terminations_executed,
+        count(distinct iff(ac.is_termination_addressable = true, ac.contract_id, null)) as terminations_addressable_executed
     from active_contracts as ac
     group by 1, 2, 3
 ),
@@ -106,18 +109,6 @@ org_active_contract_addons_monthly as ( -- aggregate and define KPIs for organiz
     group by 1, 2, 3
 ),
 
-org_contract_metrics_monthly as (
-    select
-        date_trunc(month, cm.date) as date,
-        cm.organization_id,
-        cm.business_unit,
-        sum(cm.terminations_executed) as terminations_executed,
-        sum(cm.terminations_addressable_executed) as terminations_addressable_executed,
-        sum(cm.eor_contracts_gp_migrated) as eor_contracts_gp_migrated
-    from contract_metrics as cm
-    group by 1, 2, 3
-),
-
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
@@ -125,10 +116,10 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.organization_id,
         acods.business_unit,
         oacm.contracts_active,
+        oacm.contracts_new,
         oacam.addons_active,
-        ocm.terminations_executed,
-        ocm.terminations_addressable_executed,
-        ocm.eor_contracts_gp_migrated
+        oacm.terminations_executed,
+        oacm.terminations_addressable_executed
     from
         active_org_date_spine as acods
         left join org_active_contracts_monthly as oacm
@@ -141,11 +132,6 @@ final as ( -- join all aggregations together and use date spine to represent all
                 acods.date::date = oacam.date::date
                 and acods.organization_id = oacam.organization_id
                 and acods.business_unit = oacam.business_unit
-        left join org_contract_metrics_monthly as ocm
-            on
-                acods.date::date = ocm.date::date
-                and acods.organization_id = ocm.organization_id
-                and acods.business_unit = ocm.business_unit
 )
 
 select *

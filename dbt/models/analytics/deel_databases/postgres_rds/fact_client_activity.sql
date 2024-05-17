@@ -44,15 +44,15 @@ active_client_contracts as (
         count(case when contract.is_premium = true then aca.contract_oid end) as count_active_premium_contracts,
         count(
             case
-                when aca.contract_type_main = 'ic' and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
+                when aca.contract_type_main = 'ic' and aca.is_new = true then aca.contract_oid
             end
         ) as count_contractor_contracts_active_new,
         count(
-            case when aca.is_shielded and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid end
+            case when aca.is_shielded and aca.is_new = true then aca.contract_oid end
         ) as count_active_shielded_contracts_new,
         count(
             case
-                when contract.is_premium = true and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
+                when contract.is_premium = true and aca.is_new = true then aca.contract_oid
             end
         ) as count_active_premium_contracts_new,
 
@@ -80,7 +80,7 @@ active_client_contracts as (
         ) as count_eor_contracts_active_w_mob_mgmt_fee_subscription,
         count(
             case
-                when aca.contract_type_main = 'eor' and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
+                when aca.contract_type_main = 'eor' and aca.is_new = true then aca.contract_oid
             end
         ) as count_eor_contracts_active_new,
         count(case when aca.contract_type_main = 'eor' and aca.is_effective then aca.contract_oid end) as count_eor_contracts_effective,
@@ -101,7 +101,7 @@ active_client_contracts as (
         count(case when aca.contract_type_main = 'gp' then aca.contract_oid end) as count_gp_contracts_active,
         count(
             case
-                when aca.contract_type_main = 'gp' and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
+                when aca.contract_type_main = 'gp' and aca.is_new = true then aca.contract_oid
             end
         ) as count_gp_contracts_active_new
 
@@ -113,6 +113,7 @@ active_client_contracts as (
             on aca.contract_id = ec.contract_id
         left join {{ ref('dim_eors') }} as eor
             on ec.eor_id = eor.eor_id
+    where aca.is_active = true
     group by 1, 2, 3
     order by 1, 2
 ),

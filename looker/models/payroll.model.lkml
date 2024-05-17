@@ -1057,6 +1057,13 @@ explore: dim_third_parties {
     relationship: many_to_one
     sql_on: ${dim_third_parties.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
 }
 
 explore: fact_employee_payroll_taxes {

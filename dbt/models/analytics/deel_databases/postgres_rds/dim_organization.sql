@@ -131,6 +131,7 @@ active_contract_stats as (
     where
         to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and aca.is_month_last_day_or_now = 1
+        and aca.is_active = true
     group by 1
 ),
 

@@ -117,7 +117,7 @@ explore: financial_account {
     relationship: many_to_one
     type: full_outer
     sql_on: ${all_balances.financial_account_id} = ${financial_account.financial_account_id}
-      and ${all_balances.created_date} = ${treasury_missing_balances.ref_date} ;;
+      and ${all_balances.created_date} = ${treasury_missing_balances.balance_at_date} ;;
   }
   join: monthly_transactions {
     from: fact_treasury_transactions
@@ -199,7 +199,7 @@ explore: fact_treasury_missing_balances {
     relationship: one_to_one
     type: left_outer
     sql_on:  ${fact_treasury_missing_balances.financial_account_id} = ${treasury_account.financial_account_id}
-            and ${fact_treasury_missing_balances.ref_date} = ${treasury_account_balance_diffs.balance_at_date} ;;
+            and ${fact_treasury_missing_balances.balance_at_date} = ${treasury_account_balance_diffs.balance_at_date} ;;
   }
   join: legal_entity {
     from:  dim_treasury_deel_entity
@@ -261,6 +261,12 @@ explore: rpt_reconciliation_metric {
   label: "Treasury | North Star Metric"
   view_label: "» Treasury | North Star Metric"
   description: "This reporting model captures four metrics which assesses our ability to reconcile financial transactions correctly over time"
+}
+
+explore: rpt_financial_account_missing_balances_backlog {
+  label: "Treasury | Financial Account Missing Balances Backlog"
+  view_label: "» Treasury | Financial Account Missing Balances Backlog"
+  description: "Table to calculate the amount of missing balance for each day of the month"
 }
 
 explore: fact_fx_orders {

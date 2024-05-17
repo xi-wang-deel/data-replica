@@ -33,7 +33,9 @@ contracts_monthly as (
         max(t.termination_end_date) as termination_end_date
     from {{ ref('int_all_contracts_activity') }} as iac
         left join terminations as t on t.contract_id = iac.contract_id
-    where iac.organization_id = 3536
+    where
+        iac.organization_id = 3536
+        and iac.is_active = true
     group by all
 ),
 

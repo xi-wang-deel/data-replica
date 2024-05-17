@@ -1,0 +1,25 @@
+- name: bi_daily
+  owner: Airflow
+  schedule_interval: "0 */12 * * *"
+  dbt_models_tags: bi_daily
+  description: "Runs models twice per day at 1200 UTC and 0000 UTC"
+
+- name: deel_databases_quick_sync
+  owner: Airflow
+  schedule_interval: "*/30 * * * *"
+  dbt_models_tags: quicksync
+  description: "Extract and load from deel databases quicksync tables"
+  sla_miss_callback: True
+
+- name: front
+  owner: Javier Gamboa
+  schedule_interval: "0 5 * * *"
+  dbt_models_tags: front
+  description: "DAG for Front models, runs once a day at 5 am UTC"
+
+- name: github
+  owner: Bilal Muhammad
+  schedule_interval: "@daily"
+  dbt_models_tags: github
+  description: "Extract, load & Transform for github databases"
+  connector_id: civilisation_insignificant

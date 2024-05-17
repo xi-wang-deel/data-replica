@@ -1810,7 +1810,7 @@ org_map as (
         contractor_profile_id,
         organization_id,
         count(*) over (partition by contractor_profile_id, date) as org_count
-    from {{ ref('int_contract_active_daily') }}
+    from {{ ref('temp_contract_profile_org_mapping') }}
     group by 1, 2, 3
 ),
 

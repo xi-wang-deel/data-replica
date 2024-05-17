@@ -85,6 +85,7 @@ base_contracts as (--on fact_org_activity, we don't have contract info for premi
             or aca.is_month_last_day_or_now = 0
             and aca.date = current_date() - 1
         )
+        and aca.is_active = true
         and aca.date < current_date()
     group by 1, 2, 3
 )

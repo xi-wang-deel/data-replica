@@ -108,9 +108,13 @@ models:
         description: |
           {{ doc("contractor_balances__is_deel_advance") }}
 
-      - name: is_paired_margin_model
+      - name: is_payin_card
         description: |
           {{ doc("contractor_balances__is_payin_card") }}
+
+      - name: is_payout_client_refund
+        description: |
+          {{ doc("contractor_balances__is_payout_client_refund") }}          
 
       - name: is_paired_margin_model
         description: |

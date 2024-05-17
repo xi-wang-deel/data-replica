@@ -19,7 +19,9 @@ with daily_clients as (
     from {{ ref( 'int_all_contracts_activity' ) }} as a
         left join {{ ref('dim_organization') }} as b
             on a.organization_id = b.organization_id
-    where a.client_profile_id is not null
+    where
+        a.client_profile_id is not null
+        and a.is_active = true
 ),
 
 dim_date as (

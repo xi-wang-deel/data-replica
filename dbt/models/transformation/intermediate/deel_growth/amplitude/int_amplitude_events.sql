@@ -40,6 +40,8 @@ final as (
         profile_id,
         zendesk_ticket_id,
         agent_id,
+        -- this is a workaround to fetch all profile_ids in one column
+        coalesce(try_to_number(contractor_profile_uuid::varchar), try_to_number(client_profile_uuid::varchar), profile_id) as combined_profile_id,
 
         -- Strings
         page_domain,

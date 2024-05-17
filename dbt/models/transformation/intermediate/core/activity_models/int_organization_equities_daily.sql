@@ -4,7 +4,8 @@
   config(
     materialized = 'view',
     schema = 'core',
-    tags = ['daily', 'core']
+    tags = ['daily', 'core'],
+    enabled = false,
   )
 }}
 

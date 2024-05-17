@@ -164,6 +164,7 @@ new_existing_client_flag as (
         aca.organization_id,
         min(case when aca.contract_type_group != 'hris' then aca.activated_at end) as first_activated_contracts_non_hr_direct_employee
     from {{ ref('int_all_contracts_activity') }} as aca
+    where aca.is_active = true
     group by 1
 ),
 

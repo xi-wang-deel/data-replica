@@ -103,6 +103,13 @@ view: golden_deel_history {
     description: "CSM name"
   }
 
+  dimension: csm_journey {
+    type: string
+    group_label: "Organization details"
+    sql: ${TABLE}.csm_journey ;;
+    description: "The account's csm journey which is a filter between Escalations Only / CSM Owned accounts"
+  }
+
   dimension: is_organization_churned {
     type: yesno
     group_label: "Organization details"
