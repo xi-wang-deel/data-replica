@@ -13,15 +13,15 @@ with org_chart_today as (
     from {{ ref('int_deel_engage_deel_org_chart') }}
 ),
 
-salesforce_users_today as ( -- selects salesforce user partition from today
+salesforce_users_today as (
     select
         user_id,
         email
-    from {{ ref('int_salesforce_users_daily') }}
+    from {{ ref('stg_salesforce_deel__users') }}
     where
-        partition_date = max_partition_date
-        and is_currently_active = true
+        is_currently_active = true
         and user_id not in ('005Vw000000kPcvIAE', '0054P00000CmFDtQAN', '0056Q000008Spd3QAC')
+    qualify row_number() over (partition by email order by user_created_at asc) = 1 -- currently we have users with matching emails
 ),
 
 last_deel_profile as ( -- selects 1 deel profile record per email
