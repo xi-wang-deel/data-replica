@@ -231,7 +231,7 @@
 - name: zendesk_no_chats_in_last_hour
   owner: Javier Gamboa
   type: send_if_true
-  schedule_interval: '0 * * * *'
+  schedule_interval: '30 * * * *'
   channel: C05JUCFC5U0
   message: |
     :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk chats have been created in the last 1hr! Please review the chat queue immediately! :red-siren:
@@ -243,7 +243,7 @@
 - name: zendesk_no_emails_in_last_hour
   owner: Javier Gamboa
   type: send_if_true
-  schedule_interval: '0 * * * *'
+  schedule_interval: '30 * * * *'
   channel: C05JUCFC5U0
   message: |
     :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk emails have been created in the last 1hr! Please review the email queue immediately! :red-siren:
