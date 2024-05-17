@@ -20,6 +20,7 @@ final as (
         device_id,
         session_id,
         event_properties['profile_id'] as profile_id,
+        event_properties['profile_uuid'] as profile_uuid,
         user_properties['CONTRACTOR'] as contractor_profile_uuid,
         user_properties['CLIENT'] as client_profile_uuid,
         user_properties['EMPLOYEE'] as employee_profile_uuid,
@@ -73,7 +74,6 @@ final as (
         event_properties['slide_name']::varchar as slide_name,
         event_properties['article_name']::varchar as article_name,
         event_properties['organization_id']::varchar as organization_id,
-        event_properties['profile_uuid'] as profile_uuid,
         event_properties['feature']::varchar as feature,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
 
