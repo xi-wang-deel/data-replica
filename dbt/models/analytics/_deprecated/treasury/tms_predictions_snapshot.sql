@@ -6,6 +6,7 @@
     unique_key = 'primary_key',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
 ) }}
 
 select
