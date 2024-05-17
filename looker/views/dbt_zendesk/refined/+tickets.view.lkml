@@ -4930,7 +4930,7 @@ view: +tickets {
     sql: case when ${was_incorrectly_escalated} = 'Yes' then ${id} end ;;
     filters: [was_incorrectly_escalated: "Yes"]
     drill_fields: [ticket_escalated_detail*]
-    description: "Counts when ZD ticket has the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
+    description: "Counts when ZD ticket has the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise', 'l2_unknown_decrease_to_l1_comment_added') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
   }
 
   measure: incorrectly_escalated_percentage {
@@ -4939,7 +4939,7 @@ view: +tickets {
     value_format: "0.00%"
     sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
     drill_fields: [ticket_escalated_detail*]
-    description: "Percentage of ZD tickets that have the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
+    description: "Percentage of ZD tickets that have the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise', 'l2_unknown_decrease_to_l1_comment_added') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
   }
 
   measure: count_incorrect_level_raise_reason {

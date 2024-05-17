@@ -1776,6 +1776,27 @@ view: tickets{
     description: "Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. "
   }
 
+  dimension: vensure_issue_reporter_name_and_department {
+    group_label: "Vensure"
+    type: string
+    sql: ${TABLE}.vensure_issue_reporter_name_and_department ;;
+    description: "Vensure Form Customfield to identify Reporter & Department"
+  }
+
+  dimension: vensure_escalation_topic {
+    group_label: "Vensure"
+    type: string
+    sql: ${TABLE}.vensure_escalation_topic ;;
+    description: "Vensure Form Customfield to identify escalation topic"
+  }
+
+  dimension: vensure_issue_urgency {
+    group_label: "Vensure"
+    type: string
+    sql: ${TABLE}.vensure_issue_urgency ;;
+    description: "Vensure Form Customfield to identify issue urgency"
+  }
+
 
   dimension: what_action_is_required_from_payroll {
     label: "What action is required from Payroll?"
