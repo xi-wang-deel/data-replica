@@ -706,7 +706,7 @@ unified as ( -- Unites as crediting CTEs
 
 final as ( -- Adds SFDC data for crediting owner assignment
     select
-        to_varchar(date_trunc('month', u.credit_at::date), 'yyyy-MM') as crediting_month,,
+        to_varchar(date_trunc('month', u.credit_at::date), 'yyyy-MM') as crediting_month,
         a1.account_id,
         o.account_name as company_name,
         a1.account_owner_id as credited_owner_id,
