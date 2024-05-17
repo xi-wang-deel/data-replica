@@ -20,8 +20,8 @@ with final as (
         integration_id,
         -- Strings
         contract_type,
-        status,
-        title,
+        status as adjustment_status,
+        title as adjustment_title,
         description,
         cycle_reference,
         adjuster_type,
@@ -30,7 +30,7 @@ with final as (
         integration_name,
         -- Numerics
         original_currency_amount
-            as amount,
+            as adjustment_amount,
         -- Booleans
 
         -- Dates
@@ -38,7 +38,7 @@ with final as (
         -- Timestamps
         created_at,
         updated_at,
-        date_of_adjustment
+        date_of_adjustment as adjustment_at
         -- Semi-structured data
     from
         {{ source('deel_adjustments', 'adjustments') }}

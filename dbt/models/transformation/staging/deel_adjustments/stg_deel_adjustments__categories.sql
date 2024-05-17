@@ -17,7 +17,7 @@ with final as (
         deel_adjustment_category_id,
         legacy_category_id,
         -- Strings
-        label,
+        label as adjustment_category_label,
         -- Numerics
         -- Booleans
         active as is_active
