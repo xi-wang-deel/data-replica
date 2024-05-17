@@ -260,7 +260,7 @@ core_crediting as (
             when ct.contract_category = 'eor' and (ct.eor_first_deposit_paid_at is null or ct.first_payroll_at < ct.eor_first_deposit_paid_at)
                 then ct.first_payroll_at
             -- EOR (+ Exclusvity & Partner/Affiliate)
-            when contract_category = 'eor'
+            when ct.contract_category = 'eor'
                 then ct.eor_first_deposit_paid_at
             -- Shield Fixed
             when ct.contract_category = 'shield' and ct.contract_type_group = 'fixed'
@@ -294,7 +294,7 @@ core_crediting as (
             on
                 rp.sales_revenue_date = credit_at::date
                 and ct.contract_id = rp.contract_id
-                and rp.product = ct.contract_category
+                and ct.contract_category = rp.product
     where
         ct.contract_category != 'other'
         and credit_at is not null
@@ -706,7 +706,7 @@ unified as ( -- Unites as crediting CTEs
 
 final as ( -- Adds SFDC data for crediting owner assignment
     select
-        date_trunc('month', u.credit_at::date) as crediting_month,
+        to_varchar(date_trunc('month', u.credit_at::date), 'yyyy-MM') as crediting_month,,
         a1.account_id,
         o.account_name as company_name,
         a1.account_owner_id as credited_owner_id,
@@ -739,7 +739,7 @@ final as ( -- Adds SFDC data for crediting owner assignment
             when s.segment in ('SMB', 'Scale')
                 then dateadd(day, 90, o.first_payment_date_including_deposits)
         end as crediting_window_end,
-        u.credit_at,
+        u.credit_at::date as credit_at,
         u.credited_mrr,
         u.credited_mrr * 12 as credited_arr,
         s.segment,
