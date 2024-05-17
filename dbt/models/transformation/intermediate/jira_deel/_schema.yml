@@ -43,6 +43,10 @@ models:
         description: |
           {{ doc("jira_deel_field_option__name") }}
 
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status_category__name") }}
+
       - name: author_id
         description: |
           {{ doc("jira_deel_user__id") }}
@@ -274,13 +278,21 @@ models:
         description: |
           {{ doc("int_jira_deel_events_history__event_status") }}
 
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status_category__name") }}
+
       - name: event_assignee
         description: |
           {{ doc("int_jira_deel_events_history__event_assignee") }}
 
-      - name: event_category_activity_sequence_order
+      - name: event_category_activity_sequence_order_asc
         description: |
-          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order") }}
+          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_asc") }}
+
+      - name: event_category_activity_sequence_order_desc
+        description: |
+          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_desc") }}
 
       - name: is_event_category_first_activity
         description: |
@@ -2404,9 +2416,21 @@ models:
         description: |
           {{ doc("int_jira_deel_slas__first_comment_after_breach_at") }}
 
-      - name: sla_interaction_order_asc
+      - name: sla_occurrence_order_asc
         description: |
-          {{ doc("int_jira_deel_slas__sla_interaction_order_asc") }}
+          {{ doc("int_jira_deel_slas__sla_occurrence_order_asc") }}
+
+      - name: sla_occurrence_order_desc
+        description: |
+          {{ doc("int_jira_deel_slas__sla_occurrence_order_desc") }}
+
+      - name: is_sla_first_occurrence
+        description: |
+          {{ doc("int_jira_deel_slas__is_sla_first_occurrence") }}
+
+      - name: is_sla_last_occurrence
+        description: |
+          {{ doc("int_jira_deel_slas__is_sla_last_occurrence") }}
 
       - name: is_sla_to_be_filtered
         description: |

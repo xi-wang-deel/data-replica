@@ -12,9 +12,7 @@ with issues as (
     select
         issue_id,
         created_at,
-        tpt_breached_at::timestamp as tpt_breached_at,
-        pending_requestor_breached_at::timestamp as pending_requestor_breached_at,
-        l3_breached_at::timestamp as l3_breached_at
+        resolved_at
     from
         {{ ref('int_jira_deel__issues') }}
 ),
@@ -42,20 +40,14 @@ issues_sla_metrics as (
     select
         slas_.issue_id,
         slas_.sla_name,
-        case
-            when slas_.sla_name = 'Total Processing Time' then issues.tpt_breached_at
-            when slas_.sla_name = 'Pending Requestor SLA' then issues.pending_requestor_breached_at
-            when slas_.sla_name = 'L3 Processing Time' then issues.l3_breached_at
-        end as sla_breached_at
+        slas_.sla_breached_at
 
     from
         {{ ref('int_jira_deel__slas') }} as slas_
-        left join issues as issues
-            on slas_.issue_id = issues.issue_id
     where
         slas_.sla_name in ('Total Processing Time', 'Pending Requestor SLA', 'L3 Processing Time')
         and slas_.is_sla_breached = true
-        and sla_breached_at is not null
+        and slas_.sla_breached_at is not null
 ),
 
 daily_valid_snapshot as (
@@ -63,6 +55,7 @@ daily_valid_snapshot as (
         changelogs.issue_id,
         changelogs.field_name,
         issues.created_at,
+        issues.resolved_at,
         changelogs.field_updated_at,
         changelogs.field_value_raw,
         changelogs.field_value_name,
@@ -96,6 +89,7 @@ daily_aggregation as (
         dates.d_day_number,
         valid_s.issue_id,
         max(valid_s.created_at) as created_at,
+        max(valid_s.resolved_at) as resolved_at,
         max(iff(valid_s.field_name = 'Status', valid_s.field_value_name, null)) as last_daily_status,
         max(iff(valid_s.field_name = 'Status', valid_s.status_category_name, null)) as last_daily_status_category,
         max(iff(valid_s.field_name = 'Assignee', valid_s.field_value_raw, null)) as last_daily_assignee_id,
@@ -110,7 +104,7 @@ daily_aggregation as (
         left join daily_valid_snapshot as valid_s
             on valid_s.valid_from < dateadd(day, 1, dates.d_date) and (dates.d_date < valid_s.valid_to or valid_s.valid_to is null)
     group by 1, 2, 3
-    having last_daily_status_category != 'Done'
+    --having last_daily_status_category != 'Done'
     order by 1 asc, 3 desc
 ),
 
@@ -121,6 +115,8 @@ jira_issues as (
         daily_a.issue_id,
         daily_a.last_daily_status as status,
         daily_a.last_daily_status_category as status_category,
+        lag(daily_a.last_daily_status_category)
+            over (partition by daily_a.issue_id order by daily_a.d_date asc) as previous_status_category,
         daily_a.last_daily_assignee_id as assignee_id,
         daily_a.last_daily_assignee as assignee,
         daily_a.last_daily_team_assigned as team_assigned,
@@ -193,6 +189,10 @@ final as (
 
         -- Booleans
         issues.is_tpt_sla_breached,
+        iff(issues.previous_status_category is null, true, null) as is_created,
+        iff(issues.status_category != 'Done' and issues.previous_status_category = 'Done', true, null) as is_reopened,
+        iff(issues.status_category != 'Done', true, null) as is_backlog,
+        iff(issues.status_category = 'Done', true, null) as is_solved,
 
 
         -- Dates
@@ -209,7 +209,10 @@ final as (
         jira_issues as issues
         left join {{ ref('stg_jira_deel__user') }} as user1
             on issues.assignee_id = user1.id
-    where issues.status_category not in ('Done')
+    where
+        issues.previous_status_category is null
+        or (issues.status_category = 'Done' and issues.previous_status_category != 'Done')
+        or issues.status_category != 'Done'
     order by 13 asc, 2 asc
 )
 

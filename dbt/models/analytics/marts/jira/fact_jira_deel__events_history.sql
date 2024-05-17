@@ -34,7 +34,8 @@ with final as (
         event_assignee,
 
         -- Numerics
-        event_category_activity_sequence_order,
+        event_category_activity_sequence_order_asc,
+        event_category_activity_sequence_order_desc,
         event_duration_in_seconds,
         response_time_in_seconds,
 

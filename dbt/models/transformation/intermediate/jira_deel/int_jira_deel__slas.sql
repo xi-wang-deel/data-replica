@@ -19,6 +19,14 @@
         {% set results_mapping_customfields_sla = [] %}
     {% endif %}
 
+{% set breached_at_sla_mapping = [
+    ('Total Processing Time', 'tpt_breached_at'),
+    ('Pending Requestor SLA', 'pending_requestor_breached_at'),
+    ('L3 Processing Time', 'l3_sla_breached_at'),
+    ('Time to first response', 'time_to_first_response_breached_at'),
+    ('Total Processing Time - GSC', 'total_processing_time_gsc_breached_at')
+] %}
+
 with int_jira_changelogs as (
     select
         issue_id,
@@ -26,6 +34,12 @@ with int_jira_changelogs as (
     from
         {{ ref('base_jira_deel__field_history') }}
     where field_name = 'Status'
+),
+
+breached_at_history as (
+    select *
+    from
+        {{ ref('base_jira_deel__issues') }}
 ),
 
 comments as (
@@ -55,34 +69,27 @@ issue_field_history as ( -- noqa: PRS
     group by 1, 2
 ),
 
-issue_multiselect_history as (
-    select
-        multiselect.issue_id,
-        min(iff(multiselect.value = 'TPT_Breached', multiselect.time, null)) as tpt_breached_at,
-        min(iff(multiselect.value = 'Pending_Requestor_Breached', multiselect.time, null)) as pending_requestor_breached_at,
-        min(iff(multiselect.value = 'l3-sla-breached', multiselect.time, null)) as l3_breached_at
-
-    from
-        {{ ref('stg_jira_deel__issue_multiselect_history') }} as multiselect
-    where multiselect.field_id in ('labels')
-    group by 1
-),
-
 slas as (
     select
         _slas.*,
         field_history.field_name as sla_name,
+        {% set case_statements = [] %}
+        {% for field_name, breached_at_field in breached_at_sla_mapping %}
+            {% set case_statement = "when field_history.field_name = '" ~ field_name ~ "' then multiselect." ~ breached_at_field %}
+            {% do case_statements.append(case_statement) %}
+        {% endfor %}
         case
-            when field_history.field_name = 'Total Processing Time' then multiselect.tpt_breached_at
-            when field_history.field_name = 'Pending Requestor SLA' then multiselect.pending_requestor_breached_at
-            when field_history.field_name = 'L3 Processing Time' then multiselect.l3_breached_at
+        {% for case_statement in case_statements %}
+            {{ case_statement }}
+            {% if not loop.last %} {% endif %}
+        {% endfor %}
         end as sla_breached_at
 
     from
         {{ ref('stg_jira_deel__sla') }} as _slas
         left join issue_field_history as field_history
             on field_history.value::string = _slas.sla_id::string
-        left join issue_multiselect_history as multiselect
+        left join breached_at_history as multiselect
             on _slas.issue_id = multiselect.issue_id
 ),
 
@@ -123,9 +130,12 @@ final as (
         _slas.sla_breached_at,
         after_breach.first_status_update_after_breach_at,
         after_breach.first_comment_after_breach_at,
-        rank() over (partition by _slas.issue_id, _slas.sla_name order by _slas.sla_start_time desc) as sla_interaction_order_asc,
+        rank() over (partition by _slas.issue_id, _slas.sla_name order by _slas.sla_start_time asc) as sla_occurrence_order_asc,
+        rank() over (partition by _slas.issue_id, _slas.sla_name order by _slas.sla_start_time desc) as sla_occurrence_order_desc,
+        iff(sla_occurrence_order_asc = 1, true, false) as is_sla_first_occurrence,
+        iff(sla_occurrence_order_desc = 1, true, false) as is_sla_last_occurrence,
         --filter_to_exclude_product_team_not_1st_interaction
-        iff(_slas.sla_name = 'Initial product review' and sla_interaction_order_asc != 1, true, false) as is_sla_to_be_filtered
+        iff(_slas.sla_name = 'Initial product review' and sla_occurrence_order_desc != 1, true, false) as is_sla_to_be_filtered
 
     from
         slas as _slas

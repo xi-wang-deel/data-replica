@@ -94,7 +94,11 @@ The status of the JIRA issue for the event.
 The assignee of the JIRA issue for the event.
 {% enddocs %} 
 
-{% docs int_jira_deel_events_history__event_category_activity_sequence_order %}
+{% docs int_jira_deel_events_history__event_category_activity_sequence_order_asc %}
+Specifies the chronological order within an Event Category, based on the time the subevent took place in the Category.
+{% enddocs %} 
+
+{% docs int_jira_deel_events_history__event_category_activity_sequence_order_desc %}
 Specifies the chronological order within an Event Category, based on the time the subevent took place in the Category.
 {% enddocs %} 
 
@@ -3175,8 +3179,20 @@ First Status Update Timestamp after SLA breach took place. Only registered for S
 First Comment Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
 {% enddocs %}
 
-{% docs int_jira_deel_slas__sla_interaction_order_asc %}
+{% docs int_jira_deel_slas__sla_occurrence_order_asc %}
 Data Team Rank function to track each SLA interaction per Issue ID.
+{% enddocs %}
+
+{% docs int_jira_deel_slas__sla_occurrence_order_desc %}
+Data Team Rank function to track each SLA interaction per Issue ID.
+{% enddocs %}
+
+{% docs int_jira_deel_slas__is_sla_first_occurrence %}
+Indicates the SLA first iteration in case the SLA can be retriggered several times.
+{% enddocs %}
+
+{% docs int_jira_deel_slas__is_sla_last_occurrence %}
+Indicates the SLA last iteration in case the SLA can be retriggered several times.
 {% enddocs %}
 
 {% docs int_jira_deel_slas__is_sla_to_be_filtered %}

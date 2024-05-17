@@ -20,10 +20,14 @@ select
     _slas.sla_remaining_time_hs,
     _slas.elapsed_time_business_hs_open,
     _slas.elapsed_time_calendar_hs_open,
+    _slas.sla_occurrence_order_asc,
+    _slas.sla_occurrence_order_desc,
 
     -- Booleans
     _slas.is_sla_breached,
     _slas.is_sla_paused,
+    _slas.is_sla_first_occurrence,
+    _slas.is_sla_last_occurrence,
 
     -- Dates
 

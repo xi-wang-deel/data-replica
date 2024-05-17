@@ -475,8 +475,6 @@ final as (
         issues.data_action_taken,
         issues.data_stakeholder_team,
         issues.manual_long_process_category,
-        issues.long_process_category,
-        issues.long_process_team,
         assig_org.department as assignee_department,
         assig_org.manager_deel_work_email as assignee_direct_manager_email,
         assig_org.manager_name as assignee_direct_manager_name,

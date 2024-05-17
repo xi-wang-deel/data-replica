@@ -952,7 +952,7 @@ final as ( -- final to combine all CTEs
         last_comment.last_comment_date,
         ilspr.tpt_breached_at,
         ilspr.pending_requestor_breached_at,
-        ilspr.l3_breached_at,
+        ilspr.l3_sla_breached_at as l3_breached_at,
         case
             when ilspr.issue_type = 'Epic' and epic_fs.epic_name is null then ilspr.issue_summary
             when epic_fs.epic_name is null and epic_fs.epic_value_name is null then epic_fs.epic_parent_id_summary
@@ -1093,48 +1093,7 @@ final as ( -- final to combine all CTEs
                         len('https://admin.deel.network/contracts/') + 1
                     )
         end as ea_redlining_contract_oid,
-        case
-            when aifhf.oshd_request_type2 = 'Mobility Sales Requests' then 'Mobility Sales Processes'
-            when aifhf.oshd_request_type2 = 'MSA Negotiations and Redlines' then 'MSA Reviews and Negotiations'
-            when aifhf.oshd_request_type2 in ('Create a new external entity ("NEP")', 'Create a New External Entity (Client Support)')
-                then 'New Entity Request (Client)'
-            when ilspr.project_key = 'GM' then 'Visa Tickets'
-            when aifhf.oshd_request_type2 = 'Contractor Withdrawal Investigations'
-                then 'Withdrawal Enquiry/Recalls - Contacting PSP'
-            when aifhf.oshd_subcategory = 'FIRC and UETR Requests'
-                then 'Obtaining NOC/FIRC'
-            when aifhf.oshd_request_type2 = 'Requests, Questions & Issues'
-                then 'Invoice questions and requests'
-            when aifhf.gm_request_type = 'WAV'
-                then 'WAV'
-            when aifhf.oshd_request_type2 = 'A1 Certificate Request'
-                then 'A1'
-            when aifhf.oshd_request_type2 = 'Client Payment and Client Invoices' and aifhf.oshd_subcategory = 'EOR deposit towards final invoice'
-                then 'EOR Termination - Deposit to Pay Final Invoices'
-            when aifhf.oshd_request_type2 = 'Client Payment and Client Invoices' and aifhf.oshd_subcategory = 'Client Payments Reconciliation'
-                then 'Client payment reconciliation - Fintech'
-            when aifhf.oshd_request_type2 = 'Deel Card' and aifhf.oshd_subcategory in ('Verification Issues', 'Other Issues')
-                then 'Deel Card RFI cases'
-            when aifhf.oshd_request_type2 = 'Terminations' then 'Terminations'
-            when aifhf.oshd_request_type2 = 'Resignations' then 'Resignations'
-        end as long_process_category,
-        aifhf.manual_long_process_category,
-        case
-            when long_process_category = 'Mobility Sales Processes' then 'Mobility'
-            when long_process_category = 'MSA Reviews and Negotiations' then 'Legal'
-            when long_process_category = 'New Entity Request (Client)' then 'Legal Copr'
-            when long_process_category = 'Visa Tickets' then 'Mobility'
-            when long_process_category = 'Withdrawal Enquiry/Recalls - Contacting PSP' then 'Fintech Support'
-            when long_process_category = 'Obtaining NOC/FIRC' then 'Fintech Support'
-            when long_process_category = 'Invoice questions and requests' then 'Mobility'
-            when long_process_category = 'WAV' then 'Mobility'
-            when long_process_category = 'A1' then 'Mobility'
-            when long_process_category = 'EOR Termination - Deposit to Pay Final Invoices' then 'Fintech Support'
-            when long_process_category = 'Client payment reconciliation - Fintech' then 'Fintech Support'
-            when long_process_category = 'Deel Card RFI cases' then 'Fintech Support'
-            when long_process_category = 'Terminations' then 'HRX'
-            when long_process_category = 'Resignations' then 'HRX'
-        end as long_process_team
+        aifhf.manual_long_process_category
 
 
     from

@@ -87,20 +87,14 @@ custom_events as (
 
 merging_events as (
 
-    select
-        *,
-        rank() over (partition by issue_id, event_category order by event_ended_at asc) as event_category_activity_sequence_order_asc,
-        rank() over (partition by issue_id, event_category order by event_ended_at desc) as event_category_activity_sequence_order_desc
+    select *
     from
         regular_events
     where event_value_name is not null
 
     union all
 
-    select
-        *,
-        rank() over (partition by issue_id order by event_ended_at asc) as event_category_activity_sequence_order_asc,
-        rank() over (partition by issue_id order by event_ended_at desc) as event_category_activity_sequence_order_desc
+    select *
     from
         custom_events
     where event_value_name is not null
@@ -127,11 +121,8 @@ final as (
         m.event_assignee,
 
         -- Numerics
-        m.event_category_activity_sequence_order_asc as event_category_activity_sequence_order,
 
         -- Booleans
-        iff(m.event_category_activity_sequence_order_asc = 1, true, false) as is_event_category_first_activity,
-        iff(m.event_category_activity_sequence_order_desc = 1, true, false) as is_event_category_last_activity,
 
         -- Dates
 
@@ -165,9 +156,14 @@ final as (
             or (m.event_name in ('Status', 'Handling') and m.following_event_value_name is not null and m.event_ended_at is not null)
         )
         and (m.event_started_at <= (ji.resolved_at + interval '1 minute')) or ji.resolved_at is null
-    {{ dbt_utils.group_by(n=17) }}
+    {{ dbt_utils.group_by(n=14) }}
 )
 
-select *
+select
+    *,
+    rank() over (partition by issue_id, event_category order by event_ended_at asc) as event_category_activity_sequence_order_asc,
+    rank() over (partition by issue_id, event_category order by event_ended_at desc) as event_category_activity_sequence_order_desc,
+    iff(event_category_activity_sequence_order_asc = 1, true, false) as is_event_category_first_activity,
+    iff(event_category_activity_sequence_order_desc = 1, true, false) as is_event_category_last_activity
 from
     final

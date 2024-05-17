@@ -547,6 +547,22 @@ models:
         description: |
           {{ doc("fact_jira_agg_daily_backlog__is_tpt_sla_breached") }}
 
+      - name: is_created
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__is_created") }}
+
+      - name: is_reopened
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__is_reopened") }}
+
+      - name: is_backlog
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__is_backlog") }}
+
+      - name: is_solved
+        description: |
+          {{ doc("fact_jira_agg_daily_backlog__is_solved") }}
+
       - name: d_date
         description: "Calendar Date"
 
@@ -2706,9 +2722,21 @@ models:
         description: |
           {{ doc("int_jira_deel_slas__first_comment_after_breach_at") }}
 
-      - name: sla_interaction_order_asc
+      - name: sla_occurrence_order_asc
         description: |
-          {{ doc("int_jira_deel_slas__sla_interaction_order_asc") }}
+          {{ doc("int_jira_deel_slas__sla_occurrence_order_asc") }}
+
+      - name: sla_occurrence_order_desc
+        description: |
+          {{ doc("int_jira_deel_slas__sla_occurrence_order_desc") }}
+
+      - name: is_sla_first_occurrence
+        description: |
+          {{ doc("int_jira_deel_slas__is_sla_first_occurrence") }}
+
+      - name: is_sla_last_occurrence
+        description: |
+          {{ doc("int_jira_deel_slas__is_sla_last_occurrence") }}
 
       - name: is_sla_to_be_filtered
         description: |
@@ -2891,13 +2919,21 @@ models:
         description: |
           {{ doc("int_jira_deel_events_history__event_status") }}
 
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status_category__name") }}
+
       - name: event_assignee
         description: |
           {{ doc("int_jira_deel_events_history__event_assignee") }}
 
-      - name: event_category_activity_sequence_order
+      - name: event_category_activity_sequence_order_asc
         description: |
-          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order") }}
+          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_asc") }}
+
+      - name: event_category_activity_sequence_order_desc
+        description: |
+          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_desc") }}
 
       - name: is_event_category_first_activity
         description: |

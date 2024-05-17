@@ -6,6 +6,9 @@
     tags = ['jira']
 ) }}
 
+{% set breach_tags = ('TPT_Breached', 'Pending_Requestor_Breached', 'l3-sla-breached',
+                      'time_to_first_response_breached', 'total_processing_time_gsc_breached') %}
+
 with issue as (
     select *
     from {{ ref('stg_jira_deel__issue') }}
@@ -68,12 +71,17 @@ request_type as (
 ),
 
 multiselect_events as (
+    {% set field_expressions = [] %}
+    {% for tag in breach_tags %}
+        {% set field_name = tag.lower().replace('-', '_') ~ "_at" %}
+        {% set expression = "min(iff(multi2.value = '" ~ tag ~ "', multi2.time, null)) as " ~ field_name ~ "," %}
+        {% do field_expressions.append(expression) %}
+    {% endfor %}
+
     select
         multi2.issue_id,
+        {{ field_expressions | join('\n\t') }}
         array_agg(iff(multi2.field_id in ('labels', 'customfield_14706') and multi2.is_active = true, multi2.value, null)) as labels_array,
-        min(iff(multi2.value = 'TPT_Breached', multi2.time, null)) as tpt_breached_at,
-        min(iff(multi2.value = 'Pending_Requestor_Breached', multi2.time, null)) as pending_requestor_breached_at,
-        min(iff(multi2.value = 'l3-sla-breached', multi2.time, null)) as l3_breached_at,
         min(iff(multi2.field_id = 'customfield_10020' and multi2.value is not null, multi2.time, null)) as first_sprint_added_time
 
     from
@@ -140,7 +148,9 @@ final as (
         multiselect_events.labels_array,
         multiselect_events.tpt_breached_at,
         multiselect_events.pending_requestor_breached_at,
-        multiselect_events.l3_breached_at,
+        multiselect_events.l3_sla_breached_at,
+        multiselect_events.time_to_first_response_breached_at,
+        multiselect_events.total_processing_time_gsc_breached_at,
         multiselect_events.first_sprint_added_time
 
     from -- noqa: PRS

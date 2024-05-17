@@ -458,6 +458,21 @@ Email of the Agent assigned to the Issue at end of day (EOD)
 True if Total Processing Time SLA was breach already Breached at that point in Time.
 {% enddocs %}
 
+{% docs fact_jira_agg_daily_backlog__is_created %}
+True if Ticket is created at that point in Time.
+{% enddocs %}
+
+{% docs fact_jira_agg_daily_backlog__is_reopened %}
+True if Ticket is reopened at that point in Time.
+{% enddocs %}
+
+{% docs fact_jira_agg_daily_backlog__is_backlog %}
+True if Ticket is considered backlog at that point in Time.
+{% enddocs %}
+
+{% docs fact_jira_agg_daily_backlog__is_solved %}
+True if Ticket is solved at that point in Time.
+{% enddocs %}
 
 
 # fact_jira_issue_links
