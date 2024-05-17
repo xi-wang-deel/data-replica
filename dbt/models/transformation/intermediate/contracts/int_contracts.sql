@@ -389,22 +389,21 @@ latest_hourly_report as (
 
 latest_cdd1_screenings as (
     select
-        profile_id,
-        max(status) as latest_cdd1_status,
-        max(created_at) as latest_cdd1_created_at,
-        max(updated_at) as latest_cdd1_updated_at
+        organization_id,
+        status as latest_cdd1_status,
+        created_at as latest_cdd1_created_at,
+        updated_at as latest_cdd1_updated_at
     from {{ ref('stg_deel_public__cdd1_screenings') }}
-    group by 1
 ),
 
 latest_cdd2_screenings as (
     select
-        profile_id,
-        max(status) as latest_cdd2_status,
-        max(created_at) as latest_cdd2_created_at,
-        max(updated_at) as latest_cdd2_updated_at
+        organization_id,
+        status as latest_cdd2_status,
+        created_at as latest_cdd2_created_at,
+        updated_at as latest_cdd2_updated_at
     from {{ ref('stg_deel_public__cdd2_screenings') }}
-    group by 1
+    where is_active
 ),
 
 last_status_change as (
@@ -835,9 +834,9 @@ final as (
         left join latest_hourly_report as hr
             on contracts.contract_id = hr.contract_id
         left join latest_cdd1_screenings as cdd1
-            on contracts.client_profile_id = cdd1.profile_id
+            on org.organization_id = cdd1.organization_id
         left join latest_cdd2_screenings as cdd2
-            on contracts.client_profile_id = cdd2.profile_id
+            on org.organization_id = cdd2.organization_id
         left join last_status_change as last_stat_change
             on contracts.contract_id = last_stat_change.contract_id
         left join start_date_buffer as start_date_buffer
