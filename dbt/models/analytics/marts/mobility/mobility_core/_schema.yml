@@ -1,0 +1,145 @@
+version: 2
+
+models:
+  - name: deel_mobility_retention
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model captures the retention rate for EOR contracts comparing those that have mobility vs those that dont on a cohort basis
+
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_first_month
+        description: |
+          {{ doc("contract_first_month") }}
+
+      - name: analysed_month
+        description: |
+          {{ doc("analysed_month") }}
+
+      - name: is_mobility
+        description: |
+          {{ doc("is_mobility") }}
+
+      - name: number_contracts
+        description: |
+          {{ doc("number_contracts") }}
+
+      - name: number_months
+        description: |
+          {{ doc("number_months") }}
+
+      - name: number_active_contracts
+        description: |
+          {{ doc("number_active_contracts") }}
+
+      - name: active_percentage
+        description: |
+          {{ doc("active_percentage") }}
+
+
+  - name: deel_mobility_subscriptions
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing the mobility subscriptions.
+
+    columns:
+      - name: subscription_id
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "profile id of the client who has a mobility subscription"
+
+      - name: contract_oid
+        description: "oid of the contract to which the subscription is attached to"
+
+      - name: contract_id
+        description: "id of the contract to which the subscription is attached to"
+
+      - name: has_visa_management_fee_discount
+        description: "the client is elected not to be charged the mobility fee even though it has a subscription"
+
+      - name: management_fee_amount
+        description: "amount charged for the subscription in local currency"
+
+      - name: management_fee_amount_usd
+        description: "amount charged for the subscription in usd"
+
+      - name: management_fee_local_currency
+        description: "currency the subscription is charged in"
+
+      - name: created_at
+        description: "date the subscription is created"
+
+      - name: updated_at
+        description: "date the subscription was last updated"
+
+
+
+  - name: deel_mobility_support_requests
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing Mobility Support Requests information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_support_requests__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: jira_issue_id
+        description: |
+          {{ doc("deel_mobility_support_requests__jira_issue_id") }}
+
+      - name: authorization_id
+        description: |
+          {{ doc("deel_mobility_support_requests__authorization_id") }}
+
+      - name: assessment_id
+        description: |
+          {{ doc("deel_mobility_support_requests__assessment_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("deel_mobility_support_requests__assignee_id") }}
+
+      - name: reporter_id
+        description: |
+          {{ doc("deel_mobility_support_requests__reporter_id") }}
+
+      - name: jira_issue_url
+        description: |
+          {{ doc("deel_mobility_support_requests__jira_issue_url") }}
+
+      - name: request_type
+        description: |
+          {{ doc("deel_mobility_support_requests__request_type") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_mobility_support_requests__description") }}
+
+      - name: expiration_date
+        description: |
+          {{ doc("deel_mobility_support_requests__expiration_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_support_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_support_requests__updated_at") }}
