@@ -505,7 +505,7 @@ final as (
         contracts.name,
         contracts.job_title_name,
         seniority.seniority_name as seniority_name,
-        bucm.business_unit,
+        coalesce(bucm.business_unit, 'n/a') as business_unit,
         contracts.contract_type_main,
         contracts.contract_type_group,
         contracts.contract_type,
