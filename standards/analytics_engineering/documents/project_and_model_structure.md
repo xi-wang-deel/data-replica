@@ -20,23 +20,26 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
 - models
    - analytics
     - marts
-      - _payments_docs.md
-      - _schema.yml      
-      - payments
-      - withdrawal_notifications.sql
-      - withdrawals.sql
+      - fintech
+        - payments
+          - _payments_docs.md
+          - _schema.yml      
+          - payments.sql
+          - withdrawal_notifications.sql
+          - withdrawals.sql
   - transformation
     - intermediate
-      - payments
-        - _int_payments_docs.md
-        - _schema.yml        
-        - fact_payments.sql
-        - fact_withdrawal_notifications.sql
-        - fact_withdrawals.sql
-      - treasury
-        - _int_treasury_docs.md
-        - _schema.yml           
-        - int_forex.sql
+      - fintech
+        - payments
+          - _int_payments_docs.md
+          - _schema.yml        
+          - fact_payments.sql
+          - fact_withdrawal_notifications.sql
+          - fact_withdrawals.sql
+        - treasury
+          - _int_treasury_docs.md
+          - _schema.yml           
+          - int_forex.sql
     - staging
       - api
         - _api_docs.sql
@@ -73,6 +76,14 @@ End-to-end date source should follow this flow, where (parenthesis) denote optio
 source → (snapshot) → (base) → staging → (intermediate) → mart → (exposures)
 ```
 *Note that snapshots are an extension of the source, rather than a basis for modeling.*
+
+# Directory Structure
+We store our dbt model files in the primary parent directories listed above, `staging`, `intermediate`, `marts`. Within these directories, we store models by sequences of parent/child directory relationships. 
+1. In the `staging` directory, we store models by `source`.
+2. In the `intermediate` and `marts` layers, we store models by `business domain`.
+   1. For example
+      1. API and Integrations datasets may come from various staging directories, mirroring our Postgres connection. However, we group them together in a single connectivity directory. 
+   2. This grouping in our analytical layers enables us to better assign [CODEOWNERS](https://github.com/letsdeel/data/blob/master/CODEOWNERS) per business domain.
 
 # Model Types
 ## [Staging](https://docs.getdbt.com/guides/best-practices/how-we-structure/2-staging)
