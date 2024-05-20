@@ -9,8 +9,8 @@
 with opportunities as (
     select
         *,
-        coalesce(opportunity_type in ('New Business', 'PAYGO - New Business'), false) as is_new_business,
-        coalesce(expected_mrr > 3000, false) as is_big_deal_size
+        coalesce(expected_mrr > 3000, false) as is_big_deal_size,
+        coalesce(opportunity_type = 'New Business', false) as is_new_business
     from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 

@@ -560,3 +560,15 @@ Assigns the custom field a fiendly-user name in Snowflake
 {% docs stg_google_sheets_deel_jira_manual_mappings_customfields__snowflake_field_selection %}
 Indicates what field type is used by the custom field, to map it and get the logic automatically in the macro
 {% enddocs %}
+
+{% docs stg_google_sheets_deel__map_primary_product__domain_product_name %}
+The product name as written in the domain being mapped, e.g. the marketing campaign category string to map to a primary product
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__map_primary_product__primary_product_code %}
+The product code of the primary product, as written in Salesforce's Product 2 object (e.g. EOR)
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__map_primary_product__business_unit %}
+The business unit that the primary product in question belongs to
+{% enddocs %}
