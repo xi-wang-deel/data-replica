@@ -877,6 +877,70 @@ models:
         description: |
           {{ doc("int_contract_msa__msa_updated_at") }}
 
+      - name: org_country_id
+        description: |
+          {{ doc("int_contracts__org_country_id") }}
+
+      - name: organization_country
+        description: |
+          {{ doc("int_contracts__organization_country") }}
+
+      - name: org_country_common_name
+        description: |
+          {{ doc("int_contracts__org_country_common_name") }}
+
+      - name: org_country_official_name
+        description: |
+          {{ doc("int_contracts__org_country_official_name") }}
+
+      - name: org_country_deel_region
+        description: |
+          {{ doc("int_contracts__org_country_deel_region") }}
+
+      - name: org_country_sub_region
+        description: |
+          {{ doc("int_contracts__org_country_sub_region") }}
+
+      - name: worker_country_id
+        description: |
+          {{ doc("int_contracts__worker_country_id") }}
+
+      - name: worker_country
+        description: |
+          {{ doc("int_contracts__worker_country") }}
+
+      - name: worker_country_common_name
+        description: |
+          {{ doc("int_contracts__worker_country_common_name") }}
+
+      - name: worker_country_official_name
+        description: |
+          {{ doc("int_contracts__worker_country_official_name") }}
+
+      - name: worker_country_deel_region
+        description: |
+          {{ doc("int_contracts__worker_country_deel_region") }}
+
+      - name: worker_country_sub_region
+        description: |
+          {{ doc("int_contracts__worker_country_sub_region") }}
+
+      - name: client_country_id
+        description: |
+          {{ doc("int_contracts__client_country_id") }}
+
+      - name: client_country
+        description: |
+          {{ doc("int_contracts__client_country") }}
+
+      - name: client_deel_region
+        description: |
+          {{ doc("int_contracts__client_deel_region") }}
+
+      - name: client_sub_region
+        description: |
+          {{ doc("int_contracts__client_sub_region") }}
+
 
   - name: int_ic_contract_terminations
     description: |
@@ -1294,6 +1358,7 @@ models:
       - name: next_or_current_effective_date
         description: |
           {{ doc("int_work_statements__next_or_current_effective_date") }}
+
 
   - name: int_variable_compensation_activity
     description: |

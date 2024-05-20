@@ -552,6 +552,70 @@ This is the profile id that corresponds to the contractor_profile_id of the rele
 For eor contracts, this shows the contractor_profile_id of the corresponding employee contract
 {% enddocs %}
 
+{% docs int_contracts__organization_country %}
+2 letter org country code
+{% enddocs %}
+
+{% docs int_contracts__org_country_official_name %}
+Official name of the org country
+{% enddocs %}
+
+{% docs int_contracts__org_country_deel_region %}
+Region the org country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__org_country_sub_region %}
+Sub-region the org country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__org_country_id %}
+Numeric ID of the org country
+{% enddocs %}
+
+{% docs int_contracts__org_country_common_name %}
+Common name of the org country
+{% enddocs %}
+
+{% docs int_contracts__worker_country %}
+2 letter worker country code
+{% enddocs %}
+
+{% docs int_contracts__worker_country_official_name %}
+Official name of the worker country
+{% enddocs %}
+
+{% docs int_contracts__worker_country_deel_region %}
+Region the worker country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__worker_country_sub_region %}
+Sub-region the worker country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__worker_country_id %}
+Numeric ID of the worker country
+{% enddocs %}
+
+{% docs int_contracts__worker_country_common_name %}
+Common name of the worker country
+{% enddocs %}
+
+{% docs int_contracts__client_country %}
+2 letter client country code
+{% enddocs %}
+
+{% docs int_contracts__client_deel_region %}
+Region the client country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__client_sub_region %}
+Sub-region the client country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__client_country_id %}
+Numeric ID of the client country
+{% enddocs %}
+
 
 # int_all_contracts_activity
 

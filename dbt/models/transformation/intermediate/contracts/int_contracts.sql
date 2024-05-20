@@ -630,24 +630,35 @@ final as (
         salary_insights.confidence,
 
         -- Organizations
+        org_country.numeric as org_country_id,
         org.name as company_name,
         org.legal_company_name_clean,
         org.company_size_segment,
         org.company_segment,
         org.industry,
         org.legal_entity_country_code,
+        org_country.numeric as organization_country,
+        org_country.common_name as org_country_common_name,
+        org_country.official_name as org_country_official_name,
+        org_country.deel_region as org_country_deel_region,
+        org_country.sub_region as org_country_sub_region,
         org.deel_hr_access_status_changed_at,
         org.first_payment_date,
 
         -- Worker fields (profile of the worker of all contracts types)
         worker_profiles.profile_id as worker_profile_id,
         worker_profiles.user_id as worker_user_id,
+        worker_country.numeric as worker_country_id,
         worker_profiles.worker_profile_type as worker_profile_type,
         worker_profiles.name as worker_name,
         worker_profiles.first_name as worker_first_name,
         worker_profiles.last_name as worker_last_name,
         worker_profiles.email as worker_email,
-        worker_profiles.country as worker_country,
+        worker_country.alpha_2 as worker_country,
+        worker_country.common_name as worker_country_common_name,
+        worker_country.official_name as worker_country_official_name,
+        worker_country.deel_region as worker_country_deel_region,
+        worker_country.sub_region as worker_country_sub_region,
         worker_profiles.citizen_country as worker_citizen_country,
         worker_profiles.residential_country as worker_residential_country,
         worker_profiles.tax_residence_country as worker_tax_residence_country,
@@ -663,11 +674,14 @@ final as (
         -- Client fields
         client_profiles.profile_id as client_profile_id,
         client_profiles.user_id as client_user_id,
+        client_country.numeric as client_country_id,
         client_profiles.profile_type as client_profile_type,
         client_profiles.name as client_name,
         client_profiles.job_title as client_job_title,
         client_profiles.email as client_email,
-        client_profiles.country as client_country,
+        client_country.alpha_2 as client_country,
+        client_country.deel_region as client_deel_region,
+        client_country.sub_region as client_sub_region,
         client_profiles.legal_company_name as client_legal_company_name,
         client_profiles.company_country as client_company_country,
         client_profiles.domain as client_domain,
@@ -821,10 +835,16 @@ final as (
                 and contracts.contract_id = hpd.primary_contract_id
         left join {{ ref('base_organization') }} as org
             on coalesce(base_team.organization_id, employee_org.organization_id) = org.organization_id
+        left join {{ ref('countries') }} as org_country
+            on org.billing_country_code = org_country.alpha_2
         left join {{ ref('int_client_profile_to_contract_mapping') }} as client_profiles
             on contracts.contract_id = client_profiles.contract_id
+        left join {{ ref('countries') }} as client_country
+            on client_profiles.country = client_country.alpha_2
         left join {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profiles
             on contracts.contract_id = worker_profiles.contract_id
+        left join {{ ref('countries') }} as worker_country
+            on worker_profiles.country = worker_country.alpha_2
         left join {{ ref('int_contract_terminations') }} as ct
             on contracts.contract_id = ct.contract_id
         left join {{ ref('int_ic_contract_terminations') }} as ict

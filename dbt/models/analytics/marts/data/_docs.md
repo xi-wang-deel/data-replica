@@ -8,10 +8,6 @@
 "number of warnings generated for each table by dbt_project_evaluator"
 {% enddocs %}
 
-
-
-
-
 {% docs fact_dbt_model_executions__invocation_id %}
 Identifier for a dbt invocation (when dbt run/dbt build is run as part of an automated transformation task)
 {% enddocs %}
@@ -353,7 +349,6 @@ Time when history data was extracted via the Looker API
 {% docs looker_query_history__looker_history_created_date %}
 Date when query was run on Looker
 {% enddocs %}
-
 
 # dim_snowflake_users
 
