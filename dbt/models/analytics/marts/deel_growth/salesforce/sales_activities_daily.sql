@@ -7,8 +7,7 @@
     tags = ['salesforce']
 ) }}
 
-{% set product_codes = [('EOR', 'eor'), ('IC', 'ic'), ('GP', 'gp'), ('SHD', 'shield'),
-    ('USP', 'us_payroll'), ('PEO', 'peo')] %}
+{% set product_codes = ['eor', 'ic', 'shd', 'gp', 'usp', 'dhr', 'eng', 'peo', 'mob'] %}
 
 {% set stages = [('Interest', 'interest'), ('Pre-Qualification', 'pre_qualification'),
     ('Sales Qualified', 'sales_qualified'), ('Evaluation', 'evaluation'),
@@ -20,14 +19,13 @@ with opportunities as (
 ),
 
 opportunity_line_items as (
-    select
-        *,
-        case
-            when product_code like 'PEO-%' then 'PEO'
-            when product_code = 'US Payroll [Embedded]' then 'USP'
-            else product_code
-        end as product_code_adjusted
+    select *
     from {{ ref('salesforce_opportunity_line_items') }}
+),
+
+primary_products as (
+    select *
+    from {{ ref('stg_google_sheets_deel__map_sales_product_code_primary_product') }}
 ),
 
 accounts as (
@@ -48,6 +46,18 @@ opportunities_daily as (
 
 activities as (
     select * from {{ ref('tmp_salesforce_activities') }}
+),
+
+line_items_products as (
+    select
+        opportunity_line_items.opportunity_id,
+        primary_products.primary_product_code,
+        opportunity_line_items.expected_mrr,
+        opportunity_line_items.line_item_quantity
+    from
+        opportunity_line_items
+        inner join primary_products
+            on opportunity_line_items.product_code = primary_products.domain_product_name
 ),
 
 -- For each user, generate a date spine with one row for each day since their first opportunity was created
@@ -157,61 +167,61 @@ line_items_aggregated as (
         {% for product in product_codes %}
             sum(case
                 when
-                    opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
+                    line_items_products.primary_product_code = upper('{{ product }}')
                     and opportunities.stage_name not in ('Closed Won', 'Closed Lost')
                     then
-                        opportunity_line_items.expected_mrr
-            end) as {{ product.1 }}_mrr_pipeline_not_closed,
+                        line_items_products.expected_mrr
+            end) as {{ product }}_mrr_pipeline_not_closed,
 
             sum(
                 case
-                    when opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
+                    when line_items_products.primary_product_code = upper('{{ product }}')
                         then
-                            opportunity_line_items.expected_mrr
+                            line_items_products.expected_mrr
                             * opportunities.win_probability
                 end
-            ) as {{ product.1 }}_mrr_pipeline_expected_to_close,
+            ) as {{ product }}_mrr_pipeline_expected_to_close,
 
             sum(case
                 when
-                    opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
+                    line_items_products.primary_product_code = upper('{{ product }}')
                     and opportunities.stage_name = 'Closed Won'
                     then
-                        opportunity_line_items.expected_mrr
-            end) as {{ product.1 }}_mrr_closed_won,
+                        line_items_products.expected_mrr
+            end) as {{ product }}_mrr_closed_won,
 
             sum(case
                 when
-                    opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
+                    line_items_products.primary_product_code = upper('{{ product }}')
                     and opportunities.stage_name = 'Closed Lost'
                     then
-                        opportunity_line_items.expected_mrr
-            end) as {{ product.1 }}_mrr_closed_lost,
+                        line_items_products.expected_mrr
+            end) as {{ product }}_mrr_closed_lost,
 
             sum(case
                 when
-                    opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
+                    line_items_products.primary_product_code = upper('{{ product }}')
                     and opportunities.stage_name = 'Closed Won'
                     then
-                        opportunity_line_items.line_item_quantity
-            end) as {{ product.1 }}_quantity_closed_won,
+                        line_items_products.line_item_quantity
+            end) as {{ product }}_quantity_closed_won,
 
             count(distinct case
                 when
-                    opportunity_line_items.product_code_adjusted = '{{ product.0 }}'
+                    line_items_products.primary_product_code = upper('{{ product }}')
                     and opportunities.stage_name = 'Closed Won'
                     then
                         opportunities.account_id
-            end) as {{ product.1 }}_logos_closed_won
+            end) as {{ product }}_logos_closed_won
 
             {% if not loop.last %}
                 ,
             {% endif %}
         {% endfor %}
     from
-        opportunity_line_items
+        line_items_products
         inner join opportunities
-            on opportunity_line_items.opportunity_id = opportunities.opportunity_id
+            on line_items_products.opportunity_id = opportunities.opportunity_id
     group by 1, 2
 ),
 
@@ -270,6 +280,38 @@ opportunity_stages as (
     from opportunities_daily
         inner join opportunities
             on opportunities_daily.opportunity_id = opportunities.opportunity_id
+    group by 1, 2
+),
+
+product_pipeline as (
+    select
+        opportunities_daily.partition_date as activity_date,
+        opportunities_daily.opportunity_owner_id as owner_id,
+
+        {% for product in product_codes %}
+            count(
+                case
+                    when
+                        opportunities_daily.stage_name not in ('Closed Lost', 'Closed Won')
+                        and line_items_products.primary_product_code = upper('{{ product }}') then 1
+                end
+            ) as num_{{ product }}_opportunities_pipeline,
+            sum(
+                case
+                    when
+                        opportunities_daily.stage_name not in ('Closed Lost', 'Closed Won')
+                        and line_items_products.primary_product_code = upper('{{ product }}') then line_items_products.expected_mrr
+                end
+            ) as mrr_{{ product }}_pipeline
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
+    from opportunities_daily
+        inner join opportunities
+            on opportunities_daily.opportunity_id = opportunities.opportunity_id
+        inner join line_items_products
+            on opportunities_daily.opportunity_id = line_items_products.opportunity_id
     group by 1, 2
 ),
 
@@ -334,14 +376,16 @@ final as (
 
         -- Line Items
         {% for product in product_codes %}
-            coalesce(line_items_aggregated.{{ product.1 }}_mrr_pipeline_not_closed, 0)
-                as {{ product.1 }}_mrr_pipeline_not_closed,
-            coalesce(line_items_aggregated.{{ product.1 }}_mrr_pipeline_expected_to_close, 0)
-                as {{ product.1 }}_mrr_pipeline_expected_to_close,
-            coalesce(line_items_aggregated.{{ product.1 }}_mrr_closed_won, 0) as {{ product.1 }}_mrr_closed_won,
-            coalesce(line_items_aggregated.{{ product.1 }}_mrr_closed_lost, 0) as {{ product.1 }}_mrr_closed_lost,
-            coalesce(line_items_aggregated.{{ product.1 }}_quantity_closed_won, 0) as {{ product.1 }}_quantity_closed_won,
-            coalesce(line_items_aggregated.{{ product.1 }}_logos_closed_won, 0) as {{ product.1 }}_logos_closed_won
+            coalesce(line_items_aggregated.{{ product }}_mrr_pipeline_not_closed, 0)
+                as {{ product }}_mrr_pipeline_not_closed,
+            coalesce(line_items_aggregated.{{ product }}_mrr_pipeline_expected_to_close, 0)
+                as {{ product }}_mrr_pipeline_expected_to_close,
+            coalesce(line_items_aggregated.{{ product }}_mrr_closed_won, 0) as {{ product }}_mrr_closed_won,
+            coalesce(line_items_aggregated.{{ product }}_mrr_closed_lost, 0) as {{ product }}_mrr_closed_lost,
+            coalesce(line_items_aggregated.{{ product }}_quantity_closed_won, 0) as {{ product }}_quantity_closed_won,
+            coalesce(line_items_aggregated.{{ product }}_logos_closed_won, 0) as {{ product }}_logos_closed_won,
+            coalesce(product_pipeline.num_{{ product }}_opportunities_pipeline, 0) as num_{{ product }}_opportunities_pipeline,
+            coalesce(product_pipeline.mrr_{{ product }}_pipeline, 0) as mrr_{{ product }}_pipeline
             {% if not loop.last %}
                 ,
             {% endif %}
@@ -385,6 +429,11 @@ final as (
             on
                 date_user_spine.activity_date = opportunity_stages.activity_date
                 and date_user_spine.owner_id = opportunity_stages.owner_id
+
+        left join product_pipeline
+            on
+                date_user_spine.activity_date = product_pipeline.activity_date
+                and date_user_spine.owner_id = product_pipeline.owner_id
 )
 
 select * from final
