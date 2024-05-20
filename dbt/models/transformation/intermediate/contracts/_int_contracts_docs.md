@@ -23,7 +23,10 @@ Timestamp where the variable compensation becomes active
 Timsetamp where the variable compensation becomes deactived
 {% enddocs %}
 
-
+# int_hris_termination_details
+{% docs int_hris_termination_details__total_processing_minutes %}
+Total processing time in minutes for that termination
+{% enddocs %}
 
 # int_hris_termination_step_duration
 

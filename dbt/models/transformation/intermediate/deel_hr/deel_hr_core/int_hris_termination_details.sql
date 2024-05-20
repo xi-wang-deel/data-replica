@@ -95,6 +95,7 @@ final as (
         -- Timestamps
         t.effective_from,
         t.created_at,
+        t.updated_at,
         t.last_date_of_work,
         t.desired_end_date,
         ccd.client_confirmed_at,

@@ -78,11 +78,12 @@ termination_reasons_adoption as (
 
 termination_letter_adoption as (
     select
-        date_trunc('month', termination_letter_created_at::date) as month,
+        date_trunc('month', ic_termination_letter_created_at::date) as month,
         organization_id,
-        count(distinct termination_letter_id) as num_termination_letters
+        count(distinct ic_termination_letter_id) as num_termination_letters
     from
-        {{ ref('int_ic_contract_terminations') }}
+        {{ ref('int_contract_terminations') }}
+    where contract_type_main = 'ic'
     group by
         1, 2
 ),
