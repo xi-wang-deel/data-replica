@@ -619,6 +619,18 @@ Sub-region the client country is in, as defined by the RevOps team
 Numeric ID of the client country
 {% enddocs %}
 
+{% docs int_contracts__worker_country_full_name %}
+Full name of the worker country
+{% enddocs %}
+
+{% docs int_contracts__client_country_full_name %}
+Full name of the client country
+{% enddocs %}
+
+{% docs int_contracts__org_country_full_name %}
+Full name of the org country
+{% enddocs %}
+
 
 # int_all_contracts_activity
 

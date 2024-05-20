@@ -941,6 +941,17 @@ models:
         description: |
           {{ doc("int_contracts__client_sub_region") }}
 
+      - name: worker_country_full_name
+        description: |
+          {{ doc("int_contracts__worker_country_full_name") }}
+
+      - name: client_country_full_name
+        description: |
+          {{ doc("int_contracts__client_country_full_name") }}
+
+      - name: org_country_full_name
+        description: |
+          {{ doc("int_contracts__org_country_full_name") }}
 
   - name: int_ic_contract_terminations
     description: |
