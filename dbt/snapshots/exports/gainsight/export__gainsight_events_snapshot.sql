@@ -37,21 +37,21 @@
 
     ic_terminations as (
         select
-            fc.organization_id,
-            fc.client_profile_id as profile_id,
-            ct.contract_termination_id as tech_id,
-            fc.contract_oid,
-            fc.country,
-            fc.worker_profile_id as contractor_profile_id,
-            ct.termination_reason,
-            fc.expected_end_date as completion_date,
-            ct.is_addressable,
-            fc.is_shielded,
-            ct.created_at
-        from
-            {{ ref('ic_contract_terminations') }} as ct
-            inner join {{ ref('int_contracts') }} as fc
-                on ct.contract_id = fc.contract_id
+            organization_id,
+            client_profile_id as profile_id,
+            termination_id as tech_id,
+            contract_oid,
+            country,
+            worker_profile_id as contractor_profile_id,
+            termination_reason,
+            expected_end_date,
+            is_termination_addressable as is_addressable,
+            is_shielded,
+            termination_created_at as created_at
+        from {{ ref('int_contracts') }}
+        where contract_type_main = 'ic'
+        and termination_id is not null
+
     ),
 
     eor_amendments as (
@@ -248,7 +248,7 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.completion_date
+                'Completion Date', it.expected_end_date
             ) as meta_data
         from ic_terminations as it
         where
@@ -270,7 +270,7 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.completion_date
+                'Completion Date', it.expected_end_date
             ) as meta_data
         from ic_terminations as it
         where
@@ -292,7 +292,7 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.completion_date
+                'Completion Date', it.expected_end_date
             ) as meta_data
         from ic_terminations as it
         where
@@ -314,7 +314,7 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.completion_date
+                'Completion Date', it.expected_end_date
             ) as meta_data
         from ic_terminations as it
         where

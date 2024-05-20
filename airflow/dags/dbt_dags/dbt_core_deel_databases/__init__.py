@@ -9,6 +9,7 @@ from fivetran_provider_async.operators import FivetranOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
+from deel_custom_packages.operators.anonymization import AnonymizationOperator, AnonymizationTablesOperator
 from deel_custom_packages.utils.airflow_utils import exe_cmd
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, upload_dbt_log_to_s3
 from deel_custom_packages.utils.os_utils import get_current_folder_name
@@ -26,6 +27,7 @@ from deel_custom_packages.utils.slack_utils import (
 from deel_custom_packages.utils.aws_utils import log_output
 
 
+CONNECTOR_ID = "palm_continually"
 default_args = {
     "depends_on_past": False,
     "wait_for_downstream": False,
@@ -80,7 +82,7 @@ dag = DAG(
 deel_trigger = FivetranOperator(
     task_id="deel_trigger",
     fivetran_conn_id="fivetran_conn",
-    connector_id="palm_continually",
+    connector_id=CONNECTOR_ID,
     execution_timeout=datetime.timedelta(minutes=61),
     dag=dag,
     on_failure_callback=send_task_failure_alert,
@@ -111,4 +113,16 @@ contract_changes = PythonOperator(
     dag=dag, task_id="contract_changes", python_callable=insert_contract_data_changes
 )
 
+get_anon_tables = AnonymizationTablesOperator(
+    task_id='get_anon_tables',
+    dag=dag,
+    fivetran_connector=CONNECTOR_ID,
+)
+anonymize_tables = AnonymizationOperator.partial(
+    task_id='anonymize_tables',
+    dag=dag,
+    sla=None,
+).expand(table=get_anon_tables.output)
+
 (deel_trigger >> dbt_build >> [contract_changes, delete_dups])
+deel_trigger >> get_anon_tables >> anonymize_tables

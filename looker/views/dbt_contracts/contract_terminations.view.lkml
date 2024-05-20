@@ -1,8 +1,15 @@
 view: contract_terminations {
-  sql_table_name:
-    -- if dev -- dev_analytics.dbt_contracts.ic_contract_terminations
-    -- if prod -- analytics.dbt_contracts.ic_contract_terminations
-    ;;
+
+  derived_table: {
+    sql:
+        select *
+        from
+        -- if dev -- dev_analytics.dbt_contracts.fact_contract_terminations
+        -- if prod -- analytics.dbt_contracts.fact_contract_terminations
+
+        where contract_type_main = 'ic'
+        ;;
+  }
 
   dimension: contract_id {
     type: number
@@ -17,22 +24,22 @@ view: contract_terminations {
 
   dimension: description {
     type: string
-    sql: ${TABLE}."DESCRIPTION" ;;
+    sql: ${TABLE}."TERMINATION_DESCRIPTION" ;;
   }
 
   dimension: frequency {
     type: string
-    sql: ${TABLE}."FREQUENCY" ;;
+    sql: ${TABLE}."IC_TERMINATION_FREQUENCY" ;;
   }
 
   dimension: initiated_by_profile_id {
     type: number
-    sql: ${TABLE}."INITIATED_BY_PROFILE_ID" ;;
+    sql: ${TABLE}."IC_TERMINATION_INITIATED_BY_PROFILE_ID" ;;
   }
 
   dimension: initiated_by_side {
     type: string
-    sql: ${TABLE}."INITIATED_BY_SIDE" ;;
+    sql: ${TABLE}."IC_TERMINATION_INITIATED_BY_SIDE" ;;
   }
 
   dimension: termination_reason {
@@ -61,7 +68,7 @@ view: contract_terminations {
       quarter,
       year
     ]
-    sql: ${TABLE}."CREATED_AT" ;;
+    sql: ${TABLE}."TERMINATION_CREATED_AT" ;;
   }
 
   dimension_group: updated {
@@ -75,7 +82,7 @@ view: contract_terminations {
       quarter,
       year
     ]
-    sql: ${TABLE}."UPDATED_AT" ;;
+    sql: ${TABLE}."TERMINATION_UPDATED_AT" ;;
   }
 
   measure: count {

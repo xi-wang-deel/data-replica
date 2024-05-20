@@ -110,28 +110,26 @@ ic_offboardings as ( -- grab all ic contracts with a completion date in any give
     select
         date_trunc('month', fact_c.expected_end_date) as completion_month_date,
         fact_c.organization_id,
-        c_term.contract_termination_id as termination_id,
-        c_term.contract_termination_id is not null as is_terminated,
+        fact_c.termination_id,
+        fact_c.termination_id is not null as is_terminated,
         fact_c.contract_id,
         fact_c.contract_oid,
         null as eor_contract_id,
         fact_c.contract_type,
-        c_term.is_addressable,
+        fact_c.is_termination_addressable as is_addressable,
         null as is_internal,
         null as eor_type,
         fact_c.is_shielded,
-        c_term.created_at::date as termination_created_date,
+        fact_c.termination_created_at::date as termination_created_date,
         null as end_date,
         null as desired_end_date,
         null as eor_anticipated_or_realized_end_date,
-        fact_c.expected_end_date as completion_date,
-        c_term.termination_reason,
+        fact_c.expected_end_date,
+        fact_c.termination_reason,
         fact_c.country,
         null as management_fee_usd,
         null as eor_management_commission
     from {{ ref('int_contracts') }} as fact_c
-        left join {{ ref('ic_contract_terminations') }} as c_term
-            on c_term.contract_id = fact_c.contract_id
     where
         fact_c.contract_type_main = 'ic' and date_trunc('month', fact_c.expected_end_date) is not null
 ),

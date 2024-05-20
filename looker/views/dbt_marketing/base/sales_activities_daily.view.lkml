@@ -615,6 +615,23 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
+  measure: num_eor_opportunities_pipeline {
+    group_label: "Pipeline"
+    label: "# Opportunities Pipeline - EOR"
+    type: sum
+    sql: ${TABLE}.num_eor_opportunities_pipeline ;;
+    description: "The number of open opportunities including the product in question by date"
+  }
+
+  measure: mrr_eor_pipeline {
+    group_label: "Pipeline"
+    label: "$ MRR Pipeline - EOR"
+    type: sum
+    sql: ${TABLE}.mrr_eor_pipeline ;;
+    description: "The sum of open MRR pipeline for the product in question by date"
+    value_format_name: usd_0
+  }
+
   measure: ic_mrr_closed_won {
     group_label: "MRR by Product"
     label: "$ MRR Closed Won - IC"
@@ -664,6 +681,23 @@ view: sales_activities_daily {
     type: sum
     sql: ${TABLE}.ic_mrr_pipeline_expected_to_close ;;
     description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
+    value_format_name: usd_0
+  }
+
+  measure: num_ic_opportunities_pipeline {
+    group_label: "Pipeline"
+    label: "# Opportunities Pipeline - IC"
+    type: sum
+    sql: ${TABLE}.num_ic_opportunities_pipeline ;;
+    description: "The number of open opportunities including the product in question by date"
+  }
+
+  measure: mrr_ic_pipeline {
+    group_label: "Pipeline"
+    label: "$ MRR Pipeline - IC"
+    type: sum
+    sql: ${TABLE}.mrr_ic_pipeline ;;
+    description: "The sum of open MRR pipeline for the product in question by date"
     value_format_name: usd_0
   }
 
@@ -719,107 +753,296 @@ view: sales_activities_daily {
     value_format_name: usd_0
   }
 
-  measure: shield_mrr_closed_won {
+  measure: num_gp_opportunities_pipeline {
+    group_label: "Pipeline"
+    label: "# Opportunities Pipeline - GP"
+    type: sum
+    sql: ${TABLE}.num_gp_opportunities_pipeline ;;
+    description: "The number of open opportunities including the product in question by date"
+  }
+
+  measure: mrr_gp_pipeline {
+    group_label: "Pipeline"
+    label: "$ MRR Pipeline - GP"
+    type: sum
+    sql: ${TABLE}.mrr_gp_pipeline ;;
+    description: "The sum of open MRR pipeline for the product in question by date"
+    value_format_name: usd_0
+  }
+
+  measure: shd_mrr_closed_won {
     group_label: "MRR by Product"
     label: "$ MRR Closed Won - Shield"
     type: sum
-    sql: ${TABLE}.shield_mrr_closed_won ;;
+    sql: ${TABLE}.shd_mrr_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
     value_format_name: usd_0
   }
 
-  measure: shield_mrr_closed_lost {
+  measure: shd_mrr_closed_lost {
     group_label: "MRR by Product"
     label: "$ MRR Closed Lost - Shield"
     type: sum
-    sql: ${TABLE}.shield_mrr_closed_lost ;;
+    sql: ${TABLE}.shd_mrr_closed_lost ;;
     description: "The sum of quantity for the product in question, for Lost opportunities"
     value_format_name: usd_0
   }
 
-  measure: shield_quantity_closed_won {
+  measure: shd_quantity_closed_won {
     group_label: "Opportunity Closure"
     label: "# Quantity Closed Won - Shield"
     type: sum
-    sql: ${TABLE}.shield_quantity_closed_won ;;
+    sql: ${TABLE}.shd_quantity_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
   }
 
-  measure: shield_logos_closed_won {
+  measure: shd_logos_closed_won {
     group_label: "Opportunity Closure"
     label: "# Logos Closed Won - Shield"
     type: sum
-    sql: ${TABLE}.shield_logos_closed_won ;;
+    sql: ${TABLE}.shd_logos_closed_won ;;
     description: "The number of distinct accounts closed won including the product in question"
   }
 
-  measure: shield_mrr_pipeline_not_closed {
+  measure: shd_mrr_pipeline_not_closed {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - Shield"
     type: sum
-    sql: ${TABLE}.shield_mrr_pipeline_not_closed ;;
+    sql: ${TABLE}.shd_mrr_pipeline_not_closed ;;
     description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
     value_format_name: usd_0
   }
 
-  measure: shield_mrr_pipeline_expected_to_close {
+  measure: shd_mrr_pipeline_expected_to_close {
     group_label: "MRR by Product"
     label: "$ MRR Expected to Close - Shield"
     type: sum
-    sql: ${TABLE}.shield_mrr_pipeline_expected_to_close ;;
+    sql: ${TABLE}.shd_mrr_pipeline_expected_to_close ;;
     description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
 
-  measure: us_payroll_mrr_closed_won {
+  measure: num_shd_opportunities_pipeline {
+    group_label: "Pipeline"
+    label: "# Opportunities Pipeline - Shield"
+    type: sum
+    sql: ${TABLE}.num_shd_opportunities_pipeline ;;
+    description: "The number of open opportunities including the product in question by date"
+  }
+
+  measure: mrr_shd_pipeline {
+    group_label: "Pipeline"
+    label: "$ MRR Pipeline - Shield"
+    type: sum
+    sql: ${TABLE}.mrr_shd_pipeline ;;
+    description: "The sum of open MRR pipeline for the product in question by date"
+    value_format_name: usd_0
+  }
+
+  measure: usp_mrr_closed_won {
     group_label: "MRR by Product"
     label: "$ MMR Closed Won - US Payroll"
     type: sum
-    sql: ${TABLE}.us_payroll_mrr_closed_won ;;
+    sql: ${TABLE}.usp_mrr_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
     value_format_name: usd_0
   }
 
-  measure: us_payroll_mrr_closed_lost {
+  measure: usp_mrr_closed_lost {
     group_label: "MRR by Product"
     label: "$ MRR Closed Lost - US Payroll"
     type: sum
-    sql: ${TABLE}.us_payroll_mrr_closed_lost ;;
+    sql: ${TABLE}.usp_mrr_closed_lost ;;
     description: "The sum of quantity for the product in question, for Lost opportunities"
     value_format_name: usd_0
   }
 
-  measure: us_payroll_quantity_closed_won {
+  measure: usp_quantity_closed_won {
     group_label: "Opportunity Closure"
     label: "# Quantity Closed Won - US Payroll"
     type: sum
-    sql: ${TABLE}.us_payroll_quantity_closed_won ;;
+    sql: ${TABLE}.usp_quantity_closed_won ;;
     description: "The sum of quantity for the product in question, for all opportunities"
   }
 
-  measure: us_payroll_logos_closed_won {
+  measure: usp_logos_closed_won {
     group_label: "Opportunity Closure"
     label: "# Logos Closed Won - US Payroll"
     type: sum
-    sql: ${TABLE}.us_payroll_logos_closed_won ;;
+    sql: ${TABLE}.usp_logos_closed_won ;;
     description: "The number of distinct accounts closed won including the product in question"
   }
 
-  measure: us_payroll_mrr_pipeline_not_closed {
+  measure: usp_mrr_pipeline_not_closed {
     group_label: "MRR by Product"
     label: "$ MRR Not Yet Closed - US Payroll"
     type: sum
-    sql: ${TABLE}.us_payroll_mrr_pipeline_not_closed ;;
+    sql: ${TABLE}.usp_mrr_pipeline_not_closed ;;
     description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
     value_format_name: usd_0
   }
 
-  measure: us_payroll_mrr_pipeline_expected_to_close {
+  measure: usp_mrr_pipeline_expected_to_close {
     group_label: "MRR by Product"
     label: "$ MRR Expected to Close - US Payroll"
     type: sum
-    sql: ${TABLE}.us_payroll_mrr_pipeline_expected_to_close ;;
+    sql: ${TABLE}.usp_mrr_pipeline_expected_to_close ;;
     description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
+    value_format_name: usd_0
+  }
+
+  measure: num_usp_opportunities_pipeline {
+    group_label: "Pipeline"
+    label: "# Opportunities Pipeline - US Payroll"
+    type: sum
+    sql: ${TABLE}.num_usp_opportunities_pipeline ;;
+    description: "The number of open opportunities including the product in question by date"
+  }
+
+  measure: mrr_usp_pipeline {
+    group_label: "Pipeline"
+    label: "$ MRR Pipeline - US Payroll"
+    type: sum
+    sql: ${TABLE}.mrr_usp_pipeline ;;
+    description: "The sum of open MRR pipeline for the product in question by date"
+    value_format_name: usd_0
+  }
+
+  measure: dhr_mrr_closed_won {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Won - Deel HR"
+    type: sum
+    sql: ${TABLE}.dhr_mrr_closed_won ;;
+    description: "The sum of unit price for the product in question, for all opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: dhr_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - Deel HR"
+    type: sum
+    sql: ${TABLE}.dhr_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: dhr_quantity_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Quantity Closed Won - Deel HR"
+    type: sum
+    sql: ${TABLE}.dhr_quantity_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
+  measure: dhr_logos_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Logos Closed Won - Deel HR"
+    type: sum
+    sql: ${TABLE}.dhr_logos_closed_won ;;
+    description: "The number of distinct accounts closed won including the product in question"
+  }
+
+  measure: dhr_mrr_pipeline_not_closed {
+    group_label: "MRR by Product"
+    label: "$ MRR Not Yet Closed - Deel HR"
+    type: sum
+    sql: ${TABLE}.dhr_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
+    value_format_name: usd_0
+  }
+
+  measure: dhr_mrr_pipeline_expected_to_close {
+    group_label: "MRR by Product"
+    label: "$ MRR Expected to Close - Deel HR"
+    type: sum
+    sql: ${TABLE}.dhr_mrr_pipeline_expected_to_close ;;
+    description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
+    value_format_name: usd_0
+  }
+
+  measure: num_dhr_opportunities_pipeline {
+    group_label: "Pipeline"
+    label: "# Opportunities Pipeline - Deel HR"
+    type: sum
+    sql: ${TABLE}.num_dhr_opportunities_pipeline ;;
+    description: "The number of open opportunities including the product in question by date"
+  }
+
+  measure: mrr_dhr_pipeline {
+    group_label: "Pipeline"
+    label: "$ MRR Pipeline - Deel HR"
+    type: sum
+    sql: ${TABLE}.mrr_dhr_pipeline ;;
+    description: "The sum of open MRR pipeline for the product in question by date"
+    value_format_name: usd_0
+  }
+
+  measure: eng_mrr_closed_won {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Won - Engage"
+    type: sum
+    sql: ${TABLE}.eng_mrr_closed_won ;;
+    description: "The sum of unit price for the product in question, for all opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: eng_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - Engage"
+    type: sum
+    sql: ${TABLE}.eng_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: eng_quantity_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Quantity Closed Won - Engage"
+    type: sum
+    sql: ${TABLE}.eng_quantity_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
+  measure: eng_logos_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Logos Closed Won - Engage"
+    type: sum
+    sql: ${TABLE}.eng_logos_closed_won ;;
+    description: "The number of distinct accounts closed won including the product in question"
+  }
+
+  measure: eng_mrr_pipeline_not_closed {
+    group_label: "MRR by Product"
+    label: "$ MRR Not Yet Closed - Engage"
+    type: sum
+    sql: ${TABLE}.eng_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
+    value_format_name: usd_0
+  }
+
+  measure: eng_mrr_pipeline_expected_to_close {
+    group_label: "MRR by Product"
+    label: "$ MRR Expected to Close - Engage"
+    type: sum
+    sql: ${TABLE}.eng_mrr_pipeline_expected_to_close ;;
+    description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
+    value_format_name: usd_0
+  }
+
+  measure: num_eng_opportunities_pipeline {
+    group_label: "Pipeline"
+    label: "# Opportunities Pipeline - Engage"
+    type: sum
+    sql: ${TABLE}.num_eng_opportunities_pipeline ;;
+    description: "The number of open opportunities including the product in question by date"
+  }
+
+  measure: mrr_eng_pipeline {
+    group_label: "Pipeline"
+    label: "$ MRR Pipeline - Engage"
+    type: sum
+    sql: ${TABLE}.mrr_eng_pipeline ;;
+    description: "The sum of open MRR pipeline for the product in question by date"
     value_format_name: usd_0
   }
 
@@ -874,6 +1097,93 @@ view: sales_activities_daily {
     description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
     value_format_name: usd_0
   }
+
+  measure: num_peo_opportunities_pipeline {
+    group_label: "Pipeline"
+    label: "# Opportunities Pipeline - PEO"
+    type: sum
+    sql: ${TABLE}.num_peo_opportunities_pipeline ;;
+    description: "The number of open opportunities including the product in question by date"
+  }
+
+  measure: mrr_peo_pipeline {
+    group_label: "Pipeline"
+    label: "$ MRR Pipeline - PEO"
+    type: sum
+    sql: ${TABLE}.mrr_peo_pipeline ;;
+    description: "The sum of open MRR pipeline for the product in question by date"
+    value_format_name: usd_0
+  }
+
+  measure: mob_mrr_closed_won {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Won - Mobility"
+    type: sum
+    sql: ${TABLE}.mob_mrr_closed_won ;;
+    description: "The sum of unit price for the product in question, for all opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: mob_mrr_closed_lost {
+    group_label: "MRR by Product"
+    label: "$ MRR Closed Lost - Mobility"
+    type: sum
+    sql: ${TABLE}.mob_mrr_closed_lost ;;
+    description: "The sum of quantity for the product in question, for Lost opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: mob_quantity_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Quantity Closed Won - Mobility"
+    type: sum
+    sql: ${TABLE}.mob_quantity_closed_won ;;
+    description: "The sum of quantity for the product in question, for all opportunities"
+  }
+
+  measure: mob_logos_closed_won {
+    group_label: "Opportunity Closure"
+    label: "# Logos Closed Won - Mobility"
+    type: sum
+    sql: ${TABLE}.mob_logos_closed_won ;;
+    description: "The number of distinct accounts closed won including the product in question"
+  }
+
+  measure: mob_mrr_pipeline_not_closed {
+    group_label: "MRR by Product"
+    label: "$ MRR Not Yet Closed - Mobility"
+    type: sum
+    sql: ${TABLE}.mob_mrr_pipeline_not_closed ;;
+    description: "The sum of MRR for the product in question by Close Date, only counting opportunities that are not yet closed"
+    value_format_name: usd_0
+  }
+
+  measure: mob_mrr_pipeline_expected_to_close {
+    group_label: "MRR by Product"
+    label: "$ MRR Expected to Close - Mobility"
+    type: sum
+    sql: ${TABLE}.mob_mrr_pipeline_expected_to_close ;;
+    description: "The sum of MRR for the product in question by Close Date, multiplied by probability to close based on stage"
+    value_format_name: usd_0
+  }
+
+  measure: num_mob_opportunities_pipeline {
+    group_label: "Pipeline"
+    label: "# Opportunities Pipeline - Mobility"
+    type: sum
+    sql: ${TABLE}.num_mob_opportunities_pipeline ;;
+    description: "The number of open opportunities including the product in question by date"
+  }
+
+  measure: mrr_mob_pipeline {
+    group_label: "Pipeline"
+    label: "$ MRR Pipeline - Mobility"
+    type: sum
+    sql: ${TABLE}.mrr_mob_pipeline ;;
+    description: "The sum of open MRR pipeline for the product in question by date"
+    value_format_name: usd_0
+  }
+
 
 #}
 
