@@ -62,8 +62,12 @@ Raw value of the event update; this is either the ID of the new assignee or the 
 Raw value of the following event's update; this is either the ID of the following assignee or the following status of the ticket, depending on the category of the event.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel_events_history__event_group_assigned %} 
+{% docs int_zendesk_support_deel_events_history__event_assigned_group %} 
 Name of the group assigned to the ticket at the time the event started
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__event_assigned_group_category %} 
+Category of the group assigned to the ticket at the time the event started
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__event_status %} 

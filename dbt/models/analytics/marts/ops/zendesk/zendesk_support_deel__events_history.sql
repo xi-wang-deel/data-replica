@@ -11,9 +11,11 @@ with final as (
     select
         -- IDs
         event_history_unique_id,
+        tickets_field_history_unique_id,
         ticket_id,
         author_user_id,
         event_assigned_agent_id,
+        event_assigned_group_id,
 
         -- Strings
         event_category,
@@ -23,7 +25,8 @@ with final as (
         event_ending_value_name,
         author_name,
         author_role,
-        event_group_assigned,
+        event_assigned_group,
+        event_assigned_group_category,
         event_status,
         case
             when is_event_category_first_activity = true then concat('initial ', event_starting_name)
