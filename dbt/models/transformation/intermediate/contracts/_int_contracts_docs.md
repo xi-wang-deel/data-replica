@@ -23,7 +23,10 @@ Timestamp where the variable compensation becomes active
 Timsetamp where the variable compensation becomes deactived
 {% enddocs %}
 
-
+# int_hris_termination_details
+{% docs int_hris_termination_details__total_processing_minutes %}
+Total processing time in minutes for that termination
+{% enddocs %}
 
 # int_hris_termination_step_duration
 
@@ -550,6 +553,82 @@ Shows whether there is any active provided equipment related to this contract
 {% docs int_contracts__worker_profile_id %}
 This is the profile id that corresponds to the contractor_profile_id of the relevant contract.
 For eor contracts, this shows the contractor_profile_id of the corresponding employee contract
+{% enddocs %}
+
+{% docs int_contracts__organization_country %}
+2 letter org country code
+{% enddocs %}
+
+{% docs int_contracts__org_country_official_name %}
+Official name of the org country
+{% enddocs %}
+
+{% docs int_contracts__org_country_deel_region %}
+Region the org country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__org_country_sub_region %}
+Sub-region the org country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__org_country_id %}
+Numeric ID of the org country
+{% enddocs %}
+
+{% docs int_contracts__org_country_common_name %}
+Common name of the org country
+{% enddocs %}
+
+{% docs int_contracts__worker_country %}
+2 letter worker country code
+{% enddocs %}
+
+{% docs int_contracts__worker_country_official_name %}
+Official name of the worker country
+{% enddocs %}
+
+{% docs int_contracts__worker_country_deel_region %}
+Region the worker country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__worker_country_sub_region %}
+Sub-region the worker country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__worker_country_id %}
+Numeric ID of the worker country
+{% enddocs %}
+
+{% docs int_contracts__worker_country_common_name %}
+Common name of the worker country
+{% enddocs %}
+
+{% docs int_contracts__client_country %}
+2 letter client country code
+{% enddocs %}
+
+{% docs int_contracts__client_deel_region %}
+Region the client country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__client_sub_region %}
+Sub-region the client country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__client_country_id %}
+Numeric ID of the client country
+{% enddocs %}
+
+{% docs int_contracts__worker_country_full_name %}
+Full name of the worker country
+{% enddocs %}
+
+{% docs int_contracts__client_country_full_name %}
+Full name of the client country
+{% enddocs %}
+
+{% docs int_contracts__org_country_full_name %}
+Full name of the org country
 {% enddocs %}
 
 

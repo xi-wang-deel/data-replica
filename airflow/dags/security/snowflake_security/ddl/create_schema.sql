@@ -37,7 +37,9 @@ create table if not exists {{ roles_table }}
     comment varchar,
     run_id varchar,
     run_timestamp timestamp_ltz
-);
+)
+cluster by (name, run_timestamp::date)
+;
 
 create or replace view {{ roles_view }} as
 select
@@ -103,7 +105,9 @@ create table if not exists {{ users_table }}
     has_rsa_public_key varchar,
     run_id varchar,
     run_timestamp timestamp_ltz
-);
+)
+cluster by (login_name, run_timestamp::date)
+;
 
 create or replace view {{ users_view }} as
 select
@@ -186,7 +190,9 @@ create table if not exists {{ grants_table }}
     type varchar,
     run_id varchar,
     run_timestamp timestamp_ltz
-);
+)
+cluster by (type, name, role, run_timestamp::date)
+;
 
 create or replace view {{ grants_view }} as
 select

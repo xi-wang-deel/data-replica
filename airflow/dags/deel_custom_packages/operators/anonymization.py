@@ -41,7 +41,6 @@ class AnonymizationTablesOperator(BaseOperator):
     def __init__(self, fivetran_connector: str, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fivetran_connector = fivetran_connector
-        # self.ds = ds
 
     def execute(self, context):
         """
@@ -112,7 +111,7 @@ class AnonymizationTablesOperator(BaseOperator):
         with table_pks as (
             select
                 upper(schema_.connector_id) as connector_id,
-                upper(schema_.name_in_source) as schema_name,
+                upper(schema_.name_in_destination) as schema_name,
                 upper(table_.name_in_source) as table_name,
                 array_agg(upper(column_.name_in_source)) as primary_keys,
             from raw.data_observability.fivetran_schemas schema_
@@ -135,7 +134,7 @@ class AnonymizationTablesOperator(BaseOperator):
                 upper(connector_id) AS connector_id,
                 case
                     when schema_name = 'deel' then 'PUBLIC'
-                    else upper(regexp_replace(schema_name, '^deel_', ''))
+                    else upper(schema_name)
                 end as schema_name,
                 upper(trim(table_name, '"')) table_name,
                 max(sync_start) as sync_start
@@ -143,7 +142,7 @@ class AnonymizationTablesOperator(BaseOperator):
             join sync_start
             where true
             and connector_id = '{self.fivetran_connector}'
-            and sync_start = last_sync_start
+            and sync_start::date = last_sync_start::date
             group by all
         )
         ,anon_policy as (
@@ -179,10 +178,9 @@ class AnonymizationOperator(BaseOperator):
     - creating a _mapping table with a _rid column for every pii column. This table is "partitioned" by date
     - from the _mapping table, creates _anon tables dropping pii columns onad only keeping their respective _rid columns
     """
-    def __init__(self, table: list[Dict], ds: str, *args, **kwargs):
+    def __init__(self, table: list[Dict], *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.table = table
-        self.ds = ds
         self.table_database = table['TABLE_DATABASE']
         self.schema_name = table['SCHEMA_NAME']
         self.table_name = table['TABLE_NAME']
@@ -214,8 +212,10 @@ class AnonymizationOperator(BaseOperator):
         self.anon_table_col_names = self.table_col_names + self.cols_with_policy_rid
 
     def execute(self, context):
+        ds = context['ds']
+        logging.info(f"running anonymization for date {ds}")
         self._create_mapping_table()
-        self._load_mapping_table()
+        self._load_mapping_table(ds=ds)
         self._create_anon_table()
         self._load_anon_table()
         self._test_anonymization()
@@ -232,13 +232,15 @@ class AnonymizationOperator(BaseOperator):
             "retention_valid_from": "DATE",
             "retention_valid_to": "DATE",
         }
+        extended_dict = {col: "VARCHAR" for col in self.cols_with_policy_rid}
+        mapping_cols.update(extended_dict)
         for col, data_type in mapping_cols.items():
             queries.append(f"alter table {self.table_mapping} add column if not exists {col} {data_type}")
 
         execute_query(queries)
     logging.info("mapping tables created successfully")
 
-    def _load_mapping_table(self) -> None:
+    def _load_mapping_table(self, ds: str = None) -> None:
         """
         load _mapping table
         """
@@ -257,12 +259,12 @@ class AnonymizationOperator(BaseOperator):
                 {", ".join([col for col in self.primary_keys + self.cols_with_policy])}
             from {self.full_table_name}
             where
-                _fivetran_synced::date <= '{self.ds}'::date
+                _fivetran_synced::date <= '{ds}'::date
                 and _fivetran_synced > (
                     select
                         coalesce(max(_fivetran_synced), '1970-01-01'::date)
                         from {self.table_mapping}
-                        where retention_valid_from = '{self.ds}'::date
+                        where retention_valid_from = '{ds}'::date
                     )
             """
 
@@ -314,13 +316,13 @@ class AnonymizationOperator(BaseOperator):
                         col for col in self.table_col_names if col not in self.cols_with_policy + self.primary_keys
                         )},
                     current_timestamp as _mapping_created_at,
-                    '{self.ds}'::date as retention_valid_from,
+                    '{ds}'::date as retention_valid_from,
                     '{(datetime.strptime(
-                        self.ds, '%Y-%m-%d'
+                        ds, '%Y-%m-%d'
                         ) + timedelta(days=30)).strftime('%Y-%m-%d')}'::date as retention_valid_to,
                 from {self.table_mapping_temp_df} temp_df
                 join {self.full_table_name} main
-                    on {" and ".join("main." + col + "= temp_df" + col for col in self.primary_keys)}
+                    on {" and ".join("main." + col + "= temp_df." + col for col in self.primary_keys)}
             )
             """
         )
@@ -330,7 +332,7 @@ class AnonymizationOperator(BaseOperator):
             using {self.table_mapping_temp} as temp
             ON (
                 {" and ".join("main." + col + "= temp." + col for col in self.primary_keys)}
-                and main.retention_valid_from = '{self.ds}'
+                and main.retention_valid_from = '{ds}'
             )
             when matched and temp._fivetran_synced > main._fivetran_synced then
                 update set

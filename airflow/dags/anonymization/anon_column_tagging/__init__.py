@@ -11,6 +11,7 @@ import logging
 import yaml
 
 
+ROLE = "LOADER"
 default_args = {
     "owner": "Martin",
     "depends_on_past": False,
@@ -64,7 +65,7 @@ def anon_column_tagging():
                 """,
             ]
             queries.extend(extra_queries)
-            execute_query(queries)
+            execute_query(queries, role=ROLE)
 
     @task
     def tag_columns():
@@ -85,7 +86,7 @@ def anon_column_tagging():
                             set tag anon_policy = '{column["policy"]}';
                             """
                         )
-                execute_query(queries)
+                execute_query(queries, role=ROLE)
 
     @task
     def end_task():

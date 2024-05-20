@@ -1,0 +1,383 @@
+version: 2
+
+models:
+  - name: int_signup_and_onboarding
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Intermediate model which unifies profiles and profile events
+
+    columns:
+      - name: profile_step_id
+        description: |
+          {{ doc("int_signup_and_onboarding__profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("int_signup_and_onboarding__profile_id") }}
+
+      - name: current_step
+        description: |
+          {{ doc("int_signup_and_onboarding__current_step") }}
+
+      - name: current_step_completed_at
+        description: |
+          {{ doc("int_signup_and_onboarding__current_step_completed_at") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_signup_and_onboarding__profile_type") }}
+
+  - name: int_signup_and_onboarding_invoices
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for storing a contractor invoices for every profile type
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("int_signup_and_onboarding_invoices__profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: type
+        description: |
+          {{ doc("int_signup_and_onboarding_invoices__type") }}
+
+      - name: first_invoice_paid_at
+        description: |
+          {{ doc("int_signup_and_onboarding_invoices__first_invoice_paid_at") }}
+
+  - name: int_signup_and_onboarding_contracts
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for storing a contractor contracts for every profile type
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_type
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__profile_type") }}
+
+      - name: status
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__status") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__client_signed_at") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__contract_created_at") }}
+
+      - name: contractor_signed_at
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__contractor_signed_at") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__effective_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__updated_at") }}
+
+  - name: int_signup_and_onboarding_pivoted
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: add_bank_details
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__add_bank_details") }}
+
+      - name: additional_details
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__additional_details") }}
+
+      - name: bank_details
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__bank_details") }}
+
+      - name: company_address_updated
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__company_address_updated") }}
+
+      - name: company_created
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__company_created") }}
+
+      - name: compliance_docs
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__compliance_docs") }}
+
+      - name: configure_your_organization
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__configure_your_organization") }}
+
+      - name: create_a_contract
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__create_a_contract") }}
+
+      - name: create_employee_account
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__create_employee_account") }}
+
+      - name: create_time_off_policy
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__create_time_off_policy") }}
+
+      - name: current_step
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__current_step") }}
+
+      - name: first_legal_entity_address_updated
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__first_legal_entity_address_updated") }}
+
+      - name: first_legal_entity_created
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__first_legal_entity_created") }}
+
+      - name: first_team_created
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__first_team_created") }}
+
+      - name: is_employee
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__is_employee") }}
+
+      - name: onboarding_completed
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__onboarding_completed") }}
+
+      - name: onboarding_minutes_start_to_finish
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__onboarding_minutes_start_to_finish") }}
+
+      - name: payroll_additional_info
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__payroll_additional_info") }}
+
+      - name: payroll_and_compliance_info
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__payroll_and_compliance_info") }}
+
+      - name: personal_address_updated
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__personal_address_updated") }}
+
+      - name: personal_details_completed
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__personal_details_completed") }}
+
+      - name: personal_general_updated
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__personal_general_updated") }}
+
+      - name: profile_completed
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__profile_completed") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__profile_type") }}
+
+      - name: profile_type_chosen
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__profile_type_chosen") }}
+
+      - name: provide_your_company_details
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__provide_your_company_details") }}
+
+      - name: set_a_withdrawal_method
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__set_a_withdrawal_method") }}
+
+      - name: set_up_a_payment_method
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__set_up_a_payment_method") }}
+
+      - name: sexual_harassment_training
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__sexual_harassment_training") }}
+
+      - name: sign_your_agreement
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__sign_your_agreement") }}
+
+      - name: sign_your_contract
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__sign_your_contract") }}
+
+      - name: signup_minutes_start_to_finish
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__signup_minutes_start_to_finish") }}
+
+      - name: submit_additional_details
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__submit_additional_details") }}
+
+      - name: sync_employee_and_job_information
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__sync_employee_and_job_information") }}
+
+      - name: upload_compliance_documents
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__upload_compliance_documents") }}
+
+      - name: user_registered
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__user_registered") }}
+
+      - name: user_verified
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__user_verified") }}
+
+      - name: verify_your_identity
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__verify_your_identity") }}
+
+      - name: verify_your_shareholders
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__verify_your_shareholders") }}
+
+      - name: visa_assessment_information
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__visa_assessment_information") }}
+
+      - name: visa_assessment_information_additional_questions
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__visa_assessment_information_additional_questions") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__created_at") }}
+
+      - name: current_step_completed_at
+        description: |
+          {{ doc("int_signup_and_onboarding_pivoted__current_step_completed_at") }}
+
+  - name: int_organization_onboarding_steps
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table is for storing organization onboarding steps
+
+    columns:
+      - name: onboarding_step_id
+        description: "unique key"
+        tests:
+          - unique
+          - not_null
+
+      - name: signup_or_onboarding_step
+        description: "indicates whether the onboarding step is a signup or onboarding step"
+        tests:
+          - not_null
+
+
+  - name: int_platform_product_adoption_metrics
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C053J8H89K2
+      Dev Owner: None
+
+      This model is for storing the number of platform products activated over time.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__organization_id") }}
+
+      - name: month
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__month") }}
+
+      - name: num_background_checks
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__num_background_checks") }}
+
+      - name: num_custom_documents
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__num_custom_documents") }}
+
+      - name: num_registration_submissions
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__num_registration_submissions") }}
+
+      - name: num_sv_files
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__num_sv_files") }}
+
+      - name: num_termination_reasons
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__num_termination_reasons") }}
+
+      - name: num_termination_letters
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__num_termination_letters") }}
+
+      - name: total_background_checks
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__total_background_checks") }}
+
+      - name: total_custom_documents
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__total_custom_documents") }}
+
+      - name: total_registration_submissions
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__total_registration_submissions") }}
+
+      - name: total_sv_files
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__total_sv_files") }}
+
+      - name: total_termination_reasons
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__total_termination_reasons") }}
+
+      - name: total_termination_letters
+        description: |
+          {{ doc("int_platform_product_adoption_metrics__total_termination_letters") }}

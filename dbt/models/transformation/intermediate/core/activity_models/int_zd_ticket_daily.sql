@@ -24,7 +24,7 @@ tickets as ( -- import zendesk tickets where organization id is present
     select
         it.ticket_id,
         coalesce(it.ticket_linked_organization_id::text, 'no_organization_attributed') as organization_id_coalesce,
-        buzm.business_unit,
+        coalesce(buzm.business_unit, 'n/a') as business_unit,
         it.is_cx_escalated::boolean as is_cx_escalated,
         it.created_at::date as created_date
     from {{ ref('int_zendesk_support_deel__tickets') }} as it

@@ -56,3 +56,10 @@ interest_rates = SnowflakeOperator(
     group by 1,2,3,4;
     """,
 )
+
+dbt_full_refresh_weekly = BashOperator(
+    dag=dag,
+    task_id="dbt_full_refresh_weekly",
+    bash_command="dbt --use-experimental-parser build --full-refresh -s tag:weekly_full_refresh",
+    on_failure_callback=send_dbt_failure_alert,
+)

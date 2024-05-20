@@ -134,13 +134,12 @@
 
     rolling_ic_terminations as (
         select
-            c.organization_id,
-            count(distinct iff(c.is_shielded = false, c.contract_id, null)) as count_terminations_ic_requested_last30d,
-            count(distinct iff(c.is_shielded = true, c.contract_id, null)) as count_terminations_shield_requested_last30d
-        from {{ ref('int_contracts') }} as c
-            inner join {{ ref('int_ic_contract_terminations') }} as ct
-                on c.contract_id = ct.contract_id
-        where ct.created_at >= current_date - interval '30 days'
+            organization_id,
+            count(distinct iff(is_shielded = false, contract_id, null)) as count_terminations_ic_requested_last30d,
+            count(distinct iff(is_shielded = true, contract_id, null)) as count_terminations_shield_requested_last30d
+        from {{ ref('int_contracts') }}
+        where termination_created_at >= current_date - interval '30 days'
+        and contract_type_main = 'ic'
         group by 1
     ),
 

@@ -55,7 +55,7 @@ channel_mappings as (
                 when {{ row[2] }} then {{ row[0] }}
                 {% if not loop.last %}
                 {% else %}
-                else via_channel
+                    else via_channel
                 {% endif %}
             {% endfor %}
         end as via_channel,
@@ -64,7 +64,7 @@ channel_mappings as (
                 when {{ row[2] }} then {{ row[1] }}
                 {% if not loop.last %}
                 {% else %}
-                else via_channel
+                    else via_channel
                 {% endif %}
             {% endfor %}
         end as via_channel_category
@@ -193,7 +193,7 @@ final as (
         case
             {% for row in results_mapping_ops_programs %}
                 when {{ row[1] }} then {{ row[0] }}
-                {% else %}
+            {% else %}
                 null
             {% endfor %}
         end as core_ops_program,
@@ -206,6 +206,9 @@ final as (
         tic.custom_please_choose_the_stakeholder as choose_the_stakeholder,
         tic.custom_ai_sentiment as ai_sentiment,
         tic.custom_ai_sentiment_reasoning as ai_sentiment_reasoning,
+        nullif(tic.custom_vensure_issue_reporter_name_and_department , '') as vensure_issue_reporter_name_and_department,
+        nullif(tic.custom_vensure_escalation_topic , '') as vensure_escalation_topic,
+        nullif(tic.custom_vensure_issue_urgency , '') as vensure_issue_urgency,
         iff(tic.custom_is_this_a_long_process_ = false, null, tic.custom_long_process) as manual_long_process_category,
 
         -- Numerics
@@ -235,8 +238,8 @@ final as (
         -- Semi-structured data
 
     from tickets as tic
-    left join channel_mappings as b
-        on tic.id = b.id
+        left join channel_mappings as b
+            on tic.id = b.id
 
 )
 

@@ -18,7 +18,9 @@ Explore the fundamental concepts that shape our usage of dbt. Understand convent
 Navigate through the structure of our dbt projects. Learn how we organize and manage our analytics codebase, ensuring clarity, collaboration, and maintainability in our data modeling efforts.
 
 See the above link for information about:
-* Project structure and lineage
+* Project structure
+  * Lineage
+  * Directory structure
 * Details/recommendations about model types 
   * Staging, Intermediate, Marts, etc.
 * Snapshots

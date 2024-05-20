@@ -155,6 +155,7 @@ final as (
         -- IDs
         contracts.worker_profile_id,
         contracts.worker_user_id,
+        contracts.worker_country_id,
         -- Strings
         contracts.worker_profile_type,
         contracts.worker_name,
@@ -163,6 +164,11 @@ final as (
         contracts.worker_job_title,
         contracts.worker_email,
         contracts.worker_country,
+        contracts.worker_country_full_name,
+        contracts.worker_country_common_name,
+        contracts.worker_country_deel_region,
+        contracts.worker_country_sub_region,
+        contracts.worker_country_official_name,
         contracts.worker_citizen_country,
         contracts.worker_residential_country,
         contracts.worker_tax_residence_country,
@@ -180,6 +186,7 @@ final as (
         contracts.client_profile_id,
         contracts.client_legal_entity_id,
         contracts.client_user_id,
+        contracts.client_country_id,
         -- Strings
         contracts.client_profile_type,
         contracts.client_name,
@@ -189,6 +196,9 @@ final as (
         contracts.client_email,
         contracts.invited_client_email,
         contracts.client_country,
+        contracts.client_country_full_name,
+        contracts.client_deel_region,
+        contracts.client_sub_region,
         contracts.client_legal_company_name,
         contracts.client_company_country,
         contracts.client_domain,
@@ -239,12 +249,19 @@ final as (
 
         -- Organization info
         contracts.organization_id,
+        contracts.org_country_id,
         contracts.company_name,
         contracts.legal_company_name_clean,
         contracts.company_size_segment,
         contracts.company_segment,
         contracts.industry,
         contracts.legal_entity_country_code,
+        contracts.organization_country,
+        contracts.org_country_full_name,
+        contracts.org_country_common_name,
+        contracts.org_country_official_name,
+        contracts.org_country_deel_region,
+        contracts.org_country_sub_region,
         contracts.first_payment_date,
         contracts.deel_hr_access_status_changed_at,
 

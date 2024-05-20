@@ -60,7 +60,7 @@ view: +fact_connectivity_org_monthly_activity {
 
   dimension: has_adopted_company_communications {
     type: yesno
-    sql: contains(${product_category},'company_communications') ;;
+    sql: contains(${product_category},'company communications') ;;
     group_label: "product category flags"
     description: "yes if organization has adopted company communications as product category"
   }
