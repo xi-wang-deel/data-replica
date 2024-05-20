@@ -73,6 +73,12 @@ view: deel_mobility_cases {
     description: "Current status of the case"
   }
 
+  dimension: origin {
+    type: string
+    sql: ${TABLE}.origin ;;
+    description: "How the case was originated"
+  }
+
   dimension: case_type_name {
     type: string
     sql: ${TABLE}.case_type_name ;;
