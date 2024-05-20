@@ -672,7 +672,8 @@ final as (
         p.completed_by_email,
         p.completed_by_name,
         p.completed_by_title,
-        coalesce(q.cycle_order >= 3, false) as is_entity_mature
+        coalesce(q.cycle_order >= 3, false) as is_entity_mature,
+        coalesce(q.cycle_order = 1, false) as is_first_cycle
     from quality_join as q
         left join {{ ref('payroll_quality_drivers_mapping') }} as d
             on q.key_driver = d.key_driver
