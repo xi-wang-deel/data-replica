@@ -1,3 +1,23 @@
+{% docs int_product_usage__product_activation__is_deel_hr_enabled %}
+True if organization has Deel HR enabled on Platform, as displayed in Product Activation tab in Admin
+{% enddocs %}
+
+{% docs int_product_usage__product_activation__is_global_payroll_enabled %}
+True if organization has Global Payroll enabled on Platform, as displayed in Product Activation tab in Admin
+{% enddocs %}
+
+{% docs int_product_usage__product_activation__is_deel_engage_enabled %}
+True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin
+{% enddocs %}
+
+{% docs int_product_usage__product_activation__is_deel_peo_enabled %}
+True if organization has PEO enabled on Platform, as displayed in Product Activation tab in Admin
+{% enddocs %}
+
+{% docs int_product_usage__product_activation__is_deel_shield_enabled %}
+True if organization has Shield enabled on Platform, as displayed in Product Activation tab in Admin
+{% enddocs %}
+
 
 # int_contract_addon_activation_dates 
 {% docs int_contract_addon_activation_dates__product_id %}
@@ -141,4 +161,30 @@ direct_employee (gp): profile_type = direct_employee
 peo_employee: profile_type = peo_employee
 Note: If there are multiple contracts associated with a single profile, this value shows the truth of the original profile table.
 eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as there is only 1 profile for both contracts.
+{% enddocs %}
+
+
+# int_profile_addon_activation_dates 
+{% docs int_worker_addon_activation_dates__product_id %}
+Id of the addon/product provided
+{% enddocs %}
+
+{% docs int_worker_addon_activation_dates__product_type %}
+Type of the product/addon (eg. equity)
+{% enddocs %}
+
+{% docs int_worker_addon_activation_dates__service_type %}
+Type of the service provided. Ongoing or one_off.
+{% enddocs %}
+
+{% docs int_worker_addon_activation_dates__is_active %}
+Boolean showing whether the addon is active at the moment
+{% enddocs %}
+
+{% docs int_worker_addon_activation_dates__activated_at %}
+Activation date of the product/addon
+{% enddocs %}
+
+{% docs int_worker_addon_activation_dates__deactivated_at %}
+Deactivation date of the product/addon
 {% enddocs %}

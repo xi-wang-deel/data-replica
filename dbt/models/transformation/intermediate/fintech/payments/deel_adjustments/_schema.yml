@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: int_adjustments
+    description: |
+        Data Owner: Aaron Hockey, Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Table surfacing expense adjustments made on an invoice
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_adjustments__adjuster_unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: adjuster_profile_id
+        description: |
+          {{ doc("int_adjustments__adjuster_profile_id") }}
+
+      - name: adjustment_category_group_id
+        description: |
+          {{ doc("int_adjustments__adjustment_category_group_id") }}
+
+      - name: adjustment_category_id
+        description: |
+          {{ doc("int_adjustments__adjustment_category_id") }}
+
+      - name: adjustments_id
+        description: |
+          {{ doc("int_adjustments__adjustments_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_adjustments__contract_oid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_adjustments__organization_id") }}
+
+      - name: payroll_event_adjustment_id
+        description: |
+          {{ doc("int_adjustments__payroll_event_adjustment_id") }}
+
+      - name: adjuster_type
+        description: |
+          {{ doc("int_adjustments__adjuster_type") }}
+
+      - name: adjustment_category_label
+        description: |
+          {{ doc("int_adjustments__adjustment_category_label") }}
+
+      - name: adjustment_status
+        description: |
+          {{ doc("int_adjustments__adjustment_status") }}
+
+      - name: adjustment_title
+        description: |
+          {{ doc("int_adjustments__adjustment_title") }}
+
+      - name: adjustment_amount
+        description: |
+          {{ doc("int_adjustments__amount") }}
+
+      - name: category_group_label
+        description: |
+          {{ doc("int_adjustments__category_group_label") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_adjustments__contract_type") }}
+
+      - name: date_of_adjustment
+        description: |
+          {{ doc("int_adjustments__date_of_adjustment") }}
+
+      - name: original_currency
+        description: |
+          {{ doc("int_adjustments__original_currency") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("int_adjustments__unique_key") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_adjustments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_adjustments__updated_at") }}

@@ -987,3 +987,68 @@ models:
       - name: activity_date
         description: |
           {{ doc("sales_activities_daily__activity_date") }}
+
+  - name: salesforce_account_products
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      Model for analyzing accounts' prospecting and sales funnels on product level. Each row represents one account + 
+      product combination. 
+      
+      - If an account had interest in a product but did not purchase it, prospecting milestones (e.g. Marketing Qualified 
+      Date) will be filled in
+      - If an account purchases a product that were not part of their initial interest, sales milestones (e.g. New 
+      Business Sales Qualified Date) will be filled in even if that product will not have any prospecting milestones
+      
+      For more information see https://docs.google.com/document/d/1Jg0FAR8tcP2hK-iM4_sYngttgTPkM9eEog4-Bg0Xysw/edit
+
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__business_unit") }}
+
+      - name: marketing_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__marketing_qualified_at") }}
+
+      - name: sales_ready_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sales_ready_date") }}
+
+      - name: sales_working_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sales_working_at") }}
+
+      - name: new_business_sales_qualified_date
+        description: |
+          {{ doc("int_salesforce_account_products__new_business_sales_qualified_date") }}
+
+      - name: new_business_closed_won_date
+        description: |
+          {{ doc("int_salesforce_account_products__new_business_closed_won_date") }}
+
+      - name: upsell_sales_qualified_date
+        description: |
+          {{ doc("int_salesforce_account_products__upsell_sales_qualified_date") }} 
+
+      - name: upsell_closed_won_date
+        description: |
+          {{ doc("int_salesforce_account_products__upsell_closed_won_date") }}
+
+      - name: cross_sell_sales_qualified_date
+        description: |
+          {{ doc("int_salesforce_account_products__cross_sell_sales_qualified_date") }}
+
+      - name: cross_sell_closed_won_date
+        description: |
+          {{ doc("int_salesforce_account_products__cross_sell_closed_won_date") }}

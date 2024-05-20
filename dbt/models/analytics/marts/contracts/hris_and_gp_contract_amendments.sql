@@ -32,28 +32,44 @@ with final as (
         -- Booleans
         c.is_active_now as is_contract_active,
         -- Amended fields
-        max(iff(lower(f.value:label::text) = 'Effective date', true, false)) as is_effective_date_changed,
-        max(iff(lower(f.value:label::text) = 'Birthday', true, false)) as is_birthday_changed,
-        max(iff(lower(f.value:label::text) = 'Legal first name', true, false)) as is_legal_first_name_changed,
-        max(iff(lower(f.value:label::text) = 'Legal last name', true, false)) as is_legal_last_name_changed,
-        max(iff(lower(f.value:label::text) = 'Personal email', true, false)) as is_personal_email_changed,
-        max(iff(lower(f.value:label::text) = 'Phone number', true, false)) as is_phone_number_changed,
-        max(iff(lower(f.value:label::text) = 'Preferred name', true, false)) as is_preferred_name_changed,
-        max(iff(lower(f.value:label::text) = 'Employee’s nationality', true, false)) as is_employees_nationality_changed,
-        max(iff(lower(f.value:label::text) = 'Division', true, false)) as is_division_changed,
-        max(iff(lower(f.value:label::text) = 'Direct report', true, false)) as is_direct_report_changed,
-        max(iff(lower(f.value:label::text) = 'Direct manager', true, false)) as is_direct_manager_changed,
-        max(iff(lower(f.value:label::text) = 'Modification reason', true, false)) as is_modification_reason_changed,
-        max(iff(lower(f.value:label::text) = 'Custom modification reason', true, false)) as is_custom_modification_reason_changed,
-        max(iff(lower(f.value:label::text) = 'Employment type', true, false)) as is_employment_type_changed,
-        max(iff(lower(f.value:label::text) = 'Variable compensations', true, false)) as is_variable_compensations_changed,
-        max(iff(lower(f.value:label::text) = 'Rate', true, false)) as is_rate_changed,
-        max(iff(lower(f.value:label::text) = 'Per', true, false)) as is_per_changed,
-        max(iff(lower(f.value:label::text) = 'Work location', true, false)) as is_work_location_changed,
-        max(iff(lower(f.value:label::text) = 'Department', true, false)) as is_department_changed,
-        max(iff(lower(f.value:label::text) = 'Part time percentage', true, false)) as is_part_time_percentage_changed,
-        max(iff(lower(f.value:label::text) = 'Job title', true, false)) as is_job_title_changed,
-        max(iff(lower(f.value:label::text) = 'Blood type', true, false)) as is_blood_type_changed,
+        -- GP
+        a.is_effective_date_changed,
+        a.is_division_changed,
+        a.is_variable_compensations_changed,
+        a.is_rate_changed,
+        a.is_per_changed,
+        -- HRIS
+        a.is_agreement_start_date_changed,
+        a.is_agreement_creation_date_changed,
+        a.is_start_date_changed,
+        a.is_employment_agreement_end_date_changed,
+        a.is_street_changed,
+        a.is_city_changed,
+        a.is_state_changed,
+        a.is_zip_code_changed,
+        a.is_country_changed,
+        a.is_work_email_changed,
+        a.is_employment_terms_changed,
+        a.is_seniority_level_changed,
+        -- Common
+        a.is_birthday_changed,
+        a.is_legal_first_name_changed,
+        a.is_legal_last_name_changed,
+        a.is_personal_email_changed,
+        a.is_phone_number_changed,
+        a.is_preferred_name_changed,
+        a.is_employees_nationality_changed,
+        a.is_work_location_changed,
+        a.is_department_changed,
+        a.is_direct_report_changed,
+        a.is_direct_manager_changed,
+        a.is_employment_type_changed,
+        a.is_part_time_percentage_changed,
+        a.is_job_title_changed,
+        a.is_blood_type_changed,
+        a.is_modification_reason_changed,
+        a.is_custom_modification_reason_changed,
+
 
         -- Timestamps
         a.worker_signed_at,
@@ -64,11 +80,9 @@ with final as (
         a.deleted_at
 
     from {{ ref('stg_deel_amendments__amendments') }} as a
-        cross join lateral flatten(input => a.exhibit_data) as f
         left join {{ ref('int_contracts') }} as c
             on a.contract_oid = c.contract_oid
     where c.organization_id != '34305'
-    group by all
 
 )
 

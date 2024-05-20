@@ -17,6 +17,10 @@ with date_base as ( -- import month values for date spine
 distinct_business_unit as ( -- get all revenues records
     select distinct business_unit
     from {{ ref('business_unit_revenue_mapping') }}
+
+    union all
+
+    select 'n/a'
 ),
 
 -- Importing CTEs for different activity models

@@ -1,0 +1,211 @@
+version: 2
+
+models:
+  - name: dim_profile_document_submissions
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      Slack Channel ID: C05B5SLE8CX
+
+      A table which contains document submissions for eor, client, ic and gp profiles
+
+    columns:
+      - name: profile_document_submissions_id
+        description: |
+          {{ doc("dim_profile_document_submissions__profile_document_submissions_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("dim_profile_document_submissions__profile_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("dim_profile_document_submissions__file_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("dim_profile_document_submissions__profile_type") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("dim_profile_document_submissions__requested_at") }}
+
+      - name: profile_created_at
+        description: |
+          {{ doc("dim_profile_document_submissions__profile_created_at") }}
+
+      - name: file_created_at
+        description: |
+          {{ doc("dim_profile_document_submissions__file_created_at") }}
+
+      - name: file_type
+        description: |
+          {{ doc("dim_profile_document_submissions__file_type") }}
+
+
+  - name: dim_organization_document_status
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
+
+    columns:
+      - name: dim_organization_document_status_id
+        description: |
+          {{ doc("dim_organization_document_status__dim_organization_document_status_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: file_id
+        description: |
+          {{ doc("dim_organization_document_status__file_id") }}
+
+      - name: legal_entity_document_requirement_checks_id
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirement_checks_id") }}
+
+      - name: legal_entity_document_requirement_locations_id
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirement_locations_id") }}
+
+      - name: legal_entity_document_requirements_id
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_id") }}
+
+      - name: legal_entity_document_requirements_template_file_id
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_template_file_id") }}
+
+      - name: legal_entity_document_submission_checks_id
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_submission_checks_id") }}
+
+      - name: legal_entity_document_submissions_id
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_submissions_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_organization_document_status__organization_id") }}
+
+      - name: reviewed_by_user_id
+        description: |
+          {{ doc("dim_organization_document_status__reviewed_by_user_id") }}
+
+      - name: submitted_by_profile_id
+        description: |
+          {{ doc("dim_organization_document_status__submitted_by_profile_id") }}
+
+      - name: check_type
+        description: |
+          {{ doc("dim_organization_document_status__check_type") }}
+
+      - name: days_to_check
+        description: |
+          {{ doc("dim_organization_document_status__days_to_check") }}
+
+      - name: days_to_upload
+        description: |
+          {{ doc("dim_organization_document_status__days_to_upload") }}
+
+      - name: enabled_submitters
+        description: |
+          {{ doc("dim_organization_document_status__enabled_submitters") }}
+
+      - name: is_approval_required
+        description: |
+          {{ doc("dim_organization_document_status__is_approval_required") }}
+
+      - name: is_checked
+        description: |
+          {{ doc("dim_organization_document_status__is_checked") }}
+
+      - name: is_submission_required
+        description: |
+          {{ doc("dim_organization_document_status__is_submission_required") }}
+
+      - name: legal_entity_document_requirement_checks_description
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirement_checks_description") }}
+
+      - name: legal_entity_document_requirement_locations_country
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirement_locations_country") }}
+
+      - name: legal_entity_document_requirement_locations_province
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirement_locations_province") }}
+
+      - name: legal_entity_document_requirements_applicable_stage
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_applicable_stage") }}
+
+      - name: legal_entity_document_requirements_name
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_name") }}
+
+      - name: legal_entity_document_requirements_ownership_email
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_ownership_email") }}
+
+      - name: legal_entity_document_requirements_product_type
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_product_type") }}
+
+      - name: legal_entity_document_submission_checks_description
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_submission_checks_description") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("dim_organization_document_status__rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("dim_organization_document_status__status") }}
+
+      - name: submission_reason
+        description: |
+          {{ doc("dim_organization_document_status__submission_reason") }}
+
+      - name: target_entities
+        description: |
+          {{ doc("dim_organization_document_status__target_entities") }}
+
+      - name: was_uploaded_in_time
+        description: |
+          {{ doc("dim_organization_document_status__was_uploaded_in_time") }}
+
+      - name: first_payroll_at
+        description: |
+          {{ doc("dim_organization_document_status__first_payroll_at") }}
+
+      - name: legal_entity_created_at
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_created_at") }}
+
+      - name: legal_entity_document_requirement_checks_created_at
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirement_checks_created_at") }}
+
+      - name: legal_entity_document_requirements_created_at
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_created_at") }}
+
+      - name: legal_entity_document_requirements_published_at
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_published_at") }}
+
+      - name: legal_entity_document_submission_checks_created_at
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_submission_checks_created_at") }}
+
+      - name: legal_entity_document_submission_created_at
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_submission_created_at") }}

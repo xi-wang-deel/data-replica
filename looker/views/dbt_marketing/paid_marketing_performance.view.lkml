@@ -48,44 +48,12 @@ view: paid_marketing_performance {
   }
 #}
 
-  dimension: utm_campaign_product_category {
-    group_label: "Product Category"
-    label: "UTM Campaign: Product"
-    hidden: yes
+  dimension: utm_product_combo {
+    label: "UTM Product Combo"
     type: string
-    sql: case when ${utm_campaign} ilike any ('%Gmobil%','%mobility%') escape '_' then 'mobility'
-          when ${utm_campaign} ilike any ('%ghic%','%contractor%','%_ic_%') escape '_' then 'ic'
-            when ${utm_campaign} ilike any ('%gheor%','%eor%') escape '_' then 'eor'
-              when ${utm_campaign} like any ('%_hr_%','%hris%','%hrms%','%deelhr%') escape '_' then 'hris'
-                when ${utm_campaign} like any ('%_peo_%','%usp%','%ghpeo%') escape '_' then 'peo / usp'
-              when ${utm_campaign} like any ('%compliance%','%legal%','%_lc_%') escape '_' then 'compliance'
-            when ${utm_campaign} like any ('%_gp_%','%payroll%') escape '_' then'gp'
-          else 'general'
-        end;;
-  }
-
-  dimension: utm_ad_product_category {
-    group_label: "Product Category"
-    label: "UTM Content: Product"
-    hidden: yes
-    type: string
-    sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'mobility'
-          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'ic'
-            when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'eor'
-              when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'hris'
-                when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'peo / usp'
-              when lower(replace(${utm_content},'_','-')) like any ('%compliance%','%legal%','%-lc-%','%lc-rtgall%') then 'compliance'
-            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'gp'
-          else 'general' end;;
-  }
-
-  dimension: product_category {
-    view_label: "Marketing Contents"
-    type: string
+    description: "UTM campaign name and UTM ad/content name product combo. It uses product info from ad/content name if possible. If not, it uses product info from campaign name. Else general"
     sql: case when ${utm_ad_product_category} != 'general' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
   }
-
-
 
 #marketing_contents{
   dimension: stage_of_ad {
@@ -134,6 +102,20 @@ view: paid_marketing_performance {
     view_label: "Marketing Contents"
     type: string
     sql: SPLIT_PART(${content_details}, '-', 3) ;;
+  }
+
+  dimension: utm_ad_product_category {
+    view_label: "Marketing Contents"
+    label: "Ad/Content Name: Product"
+    type: string
+    sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'mobility'
+          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'ic'
+            when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'eor'
+              when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'hris'
+                when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'peo / usp'
+              when lower(replace(${utm_content},'_','-')) like any ('%compliance%','%legal%','%-lc-%','%lc-rtgall%') then 'compliance'
+            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'gp'
+          else 'general' end;;
   }
 #}
 

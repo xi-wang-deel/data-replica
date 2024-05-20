@@ -108,6 +108,34 @@ view: zendesk_agg_daily_backlog {
     description: "Flags if TPT SLA has been breached"
   }
 
+  dimension: is_created {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_created ;;
+    description: "True if Ticket is created at that point in Time."
+  }
+
+  dimension: is_reopened {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_reopened ;;
+    description: "True if Ticket is reopened at that point in Time."
+  }
+
+  dimension: is_backlog {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_backlog ;;
+    description: "True if Ticket is considered backlog at that point in Time."
+  }
+
+  dimension: is_solved {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_solved ;;
+    description: "True if Ticket is solved at that point in Time."
+  }
+
   dimension: count_active {
     type: number
     hidden: yes

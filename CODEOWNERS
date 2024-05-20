@@ -4,89 +4,65 @@
 # More information can be found here: https://docs.google.com/document/d/11sC8bKNIjU1eLOyLdbJyQ3Qxy_4nQn5u_vHx2ufZkcs/edit?usp=sharing
 
 
-# All dbt model changes require AE approval
+# All dbt model, snapshots, seeds, and macro changes require AE approval
 /dbt/models/ @letsdeel/analytics-engineer-data-team
-
-
-# All dbt snapshot changes require AE approval
 /dbt/snapshots/ @letsdeel/analytics-engineer-data-team
-
-
-# All dbt data model changes require AE approval
 /dbt/data/ @letsdeel/analytics-engineer-data-team
-
-
-# All dbt macro changes require AE approval
 /dbt/macros/ @letsdeel/analytics-engineer-data-team
 
 
 # All jira dbt model and looker changes require Javier approval
-/dbt/models/analytics/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-
-/dbt/models/transformation/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-
-/dbt/models/analytics/marts/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-
+/dbt/models/analytics/marts/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
+/dbt/models/transformation/intermediate/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 /looker/views/dbt_jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-
-/dbt/models/transformation/intermediate/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-
-/dbt/models/transformation/intermediate/jira_deel/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 
 
 # All zendesk dbt model and looker changes require Javier approval
-/dbt/models/analytics/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-
-/dbt/models/transformation/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-
+/dbt/models/analytics/marts/ops/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
+/dbt/models/transformation/intermediate/ops/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 /looker/views/dbt_zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 
-/dbt/models/analytics/marts/zendesk_deel/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 
-/dbt/models/transformation/intermediate/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
+# All staging dbt model changes to Vitally and Gainsight require Monika/Trevor approval
+/dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian-deel @monika-pavlova-deel
+/dbt/models/transformation/staging/gainsight_deel/ @trevor-pahigian-deel @monika-pavlova-deel
 
 
-# All staging dbt model changes to Vitally require Trevor approval
-/dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian-deel
-
-# All staging dbt model changes to Vitally require Trevor approval
-/dbt/models/transformation/staging/gainsight_deel/ @trevor-pahigian-deel
-
-# All dbt model changes to Core require Trevor, Elijah, or Petter's approval
+# All dbt and looker model changes to Core require Trevor, Elijah, or Petter's approval
 /dbt/models/transformation/intermediate/core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
-
 /dbt/models/analytics/marts/core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
+/looker/views/dbt_core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
+/looker/models/deel_core.model.lkml @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
+
 
 # All dbt model changes to Amplitude intermediate tables require Trevor, Elijah or Petter's approval
 /dbt/models/transformation/intermediate/deel_growth/amplitude/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
 
-# All Looker model changes to Core require Trevor, Elijah, or Petter's approval
-/looker/views/dbt_core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
-looker/models/deel_core.model.lkml @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
 
 # All invoice model changes require Trevor, Elijah, or Aaron's approval
 /dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-/dbt/models/transformation/base/base_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
 /dbt/models/analytics/deel_databases/postgres_rds/fact_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
+
+
+# dim_contracts and int_contracts model changes require AE Contracts group approval
+/dbt/models/transformation/intermediate/contracts/int_contracts.sql @trevor-pahigian-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel
+
+
+# All DBT Model changes to int_organization_deelhr_daily require Orest's approval
+/dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql @orest-tokovenko-deel
+
 
 # All Looker view changes to EOR require EOR Data Analytics approval
 /looker/views/dbt_eor/ @letsdeel/eor-data-analytics
+
 
 # Github and Analytics Engineering Standards
 /standards/analytics_engineering/ @trevor-pahigian-deel @elijah-evans-deel
 /standards/github/ @trevor-pahigian-deel @elijah-evans-deel
 
-# dim_contracts and int_contracts model changes require AE Contracts group approval
-/dbt/models/transformation/dbt_contracts/int_contracts.sql @trevor-pahigian-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel
 
-# All ad hoc sql queries require DE approval
-/airflow/dags/sql/adhoc/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel
 
-# All slack notifications / alerts require data-platform approval
-airflow/dags/notifications/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
-
-# All Github Actions changes require DE approval
-/.github @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel
-
-# All DBT Model changes to int_organization_deelhr_daily require Orest's approval
-/dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql @orest-tokovenko-deel
+# All ad hoc sql queries, airflow notifications, and github actions require Data Platform approval
+/airflow/dags/sql/adhoc/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
+/airflow/dags/notifications/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
+/.github @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel

@@ -45,7 +45,7 @@ Adjustment contract_type
 {% enddocs %}
 
 {% docs stg_deel_adjustments__adjustments__date_of_adjustment %}
-""
+"Date provided by user for when the adjustment happened"
 {% enddocs %}
 
 {% docs stg_deel_adjustments__adjustments__description %}

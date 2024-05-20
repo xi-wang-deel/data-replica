@@ -1106,8 +1106,8 @@ explore: rpt_invoice_and_credit_score {
 }
 
 explore: dim_gp_report_template_rows {
-  label: "GP Report Template"
-  view_label: "» GP Report Template"
+  label: "GP Custom Template Payroll Submission"
+  view_label: "» GP Custom Template Payroll Submission"
   description: "Explore with global payroll report CUSTOM template created by client to bulk edit payroll report"
 
   join: dim_payroll_report_columns {

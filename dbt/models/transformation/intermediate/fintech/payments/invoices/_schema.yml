@@ -1,0 +1,326 @@
+version: 2
+
+models:
+  - name: int_invoice_summary_reports
+
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Maksim Kobozev, Invoices Team
+      
+      Table for storing comparison between invoice summary report data from the platform and
+      invoice platform data.
+
+    columns:
+      - name: invoice_summary_report_id
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__invoice_summary_report_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__organization_id") }}
+
+      - name: team_ids
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__team_ids") }}
+
+      - name: file_name
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__file_name") }}
+
+      - name: report_timezone
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__report_timezone") }}
+
+      - name: row_limit
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__row_limit") }}
+
+      - name: num_results
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__num_results") }}
+
+      - name: num_rows
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__num_rows") }}
+
+      - name: query_offset
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__query_offset") }}
+
+      - name: num_invoices
+        description: |
+          {{ doc("int_invoice_summary_reports__num_invoices") }}
+
+      - name: is_all_results_lt_eq_limit
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_all_results_lt_eq_limit") }}
+
+      - name: is_invoice_status_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_invoice_status_filter_used") }}
+
+      - name: is_due_date_range_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_due_date_range_filter_used") }}
+
+      - name: is_processed_date_range_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_processed_date_range_filter_used") }}
+
+      - name: is_paid_date_range_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_paid_date_range_filter_used") }}
+
+      - name: is_issued_date_range_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_issued_date_range_filter_used") }}
+
+      - name: is_contract_oids_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_contract_oids_filter_used") }}
+
+      - name: is_contract_ids_filter_used
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_contract_ids_filter_used") }}
+
+      - name: is_generated_using_custom_field_input
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__is_generated_using_custom_field_input") }}
+
+      - name: is_counts_equal
+        description: |
+          {{ doc("int_invoice_summary_reports__is_counts_equal") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__created_at") }}
+
+      - name: input_due_date_range_from_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_due_date_range_from_at") }}
+
+      - name: input_due_date_range_to_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_due_date_range_to_at") }}
+
+      - name: input_processed_date_range_from_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_processed_date_range_from_at") }}
+
+      - name: input_processed_date_range_to_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_processed_date_range_to_at") }}
+
+      - name: input_paid_date_range_from_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_paid_date_range_from_at") }}
+
+      - name: input_paid_date_range_to_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_paid_date_range_to_at") }}
+
+      - name: input_issued_date_range_from_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_issued_date_range_from_at") }}
+
+      - name: input_issued_date_range_to_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_issued_date_range_to_at") }}
+
+      - name: input_invoice_statuses
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_invoice_statuses") }}
+
+      - name: input_contract_oids
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_contract_oids") }}
+
+      - name: input_contract_ids
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__input_contract_ids") }}
+
+      - name: platform_invoice_ids
+        description: |
+          {{ doc("int_invoice_summary_reports__platform_invoice_ids") }}
+
+  - name: int_invoice_status_history
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      Dev Owner: N/A
+
+      This incremental model calculates an invoice's earliest processing and pending status. 
+
+      The incremental logic finds the new snapshot records since the last insert timestamp in this table.
+
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
+
+version: 2
+
+models:
+  - name: int_hourly_report
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: 
+
+      Intermediate model for hourly report data.
+      These records are line items for invoices
+
+    columns:
+      - name: hourly_report_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__hourly_report_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__invoice_id") }}
+
+      - name: shield_source_invoice_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__shield_source_invoice_id") }}
+
+      - name: shield_source_contract_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__shield_source_contract_id") }}
+
+      - name: reporter_profile_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reporter_profile_id") }}
+
+      - name: reviewer_profile_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reviewer_profile_id") }}
+
+      - name: remover_profile_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__remover_profile_id") }}
+
+      - name: deposit_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deposit_id") }}
+
+      - name: payment_cycle_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__payment_cycle_id") }}
+
+      - name: recurring_report_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__recurring_report_id") }}
+
+      - name: invoice_report_category_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__invoice_report_category_id") }}
+
+      - name: service_report_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__service_report_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__hourly_report__description") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__hourly_report__status") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__hourly_report__currency") }}
+
+      - name: filename
+        description: |
+          {{ doc("stg_deel_public__hourly_report__filename") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_public__hourly_report__title") }}
+
+      - name: review_reason
+        description: |
+          {{ doc("stg_deel_public__hourly_report__review_reason") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__hourly_report__type") }}
+
+      - name: delete_reason
+        description: |
+          {{ doc("stg_deel_public__hourly_report__delete_reason") }}
+
+      - name: bonus_amount
+        description: |
+          {{ doc("stg_deel_public__hourly_report__bonus_amount") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__hourly_report__amount") }}
+
+      - name: total
+        description: |
+          {{ doc("stg_deel_public__hourly_report__total") }}
+
+      - name: deel_commission
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deel_commission") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("int_hourly_report__fx_rate") }}
+
+      - name: total_usd
+        description: |
+          {{ doc("int_hourly_report__total_usd") }}
+
+      - name: is_confirmed
+        description: |
+          {{ doc("stg_deel_public__hourly_report__is_confirmed") }}
+
+      - name: was_amount_edited
+        description: |
+          {{ doc("stg_deel_public__hourly_report__was_amount_edited") }}
+
+      - name: is_custom_category
+        description: |
+          {{ doc("int_hourly_report__is_custom_category") }}
+
+      - name: reported_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reported_at") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__reviewed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__hourly_report__deleted_at") }}
+
+      - name: accounting_integrations_data
+        description: |
+          {{ doc("stg_deel_public__hourly_report__accounting_integrations_data") }}

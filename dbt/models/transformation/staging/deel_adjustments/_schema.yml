@@ -43,7 +43,7 @@ models:
         description: |
           {{ doc("stg_deel_adjustments__adjustments__adjuster_type") }}
 
-      - name: amount
+      - name: adjustment_amount
         description: |
           {{ doc("stg_deel_adjustments__adjustments__amount") }}
 
@@ -55,7 +55,7 @@ models:
         description: |
           {{ doc("stg_deel_adjustments__adjustments__cycle_reference") }}
 
-      - name: date_of_adjustment
+      - name: adjustment_at
         description: |
           {{ doc("stg_deel_adjustments__adjustments__date_of_adjustment") }}
 
@@ -71,7 +71,7 @@ models:
         description: |
           {{ doc("stg_deel_adjustments__adjustments__original_currency") }}
 
-      - name: status
+      - name: adjustment_status
         description: |
           {{ doc("stg_deel_adjustments__adjustments__status") }}
 
@@ -125,7 +125,7 @@ models:
         description: |
           {{ doc("stg_deel_adjustments__categories__active") }}
 
-      - name: label
+      - name: adjustment_category_label
         description: |
           {{ doc("stg_deel_adjustments__categories__label") }}
 
@@ -169,7 +169,7 @@ models:
         description: |
           {{ doc("stg_deel_adjustments__category_groups__id") }}
 
-      - name: label
+      - name: category_group_label
         description: |
           {{ doc("stg_deel_adjustments__category_groups__label") }}
 

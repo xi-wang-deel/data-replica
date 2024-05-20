@@ -13,7 +13,7 @@ with final as (
         -- IDs
         id as category_group_id,
         -- Strings
-        label
+        label as category_group_label
     -- Numerics
     -- Booleans
     -- Dates

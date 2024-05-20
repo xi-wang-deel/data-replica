@@ -1,0 +1,167 @@
+version: 2
+
+models:
+  - name: int_compliance_documents
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering
+      Slack Channel ID: C053J8H89K2
+
+      Dev Owner: N/A
+
+      This table joins all contractor and contract document tables with the contract requirements table.
+
+    columns:
+      - name: file_id
+        description: |
+          {{ doc("int_compliance_documents__file_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: requirement_id
+        description: |
+          {{ doc("int_compliance_documents__requirement_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("int_compliance_documents__contractor_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_compliance_documents__contract_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_compliance_documents__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_compliance_documents__contract_type_main") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("int_compliance_documents__contract_type_group") }}
+
+      - name: file_created_at
+        description: |
+          {{ doc("int_compliance_documents__file_created_at") }}
+
+      - name: title
+        description: |
+          {{ doc("int_compliance_documents__title") }}
+
+      - name: is_optional
+        description: |
+          {{ doc("int_compliance_documents__is_optional") }}
+
+      - name: deel_fillable
+        description: |
+          {{ doc("int_compliance_documents__deel_fillable") }}
+
+      - name: deel_fillable_test_mode_enabled
+        description: |
+          {{ doc("int_compliance_documents__deel_fillable_test_mode_enabled") }}
+
+      - name: can_submit_on_platform
+        description: |
+          {{ doc("int_compliance_documents__can_submit_on_platform") }}
+
+      - name: is_submitted_on_platform
+        description: |
+          {{ doc("int_compliance_documents__is_submitted_on_platform") }}
+
+      - name: state
+        description: |
+          {{ doc("int_compliance_documents__state") }}
+
+      - name: country
+        description: |
+          {{ doc("int_compliance_documents__country") }}
+
+      - name: first_rejection_reason
+        description: |
+          {{ doc("int_compliance_documents__first_rejection_reason") }}
+
+      - name: first_rejection_reason_message
+        description: |
+          {{ doc("int_compliance_documents__first_rejection_reason_message") }}
+
+      - name: type
+        description: |
+          {{ doc("int_compliance_documents__type") }}
+
+  - name: int_profile_document_submissions
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      Slack Channel ID: C05B5SLE8CX
+
+      A table which contains document submissions for eor, client, ic and gp profiles
+
+    columns:
+      - name: profile_document_submissions_id
+        description: |
+          {{ doc("int_profile_document_submissions__profile_document_submissions_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("int_profile_document_submissions__profile_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("int_profile_document_submissions__file_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_profile_document_submissions__profile_type") }}
+
+      - name: profile_created_at
+        description: |
+          {{ doc("int_profile_document_submissions__profile_created_at") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("int_profile_document_submissions__requested_at") }}
+
+      - name: file_type
+        description: |
+          {{ doc("int_profile_document_submissions__file_type") }}
+
+      - name: file_created_at
+        description: |
+          {{ doc("int_profile_document_submissions__file_created_at") }}
+
+  - name: int_contractor_document_requirement_spine
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      DEV Owner: TBD
+
+      Model Description: This model is for storing a contractor compliance document requirement spine for every contractor profile_id.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_contractor_document_requirement_spine__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: int_worker_document_requirements_templates
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      DEV Owner: Rafael Henrique (Documents Team)
+
+      Model Description: This model is for storing the use of the custom documents product.
+
+    columns:
+      - name: worker_document_requirement_id
+        description: |
+          {{ doc("int_worker_document_requirement_templates__worker_document_requirement_id") }}
+        tests:
+          - unique
+          - not_null

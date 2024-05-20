@@ -877,6 +877,81 @@ models:
         description: |
           {{ doc("int_contract_msa__msa_updated_at") }}
 
+      - name: org_country_id
+        description: |
+          {{ doc("int_contracts__org_country_id") }}
+
+      - name: organization_country
+        description: |
+          {{ doc("int_contracts__organization_country") }}
+
+      - name: org_country_common_name
+        description: |
+          {{ doc("int_contracts__org_country_common_name") }}
+
+      - name: org_country_official_name
+        description: |
+          {{ doc("int_contracts__org_country_official_name") }}
+
+      - name: org_country_deel_region
+        description: |
+          {{ doc("int_contracts__org_country_deel_region") }}
+
+      - name: org_country_sub_region
+        description: |
+          {{ doc("int_contracts__org_country_sub_region") }}
+
+      - name: worker_country_id
+        description: |
+          {{ doc("int_contracts__worker_country_id") }}
+
+      - name: worker_country
+        description: |
+          {{ doc("int_contracts__worker_country") }}
+
+      - name: worker_country_common_name
+        description: |
+          {{ doc("int_contracts__worker_country_common_name") }}
+
+      - name: worker_country_official_name
+        description: |
+          {{ doc("int_contracts__worker_country_official_name") }}
+
+      - name: worker_country_deel_region
+        description: |
+          {{ doc("int_contracts__worker_country_deel_region") }}
+
+      - name: worker_country_sub_region
+        description: |
+          {{ doc("int_contracts__worker_country_sub_region") }}
+
+      - name: client_country_id
+        description: |
+          {{ doc("int_contracts__client_country_id") }}
+
+      - name: client_country
+        description: |
+          {{ doc("int_contracts__client_country") }}
+
+      - name: client_deel_region
+        description: |
+          {{ doc("int_contracts__client_deel_region") }}
+
+      - name: client_sub_region
+        description: |
+          {{ doc("int_contracts__client_sub_region") }}
+
+      - name: worker_country_full_name
+        description: |
+          {{ doc("int_contracts__worker_country_full_name") }}
+
+      - name: client_country_full_name
+        description: |
+          {{ doc("int_contracts__client_country_full_name") }}
+
+      - name: org_country_full_name
+        description: |
+          {{ doc("int_contracts__org_country_full_name") }}
 
   - name: int_ic_contract_terminations
     description: |
@@ -1295,6 +1370,7 @@ models:
         description: |
           {{ doc("int_work_statements__next_or_current_effective_date") }}
 
+
   - name: int_variable_compensation_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
@@ -1359,48 +1435,6 @@ models:
       - name: deactivated_at
         description: |
           {{ doc("int_variable_compensation_activity__deactivated_at") }}
-
-  - name: int_hris_termination_step_duration
-    description: |
-      Data Owner: Orest Tokovenko, Platform & HR
-
-      Slack Channel ID: C05B5SLE8CX
-
-      DEV Owner: 
-
-      Staging model showing minutes in step for HRIS terminations
-
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc("int_hris_termination_step_duration_unique_key") }}
-        test:
-          - unique
-          - not_null
-
-      - name: termination_details_id
-        description: |
-          {{ doc("int_hris_termination_step_duration_termination_details_id") }}
-
-      - name: action
-        description: |
-          {{ doc("int_hris_termination_step_duration_action") }}
-
-      - name: is_current_step
-        description: |
-          {{ doc("int_hris_termination_step_duration_is_current_step") }}
-
-      - name: is_final_step
-        description: |
-          {{ doc("int_hris_termination_step_duration_is_final_step") }}
-
-      - name: created_at
-        description: |
-          {{ doc("int_hris_termination_step_duration_created_at") }}
-
-      - name: minutes_in_step
-        description: |
-          {{ doc("int_hris_termination_step_duration_minutes_in_step") }}
 
   - name: int_all_contracts_activation_dates
     description: |
@@ -1979,6 +2013,134 @@ models:
         description: |
           {{ doc("int_contract_terminations__termination_created_at") }}
 
+      - name: ic_termination_initiated_by_profile_id
+        description: |
+          {{ doc("int_ic_contract_terminations__initiated_by_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_ic_contract_terminations__organization_id") }}
+
+      - name: ic_termination_letter_file_id
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_file_id") }}
+
+      - name: ic_termination_letter_id
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_id") }}
+
+      - name: ic_termination_cancel_signature_reason
+        description: |
+          {{ doc("int_ic_contract_terminations__cancel_signature_reason") }}
+
+      - name: ic_termination_frequency
+        description: |
+          {{ doc("int_ic_contract_terminations__frequency") }}
+
+      - name: ic_termination_initiated_by_side
+        description: |
+          {{ doc("int_ic_contract_terminations__initiated_by_side") }}
+
+      - name: ic_is_termination_letter_signed
+        description: |
+          {{ doc("int_ic_contract_terminations__is_termination_letter_signed") }}
+
+      - name: ic_termination_signature_requirement_type
+        description: |
+          {{ doc("int_ic_contract_terminations__signature_requirement_type") }}
+
+      - name: ic_termination_letter_client_signed_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_client_signed_at") }}
+
+      - name: hris_termination_id
+        description: |
+          {{ doc("deel_public_hris_termination_details__id") }}
+
+      - name: hris_termination_profile_id
+        description: |
+          {{ doc("deel_public_hris_termination_details__hris_profile_id") }}
+
+      - name: hris_termination_responsibility_assignee
+        description: |
+          {{ doc("deel_public_hris_termination_details__responsibility_assignee") }}
+
+      - name: hris_termination_is_voluntary
+        description: |
+          {{ doc("deel_public_hris_termination_details__is_voluntary") }}
+
+      - name: hris_termination_additional_details
+        description: |
+          {{ doc("deel_public_hris_termination_details__additional_details") }}
+
+      - name: hris_termination_effective_from
+        description: |
+          {{ doc("deel_public_hris_termination_details__effective_from") }}
+
+      - name: hris_termination_executed_by
+        description: |
+          {{ doc("deel_public_hris_termination_details__executed_by") }}
+
+      - name: hris_termination_status
+        description: |
+          {{ doc("deel_public_hris_termination_details__status") }}
+
+      - name: hris_termination_confirmed_vacation_days_used
+        description: |
+          {{ doc("deel_public_hris_termination_details__confirmed_vacation_days_used") }}
+
+      - name: hris_termination_agent_profile_id
+        description: |
+          {{ doc("deel_public_hris_termination_details__agent_profile_id") }}
+
+      - name: hris_termination_state
+        description: |
+          {{ doc("deel_public_hris_termination_details__state") }}
+
+      - name: hris_termination_payroll_type
+        description: |
+          {{ doc("deel_public_hris_termination_details__payroll_type") }}
+
+      - name: hris_termination_last_date_of_work
+        description: |
+          {{ doc("deel_public_hris_termination_details__last_date_of_work") }}
+
+      - name: hris_termination_desired_end_date
+        description: |
+          {{ doc("deel_public_hris_termination_details__desired_end_date") }}
+
+      - name: hris_termination_confirmed_client_notification
+        description: |
+          {{ doc("deel_public_hris_termination_details__confirmed_client_notification") }}
+
+      - name: hris_termination_icp_profile_id
+        description: |
+          {{ doc("deel_public__hris_termination_requests_prms_icp_profile_id") }}
+
+      - name: hris_termination_total_processing_minutes
+        description:  |
+          {{ doc("int_hris_termination_details__total_processing_minutes") }}
+
+      - name: hris_termination_is_termination_marked_open
+        description: |
+          {{ doc("deel_public__hris_termination_checks_is_termination_marked_open") }}
+
+      - name: hris_termination_is_vacation_days_confirmed_with_client
+        description: |
+          {{ doc("deel_public__hris_termination_checks_is_vacation_days_confirmed_with_client") }}
+
+      - name: hris_termination_is_severance_confirmed_with_icp
+        description: |
+          {{ doc("deel_public__hris_termination_checks_is_severance_confirmed_with_icp") }}
+
+      - name: hris_termination_is_end_date_confirmed_with_client
+        description: |
+          {{ doc("deel_public__hris_termination_checks_is_end_date_confirmed_with_client") }}
+
+      - name: hris_termination_client_confirmed_at
+        description: |
+          {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
+
   - name: int_employment_terms
     description:  |
         Data Owner: AE Contract Team 
@@ -2195,119 +2357,7 @@ models:
       - name: msa_updated_at
         description: |
           {{ doc("int_contract_msa__msa_updated_at") }}
-          
-  - name: int_hris_termination_details
-    description: |
-      Data Owner: 
 
-      DEV Owner: Gadi Maizler
-
-      This model is for storing transformed HRIS and GP termination data.
-
-    columns:
-      - name: termination_id
-        description: |
-          {{ doc("deel_public_hris_termination_details__id") }}
-
-      - name: profile_id
-        description: |
-          {{ doc("deel_public_hris_termination_details__hris_profile_id") }}
-
-      - name: termination_reason_id
-        description: |
-          {{ doc("deel_public_hris_termination_details__hris_termination_reason_id") }}
-
-      - name: responsibility_assignee
-        description: |
-          {{ doc("deel_public_hris_termination_details__responsibility_assignee") }}
-
-      - name: is_voluntary
-        description: |
-          {{ doc("deel_public_hris_termination_details__is_voluntary") }}
-
-      - name: additional_details
-        description: |
-          {{ doc("deel_public_hris_termination_details__additional_details") }}
-
-      - name: effective_from
-        description: |
-          {{ doc("deel_public_hris_termination_details__effective_from") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_public_hris_termination_details__creation_date") }}
-
-      - name: executed_by
-        description: |
-          {{ doc("deel_public_hris_termination_details__executed_by") }}
-
-      - name: status
-        description: |
-          {{ doc("deel_public_hris_termination_details__status") }}
-
-      - name: type
-        description: |
-          {{ doc("deel_public_hris_termination_details__type") }}
-
-      - name: contract_id
-        description: |
-          {{ doc("deel_public_hris_termination_details__contract_id") }}
-
-      - name: confirmed_vacation_days_used
-        description: |
-          {{ doc("deel_public_hris_termination_details__confirmed_vacation_days_used") }}
-
-      - name: agent_profile_id
-        description: |
-          {{ doc("deel_public_hris_termination_details__agent_profile_id") }}
-
-      - name: state
-        description: |
-          {{ doc("deel_public_hris_termination_details__state") }}
-
-      - name: payroll_type
-        description: |
-          {{ doc("deel_public_hris_termination_details__payroll_type") }}
-
-      - name: last_date_of_work
-        description: |
-          {{ doc("deel_public_hris_termination_details__last_date_of_work") }}
-
-      - name: desired_end_date
-        description: |
-          {{ doc("deel_public_hris_termination_details__desired_end_date") }}
-
-      - name: confirmed_client_notification
-        description: |
-          {{ doc("deel_public_hris_termination_details__confirmed_client_notification") }}
-
-      - name: icp_profile_id
-        description: |
-          {{ doc("deel_public__hris_termination_requests_prms_icp_profile_id") }}
-
-      - name: total_processing_minutes
-        description: "Total processing time in minutes for that termination"
-
-      - name: is_termination_marked_open
-        description: |
-          {{ doc("deel_public__hris_termination_checks_is_termination_marked_open") }}
-
-      - name: is_vacation_days_confirmed_with_client
-        description: |
-          {{ doc("deel_public__hris_termination_checks_is_vacation_days_confirmed_with_client") }}
-
-      - name: is_severance_confirmed_with_icp
-        description: |
-          {{ doc("deel_public__hris_termination_checks_is_severance_confirmed_with_icp") }}
-
-      - name: is_end_date_confirmed_with_client
-        description: |
-          {{ doc("deel_public__hris_termination_checks_is_end_date_confirmed_with_client") }}
-
-      - name: client_confirmed_at
-        description: |
-          {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
-          
   - name: int_fake_contracts
     description:  |
         Data Owner: Mikael Alafriz, EOR

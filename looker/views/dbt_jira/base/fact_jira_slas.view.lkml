@@ -97,6 +97,18 @@ view: fact_jira_slas {
     description: "Indicates if SLA is currently paused"
   }
 
+  dimension: is_sla_first_occurrence {
+    type: yesno
+    sql: ${TABLE}.is_sla_first_occurrence;;
+    description: "Indicates the SLA first iteration in case the SLA can be retriggered several times"
+  }
+
+  dimension: is_sla_last_occurrence {
+    type: yesno
+    sql: ${TABLE}.is_sla_last_occurrence;;
+    description: "Indicates the SLA last iteration in case the SLA can be retriggered several times"
+  }
+
 
   dimension_group: sla_start_time{
     type: time
@@ -136,6 +148,7 @@ view: fact_jira_slas {
       hour,
       hour_of_day,
       date,
+      day_of_week,
       week,
       month,
       quarter,
