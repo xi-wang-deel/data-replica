@@ -10,8 +10,11 @@
   )
 }}
 
-{% set statuses = ['IN_REVIEW',	'AWAITING_DOCUMENTS', 'APPLICATION_PREPARATION',
-    'DOCUMENT_REVIEW', 'AWAITING_APPLICANT', 'NEW', 'ELIGIBLE', 'AWAITING_INFORMATION', 'LOCAL_PROCEDURES', 'WITH_AUTHORITIES'] %}
+{% set statuses = dbt_utils.get_column_values(
+        table=ref('int_deel_mobility__process_stage_duration'),
+        column='process_status_name',
+        where="is_last_stage = false"
+) %}
 
 with status_duration as (
     select
@@ -51,16 +54,9 @@ final as (
         contains(lower(status.process_status_kind), 'final') as is_closed,
 
         -- process status duration data
-        status_duration.minutes_in_in_review,
-        status_duration.minutes_in_awaiting_documents,
-        status_duration.minutes_in_application_preparation,
-        status_duration.minutes_in_document_review,
-        status_duration.minutes_in_awaiting_applicant,
-        status_duration.minutes_in_new,
-        status_duration.minutes_in_eligible,
-        status_duration.minutes_in_awaiting_information,
-        status_duration.minutes_in_local_procedures,
-        status_duration.minutes_in_with_authorities,
+        {% for status in statuses %}
+            status_duration.minutes_in_{{ status }},
+        {% endfor %}
 
         -- dates & times
         process.expected_completion_date,

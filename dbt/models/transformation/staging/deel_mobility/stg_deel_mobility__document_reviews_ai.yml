@@ -1,0 +1,47 @@
+version: 2
+
+models:
+
+  - name: stg_deel_mobility__document_reviews_ai
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Zohaib Khan
+        
+        Table with the data on the reviews that were done by AI for Document Reviews
+
+    columns:
+      - name: document_id
+        description: |
+          {{ doc("stg_deel_mobility__documents__document_id") }}
+
+      - name: document_review_ai_id
+        description: |
+          {{ doc("stg_deel_mobility__document_reviews_ai__document_review_ai_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_mobility__document_reviews_ai__rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_mobility__document_reviews_ai__status") }}
+
+      - name: updated_by_public_profile_id
+        description: |
+          {{ doc("stg_deel_mobility__document_reviews_ai__updated_by") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__document_reviews_ai__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__document_reviews_ai__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__document_reviews_ai___fivetran_synced") }}

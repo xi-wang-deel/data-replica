@@ -26,6 +26,7 @@ with final as (
         status,
         closure_reason_type,
         closure_note,
+        origin,
 
 
         -- Numerics

@@ -1447,4 +1447,66 @@ timestamp for record last update
 ""
 {% enddocs %}
 
+ # stg_deel_mobility__document_reviews_ai
+
+{% docs stg_deel_mobility__document_reviews_ai__document_review_ai_id %}
+unique id for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai__rejection_reason %}
+reason for document review rejection
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai__status %}
+status of the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai__updated_by %}
+public profile id of the user who updated the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai__updated_at %}
+timestamp for last record update
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai___fivetran_synced %}
+""
+{% enddocs %}
+
+# stg_deel_mobility__document_reviews_ai_attempt
+
+{% docs stg_deel_mobility__document_reviews_ai_attempt__document_review_ai_attempt_id %}
+unique id for the record
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai_attempt__s3_files_id %}
+unique id for the file in the be
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai_attempt__data %}
+additional information about the attempt
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai_attempt__is_approved_by_ai %}
+boolean for the attempt result
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai_attempt__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai_attempt__updated_at %}
+timestamp for last record update
+{% enddocs %}
+
+{% docs stg_deel_mobility__document_reviews_ai_attempt___fivetran_synced %}
+""
+{% enddocs %}
+
+
+
 
