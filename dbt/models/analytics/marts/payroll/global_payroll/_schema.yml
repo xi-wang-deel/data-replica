@@ -880,6 +880,14 @@ models:
         description: |
           {{ doc("dim_gp_pricing__created_at") }}
 
+      - name: creator_name
+        description: |
+          {{ doc("dim_gp_pricing__creator_name") }}
+      
+      - name: creator_email
+        description: |
+          {{ doc("dim_gp_pricing__creator_email") }}
+
   - name: dim_gp_report_template_rows
     description:  |
         Data Owner: Joao Ducatti, Payroll
