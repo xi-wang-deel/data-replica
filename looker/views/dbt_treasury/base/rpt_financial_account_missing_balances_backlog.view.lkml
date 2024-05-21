@@ -60,14 +60,29 @@ view: rpt_financial_account_missing_balances_backlog {
     description: "describes when balance was added relative to the actual date of occurrence"
   }
 
+  dimension: balance_creation_status_agg {
+    type: string
+    sql: ${TABLE}.balance_creation_status_agg ;;
+    description: "describes when balance was added relative to the actual date of occurrence"
+  }
+
   dimension: is_eom {
     type: yesno
     sql: ${TABLE}.is_eom ;;
     description: "boolean, is ref_date end-of-month"
   }
 
-  dimension: ref_date {
-    type: date
+  dimension_group: ref {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.ref_date ;;
     description: "Reference date for how many missing balances existed in the date."
   }
