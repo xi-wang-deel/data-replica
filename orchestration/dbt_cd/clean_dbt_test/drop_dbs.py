@@ -1,4 +1,4 @@
-from utils import make_request
+from github_utils import make_request
 from snowflake_utils import snowflake_connection
 from secrets import COMMIT_SHA, GITHUB_AUTH_TOKEN, PROD_DBS
 

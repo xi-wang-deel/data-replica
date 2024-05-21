@@ -1,0 +1,51 @@
+import sys
+from typing import Collection, Dict
+from typing_extensions import TypeAlias
+from utils.config_lint import get_config_yaml, get_script_directory, validate_configs
+
+
+JsonType: TypeAlias = Dict[str, Collection[str]]
+
+relative_path = 'airflow/dags/dbt_dags/dbt_dynamic_dags/config.yaml'
+
+
+def define_schema() -> JsonType:
+    """
+    Defining and returning a JSON schema for validating the structure of alert configuration data
+    """
+    return {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string"},
+                "owner": {"type": "string"},
+                "schedule_interval": {"type": "string"},
+                "dbt_models_tags": {"type": "string"},
+                "description": {"type": "string"},
+                "sla_miss_callback": {"type": "boolean"},
+                "connector_id": {"type": "string"},
+            },
+            "required": [
+                "name",
+                "owner",
+                "schedule_interval",
+                "dbt_models_tags",
+                "description",
+            ],
+            "additionalProperties": False,
+        },
+    }
+
+
+def main() -> None:
+    yaml_path = get_script_directory(relative_path=relative_path)
+    configs = get_config_yaml(yaml_path)
+    schema = define_schema()
+    valid = validate_configs(configs, schema)
+    if not valid:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

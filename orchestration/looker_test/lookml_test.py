@@ -6,7 +6,7 @@ import looker_sdk
 from looker_sdk import models
 from termcolor import colored
 
-from utils import BColors, get_pr_files, exe_cmd
+from github_utils import BColors, get_pr_files, exe_cmd
 from secrets import (
     SOURCE_BRANCH,
     PR_NUMBER,

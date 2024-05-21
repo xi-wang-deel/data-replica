@@ -15,7 +15,7 @@ import subprocess
 import yaml
 
 
-DAG_PREFIX = "dbt_"
+DAG_PREFIX = "dbt"
 current_dir = os.path.dirname(os.path.abspath(__file__))
 abs_config_path = os.path.join(current_dir, 'config.yaml')
 current_dag_id = get_parsing_context().dag_id

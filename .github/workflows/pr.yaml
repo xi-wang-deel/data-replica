@@ -176,6 +176,21 @@ jobs:
             echo "No changes in slack_alerts_config.yaml. Exiting..."
           fi
 
+      - name: validate dbt dynamic config
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          DBT_CONFIG: "airflow/dags/dbt_dags/dbt_dynamic_dags/config.yaml"
+          GITHUB_WORKSPACE: ${{ github.workspace }}
+        run: |
+          export PYTHONPATH=./orchestration
+          if [[ $CHANGED_FILES[[@]] =~ $ALERTS_CONFIG ]]
+          then
+            uv pip install -r orchestration/dbt_dynamic_lint/requirements.txt
+            python3 orchestration/dbt_dynamic_lint/config_lint.py
+          else
+            echo "No changes in dbt_dynamic_dags/config.yaml. Exiting..."
+          fi
+
       - name: dbt test
         env:
           PYTHONPATH: ${{ github.workspace }}/orchestration
