@@ -1106,3 +1106,57 @@ models:
       - name: document_created_at
         description: |
           {{ doc("deel_mobility_process_document_submissions__document_created_at") }}
+
+  - name: deel_mobility_ai_document_reviews
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Zohaib Khan, Mobility Team
+        
+        Table containing data on the Document Reviews Performed by the AI
+
+    columns:
+      - name: document_id
+        description: |
+          {{ doc("deel_mobility_ai_document_reviews__document_id") }}
+
+      - name: document_review_ai_id
+        description: |
+          {{ doc("deel_mobility_ai_document_reviews__document_review_ai_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: updated_by_id
+        description: |
+          {{ doc("deel_mobility_ai_document_reviews__updated_by_id") }}
+
+      - name: ai_result
+        description: |
+          {{ doc("deel_mobility_ai_document_reviews__ai_result") }}
+
+      - name: number_of_attempts
+        description: |
+          {{ doc("deel_mobility_ai_document_reviews__number_of_attempts") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_mobility_ai_document_reviews__rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_ai_document_reviews__status") }}
+
+      - name: was_approved_by_ai
+        description: |
+          {{ doc("deel_mobility_ai_document_reviews__was_approved_by_ai") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_ai_document_reviews__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_ai_document_reviews__updated_at") }}
+
+

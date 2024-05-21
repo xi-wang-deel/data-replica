@@ -412,6 +412,34 @@ Free text information of what product features misses led to loss of an opportun
 Identifier of the Global Payroll AE for the opportunity
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__ai_notes_closed_lost_reason_category %}
+Reason Category based on AI Notes from Gong call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_closed_lost_summary %}
+Closed lost summary based on AI Notes from Gong call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_competitor %}
+Competitor based on AI Notes from Gong call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_pricing_specifics %}
+Pricing specifics
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_prospects_pain_points %}
+Prospect pain points based on AI Notes from Gong call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_existing_systems %}
+Customer's existing systems based on AI Notes from Gong call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__payspace_sale_type %}
+Type of sale classified by PaySpace
+{% enddocs %}
+
 # stg_salesforce_deel__users_daily
 
 {% docs stg_salesforce_deel_users_daily__user_id %}

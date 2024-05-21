@@ -487,6 +487,41 @@ view: fact_contracts {
       description: "Client email when sending invitation"
     }
 
+    dimension: client_country_id {
+      group_label: "Client"
+      type: number
+      sql: ${TABLE}.client_country_id ;;
+      description: "Numeric ID of the client country"
+    }
+
+    dimension: client_country {
+      group_label: "Client"
+      type: string
+      sql: ${TABLE}.client_country ;;
+      description: "2 letter client country code"
+    }
+
+    dimension: client_country_full_name {
+      group_label: "Client"
+      type: string
+      sql: ${TABLE}.client_country_full_name ;;
+      description: "Full name of the client country"
+    }
+
+    dimension: client_deel_region {
+      group_label: "Client"
+      type: string
+      sql: ${TABLE}.client_deel_region ;;
+      description: "Region the client country is in, as defined by the RevOps team"
+    }
+
+    dimension: client_sub_region {
+      group_label: "Client"
+      type: string
+      sql: ${TABLE}.client_sub_region ;;
+      description: "Sub-region the client country is in, as defined by the RevOps team"
+    }
+
     dimension_group: ic_client_invited_at {
       group_label: "Contract Info"
       type: time
@@ -1003,13 +1038,6 @@ view: fact_contracts {
     description: "The country of the client company"
   }
 
-  dimension: client_country {
-    group_label: "Client"
-    type: string
-    sql: ${TABLE}.client_country ;;
-    description: "The user's country"
-  }
-
   dimension_group: client_created_at {
     group_label: "Client"
     type: time
@@ -1131,7 +1159,49 @@ view: fact_contracts {
     group_label: "Worker"
     type: string
     sql: ${TABLE}.worker_country ;;
-    description: "The user's country"
+    description: "2 letter worker country code"
+  }
+
+  dimension: worker_country_id {
+    group_label: "Worker"
+    type: number
+    sql: ${TABLE}.worker_country_id ;;
+    description: "Numeric ID of the worker country"
+  }
+
+  dimension: worker_country_full_name {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_country_full_name ;;
+    description: "Full name of the worker country"
+  }
+
+  dimension: worker_country_common_name {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_country_common_name ;;
+    description: "Common name of the worker country"
+  }
+
+  dimension: worker_country_deel_region {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_country_deel_region ;;
+    description: "Region the worker country is in, as defined by the RevOps team"
+  }
+
+  dimension: worker_country_sub_region {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_country_sub_region ;;
+    description: "Sub-region the worker country is in, as defined by the RevOps team"
+  }
+
+  dimension: worker_country_official_name {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_country_official_name ;;
+    description: "Official name of the worker country"
   }
 
   dimension_group: worker_created_at {
@@ -1492,6 +1562,55 @@ view: fact_contracts {
     type: string
     sql: ${TABLE}.legal_entity_country_code ;;
     description: "Country code of the legal entity of the organization with the most active contracts"
+  }
+
+  dimension: org_country_id {
+    group_label: "Organization"
+    type: number
+    sql: ${TABLE}.org_country_id ;;
+    description: "Numeric ID of the org country"
+  }
+
+  dimension: organization_country {
+    group_label: "Organization"
+    type: number
+    sql: ${TABLE}.organization_country ;;
+    description: "2 letter org country code"
+  }
+
+  dimension: org_country_full_name {
+    group_label: "Organization"
+    type: string
+    sql: ${TABLE}.org_country_full_name ;;
+    description: "Full name of the org country"
+  }
+
+  dimension: org_country_common_name {
+    group_label: "Organization"
+    type: string
+    sql: ${TABLE}.org_country_common_name ;;
+    description: "Common name of the org country"
+  }
+
+  dimension: org_country_official_name {
+    group_label: "Organization"
+    type: string
+    sql: ${TABLE}.org_country_official_name ;;
+    description: "Official name of the org country"
+  }
+
+  dimension: org_country_deel_region {
+    group_label: "Organization"
+    type: string
+    sql: ${TABLE}.org_country_deel_region ;;
+    description: "Region the org country is in, as defined by the RevOps team"
+  }
+
+  dimension: org_country_sub_region {
+    group_label: "Organization"
+    type: string
+    sql: ${TABLE}.org_country_sub_region ;;
+    description: "Sub-region the org country is in, as defined by the RevOps team"
   }
 
   dimension: termination_description {

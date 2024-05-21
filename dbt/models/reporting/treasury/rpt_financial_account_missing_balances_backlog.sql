@@ -14,6 +14,7 @@ base_missing_balance as (
         financial_account_id,
         balance_id,
         balance_creation_status,
+        balance_creation_status_agg,
         balance_at,
         balance_created_at
     from {{ ref('fact_treasury_missing_balances') }}
@@ -28,6 +29,7 @@ final as (
 
         -- Strings
         mb.balance_creation_status,
+        mb.balance_creation_status_agg,
 
         -- Numerics
         -- Booleans

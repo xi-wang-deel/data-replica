@@ -25,6 +25,7 @@ with final as (
         cases.is_onboarding,
         cases.closure_reason_type,
         cases.closure_note,
+        cases.origin,
 
         -- new case data
         coalesce(cases.new_case_id is not null, false) as has_new_case,

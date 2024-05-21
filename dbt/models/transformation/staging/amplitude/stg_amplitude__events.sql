@@ -19,6 +19,7 @@ final as (
         amplitude_id,
         device_id,
         session_id,
+        event_properties['profile_uuid'] as profile_uuid,
         event_properties['profile_id'] as profile_id,
         user_properties['CONTRACTOR'] as contractor_profile_uuid,
         user_properties['CLIENT'] as client_profile_uuid,
@@ -30,6 +31,7 @@ final as (
         -- replace(user_id, '@', '') as user_id,
         user_id as user_uuid,
         replace(user_properties['deel_user_id'], '@') as user_id,
+        user_properties['organization_uuid'] as organization_uuid,
 
         -- Strings
         country,
