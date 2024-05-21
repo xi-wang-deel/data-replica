@@ -27,6 +27,22 @@ with fake_org_definition as ( -- todo: check if this field is still utilized and
         and count(distinct to_char(fact_revenues_base.revenue_date, 'YYYY-MM')) = 1
 ),
 
+-- TODO: delete lines after new NavBar release EoQ2 2024
+----
+top_nav_orgs as (
+    select distinct organization_id
+    from {{ ref('top_nav_orgs_20240313') }}
+),
+
+amplitude_orgs as (
+    select distinct organization_id
+    from {{ ref('int_amplitude_events') }}
+    where
+        feature = 'Navigation - New'
+        and event_at >= '2024-02-01'
+),
+----
+
 organization_saas_revenue_latest_6months as ( -- saas revenue in usd generated in past 6 months requested by Shuo
     select
         organization_id,
@@ -424,6 +440,13 @@ final as (
         ppm.count_gp_entities_milestone_due_today,
         ppm.count_gp_entities_milestone_overdue,
 
+
+        -- TODO: delete lines after new NavBar release EoQ2 2024
+        ----
+        iff(top_nav_orgs.organization_id is null, false, true) as was_seed_organization_used_in_survey,
+        iff(amplitude_orgs.organization_id is null, false, true) as was_amplitude_organization_used_in_survey,
+        ----
+
         -- Booleans - Credit Control
         base_organization.is_contractor_payout_blocked,
         base_organization.is_deposit_refund_blocked,
@@ -507,6 +530,13 @@ final as (
             on base_organization.organization_id = oo.organization_id
         left join payroll_payment_milestones as ppm
             on base_organization.organization_id = ppm.organization_id
+        -- TODO: delete lines after new NavBar release EoQ2 2024
+        ----
+        left join top_nav_orgs
+            on base_organization.organization_id = top_nav_orgs.organization_id
+        left join amplitude_orgs
+            on base_organization.organization_id = amplitude_orgs.organization_id
+----
 )
 
 select *
