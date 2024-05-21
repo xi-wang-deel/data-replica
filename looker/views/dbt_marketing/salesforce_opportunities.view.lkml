@@ -401,6 +401,54 @@ view: salesforce_opportunities {
     sql: ${TABLE}."PARTNER_LEAD_SOURCE" ;;
   }
 
+  dimension: ai_notes_closed_lost_reason_category {
+    group_label: "Loss Reason/Details"
+    description: "AI notes about loss reason"
+    type: string
+    sql: ${TABLE}."AI_NOTES_CLOSED_LOST_REASON_CATEGORY" ;;
+  }
+
+  dimension: ai_notes_closed_lost_summary {
+    group_label: "Loss Reason/Details"
+    description: "AI notes about loss reason"
+    type: string
+    sql: ${TABLE}."AI_NOTES_CLOSED_LOST_SUMMARY" ;;
+  }
+
+  dimension: ai_notes_competitor {
+    group_label: "Loss Reason/Details"
+    description: "AI notes about loss reason"
+    type: string
+    sql: ${TABLE}."AI_NOTES_COMPETITOR" ;;
+  }
+
+  dimension: ai_notes_pricing_specifics {
+    group_label: "Loss Reason/Details"
+    description: "AI notes about loss reason"
+    type: string
+    sql: ${TABLE}."AI_NOTES_PRICING_SPECIFICS" ;;
+  }
+
+  dimension: ai_notes_prospects_pain_points {
+    group_label: "Loss Reason/Details"
+    description: "AI notes about loss reason"
+    type: string
+    sql: ${TABLE}."AI_NOTES_PROSPECTS_PAIN_POINTS" ;;
+  }
+
+  dimension: ai_notes_existing_systems {
+    group_label: "Loss Reason/Details"
+    description: "AI notes about loss reason"
+    type: string
+    sql: ${TABLE}."AI_NOTES_EXISTING_SYSTEMS" ;;
+  }
+
+  dimension: payspace_sale_type {
+    group_label: "Source / Category"
+    type: string
+    sql: ${TABLE}."PAYSPACE_SALE_TYPE" ;;
+  }
+
   dimension: lost_reason {
     group_label: "Loss Reason/Details"
     type: string
