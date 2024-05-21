@@ -6,7 +6,7 @@ packages:
     version: 0.10.0
 
   - package: get-select/dbt_snowflake_monitoring
-    version: 4.5.1
+    version: [">=5.0.0", "<6.0.0"] # We'll never make a breaking change without creating a new major 
 
   - package: brooklyn-data/dbt_artifacts
     version: 2.1.1
