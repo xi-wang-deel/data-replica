@@ -168,6 +168,14 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Count unique organizations."
   }
 
+  measure: count_organizations_adopted_connectivity {
+    type: count_distinct
+    filters: [has_active_connectivity_usage: "yes"]
+    sql: ${organization_id} ;;
+    drill_fields: [detail*]
+    description: "Count unique organizations with connectivity product usage."
+  }
+
   measure: count_organizations_adopted_deel_built_integrations {
     type: count_distinct
     sql: ${organization_id} ;;

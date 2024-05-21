@@ -111,6 +111,12 @@ view: fact_api_org_monthly_activity {
 
 #{
 
+  measure: count_organization {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "count unique organizations"
+  }
+
   measure: count_active_using_api_organization {
     type: count_distinct
     filters: [is_org_actively_using_api: "yes"]
