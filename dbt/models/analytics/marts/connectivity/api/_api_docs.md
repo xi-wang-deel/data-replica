@@ -4,7 +4,7 @@
 **Data Owner**: Kadir Senkaya, Connectivity & Fintech  
 **Slack Channel ID**: C05BE04PLTF  
 **Dev Owner**: Dmytro Soliannyk, API  
-**Model description**: This table returns active months organizations using API. One row per organization_id per month.  
+**Model description**: This table returns active months of organizations using API. One row per organization_id per month.  
 Active implies that organization is actively using Deel API or has a webhook subscription in a given month.
 {% enddocs %}
 

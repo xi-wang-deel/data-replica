@@ -13,7 +13,9 @@ with active_orgs_monthly as (
         organization_id,
         date as activity_month
     from {{ ref('int_organization_contracts_monthly') }}
-    where contracts_active > 0
+    where
+        contracts_active > 0
+        and (organization_id is not null and organization_id != 'no_organization_attributed')
 
 ),
 
@@ -98,23 +100,25 @@ connectivity_activity as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['connectivity_activity.activity_month', 'connectivity_activity.organization_id']) }} as pk,
-        connectivity_activity.organization_id,
+        {{ dbt_utils.generate_surrogate_key(['active_orgs_monthly.activity_month', 'active_orgs_monthly.organization_id']) }} as pk,
+        active_orgs_monthly.organization_id,
+        active_orgs_monthly.activity_month,
         connectivity_activity.product_name,
         connectivity_activity.product_category,
         connectivity_activity.product_segment,
         connectivity_activity.number_of_products_used,
-        true as has_active_connectivity_usage,
+        iff(connectivity_activity.organization_id is not null and connectivity_activity.activity_month is not null, true, false)
+            as has_active_connectivity_usage,
         connectivity_activity.has_active_api_usage,
         connectivity_activity.has_active_deel_integration,
-        connectivity_activity.has_active_partner_integration,
-        connectivity_activity.activity_month
+        connectivity_activity.has_active_partner_integration
 
-    from connectivity_activity
-        inner join active_orgs_monthly
+    from active_orgs_monthly
+        left join connectivity_activity  /* left joining to get all orgs with active contract as the denominator of adoption metric,
+                                            will be changed when required upstream models are created */
             on
-                connectivity_activity.organization_id = active_orgs_monthly.organization_id
-                and connectivity_activity.activity_month = active_orgs_monthly.activity_month
+                active_orgs_monthly.organization_id = connectivity_activity.organization_id
+                and active_orgs_monthly.activity_month = connectivity_activity.activity_month
 
 )
 
