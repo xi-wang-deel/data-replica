@@ -4,7 +4,7 @@ import logging
 import boto3
 from snowflake_utils import snowflake_connection, create_empty_dbs
 from dbt_utils import set_db_env_variables
-from utils import get_pr_files, exe_cmd
+from github_utils import get_pr_files, exe_cmd
 from secrets import PR_NUMBER, PROD_DBS
 
 logging.basicConfig(

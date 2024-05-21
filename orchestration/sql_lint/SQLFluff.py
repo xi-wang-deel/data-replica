@@ -1,7 +1,7 @@
 import logging
 
 from dbt_utils import update_dbt_profile
-from utils import get_pr_files
+from github_utils import get_pr_files
 from secrets import PR_NUMBER
 
 

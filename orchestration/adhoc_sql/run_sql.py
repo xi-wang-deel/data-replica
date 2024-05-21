@@ -6,7 +6,7 @@ from typing import List
 from dataclasses import dataclass
 
 
-from utils import get_pr_files
+from github_utils import get_pr_files
 from snowflake_utils import snowflake_connection, clone_db_for_pull_request
 from secrets import (
     SCRIPT_PATH,
