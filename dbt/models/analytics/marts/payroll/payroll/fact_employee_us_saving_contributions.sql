@@ -12,6 +12,7 @@ with items as (
     select
         iprc.legal_entity_id,
         pit.item_type,
+        pit.input_unit_of_measure,
         iprc.payroll_report_column_id as input_payroll_report_column_id,
         oprc.payroll_report_column_id as output_payroll_report_column_id,
         col_input.payroll_report_column_id as input_column_id,
@@ -78,6 +79,7 @@ group_by as (
         e.contract_oid,
         ja.employment_payroll_event_id,
         ja.item_type,
+        ja.input_unit_of_measure,
         ja.label,
         ja.input_payroll_report_column_id,
         ja.input_value,

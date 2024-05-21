@@ -1598,6 +1598,10 @@ Input value
 Item template type
 {% enddocs %}
 
+{% docs fact_employee_us_saving_contributions__input_unit_of_measure %}
+input unit of measure, e.g, currency or percentage
+{% enddocs %}
+
 {% docs fact_employee_us_saving_contributions__input_payroll_report_column_id %}
 Input payroll report column id
 {% enddocs %}

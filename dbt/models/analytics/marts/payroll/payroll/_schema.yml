@@ -2150,6 +2150,10 @@ models:
       - name: item_type
         description: |
           {{ doc("fact_employee_us_saving_contributions__item_type") }}
+      
+      - name: input_unit_of_measure
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__input_unit_of_measure") }}
 
       - name: label
         description: |
