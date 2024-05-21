@@ -274,14 +274,55 @@ base_cards as (
             on c.card_transaction_id = t.card_transaction_id
 ),
 
-base_repayments as (
+repayments_fees as (
     select
         r.repayment_id,
         r.advance_id,
-        sum(f.value::float) as repayment_fee_usd
+        sum(f.value::float) as repayment_fee
     from {{ ref('stg_deel_public__repayments') }} as r,
         lateral flatten(input => exchange_fees:fees) as f
     group by all
+),
+
+repayment_rates as (
+    select
+        ft.repayment_id,
+        ft.transaction_currency,
+        ft.transaction_type,
+        pr.currency_rates
+    from {{ ref('fact_transactions') }} as ft
+        inner join {{ ref('stg_deel_public__repayments') }} as pr
+            on ft.repayment_id = pr.repayment_id
+    where
+        -- repayment rates are only applicable for the contract -206, that has the FX transactions
+        ft.contract_id = -206
+        and ft.transaction_type = 'pay_out'
+),
+
+base_repayment_rates as (
+    select
+        r.repayment_id,
+        r.transaction_type,
+        r.transaction_currency,
+        f.value::string as fx_rate
+    from repayment_rates as r,
+        lateral flatten(input => parse_json(r.currency_rates):rates) as f
+    where
+        f.key = r.transaction_currency
+),
+
+coalesce_repayments as (
+    select
+        advance_id,
+        repayment_id
+    from {{ ref('fact_transactions') }}
+    where
+        advance_id is not null
+        and repayment_id is not null
+    group by all
+    qualify
+    /* only 1 case where a repayment_id has 2 advance_id, this needs to be fixed */
+        count(*) over (partition by repayment_id) = 1
 ),
 
 base_refunds as (
@@ -303,9 +344,8 @@ base_contractors_balance as (
         -- IDs
         cb.transaction_id,
         cb.profile_id,
-        ft.advance_id,
         ft.contract_id,
-        coalesce(ft.advance_id, rp.advance_id) as advance_id_coalesce,
+        coalesce(ft.advance_id, cr.advance_id) as advance_id,
         ft.repayment_id,
         fi.invoice_id,
         fi.parent_invoice_id,
@@ -327,7 +367,6 @@ base_contractors_balance as (
         end as negative_local_currency_balance_occurrence_counter,
         cb.consecutively_negative_balance_in_days,
         datediff('day', dp.profile_blocked_at, current_timestamp()) as blocked_for_days,
-        rp.repayment_fee_usd,
         -- Booleans
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at desc) = 1) as is_current_balance,
         row_number()
@@ -353,8 +392,8 @@ base_contractors_balance as (
             on cb.profile_id = ac.contractor_profile_id
         left join {{ ref('fact_transactions') }} as ft
             on cb.transaction_id = ft.transaction_id
-        left join base_repayments as rp
-            on ft.repayment_id = rp.repayment_id
+        left join coalesce_repayments as cr
+            on ft.repayment_id = cr.repayment_id
         left join {{ ref('fact_invoices') }} as fi
             on
                 cb.transaction_id = fi.contractor_tx_id
@@ -363,42 +402,47 @@ base_contractors_balance as (
 
 base_deel_advance as (
     select
-        bt.transaction_id,
-        iff(
-            bt.advance_id is not null,
-            sum(bt.amount_usd) over (partition by bt.advance_id, bt.transaction_type),
-            null
-        ) as total_advance_amount_usd,
-        iff(
-            bt.advance_id is null and bt.transaction_type = 'pay_out',
-            sum(bt.amount_usd) over (partition by bt.advance_id_coalesce, bt.contract_id, bt.transaction_type),
-            null
-        ) as total_repayment_amount_usd,
-        abs(iff(bt.transaction_type = 'pay_in', total_advance_amount_usd - da.advance_amount, null)) as payin_reconciliation,
-        abs(iff(bt.transaction_type = 'pay_out', total_advance_amount_usd + da.repayment_amount, null)) as payout_reconciliation,
-        abs(
-            iff(bt.advance_id is null and bt.transaction_type = 'pay_in', bt.amount_usd - da.advance_amount - coalesce(da.discount_amount, 0), null)
-        ) as payin_null_advance_reconciliation,
-        abs(
-            iff(
-                bt.advance_id is null and bt.transaction_type = 'pay_out',
-                total_repayment_amount_usd + coalesce(da.repayment_amount, 0) + coalesce(bt.repayment_fee_usd, 0),
-                null
-            )
-        ) as payout_null_advance_reconciliation,
+        cb.transaction_id,
+        cb.advance_id,
+        iff(ft.advance_id is null, coalesce(rf.repayment_fee, 0), 0) as advance_repayment_fee,
         case
-            when bt.advance_id is not null and bt.transaction_type = 'pay_in' then payin_reconciliation < 1
-            when bt.advance_id is not null and bt.transaction_type = 'pay_out' then payout_reconciliation < 1
-            when bt.advance_id is null and bt.transaction_type = 'pay_in' then payin_null_advance_reconciliation < 1
-            when bt.advance_id is null and bt.transaction_type = 'pay_out' then payout_null_advance_reconciliation < 1
-        end as is_amount_consistent,
-        bt.transaction_type = 'pay_out' and bt.transaction_currency != 'USD' as is_payout_non_usd
+        -- for each combination of transaction_type and contract_id the calculation to match is_amount_consistent is different
+            when cb.transaction_type = 'pay_in' and cb.contract_id = -206 then 1
+            when cb.transaction_type = 'pay_in' and cb.contract_id = -210 then 2
+            when cb.transaction_type = 'pay_out' and cb.contract_id = -206 then 3
+            when cb.transaction_type = 'pay_out' and cb.contract_id = -209 then 4
+            when cb.transaction_type = 'pay_out' and cb.contract_id = -210 then 5
+        end as advance_type_id,
+        case
+            when advance_type_id = 1 then 'pay_in deel advance'
+            when advance_type_id = 2 then 'usd_pair advance_in'
+            when advance_type_id = 3 then 'lc_pair advance_out'
+            when advance_type_id = 4 then 'contractor cash Advance'
+            when advance_type_id = 5 then 'pay_out deel advance'
+        end as transaction_subtype,
+        case
+            when advance_type_id = 1 then abs(cb.amount_local_currency) - da.purchased_amount
+            when advance_type_id = 2 then abs(cb.amount_local_currency) - da.advance_amount
+            when advance_type_id = 3 then abs(cb.amount_local_currency) - (da.purchased_amount + da.fx_revenue_usd) * rr.fx_rate
+            when advance_type_id = 4 then abs(cb.amount_local_currency) - da.discount_amount
+            when advance_type_id = 5 then abs(cb.amount_local_currency) - da.advance_amount
+        end as advance_amount_diff,
+        abs(advance_amount_diff) < 1 as is_amount_consistent
 
-    from base_contractors_balance as bt
+    from base_contractors_balance as cb
         left join {{ ref('int_deel_advances') }} as da
-            on bt.advance_id_coalesce = da.advance_id
+            on cb.advance_id = da.advance_id
+        left join {{ ref('fact_transactions') }} as ft
+            on cb.transaction_id = ft.transaction_id
+        left join repayments_fees as rf
+            on cb.repayment_id = rf.repayment_id
+        left join base_repayment_rates as rr
+            on
+                ft.repayment_id = rr.repayment_id
+                and ft.transaction_type = rr.transaction_type
+                and ft.transaction_currency = rr.transaction_currency
     where
-        bt.is_deel_advance = true
+        cb.is_deel_advance = true
 ),
 
 final as (
@@ -406,7 +450,8 @@ final as (
         -- IDs
         cb.transaction_id,
         cb.profile_id,
-
+        ba.advance_id,
+        cb.contract_id,
         -- Strings
         cb.email,
         cb.admin_link_to_profile,
@@ -414,14 +459,13 @@ final as (
         cb.transaction_currency,
         case
             when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then 'pay_out withdrawal'
-            when cb.transaction_type = 'pay_out' and cb.is_deel_advance = true then 'pay_out deel advance'
             when cb.transaction_type = 'pay_out' and br.transaction_id = true then 'pay_out early payout revenue'
             when cb.transaction_type = 'pay_out' and re.transaction_id = true then 'payout client refund'
             when cb.transaction_type = 'pay_in' and fmp.invoice_id is not null then 'pay_in invoice'
-            when cb.transaction_type = 'pay_in' and cb.is_deel_advance = true then 'pay_in deel advance'
             when cb.transaction_type = 'pay_in' and bc.transaction_id is not null then 'pay_in deel cards'
             when cb.transaction_type = 'pay_in' and r.deel_platform_id is not null then 'pay_in funding transaction'
             when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
+            when cb.is_deel_advance = true then ba.transaction_subtype
         end as transaction_subtype,
         -- Numerics
         cb.amount_local_currency,
@@ -431,6 +475,15 @@ final as (
         cb.negative_local_currency_balance_occurrence_counter,
         cb.consecutively_negative_balance_in_days,
         cb.blocked_for_days,
+        case
+            when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then cb.amount_usd + cwm.initial_withdrawal_amount_usd
+            when cb.transaction_type = 'pay_in' and fmp.invoice_id is not null then cb.amount_usd - cb.invoice_amount_usd
+            when cb.is_deel_advance = true then ba.advance_amount_diff
+            when re.transaction_id is not null then cb.amount_local_currency - re.amount --client_refund
+            when bc.transaction_id is not null then cb.amount_local_currency - bc.transaction_amount --payin_card
+            when r.deel_platform_id is not null then cb.amount_usd - r.usd_amount --funding_transaction
+            when br.transaction_id is not null then cb.amount_usd + br.revenue_usd --early payout rev
+        end as amount_diff,
 
         -- Booleans
         cb.is_current_balance,
@@ -453,15 +506,8 @@ final as (
         or cb.is_deel_advance
         or is_paired_margin_model
         or is_early_payout_revenue as is_paired_transaction,
-        case
-            when cb.transaction_type = 'pay_out' and is_paired_margin_model then abs(cb.amount_usd + cwm.initial_withdrawal_amount_usd) < 1
-            when cb.transaction_type = 'pay_in' and is_paired_margin_model then abs(cb.amount_usd - cb.invoice_amount_usd) < 1
-            when cb.is_deel_advance = true then ba.is_amount_consistent
-            when is_payout_client_refund = true then abs(cb.amount_local_currency - re.amount) < 1
-            when is_payin_card then abs(cb.amount_local_currency - bc.transaction_amount) < 1
-            when is_funding_transaction then abs(cb.amount_usd - r.usd_amount) < 1
-            when is_early_payout_revenue then abs(cb.amount_usd + br.revenue_usd) < 1
-        end as is_amount_consistent,
+        abs(amount_diff) < 1 as is_amount_consistent,
+
         -- Dates
 
         -- Timestamps

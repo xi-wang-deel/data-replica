@@ -205,6 +205,10 @@ models:
         description: |
           {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status") }}
 
+      - name: balance_creation_status_agg
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status_agg") }}   
+
       - name: is_eom
         description: |
           {{ doc("rpt_financial_account_missing_balances_backlog__is_eom") }}

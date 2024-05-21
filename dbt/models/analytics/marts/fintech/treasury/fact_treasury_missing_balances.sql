@@ -39,11 +39,11 @@ treasury_balances as (
             else 'check'
         end as balance_creation_status,
         case
-            when date_trunc(day, date) = date_trunc(day, created_at) then 'balance_ok'
-            when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) = 1 then 'balance_ok'
-            when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) < 0 then 'balance_created_before_reference_date'
-            when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) < 7 then 'balance_ok'
-            when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) >= 7 then 'balance_not_ok'
+            when date_trunc(day, date) = date_trunc(day, created_at) then 'on_time'
+            when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) = 1 then 'on_time'
+            when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) < 0 then 'on_time'
+            when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) < 7 then 'on_time'
+            when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) >= 7 then 'late'
             else 'check'
         end as balance_creation_status_agg,
         currency,
@@ -76,7 +76,10 @@ final as (
             when tb.balance_id is null then 'missing_balance'
             else tb.balance_creation_status
         end as balance_creation_status,
-        tb.balance_creation_status_agg,
+        case
+            when tb.balance_id is null then 'missing_balance'
+            else tb.balance_creation_status_agg
+        end as balance_creation_status_agg,
         tb.currency,
         tb.creator_type,
 
