@@ -1191,11 +1191,18 @@ view: dim_organization {
     sql: ${TABLE}."CREDIT_SCORE_PREDICTION" ;;
   }
 
-  dimension: is_top_nav_initial_release_org{
+  dimension: was_seed_organization_used_in_survey {
     group_label: "2) Organization Booleans"
     type: yesno
-    sql: ${TABLE}."RPT_NAV_ORGANIZATIONS" ;;
-    description: "True if organization was targeted in initial Top Nav release"
+    sql: ${TABLE}."WAS_SEED_ORGANIZATION_USED_IN_SURVEY" ;;
+    description: "True if the organization was in original list for Top Nav first release"
+  }
+
+  dimension: was_amplitude_organization_used_in_survey{
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."WAS_AMPLITUDE_ORGANIZATION_USED_IN_SURVEY" ;;
+    description: "True if the organization has users that saw the new Top Nav feature in release"
   }
 
 #}
