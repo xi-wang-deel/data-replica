@@ -1848,10 +1848,10 @@ models:
         description: |
           {{ doc("deel_public_organization__count_gp_entities_approval_milestone_overdue") }}
 
-      - name: count_gp_entities_payment_milestone_overdue
+      - name: count_gp_entities_payment_receipt_milestone_overdue
         description: |
-          {{ doc("deel_public_organization__count_gp_entities_payment_milestone_overdue") }}
-          
+          {{ doc("deel_public_organization__count_gp_entities_payment_receipt_milestone_overdue") }}
+
       - name: is_contractor_payout_blocked
         description: |
           {{ doc("deel_public_organization__is_contractor_payout_blocked") }}

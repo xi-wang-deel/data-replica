@@ -69,7 +69,7 @@ final as (
         count_gp_entities_milestone_overdue,
         count_gp_entities_submission_milestone_overdue,
         count_gp_entities_approval_milestone_overdue,
-        count_gp_entities_payment_milestone_overdue,
+        count_gp_entities_payment_receipt_milestone_overdue,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,

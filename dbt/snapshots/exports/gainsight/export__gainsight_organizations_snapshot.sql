@@ -76,7 +76,7 @@
             count_gp_entities_milestone_overdue,
             count_gp_entities_submission_milestone_overdue,
             count_gp_entities_approval_milestone_overdue,
-            count_gp_entities_payment_milestone_overdue,
+            count_gp_entities_payment_receipt_milestone_overdue,
             total_eor_overdue_invoices_amount,
             has_early_invoice_processing,
             first_payment_date as min_payment_date,
