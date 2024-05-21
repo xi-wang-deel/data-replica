@@ -30,6 +30,8 @@ fact_invoices as (select * from {{ ref('fact_invoices') }}),
 
 salesforce_users as (select * from {{ ref('salesforce_users') }}),
 
+salesforce_accounts as (select * from {{ ref('salesforce_accounts') }}),
+
 deel_hr_usage as (select * from {{ ref('deel_hr_usage') }}),
 
 int_salesforce_accounts_daily as (select * from {{ ref('int_salesforce_accounts_daily') }}),
@@ -710,9 +712,9 @@ final as ( -- Adds SFDC data for crediting owner assignment
     select
         row_number() over (order by u.credit_at, u.organization_id, u.contract_id, u.crediting_value_rule) as id,
         to_varchar(date_trunc('month', u.credit_at::date), 'yyyy-MM') as crediting_month,
-        a1.account_id,
+        coalesce(a1.account_id, a1.account_id) as account_id,
         o.account_name as company_name,
-        a1.account_owner_id as credited_owner_id,
+        coalesce(a1.account_owner_id, a0.account_owner_id_current) as credited_owner_id,
         u.organization_id,
         u.contract_id::int as contract_id,
         u.contract_category,
@@ -764,8 +766,12 @@ final as ( -- Adds SFDC data for crediting owner assignment
             on
                 u.organization_id = a1.organization_id
                 and u.credit_at::date = a1.partition_date
+        left join salesforce_accounts as a0
+            on
+                u.organization_id = a0.organization_id
+                and u.credit_at::date = current_date
         left join salesforce_users as s
-            on a1.account_owner_id = s.user_id
+            on credited_owner_id = s.user_id
     where u.credited_mrr > 0
 )
 
