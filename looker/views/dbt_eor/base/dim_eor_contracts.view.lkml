@@ -308,7 +308,7 @@ view: dim_eor_contracts {
     type: string
     sql:
       case
-         when ${organization_id} = '3536' then sha(${TABLE}.employee_address, 224)
+         when ${organization_id} = '3536' then sha2(${TABLE}.employee_address, 224)
         else ${TABLE}.employee_address
       end  ;;
     description: ""
@@ -4629,7 +4629,7 @@ view: dim_eor_contracts {
     type: yesno
     description: "Flag indicating if the contract is its organization's first EOR contract created."
     sql: ${TABLE}."IS_ORG_FIRST_EOR_CONTRACT_CREATED" ;;
-  } 
+  }
   dimension: eor_is_employee_agreement_countersign_enabled {
     type: yesno
     description: "Controls the automatic countersignature by Deel on the Employment Agreement docs"
