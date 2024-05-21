@@ -25,7 +25,7 @@ with last_verification as (
         {{ ref('stg_deel_eor_experience__payroll_verification_details') }} as b
         left join {{ ref('stg_deel_public__users') }} as u
             on b.verified_by_user_id = u.user_id
-    qualify rank() over (partition by b.adjustment_request_id order by b.verified_at desc) = 1
+    qualify row_number() over (partition by b.adjustment_request_id order by b.verified_at desc) = 1
 ),
 
 fist_bop_action as (
@@ -40,7 +40,7 @@ fist_bop_action as (
         left join {{ ref('stg_deel_public__users') }} as u
             on b.verified_by_user_id = u.user_id
     where b.status in ('APPROVED', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
-    qualify rank() over (partition by b.adjustment_request_id order by b.verified_at asc) = 1
+    qualify row_number() over (partition by b.adjustment_request_id order by b.verified_at asc) = 1
 ),
 
 last_awaiting_review as (
@@ -52,7 +52,7 @@ last_awaiting_review as (
         left join {{ ref('stg_deel_public__users') }} as u
             on b.verified_by_user_id = u.user_id
     where b.status in ('AWAITING_REVIEW')
-    qualify rank() over (partition by b.adjustment_request_id order by b.verified_at desc) = 1
+    qualify row_number() over (partition by b.adjustment_request_id order by b.verified_at desc) = 1
 ),
 
 historical_verifications as (
