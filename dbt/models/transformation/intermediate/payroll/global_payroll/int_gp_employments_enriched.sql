@@ -9,6 +9,8 @@
   )
 }}
 
+-- another int model --> deprecate
+
 with employments as (
     select
         e.employment_id,

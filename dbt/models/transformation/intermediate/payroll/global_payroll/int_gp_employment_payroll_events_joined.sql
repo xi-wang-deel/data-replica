@@ -9,6 +9,8 @@
   )
 }}
 
+-- employment only gp as ssot --> deprecate
+
 with gp_employment as (
     select employment.*
     from {{ ref('stg_deel_employment__employments') }} as employment

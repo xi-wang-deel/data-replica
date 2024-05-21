@@ -9,6 +9,8 @@
   )
 }}
 
+-- employment_payroll_events as SSOT
+
 with employment as (
     select *
     from {{ ref('stg_deel_employment__employments') }}
