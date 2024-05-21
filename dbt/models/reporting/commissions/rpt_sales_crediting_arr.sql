@@ -707,6 +707,7 @@ unified as ( -- Unites as crediting CTEs
 
 final as ( -- Adds SFDC data for crediting owner assignment
     select
+        row_number() over (order by u.credit_at, u.organization_id, u.contract_id, u.crediting_value_rule) as id,
         to_varchar(date_trunc('month', u.credit_at::date), 'yyyy-MM') as crediting_month,
         a1.account_id,
         o.account_name as company_name,
