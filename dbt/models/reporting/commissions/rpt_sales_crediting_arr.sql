@@ -88,7 +88,8 @@ shield_deposit as ( -- Retrives each Shield contract first deposit amount and da
     from fact_invoices
     where
         type = 'SHIELD_DEPOSIT'
-        and status = 'paid'
+        and paid_at is not null
+        and status != 'failed'
     qualify row_number() over (partition by contract_id order by paid_at) = 1
 ),
 
