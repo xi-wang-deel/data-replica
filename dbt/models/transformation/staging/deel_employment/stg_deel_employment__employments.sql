@@ -17,7 +17,7 @@ with final as (
         e.payroll_legal_entity_id,
         e.employee_id,
         e.eor_contract_id,
-        e.gp_contract_id,
+--         e.gp_contract_id,
         e.contract_oid,
         e.cost_center_id,
         e.employee_number,
@@ -45,7 +45,6 @@ with final as (
         e.work_visa as has_work_visa,
         e.migrated_from_previous_payroll_provider as is_migrated_from_previous_payroll_provider,
         e.is_start_date_finalized,
-        e._fivetran_deleted as is_deleted,
 
         -- Dates
         e.pto_accrual_start_date,
@@ -55,8 +54,7 @@ with final as (
         e.created_at,
         e.updated_at,
         e.deel_start_date as deel_payroll_start_date,
-        e.registered_by_icp_at,
-        e._fivetran_synced
+        e.registered_by_icp_at
 
         -- Semi-structured data
 
