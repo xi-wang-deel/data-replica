@@ -1,5 +1,9 @@
 # rpt_sales_crediting_arr
 
+{% docs rpt_sales_crediting_arr__id %}
+Ordered ID used for sorting and filtering in Deel Admin
+{% enddocs %}
+
 {% docs rpt_sales_crediting_arr__crediting_month %}
 Month of the crediting event
 {% enddocs %}

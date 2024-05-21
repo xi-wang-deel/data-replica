@@ -10,6 +10,12 @@ models:
       Business Owner: Austing Kiessig
 
     columns:
+      - name: ID
+        description: |
+            {{ doc("rpt_sales_crediting_arr__id") }}
+        tests:
+          - unique
+
       - name: CREDITING_MONTH
         description: |
             {{ doc("rpt_sales_crediting_arr__crediting_month") }}
