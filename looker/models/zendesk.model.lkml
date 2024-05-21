@@ -81,18 +81,42 @@ explore: zendesk_agg_daily_backlog {
 
 }
 
-explore: agent_handling_time {
-  label: "Agent Handling Time"
-  view_label: "» Agent Handling Time"
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_zendesk/explore_agent_handling.md"
-  tags: ["Relevant Explore", "Zendesk"]
+# explore: agent_handling_time {
+#   label: "Agent Handling Time"
+#   view_label: "» Agent Handling Time"
+#   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_zendesk/explore_agent_handling.md"
+#   tags: ["Relevant Explore", "Zendesk"]
+
+#   join: tickets {
+#     from: tickets
+#     view_label: "Tickets Details"
+#     type: left_outer
+#     sql_on:${agent_handling_time.ticket_id} = ${tickets.id};;
+#     relationship: one_to_many
+#     fields: [tickets.tickets_view_pure_set*]
+#   }
+
+#   join: agent {
+#     from: users
+#     view_label: "Agent Details"
+#     type: left_outer
+#     sql_on:${agent_handling_time.agent_id} = ${agent.id};;
+#     relationship: one_to_many
+#     fields: [agent.name,agent.support_team, agent.pod_affiliation, agent.user_age]
+#   }
+# }
+
+explore: zendesk_support_deel__events_history {
+  label: "Events History"
+  view_label: "» Events History"
+  description: ""
 
   join: tickets {
     from: tickets
     view_label: "Tickets Details"
     type: left_outer
-    sql_on:${agent_handling_time.ticket_id} = ${tickets.id};;
-    relationship: one_to_many
+    sql_on:${zendesk_support_deel__events_history.ticket_id} = ${tickets.id};;
+    relationship: many_to_one
     fields: [tickets.tickets_view_pure_set*]
   }
 
@@ -100,11 +124,10 @@ explore: agent_handling_time {
     from: users
     view_label: "Agent Details"
     type: left_outer
-    sql_on:${agent_handling_time.agent_id} = ${agent.id};;
-    relationship: one_to_many
-    fields: [agent.name,agent.support_team, agent.pod_affiliation, agent.user_age]
+    sql_on:${zendesk_support_deel__events_history.event_assigned_agent_id} = ${agent.id};;
+    relationship: many_to_one
+    fields: [agent.name,agent.support_team, agent.pod_affiliation, agent.user_age, agent.agent_cohort_starting_flag_date, agent.agent_cohort_starting_flag_week]
   }
-
 }
 
 explore: tickets {
@@ -119,17 +142,23 @@ explore: tickets {
     relationship: one_to_many
   }
 
+  join: zendesk_support_deel__events_history {
+    view_label: "Events History (Handlings)"
+    type: left_outer
+    sql_on: ${tickets.id} = ${zendesk_support_deel__events_history.ticket_id}
+            and ${zendesk_support_deel__events_history.event_category} = 'handling';;
+    relationship: one_to_many
+  }
   join: tickets_field_history {
     type: left_outer
     sql_on: ${tickets.id} = ${tickets_field_history.ticket_id} ;;
     relationship: one_to_many
   }
-
- join: tickets_tag {
+  join: tickets_tag {
    type: left_outer
    sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
    relationship: many_to_many
- }
+  }
 
   join: assignee {
     from: users
@@ -214,19 +243,19 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: agent_handling_time {
-    from: agent_handling_time
-    view_label: "Agent Handling Time"
-    type: left_outer
-    sql_on: ${agent_handling_time.ticket_id} = ${tickets.id};;
-    relationship: one_to_many
-  }
+  # join: agent_handling_time {
+  #   from: agent_handling_time
+  #   view_label: "Agent Handling Time"
+  #   type: left_outer
+  #   sql_on: ${agent_handling_time.ticket_id} = ${tickets.id};;
+  #   relationship: one_to_many
+  # }
 
   join: agent {
     from: users
-    view_label: "Agent Handling Time"
+    view_label: "Event Agent"
     type: left_outer
-    sql_on:${agent_handling_time.agent_id} = ${agent.id};;
+    sql_on:${zendesk_support_deel__events_history.event_assigned_agent_id} = ${agent.id};;
     relationship: one_to_many
     fields: [agent.name,agent.support_team, agent.pod_affiliation, agent.user_age]
   }

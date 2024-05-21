@@ -1,0 +1,274 @@
+view: zendesk_support_deel__events_history {
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__events_history
+   -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__events_history
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'HANNAH_WEBB' ;;
+## Created date:05/10/24;;
+## Updated date:17/10/24;;
+## Description:'
+
+      # This model surfaces only the relevant field changes and creates the concept of 'events'; an event is something significant that happens on a ticket. So far, we have created the following events
+      # - assign: when the assignee on the ticket changes. THe event starts and ends with an assignee change and the duration of the event indicates how long the ticket was assigned to an agent for.
+      # - status: when the status on the ticket changes. The event starts and ends with a status change and the duration of the event indicates how long the ticket was in a particular status for.
+      # - handling: this is custom event and can start and end with either a status change or an assignee change. A 'handling' is considered to be the period of time that a ticket is being actively handled by an agent, therefore not all status changes are included in the handling events. For example, tickets that move from 'hold' to 'open' are not considered a handling event, as during this time the ticket was in a 'waiting' status so was not being actively handled by an agent.
+
+      # More event categories may be added later on.';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: event_history_unique_id {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}.event_history_unique_id ;;
+    description: "Unique Identifier of the model. Created from ticket_id, event_category, event_started_at"
+  }
+
+  dimension: ticket_id {
+    type: number
+    sql: ${TABLE}.ticket_id ;;
+    description: "Primary key. Automatically assigned when the ticket is created"
+  }
+
+  dimension: author_user_id {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.author_user_id ;;
+    description: "Unique identifier of the user that triggered the change"
+  }
+
+  dimension: event_assigned_agent_id {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.event_assigned_agent_id ;;
+    description: "Unique Identifier of the ZD agent assigned to the ticket at the event starting time."
+  }
+
+  dimension: event_assigned_group_id {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.event_assigned_group_id ;;
+    description: "Unique Identifier of the group assigned to the ticket at the event starting time."
+  }
+
+  dimension: tickets_field_history_unique_id {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.tickets_field_history_unique_id ;; # need to update this to tickets_field_history_unique_id when I've added it in DBT
+    description: "Unique Identifier of the field change that triggered this event"
+  }
+
+  dimension: event_category {
+    type: string
+    sql: ${TABLE}.event_category ;;
+    description: "Type of event being tracked; one of 'status', 'assign', 'handling'"
+    }
+
+  dimension: event_starting_name {
+    group_label: "Event Start"
+    type: string
+    sql: ${TABLE}.event_starting_name ;;
+    description: "Name of the event that is being tracked; one of 'status', 'assign'. In most cases this is the same as 'event category', however for handling events, this field indicates the type of event update (status or assignee)"
+  }
+
+  dimension: event_starting_value_name {
+    group_label: "Event Start"
+    type: string
+    sql: ${TABLE}.event_starting_value_name ;;
+    description: "Readable value of the event update; this is either the name of the new assignee or the new status of the ticket, depending on the category of the event."
+  }
+
+  dimension: event_ending_name {
+    group_label: "Event End"
+    type: string
+    sql: ${TABLE}.event_ending_name ;;
+    description: "Name of the following event; one of 'status', 'assign'. In most cases this is the same as the 'event category', however for handling events, this field indicates the type of update on the following event (status or assignee)"
+  }
+
+  dimension: event_ending_value_name {
+    group_label: "Event End"
+    type: string
+    sql: ${TABLE}.event_ending_value_name ;;
+    description: "Readable value of the following event's update; this is either the name of the following assignee or the following status of the ticket, depending on the category of the event."
+  }
+
+  dimension: author_name {
+    group_label: "Event Author"
+    type: string
+    sql: ${TABLE}.author_name ;;
+    description: "Name of the user that has triggered the update. Linked by 'user id'"
+  }
+
+  dimension: author_role {
+    group_label: "Event Author"
+    type: string
+    sql: ${TABLE}.author_role ;;
+    description: "Role of the user that has triggered the update. Linked by user id"
+  }
+
+  dimension: event_assigned_group {
+    group_label: "Event Group"
+    type: string
+    sql: ${TABLE}.event_assigned_group ;;
+    description: "Name of the group assigned to the ticket at the time the event started"
+  }
+
+  dimension: event_assigned_group_category {
+    group_label: "Event Group"
+    type: string
+    sql: ${TABLE}.event_assigned_group_category ;;
+    description: "Category of the group assigned to the ticket at the time the event started"
+  }
+
+  dimension: event_ticket_status {
+    type: string
+    sql: ${TABLE}.event_status ;;
+    description: "Status of the ticket at the time the event started"
+  }
+
+  dimension: event_subcategory {
+    type: string
+    sql: ${TABLE}.event_subcategory ;;
+    description: "A more detailed breakdown of the event category which highlights the 'initial' event, the 'last' event, and other general updates."
+  }
+
+  dimension: event_category_activity_rank {
+    type: number
+    sql: ${TABLE}.event_category_activity_rank ;;
+    description: "Indicates the position of this event activity in ascending order from the starting event to the ending event"
+  }
+
+  dimension: event_duration_in_seconds {
+    group_label: "Event Duration"
+    group_item_label: "Seconds"
+    type: number
+    sql: ${TABLE}.event_duration_in_seconds ;;
+    description: "Number of seconds between 'event started at' and 'event ended at'"
+    }
+
+    dimension: response_time_in_seconds {
+      group_label: "Response Duration"
+      group_item_label: "Seconds"
+      type: number
+      sql: ${TABLE}.response_time_in_seconds ;;
+      description: "Number of seconds between 'event started at' and 'response at'"
+    }
+
+    dimension: is_event_category_first_activity {
+      type: yesno
+      sql: ${TABLE}.is_event_category_first_activity ;;
+      description: "Boolean to indicate whether this is the first activity in this event category on the ticket."
+  }
+
+  dimension: is_event_category_last_activity {
+    type: yesno
+    sql: ${TABLE}.is_event_category_last_activity ;;
+    description: "Boolean to indicate whether this is the last activity in this event category on the ticket."
+  }
+
+  dimension: is_agent_ooo {
+    type: yesno
+    sql: ${TABLE}.is_agent_ooo ;;
+    description: "Boolean to indicate whether the 'agent ooo' tag was added to the ticket at the time of the event"
+  }
+
+  dimension: is_cx_volume {
+    type: yesno
+    sql: ${TABLE}.is_cx_volume ;;
+    description: "Indicates if a 'reopening' of a ticket should be counted in cx volume metrics. For L1 and L2 Support groups, this is true in the following cases:
+    - when the ticket is first_opened
+    - reopenings from 'solved' by admin/agent where the user is not JIRA (specified IDs are JIRA users)
+    - reopenings by end-user or when no user is recorded AND end user left a comment after the reopening
+    - reopenings by Jira automations/users
+    Other cases will default to 'false'"
+    group_label: "CX dimensions"
+  }
+
+  dimension_group: event_started_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.event_started_at ;;
+    description: "Timestamp of the event starting ie. when the field change was made"
+  }
+
+  dimension_group: event_ended_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.event_ended_at ;;
+    description: "Timestamp of the event ending ie. when the following field change was made"
+  }
+
+  dimension_group: response_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.response_at ;;
+    description: "Timestamp of the first response to the ticket (ie. a comment was left) after the event started"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+#}
+
+}
