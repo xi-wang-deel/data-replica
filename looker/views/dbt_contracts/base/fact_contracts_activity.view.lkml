@@ -860,6 +860,14 @@ view: fact_contracts_activity {
     drill_fields: [detail*]
   }
 
+  measure: distinct_count_organizations {
+    type: count_distinct
+    group_label: "Organizations"
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+    description: "Count distinct organizations"
+    drill_fields: [detail*]
+  }
+
   measure: total_annual_salary_usd {
     type: sum
     group_label: "Salary"
