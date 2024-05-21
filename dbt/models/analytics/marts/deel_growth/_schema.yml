@@ -622,6 +622,30 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}
 
+      - name: ai_notes_closed_lost_reason_category
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_closed_lost_reason_category") }}  
+
+      - name: ai_notes_closed_lost_summary
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_closed_lost_summary") }}  
+
+      - name: ai_notes_competitor
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_competitor") }}  
+
+      - name: ai_notes_pricing_specifics
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_pricing_specifics") }}  
+
+      - name: prospects_pain_points
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_prospects_pain_points") }}  
+
+      - name: ai_notes_existing_systems
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_existing_systems") }}  
+
   - name: tmp_salesforce_activities
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
