@@ -460,6 +460,19 @@ last_contract_per_worker as (
             on c.contract_id = wp.contract_id
 ),
 
+abandoned_ic_contracts as (
+    select
+        contract_id,
+        max(issued_at) as last_issued_at
+    from {{ ref('base_invoices') }}
+    where
+        status = 'paid'
+        and is_parent_invoice = false
+    group by all
+    having last_issued_at < dateadd(month, -4, current_date)
+),
+
+
 final as (
     select
         -- IDs
@@ -572,6 +585,7 @@ final as (
             as has_provided_equipment_active,
         shield_contracts.contract_id is not null as is_shielded,
         coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
+        iff(contracts.contract_type_main = 'ic', iff(aic.contract_id is not null, true, false), null) as is_abandoned_ic_contract,
 
         -- Dates
         contracts.signed_completion_date,
@@ -875,6 +889,8 @@ final as (
             on contracts.contract_id = shield_contracts.contract_id
         left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
             on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
+        left join abandoned_ic_contracts as aic
+            on contracts.contract_id = aic.contract_id
 )
 
 select *

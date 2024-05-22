@@ -1325,6 +1325,10 @@ models:
         description: |
           {{ doc("int_contracts__org_country_full_name") }}
 
+      - name: is_abandoned_ic_contract
+        description: |
+          {{ doc("int_contracts__is_abandoned_ic_contract") }}
+
       - name: cdd1_screening_number_per_organization
         description: |
           {{ doc("int_contracts__cdd1_screening_number_per_organization") }}

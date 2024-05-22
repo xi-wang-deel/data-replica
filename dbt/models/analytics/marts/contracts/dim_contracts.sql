@@ -100,6 +100,7 @@ final as (
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
         contracts.is_paid_outside_of_deel,
         contracts.is_latest_contract_for_worker,
+        contracts.is_abandoned_ic_contract,
         -- Dates
         contracts.signed_completion_date,
         contracts.effective_date,

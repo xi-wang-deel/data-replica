@@ -631,6 +631,10 @@ Full name of the client country
 Full name of the org country
 {% enddocs %}
 
+{% docs int_contracts__is_abandoned_ic_contract %}
+Returns true if it has been more than 4 months since last invoice submission for that ic contract.
+{% enddocs %}
+
 {% docs int_contracts__cdd1_screening_number_per_organization %}
 Number of screening made per organization
 {% enddocs %}
@@ -638,6 +642,7 @@ Number of screening made per organization
 {% docs int_contracts__cdd1_date_of_screening %}
 Date of the screening if organization has at least 1 screening
 {% enddocs %}
+
 
 # int_all_contracts_activity
 
