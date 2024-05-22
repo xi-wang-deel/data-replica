@@ -10,36 +10,31 @@ from secrets import (
 )
 
 
-def update_dbt_profile(file_path: str, db_prefix: str = "") -> str:
+def update_dbt_profile(file_path: str, db_prefix: str = "") -> None:
+
     with open(file_path, "r") as f:
         profiles = yaml.safe_load(f)
 
-    if (
-        profiles["snowflake"]["outputs"]["transformation"]["account"]
-        != "SNOWFLAKE_ACCOUNT"
-    ):
-        return
+    profile_target_path = profiles["snowflake"]["outputs"]
 
-    profiles["snowflake"]["outputs"]["transformation"]["account"] = SNOWFLAKE_ACCOUNT
-    profiles["snowflake"]["outputs"]["transformation"]["user"] = SNOWFLAKE_DRONE_USER
-    profiles["snowflake"]["outputs"]["transformation"]["private_key_path"] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH
-    profiles["snowflake"]["outputs"]["transformation"][
-        "private_key_passphrase"
-    ] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
-    profiles["snowflake"]["outputs"]["transformation"]["role"] = "cloner"
-    profiles["snowflake"]["outputs"]["transformation"]["database"] = (
-        db_prefix + "transformation"
-    )
-    profiles["snowflake"]["outputs"]["transformation"]["warehouse"] = "CI_TESTING"
-    profiles["snowflake"]["outputs"]["transformation"]["query_tag"] = (
-        db_prefix + "dbt_CI"
-    )
-    profiles["snowflake"]["outputs"]["analitics"]["database"] = db_prefix + "analitics"
+    transformation_profile = profile_target_path["transformation"]
+    analytics_profile = profile_target_path["analytics"]
 
-    with open(file_path, "w") as f:
-        f.write(yaml.dump(profiles, default_flow_style=False))
+    if transformation_profile["account"] != "SNOWFLAKE_ACCOUNT":
+        transformation_profile["account"] = SNOWFLAKE_ACCOUNT
+        transformation_profile["user"] = SNOWFLAKE_DRONE_USER
+        transformation_profile["private_key_path"] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH
+        transformation_profile["private_key_passphrase"] = SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+        transformation_profile["role"] = "cloner"
+        transformation_profile["database"] = db_prefix + "transformation"
+        transformation_profile["warehouse"] = "CI_TESTING"
+        transformation_profile["query_tag"] = db_prefix + "dbt_CI"
+        analytics_profile["database"] = db_prefix + "analytics"
 
-    return
+        yaml_content = yaml.dump(profiles, default_flow_style=False)
+
+        with open(file_path, "w") as f:
+            f.write(yaml_content)
 
 
 def set_db_env_variables(db_prefix: str = ""):
