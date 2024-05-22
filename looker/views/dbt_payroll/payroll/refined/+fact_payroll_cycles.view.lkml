@@ -66,6 +66,7 @@ view: +fact_payroll_cycles {
     sql: ${payroll_event_id} ;;
     label: "Count Payroll Cycle References"
     description: "Number of payroll cycle references independent of the state"
+    drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
   }
 
   measure: count_entities {
@@ -113,6 +114,7 @@ view: +fact_payroll_cycles {
     label: "Count Payroll Open"
     description: "Number of payroll with state = OPEN"
     filters: [cycle_state: "OPEN"]
+    drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
   }
 
   measure: count_payroll_closed {
@@ -121,7 +123,7 @@ view: +fact_payroll_cycles {
     label: "Count Payroll Closed"
     description: "Number of payroll with state = CLOSED"
     filters: [cycle_state: "CLOSED"]
-    drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name]
+    drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
 
   }
 
@@ -138,6 +140,7 @@ view: +fact_payroll_cycles {
     label: "Count Payroll Locked"
     description: "Number of payroll with state = LOCKED"
     filters: [cycle_state: "LOCKED"]
+    drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
   }
 
   measure: count_payroll_submitted {
@@ -175,9 +178,27 @@ view: +fact_payroll_cycles {
 
   measure: payroll_approved_late_rate {
     type: number
+    group_label: "Payroll Metrics"
     value_format_name: percent_2
     sql: ${count_payroll_approved_late}/ NULLIF(${count_payroll_cycle},0) ;;
     description: "Payroll apporved late rate"
+  }
+
+  measure: count_payroll_submitted_late {
+    type: count
+    group_label: "Payroll Metrics"
+    label: "Count Payroll Submitted Late"
+    description: "Volume of payroll events with approval status late or overdue"
+    filters: [payroll_submission_status: "late, overdue"]
+    drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
+  }
+
+  measure: payroll_submitted_late_rate {
+    type: number
+    group_label: "Payroll Metrics"
+    value_format_name: percent_2
+    sql: ${count_payroll_submitted_late}/ NULLIF(${count_payroll_cycle},0) ;;
+    description: "Payroll submitted late rate"
   }
 
   measure: count_payroll_re_submission {
