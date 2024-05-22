@@ -339,7 +339,8 @@ final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owne
             when crediting_window_end is null then null
             when credit_at <= crediting_window_end then 'New'
             else 'Expansion'
-        end as credit_status
+        end as credit_status,
+        false as is_window_exception -- PLACEHOLDER FOR WINDOW EXCEPTION FLAG
 
     from core_specialist_double_credit as dc
         left join dim_organization as do

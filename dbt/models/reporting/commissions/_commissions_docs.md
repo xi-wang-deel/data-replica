@@ -229,3 +229,7 @@ Segment of the assigned crediting owner in SFDC
 {% docs rpt_sales_crediting_bookings__credit_status %}
 Defines if it's new business or expansion
 {% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__is_window_exception %}
+True if the crediting event falls inside a crediting window extension exception
+{% enddocs %}

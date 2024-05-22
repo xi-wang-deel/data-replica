@@ -251,3 +251,7 @@ models:
       - name: credit_status
         description: |
             {{ doc("rpt_sales_crediting_bookings__credit_status") }}
+
+      - name: is_window_exception
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__is_window_exception") }}
