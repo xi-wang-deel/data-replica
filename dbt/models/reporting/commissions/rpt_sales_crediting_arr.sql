@@ -132,7 +132,9 @@ first_payment as ( -- Defines dates for first sucessful payment, EOR first payro
         min(iff((status in ('paid', 'refunded') or (is_paid and status != 'failed')) and type = 'EOR_DEPOSIT', paid_at, null))
             as first_eor_deposit_paid_at
     from fact_invoices
-    where type not in ('CREDIT_NOTE', 'REFUND_STATEMENT')
+    where
+        type not in ('CREDIT_NOTE', 'REFUND_STATEMENT')
+        and issued_at <= current_date
     group by 1
 ),
 
