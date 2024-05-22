@@ -364,6 +364,7 @@ eor_benefits_crediting as ( -- Gets the crediting values for EOR Benefits based 
     where
         ct.contract_category = 'eor'
         and rp.revenue is not null
+        and rp.paid_at is not null
 ),
 
 -- EOR IMMIGARTION FEES CREDITING
