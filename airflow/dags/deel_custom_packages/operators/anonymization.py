@@ -1,6 +1,6 @@
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timedelta
-from deel_custom_packages.utils.snowflake_utils import execute_query, snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import create_table, execute_query, snowflake_connection
 from jinja2 import Template
 from snowflake.connector.pandas_tools import write_pandas
 from typing import Dict
@@ -13,6 +13,8 @@ import snowflake.connector
 
 WAREHOUSE = "DEV"
 RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+ANALYTICS_DB = os.getenv("SNOWFLAKE_ANALYTICS_DB", "ANALYTICS")
+ANALYTICS_DB_ROLE = os.getenv("SNOWFLAKE_ANALYTICS_DB_ROLE", "TRANSFORMER")
 
 
 class AnonymizationTablesOperator(BaseOperator):
@@ -210,17 +212,29 @@ class AnonymizationOperator(BaseOperator):
         self.mapping_audit_cols = ["_mapping_created_at", "retention_valid_from", "retention_valid_to"]
         self.mapping_table_col_names = self.table_col_names + self.cols_with_policy_rid + self.mapping_audit_cols
         self.anon_table_col_names = self.table_col_names + self.cols_with_policy_rid
+        self.analytics_rid_mapping = f"{ANALYTICS_DB}.security.rid_mapping"
+        self.analytics_rid_mapping_cols = {
+            "rid": "varchar",
+            "unhashed_value": "varchar",
+            "source_table": "varchar",
+            "source_column": "varchar",
+            "_mapping_created_at": "timestamp",
+            "retention_valid_from": "date",
+            "retention_valid_to": "date",
+        }
 
     def execute(self, context):
         ds = context['ds']
         logging.info(f"running anonymization for date {ds}")
-        self._create_mapping_table()
-        self._load_mapping_table(ds=ds)
+        self._create_raw_mapping_table()
+        self._load_raw_mapping_table(ds=ds)
+        self._create_analytics_mapping_table()
+        self._load_analytics_mapping_table(ds=ds)
         self._create_anon_table()
         self._load_anon_table()
-        self._test_anonymization()
+        self._test_anonymization(ds=ds)
 
-    def _create_mapping_table(self) -> None:
+    def _create_raw_mapping_table(self) -> None:
         """
         create a mapping table, use the same table structure but add columns for the mapping
         """
@@ -240,7 +254,7 @@ class AnonymizationOperator(BaseOperator):
         execute_query(queries)
     logging.info("mapping tables created successfully")
 
-    def _load_mapping_table(self, ds: str = None) -> None:
+    def _load_raw_mapping_table(self, ds: str = None) -> None:
         """
         load _mapping table
         """
@@ -346,6 +360,61 @@ class AnonymizationOperator(BaseOperator):
         merge_queries.append(f"drop table {self.table_mapping_temp_df}")
         execute_query(merge_queries, warehouse=WAREHOUSE)
 
+    def _create_analytics_mapping_table(self) -> None:
+        """
+        Create a mapping table for all RIDs in analytics.security schema.
+        """
+        schema = "security"
+        execute_query(
+            query=f"create schema if not exists {ANALYTICS_DB}.{schema}",
+            role=ANALYTICS_DB_ROLE,
+        )
+        create_table(
+            db=ANALYTICS_DB,
+            schema=schema,
+            table_name="rid_mapping",
+            cols_dict=self.analytics_rid_mapping_cols,
+            warehouse=WAREHOUSE,
+            role=ANALYTICS_DB_ROLE,
+        )
+
+    def _load_analytics_mapping_table(self, ds: str = None) -> None:
+        """
+        Load data into the _mapping table in analytics schema. We only append unique records to the rid_mapping table.
+        """
+        merge_queries = []
+        for col in self.cols_with_policy:
+            merge_queries.append(
+                f"""
+                merge into {self.analytics_rid_mapping} as rid_mapping
+                using (
+                    select
+                        {col}_rid as rid,
+                        {col} as unhashed_value,
+                        upper('{self.table_mapping}') as source_table,
+                        upper('{col}') as source_column,
+                        max(_mapping_created_at) as _mapping_created_at,
+                        max(retention_valid_from) as retention_valid_from,
+                        max(retention_valid_to) as retention_valid_to
+                    from {self.table_mapping}
+                    where retention_valid_from = '{ds}'
+                    group by all
+                ) as table_rids
+                on rid_mapping.rid = table_rids.rid
+                and rid_mapping.source_table = table_rids.source_table
+                and rid_mapping.source_column = table_rids.source_column
+                and rid_mapping.retention_valid_from = table_rids.retention_valid_from
+                when not matched then
+                insert ({", ".join(list(self.analytics_rid_mapping_cols.keys()))})
+                values ({", ".join(["table_rids." + col for col in list(self.analytics_rid_mapping_cols.keys())])})
+                """
+            )
+        execute_query(
+            query=merge_queries,
+            warehouse=WAREHOUSE,
+            role=ANALYTICS_DB_ROLE,
+        )
+
     def _create_anon_table(self, drop_pii: bool = True) -> None:
         """
         creates _anon table
@@ -390,7 +459,7 @@ class AnonymizationOperator(BaseOperator):
             warehouse=WAREHOUSE
         )
 
-    def _test_anonymization(self) -> None:
+    def _test_anonymization(self, ds) -> None:
         """
         Tests that the anon table has been created/updated as expected. The current tests are;
             - the primary key is unique in the test table.
@@ -459,6 +528,26 @@ class AnonymizationOperator(BaseOperator):
             cols_with_policy=self.cols_with_policy,
             full_table_name=self.full_table_name,
             table_anon=self.table_anon
+        )
+        test_queries["unique_analytics_rid_mappping"] = (
+            f"""
+            with base as (
+                select
+                    rid,
+                    source_table,
+                    source_column,
+                    count(1) freq
+                from {self.analytics_rid_mapping}
+                where true
+                and rid is not null
+                and retention_valid_from = '{ds}'
+                group by all
+            )
+            select
+                count(1) = 0
+            from base
+            where freq > 1
+            """
         )
         for test_name, query in test_queries.items():
             logging.info("Running anonymization tests...")

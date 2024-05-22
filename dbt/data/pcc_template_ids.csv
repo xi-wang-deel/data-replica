@@ -67,3 +67,7 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 4,Publishing,7,Payslips,334,Publish Payslips to employees,Info 
 4,Publishing,12,Invoices & Payments,335,Invoices issued ,Info
 4,Publishing,12,Invoices & Payments,336,Payments released ,Info
+2,Payroll package generation,3,Payroll package,35,Payslips QA,System processing
+2,Payroll package generation,3,Payroll package,36,Generate General Ledger Audit,Manual validation
+1,Payroll preparation,2,Download reports,37,Generate Liabilities Payout Package,Manual validation
+1,Payroll preparation,2,Download reports,38,Liabilities Payout Package Approval,Manual validation

@@ -1,6 +1,15 @@
 include: "/looker/views/dbt_payroll/global_payroll/base/fact_gp_organization.view.lkml"
 view: +fact_gp_organization {
 
+  dimension: admin_link_to_org_overview {
+    type: string
+    sql: (CAST('https://admin.deel.network/organizations/' AS VARCHAR) || CAST(${organization_id} AS VARCHAR) || CAST('/overview' AS VARCHAR)) ;;
+    link: {
+      label: "Admin link to org overview"
+      url: "{{ admin_link_to_org_overview }}"
+    }
+  }
+
   dimension: was_existing_eor_client {
     type: yesno
     group_label: "GP Payroll Dimensions"

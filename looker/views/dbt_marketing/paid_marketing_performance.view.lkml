@@ -131,6 +131,12 @@ view: paid_marketing_performance {
     sql: case
           when ${dim_country.region_tier} is not null then ${dim_country.region_tier}
           when ${marketing_campaigns.campaign_region} = 'ww' then upper(${marketing_campaigns.campaign_region})
+          when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't1' then 'AMS-T1'
+          when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T3'
+          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1a' then 'EMEA-T1'
+          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1b' then 'EMEA-T1'
+          when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't1' then 'BRAZIL-T1'
+          when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T2'
           else upper(concat(${marketing_campaigns.campaign_region}, '-', ${marketing_campaigns.campaign_tier}))
         end ;;
   }

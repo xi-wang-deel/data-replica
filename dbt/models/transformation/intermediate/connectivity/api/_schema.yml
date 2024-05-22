@@ -77,6 +77,10 @@ models:
         description: |
           {{ doc("stg_api__raw_datadog_logs__resource_amount") }}
 
+      - name: resource_quantity
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource_quantity") }}
+
       - name: is_success
         description: |
           {{ doc("stg_api__raw_datadog_logs__is_success") }}

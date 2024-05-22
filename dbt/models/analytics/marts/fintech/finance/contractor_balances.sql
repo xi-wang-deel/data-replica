@@ -405,6 +405,7 @@ base_deel_advance as (
         cb.transaction_id,
         cb.advance_id,
         iff(ft.advance_id is null, coalesce(rf.repayment_fee, 0), 0) as advance_repayment_fee,
+        sum(cb.amount_local_currency) over (partition by cb.advance_id, cb.contract_id, cb.transaction_type) as advance_amount_local_currency,
         case
         -- for each combination of transaction_type and contract_id the calculation to match is_amount_consistent is different
             when cb.transaction_type = 'pay_in' and cb.contract_id = -206 then 1
@@ -421,11 +422,11 @@ base_deel_advance as (
             when advance_type_id = 5 then 'pay_out deel advance'
         end as transaction_subtype,
         case
-            when advance_type_id = 1 then abs(cb.amount_local_currency) - da.purchased_amount
-            when advance_type_id = 2 then abs(cb.amount_local_currency) - da.advance_amount
-            when advance_type_id = 3 then abs(cb.amount_local_currency) - (da.purchased_amount + da.fx_revenue_usd) * rr.fx_rate
-            when advance_type_id = 4 then abs(cb.amount_local_currency) - da.discount_amount
-            when advance_type_id = 5 then abs(cb.amount_local_currency) - da.advance_amount
+            when advance_type_id = 1 then abs(advance_amount_local_currency) - da.purchased_amount
+            when advance_type_id = 2 then abs(advance_amount_local_currency) - da.advance_amount
+            when advance_type_id = 3 then abs(advance_amount_local_currency) - (da.purchased_amount + da.fx_revenue_usd) * rr.fx_rate
+            when advance_type_id = 4 then abs(advance_amount_local_currency) - da.discount_amount
+            when advance_type_id = 5 then abs(advance_amount_local_currency) - da.advance_amount
         end as advance_amount_diff,
         abs(advance_amount_diff) < 1 as is_amount_consistent
 

@@ -209,3 +209,21 @@ models:
       - name: legal_entity_document_submission_created_at
         description: |
           {{ doc("dim_organization_document_status__legal_entity_document_submission_created_at") }}
+
+  - name: dim_organization_all_document_status
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for storing all document statuses for an organization, including those that are requested but not submitted
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - organization_id
+            - document_name
+            - legal_entity_name
+            - legal_entity_country
+          config:
+            severity: warn

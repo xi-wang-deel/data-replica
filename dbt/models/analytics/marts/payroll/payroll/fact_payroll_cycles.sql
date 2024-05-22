@@ -312,6 +312,8 @@ final as (
         ) as has_payroll_milestone_overdue,
         iff(calendar_comparison.payment_receipt_status = 'due_today', true, false) as has_payment_milestone_due_today,
         iff(calendar_comparison.payment_receipt_status = 'overdue', true, false) as has_payment_milestone_overdue,
+        iff(calendar_comparison.payroll_approval_status = 'overdue', true, false) as has_approval_milestone_overdue,
+        iff(calendar_comparison.payroll_submission_status = 'overdue', true, false) as has_submission_milestone_overdue,
         iff(has_payroll_milestone_due_today = true or has_payment_milestone_due_today = true, true, false) as has_milestone_due_today,
         iff(has_payroll_milestone_overdue = true or has_payment_milestone_overdue = true, true, false) as has_milestone_overdue,
         coalesce(date_trunc(day, ps.deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,

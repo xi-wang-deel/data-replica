@@ -400,6 +400,14 @@ Date when the legal entity created the payroll document
 "Time when the pricing breakpoint record was created"
 {% enddocs %}
 
+{% docs dim_gp_pricing__creator_name %}
+"The name of the person who applied the pricing to the organization or team"
+{% enddocs %}
+
+{% docs dim_gp_pricing__creator_email %}
+"The email of the person who applied the pricing to the organization or team"
+{% enddocs %}
+
 # fact_gp_employments_activity
 
 {% docs fact_gp_employments_activity__contract_oid %}

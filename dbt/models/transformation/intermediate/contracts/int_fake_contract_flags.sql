@@ -1,4 +1,4 @@
--- int_fake_contracts.sql
+-- int_fake_contract_flags.sql
 
 {{
   config(
@@ -24,6 +24,11 @@ main_contract_data as (
 
     select
         c.contract_id,
+        c.created_at,
+        c.contractor_signature,
+        c.client_signature,
+        c.contractor_signature is not null and c.client_signature is not null as is_fully_countersigned,
+        c.status,
         coalesce(es.employee_legal_name, worker_profiles.name, terms.name) as worker_name,
         coalesce(es.employee_email, worker_profiles.email) as worker_email,
         coalesce(es.job_title, c.job_title_name, worker_profiles.job_title, terms.job_title) as job_title,
@@ -112,7 +117,6 @@ final as (
     from individual_rules as r
         left join {{ ref('fake_contracts_manual_review') }} as f
             on r.contract_id = f.contract_id
-    where is_manually_reviewed_fake_contract or is_probable_fake_contract
 
 )
 
