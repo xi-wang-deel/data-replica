@@ -104,6 +104,10 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_arr__credit_status") }}
 
+      - name: IS_WINDOW_EXCEPTION
+        description: |
+            {{ doc("rpt_sales_crediting_arr__is_window_exception") }}
+
 
   - name: rpt_sales_crediting_bookings
     description: |
@@ -128,13 +132,21 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_bookings__account_id") }}
 
-      - name: organization_id
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__organization_id") }}
-
       - name: company_name
         description: |
             {{ doc("rpt_sales_crediting_bookings__company_name") }}
+
+      - name: credited_owner_type
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_type") }}
+
+      - name: credited_owner_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_id") }}
+
+      - name: organization_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__organization_id") }}
 
       - name: prepaid_contract
         description: |
@@ -156,6 +168,18 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_bookings__product") }}
 
+      - name: amount_source
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__amount_source") }}
+
+      - name: crediting_window_start
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__crediting_window_end") }}
+
       - name: contract_start_date
         description: |
             {{ doc("rpt_sales_crediting_bookings__contract_start_date") }}
@@ -176,9 +200,9 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_bookings__first_payment_at") }}
 
-      - name: amount_source
+      - name: credit_at
         description: |
-            {{ doc("rpt_sales_crediting_bookings__amount_source") }}
+            {{ doc("rpt_sales_crediting_bookings__credit_at") }}
 
       - name: year_1
         description: |
@@ -200,13 +224,17 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_bookings__year_5") }}
 
-      - name: credited_owner_type
+      - name: segment
         description: |
-            {{ doc("rpt_sales_crediting_bookings__credited_owner_type") }}
+            {{ doc("rpt_sales_crediting_bookings__segment") }}
 
-      - name: credited_owner_id
+      - name: region
         description: |
-            {{ doc("rpt_sales_crediting_bookings__credited_owner_id") }}
+            {{ doc("rpt_sales_crediting_bookings__region") }}
+
+      - name: sub_region
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__sub_region") }}
 
       - name: credited_owner_name
         description: |
@@ -220,10 +248,10 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_bookings__credited_owner_manager") }}
 
-      - name: region
+      - name: credit_status
         description: |
-            {{ doc("rpt_sales_crediting_bookings__region") }}
+            {{ doc("rpt_sales_crediting_bookings__credit_status") }}
 
-      - name: sub_region
+      - name: is_window_exception
         description: |
-            {{ doc("rpt_sales_crediting_bookings__sub_region") }}
+            {{ doc("rpt_sales_crediting_bookings__is_window_exception") }}

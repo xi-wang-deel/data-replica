@@ -92,6 +92,10 @@ Contract ID of the credit line, when contract-related. Null if organization leve
 Revenue stream ID assotiated with the crediting line
 {% enddocs %}
 
+{% docs rpt_sales_crediting_arr__is_window_exception %}
+True if the crediting event falls inside a crediting window extension exception
+{% enddocs %}
+
 # rpt_sales_crediting_bookings
 
 {% docs rpt_sales_crediting_bookings__id %}
@@ -204,4 +208,28 @@ Region of the assigned crediting owner in SFDC
 
 {% docs rpt_sales_crediting_bookings__sub_region %}
 Sub-Region of the assigned crediting owner in SFDC
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__crediting_window_start %}
+Start of the new business crediting window. Defined by the date where the organization's first payment or deposit 
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__crediting_window_end %}
+End of the new business crediting window. Defined by RevOps Rules of Engagement based on owner team and segment.
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__credit_at %}
+The related crediting event date. For `CORE` owners it is the `first_payment_at` and for `SPECIALIST` owners it is the `contract_created_at` date.
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__segment %}
+Segment of the assigned crediting owner in SFDC
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__credit_status %}
+Defines if it's new business or expansion
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__is_window_exception %}
+True if the crediting event falls inside a crediting window extension exception
 {% enddocs %}
