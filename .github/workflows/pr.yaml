@@ -53,7 +53,7 @@ jobs:
       - name: Set up uv
         id: install-uv
         run: |
-          pip3 install uv
+          pip3 install uv==0.1.45
 
       - name: Get changed files
         id: changed-files
