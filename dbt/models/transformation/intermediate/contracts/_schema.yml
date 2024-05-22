@@ -2390,7 +2390,7 @@ models:
         description: |
           {{ doc("int_contract_msa__msa_updated_at") }}
 
-  - name: int_fake_contracts
+  - name: int_fake_contract_flags
     description:  |
         Data Owner: Mikael Alafriz, EOR
         Slack Channel ID: C05C6K760TA
@@ -2406,65 +2406,85 @@ models:
           - unique
           - not_null
 
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signature") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public__contract__client_signature") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__work_statements__status") }}
+
+      - name: is_fully_countersigned
+        description: |
+          {{ doc("int_fake_contract_flags__is_fully_countersigned") }}
+
       - name: contains_example
         description: |
-          {{ doc("int_fake_contracts__contains_example") }}
+          {{ doc("int_fake_contract_flags__contains_example") }}
 
       - name: contains_fake
         description: |
-          {{ doc("int_fake_contracts__contains_fake") }}
+          {{ doc("int_fake_contract_flags__contains_fake") }}
 
       - name: contains_sample
         description: |
-          {{ doc("int_fake_contracts__contains_sample") }}
+          {{ doc("int_fake_contract_flags__contains_sample") }}
 
       - name: contains_tbc
         description: |
-          {{ doc("int_fake_contracts__contains_tbc") }}
+          {{ doc("int_fake_contract_flags__contains_tbc") }}
 
       - name: contains_tbd
         description: |
-          {{ doc("int_fake_contracts__contains_tbd") }}
+          {{ doc("int_fake_contract_flags__contains_tbd") }}
 
       - name: contains_test
         description: |
-          {{ doc("int_fake_contracts__contains_test") }}
+          {{ doc("int_fake_contract_flags__contains_test") }}
 
       - name: employee_address
         description: |
-          {{ doc("int_fake_contracts__employee_address") }}
+          {{ doc("int_fake_contract_flags__employee_address") }}
 
       - name: is_manually_reviewed_fake_contract
         description: |
-          {{ doc("int_fake_contracts__is_manually_reviewed_fake_contract") }}
+          {{ doc("int_fake_contract_flags__is_manually_reviewed_fake_contract") }}
 
       - name: is_probable_fake_contract
         description: |
-          {{ doc("int_fake_contracts__is_probable_fake_contract") }}
+          {{ doc("int_fake_contract_flags__is_probable_fake_contract") }}
 
       - name: job_title
         description: |
-          {{ doc("int_fake_contracts__job_title") }}
+          {{ doc("int_fake_contract_flags__job_title") }}
 
       - name: quote
         description: |
-          {{ doc("int_fake_contracts__quote") }}
+          {{ doc("int_fake_contract_flags__quote") }}
 
       - name: quote_rejection_reason
         description: |
-          {{ doc("int_fake_contracts__quote_rejection_reason") }}
+          {{ doc("int_fake_contract_flags__quote_rejection_reason") }}
 
       - name: scope
         description: |
-          {{ doc("int_fake_contracts__scope") }}
+          {{ doc("int_fake_contract_flags__scope") }}
 
       - name: worker_email
         description: |
-          {{ doc("int_fake_contracts__worker_email") }}
+          {{ doc("int_fake_contract_flags__worker_email") }}
 
       - name: worker_name
         description: |
-          {{ doc("int_fake_contracts__worker_name") }}
+          {{ doc("int_fake_contract_flags__worker_name") }}
 
   - name: int_eor_contract_mapping
     description: |
@@ -2760,3 +2780,120 @@ models:
       - name: is_paid_outside_of_deel
         description: |
           {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
+
+  - name: int_contract_gibberish_scores
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing scores indicating the probability of each contract field (name, email, job title, etc.) being gibberish. 
+        Intended to aid manual review. Also contains all columns found in int_fake_contract_flags.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signature") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public__contract__client_signature") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__work_statements__status") }}
+
+      - name: is_fully_countersigned
+        description: |
+          {{ doc("int_fake_contract_flags__is_fully_countersigned") }}
+
+      - name: contains_example
+        description: |
+          {{ doc("int_fake_contract_flags__contains_example") }}
+
+      - name: contains_fake
+        description: |
+          {{ doc("int_fake_contract_flags__contains_fake") }}
+
+      - name: contains_sample
+        description: |
+          {{ doc("int_fake_contract_flags__contains_sample") }}
+
+      - name: contains_tbc
+        description: |
+          {{ doc("int_fake_contract_flags__contains_tbc") }}
+
+      - name: contains_tbd
+        description: |
+          {{ doc("int_fake_contract_flags__contains_tbd") }}
+
+      - name: contains_test
+        description: |
+          {{ doc("int_fake_contract_flags__contains_test") }}
+
+      - name: employee_address
+        description: |
+          {{ doc("int_fake_contract_flags__employee_address") }}
+
+      - name: is_manually_reviewed_fake_contract
+        description: |
+          {{ doc("int_fake_contract_flags__is_manually_reviewed_fake_contract") }}
+
+      - name: is_probable_fake_contract
+        description: |
+          {{ doc("int_fake_contract_flags__is_probable_fake_contract") }}
+
+      - name: job_title
+        description: |
+          {{ doc("int_fake_contract_flags__job_title") }}
+
+      - name: quote
+        description: |
+          {{ doc("int_fake_contract_flags__quote") }}
+
+      - name: quote_rejection_reason
+        description: |
+          {{ doc("int_fake_contract_flags__quote_rejection_reason") }}
+
+      - name: scope
+        description: |
+          {{ doc("int_fake_contract_flags__scope") }}
+
+      - name: worker_email
+        description: |
+          {{ doc("int_fake_contract_flags__worker_email") }}
+
+      - name: worker_name
+        description: |
+          {{ doc("int_fake_contract_flags__worker_name") }}
+
+      - name: gibberish_score_address
+        description: |
+          {{ doc("int_contract_gibberish_scores__gibberish_score_address") }}
+
+      - name: gibberish_score_email
+        description: |
+          {{ doc("int_contract_gibberish_scores__gibberish_score_email") }}
+
+      - name: gibberish_score_job_title
+        description: |
+          {{ doc("int_contract_gibberish_scores__gibberish_score_job_title") }}
+
+      - name: gibberish_score_name
+        description: |
+          {{ doc("int_contract_gibberish_scores__gibberish_score_name") }}
+
+      - name: gibberish_score_scope
+        description: |
+          {{ doc("int_contract_gibberish_scores__gibberish_score_scope") }}

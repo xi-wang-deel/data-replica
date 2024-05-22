@@ -857,7 +857,7 @@ final as (
                 and trim(es.scope) = scopes.content
         left join monthly_allowances as ma
             on es.eor_sow_id = ma.eor_sow_id
-        left join {{ ref('int_fake_contracts') }} as fake
+        left join {{ ref('int_fake_contract_flags') }} as fake
             on ec.contract_id = fake.contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
