@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_ghq_files
+    description: |
+      Data Owner: Javier Gismero, EOR Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: Ronaldo Rangel, PEO Team
+
+      Table to store PEO GHQ Files on the RFP flow 
+
+    columns:
+      - name: peo_ghq_file_id
+        description: |
+          {{ doc("deel_peo__peo_ghq_files__peo_ghq_file_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("deel_peo__peo_ghq_files__public_id") }}
+
+      - name: general_employer_questionnaire_id
+        description: |
+          {{ doc("deel_peo__peo_ghq_files__general_employer_questionnaire_id") }}
+
+      - name: peo_file_id
+        description: |
+          {{ doc("deel_peo__peo_ghq_files__peo_file_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_peo__peo_ghq_files__") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_peo__peo_ghq_files__") }}

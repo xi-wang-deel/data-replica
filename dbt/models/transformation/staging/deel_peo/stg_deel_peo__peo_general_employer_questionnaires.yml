@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_general_employer_questionnaires
+    description: |
+      Data Owner: Javier Gismero, EOR Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: Ronaldo Rangel, PEO Team
+
+      Table to store PEO General Employer Questionnaires on the RFP HealthCare flow
+
+    columns:
+      - name: peo_general_employer_questionnaires_id
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__peo_general_employer_questionnaires_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__public_id") }}
+
+      - name: external_entity_id
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__external_entity_id") }}
+
+      - name: persisted_path_pattern
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__") }}
+
+      - name: signature_id
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__signature_id") }}
+
+      - name: benefit_submission_file_id
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__benefit_submission_file_id") }}
+
+      - name: job_title
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__job_title") }}
+
+      - name: census_entry
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__census_entry") }}
+
+      - name: had_some_health_serious_last_5_years
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__had_some_health_serious_last_5_years") }}
+
+      - name: have_anyone_passing_some_health_plan_care
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__have_anyone_passing_some_health_plan_care") }}
+
+      - name: have_anyone_some_advised_medical_care
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__have_anyone_some_advised_medical_care") }}
+
+      - name: have_anyone_pregnant
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__have_anyone_pregnant") }}
+
+      - name: have_over_100_lives_benefit
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__have_over_100_lives_benefit") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__updated_at") }}
+
+      - name: illness
+        description: |
+          {{ doc("deel_peo__peo_general_employer_questionnaires__illness") }}
