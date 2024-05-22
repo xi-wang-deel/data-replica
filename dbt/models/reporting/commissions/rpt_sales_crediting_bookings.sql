@@ -270,28 +270,7 @@ final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owne
         to_varchar(date_trunc('month', iff(dc.crediting_owner_type = 'CORE', dc.first_payment_at::date, dc.contract_created_at::date)), 'yyyy-MM')
             as crediting_month,
         do.account_id,
-        dc.organization_id,
         do.account_name as company_name,
-        dc.prepaid_billing_client_contract_id as prepaid_contract,
-        dc.opportunity_id,
-        dc.contract_status,
-        dc.billing_frequency,
-        dc.product,
-
-        dc.contract_start_date,
-        dc.contract_end_date,
-        dc.signed_date,
-        dc.contract_created_at,
-        dc.first_payment_at,
-
-        dc.amount_source,
-
-        dc.year_1,
-        dc.year_2,
-        dc.year_3,
-        dc.year_4,
-        dc.year_5,
-
         dc.crediting_owner_type,
         case
             when dc.crediting_owner_type = 'CORE'
@@ -301,11 +280,66 @@ final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owne
             when dc.crediting_owner_type = 'SPECIALIST' and dc.product = 'PEO'
                 then so.peo_solutions_consultant_c
         end as credited_owner_id,
+        dc.organization_id,
+        dc.prepaid_billing_client_contract_id as prepaid_contract,
+        dc.opportunity_id,
+        dc.contract_status,
+        dc.billing_frequency,
+        dc.product,
+        dc.amount_source,
+
+        do.first_payment_date_including_deposits as crediting_window_start,
+        case
+            when ua.segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB')
+                then dateadd(day, 365, do.first_payment_date_including_deposits)
+            when ua.segment in ('MM', 'MM;SMB')
+                then dateadd(day, 120, do.first_payment_date_including_deposits)
+            when
+                ua.segment = 'SMB'
+                and upper(ua.team) in (
+                    'SALES NAM',
+                    'SALES UKI',
+                    'SALES DACH',
+                    'SALES NORDICS',
+                    'SALES FRANCE',
+                    'SALES ISRAEL & UAE',
+                    'SALES KOREA',
+                    'SALES CHINA',
+                    'SALES HONG KONG',
+                    'SALES ANZ'
+                )
+                then dateadd(day, 60, do.first_payment_date_including_deposits)
+            when ua.segment in ('SMB', 'Scale')
+                then dateadd(day, 90, do.first_payment_date_including_deposits)
+        end as crediting_window_end,
+
+        dc.contract_start_date,
+        dc.contract_end_date,
+        dc.signed_date::date as signed_date,
+        dc.contract_created_at,
+        dc.first_payment_at,
+        case
+            when dc.crediting_owner_type = 'CORE' then dc.first_payment_at::date
+            when dc.crediting_owner_type = 'SPECIALIST' then dc.contract_created_at::date
+        end as credit_at,
+
+        dc.year_1,
+        dc.year_2,
+        dc.year_3,
+        dc.year_4,
+        dc.year_5,
+
+        ua.segment,
+        ua.region,
+        ua.sub_region,
         ua.name as credited_owner_name,
         ua.email as credited_owner_email,
         ua.manager as credited_owner_manager,
-        ua.region,
-        ua.sub_region
+        case
+            when crediting_window_end is null then null
+            when credit_at <= crediting_window_end then 'New'
+            else 'Expansion'
+        end as credit_status
 
     from core_specialist_double_credit as dc
         left join dim_organization as do
