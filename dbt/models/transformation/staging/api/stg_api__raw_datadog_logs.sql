@@ -6,6 +6,7 @@
     incremental_strategy = 'delete+insert',
     unique_key = 'request_id',
     on_schema_change = 'append_new_columns',
+    snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'api',
     tags = ['bi_daily'],
   )
