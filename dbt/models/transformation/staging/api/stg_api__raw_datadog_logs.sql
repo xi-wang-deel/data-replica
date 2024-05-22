@@ -64,9 +64,7 @@ final as (
         response
 
     from logs_parsed
-    where
-        try_to_number(organization_id) is not null  /* 5 cases, excluding non-numeric or null id's */
-        or organization_id is not null
+    where try_to_number(organization_id) is not null  /* 5 cases, excluding non-numeric or null id's */
     qualify row_number() over (partition by request_id order by created_on desc) = 1
 
 )

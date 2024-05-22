@@ -363,13 +363,6 @@ view: dim_gp_pricing {
     description: "Breakpoints of the treasury fee"
   }
 
-  dimension: creator_name {
-    type: string
-    group_label: "Pricing Information"
-    sql: ${TABLE}.creator_name ;;
-    description: "Name of the person who applied the pricing to the organization or team"
-  }
-
   dimension: creator_email {
     type: string
     group_label: "Pricing Information"

@@ -1,6 +1,6 @@
 # Dynamic DBT dags 
 
-This framework uses a config file to create dbt DAGs that do not have any other operation other than refreshing fivetran if required and running dbt commands. Instead of having individual DAGs for these operations which are hard to maintain, we deleloped this yaml based framework to seamlessly create and dbt dags. 
+This framework uses a config file to create dbt DAGs that do not have any other operation other than refreshing fivetran if required and running dbt commands. Instead of having individual DAGs for these operations which are hard to maintain, we deleloped this yaml based framework to seamlessly create DAGs. 
 
 ## Configuration
 Below is an example of a configuration 
@@ -21,4 +21,3 @@ Below is an example of a configuration
 | `description`  | ✔        | The description of the DAG                                           | 
 | `connector_id`  | X        | The ID of the Fivetran connector to be refreshed                                           | When this is provided, we will first refresh the connector before running the dbt models.
 
-This configuration needs to be tested on local Airflow before merging code to ensure that it does not break already existing DAGs. For this reason, we have set the DE team as the CODEOWNER. 
