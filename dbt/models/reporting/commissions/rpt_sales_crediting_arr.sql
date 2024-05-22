@@ -776,7 +776,6 @@ final as ( -- Adds SFDC data for crediting owner assignment
         left join salesforce_accounts as a
             on
                 u.organization_id = a.organization_id
-                and u.credit_at::date = current_date
         left join salesforce_users as s
             on credited_owner_id = s.user_id
     where u.credited_mrr > 0
