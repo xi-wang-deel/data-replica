@@ -1590,6 +1590,12 @@ explore: organization {
     relationship: one_to_many
   }
 
+  join: dim_organization_all_document_status {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${dim_organization_all_document_status.organization_id};;
+    relationship: one_to_many
+  }
+
   join: dim_deel_org_chart_relationships {
     view_label: "Account Owner - Direct Manager"
     type: left_outer
