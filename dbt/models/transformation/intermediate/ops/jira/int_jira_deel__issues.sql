@@ -607,7 +607,7 @@ final as ( -- final to combine all CTEs
         ijc_fields.pf_due_date,
         aifhf.pf_timestamp,
         aifhf.pf_reporter_team,
-        aifhf.pf_product_team,
+        coalesce(aifhf.pf_product_team, aifhf.gtm_product_team) as pf_product_team,
         aifhf.pf_closed_lost_deal_link,
         aifhf.pf_product_roadmap_candidate_for,
         aifhf.pf_product_category,
@@ -950,9 +950,6 @@ final as ( -- final to combine all CTEs
         frtime.first_response_time,
         coalesce(frtime.number_of_comments, 0) as number_of_comments,
         last_comment.last_comment_date,
-        ilspr.tpt_breached_at,
-        ilspr.pending_requestor_breached_at,
-        ilspr.l3_sla_breached_at as l3_breached_at,
         case
             when ilspr.issue_type = 'Epic' and epic_fs.epic_name is null then ilspr.issue_summary
             when epic_fs.epic_name is null and epic_fs.epic_value_name is null then epic_fs.epic_parent_id_summary

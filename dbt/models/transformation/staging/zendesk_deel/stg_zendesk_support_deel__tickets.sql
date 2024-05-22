@@ -70,8 +70,8 @@ channel_mappings as (
         end as via_channel_category
     from
         tickets
-    left join tickets_tags
-        on tickets.id = tickets_tags.ticket_id
+        left join tickets_tags
+            on tickets.id = tickets_tags.ticket_id
 
 ),
 
@@ -206,9 +206,10 @@ final as (
         tic.custom_please_choose_the_stakeholder as choose_the_stakeholder,
         tic.custom_ai_sentiment as ai_sentiment,
         tic.custom_ai_sentiment_reasoning as ai_sentiment_reasoning,
-        nullif(tic.custom_vensure_issue_reporter_name_and_department , '') as vensure_issue_reporter_name_and_department,
-        nullif(tic.custom_vensure_escalation_topic , '') as vensure_escalation_topic,
-        nullif(tic.custom_vensure_issue_urgency , '') as vensure_issue_urgency,
+        tic.custom_reason_for_fast_lane as reason_for_fast_lane,
+        nullif(tic.custom_vensure_issue_reporter_name_and_department, '') as vensure_issue_reporter_name_and_department,
+        nullif(tic.custom_vensure_escalation_topic, '') as vensure_escalation_topic,
+        nullif(tic.custom_vensure_issue_urgency, '') as vensure_issue_urgency,
         iff(tic.custom_is_this_a_long_process_ = false, null, tic.custom_long_process) as manual_long_process_category,
 
         -- Numerics

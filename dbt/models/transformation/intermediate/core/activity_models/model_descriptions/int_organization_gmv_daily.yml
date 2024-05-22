@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: int_organization_gmv_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a daily log for GMV at the granularity of date / organization id
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_gmv_daily__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_organization_gmv_daily__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_month_last_day_or_now") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_gmv_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}
+
+      - name: count_invoices
+        description: |
+          {{ doc("int_organization_gmv_daily__count_invoices") }}
+
+      - name: count_invoices_paid
+        description: |
+          {{ doc("int_organization_gmv_daily__count_invoices_paid") }}
+
+      - name: gmv_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_amount_usd") }}
+
+      - name: gmv_paid_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_paid_amount_usd") }}
+
+      - name: gmv_processing_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_processing_amount_usd") }}
+
+      - name: gmv_pending_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_pending_amount_usd") }}
+
+      - name: gmv_open_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_open_amount_usd") }}

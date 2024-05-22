@@ -4,6 +4,7 @@
     schema = 'aml',
     tags = ['daily'],
     unique_key = 'rule_id',
+    enabled = false
 ) }}
 
 -- noqa: disable=PRS

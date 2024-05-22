@@ -1,0 +1,143 @@
+version: 2
+
+models:
+  - name: fact_organization_monthly
+    description: |
+      Data Owner: Analytics Engineering
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      Model Description: TBD DEF
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_organization_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_month_key
+        description: |
+          {{ doc("fact_organization_monthly__organization_month_key") }} 
+
+      - name: date
+        description: |
+          {{ doc("fact_organization_monthly__date") }} 
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}        
+
+      - name: contracts_active
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_active") }}
+
+      - name: contracts_new
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_new") }}
+
+      - name: terminations_executed
+        description: |
+          {{ doc("int_organization_contracts_daily__terminations_executed") }}
+
+      - name: terminations_addressable_executed
+        description: |
+          {{ doc("int_organization_contracts_daily__terminations_addressable_executed") }}
+
+      - name: addons_active
+        description: |
+          {{ doc("int_organization_contracts_monthly__addons_active") }}
+
+      - name: engage_plugins_active
+        description: |
+          {{ doc("int_organization_engage_monthly__engage_plugins_active") }}
+
+      - name: zd_tickets_created
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_created") }}
+
+      - name: reviews_submitted
+        description: |
+          {{ doc("int_organization_csat_daily__reviews_submitted") }}
+
+      - name: good_reviews_submitted
+        description: |
+          {{ doc("int_organization_csat_daily__good_reviews_submitted") }}
+
+      - name: bad_reviews_submitted
+        description: |
+          {{ doc("int_organization_csat_daily__bad_reviews_submitted") }}
+
+      - name: neutral_reviews_submitted
+        description: |
+          {{ doc("int_organization_csat_daily__neutral_reviews_submitted") }}
+
+      - name: contracts_payable
+        description: 'TBD'
+
+      - name: invoices_paid
+        description: |
+          {{ doc("int_organization_invoices_paid_daily__invoices_paid") }}
+
+      - name: amount_usd_paid
+        description: |
+          {{ doc("int_organization_invoices_paid_daily__amount_usd_paid") }}
+
+      - name: gmv_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_amount_usd") }}
+
+      - name: gmv_paid_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_paid_amount_usd") }}
+
+      - name: gmv_processing_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_processing_amount_usd") }}
+
+      - name: gmv_pending_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_pending_amount_usd") }}
+
+      - name: gmv_open_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_open_amount_usd") }}
+
+      - name: contracts_revenue_contributing
+        description: |
+          {{ doc("int_organization_revenue_monthly__contracts_revenue_contributing") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__revenue_usd") }}
+
+      - name: mrr_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__mrr_usd") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__arr_usd") }}
+
+      - name: is_organization_active
+        description: |
+          {{ doc("fact_organization_monthly__is_organization_active") }}
+
+      - name: is_organization_revenue_contributing
+        description: |
+          {{ doc("fact_organization_monthly__is_organization_revenue_contributing") }}
+
+      - name: sum_features_used
+        description: |
+          {{ doc("fact_organization_monthly__sum_features_used") }}
+        tests:
+         - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 11

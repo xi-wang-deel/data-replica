@@ -25,7 +25,8 @@ with final as (
         -- Dates
 
         -- Timestamps
-        t.updated
+        t.updated,
+        t._fivetran_synced
 
         -- Semi-structured data
 

@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: int_organization_spine_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model provides a spine for organization monthly activity models. A record will represent an organization, a business unit, and a month.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_spine_daily__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("dim_date__date") }}
+
+      - name: is_week_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_week_last_day_or_now") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_month_last_day_or_now") }}
+
+      - name: is_quarter_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_quarter_last_day_or_now") }}
+
+      - name: is_year_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_year_last_day_or_now") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}

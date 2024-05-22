@@ -52,6 +52,77 @@ Source: JIRA  -1st customfield_10020 time in issue_multiselect_history -
 Business Owner: .
 {% enddocs %}
 
+
+# base_jira_deel_slas
+
+{% docs base_jira_deel_slas__sla_name %}
+Name of the SLA applied.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__sla_start_time %}
+Timestamp that Considers latest Creation/Reopening Date to start timing SLA Calculation.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__sla_stop_time %}
+Stops Timestamp for SLA Calculation.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__is_sla_breached %}
+True if SLA was breached.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__sla_goal_duration_hs %}
+Indicates SLA completion target in hours.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__sla_remaining_time_hs %}
+Indicates remaining hours until the SLA is breached.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__elapsed_time_business_hs_open %}
+Spent business hours until the SLA clock was stopped.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__elapsed_time_calendar_hs_open %}
+Spent hours until the SLA clock was stopped.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__is_sla_paused %}
+True if SLA is currently paused.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__sla_breached_at %}
+SLA breach time, Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__first_status_update_after_breach_at %}
+First Status Update Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__first_comment_after_breach_at %}
+First Comment Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__sla_occurrence_order_asc %}
+Data Team Rank function to track each SLA interaction per Issue ID.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__sla_occurrence_order_desc %}
+Data Team Rank function to track each SLA interaction per Issue ID.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__is_sla_first_occurrence %}
+Indicates the SLA first iteration in case the SLA can be retriggered several times.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__is_sla_last_occurrence %}
+Indicates the SLA last iteration in case the SLA can be retriggered several times.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__is_sla_to_be_filtered %}
+Data Team Rank Filter to remove unwanted SLA interactions.
+{% enddocs %}
+
 # int_jira_deel__events_history
 
 {% docs int_jira_deel_events_history__event_category %}
@@ -3129,75 +3200,6 @@ OSHD Tier Mapping for Documents related JIRA Issues, categorizing them based on 
 OSHD Tier Mapping for Verification related JIRA Issues, categorizing them based on severity and impact.
 {% enddocs %}
 
-# int_jira_deel_slas
-
-{% docs int_jira_deel_slas__sla_name %}
-Name of the SLA applied.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__sla_start_time %}
-Timestamp that Considers latest Creation/Reopening Date to start timing SLA Calculation.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__sla_stop_time %}
-Stops Timestamp for SLA Calculation.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__is_sla_breached %}
-True if SLA was breached.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__sla_goal_duration_hs %}
-Indicates SLA completion target in hours.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__sla_remaining_time_hs %}
-Indicates remaining hours until the SLA is breached.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__elapsed_time_business_hs_open %}
-Spent business hours until the SLA clock was stopped.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__elapsed_time_calendar_hs_open %}
-Spent hours until the SLA clock was stopped.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__is_sla_paused %}
-True if SLA is currently paused.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__sla_breached_at %}
-SLA breach time, Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__first_status_update_after_breach_at %}
-First Status Update Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__first_comment_after_breach_at %}
-First Comment Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__sla_occurrence_order_asc %}
-Data Team Rank function to track each SLA interaction per Issue ID.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__sla_occurrence_order_desc %}
-Data Team Rank function to track each SLA interaction per Issue ID.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__is_sla_first_occurrence %}
-Indicates the SLA first iteration in case the SLA can be retriggered several times.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__is_sla_last_occurrence %}
-Indicates the SLA last iteration in case the SLA can be retriggered several times.
-{% enddocs %}
-
-{% docs int_jira_deel_slas__is_sla_to_be_filtered %}
-Data Team Rank Filter to remove unwanted SLA interactions.
-{% enddocs %}
 
 # int_jira_deel_sprints_history
 
@@ -3263,4 +3265,51 @@ Timestamp for The first time an issue was added to a sprint
 
 {% docs int_jira_deel_sprints_history__issue_added_during_sprint %}
 Is true if issue was added at least one hour after the sprint start date.
+{% enddocs %}
+
+# int_jira_deel__daily_activity
+
+{% docs int_jira_daily_activity__status %}
+Status of the Issue at end of day (EOD). Statuses Values are defined internally by each project.
+{% enddocs %}
+
+{% docs int_jira_daily_activity__status_category %}
+Status Category of the Issue at end of day (EOD). Allowed Values are common to all projects: To Do, In Progress, Done
+{% enddocs %}
+
+{% docs int_jira_daily_activity__team_assigned %}
+Team Assigned to the Issue at end of day (EOD) - Team Owning the request
+{% enddocs %}
+
+{% docs int_jira_daily_activity__ops_sd_subcategory %}
+Service Desk Custom Category Assigned to the ticket at end of day (EOD)
+{% enddocs %}
+
+{% docs int_jira_daily_activity__assignee %}
+Agent assigned to the Issue at end of day (EOD)
+{% enddocs %}
+
+{% docs int_jira_daily_activity__assignee_email %}
+Email of the Agent assigned to the Issue at end of day (EOD)
+{% enddocs %}
+
+
+{% docs int_jira_daily_activity__is_tpt_sla_breached %}
+True if Total Processing Time SLA was breach already Breached at that point in Time.
+{% enddocs %}
+
+{% docs int_jira_daily_activity__is_created %}
+True if Ticket is created at that point in Time.
+{% enddocs %}
+
+{% docs int_jira_daily_activity__is_reopened %}
+True if Ticket is reopened at that point in Time.
+{% enddocs %}
+
+{% docs int_jira_daily_activity__is_backlog %}
+True if Ticket is considered backlog at that point in Time.
+{% enddocs %}
+
+{% docs int_jira_daily_activity__is_solved %}
+True if Ticket is solved at that point in Time.
 {% enddocs %}

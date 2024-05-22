@@ -203,21 +203,94 @@ models:
         description: |
           {{ doc("base_jira_deel_issues__labels_array") }}
 
-      - name: tpt_breached_at
-        description: |
-          {{ doc("base_jira_deel_issues__tpt_breached_at") }}
-
-      - name: pending_requestor_breached_at
-        description: |
-          {{ doc("base_jira_deel_issues__pending_requestor_breached_at") }}
-
-      - name: l3_breached_at
-        description: |
-          {{ doc("base_jira_deel_issues__l3_breached_at") }}
-
       - name: first_sprint_added_time
         description: |
           {{ doc("base_jira_deel_issues__first_sprint_added_time") }}
+
+  - name: base_jira_deel__slas
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      This model stores all SLAs with their metrics.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - not_null
+
+      - name: sla_name
+        description: |
+          {{ doc("base_jira_deel_slas__sla_name") }}
+
+      - name: sla_start_time
+        description: |
+          {{ doc("base_jira_deel_slas__sla_start_time") }}
+
+      - name: sla_stop_time
+        description: |
+          {{ doc("base_jira_deel_slas__sla_stop_time") }}
+
+      - name: is_sla_breached
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_breached") }}
+
+      - name: sla_goal_duration_hs
+        description: |
+          {{ doc("base_jira_deel_slas__sla_goal_duration_hs") }}
+
+      - name: sla_remaining_time_hs
+        description: |
+          {{ doc("base_jira_deel_slas__sla_remaining_time_hs") }}
+
+      - name: elapsed_time_business_hs_open
+        description: |
+          {{ doc("base_jira_deel_slas__elapsed_time_business_hs_open") }}
+
+      - name: elapsed_time_calendar_hs_open
+        description: |
+          {{ doc("base_jira_deel_slas__elapsed_time_calendar_hs_open") }}
+
+      - name: is_sla_paused
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_paused") }}
+
+      - name: sla_breached_at
+        description: |
+          {{ doc("base_jira_deel_slas__sla_breached_at") }}
+
+      - name: first_status_update_after_breach_at
+        description: |
+          {{ doc("base_jira_deel_slas__first_status_update_after_breach_at") }}
+
+      - name: first_comment_after_breach_at
+        description: |
+          {{ doc("base_jira_deel_slas__first_comment_after_breach_at") }}
+
+      - name: sla_occurrence_order_asc
+        description: |
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_asc") }}
+
+      - name: sla_occurrence_order_desc
+        description: |
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_desc") }}
+
+      - name: is_sla_first_occurrence
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_first_occurrence") }}
+
+      - name: is_sla_last_occurrence
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_last_occurrence") }}
+
+      - name: is_sla_to_be_filtered
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_to_be_filtered") }}
 
 
   - name: int_jira_deel__events_history
@@ -2141,18 +2214,6 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__last_comment_date") }}
 
-      - name: tpt_breached_at
-        description: |
-          {{ doc("base_jira_deel_issues__tpt_breached_at") }}
-
-      - name: pending_requestor_breached_at
-        description: |
-          {{ doc("base_jira_deel_issues__pending_requestor_breached_at") }}
-
-      - name: l3_breached_at
-        description: |
-          {{ doc("base_jira_deel_issues__l3_breached_at") }}
-
       - name: epic_name
         description: |
           {{ doc("int_jira_deel_issues__epic_name") }}
@@ -2370,71 +2431,71 @@ models:
 
       - name: sla_name
         description: |
-          {{ doc("int_jira_deel_slas__sla_name") }}
+          {{ doc("base_jira_deel_slas__sla_name") }}
 
       - name: sla_start_time
         description: |
-          {{ doc("int_jira_deel_slas__sla_start_time") }}
+          {{ doc("base_jira_deel_slas__sla_start_time") }}
 
       - name: sla_stop_time
         description: |
-          {{ doc("int_jira_deel_slas__sla_stop_time") }}
+          {{ doc("base_jira_deel_slas__sla_stop_time") }}
 
       - name: is_sla_breached
         description: |
-          {{ doc("int_jira_deel_slas__is_sla_breached") }}
+          {{ doc("base_jira_deel_slas__is_sla_breached") }}
 
       - name: sla_goal_duration_hs
         description: |
-          {{ doc("int_jira_deel_slas__sla_goal_duration_hs") }}
+          {{ doc("base_jira_deel_slas__sla_goal_duration_hs") }}
 
       - name: sla_remaining_time_hs
         description: |
-          {{ doc("int_jira_deel_slas__sla_remaining_time_hs") }}
+          {{ doc("base_jira_deel_slas__sla_remaining_time_hs") }}
 
       - name: elapsed_time_business_hs_open
         description: |
-          {{ doc("int_jira_deel_slas__elapsed_time_business_hs_open") }}
+          {{ doc("base_jira_deel_slas__elapsed_time_business_hs_open") }}
 
       - name: elapsed_time_calendar_hs_open
         description: |
-          {{ doc("int_jira_deel_slas__elapsed_time_calendar_hs_open") }}
+          {{ doc("base_jira_deel_slas__elapsed_time_calendar_hs_open") }}
 
       - name: is_sla_paused
         description: |
-          {{ doc("int_jira_deel_slas__is_sla_paused") }}
+          {{ doc("base_jira_deel_slas__is_sla_paused") }}
 
       - name: sla_breached_at
         description: |
-          {{ doc("int_jira_deel_slas__sla_breached_at") }}
+          {{ doc("base_jira_deel_slas__sla_breached_at") }}
 
       - name: first_status_update_after_breach_at
         description: |
-          {{ doc("int_jira_deel_slas__first_status_update_after_breach_at") }}
+          {{ doc("base_jira_deel_slas__first_status_update_after_breach_at") }}
 
       - name: first_comment_after_breach_at
         description: |
-          {{ doc("int_jira_deel_slas__first_comment_after_breach_at") }}
+          {{ doc("base_jira_deel_slas__first_comment_after_breach_at") }}
 
       - name: sla_occurrence_order_asc
         description: |
-          {{ doc("int_jira_deel_slas__sla_occurrence_order_asc") }}
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_asc") }}
 
       - name: sla_occurrence_order_desc
         description: |
-          {{ doc("int_jira_deel_slas__sla_occurrence_order_desc") }}
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_desc") }}
 
       - name: is_sla_first_occurrence
         description: |
-          {{ doc("int_jira_deel_slas__is_sla_first_occurrence") }}
+          {{ doc("base_jira_deel_slas__is_sla_first_occurrence") }}
 
       - name: is_sla_last_occurrence
         description: |
-          {{ doc("int_jira_deel_slas__is_sla_last_occurrence") }}
+          {{ doc("base_jira_deel_slas__is_sla_last_occurrence") }}
 
       - name: is_sla_to_be_filtered
         description: |
-          {{ doc("int_jira_deel_slas__is_sla_to_be_filtered") }}
+          {{ doc("base_jira_deel_slas__is_sla_to_be_filtered") }}
 
   - name: int_jira_deel__sprints_history
     description: |
@@ -2559,3 +2620,76 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: int_jira__daily_activity
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring - Project Falcon.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("jira_deel_user__id") }}
+
+      - name: status
+        description: |
+          {{ doc("int_jira_daily_activity__status") }}
+
+      - name: status_category
+        description: |
+          {{ doc("int_jira_daily_activity__status_category") }}
+
+      - name: team_assigned
+        description: |
+          {{ doc("int_jira_daily_activity__team_assigned") }}
+
+      - name: ops_sd_subcategory
+        description: |
+          {{ doc("int_jira_daily_activity__ops_sd_subcategory") }}
+
+      - name: assignee
+        description: |
+          {{ doc("int_jira_daily_activity__assignee") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("int_jira_daily_activity__assignee_email") }}
+
+      - name: d_day_number
+        description: "Month Day number"
+
+      - name: days_since_created
+        description: |
+          {{ doc("int_jira_deel_issues__days_open") }}
+
+      - name: is_tpt_sla_breached
+        description: |
+          {{ doc("int_jira_daily_activity__is_tpt_sla_breached") }}
+
+      - name: is_created
+        description: |
+          {{ doc("int_jira_daily_activity__is_created") }}
+
+      - name: is_reopened
+        description: |
+          {{ doc("int_jira_daily_activity__is_reopened") }}
+
+      - name: is_backlog
+        description: |
+          {{ doc("int_jira_daily_activity__is_backlog") }}
+
+      - name: is_solved
+        description: |
+          {{ doc("int_jira_daily_activity__is_solved") }}
+
+      - name: d_date
+        description: "Calendar Date"
