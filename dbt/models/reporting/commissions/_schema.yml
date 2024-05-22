@@ -6,7 +6,7 @@ models:
       Data Owner: Juliano Garcia, GTM Analytics
       Slack Channel ID: U06MAQTMF40
 
-      Description: Query for  Sales Crediting ARR values used in commisisons calculation.
+      Description: Query for  Sales Crediting ARR values used in commisisons calculation & Deel Admin MySales.
       Business Owner: Austing Kiessig
 
     columns:
@@ -103,3 +103,127 @@ models:
       - name: CREDIT_STATUS
         description: |
             {{ doc("rpt_sales_crediting_arr__credit_status") }}
+
+
+  - name: rpt_sales_crediting_bookings
+    description: |
+      Data Owner: Juliano Garcia, GTM Analytics
+      Slack Channel ID: U06MAQTMF40
+
+      Description: Query for  Sales Crediting Bookings values used in commisisons calculation & Deel Admin MySales.
+      Business Owner: Austing Kiessig
+
+    columns:
+      - name: id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__id") }}
+        tests:
+          - unique
+
+      - name: crediting_month
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__crediting_month") }}
+
+      - name: account_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__account_id") }}
+
+      - name: organization_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__organization_id") }}
+
+      - name: company_name
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__company_name") }}
+
+      - name: prepaid_contract
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__prepaid_contract") }}
+
+      - name: opportunity_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__opportunity_id") }}
+
+      - name: contract_status
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__contract_status") }}
+
+      - name: billing_frequency
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__billing_frequency") }}
+
+      - name: product
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__product") }}
+
+      - name: contract_start_date
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__contract_start_date") }}
+
+      - name: contract_end_date
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__contract_end_date") }}
+
+      - name: signed_date
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__signed_date") }}
+
+      - name: contract_created_at
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__contract_created_at") }}
+
+      - name: first_payment_at
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__first_payment_at") }}
+
+      - name: amount_source
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__amount_source") }}
+
+      - name: year_1
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__year_1") }}
+
+      - name: year_2
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__year_2") }}
+
+      - name: year_3
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__year_3") }}
+
+      - name: year_4
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__year_4") }}
+
+      - name: year_5
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__year_5") }}
+
+      - name: credited_owner_type
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_type") }}
+
+      - name: credited_owner_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_id") }}
+
+      - name: credited_owner_name
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_name") }}
+
+      - name: credited_owner_email
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_email") }}
+
+      - name: credited_owner_manager
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_manager") }}
+
+      - name: region
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__region") }}
+
+      - name: sub_region
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__sub_region") }}
