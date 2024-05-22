@@ -715,9 +715,9 @@ final as ( -- Adds SFDC data for crediting owner assignment
     select
         row_number() over (order by u.credit_at, u.organization_id, u.contract_id, u.crediting_value_rule) as id,
         to_varchar(date_trunc('month', u.credit_at::date), 'yyyy-MM') as crediting_month,
-        coalesce(a1.account_id, a0.account_id) as account_id,
-        o.account_name as company_name,
-        coalesce(a1.account_owner_id, a0.account_owner_id_current) as credited_owner_id,
+        coalesce(a1.account_id, a0.account_id, a.account_id) as account_id,
+        coalesce(o.account_name, a.account_name) as company_name,
+        coalesce(a1.account_owner_id, a0.account_owner_id_current, a.account_owner_id_current) as credited_owner_id,
         u.organization_id,
         u.contract_id::int as contract_id,
         u.contract_category,
@@ -772,6 +772,10 @@ final as ( -- Adds SFDC data for crediting owner assignment
         left join salesforce_accounts as a0
             on
                 o.account_id = a0.account_id
+                and u.credit_at::date = current_date
+        left join salesforce_accounts as a
+            on
+                u.organization_id = a.organization_id
                 and u.credit_at::date = current_date
         left join salesforce_users as s
             on credited_owner_id = s.user_id
