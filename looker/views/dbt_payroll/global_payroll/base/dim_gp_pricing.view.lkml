@@ -14,7 +14,7 @@ view: dim_gp_pricing {
 
 ## Owner: Joao Ducatti ;;
 ## Created date: 30-jan-24;;
-## Updated date: 30-jan-24;;
+## Updated date: 21-May-24;;
 ## Description: 'GP pricing per entity displayed in the admin';;
 
 #}
@@ -361,6 +361,20 @@ view: dim_gp_pricing {
     group_label: "Pricing Information"
     sql: ${TABLE}.treasury_fee_breakpoints ;;
     description: "Breakpoints of the treasury fee"
+  }
+
+  dimension: creator_name {
+    type: string
+    group_label: "Pricing Information"
+    sql: ${TABLE}.creator_name ;;
+    description: "Name of the person who applied the pricing to the organization or team"
+  }
+
+  dimension: creator_email {
+    type: string
+    group_label: "Pricing Information"
+    sql: ${TABLE}.creator_email;;
+    description: "Email of the person who applied the pricing to the organization or team"
   }
 
 #}

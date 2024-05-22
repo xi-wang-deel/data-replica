@@ -997,6 +997,14 @@ explore: dim_gp_pricing {
     sql_on: ${dim_gp_pricing.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
     fields: [dim_legal_entity.country_code, dim_legal_entity.legal_entity_name, dim_legal_entity.organization_id]
   }
+
+  join: fact_gp_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_gp_organization.organization_id} ;;
+    fields: [fact_gp_organization.admin_link_to_org_overview]
+  }
 }
 
 explore: rpt_payroll_efficiency_detail {
