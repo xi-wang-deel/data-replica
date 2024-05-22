@@ -1,4 +1,4 @@
---base__zendesk_support_deel__tickets_field_history.sql
+--base_zendesk_support_deel__tickets_field_history.sql
 
 {{ config(
     materialized = 'incremental',
@@ -16,7 +16,7 @@ with ticket_field_history as (
     {% if is_incremental() %}
     -- this filter will only be applied on an incremental run
     -- (uses >= to include records arriving later on the same day as the last run of this model)
-        where updated >= (select max(field_updated_at) from {{ this }})
+        where updated >= (select dateadd(day, -7, max(field_updated_at)) from {{ this }})
 
     {% endif %}
 ),

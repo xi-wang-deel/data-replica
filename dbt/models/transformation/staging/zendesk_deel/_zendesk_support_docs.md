@@ -523,6 +523,10 @@ Timestamp for the moment the update happened
 Boolean indicating if this field update is still active
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets_field_history___fivetran_synced %} 
+Timestamp for the moment the fivetran sync happened
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets_field_history__user_id %} 
 Unique identifier of the user that triggered the change
 {% enddocs %}
@@ -1421,6 +1425,10 @@ AI assigns a sentiment to the customer messages in the conversation
 
 {% docs zendesk_support_deel_tickets__ai_sentiment_reasoning%} 
 AI assigns a reason for the sentiment it assigned to the customer messages in the conversation
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__reason_for_fast_lane%} 
+Custom Reason to request Support Fast Lane help
 {% enddocs %}
 
 {% docs zendesk_support_deel_tickets__ai_sentiment_comment_count%} 

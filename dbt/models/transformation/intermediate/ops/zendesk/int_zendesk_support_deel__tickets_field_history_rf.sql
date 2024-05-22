@@ -28,8 +28,12 @@ with ticket_field_history as (
             as assigned_user_name,
         last_value(status ignore nulls)
             over (partition by ticket_id order by field_updated_at, status rows between unbounded preceding and current row)
-            as ticket_status
-    from {{ ref('base__zendesk_support_deel__tickets_field_history') }}
+            as ticket_status,
+        rank() over (partition by ticket_id, field_name order by field_updated_at asc) as field_sequence_order_asc,
+        rank() over (partition by ticket_id, field_name order by field_updated_at desc) as field_sequence_order_desc,
+        iff(field_sequence_order_asc = 1, true, false) as is_field_first_activity,
+        iff(field_sequence_order_desc = 1, true, false) as is_field_last_activity
+    from {{ ref('base_zendesk_support_deel__tickets_field_history') }}
 ),
 
 groups as (
@@ -57,7 +61,9 @@ final as (
 
         ticket_field_history.field_updated_at,
 
-        ticket_field_history.is_update_active
+        ticket_field_history.is_update_active,
+        ticket_field_history.is_field_first_activity,
+        ticket_field_history.is_field_last_activity
 
     from
         ticket_field_history

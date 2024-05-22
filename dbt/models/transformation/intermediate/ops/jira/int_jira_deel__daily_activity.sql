@@ -1,20 +1,33 @@
--- fact_jira_agg_daily_backlog.sql
+-- int_jira_deel__daily_activity.sql
 
 {{ config(
     materialized = 'incremental',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'jira',
+    schema = 'jira_deel',
+    unique_key = 'key',
     tags = ['daily'],
-    on_schema_change='sync_all_columns',
+    on_schema_change='sync_all_columns'
 ) }}
 
-with issues as (
+with issue_field_history as ( -- noqa: PRS
+    select *
+    from {{ ref('base_jira_deel__field_history') }} -- noqa: PRS
+    where field_id in ('status', 'assignee', 'customfield_10416', 'issuetype')
+    qualify
+        row_number() over (
+            partition by
+                issue_id, field_name,
+                date_trunc('day', field_updated_at)
+            order by field_updated_at desc
+        ) = 1
+),
+
+issues as (
     select
         issue_id,
-        created_at,
-        resolved_at
+        created_at::date as created_at,
+        resolved_at::date as resolved_at
     from
-        {{ ref('int_jira_deel__issues') }}
+        {{ ref('base_jira_deel__issues') }}
 ),
 
 status_category as (
@@ -26,6 +39,20 @@ status_category as (
             on st.status_category_id = stc.id
 ),
 
+issues_sla_metrics as (
+    select
+        slas_.issue_id,
+        slas_.sla_name,
+        slas_.sla_breached_at
+
+    from
+        {{ ref('base_jira_deel__slas') }} as slas_
+    where
+        slas_.sla_name in ('Total Processing Time', 'Pending Requestor SLA', 'L3 Processing Time')
+        and slas_.is_sla_breached = true
+        and slas_.sla_breached_at is not null
+),
+
 dates as (
     select
         dates.date as d_date,
@@ -34,20 +61,6 @@ dates as (
     from
         {{ ref('dim_date') }} as dates
     where dates.date between '2023-06-14' and dateadd(day, -1, current_date())
-),
-
-issues_sla_metrics as (
-    select
-        slas_.issue_id,
-        slas_.sla_name,
-        slas_.sla_breached_at
-
-    from
-        {{ ref('int_jira_deel__slas') }} as slas_
-    where
-        slas_.sla_name in ('Total Processing Time', 'Pending Requestor SLA', 'L3 Processing Time')
-        and slas_.is_sla_breached = true
-        and slas_.sla_breached_at is not null
 ),
 
 daily_valid_snapshot as (
@@ -61,26 +74,17 @@ daily_valid_snapshot as (
         changelogs.field_value_name,
         status_category.status_category_name,
         date_trunc('day', changelogs.field_updated_at) as valid_from,
-        lead(date_trunc('day', changelogs.field_updated_at))
-            over (partition by changelogs.issue_id, changelogs.field_name order by changelogs.field_updated_at asc) as valid_to
+        coalesce(lead(date_trunc('day', changelogs.field_updated_at))
+            over (partition by changelogs.issue_id, changelogs.field_name order by changelogs.field_updated_at asc),  dateadd(day, 1, resolved_at), dateadd(day, 1, current_date)) as valid_to
 
     from
-        {{ ref('base_jira_deel__field_history') }} as changelogs
+        issue_field_history as changelogs
         left join issues as issues
             on changelogs.issue_id = issues.issue_id
         left join status_category as status_category
             on
                 changelogs.field_value_raw::string = status_category.status_id::string
                 and changelogs.field_name = 'Status'
-    where changelogs.field_name in ('Status', 'Assignee', 'Team owning the request', 'Issue Type')
-    qualify
-        row_number() over (
-            partition by
-                changelogs.issue_id, changelogs.field_name,
-                date_trunc('day', changelogs.field_updated_at)
-            order by changelogs.field_updated_at desc
-        ) = 1
-    order by 1, 2, 3
 ),
 
 daily_aggregation as (
@@ -102,10 +106,11 @@ daily_aggregation as (
     from
         dates
         left join daily_valid_snapshot as valid_s
-            on valid_s.valid_from < dateadd(day, 1, dates.d_date) and (dates.d_date < valid_s.valid_to or valid_s.valid_to is null)
+            on
+                valid_s.valid_from < dateadd(day, 1, dates.d_date)
+                and (dates.d_date < valid_s.valid_to)
+                and (dates.d_date < coalesce(dateadd(day, 1, resolved_at), dateadd(day, 1, current_date)))
     group by 1, 2, 3
-    --having last_daily_status_category != 'Done'
-    order by 1 asc, 3 desc
 ),
 
 jira_issues as (
@@ -113,6 +118,7 @@ jira_issues as (
         daily_a.d_date,
         daily_a.d_day_number,
         daily_a.issue_id,
+        daily_a.resolved_at,
         daily_a.last_daily_status as status,
         daily_a.last_daily_status_category as status_category,
         lag(daily_a.last_daily_status_category)
@@ -153,7 +159,7 @@ jira_issues as (
                 then 'Credit Control Service Desk'
         end as ops_sd_subcategory,
         datediff('days', daily_a.created_at, daily_a.d_date) as days_since_created,
-        iff(sla_m.sla_name = 'Total Processing Time' and sla_m.sla_breached_at is not null, 1, 0) as is_tpt_sla_breached
+        iff(sla_m.sla_name = 'Total Processing Time' and sla_m.sla_breached_at is not null, true, false) as is_tpt_sla_breached
 
     from daily_aggregation as daily_a
         left join issues_sla_metrics as sla_m
@@ -161,7 +167,6 @@ jira_issues as (
                 daily_a.issue_id = sla_m.issue_id
                 and sla_m.sla_name = 'Total Processing Time'
                 and date_trunc('day', sla_m.sla_breached_at) < dateadd(day, 1, daily_a.d_date)
-    order by 1 asc, 3 desc
 ),
 
 final as (
@@ -185,14 +190,15 @@ final as (
         -- Numerics
         issues.d_day_number,
         issues.days_since_created,
+        iff(resolved_at = d_date, true, false) as resolved_on_this_date,
 
 
         -- Booleans
         issues.is_tpt_sla_breached,
-        iff(issues.previous_status_category is null, true, null) as is_created,
+        iff(issues.previous_status_category is null and issues.days_since_created = 0, true, null) as is_created,
         iff(issues.status_category != 'Done' and issues.previous_status_category = 'Done', true, null) as is_reopened,
-        iff(issues.status_category != 'Done', true, null) as is_backlog,
-        iff(issues.status_category = 'Done', true, null) as is_solved,
+        iff(issues.status_category != 'Done' and resolved_on_this_date = false, true, null) as is_backlog,
+        iff(issues.status_category = 'Done' or resolved_on_this_date = true, true, null) as is_solved,
 
 
         -- Dates
@@ -213,7 +219,6 @@ final as (
         issues.previous_status_category is null
         or (issues.status_category = 'Done' and issues.previous_status_category != 'Done')
         or issues.status_category != 'Done'
-    order by 13 asc, 2 asc
 )
 
 select

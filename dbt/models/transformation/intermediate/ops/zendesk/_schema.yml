@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: base__zendesk_support_deel__tickets_field_history
+  - name: base_zendesk_support_deel__tickets_field_history
     description: |
       Data Owner: Hannah Webb
       
