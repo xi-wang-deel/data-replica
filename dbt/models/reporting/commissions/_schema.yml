@@ -104,6 +104,10 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_arr__credit_status") }}
 
+      - name: IS_WINDOW_EXCEPTION
+        description: |
+            {{ doc("rpt_sales_crediting_arr__is_window_exception") }}
+
 
   - name: rpt_sales_crediting_bookings
     description: |

@@ -761,7 +761,8 @@ final as ( -- Adds SFDC data for crediting owner assignment
             when crediting_window_end is null then null
             when u.credit_at::date <= crediting_window_end then 'New'
             else 'Expansion'
-        end as credit_status
+        end as credit_status,
+        false as is_window_exception -- PLACEHOLDER FOR WINDOW EXCEPTION FLAG
     from unified as u
         left join dim_organization as o
             on u.organization_id = o.organization_id
