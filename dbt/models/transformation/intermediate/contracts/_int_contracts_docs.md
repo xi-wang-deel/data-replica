@@ -502,28 +502,28 @@ Status of the last line item
 When the last line item was reported
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd1_status %}
+{% docs int_contracts__cdd1_status %}
 Status of the last cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd1_created_at %}
-Timestamp of creation of the last cdd1 screening
+{% docs int_contracts__cdd1_created_at %}
+Timestamp of creation of the cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd1_updated_at %}
-Timestamp of update of the last cdd1 screening
+{% docs int_contracts__cdd1_updated_at %}
+Timestamp of update of the cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd2_status %}
-Status of the last cdd1 screening
+{% docs int_contracts__cdd2_status %}
+Status of the cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd2_created_at %}
-Timestamp of creation of the last cdd1 screening
+{% docs int_contracts__cdd2_created_at %}
+Timestamp of creation of the  cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd2_updated_at %}
-Timestamp of update of the last cdd1 screening
+{% docs int_contracts__cdd2_updated_at %}
+Timestamp of update of the cdd1 screening
 {% enddocs %}
 
 {% docs int_contracts__has_nda_active %}
@@ -631,6 +631,13 @@ Full name of the client country
 Full name of the org country
 {% enddocs %}
 
+{% docs int_contracts__cdd1_screening_number_per_organization %}
+Number of screening made per organization
+{% enddocs %}
+
+{% docs int_contracts__cdd1_date_of_screening %}
+Date of the screening if organization has at least 1 screening
+{% enddocs %}
 
 # int_all_contracts_activity
 

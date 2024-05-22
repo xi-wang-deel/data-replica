@@ -1041,29 +1041,29 @@ models:
         description: |
           {{ doc("int_contracts__latest_hourly_report_reported_at") }}
 
-      - name: latest_cdd1_status
+      - name: cdd1_status
         description: |
-          {{ doc("int_contracts__latest_cdd1_status") }}
+          {{ doc("int_contracts__cdd1_status") }}
 
-      - name: latest_cdd1_created_at
+      - name: cdd1_created_at
         description: |
-          {{ doc("int_contracts__latest_cdd1_created_at") }}
+          {{ doc("int_contracts__cdd1_created_at") }}
 
-      - name: latest_cdd1_updated_at
+      - name: cdd1_updated_at
         description: |
-          {{ doc("int_contracts__latest_cdd1_updated_at") }}
+          {{ doc("int_contracts__cdd1_updated_at") }}
 
-      - name: latest_cdd2_status
+      - name: cdd2_status
         description: |
-          {{ doc("int_contracts__latest_cdd2_status") }}
+          {{ doc("int_contracts__cdd2_status") }}
 
-      - name: latest_cdd2_created_at
+      - name: cdd2_created_at
         description: |
-          {{ doc("int_contracts__latest_cdd2_created_at") }}
+          {{ doc("int_contracts__cdd2_created_at") }}
 
-      - name: latest_cdd2_updated_at
+      - name: cdd2_updated_at
         description: |
-          {{ doc("int_contracts__latest_cdd2_updated_at") }}
+          {{ doc("int_contracts__cdd2_updated_at") }}
 
       - name: latest_misclassification_signal_created_at
         description: |
@@ -1325,6 +1325,33 @@ models:
         description: |
           {{ doc("int_contracts__org_country_full_name") }}
 
+      - name: cdd1_screening_number_per_organization
+        description: |
+          {{ doc("int_contracts__cdd1_screening_number_per_organization") }}
+
+      - name: cdd1_date_of_screening
+        description: |
+          {{ doc("int_contracts__cdd1_date_of_screening") }}
+
+      - name: sf_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_id") }}
+
+      - name: account_owner_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_users__manager_id") }}
+
+      - name: sf_user_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: sf_user_products
+        description: |
+          {{ doc("stg_salesforce_deel_users__products") }}
+
+      - name: is_sf_user_active
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_currently_active") }}
 
   - name: fact_contracts_activity
     description: |

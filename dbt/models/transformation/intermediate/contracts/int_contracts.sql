@@ -387,21 +387,23 @@ latest_hourly_report as (
     group by 1
 ),
 
-latest_cdd1_screenings as (
+cdd1_screenings as (
     select
         organization_id,
-        status as latest_cdd1_status,
-        created_at as latest_cdd1_created_at,
-        updated_at as latest_cdd1_updated_at
+        status as cdd1_status,
+        created_at as cdd1_created_at,
+        updated_at as cdd1_updated_at,
+        row_number() over (partition by organization_id order by created_at asc) as cdd1_screening_number_per_organization,
+        case when cdd1_screening_number_per_organization > 1 then date_trunc(day, created_at)::date end as cdd1_date_of_screening
     from {{ ref('stg_deel_public__cdd1_screenings') }}
 ),
 
-latest_cdd2_screenings as (
+cdd2_screenings as (
     select
         organization_id,
-        status as latest_cdd2_status,
-        created_at as latest_cdd2_created_at,
-        updated_at as latest_cdd2_updated_at
+        status as cdd2_status,
+        created_at as cdd2_created_at,
+        updated_at as cdd2_updated_at
     from {{ ref('stg_deel_public__cdd2_screenings') }}
     where is_active
 ),
@@ -704,11 +706,16 @@ final as (
         sf_owner.account_owner_id,
         org.account_name,
         org.account_owner as account_owner_name,
+        mgr.manager_id as account_owner_manager_id,
         mgr.name as account_owner_manager_name,
         org.account_csm_segment,
         org.csm as csm_name,
         org.csm_email,
         org.cs_customer_tier,
+        user.user_id as sf_user_id,
+        user.name as sf_user_name,
+        user.is_currently_active as is_sf_user_active,
+        user.products as sf_user_products,
 
         -- Hourly report
         hr.latest_hourly_report_type,
@@ -716,14 +723,16 @@ final as (
         hr.latest_hourly_report_reported_at,
 
         -- cdd1 screenings
-        cdd1.latest_cdd1_status,
-        cdd1.latest_cdd1_created_at,
-        cdd1.latest_cdd1_updated_at,
+        cdd1.cdd1_status,
+        cdd1.cdd1_created_at,
+        cdd1.cdd1_updated_at,
+        cdd1.cdd1_screening_number_per_organization,
+        cdd1.cdd1_date_of_screening,
 
         -- cdd2 screenings
-        cdd2.latest_cdd2_status,
-        cdd2.latest_cdd2_created_at,
-        cdd2.latest_cdd2_updated_at,
+        cdd2.cdd2_status,
+        cdd2.cdd2_created_at,
+        cdd2.cdd2_updated_at,
 
         -- MSA Data
         msa.msa_unique_key,
@@ -834,9 +843,9 @@ final as (
             on contracts.contract_id = ict.contract_id
         left join latest_hourly_report as hr
             on contracts.contract_id = hr.contract_id
-        left join latest_cdd1_screenings as cdd1
+        left join cdd1_screenings as cdd1
             on org.organization_id = cdd1.organization_id
-        left join latest_cdd2_screenings as cdd2
+        left join cdd2_screenings as cdd2
             on org.organization_id = cdd2.organization_id
         left join last_status_change as last_stat_change
             on contracts.contract_id = last_stat_change.contract_id
