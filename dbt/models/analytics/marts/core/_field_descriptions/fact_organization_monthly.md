@@ -1,0 +1,25 @@
+## fact_organization_monthly
+
+{% docs fact_organization_monthly__unique_key %}
+Unique id for a record. A surrogate key created from date (month), organization, and business unit.
+{% enddocs %}
+
+{% docs fact_organization_monthly__date %}
+TBD
+{% enddocs %}
+
+{% docs fact_organization_monthly__organization_month_key %}
+Unique id for an organization and month combination.
+{% enddocs %}
+
+{% docs fact_organization_monthly__is_organization_active %}
+Returns TRUE if an organization had either revenue above 0 or contracts active above 0 in a given month
+{% enddocs %}
+
+{% docs fact_organization_monthly__is_organization_revenue_contributing %}
+Returns TRUE if an organization had at least one contract contributing revenue in a given month
+{% enddocs %}
+
+{% docs fact_organization_monthly__sum_features_used %}
+sum of all features used in a given month
+{% enddocs %}

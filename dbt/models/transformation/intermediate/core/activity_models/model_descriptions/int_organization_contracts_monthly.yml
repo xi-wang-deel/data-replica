@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: int_organization_contracts_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a monthly log of Organization level contract metrics at the granularity of month / org id
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_contracts_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_organization_contracts_monthly__date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_contracts_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}
+
+      - name: contracts_active
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_active") }}
+
+      - name: contracts_new
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_new") }}
+
+      - name: addons_active
+        description: |
+          {{ doc("int_organization_contracts_monthly__addons_active") }}
+
+      - name: terminations_executed
+        description: |
+          {{ doc("int_organization_contracts_daily__terminations_executed") }}
+
+      - name: terminations_addressable_executed
+        description: |
+          {{ doc("int_organization_contracts_daily__terminations_addressable_executed") }}
