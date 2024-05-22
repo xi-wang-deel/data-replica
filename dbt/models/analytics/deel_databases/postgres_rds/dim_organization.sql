@@ -224,7 +224,8 @@ payroll_payment_milestones as (
         count(distinct iff(has_milestone_overdue = true, payroll_legal_entity_id, null)) as count_gp_entities_milestone_overdue,
         count(distinct iff(has_submission_milestone_overdue = true, payroll_legal_entity_id, null)) as count_gp_entities_submission_milestone_overdue,
         count(distinct iff(has_approval_milestone_overdue = true, payroll_legal_entity_id, null)) as count_gp_entities_approval_milestone_overdue,
-        count(distinct iff(has_payment_milestone_overdue = true, payroll_legal_entity_id, null)) as count_gp_entities_payment_receipt_milestone_overdue
+        count(distinct iff(has_payment_milestone_overdue = true, payroll_legal_entity_id, null))
+            as count_gp_entities_payment_receipt_milestone_overdue
     from {{ ref('fact_payroll_cycles') }}
     where experience_type = 'GP'
     group by 1
