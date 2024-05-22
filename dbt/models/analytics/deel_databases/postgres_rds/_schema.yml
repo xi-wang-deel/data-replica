@@ -1841,13 +1841,16 @@ models:
           {{ doc("deel_public_organization__count_gp_entities_milestone_overdue") }}
 
       - name: count_gp_entities_submission_milestone_overdue
-        description: 
+        description: |
+          {{ doc("deel_public_organization__count_gp_entities_submission_milestone_overdue") }}
       
       - name: count_gp_entities_approval_milestone_overdue
-        description: 
+        description: |
+          {{ doc("deel_public_organization__count_gp_entities_approval_milestone_overdue") }}
 
       - name: count_gp_entities_payment_receipt_milestone_overdue
-        description: 
+        description: |
+          {{ doc("deel_public_organization__count_gp_entities_payment_receipt_milestone_overdue") }}
 
       - name: is_contractor_payout_blocked
         description: |

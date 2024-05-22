@@ -401,10 +401,12 @@ models:
           {{ doc("fact_payroll_cycles__has_payment_milestone_overdue") }}
       
       - name: has_approval_milestone_overdue
-        description: 
+        description: |
+          {{ doc("fact_payroll_cycles__has_approval_milestone_overdue") }}
       
       - name: has_submission_milestone_overdue
-        description: 
+        description: |
+          {{ doc("fact_payroll_cycles__has_submission_milestone_overdue") }}
 
       - name: has_milestone_due_today
         description: |
