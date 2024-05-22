@@ -1,8 +1,8 @@
-view: zendesk_agg_daily_backlog {
-  view_label: "Zendesk Aggregated Daily Backlog"
+view: zendesk_support_deel__daily_activity {
+  view_label: "Zendesk Daily Activity"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__agg_daily_backlog
-    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__agg_daily_backlog
+    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__daily_activity
+    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__daily_activity
     ;;
 ##################
 #---VIEW ADMIN---#
@@ -104,8 +104,16 @@ view: zendesk_agg_daily_backlog {
   dimension: is_tpt_sla_breached {
     type: number
     hidden: yes
-    sql: ${TABLE}.is_tpt_sla_breached ;;
+    sql: ${TABLE}.is_tpt_sla_breached;;
     description: "Flags if TPT SLA has been breached"
+  }
+
+  dimension: tpt_sla_breached {
+    label: "TPT SLA Breached"
+    hidden: yes
+    type: yesno
+    sql: ${is_tpt_sla_breached} = 1 ;;
+    description: "Flags if ticket is TPT SLA has been breached"
   }
 
   dimension: is_created {

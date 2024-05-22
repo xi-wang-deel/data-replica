@@ -1,7 +1,8 @@
-view: jira_agg_daily_backlog {
+view: fact_jira__daily_activity {
+  label: "JIRA Daily Activity"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_jira.fact_jira_agg_daily_backlog
-    -- if prod -- analytics.dbt_jira.fact_jira_agg_daily_backlog
+    -- if dev -- dev_analytics.dbt_jira.fact_jira__daily_activity
+    -- if prod -- analytics.dbt_jira.fact_jira__daily_activity
     ;;
 ##################
 #---VIEW ADMIN---#
@@ -108,7 +109,7 @@ view: jira_agg_daily_backlog {
 
 
   dimension: is_tpt_sla_breached {
-    type: number
+    type: yesno
     hidden: yes
     sql: ${TABLE}.is_tpt_sla_breached ;;
     description: "True if Total Processing Time SLA was breach already Breached at that point in Time."
