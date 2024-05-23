@@ -56,23 +56,32 @@ sfdc_of_line_items as ( -- Gets the quote line items for all syncing OFs
         qo.quote_number,
         qo.name as quote_name,
         qo.dh_quote_status_c as quote_status,
-        coalesce(regexp_replace(ql.year_c, '[^0-9]', ''), 1) as year,
+        -- coalesce(regexp_replace(ql.year_c, '[^0-9]', ''), 1) as year,
+        case
+            when ql.year_c is not null
+                then regexp_replace(ql.year_c, '[^0-9]')
+            when pr.product_code in ('ESU','Parallel Payroll Fee','PAY-SU','PAY-OB','Managed HR')
+                then 1
+            else 0
+        end as year,
         pr.product_code,
         pr.name as product_name,
         case
-            when pr.product_code in ('EOR', 'Mobility - EOR')
+            when pr.product_code in ('GP End of the Year Report','Loyalty Credit','MOB-SA','PEO Implementation Fee','Franchise Registration Setup & Service Fee','Payroll Registration Setup & Service Fee')
+                then null
+            when pr.product_code in ('EOR', 'MOB-EOR')
                 then 'EOR'
             when pr.product_code = 'IC'
                 then 'CONTRACTOR'
-            when pr.product_code in ('SHD', 'SHD-A')
+            when pr.product_code in ('SHD', 'SHD-A', 'SHA_A')
                 then 'SHIELD'
-            when pr.product_code in ('GP', 'PTF', 'GP End of the Year Report', 'PAY-SU', 'PAY-OB''Parallel Payroll Fee')
+            when pr.product_code in ('ESU','ESU-L','Parallel Payroll Fee','PAY-SU','PAY-OB','GP','Managed HR','PRC','PTF','UK Payroll')
                 then 'GP'
-            when pr.product_code in ('PEO-T1', 'PEO-T2', 'PEO Implementation Fee')
+            when pr.product_code in ('PEO-T1', 'PEO-T2')
                 then 'PEO'
             when pr.product_code = 'IC-P'
                 then 'PREMIUM'
-            when pr.product_code in ('USP', 'Payroll Registration Setup & Service Fee', 'Franchise Registration Setup & Service Fee')
+            when pr.product_code = 'USP'
                 then 'US_PAYROLL'
             else 'OTHER'
         end as product,
@@ -112,6 +121,7 @@ sfdc_opp_yearly as ( -- Aggregates the OF to yearly level pivoting the product t
         sum(iff(product = 'PREMIUM', total_price, null)) as premium,
         sum(iff(product = 'OTHER', total_price, null)) as other
     from sfdc_of_line_items
+    where product is not null
     group by all
 ),
 
@@ -168,6 +178,7 @@ admin_contracts_yearly as ( -- Aggregates admin to year level so we can join wit
         contract_created_at,
         contract_start_date,
         contract_end_date,
+        contract_lenth_years,
         year,
         min(iff(invoice_status != 'failed', invoice_paid_at, null)) as first_payment_at,
         sum(eor) as eor,
@@ -198,6 +209,7 @@ sfdc_admin_contracts_yearly as ( -- Joins SFDC to Admin, SFDC being the preferab
 
         iff(sf.opportunity_id is not null, 'SFDC', 'ADMIN') as amount_source,
 
+        ad.contract_lenth_years,
         ad.year,
         iff(sf.opportunity_id is not null, sf.eor, ad.eor) as eor,
         iff(sf.opportunity_id is not null, sf.contractor, ad.contractor) as contractor,
@@ -240,11 +252,11 @@ pivot_year as ( -- Pivots the year field to get to Contract / Product level
 
         amount_source,
 
-        sum(iff(year = 1, amount_usd, null)) as year_1,
-        sum(iff(year = 2, amount_usd, null)) as year_2,
-        sum(iff(year = 3, amount_usd, null)) as year_3,
-        sum(iff(year = 4, amount_usd, null)) as year_4,
-        sum(iff(year = 5, amount_usd, null)) as year_5
+        sum(iff(year = 1, amount_usd, null)) + ifnull(sum(iff(year = 0, amount_usd / contract_lenth_years, null)),0) as year_1,
+        sum(iff(year = 2, amount_usd, null)) + ifnull(sum(iff(year = 0, amount_usd / contract_lenth_years, null)),0) as year_2,
+        sum(iff(year = 3, amount_usd, null)) + ifnull(sum(iff(year = 0, amount_usd / contract_lenth_years, null)),0) as year_3,
+        sum(iff(year = 4, amount_usd, null)) + ifnull(sum(iff(year = 0, amount_usd / contract_lenth_years, null)),0) as year_4,
+        sum(iff(year = 5, amount_usd, null)) + ifnull(sum(iff(year = 0, amount_usd / contract_lenth_years, null)),0) as year_5
     from sfdc_admin_unpivot_products
     group by all
 ),
