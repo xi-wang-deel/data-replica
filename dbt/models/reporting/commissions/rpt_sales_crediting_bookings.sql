@@ -18,11 +18,11 @@ fact_invoices as (select * from {{ ref('fact_invoices') }}),
 
 dim_organization as (select * from {{ ref('dim_organization') }}),
 
-prepaid_billing_client_contracts as (select * from {{ ref('prepaid_billing_client_contracts') }}),
-
 salesforce_users as (select * from {{ ref('salesforce_users') }}),
 
 stg_salesforce_deel__opportunities_daily as (select * from {{ ref('stg_salesforce_deel__opportunities_daily') }}),
+
+prepaid_billing_client_contracts as (select * from {{ source('deel_public','prepaid_billing_client_contracts') }}),
 
 prepaid_billing_order_cost as (select * from {{ source('deel_public','prepaid_billing_order_cost') }}),
 
@@ -128,7 +128,7 @@ sfdc_opp_yearly as ( -- Aggregates the OF to yearly level pivoting the product t
 admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admin, linearizing the yearly product amounts
     select
         cc.organization_id,
-        cc.prepaid_billing_client_contract_id,
+        cc.id as prepaid_billing_client_contract_id,
         cc.sync_reference,
         bp.id as period_id,
         cc.status as contract_status,
@@ -138,7 +138,7 @@ admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admi
         cc.end_date::date as contract_end_date,
         datediff('year', cc.start_date, cc.end_date) as contract_lenth_years,
         floor(datediff('month', cc.start_date::date, bp.start_date::date) / 12 + 1) as year,
-        dense_rank() over (partition by cc.prepaid_billing_client_contract_id order by bp.start_date) as period,
+        dense_rank() over (partition by cc.id order by bp.start_date) as period,
         bp.start_date::date as period_start_date,
         bp.end_date::date as period_end_date,
         bp.invoice_id,
@@ -158,11 +158,11 @@ admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admi
     from prepaid_billing_client_contracts as cc
         left join prepaid_billing_order_cost as oc
             on
-                cc.prepaid_billing_client_contract_id = oc.prepaid_billing_client_contract_id
+                cc.id = oc.prepaid_billing_client_contract_id
                 and not oc._fivetran_deleted
         left join prepaid_billing_periods as bp
             on
-                cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
+                cc.id = bp.prepaid_billing_client_contract_id
                 and not bp._fivetran_deleted
         left join fact_invoices as fi
             on bp.invoice_id = fi.invoice_id
