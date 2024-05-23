@@ -108,7 +108,7 @@ zd_tickets as (
         p.last_daily_assignee_id as assigned_agent_id,
         p.last_daily_assignee as assigned_agent,
         datediff('days', p.created_at, p.d_date) as days_since_created,
-        iff(ts.sla_breached_at is not null, 1, 0) as is_tpt_sla_breached
+        iff(ts.sla_breached_at is not null, true, false) as is_tpt_sla_breached
     from daily_aggregation as p
         left join ticket_sla_metrics as ts
             on

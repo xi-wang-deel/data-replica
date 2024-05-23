@@ -1255,6 +1255,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_due_date") }}
 
+      - name: is_pf_accepted
+        description: |
+          {{ doc("int_jira_deel_issues__is_pf_accepted") }}
+
       - name: pf_timestamp
         description: |
           {{ doc("int_jira_deel_issues__pf_timestamp") }}

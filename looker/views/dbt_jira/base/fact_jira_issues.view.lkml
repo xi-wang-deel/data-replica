@@ -3495,6 +3495,17 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
     }
 
+  dimension: is_pf_accepted {
+    type: yesno
+    label: "Is PF Accepted?"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.is_pf_accepted ;;
+    description: "Product Feedback Project: Is PF Accepted? -
+    label: Is PF Accepted? -
+    Source: Custom Dimensions - All tickets ever on 'On the roadmap' Status with PF Due Date not later than today.
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
   dimension_group: pf_timestamp {
     type: time
     timeframes: [
