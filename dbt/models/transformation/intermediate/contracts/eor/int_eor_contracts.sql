@@ -352,6 +352,7 @@ final as (
 
         -- EOR flags
         eors.is_internal,
+        eors.eor_name,
         eors.eor_type,
         case
             when eors.eor_type = 'deel' then 0
@@ -887,6 +888,7 @@ select
     status,
     currency,
     timezone,
+    eor_name,
     eor_type,
     eor_type_order,
     contract_admin_dash_link,
