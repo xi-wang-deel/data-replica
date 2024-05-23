@@ -1186,3 +1186,9 @@ explore: fact_employee_us_saving_contributions {
     sql_on: ${fact_employee_us_saving_contributions.legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 }
+
+explore: fact_payroll_features_adoption {
+  label: "Payroll Features Adoption"
+  view_label: "» Payroll Features Adoption"
+  description: "This explore stores calculated adoption rate for the payroll features"
+}
