@@ -216,20 +216,6 @@ explore: fact_contracts {
     sql_on: ${client.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
 
-  join: client_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${client.country} = ${client_country.alpha_2} ;;
-  }
-
-  join: organization_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.billing_country_code} = ${organization_country.alpha_2} ;;
-  }
-
   join: worker {
     view_label: "Worker Profile"
     from:  dim_profile
@@ -244,13 +230,6 @@ explore: fact_contracts {
     fields: [email, first_client_invoice_date, last_email_login_date, email_onboarded_date]
     relationship: many_to_one
     sql_on: ${client_profile.profile_id} = ${fact_contracts.client_profile_id} ;;
-  }
-
-  join: worker_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${worker.country} = ${worker_country.alpha_2} ;;
   }
 
   join: client_activity {
@@ -284,12 +263,6 @@ explore: fact_contracts {
     type: left_outer
     sql_on: ${contract_hourly_report.reporter_profile_id} = ${contract_hourly_report_reporter_profile.profile_id} ;;
     relationship: many_to_one
-  }
-  join: shield_approvals {
-    from: shield_approvals
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} = ${shield_approvals.contract_id} ;;
   }
   join: work_statements {
     from: fact_work_statements
