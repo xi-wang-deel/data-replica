@@ -11,7 +11,7 @@
 
 with hris_profiles as (
     select
-        id,
+        hris_profile_id,
         oid,
         user_id,
         organization_id,
@@ -34,13 +34,13 @@ with hris_profiles as (
         start_date,
         created_at
 
-    from raw.deel_public.hris_profiles
+    from {{ ref('stg_deel_public__hris_profiles') }}
     where organization_id = 3536
 ),
 
 hris_employees as (
     select
-        he.id as hris_employment_id,
+        he.hris_employment_id,
         he.hris_profile_id,
         he.contract_oid,
         he.team_id,
@@ -84,35 +84,34 @@ hris_employees as (
 
         t.name as people_list_group,
 
-
-        hp.*
-    from raw.deel_public.hris_employments as he
+        hp.* exclude hris_profile_id
+    from {{ ref('stg_deel_public__hris_employments') }} as he
         inner join hris_profiles as hp
-            on he.hris_profile_id = hp.id
-        left join transformation.deel_public.stg_deel_public__contract as c
+            on he.hris_profile_id = hp.hris_profile_id
+        left join {{ ref('stg_deel_public__contract') }} as c
             on he.contract_oid = c.contract_oid
-        left join transformation.dbt_contracts.int_contracts as int_con
+        left join {{ ref('int_contracts') }} as int_con
             on he.contract_oid = int_con.contract_oid
-        left join transformation.deel_public.stg_deel_public__profile as p
+        left join {{ ref('stg_deel_public__profile') }} as p
             on c.contractor_profile_id = p.profile_id
-        left join transformation.deel_public.stg_deel_public__addresses as a
+        left join {{ ref('stg_deel_public__addresses') }} as a
             on hp.address_id = a.address_id
-        left join transformation.deel_public.stg_deel_public__legal_entities as le
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
             on he.client_legal_entity_id = le.legal_entity_id
         left join raw.deel_public.hris_profile_demographics as hpd
-            on hp.id = hpd.hris_profile_id
+            on hp.hris_profile_id = hpd.hris_profile_id
         left join raw.deel_public.hris_ethnicities as eth
             on hpd.hris_ethnicity_id = eth.id
         left join raw.deel_public.hris_genders as hg
             on hpd.hris_gender_id = hg.id
-        left join analytics.dbt_postgres_rds.dim_team as t
+        left join {{ ref('dim_team') }} as t
             on he.team_id = t.team_id
 
 ),
 
 org_structure as (
     select
-        hp.id as hris_profile_id,
+        hp.hris_profile_id,
         hp.first_name,
         hp.last_name,
         p.role_id,
@@ -124,7 +123,7 @@ org_structure as (
             on ht.hris_org_structure_id = org.id
         left join raw.deel_public.hris_positions as p
             on ht.id = p.hris_team_id
-        left join raw.deel_public.hris_profiles as hp
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on p.hris_profile_id = hp.oid
         left join raw.deel_public.hris_teams as parent_ht
             on ht.parent_id = parent_ht.id
@@ -132,21 +131,21 @@ org_structure as (
         org.organization_id = 3536
         and p.id is not null
     group by all
-    qualify row_number() over (partition by hp.id order by p.created_at desc) = 1
+    qualify row_number() over (partition by hp.hris_profile_id order by p.created_at desc) = 1
 ),
 
 last_hris_compensation as (
     select
-        hc.id,
+        hc.hris_compensation_id,
         hc.hris_employment_id,
         hc.rate,
         hc.scale,
         hc.currency,
         hc.compensation_type,
         hc.created_at
-    from raw.deel_public.hris_compensations as hc
-        inner join hris_employees as he on hc.hris_employment_id = he.hris_employment_id
-    where hc._fivetran_deleted = false
+    from {{ ref('stg_deel_public__hris_compensations') }} as hc
+        inner join hris_employees as he
+            on hc.hris_employment_id = he.hris_employment_id
     qualify row_number() over (partition by he.hris_employment_id order by hc.created_at desc) = 1
 ),
 
@@ -156,7 +155,7 @@ hris_terminations as (
         termination_reason,
         is_termination_addressable,
         termination_end_date
-    from transformation.dbt_contracts.int_contract_terminations
+    from {{ ref('int_contract_terminations') }}
 ),
 
 custom_fields as (
@@ -173,8 +172,8 @@ custom_fields as (
 
 variable_compensation_base as (
     select
-        hp.id as hris_profile_id,
-        c.oid as contract_oid,
+        hp.hris_profile_id,
+        c.contract_oid,
         cvc.title,
         cvc.type,
         cvc.frequency,
@@ -183,15 +182,15 @@ variable_compensation_base as (
         cvc.currency,
         cvc.status,
         cvc.conditions
-    from raw.deel_public.contract_variable_compensations as cvc
-        inner join raw.deel_public.variable_compensations_work_statements as vcws
-            on cvc.id = vcws.variable_compensation_id
-        inner join raw.deel_public.workstatements as ws
-            on vcws.work_statement_id = ws.id
-        inner join raw.deel_public.contract as c
-            on ws.contractid = c.id
-        inner join raw.deel_public.hris_profiles as hp
-            on c.hris_profile_id = hp.id
+    from {{ ref('stg_deel_public__contract_variable_compensations') }} as cvc
+        inner join {{ ref('stg_deel_public__variable_compensations_work_statements') }} as vcws
+            on cvc.variable_compensation_id = vcws.variable_compensation_id
+        inner join {{ ref('stg_deel_public__work_statements') }} as ws
+            on vcws.work_statement_id = ws.work_statement_id
+        inner join {{ ref('stg_deel_public__contract') }} as c
+            on ws.contract_id = c.contract_id
+        inner join {{ ref('stg_deel_public__hris_profiles') }} as hp
+            on c.hris_profile_id = hp.hris_profile_id
     where hp.organization_id = 3536
 ),
 
