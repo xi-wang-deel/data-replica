@@ -6,7 +6,6 @@
     tags = ['hourly']
 ) }}
 
-
 with contracts as (
     select
         contract_id,
