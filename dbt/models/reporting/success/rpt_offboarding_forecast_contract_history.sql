@@ -117,7 +117,7 @@ contract_attributes as ( -- Get Dim Contract attributes
         effective_date::date as effective_date,
         coalesce((hiring_objective = 'TEMP_EOR_OPENING_ENTITY'), false) as is_temp_eor_hire,
         job_title_group,
-        c.deactivated_at::date as deactivation_date
+        deactivated_at::date as deactivation_date
     from dim_contracts
 ),
 
