@@ -763,7 +763,7 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
             when crediting_window_end is null then null
             when u.credit_at::date <= crediting_window_end then 'New'
             else 'Expansion'
-        end as credit_status,
+        end as credit_status
 
     from unified as u
         left join dim_organization as o
@@ -804,7 +804,7 @@ final as ( -- Adds crediting window exception rules
         o.revenue_stream_id,
         o.crediting_window_start,
         -- o.crediting_window_end,
-        dateadd('day', ifnull(e.exception_days,0), o.crediting_window_end) as crediting_window_end,
+        dateadd('day', coalesce(e.exception_days, 0), o.crediting_window_end) as crediting_window_end,
         o.credit_at,
         o.credited_mrr,
         o.credited_arr,
@@ -829,19 +829,19 @@ final as ( -- Adds crediting window exception rules
                 then true
             else false
         end as is_window_exception,
-        e.exception_days as requested_exception_days,
+        e.exception_days as requested_exception_days
 
     from original as o
-    left join sale_exception_requests as e
-        on
-            o.organization_id = e.organization_id
-            and e.deal_type = 'ARR'
-    left join int_salesforce_accounts_daily as a
-        on
-            o.account_id = a.account_id
-            and o.crediting_window_end::date = a.partition_date
-    left join salesforce_users as s
-        on credited_owner_id = s.user_id
+        left join sale_exception_requests as e
+            on
+                o.organization_id = e.organization_id
+                and e.deal_type = 'ARR'
+        left join int_salesforce_accounts_daily as a
+            on
+                o.account_id = a.account_id
+                and o.crediting_window_end::date = a.partition_date
+        left join salesforce_users as s
+            on credited_owner_id = s.user_id
 )
 
 select * from final

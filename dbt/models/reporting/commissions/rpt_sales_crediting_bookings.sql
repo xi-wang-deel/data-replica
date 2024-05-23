@@ -62,14 +62,22 @@ sfdc_of_line_items as ( -- Gets the quote line items for all syncing OFs
         case
             when ql.year_c is not null
                 then regexp_replace(ql.year_c, '[^0-9]')
-            when pr.product_code in ('ESU','Parallel Payroll Fee','PAY-SU','PAY-OB','Managed HR')
+            when pr.product_code in ('ESU', 'Parallel Payroll Fee', 'PAY-SU', 'PAY-OB', 'Managed HR')
                 then 1
             else 0
         end as year,
         pr.product_code,
         pr.name as product_name,
         case
-            when pr.product_code in ('GP End of the Year Report','Loyalty Credit','MOB-SA','PEO Implementation Fee','Franchise Registration Setup & Service Fee','Payroll Registration Setup & Service Fee')
+            when
+                pr.product_code in (
+                    'GP End of the Year Report',
+                    'Loyalty Credit',
+                    'MOB-SA',
+                    'PEO Implementation Fee',
+                    'Franchise Registration Setup & Service Fee',
+                    'Payroll Registration Setup & Service Fee'
+                )
                 then null
             when pr.product_code in ('EOR', 'MOB-EOR')
                 then 'EOR'
@@ -77,7 +85,7 @@ sfdc_of_line_items as ( -- Gets the quote line items for all syncing OFs
                 then 'CONTRACTOR'
             when pr.product_code in ('SHD', 'SHD-A', 'SHA_A')
                 then 'SHIELD'
-            when pr.product_code in ('ESU','ESU-L','Parallel Payroll Fee','PAY-SU','PAY-OB','GP','Managed HR','PRC','PTF','UK Payroll')
+            when pr.product_code in ('ESU', 'ESU-L', 'Parallel Payroll Fee', 'PAY-SU', 'PAY-OB', 'GP', 'Managed HR', 'PRC', 'PTF', 'UK Payroll')
                 then 'GP'
             when pr.product_code in ('PEO-T1', 'PEO-T2')
                 then 'PEO'
@@ -254,11 +262,11 @@ pivot_year as ( -- Pivots the year field to get to Contract / Product level
 
         amount_source,
 
-        sum(iff(year = 1, amount_usd, null)) + ifnull(sum(iff(year = 0, amount_usd / contract_lenth_years, null)),0) as year_1,
-        sum(iff(year = 2, amount_usd, null)) + ifnull(sum(iff(year = 0, amount_usd / contract_lenth_years, null)),0) as year_2,
-        sum(iff(year = 3, amount_usd, null)) + ifnull(sum(iff(year = 0, amount_usd / contract_lenth_years, null)),0) as year_3,
-        sum(iff(year = 4, amount_usd, null)) + ifnull(sum(iff(year = 0, amount_usd / contract_lenth_years, null)),0) as year_4,
-        sum(iff(year = 5, amount_usd, null)) + ifnull(sum(iff(year = 0, amount_usd / contract_lenth_years, null)),0) as year_5
+        sum(iff(year = 1, amount_usd, null)) + coalesce(sum(iff(year = 0, amount_usd / contract_lenth_years, null)), 0) as year_1,
+        sum(iff(year = 2, amount_usd, null)) + coalesce(sum(iff(year = 0, amount_usd / contract_lenth_years, null)), 0) as year_2,
+        sum(iff(year = 3, amount_usd, null)) + coalesce(sum(iff(year = 0, amount_usd / contract_lenth_years, null)), 0) as year_3,
+        sum(iff(year = 4, amount_usd, null)) + coalesce(sum(iff(year = 0, amount_usd / contract_lenth_years, null)), 0) as year_4,
+        sum(iff(year = 5, amount_usd, null)) + coalesce(sum(iff(year = 0, amount_usd / contract_lenth_years, null)), 0) as year_5
     from sfdc_admin_unpivot_products
     group by all
 ),
@@ -354,7 +362,7 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
             when crediting_window_end is null then null
             when credit_at <= crediting_window_end then 'New'
             else 'Expansion'
-        end as credit_status,
+        end as credit_status
 
     from core_specialist_double_credit as dc
         left join dim_organization as do
@@ -379,7 +387,10 @@ final as ( -- Adds crediting window exception rules
         case
             when e.exception_days is null
                 then o.original_credited_owner_id
-            when crediting_owner_type = 'CORE' and o.credit_at::date > o.crediting_window_end and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+            when
+                crediting_owner_type = 'CORE'
+                and o.credit_at::date > o.crediting_window_end
+                and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
                 then coalesce(d.owner_id, o.original_credited_owner_id)
             else o.original_credited_owner_id
         end as credited_owner_id,
@@ -420,23 +431,26 @@ final as ( -- Adds crediting window exception rules
         case
             when e.exception_days is null
                 then false
-            when crediting_owner_type = 'CORE' and o.credit_at::date > o.crediting_window_end and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+            when
+                crediting_owner_type = 'CORE'
+                and o.credit_at::date > o.crediting_window_end
+                and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
                 then true
             else false
         end as is_window_exception,
-        e.exception_days as requested_exception_days,
+        e.exception_days as requested_exception_days
 
     from original as o
-    left join sale_exception_requests as e
-        on
-            o.organization_id = e.organization_id
-            and e.deal_type = 'Bookings'
-    left join stg_salesforce_deel__opportunities_daily as d
+        left join sale_exception_requests as e
+            on
+                o.organization_id = e.organization_id
+                and e.deal_type = 'Bookings'
+        left join stg_salesforce_deel__opportunities_daily as d
             on
                 o.opportunity_id = d.id
                 and o.crediting_window_end::date = d.partition_date
-    left join salesforce_users as s
-        on credited_owner_id = s.user_id
+        left join salesforce_users as s
+            on credited_owner_id = s.user_id
 )
 
 select * from final
