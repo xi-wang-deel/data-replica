@@ -56,7 +56,7 @@ payment_requests as (
                 iff(
                     pr.payroll_cycle_start >= add_months(date_trunc('month', current_date()), -1)
                     and pr.payroll_cycle_start < date_trunc('month', current_date()),
-                    amount_usd,
+                    pr.amount_usd,
                     0
                 )
             ),
@@ -81,7 +81,7 @@ hourly_report_payments as (
             sum(
                 iff(
                     pc.start_at >= add_months(date_trunc('month', current_date()), -1) and pc.start_at < date_trunc('month', current_date()),
-                    total_usd,
+                    hr.total_usd,
                     0
                 )
             ),
@@ -162,7 +162,7 @@ final as (
         left join payment_cycle as pc
             on
                 c.contract_id = pc.contract_id
-                and rn = 1
+                and pc.rn = 1
         left join invoices as i
             on c.contract_id = i.contract_id
         left join payroll_cycle as payroll
