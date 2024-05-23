@@ -193,6 +193,23 @@ view: +fact_payroll_cycles {
     drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, first_payroll_submitted_date]
   }
 
+  measure: count_payroll_submission_overdue {
+    type: count
+    group_label: "Payroll Metrics"
+    label: "Count Payroll Overdue in Submission"
+    description: "Volume of payroll events with approval status overdue"
+    filters: [payroll_submission_status: "overdue"]
+    drill_fields: [payroll_event_id, payroll_cycle_reference, cycle_start_date, cycle_end_date, payroll_legal_entity_id, dim_legal_entity.legal_entity_name, expected_payroll_submission_date]
+  }
+
+  measure: payroll_submission_overdue_rate {
+    type: number
+    group_label: "Payroll Metrics"
+    value_format_name: percent_2
+    sql: ${count_payroll_submission_overdue}/ NULLIF(${count_payroll_cycle},0) ;;
+    description: "Payroll submitted overdue rate"
+  }
+
   measure: payroll_submitted_late_rate {
     type: number
     group_label: "Payroll Metrics"
