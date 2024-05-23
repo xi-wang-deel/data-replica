@@ -59,7 +59,7 @@ agg_contract_end_and_churn as ( -- Gets all contracts
         c.contract_id,
         c.contract_oid,
         c.effective_date::date as contract_effective_date,
-        c.end_date as contract_completed_date,
+        c.deactivated_at::date as contract_deactivated_date,
         dateadd('month', -1, rc.analysed_month) as revenue_churn_month -- Takes first day of previous month given we take 2 months to assign revenue based churn
     from dim_contracts as c
         left join revenue_churn as rc
@@ -78,9 +78,9 @@ target_label as ( -- Assigns the offboarding date for each contract
         contract_oid,
         contract_effective_date,
         iff(
-            contract_completed_date is null or revenue_churn_month is null,
-            coalesce(contract_completed_date, revenue_churn_month),
-            least(contract_completed_date, revenue_churn_month)
+            contract_deactivated_date is null or revenue_churn_month is null,
+            coalesce(contract_deactivated_date, revenue_churn_month),
+            least(contract_deactivated_date, revenue_churn_month)
         ) as offboarding_date  --we take min as we'd like to know as soon as this contract is dead
     from agg_contract_end_and_churn
 ),
@@ -117,7 +117,7 @@ contract_attributes as ( -- Get Dim Contract attributes
         effective_date::date as effective_date,
         coalesce((hiring_objective = 'TEMP_EOR_OPENING_ENTITY'), false) as is_temp_eor_hire,
         job_title_group,
-        end_date as completion_date
+        c.deactivated_at::date as deactivation_date
     from dim_contracts
 ),
 
@@ -553,7 +553,7 @@ consolidated as ( -- Consolidates the final table with dimensions, label and fea
         -- Contract
         round(iff(datediff('day', c.effective_date, s.analyzed_week) < 0, 0, datediff('day', c.effective_date, s.analyzed_week)) / 30, 2)
             as contract_months_since_creation,
-        datediff('day', s.analyzed_week, c.completion_date) as contract_days_to_completion,
+        datediff('day', s.analyzed_week, c.deactivation_date) as contract_days_to_deactivation,
         coalesce(i.amount_overdue, 0) as contract_amount_overdue,
         coalesce(i.max_days_overdue, 0) as contract_max_days_overdue,
         coalesce(i.past_invoices_paid_overdue, 0) as contract_past_invoices_paid_overdue,
@@ -689,7 +689,7 @@ final as ( -- Reorder the model columns to match the spreadsheet order
         contract_termination_reason,
         -- Number
         contract_months_since_creation,
-        contract_days_to_completion,
+        contract_days_to_deactivation,
         contract_days_since_termination_request,
         contract_days_to_termination_date,
         -- Boolean
