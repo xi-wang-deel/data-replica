@@ -271,6 +271,7 @@ int_jira_changelogs_fields as (--retrieve all int_jira_changelogs fields
             as last_reopening,
         sum(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name ilike 'reopened', 1, null)) as times_reopened,
         min(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name = 'Enquiry', true, null)) as was_ever_on_3rd_party_enquiry_status,
+        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name = 'On the roadmap', true, null)) as was_ever_on_the_roadmap_status,
         min(iff(ijc_fields.field_name = 'Release date GTM', ijc_fields.field_value_name, null))::date as first_release_date,
         sum(iff(ijc_fields.field_name = 'Due date' and ijc_fields.field_value_name is not null, 1, null)) as pf_times_duedate_updated,
 
@@ -605,6 +606,7 @@ final as ( -- final to combine all CTEs
         aifhf.pf_jira_zd_link,
         aifhf.pf_growth_opp,
         ijc_fields.pf_due_date,
+        iff(ijc_fields.was_ever_on_the_roadmap_status = true and ijc_fields.pf_due_date::date < current_date(), true, null) as is_pf_accepted,
         aifhf.pf_timestamp,
         aifhf.pf_reporter_team,
         coalesce(aifhf.pf_product_team, aifhf.gtm_product_team) as pf_product_team,

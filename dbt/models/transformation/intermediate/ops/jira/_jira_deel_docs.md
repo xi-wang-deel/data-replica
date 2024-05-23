@@ -1002,6 +1002,13 @@ Source: JIRA  -duedate -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__is_pf_accepted %}
+Product Feedback Project: Is PF Accepted? -
+label: Is PF Accepted? - 
+Source: Custom Dimensions - All tickets ever on "On the roadmap" Status with PF Due Date not later than today. 
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pf_timestamp %}
 Product Feedback Project: Timestamp -
 label: Timestamp - 
