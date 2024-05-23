@@ -420,19 +420,19 @@ view: +zendesk_support_deel__daily_activity {
               when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2 and ${date_day_number} = 29 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2
               when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3 and ${date_day_number} = 28 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3
               end
-              THEN ${is_tpt_sla_breached}
+              THEN 1
                     WHEN
               {% parameter count_type %} = 'End of the week' and ${is_week_last_day_or_now} = 'Yes'
-              THEN ${is_tpt_sla_breached}
+              THEN 1
               WHEN
               {% parameter count_type %} = 'End of the month' and ${is_month_last_day_or_now} = 'Yes'
-              THEN ${is_tpt_sla_breached}
+              THEN 1
               WHEN
               {% parameter count_type %} = 'Currently active' and date_trunc('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${calendar_date_date}
-              THEN ${is_tpt_sla_breached}
+              THEN 1
               WHEN
               {% parameter count_type %} = 'All dates'
-              THEN ${is_tpt_sla_breached}
+              THEN 1
               WHEN
               {% parameter count_type %} = '31' and
               case when 31 = ${date_day_number} then 31 = ${date_day_number}
@@ -440,25 +440,25 @@ view: +zendesk_support_deel__daily_activity {
               when 31 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+2
               when 31 = ${date_day_number}+3 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+3
               end
-              THEN ${is_tpt_sla_breached}
+              THEN 1
               WHEN
               {% parameter count_type %} = '30' and
               case when 30 = ${date_day_number} then 30 = ${date_day_number}
               when 30 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+1
               when 30 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+2
               end
-              THEN ${is_tpt_sla_breached}
+              THEN 1
               WHEN
               {% parameter count_type %} = '29' and
               case when 29 = ${date_day_number} then 29 = ${date_day_number}
               when 29 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 29 = ${date_day_number}+1
               end
-              THEN ${is_tpt_sla_breached}
+              THEN 1
               WHEN
               {% parameter count_type %} = ${date_day_number}::text
-              THEN ${is_tpt_sla_breached}
+              THEN 1
               END ;;
-    filters: [tpt_sla_breached: "Yes"]
+    filters: [is_tpt_sla_breached: "Yes"]
     drill_fields: [detail*]
   }
 
