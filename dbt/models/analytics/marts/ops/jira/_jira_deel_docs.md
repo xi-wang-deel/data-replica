@@ -427,53 +427,6 @@ Total Times a ticket was in 'Sent to Vensure' status
 Total Times a ticket was in 'Rebranding In Progress' status 
 {% enddocs %}
 
-# fact_jira_agg_daily_backlog
-
-{% docs fact_jira_agg_daily_backlog__status %}
-Status of the Issue at end of day (EOD). Statuses Values are defined internally by each project.
-{% enddocs %}
-
-{% docs fact_jira_agg_daily_backlog__status_category %}
-Status Category of the Issue at end of day (EOD). Allowed Values are common to all projects: To Do, In Progress, Done
-{% enddocs %}
-
-{% docs fact_jira_agg_daily_backlog__team_assigned %}
-Team Assigned to the Issue at end of day (EOD) - Team Owning the request
-{% enddocs %}
-
-{% docs fact_jira_agg_daily_backlog__ops_sd_subcategory %}
-Service Desk Custom Category Assigned to the ticket at end of day (EOD)
-{% enddocs %}
-
-{% docs fact_jira_agg_daily_backlog__assignee %}
-Agent assigned to the Issue at end of day (EOD)
-{% enddocs %}
-
-{% docs fact_jira_agg_daily_backlog__assignee_email %}
-Email of the Agent assigned to the Issue at end of day (EOD)
-{% enddocs %}
-
-
-{% docs fact_jira_agg_daily_backlog__is_tpt_sla_breached %}
-True if Total Processing Time SLA was breach already Breached at that point in Time.
-{% enddocs %}
-
-{% docs fact_jira_agg_daily_backlog__is_created %}
-True if Ticket is created at that point in Time.
-{% enddocs %}
-
-{% docs fact_jira_agg_daily_backlog__is_reopened %}
-True if Ticket is reopened at that point in Time.
-{% enddocs %}
-
-{% docs fact_jira_agg_daily_backlog__is_backlog %}
-True if Ticket is considered backlog at that point in Time.
-{% enddocs %}
-
-{% docs fact_jira_agg_daily_backlog__is_solved %}
-True if Ticket is solved at that point in Time.
-{% enddocs %}
-
 
 # fact_jira_issue_links
 

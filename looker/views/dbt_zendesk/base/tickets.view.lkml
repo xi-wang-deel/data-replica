@@ -1758,6 +1758,12 @@ view: tickets{
     description: "Hygiene Field to monitor stakeholder linked to the incident - Owner: Simone Jiao"
   }
 
+  dimension: reason_for_fast_lane {
+    type: string
+    sql: ${TABLE}.reason_for_fast_lane ;;
+    description: "Reason to request Support Fast Lane Help"
+  }
+
   dimension: ai_sentiment {
     type: string
     sql: ${TABLE}.ai_sentiment ;;

@@ -9,28 +9,58 @@
   )
 }}
 
--- has data from 2022-10-31 to 2022-12-08
-with old_logs as (
+with api_logs as (
 
     select
-        *,
-        null as worker_id,  -- no worker_id info
-        null as hris_profile_id,
-        'v1' as api_version, -- only v1 exists
-        null as is_contract_terminated,
-        null as is_employee_cost_calculator
-    from {{ ref('stg_data_dog__external_api_logs') }}
-    where {{ filter_out_test_org_id('organization_id') }}
-
-),
-
-new_logs as (
-
-    select
-        *,
+        * exclude (request, response, record_synced_on),
         regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) as worker_id,
-        regexp_substr(raw_endpoint, '/contracts/([^/?%&@=_]+)', 1, 1, 'e') as contract_oid,
-        regexp_substr(raw_endpoint, '\/(v[1-9])', 1, 1, 'i', 1) as api_version,
+
+        case
+            when base_url = '/rest/v1/internal' or contains(raw_endpoint, '/internal/people') then 'internal'
+            when base_url = '/rest/v1/managers' or contains(raw_endpoint, 'managers') then 'managers'
+            when contains(raw_endpoint, 'invoice-adjustments') then 'invoice-adjustments' -- invoice-adjustments takes precedent as it might overlaps with accounting
+            when contains(raw_endpoint, '/rest/v2/adjustments') then 'adjustments'
+            when
+                base_url in ('/rest/v1/invoices', '/rest/v2/invoices', '/rest/v1/billing', '/rest/v1/payments')
+                or contains(raw_endpoint, 'accounting')
+                or contains(raw_endpoint, 'billing')
+                or contains(raw_endpoint, 'invoices') then 'accounting'
+            when
+                contains(raw_endpoint, 'time-offs')
+                or (contains(raw_endpoint, 'time-offs') and base_url in ('/rest/v1/people', '/rest/v2/people')) then 'time-offs'  -- 'time-offs' priorised over 'people
+            when
+                base_url in ('/rest/v1/people', '/rest/v2/people')
+                or (base_url in ('/rest/v1/people', '/rest/v2/people') and contains(raw_endpoint, 'eor'))
+                or contains(raw_endpoint, '/rest/v1/people') then 'people'  -- 'people' prioritised over 'eor'
+
+            when base_url = '/rest/v1/engage' or contains(raw_endpoint, '/engage') then 'engage'
+            when base_url = '/scim/v2' or contains(raw_endpoint, '/scim/v2') then 'scim'
+            when base_url = '/rest/v1/candidates' or contains(raw_endpoint, '/rest/v1/candidates') then 'onboarding'
+            when base_url = '/rest/v1/gp/workers' or contains(raw_endpoint, '/gp') then 'gp'
+            when contains(raw_endpoint, 'eor') then 'eor'
+            when contains(raw_endpoint, 'tasks') then 'tasks'
+            when contains(raw_endpoint, 'timesheets') then 'timesheets'
+            when contains(raw_endpoint, 'milestones') then 'milestones'
+            when contains(raw_endpoint, 'off-cycle-payments') then 'off-cycle-payments'
+            when contains(raw_endpoint, 'time-offs') then 'time-offs'
+            when contains(raw_endpoint, 'lookups') then 'lookups'
+            when contains(raw_endpoint, 'webhooks') then 'webhooks'
+            when contains(raw_endpoint, '/rest/v1/departments') then 'hr'
+            -- contracts or contract_templates
+            when contains(raw_endpoint, 'contract') then 'contracts'
+            when raw_endpoint like any ('%legal-entities%', '%organizations%', '%teams%') then 'organizations'
+            else 'unknown'
+        end as api_resource,
+
+        /* contract_oid exists in various places e.g. in requested/responded data or in the URL endpoint */
+        coalesce(
+            contract_oid,
+            case
+                when regexp_substr(raw_endpoint, '/contracts/([^/?%&@=_$*]+)', 1, 1, 'e') in ('timesheets', 'contract') then null
+                else regexp_substr(raw_endpoint, '/contracts/([^/?%&@=_$*]+)', 1, 1, 'e')
+            end,
+            iff(api_resource = 'contracts', resource_id, null)
+        ) as contract_oid_filled,
 
         -- hris_profile_id must be <=6 if integer, or 36 chars if string
         regexp_substr(raw_endpoint, '/people/([a-zA-Z0-9\-]+)', 1, 1, 'e') as raw_hris_profile_id,
@@ -41,7 +71,7 @@ new_logs as (
         end as hris_profile_id,
 
         case
-            when resource = 'internal' then 'internal'
+            when api_resource = 'internal' then 'internal'
             when oauth_client_id is null then 'direct'
             when oauth_client_id is not null then 'indirect'
         end as request_type,
@@ -52,9 +82,7 @@ new_logs as (
         iff(contains(raw_endpoint, 'employment_cost') and is_success = true and method = 'post', true, null) as is_employee_cost_calculator
 
     from {{ ref('stg_api__raw_datadog_logs') }}
-    where
-        {{ filter_out_test_org_id('organization_id') }}
-        and try_to_number(organization_id) is not null  -- has 4 ids as NaN, filtering them out
+    where try_to_number(organization_id) is not null
 
 ),
 
@@ -69,20 +97,21 @@ final as (
         oauth_client_id,
         resource_id,
         worker_id,
-        contract_oid,
+        contract_oid_filled as contract_oid,
         hris_profile_id,
 
         -- Strings
-        base_url,
-        raw_endpoint,
         method,
-        resource,
+        api_resource as resource,
         api_version,
         request_type,
+        base_url,
+        raw_endpoint,
 
         -- Numerics
         status_code,
         resource_amount,
+        resource_quantity,
 
         -- Booleans
         is_success,
@@ -92,45 +121,9 @@ final as (
 
         -- Timestamps
         requested_at,
-        response_at
+        responsed_at as response_at
 
-    from old_logs
-    union all
-    select
-        -- IDs
-        request_id,
-        user_id,
-        organization_id,
-        profile_id,
-        oauth_client_id,
-        resource_id,
-        worker_id,
-        contract_oid,
-        hris_profile_id,
-
-        -- Strings
-        {{ nullify('base_url') }} as base_url,
-        raw_endpoint,
-        method,
-        resource,
-        api_version,
-        request_type,
-
-        -- Numerics
-        status_code::number as status_code,
-        resource_amount,
-
-        -- Booleans
-        is_success,
-        is_contract_created,
-        is_contract_terminated,
-        is_employee_cost_calculator,
-
-        -- Timestamps
-        requested_at,
-        response_at
-
-    from new_logs
+    from api_logs
 
 )
 

@@ -100,6 +100,7 @@ final as (
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
         contracts.is_paid_outside_of_deel,
         contracts.is_latest_contract_for_worker,
+        contracts.is_abandoned_ic_contract,
         -- Dates
         contracts.signed_completion_date,
         contracts.effective_date,
@@ -270,11 +271,16 @@ final as (
         contracts.account_owner_id,
         contracts.account_name,
         contracts.account_owner_name,
+        contracts.account_owner_manager_id,
         contracts.account_owner_manager_name,
         contracts.account_csm_segment,
         contracts.csm_name,
         contracts.csm_email,
         contracts.cs_customer_tier,
+        contracts.sf_user_id,
+        contracts.sf_user_name,
+        contracts.is_sf_user_active,
+        contracts.sf_user_products,
 
         -- Terminations
         contracts.termination_id,
@@ -297,13 +303,15 @@ final as (
         contracts.hris_termination_last_date_of_work,
         contracts.hris_termination_client_confirmed_at,
 
-        -- Edd screenings
-        contracts.latest_cdd1_status,
-        contracts.latest_cdd2_status,
-        contracts.latest_cdd1_created_at,
-        contracts.latest_cdd1_updated_at,
-        contracts.latest_cdd2_created_at,
-        contracts.latest_cdd2_updated_at,
+        -- Cdd screenings
+        contracts.cdd1_status,
+        contracts.cdd2_status,
+        contracts.cdd1_screening_number_per_organization,
+        contracts.cdd1_date_of_screening,
+        contracts.cdd1_created_at,
+        contracts.cdd1_updated_at,
+        contracts.cdd2_created_at,
+        contracts.cdd2_updated_at,
 
         -- Contract movements
         movements.contract_id_next,

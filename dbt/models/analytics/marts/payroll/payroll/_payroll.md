@@ -368,6 +368,14 @@ TRUE if the payroll cycle has a payment milestone due in the current date
 TRUE if the payroll cycle has a payment milestone overdue
 {% enddocs %}
 
+{% docs fact_payroll_cycles__has_approval_milestone_overdue %}
+TRUE if the payroll cycle has a approval milestone overdue
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_submission_milestone_overdue %}
+TRUE if the payroll cycle has a submission milestone overdue
+{% enddocs %}
+
 {% docs fact_payroll_cycles__has_milestone_due_today %}
 TRUE if the payroll cycle has a payment or a payroll milestone due in the current date 
 {% enddocs %}
@@ -1596,6 +1604,10 @@ Input value
 
 {% docs fact_employee_us_saving_contributions__item_type %}
 Item template type
+{% enddocs %}
+
+{% docs fact_employee_us_saving_contributions__input_unit_of_measure %}
+input unit of measure, e.g, currency or percentage
 {% enddocs %}
 
 {% docs fact_employee_us_saving_contributions__input_payroll_report_column_id %}

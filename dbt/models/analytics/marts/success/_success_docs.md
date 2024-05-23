@@ -91,3 +91,9 @@ Value selected for the Success Plan status
 {% docs gainsight_success_plan__success_current_status %}
 Current status of Success Plan i.e. the next non-complete CTA which is due for that success plan 
 {% enddocs %}
+
+# cs_onboarding
+
+{% docs cs_onboarding__activated_contracts %}
+Number of activated contracts within the success plan scope - by product.
+{% enddocs %}

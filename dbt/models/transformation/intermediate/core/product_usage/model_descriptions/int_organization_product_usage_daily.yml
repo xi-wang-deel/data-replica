@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: int_organization_product_usage_daily
+    description: |
+      Data Owner: Data Platform Team
+
+      This model is a long table of final metrics at the organization / feature / day granularity.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_product_usage_daily__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_organization_product_usage_daily__date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_product_usage_daily__organization_id") }}
+
+      - name: feature_category
+        description: |
+          {{ doc("int_organization_product_usage_daily__feature_category") }}
+
+      - name: feature_name
+        description: |
+          {{ doc("int_organization_product_usage_daily__feature_name") }}
+
+      - name: input_metric_1_name
+        description: |
+          {{ doc("int_organization_product_usage_daily__input_metric_1_name") }}
+
+      - name: input_metric_2_name
+        description: |
+          {{ doc("int_organization_product_usage_daily__input_metric_2_name") }}
+
+      - name: output_metric_name
+        description: |
+          {{ doc("int_organization_product_usage_daily__output_metric_name") }}
+
+      - name: input_metric_1
+        description: |
+          {{ doc("int_organization_product_usage_daily__input_metric_1") }}
+
+      - name: input_metric_2
+        description: |
+          {{ doc("int_organization_product_usage_daily__input_metric_2") }}
+
+      - name: output_metric
+        description: |
+          {{ doc("int_organization_product_usage_daily__output_metric") }}
+
+      - name: adoption_status
+        description: |
+          {{ doc("int_organization_product_usage_daily__adoption_status") }}
+
+      - name: is_adopted
+        description: |
+          {{ doc("int_organization_product_usage_daily__is_adopted") }}

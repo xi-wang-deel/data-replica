@@ -594,6 +594,10 @@ GS User ID for the user that owns the success plan
 GS status ID associated with the success plan
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__sf_opportunity_id %}
+Salesforce id - used for mapping between sales opportunities and gainsight success plans.
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__entity_id %}
 Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc
 {% enddocs %}
@@ -682,12 +686,72 @@ Number of PEOs onboarded
 Number of USPs onboarded
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_gp %}
+Total expected sales GP quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_eor %}
+Total expected sales EOR quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_hris %}
+Total expected sales HRIS quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_ic %}
+Total expected sales IC quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_shield %}
+Total expected sales Shield quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_peo %}
+Total expected sales PEO quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_usp %}
+Total expected sales USP quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_price_cpq_gp %}
+GP sales price in the first year from CPQ. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_price_cpq_eor %}
+EOR sales price in the first year from CPQ. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_price_cpq_hris %}
+HRIS sales price in the first year from CPQ. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_price_cpq_ic %}
+IC sales price in the first year from CPQ. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_price_cpq_shield %}
+Shield sales price in the first year from CPQ. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_price_cpq_peo %}
+PEO sales price in the first year from CPQ. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_price_cpq_usp %}
+USP sales price in the first year from CPQ. Auto-populated from Salesforce.
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__percent_complete %}
 Percentage of project completion
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__days_onboarding_delay %}
 Number of days between the planned and actual go-live date for a CS Success Plan Onboarding
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__days_onboarding_completion %}
+Number of days between the actual start date and closed date for a CS Success Plan Onboarding
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_overdue %}
@@ -751,7 +815,11 @@ The due date of a success plan
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__start_date %}
-The date that the success plan actually started
+The date that the success plan started. 
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__actual_start_date %}
+The actual date when the OBM or PIM completed the first task in the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__updated_at %}

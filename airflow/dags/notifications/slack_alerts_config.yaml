@@ -288,3 +288,14 @@
 
   query_path: alert_queries/cs_eor_unescalated_termination.sql
   slack_users_column: slack_user_id
+
+- name: eor_contracts_sweden_in_old_entity
+  owner: Lam Dinh
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C0724SRDAMS
+  message: |
+    :red-siren: Alert! These EOR contracts were added to the old Sweden entity and need to be moved. :red-siren:
+  
+  query_path: alert_queries/eor_contracts_sweden_in_old_entity.sql
+

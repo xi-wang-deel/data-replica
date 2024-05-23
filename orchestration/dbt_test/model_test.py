@@ -2,10 +2,10 @@ import os
 import json
 import logging
 import boto3
-from snowflake_utils import snowflake_connection, create_empty_dbs
-from dbt_utils import set_db_env_variables
-from github_utils import get_pr_files, exe_cmd
-from secrets import PR_NUMBER, PROD_DBS
+from utils.snowflake_utils import snowflake_connection, create_empty_dbs
+from utils.dbt_utils import set_db_env_variables
+from utils.github_utils import get_pr_files, exe_cmd
+from utils.secrets import PR_NUMBER, PROD_DBS
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"

@@ -399,6 +399,14 @@ models:
       - name: has_payment_milestone_overdue
         description: |
           {{ doc("fact_payroll_cycles__has_payment_milestone_overdue") }}
+      
+      - name: has_approval_milestone_overdue
+        description: |
+          {{ doc("fact_payroll_cycles__has_approval_milestone_overdue") }}
+      
+      - name: has_submission_milestone_overdue
+        description: |
+          {{ doc("fact_payroll_cycles__has_submission_milestone_overdue") }}
 
       - name: has_milestone_due_today
         description: |
@@ -2150,6 +2158,10 @@ models:
       - name: item_type
         description: |
           {{ doc("fact_employee_us_saving_contributions__item_type") }}
+      
+      - name: input_unit_of_measure
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__input_unit_of_measure") }}
 
       - name: label
         description: |

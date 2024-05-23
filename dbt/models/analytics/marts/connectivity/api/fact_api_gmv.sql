@@ -1,0 +1,125 @@
+-- fact_api_gmv.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_api',
+    tags = ['bi_daily']
+  )
+}}
+
+-- GMV specific requests
+with requests as (
+
+    select
+        request_id,
+        organization_id,
+        resource_id,
+        iff(resource = 'timesheets', resource_id, null) as hourly_report_id,
+        contract_oid,
+        resource as api_resource,
+        api_version,
+        request_type,
+        raw_endpoint as api_endpoint,
+        is_contract_created,
+        resource_amount as amount_usd,
+        iff(resource = 'timesheets', resource_quantity, null) as timesheet_hours,
+        requested_at
+    from {{ ref('int_datadog_external_api_logs') }}
+    where
+        is_success = true
+        and method = 'post'
+        /* endpoint must end with the resources below */
+        and (
+            api_endpoint like any ('%off-cycle-payments', '%tasks', '%milestones', '%invoice-adjustments', '%adjustments', '%timesheets')
+            or is_contract_created = true
+        )
+
+),
+
+/* timesheets GMV from hourly_report */
+timesheets as (
+
+    select
+        hourly_report_id,
+        status,
+        amount as timesheet_hours,
+        total_usd
+    from {{ ref('int_hourly_report') }}
+    where
+        status != 'declined'
+        and type = 'work'
+
+),
+
+invoices as (
+
+    select
+        contract_id,
+        transformed_contract_oid as contract_oid,
+        issued_at as invoice_issued_at,
+        sum(amount_usd) as total_usd
+    from {{ ref('base_invoices') }}
+    where
+        status in ('paid', 'processing', 'pending', 'open')
+        and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+        and (contract_id not in ('-223', '-200') or contract_id is not null)
+    group by 1, 2, 3
+
+),
+
+/* contracts GMV from invoices */
+contracts as (
+
+    select
+        contracts.contract_id,
+        contracts.contract_oid,
+        contracts.status as contract_status,
+        invoices.invoice_issued_at,
+        invoices.total_usd
+    from {{ ref('int_contracts') }} as contracts
+        left join invoices
+            on contracts.contract_id = invoices.contract_id
+
+),
+
+joined as (
+
+    select
+        requests.*,
+        case
+            when timesheets.hourly_report_id is not null then timesheets.total_usd
+            when requests.is_contract_created = true then contracts.total_usd
+            else requests.amount_usd
+        end as gmv,
+        coalesce(gmv, 0) as gmv_amount_usd_filled,
+        iff(requests.api_resource = 'contracts', contracts.invoice_issued_at, requests.requested_at)::timestamp as processed_at
+
+    from requests
+        left join timesheets on requests.hourly_report_id = timesheets.hourly_report_id
+        left join contracts on requests.contract_oid = contracts.contract_oid and requests.is_contract_created = true
+
+),
+
+final as (
+
+    select
+        {{ dbt_utils.generate_surrogate_key(['request_id', 'organization_id', 'processed_at']) }} as pk,
+        request_id,
+        organization_id,
+        resource_id,
+        hourly_report_id,
+        contract_oid,
+        api_resource,
+        api_version,
+        request_type,
+        api_endpoint,
+        gmv_amount_usd_filled as gmv_amount_usd,
+        processed_at
+    from joined
+
+)
+
+select *
+from final

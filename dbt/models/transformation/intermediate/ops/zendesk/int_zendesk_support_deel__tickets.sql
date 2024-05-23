@@ -318,6 +318,7 @@ select
     t.choose_the_stakeholder,
     t.ai_sentiment,
     t.ai_sentiment_reasoning,
+    t.reason_for_fast_lane,
     t.ai_sentiment_comment_count,
     t.vensure_issue_reporter_name_and_department,
     t.vensure_escalation_topic,

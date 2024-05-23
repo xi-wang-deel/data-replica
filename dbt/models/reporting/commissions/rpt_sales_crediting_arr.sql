@@ -30,6 +30,8 @@ fact_invoices as (select * from {{ ref('fact_invoices') }}),
 
 salesforce_users as (select * from {{ ref('salesforce_users') }}),
 
+salesforce_accounts as (select * from {{ ref('salesforce_accounts') }}),
+
 deel_hr_usage as (select * from {{ ref('deel_hr_usage') }}),
 
 int_salesforce_accounts_daily as (select * from {{ ref('int_salesforce_accounts_daily') }}),
@@ -88,7 +90,8 @@ shield_deposit as ( -- Retrives each Shield contract first deposit amount and da
     from fact_invoices
     where
         type = 'SHIELD_DEPOSIT'
-        and status = 'paid'
+        and paid_at is not null
+        and status != 'failed'
     qualify row_number() over (partition by contract_id order by paid_at) = 1
 ),
 
@@ -129,7 +132,9 @@ first_payment as ( -- Defines dates for first sucessful payment, EOR first payro
         min(iff((status in ('paid', 'refunded') or (is_paid and status != 'failed')) and type = 'EOR_DEPOSIT', paid_at, null))
             as first_eor_deposit_paid_at
     from fact_invoices
-    where type not in ('CREDIT_NOTE', 'REFUND_STATEMENT')
+    where
+        type not in ('CREDIT_NOTE', 'REFUND_STATEMENT')
+        and issued_at <= current_date
     group by 1
 ),
 
@@ -361,6 +366,7 @@ eor_benefits_crediting as ( -- Gets the crediting values for EOR Benefits based 
     where
         ct.contract_category = 'eor'
         and rp.revenue is not null
+        and rp.paid_at is not null
 ),
 
 -- EOR IMMIGARTION FEES CREDITING
@@ -709,9 +715,9 @@ final as ( -- Adds SFDC data for crediting owner assignment
     select
         row_number() over (order by u.credit_at, u.organization_id, u.contract_id, u.crediting_value_rule) as id,
         to_varchar(date_trunc('month', u.credit_at::date), 'yyyy-MM') as crediting_month,
-        a1.account_id,
-        o.account_name as company_name,
-        a1.account_owner_id as credited_owner_id,
+        coalesce(a1.account_id, a0.account_id, a.account_id) as account_id,
+        coalesce(o.account_name, a.account_name) as company_name,
+        coalesce(a1.account_owner_id, a0.account_owner_id_current, a.account_owner_id_current) as credited_owner_id,
         u.organization_id,
         u.contract_id::int as contract_id,
         u.contract_category,
@@ -755,7 +761,8 @@ final as ( -- Adds SFDC data for crediting owner assignment
             when crediting_window_end is null then null
             when u.credit_at::date <= crediting_window_end then 'New'
             else 'Expansion'
-        end as credit_status
+        end as credit_status,
+        false as is_window_exception -- PLACEHOLDER FOR WINDOW EXCEPTION FLAG
     from unified as u
         left join dim_organization as o
             on u.organization_id = o.organization_id
@@ -763,8 +770,15 @@ final as ( -- Adds SFDC data for crediting owner assignment
             on
                 u.organization_id = a1.organization_id
                 and u.credit_at::date = a1.partition_date
+        left join salesforce_accounts as a0
+            on
+                o.account_id = a0.account_id
+                and u.credit_at::date = current_date
+        left join salesforce_accounts as a
+            on
+                u.organization_id = a.organization_id
         left join salesforce_users as s
-            on a1.account_owner_id = s.user_id
+            on credited_owner_id = s.user_id
     where u.credited_mrr > 0
 )
 

@@ -42,13 +42,14 @@ explore: zendesk_support_deel__country_tickets {
   }
 }
 
-explore: zendesk_agg_daily_backlog {
-  label: "Daily Backlog"
+explore: zendesk_support_deel__daily_activity {
+  label: "Daily Activity"
+  view_label: "» Zendesk Daily Activity"
   join: tickets {
     view_label: "Tickets Details"
     from: tickets
     type: left_outer
-    sql_on: ${zendesk_agg_daily_backlog.ticket_id} = ${tickets.id} ;;
+    sql_on: ${zendesk_support_deel__daily_activity.ticket_id} = ${tickets.id} ;;
     relationship: many_to_one
     fields: [tickets.tickets_view_pure_set*]
 }
@@ -65,13 +66,13 @@ explore: zendesk_agg_daily_backlog {
     view_label: ""
     from: users
     type: left_outer
-    sql_on: ${users.id} = ${zendesk_agg_daily_backlog.assigned_agent_id} ;;
+    sql_on: ${users.id} = ${zendesk_support_deel__daily_activity.assigned_agent_id} ;;
     relationship: many_to_one
     fields: [users.email]
   }
 
   join: dim_deel_org_chart_relationships {
-    view_label: "Zendesk Aggregated Daily Backlog"
+    view_label: "» Zendesk Daily Activity"
     from: dim_deel_org_chart_relationships
     type: left_outer
     sql_on: ${users.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;

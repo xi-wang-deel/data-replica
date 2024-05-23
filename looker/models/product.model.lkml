@@ -153,6 +153,19 @@ explore: fact_api_requests {
   }
 }
 
+explore: fact_api_gmv {
+  label: "GMV of Deel API"
+  view_label: "» Fact API GMV"
+  description: "This model returns GMV of transactions handled by Deel API. It includes various transactions like the amount of off-cycle payments, invoice adjustments, task payments or contract adjustments etc."
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_api_gmv.organization_id};;
+  }
+}
+
 explore: data_access_tokens_compliance  {
   label: "OAuth Usage"
   join: dim_organization {

@@ -390,3 +390,59 @@ models:
 
       - name: count_monthly_distinct_gp_worker_id
         description: '{{ doc("fact_api_org_daily_activity__count_monthly_distinct_gp_worker_id") }}'
+
+  - name: fact_api_gmv
+    description: |
+        {{ doc("fact_api_gmv") }}
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: request_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__request_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__organization_id") }}
+
+      - name: resource_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource_id") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("fact_api_gmv__hourly_report_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("dim_eor_contracts__contract_oid") }}
+
+      - name: api_resource
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource") }}
+
+      - name: api_version
+        description: |
+          {{ doc("fact_api_org_daily_activity__api_version") }}
+
+      - name: request_type
+        description: |
+          {{ doc("fact_api_org_daily_activity__request_type") }}
+
+      - name: api_endpoint
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__raw_endpoint") }}
+
+      - name: gmv_amount_usd
+        description: |
+          {{ doc("fact_api_gmv__gmv_amount_usd") }}
+
+      - name: processed_at
+        description: |
+          {{ doc("fact_api_gmv__processed_at") }}

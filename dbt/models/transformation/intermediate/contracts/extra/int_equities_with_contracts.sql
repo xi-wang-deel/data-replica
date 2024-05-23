@@ -27,6 +27,7 @@ with final as (
         i.is_shielded,
 
         -- Timestamps
+        e.created_at as equity_created_at,
         i.effective_date,
         i.ic_contractor_invited_at,
         i.ic_client_invited_at,

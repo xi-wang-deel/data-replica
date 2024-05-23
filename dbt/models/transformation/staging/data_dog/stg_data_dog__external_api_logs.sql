@@ -4,9 +4,12 @@
   config(
     materialized = 'view',
     schema = 'data_dog',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
+
+-- has data from 2022-10-31 to 2022-12-08
 with parsed_prod_logs as (
     select
         data['request']['reqHeaders']['x-request-id']::string as client_request_id,
@@ -40,6 +43,7 @@ final as (
         {{ nullify('base_url') }} as base_url,
         raw_endpoint,
         lower(method) as method,
+        'v1' as api_version, -- only v1 exists
         case
             when contains(raw_endpoint, 'eor')
                 then 'eor'
@@ -88,6 +92,7 @@ final as (
         response_at
 
     from parsed_prod_logs
+    where {{ filter_out_test_org_id('organization_id') }}
 )
 
 select *

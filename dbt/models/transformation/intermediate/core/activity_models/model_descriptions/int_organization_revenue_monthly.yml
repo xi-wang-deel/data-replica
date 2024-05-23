@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: int_organization_revenue_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a monthly log of revenue by organization at the granularity of month / organization id
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_revenue_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_organization_revenue_monthly__date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_revenue_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}
+
+      - name: contracts_revenue_contributing
+        description: |
+          {{ doc("int_organization_revenue_monthly__contracts_revenue_contributing") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__revenue_usd") }}
+
+      - name: mrr_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__mrr_usd") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__arr_usd") }}
