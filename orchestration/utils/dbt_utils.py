@@ -1,7 +1,7 @@
 import os
 import yaml
 
-from secrets import (
+from utils.secrets import (
     PROD_DBS,
     SNOWFLAKE_ACCOUNT,
     SNOWFLAKE_DRONE_USER,

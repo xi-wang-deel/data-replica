@@ -7,7 +7,7 @@ from requests.adapters import HTTPAdapter
 from urllib3 import __version__ as urllib3_version
 from urllib3.util import Retry
 
-from secrets import PR_NUMBER, COMMIT_SHA, GIT_BUILD_EVENT, GITHUB_AUTH_TOKEN  # noqa
+from utils.secrets import PR_NUMBER, COMMIT_SHA, GIT_BUILD_EVENT, GITHUB_AUTH_TOKEN  # noqa
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"

@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
 
-from secrets import (
+from utils.secrets import (
     PR_NUMBER,
     PROD_DBS,
     SNOWFLAKE_ACCOUNT,
