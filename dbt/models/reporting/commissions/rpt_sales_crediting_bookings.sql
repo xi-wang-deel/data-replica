@@ -388,7 +388,7 @@ final as ( -- Adds crediting window exception rules
             when e.exception_days is null
                 then o.original_credited_owner_id
             when
-                crediting_owner_type = 'CORE'
+                o.crediting_owner_type = 'CORE'
                 and o.credit_at::date > o.crediting_window_end
                 and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
                 then coalesce(d.owner_id, o.original_credited_owner_id)
@@ -424,7 +424,7 @@ final as ( -- Adds crediting window exception rules
         case
             when e.exception_days is null
                 then o.credit_status
-            when crediting_owner_type = 'CORE' and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+            when o.crediting_owner_type = 'CORE' and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
                 then 'New'
             else 'Expansion'
         end as credit_status,
@@ -432,7 +432,7 @@ final as ( -- Adds crediting window exception rules
             when e.exception_days is null
                 then false
             when
-                crediting_owner_type = 'CORE'
+                o.crediting_owner_type = 'CORE'
                 and o.credit_at::date > o.crediting_window_end
                 and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
                 then true
