@@ -227,7 +227,7 @@ final as (
         contracts.latest_hourly_report_status,
         -- Booleans
         contracts.is_hourly_compensation,
-        contracts.ic_paid_work_last_complete_month,
+        contracts.paid_work_last_complete_month_amount_usd,
         contracts.has_pending_ws,
         contracts.has_work_submitted_payg,
         contracts.is_salary_insight_match,
