@@ -878,7 +878,7 @@ final as (
         left join abandoned_ic_contracts as aic
             on contracts.contract_id = aic.contract_id
         left join contract_payments
-            on contracts.contract_id  = contract_payments.contract_id
+            on contracts.contract_id = contract_payments.contract_id
 )
 
 select *
