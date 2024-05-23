@@ -300,12 +300,14 @@ final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owne
         dc.product,
         dc.amount_source,
 
-        do.first_payment_date_including_deposits as crediting_window_start,
+        iff(dc.crediting_owner_type = 'CORE', least_ignore_nulls(dc.first_payment_at, do.first_payment_date_including_deposits), null) as crediting_window_start,
         case
+            when dc.crediting_owner_type = 'SPECIALIST'
+                then null
             when ua.segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB')
-                then dateadd(day, 365, do.first_payment_date_including_deposits)
+                then dateadd(day, 365, crediting_window_start)
             when ua.segment in ('MM', 'MM;SMB')
-                then dateadd(day, 120, do.first_payment_date_including_deposits)
+                then dateadd(day, 120, crediting_window_start)
             when
                 ua.segment = 'SMB'
                 and upper(ua.team) in (
@@ -320,9 +322,9 @@ final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owne
                     'SALES HONG KONG',
                     'SALES ANZ'
                 )
-                then dateadd(day, 60, do.first_payment_date_including_deposits)
+                then dateadd(day, 60, crediting_window_start)
             when ua.segment in ('SMB', 'Scale')
-                then dateadd(day, 90, do.first_payment_date_including_deposits)
+                then dateadd(day, 90, crediting_window_start)
         end as crediting_window_end,
 
         dc.contract_start_date,
@@ -348,6 +350,7 @@ final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owne
         ua.email as credited_owner_email,
         ua.manager as credited_owner_manager,
         case
+            when dc.crediting_owner_type = 'SPECIALIST' then 'Specialist'
             when crediting_window_end is null then null
             when credit_at <= crediting_window_end then 'New'
             else 'Expansion'
