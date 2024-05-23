@@ -32,7 +32,11 @@ models:
 
       - name: netsuite_account_id
         description: |
-          {{ doc("deel_treasury__accounts__netsuite_account_id") }}          
+          {{ doc("deel_treasury__accounts__netsuite_account_id") }}       
+
+      - name: master_financial_account_id
+        description: |
+          {{ doc("deel_treasury__accounts__master_financial_account_id") }}                    
 
       - name: account_use
         description: |

@@ -30,7 +30,11 @@ models:
 
       - name: netsuite_account_id
         description: |
-          {{ doc("deel_treasury__accounts__netsuite_account_id") }}          
+          {{ doc("deel_treasury__accounts__netsuite_account_id") }}
+
+      - name: master_financial_account_id
+        description: |
+          {{ doc("deel_treasury__accounts__master_financial_account_id") }}          
 
       - name: currency_code
         description: |
@@ -70,6 +74,10 @@ models:
       - name: is_active
         description: |
           {{ doc("treasury_dim_treasury_account__is_active") }}
+
+      - name: is_subledger_account
+        description: |
+          {{ doc("treasury_dim_treasury_account__is_subledger_account") }}          
 
       - name: routing_number
         description: |
