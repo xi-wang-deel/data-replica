@@ -51,7 +51,7 @@ hourly_report as (
 payment_requests as (
     select
         pr.beneficiary_id as contract_oid,
-        round(sum(iff(pr.payroll_cycle_start >= add_months(date_trunc('month', current_date()), -1) and pr.payroll_cycle_start < date_trunc('month', current_date()), amount_usd,0)), 2) as amount_paid_work_last_complete_month_usd,
+        round(sum(iff(pr.payroll_cycle_start >= add_months(date_trunc('month', current_date()), -1) and pr.payroll_cycle_start < date_trunc('month', current_date()), amount_usd,0)), 2) as paid_work_last_complete_month_amount_usd,
         min(pr.request_completed_at) as first_payment_at,
         max(pr.request_completed_at) as last_payment_at
     from {{ ref('int_payment_requests') }} as pr
@@ -67,7 +67,7 @@ payment_requests as (
 hourly_report_payments as (
     select
         hr.contract_id,
-        round(sum(iff(pc.start_at >= add_months(date_trunc('month', current_date()), -1) and pc.start_at < date_trunc('month', current_date()), total_usd,0)), 2) as amount_paid_work_last_complete_month_usd,
+        round(sum(iff(pc.start_at >= add_months(date_trunc('month', current_date()), -1) and pc.start_at < date_trunc('month', current_date()), total_usd,0)), 2) as paid_work_last_complete_month_amount_usd,
         min(hr.reported_at) as first_payment_at,
         max(hr.reported_at) as last_payment_at
     from hourly_report as hr
@@ -117,7 +117,7 @@ final as (
         end as new_or_renewal_payment,
 
         -- Numerics
-        coalesce(pr.amount_paid_work_last_complete_month_usd, hrp.amount_paid_work_last_complete_month_usd, 0) as amount_paid_work_last_complete_month_usd,
+        coalesce(pr.paid_work_last_complete_month_amount_usd, hrp.paid_work_last_complete_month_amount_usd, 0) as paid_work_last_complete_month_amount_usd,
         lhr.latest_hourly_report_type,
         lhr.latest_hourly_report_status,
 

@@ -410,7 +410,7 @@ contract_payments as (
         contract_id,
         payment_cycle_status,
         new_or_renewal_payment,
-        amount_paid_work_last_complete_month_usd,
+        paid_work_last_complete_month_amount_usd,
         latest_hourly_report_type,
         latest_hourly_report_status,
         latest_hourly_report_reported_at,
@@ -538,7 +538,7 @@ final as (
         coalesce(actual_end_date, expected_end_date) as end_date,
         et.employment_term_effective_date,
         eor_pay_dates.eor_expected_pay_date,
-        contract_payments.amount_paid_work_last_complete_month_usd,
+        contract_payments.paid_work_last_complete_month_amount_usd,
         start_date_buffer.start_date_buffer as eor_start_date_buffer,
         fr.first_revenue_date,
 
