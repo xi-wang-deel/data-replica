@@ -36,6 +36,8 @@ salesforce_quote_line_item as (select * from {{ source('salesforce','quote_line_
 
 salesforce_product_2 as (select * from {{ source('salesforce','product_2') }}),
 
+sale_exception_requests as (select * from {{ source('deel_public','sale_exception_requests') }}),
+
 sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallback
     select
         od.id as opportunity_id,
@@ -276,7 +278,7 @@ core_specialist_double_credit as ( -- Duplicates the records for the Speciliast 
     where product in ('GP', 'US_PAYROLL', 'PEO')
 ),
 
-final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owner assignment
+original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owner assignment -- Ignores exceptions
     select
         row_number() over (order by dc.contract_created_at, dc.prepaid_billing_client_contract_id, dc.product, dc.crediting_owner_type) as id,
         to_varchar(date_trunc('month', iff(dc.crediting_owner_type = 'CORE', dc.first_payment_at::date, dc.contract_created_at::date)), 'yyyy-MM')
@@ -291,7 +293,7 @@ final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owne
                 then so.global_payroll_account_owner_c
             when dc.crediting_owner_type = 'SPECIALIST' and dc.product = 'PEO'
                 then so.peo_solutions_consultant_c
-        end as credited_owner_id,
+        end as original_credited_owner_id,
         dc.organization_id,
         dc.prepaid_billing_client_contract_id as prepaid_contract,
         dc.opportunity_id,
@@ -300,7 +302,7 @@ final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owne
         dc.product,
         dc.amount_source,
 
-        iff(dc.crediting_owner_type = 'CORE', least_ignore_nulls(dc.first_payment_at, do.first_payment_date_including_deposits), null) as crediting_window_start,
+        iff(dc.crediting_owner_type = 'CORE', do.first_payment_date_including_deposits, null) as crediting_window_start,
         case
             when dc.crediting_owner_type = 'SPECIALIST'
                 then null
@@ -346,16 +348,13 @@ final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owne
         ua.segment,
         ua.region,
         ua.sub_region,
-        ua.name as credited_owner_name,
-        ua.email as credited_owner_email,
-        ua.manager as credited_owner_manager,
+
         case
             when dc.crediting_owner_type = 'SPECIALIST' then 'Specialist'
             when crediting_window_end is null then null
             when credit_at <= crediting_window_end then 'New'
             else 'Expansion'
         end as credit_status,
-        false as is_window_exception -- PLACEHOLDER FOR WINDOW EXCEPTION FLAG
 
     from core_specialist_double_credit as dc
         left join dim_organization as do
@@ -367,7 +366,77 @@ final as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owne
                 so.id = od.id
                 and od.partition_date = dc.first_payment_at::date
         left join salesforce_users as ua
-            on ua.user_id = credited_owner_id
+            on ua.user_id = original_credited_owner_id
+),
+
+final as ( -- Adds crediting window exception rules
+    select
+        o.id,
+        o.crediting_month,
+        o.account_id,
+        o.company_name,
+        o.crediting_owner_type,
+        case
+            when e.exception_days is null
+                then o.original_credited_owner_id
+            when crediting_owner_type = 'CORE' and o.credit_at::date > o.crediting_window_end and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+                then coalesce(d.owner_id, o.original_credited_owner_id)
+            else o.original_credited_owner_id
+        end as credited_owner_id,
+        -- o.credited_owner_id,
+        o.organization_id,
+        o.prepaid_contract,
+        o.opportunity_id,
+        o.contract_status,
+        o.billing_frequency,
+        o.product,
+        o.amount_source,
+        o.crediting_window_start,
+        o.crediting_window_end,
+        o.contract_start_date,
+        o.contract_end_date,
+        o.signed_date,
+        o.contract_created_at,
+        o.first_payment_at,
+        o.credit_at,
+        o.year_1,
+        o.year_2,
+        o.year_3,
+        o.year_4,
+        o.year_5,
+        s.segment,
+        s.region,
+        s.sub_region,
+        s.name as credited_owner_name,
+        s.email as credited_owner_email,
+        s.manager as credited_owner_manager,
+        case
+            when e.exception_days is null
+                then o.credit_status
+            when crediting_owner_type = 'CORE' and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+                then 'New'
+            else 'Expansion'
+        end as credit_status,
+        case
+            when e.exception_days is null
+                then false
+            when crediting_owner_type = 'CORE' and o.credit_at::date > o.crediting_window_end and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+                then true
+            else false
+        end as is_window_exception,
+        e.exception_days as requested_exception_days,
+
+    from original as o
+    left join sale_exception_requests as e
+        on
+            o.organization_id = e.organization_id
+            and e.deal_type = 'Bookings'
+    left join stg_salesforce_deel__opportunities_daily as d
+            on
+                o.opportunity_id = d.id
+                and o.crediting_window_end::date = d.partition_date
+    left join salesforce_users as s
+        on credited_owner_id = s.user_id
 )
 
 select * from final
