@@ -102,18 +102,10 @@ view: zendesk_support_deel__daily_activity {
     }
 
   dimension: is_tpt_sla_breached {
-    type: number
+    type: yesno
     hidden: yes
     sql: ${TABLE}.is_tpt_sla_breached;;
     description: "Flags if TPT SLA has been breached"
-  }
-
-  dimension: tpt_sla_breached {
-    label: "TPT SLA Breached"
-    hidden: yes
-    type: yesno
-    sql: ${is_tpt_sla_breached} = 1 ;;
-    description: "Flags if ticket is TPT SLA has been breached"
   }
 
   dimension: is_created {
