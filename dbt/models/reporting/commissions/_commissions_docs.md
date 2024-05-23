@@ -233,3 +233,7 @@ Defines if it's new business or expansion
 {% docs rpt_sales_crediting_bookings__is_window_exception %}
 True if the crediting event falls inside a crediting window extension exception
 {% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__requested_exception_days %}
+Number of days requested for the crediting window extension exception
+{% enddocs %}

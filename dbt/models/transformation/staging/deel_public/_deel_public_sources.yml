@@ -294,6 +294,7 @@ sources:
       - name: g2n_report_items_variance_automated_explanations
       - name: async_tasks
       - name: legal_entity_document_unsolicited_submissions
+      - name: sale_exception_requests
 
 
 

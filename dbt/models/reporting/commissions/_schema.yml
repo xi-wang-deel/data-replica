@@ -108,6 +108,10 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_arr__is_window_exception") }}
 
+      - name: REQUESTED_EXCEPTION_DAYS
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__requested_exception_days") }}
+
 
   - name: rpt_sales_crediting_bookings
     description: |
