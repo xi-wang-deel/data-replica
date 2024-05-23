@@ -1,0 +1,112 @@
+-- int_contract_features_daily.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'core',
+    tags = ['daily', 'core', 'product_features']
+  )
+}}
+
+-- ideal schema > unique_key | date | organization_id | contract_id | feature_category | feature_name | metric_name | metric_result
+-- all metric_results represented as integers
+
+with daily_contract_spine as ( -- import date / contract_id values for date spine
+    select
+        date::date as date,
+        is_month_last_day_or_now,
+        contract_id,
+        organization_id,
+        contract_type_main
+    from {{ ref('int_all_contracts_activity') }}
+),
+
+eor_expenses__count_expenses as ( -- CTE for the count_expenses metric
+    select
+        ar.created_at::date as start_date,
+        ar.created_at::date as end_date, -- measuring occurrence as instance in time
+        iec.contract_id,
+        'eor' as feature_category,
+        'eor_expenses' as feature_name,
+        'count_contracts_w_expenses' as metric_name,
+        count(distinct iec.contract_id) as metric_result
+    from {{ ref('int_eor_adjustment_requests') }} as ar
+        left join {{ ref('int_eor_contracts') }} as iec
+            on ar.eor_contract_id = iec.eor_contract_id
+    where
+        ar.payroll_report_column_system_name = 'EXPENSE'
+    group by all
+),
+
+eor_benefits__is_enrolled_in_benefits as ( -- CTE for the is_enrolled_in_benefits metric
+    select
+        min(start_at::date) as start_date,
+        max(coalesce(end_at::date, current_date)) as end_date,
+        contract_id,
+        'eor' as feature_category,
+        'eor_benefits' as feature_name,
+        'is_enrolled_in_benefits' as metric_name,
+        1::integer as metric_result
+    from {{ ref('int_ba_benefits') }}
+    where
+        status = 'ENROLLED'
+        and deleted_at is null
+    group by all
+),
+
+contracts_equity__count_equities as ( -- CTE for the count_equities metric
+    select
+        min(equity_created_at::date) as start_date,
+        max(coalesce(deactivated_at::date, current_date)) as end_date,
+        contract_id,
+        'contracts' as feature_category,
+        'contracts_equity' as feature_name,
+        'count_equities' as metric_name,
+        count(distinct equity_id) as metric_result
+    from {{ ref('int_equities_with_contracts') }}
+    where
+        contract_type_main is not null
+        and activated_at is not null
+    group by all
+),
+
+contract_feature_union as ( -- Union all contract feature CTE's into one table
+    select *
+    from eor_expenses__count_expenses
+
+    union all
+
+    select *
+    from eor_benefits__is_enrolled_in_benefits
+
+    union all
+
+    select *
+    from contracts_equity__count_equities
+),
+
+final as ( -- Join daily_contract_spine to the contract features union cte
+    select
+        {{ dbt_utils.generate_surrogate_key(
+            ['spine.date', 'spine.contract_id', 'cfu.feature_category', 'cfu.feature_name', 'cfu.metric_name']
+        ) }} as unique_key,
+
+        spine.date,
+        spine.contract_id,
+        spine.organization_id,
+        spine.contract_type_main,
+
+        cfu.feature_category,
+        cfu.feature_name,
+        cfu.metric_name,
+        cfu.metric_result
+
+    from daily_contract_spine as spine
+        left join contract_feature_union as cfu
+            on
+                spine.date between cfu.start_date and cfu.end_date
+                and spine.contract_id = cfu.contract_id
+)
+
+select *
+from final
