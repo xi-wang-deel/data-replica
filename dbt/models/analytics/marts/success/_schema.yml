@@ -1482,6 +1482,21 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__updated_at") }}
 
+  - name: cs_onboarding
+    description: |
+      Data Owner: CS Analytics Engineering      
+            
+      This model is intended to be a representation of all onboarding plans, which are created after 2024-01-01 and have a successful link to salesforce opportunities.
+
+      The model should allow for the comparison between sales <> onboarding <> actual.
+
+    columns:
+      - name: unique_key
+        description: "Primary Key"
+        tests:
+          - unique
+          - not_null
+
   - name: cs_activity_monthly
     description: |
       Data Owner: CS Analytics Engineering      
