@@ -12,79 +12,79 @@ models:
     columns:
       - name: peo_risk_underwriting_id
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__peo_risk_underwriting_id") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__peo_risk_underwriting_id") }}
         tests:
           - unique
           - not_null
 
       - name: public_id
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__public_id") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__public_id") }}
 
       - name: external_entity_id
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__external_entity_id") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__external_entity_id") }}
 
       - name: signature_id
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__signature_id") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__signature_id") }}
 
       - name: submission_file_id
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__submission_file_id") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__submission_file_id") }}
 
       - name: company_details
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__company_details") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__company_details") }}
 
       - name: payroll_provider
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__payroll_provider") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__payroll_provider") }}
 
       - name: employee_equipments_details
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__employee_equipments_details") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__employee_equipments_details") }}
 
       - name: crunchbase_link
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__crunchbase_link") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__crunchbase_link") }}
 
       - name: pay_frequency
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__pay_frequency") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__pay_frequency") }}
 
       - name: in_business_since
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__in_business_since") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__in_business_since") }}
 
       - name: naics_code
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__naics_code") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__naics_code") }}
 
       - name: has_other_entity_use_this_ein
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__has_other_entity_use_this_ein") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__has_other_entity_use_this_ein") }}
 
       - name: handle_diverse_equipments
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__handle_diverse_equipments") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__handle_diverse_equipments") }}
 
       - name: has_exclusion_from_work_compensation_coverage
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__has_exclusion_from_work_compensation_coverage") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__has_exclusion_from_work_compensation_coverage") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__created_at") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__updated_at") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__updated_at") }}
 
       - name: operation_start_time
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__operation_start_time") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__operation_start_time") }}
 
       - name: operation_end_time
         description: |
-          {{ doc("deel_peo__peo_risk_underwritings__operation_end_time") }}
+          {{ doc("stg_deel_peo__peo_risk_underwritings__operation_end_time") }}

@@ -12,27 +12,27 @@ models:
     columns:
       - name: peo_ghq_file_id
         description: |
-          {{ doc("deel_peo__peo_ghq_files__peo_ghq_file_id") }}
+          {{ doc("stg_deel_peo__peo_ghq_files__peo_ghq_file_id") }}
         tests:
           - unique
           - not_null
 
       - name: public_id
         description: |
-          {{ doc("deel_peo__peo_ghq_files__public_id") }}
+          {{ doc("stg_deel_peo__peo_ghq_files__public_id") }}
 
       - name: general_employer_questionnaire_id
         description: |
-          {{ doc("deel_peo__peo_ghq_files__general_employer_questionnaire_id") }}
+          {{ doc("stg_deel_peo__peo_ghq_files__general_employer_questionnaire_id") }}
 
       - name: peo_file_id
         description: |
-          {{ doc("deel_peo__peo_ghq_files__peo_file_id") }}
+          {{ doc("stg_deel_peo__peo_ghq_files__peo_file_id") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_peo__peo_ghq_files__") }}
+          {{ doc("stg_deel_peo__peo_ghq_files__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_peo__peo_ghq_files__") }}
+          {{ doc("stg_deel_peo__peo_ghq_files__updated_at") }}

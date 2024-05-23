@@ -12,43 +12,43 @@ models:
     columns:
       - name: peo_prospect_id
         description: |
-          {{ doc("deel_peo__peo_prospects__peo_prospect_id") }}
+          {{ doc("stg_deel_peo__peo_prospects__peo_prospect_id") }}
         tests:
           - unique
           - not_null
 
       - name: public_id
         description: |
-          {{ doc("deel_peo__peo_prospects__public_id") }}
+          {{ doc("stg_deel_peo__peo_prospects__public_id") }}
 
       - name: deel_profile_id
         description: |
-          {{ doc("deel_peo__peo_prospects__deel_profile_id") }}
+          {{ doc("stg_deel_peo__peo_prospects__deel_profile_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("deel_peo__peo_prospects__organization_id") }}
+          {{ doc("stg_deel_peo__peo_prospects__organization_id") }}
 
       - name: organization_name
         description: |
-          {{ doc("deel_peo__peo_prospects__organization_name") }}
+          {{ doc("stg_deel_peo__peo_prospects__organization_name") }}
 
       - name: contact_name
         description: |
-          {{ doc("deel_peo__peo_prospects__contact_name") }}
+          {{ doc("stg_deel_peo__peo_prospects__contact_name") }}
 
       - name: contact_email
         description: |
-          {{ doc("deel_peo__peo_prospects__contact_email") }}
+          {{ doc("stg_deel_peo__peo_prospects__contact_email") }}
 
       - name: owned_by_peo_specialist
         description: |
-          {{ doc("deel_peo__peo_prospects__owned_by_peo_specialist") }}
+          {{ doc("stg_deel_peo__peo_prospects__owned_by_peo_specialist") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_peo__peo_prospects__created_at") }}
+          {{ doc("stg_deel_peo__peo_prospects__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_peo__peo_prospects__updated_at") }}
+          {{ doc("stg_deel_peo__peo_prospects__updated_at") }}

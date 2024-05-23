@@ -12,31 +12,31 @@ models:
     columns:
       - name: peo_file_id
         description: |
-          {{ doc("deel_peo__peo_files__peo_file_id") }}
+          {{ doc("stg_deel_peo__peo_files__peo_file_id") }}
         tests:
           - unique
           - not_null
 
       - name: public_id
         description: |
-          {{ doc("deel_peo__peo_files__public_id") }}
+          {{ doc("stg_deel_peo__peo_files__public_id") }}
 
       - name: deel_profile_id
         description: |
-          {{ doc("deel_peo__peo_files__deel_profile_id") }}
+          {{ doc("stg_deel_peo__peo_files__deel_profile_id") }}
 
       - name: persisted_path_pattern
         description: |
-          {{ doc("deel_peo__peo_files__persisted_path_pattern") }}
+          {{ doc("stg_deel_peo__peo_files__persisted_path_pattern") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_peo__peo_files__created_at") }}
+          {{ doc("stg_deel_peo__peo_files__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_peo__peo_files__updated_at") }}
+          {{ doc("stg_deel_peo__peo_files__updated_at") }}
 
       - name: filenames
         description: |
-          {{ doc("deel_peo__peo_files__filenames") }}
+          {{ doc("stg_deel_peo__peo_files__filenames") }}
