@@ -27,7 +27,7 @@ with final as (
         t.termination_impact_id,
         {{ dbt_utils.star(from=ref('stg_deel_peo__peo_employee_terminations'),
                           except=['peo_employee_termination_id', 'peo_contract_id', 'public_id', 'termination_impact_id'],
-                                  relation_alias = 't', prefix = 'TERMINATION_') }}
+                                  relation_alias = 't', prefix = 'TERMINATION_') }},
         -- Prospects
         pp.peo_prospect_id,
         {{ dbt_utils.star(from=ref('int_peo_prospects'),

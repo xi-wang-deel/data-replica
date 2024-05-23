@@ -26,7 +26,7 @@ with final as (
         case
             when ru.submission_file_id is not null then 'completed'
             when ghq_files.peo_ghq_file_id is not null then 'risk_underwriting_questionnaire'
-            when ARRAY_SIZE(poa.services) > 0 then 'group_health_questionnaire'
+            when array_size(poa.services) > 0 then 'group_health_questionnaire'
             when prospect_legal_entity.legal_entity_id is not null then 'services_election'
             when pp.deel_profile_id is not null then 'entity_creation'
             else 'not_started'
@@ -57,5 +57,6 @@ with final as (
         left join {{ ref('stg_deel_public__profile') }} as deel_profile
             on deel_profile.profile_id = pp.deel_profile_id
 )
+
 select *
 from final
