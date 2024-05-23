@@ -25,10 +25,6 @@ models:
         description: |
           {{ doc("deel_peo__peo_general_employer_questionnaires__external_entity_id") }}
 
-      - name: persisted_path_pattern
-        description: |
-          {{ doc("deel_peo__peo_general_employer_questionnaires__") }}
-
       - name: signature_id
         description: |
           {{ doc("deel_peo__peo_general_employer_questionnaires__signature_id") }}
