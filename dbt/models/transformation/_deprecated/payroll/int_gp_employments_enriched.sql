@@ -5,11 +5,10 @@
     materialized = 'table',
     unique_key = 'employment_id',
     schema = 'payroll',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
-
--- another int model --> deprecate
 
 with employments as (
     select
