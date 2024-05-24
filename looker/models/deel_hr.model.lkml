@@ -1,3 +1,5 @@
+connection: "snowflake_analytics"
+
 # Standard includes
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
@@ -9,7 +11,6 @@ include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
 include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
-include: "../models/eor.model.lkml"
 include: "../views/dbt_deel_hr/base/*.view.lkml"
 include: "../views/dbt_deel_hr/refined/*.view.lkml"
 include: "../views/dbt_deel_extra/base/*.view.lkml"
