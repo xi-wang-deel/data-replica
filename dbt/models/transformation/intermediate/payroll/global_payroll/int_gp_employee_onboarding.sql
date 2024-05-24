@@ -25,7 +25,7 @@ with gp_employments as (
                 and p.profile_type = 'direct_employee'
         left join {{ ref('stg_deel_public__users') }} as u
             on p.user_id = u.user_id
-    where contract_type_main = 'gp'
+    where gp.contract_type_main = 'gp'
 ),
 
 gp_employees_via_integration as (
