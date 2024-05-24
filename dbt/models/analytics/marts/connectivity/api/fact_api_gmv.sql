@@ -62,9 +62,10 @@ invoices as (
         sum(amount_usd) as total_usd
     from {{ ref('base_invoices') }}
     where
-        status in ('paid', 'processing', 'pending', 'open')
+        status in ('paid', 'processing')
         and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-        and (contract_id not in ('-223', '-200') or contract_id is not null)
+        and (contract_id not in ('-223', '-200') and contract_id is not null)
+        and issued_at is not null
     group by 1, 2, 3
 
 ),
@@ -78,9 +79,9 @@ contracts as (
         contracts.status as contract_status,
         invoices.invoice_issued_at,
         invoices.total_usd
-    from {{ ref('int_contracts') }} as contracts
-        left join invoices
-            on contracts.contract_id = invoices.contract_id
+    from invoices
+        inner join {{ ref('int_contracts') }} as contracts /* joining to contracts to get contract_oid's */
+            on invoices.contract_id = contracts.contract_id
 
 ),
 
@@ -94,7 +95,15 @@ joined as (
             else requests.amount_usd
         end as gmv,
         coalesce(gmv, 0) as gmv_amount_usd_filled,
-        iff(requests.api_resource = 'contracts', contracts.invoice_issued_at, requests.requested_at)::timestamp as processed_at
+
+        /* some contracts don't have invoices issued,
+        because contract is not completed, e.g. status is in_progress or waiting_for_contractor_sign
+        or no invoice paid/processed yet,
+        hence, coalescing invoice_issued_at to requested_at */
+        iff(
+            requests.api_resource = 'contracts', coalesce(contracts.invoice_issued_at, requests.requested_at),
+            requests.requested_at
+        )::timestamp as processed_at
 
     from requests
         left join timesheets on requests.hourly_report_id = timesheets.hourly_report_id
