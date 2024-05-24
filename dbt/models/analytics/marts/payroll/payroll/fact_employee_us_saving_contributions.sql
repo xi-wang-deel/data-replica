@@ -46,10 +46,9 @@ employees as (
         epe.employment_payroll_event_id
 
     from items as i
-        inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps on ps.payroll_legal_entity_id::text = i.legal_entity_id
-        inner join {{ ref('stg_deel_employment__payroll_events') }} as pe on ps.payroll_settings_id = pe.payroll_settings_id
+        inner join {{ ref('int_payroll_events') }} as pe on i.legal_entity_id = pe.payroll_legal_entity_id
         inner join {{ ref('stg_deel_employment__employment_payroll_events') }} as epe on pe.payroll_event_id = epe.payroll_event_id
-        inner join {{ ref('stg_deel_employment__employments') }} as emp on epe.employment_id = emp.employment_id
+        inner join {{ ref('int_deel_employment_enriched') }} as emp on epe.employment_id = emp.employment_id
         inner join {{ ref('stg_deel_employment__employees') }} as ee on emp.employee_id = ee.employee_id
 ),
 
