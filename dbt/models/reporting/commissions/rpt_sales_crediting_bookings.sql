@@ -382,8 +382,7 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
 ),
 
 greatest_exception as ( -- Support CTE to deduplicate exception requests in case more than 1 for each org
-    select
-        *
+    select *
     from sale_exception_requests
     where deal_type = 'BOOKINGS'
     qualify row_number() over (partition by organization_id order by exception_days desc) = 1
@@ -393,12 +392,12 @@ deelhr_manager as ( -- Support CTE to get the assigned manager in DeelHR for eac
     select
         hp.work_email,
         manager_information.work_email as manager_email
-    from hris_profiles as hp 
+    from hris_profiles as hp
         left join hris_profile_static as hps
-            on hps.hris_profile_id = hp.id
+            on hp.id = hps.hris_profile_id
         inner join hris_profiles as manager_information
             on hps.direct_manager_id = manager_information.id
-    where 
+    where
         hp.organization_id = 3536
         and hp.work_email is not null
     qualify row_number() over (partition by hp.work_email order by hp.created_at desc) = 1

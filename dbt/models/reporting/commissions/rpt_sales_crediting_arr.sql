@@ -789,8 +789,7 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
 ),
 
 greatest_exception as ( -- Support CTE to deduplicate exception requests in case more than 1 for each org
-    select
-        *
+    select *
     from sale_exception_requests
     where deal_type = 'ARR'
     qualify row_number() over (partition by organization_id order by exception_days desc) = 1
@@ -800,9 +799,9 @@ deelhr_manager as ( -- Support CTE to get the assigned manager in DeelHR for eac
     select distinct
         hp.work_email,
         manager_information.work_email as manager_email
-    from hris_profiles as hp 
+    from hris_profiles as hp
         left join hris_profile_static as hps
-            on hps.hris_profile_id = hp.id
+            on hp.id = hps.hris_profile_id
         inner join hris_profiles as manager_information
             on hps.direct_manager_id = manager_information.id
     where
