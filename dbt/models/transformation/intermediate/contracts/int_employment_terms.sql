@@ -64,7 +64,7 @@ base_employment_terms as ( --could have multiples rows per contract
         s_et.effective_date as employment_term_effective_date,
         -- some contracts have the same created_at, fivetran_synced_at and status. Need to order by multiples fields
         row_number() over (partition by s_e.employment_id order by s_et.created_at desc, employment_term_status asc, s_et.rate desc) as rn
-    from {{ ref('stg_deel_employment__employments') }} as s_e
+    from {{ ref('int_deel_employment_enriched') }} as s_e
         left join {{ ref('stg_deel_employment__employment_terms') }} as s_et
             on s_e.employment_id = s_et.employment_id
 ),
