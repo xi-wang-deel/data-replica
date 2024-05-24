@@ -381,7 +381,7 @@ greatest_exception as ( -- Support CTE to deduplicate exception requests in case
     select
         *
     from sale_exception_requests
-    where deal_type = 'Bookings'
+    where deal_type = 'BOOKINGS'
     qualify row_number() over (partition by organization_id order by exception_days desc) = 1
 ),
 
