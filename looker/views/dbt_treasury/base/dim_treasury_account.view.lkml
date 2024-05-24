@@ -65,6 +65,13 @@ view: dim_treasury_account {
     description: "Unique identifier for the LE the financial account is linked to"
   }
 
+  dimension: master_financial_account_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.master_financial_account_id ;;
+    description: "Master financial account id"
+  }
+
   dimension: iban {
     type: string
     sql: ${TABLE}.iban ;;
@@ -153,6 +160,13 @@ view: dim_treasury_account {
     group_label: " Booleans"
     sql: to_boolean(coalesce(${TABLE}.is_active, false)) ;;
     description: "Flags if the account is currently active"
+  }
+
+  dimension: is_subledger_account {
+    type: yesno
+    group_label: " Booleans"
+    sql: coalesce(${TABLE}.is_subledger_account, false) ;;
+    description: "Subledger accounts are accounts with transactions that are not from deel (e.g. clients)"
   }
 
   dimension_group: opening {

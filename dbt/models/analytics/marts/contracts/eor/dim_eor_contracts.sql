@@ -121,7 +121,6 @@ final as (
         eors.eor_profile_id,
         eors.eor_taxdata_id,
         eors.eor_internal_name,
-        eors.eor_name,
         eors.eor_email,
         eors.eor_legal_name,
         eors.eor_state,

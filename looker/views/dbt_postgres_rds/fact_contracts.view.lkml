@@ -2136,7 +2136,7 @@ view: fact_contracts {
       description: "Total amount paid to the contractor for the submitted work in the last complete month (USD)"
       type: number
       value_format: "0.00"
-      sql: ${TABLE}."IC_PAID_WORK_LAST_COMPLETE_MONTH" ;;
+      sql: ${TABLE}."PAID_WORK_LAST_COMPLETE_MONTH_AMOUNT_USD" ;;
     }
 
     dimension: annualized_ic_earnings {

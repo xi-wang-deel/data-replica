@@ -98,13 +98,7 @@ explore: fact_api_org_monthly_activity {
     relationship: many_to_one
     sql_on: ${fact_api_org_monthly_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
-  join:  fact_organization_monthly {
-    from: fact_organization_monthly
-    type: full_outer
-    relationship: many_to_many
-    sql_on: ${fact_api_org_monthly_activity.activity_month_month} = ${fact_organization_monthly.date_month}
-      and ${fact_api_org_monthly_activity.organization_id} = ${fact_organization_monthly.organization_id};;
-  }
+
 
 }
 
@@ -156,6 +150,19 @@ explore: fact_api_requests {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_api_requests.profile_id} = ${dim_profile.profile_id} ;;
+  }
+}
+
+explore: fact_api_gmv {
+  label: "GMV of Deel API"
+  view_label: "» Fact API GMV"
+  description: "This model returns GMV of transactions handled by Deel API. It includes various transactions like the amount of off-cycle payments, invoice adjustments, task payments or contract adjustments etc."
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_api_gmv.organization_id};;
   }
 }
 
@@ -326,14 +333,7 @@ explore: fact_connectivity_org_monthly_activity {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_organization_monthly.organization_id} = ${organization.id};;
-  }
-  join:  fact_organization_monthly {
-    from: fact_organization_monthly
-    type: full_outer
-    relationship: many_to_many
-    sql_on: ${fact_connectivity_org_monthly_activity.activity_month_month} = ${fact_organization_monthly.date_month}
-      and ${fact_connectivity_org_monthly_activity.organization_id} = ${fact_organization_monthly.organization_id};;
+    sql_on: ${fact_connectivity_org_monthly_activity.organization_id} = ${organization.id};;
   }
 
 }
@@ -422,13 +422,6 @@ Active months span from when the integration was first activated until it is del
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_integration_monthly_activity.organization_id};;
   }
-  join:  fact_organization_monthly {
-    from: fact_organization_monthly
-    type: full_outer
-    relationship: many_to_many
-    sql_on: ${fact_integration_monthly_activity.activity_month_month} = ${fact_organization_monthly.date_month}
-      and ${fact_integration_monthly_activity.organization_id} = ${fact_organization_monthly.organization_id};;
-  }
 }
 
 explore: fact_org_integration_lifecycle_events {
@@ -442,13 +435,7 @@ explore: fact_org_integration_lifecycle_events {
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_org_integration_lifecycle_events.organization_id};;
   }
-  join:  fact_organization_monthly {
-    from: fact_organization_monthly
-    type: full_outer
-    relationship: many_to_many
-    sql_on: ${fact_org_integration_lifecycle_events.activity_month} = ${fact_organization_monthly.date_month}
-      and ${fact_org_integration_lifecycle_events.organization_id} = ${fact_organization_monthly.organization_id};;
-  }
+
 }
 
 explore: dim_custom_data_reports {

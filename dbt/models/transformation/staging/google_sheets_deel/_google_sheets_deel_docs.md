@@ -24,6 +24,10 @@ The segment the target is for (eg SMB)
 The horsemen the target is for, as a string (eg Marketing)
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__segment %}
+The company size segment the target is for, as a string (SMB, MM, ENT)
+{% enddocs %}
+
 {% docs google_sheets_deel_revops_sales_targets__metric %}
 Metric that what target is for (eg SQO)
 {% enddocs %}

@@ -493,7 +493,7 @@ models:
         description: |
           {{ doc("dim_jira_status_duration__total_times_as_rebranding_in_progress") }}
 
-  - name: fact_jira_agg_daily_backlog
+  - name: fact_jira__daily_activity
     description: |
       Data Owner: Javier Gamboa
 
@@ -514,27 +514,27 @@ models:
 
       - name: status
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__status") }}
+          {{ doc("int_jira_daily_activity__status") }}
 
       - name: status_category
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__status_category") }}
+          {{ doc("int_jira_daily_activity__status_category") }}
 
       - name: team_assigned
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__team_assigned") }}
+          {{ doc("int_jira_daily_activity__team_assigned") }}
 
       - name: ops_sd_subcategory
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__ops_sd_subcategory") }}
+          {{ doc("int_jira_daily_activity__ops_sd_subcategory") }}
 
       - name: assignee
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__assignee") }}
+          {{ doc("int_jira_daily_activity__assignee") }}
 
       - name: assignee_email
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__assignee_email") }}
+          {{ doc("int_jira_daily_activity__assignee_email") }}
 
       - name: d_day_number
         description: "Month Day number"
@@ -545,23 +545,23 @@ models:
 
       - name: is_tpt_sla_breached
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__is_tpt_sla_breached") }}
+          {{ doc("int_jira_daily_activity__is_tpt_sla_breached") }}
 
       - name: is_created
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__is_created") }}
+          {{ doc("int_jira_daily_activity__is_created") }}
 
       - name: is_reopened
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__is_reopened") }}
+          {{ doc("int_jira_daily_activity__is_reopened") }}
 
       - name: is_backlog
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__is_backlog") }}
+          {{ doc("int_jira_daily_activity__is_backlog") }}
 
       - name: is_solved
         description: |
-          {{ doc("fact_jira_agg_daily_backlog__is_solved") }}
+          {{ doc("int_jira_daily_activity__is_solved") }}
 
       - name: d_date
         description: "Calendar Date"
@@ -1254,6 +1254,10 @@ models:
       - name: pf_due_date
         description: |
           {{ doc("int_jira_deel_issues__pf_due_date") }}
+
+      - name: is_pf_accepted
+        description: |
+          {{ doc("int_jira_deel_issues__is_pf_accepted") }}
 
       - name: pf_timestamp
         description: |
@@ -2396,18 +2400,6 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__last_comment_date") }}
 
-      - name: tpt_breached_at
-        description: |
-          {{ doc("base_jira_deel_issues__tpt_breached_at") }}
-
-      - name: pending_requestor_breached_at
-        description: |
-          {{ doc("base_jira_deel_issues__pending_requestor_breached_at") }}
-
-      - name: l3_breached_at
-        description: |
-          {{ doc("base_jira_deel_issues__l3_breached_at") }}
-
       - name: epic_name
         description: |
           {{ doc("int_jira_deel_issues__epic_name") }}
@@ -2676,71 +2668,71 @@ models:
 
       - name: sla_name
         description: |
-          {{ doc("int_jira_deel_slas__sla_name") }}
+          {{ doc("base_jira_deel_slas__sla_name") }}
 
       - name: sla_start_time
         description: |
-          {{ doc("int_jira_deel_slas__sla_start_time") }}
+          {{ doc("base_jira_deel_slas__sla_start_time") }}
 
       - name: sla_stop_time
         description: |
-          {{ doc("int_jira_deel_slas__sla_stop_time") }}
+          {{ doc("base_jira_deel_slas__sla_stop_time") }}
 
       - name: is_sla_breached
         description: |
-          {{ doc("int_jira_deel_slas__is_sla_breached") }}
+          {{ doc("base_jira_deel_slas__is_sla_breached") }}
 
       - name: sla_goal_duration_hs
         description: |
-          {{ doc("int_jira_deel_slas__sla_goal_duration_hs") }}
+          {{ doc("base_jira_deel_slas__sla_goal_duration_hs") }}
 
       - name: sla_remaining_time_hs
         description: |
-          {{ doc("int_jira_deel_slas__sla_remaining_time_hs") }}
+          {{ doc("base_jira_deel_slas__sla_remaining_time_hs") }}
 
       - name: elapsed_time_business_hs_open
         description: |
-          {{ doc("int_jira_deel_slas__elapsed_time_business_hs_open") }}
+          {{ doc("base_jira_deel_slas__elapsed_time_business_hs_open") }}
 
       - name: elapsed_time_calendar_hs_open
         description: |
-          {{ doc("int_jira_deel_slas__elapsed_time_calendar_hs_open") }}
+          {{ doc("base_jira_deel_slas__elapsed_time_calendar_hs_open") }}
 
       - name: is_sla_paused
         description: |
-          {{ doc("int_jira_deel_slas__is_sla_paused") }}
+          {{ doc("base_jira_deel_slas__is_sla_paused") }}
 
       - name: sla_breached_at
         description: |
-          {{ doc("int_jira_deel_slas__sla_breached_at") }}
+          {{ doc("base_jira_deel_slas__sla_breached_at") }}
 
       - name: first_status_update_after_breach_at
         description: |
-          {{ doc("int_jira_deel_slas__first_status_update_after_breach_at") }}
+          {{ doc("base_jira_deel_slas__first_status_update_after_breach_at") }}
 
       - name: first_comment_after_breach_at
         description: |
-          {{ doc("int_jira_deel_slas__first_comment_after_breach_at") }}
+          {{ doc("base_jira_deel_slas__first_comment_after_breach_at") }}
 
       - name: sla_occurrence_order_asc
         description: |
-          {{ doc("int_jira_deel_slas__sla_occurrence_order_asc") }}
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_asc") }}
 
       - name: sla_occurrence_order_desc
         description: |
-          {{ doc("int_jira_deel_slas__sla_occurrence_order_desc") }}
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_desc") }}
 
       - name: is_sla_first_occurrence
         description: |
-          {{ doc("int_jira_deel_slas__is_sla_first_occurrence") }}
+          {{ doc("base_jira_deel_slas__is_sla_first_occurrence") }}
 
       - name: is_sla_last_occurrence
         description: |
-          {{ doc("int_jira_deel_slas__is_sla_last_occurrence") }}
+          {{ doc("base_jira_deel_slas__is_sla_last_occurrence") }}
 
       - name: is_sla_to_be_filtered
         description: |
-          {{ doc("int_jira_deel_slas__is_sla_to_be_filtered") }}
+          {{ doc("base_jira_deel_slas__is_sla_to_be_filtered") }}
 
 
   - name: fact_jira_sprints_history

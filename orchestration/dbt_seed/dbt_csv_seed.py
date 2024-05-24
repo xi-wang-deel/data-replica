@@ -1,6 +1,6 @@
 import logging
 
-from utils import get_pr_files, exe_cmd
+from utils.github_utils import get_pr_files, exe_cmd
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"

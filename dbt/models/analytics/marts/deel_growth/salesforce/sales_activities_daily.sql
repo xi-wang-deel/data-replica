@@ -52,12 +52,13 @@ line_items_products as (
     select
         opportunity_line_items.opportunity_id,
         primary_products.primary_product_code,
-        opportunity_line_items.expected_mrr,
-        opportunity_line_items.line_item_quantity
+        sum(opportunity_line_items.expected_mrr) as expected_mrr,
+        sum(opportunity_line_items.line_item_quantity) as line_item_quantity
     from
         opportunity_line_items
         inner join primary_products
             on opportunity_line_items.product_code = primary_products.domain_product_name
+    group by 1, 2
 ),
 
 -- For each user, generate a date spine with one row for each day since their first opportunity was created

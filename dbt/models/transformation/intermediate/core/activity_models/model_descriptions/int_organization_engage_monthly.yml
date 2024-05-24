@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_organization_engage_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a monthly log for Deel Engage Plugin usage at the granularity of month / organization id
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_engage_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: business_unit
+        description: 'benefits'
+
+      - name: date
+        description: |
+          {{ doc("int_organization_engage_monthly__date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_engage_daily__organization_id") }}
+
+      - name: engage_plugins_active
+        description: |
+          {{ doc("int_organization_engage_monthly__engage_plugins_active") }}

@@ -27,6 +27,22 @@ with ic_contracts_by_user as (
     group by 1
 ),
 
+-- TODO: delete lines after new NavBar release EoQ2 2024
+----
+top_nav_users as (
+    select distinct user_id
+    from {{ ref('top_nav_users_20240313') }}
+),
+
+amplitude_users as (
+    select distinct user_id
+    from {{ ref('int_amplitude_events') }}
+    where
+        feature = 'Navigation - New'
+        and event_at >= '2024-02-01'
+),
+----
+
 eor_contracts_by_user as (
     select
         dp.user_id,
@@ -186,7 +202,12 @@ final as (
         u.resetted_at,
         u.password_changed_at,
         uld.last_login_timestamp,
-        u.backup_email_verified_at
+        u.backup_email_verified_at,
+        -- TODO: delete lines after new NavBar release EoQ2 2024
+        ----
+        iff(top_nav_users.user_id is null, false, true) as was_seed_user_used_in_survey,
+        iff(amplitude_users.user_id is null, false, true) as was_amplitude_user_used_in_survey
+        ----
 
     from
         {{ ref('stg_deel_public__users') }} as u
@@ -198,6 +219,13 @@ final as (
             on u.user_id = ucc.user_id
         left join number_profiles as np
             on u.user_id = np.user_id
+        -- TODO: delete lines after new NavBar release EoQ2 2024
+        ----
+        left join top_nav_users
+            on u.user_id = top_nav_users.user_id
+        left join amplitude_users
+            on u.user_id = amplitude_users.user_id
+----
 )
 
 select *

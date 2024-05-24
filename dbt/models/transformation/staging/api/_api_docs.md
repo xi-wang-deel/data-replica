@@ -99,6 +99,18 @@ Timestamp when the record was synced.
 ID of a specific resource returned in the API response.
 {% enddocs %}
 
+{% docs stg_api__raw_datadog_logs__resource_quantity %}
+Quantity of a specific resource requested e.g. timesheets quantity.
+{% enddocs %}
+
+{% docs stg_api__raw_datadog_logs__request %}
+API request in variant. An API request is a message sent by a client to initiate an action or retrieve data.
+{% enddocs %}
+
+{% docs stg_api__raw_datadog_logs__response %}
+API response in variant. An API response is the reply from the server to the client, providing the requested data or confirming the completion of the action.
+{% enddocs %}
+
 
 # stg_api__speedcurve
 

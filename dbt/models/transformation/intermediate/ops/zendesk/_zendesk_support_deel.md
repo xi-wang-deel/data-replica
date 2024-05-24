@@ -1,5 +1,5 @@
 
-# base__zendesk_support_deel__tickets_field_history
+# base_zendesk_support_deel__tickets_field_history
 
 {% docs base_zendesk_support_deel_tickets_field_history__tickets_field_history_unique_id %} 
 Unique Identifier of the model; created from ticket_id, field_name, field_updated_at

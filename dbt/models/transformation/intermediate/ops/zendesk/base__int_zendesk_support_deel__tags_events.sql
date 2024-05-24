@@ -90,14 +90,11 @@ int_table as (-- 4:creating intermediate CTE joining other conditions mapped to 
         u.email
     from
         {{ ref('stg_zendesk_support_deel__tickets') }} as t
-        left join
-            {{ ref('stg_zendesk_support_deel__groups') }} as g
+        left join {{ ref('stg_zendesk_support_deel__groups') }} as g
             on t.group_id = g.group_id
-        left join
-            filtered_tags as tg
+        left join filtered_tags as tg
             on t.ticket_id = tg.ticket_id
-        left join
-            {{ ref('stg_zendesk_support_deel__users') }} as u
+        left join {{ ref('stg_zendesk_support_deel__users') }} as u
             on t.requester_id = u.user_id
 ),
 

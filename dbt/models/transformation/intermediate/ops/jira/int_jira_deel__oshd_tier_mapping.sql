@@ -253,7 +253,7 @@ updated_oshd_tiers as (
         --case when aifhf.sop_team = 'Deel Card & Advance' and aifhf.sop_escalate_to = 'Deel Card & Advance' then 'Tier 3' end as deel_card_and_advance_oshd_tier_3,
         case
             when (
-                (aifhf.sop_team = 'Deel Card & Advance' and aifhf.sop_escalate_to = 'Deel Card & Advance')
+                (aifhf.sop_team in ('Deel Card & Advance', 'Deel Advance') and aifhf.sop_escalate_to in ('Deel Card & Advance', 'Deel Advance'))
                 and (
                     i.issue_type = 'FinTech - Deel Advance'
                     or i.l2_and_l3_main_or_sub_category in (
@@ -265,7 +265,7 @@ updated_oshd_tiers as (
         end as deel_advance_oshd_tier_3,
         case
             when (
-                (aifhf.sop_team = 'Deel Card & Advance' and aifhf.sop_escalate_to = 'Deel Card & Advance')
+                (aifhf.sop_team in ('Deel Card & Advance', 'Deel Advance') and aifhf.sop_escalate_to in ('Deel Card & Advance', 'Deel Advance'))
                 and (
                     i.issue_type = 'FinTech - Deel Card'
                     or i.l2_and_l3_main_or_sub_category in (
@@ -279,7 +279,7 @@ updated_oshd_tiers as (
         -- This is needed, because the above split might not be accurate.
         case
             when (
-                (aifhf.sop_team = 'Deel Card & Advance' and aifhf.sop_escalate_to = 'Deel Card & Advance')
+                (aifhf.sop_team in ('Deel Card & Advance', 'Deel Advance') and aifhf.sop_escalate_to in ('Deel Card & Advance', 'Deel Advance'))
                 and deel_advance_oshd_tier_3 is null
                 and deel_card_oshd_tier_3 is null
             ) then 'Tier 3'

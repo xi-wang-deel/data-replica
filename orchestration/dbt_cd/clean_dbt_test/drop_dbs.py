@@ -1,6 +1,6 @@
-from utils import make_request
-from snowflake_utils import snowflake_connection
-from secrets import COMMIT_SHA, GITHUB_AUTH_TOKEN, PROD_DBS
+from utils.github_utils import make_request
+from utils.snowflake_utils import snowflake_connection
+from utils.secrets import COMMIT_SHA, GITHUB_AUTH_TOKEN, PROD_DBS
 
 
 def get_pr_from_commit() -> list:

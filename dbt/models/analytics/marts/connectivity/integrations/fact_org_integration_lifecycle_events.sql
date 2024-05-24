@@ -16,7 +16,9 @@ with organization_activity_monthly as (
         min(case when is_active then activity_month end) over (partition by organization_id) as first_active_month,
         max(case when is_active then activity_month end) over (partition by organization_id) as last_active_month
     from {{ ref('fact_integration_monthly_activity') }}
-    where integration_built_by = 'deel'
+    where
+        integration_built_by = 'deel'
+        and is_active is not null
     qualify  -- keep rows where is_active true when there are multiple occurrences
         row_number() over (partition by organization_id, activity_month order by is_active desc) = 1
 
@@ -36,6 +38,7 @@ integration_info as (
             )
         ) as integration_details_array
     from {{ ref('fact_integration_monthly_activity') }}
+    where is_active is not null
     group by 1, 2
 
 ),

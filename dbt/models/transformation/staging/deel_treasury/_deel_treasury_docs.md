@@ -464,6 +464,10 @@ Financial Institution
 Netsuite account id
 {% enddocs %}
 
+{% docs deel_treasury__accounts__master_financial_account_id %}
+Master financial account id
+{% enddocs %}
+
 {% docs deel_treasury__accounts__account_use %}
 Account Use
 {% enddocs %}
