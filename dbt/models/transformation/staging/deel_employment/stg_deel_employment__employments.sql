@@ -20,9 +20,9 @@ with final as (
 --         e.gp_contract_id,
         e.contract_oid,
         e.cost_center_id,
-        e.employee_number,
 
         -- Strings
+        e.employee_number,
         e.country as employment_country,
         e.state as employment_state,
         e.status as employment_status,
