@@ -192,7 +192,7 @@ zendesk_tpt as (
     select
         date_trunc('month', zendesk_agg_daily_backlog.d_date) as date_month,
         employee_country.zendesk_employee_country,
-        coalesce(sum(zendesk_agg_daily_backlog.is_tpt_sla_breached), 0) as count_zd_sla_tpt_breaches
+        coalesce(sum(iff(zendesk_agg_daily_backlog.is_tpt_sla_breached, 1, 0)), 0) as count_zd_sla_tpt_breaches
     from
         {{ ref('zendesk_support_deel__daily_activity') }} as zendesk_agg_daily_backlog
         left join {{ ref('zendesk_support_deel__tickets') }} as tickets
