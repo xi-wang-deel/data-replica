@@ -5,6 +5,7 @@
 
 
 # All dbt model, snapshots, seeds, and macro changes require AE approval
+/dbt/ @trevor-pahigian-deel @elijah-evans-deel
 /dbt/models/ @letsdeel/analytics-engineer-data-team
 /dbt/snapshots/ @letsdeel/analytics-engineer-data-team
 /dbt/data/ @letsdeel/analytics-engineer-data-team
