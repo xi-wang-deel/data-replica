@@ -11,7 +11,6 @@
 
 with gp_employments as (
     select
-        c.contract_id,
         c.created_at as contract_created_at,
         u.created_at as user_created_at,
         gp.*
