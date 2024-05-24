@@ -35,14 +35,6 @@ campaign_stats_formatted as (
         campaign_stats.campaign_id,
         campaign_stats.campaign_name,
         campaign_stats.campaign_id::varchar as campaign_join_key,
-        case
-            when split_part(campaign_stats.campaign_name, '_', 4) = 'ytube' then 'youtube' else 'google'
-        end as platform_source,
-        case
-            when split_part(campaign_stats.campaign_name, '_', 4) = 'ytube' then 'paid-video'
-            when split_part(campaign_stats.campaign_name, '_', 5) = 'dis' then 'display'
-            else 'paid-search'
-        end as platform_medium,
         campaign_stats.num_clicks,
         campaign_stats.num_impressions,
         campaign_stats.cost,
@@ -65,8 +57,6 @@ video_views_formatted as (
         video_views_raw.campaign_id,
         current_names.campaign_name,
         video_views_raw.campaign_id::varchar as campaign_join_key,
-        'youtube' as platform_source,
-        'paid-video' as platform_medium,
         null as num_clicks,
         null as num_impressions,
         null as cost,
@@ -79,13 +69,41 @@ video_views_formatted as (
         video_views_raw
         left join current_names
             on video_views_raw.campaign_id = current_names.campaign_id
-    {{ dbt_utils.group_by(n=9) }}
+    {{ dbt_utils.group_by(n=9) }} --noqa
 ),
 
-final as (
+unioned as (
     select * from campaign_stats_formatted
     union
     select * from video_views_formatted
+),
+
+final as (
+    select
+        traffic_date,
+        iso_country_code_2,
+        ad_id,
+        ad_name,
+        campaign_id,
+        campaign_name,
+        campaign_join_key,
+        case
+            when split_part(campaign_name, '_', 4) = 'ytube' then 'youtube' else 'google'
+        end as platform_source,
+        case
+            when split_part(campaign_name, '_', 4) = 'ytube' then 'paid-video'
+            when split_part(campaign_name, '_', 5) = 'dis' then 'display'
+            else 'paid-search'
+        end as platform_medium,
+        num_clicks,
+        num_impressions,
+        cost,
+        num_platform_engagements,
+        num_platform_form_submissions,
+        num_platform_calculate_conversions,
+        num_platform_video_views,
+        num_platform_video_views_75
+    from unioned
 )
 
 select * from final
