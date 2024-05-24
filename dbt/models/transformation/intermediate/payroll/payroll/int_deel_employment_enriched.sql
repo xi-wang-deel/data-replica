@@ -21,6 +21,7 @@ with employments as (
         e.employee_id,
         e.employee_number,
         e.email,
+        e.employment_status,
         e.deel_payroll_start_date,
         e.contract_oid,
         e.payroll_legal_entity_id,
@@ -75,6 +76,7 @@ final as (
         e.icp_id,
 
         -- Strings
+        e.employment_status,
         e.employee_number,
         e.email,
 
