@@ -15,33 +15,7 @@
 
 -- payroll aggregated data for employments with payroll event
 
-with employments as (
-    select
-        e.employment_id,
-        e.employee_id,
-        e.employee_number,
-        e.email,
-        e.contract_oid,
-        c.contract_id,
-        c.contract_type_main,
-        e.employment_status,
-        e.deel_payroll_start_date,
-        e.payroll_legal_entity_id,
-        e.eor_contract_id,
-        e.client_team_id,
-        e.icp_id,
-        e.is_migrated_from_previous_payroll_provider,
-        e.is_registered_by_icp,
-        e.onboarding_due_date,
-        date_trunc('day', e.registered_by_icp_at) as registered_by_icp_date
-    from {{ ref('stg_deel_employment__employments') }} as e
-        left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
-            on cpp.country = e.employment_country
-        left join {{ ref('stg_deel_public__contract') }} as c
-            on e.contract_oid = c.contract_oid
-),
-
-employment_cycle_dates as (
+with employment_cycle_dates as (
     select
         employment_id,
 
@@ -74,17 +48,23 @@ final as (
         e.employment_id,
         e.employee_id,
         e.contract_oid,
-        e.contract_id,
-        e.payroll_legal_entity_id,
+        c.contract_id,
         e.eor_contract_id,
+        e.payroll_legal_entity_id,
         e.client_team_id,
         e.icp_id,
 
         -- Strings
-        e.contract_type_main,
+        c.contract_type_main,
         e.employment_status,
         e.employee_number,
+        e.email_type,
         e.email,
+        e.employment_country,
+        e.employment_state,
+
+        -- Numerics
+        cpp.registration_lead_time,
 
         -- Booleans
         e.is_migrated_from_previous_payroll_provider,
@@ -100,10 +80,14 @@ final as (
         ecd.starter_cycle_end_date,
         ecd.leaver_cycle_start_date,
         ecd.leaver_cycle_end_date,
-        e.registered_by_icp_date,
+        date_trunc('day', e.registered_by_icp_at) as registered_by_icp_date,
         e.onboarding_due_date
 
-    from employments as e
+    from {{ ref('stg_deel_employment__employments') }} as e
+        left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
+            on cpp.country = e.employment_country
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on e.contract_oid = c.contract_oid
         left join employment_cycle_dates as ecd
             on e.employment_id = ecd.employment_id
 )
