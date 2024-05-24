@@ -63,6 +63,10 @@ Unique number for the Bank Account
 Flags if the account is currently active
 {% enddocs %}
 
+{% docs treasury_dim_treasury_account__is_subledger_account %}
+Subledger accounts are accounts with transactions that are not from deel (e.g. clients)
+{% enddocs %}
+
 {% docs treasury_dim_treasury_account__routing_number %}
 Unique identifier for the routing number
 {% enddocs %}

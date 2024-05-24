@@ -502,28 +502,28 @@ Status of the last line item
 When the last line item was reported
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd1_status %}
+{% docs int_contracts__cdd1_status %}
 Status of the last cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd1_created_at %}
-Timestamp of creation of the last cdd1 screening
+{% docs int_contracts__cdd1_created_at %}
+Timestamp of creation of the cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd1_updated_at %}
-Timestamp of update of the last cdd1 screening
+{% docs int_contracts__cdd1_updated_at %}
+Timestamp of update of the cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd2_status %}
-Status of the last cdd1 screening
+{% docs int_contracts__cdd2_status %}
+Status of the cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd2_created_at %}
-Timestamp of creation of the last cdd1 screening
+{% docs int_contracts__cdd2_created_at %}
+Timestamp of creation of the  cdd1 screening
 {% enddocs %}
 
-{% docs int_contracts__latest_cdd2_updated_at %}
-Timestamp of update of the last cdd1 screening
+{% docs int_contracts__cdd2_updated_at %}
+Timestamp of update of the cdd1 screening
 {% enddocs %}
 
 {% docs int_contracts__has_nda_active %}
@@ -629,6 +629,18 @@ Full name of the client country
 
 {% docs int_contracts__org_country_full_name %}
 Full name of the org country
+{% enddocs %}
+
+{% docs int_contracts__is_abandoned_ic_contract %}
+Returns true if it has been more than 4 months since last invoice submission for that ic contract.
+{% enddocs %}
+
+{% docs int_contracts__cdd1_screening_number_per_organization %}
+Number of screening made per organization
+{% enddocs %}
+
+{% docs int_contracts__cdd1_date_of_screening %}
+Date of the screening if organization has at least 1 screening
 {% enddocs %}
 
 
@@ -1149,67 +1161,71 @@ Timestamp when the latest MSA is effective from.
 Timestamp when MSA was last updated
 {% enddocs %}
 
-# int_fake_contracts
+# int_fake_contract_flags
 
-{% docs int_fake_contracts__contains_example %}
+{% docs int_fake_contract_flags__contains_example %}
 Flag indicating if any important contract fields contain the substring "example"
 {% enddocs %}
 
-{% docs int_fake_contracts__contains_fake %}
+{% docs int_fake_contract_flags__contains_fake %}
 Flag indicating if any important contract fields contain the substring "fake"
 {% enddocs %}
 
-{% docs int_fake_contracts__contains_sample %}
+{% docs int_fake_contract_flags__contains_sample %}
 Flag indicating if any important contract fields contain the substring "sample"
 {% enddocs %}
 
-{% docs int_fake_contracts__contains_tbc %}
+{% docs int_fake_contract_flags__contains_tbc %}
 Flag indicating if any important contract fields contain the substring "TBC"
 {% enddocs %}
 
-{% docs int_fake_contracts__contains_tbd %}
+{% docs int_fake_contract_flags__contains_tbd %}
 Flag indicating if any important contract fields contain the substring "TBD"
 {% enddocs %}
 
-{% docs int_fake_contracts__contains_test %}
+{% docs int_fake_contract_flags__contains_test %}
 Flag indicating if any important contract fields contain the substring "test"
 {% enddocs %}
 
-{% docs int_fake_contracts__employee_address %}
+{% docs int_fake_contract_flags__employee_address %}
 Consolidated address of contract
 {% enddocs %}
 
-{% docs int_fake_contracts__is_manually_reviewed_fake_contract %}
+{% docs int_fake_contract_flags__is_manually_reviewed_fake_contract %}
 Flag indicating if contract has been flagged as fake upon manual review.
 {% enddocs %}
 
-{% docs int_fake_contracts__is_probable_fake_contract %}
+{% docs int_fake_contract_flags__is_probable_fake_contract %}
 Flag indicating if contract is probably fake based on having hit one of the hard-coded rules
 (i.e. containing at least one of the substrings "test", "TBD", "TBC", "sample", "example", "fake")
 {% enddocs %}
 
-{% docs int_fake_contracts__job_title %}
+{% docs int_fake_contract_flags__job_title %}
 Consolidated job title of contract
 {% enddocs %}
 
-{% docs int_fake_contracts__quote %}
+{% docs int_fake_contract_flags__quote %}
 Name of quote pdf provided
 {% enddocs %}
 
-{% docs int_fake_contracts__quote_rejection_reason %}
+{% docs int_fake_contract_flags__quote_rejection_reason %}
 Quote rejection reason of EOR contract
 {% enddocs %}
 
-{% docs int_fake_contracts__scope %}
+{% docs int_fake_contract_flags__scope %}
 Consolidated job scope of contract
 {% enddocs %}
 
-{% docs int_fake_contracts__worker_email %}
+{% docs int_fake_contract_flags__worker_email %}
 Consolidated email of employee
 {% enddocs %}
 
-{% docs int_fake_contracts__worker_name %}
+{% docs int_fake_contract_flags__worker_name %}
 Consolidated full name of employee
+{% enddocs %}
+
+{% docs int_fake_contract_flags__is_fully_countersigned %}
+Flag indicating if contract has been signed by both contractor and client sides.
 {% enddocs %}
 
 # int_eor_contract_mapping 
@@ -1244,4 +1260,86 @@ Timestamp when EOR (usually Deel) signed Statement of Work (SOW)
 
 {% docs int_eor_contract_mapping__eor_signed_ea_at %}
 Timestamp when EOR (usually Deel) signed Employment Agreement (EA)
+{% enddocs %}
+
+# int_contract_gibberish_scores 
+
+{% docs int_contract_gibberish_scores__gibberish_score_address %}
+Probability of contract address being gibberish, outputted by a Machine Learning model.
+{% enddocs %}
+
+{% docs int_contract_gibberish_scores__gibberish_score_email %}
+Probability of contract email being gibberish, outputted by a Machine Learning model.
+{% enddocs %}
+
+{% docs int_contract_gibberish_scores__gibberish_score_job_title %}
+Probability of contract job title being gibberish, outputted by a Machine Learning model.
+{% enddocs %}
+
+{% docs int_contract_gibberish_scores__gibberish_score_name %}
+Probability of contract name being gibberish, outputted by a Machine Learning model.
+{% enddocs %}
+
+{% docs int_contract_gibberish_scores__gibberish_score_scope %}
+Probability of contract job scope being gibberish, outputted by a Machine Learning model.
+{% enddocs %}
+
+{% docs int_contract_gibberish_scores__saved_at %}
+Timestamp when gibberish scores were generated by the Machine Learning model.
+{% enddocs %}
+
+# int_contract_payment_aggregates
+
+{% docs int_contract_payment_aggregates__contract_id %}
+References public.contract.id
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__contract_oid %}
+Public id for contracts
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__contract_type_main %}
+Main contract type:
+1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
+2. EOR
+3. GP
+4. HRIS
+5. PEO
+6. CMOD
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__latest_hourly_report_status %}
+Status of the last hourly report. Only for EOR and IC contracts
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__latest_hourly_report_type %}
+Type of the last hourly report. Only for EOR and IC contracts. It describes what the report is about, eg work, expense, fee, etc... 
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__new_or_renewal_payment %}
+Status of the last hourly report. Only for EOR and IC contracts
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__paid_work_last_complete_month_amount_usd %}
+Amount in USD paid in the last completed month to the worker
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__payment_cycle_status %}
+Status of the last payment cycle. Only for EOR and IC contracts
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__first_payment_at %}
+Date of the first invoice payment to the contract
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__last_payment_at %}
+Date of the last invoice payment to the contract
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__latest_hourly_report_reported_at %}
+Report date of the last hourly report. Only for EOR and IC contracts
+{% enddocs %}
+
+{% docs int_contract_payment_aggregates__next_payment_due_at %}
+Next payment date for workers. It is an expected date and will not necessarily be the actual date of payment
 {% enddocs %}

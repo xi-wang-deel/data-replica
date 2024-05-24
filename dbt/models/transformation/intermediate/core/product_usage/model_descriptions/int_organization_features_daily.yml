@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: int_organization_features_daily
+    description: |
+      Data Owner: Data Platform Team
+
+      This model is a long table of metrics at the organization / feature / day granularity.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_features_daily__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_organization_features_daily__date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_features_daily__organization_id") }}
+
+      - name: feature_category
+        description: |
+          {{ doc("int_organization_features_daily__feature_category") }}
+
+      - name: feature_name
+        description: |
+          {{ doc("int_organization_features_daily__feature_name") }}
+
+      - name: metric_name
+        description: |
+          {{ doc("int_organization_features_daily__metric_name") }}
+
+      - name: metric_result
+        description: |
+          {{ doc("int_organization_features_daily__metric_result") }}

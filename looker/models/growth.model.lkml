@@ -475,6 +475,13 @@ explore: heap_website_sessions {
   }
 }
 
+explore: salesforce_account_products {
+  join: salesforce_accounts {
+    relationship: many_to_one
+    sql_on: ${salesforce_account_products.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+}
+
 explore: revops_sales_targets {}
 
 explore: organization_monthly_growth_revenue {}

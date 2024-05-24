@@ -24,18 +24,6 @@ models:
       - name: slack_channel_id
         description: |
           {{ doc("stg_slack_deel__channel_messages__slack_channel_id") }}
-        tests:
-          - accepted_values:
-              values:
-                [
-                  "C03EHCA0GM6",
-                  "C048CGP569Y",
-                  "C048CGTJGG2",
-                  "C047X16HSAU",
-                  "C032M8YMEM6",
-                ]
-              config:
-                severity: warn
 
       - name: slack_channel_name
         description: |

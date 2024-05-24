@@ -3,7 +3,7 @@ import looker_sdk
 from looker_sdk import models
 from termcolor import colored
 
-from secrets import (
+from utils.secrets import (
     PR_NUMBER,
     LOOKER_USERS,
 )

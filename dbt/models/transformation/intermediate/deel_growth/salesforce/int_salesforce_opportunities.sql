@@ -9,8 +9,8 @@
 with opportunities as (
     select
         *,
-        coalesce(opportunity_type in ('New Business', 'PAYGO - New Business'), false) as is_new_business,
-        coalesce(expected_mrr > 3000, false) as is_big_deal_size
+        coalesce(expected_mrr > 3000, false) as is_big_deal_size,
+        coalesce(opportunity_type = 'New Business', false) as is_new_business
     from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
@@ -134,6 +134,12 @@ final as (
         opportunities.loss_stage,
         opportunities.missing_product_features,
         opportunities.missing_product_features_detail,
+        opportunities.ai_notes_closed_lost_reason_category,
+        opportunities.ai_notes_closed_lost_summary,
+        opportunities.ai_notes_competitor,
+        opportunities.ai_notes_pricing_specifics,
+        opportunities.ai_notes_prospects_pain_points,
+        opportunities.ai_notes_existing_systems,
         quotes.quote_status,
         quotes.quote_agreement_term,
         quotes.discount_justification,
@@ -141,6 +147,7 @@ final as (
         quotes.deal_type,
         quotes.quote_payment_frequency,
         quotes.quote_payment_term,
+        opportunities.payspace_sale_type,
 
         -- Booleans
         opportunities.is_won,

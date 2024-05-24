@@ -66,3 +66,4 @@
 /airflow/dags/sql/adhoc/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
 /airflow/dags/notifications/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
 /.github @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
+/airflow/dags/dbt_dags @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel

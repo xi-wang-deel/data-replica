@@ -8,68 +8,82 @@
     tags = ['daily']
 ) }}
 
-with final as (
+with user_last_profile as (
+    select
+        user_id,
+        name as creator_name,
+        email as creator_email
+    from {{ ref('int_profile') }}
+    qualify row_number() over (partition by user_id order by last_login desc) = 1
+    -- this qualify selects 1 profile per user_id, selecting the record with the most recent last_login timestamp
+),
+
+final as (
     select
         -- IDs
-        unique_key,
-        pricing_id,
-        creator_id,
-        legal_entity_id,
+        p.unique_key,
+        p.pricing_id,
+        p.creator_id,
+        p.legal_entity_id,
 
         -- Strings
-        fee_type,
-        type,
-        pricing_plan_name,
-        breakpoint_sequence,
-        contracts_count,
-        currency,
-        treasury_fee_key,
-        treasury_fee_type,
+        p.fee_type,
+        p.type,
+        p.pricing_plan_name,
+        p.breakpoint_sequence,
+        p.contracts_count,
+        p.currency,
+        p.treasury_fee_key,
+        p.treasury_fee_type,
+        up.creator_name,
+        up.creator_email,
 
         -- Numerics
-        treasury_fee_price,
-        minimum_monthly_fee,
-        platform_fee_discount,
-        funding_fee,
-        off_cycle_fee_per_employee,
-        payroll_connect_fee_per_employee,
-        eoy_report_fee_per_employee,
-        setup_entity_fee_flat,
-        off_cycle_fee_flat,
-        payroll_connect_fee_min_flat,
-        reports_fee_per_hour,
-        payroll_connect_setup_entity_fee_flat,
-        global_rerun_fee_flat,
-        assistance_creating_branch_fee_per_branch,
-        meal_voucher_fee_per_employee,
-        assistance_legal_control_fee_per_hour,
-        assistance_opening_bank_account_fee_per_account,
-        employee_agreement_fee_per_contract,
-        exceptional_matters_fee_per_hour,
-        advance_repayment_fee_per_employee,
-        medical_visit_fee_per_employee,
-        electronic_safe_payslips_fee_per_employee,
-        non_automated_lodgement_fee_per_employee,
-        china_iit_declaration_fee_per_declaration,
-        work_visa_fee_per_visa,
-        pricing_plan_fee,
-        salary_fee,
-        warranty_amount,
-        fee_starter,
-        fee_leaver,
-        fee,
+        p.treasury_fee_price,
+        p.minimum_monthly_fee,
+        p.platform_fee_discount,
+        p.funding_fee,
+        p.off_cycle_fee_per_employee,
+        p.payroll_connect_fee_per_employee,
+        p.eoy_report_fee_per_employee,
+        p.setup_entity_fee_flat,
+        p.off_cycle_fee_flat,
+        p.payroll_connect_fee_min_flat,
+        p.reports_fee_per_hour,
+        p.payroll_connect_setup_entity_fee_flat,
+        p.global_rerun_fee_flat,
+        p.assistance_creating_branch_fee_per_branch,
+        p.meal_voucher_fee_per_employee,
+        p.assistance_legal_control_fee_per_hour,
+        p.assistance_opening_bank_account_fee_per_account,
+        p.employee_agreement_fee_per_contract,
+        p.exceptional_matters_fee_per_hour,
+        p.advance_repayment_fee_per_employee,
+        p.medical_visit_fee_per_employee,
+        p.electronic_safe_payslips_fee_per_employee,
+        p.non_automated_lodgement_fee_per_employee,
+        p.china_iit_declaration_fee_per_declaration,
+        p.work_visa_fee_per_visa,
+        p.pricing_plan_fee,
+        p.salary_fee,
+        p.warranty_amount,
+        p.fee_starter,
+        p.fee_leaver,
+        p.fee,
 
         -- Booleans
-        is_standard,
+        p.is_standard,
 
         -- Dates
         -- Timestamps
-        created_at,
+        p.created_at,
 
         -- Semi structured data
-        treasury_fee_breakpoints
+        p.treasury_fee_breakpoints
 
-    from {{ ref('int_gp_pricing') }}
+    from {{ ref('int_gp_pricing') }} as p
+        left join user_last_profile as up
+            on p.creator_id = up.user_id
 )
 
 select *

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: base__zendesk_support_deel__tickets_field_history
+  - name: base_zendesk_support_deel__tickets_field_history
     description: |
       Data Owner: Hannah Webb
       
@@ -199,9 +199,13 @@ models:
         description: |
           {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_role") }}
 
-      - name: event_group_assigned
+      - name: event_assigned_group
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_group_assigned") }}
+          {{ doc("int_zendesk_support_deel_events_history__event_assigned_group") }}
+
+      - name: event_assigned_group_category
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_assigned_group_category") }}
 
       - name: event_status
         description: |

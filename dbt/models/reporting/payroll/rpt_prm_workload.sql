@@ -192,9 +192,9 @@ zendesk_tpt as (
     select
         date_trunc('month', zendesk_agg_daily_backlog.d_date) as date_month,
         employee_country.zendesk_employee_country,
-        coalesce(sum(zendesk_agg_daily_backlog.is_tpt_sla_breached), 0) as count_zd_sla_tpt_breaches
+        coalesce(sum(iff(zendesk_agg_daily_backlog.is_tpt_sla_breached, 1, 0)), 0) as count_zd_sla_tpt_breaches
     from
-        {{ ref('zendesk_support_deel__agg_daily_backlog') }} as zendesk_agg_daily_backlog
+        {{ ref('zendesk_support_deel__daily_activity') }} as zendesk_agg_daily_backlog
         left join {{ ref('zendesk_support_deel__tickets') }} as tickets
             on zendesk_agg_daily_backlog.ticket_id = tickets.ticket_id
         left join {{ ref('dim_country') }} as employee_country
@@ -240,7 +240,7 @@ l2_country_pods as (
             else trim(replace(db.group_assigned, 'L2 Support', '')) end
             as name_clean,
         true as is_l2_country_pods
-    from {{ ref('zendesk_support_deel__agg_daily_backlog') }} as db
+    from {{ ref('zendesk_support_deel__daily_activity') }} as db
         left join {{ ref('dim_country') }} as dim_country_1
             on lower(name_clean) = lower(dim_country_1.name)
     where db.group_assigned_category = 'L2 Support'

@@ -202,11 +202,18 @@ view: dim_user {
     sql: ${TABLE}."IS_BACKUP_EMAIL_VERIFIED" ;;
   }
 
-  dimension: is_user_in_top_nav_initial_release {
+  dimension: was_seed_user_in_survey {
     type: yesno
-    description: "Boolean value to check if the user was included in the Top Nav initial release"
-    sql: ${TABLE}."RPT_NAV_USERS" ;;
+    description: "Boolean value to check if the user was in original release of Top Nav"
+    sql: ${TABLE}."WAS_SEED_USER_USED_IN_SURVEY" ;;
   }
+
+  dimension: was_amplitude_user_used_in_survey {
+    type: yesno
+    description: "Boolean value to check if the user saw the new Top Nav release"
+    sql: ${TABLE}."WAS_AMPLITUDE_USER_USED_IN_SURVEY" ;;
+  }
+
 
   dimension_group: backup_email_verified_at {
     type: time

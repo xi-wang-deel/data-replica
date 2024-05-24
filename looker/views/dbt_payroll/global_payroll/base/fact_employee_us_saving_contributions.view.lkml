@@ -96,6 +96,12 @@ view: fact_employee_us_saving_contributions {
     description: "Input payroll report column id"
   }
 
+  dimension: input_unit_of_measure {
+    type: string
+    sql: ${TABLE}.input_unit_of_measure ;;
+    description: "Input unit of measure"
+  }
+
 #}
 
 ##################
@@ -114,7 +120,7 @@ view: fact_employee_us_saving_contributions {
     type: sum
     sql: ${TABLE}.input_value ;;
     description: "Input value"
-    value_format: "$#.00;($#.00)"
+    value_format: "0.00"
   }
 
   measure: output_value {

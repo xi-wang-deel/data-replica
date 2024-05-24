@@ -19,8 +19,3 @@ Boolean indicating whether or not a version is valid.
 {% docs dbt_seed__inc_versions__version_date %}
 Date in which the version was implemented
 {% enddocs %}
-
-# business_unit_contract_mapping
-{% docs business_unit_contract_mapping__business_unit %}
-This field is under TESTING - Field to categorize data by different business categories within Deel. This field is utilizing the contract type to map to business categories.
-{% enddocs %}

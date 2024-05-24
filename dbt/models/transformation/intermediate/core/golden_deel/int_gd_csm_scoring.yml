@@ -153,6 +153,14 @@ models:
         description: |
           {{ doc("int_golden_deel__points_integration_sso") }}
 
+      - name: points_integration_equity
+        description: |
+          {{ doc("int_golden_deel__points_integration_equity") }}
+
+      - name: points_integration_time_tracking
+        description: |
+          {{ doc("int_golden_deel__points_integration_time_tracking") }}
+
       - name: feature_points
         description: |
           {{ doc("int_golden_deel__feature_points") }}

@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: int_organization_spine_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model provides a spine for organization daily activity models. A record will represent an organization, a business unit, and a day.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_spine_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_organization_spine_monthly__date") }}  
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}  
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}

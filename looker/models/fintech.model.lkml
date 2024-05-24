@@ -11,6 +11,10 @@ include: "../views/dbt_fintech/refined/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_deel_pricing/base/*.view.lkml"
 include: "../views/dbt_deel_pricing/refined/*.view.lkml"
+include: "../views/dbt_deel_adjustments/base/*.view.lkml"
+include: "../views/dbt_deel_adjustments/refined/*.view.lkml"
+include: "../views/dbt_invoices/base/*.view.lkml"
+include: "../views/dbt_invoices/refined/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -254,5 +258,37 @@ explore: fact_pricing_applied {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_pricing_applied.legal_entity_id} = ${dim_legal_entity.id} ;;
+  }
+}
+
+explore: unified_adjustments {
+  from: unified_adjustments
+  label: "Unified Adjustments"
+  view_label: "» Unified Adjustments"
+  join: fact_contracts {
+    from: fact_contracts
+    view_label: "Contracts"
+    relationship: many_to_one
+    sql_on: ${unified_adjustments.contract_oid} =  ${fact_contracts.contract_oid};;
+  }
+  join: dim_organization {
+    from: dim_organization
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${unified_adjustments.organization_id} = ${dim_organization.id} ;;
+  }
+}
+
+explore: fact_invoice_summary_reports {
+  from: fact_invoice_summary_reports
+  label: "Invoice Summary Reports"
+  view_label: "» Invoice Summary Reports"
+  join: dim_organization {
+    from: dim_organization
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoice_summary_reports.organization_id} = ${dim_organization.id} ;;
   }
 }

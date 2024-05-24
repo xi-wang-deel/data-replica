@@ -47,6 +47,7 @@ ticket_field_events as (
         tickets_field_history_unique_id,
         user_id as author_user_id,
         assigned_user_id as event_assigned_agent_id,
+        assigned_group_id as event_assigned_group_id,
 
         -- Strings
         iff(field_name = 'assignee_id', 'assign', 'status') as event_category,
@@ -64,8 +65,8 @@ ticket_field_events as (
         lead(field_value_raw) over (partition by ticket_id, event_category order by field_updated_at) as event_ending_value_raw,
         updated_by_user_name as author_name,
         updated_by_user_role as author_role,
-        assigned_group_name as event_group_assigned,
-        assigned_group_category as event_group_category,
+        assigned_group_name as event_assigned_group,
+        assigned_group_category as event_assigned_group_category,
         ticket_status as event_status,
         previous_field_value,
 
@@ -95,6 +96,7 @@ custom_events as (
         tickets_field_history_unique_id,
         author_user_id,
         event_assigned_agent_id,
+        event_assigned_group_id,
 
         -- Strings
         'handling' as event_category,
@@ -106,8 +108,8 @@ custom_events as (
         lead(event_starting_value_raw) over (partition by ticket_id order by event_started_at) as event_ending_value_raw,
         author_name,
         author_role,
-        event_group_assigned,
-        event_group_category,
+        event_assigned_group,
+        event_assigned_group_category,
         event_status,
         previous_field_value,
 
@@ -152,6 +154,7 @@ final as (
         ranked_activity.ticket_id,
         ranked_activity.author_user_id,
         ranked_activity.event_assigned_agent_id,
+        ranked_activity.event_assigned_group_id,
 
         ranked_activity.event_category,
         ranked_activity.event_starting_name,
@@ -162,8 +165,8 @@ final as (
         ranked_activity.event_ending_value_raw,
         ranked_activity.author_name,
         ranked_activity.author_role,
-        ranked_activity.event_group_assigned,
-        ranked_activity.event_group_category,
+        ranked_activity.event_assigned_group,
+        ranked_activity.event_assigned_group_category,
         ranked_activity.event_status,
         ranked_activity.previous_field_value,
 
@@ -188,7 +191,7 @@ final as (
         -- false for all groups other than CX (L1 and L2 Support) and any status changes that aren't "open"
         iff(
             ranked_activity.event_starting_value_name not in ('reopened', 'first_opened')
-            or ranked_activity.event_group_category not in ('L1 Support', 'L2 Support'),
+            or ranked_activity.event_assigned_group_category not in ('L1 Support', 'L2 Support'),
             false,
             -- below case statement defaults to false unless the following cases are true
             case

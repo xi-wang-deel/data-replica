@@ -1,5 +1,5 @@
 
-# base__zendesk_support_deel__tickets_field_history
+# base_zendesk_support_deel__tickets_field_history
 
 {% docs base_zendesk_support_deel_tickets_field_history__tickets_field_history_unique_id %} 
 Unique Identifier of the model; created from ticket_id, field_name, field_updated_at
@@ -62,8 +62,12 @@ Raw value of the event update; this is either the ID of the new assignee or the 
 Raw value of the following event's update; this is either the ID of the following assignee or the following status of the ticket, depending on the category of the event.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel_events_history__event_group_assigned %} 
+{% docs int_zendesk_support_deel_events_history__event_assigned_group %} 
 Name of the group assigned to the ticket at the time the event started
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__event_assigned_group_category %} 
+Category of the group assigned to the ticket at the time the event started
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__event_status %} 

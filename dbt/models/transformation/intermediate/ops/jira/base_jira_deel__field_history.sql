@@ -17,7 +17,7 @@ with issue_field_history as ( -- noqa: PRS
 
     -- this filter will only be applied on an incremental run
     -- (uses >= to include records arriving later on the same day as the last run of this model)
-        where field_updated_at >= (select max(field_updated_at) from {{ this }})
+        where field_updated_at >= (select dateadd(day, -7, max(field_updated_at)) from {{ this }})
 
     {% endif %}
 ),

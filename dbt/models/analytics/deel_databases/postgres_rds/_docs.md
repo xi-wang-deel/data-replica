@@ -237,6 +237,18 @@ Number of GP entities with a payroll or payment milestones due today
 Number of GP entities with a payroll or payment milestones overdue
 {% enddocs %}
 
+{% docs deel_public_organization__count_gp_entities_submission_milestone_overdue %}
+Number of GP entities with a submission milestones overdue
+{% enddocs %}
+
+{% docs deel_public_organization__count_gp_entities_approval_milestone_overdue %}
+Number of GP entities with a approval milestones overdue
+{% enddocs %}
+
+{% docs deel_public_organization__count_gp_entities_payment_receipt_milestone_overdue %}
+Number of GP entities with a payment receipt milestones overdue
+{% enddocs %}
+
 # fact_poa_verifications
 
 {% docs fact_poa_verifications__poa_verification_id %}

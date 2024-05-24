@@ -40,6 +40,7 @@ final as (
         quotes.quote_id,
         current_status.status,
         quotes.processed_at is not null as is_processed,
+        quotes.invoice_id,
         invoices.is_paid as is_invoice_paid,
         invoices.amount as invoice_amount,
         invoices.amount_usd as invoice_amount_usd,

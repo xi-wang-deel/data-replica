@@ -6,7 +6,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
     unique_key = 'dim_organization_document_status_id',
-    tags = ['daily', 'product'],
+    tags = ['daily', 'documents'],
 ) }}
 
 with first_payroll as (

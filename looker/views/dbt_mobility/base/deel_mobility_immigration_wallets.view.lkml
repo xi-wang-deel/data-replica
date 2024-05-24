@@ -122,7 +122,19 @@ view: deel_mobility_immigration_wallets {
   dimension: owner_id {
     type: string
     sql: ${TABLE}.owner_id ;;
+    description: "Id of the user who owns the document"
+  }
+
+  dimension: author_id {
+    type: string
+    sql: ${TABLE}.author_id ;;
     description: "Id of the user who uploaded the document"
+  }
+
+  dimension: document_uploaded_by {
+    type: string
+    sql: ${TABLE}.document_uploaded_by ;;
+    description: "Who uploaded the document based on the author id"
   }
 
   dimension: immigration_document_requirement_description {

@@ -1,8 +1,8 @@
 import logging
 
-from dbt_utils import update_dbt_profile
-from utils import get_pr_files
-from secrets import PR_NUMBER
+from utils.dbt_utils import update_dbt_profile
+from utils.github_utils import get_pr_files
+from utils.secrets import PR_NUMBER
 
 
 def main():

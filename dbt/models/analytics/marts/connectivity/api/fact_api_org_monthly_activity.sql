@@ -14,7 +14,9 @@ with active_orgs_monthly as (
         organization_id,
         date as activity_month
     from {{ ref('int_organization_contracts_monthly') }}
-    where contracts_active > 0
+    where
+        contracts_active > 0
+        and (organization_id is not null and organization_id != 'no_organization_attributed')
 
 ),
 
@@ -96,22 +98,24 @@ api_activity as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['api_activity.activity_month', 'api_activity.organization_id', 'api_activity.request_type']) }} as pk,
-        api_activity.organization_id,
+        {{ dbt_utils.generate_surrogate_key(['active_orgs_monthly.activity_month', 'active_orgs_monthly.organization_id', 
+            'api_activity.request_type']) }} as pk,
+        active_orgs_monthly.organization_id,
         api_activity.request_type,
         iff(api_activity.is_org_actively_using_api = true or api_activity.is_org_subscribed_to_webhook = true, true, false)
             as has_active_api_usage,
         api_activity.is_org_actively_using_api,
         api_activity.is_org_subscribed_to_webhook,
         api_activity.is_org_monthly_using_gp_endpoint,
-        api_activity.activity_month,
+        active_orgs_monthly.activity_month,
         min(api_activity.activity_month) over (partition by api_activity.organization_id) as first_active_month,
         max(api_activity.activity_month) over (partition by api_activity.organization_id) as last_active_month
-    from api_activity
-        inner join active_orgs_monthly
+    from active_orgs_monthly
+        left join api_activity  /* left joining to get all orgs with active contract as the denominator of adoption metric,
+                                   will be changed when required upstream models are created */
             on
-                api_activity.organization_id = active_orgs_monthly.organization_id
-                and api_activity.activity_month = active_orgs_monthly.activity_month
+                active_orgs_monthly.organization_id = api_activity.organization_id
+                and active_orgs_monthly.activity_month = api_activity.activity_month
 
 )
 

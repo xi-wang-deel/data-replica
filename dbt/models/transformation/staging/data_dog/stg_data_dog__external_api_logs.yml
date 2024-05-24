@@ -7,8 +7,7 @@ models:
 
       Slack Channel ID: C05BE04PLTF
 
-      Storing Deel API logs from Datadog. Only include data between 2022-10-31 and 2022-12-08.
-      Full data unioned in int_datadog_external_api_logs.
+      Storing Deel API logs from Datadog, returning data between 2022-10-31 and 2022-12-08.
 
     columns:
       - name: request_id
@@ -48,6 +47,10 @@ models:
       - name: method
         description: |
           {{ doc("stg_api__raw_datadog_logs__method") }}
+
+      - name: api_version
+        description: |
+          {{ doc("fact_api_org_daily_activity__api_version") }}
 
       - name: resource
         description: |

@@ -350,6 +350,12 @@ view: rpt_payroll_cycle_quality_framework {
     description: "Boolean field indicates whether the entity is mature, meaning they have at least 3 or more cycles"
   }
 
+  dimension: is_first_cycle {
+    type: yesno
+    sql: ${TABLE}.is_first_cycle ;;
+    description: "Boolean field indicates the first cycle for the entity"
+  }
+
 
 #}
 

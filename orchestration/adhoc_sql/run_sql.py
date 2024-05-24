@@ -6,9 +6,9 @@ from typing import List
 from dataclasses import dataclass
 
 
-from utils import get_pr_files
-from snowflake_utils import snowflake_connection, clone_db_for_pull_request
-from secrets import (
+from utils.github_utils import get_pr_files
+from utils.snowflake_utils import snowflake_connection, clone_db_for_pull_request
+from utils.secrets import (
     SCRIPT_PATH,
     AWS_ACCESS_KEY_ID,
     AWS_SECRET_ACCESS_KEY,
