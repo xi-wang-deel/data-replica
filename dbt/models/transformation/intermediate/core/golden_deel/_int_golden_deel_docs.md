@@ -282,6 +282,14 @@ Number of active HRIS integrations
 Number of active SSO integrations
 {% enddocs %}
 
+{% docs int_golden_deel__count_active_equity_integrations %}
+Number of active equity integrations
+{% enddocs %}
+
+{% docs int_golden_deel__count_active_time_tracking_integrations %}
+Number of active time tracking integrations
+{% enddocs %}
+
 {% docs int_golden_deel__total_active_workflows_per_org %}
 Number of active workflows per organization
 {% enddocs %}
@@ -535,6 +543,14 @@ Points granted for CSMs due to integration adoption.
 {% enddocs %}
 
 {% docs int_golden_deel__points_integration_sso %}
+Points granted for CSMs due to integration adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_equity %}
+Points granted for CSMs due to integration adoption.
+{% enddocs %}
+
+{% docs int_golden_deel__points_integration_time_tracking %}
 Points granted for CSMs due to integration adoption.
 {% enddocs %}
 

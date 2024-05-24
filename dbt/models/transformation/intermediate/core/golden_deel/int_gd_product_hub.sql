@@ -140,18 +140,20 @@ products_per_organization as (
 integrations_per_org as (
     select
         organization_id::int as organization_id,
-        count(distinct case when category = 'ats' then integration_id end) as count_active_ats_integrations,
-        count(distinct case when category = 'bookkeeping' then integration_id end) as count_active_bookkeeping_integrations,
-        count(distinct case when category = 'calendar' then integration_id end) as count_active_calendar_integrations,
-        count(distinct case when category = 'company communications' then integration_id end) as count_active_company_communications_integrations,
-        count(distinct case when category = 'expense management' then integration_id end) as count_active_expense_management_integrations,
-        count(distinct case when category = 'hris' then integration_id end) as count_active_hris_integrations,
-        count(distinct case when category = 'sso' then integration_id end) as count_active_sso_integrations
+        count(distinct case when integration_category = 'ats' then integration_id end) as count_active_ats_integrations,
+        count(distinct case when integration_category = 'accounting' then integration_id end) as count_active_bookkeeping_integrations,
+        count(distinct case when integration_category = 'calendar' then integration_id end) as count_active_calendar_integrations,
+        count(distinct case when integration_category = 'company communications' then integration_id end)
+            as count_active_company_communications_integrations,
+        count(distinct case when integration_category = 'expense management' then integration_id end) as count_active_expense_management_integrations,
+        count(distinct case when integration_category = 'hris' then integration_id end) as count_active_hris_integrations,
+        count(distinct case when integration_category = 'sso' then integration_id end) as count_active_sso_integrations,
+        count(distinct case when integration_category = 'equity' then integration_id end) as count_active_equity_integrations,
+        count(distinct case when integration_category = 'time tracking' then integration_id end) as count_active_time_tracking_integrations
 
-    from {{ ref('int_integrations') }}
+    from {{ ref('int_integrations_base') }}
     where
-        activated_at <= current_date()
-        and deleted_at is null
+        is_activated = true
     group by 1
 ),
 
@@ -548,6 +550,8 @@ aggregates as (
         ipo.count_active_expense_management_integrations,
         ipo.count_active_hris_integrations,
         ipo.count_active_sso_integrations,
+        ipo.count_active_equity_integrations,
+        ipo.count_active_time_tracking_integrations,
         ipo.count_active_ats_integrations > 0 as has_integration_ats_adopted,
         ipo.count_active_bookkeeping_integrations > 0 as has_integration_bookkeeping_adopted,
         ipo.count_active_calendar_integrations > 0 as has_integration_calendar_adopted,
@@ -555,6 +559,8 @@ aggregates as (
         ipo.count_active_expense_management_integrations > 0 as has_integration_expense_management_adopted,
         ipo.count_active_hris_integrations > 0 as has_integration_hris_adopted,
         ipo.count_active_sso_integrations > 0 as has_integration_sso_adopted,
+        ipo.count_active_equity_integrations > 0 as has_integration_equity_adopted,
+        ipo.count_active_time_tracking_integrations > 0 as has_integration_time_tracking_adopted,
         api.organization_id is not null as has_integration_api_adopted,
         iff(api.organization_id is not null, true, false) as is_api_integration_adopted,
         org.has_integration_deel_engage_adopted,
@@ -900,6 +906,8 @@ final as (
         count_active_expense_management_integrations,
         count_active_hris_integrations,
         count_active_sso_integrations,
+        count_active_equity_integrations,
+        count_active_time_tracking_integrations,
 
         total_active_workflows_per_org,
         active_contracts_with_equipment,
