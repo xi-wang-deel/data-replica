@@ -9,7 +9,8 @@
 
 with gp_employments as (
     select *
-    from {{ ref('int_gp_employments_enriched') }}
+    from {{ ref('int_deel_employment_enriched') }}
+    where contract_type_main = 'gp'
 ),
 
 onboarding_completed_timestamps as (
@@ -96,7 +97,7 @@ final as (
         gp_employments.employment_id,
         gp_employments.contract_oid,
         gp_employments.payroll_legal_entity_id,
-        gp_employments.gp_contract_id,
+        gp_employments.contract_id as gp_contract_id,
         gp_employments.client_team_id,
         gp_contracts.organization_id,
         gp_contracts.contractor_profile_id,
@@ -105,7 +106,7 @@ final as (
         gp_contracts.status as contract_status,
         /* custom logic in upstream model to reflect gp contract status in reality based on payroll events
            to be replaced by original contract status in contracts table after product fixes the gap */
-        gp_employments.actual_contract_status,
+--         gp_employments.actual_contract_status,
         gp_contracts.people_list_status,
         gp_contracts.name as name,
         gp_employments.employee_number,
