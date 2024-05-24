@@ -76,16 +76,23 @@ employment_cycle_dates as (
         epe.employment_id,
 --         epe.employee_status,
 --         epe.payroll_event_id,
-        min(payroll_events.cycle_start_date) as first_cycle_start_date,
-        max(payroll_events.cycle_start_date) as last_cycle_start_date,
+
+        -- First cycle dates
+        min(pe.cycle_start_date) as first_cycle_start_date,
+        min(pe.cycle_end_date) as first_cycle_end_date,
+        -- Last cycle dates
+        max(pe.cycle_start_date) as last_cycle_start_date,
+        max(pe.cycle_end_date) as last_cycle_end_date,
+        -- Starter cycle dates
         min(case when epe.employee_status = 'starter' then pe.cycle_start_date end) as starter_cycle_start_date,
         min(case when epe.employee_status = 'starter' then pe.cycle_end_date end) as starter_cycle_end_date,
+        -- Leaver cycle dates
         min(case when epe.employee_status = 'leaver' then pe.cycle_start_date end) as leaver_cycle_start_date,
         min(case when epe.employee_status = 'leaver' then pe.cycle_end_date end) as leaver_cycle_end_date
 --         min(
 --             case
 --                 when
---                     payroll_events.payroll_event_type != 'HISTORICAL'
+--                     pe.payroll_event_type != 'HISTORICAL'
 --                     then payroll_events.cycle_start_date
 --             end
 --         ) as first_cycle_start_date_no_offcycle,
@@ -157,8 +164,15 @@ final as (
         e.is_registered_by_icp,
 
         -- Dates
+        ecd.first_cycle_start_date,
+        ecd.first_cycle_end_date,
+        -- Last cycle dates
+        ecd.last_cycle_start_date,
+        ecd.last_cycle_end_date,
+        -- Starter cycle dates
         ecd.starter_cycle_start_date,
         ecd.starter_cycle_end_date,
+        -- Leaver cycle dates
         ecd.leaver_cycle_start_date,
         ecd.leaver_cycle_end_date,
 
