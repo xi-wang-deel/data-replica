@@ -21,9 +21,10 @@ with employments as (
         e.employee_id,
         e.employee_number,
         e.email,
+        e.contract_oid,
+        c.contract_type_main,
         e.employment_status,
         e.deel_payroll_start_date,
-        e.contract_oid,
         e.payroll_legal_entity_id,
         e.eor_contract_id,
         e.client_team_id,
@@ -35,6 +36,8 @@ with employments as (
     from {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
             on cpp.country = e.employment_country
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on e..contract_oid = c.contract_oid
 ),
 
 employment_cycle_dates as (
@@ -76,6 +79,7 @@ final as (
         e.icp_id,
 
         -- Strings
+        e.contract_type_main,
         e.employment_status,
         e.employee_number,
         e.email,
