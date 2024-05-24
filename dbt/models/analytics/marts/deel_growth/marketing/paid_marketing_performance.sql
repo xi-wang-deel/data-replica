@@ -1,3 +1,5 @@
+-- paid_marketing_performance.sql
+
 {{ config(
     schema = 'marketing',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -60,6 +62,7 @@ final as (
         conversions.num_downloads,
         conversions.num_opportinities,
         conversions.num_sales_qualified,
+        conversions.num_qualified_meeting,
         conversions.num_closed_won,
         conversions.pipeline_arr_generated,
         conversions.pipeline_arr_open,
