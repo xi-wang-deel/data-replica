@@ -16,6 +16,7 @@ with final as (
         le.vatcountry as legal_entity_country,
         le.creatorid as creator_profile_id,
         le.individualprofileid as individual_profile_id,
+        le.public_id,
 
         le.name,
         le.entitytype as entity_type,
