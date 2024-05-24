@@ -1152,6 +1152,83 @@ Flag (T/F) indicating if an organization is a new adopter on a monthly basis, wh
 Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before.
 {% enddocs %}
 
+
+
+{% docs golden_deel_history__is_org_ongoing_adopter_of_integration_equity_day %}
+Flag (T/F) indicating if an organization is an ongoing adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date as well as the day before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_new_adopter_of_integration_equity_day %}
+Flag (T/F) indicating if an organization is a new adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the day before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_churned_adopter_of_integration_equity_day %}
+Flag (T/F) indicating if an organization is a churned adopter on a daily basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the day before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_ongoing_adopter_of_integration_equity_week %}
+Flag (T/F) indicating if an organization is an ongoing adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date as well as the week before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_new_adopter_of_integration_equity_week %}
+Flag (T/F) indicating if an organization is a new adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the week before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_churned_adopter_of_integration_equity_week %}
+Flag (T/F) indicating if an organization is a churned adopter on a weekly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the week before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_ongoing_adopter_of_integration_equity_month %}
+Flag (T/F) indicating if an organization is an ongoing adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date as well as the month before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_new_adopter_of_integration_equity_month %}
+Flag (T/F) indicating if an organization is a new adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the month before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_churned_adopter_of_integration_equity_month %}
+Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before.
+{% enddocs %}
+
+
+
+{% docs golden_deel_history__is_org_ongoing_adopter_of_integration_time_tracking_day %}
+Flag (T/F) indicating if an organization is an ongoing adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date as well as the day before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_new_adopter_of_integration_time_tracking_day %}
+Flag (T/F) indicating if an organization is a new adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the day before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_churned_adopter_of_integration_time_tracking_day %}
+Flag (T/F) indicating if an organization is a churned adopter on a daily basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the day before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_ongoing_adopter_of_integration_time_tracking_week %}
+Flag (T/F) indicating if an organization is an ongoing adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date as well as the week before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_new_adopter_of_integration_time_tracking_week %}
+Flag (T/F) indicating if an organization is a new adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the week before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_churned_adopter_of_integration_time_tracking_week %}
+Flag (T/F) indicating if an organization is a churned adopter on a weekly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the week before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_ongoing_adopter_of_integration_time_tracking_month %}
+Flag (T/F) indicating if an organization is an ongoing adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date as well as the month before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_new_adopter_of_integration_time_tracking_month %}
+Flag (T/F) indicating if an organization is a new adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the month before.
+{% enddocs %}
+
+{% docs golden_deel_history__is_org_churned_adopter_of_integration_time_tracking_month %}
+Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before.
+{% enddocs %}
+
+
 {% docs golden_deel_history__is_org_ongoing_adopter_of_engagement_referral_closed_day %}
 Flag (T/F) indicating if an organization is an ongoing adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date as well as the day before.
 {% enddocs %}

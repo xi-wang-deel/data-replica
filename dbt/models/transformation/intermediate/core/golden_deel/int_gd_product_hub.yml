@@ -289,6 +289,14 @@ models:
         description: |
           {{ doc("int_golden_deel__count_active_sso_integrations") }}
 
+      - name: count_active_equity_integrations
+        description: |
+          {{ doc("int_golden_deel__count_active_equity_integrations") }}
+
+      - name: count_active_time_tracking_integrations
+        description: |
+          {{ doc("int_golden_deel__count_active_time_tracking_integrations") }}
+
       - name: total_active_workflows_per_org
         description: |
           {{ doc("int_golden_deel__total_active_workflows_per_org") }}

@@ -716,6 +716,44 @@ select
     and coalesce(history_month.points_integration_sso, 0) = 0 as is_org_new_adopter_of_integration_sso_month,
     coalesce(final.points_integration_sso, 0) = 0
     and coalesce(history_month.points_integration_sso, 0) = 1 as is_org_churned_adopter_of_integration_sso_month,
+    --_integration_equity
+    coalesce(final.points_integration_equity, 0) = 1
+    and coalesce(history_day.points_integration_equity, 0) = 1 as is_org_ongoing_adopter_of_integration_equity_day,
+    coalesce(final.points_integration_equity, 0) = 1
+    and coalesce(history_day.points_integration_equity, 0) = 0 as is_org_new_adopter_of_integration_equity_day,
+    coalesce(final.points_integration_equity, 0) = 0
+    and coalesce(history_day.points_integration_equity, 0) = 1 as is_org_churned_adopter_of_integration_equity_day,
+    coalesce(final.points_integration_equity, 0) = 1
+    and coalesce(history_week.points_integration_equity, 0) = 1 as is_org_ongoing_adopter_of_integration_equity_week,
+    coalesce(final.points_integration_equity, 0) = 1
+    and coalesce(history_week.points_integration_equity, 0) = 0 as is_org_new_adopter_of_integration_equity_week,
+    coalesce(final.points_integration_equity, 0) = 0
+    and coalesce(history_week.points_integration_equity, 0) = 1 as is_org_churned_adopter_of_integration_equity_week,
+    coalesce(final.points_integration_equity, 0) = 1
+    and coalesce(history_month.points_integration_equity, 0) = 1 as is_org_ongoing_adopter_of_integration_equity_month,
+    coalesce(final.points_integration_equity, 0) = 1
+    and coalesce(history_month.points_integration_equity, 0) = 0 as is_org_new_adopter_of_integration_equity_month,
+    coalesce(final.points_integration_equity, 0) = 0
+    and coalesce(history_month.points_integration_equity, 0) = 1 as is_org_churned_adopter_of_integration_equity_month,
+    --_integration_time_tracking
+    coalesce(final.points_integration_time_tracking, 0) = 1
+    and coalesce(history_day.points_integration_time_tracking, 0) = 1 as is_org_ongoing_adopter_of_integration_time_tracking_day,
+    coalesce(final.points_integration_time_tracking, 0) = 1
+    and coalesce(history_day.points_integration_time_tracking, 0) = 0 as is_org_new_adopter_of_integration_time_tracking_day,
+    coalesce(final.points_integration_time_tracking, 0) = 0
+    and coalesce(history_day.points_integration_time_tracking, 0) = 1 as is_org_churned_adopter_of_integration_time_tracking_day,
+    coalesce(final.points_integration_time_tracking, 0) = 1
+    and coalesce(history_week.points_integration_time_tracking, 0) = 1 as is_org_ongoing_adopter_of_integration_time_tracking_week,
+    coalesce(final.points_integration_time_tracking, 0) = 1
+    and coalesce(history_week.points_integration_time_tracking, 0) = 0 as is_org_new_adopter_of_integration_time_tracking_week,
+    coalesce(final.points_integration_time_tracking, 0) = 0
+    and coalesce(history_week.points_integration_time_tracking, 0) = 1 as is_org_churned_adopter_of_integration_time_tracking_week,
+    coalesce(final.points_integration_time_tracking, 0) = 1
+    and coalesce(history_month.points_integration_time_tracking, 0) = 1 as is_org_ongoing_adopter_of_integration_time_tracking_month,
+    coalesce(final.points_integration_time_tracking, 0) = 1
+    and coalesce(history_month.points_integration_time_tracking, 0) = 0 as is_org_new_adopter_of_integration_time_tracking_month,
+    coalesce(final.points_integration_time_tracking, 0) = 0
+    and coalesce(history_month.points_integration_time_tracking, 0) = 1 as is_org_churned_adopter_of_integration_time_tracking_month,
     --_integration_API
     coalesce(final.points_integration_api, 0) = 1
     and coalesce(history_day.points_integration_api, 0) = 1 as is_org_ongoing_adopter_of_integration_api_day,

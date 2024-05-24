@@ -297,6 +297,14 @@ models:
         description: |
           {{ doc("int_golden_deel__count_active_sso_integrations") }}
 
+      - name: count_active_equity_integrations
+        description: |
+          {{ doc("int_golden_deel__count_active_equity_integrations") }}
+
+      - name: count_active_time_tracking_integrations
+        description: |
+          {{ doc("int_golden_deel__count_active_time_tracking_integrations") }}
+
       - name: total_active_workflows_per_org
         description: |
           {{ doc("int_golden_deel__total_active_workflows_per_org") }}
@@ -540,6 +548,14 @@ models:
       - name: points_integration_sso
         description: |
           {{ doc("int_golden_deel__points_integration_sso") }}
+
+      - name: points_integration_equity
+        description: |
+          {{ doc("int_golden_deel__points_integration_equity") }}
+
+      - name: points_integration_time_tracking
+        description: |
+          {{ doc("int_golden_deel__points_integration_time_tracking") }}
 
       - name: feature_points
         description: |
