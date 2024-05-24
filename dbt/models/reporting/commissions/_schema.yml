@@ -96,9 +96,13 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_arr__credited_owner_email") }}
 
-      - name: CREDITED_OWNER_MANAGER
+      - name: CREDITED_OWNER_MANAGER_SFDC
         description: |
-            {{ doc("rpt_sales_crediting_arr__credited_owner_manager") }}
+            {{ doc("rpt_sales_crediting_arr__credited_owner_manager_sfdc") }}
+
+      - name: CREDITED_OWNER_MANAGER_EMAIL_DEELHR
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_manager_email_deelhr") }}
 
       - name: CREDIT_STATUS
         description: |
@@ -248,9 +252,13 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_bookings__credited_owner_email") }}
 
-      - name: credited_owner_manager
+      - name: credited_owner_manager_sfdc
         description: |
-            {{ doc("rpt_sales_crediting_bookings__credited_owner_manager") }}
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_manager_sfdc") }}
+
+      - name: credited_owner_manager_email_deelhr
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_manager_email_deelhr") }}
 
       - name: credit_status
         description: |

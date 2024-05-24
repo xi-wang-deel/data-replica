@@ -48,6 +48,10 @@ shieldsows as (select * from {{ source('deel_public','shieldsows') }}),
 
 sale_exception_requests as (select * from {{ source('deel_public','sale_exception_requests') }}),
 
+hris_profiles as (select * from {{ source('deel_public','hris_profiles') }}),
+
+hris_profile_static as (select * from {{ source('deel_public','hris_profile_static') }}),
+
 /*=========================================================================================================
   CONTRACT LEVEL SETUP SECTION
  This CTEs aim to create a consolidated contract level table to be used for contract related products
@@ -784,6 +788,28 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
     where u.credited_mrr > 0
 ),
 
+greatest_exception as ( -- Support CTE to deduplicate exception requests in case more than 1 for each org
+    select *
+    from sale_exception_requests
+    where deal_type = 'ARR'
+    qualify row_number() over (partition by organization_id order by exception_days desc) = 1
+),
+
+deelhr_manager as ( -- Support CTE to get the assigned manager in DeelHR for each worker
+    select distinct
+        hp.work_email,
+        manager_information.work_email as manager_email
+    from hris_profiles as hp
+        left join hris_profile_static as hps
+            on hp.id = hps.hris_profile_id
+        inner join hris_profiles as manager_information
+            on hps.direct_manager_id = manager_information.id
+    where
+        hp.organization_id = 3536
+        and hp.work_email is not null
+    qualify row_number() over (partition by hp.work_email order by hp.created_at desc) = 1
+),
+
 final as ( -- Adds crediting window exception rules
     select
         o.id,
@@ -814,7 +840,8 @@ final as ( -- Adds crediting window exception rules
         s.team as credited_owner_team,
         s.name as credited_owner_name,
         s.email as credited_owner_email,
-        s.manager as credited_owner_manager,
+        s.manager as credited_owner_manager_sfdc,
+        m.manager_email as credited_owner_manager_email_deelhr,
         case
             when e.exception_days is null
                 then o.credit_status
@@ -832,16 +859,17 @@ final as ( -- Adds crediting window exception rules
         e.exception_days as requested_exception_days
 
     from original as o
-        left join sale_exception_requests as e
+        left join greatest_exception as e
             on
                 o.organization_id = e.organization_id
-                and e.deal_type = 'ARR'
         left join int_salesforce_accounts_daily as a
             on
                 o.account_id = a.account_id
                 and o.crediting_window_end::date = a.partition_date
         left join salesforce_users as s
             on credited_owner_id = s.user_id
+        left join deelhr_manager as m
+            on s.email = m.work_email
 )
 
 select * from final
