@@ -206,6 +206,7 @@ final as (
         tic.custom_please_choose_the_stakeholder as choose_the_stakeholder,
         tic.custom_ai_sentiment as ai_sentiment,
         tic.custom_ai_sentiment_reasoning as ai_sentiment_reasoning,
+        tic.custom_ai_summary as ai_summary,
         tic.custom_reason_for_fast_lane as reason_for_fast_lane,
         nullif(tic.custom_vensure_issue_reporter_name_and_department, '') as vensure_issue_reporter_name_and_department,
         nullif(tic.custom_vensure_escalation_topic, '') as vensure_escalation_topic,

@@ -32,9 +32,9 @@ all_tags_aggregated as (
 
 mapped_tagged_events as (
     select
-        {{ dbt_utils.star(from=ref('base__int_zendesk_support_deel__tags_events')) }}
+        {{ dbt_utils.star(from=ref('base_int_zendesk_support_deel__tags_events')) }}
     from
-        {{ ref('base__int_zendesk_support_deel__tags_events') }}
+        {{ ref('base_int_zendesk_support_deel__tags_events') }}
 ),
 
 first_ever_group as (
@@ -318,6 +318,7 @@ select
     t.choose_the_stakeholder,
     t.ai_sentiment,
     t.ai_sentiment_reasoning,
+    t.ai_summary,
     t.reason_for_fast_lane,
     t.ai_sentiment_comment_count,
     t.vensure_issue_reporter_name_and_department,
