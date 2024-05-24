@@ -70,10 +70,6 @@ models:
         description: |
           {{ doc("stg_deel_employment__payroll_events__updated_at") }}
 
-      - name: _fivetran_synced
-        description: |
-          {{ doc("stg_deel_employment__payroll_events___fivetran_synced") }}
-
       - name: payroll_current_version
         description: |
           {{ doc("stg_deel_employment__payroll_events___payroll_current_version") }}
