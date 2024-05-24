@@ -85,7 +85,7 @@ group_by as (
         sum(ja.output_value) as output_value
 
     from join_all as ja
-        left join {{ ref('dim_gp_employments') }} as e
+        left join {{ ref('int_deel_employment_enriched') }} as e
             on ja.employment_id = e.employment_id
         inner join {{ ref('stg_deel_employment__payroll_report_configurations') }} as prc
             on prc.payroll_report_column_id in (ja.input_column_id, ja.output_column_id)
