@@ -30,6 +30,10 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__subregion") }}
 
+      - name: segment
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__segment") }}
+
       - name: horseman
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__horseman") }}
