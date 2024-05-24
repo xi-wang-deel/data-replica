@@ -17,7 +17,7 @@ with final as (
         e.payroll_legal_entity_id,
         e.employee_id,
         e.eor_contract_id,
---         e.gp_contract_id,
+        e.gp_contract_id,
         e.contract_oid,
         e.cost_center_id,
 
