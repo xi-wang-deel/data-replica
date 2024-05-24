@@ -18,6 +18,7 @@
 with employments as (
     select
         e.employment_id,
+        e.employee_id,
         e.employee_number,
         e.email,
         e.deel_payroll_start_date,
@@ -66,6 +67,7 @@ final as (
     select
         -- IDs
         e.employment_id,
+        e.employee_id,
         e.contract_oid,
         e.payroll_legal_entity_id,
         e.eor_contract_id,
