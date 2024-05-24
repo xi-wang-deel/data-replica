@@ -1,4 +1,4 @@
---int_contract_movements
+-- int_contract_movements.sql
 
 {{ config(
     materialized = 'table',
