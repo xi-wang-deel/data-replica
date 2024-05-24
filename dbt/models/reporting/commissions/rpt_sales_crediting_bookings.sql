@@ -377,6 +377,14 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
             on ua.user_id = original_credited_owner_id
 ),
 
+greatest_exception as ( -- Support CTE to deduplicate exception requests in case more than 1 for each org
+    select
+        *
+    from sale_exception_requests
+    where deal_type = 'Bookings'
+    qualify row_number() over (partition by organization_id order by exception_days desc) = 1
+),
+
 final as ( -- Adds crediting window exception rules
     select
         o.id,
@@ -441,10 +449,9 @@ final as ( -- Adds crediting window exception rules
         e.exception_days as requested_exception_days
 
     from original as o
-        left join sale_exception_requests as e
+        left join greatest_exception as e
             on
                 o.organization_id = e.organization_id
-                and e.deal_type = 'Bookings'
         left join stg_salesforce_deel__opportunities_daily as d
             on
                 o.opportunity_id = d.id

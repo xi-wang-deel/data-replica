@@ -784,6 +784,14 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
     where u.credited_mrr > 0
 ),
 
+greatest_exception as ( -- Support CTE to deduplicate exception requests in case more than 1 for each org
+    select
+        *
+    from sale_exception_requests
+    where deal_type = 'ARR'
+    qualify row_number() over (partition by organization_id order by exception_days desc) = 1
+),
+
 final as ( -- Adds crediting window exception rules
     select
         o.id,
@@ -832,10 +840,9 @@ final as ( -- Adds crediting window exception rules
         e.exception_days as requested_exception_days
 
     from original as o
-        left join sale_exception_requests as e
+        left join greatest_exception as e
             on
                 o.organization_id = e.organization_id
-                and e.deal_type = 'ARR'
         left join int_salesforce_accounts_daily as a
             on
                 o.account_id = a.account_id
