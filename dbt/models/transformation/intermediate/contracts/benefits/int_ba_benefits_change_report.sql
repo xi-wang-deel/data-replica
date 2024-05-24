@@ -108,7 +108,7 @@ job_info as (
         employment_terms.rate as salary
 
     from
-        {{ ref('stg_deel_employment__employments') }} as employment
+        {{ ref('int_deel_employment_enriched') }} as employment
         left join {{ ref('stg_deel_employment__employment_terms') }} as employment_terms
             on employment_terms.employment_id = employment.employment_id
     qualify row_number() over (partition by employment.contract_oid order by employment_terms.created_at desc) = 1
