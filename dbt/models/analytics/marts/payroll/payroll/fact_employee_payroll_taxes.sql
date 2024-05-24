@@ -27,7 +27,7 @@ with payroll_taxes as (
     from {{ ref('stg_deel_employment__payroll_taxes') }} as pt
         inner join {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
             on pt.employment_payroll_event_id = epe.employment_payroll_event_id
-        inner join {{ ref('stg_deel_employment__employments') }} as e
+        inner join {{ ref('int_deel_employment_enriched') }} as e
             on epe.employment_id = e.employment_id
         inner join {{ ref('stg_deel_employment__employees') }} as e2
             on e.employee_id = e2.employee_id
@@ -54,7 +54,7 @@ adjustments as (
     from {{ ref('stg_deel_employment__payroll_adjustments') }} as adj
         left join {{ ref('stg_deel_employment__payroll_adjustment_items') }} as pai
             on adj.payroll_adjustments_id = pai.payroll_adjustment_id
-        inner join {{ ref('stg_deel_employment__employments') }} as e
+        inner join {{ ref('int_deel_employment_enriched') }} as e
             on pai.employment_id = e.employment_id
         inner join {{ ref('stg_deel_employment__employees') }} as e2
             on e.employee_id = e2.employee_id
