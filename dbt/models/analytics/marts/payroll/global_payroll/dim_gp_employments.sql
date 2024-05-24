@@ -91,6 +91,15 @@ employees_entity_transfer as (
         and count(distinct gp_employments.payroll_legal_entity_id) > 1
 ),
 
+payroll_settings as (
+    select
+        payroll_legal_entity_id,
+        is_payroll_entity_setting_active
+    from {{ ref('stg_deel_employment__payroll_settings') }}
+    where experience_type = 'GP'
+    qualify row_number() over (partition by payroll_legal_entity_id order by created_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -104,9 +113,6 @@ final as (
 
         -- Strings
         gp_contracts.status as contract_status,
-        /* custom logic in upstream model to reflect gp contract status in reality based on payroll events
-           to be replaced by original contract status in contracts table after product fixes the gap */
---         gp_employments.actual_contract_status,
         gp_contracts.people_list_status,
         gp_contracts.name as name,
         gp_employments.employee_number,
@@ -122,7 +128,7 @@ final as (
         timestampdiff(hour, gp_contracts.created_at, gp_contracts.onboarding_completed_at) as hours_to_onboard,
 
         -- Booleans
-        gp_employments.is_payroll_entity_setting_active,
+        coalesce(payroll_settings.is_payroll_entity_setting_active, false) as is_payroll_entity_setting_active, --few results with wrong experience type
         gp_employments.is_migrated_from_previous_payroll_provider,
         gp_employments.is_registered_by_icp,
         coalesce(ll.last_login_at is not null, false) as has_employee_profile_logged_in,
@@ -162,6 +168,9 @@ final as (
             on gpeo.employment_id = gp_employments.employment_id
         left join employees_entity_transfer as eet
             on gp_contracts.contractor_profile_id = eet.contractor_profile_id
+        left join payroll_settings
+            on gp_employments.payroll_legal_entity_id = payroll_settings.payroll_legal_entity_id
+
 )
 
 select *
