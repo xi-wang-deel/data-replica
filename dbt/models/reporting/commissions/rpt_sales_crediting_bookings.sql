@@ -38,6 +38,10 @@ salesforce_product_2 as (select * from {{ source('salesforce','product_2') }}),
 
 sale_exception_requests as (select * from {{ source('deel_public','sale_exception_requests') }}),
 
+hris_profiles as (select * from {{ source('deel_public','hris_profiles') }}),
+
+hris_profile_static as (select * from {{ source('deel_public','hris_profile_static') }}),
+
 sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallback
     select
         od.id as opportunity_id,
@@ -385,6 +389,21 @@ greatest_exception as ( -- Support CTE to deduplicate exception requests in case
     qualify row_number() over (partition by organization_id order by exception_days desc) = 1
 ),
 
+deelhr_manager as ( -- Support CTE to get the assigned manager in DeelHR for each worker
+    select
+        hp.work_email,
+        manager_information.work_email as manager_email
+    from hris_profiles as hp 
+        left join hris_profile_static as hps
+            on hps.hris_profile_id = hp.id
+        inner join hris_profiles as manager_information
+            on hps.direct_manager_id = manager_information.id
+    where 
+        hp.organization_id = 3536
+        and hp.work_email is not null
+    qualify row_number() over (partition by hp.work_email order by hp.created_at desc) = 1
+),
+
 final as ( -- Adds crediting window exception rules
     select
         o.id,
@@ -428,7 +447,8 @@ final as ( -- Adds crediting window exception rules
         s.sub_region,
         s.name as credited_owner_name,
         s.email as credited_owner_email,
-        s.manager as credited_owner_manager,
+        s.manager as credited_owner_manager_sfdc,
+        m.manager_email as credited_owner_manager_email_deelhr,
         case
             when e.exception_days is null
                 then o.credit_status
@@ -458,6 +478,8 @@ final as ( -- Adds crediting window exception rules
                 and o.crediting_window_end::date = d.partition_date
         left join salesforce_users as s
             on credited_owner_id = s.user_id
+        left join deelhr_manager as m
+            on s.email = m.work_email
 )
 
 select * from final

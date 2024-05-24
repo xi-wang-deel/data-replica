@@ -64,8 +64,12 @@ Name of the assigned crediting owner in SFDC
 Email of the assigned crediting owner in SFDC
 {% enddocs %}
 
-{% docs rpt_sales_crediting_arr__credited_owner_manager %}
+{% docs rpt_sales_crediting_arr__credited_owner_manager_sfdc %}
 Manager name of the assigned crediting owner in SFDC
+{% enddocs %}
+
+{% docs rpt_sales_crediting_arr__credited_owner_manager_email_deelhr %}
+Manager email of the assigned crediting owner in DeelHR
 {% enddocs %}
 
 {% docs rpt_sales_crediting_arr__credit_status %}
@@ -202,8 +206,12 @@ Name of the assigned crediting owner in SFDC
 Email of the assigned crediting owner in SFDC
 {% enddocs %}
 
-{% docs rpt_sales_crediting_bookings__credited_owner_manager %}
+{% docs rpt_sales_crediting_bookings__credited_owner_manager_sfdc %}
 Manager name of the assigned crediting owner in SFDC
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__credited_owner_manager_email_deelhr %}
+Manager email of the assigned crediting owner in DeelHR
 {% enddocs %}
 
 {% docs rpt_sales_crediting_bookings__region %}
