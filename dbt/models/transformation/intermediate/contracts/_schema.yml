@@ -2897,3 +2897,64 @@ models:
       - name: gibberish_score_scope
         description: |
           {{ doc("int_contract_gibberish_scores__gibberish_score_scope") }}
+
+  - name: int_contract_payment_aggregates
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This model aggregates payment data at contract level for workers in one row per contract.
+        Each contract and piece of information is present in different data sources and this model seeks to centralize and unite common information. The only exceptions are the hourly report and payment cycle fields which are only for EOR and IC
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_oid") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_type_main") }}
+
+      - name: latest_hourly_report_status
+        description: |
+          {{ doc("int_contract_payment_aggregates__latest_hourly_report_status") }}
+
+      - name: latest_hourly_report_type
+        description: |
+          {{ doc("int_contract_payment_aggregates__latest_hourly_report_type") }}
+
+      - name: new_or_renewal_payment
+        description: |
+          {{ doc("int_contract_payment_aggregates__new_or_renewal_payment") }}
+
+      - name: paid_work_last_complete_month_amount_usd
+        description: |
+          {{ doc("int_contract_payment_aggregates__paid_work_last_complete_month_amount_usd") }}
+
+      - name: payment_cycle_status
+        description: |
+          {{ doc("int_contract_payment_aggregates__payment_cycle_status") }}
+
+      - name: first_payment_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__first_payment_at") }}
+
+      - name: last_payment_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__last_payment_at") }}
+
+      - name: latest_hourly_report_reported_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__latest_hourly_report_reported_at") }}
+
+      - name: next_payment_due_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__next_payment_due_at") }}
