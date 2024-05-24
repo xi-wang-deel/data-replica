@@ -37,7 +37,7 @@ with employments as (
         left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
             on cpp.country = e.employment_country
         left join {{ ref('stg_deel_public__contract') }} as c
-            on e..contract_oid = c.contract_oid
+            on e.contract_oid = c.contract_oid
 ),
 
 employment_cycle_dates as (
@@ -95,7 +95,7 @@ final as (
         ecd.last_cycle_start_date,
         ecd.last_cycle_end_date,
         ecd.starter_cycle_start_date,
-        ec.starter_cycle_end_date,
+        ecd.starter_cycle_end_date,
         ecd.leaver_cycle_start_date,
         ecd.leaver_cycle_end_date,
         e.registered_by_icp_date,
