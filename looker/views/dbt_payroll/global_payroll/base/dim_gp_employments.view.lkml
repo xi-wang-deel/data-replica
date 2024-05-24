@@ -4,11 +4,6 @@ view: dim_gp_employments {
     -- if prod -- analytics.dbt_payroll.dim_gp_employments
     ;;
 
-  dimension: actual_contract_status {
-    type: string
-    sql: ${TABLE}."ACTUAL_CONTRACT_STATUS" ;;
-  }
-
   dimension: admin_link_to_contract {
     type: string
     sql: ${TABLE}."ADMIN_LINK_TO_CONTRACT" ;;
