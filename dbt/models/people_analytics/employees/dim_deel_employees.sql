@@ -123,7 +123,7 @@ active_employments as (
         et.amended_items
     from
         {{ ref('stg_deel_employment__employees') }} as e
-        left join {{ ref('stg_deel_employment__employments') }} as emp
+        left join {{ ref('int_deel_employment_enriched') }} as emp
             on e.employee_id = emp.employee_id
         left join {{ ref('stg_deel_employment__employment_terms') }} as et
             on emp.employment_id = et.employment_id
