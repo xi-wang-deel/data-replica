@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: contract_movements_monthly
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N      
+
+      This table shows the daily movements between contracts types and the effect on revenue.
+
+    columns:
+      - name: unique_key
+        description: "Unique id"
+        tests:
+          - unique
+          - not_null
+
+      - name: activation_month
+        description: |
+          {{ doc("contract_movements__activation_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: num_converted_contracts_to_ic
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_ic") }}
+
+      - name: num_converted_contracts_to_shield
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_shield") }}
+
+      - name: num_converted_contracts_to_eor
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_eor") }}
+
+      - name: num_converted_contracts_to_gp
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_gp") }}
+
+      - name: num_converted_contracts_to_hris
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_hris") }}
+
+      - name: num_converted_contracts_to_peo
+        description: |
+          {{ doc("contract_movements__num_converted_contracts_to_peo") }}
+
+      - name: avg_monthly_revenue_change_usd
+        description: |
+          {{ doc("contract_movements__avg_monthly_revenue_change_usd") }}
+
+      - name: total_revenue_change_usd
+        description: |
+          {{ doc("contract_movements__total_revenue_change_usd") }}
+
+      - name: avg_days_to_reactivate
+        description: |
+          {{ doc("contract_movements__avg_days_to_reactivate") }}
+
+      - name: active_contract_count
+        description: |
+          {{ doc("contract_movements__active_contract_count") }}
+
+      - name: avg_active_duration
+        description: |
+          {{ doc("contract_movements__avg_active_duration") }}

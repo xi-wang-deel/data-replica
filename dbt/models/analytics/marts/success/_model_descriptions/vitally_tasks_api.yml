@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: vitally_tasks_api
+    description: |
+      Data Owner: CS Analytics Engineering      
+
+      DEV Owner: N/A
+
+      This model is for presenting the vitally task data in the analytics database.
+
+    columns:
+      - name: task_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__task_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: project_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__project_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__account_id") }}
+
+      - name: task_category_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__category_id") }}
+
+      - name: task_assignee_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__assigned_to") }}
+
+      - name: task_assignee_email
+        description: |
+          {{ doc("stg_vitally_deel_admins__email") }}
+
+      - name: task_vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_tasks__vitally_link") }}
+
+      - name: task_name
+        description: |
+          {{ doc("stg_vitally_deel_tasks__name") }}
+
+      - name: task_category_name
+        description: |
+          {{ doc("stg_vitally_deel_category__name") }}
+
+      - name: task_description
+        description: |
+          {{ doc("stg_vitally_deel_tasks__description") }}
+
+      - name: project_name
+        description: |
+          {{ doc("stg_vitally_deel_tasks__project_name") }}
+
+      - name: is_task_completed
+        description: |
+          {{ doc("stg_vitally_deel_tasks__is_task_completed") }}
+
+      - name: is_task_late
+        description: |
+          {{ doc("stg_vitally_deel_tasks__is_task_late") }}
+
+      - name: is_task_overdue
+        description: |
+          {{ doc("stg_vitally_deel_tasks__is_task_overdue") }}
+
+      - name: is_task_missing_due_date
+        description: |
+          {{ doc("stg_vitally_deel_tasks__is_task_missing_due_date") }}
+
+      - name: is_task_open
+        description: |
+          {{ doc("stg_vitally_deel_tasks__is_task_open") }}
+
+      - name: task_due_date
+        description: |
+          {{ doc("stg_vitally_deel_tasks__due_date") }}
+
+      - name: task_completed_date
+        description: |
+          {{ doc("stg_vitally_deel_tasks__completed_date") }}
+
+      - name: task_created_at
+        description: |
+          {{ doc("stg_vitally_deel_tasks__created_at") }}
+
+      - name: task_completed_at
+        description: |
+          {{ doc("stg_vitally_deel_tasks__completed_at") }}
+
+      - name: task_tags
+        description: |
+          {{ doc("stg_vitally_deel_tasks__tags") }}

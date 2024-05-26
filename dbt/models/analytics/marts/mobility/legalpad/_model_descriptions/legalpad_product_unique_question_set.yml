@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: legalpad_product_unique_question_set
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner:
+
+      This model is for storing a unique set of questions for each visa in the LP product.
+
+    columns:
+      - name: unique_id
+        tests:
+          - unique
+          - not_null

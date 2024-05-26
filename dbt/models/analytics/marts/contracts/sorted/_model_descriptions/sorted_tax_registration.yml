@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: sorted_tax_registration
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      This model is for storing the Sorted tax registration forms.
+
+    columns:
+      - name: tax_registration_id
+        description: |
+          {{ doc("sorted_public__tax_registration_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: confirmation_document_id
+        description: |
+          {{ doc("sorted_public__confirmation_document_id") }}
+
+      - name: business_id
+        description: |
+          {{ doc("sorted_public__business_id") }}
+
+      - name: sent_with_sorted
+        description: |
+          {{ doc("sorted_public__sent_with_sorted") }}
+
+      - name: started_submission_process
+        description: |
+          {{ doc("sorted_public__started_submission_process") }}
+
+      - name: is_correction
+        description: |
+          {{ doc("sorted_public__is_correction") }}
+
+      - name: approval_receive_date
+        description: |
+          {{ doc("sorted_public__approval_receive_date") }}
+
+      - name: reported_date
+        description: |
+          {{ doc("sorted_public__reported_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("sorted_public__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("sorted_public__updated_at") }}
+
+      - name: pages_validity
+        description: |
+          {{ doc("sorted_public__pages_validity") }}
+
+      - name: data
+        description: |
+          {{ doc("sorted_public__data") }}

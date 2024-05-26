@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: fact_daily_digest_content
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+      
+      Table that contains the breakdown of the daily digest emails snet to our clients
+      
+    columns:
+      - name: email_id
+        description: |
+          {{ doc("fact_daily_digest_content__email_id") }}
+
+      - name: email_content
+        description: |
+          {{ doc("fact_daily_digest_content__email_content") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("fact_daily_digest_content__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: value_number
+        description: |
+          {{ doc("fact_daily_digest_content__value_number") }}

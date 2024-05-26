@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: fact_eor_deposit_refunds
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about deposit refunds. This info can be also found in invoices table where invoice type = 'REFUND_STATEMENT'.
+    columns:
+      - name: deposit_refund_id
+        description: "Unique ID of a deposit refund."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: refund_invoice_id
+        description: "ID of a refund invoice."
+
+      - name: client_method_id
+        description: "Refund method ID selected by a client."
+
+      - name: amount
+        description: "Amount of a refund in local currency - only for confirmed refunds."
+
+      - name: total
+        description: "Total amount of a refund in local currency."
+
+      - name: is_refunded_off_platform
+        description: "T/F"
+
+      - name: confirmed_at
+        description: "Timestamp when refund was confirmed."
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."

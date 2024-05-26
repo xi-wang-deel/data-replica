@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: dim_looker_users
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+      This model is designed to output a row per use in our Looker. 
+
+      Transformations are performed to include the highest priced role for each user. In addition, we source user metadata from the Deel Org Chart dataset.
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("stg_looker_deel_users__user_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_email
+        description: |
+          {{ doc("stg_looker_deel_users__email") }}
+      - name: user_name
+        description: "Name for the Looker user - pulled from internal Deel Org Chart dataset"
+
+      - name: user_job_title
+        description: "Job title for the Looker user - pulled from internal Deel Org Chart dataset"
+
+      - name: user_department
+        description: "Deel department for the Looker user - pulled from internal Deel Org Chart dataset"
+
+      - name: manager_email
+        description: "Manager email for the Looker user - pulled from internal Deel Org Chart dataset"
+
+      - name: manager_name
+        description: "Manager name for the Looker user - pulled from internal Deel Org Chart dataset"
+
+      - name: highest_value_role_name
+        description: |
+          {{ doc("int_looker_user_role_price__highest_value_role_name") }}
+      - name: highest_value_role_price
+        description: |
+          {{ doc("int_looker_user_role_price__highest_value_role_price") }}
+      - name: is_embedded_user
+        description: |
+          {{ doc("stg_looker_deel__user_credential_embed__is_embedded_user") }}
+      - name: is_disabled
+        description: |
+          {{ doc("stg_looker_deel_users__is_disabled") }}
+      - name: is_presumed_looker_employee
+        description: |
+          {{ doc("stg_looker_deel_users__is_presumed_looker_employee") }}
+      - name: is_verified_looker_employee
+        description: |
+          {{ doc("stg_looker_deel_users__is_verified_looker_employee") }}
+      - name: max_login_at
+        description: |
+          {{ doc("stg_looker_deel_users__max_login_at") }}

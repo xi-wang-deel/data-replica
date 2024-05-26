@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: deel_mobility_visas
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2     
+
+      This model is for storing Mobility Visa information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visas__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: applicant_id
+        description: id for the visa applicant
+
+      - name: type_id
+        description: "id for the visa type, it is used to join to a different table and get the actual type"
+
+      - name: contract_id
+        description: "id for the contract related to the visa"
+
+      - name: visa_type
+        description: "type of visa depending on the immigration requirements of the country/applicant"
+
+      - name: expiration_date
+        description: "the date the visa will expire and a new one must be processed"
+
+      - name: is_sponsored_by_deel
+        description: "whether the visa was sponsored by Deel or by the employee/client"
+
+      - name: applicant_id
+        description: "id for the visa applicant"
+
+      - name: created_at
+        description: "date the visa is created"
+
+      - name: updated_at
+        description: "date the visa was last updated"

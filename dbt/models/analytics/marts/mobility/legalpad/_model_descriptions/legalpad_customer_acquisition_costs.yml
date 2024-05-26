@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: legalpad_customer_acquisition_costs
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: Elijah Evans
+
+      This model is for storing Legalpad customer acquisition cost data. It includes cost per lead, cost per opp, and cost per deal.
+
+    columns:
+      - name: cac_surrogate_key
+        description: |
+          {{ doc("cac_surrogate_key_lp") }}
+        tests:
+          - unique
+          - not_null

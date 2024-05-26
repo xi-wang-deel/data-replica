@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: fact_eor_compliance_documents
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about all required compliance documents per EOR contract and info if it was delivered and review status.
+    columns:
+      - name: unique_key
+        description: "Unique composite key."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: employee_profile_id
+        description: "Employee profile ID."
+
+      - name: contract_requirement_id
+        description: "Contract requirement ID."
+
+      - name: title
+        description: "Document title."
+
+      - name: country
+        description: "Country in which document is required. If null then it's required in all countries."
+
+      - name: legal_status
+        description: "Legal status of a document."
+
+      - name: description
+        description: "Description of a document."
+
+      - name: type
+        description: "Document type."
+
+      - name: is_optional
+        description: "Flag if it's optional."
+
+      - name: template
+        description: "Template name."
+
+      - name: state
+        description: "State in which document is required - applicable for US, AU and CA."
+
+      - name: is_required_for_payroll
+        description: "Is this document required for payroll?"
+
+      - name: is_required_in_30_days
+        description: "Is this document required within 30 days?"
+
+      - name: is_obsolete
+        description: "Is this document obsolete?"
+
+      - name: exclude_for_global_payroll
+        description: "Is it excluded from global payroll?"
+
+      - name: pages
+        description: "Number of pages."
+
+      - name: file_name
+        description: "File name of a document."
+
+      - name: file_created_at
+        description: "Timestamp when uploaded file was created."
+
+      - name: file_updated_at
+        description: "Timestamp when uploaded file was updated."
+
+      - name: file_rejection_reason
+        description: "Rejection reason of a file - if applicable."
+
+      - name: file_approved_at
+        description: "Timestamp when an uploaded file was approved."
+
+      - name: file_status
+        description: "Status of an uploaded file."
+
+      - name: file_document_type
+        description: "Type of a document."
+
+      - name: file_id
+        description: "File ID."
+
+      - name: is_delivered
+        description: "Is file delivered?"
+
+      - name: is_submitted_on_platform
+        description: whether the compliance was submitted on the Deel app as opposed to uploaded manually

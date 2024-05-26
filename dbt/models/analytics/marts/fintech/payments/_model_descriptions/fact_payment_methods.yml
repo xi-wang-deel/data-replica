@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: fact_payment_methods
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      Table of all payment methods added by a client.
+
+    columns:
+      - name: method_id
+        description: |
+          {{ doc("stg_deel_public__payment_methods__method_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__payment_methods__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__payment_methods__organization_id") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__payment_methods__payment_method") }}
+
+      - name: verification_status
+        description: |
+          {{ doc("stg_deel_public__payment_methods__verification_status") }}
+
+      - name: verify_attempts
+        description: |
+          {{ doc("stg_deel_public__payment_methods__verify_attempts") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_public__payment_methods__is_active") }}
+
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_public__payment_methods__is_default") }}
+
+      - name: is_cross_border
+        description: |
+          {{ doc("stg_deel_public__payment_methods__is_cross_border") }}
+
+      - name: refreshed_at
+        description: |
+          {{ doc("stg_deel_public__payment_methods__refreshed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__payment_methods__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__payment_methods__updated_at") }}

@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: fact_eor_benefit_revenues
+    description: |
+      Owner: Piotr Rosiak
+
+      Table contains details around one revenue stream - eor benefits admin (pension and health benefits).
+      Fact_revenues table contains only high level info about all revenue streams, but sometimes it's required to go deeper
+      and analyse pension / healtf benefits separately, apart from that with a split into client countries / comployment countries /
+      job titles and different dimensions.
+    columns:
+      - name: transaction_id
+        description: 'Technical ID representing transaction ID from fact_transactions table'
+
+      - name: invoice_id
+        description: 'Technical ID representing invoice ID from fact_invoices table'
+
+      - name: contract_id
+        description: 'Technical ID representing contract ID (numerical value) from fact_contracts table'
+
+      - name: contract_oid
+        description: 'Technical OID representing contract OID (text value) from fact_contracts table'
+
+      - name: invoice_created_at
+        description: 'The date when invoice was created'
+
+      - name: invoice_issued_at
+        description: 'The date when invoice was issued'
+
+      - name: invoice_paid_at
+        description: 'The date when client clicked paid in our app. Its not the moment we get money!'
+
+      - name: client_name
+        description: 'Name of the client'
+
+      - name: client_email
+        description: 'Email of the client'
+
+      - name: client_country
+        description: ''
+
+      - name: job_title
+        description: '{{ doc("stg_deel_public_eor__eor_sow_job_title") }}'
+
+      - name: employee_legal_name
+        description: '{{ doc("stg_deel_public_eor__eor_sow_employee_legal_name") }}'
+
+      - name: employee_email
+        description: '{{ doc("stg_deel_public_eor__eor_sow_employee_email") }}'
+
+      - name: employment_type
+        description: ''
+
+      - name: employment_country
+        description: ''
+
+      - name: invoice_currency
+        description: ''
+
+      - name: contract_currency
+        description: ''
+
+      - name: fx_rate
+        description: ''
+
+      - name: health_benefit_usd
+        description: ''
+
+      - name: health_fee_usd
+        description: ''
+
+      - name: pension_fee_usd
+        description: ''
+
+      - name: total_eor_grid_revenue
+        description: ''

@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_team_profiles
+    description: |
+      Owner: Analytics Engineering
+      TBD
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null

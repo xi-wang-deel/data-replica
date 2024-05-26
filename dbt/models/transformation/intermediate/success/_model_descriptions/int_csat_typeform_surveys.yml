@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: int_csat_typeform_surveys
+    description: |
+      Data Owner: CS Analytics Engineering      
+            
+      This model is for creating a PIVOT table for our typeform surveys.  A row in this model represents a single survey submission. 
+
+      This data is then used to create events in Vitally. This structure is needed to populate events with survey information as well as all question/answer combination on a single row.
+    columns:
+      - name: survey_id
+        description: |
+          {{ doc("int_csat_typeform_surveys__survey_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_id") }}
+
+      - name: profile_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_email") }}
+
+      - name: obm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__obm_email") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__csm_email") }}
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_type") }}
+
+      - name: survey_score
+        description: |
+          {{ doc("int_csat_typeform_surveys__survey_score") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: survey_score_numeric
+        description: |
+          {{ doc("int_csat_typeform_surveys__survey_score_numeric") }}
+
+      - name: question1
+        description: |
+          {{ doc("int_csat_typeform_surveys__question1") }}
+
+      - name: answer1
+        description: |
+          {{ doc("int_csat_typeform_surveys__answer1") }}
+
+      - name: question2
+        description: |
+          {{ doc("int_csat_typeform_surveys__question2") }}
+
+      - name: answer2
+        description: |
+          {{ doc("int_csat_typeform_surveys__answer2") }}
+
+      - name: question3
+        description: |
+          {{ doc("int_csat_typeform_surveys__question3") }}
+
+      - name: answer3
+        description: |
+          {{ doc("int_csat_typeform_surveys__answer3") }}
+
+      - name: question4
+        description: |
+          {{ doc("int_csat_typeform_surveys__question4") }}
+
+      - name: answer4
+        description: |
+          {{ doc("int_csat_typeform_surveys__answer4") }}
+
+      - name: question5
+        description: |
+          {{ doc("int_csat_typeform_surveys__question5") }}
+
+      - name: answer5
+        description: |
+          {{ doc("int_csat_typeform_surveys__answer5") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__submitted_at") }}

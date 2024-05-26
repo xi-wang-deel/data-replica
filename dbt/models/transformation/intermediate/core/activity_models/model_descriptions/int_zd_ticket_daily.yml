@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_zd_ticket_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model is a daily log of Zendesk tickets created at the granularity of date / ticket id
+
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

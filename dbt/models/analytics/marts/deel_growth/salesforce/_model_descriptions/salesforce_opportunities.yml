@@ -1,0 +1,165 @@
+version: 2
+
+models:
+  - name: salesforce_opportunities
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+      Slack Channel ID: C04SEHYPA85
+
+      This model holds info about opportunities created in Salesforce. Note: Opportunity owner and SDR owner fields 
+      are based on the creation time of the opportunity. Those fields are described by the names,
+      not documented specifically here
+
+    columns:
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+      - name: opportunity_close_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+
+      - name: opportunity_is_won
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_won") }}
+
+      - name: is_no_show
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_no_show") }}
+
+      - name: opportunity_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
+
+      - name: opportunity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+
+      - name: stage_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+
+      - name: lost_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
+
+      - name: lost_sub_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }}
+
+      - name: loss_stage
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__loss_stage") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("salesforce_opportunities__partner_lead_source") }}
+
+      - name: order_form
+        description: |
+          {{ doc("salesforce_opportunities__order_form") }}
+
+      - name: opportunity_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
+
+      - name: opportunity_lead_source_category
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source_category") }}
+
+      - name: total_arr_forecast
+        description: |
+          {{ doc("salesforce_opportunities__total_arr_forecast") }}
+
+      - name: open_pipeline
+        description: |
+          {{ doc("salesforce_opportunities__open_pipeline") }}
+
+      - name: closed_won_arr_forecast
+        description: |
+          {{ doc("salesforce_opportunities__closed_won_arr_forecast") }}
+
+      - name: closed_lost_arr_forecast
+        description: |
+          {{ doc("salesforce_opportunities__closed_lost_arr_forecast") }}
+
+      - name: num_expected_ic
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }}
+
+      - name: num_expected_eor
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }}
+
+      - name: opportunity_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
+
+      - name: first_demo_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__first_demo_date") }}
+
+      - name: closed_won_date
+        description: |
+          For Closed Won opportunities: {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}, null 
+          for others
+
+      - name: qualified_meeting_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__qualified_meeting_date") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+      - name: opportunity_revenue_usd
+        description: |
+          {{ doc("int_salesforce_opportunity_revenue__opportunity_revenue_usd") }}
+
+      - name: opportunity_owner_id_opportunity_creation
+        description: |
+          {{ doc("salesforce_opportunities__opportunity_owner_id_opportunity_creation") }}
+
+      - name: opportunity_main_contact_id_opportunity_creation
+        description: |
+          {{ doc("salesforce_opportunities__opportunity_main_contact_id_opportunity_creation") }}
+
+      - name: opportunity_sdr_owner_id_opportunity_creation
+        description: |
+          {{ doc("salesforce_opportunities__opportunity_sdr_owner_id_opportunity_creation") }}
+
+      - name: first_invoice_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}
+
+      - name: ai_notes_closed_lost_reason_category
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_closed_lost_reason_category") }}  
+
+      - name: ai_notes_closed_lost_summary
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_closed_lost_summary") }}  
+
+      - name: ai_notes_competitor
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_competitor") }}  
+
+      - name: ai_notes_pricing_specifics
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_pricing_specifics") }}  
+
+      - name: prospects_pain_points
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_prospects_pain_points") }}  
+
+      - name: ai_notes_existing_systems
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_existing_systems") }}

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: payout_packages
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: ...
+
+      This model is for surfacing the payout packages data in the Analytics database. 
+      This dataset is used to power the Looker payout packages explore.
+
+    columns:
+      - name: payout_package_id
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reference
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__reference") }}
+
+      - name: package_name
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__name") }}
+
+      - name: is_ocp
+        description: |
+          Custom boolean field. True if name has "OCP" substring.
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__updated_at") }}

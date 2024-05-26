@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: eor_contract_templates
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing data on EOR contract templates created via the Template Manager
+
+    columns:
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__template_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: deel_entity_id
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_employee_agreement_template_details__deel_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__organization_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__country_code") }}
+
+      - name: is_auto_send_out_enabled
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_employee_agreement_template_details__is_auto_send_out_enabled") }}
+
+      - name: is_bilingual
+        description: |
+          {{ doc("eor_contract_templates__is_bilingual") }}
+
+      - name: language
+        description: |
+          {{ doc("eor_contract_templates__language") }}
+
+      - name: legal_owner_name
+        description: |
+          {{ doc("eor_contract_templates__legal_owner_name") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("eor_contract_templates__organization_name") }}
+
+      - name: region_name
+        description: |
+          {{ doc("eor_contract_templates__region_name") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__status") }}
+
+      - name: template_name
+        description: |
+          {{ doc("eor_contract_templates__template_name") }}
+
+      - name: template_type
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__name") }}

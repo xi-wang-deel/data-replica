@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dbt_monitoring_alerts
+    description: |
+      Owner: Petter Premberg
+      This model generates daily alerts when the runtime of a model is more than 5 standard
+      deviations higher than the mean of the last 14 days. This can be used to send alerts via
+      Slack / email to highlight that the team responsible for the model should investigate and
+      possibly optimise it
+    columns:
+      - name: run_date
+        description: |
+          {{ doc("dbt_monitoring_alerts__run_date") }}
+          - not_null
+      - name: model
+        description: |
+          {{ doc("fact_dbt_model_executions__model") }}
+      - name: avg_execution_time_secs
+        description: |
+          {{ doc("dbt_monitoring_alerts__avg_execution_time_secs") }}
+      - name: avg_execution_time_secs_last_14d
+        description: |
+          {{ doc("dbt_monitoring_alerts__avg_execution_time_secs_last_14d") }}
+      - name: stddev_execution_time_secs_last_14d
+        description: |
+          {{ doc("dbt_monitoring_alerts__stddev_execution_time_secs_last_14d") }}
+      - name: daily_diff_secs
+        description: |
+          {{ doc("dbt_monitoring_alerts__daily_diff_secs") }}
+      - name: daily_diff_stddevs
+        description: |
+          {{ doc("dbt_monitoring_alerts__daily_diff_stddevs") }}

@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_cs_assignments_monthly
+    description: |
+      Data Owner: CS Analytics Engineering
+
+      This model will take Salesforce assigment history by day and aggregate to create a monthly assignments table for both OBM and CSMs.
+
+      For the monthly aggregation, we take the most frequently assigned CSM / OBM comination and utilize this for the month. In months where we see multiple assignments, we flag this for later deletion in reporting.
+    columns:
+      - name: unique_key
+        description: "Primary Key"
+        tests:
+          - unique
+          - not_null

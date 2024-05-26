@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: int_jira_deel__events_history
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: Intermediate Table to track key fields historical changes validity in JIRA and the user that triggered the update. Usecase: monitor and optimize the handling time, response time for resolving JIRA issues within a team by analyzing historical events recorded in the JIRA system to identify patterns and bottlenecks in the workflow.
+
+    columns:
+      - name: unique_pk_id
+        description: |
+          {{ doc("base_jira_deel_field_history__unique_pk_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_jira_deel_events_history__event_category") }}
+
+      - name: author_name
+        description: |
+          {{ doc("int_jira_deel_events_history__author_name") }}
+
+      - name: event_starting_name
+        description: |
+          {{ doc("int_jira_deel_events_history__event_starting_name") }}
+
+      - name: event_starting_value_raw
+        description: |
+          {{ doc("jira_deel_issue_field_history__value") }}
+
+      - name: event_starting_value_name
+        description: |
+          {{ doc("int_jira_deel_events_history__event_starting_value_name") }}
+
+      - name: event_ending_name
+        description: |
+          {{ doc("int_jira_deel_events_history__event_ending_name") }}
+
+      - name: event_ending_value_raw
+        description: |
+          {{ doc("int_jira_deel_events_history__event_ending_value_raw") }}
+
+      - name: event_ending_value_name
+        description: |
+          {{ doc("int_jira_deel_events_history__event_ending_value_name") }}
+
+      - name: event_status
+        description: |
+          {{ doc("int_jira_deel_events_history__event_status") }}
+
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status_category__name") }}
+
+      - name: event_assignee
+        description: |
+          {{ doc("int_jira_deel_events_history__event_assignee") }}
+
+      - name: event_category_activity_sequence_order_asc
+        description: |
+          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_asc") }}
+
+      - name: event_category_activity_sequence_order_desc
+        description: |
+          {{ doc("int_jira_deel_events_history__event_category_activity_sequence_order_desc") }}
+
+      - name: is_event_category_first_activity
+        description: |
+          {{ doc("int_jira_deel_events_history__is_event_category_first_activity") }}
+
+      - name: is_event_category_last_activity
+        description: |
+          {{ doc("int_jira_deel_events_history__is_event_category_last_activity") }}
+
+      - name: event_started_at
+        description: |
+          {{ doc("int_jira_deel_events_history__event_started_at") }}
+
+      - name: event_ended_at
+        description: |
+          {{ doc("int_jira_deel_events_history__event_ended_at") }}
+
+      - name: response_time_at
+        description: |
+          {{ doc("int_jira_deel_events_history__response_time_at") }}
+
+      - name: event_duration_in_seconds
+        description: |
+          {{ doc("int_jira_deel_events_history__event_duration_in_seconds") }}
+
+      - name: response_time_in_seconds
+        description: |
+          {{ doc("int_jira_deel_events_history__response_time_in_seconds") }}

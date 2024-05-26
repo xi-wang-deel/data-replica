@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: fact_eor_employee_onboarding_logs
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains data logs from new employee manager (onboardings). Each record contains previous and next statuses as well as rrelated dimensions such as timestamp, step duration and actioner email.
+
+      Logs are available after August 28th 2022. Actioner info is available after September 15th 2022.
+    columns:
+      - name: unique_key
+        description: "Unique composite key."
+        tests:
+        - unique
+        - not_null
+
+      - name: onboarding_flow_id
+        description: "Onboarding ID. Can be joined to fact_eor_employee_onboarding_flows as many to one relationship."
+        tests:
+        - not_null
+
+      - name: previous_status
+        description: "Previous status name."
+
+      - name: previous_id
+        description: "Previous status ID."
+
+      - name: previous_status_timestamp
+        description: "Timestamp when previous status was set. Can be considered as start date for current status change."
+
+      - name: next_status
+        description: "Next status name."
+
+      - name: next_id
+        description: "Next status ID."
+
+      - name: next_status_timestamp
+        description: "Timestamp when previous status was set. Can be considered as start date for current status change."
+
+      - name: actioner_user_id
+        description: "User ID of a person who triggered a status change. Can be joind to users table."
+
+      - name: actioner_email
+        description: "Email of a person who triggered a status change."
+
+      - name: duration_in_minutes
+        description: "Step duration in minutes - calculated as difference between next_status_timestamp and previous_status_timestamp."
+
+      - name: duration_in_hours
+        description: "Step duration in hours - calculated as difference between next_status_timestamp and previous_status_timestamp."
+
+      - name: event_name
+        description: "Generic name of an event (change of statuses)."
+
+      - name: is_most_recent_event_type
+        description: "Flag that indicates if each event is the most recent one from all events of the same kind."
+
+      - name: first_escalation_event_id
+        description: "ID indicating the first event in which the onboarding flow was escalated from GSC to HRX for this particular status (the previous_id).
+                      Can be used to join on eor_employee_onboarding_escalations. Originates as a profile_note_id in stg_deel_admin__profile_notes."
+
+      - name: first_escalation_reporter_email
+        description: "Reporter email of the first event in which the onboarding flow was escalated from GSC to HRX for this particular status (the previous_id)."
+
+      - name: has_escalation
+        description: "Indicates whether the onboarding flow has been escalated from GSC to HRX for this particular status (the previous_id)."
+
+      - name: first_escalation_timestamp
+        description: "Timestamp of the first time the status was escalated."
+
+      - name: last_return_timestamp
+        description: "Return (de-escalation) timestamp of the last time the status was escalated."
+
+      - name: duration_escalated_in_minutes
+        description: "Number of minutes in which the status was escalated. 
+        In cases where the status was escalated multiple times, this excludes the blank time between escalations. 
+        If last escalation has not yet been returned nor resolved, continues counting minutes until the current datetime."

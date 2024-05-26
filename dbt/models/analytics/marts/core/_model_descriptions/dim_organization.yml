@@ -1,0 +1,751 @@
+version: 2
+
+models:
+  - name: dim_organization
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering Team
+      Slack Channel ID: C053J8H89K2
+
+      Table with dimensions for the Deel organizations. Organizations can have multiple entities.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: creator_profile_id
+        description: |
+          {{ doc("deel_public_organization__creatorid") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: csm_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__csm_id") }}
+
+      - name: sf_onboarding_manager_id
+        description: |
+          sf_onboarding_manager_id
+
+      - name: sf_main_poc_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_main_poc_contact_id") }}
+
+      - name: poc_profile_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__poc_profile_id") }}
+
+      - name: organization_payment_terms_id
+        description: ""
+
+      - name: name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: legal_company_name
+        description: |
+          {{ doc("deel_public_organization__extractedlegalcompanyname") }}
+
+      - name: legal_company_name_clean
+        description: |
+          {{ doc("int_golden_deel__legal_company_name_clean") }}
+
+      - name: domain
+        description: |
+          {{ doc("deel_public_organization__extracteddomain") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_organization__type") }}
+
+      - name: organization_admin_emails
+        description: ""
+
+      - name: team_manager_emails
+        description: ""
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_type
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_type") }}
+
+      - name: website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_website") }}
+
+      - name: billing_country_code
+        description: |
+          {{ doc("base_salesforce_deel_accounts__billing_country_code") }}
+
+      - name: legal_entity_country_code
+        description: |
+          {{ doc("base_organization__legal_entity_country_code") }}
+
+      - name: legal_entity_province
+        description: |
+          {{ doc("base_organization__legal_entity_province") }}
+
+      - name: legal_entity_city
+        description: |
+          {{ doc("base_organization__legal_entity_city") }}
+
+      - name: account_source
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_source") }}
+
+      - name: company_segment
+        description: "Segment of the organization - enterprise, SMB, etc"
+
+      - name: company_size_segment
+        description: "Company FTE size. Data coming from Salesforce"
+        tests:
+          - accepted_values:
+              values:
+                [
+                  "1. Lower SMB: 1-50",
+                  "2. Upper SMB: 51-200",
+                  "3. MM: 201-2000",
+                  "4. Ent: 2000+",
+                  "No SF Data",
+                ]
+              config:
+                severity: warn
+
+      - name: account_csm_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
+
+      - name: csm_journey
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_journey") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: account_owner
+        description: "Name of the account's owner at Deel"
+
+      - name: account_owner_email
+        description: "Email of the accounts owner at Deel"
+
+      - name: sf_onboarding_manager_name
+        description: "Name of the on-boarding manager of the organization"
+
+      - name: csm
+        description: "User name of the CSM agent/team"
+
+      - name: csm_email
+        description: "Email of the CSM agent/team"
+
+      - name: alliance_account_name
+        description: "Name of the alliance"
+
+      - name: alliance_manager
+        description: "Name of the Alliance manager"
+
+      - name: financial_poc_full_name
+        description: "Name of the financial point of contact for the organization, pulled from admin / deel_public.organizations table"
+
+      - name: financial_poc_email
+        description: "Email of the financial point of contact for the organization, pulled from admin / deel_public.organizations table"
+
+      - name: poc_first_name
+        description: ""
+
+      - name: poc_last_name
+        description: ""
+
+      - name: poc_email
+        description: ""
+
+      - name: poc_phone_number
+        description: ""
+
+      - name: credit_control_email
+        description: ""
+
+      - name: cs_customer_tier
+        description: "Current tier value entered on salesforce"
+
+      - name: main_poc_territory
+        description: "Territory for main point of contact at organization"
+
+      - name: sf_onboarding_status
+        description: ""
+
+      - name: is_trading_company
+        description: |
+          {{ doc("dim_organization__is_trading_company") }}
+
+      - name: is_daily_digest_active
+        description: |
+          {{ doc("dim_organization__is_daily_digest_active") }}
+
+      - name: engage_billing_status
+        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
+
+      - name: sf_stage
+        description: ""
+
+      - name: csm_journey
+        description: |
+          {{ doc("base_organization__csm_journey") }}
+
+      - name: netx_description
+        description: |
+          {{ doc("deel_public_organization_payment_terms__description") }}
+
+      - name: netx_type
+        description: |
+          {{ doc("deel_public_organization_payment_terms__type") }}
+
+      - name: netx_status
+        description: |
+          {{ doc("deel_public_organization_payment_terms__status") }}
+
+      - name: marketing_channel_first
+        description: "From which Marketing channel we touched the organization first"
+
+      - name: marketing_channel_last
+        description: "From which Marketing channel we touched the organization last"
+
+      - name: marketing_campaign_first
+        description: "Id/Name of the first Marketing campaign which was responsible for acquiring the organization"
+
+      - name: marketing_campaign_last
+        description: "Id/Name of the last Marketing campaign which was responsible for acquiring the organization"
+
+      - name: marketing_ad_first
+        description: "Id/Name of the first Marketing ad which was responsible for acquiring the organization"
+
+      - name: marketing_ad_last
+        description: "Id/Name of the last Marketing ad which was responsible for acquiring the organization"
+
+      - name: partner_ref_code
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_ref_code") }}
+
+      - name: count_entities
+        description: |
+          {{ doc("base_organization__count_entities") }}
+
+      - name: count_eor_overdue_invoices
+        description: |
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}
+
+      - name: total_eor_overdue_invoices_amount
+        description: |
+          {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}
+
+      - name: org_age_in_months
+        description: "The age of the organization in months based on current_date and first_payment_date_including_deposits"
+
+      - name: average_ticket_sentiment
+        description: |
+          {{ doc("base_organization__average_ticket_sentiment") }}
+
+      - name: churn_predicted_probability
+        description: |
+          {{ doc("machine_learning_deel__org_churn_prediction_churn_predicted_probability") }}
+
+      - name: payment_settings_late_payment_fee
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__late_payment_fee") }}
+
+      - name: count_total_contracts_active
+        description: |
+          {{ doc("dim_organization__count_total_contracts_active") }}
+
+      - name: count_eor_contracts_active
+        description: |
+          {{ doc("dim_organization__count_eor_contracts_active") }}
+
+      - name: count_milestone_contracts_active
+        description: |
+          {{ doc("dim_organization__count_milestone_contracts_active") }}
+
+      - name: count_hourly_eor_contracts_active
+        description: |
+          {{ doc("dim_organization__count_hourly_eor_contracts_active") }}
+
+      - name: count_countries_five_eor
+        description: |
+          {{ doc("dim_organization__count_countries_five_eor") }}
+
+      - name: count_countries_three_eor
+        description: |
+          {{ doc("dim_organization__count_countries_three_eor") }}
+
+      - name: ever_had_integration
+        description: "True if organization has ever 1+ integrations, but it could be deleted."
+
+      - name: ever_had_active_integration
+        description: "True if organization has ever 1+ activated integrations, but it could be deleted."
+
+      - name: is_using_api
+        description: "True if organization uses API."
+
+      - name: engage_billing_status
+        description: "billing status for the deel engage app - active, inactive, not_started"
+
+      - name: latest_revenue_saas_change
+        description: |
+          {{ doc("dim_organization__count_fixed_contracts_active") }}
+
+      - name: count_payg_contracts_active
+        description: |
+          {{ doc("dim_organization__count_payg_contracts_active") }}
+
+      - name: count_shielded_contracts_active
+        description: |
+          {{ doc("dim_organization__count_shielded_contracts_active") }}
+
+      - name: count_gp_contracts_active
+        description: |
+          {{ doc("dim_organization__count_gp_contracts_active") }}
+
+      - name: count_peo_contracts_active
+        description: |
+          {{ doc("dim_organization__count_peo_contracts_active") }}
+
+      - name: count_hris_contracts_active
+        description: |
+          {{ doc("dim_organization__count_hris_contracts_active") }}
+
+      - name: count_total_contracts_active_w_work_visa
+        description: ""
+
+      - name: count_total_contracts_active_w_premium
+        description: |
+          {{ doc("dim_organization__count_total_contracts_active_w_premium") }}
+
+      - name: eor_contracts_count
+        description: "Total number of EOR contracts for the organization"
+
+      - name: noneor_contracts_count
+        description: "Total number of non EOR contracts for the organization - every contract which is not EOR or employee"
+
+      - name: total_contracts_ever
+        description: ""
+
+      - name: total_eor_contracts_ever
+        description: ""
+
+      - name: total_contracts_ever_w_work_visa
+        description: ""
+
+      - name: total_contracts_ever_w_bgc
+        description: ""
+
+      - name: sum_expected_contractors
+        description: "Expected contractors based on Salesforce data for opportunities for this organization"
+
+      - name: sum_expected_shield
+        description: "Expected Shield contracts based on Salesforce data for opportunities for this organization"
+
+      - name: sum_expected_ftes
+        description: "Expected FTEs based on Salesforce data for opportunities for this organization"
+
+      - name: netx_days_until_payment_due
+        description: |
+          {{ doc("base_organization__netx_days_until_payment_due") }}
+
+      - name: account_initial_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_initial_mrr") }}
+
+      - name: sum_mrr
+        description: |
+          {{ doc("dim_organization__mrr") }}
+
+      - name: sum_eor_mrr
+        description: |
+          {{ doc("dim_organization__mrr_eor") }}
+
+      - name: sum_milestone_mrr
+        description: ""
+
+      - name: sum_fixed_mrr
+        description: ""
+
+      - name: sum_payg_mrr
+        description: ""
+
+      - name: sum_other_mrr
+        description: |
+          {{ doc("dim_organization__mrr_other") }}
+
+      - name: sum_mrr_shield
+        description: |
+          {{ doc("dim_organization__mrr_shield") }}
+
+      - name: latest_revenue_saas_change
+        description: |
+          {{ doc("dim_organization__latest_revenue_saas_change") }}
+
+      - name: saas_revenue_in_usd
+        description: ""
+
+      - name: latest_revenue_saas_diff
+        description: ""
+
+      - name: latest_revenue_change
+        description: |
+          {{ doc("dim_organization__latest_revenue_change") }}
+
+      - name: last_month_revenue
+        description: |
+          {{ doc("dim_organization__last_month_revenue") }}
+
+      - name: last_month_revenue_gp
+        description: |
+          {{ doc("dim_organization__last_month_revenue_gp") }}
+
+      - name: last_month_revenue_peo
+        description: |
+          {{ doc("dim_organization__last_month_revenue_peo") }}
+
+      - name: last_month_revenue_saas
+        description: |
+          {{ doc("dim_organization__last_month_revenue_saas") }}
+
+      - name: last_month_revenue_non_saas
+        description: |
+          {{ doc("dim_organization__last_month_revenue_non_saas") }}
+
+      - name: saas_revenue_latest_6months
+        description: "Total saas revenue in past 6 completed months for this organization"
+
+      - name: total_revenue
+        description: |
+          {{ doc("dim_organization__total_revenue") }}
+
+      - name: total_revenue_contractor
+        description: |
+          {{ doc("dim_organization__total_revenue_contractor") }}
+
+      - name: total_revenue_eor
+        description: |
+          {{ doc("dim_organization__total_revenue_eor") }}
+
+      - name: total_revenue_other
+        description: |
+          {{ doc("dim_organization__total_revenue_other") }}
+
+      - name: total_revenue_saas
+        description: |
+          {{ doc("dim_organization__total_revenue_saas") }}
+
+      - name: total_revenue_shield
+        description: |
+          {{ doc("dim_organization__total_revenue_shield") }}
+
+      - name: total_arr
+        description: |
+          {{ doc("dim_organization__total_arr") }}
+
+      - name: total_arr_non_saas
+        description: |
+          {{ doc("dim_organization__total_arr_non_saas") }}
+
+      - name: total_arr_saas
+        description: |
+          {{ doc("dim_organization__total_arr_saas") }}
+
+      - name: is_deel_hr_enabled
+        description: |
+          {{ doc("base_organization__is_deel_hr_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("base_organization__is_global_payroll_enabled") }}
+
+      - name: has_early_invoice_processing
+        description: |
+          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
+
+      - name: eor_early_invoice_enabled_at
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}
+
+      - name: is_ea_redlining_allowed
+        description: ""
+
+      - name: is_ea_review_allowed
+        description: ""
+
+      - name: ea_review_default_value
+        description: ""
+
+      - name: is_offboarding_fee_waived
+        description: |
+          {{ doc("deel_public_organization__offboarding_fee_waived") }}
+
+      - name: is_auto_billing_enabled
+        description: ""
+
+      - name: has_insights_enabled
+        description: |
+          {{ doc("deel_public_organization__has_insights_enabled") }}
+
+      - name: is_organization_churned_vitally
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
+
+      - name: has_integration
+        description: "True if organization currently has 1+ integrations."
+
+      - name: has_active_integration
+        description: "True if organization currently has 1+ activated integrations."
+
+      - name: ever_had_integration
+        description: "True if organization has ever 1+ integrations, but it could be deleted."
+
+      - name: ever_had_active_integration
+        description: "True if organization has ever 1+ activated integrations, but it could be deleted."
+
+      - name: has_api_enabled
+        description: "True if organization has API feature enabled on Platform"
+
+      - name: has_insights_enabled
+        description: "True if organization has Deel Insights feature enabled on Platform"
+
+      - name: is_deel_engage_enabled
+        description: "True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin"
+
+      - name: is_deel_hr_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_hr_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_global_payroll_enabled") }}
+
+      - name: is_deel_peo_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_peo_enabled") }}
+
+      - name: is_deel_shield_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_shield_enabled") }}
+
+      - name: has_product_interest
+        description: |
+          {{ doc("base_organization__has_product_interest") }}
+
+      - name: has_eor_interest
+        description: |
+          {{ doc("base_organization__has_eor_interest") }}
+
+      - name: has_ic_interest
+        description: |
+          {{ doc("base_organization__has_ic_interest") }}
+
+      - name: has_deel_hr_interest
+        description: |
+          {{ doc("base_organization__has_deel_hr_interest") }}
+
+      - name: has_gp_interest
+        description: |
+          {{ doc("base_organization__has_gp_interest") }}
+
+      - name: has_engage_interest
+        description: |
+          {{ doc("base_organization__has_engage_interest") }}
+
+      - name: is_fake_org
+        description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo"
+
+      - name: is_churn
+        description: |
+          {{ doc("base_organization__is_churn") }}
+
+      - name: was_eor_healthcare_ever_offered
+        description: ""
+
+      - name: is_tfour_release
+        description: |
+          {{ doc("base_organization__is_tfour_release") }}
+
+      - name: is_using_api
+        description: |
+          {{ doc("base_organization__is_using_api") }}
+
+      - name: is_eor_early_invoice_enabled
+        description: |
+          {{ doc("deel_public_organization__is_eor_early_invoice_enabled") }}
+
+      - name: eor_early_invoice_currency
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_currency") }}
+
+      - name: engage_apps_active_list
+        description: |
+          {{ doc("base_organization__engage_apps_active_list") }}             
+
+      - name: first_payment_date_including_deposits
+        description: |
+          {{ doc("base_organization__first_payment_date_including_deposits") }}
+
+      - name: first_deposit_date
+        description: |
+          {{ doc("base_organization__first_deposit_date") }}
+
+      - name: first_payment_date
+        description: |
+          {{ doc("base_organization__first_payment_date") }}
+
+      - name: last_payment_date
+        description: |
+          {{ doc("base_organization__last_payment_date") }}
+
+      - name: max_discount_ic_end_at
+        description: |
+          {{ doc("dim_organization__max_discount_ic_end_at") }}
+
+      - name: crediting_window_start_dt
+        description: ""
+
+      - name: min_integration_date
+        description: 'The minimum activated_at for any integration per organisation. Activated_at uses the updated_at when an integration status is "ready". Note, historical data started collection on Nov 21st 2022.'
+
+      - name: last_saas_revenue_date
+        description: |
+          {{ doc("base_organization__last_saas_revenue_date") }}
+
+      - name: max_churn_month
+        description: |
+          {{ doc("base_organization__max_churn_month") }}
+
+      - name: deel_hr_access_status_changed_at
+        description: ""
+
+      - name: first_due_date
+        description: |
+          {{ doc("base_organization__first_due_date") }}
+
+      - name: ea_redlining_enabled_date
+        description: |
+          {{ doc("base_organization__first_due_date") }}
+
+      - name: msa_client_first_signature_timestamp
+        description: |
+          {{ doc("base_organization__msa_client_first_signature_timestamp") }}
+
+      - name: pts_target_first_payment_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__pts_target_first_payment_date") }}
+
+      - name: churn_predicted_at
+        description: |
+          {{ doc("machine_learning_deel__org_churn_prediction_predicted_at") }}
+
+      - name: created_date
+        description: "Timestamp of the creation of the organization in Deel"
+
+      - name: deel_hr_last_enabled_at
+        description: "Timestamp for when Deel HR was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: global_payroll_last_enabled_at
+        description: "Timestamp for when Global Payroll was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: deel_engage_last_enabled_at
+        description: "Timestamp for when Deel Engage was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: deel_peo_last_enabled_at
+        description: "Timestamp for when PEO was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: deel_shield_last_enabled_at
+        description: "Timestamp for when Shield was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: min_not_deleted_integration_installed_at
+        description: "The minimum created_at when deleted_at is null (not deleted) for all integrations per organization"
+
+      - name: min_not_deleted_integration_activated_at
+        description: "The minimum activated_at when deleted_at is null (not deleted) for all integrations per organization"
+
+      - name: max_integration_deleted_at
+        description: "The most recent (maximum) deleted_at for all integrations per organization"
+
+      - name: max_deleted_integration_activated_at
+        description: "The most recent activated_at when deleted_at is not null (deleted) for all integrations per organization"
+
+      - name: insights_enabled_at
+        description: |
+          {{ doc("base_organization__insights_enabled_at") }}
+
+      - name: default_insights_enabled_at
+        description: |
+          {{ doc("base_organization__default_insights_enabled_at") }}
+
+      - name: is_org_equity_enabled
+        description: |
+          {{ doc("dim_organization__is_org_equity_enabled") }}
+
+      - name: org_equity_enabled_at
+        description: |
+          {{ doc("dim_organization__org_equity_enabled_at") }}
+
+      - name: max_eor_overdue_invoice_due_at
+        description: |
+          {{ doc("deel_public_organization__max_eor_overdue_invoice_due_at") }}
+
+      - name: min_eor_overdue_invoice_due_at
+        description: |
+          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}
+
+      - name: count_gp_entities_milestone_due_today
+        description: |
+          {{ doc("deel_public_organization__count_gp_entities_milestone_due_today") }}
+
+      - name: count_gp_entities_milestone_overdue
+        description: |
+          {{ doc("deel_public_organization__count_gp_entities_milestone_overdue") }}
+
+      - name: count_gp_entities_submission_milestone_overdue
+        description: |
+          {{ doc("deel_public_organization__count_gp_entities_submission_milestone_overdue") }}
+
+      - name: count_gp_entities_approval_milestone_overdue
+        description: |
+          {{ doc("deel_public_organization__count_gp_entities_approval_milestone_overdue") }}
+
+      - name: count_gp_entities_payment_receipt_milestone_overdue
+        description: |
+          {{ doc("deel_public_organization__count_gp_entities_payment_receipt_milestone_overdue") }}
+
+      - name: is_contractor_payout_blocked
+        description: |
+          {{ doc("deel_public_organization__is_contractor_payout_blocked") }}
+
+      - name: is_deposit_refund_blocked
+        description: |
+          {{ doc("deel_public_organization__is_deposit_refund_blocked") }}
+
+      - name: credit_score_prediction
+        description: |
+          {{ doc("deel_public_organization__credit_score_prediction") }}
+
+      - name: credit_score_probability
+        description: |
+          {{ doc("deel_public_organization__credit_score_probability") }}
+
+      - name: credit_score
+        description: |
+          {{ doc("deel_public_organization__credit_score") }}
+
+      - name: screening_status
+        description: |
+          {{ doc("deel_public_organization__screening_status") }}

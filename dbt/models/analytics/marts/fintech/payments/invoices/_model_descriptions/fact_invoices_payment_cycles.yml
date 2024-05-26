@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fact_invoices_payment_cycles
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      Table which links invoices to payment cylces in a many-to-many relationship and therefore has no primary key.
+      Used to determine which payment cycles belong to an invoice.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_public__invoices_payment_cycles__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoices_payment_cycles__invoice_id") }}
+
+      - name: payment_cycle_id
+        description: |
+          {{ doc("stg_deel_public__invoices_payment_cycles__payment_cycle_id") }}

@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: weekly_onboarding_and_activation_metrics
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description: This table captures the number of manual screenings per active contractor per month
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: count_activated
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__count_activated") }}
+
+      - name: count_onboarded
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__count_onboarded") }}
+
+      - name: count_signed_up
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__count_signed_up") }}
+
+      - name: count_signup_completed
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__count_signup_completed") }}
+
+      - name: date_week
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__date_week") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__profile_type") }}
+
+      - name: tier
+        description: |
+          {{ doc("weekly_onboarding_and_activation_metrics__tier") }}

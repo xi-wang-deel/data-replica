@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: eor_product_signals
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+            
+      Model Description: This model outputs EOR specific product signals.
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null

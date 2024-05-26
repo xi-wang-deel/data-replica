@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fact_cdd1_screenings
+    description: |
+      Owner: Penko Atanaschev
+      CDD1 is a screening related to Clients KYC. It exist to verify the Entity.
+      There is a CDD2 screening which is more detailed and is done when CDD1 screening has been rejected.
+    columns:
+      - name: screening_id
+        description: "Primary key - unique id of the screening CDD1"
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "Profile id to which the CDD1 screening is applied"
+
+      - name: status
+        description: "Status of the CDD1 screening"
+
+      - name: company_linkedin_url
+        description: "URL of the company LinkedIn profile"
+
+      - name: personal_linkedin_url
+        description: "URL of the personal LinkedIn profile"
+
+      - name: creator_id
+        description: "Id of the creator of CDD1 screening"
+
+      - name: company_website_url
+        description: "URL of the company's website"
+
+      - name: comment
+        description: "Free text - comments on the CDD1 screening"
+
+      - name: created_at
+        description: "Timestamp - CDD1 screening created at"
+
+      - name: updated_at
+        description: "Timestamp - CDD1 screening data updated at"

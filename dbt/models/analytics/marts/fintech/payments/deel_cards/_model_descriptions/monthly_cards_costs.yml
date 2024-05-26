@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: monthly_cards_costs
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel Cards
+
+      Table storing monthly card costs, as they are invoiced to Deel we can pull them from the invoice table.
+      The grain of this table is 1 row per month per contractor id
+
+    columns:
+      - name: primary_key
+        description: |
+          {{ doc("monthly_cards_costs__primary_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: month
+        description: |
+          {{ doc("monthly_cards_costs__month") }}
+
+      - name: contractor_id
+        description: |
+          {{ doc("monthly_cards_costs__contractor_id") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("monthly_cards_costs__amount_usd") }}

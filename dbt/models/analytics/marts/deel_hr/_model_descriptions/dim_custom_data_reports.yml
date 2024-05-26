@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_custom_data_reports
+    description: |
+      Owner: Javier Gamboa
+      Table which links custom data report to source report in a many-to-many relationship and therefore has no primary key.
+      Used to determine the columns used in custom reports.
+    columns:
+      - name: dim_custom_data_reports_id
+        description: "unique primary key"
+
+      - name: custom_data_reports_id
+        description: "Custom Report Unique Identifier"
+
+      - name: source_report_id
+        description: "Link to report table"
+
+      - name: client_profile_id
+        description: "Link to profile table"
+
+      - name: report_name
+        description: "Shows the Report name"
+
+      - name: created_at
+        description: "Timestamp with custom report creation date"
+
+      - name: updated_at
+        description: "Timestamp with custom report last update date"
+
+      - name: deleted_at
+        description: "Timestamp with custom report deletion date"
+
+      - name: column_type
+        description: "Shows the column type used in the report"
+
+      - name: is_favorite
+        description: "indicates if the report has been favorited by the client"

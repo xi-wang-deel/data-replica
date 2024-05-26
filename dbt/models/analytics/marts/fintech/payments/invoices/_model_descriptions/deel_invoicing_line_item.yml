@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: deel_invoicing_line_item
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      This model is for storing the line items of the external invoices.
+
+    columns:
+      - name: line_item_id
+        description: |
+          {{ doc("deel_invoicing_line_item__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: tax_amount
+        description: |
+          {{ doc("deel_invoicing_line_item__tax_amount") }}
+
+      - name: quantity
+        description: |
+          {{ doc("deel_invoicing_line_item__quantity") }}
+
+      - name: item_type
+        description: |
+          {{ doc("deel_invoicing_line_item__item_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_invoicing_line_item__created_at") }}
+
+      - name: unit_type
+        description: |
+          {{ doc("deel_invoicing_line_item__unit_type") }}
+
+      - name: tax_rate
+        description: |
+          {{ doc("deel_invoicing_line_item__tax_rate") }}
+
+      - name: total
+        description: |
+          {{ doc("deel_invoicing_line_item__total") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_invoicing_line_item__updated_at") }}
+
+      - name: tax_type
+        description: |
+          {{ doc("deel_invoicing_line_item__tax_type") }}
+
+      - name: sub_total
+        description: |
+          {{ doc("deel_invoicing_line_item__sub_total") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_invoicing_line_item__invoice_id") }}
+
+      - name: item_description
+        description: |
+          {{ doc("deel_invoicing_line_item__item_description") }}
+
+      - name: price_per_unit
+        description: |
+          {{ doc("deel_invoicing_line_item__price_per_unit") }}

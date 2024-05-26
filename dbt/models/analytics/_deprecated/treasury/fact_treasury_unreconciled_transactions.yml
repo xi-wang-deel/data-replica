@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fact_treasury_unreconciled_transactions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Capture unreconciled transactions as a metric of operational capacity and quality
+
+    columns:
+      - name: surrogate_key
+        description: |
+          {{ doc("treasury_fact_treasury_unreconciled_transactions__surrogate_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_fact_treasury_unreconciled_transactions__financial_account_id") }}
+
+      - name: is_reconciled
+        description: |
+          {{ doc("treasury_fact_treasury_unreconciled_transactions__is_reconciled") }}
+
+      - name: tms_loaded_at
+        description: |
+          {{ doc("treasury_fact_treasury_unreconciled_transactions__tms_loaded_at") }}
+
+      - name: date_time
+        description: |
+          {{ doc("treasury_fact_treasury_unreconciled_transactions__date_time") }}
+
+      - name: treasury_account_name
+        description: |
+          {{ doc("treasury_fact_treasury_unreconciled_transactions__treasury_account_name") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("treasury_fact_treasury_unreconciled_transactions__creator_type") }}

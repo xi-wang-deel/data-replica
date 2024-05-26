@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: deel_hr_hris_workflow_executions
+    description: |
+      Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      Table used by Deel HR product team to understand usage of Deel HR workflow automation feature. This includes a row for each workflow execution.
+
+    columns:
+      - name: hris_workflow_execution_id
+        description: "Unique identifier of each row"
+        tests:
+          - unique
+          - not_null

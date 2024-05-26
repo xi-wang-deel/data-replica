@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: payment_classifier_automation_rate
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      This model is used for analytics of the automation rate of payment classifications per month.
+      The grain of the table is 1 row per payment type per month
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - month
+            - payment_type
+
+    columns:
+      - name: payment_type
+        description: |
+          {{ doc("payment_classifier_automation_rate__payment_type") }}
+
+      - name: total_events
+        description: |
+          {{ doc("payment_classifier_automation_rate__total_events") }}
+
+      - name: total_automated_events
+        description: |
+          {{ doc("payment_classifier_automation_rate__total_automated_events") }}
+
+      - name: total_manual_events
+        description: |
+          {{ doc("payment_classifier_automation_rate__total_manual_events") }}
+
+      - name: total_inaccurate_events
+        description: |
+          {{ doc("payment_classifier_automation_rate__total_inaccurate_events") }}
+
+      - name: month
+        description: |
+          {{ doc("payment_classifier_automation_rate__month") }}
+        tests:
+          - not_null

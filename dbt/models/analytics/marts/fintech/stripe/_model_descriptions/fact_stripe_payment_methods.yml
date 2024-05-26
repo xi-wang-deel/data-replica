@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: fact_stripe_payment_methods
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      Model Description:
+      Table of stripe charges pulled from the Stripe API.
+
+    columns:
+      - name: stripe_payment_method_id
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__stripe_payment_method_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: stripe_customer_id
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__stripe_customer_id") }}
+
+      - name: billing_detail_address_city
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__billing_detail_address_city") }}
+
+      - name: billing_detail_address_country
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__billing_detail_address_country") }}
+
+      - name: billing_detail_address_line_1
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__billing_detail_address_line_1") }}
+
+      - name: billing_detail_address_line_2
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__billing_detail_address_line_2") }}
+
+      - name: billing_detail_address_postal_code
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__billing_detail_address_postal_code") }}
+
+      - name: billing_detail_address_state
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__billing_detail_address_state") }}
+
+      - name: billing_detail_email
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__billing_detail_email") }}
+
+      - name: billing_detail_name
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__billing_detail_name") }}
+
+      - name: billing_detail_phone
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__billing_detail_phone") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__type") }}
+
+      - name: is_livemode
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__is_livemode") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_stripe_deel__payment_methods__created_at") }}

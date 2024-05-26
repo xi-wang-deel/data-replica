@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: deel_premium
+    description: "Fact table for Deel premium contracts"
+    Owner: Guillermo Garcia
+    columns:
+      - name: contract_id
+        description: Technical ID
+        tests:
+          - not_null
+
+      - name: admin_dash_link
+        description: "Admin dashboard link of the premium contract"
+
+      - name: guaran_contract_id
+        description: "Guarantee contract ID"
+
+      - name: client_profile_id
+        description: "Client profile ID linked to the premium contract"
+
+      - name: contractor_profile_id
+        description: "Contractor profile ID linked to the premium contract"
+
+      - name: status
+        description: '{{ doc("stg_deel_public__contract__status") }}'
+
+      - name: contract_type
+        description: '{{ doc("stg_deel_public__contract__contract_type_group") }}'
+
+      - name: country
+        description: "Country where the contract is localized"
+
+      - name: org_country
+        description: "Country where the contract organization is located"
+
+      - name: down_or_upgrade
+        description: "Flag to identify if contract was upgraded/downgraded to/from premium"
+
+      - name: eligible
+        description: "Boolean flag to identify if contract is eligible for premium"
+
+      - name: assessment
+        description: "Flag to identify if contract was approved or rejected based on assessment"
+
+      - name: answers
+        description: "JSON including the answers to Deel Premium assessment"
+
+      - name: questionnaire_status
+        description: "Status of the questionnaire (passed or rejected)"
+
+      - name: question_one_answer
+        description: "Answer to assessment question one"
+
+      - name: question_to_answer
+        description: "Answer to assessment question two"
+
+      - name: question_three_answer
+        description: "Answer to assessment question three"
+
+      - name: question_four_answer
+        description: "Answer to assessment question four"
+
+      - name: question_five_answer
+        description: "Answer to assessment question five"
+
+      - name: question_six_answer
+        description: "Answer to assessment question six"
+
+      - name: question_seven_answer
+        description: "Answer to assessment question seven"
+
+      - name: question_eight_answer
+        description: "Answer to assessment question eight"
+
+      - name: question_nine_answer
+        description: "Answer to assessment question nine"
+
+      - name: question_ten_answer
+        description: "Answer to assessment question ten"
+
+      - name: plan
+        description: "Deel premium plan additional details, including coverages, guarantee, etc."
+
+      - name: plan_notice_period
+        description: "Plan notice period date"
+
+      - name: contract_created_at
+        description: "Contract creation date"
+
+      - name: guaran_created_at
+        description: "Guarantee contract creation date"

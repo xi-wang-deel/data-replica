@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: base_jira_deel__field_history
+    description: |
+      Data Owner: Javier Gamboa
+
+      Model Description: Incremental Base Table to track fields historical changes in JIRA and the user that triggered the update. The table stores the value update and the readable assigned value as well as a miscellaneous column storing specific readable value grouping as well as the user that triggered the change.
+
+    columns:
+      - name: unique_pk_id
+        description: |
+          {{ doc("base_jira_deel_field_history__unique_pk_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: field_id
+        description: |
+          {{ doc("jira_deel_field__id") }}
+
+      - name: field_name
+        description: |
+          {{ doc("jira_deel_field__name") }}
+
+      - name: field_updated_at
+        description: |
+          {{ doc("jira_deel_issue_field_history__field_updated_at") }}
+
+      - name: is_update_active
+        description: |
+          {{ doc("jira_deel_issue_field_history__is_active") }}
+
+      - name: field_value_raw
+        description: |
+          {{ doc("jira_deel_issue_field_history__value") }}
+
+      - name: field_value_name
+        description: |
+          {{ doc("jira_deel_field_option__name") }}
+
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status_category__name") }}
+
+      - name: author_id
+        description: |
+          {{ doc("jira_deel_user__id") }}
+
+      - name: author_name
+        description: |
+          {{ doc("jira_deel_user__name") }}
+
+      - name: build_source
+        description: |
+          {{ doc("base_jira_deel_field_history__build_source") }}

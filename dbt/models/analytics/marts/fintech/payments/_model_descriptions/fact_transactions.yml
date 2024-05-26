@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: fact_transactions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: TBD
+
+      Model Description:
+      Table of all Deel transactions, both incoming and outgoing.
+      These are transactions within Deel, e.g. pay in to client balance, pay in to contractor balance, pay out to contract balance, etc.
+
+      Note, these client transactions mentioned above are internal to Deel, and so are not shown to the client. 
+      The client balance shown to the client lives in public.client_balance_transactions.
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__transactions__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__transactions__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
+
+      - name: advance_id
+        description: |
+          {{ doc("stg_deel_public__transactions__advance_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_public__transactions__item_id") }}
+
+      - name: card_transaction_id
+        description: |
+          {{ doc("stg_deel_public__transactions__deel_card_tx_id") }}
+
+      - name: repayment_id
+        description: |
+          {{ doc("stg_deel_public__transactions__repayment_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("int_transactions__team_id") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_type") }}
+
+      - name: used_psp
+        description: |
+          {{ doc("fact_transactions__used_psp") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("stg_deel_public__transactions__currency") }}
+
+      - name: transaction_country
+        description: |
+          {{ doc("fact_transactions__transaction_country") }}
+
+      - name: amount_local_currency
+        description: |
+          {{ doc("stg_deel_public__transactions__amount") }}
+
+      - name: currency_fx_rate
+        description: |
+          {{ doc("fact_transactions__currency_fx_rate") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("fact_transactions__amount_usd") }}
+
+      - name: pending
+        description: |
+          {{ doc("stg_deel_public__transactions__pending") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__transactions__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__transactions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__transactions__updated_at") }}

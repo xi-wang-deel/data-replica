@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: fact_gp_customer_deliverables
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: Global Payroll EMEA
+
+      Analytics table with all the payroll customer deliverables documents per country and per entity for GP clients
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_gp_customer_deliverables__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_deliverable_id
+        description: |
+          {{ doc("fact_gp_customer_deliverables__customer_deliverable_id") }}
+
+      - name: document_type_id
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_type_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_gp_customer_deliverables__legal_entity_id") }}
+
+      - name: cadence
+        description: |
+          {{ doc("fact_gp_customer_deliverables__cadence") }}
+
+      - name: country_code
+        description: |
+          {{ doc("fact_gp_customer_deliverables__country_code") }}
+
+      - name: days_after_approval
+        description: |
+          {{ doc("fact_gp_customer_deliverables__days_after_approval") }}
+
+      - name: delivery_method
+        description: |
+          {{ doc("fact_gp_customer_deliverables__delivery_method") }}
+
+      - name: document_description
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_description") }}
+
+      - name: document_name
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_name") }}
+
+      - name: document_name_local
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_name_local") }}
+
+      - name: document_status
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_status") }}
+
+      - name: document_type_description
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_type_description") }}
+
+      - name: document_type_label
+        description: |
+          {{ doc("fact_gp_customer_deliverables__document_type_label") }}
+
+      - name: region_code
+        description: |
+          {{ doc("fact_gp_customer_deliverables__region_code") }}
+
+      - name: customer_deliverable_created_at
+        description: |
+          {{ doc("fact_gp_customer_deliverables__customer_deliverable_created_at") }}
+
+      - name: customer_deliverable_updated_at
+        description: |
+          {{ doc("fact_gp_customer_deliverables__customer_deliverable_updated_at") }}
+
+      - name: entity_document_created_at
+        description: |
+          {{ doc("fact_gp_customer_deliverables__entity_document_created_at") }}
+
+      - name: entity_document_updated_at
+        description: |
+          {{ doc("fact_gp_customer_deliverables__entity_document_updated_at") }}

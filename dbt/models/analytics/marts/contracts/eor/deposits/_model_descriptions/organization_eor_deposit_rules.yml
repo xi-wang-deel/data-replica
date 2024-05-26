@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: organization_eor_deposit_rules
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: None
+      
+      This model consolidates data on country-wide deposit exceptions per organization, and shows how many EOR contracts
+      each exception applies to.
+
+    columns:
+      - name: eor_deposit_unique_id
+        description: |
+          {{ doc("organization_eor_deposit_rules__eor_deposit_unique_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__organization_eor_deposit_rules__organization_id") }}
+        tests:
+          - not_null
+
+      - name: organization_name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__organization_eor_deposit_rules__country") }}
+
+      - name: exception_type
+        description: |
+          {{ doc("organization_eor_deposit_rules__exception_type") }}
+
+      - name: exception_months
+        description: |
+          {{ doc("stg_deel_public__organization_eor_deposit_rules__months") }}
+
+      - name: num_contracts
+        description: |
+          {{ doc("organization_eor_deposit_rules__num_contracts") }}

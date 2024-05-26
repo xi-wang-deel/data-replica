@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__satisfaction_rating
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      DEV Owner: N/A
+      
+      Model Description: This table stores all customer satisfaction feedback. The feedback comes from different sources, such as Zendesk or chatbot providers Cohere & Zowie. The table combines all these sources and assigns one satisfaction score (CSAT) per ticket ID. Additionally, the table tracks if customer satisfaction was offered to the customer, even if they haven't replied. This model assumes that each ticket can have only one L1 and only one L2 score and that the table keeps track of the last satisfaction score inserted for each ticket. If in the future you want to extend the model to allow multiple satisfaction scores per ticket, you would need to modify the table structure accordingly.
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__ticket_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: csat_source
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_source") }}
+
+      - name: is_negative_csat
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__is_negative_csat") }}
+
+      - name: l1_csat_agent
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent") }}
+
+      - name: l1_csat_agent_age
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_age") }}
+
+      - name: l1_csat_agent_cohort
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_cohort") }}
+
+      - name: l1_csat_agent_cohort_flag
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_cohort_flag") }}
+
+      - name: l1_csat_agent_cohort_starting_flag
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_cohort_starting_flag") }}
+
+      - name: l1_csat_agent_csat_followup
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_csat_followup") }}
+
+      - name: l1_csat_agent_pod
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_pod") }}
+
+      - name: l1_csat_agent_resolution
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_resolution") }}
+
+      - name: l1_csat_agent_team_lead
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_team_lead") }}
+
+      - name: l1_csat_other_feedback
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_other_feedback") }}
+
+      - name: l1_csat_reason
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_reason") }}
+
+      - name: l1_csat_score
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_score") }}
+
+      - name: l2_csat_agent_email
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l2_csat_agent_email") }}
+
+      - name: l2_csat_agent_name
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l2_csat_agent_name") }}
+
+      - name: l2_csat_follow_up_answer
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l2_csat_follow_up_answer") }}
+
+      - name: l2_csat_score
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l2_csat_score") }}
+
+      - name: created_at
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__created_at") }}
+
+      - name: l1_csat_inserted_at
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_inserted_at") }}
+
+      - name: l2_csat_inserted_at
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__l2_csat_inserted_at") }}

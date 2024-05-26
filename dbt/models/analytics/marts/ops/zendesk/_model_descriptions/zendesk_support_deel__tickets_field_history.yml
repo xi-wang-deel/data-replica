@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__tickets_field_history
+    description: |
+      Ticket Field History table shows all changelogs for each ticket
+      Table links many-to-many fields & tickets and therefore has no primary key.
+    columns:
+      - name: ticket_id
+        description: link to tickets table
+      - name: field_name
+        description: shows the name for the updated field
+      - name: updated
+        description: timestamp for the moment of update
+      - name: value
+        description: shows the value inserted
+      - name: root_cause
+        description: shows the root cause value inserted
+      - name: deel_advance_root_cause
+        description: shows the deel advance root cause value inserted
+      - name: is_update_active
+        description: flags if the update is still active in the ticket
+      - name: root_cause_team
+        description: shows the team linked to the root cause value inserted
+      - name: user_id
+        description: link to users table
+      - name: user_name
+        description: shows the user name
+      - name: user_role
+        description: shows users role (admin, agent, end-user)
+      - name: support_team_lead
+        description: shows the agents team lead name
+      - name: group_name
+        description: shows the group name
+      - name: group_updated_at
+        description: timestamp showing when group was changed
+      - name: group_name
+        description: shows the group name
+      - name: is_support_l1_group
+        description: Flags if user is part of Support L1 Team
+      - name: new_status
+        description: CX custom status to flag a ticket as New when 1st opened & Reopened for following times
+      - name: was_reopened
+        description: Flags the moment the ticket has been reopened
+      - name: tag
+        description: Flags if the ticket was tagged as long-hold-exit for other metrics
+      - name: reopened_by
+        description: |
+          Shows which User Category reopened the ticket:
+          1.agent
+          2.end_user
+          3.jira
+          4.long_on_hold_exit
+      - name: time_handling
+        description: Calculates the time between ticket status updates
+      - name: previous_status_update
+        description: Shows the lag between status update for other metric calculations

@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_payroll_entities
+    description: |
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Dev Owner: GP & EOR
+      
+      Analytical table with all entities with payroll settings and therefore a payroll cycle
+
+    columns:
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("dim_payroll_entities__payroll_legal_entity_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: icp_id
+        description: |
+          {{ doc("dim_payroll_entities__icp_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_payroll_entities__organization_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("dim_payroll_entities__country_code") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("dim_payroll_entities__cycle_type") }}
+
+      - name: is_gp_expenses_enabled
+        description: |
+          {{ doc("dim_payroll_entities__is_gp_expenses_enabled") }}
+
+      - name: is_payroll_entity_active
+        description: |
+          {{ doc("dim_payroll_entities__is_payroll_entity_active") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("dim_payroll_entities__is_payroll_entity_setting_active") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("dim_payroll_entities__legal_entity_name") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("dim_payroll_entities__payment_method") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_payroll_entities__created_at") }}
+
+      - name: switched_to_deel_payment_date
+        description: |
+          {{ doc("dim_payroll_entities__switched_to_deel_payment_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_payroll_entities__updated_at") }}      

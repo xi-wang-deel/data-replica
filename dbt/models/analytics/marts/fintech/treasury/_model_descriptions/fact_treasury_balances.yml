@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fact_treasury_balances
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Table with balances created in TMS
+
+    columns:
+      - name: balance_id
+        description: |
+          {{ doc("treasury_fact_treasury_balances__balance_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("treasury_fact_treasury_balances__created_at") }}
+
+      - name: creator_email
+        description: |
+          {{ doc("treasury_fact_treasury_balances__creator_email") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("treasury_fact_treasury_balances__creator_type") }}
+
+      - name: financial_account_key
+        description: |
+          {{ doc("treasury_fact_treasury_balances__financial_account_key") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_fact_treasury_balances__financial_account_id") }}
+
+      - name: balance
+        description: |
+          {{ doc("treasury_fact_treasury_balances__balance") }}
+
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_treasury_balances__provider") }}
+
+      - name: name
+        description: |
+          {{ doc("treasury_fact_treasury_balances__name") }}
+
+      - name: currency
+        description: |
+          {{ doc("treasury_fact_treasury_balances__currency") }}
+
+      - name: usd_balance
+        description: |
+          {{ doc("treasury_fact_treasury_balances__usd_balance") }}

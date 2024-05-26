@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: dim_webhooks
+    description: |
+        {{ doc("dim_webhooks") }}
+
+    columns:
+      - name: webhook_id
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__organization_id") }}
+
+      - name: webhook_status
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_status") }}
+
+      - name: webhook_name
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_name") }}
+
+      - name: webhook_url
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_url") }}
+
+      - name: webhook_events
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_events") }}
+
+      - name: webhook_description
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_description") }}
+
+      - name: api_version
+        description: |
+          {{ doc("deel_oauth2__webhooks__api_version") }}
+
+      - name: is_internal
+        description: |
+          {{ doc("deel_oauth2__webhooks__is_internal") }}
+
+      - name: is_hidden
+        description: |
+          {{ doc("deel_oauth2__webhooks__is_hidden") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

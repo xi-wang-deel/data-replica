@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: fact_treasury_transactions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Table with all TMS transactions
+
+    columns:
+      - name: financial_transaction_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__financial_account_id") }}
+
+      - name: external_financial_account_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__external_financial_account_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__reconciliation_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__deleted_at") }}
+
+      - name: amount
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__currency") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__creator_type") }}
+
+      - name: creator_email
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__creator_email") }}
+
+      - name: description
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__description") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider_ref") }}
+
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider") }}
+
+      - name: account_no
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__account_no") }}
+
+      - name: direction
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__direction") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__usd_amount") }}
+
+      - name: attachments
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__attachments") }}
+
+      - name: explanation
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__explanation") }}
+
+      - name: counter_party_currency
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__counter_party_currency") }}
+
+      - name: counter_party_amount
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__counter_party_amount") }}
+
+      - name: fee
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__fee") }}
+
+      - name: provider_fx_rate
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider_fx_rate") }}

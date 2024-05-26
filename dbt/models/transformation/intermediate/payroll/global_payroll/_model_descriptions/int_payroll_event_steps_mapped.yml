@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_payroll_event_steps_mapped
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: GP
+
+      This model is for storing transformed payroll event steps data that's on payroll event level and dimensionalizes steps mapped to payroll calendar.
+
+    columns:
+      - name: payroll_event_id
+        tests:
+          - not_null
+          - unique

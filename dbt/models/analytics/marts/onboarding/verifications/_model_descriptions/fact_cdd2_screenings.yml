@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: fact_cdd2_screenings
+    description: |
+      Owner: Penko Atanaschev
+      CDD2 is screening related to Clients KYC. CDD1 and CDD2 exist to verify the Entity.
+      CDD2 is required when CDD1 was rejected. CDD2 is a more detailed screening than CDD1.
+    columns:
+      - name: screening_id
+        description: "Primary key - unique id of the screening CDD2"
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "Profile id to which the CDD2 screening is applied"
+
+      - name: status
+        description: "Status of the CDD2 screening"
+
+      - name: is_active
+        description: "If the CDD2 screening is active or not"
+
+      - name: full_name
+        description: "Full name of the company to which the CDD2 is applied"
+
+      - name: linkedin_url
+        description: "LinkedIn URL"
+
+      - name: client_contractor_relationship
+        description: "Free text - description of the client - contractor relationship"
+
+      - name: website_url
+        description: "URL of the website"
+
+      - name: operation_type
+        description: "Where the entity is operating. Current values are individual, entityInUS, entityOutsideUS"
+
+      - name: comment
+        description: "Free text - comments on the CDD2 screening"
+
+      - name: created_at
+        description: "Timestamp - CDD2 screening created at"
+
+      - name: updated_at
+        description: "Timestamp - CDD2 screening data updated at"
+
+      - name: certificate_of_good_standing_file_id
+        description: "ID of the certificate of good standing (if any)"
+
+      - name: tinorein_file_id
+        description: "ID of the tinorein file (if any)"
+
+      - name: additional_file_id
+        description: "ID of the additionl file (if any)"
+
+      - name: bank_account_file_id
+        description: "ID of the bank account file (if any)"
+
+      - name: incorporation_document_file_id
+        description: "ID of the incorporation_document file (if any)"
+
+      - name: governmentid_file_id
+        description: "ID of the government file"

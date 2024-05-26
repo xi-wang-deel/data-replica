@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: search_keywords
+    description: >
+      Data Owner: Petter Premberg, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      Google search console data that shows organic search performance of our website
+    columns:
+      - name: pk
+        description: |
+          {{ doc("marketing_deel_search_console__pk") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("marketing_deel_search_console__date") }}
+
+      - name: country
+        description: |
+          {{ doc("marketing_deel_search_console__country") }}
+
+      - name: position
+        description: |
+          {{ doc("marketing_deel_search_console__position") }}
+
+      - name: keyword
+        description: |
+          {{ doc("marketing_deel_search_console__keyword") }}
+
+      - name: keyword_group
+        description: |
+          {{ doc("marketing_deel_search_console__keyword_group") }}
+
+      - name: page
+        description: |
+          {{ doc("marketing_deel_search_console__page") }}
+
+      - name: impressions
+        description: |
+          {{ doc("marketing_deel_search_console__impressions") }}
+
+      - name: clicks
+        description: |
+          {{ doc("marketing_deel_search_console__clicks") }}
