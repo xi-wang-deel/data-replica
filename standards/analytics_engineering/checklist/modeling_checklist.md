@@ -22,15 +22,15 @@ Let's dive into each step to ensure a seamless modeling experience.
 
 ## Creating a [staging](../documents/project_and_model_structure.md#staging) model
 - [ ] Staging models are named / stored by source schema
-  - Staging model should be developed in the `transformation/staging/[schema]` directory and named with the `stg_[schema]__[entity]s.sql` convention
+  - Staging model should be developed in the `transformation/staging/[schema]` directory and named with the `stg_[schema]__[entity]s.sql` convention.
 - [ ] Follow standard formatting for Staging models
   - Materialize as a `view` (if performance becomes an issue, consider a different materialization)
   - Create a single `final` CTE to reference the source and a `select` statement referencing `final`
   - Filter out `_fivetran_deleted` and `deleted_at`
   - Unpack semi-structured data to dedicated columns, and avoid passing semi-structured columns downstream
 - [ ] Add documentation for the Staging model and each column ingested from the source
-  - Model owner and descriptions need to be documented in a dedicated `[model_name].yml` file
-  - We create a single `_[schema]_docs.md` file to store all descriptions for sources under a specific schema
+  - Model owner and descriptions need to be documented in a dedicated `[model_name].yml` file. We store all `.yml` files in a single `_model_descriptions` subdirectory.
+  - We create a single `[model_name].md` file per .sql model to store descriptions for source tables. We store all docs files for a schema in a `_field_descriptions` subdirectory
     - Utilize the [Quick Documentation](../documents/documentation_and_tests.md#field-descriptions) in PyCharm to carry over PostgreSQL descriptions
 - [ ] Add testing for the Staging model
   - **At a minimum, all models should test a primary key is unique and not_null.** We often see duplicate data from external systems, and even our product datasets
@@ -42,11 +42,12 @@ Let's dive into each step to ensure a seamless modeling experience.
 - [ ] Follow standard formatting for Intermediate models
   - Avoid passing semi-structured data objects from the source to downstream models
   - Reduce the number of `ref`s in your code, utilize `importing CTEs` to reference a model once and reference the CTE in continued usage
-- [ ] Document new fields in a `_int_[domain]_docs.md` file, store these files under the `intermediate/[domain]` directory
+- [ ] Document new fields in a `[model_name].md` file, store these files under the `intermediate/[domain]/_file_descriptions` directory
   - These field descriptions can then be referenced in downstream model `.ymls` that utilize them
-- [ ] Add model descriptions to the `_schema.yml` for the schema/directory
+- [ ] Add model descriptions to unique `[model_name].yml` files and store them in the corresponding `_model_descriptions` subdirectory
 - [ ] Add data validation as required
   - We utilize the Intermediate layer to perform JOINs and complex aggregations, so it's a best practice to at least test a primary key is unique and not_null.
+  - In addition, we do transformation in the Intermediate layer that we want to re-use in other places. 
 
 ## Creating a [mart](../documents/project_and_model_structure.md#marts) model
 - [ ] Mart models are stored by domain, and named by the entity they measure
@@ -54,7 +55,7 @@ Let's dive into each step to ensure a seamless modeling experience.
 - [ ] Follow standard formatting for Mart models
   - Avoid passing semi-structured data objects from the source to downstream models
   - Reduce the number of `ref`s in your code, utilize `importing CTEs` to reference a model once and reference the CTE in continued usage
-- [ ] If you create a field in `ANALYTICS`, document new fields in a `_[domain]_docs.md` file in the `marts/[domain]` directory 
-- [ ] Add model descriptions to the `_schema.yml` for the schema/directory
+- [ ] If you create a field in `ANALYTICS`, document new fields in a `[model_name].md` file in the `marts/[domain]/_field_descriptions` subdirectory 
+- [ ] Add model descriptions to a unique `[model_name].yml` in the `/_model_descriptions` subdirectory for the schema/directory
 - [ ] Add data validation as required
   - We utilize the Mart layer to perform JOINs, so it's a best practice to at least test a primary key is unique and not_null.

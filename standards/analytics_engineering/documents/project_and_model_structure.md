@@ -9,7 +9,7 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
 3. `Marts` (in analytics) - bringing together our modular pieces into a wide, rich vision of the entities our company cares about
 
 <details>
-<summary> See image of project and file organization </summary>
+<summary> See example file tree of project and file organization </summary>
 
 ```
 - data
@@ -22,8 +22,14 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
     - marts
       - fintech
         - payments
-          - _payments_docs.md
-          - _schema.yml      
+          - _file_descriptions
+            - payments.md
+            - withdrawal_notifications.md
+            - withdrawals.md
+          - _model_descriptions
+            - payments.yml    
+            - withdrawal_notifications.yml  
+            - withdrawals.yml
           - payments.sql
           - withdrawal_notifications.sql
           - withdrawals.sql
@@ -31,40 +37,61 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
     - intermediate
       - fintech
         - payments
-          - _int_payments_docs.md
-          - _schema.yml        
+          - _file_descriptions
+            - fact_payments.md
+            - fact_withdrawal_notifications.md
+            - fact_withdrawals.md
+          - _model_descriptions
+            - fact_payments.yml     
+            - fact_withdrawal_notifications.yml
+            - fact_withdrawals.yml              
           - fact_payments.sql
           - fact_withdrawal_notifications.sql
           - fact_withdrawals.sql
         - treasury
-          - _int_treasury_docs.md
-          - _schema.yml           
+          - _file_descriptions
+            - int_forex.md
+          - _model_descriptions
+            - int_forex.yml         
           - int_forex.sql
     - staging
       - api
-        - _api_docs.sql
-        - _schema.sql
+        - _file_descriptions
+          - stg_api__forex.md
+        - _model_descriptions
+          - stg_api__forex.yml
         - stg_api__forex.sql
-        - stg_api__forex.yml
       - deel_payments
-        - _deel_payments_docs.md
-        - _deel_playments_sources.yml
+        - _file_descriptions
+          - stg_deel_payments__withdrawal_notification.md
+          - stg_deel_payments__payment.md
+        - _model_descriptions
+          - stg_deel_payments__withdrawal_notification.yml
+          - stg_deel_payments__payment.yml          
         - stg_deel_payments__payment.sql
-        - stg_deel_payments__payment.yml
         - stg_deel_payments__withdrawal_notification.sql
-        - stg_deel_payments__withdrawal_notification.yml
       - deel_public
+        - _file_descriptions
+          - stg_deel_public__withdrawal.md
+        - _model_descriptions
+          - stg_deel_public__withdrawal.yml     
         - stg_deel_public__withdrawal.sql
-        - stg_deel_public__withdrawal.yml
 - snapshots
   - deel_payments
+    - _file_descriptions
+      - payment.md
+      - withdrawal_notification.md      
+    - _model_descriptions
+      - payment.yml
+      - withdrawal_notification.yml
     - payment.sql
-    - payment.yml
     - withdrawal_notification.sql
-    - withdrawal_notification.yml
   - deel_public
+    - _file_descriptions
+      - withdrawal.md
+    - _model_descriptions
+      - withdrawal.yml
     - withdrawal.sql
-    - withdrawal.yml
 ```
 </details>
 
@@ -173,7 +200,7 @@ If we break things up by business too early, we risk having overlap as we see in
 <summary> ✅ Document fields and set up model testing </summary><p></p>
 
 * Staging files should have a dedicated `[model_name].yml` file.
-* We should document all fields from the staging file in a single `_[schema]_docs.md` file.
+* We should document all fields from the staging file in a single `[model_name].md` file.
 * The staging layer is the best layer to test simple data validation against our source data.
 </details>
 
