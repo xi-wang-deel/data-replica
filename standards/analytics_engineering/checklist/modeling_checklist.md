@@ -42,7 +42,7 @@ Let's dive into each step to ensure a seamless modeling experience.
 - [ ] Follow standard formatting for Intermediate models
   - Avoid passing semi-structured data objects from the source to downstream models
   - Reduce the number of `ref`s in your code, utilize `importing CTEs` to reference a model once and reference the CTE in continued usage
-- [ ] Document new fields in a `[model_name].md` file, store these files under the `intermediate/[domain]/_file_descriptions` directory
+- [ ] Document new fields in a `[model_name].md` file, store these files under the `intermediate/[domain]/_field_descriptions` directory
   - These field descriptions can then be referenced in downstream model `.ymls` that utilize them
 - [ ] Add model descriptions to unique `[model_name].yml` files and store them in the corresponding `_model_descriptions` subdirectory
 - [ ] Add data validation as required

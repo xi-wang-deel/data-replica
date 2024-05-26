@@ -22,7 +22,7 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
     - marts
       - fintech
         - payments
-          - _file_descriptions
+          - _field_descriptions
             - payments.md
             - withdrawal_notifications.md
             - withdrawals.md
@@ -37,7 +37,7 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
     - intermediate
       - fintech
         - payments
-          - _file_descriptions
+          - _field_descriptions
             - fact_payments.md
             - fact_withdrawal_notifications.md
             - fact_withdrawals.md
@@ -49,20 +49,20 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
           - fact_withdrawal_notifications.sql
           - fact_withdrawals.sql
         - treasury
-          - _file_descriptions
+          - _field_descriptions
             - int_forex.md
           - _model_descriptions
             - int_forex.yml         
           - int_forex.sql
     - staging
       - api
-        - _file_descriptions
+        - _field_descriptions
           - stg_api__forex.md
         - _model_descriptions
           - stg_api__forex.yml
         - stg_api__forex.sql
       - deel_payments
-        - _file_descriptions
+        - _field_descriptions
           - stg_deel_payments__withdrawal_notification.md
           - stg_deel_payments__payment.md
         - _model_descriptions
@@ -71,14 +71,14 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
         - stg_deel_payments__payment.sql
         - stg_deel_payments__withdrawal_notification.sql
       - deel_public
-        - _file_descriptions
+        - _field_descriptions
           - stg_deel_public__withdrawal.md
         - _model_descriptions
           - stg_deel_public__withdrawal.yml     
         - stg_deel_public__withdrawal.sql
 - snapshots
   - deel_payments
-    - _file_descriptions
+    - _field_descriptions
       - payment.md
       - withdrawal_notification.md      
     - _model_descriptions
@@ -87,7 +87,7 @@ Because they have a 1-to-1 relationship with sources/snapshots their structure s
     - payment.sql
     - withdrawal_notification.sql
   - deel_public
-    - _file_descriptions
+    - _field_descriptions
       - withdrawal.md
     - _model_descriptions
       - withdrawal.yml
