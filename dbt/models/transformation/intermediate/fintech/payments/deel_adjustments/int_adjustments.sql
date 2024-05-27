@@ -74,7 +74,7 @@ final as (
             on ac.adjustment_category_group_id = cg.category_group_id
         left join payroll_event_adjustments as pe
             on a.adjustments_id = pe.adjustment_id
-        left join organizations as o
+        inner join organizations as o
             on a.contract_oid = o.contract_oid
         left join test_profiles as t
             on a.adjuster_profile_id = t.test_profile_id
