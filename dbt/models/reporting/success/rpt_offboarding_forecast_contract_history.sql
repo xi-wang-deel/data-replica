@@ -1,3 +1,5 @@
+-- rpt_offboarding_forecast_contract_history.sql
+
 -- this will be on daily tag for temporarily (~ 1 week)
 {{ config(
     materialized = 'table',
@@ -7,35 +9,35 @@
 ) }}
 
 with
-int_churn_and_retention as (select * from transformation.dbt_success.int_churn_and_retention),
+int_churn_and_retention as (select * from {{ ref('int_churn_and_retention') }}),
 
-dim_date as (select * from transformation.dbt.dim_date),
+dim_date as (select * from {{ ref('dim_date') }}),
 
-dim_contracts as (select * from analytics.dbt_contracts.dim_contracts),
+dim_contracts as (select * from {{ ref('dim_contracts') }}),
 
-dim_organization as (select * from analytics.dbt_postgres_rds.dim_organization),
+dim_organization as (select * from {{ ref('dim_organization') }}),
 
-dim_eor_contracts as (select * from analytics.dbt_eor.dim_eor_contracts),
+dim_eor_contracts as (select * from {{ ref('dim_eor_contracts') }}),
 
-int_amplitude_events as (select * from transformation.dbt_marketing.int_amplitude_events),
+int_amplitude_events as (select * from {{ ref('int_amplitude_events') }}),
 
-fact_invoices as (select * from analytics.dbt_postgres_rds.fact_invoices),
+fact_invoices as (select * from {{ ref('fact_invoices') }}),
 
-fact_revenue as (select * from analytics.dbt_revenue.fact_revenues),
+fact_revenue as (select * from {{ ref('fact_revenues') }}),
 
-simplesat_hrx_nps_surveys as (select * from analytics.dbt_simplesat.simplesat_hrx_nps_surveys),
+simplesat_hrx_nps_surveys as (select * from {{ ref('simplesat_hrx_nps_surveys') }}),
 
-fact_contracts_activity as (select * from analytics.dbt_contracts.fact_contracts_activity),
+fact_contracts_activity as (select * from {{ ref('fact_contracts_activity') }}),
 
-csat_typeform as (select * from analytics.dbt_success.csat_typeform),
+csat_typeform as (select * from {{ ref('csat_typeform') }}),
 
-int_jira_deel__issues as (select * from transformation.dbt_jira_deel.int_jira_deel__issues),
+int_jira_deel__issues as (select * from {{ ref('int_jira_deel__issues') }}),
 
-stg_deel_wiki__conversation_content as (select * from transformation.deel_wiki.stg_deel_wiki__conversation_content),
+stg_deel_wiki__conversation_content as (select * from {{ ref('stg_deel_wiki__conversation_content') }}),
 
-stg_deel_wiki__conversations as (select * from transformation.deel_wiki.stg_deel_wiki__conversations),
+stg_deel_wiki__conversations as (select * from {{ ref('stg_deel_wiki__conversations') }}),
 
-int_contract_terminations as (select * from transformation.dbt_contracts.int_contract_terminations),
+int_contract_terminations as (select * from {{ ref('int_contract_terminations') }}),
 
 /*
 =======================================================================================================
@@ -663,6 +665,11 @@ consolidated as ( -- Consolidates the final table with dimensions, label and fea
             on
                 s.organization_id = da.organization_id
                 and s.analyzed_week = da.analyzed_week
+        left join {{ ref('int_fake_contract_flags') }} as fc
+            on s.contract_id = fc.contract_id
+
+    where not fc.is_probable_fake_contract and not fc.is_manually_reviewed_fake_contract
+
 ),
 
 -- Fields Spreadsheet: https://docs.google.com/spreadsheets/d/1Z5t1643s21B5beN-Mg86PyYF71NL4UMZRjvwSs1H1Qo/edit?usp=sharing
