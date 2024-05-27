@@ -2667,6 +2667,15 @@ measure: count_cs_dev_tickets {
     description: "Total Issues with status = 'Declined'"
   }
 
+  measure: count_status_on_the_roadmap {
+    group_label: "Product Feedback"
+    type: count_distinct
+    sql: case when ${status_name} = 'On the roadmap' and ${pf_due_date_date} <= current_date() then ${id} end ;;
+    filters: [status_name: "On the roadmap"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with status = 'On the roadmap' and Due Date no later than today"
+  }
+
   measure: count_pf_accepted {
     group_label: "Product Feedback"
     label: "Count PF Accepted"
@@ -2681,7 +2690,7 @@ measure: count_cs_dev_tickets {
     label: "% PF Completion Rate"
     value_format: "0.00\%"
     type: number
-    sql: 1.00 * (${count_status_completed_customer_informed} + ${count_status_completed_item_delivered})/nullif(${count_pf_accepted}, 0) * 100 ;;
+    sql: 1.00 * (${count_status_completed_customer_informed} + ${count_status_completed_item_delivered})/nullif(${count_status_on_the_roadmap}+${count_status_completed_customer_informed} + ${count_status_completed_item_delivered}, 0) * 100 ;;
     drill_fields: [issue_detail*]
     description: "Percentage of tickets considered completed for Product Feedback Project"
   }
