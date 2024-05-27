@@ -8,78 +8,121 @@ models:
 
       Dev Owner: GP & EOR
 
-      This model is for storing transformed GP and EOR employments data that has the first/last cycle info for each employment.
+      Model storing fist/last payroll cycle dates and employment data for EOR, GP and PEO contract types
 
     columns:
       - name: employment_id
         description: |
-          {{ doc("deel_employment_employments__id") }}
+          {{ doc("int_deel_employment_enriched__employment_id") }}
         tests:
-          - unique
           - not_null
-
-      - name: contract_oid
-        description: |
-          {{ doc("deel_employment_employments__contract_oid") }}
-        tests:
           - unique
-          - not_null
-
-      - name: payroll_legal_entity_id
-        description: |
-          {{ doc("deel_employment_payroll_settings__payroll_legal_entity_id") }}
-
-      - name: eor_contract_id
-        description: |
-          {{ doc("deel_employment_employments__eor_contract_id") }}
-
-      - name: gp_contract_id
-        description: |
-          {{ doc("deel_employment_employments__gp_contract_id") }}
 
       - name: client_team_id
         description: |
-          {{ doc("deel_employment_employments__client_team_id") }}
+          {{ doc("int_deel_employment_enriched__client_team_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_employment_enriched__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_deel_employment_enriched__contract_oid") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("int_deel_employment_enriched__employee_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("int_deel_employment_enriched__eor_contract_id") }}
 
       - name: icp_id
         description: |
-          {{ doc("deel_employment_employments__icp_id") }}
+          {{ doc("int_deel_employment_enriched__icp_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_deel_employment_enriched__payroll_legal_entity_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_deel_employment_enriched__contract_type_main") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("int_deel_employment_enriched__employee_name") }}
 
       - name: employee_number
         description: |
-          {{ doc("deel_employment_employments__employee_number") }}
+          {{ doc("int_deel_employment_enriched__employee_number") }}
 
-      - name: registration_lead_time
-
-      - name: payroll_event_type
+      - name: employment_country
         description: |
-          The type of payroll. The present values are HISTORICAL, PARALLEL, REGULAR, OFFCYCLE and null.
+          {{ doc("int_deel_employment_enriched__employment_country") }}
 
-      - name: actual_contract_status
+      - name: employment_state
         description: |
-          Status of the GP contract based in payroll events as the the original GP contract status in contract table is wrong
+          {{ doc("int_deel_employment_enriched__employment_state") }}
+
+      - name: employment_status
+        description: |
+          {{ doc("int_deel_employment_enriched__employment_status") }}
+
+      - name: is_migrated_from_previous_payroll_provider
+        description: |
+          {{ doc("int_deel_employment_enriched__is_migrated_from_previous_payroll_provider") }}
 
       - name: is_registered_by_icp
         description: |
-          Boolean flag to identify if employee is registered n ICP system
+          {{ doc("int_deel_employment_enriched__is_registered_by_icp") }}
 
-      - name: starter_cycle_start_date
-        description: Date of employee's first payroll cycle with when employee has the "starter" status, considering the start date of the payroll
+      - name: registration_lead_time
+        description: |
+          {{ doc("int_deel_employment_enriched__registration_lead_time") }}
 
-      - name: leaver_cycle_start_date
-        description: Date of employee's first payroll cycle with when employee has the "leaver" status, considering the start date of the payroll
+      - name: deel_payroll_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__deel_payroll_start_date") }}
+
+      - name: first_cycle_end_date
+        description: |
+          {{ doc("int_deel_employment_enriched__first_cycle_end_date") }}
 
       - name: first_cycle_start_date
-        description: Date of employee's first payroll cycle, considering the start date of the payroll
+        description: |
+          {{ doc("int_deel_employment_enriched__first_cycle_start_date") }}
+
+      - name: last_cycle_end_date
+        description: |
+          {{ doc("int_deel_employment_enriched__last_cycle_end_date") }}
 
       - name: last_cycle_start_date
-        description: Date of employee's last payroll cycle, considering the start date of the payroll
+        description: |
+          {{ doc("int_deel_employment_enriched__last_cycle_start_date") }}
 
-      - name: last_payroll_end_date_no_offcycle
-        description: Date of employee's last normal payroll cycle at deel (leaver cycle), or last generated cycle if there is no leaver cycle without considering off-cycle payrolls. It is the date when a GP contract is considered terminated
+      - name: leaver_cycle_end_date
+        description: |
+          {{ doc("int_deel_employment_enriched__leaver_cycle_end_date") }}
 
-      - name: registered_by_icp_date
-        description: Date of employee's registered in the ICP system. It can be used as a proxy for  employee`s onboarding date
+      - name: leaver_cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__leaver_cycle_start_date") }}
 
       - name: onboarding_due_date
-        description: Due date for employee`s onboarding
+        description: |
+          {{ doc("int_deel_employment_enriched__onboarding_due_date") }}
+
+      - name: registered_by_icp_date
+        description: |
+          {{ doc("int_deel_employment_enriched__registered_by_icp_date") }}
+
+      - name: starter_cycle_end_date
+        description: |
+          {{ doc("int_deel_employment_enriched__starter_cycle_end_date") }}
+
+      - name: starter_cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__starter_cycle_start_date") }}
+          
