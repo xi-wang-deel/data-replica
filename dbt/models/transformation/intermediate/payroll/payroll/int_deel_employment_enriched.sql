@@ -59,8 +59,6 @@ final as (
         c.contract_type_main,
         e.employment_status,
         e.employee_number,
-        e.email_type,
-        e.email,
         e.employment_country,
         e.employment_state,
 

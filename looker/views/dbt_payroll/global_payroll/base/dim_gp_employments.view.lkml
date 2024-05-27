@@ -104,11 +104,6 @@ view: dim_gp_employments {
     sql: ${TABLE}."EMPLOYEE_NUMBER" ;;
   }
 
-  dimension: email_type {
-    type: string
-    sql: ${TABLE}."EMAIL_TYPE" ;;
-  }
-
   dimension: employment_country {
     type: string
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
