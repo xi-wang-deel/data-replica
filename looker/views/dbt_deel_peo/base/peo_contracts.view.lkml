@@ -891,7 +891,8 @@ view: peo_contracts {
       year
     ]
     sql: ${TABLE}.prospects_created_at ;;
-    group_label: "Prospects"
+    group_label: "Prospects Created at"
+    label: ""
     description: "Creation timestamp of the prospect"
   }
 
@@ -907,7 +908,8 @@ view: peo_contracts {
       year
     ]
     sql: ${TABLE}.prospects_updated_at ;;
-    group_label: "Prospects"
+    group_label: "Prospects Updated at"
+    label: ""
     description: "Last Update timestamps of the prospect"
   }
 
@@ -930,7 +932,8 @@ view: peo_contracts {
       year
     ]
     sql: ${TABLE}.prospects_risk_under_writing_submitted_at ;;
-    group_label: "Prospects"
+    group_label: "Prospects Risk underwriting submitted at"
+    label: ""
     description: "Timestamp when Risk under writing is submitted"
   }
 
@@ -946,7 +949,8 @@ view: peo_contracts {
       year
     ]
     sql: ${TABLE}.prospects_risk_underwriting_started_at ;;
-    group_label: "Prospects"
+    group_label: "Prospects Risk underwriting started at"
+    label: ""
     description: "Timestamp when Risk underwriting is started"
   }
 
@@ -962,7 +966,8 @@ view: peo_contracts {
       year
     ]
     sql: ${TABLE}.prospects_ghq_submitted_at ;;
-    group_label: "Prospects"
+    group_label: "Prospects GHQ submitted at"
+    label: ""
     description: "GHQ Submitted timestamp"
   }
 
@@ -978,7 +983,8 @@ view: peo_contracts {
       year
     ]
     sql: ${TABLE}.prospects_ghq_started_at ;;
-    group_label: "Prospects"
+    group_label: "Prospects GHQ started at"
+    label: ""
     description: "GHQ Updated timestamp"
   }
 
@@ -994,7 +1000,8 @@ view: peo_contracts {
       year
     ]
     sql: ${TABLE}.prospects_services_selected_at ;;
-    group_label: "Prospects"
+    group_label: "Prospects Services selected at"
+    label: ""
     description: "Services selected timestamp"
   }
 
@@ -1010,7 +1017,8 @@ view: peo_contracts {
       year
     ]
     sql: ${TABLE}.prospects_entity_created_at ;;
-    group_label: "Prospects"
+    group_label: "Prospects Entity created at"
+    label: ""
     description: "Entity created timestamp"
   }
 
@@ -1026,7 +1034,8 @@ view: peo_contracts {
       year
     ]
     sql: ${TABLE}.prospects_profile_created_at ;;
-    group_label: "Prospects"
+    group_label: "Prospects Profile created at"
+    label: ""
     description: "Profile created timestamp"
   }
 
