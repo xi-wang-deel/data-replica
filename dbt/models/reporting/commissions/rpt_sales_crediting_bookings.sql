@@ -392,7 +392,7 @@ deelhr_manager as ( -- Support CTE to get the assigned manager in DeelHR for eac
     select
         hp.work_email,
         manager_information.work_email as manager_email,
-        hps.job_title,
+        hps.job_title
     from hris_profiles as hp
         left join hris_profile_static as hps
             on hp.id = hps.hris_profile_id
