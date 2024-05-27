@@ -42,10 +42,6 @@ models:
         description: |
           {{ doc("int_all_contracts_activation_dates__is_active_now") }}
 
-      - name: is_payroll_entity_active
-        description: |
-          {{ doc("deel_employment_payroll_settings__is_active") }}
-
       - name: is_registered_by_icp
         description: |
           {{ doc("deel_employment__dim_deel_employment_employments__is_registered_by_icp") }}
