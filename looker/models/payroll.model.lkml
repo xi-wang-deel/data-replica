@@ -595,7 +595,8 @@ explore: dim_gp_entities {
       fact_payroll_cycles.is_deel_liabilities_report_uploaded,
       fact_payroll_cycles.count_payroll_closed,
       fact_payroll_cycles.payroll_event_type,
-      fact_payroll_cycles.count
+      fact_payroll_cycles.count,
+      fact_payroll_cycles.cycle_state
     ]
   }
 
