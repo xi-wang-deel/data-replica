@@ -516,6 +516,7 @@ final as (
         ec.end_date_confirmed_at,
         ec.ending_documents_confirmed_at,
         ec.ending_final_payment_confirmed_at,
+        ec.data
         ec.registered_by_icp as is_registered_by_icp,
         ec.registered_by_icp_at,
         ec.was_migrated_to_gp,
@@ -534,6 +535,7 @@ final as (
             else coalesce(ted.end_date, c.completed_at)
         end as salary_end_date,
         coalesce(ted.end_date, es.end_date) as contract_anticipated_or_realized_end_date,
+        cast(c.data['invitationSentDate'] as timestamp) as invitation_sent_at,
 
         -- SOW Data
         es.effective_date as sow_effective_date,
