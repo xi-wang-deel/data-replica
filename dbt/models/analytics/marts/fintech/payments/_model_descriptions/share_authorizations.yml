@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: share_authorizations
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-in
+
+      This model is for surfacing the share authorizations data in the Analytics database. 
+      This dataset is used to power the Looker share authorizations explore.
+
+      The table stores share authorizations for resources that we want share with 3rd party.
+
+    columns:
+      - name: share_authorization_id
+        description: |
+          {{ doc("stg_deel_public__share_authorizations__share_authorization_id") }}
+
+      - name: resource_id
+        description: |
+          {{ doc("stg_deel_public__share_authorizations__resource_id") }}
+
+      - name: created_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__share_authorizations__created_by_profile_id") }}
+
+      - name: oid
+        description: |
+          {{ doc("stg_deel_public__share_authorizations__oid") }}
+
+      - name: resource_type
+        description: |
+          {{ doc("stg_deel_public__share_authorizations__resource_type") }}
+
+      - name: is_revoked
+        description: |
+          {{ doc("stg_deel_public__share_authorizations__is_revoked") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__share_authorizations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__share_authorizations__updated_at") }}
+
+      - name: expired_at
+        description: |
+          {{ doc("stg_deel_public__share_authorizations__expired_at") }}
+
+      - name: revoked_at
+        description: |
+          {{ doc("stg_deel_public__share_authorizations__revoked_at") }}
+
+
+
+exposures:
+  - name: share_authorizations
+    type: dashboard
+    url: https://deel.cloud.looker.com/explore/deel/share_authorizations
+    description: |
+      This page is dedicated to the Looker explore of the Share Authorizations table. 
+      We connect to the share_authorizations model for this explore to build our BI visualizations.
+    depends_on:
+      - ref('share_authorizations')
+    owner:
+      name: Aaron Hockey
+      email: matthew.chequers@deel.com

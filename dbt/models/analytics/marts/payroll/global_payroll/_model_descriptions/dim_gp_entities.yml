@@ -1,0 +1,122 @@
+version: 2
+
+models:
+  - name: dim_gp_entities
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Dim model for GP entities
+
+    columns:
+      - name: payroll_legal_entity_id
+        description: |
+          Table PK. It is the ID of the entity
+        tests:
+          - not_null
+
+      - name: icp_id
+        description: |
+          FK for ICP models
+
+      - name: icp_name
+        description: |
+          Name of the ICP
+
+      - name: organization_id
+        description: |
+          FK for dim organization models. It is the organization ID which could contains multiples entities ID
+
+      - name: cycle_type
+        description: |
+          It is the payroll cycle configured for the entity. It can be MONTHLY, BIMONTHLY and BIWEEKLY
+
+      - name: legal_entity_name
+        description: |
+          The name of entity
+
+      - name: country_code
+        description: |
+          Country code for where entity is based
+
+      - name: payment_method
+        description: |
+          Defines whether payroll is paid through Deel or not
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          Boolean flag from payroll settings to identify if payroll entity is active
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          Boolean flag to identify if the embedded payroll is enabled. 
+          Embedded payroll replaces manual operations processes in GP product with self-service and automated payroll products
+
+      - name: is_soft_gp_enabled
+        description: |
+          Boolean flag to identify if the entity enabled Deel Payroll Connect that allows to use of an external payroll provider to manage payroll
+
+      - name: is_payroll_entity_active
+        description: |
+          Boolean flag from employment table to identify if entity is active
+
+      - name: has_pricing_set
+        description: |
+          Boolean flag to identify if the entity has  pricing fee configured in pricing data sources
+
+      - name: switched_to_deel_payment_at
+        description: |
+          Date field to identify when the entity switched their payroll to Deel
+
+      - name: created_at
+        description: |
+          Creation date of the entity
+
+      - name: updated_at
+        description: |
+          Date when the entity information was last updated
+
+      - name: number_chart_account
+        description: |
+          Number of chart accounts set up for the entity
+
+      - name: count_customer_deliverables
+        description: |
+          Number of customer deliverable document per entity
+
+      - name: has_customer_deliverable_document
+        description: |
+          TRUE when the entity has at least one document uploaded by feature payroll customer deliverable
+
+      - name: has_allowed_gp_employee_app_access
+        description: |
+          TRUE if legal entity has allowed gp employee app access
+
+      - name: is_gp_customer_deliverables_enabled
+        description: |
+          TRUE if legal entity has enabled gp customer deliverables
+
+      - name: gp_employee_app_access_allowed_at
+        description: |
+          Time when legal entity allowed GP employee app access
+
+      - name: gp_customer_deliverables_enabled_at
+        description: |
+          Time when legal entity enabled GP customer deliverables
+
+      - name: count_active_gp_contracts
+        description: |
+          Number of active GP contracts
+
+      - name: last_payroll_setting_created_at
+        description: |
+          Last time a payroll setting was created for the gp entity. Can be considered the final and most recent activation of gp for the entity
+
+      - name: first_payroll_setting_created_at
+        description: |
+          The first time a payroll setting has been created for the gp entity. This is the gp activation date for the entity
+
+      - name: count_cost_centers
+        description: |
+          Number of all time cost centers created

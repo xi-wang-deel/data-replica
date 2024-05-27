@@ -1,0 +1,147 @@
+version: 2
+
+models:
+  - name: payroll_packages
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      SOT table with information about payroll package for GP, EOR and PEO at payroll package ID granularity.
+      This table is at the payroll package ID granularity, so other tables can contain payroll package information at other granularity.
+
+    columns:
+      - name: payroll_package_id
+        description: |
+          {{ doc("payroll_packages__payroll_package_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: gp_gl_template_id
+        description: |
+          {{ doc("payroll_packages__gp_gl_template_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("payroll_packages__icp_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("payroll_packages__legal_entity_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("payroll_packages__payroll_event_external_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("payroll_packages__payroll_settings_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("payroll_packages__uploader_id") }}
+
+      - name: country
+        description: |
+          {{ doc("payroll_packages__country") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("payroll_packages__cycle_type") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("payroll_packages__experience_type") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("payroll_packages__has_embedded_payroll_enabled") }}
+
+      - name: is_correction
+        description: |
+          {{ doc("payroll_packages__is_correction") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("payroll_packages__is_payroll_entity_setting_active") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("payroll_packages__is_soft_gp_enabled") }}
+
+      - name: number_of_employees
+        description: |
+          {{ doc("payroll_packages__number_of_employees") }}
+
+      - name: number_of_payslips
+        description: |
+          {{ doc("payroll_packages__number_of_payslips") }}
+
+      - name: package_type
+        description: |
+          {{ doc("payroll_packages__package_type") }}
+
+      - name: payroll_event_external_reference
+        description: |
+          {{ doc("payroll_packages__payroll_event_external_reference") }}
+
+      - name: payroll_event_external_type
+        description: |
+          {{ doc("payroll_packages__payroll_event_external_type") }}
+
+      - name: upload_status
+        description: |
+          {{ doc("payroll_packages__upload_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("payroll_packages__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("payroll_packages__deleted_at") }}
+
+      - name: first_payroll_approved_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_approved_at") }}
+
+      - name: first_payroll_prm_uploaded_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_prm_uploaded_at") }}
+
+      - name: first_payroll_published_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_published_at") }}
+
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("payroll_packages__first_payroll_submitted_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("payroll_packages__published_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("payroll_packages__updated_at") }}
+
+      - name: uploaded_at
+        description: |
+          {{ doc("payroll_packages__uploaded_at") }}
+
+      - name: work_cycle_end_date
+        description: |
+          {{ doc("payroll_packages__work_cycle_end_date") }}
+
+      - name: work_cycle_start_date
+        description: |
+          {{ doc("payroll_packages__work_cycle_start_date") }}
+
+      - name: customer_deliverable_id
+        description: |
+          {{ doc("payroll_packages__customer_deliverable_id") }}
+
+      - name: description
+        description: |
+          {{ doc("payroll_packages__description") }}

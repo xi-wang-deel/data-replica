@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: deel_mobility_retention
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model captures the retention rate for EOR contracts comparing those that have mobility vs those that dont on a cohort basis
+
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_first_month
+        description: |
+          {{ doc("contract_first_month") }}
+
+      - name: analysed_month
+        description: |
+          {{ doc("analysed_month") }}
+
+      - name: is_mobility
+        description: |
+          {{ doc("is_mobility") }}
+
+      - name: number_contracts
+        description: |
+          {{ doc("number_contracts") }}
+
+      - name: number_months
+        description: |
+          {{ doc("number_months") }}
+
+      - name: number_active_contracts
+        description: |
+          {{ doc("number_active_contracts") }}
+
+      - name: active_percentage
+        description: |
+          {{ doc("active_percentage") }}

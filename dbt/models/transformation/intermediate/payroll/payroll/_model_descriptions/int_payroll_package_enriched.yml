@@ -1,0 +1,138 @@
+version: 2
+
+models:
+  - name: int_payroll_package_enriched
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Intermediate model at package_id level for transforming and joining payroll package data from different databases
+
+    columns:
+      - name: payroll_package_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__payroll_package_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: gp_gl_template_id
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_reports__gp_gl_template_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__icp_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__legal_entity_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__payroll_event_external_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__payroll_event_id") }}
+
+      - name: rejecter_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__rejecter_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__uploader_id") }}
+
+      - name: ai_extraction_summary
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__ai_extraction_summary") }}
+
+      - name: correction_reason
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__correction_reason") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__country") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__description") }}
+
+      - name: discrepancy_reason
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__discrepancy_reason") }}
+
+      - name: file
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__file") }}
+
+      - name: is_correction
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__is_correction") }}
+
+      - name: number_of_employees
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__number_of_employees") }}
+
+      - name: number_of_payslips
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__number_of_payslips") }}
+
+      - name: package_type
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__package_type") }}
+
+      - name: payroll_event_external_reference
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__payroll_event_external_reference") }}
+
+      - name: payroll_event_external_type
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__payroll_event_external_type") }}
+
+      - name: publish_comment
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__publish_comment") }}
+
+      - name: synced_payslips_with_sftp
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__synced_payslips_with_sftp") }}
+
+      - name: upload_status
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__upload_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__deleted_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__published_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__updated_at") }}
+
+      - name: uploaded_at
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__uploaded_at") }}
+
+      - name: work_cycle_end_date
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__work_cycle_end_date") }}
+
+      - name: work_cycle_start_date
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__work_cycle_start_date") }}
+
+      - name: customer_deliverable_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__customer_deliverable_id") }}

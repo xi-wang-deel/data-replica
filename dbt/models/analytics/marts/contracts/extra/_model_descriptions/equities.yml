@@ -1,0 +1,136 @@
+version: 2
+
+models:
+  - name: equities
+    description: |
+      Data Owner: Isin Pesch, Contractors
+
+      Slack Channel ID: C0609TD9C6N
+
+      Dev Owner: Egor Yatsuk, Extra Team
+
+      Final model storing main information for equity feature.
+
+    columns:
+      - name: equity_id
+        description: |
+          {{ doc("stg_deel_public__equities__equity_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: equity_grant_type_id
+        description: |
+          {{ doc("stg_deel_public__equities__equity_grant_type_id") }}
+
+      - name: equity_type_id
+        description: |
+          {{ doc("stg_deel_public__equities__equity_type_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__equities__hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__equities__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__equities__public_id") }}
+
+      - name: additional_grant_requirements_and_restrictions
+        description: |
+          {{ doc("stg_deel_public__equities__additional_grant_requirements_and_restrictions") }}
+
+      - name: cliff_period
+        description: |
+          {{ doc("stg_deel_public__equities__cliff_period") }}
+
+      - name: equity_type_name
+        description: |
+          {{ doc("deel_public_equity_types__name") }}
+
+      - name: equity_type_order_number
+        description: |
+          {{ doc("deel_public_equity_types__order_number") }}
+
+      - name: equity_grant_type_name
+        description: |
+          {{ doc("deel_public_equity_grant_types__name") }}
+
+      - name: equity_grant_type_order_number
+        description: |
+          {{ doc("deel_public_equity_grant_types__order_number") }}
+
+      - name: exercise_price
+        description: |
+          {{ doc("stg_deel_public__equities__exercise_price") }}
+
+      - name: exercise_price_currency
+        description: |
+          {{ doc("stg_deel_public__equities__exercise_price_currency") }}
+
+      - name: grant_name
+        description: |
+          {{ doc("stg_deel_public__equities__grant_name") }}
+
+      - name: grant_status
+        description: |
+          {{ doc("stg_deel_public__equities__grant_status") }}
+
+      - name: option_expiration
+        description: |
+          {{ doc("stg_deel_public__equities__option_expiration") }}
+
+      - name: other_information
+        description: |
+          {{ doc("stg_deel_public__equities__other_information") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stg_deel_public__equities__quantity") }}
+
+      - name: tranches
+        description: |
+          {{ doc("stg_deel_public__equities__tranches") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_public__equities__value") }}
+
+      - name: value_currency
+        description: |
+          {{ doc("stg_deel_public__equities__value_currency") }}
+
+      - name: vesting_length
+        description: |
+          {{ doc("stg_deel_public__equities__vesting_length") }}
+
+      - name: vesting_start_date
+        description: |
+          {{ doc("stg_deel_public__equities__vesting_start_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equities__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__equities__deleted_at") }}
+
+      - name: grant_date
+        description: |
+          {{ doc("stg_deel_public__equities__grant_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__equities__updated_at") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_deel_public__equities__source") }}
+
+      - name: is_under_risk
+        description: |
+          {{ doc("int_equities__is_under_risk") }}

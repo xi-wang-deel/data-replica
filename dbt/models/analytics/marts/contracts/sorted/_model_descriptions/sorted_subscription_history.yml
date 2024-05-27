@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: sorted_subscription_history
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      Subscriptions allow you to charge a customer on a recurring basis.
+      Please note that the more recent subscription_history table replaced the subscription table, so the source used in this model depends on which one you have.
+
+    columns:
+      - name: subscription_id
+        description: |
+          {{ doc("stripe_sorted__subscription_history_subscription_id") }}
+
+      - name: customer_id
+        description: |
+          {{ doc("stripe_sorted__subscription_history_customer_id") }}
+
+      - name: default_payment_method_id
+        description: |
+          {{ doc("stripe_sorted__subscription_history_default_payment_method_id") }}
+
+      - name: latest_invoice_id
+        description: |
+          {{ doc("stripe_sorted__subscription_history_latest_invoice_id") }}
+
+      - name: billing
+        description: |
+          {{ doc("stripe_sorted__subscription_history_billing") }}
+
+      - name: status
+        description: |
+          {{ doc("stripe_sorted__subscription_history_status") }}
+
+      - name: days_until_due
+        description: |
+          {{ doc("stripe_sorted__subscription_history_days_until_due") }}
+
+      - name: cancel_at
+        description: |
+          {{ doc("stripe_sorted__subscription_history_cancel_at") }}
+
+      - name: canceled_at
+        description: |
+          {{ doc("stripe_sorted__subscription_history_canceled_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stripe_sorted__subscription_history_created_at") }}
+
+      - name: current_period_end
+        description: |
+          {{ doc("stripe_sorted__subscription_history_current_period_end") }}
+
+      - name: current_period_start
+        description: |
+          {{ doc("stripe_sorted__subscription_history_current_period_start") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("stripe_sorted__subscription_history_ended_at") }}

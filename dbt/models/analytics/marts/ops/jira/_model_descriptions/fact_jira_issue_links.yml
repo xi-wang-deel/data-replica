@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fact_jira_issue_links
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: This model stores the relationship between different JIRA ISSUES. Issues can be linked through several type of relationships (i.e; blocks , relates to, is cloned by, split from, must be completed after, clones, is implemented by, must be completed with, implements, reviews). Linked Issues can belong to different Projects or Boards.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: related_issue_id
+        description: |
+          {{ doc("jira_deel_issue_link__related_issue_id") }}
+
+      - name: relationship
+        description: |
+          {{ doc("jira_deel_issue_link__relationship") }}
+
+      - name: related_issue_key
+        description: |
+          {{ doc("fact_jira_issue_links__related_issue_key") }}
+
+      - name: related_issue_summary
+        description: |
+          {{ doc("fact_jira_issue_links__related_issue_summary") }}
+
+      - name: related_issue_project_key
+        description: |
+          {{ doc("fact_jira_issue_links__related_issue_project_key") }}

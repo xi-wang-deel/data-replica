@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: deel_card_replacement_cards
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel Cards
+
+      Deel Card replacements.
+
+    columns:
+      - name: replacement_card_id
+        description: |
+          {{ doc("stg_deel_cards__replacement_cards__replacement_card_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: original_card_id
+        description: |
+          {{ doc("stg_deel_cards__replacement_cards__original_card_id") }}
+
+      - name: virtual_replacement_card_id
+        description: |
+          {{ doc("stg_deel_cards__replacement_cards__virtual_replacement_card_id") }}
+
+      - name: physical_replacement_card_id
+        description: |
+          {{ doc("stg_deel_cards__replacement_cards__physical_replacement_card_id") }}
+
+      - name: physical_replacement_card_offer_rejected_at
+        description: |
+          {{ doc("stg_deel_cards__replacement_cards__physical_replacement_card_offer_rejected_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cards__replacement_cards__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cards__replacement_cards__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_cards__replacement_cards__deleted_at") }}

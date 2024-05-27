@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: int_deel_employment_payroll_events_joined
+    description: |
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Dev Owner: GP & EOR
+
+      This model is for storing transformed employment payroll events data that joins employments, employment_payroll_events and payroll_events.
+
+    columns:
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("deel_employment_employment_payroll_events__id") }}
+        tests:
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("deel_employment_payroll_events__id") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("deel_employment_employments__id") }}
+        tests:
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_employment_employments__contract_oid") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__payroll_legal_entity_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("deel_employment_employments__gp_contract_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__id") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("deel_employment_employment_payroll_events__employee_status") }}
+
+      - name: payroll_event_state
+        description: |
+          {{ doc("deel_employment_payroll_events__state") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("deel_employment_payroll_events__start") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("deel_employment_payroll_events__end") }}

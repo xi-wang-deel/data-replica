@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: fact_payroll_features_adoption
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Table to register daily adoption rate for selected GP features. 
+        The table identifies the feature, users of the feature, name of the metric and the metric itself per day 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_payroll_features_adoption__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: adoption_metric_name
+        description: |
+          {{ doc("fact_payroll_features_adoption__adoption_metric_name") }}
+
+      - name: adoption_rate
+        description: |
+          {{ doc("fact_payroll_features_adoption__adoption_rate") }}
+
+      - name: adoption_rate_denominator
+        description: |
+          {{ doc("fact_payroll_features_adoption__adoption_rate_denominator") }}
+
+      - name: adoption_rate_numerator
+        description: |
+          {{ doc("fact_payroll_features_adoption__adoption_rate_numerator") }}
+
+      - name: count_active_gp_entities
+        description: |
+          {{ doc("fact_payroll_features_adoption__count_active_gp_entities") }}
+
+      - name: cum_template_gp_entities
+        description: |
+          {{ doc("fact_payroll_features_adoption__cum_template_gp_entities") }}
+
+      - name: date
+        description: |
+          {{ doc("fact_payroll_features_adoption__date") }}
+
+      - name: feature_name
+        description: |
+          {{ doc("fact_payroll_features_adoption__feature_name") }}
+
+      - name: feature_users
+        description: |
+          {{ doc("fact_payroll_features_adoption__feature_users") }}
+
+      - name: is_last_day_month
+        description: |
+          {{ doc("fact_payroll_features_adoption__is_last_day_month") }}
+
+      - name: is_last_day_quarter
+        description: |
+          {{ doc("fact_payroll_features_adoption__is_last_day_quarter") }}
+
+      - name: is_last_day_week
+        description: |
+          {{ doc("fact_payroll_features_adoption__is_last_day_week") }}
+
+      - name: is_last_day_year
+        description: |
+          {{ doc("fact_payroll_features_adoption__is_last_day_year") }}

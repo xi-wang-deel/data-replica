@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: fact_activation_revenue_contributors
+    description: |
+      Data Owner: Kevyn Borges
+      This model is responsible for concentrating the activation/deactivation of revenue contributors
+    columns:
+      - name: revenue_activation_key
+        description: |
+          {{ doc("fact_activation_revenue_contributors__revenue_activation_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: revenue_month
+        description: |
+          {{ doc("fact_activation_revenue_contributors__revenue_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_activation_revenue_contributors__contract_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("fact_activation_revenue_contributors__revenue_stream_id") }}
+
+      - name: is_activated
+        description: |
+          {{ doc("fact_activation_revenue_contributors__is_activated") }}
+
+      - name: is_deactivated
+        description: |
+          {{ doc("fact_activation_revenue_contributors__is_deactivated") }}
+
+      - name: is_revenue_contributor
+        description: |
+          {{ doc("fact_activation_revenue_contributors__is_revenue_contributor") }}

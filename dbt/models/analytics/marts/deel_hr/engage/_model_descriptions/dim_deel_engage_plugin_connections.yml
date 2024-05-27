@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_plugin_connections
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+
+      This dimension model contains information about each Deel Engage Plugin connection.
+
+    columns:
+      - name: plugin_installation_id
+        tests:
+          - unique
+          - not_null

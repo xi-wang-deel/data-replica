@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: eor_amendment_settings
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      Shows data on EOR amendment settings per item
+
+    columns:
+      - name: amendment_settings_item_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__amendment_settings_item_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: amendment_settings_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__amendment_settings_id") }}
+
+      - name: item
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__item") }}
+
+      - name: setting_type
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__setting_type") }}
+
+      - name: setting_country
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__country") }}
+
+      - name: is_countersign_enabled
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__countersign_enabled") }}
+
+      - name: is_probation_removal_allowed
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__probation_removal_allowed") }}
+
+      - name: is_backdating_allowed
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__backdating_allowed") }}
+
+      - name: setting_created_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__created_at") }}
+
+      - name: setting_udpated_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__updated_at") }}

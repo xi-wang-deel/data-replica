@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: travel_insurances
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Final model for travel insurance feature for eor and shield.
+
+    columns:
+      - name: travel_insurance_id
+        description: |
+          {{ doc("deel_public_travel_insurances__travel_insurance_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public_travel_insurances__public_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_travel_insurances__hris_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_travel_insurances__contract_id") }}
+
+      - name: pricing_plan
+        description: |
+          {{ doc("deel_public_travel_insurances__pricing_plan") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_travel_insurances__status") }}
+
+      - name: next_invoicing_date
+        description: |
+          {{ doc("deel_public_travel_insurances__next_invoicing_date") }}}
+
+      - name: activated_at
+        description: |
+          {{ doc("deel_public_travel_insurances__activated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_travel_insurances__created_at") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("deel_public_travel_insurances__cancelled_at") }}

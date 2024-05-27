@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: dim_treasury_financial_institution
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: TMS Financial Institution Details
+
+    columns:
+      - name: financial_institution_id
+        description: |
+          {{ doc("treasury_dim_treasury_financial_institution__financial_institution_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("treasury_dim_treasury_financial_institution__created_at") }}
+
+      - name: country
+        description: |
+          {{ doc("treasury_dim_treasury_financial_institution__country") }}
+
+      - name: zip_code
+        description: |
+          {{ doc("treasury_dim_treasury_financial_institution__zip_code") }}
+
+      - name: address
+        description: |
+          {{ doc("treasury_dim_treasury_financial_institution__address") }}
+
+      - name: city
+        description: |
+          {{ doc("treasury_dim_treasury_financial_institution__city") }}
+
+      - name: type
+        description: |
+          {{ doc("treasury_dim_treasury_financial_institution__type") }}
+
+      - name: legal_name
+        description: |
+          {{ doc("treasury_dim_treasury_financial_institution__legal_name") }}
+
+      - name: provider
+        description: |
+          {{ doc("treasury_dim_treasury_financial_institution__provider") }}
+
+      - name: state
+        description: |
+          {{ doc("treasury_dim_treasury_financial_institution__state") }}

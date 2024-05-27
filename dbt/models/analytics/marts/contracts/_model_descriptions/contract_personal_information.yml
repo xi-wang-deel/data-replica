@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: contract_personal_information
+    description: |
+      Data Owner: Mikael Alafriz, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N      
+
+      DEV Owner: Diego Segovia, Benefits Team
+
+      Table containing workers' personal information. Intended to send out to benefit providers.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_all_contracts_activity__contract_id") }}
+        tests:
+          - unique
+          - not_null

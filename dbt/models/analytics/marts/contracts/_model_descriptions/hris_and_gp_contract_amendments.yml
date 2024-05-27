@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: hris_and_gp_contract_amendments
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Yuriy Teslenko, Contracts Framework Team
+
+      Final model for storing amendments of hris and gp contracts.
+
+    columns:
+      - name: amendment_id
+        description: |
+          {{ doc("stg_deel_amendments__amendments__amendment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_amendments__amendments__contract_oid") }}
+
+      - name: signed_by_client_profile_id
+        description: |
+          {{ doc("stg_deel_amendments__amendments__signed_by_client_profile_id") }}
+
+      - name: signed_by_worker_profile_id
+        description: |
+          {{ doc("stg_deel_amendments__amendments__signed_by_worker_profile_id") }}
+
+      - name: amendment_status
+        description: |
+          {{ doc("stg_deel_amendments__amendments__status") }}
+
+      - name: change_reason
+        description: |
+          {{ doc("stg_deel_amendments__amendments__change_reason") }}
+
+      - name: file_key
+        description: |
+          {{ doc("stg_deel_amendments__amendments__file_key") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_amendments__amendments__client_signature") }}
+
+      - name: worker_signature
+        description: |
+          {{ doc("stg_deel_amendments__amendments__worker_signature") }}
+
+      - name: worker_signed_at
+        description: |
+          {{ doc("stg_deel_amendments__amendments__worker_signed_at") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_deel_amendments__amendments__client_signed_at") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_amendments__amendments__effective_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_amendments__amendments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_amendments__amendments__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_amendments__amendments__deleted_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: legal_company_name_clean
+        description: |
+          {{ doc("int_golden_deel__legal_company_name_clean") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: is_contract_active
+        description: |
+          {{ doc("int_all_contracts_activation_dates__is_active_now") }}

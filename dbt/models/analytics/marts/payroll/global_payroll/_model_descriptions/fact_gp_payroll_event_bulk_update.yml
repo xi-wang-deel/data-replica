@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fact_gp_payroll_event_bulk_update
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Global Payroll - Experience
+        
+        Fact table with records of global payroll report update by client using the bulk update workflow
+
+    columns:
+      - name: payroll_event_bulk_update_log_id
+        description: |
+          {{ doc("fact_gp_payroll_event_bulk_update__payroll_event_bulk_update_log_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_gp_payroll_event_bulk_update__payroll_event_id") }}
+
+      - name: file_name_uploaded
+        description: |
+          {{ doc("fact_gp_payroll_event_bulk_update__file_name_uploaded") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("fact_gp_payroll_event_bulk_update__uploader_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_gp_payroll_event_bulk_update__created_at") }}

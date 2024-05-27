@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: dim_eor_country_data
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info from Deel Platform -> EOR -> Country Validations.
+    columns:
+      - name: country_data_id
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: "Country code in ISO alpha-2 format."
+        tests:
+          - not_null
+
+      - name: standard_day_work_hours
+        description: "Number of standard working hours per day."
+
+      - name: max_day_work_hours
+        description: "Number of maximum working hours per day."
+
+      - name: standard_week_work_days
+        description: "Number of standard working days per week."
+
+      - name: max_week_work_days
+        description: "Number of maximum working days per week."
+
+      - name: min_sick_days
+        description: "Number of minimum sick days."
+
+      - name: max_sick_days
+        description: "Number of maximum sick days."
+
+      - name: min_probation
+        description: "Minimum number of probation days."
+
+      - name: max_probation
+        description: "Maximum number of probation days."
+
+      - name: insurance_fee
+        description: "Insurance fee in a country."
+
+      - name: onboarding_time_frame
+        description: "Onboarding time frame."
+
+      - name: country_owner_email
+        description: "Country owner email."
+
+      - name: hiring_guide_country_name
+        description: "Hiring guide country name."
+
+      - name: min_holiday
+        description: "Minimum number of holiday days to be taken."
+
+      - name: max_holidays_yearly_rollover
+        description: "Maximum number of holiday days to be taken."
+
+      - name: min_salary
+        description: "Minimum salary in this country."
+
+      - name: max_salary
+        description: "Maximum salary in this country."
+
+      - name: start_date_buffer
+        description: "Start date buffer."
+
+      - name: created_at
+        description: "Timestamp of record creation in the system."
+
+      - name: updated_at
+        description: "Timestamp of last record update."

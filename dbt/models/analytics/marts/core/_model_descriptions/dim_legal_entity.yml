@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: dim_legal_entity
+    description: |
+      Owner: Penko Atanaschev
+      Table with dimensions for the Deel legal entities. Legal entities can be either companies or individuals.
+      If its a company then it could be a singular entity for a single company or could be an entity from a multi entity company
+      (could be a child, sister, or parent entity).
+    columns:
+      - name: legal_entity_id
+        description: "Primary key - The id of each legal entity in deal"
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: "Id of the organization to which this entity belongs. Every organization can have more than one entity"
+
+      - name: legal_entity_name
+        description: "The name of the legal entity"
+
+      - name: legal_type
+        description: "The legal type of the entity. Accepted values currently are individual and company"
+        tests:
+          - accepted_values:
+              values: ["individual", "company"]
+
+      - name: entity_type
+        description: "The type of entity. String value pulled directly from the entity source"
+
+      - name: registration_number
+        description: "Registration number of the entity, if any"
+
+      - name: vat_id
+        description: "VAT id of the entity, if any"
+
+      - name: is_deel_shield
+        description: "True/False - if the entity has Deel shield activated"
+
+      - name: is_missing_information
+        description: |
+          Whether or not the entity has "missing info" as indicated in admin.
+
+          This check consists of: legal entity vat_id, legal entity registration number,
+          or organization industry being null or not.
+
+          Note, this is not a completely accurate check, since the "missing info" label in admin
+          requires from frontend logic we are not able to reproduce. 
+
+          Namely, there is a check for valid legal entity registration number in the frontend. Here,
+          we simply just check if the registration number is null or not.
+
+          For reference, link to frontend logic: https://github.com/letsdeel/admin/blob/eccd94bd4337b59eba95f8c39089c4260a567d2b/src/stores/OrganizationStore.ts,
+          `hasMissingDetailsLabel` function.
+
+      - name: country_code
+        description: "Code of the country to which the entity belongs"
+
+      - name: province
+        description: "Code of the province to which the entity belongs"
+
+      - name: city
+        description: "In which city the entity has been registered"
+
+      - name: is_gp_plugin_enabled
+        description: "True if legal entity enabled GP plugin integration"
+
+      - name: gp_plugin_enabled_at
+        description: "Time when legal entity enabled GP plugin integration"
+
+      - name: has_allowed_gp_employee_app_access
+        description: "TRUE if legal entity has allowed gp employee app access"
+
+      - name: is_gp_customer_deliverables_enabled
+        description: "TRUE if legal entity has enabled gp customer deliverables"
+
+      - name: gp_employee_app_access_allowed_at
+        description: "Time when legal entity allowed GP employee app access"
+
+      - name: gp_customer_deliverables_enabled_at
+        description: "Time when legal entity enabled GP customer deliverables"
+
+      - name: credit_score
+        description: "The current client score"
+
+      - name: credit_limit_currency
+        description: "The credit limit currency"
+
+      - name: credit_limit
+        description: "The limit of credit they can get from Deel"
+
+      - name: insurance_amount
+        description: "Amount covered by insurance"
+
+      - name: insurance_buyer_id
+        description: "This is the number we will use to identify the client for insurance purposes"

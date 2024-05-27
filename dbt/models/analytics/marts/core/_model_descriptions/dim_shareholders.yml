@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_shareholders
+    description: |
+      Data Owner: Javier Diez, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+
+      Table that stores shareholders verification data
+
+    columns:
+      - name: shareholder_id
+        description: |
+          {{ doc("dim_shareholders_shareholder_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: identity_profile_id
+        description: |
+          {{ doc("dim_shareholders_identity_profile_id") }}
+
+      - name: type
+        description: |
+          {{ doc("dim_shareholders_type") }}
+
+      - name: kyc_status
+        description: |
+          {{ doc("dim_shareholders_kyc_status") }}
+
+      - name: is_verified
+        description: |
+          {{ doc("dim_shareholders_is_verified") }}
+
+      - name: is_blocked
+        description: |
+          {{ doc("dim_shareholders_is_blocked") }}
+
+      - name: profile_created_at
+        description: |
+          {{ doc("dim_shareholders_profile_created_at") }}

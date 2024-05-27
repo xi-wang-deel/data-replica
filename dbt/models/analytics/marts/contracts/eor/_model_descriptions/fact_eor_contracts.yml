@@ -1,0 +1,433 @@
+version: 2
+
+models:
+  - name: fact_eor_contracts
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about EOR contracts and quotes. To each EOR contract it's possible to join fact_contracts where type = 'eor' as well type = 'employee'.
+    columns:
+      - name: eor_contract_id
+        description: "ID of an EOR contract/quote."
+        tests:
+          - unique
+          - not_null
+
+      - name: active_eor_sow_id
+        description: "ID of an active SOW (foreign key to fact_eor_sow table)."
+
+      - name: contract_id
+        description: "ID of a main contract (foreign key to fact_contracts table)."
+
+      - name: employee_contract_id
+        description: "ID of an employee's contract, generated during the employee onboarding flow (foreign key to fact_contracts table)."
+
+      - name: employee_profile_id
+        description: "ID of an employee's profile (foreign key to dim_profile table)"
+
+      - name: health_plan_id
+        description: "ID of a health plan offered by a client."
+
+      - name: eor_id
+        description: "ID of an EOR (Employer of record) - (foreign key to dim_eors table)"
+
+      - name: refund_client_method_id
+        description: "ID of a deposit refund method selected by a client."
+
+      - name: created_at
+        description: "Timestamp of a EOR quote creation date - date when quote was requested."
+        tests:
+          - not_null
+
+      - name: eor_contract_updated_at
+        description: "Timestamp of a last update made to EOR contract."
+
+      #todo: TO BE REMOVED quote_requested_at - incomplete data, correct date is in created_at dimension
+      - name: quote_requested_at
+        description: "TO BE REMOVED - incomplete data"
+
+      #todo: TO BE REMOVED quote_responded_at - incomplete data
+      - name: quote_responded_at
+        description: "TO BE REMOVED - incomplete data"
+
+      - name: is_termination_in_progress
+        description: "TO BE CHANGED - link it to new termination flow"
+
+      - name: start_date
+        description: "Initial start date derived from the last active SOW."
+
+      - name: late_start_date
+        description: "Late start date derived from the last active SOW."
+
+      - name: actual_start_date
+        description: "Actual start date of a contract - either late start date if applicable or start date."
+
+      - name: end_date
+        description: "End date of a contract derived from the last active SOW."
+
+      - name: eor_expected_pay_date
+        description: "expected pay date for eor entity"
+
+      - name: exclusivity_end
+        description: "Timestamp for exclusivity period end - after this date the full management fee will be charged."
+
+      - name: employment_country
+        description: "Country of the employment."
+
+      - name: employment_state
+        description: "State of the employment - applicable only for Canada, United States and Australia."
+
+      - name: sow_effective_date
+        description: "Effective date of the last active SOW."
+
+      - name: sow_status
+        description: "Status of the last active SOW."
+
+      - name: scope
+        description: "Job scope derived from the last active SOW."
+
+      - name: job_title
+        description: "Job title derived from the last active SOW."
+
+      - name: employee_legal_name
+        description: "Legal full name of an employee derived from the last active SOW."
+
+      - name: employee_email
+        description: "Email of an employee derived from the last active SOW."
+
+      - name: employee_address
+        description: "Address of an employee derived from the last active SOW."
+
+      - name: employee_nationality
+        description: "Nationality of an employee derived from the last active SOW."
+      #todo: TO BE REMOVED employee_personal_id - more reliable info can be found in dim_employee_contract_additional_info
+      - name: employee_personal_id
+        description: "Open field - employee's ID number - more reliable version can be found in dim_employee_contract_additional_info."
+
+      - name: employment_type
+        description: "Type of employment - full time / part time derived from the last active SOW."
+
+      - name: employee_qualification
+        description: "Employee qualification - employee / manager - derived from the last active SOW."
+
+      - name: sent_to_client_at
+        description: "Timestamp when a contract quote was sent to a client for a signature."
+
+      - name: sent_to_employee_at
+        description: "Timestamp when an employee agreement was sent to an employee for a signature."
+
+      - name: currency
+        description: "Currency of a contract."
+
+      - name: first_month_employer_cost
+        description: "Employer's cost amount in the first month of employment."
+
+      - name: first_month_salary
+        description: "Employee's salary amount in the first month of employment. "
+
+      - name: employer_cost
+        description: "Employer's cost amount derived from the last active SOW."
+
+      - name: salary
+        description: "Employee's salary amount derived from the last active SOW."
+
+      - name: salary_usd
+        description: "Employee's salary amount in USD derived from the last active SOW. (FX rate from previous day)"
+
+      - name: signing_bonus
+        description: "Signing bonus amount."
+
+      - name: signing_bonus_usd
+        description: "Signing bonus amount in USD. (FX rate from previous day)"
+
+      - name: deposit_months
+        description: "Number of months for accrual deposit."
+
+      - name: health_allowance
+        description: "Enrollment details section: Standard monthly client contribution in local currency."
+
+      - name: health_insurance_plan_status
+        description: "Enrollment details section: Current status of an enrollment to health insurance plan."
+
+      - name: health_insurance_amount_paid
+        description: "Enrollment details section: Standard monthly total cost of premium in local currency."
+
+      - name: number_of_dependents_on_plan
+        description: "Enrollment details section: Number of dependents."
+
+      - name: health_insurance_update_at
+        description: "Last update of the data in enrollment details section."
+
+      - name: employee_selected_health_plan_id
+        description: "Health plan ID selected by an employee. Applicable only when employee is actually enrolled to some health plan."
+
+      - name: health_insurance_registration_number
+        description: "Health insurance registration number."
+
+      - name: health_allowance_realized
+        description: "Enrollment details section: Last payroll client contribution in local currency."
+
+      - name: health_insurance_amount_realized
+        description: "Enrollment details section: Last payroll total cost of premium in local currency."
+
+      - name: employee_selected_health_plan_updated_at
+        description: "Enrollment details section: "
+
+      - name: employee_selected_health_plan_enrolled_at
+        description: "Enrollment details section: "
+
+      - name: health_insurance_last_ingest_at
+        description: "Enrollment details section: "
+
+      - name: health_settings
+        description: "Health benefit client's selection section - JSON format."
+
+      - name: health_setting_cover_all
+        description: "Health benefit client's selection section: Cover 100%? - T/F"
+
+      - name: health_setting_cover_dependents
+        description: "Health benefit client's selection section: Cover dependent? - T/F"
+
+      - name: health_insurance_offer_status
+        description: "Health benefit section: Status of health benefit offer received from a client."
+
+      - name: has_work_visa
+        description: "Contract details section: Needs a work visa?"
+
+      - name: quote
+        description: "Quote file name."
+
+      - name: proof_of_work_status
+        description: "Current status of PoW - if null then not reviewed or not required."
+
+      - name: proof_of_work_expiration_date
+        description: "Expiration date of PoW if it was accepted with expiration date."
+
+      - name: management_fee_usd
+        description: "Monthly management fee amount [USD]."
+
+      - name: management_fee
+        description: "Monthly management fee amount in local currency."
+
+      - name: health_benefit
+        description: "Max health benefit amount offered by a client in the last active SOW in local currency."
+
+      - name: variable
+        description: "Variable elements agreed in Employee Agreement."
+
+      - name: organization_type
+        description: "Working hours agreed in SOW."
+
+      - name: holidays_type
+        description: "Type of holidays agreed in SOW."
+
+      - name: probation_period_type
+        description: "Probation period duration agreed in SOW."
+      #todo: REMOVE ending_ dimensions - this is old termination flow that is no longer valid - all termination details are available in fact_eor_temrinations
+      - name: ending_type  #todo: REMOVE
+        description: ""
+
+      - name: ending_additional_info #todo: REMOVE
+        description: ""
+
+      - name: ending_info_reason #todo: REMOVE
+        description: ""
+
+      - name: ending_approval_status #todo: REMOVE
+        description: ""
+
+      - name: ending_approved_at #todo: REMOVE
+        description: ""
+
+      - name: end_date_confirmed_at #todo: REMOVE
+        description: ""
+
+      - name: ending_documents_confirmed_at #todo: REMOVE
+        description: ""
+
+      - name: ending_final_payment_confirmed_at #todo: REMOVE
+        description: ""
+
+      - name: termination_requested_at #todo: REMOVE
+        description: ""
+
+      - name: requested_termination_date #todo: REMOVE
+        description: ""
+
+      - name: is_fully_countersigned
+        description: "Flag that informs if contract is fully countersigned by all parties - Client & Deel (SOW) and Deel & EMployee (EA)."
+
+      - name: created_date_category
+        description: "Date in 'yyyy-mm-dd' format if contract was created less than 30 days ago, otherwise it returns '30 days +'"
+
+      - name: first_deposit_created_at
+        description: "Timestamp when first deposit was created at in the system."
+
+      - name: first_deposit_due_at
+        description: "Timestamp when first deposit was due at in the system."
+
+      - name: first_deposit_paid_at
+        description: "Timestamp when first deposit was paid at in the system."
+
+      - name: count_deposits
+        description: "Number of deposits received (for accrual deposits it may be higher than 1)."
+
+      - name: total_deposit_paid
+        description: "Total amount of deposits paid in local currency."
+
+      - name: total_deposit_paid_usd
+        description: "Total amount of deposits paid [USD]."
+
+      - name: eor_management_commission
+        description: "Management commission %."
+
+      - name: is_deel_covered_country
+        description: "Is employment country covered by Deel? (deel has entity in this country)."
+
+      #todo: REFACTOR - below imensions comes from old onboarding flow - remove if possible or replace with dimensions from fact_eor_employee_onboarding_flows
+      - name: step_additional_details #todo: refactor or remove
+        description: ""
+
+      - name: step_bank_details #todo: refactor or remove
+        description: ""
+
+      - name: step_compliance_docs #todo: refactor or remove
+        description: ""
+
+      - name: step_deposit #todo: refactor or remove
+        description: ""
+
+      - name: step_sexual_harassment_training #todo: refactor or remove
+        description: ""
+
+      - name: step_sign_contract #todo: refactor or remove
+        description: ""
+
+      - name: step_sign_up #todo: refactor or remove
+        description: ""
+
+      - name: step_signup_at
+        description: "When the employee signs up for a Deel account"
+
+      - name: step_signing_bonus #todo: refactor or remove
+        description: ""
+
+      - name: bank_info_updated_at
+        description: "Timestamp when employee's bank info was updated for the last time."
+
+      - name: bank_info_payload
+        description: "JSON with all bank details info - you can find it in table format in dim_employee_bank_info."
+
+      - name: total_requirements
+        description: "Number of all compliance documents required."
+
+      - name: total_non_optional_requirements
+        description: "Number of non-optional (mandatory) compliance documents required."
+
+      - name: total_uploaded_files
+        description: "Number of all compliance documents provided."
+
+      - name: total_non_optional_uploaded_files
+        description: "Number of non-optional (mandatory) compliance documents provided."
+
+      - name: total_missing_files
+        description: "Number of compliance documents missing."
+
+      - name: total_non_optional_missing_files
+        description: "Number of non-optional (mandatory) compliance documents missing."
+
+      - name: total_acrrual_deposit_paid
+        description: "Total amount of accrual deposits paid in local currency."
+
+      - name: total_acrrual_deposit_paid_usd
+        description: "Total amount of accrual deposits paid [USD]."
+
+      - name: is_active_payroll
+        description: "Is this contract currently on payroll? T/F"
+
+      - name: total_active_payslips
+        description: "Number of active payslips for this contract."
+
+      - name: total_active_payslips_pending_approval
+        description: "Number of active payslips for this contract that are pending approval."
+
+      - name: total_active_payslips_approved
+        description: "Number of active approved payslips for this contract."
+
+      - name: ammendments_count
+        description: "Number of amendments to the quote."
+
+      - name: invoice_updated_after_15th
+        description: "Was latest invoice updated after 15th day of a month?"
+
+      - name: invoice_updated_after_25th
+        description: "Was latest invoice updated after 25th day of a month?"
+
+      - name: last_onhold_note_created_at
+        description: "When was the last EX profile on-hold note left?"
+
+      - name: is_ex_onhold
+        description: "Was EX profile note left? T/F"
+
+      - name: last_profile_note_created_at
+        description: "When was the last profile note created at?"
+
+      #todo: Deprecate healthcare changelogs - new healthcare info is being stored in monthly ingest file
+      - name: health_plan_updated_at #todo: remove or change
+        description: ""
+
+      - name: health_plan_enrolled_at #todo: remove or change
+        description: ""
+
+      - name: salary_effective_timezone
+        description: "Timezone of a timestamp when last salary change in SOW is effective from."
+
+      - name: salary_effective_at
+        description: "Timestamp when last salary change in SOW is effective from."
+
+      - name: updated_at
+        description: "Timestamp when any data on EOR contract was lately updated."
+
+      - name: start_end_date_updated_at
+        description: "Timestamp when the start or end date were lately updated."
+
+      - name: annual_variable_compensation
+        description: "Annual variable compensation in local currency from compensation details section."
+
+      - name: msa_template_name
+        description: "Name of the latest MSA template."
+
+      - name: msa_has_attachment
+        description: "Flag (T/F) whether there is an attachment to the latest MSA."
+
+      - name: msa_effective_date
+        description: "Timestamp when the latest MSA is effective from."
+
+      - name: msa_deel_signed_at
+        description: "Timestamp when the latest MSA was signed by Deel."
+
+      - name: msa_client_signed_at
+        description: "Timestamp when the latest MSA was signed by client."
+
+      - name: is_offboarding_fee_required
+        description: "Flag (T/F) whether MSA template is either deel_shield_msa or deel_msa_v202208. In both templates offboarding fees are required."
+
+      - name: cancellation_reason
+        description: "A reason behind contract onboarding cancellation."
+
+      - name: cancellation_message
+        description: "A detailed reasoning (free text) behind contract onboarding cancellation."
+
+      - name: is_employee_onboarding_delayed
+        description: "Flag indicating if employee onboarding is delayed."
+
+      - name: is_tenure_shorter_than_6_months
+        description: "Flag indicating if contract was terminated before 6 months of tenure."
+
+      - name: termination_end_date
+        description: "End date for a terminated contracts.."
+
+      - name: is_early_invoice_enabled
+        description: |
+          {{ doc("deel_public_eor_contracts__is_early_invoice_enabled") }}

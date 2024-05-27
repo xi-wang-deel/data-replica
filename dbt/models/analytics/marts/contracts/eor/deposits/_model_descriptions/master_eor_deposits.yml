@@ -1,0 +1,225 @@
+version: 2
+
+models:
+  - name: master_eor_deposits
+    description: |
+      Data Owner: Maciej Szturo
+      Business Owner: Youssef Debbagh Nour
+      
+      This model is one source of truth for all deposits related data.
+
+    columns:
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public_eor_contracts__eor_contract_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__contract__currency") }}
+
+      - name: was_any_deposit_collected
+        description: |
+          {{ doc("was_any_deposit_collected") }}
+
+      - name: accrual_deposit_amount_usd
+        description: |
+          {{ doc("accrual_deposit_amount_usd") }}
+
+      - name: accrual_deposit_amount
+        description: |
+          {{ doc("accrual_deposit_amount") }}
+
+      - name: accrual_deposit_amount_money_received
+        description: |
+          {{ doc("accrual_deposit_amount_money_received") }}
+
+      - name: accrual_deposit_amount_usd_money_received
+        description: |
+          {{ doc("accrual_deposit_amount_usd_money_received") }}
+
+      - name: count_accrual_deposit_installments_paid
+        description: |
+          {{ doc("count_accrual_deposit_installments_paid") }}
+
+      - name: accrual_deposit_first_invoice_issued_at
+        description: |
+          {{ doc("count_accrual_deposit_installments_paid") }}
+
+      - name: accrual_deposit_first_invoice_paid_at
+        description: |
+          {{ doc("accrual_deposit_first_invoice_paid_at") }}
+
+      - name: standard_deposit_amount_usd
+        description: |
+          {{ doc("standard_deposit_amount_usd") }}
+
+      - name: standard_deposit_amount
+        description: |
+          {{ doc("standard_deposit_amount") }}
+
+      - name: standard_deposit_amount_usd_money_received
+        description: |
+          {{ doc("standard_deposit_amount_usd_money_received") }}
+
+      - name: standard_deposit_amount_money_received
+        description: |
+          {{ doc("standard_deposit_amount_money_received") }}
+
+      - name: count_standard_deposit_invoices_paid
+        description: |
+          {{ doc("count_standard_deposit_invoices_paid") }}
+
+      - name: standard_deposit_currency
+        description: |
+          {{ doc("standard_deposit_currency") }}
+
+      - name: standard_deposit_invoice_issued_at
+        description: |
+          {{ doc("standard_deposit_invoice_issued_at") }}
+
+      - name: standard_deposit_invoice_paid_at
+        description: |
+          {{ doc("standard_deposit_invoice_paid_at") }}
+
+      - name: standard_deposit_refund_amount_usd
+        description: |
+          {{ doc("standard_deposit_refund_amount_usd") }}
+
+      - name: standard_deposit_refund_amount
+        description: |
+          {{ doc("standard_deposit_refund_amount") }}
+
+      - name: count_standard_deposit_refund_invoices_paid
+        description: |
+          {{ doc("count_standard_deposit_refund_invoices_paid") }}
+
+      - name: standard_deposit_refund_currency
+        description: |
+          {{ doc("standard_deposit_refund_currency") }}
+
+      - name: standard_deposit_refund_invoice_issued_at
+        description: |
+          {{ doc("standard_deposit_refund_invoice_issued_at") }}
+
+      - name: standard_deposit_refund_invoice_paid_at
+        description: |
+          {{ doc("standard_deposit_refund_invoice_paid_at") }}
+
+      - name: accrual_and_severance_deposit_refund_amount_usd
+        description: |
+          {{ doc("accrual_and_severance_deposit_refund_amount_usd") }}
+
+      - name: accrual_and_severance_deposit_refund_amount
+        description: |
+          {{ doc("accrual_and_severance_deposit_refund_amount") }}
+
+      - name: count_accrual_and_severance_deposit_refund_invoices_paid
+        description: |
+          {{ doc("count_accrual_and_severance_deposit_refund_invoices_paid") }}
+
+      - name: accrual_and_severance_deposit_refund_currency
+        description: |
+          {{ doc("accrual_and_severance_deposit_refund_currency") }}
+
+      - name: accrual_and_severance_deposit_refund_invoice_issued_at
+        description: |
+          {{ doc("accrual_and_severance_deposit_refund_invoice_issued_at") }}
+
+      - name: accrual_and_severance_deposit_refund_invoice_paid_at
+        description: |
+          {{ doc("accrual_and_severance_deposit_refund_invoice_paid_at") }}
+
+      - name: expected_standard_deposit_currency
+        description: |
+          {{ doc("expected_standard_deposit_currency") }}
+
+      - name: expected_standard_deposit_amount_usd
+        description: |
+          {{ doc("expected_standard_deposit_amount_usd") }}
+
+      - name: expected_standard_deposit_amount
+        description: |
+          {{ doc("expected_standard_deposit_amount") }}
+
+      - name: expected_standard_deposit_invoice_issued_at
+        description: |
+          {{ doc("expected_standard_deposit_invoice_issued_at") }}
+
+      - name: shield_deposit_currency
+        description: |
+          {{ doc("shield_deposit_currency") }}
+
+      - name: shield_deposit_amount_usd
+        description: |
+          {{ doc("shield_deposit_amount_usd") }}
+
+      - name: shield_deposit_amount
+        description: |
+          {{ doc("shield_deposit_amount") }}
+
+      - name: count_shield_deposit_invoices_paid
+        description: |
+          {{ doc("count_shield_deposit_invoices_paid") }}
+
+      - name: shield_deposit_first_invoice_issued_at
+        description: |
+          {{ doc("shield_deposit_first_invoice_issued_at") }}
+
+      - name: shield_deposit_first_invoice_paid_at
+        description: |
+          {{ doc("shield_deposit_first_invoice_paid_at") }}
+
+      - name: shield_deposit_refund_currency
+        description: |
+          {{ doc("shield_deposit_refund_currency") }}
+
+      - name: shield_deposit_refund_amount_usd
+        description: |
+          {{ doc("shield_deposit_refund_amount_usd") }}
+
+      - name: shield_deposit_refund_amount
+        description: |
+          {{ doc("shield_deposit_refund_amount") }}
+
+      - name: shield_deposit_refund_paid_at
+        description: |
+          {{ doc("shield_deposit_refund_paid_at") }}
+
+      - name: severance_deposit_amount_usd
+        description: |
+          {{ doc("severance_deposit_amount_usd") }}
+
+      - name: severance_deposit_amount
+        description: |
+          {{ doc("severance_deposit_amount") }}
+
+      - name: count_severance_deposit_installments_paid
+        description: |
+          {{ doc("count_severance_deposit_installments_paid") }}
+
+      - name: severance_deposit_first_invoice_issued_at
+        description: |
+          {{ doc("severance_deposit_first_invoice_issued_at") }}
+
+      - name: severance_deposit_first_invoice_paid_at
+        description: |
+          {{ doc("severance_deposit_first_invoice_paid_at") }}
+
+      - name: standard_deposit_net_position_amount_usd
+        description: |
+          {{ doc("standard_deposit_net_position_amount_usd") }}
+
+      - name: shield_deposit_net_position_amount_usd
+        description: |
+          {{ doc("shield_deposit_net_position_amount_usd") }}
+
+      - name: total_deposit_net_position_amount_usd
+        description: |
+          {{ doc("total_deposit_net_position_amount_usd") }}

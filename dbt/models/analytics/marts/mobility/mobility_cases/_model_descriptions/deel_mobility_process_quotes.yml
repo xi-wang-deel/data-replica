@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: deel_mobility_process_quotes
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table that contains data on mobility process quotes and invoices
+
+    columns:
+      - name: is_invoice_paid
+        description: |
+          {{ doc("deel_mobility_process_quotes__is_invoice_paid") }}
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_processes__process_id") }}
+
+      - name: quote_id
+        description: |
+          {{ doc("deel_mobility_process_quotes__quote_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_amount
+        description: |
+          {{ doc("deel_mobility_process_quotes__invoice_amount") }}
+
+      - name: invoice_amount_usd
+        description: |
+          {{ doc("deel_mobility_process_quotes__invoice_amount_usd") }}
+
+      - name: is_processed
+        description: |
+          {{ doc("deel_mobility_process_quotes__is_processed") }}
+
+      - name: minutes_in_awaiting_payment
+        description: |
+          {{ doc("deel_mobility_process_quotes__minutes_in_awaiting_payment") }}
+
+      - name: minutes_in_pending_approval
+        description: |
+          {{ doc("deel_mobility_process_quotes__minutes_in_pending_approval") }}
+
+      - name: minutes_in_rejected
+        description: |
+          {{ doc("deel_mobility_process_quotes__minutes_in_rejected") }}
+
+      - name: minutes_to_pay
+        description: |
+          {{ doc("deel_mobility_process_quotes__minutes_to_pay") }}
+
+      - name: minutes_to_process
+        description: |
+          {{ doc("deel_mobility_process_quotes__minutes_to_process") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_process_quotes__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_process_quotes__created_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("deel_mobility_process_quotes__paid_at") }}
+
+      - name: processed_at
+        description: |
+          {{ doc("deel_mobility_process_quotes__processed_at") }}

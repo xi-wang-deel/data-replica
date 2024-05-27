@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: fintech_margin_failed_payin
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+
+      Slack Channel ID: C03Q130KANL
+
+      Dev Owner: Felix Weizman
+
+      Table description: Capturing cost margins for failed and cancelled payins
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("fintech_margin_failed_payin__invoice_id") }}
+        tests:
+          - not_null
+
+      - name: amount_in_lc
+        description: |
+          {{ doc("fintech_margin_failed_payin__amount_in_lc") }}
+
+      - name: amount_in_usd
+        description: |
+          {{ doc("fintech_margin_failed_payin__amount_in_usd") }}
+
+      - name: amount_out_lc
+        description: |
+          {{ doc("fintech_margin_failed_payin__amount_out_lc") }}
+
+      - name: amount_out_usd
+        description: |
+          {{ doc("fintech_margin_failed_payin__amount_out_usd") }}
+
+      - name: cash_reconciliation_lc
+        description: |
+          {{ doc("fintech_margin_failed_payin__cash_reconciliation_lc") }}
+
+      - name: currency
+        description: |
+          {{ doc("fintech_margin_failed_payin__currency") }}
+
+      - name: in_account
+        description: |
+          {{ doc("fintech_margin_failed_payin__in_account") }}
+
+      - name: in_fixed_fee_lc
+        description: |
+          {{ doc("fintech_margin_failed_payin__in_fixed_fee_lc") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("fintech_margin_failed_payin__invoice_status") }}
+
+      - name: out_account
+        description: |
+          {{ doc("fintech_margin_failed_payin__out_account") }}
+
+      - name: out_fixed_fee_lc
+        description: |
+          {{ doc("fintech_margin_failed_payin__out_fixed_fee_lc") }}
+
+      - name: tms_transaction_id_in
+        description: |
+          {{ doc("fintech_margin_failed_payin__tms_transaction_id_in") }}
+
+      - name: tms_transaction_id_out
+        description: |
+          {{ doc("fintech_margin_failed_payin__tms_transaction_id_out") }}
+
+      - name: total_cost_lc
+        description: |
+          {{ doc("fintech_margin_failed_payin__total_cost_lc") }}
+
+      - name: total_cost_usd
+        description: |
+          {{ doc("fintech_margin_failed_payin__total_cost_usd") }}
+
+      - name: payin_created_at
+        description: |
+          {{ doc("fintech_margin_failed_payin__payin_created_at") }}
+
+      - name: payout_created_at
+        description: |
+          {{ doc("fintech_margin_failed_payin__payout_created_at") }}

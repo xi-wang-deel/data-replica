@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_risk_underwritings
+    description: |
+      Data Owner: Javier Gismero, EOR Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: Ronaldo Rangel, PEO Team
+
+      Table to store the peo risk underwritings
+
+    columns:
+      - name: peo_risk_underwriting_id
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__peo_risk_underwriting_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__public_id") }}
+
+      - name: external_entity_id
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__external_entity_id") }}
+
+      - name: signature_id
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__signature_id") }}
+
+      - name: submission_file_id
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__submission_file_id") }}
+
+      - name: company_details
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__company_details") }}
+
+      - name: payroll_provider
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__payroll_provider") }}
+
+      - name: employee_equipments_details
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__employee_equipments_details") }}
+
+      - name: crunchbase_link
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__crunchbase_link") }}
+
+      - name: pay_frequency
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__pay_frequency") }}
+
+      - name: in_business_since
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__in_business_since") }}
+
+      - name: naics_code
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__naics_code") }}
+
+      - name: has_other_entity_use_this_ein
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__has_other_entity_use_this_ein") }}
+
+      - name: handle_diverse_equipments
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__handle_diverse_equipments") }}
+
+      - name: has_exclusion_from_work_compensation_coverage
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__has_exclusion_from_work_compensation_coverage") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__updated_at") }}
+
+      - name: operation_start_time
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__operation_start_time") }}
+
+      - name: operation_end_time
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__operation_end_time") }}

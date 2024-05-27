@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: salesforce_referrals
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      Model for analyzing behaviour and conversions of Referrals in Salesforce
+
+    columns:
+      - name: referral_id
+        description: |
+          {{ doc("stg_salesforce_deel_referrals__referral_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_referrals__owner_id") }}
+
+      - name: csm_id
+        description: |
+          {{ doc("stg_salesforce_deel_referrals__csm_id") }}
+
+      - name: record_type_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__record_type_id") }}
+
+      - name: referral_name
+        description: |
+          {{ doc("stg_salesforce_deel_referrals__referral_name") }}
+
+      - name: referral_type
+        description: |
+          {{ doc("stg_salesforce_deel_referrals__referral_type") }}
+
+      - name: referral_stage
+        description: |
+          {{ doc("stg_salesforce_deel_referrals__referral_stage") }}
+
+      - name: products_of_interest
+        description: |
+          {{ doc("stg_salesforce_deel_referrals__products_of_interest") }}
+
+      - name: pql_signal_list
+        description: |
+          {{ doc("stg_salesforce_deel_referrals__pql_signal_list") }}
+
+      - name: referral_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_referrals__referral_created_at") }}

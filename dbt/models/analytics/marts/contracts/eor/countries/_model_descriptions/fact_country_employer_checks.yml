@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: fact_country_employer_checks
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info from Deel Platform -> Employer Manager -> Employer tasks about all tasks required in certain country and their status.
+    columns:
+      - name: unique_key
+        description: "Unique composite key."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: item_id
+        description: "ID of a checked item."
+
+      - name: item_status
+        description: "Status of a checked item."
+
+      - name: item_updated_at
+        description: "Timestamp of check updated at."
+
+      - name: item_created_at
+        description: "Timestamp of check created at."
+
+      - name: check_id
+        description: "Country check ID."
+
+      - name: country
+        description: "Country of a check as ISO alpha-2 code."
+
+      - name: are_docs_required
+        description: "Are any docs required for this check?"
+
+      - name: description
+        description: "Description of what needs to be checked."
+
+      - name: is_active
+        description: "Is country check active?"
+
+      - name: title
+        description: "Title of a country check."
+
+      - name: work_visa_applies
+        description: "Flag indicating if work visa is applicable."
+
+      - name: stage
+        description: "Stage at which check should happen."
+
+      - name: category
+        description: "Category of a check."
+
+      - name: other_description
+        description: "Other description."

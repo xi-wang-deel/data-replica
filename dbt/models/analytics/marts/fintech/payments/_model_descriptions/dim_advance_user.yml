@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: dim_advance_user
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: 
+
+      Table which stores timestamps for cohort analysis in Looker.
+
+    columns:
+      - name: contractor_id
+        description: |
+          {{ doc("dim_advance_user__contractor_id") }}
+        tests:
+          - unique
+          - not_null
+    columns:
+      - name: first_approved_at
+        description: |
+          {{ doc("dim_advance_user__first_approved_at") }}
+
+    columns:
+      - name: first_paid_at
+        description: |
+          {{ doc("dim_advance_user__first_paid_at") }}

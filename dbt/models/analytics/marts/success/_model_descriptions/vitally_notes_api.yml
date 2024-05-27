@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: vitally_notes_api
+    description: |
+      Data Owner: CS Analytics Engineering      
+
+      DEV Owner: N/A
+
+      This model is for presenting the vitally notes data in the analytics database.
+
+    columns:
+      - name: note_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__account_id") }}
+
+      - name: note_category_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__category_id") }}
+
+      - name: note_assignee_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__author_id") }}
+
+      - name: note_assignee_email
+        description: |
+          {{ doc("stg_vitally_deel_admins__email") }}
+
+      - name: note_vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_notes__vitally_link") }}
+
+      - name: note_subject
+        description: |
+          {{ doc("stg_vitally_deel_notes__subject") }}
+
+      - name: note_category_name
+        description: |
+          {{ doc("stg_vitally_deel_category__name") }}
+
+      - name: note_description
+        description: |
+          {{ doc("stg_vitally_deel_notes__note") }}
+
+      - name: note_stage
+        description: |
+          {{ doc("stg_vitally_deel_notes__stage") }}
+
+      - name: note_false_handoff_reason
+        description: |
+          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}
+
+      - name: note_integrations_recommended
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_integrations_recommended") }}
+
+      - name: note_outcome
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_outcome") }}
+
+      - name: note_saas_drop_reason
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_saas_drop_reason") }}
+
+      - name: note_saas_drop_reason_detail
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_saas_drop_reason_details") }}
+
+      - name: note_number_of_eors
+        description: |
+          {{ doc("stg_vitally_deel_notes__number_of_eors") }}
+
+      - name: is_note_qbr_declined
+        description: |
+          {{ doc("stg_vitally_deel_notes__is_qbr_declined") }}
+
+      - name: note_offboarding_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__offboarding_date") }}
+
+      - name: note_due_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_date") }}
+
+      - name: note_completed_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__completed_date") }}
+
+      - name: note_created_at
+        description: |
+          {{ doc("stg_vitally_deel_notes__created_at") }}
+
+      - name: note_tags
+        description: |
+          {{ doc("stg_vitally_deel_notes__tags") }}

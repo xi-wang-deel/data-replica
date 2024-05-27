@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: dim_integration_steps_logs
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: 
+
+      Dim model of integration steps logs. Shows the integration steps of onboarding process
+
+    columns:
+      - name: integration_steps_logs_id
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__integration_steps_logs_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: entity_id
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__entity_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__contract_oid") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__integration_name") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__entity_name") }}
+
+      - name: response
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__response") }}
+
+      - name: integration_step
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__integration_step") }}
+
+      - name: integration_status
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__integration_status") }}
+
+      - name: message
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__message") }}
+
+      - name: integration_at
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__integration_at") }}
+
+      - name: checked_at
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__checked_at") }}

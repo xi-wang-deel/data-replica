@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: worker_document_requirements
+    description: |
+      Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      Table that contains data on the documents that are required to onboard an employee, it includes both mandatory and custom documents
+
+    columns:
+      - name: worker_document_requirement_id
+        description: "Unique identifier of each row"
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: dim_organization_role_classification
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table classifies organizations based on certain criteria, such as whether they are associated with Deel and whether they have new or old roles
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("dim_organization_role_classification__organization_id") }}
+
+      - name: has_new_role
+        description: |
+          {{ doc("dim_organization_role_classification__has_new_role") }}
+
+      - name: has_old_role
+        description: |
+          {{ doc("dim_organization_role_classification__has_old_role") }}
+
+      - name: is_deel_organzation
+        description: |
+          {{ doc("dim_organization_role_classification__is_deel_organization") }}

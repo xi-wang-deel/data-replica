@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: master_country_teams
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      Mart table with ops vertical owners by country and region
+
+    columns:
+      - name: row_id
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__row_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__country_code") }}
+
+      - name: mobility_specialists
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__mobility_specialists") }}
+
+      - name: mobility_regional_lead
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__mobility_regional_lead") }}
+
+      - name: visa_immigration_assessment
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__visa_immigration_assessment") }}
+
+      - name: payroll_regional_lead
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__payroll_regional_lead") }}

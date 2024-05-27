@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: time_off_activity
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      An organizational activity model for Time Off
+
+    columns:
+      - name: time_off_activity_id
+        description: |
+          {{ doc("time_off_activity__time_off_activity_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: id
+        description: |
+          {{ doc("time_off_activity__id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("time_off_activity__organization_id") }}
+
+      - name: time_off_id
+        description: |
+          {{ doc("time_off_activity__time_off_id") }}
+
+      - name: org_churn_month
+        description: |
+          {{ doc("time_off_activity__org_churn_month") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("time_off_activity__requested_at") }}
+
+      - name: spine_date
+        description: |
+          {{ doc("time_off_activity__spine_date") }}
+
+      - name: active_on_day
+        description: |
+          {{ doc("time_off_activity__active_on_day") }}
+
+      - name: active_on_90_following_days
+        description: |
+          {{ doc("time_off_activity__active_on_90_following_days") }}

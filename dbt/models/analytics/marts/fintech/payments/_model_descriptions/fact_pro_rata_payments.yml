@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: fact_pro_rata_payments
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      Table of all pro rated payments, commonly first and last payments of a contract.
+
+    columns:
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__payment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__profile_id") }}
+
+      - name: calculation_type
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__calculation_type") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__type") }}
+
+      - name: filename
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__filename") }}
+
+      - name: custom_amount
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__custom_amount") }}
+
+      - name: cycle_work_days
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__cycle_work_days") }}
+
+      - name: remaining_days
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__remaining_days") }}
+
+      - name: daily_rate
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__daily_rate") }}
+
+      - name: total
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__total") }}
+
+      - name: work_week_start
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__work_week_start") }}
+
+      - name: work_week_end
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__work_week_end") }}
+
+      - name: original_cycle_start
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__original_cycle_start") }}
+
+      - name: cycle_start
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__cycle_start") }}
+
+      - name: cycle_end
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__cycle_end") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__pro_rata_payments__updated_at") }}

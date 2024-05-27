@@ -309,13 +309,14 @@ explore: salesforce_opportunities {
 
 
   join: horseman_subregion_sqo_targets {
-    view_label: "Salesforce Opportunities"
-    type: left_outer
+    view_label: "Sales Targets"
+    type: full_outer
     relationship: many_to_one
     sql_on: ${horseman_subregion_sqo_targets.region} = ${opportunity_owner_current.region}
             and ${horseman_subregion_sqo_targets.subregion} = ${opportunity_owner_current.sub_region}
             and ${horseman_subregion_sqo_targets.horseman} = ${salesforce_opportunities.qualifying_source_category}
-            and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.sales_qualified_month};;
+            and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.sales_qualified_month}
+            and ${horseman_subregion_sqo_targets.segment} = ${salesforce_accounts.account_company_size_segment} ;;
   }
 }
 

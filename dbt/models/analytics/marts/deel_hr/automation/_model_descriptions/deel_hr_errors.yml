@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: deel_hr_errors
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table stores errors that occur during the execution of HRIS workflows, and categorizes them by error category
+
+    columns:
+      - name: unique_key
+        description: "unique key"
+        tests:
+          - unique
+          - not_null
+
+      - name: hris_workflow_execution_id
+        description: |
+          {{ doc("deel_hr_errors__hris_workflow_execution_id") }}
+
+      - name: hris_workflow_id
+        description: |
+          {{ doc("deel_hr_errors__hris_workflow_id") }}
+
+      - name: hris_workflow_step_history_id
+        description: |
+          {{ doc("deel_hr_errors__hris_workflow_step_history_id") }}
+
+      - name: error_category
+        description: |
+          {{ doc("deel_hr_errors__error_category") }}
+
+      - name: error_message
+        description: |
+          {{ doc("deel_hr_errors__error_message") }}

@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: base_profile_team_mapping
+    description: Profile to team mapping per day
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - date
+            - profile_id
+            - team_id
+            - profile_type

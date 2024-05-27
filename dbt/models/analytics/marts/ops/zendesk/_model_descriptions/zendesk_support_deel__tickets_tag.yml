@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__tickets_tag
+    description: |
+      Ticket Tag  table from zendesk support showing only the current tags for each ticket
+      Table links many-to-many tags & tickets and therefore has no primary key.
+    columns:
+      - name: ticket_id
+        description: link to tickets table
+      - name: tag
+        description: tag name detail
+      - name: team_name
+        description: team name detail

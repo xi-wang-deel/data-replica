@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: fact_cards_rfis
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel Cards
+
+      Table storing Deel Card Request for Informations (RFIs) which are required by payment providers on some transactions.
+
+    columns:
+      - name: card_rfi_id
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__card_rfi_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: card_user_id
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__card_user_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__external_id") }}
+
+      - name: external_service
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__external_service") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__type") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__description") }}
+
+      - name: remarks
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__remarks") }}
+
+      - name: is_mandatory
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__is_mandatory") }}
+
+      - name: is_provided
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__is_provided") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cards__request_for_informations__updated_at") }}

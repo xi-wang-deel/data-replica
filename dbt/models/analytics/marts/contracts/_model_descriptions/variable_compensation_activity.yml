@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: variable_compensation_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N      
+
+      DEV Owner: Georgiana Calancea, Framework Team
+
+      Final model showing variable compensations that are associated with contracts
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_variable_compensation_activity__unique_key") }}
+        test:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_variable_compensation_activity__date") }}
+
+      - name: contract_id
+        description: |
+
+      - name: variable_compensation_id
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__variable_compensation_id") }}
+
+      - name: title
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__title") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__type") }}
+
+      - name: frequency
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__frequency") }}
+
+      - name: attachment_key
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__attachment_key") }}
+
+      - name: compensation_amount
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__compensation_amount") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__effective_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__created_at") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_variable_compensation_activity__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_variable_compensation_activity__deactivated_at") }}

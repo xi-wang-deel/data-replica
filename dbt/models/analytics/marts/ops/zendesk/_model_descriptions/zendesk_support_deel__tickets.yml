@@ -1,0 +1,246 @@
+version: 2
+
+sources:
+  - name: zendesk
+    description: |
+      Owner: Javier Gamboa
+      Tables containing all Zendesk Tickets.
+
+models:
+
+  - name: zendesk_support_deel__tickets
+    description: "Ticket Table has all the details about the issues created in Zendesk"
+    columns:
+      - name: ticket_id
+        description: PK
+        tests:
+          - unique
+          - not_null
+      - name: allow_channelback
+        description: Flags if the ticket allows channelback - Is False by default in our organization
+      - name: assignee_id
+        description: link to agent currently assigned to the ticket
+      - name: brand_id
+        description: link to brand table - not currently used
+      - name: created_at
+        description: timestamp showing the creation time
+      - name: description
+        description: Shows the ticket description details
+      - name: due_at
+        description: timestamp for due moment
+      - name: external_id
+        description: link to external id
+      - name: forum_topic_id
+        description: link to forum topic - not currently used in our organization
+      - name: group_id
+        description: link to current group assigned
+      - name: has_incidents
+        description: Flag if the ticket has incidents
+      - name: is_public
+        description: flags if ticket is public
+      - name: updated_at
+        description: timestamp for ticket last update
+      - name: organization_id
+        description: link to current organization
+      - name: priority
+        description: |
+          Shows the ticket urgency:
+          1.high
+          2.low
+          3.normal
+          4.urgent
+      - name: problem_id
+        description: link to problem table - not currently used in our organization
+      - name: recipient
+        description: shows the inbox name that received the ticket
+      - name: requester_id
+        description: link to requester detail
+      - name: status
+        description: |
+          Shows the current ticket status detail:
+          1.closed
+          2.deleted
+          3.hold
+          4.new
+          5.open
+          6.pending
+          7.solved
+      - name: subject
+        description: Shows the message subject
+      - name: submitter_id
+        description: link to submitter
+      - name: ticket_form_id
+        description: link to form table
+      - name: form_name
+        description: shows the form name
+      - name: type
+        description: is incident by default
+      - name: url
+        description: shows the specific url for ticket
+      - name: via_channel
+        description: |
+          Shows the channel that originated the ticket:
+          1.api
+          2.chat
+          3.email
+          4.instagram_dm
+          5.mobile
+          6.native_messaging
+          7.sample_ticket
+          8.side_conversation
+          9.sms
+          10.sunshine_conversations_facebook_messenger
+          11.sunshine_conversations_twitter_dm
+          12.system
+          13.voice
+          14.web
+          15.whatsapp
+      - name: via_source_from_id
+        description: link to source
+      - name: via_source_from_title
+        description: source from detail - not currently used in our organization
+      - name: via_source_rel
+        description: link to source
+      - name: custom_root_cause_employee_experience_
+        description: custom root cause tag for employee experience
+      - name: custom_root_cause_support
+        description: custom root cause tag for Customer Support
+      - name: custom_role
+        description: custom tag to identy user admin profile
+      - name: custom_jira_active_
+        description: detail about jira ticket linked
+      - name: custom_issue_type
+        description: detail about issue type (question, task,  problem, n/a)
+      - name: custom_manual_kyc_root_cause
+        description: Shows the manual kyc root cause
+      - name: custom_country
+        description: Shows the country linked to the requester
+      - name: custom_new_kyc_request_root_cause
+        description: Shows the new kyc root cause
+      - name: custom_sunshine_user_id
+        description: unique identifier for zendesk sunshine
+      - name: custom_sunshine_conversation_id
+        description: unique identifier for sunshine conversation
+      - name: custom_csat_reason
+        description: Shows the reason selected by requester linked to the csat ranking
+      - name: custom_agent_resolution
+        description: Flags if the agent could resolve the incident in the csat survey
+      - name: custom_other_feedback
+        description: Free text feedback provided by requester in the csat survey
+      - name: custom_agent_csat_followup
+        description: Free text feedback provided by requester in the csat followup survey
+      - name: custom_agent_owning_csat
+        description: Agent who received the requester csat
+      - name: custom_employee_country
+        description: Shows the country linked to the employee raising the ticket. Field for EX
+      - name: deel_advance_decision
+        description: Shows the Advance decision for Backoffice tickets
+      - name: poa_decision
+        description: Shows the Proof of Address decision for Backoffice tickets
+      - name: eor_quote_decision
+        description: Shows the EOR Quote decision for Backoffice tickets
+      - name: is_deel_advance_approved
+        description: Flags if the advance was approved for Backoffice tickets
+      - name: is_poa_approved
+        description: Flags if the Proof of Address was approved for Backoffice tickets
+      - name: is_eor_quote_approved
+        description: Flags if the EOR Quote was approved for Backoffice tickets
+      - name: product_area
+        description: Describes to which product area the issue is linked to
+      - name: custom_agent_csat_score
+        description: Requester Csat score assigned to agent
+      - name: custom_deel_cs_csat_score
+        description: Internal QA Csat score assigned to agent
+      - name: custom_agent_empathy_score
+        description: Internal QA empathy score assigned to agent
+      - name: is_norah
+        description: Flags if ticket has "norah" tag
+      - name: is_norah_spam
+        description: Flags if ticket has "norahspm" tag
+      - name: is_csm_email
+        description: Flags if ticket has "csm_email" tag
+      - name: is_slack_norah
+        description: Flags if ticket has "halp" tag
+      - name: is_cx_escalated
+        description: |
+          Flags if ticket has any of these tags:
+          'escalate_to_kyc'
+          'escalate_to_emp_exp'
+          'sent_to_exp'
+          'escalated_to_employee_exp'
+          'escalate_to_employee_experience_l1'
+          'escalate_to_sales'
+          'escalate_to_csm'
+          'sent_to_csm'
+          'jira_escalated'
+      - name: is_cx_escalated_to_fincrime
+        description: Flags if ticket has "escalate_to_kyc" tag
+      - name: is_cx_escalated_to_ex
+        description: |
+          Flags if ticket has any of these tags:
+          'escalate_to_emp_exp'
+          'sent_to_exp'
+          'escalated_to_employee_exp'
+          'escalate_to_employee_experience_l1'
+      - name: is_cx_escalated_to_sales
+        description: Flags if ticket has "escalate_to_sales" tag
+      - name: is_cx_escalated_to_csm
+        description: Flags if ticket has 'escalate_to_csm' or 'sent_to_csm' tag
+      - name: is_cx_escalated_to_jira
+        description: Flags if ticket has "jira_escalated" tag
+      - name: is_isaac
+        description: Flags if ticket has "assigned_to_isaac" tag
+      - name: is_layla
+        description: Flags if ticket has "assigned_to_layla" tag
+      - name: is_long_hold_exit
+        description: Flags if ticket has "long_hold_exit" tag
+      - name: is_reopened_by_jira_update
+        description: Flags if ticket has "reopened_by_jira_update" tag
+      - name: tag_poa
+        description: Flags if ticket has "poa_verification" tag
+      - name: tag_advance
+        description: Flags if ticket has "deel_advance" tag
+      - name: tag_eor_quote
+        description: Flags if ticket has "quote_requested" tag
+      - name: tag_eor_amendment
+        description: Flags if ticket has "amendment_requested" tag
+      - name: tag_eor_quote_and_amendment
+        description: Flags if ticket has 'quote_requested' or 'amendment_requested' tag
+      - name: advance_amount
+        description: Shows the amount for the advance requested
+      - name: quote_contract_id
+        description: Links the quote to the contract id in admin
+      - name: first_group_ever
+        description: Shows the 1st group that ever handled the ticket - used for Norah/CSM
+      - name: second_group_ever
+        description: Shows the 2nd group that ever handled the ticket - used for Norah/CSM
+      - name: custom_github_issue
+        description: detail about github branch - not currently used in our organization
+      - name: custom_relevant_integration
+        description: detail about integration - not currently used in our organization
+      - name: custom_ticket_type
+        description: detail about ticket type - not currently used in our organization
+      - name: created_date_category
+        description: Groups ticket creation in buckets
+      - name: last_chat_load_root_cause
+        description: Shows the last root cause assigned to ticket for chatload count
+      - name: root_cause_team
+        description: Shows the team linked to the root cause
+      - name: last_root_cause_date
+        description: Timestamp for root cause creation
+      - name: last_agent_comment_created_at
+        description: Shows timestamp for agents last comment
+      - name: last_requestor_comment_created_at
+        description: Shows timestamp for request last comment
+      - name: last_employee_experience_comment_created_at
+        description: Shows timestamp for EX agents last comment
+      - name: last_payroll_comment_created_at
+        description: Shows timestamp for payroll agents last comment
+      - name: last_customer_support_comment_created_at
+        description: Shows timestamp for CX agents last comment
+      - name: request_type
+        description: Shows the category selected by requester
+      - name: inbound_or_outbound
+        description: Shows the ticket direction
+      - name: custom_destination_country
+        description: Destination country for mobility team

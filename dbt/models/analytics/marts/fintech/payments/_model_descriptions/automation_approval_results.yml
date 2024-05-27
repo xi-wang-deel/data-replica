@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: automation_approval_results
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: 
+
+      This model is for surfacing the auto-pay automation approval results data in the Analytics database.
+
+    columns:
+      - name: automation_approval_result_id
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__automation_approval_result_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: rule_id
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__rule_id") }}
+
+      - name: resource_id
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__resource_id") }}
+
+      - name: previous_payment_id
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__previous_payment_id") }}
+
+      - name: previous_payment_status
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__previous_payment_status") }}
+
+      - name: last_payment_attempt_status
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__last_payment_attempt_status") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__rejection_reason") }}
+
+      - name: limit_in_usd
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__limit_in_usd") }}
+
+      - name: payment_amount_in_usd
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__payment_amount_in_usd") }}
+
+      - name: is_success
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__is_success") }}
+
+      - name: is_previous_invoice_paid_or_first_time
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__is_previous_invoice_paid_or_first_time") }}
+
+      - name: has_at_least_one_child_invoice
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__has_at_least_one_child_invoice") }}
+
+      - name: has_eor_in_team
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__has_eor_in_team") }}
+
+      - name: has_final_payments
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__has_final_payments") }}
+
+      - name: has_only_one_team
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__has_only_one_team") }}
+
+      - name: is_first_attempt_or_last_attempt_succeeded
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__is_first_attempt_or_last_attempt_succeeded") }}
+
+      - name: is_root_invoice
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__is_root_invoice") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__automation_approval_results__updated_at") }}

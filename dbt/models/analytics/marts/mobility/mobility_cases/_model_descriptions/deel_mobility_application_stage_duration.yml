@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: deel_mobility_application_stage_duration
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for storing the time in status for every application ticket from the Mobility product database.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_mobility_application_stage_duration__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: id
+        description: |
+          {{ doc("deel_mobility_application_stage_duration__id") }}
+
+      - name: hours_to_process
+        description: |
+          {{ doc("deel_mobility_application_stage_duration__hours_to_process") }}
+
+      - name: is_last_stage
+        description: |
+          {{ doc("deel_mobility_application_stage_duration__is_last_stage") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_application_stage_duration__status") }}

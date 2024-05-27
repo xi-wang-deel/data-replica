@@ -1427,6 +1427,10 @@ AI assigns a sentiment to the customer messages in the conversation
 AI assigns a reason for the sentiment it assigned to the customer messages in the conversation
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__ai_summary%} 
+AI summary of the overall ticket.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__reason_for_fast_lane%} 
 Custom Reason to request Support Fast Lane help
 {% enddocs %}

@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_gainsight_task
+    description: |
+      Data Owner: CS Analytics Engineering
+
+      This table is for enriching our cs_task data with gainsight objects. On rows in this table will represent a CS Task.
+    columns:
+      - name: task_id
+        description: ""
+        tests:
+          - unique
+          - not_null

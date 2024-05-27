@@ -1,0 +1,2092 @@
+version: 2
+
+models:
+
+  - name: dim_eor_contracts
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: None
+      
+      This model consolidates all data that exists at EOR Contract granularity 
+
+    columns:
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public_eor_contracts__eor_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: active_eor_sow_id
+        description: |
+          {{ doc("dim_eor_contracts__active_eor_sow_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("dim_eor_contracts__client_legal_entity_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("dim_eor_contracts__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("dim_eor_contracts__contract_oid") }}
+
+      - name: country_data_version_id
+        description: |
+          {{ doc("dim_eor_contracts__country_data_version_id") }}
+
+      - name: employee_contract_id
+        description: |
+          {{ doc("dim_eor_contracts__employee_contract_id") }}
+
+      - name: employee_contract_oid
+        description: |
+          {{ doc("dim_eor_contracts__employee_contract_oid") }}
+
+      - name: employee_personal_id
+        description: |
+          {{ doc("dim_eor_contracts__employee_personal_id") }}
+
+      - name: employee_profile_id
+        description: |
+          {{ doc("dim_eor_contracts__employee_profile_id") }}
+
+      - name: eor_id
+        description: |
+          {{ doc("dim_eor_contracts__eor_id") }}
+
+      - name: is_final_invoice_paid
+        description: |
+          {{ doc("dim_eor_contracts__is_final_invoice_paid") }}
+
+      - name: onboarding_onboarding_id
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_id") }}
+
+      - name: has_qes
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_qes") }}
+
+      - name: has_ea_client_review
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_ea_client_review") }}
+
+      - name: has_amendment_pre_ea
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_amendment_pre_ea") }}
+
+      - name: has_no_obstacles
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__has_no_obstacles") }}
+
+      - name: onboarding_duration_percentile_group
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__onboarding_duration_percentile_group") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_eor_contracts__organization_id") }}
+
+      - name: refund_client_method_id
+        description: |
+          {{ doc("dim_eor_contracts__refund_client_method_id") }}
+
+      - name: severance_accrual_amount_paid
+        description: |
+          {{ doc("dim_eor_contracts__severance_accrual_amount_paid") }}
+
+      - name: sow_client_template_id
+        description: |
+          {{ doc("dim_eor_contracts__sow_client_template_id") }}
+
+      - name: sow_employee_template_id
+        description: |
+          {{ doc("dim_eor_contracts__sow_employee_template_id") }}
+
+      - name: sow_eor_contract_id
+        description: |
+          {{ doc("dim_eor_contracts__sow_eor_contract_id") }}
+
+      - name: sow_eor_sow_id
+        description: |
+          {{ doc("dim_eor_contracts__sow_eor_sow_id") }}
+
+      - name: sow_previous_active_eorsow_id
+        description: |
+          {{ doc("dim_eor_contracts__sow_previous_active_eorsow_id") }}
+
+      - name: sow_seniority_id
+        description: |
+          {{ doc("dim_eor_contracts__sow_seniority_id") }}
+
+      - name: termination_ex_assignee_id
+        description: |
+          {{ doc("dim_eor_contracts__termination_ex_assignee_id") }}
+
+      - name: termination_old_termination_id
+        description: |
+          {{ doc("dim_eor_contracts__termination_old_termination_id") }}
+
+      - name: termination_requester_id
+        description: |
+          {{ doc("dim_eor_contracts__termination_requester_id") }}
+
+      - name: termination_resignation_template_id
+        description: |
+          {{ doc("dim_eor_contracts__termination_resignation_template_id") }}
+
+      - name: termination_termination_id
+        description: |
+          {{ doc("dim_eor_contracts__termination_termination_id") }}
+
+      - name: termination_xstate_template_id
+        description: |
+          {{ doc("dim_eor_contracts__termination_xstate_template_id") }}
+
+      - name: total_acrrual_deposit_paid
+        description: |
+          {{ doc("dim_eor_contracts__total_acrrual_deposit_paid") }}
+
+      - name: total_deposit_paid
+        description: |
+          {{ doc("dim_eor_contracts__total_deposit_paid") }}
+
+      - name: annual_variable_compensation
+        description: |
+          {{ doc("dim_eor_contracts__annual_variable_compensation") }}
+
+      - name: bank_info_payload
+        description: |
+          {{ doc("dim_eor_contracts__bank_info_payload") }}
+
+      - name: cancellation_message
+        description: |
+          {{ doc("dim_eor_contracts__cancellation_message") }}
+
+      - name: cancellation_reason
+        description: |
+          {{ doc("dim_eor_contracts__cancellation_reason") }}
+
+      - name: contract_admin_dash_link
+        description: |
+          {{ doc("dim_eor_contracts__contract_admin_dash_link") }}
+
+      - name: count_deposits
+        description: |
+          {{ doc("dim_eor_contracts__count_deposits") }}
+
+      - name: created_date_category
+        description: |
+          {{ doc("dim_eor_contracts__created_date_category") }}
+
+      - name: currency
+        description: |
+          {{ doc("dim_eor_contracts__currency") }}
+
+      - name: current_tags
+        description: |
+          {{ doc("dim_eor_contracts__current_tags") }}
+
+      - name: deel_region
+        description: |
+          {{ doc("dim_eor_contracts__deel_region") }}
+
+      - name: deposit_months
+        description: |
+          {{ doc("dim_eor_contracts__deposit_months") }}
+
+      - name: ea_request_changes_reason
+        description: |
+          {{ doc("dim_eor_contracts__ea_request_changes_reason") }}
+
+      - name: employee_address
+        description: |
+          {{ doc("dim_eor_contracts__employee_address") }}
+
+      - name: employee_contract_admin_dash_link
+        description: |
+          {{ doc("dim_eor_contracts__employee_contract_admin_dash_link") }}
+
+      - name: employee_email
+        description: |
+          {{ doc("dim_eor_contracts__employee_email") }}
+
+      - name: employee_legal_name
+        description: |
+          {{ doc("dim_eor_contracts__employee_legal_name") }}
+
+      - name: employee_nationality
+        description: |
+          {{ doc("dim_eor_contracts__employee_nationality") }}
+
+      - name: employee_qualification
+        description: |
+          {{ doc("dim_eor_contracts__employee_qualification") }}
+
+      - name: employer_cost
+        description: |
+          {{ doc("dim_eor_contracts__employer_cost") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("dim_eor_contracts__employment_country") }}
+
+      - name: employment_country_name
+        description: |
+          {{ doc("dim_eor_contracts__employment_country_name") }}
+
+      - name: employment_state
+        description: |
+          {{ doc("dim_eor_contracts__employment_state") }}
+
+      - name: employment_type
+        description: |
+          {{ doc("dim_eor_contracts__employment_type") }}
+
+      - name: end_of_probation_period
+        description: |
+          {{ doc("dim_eor_contracts__end_of_probation_period") }}
+
+      - name: ending_additional_info
+        description: |
+          {{ doc("dim_eor_contracts__ending_additional_info") }}
+
+      - name: ending_approval_status
+        description: |
+          {{ doc("dim_eor_contracts__ending_approval_status") }}
+
+      - name: ending_info_reason
+        description: |
+          {{ doc("dim_eor_contracts__ending_info_reason") }}
+
+      - name: ending_type
+        description: |
+          {{ doc("dim_eor_contracts__ending_type") }}
+
+      - name: eor_management_commission
+        description: |
+          {{ doc("dim_eor_contracts__eor_management_commission") }}
+
+      - name: eor_type
+        description: |
+          {{ doc("dim_eor_contracts__eor_type") }}
+
+      - name: exclusivity_end
+        description: |
+          {{ doc("dim_eor_contracts__exclusivity_end") }}
+
+      - name: first_month_employer_cost
+        description: |
+          {{ doc("dim_eor_contracts__first_month_employer_cost") }}
+
+      - name: first_month_salary
+        description: |
+          {{ doc("dim_eor_contracts__first_month_salary") }}
+
+      - name: first_rejection_message
+        description: |
+          {{ doc("dim_eor_contracts__first_rejection_message") }}
+
+      - name: first_rejection_reason
+        description: |
+          {{ doc("dim_eor_contracts__first_rejection_reason") }}
+
+      - name: first_rejection_type
+        description: |
+          {{ doc("dim_eor_contracts__first_rejection_type") }}
+
+      - name: has_adjs_to_approve
+        description: |
+          {{ doc("dim_eor_contracts__has_adjs_to_approve") }}
+
+      - name: has_fixed_adjustment_from_quote_flow
+        description: |
+          {{ doc("dim_eor_contracts__has_fixed_adjustment_from_quote_flow") }}
+
+      - name: has_mobility_management_fee_revenue
+        description: |
+          {{ doc("dim_eor_contracts__has_mobility_management_fee_revenue") }}
+
+      - name: has_mobility_management_fee_subscription
+        description: |
+          {{ doc("dim_eor_contracts__has_mobility_management_fee_subscription") }}
+
+      - name: has_mobility_revenue
+        description: |
+          {{ doc("dim_eor_contracts__has_mobility_revenue") }}
+
+      - name: has_onboarding_details
+        description: |
+          {{ doc("dim_eor_contracts__has_onboarding_details") }}
+
+      - name: has_probation_period
+        description: |
+          {{ doc("dim_eor_contracts__has_probation_period") }}
+
+      - name: has_redline_request
+        description: |
+          {{ doc("dim_eor_contracts__has_redline_request") }}
+
+      - name: has_signing_bonus
+        description: |
+          {{ doc("dim_eor_contracts__has_signing_bonus") }}
+
+      - name: has_termination_details
+        description: |
+          {{ doc("dim_eor_contracts__has_termination_details") }}
+
+      - name: has_variable_compensation
+        description: |
+          {{ doc("dim_eor_contracts__has_variable_compensation") }}
+
+      - name: has_work_visa
+        description: |
+          {{ doc("dim_eor_contracts__has_work_visa") }}
+
+      - name: health_benefit
+        description: |
+          {{ doc("dim_eor_contracts__health_benefit") }}
+
+      - name: holidays_type
+        description: |
+          {{ doc("dim_eor_contracts__holidays_type") }}
+
+      - name: invoice_updated_after_15th
+        description: |
+          {{ doc("dim_eor_contracts__invoice_updated_after_15th") }}
+
+      - name: invoice_updated_after_25th
+        description: |
+          {{ doc("dim_eor_contracts__invoice_updated_after_25th") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("dim_eor_contracts__is_active_now") }}
+
+      - name: is_active_payroll
+        description: |
+          {{ doc("dim_eor_contracts__is_active_payroll") }}
+
+      - name: is_hourly
+        description: |
+          {{ doc("dim_eor_contracts__is_hourly") }}
+
+      - name: is_auto_quote_validation_passed
+        description: |
+          {{ doc("dim_eor_contracts__is_auto_quote_validation_passed") }}
+
+      - name: is_deel_covered_country
+        description: |
+          {{ doc("dim_eor_contracts__is_deel_covered_country") }}
+
+      - name: is_definite_contract
+        description: |
+          {{ doc("dim_eor_contracts__is_definite_contract") }}
+
+      - name: is_ea_review_enabled
+        description: |
+          {{ doc("dim_eor_contracts__is_ea_review_enabled") }}
+
+      - name: is_ea_wet_ink_signature_required
+        description: |
+          {{ doc("dim_eor_contracts__is_ea_wet_ink_signature_required") }}
+
+      - name: is_employee_onboarding_delayed
+        description: |
+          {{ doc("dim_eor_contracts__is_employee_onboarding_delayed") }}
+
+      - name: is_early_invoice_enabled
+        description: |
+          {{ doc("deel_public_eor_contracts__is_early_invoice_enabled") }}
+
+      - name: is_consultant_contract
+        description: |
+          {{ doc("deel_public_eor_contracts__is_consultant_contract") }}
+
+      - name: is_ex_onhold
+        description: |
+          {{ doc("dim_eor_contracts__is_ex_onhold") }}
+
+      - name: is_fully_countersigned
+        description: |
+          {{ doc("dim_eor_contracts__is_fully_countersigned") }}
+
+      - name: is_fx_contract
+        description: |
+          {{ doc("dim_eor_contracts__is_fx_contract") }}
+
+      - name: is_fx_currency_allowed
+        description: |
+          {{ doc("dim_eor_contracts__is_fx_currency_allowed") }}
+
+      - name: is_internal
+        description: |
+          {{ doc("dim_eor_contracts__is_internal") }}
+
+      - name: is_offboarding_fee_required
+        description: |
+          {{ doc("dim_eor_contracts__is_offboarding_fee_required") }}
+
+      - name: is_payroll_eligible
+        description: |
+          {{ doc("dim_eor_contracts__is_payroll_eligible") }}
+
+      - name: is_tenure_shorter_than_6_months
+        description: |
+          {{ doc("dim_eor_contracts__is_tenure_shorter_than_6_months") }}
+
+      - name: job_title
+        description: |
+          {{ doc("dim_eor_contracts__job_title") }}
+
+      - name: management_fee
+        description: |
+          {{ doc("dim_eor_contracts__management_fee") }}
+
+      - name: management_fee_usd
+        description: |
+          {{ doc("dim_eor_contracts__management_fee_usd") }}
+
+      - name: msa_has_attachment
+        description: |
+          {{ doc("dim_eor_contracts__msa_has_attachment") }}
+
+      - name: msa_template_name
+        description: |
+          {{ doc("dim_eor_contracts__msa_template_name") }}
+
+      - name: onboarding_active_compliance_docs_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_compliance_docs_status") }}
+
+      - name: onboarding_active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt") }}
+
+      - name: onboarding_active_duration_business_hours_since_employee_provided_mising_data_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_duration_business_hours_since_employee_provided_mising_data_last_attempt") }}
+
+      - name: onboarding_active_duration_business_hours_since_employee_updated_employment_info_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_duration_business_hours_since_employee_updated_employment_info_last_attempt") }}
+
+      - name: onboarding_active_duration_business_hours_since_employee_updated_payroll_info_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_duration_business_hours_since_employee_updated_payroll_info_last_attempt") }}
+
+      - name: onboarding_active_duration_business_hours_since_oldest_event_actionable_by_deel
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_duration_business_hours_since_oldest_event_actionable_by_deel") }}
+
+      - name: onboarding_active_duration_hours_since_employee_provided_compliance_docs_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_duration_hours_since_employee_provided_compliance_docs_last_attempt") }}
+
+      - name: onboarding_active_duration_hours_since_employee_provided_mising_data_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_duration_hours_since_employee_provided_mising_data_last_attempt") }}
+
+      - name: onboarding_active_duration_hours_since_employee_updated_employment_info_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_duration_hours_since_employee_updated_employment_info_last_attempt") }}
+
+      - name: onboarding_active_duration_hours_since_employee_updated_payroll_info_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_duration_hours_since_employee_updated_payroll_info_last_attempt") }}
+
+      - name: onboarding_active_duration_hours_since_oldest_event_actionable_by_deel
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_duration_hours_since_oldest_event_actionable_by_deel") }}
+
+      - name: onboarding_active_employee_provided_compliance_docs_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_employee_provided_compliance_docs_timestamp_last_attempt") }}
+
+      - name: onboarding_active_employee_provided_mising_data_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_employee_provided_mising_data_timestamp_last_attempt") }}
+
+      - name: onboarding_active_employee_updated_employment_info_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_employee_updated_employment_info_timestamp_last_attempt") }}
+
+      - name: onboarding_active_employee_updated_payroll_info_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_employee_updated_payroll_info_timestamp_last_attempt") }}
+
+      - name: onboarding_active_employment_info_update_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_employment_info_update_status") }}
+
+      - name: onboarding_active_ex_approved_compliance_docs_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_ex_approved_compliance_docs_timestamp_last_attempt") }}
+
+      - name: onboarding_active_ex_approved_employment_info_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_ex_approved_employment_info_timestamp_last_attempt") }}
+
+      - name: onboarding_active_ex_approved_mising_data_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_ex_approved_mising_data_timestamp_last_attempt") }}
+
+      - name: onboarding_active_ex_approved_payroll_info_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_ex_approved_payroll_info_timestamp_last_attempt") }}
+
+      - name: onboarding_active_missing_onboarding_data_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_missing_onboarding_data_status") }}
+
+      - name: onboarding_active_payroll_info_update_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_active_payroll_info_update_status") }}
+
+      - name: onboarding_aged_or_expired_category
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_aged_or_expired_category") }}
+
+      - name: onboarding_all_docs_approved_waiting_for_ea_countersign_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_all_docs_approved_waiting_for_ea_countersign_timestamp") }}
+
+      - name: onboarding_awaiting_countersign_affiliate_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_awaiting_countersign_affiliate_status") }}
+
+      - name: onboarding_awaiting_countersign_bank_details_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_awaiting_countersign_bank_details_status") }}
+
+      - name: onboarding_awaiting_countersign_deposit_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_awaiting_countersign_deposit_status") }}
+
+      - name: onboarding_cancellation_actioner_email
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_cancellation_actioner_email") }}
+
+      - name: onboarding_cancellation_actioner_type
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_cancellation_actioner_type") }}
+
+      - name: onboarding_cancelled_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_cancelled_timestamp") }}
+
+      - name: onboarding_current_step
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_current_step") }}
+
+      - name: onboarding_deel_countersigned_ea_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_deel_countersigned_ea_timestamp") }}
+
+      - name: onboarding_deposit_marked_as_paid_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_deposit_marked_as_paid_timestamp") }}
+
+      - name: onboarding_duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt") }}
+
+      - name: onboarding_duration_business_hours_since_employee_provided_additional_info_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_business_hours_since_employee_provided_additional_info_last_attempt") }}
+
+      - name: onboarding_duration_business_hours_since_employee_provided_compliance_docs_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_business_hours_since_employee_provided_compliance_docs_last_attempt") }}
+
+      - name: onboarding_duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt") }}
+
+      - name: onboarding_duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt") }}
+
+      - name: onboarding_duration_business_hours_since_last_onboarding_update
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_business_hours_since_last_onboarding_update") }}
+
+      - name: onboarding_duration_business_hours_since_oldest_event_actionable_by_deel
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_business_hours_since_oldest_event_actionable_by_deel") }}
+
+      - name: onboarding_duration_hours_since_additional_info_rejected
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_additional_info_rejected") }}
+
+      - name: onboarding_duration_hours_since_awaiting_additional_info_submit
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_awaiting_additional_info_submit") }}
+
+      - name: onboarding_duration_hours_since_awaiting_compliance_docs_submit
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_awaiting_compliance_docs_submit") }}
+
+      - name: onboarding_duration_hours_since_awaiting_payroll_and_compliance_details_submit
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_awaiting_payroll_and_compliance_details_submit") }}
+
+      - name: onboarding_duration_hours_since_awaiting_to_send_employee_agreement_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_awaiting_to_send_employee_agreement_last_attempt") }}
+
+      - name: onboarding_duration_hours_since_awaiting_work_eligibility_submit
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_awaiting_work_eligibility_submit") }}
+
+      - name: onboarding_duration_hours_since_compliance_docs_rejected
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_compliance_docs_rejected") }}
+
+      - name: onboarding_duration_hours_since_ea_signing_paused
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_ea_signing_paused") }}
+
+      - name: onboarding_duration_hours_since_employee_provided_additional_info_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_employee_provided_additional_info_last_attempt") }}
+
+      - name: onboarding_duration_hours_since_employee_provided_compliance_docs_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_employee_provided_compliance_docs_last_attempt") }}
+
+      - name: onboarding_duration_hours_since_employee_provided_payroll_compliance_details_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_employee_provided_payroll_compliance_details_last_attempt") }}
+
+      - name: onboarding_duration_hours_since_employee_provided_work_eligibility_details_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_employee_provided_work_eligibility_details_last_attempt") }}
+
+      - name: onboarding_duration_hours_since_ex_sent_ea_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_ex_sent_ea_last_attempt") }}
+
+      - name: onboarding_duration_hours_since_last_onboarding_update
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_last_onboarding_update") }}
+
+      - name: onboarding_duration_hours_since_payroll_and_compliance_details_rejected
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_payroll_and_compliance_details_rejected") }}
+
+      - name: onboarding_duration_hours_since_welcome_email_sent
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_welcome_email_sent") }}
+
+      - name: onboarding_duration_hours_since_work_eligibility_put_onhold
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_work_eligibility_put_onhold") }}
+
+      - name: onboarding_duration_hours_since_work_eligibility_rejected
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_duration_hours_since_work_eligibility_rejected") }}
+
+      - name: onboarding_ea_signing_paused_reason
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ea_signing_paused_reason") }}
+
+      - name: onboarding_ea_signing_paused_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ea_signing_paused_timestamp") }}
+
+      - name: onboarding_employee_clicked_activation_link_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_clicked_activation_link_timestamp") }}
+
+      - name: onboarding_employee_manager_link
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_manager_link") }}
+
+      - name: onboarding_employee_onboarded_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_onboarded_timestamp") }}
+
+      - name: onboarding_employee_provided_additional_info_timestamp_first_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_provided_additional_info_timestamp_first_attempt") }}
+
+      - name: onboarding_employee_provided_additional_info_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_provided_additional_info_timestamp_last_attempt") }}
+
+      - name: onboarding_employee_provided_bank_details_timestamp_first_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_provided_bank_details_timestamp_first_attempt") }}
+
+      - name: onboarding_employee_provided_bank_details_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_provided_bank_details_timestamp_last_attempt") }}
+
+      - name: onboarding_employee_provided_compliance_docs_timestamp_first_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_provided_compliance_docs_timestamp_first_attempt") }}
+
+      - name: onboarding_employee_provided_compliance_docs_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_provided_compliance_docs_timestamp_last_attempt") }}
+
+      - name: onboarding_employee_provided_payroll_compliance_details_timestamp_first_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_provided_payroll_compliance_details_timestamp_first_attempt") }}
+
+      - name: onboarding_employee_provided_payroll_compliance_details_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_provided_payroll_compliance_details_timestamp_last_attempt") }}
+
+      - name: onboarding_employee_provided_work_eligibility_details_timestamp_first_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_provided_work_eligibility_details_timestamp_first_attempt") }}
+
+      - name: onboarding_employee_provided_work_eligibility_details_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_provided_work_eligibility_details_timestamp_last_attempt") }}
+
+      - name: onboarding_employee_signed_ea_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_employee_signed_ea_timestamp") }}
+
+      - name: onboarding_ex_approved_additonal_info_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ex_approved_additonal_info_timestamp") }}
+
+      - name: onboarding_ex_approved_compliance_docs_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ex_approved_compliance_docs_timestamp") }}
+
+      - name: onboarding_ex_approved_payroll_compliance_details_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ex_approved_payroll_compliance_details_timestamp") }}
+
+      - name: onboarding_ex_approved_work_eligibility_details_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ex_approved_work_eligibility_details_timestamp") }}
+
+      - name: onboarding_ex_rejected_additonal_info_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ex_rejected_additonal_info_timestamp") }}
+
+      - name: onboarding_ex_rejected_compliance_docs_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ex_rejected_compliance_docs_timestamp") }}
+
+      - name: onboarding_ex_rejected_payroll_compliance_details_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ex_rejected_payroll_compliance_details_timestamp") }}
+
+      - name: onboarding_ex_rejected_work_eligibility_details_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ex_rejected_work_eligibility_details_timestamp") }}
+
+      - name: onboarding_ex_sent_ea_timestamp_first_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ex_sent_ea_timestamp_first_attempt") }}
+
+      - name: onboarding_ex_sent_ea_timestamp_last_attempt
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ex_sent_ea_timestamp_last_attempt") }}
+
+      - name: onboarding_has_additional_info_provided
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_has_additional_info_provided") }}
+
+      - name: onboarding_has_compliance_docs_provided
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_has_compliance_docs_provided") }}
+
+      - name: onboarding_has_more_than_one_employee_agreement_sent
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_has_more_than_one_employee_agreement_sent") }}
+
+      - name: onboarding_has_payroll_and_compliance_details_provided
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_has_payroll_and_compliance_details_provided") }}
+
+      - name: onboarding_has_work_eligibility_provided
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_has_work_eligibility_provided") }}
+
+      - name: onboarding_invited_employee_email
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_invited_employee_email") }}
+
+      - name: onboarding_is_actionable_by_deel
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_is_actionable_by_deel") }}
+
+      - name: onboarding_is_active_actionable_by_deel
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_is_active_actionable_by_deel") }}
+
+      - name: onboarding_is_aged_or_expired
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_is_aged_or_expired") }}
+
+      - name: onboarding_is_cancelled
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_is_cancelled") }}
+
+      - name: onboarding_is_completed
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_is_completed") }}
+
+      - name: onboarding_is_ea_countersigned
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_is_ea_countersigned") }}
+
+      - name: onboarding_is_ea_signed_by_employee
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_is_ea_signed_by_employee") }}
+
+      - name: onboarding_last_actioner_email
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_last_actioner_email") }}
+
+      - name: onboarding_number_of_additional_details_rejections
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_number_of_additional_details_rejections") }}
+
+      - name: onboarding_number_of_compliance_docs_rejections
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_number_of_compliance_docs_rejections") }}
+
+      - name: onboarding_number_of_employee_agreements_sent
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_number_of_employee_agreements_sent") }}
+
+      - name: onboarding_number_of_payroll_details_rejections
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_number_of_payroll_details_rejections") }}
+
+      - name: onboarding_number_of_total_rejections
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_number_of_total_rejections") }}
+
+      - name: onboarding_number_of_work_eligibility_rejections
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_number_of_work_eligibility_rejections") }}
+
+      - name: onboarding_onboarding_checklist_items_done
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_checklist_items_done") }}
+
+      - name: onboarding_onboarding_compliance_docs_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_compliance_docs_status") }}
+
+      - name: onboarding_onboarding_duration_business_days
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_duration_business_days") }}
+
+      - name: onboarding_onboarding_duration_days
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_duration_days") }}
+
+      - name: onboarding_onboarding_ea_additional_details_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_ea_additional_details_status") }}
+
+      - name: onboarding_onboarding_ea_general_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_ea_general_status") }}
+
+      - name: onboarding_onboarding_ea_signing_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_ea_signing_status") }}
+
+      - name: onboarding_onboarding_payroll_and_compliance_details_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_payroll_and_compliance_details_status") }}
+
+      - name: onboarding_onboarding_work_eligibility_status
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_onboarding_work_eligibility_status") }}
+
+      - name: onboarding_work_eligibility_data_issue_key
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_work_eligibility_data_issue_key") }}
+
+      - name: onboarding_work_eligibility_data_issue_url
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_work_eligibility_data_issue_url") }}
+
+      - name: onboarding_work_eligibility_data_onhold_description
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_work_eligibility_data_onhold_description") }}
+
+      - name: onboarding_work_eligibility_data_onhold_reason
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_work_eligibility_data_onhold_reason") }}
+
+      - name: onboarding_work_eligibility_put_onhold_timestamp
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_work_eligibility_put_onhold_timestamp") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: organization_type
+        description: |
+          {{ doc("dim_eor_contracts__organization_type") }}
+
+      - name: pay_day
+        description: |
+          {{ doc("dim_eor_contracts__pay_day") }}
+
+      - name: probation_period
+        description: |
+          {{ doc("dim_eor_contracts__probation_period") }}
+
+      - name: probation_period_type
+        description: |
+          {{ doc("dim_eor_contracts__probation_period_type") }}
+
+      - name: proof_of_work_status
+        description: |
+          {{ doc("dim_eor_contracts__proof_of_work_status") }}
+
+      - name: quote
+        description: |
+          {{ doc("dim_eor_contracts__quote") }}
+
+      - name: quote_rejection_reason
+        description: |
+          {{ doc("dim_eor_contracts__quote_rejection_reason") }}
+
+      - name: redline_request_count
+        description: |
+          {{ doc("dim_eor_contracts__redline_request_count") }}
+
+      - name: is_registered_by_icp
+        description: |
+          {{ doc("dim_eor_contracts__is_registered_by_icp") }}
+
+      - name: salary
+        description: |
+          {{ doc("dim_eor_contracts__salary") }}
+
+      - name: salary_effective_timezone
+        description: |
+          {{ doc("dim_eor_contracts__salary_effective_timezone") }}
+
+      - name: salary_usd
+        description: |
+          {{ doc("dim_eor_contracts__salary_usd") }}
+
+      - name: scope
+        description: |
+          {{ doc("dim_eor_contracts__scope") }}
+
+      - name: severance_accrual_paid_months
+        description: |
+          {{ doc("dim_eor_contracts__severance_accrual_paid_months") }}
+
+      - name: severance_accrual_status
+        description: |
+          {{ doc("dim_eor_contracts__severance_accrual_status") }}
+
+      - name: severance_accrual_total_amount
+        description: |
+          {{ doc("dim_eor_contracts__severance_accrual_total_amount") }}
+
+      - name: severance_accrual_total_months
+        description: |
+          {{ doc("dim_eor_contracts__severance_accrual_total_months") }}
+
+      - name: signing_bonus
+        description: |
+          {{ doc("dim_eor_contracts__signing_bonus") }}
+
+      - name: signing_bonus_usd
+        description: |
+          {{ doc("dim_eor_contracts__signing_bonus_usd") }}
+
+      - name: sow_actioned_by
+        description: |
+          {{ doc("dim_eor_contracts__sow_actioned_by") }}
+
+      - name: sow_actioner_email
+        description: |
+          {{ doc("dim_eor_contracts__sow_actioner_email") }}
+
+      - name: sow_amended_items
+        description: |
+          {{ doc("dim_eor_contracts__sow_amended_items") }}
+
+      - name: sow_amended_items_for_legal_review
+        description: |
+          {{ doc("dim_eor_contracts__sow_amended_items_for_legal_review") }}
+
+      - name: sow_amendment_admin_link
+        description: |
+          {{ doc("dim_eor_contracts__sow_amendment_admin_link") }}
+
+      - name: sow_amendment_type
+        description: |
+          {{ doc("dim_eor_contracts__sow_amendment_type") }}
+
+      - name: sow_amendments_order
+        description: |
+          {{ doc("dim_eor_contracts__sow_amendments_order") }}
+
+      - name: sow_business_days_since_last_sow_update
+        description: |
+          {{ doc("dim_eor_contracts__sow_business_days_since_last_sow_update") }}
+
+      - name: sow_business_hours_since_last_sow_update
+        description: |
+          {{ doc("dim_eor_contracts__sow_business_hours_since_last_sow_update") }}
+
+      - name: sow_client_signature
+        description: |
+          {{ doc("dim_eor_contracts__sow_client_signature") }}
+
+      - name: sow_countersigned_at_or_now
+        description: |
+          {{ doc("dim_eor_contracts__sow_countersigned_at_or_now") }}
+
+      - name: sow_created_date_category
+        description: |
+          {{ doc("dim_eor_contracts__sow_created_date_category") }}
+
+      - name: sow_days_since_last_sow_update
+        description: |
+          {{ doc("dim_eor_contracts__sow_days_since_last_sow_update") }}
+
+      - name: sow_deel_processing_time_business_hours
+        description: |
+          {{ doc("dim_eor_contracts__sow_deel_processing_time_business_hours") }}
+
+      - name: sow_deel_processing_time_hours
+        description: |
+          {{ doc("dim_eor_contracts__sow_deel_processing_time_hours") }}
+
+      - name: sow_document_type
+        description: |
+          {{ doc("dim_eor_contracts__sow_document_type") }}
+
+      - name: sow_employee_signature
+        description: |
+          {{ doc("dim_eor_contracts__sow_employee_signature") }}
+
+      - name: sow_eor_client_signature
+        description: |
+          {{ doc("dim_eor_contracts__sow_eor_client_signature") }}
+
+      - name: sow_eor_employee_signature
+        description: |
+          {{ doc("dim_eor_contracts__sow_eor_employee_signature") }}
+
+      - name: sow_eor_management_fee
+        description: |
+          {{ doc("dim_eor_contracts__sow_eor_management_fee") }}
+
+      - name: sow_eor_management_fee_usd
+        description: |
+          {{ doc("dim_eor_contracts__sow_eor_management_fee_usd") }}
+
+      - name: sow_holidays
+        description: |
+          {{ doc("dim_eor_contracts__sow_holidays") }}
+
+      - name: sow_hours_since_last_sow_update
+        description: |
+          {{ doc("dim_eor_contracts__sow_hours_since_last_sow_update") }}
+
+      - name: sow_is_amendment_pre_ea_countersignature
+        description: |
+          {{ doc("dim_eor_contracts__sow_is_amendment_pre_ea_countersignature") }}
+
+      - name: sow_is_created_by_admin
+        description: |
+          {{ doc("dim_eor_contracts__sow_is_created_by_admin") }}
+
+      - name: sow_is_ea_countersigned
+        description: |
+          {{ doc("dim_eor_contracts__sow_is_ea_countersigned") }}
+
+      - name: sow_is_initial
+        description: |
+          {{ doc("dim_eor_contracts__sow_is_initial") }}
+
+      - name: sow_is_last_amendment
+        description: |
+          {{ doc("dim_eor_contracts__sow_is_last_amendment") }}
+
+      - name: sow_is_legal_amendment
+        description: |
+          {{ doc("dim_eor_contracts__sow_is_legal_amendment") }}
+
+      - name: sow_notice_period_after_probation
+        description: |
+          {{ doc("dim_eor_contracts__sow_notice_period_after_probation") }}
+
+      - name: sow_notice_period_during_probation
+        description: |
+          {{ doc("dim_eor_contracts__sow_notice_period_during_probation") }}
+
+      - name: sow_notice_period_type
+        description: |
+          {{ doc("dim_eor_contracts__sow_notice_period_type") }}
+
+      - name: sow_requested_by
+        description: |
+          {{ doc("dim_eor_contracts__sow_requested_by") }}
+
+      - name: sow_requester_email
+        description: |
+          {{ doc("dim_eor_contracts__sow_requester_email") }}
+
+      - name: sow_requester_name
+        description: |
+          {{ doc("dim_eor_contracts__sow_requester_name") }}
+
+      - name: sow_sick_leave_days
+        description: |
+          {{ doc("dim_eor_contracts__sow_sick_leave_days") }}
+
+      - name: sow_status
+        description: |
+          {{ doc("dim_eor_contracts__sow_status") }}
+
+      - name: sow_time_amendment_sent_to_client_to_signed_by_client_business_hours
+        description: |
+          {{ doc("dim_eor_contracts__sow_time_amendment_sent_to_client_to_signed_by_client_business_hours") }}
+
+      - name: sow_time_amendment_sent_to_client_to_signed_by_client_hours
+        description: |
+          {{ doc("dim_eor_contracts__sow_time_amendment_sent_to_client_to_signed_by_client_hours") }}
+
+      - name: sow_time_amendment_sent_to_employee_to_signed_by_employee_business_hours
+        description: |
+          {{ doc("dim_eor_contracts__sow_time_amendment_sent_to_employee_to_signed_by_employee_business_hours") }}
+
+      - name: sow_time_amendment_sent_to_employee_to_signed_by_employee_hours
+        description: |
+          {{ doc("dim_eor_contracts__sow_time_amendment_sent_to_employee_to_signed_by_employee_hours") }}
+
+      - name: sow_total_processing_time_business_hours
+        description: |
+          {{ doc("dim_eor_contracts__sow_total_processing_time_business_hours") }}
+
+      - name: sow_total_processing_time_hours
+        description: |
+          {{ doc("dim_eor_contracts__sow_total_processing_time_hours") }}
+
+      - name: sow_work_schedule
+        description: |
+          {{ doc("dim_eor_contracts__sow_work_schedule") }}
+
+      - name: eor_profile_id
+        description: |
+          {{ doc("deel_public_eor__eors_profile_id") }}
+
+      - name: eor_team_id
+        description: |
+          {{ doc("deel_public_eor__eors_team_id") }}
+
+      - name: eor_taxdata_id
+        description: |
+          {{ doc("deel_public_eor__eors_eor_taxdata_id") }}
+
+      - name: eor_last_health_provider_id
+        description: |
+          {{ doc("deel_public_eor__eors_last_health_provider_id") }}
+
+      - name: eor_icp_id
+        description: |
+          {{ doc("deel_public_eor__eors_icp_id") }}
+
+      - name: eor_legal_entity_id
+        description: |
+          {{ doc("deel_public_eor__eors_legal_entity_id") }}
+
+      - name: eor_billing_legal_entity_id
+        description: |
+          {{ doc("deel_public_eor__eors_billing_legal_entity_id") }}
+
+      - name: eor_country
+        description: |
+          {{ doc("deel_public_eor__eors_country") }}
+
+      - name: eor_internal_name
+        description: |
+          {{ doc("deel_public_eor__internal_name") }}
+
+      - name: eor_original_eor_management_commission
+        description: |
+          {{ doc("deel_public_eor__eors_original_eor_management_commission") }}
+
+      - name: eor_quote_currency
+        description: |
+          {{ doc("deel_public_eor__eors_quote_currency") }}
+
+      - name: eor_first_payroll_lock
+        description: |
+          {{ doc("deel_public_eor__eors_first_payroll_lock") }}
+
+      - name: eor_second_payroll_lock
+        description: |
+          {{ doc("deel_public_eor__eors_second_payroll_lock") }}
+
+      - name: eor_first_payroll_end
+        description: |
+          {{ doc("deel_public_eor__eors_first_payroll_end") }}
+
+      - name: eor_payroll_cycle_type
+        description: |
+          {{ doc("deel_public_eor__eors_payroll_cycle_type") }}
+
+      - name: eor_signatory_position
+        description: |
+          {{ doc("deel_public_eor__eors_signatory_position") }}
+
+      - name: eor_sample_ea_file_name
+        description: |
+          {{ doc("deel_public_eor__eors_sample_ea_file_name") }}
+
+      - name: eor_health_insurance_status
+        description: |
+          {{ doc("deel_public_eor__eors_health_insurance_status") }}
+
+      - name: eor_pay_day_type
+        description: |
+          {{ doc("deel_public_eor__eors_pay_day_type") }}
+
+      - name: eor_is_deel
+        description: |
+          {{ doc("deel_public_eor__eors_is_deel") }}
+
+      - name: eor_is_enabled
+        description: |
+          {{ doc("deel_public_eor__eors_is_enabled") }}
+
+      - name: eor_has_health_insurance
+        description: |
+          {{ doc("deel_public_eor__eors_has_health_insurance") }}
+
+      - name: eor_has_work_visa
+        description: |
+          {{ doc("deel_public_eor__eors_has_work_visa") }}
+
+      - name: eor_is_deposit_accrual_enabled
+        description: |
+          {{ doc("deel_public_eor__eors_is_deposit_accrual_enabled") }}
+
+      - name: eor_is_affiliate
+        description: |
+          {{ doc("deel_public_eor__eors_is_affiliate") }}
+
+      - name: eor_is_internal
+        description: |
+          {{ doc("deel_public_eor__eors_is_internal") }}
+
+      - name: eor_is_invoice_breakdown_enabled
+        description: |
+          {{ doc("deel_public_eor__eors_is_invoice_breakdown_enabled") }}
+
+      - name: eor_is_countersign_enabled
+        description: |
+          {{ doc("deel_public_eor__eors_is_countersign_enabled") }}
+
+      - name: eor_is_employee_agreement_countersign_enabled
+        description: |
+          {{ doc("deel_public_eor__is_employee_agreement_countersign_enabled") }}
+
+      - name: eor_payment_due_day
+        description: |
+          {{ doc("deel_public_eor__eors_payment_due_day") }}
+
+      - name: eor_pay_day
+        description: |
+          {{ doc("deel_public_eor__eors_pay_day") }}
+
+      - name: status
+        description: |
+          {{ doc("dim_eor_contracts__status") }}
+
+      - name: step_additional_details
+        description: |
+          {{ doc("dim_eor_contracts__step_additional_details") }}
+
+      - name: step_bank_details
+        description: |
+          {{ doc("dim_eor_contracts__step_bank_details") }}
+
+      - name: step_compliance_docs
+        description: |
+          {{ doc("dim_eor_contracts__step_compliance_docs") }}
+
+      - name: step_deposit
+        description: |
+          {{ doc("dim_eor_contracts__step_deposit") }}
+
+      - name: step_sexual_harassment_training
+        description: |
+          {{ doc("dim_eor_contracts__step_sexual_harassment_training") }}
+
+      - name: step_sign_contract
+        description: |
+          {{ doc("dim_eor_contracts__step_sign_contract") }}
+
+      - name: step_sign_up
+        description: |
+          {{ doc("dim_eor_contracts__step_sign_up") }}
+
+      - name: step_signing_bonus
+        description: |
+          {{ doc("dim_eor_contracts__step_signing_bonus") }}
+
+      - name: step_verify_your_identity
+        description: |
+          {{ doc("dim_eor_contracts__step_verify_your_identity") }}
+
+      - name: supports_automatic_quote_generation
+        description: |
+          {{ doc("dim_eor_contracts__supports_automatic_quote_generation") }}
+
+      - name: termination_active_step_documents_duration_business_days
+        description: |
+          {{ doc("dim_eor_contracts__termination_active_step_documents_duration_business_days") }}
+
+      - name: termination_active_termination_step
+        description: |
+          {{ doc("dim_eor_contracts__termination_active_termination_step") }}
+
+      - name: termination_cancelled_by
+        description: |
+          {{ doc("dim_eor_contracts__termination_cancelled_by") }}
+
+      - name: termination_csm_review_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_csm_review_hours_to_confirmed") }}
+
+      - name: termination_csm_review_step__status
+        description: |
+          {{ doc("dim_eor_contracts__termination_csm_review_step__status") }}
+
+      - name: termination_current_statuses_array
+        description: |
+          {{ doc("dim_eor_contracts__termination_current_statuses_array") }}
+
+      - name: termination_deposit_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_deposit_hours_to_confirmed") }}
+
+      - name: termination_deposit_refund_step__status
+        description: |
+          {{ doc("dim_eor_contracts__termination_deposit_refund_step__status") }}
+
+      - name: termination_documents_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_documents_hours_to_confirmed") }}
+
+      - name: termination_documents_step__is_employee_informed
+        description: |
+          {{ doc("dim_eor_contracts__termination_documents_step__is_employee_informed") }}
+
+      - name: termination_documents_step__status
+        description: |
+          {{ doc("dim_eor_contracts__termination_documents_step__status") }}
+
+      - name: termination_employee_experience_processing_time_business_hours
+        description: |
+          {{ doc("dim_eor_contracts__termination_employee_experience_processing_time_business_hours") }}
+
+      - name: termination_employee_experience_processing_time_hours
+        description: |
+          {{ doc("dim_eor_contracts__termination_employee_experience_processing_time_hours") }}
+
+      - name: termination_end_details_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_end_details_hours_to_confirmed") }}
+
+      - name: termination_end_details_step__status
+        description: |
+          {{ doc("dim_eor_contracts__termination_end_details_step__status") }}
+
+      - name: termination_ex_assignee_email
+        description: |
+          {{ doc("dim_eor_contracts__termination_ex_assignee_email") }}
+
+      - name: termination_ex_review_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_ex_review_hours_to_confirmed") }}
+
+      - name: termination_ex_review_step__is_csm_input_required
+        description: |
+          {{ doc("dim_eor_contracts__termination_ex_review_step__is_csm_input_required") }}
+
+      - name: termination_ex_review_step__is_legal_input_required
+        description: |
+          {{ doc("dim_eor_contracts__termination_ex_review_step__is_legal_input_required") }}
+
+      - name: termination_fee_and_adjustments_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_fee_and_adjustments_hours_to_confirmed") }}
+
+      - name: termination_final_invoice_type
+        description: |
+          {{ doc("dim_eor_contracts__termination_final_invoice_type") }}
+
+      - name: termination_has_client_provided_consent_to_get_hired
+        description: |
+          {{ doc("dim_eor_contracts__termination_has_client_provided_consent_to_get_hired") }}
+
+      - name: has_termination_requested_during_probation_period
+        description: |
+          {{ doc("dim_eor_contracts__has_termination_requested_during_probation_period") }}
+
+      - name: termination_hours_from_request_to_unenrollment_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_hours_from_request_to_unenrollment_confirmed") }}
+
+      - name: termination_hrx_actionable_step
+        description: |
+          {{ doc("dim_eor_contracts__termination_hrx_actionable_step") }}
+
+      - name: termination_is_addressable
+        description: |
+          {{ doc("dim_eor_contracts__termination_is_addressable") }}
+
+      - name: is_termination_completed
+        description: |
+          {{ doc("dim_eor_contracts__is_termination_completed") }}
+
+      - name: is_termination_in_progress
+        description: |
+          {{ doc("dim_eor_contracts__is_termination_in_progress") }}
+
+      - name: termination_is_migrated
+        description: |
+          {{ doc("dim_eor_contracts__termination_is_migrated") }}
+
+      - name: termination_is_sensitive
+        description: |
+          {{ doc("dim_eor_contracts__termination_is_sensitive") }}
+
+      - name: termination_last_confirmed_step
+        description: |
+          {{ doc("dim_eor_contracts__termination_last_confirmed_step") }}
+
+      - name: termination_legal_fee_amount
+        description: |
+          {{ doc("dim_eor_contracts__termination_legal_fee_amount") }}
+
+      - name: termination_legal_fee_state
+        description: |
+          {{ doc("dim_eor_contracts__termination_legal_fee_state") }}
+
+      - name: termination_legal_review_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_legal_review_hours_to_confirmed") }}
+
+      - name: termination_legal_review_step__severance_type
+        description: |
+          {{ doc("dim_eor_contracts__termination_legal_review_step__severance_type") }}
+
+      - name: termination_legal_review_step__status
+        description: |
+          {{ doc("dim_eor_contracts__termination_legal_review_step__status") }}
+
+      - name: termination_offboarding_payments_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_offboarding_payments_hours_to_confirmed") }}
+
+      - name: termination_offboarding_payments_step__is_severance_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_offboarding_payments_step__is_severance_confirmed") }}
+
+      - name: termination_offcycle_invoice_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_offcycle_invoice_hours_to_confirmed") }}
+
+      - name: termination_prm_status
+        description: |
+          {{ doc("dim_eor_contracts__termination_prm_status") }}
+
+      - name: termination_pto_amount
+        description: |
+          {{ doc("dim_eor_contracts__termination_pto_amount") }}
+
+      - name: termination_pto_state
+        description: |
+          {{ doc("dim_eor_contracts__termination_pto_state") }}
+
+      - name: termination_request_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_request_hours_to_confirmed") }}
+
+      - name: termination_request_step__additional_reason
+        description: |
+          {{ doc("dim_eor_contracts__termination_request_step__additional_reason") }}
+
+      - name: termination_request_step__reason
+        description: |
+          {{ doc("dim_eor_contracts__termination_request_step__reason") }}
+
+      - name: termination_request_step__reason_detail
+        description: |
+          {{ doc("dim_eor_contracts__termination_request_step__reason_detail") }}
+
+      - name: termination_request_step__severance_amount
+        description: |
+          {{ doc("dim_eor_contracts__termination_request_step__severance_amount") }}
+
+      - name: termination_request_step__severance_type
+        description: |
+          {{ doc("dim_eor_contracts__termination_request_step__severance_type") }}
+
+      - name: termination_request_step__time_off_used_in_days_by_year
+        description: |
+          {{ doc("dim_eor_contracts__termination_request_step__time_off_used_in_days_by_year") }}
+
+      - name: termination_resignation_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_resignation_hours_to_confirmed") }}
+
+      - name: termination_severance_amount
+        description: |
+          {{ doc("dim_eor_contracts__termination_severance_amount") }}
+
+      - name: termination_severance_state
+        description: |
+          {{ doc("dim_eor_contracts__termination_severance_state") }}
+
+      - name: termination_status
+        description: |
+          {{ doc("dim_eor_contracts__termination_status") }}
+
+      - name: termination_time_off_used_in_days
+        description: |
+          {{ doc("dim_eor_contracts__termination_time_off_used_in_days") }}
+
+      - name: termination_triggered_by
+        description: |
+          {{ doc("dim_eor_contracts__termination_triggered_by") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("dim_eor_contracts__termination_type") }}
+
+      - name: termination_unenrollment_hours_to_confirmed
+        description: |
+          {{ doc("dim_eor_contracts__termination_unenrollment_hours_to_confirmed") }}
+
+      - name: time_off_type
+        description: |
+          {{ doc("dim_eor_contracts__time_off_type") }}
+
+      - name: timezone
+        description: |
+          {{ doc("dim_eor_contracts__timezone") }}
+
+      - name: total_acrrual_deposit_paid_usd
+        description: |
+          {{ doc("dim_eor_contracts__total_acrrual_deposit_paid_usd") }}
+
+      - name: total_active_payslips
+        description: |
+          {{ doc("dim_eor_contracts__total_active_payslips") }}
+
+      - name: total_active_payslips_approved
+        description: |
+          {{ doc("dim_eor_contracts__total_active_payslips_approved") }}
+
+      - name: total_active_payslips_pending_approval
+        description: |
+          {{ doc("dim_eor_contracts__total_active_payslips_pending_approval") }}
+
+      - name: total_deposit_paid_usd
+        description: |
+          {{ doc("dim_eor_contracts__total_deposit_paid_usd") }}
+
+      - name: total_missing_files
+        description: |
+          {{ doc("dim_eor_contracts__total_missing_files") }}
+
+      - name: total_non_optional_missing_files
+        description: |
+          {{ doc("dim_eor_contracts__total_non_optional_missing_files") }}
+
+      - name: total_non_optional_requirements
+        description: |
+          {{ doc("dim_eor_contracts__total_non_optional_requirements") }}
+
+      - name: total_non_optional_uploaded_files
+        description: |
+          {{ doc("dim_eor_contracts__total_non_optional_uploaded_files") }}
+
+      - name: total_requirements
+        description: |
+          {{ doc("dim_eor_contracts__total_requirements") }}
+
+      - name: total_uploaded_files
+        description: |
+          {{ doc("dim_eor_contracts__total_uploaded_files") }}
+
+      - name: variable
+        description: |
+          {{ doc("dim_eor_contracts__variable") }}
+
+      - name: was_migrated_to_gp
+        description: |
+          {{ doc("dim_eor_contracts__was_migrated_to_gp") }}
+
+      - name: actual_start_date
+        description: |
+          {{ doc("dim_eor_contracts__actual_start_date") }}
+
+      - name: additional_information_reviewed_at
+        description: |
+          {{ doc("dim_eor_contracts__additional_information_reviewed_at") }}
+
+      - name: bank_info_updated_at
+        description: |
+          {{ doc("dim_eor_contracts__bank_info_updated_at") }}
+
+      - name: benefit_reporting_end_date
+        description: |
+          {{ doc("dim_eor_contracts__benefit_reporting_end_date") }}
+
+      - name: client_sign_sow_at
+        description: |
+          {{ doc("dim_eor_contracts__client_sign_sow_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_eor_contracts__created_at") }}
+
+      - name: deel_countersign_ea_at
+        description: |
+          {{ doc("dim_eor_contracts__deel_countersign_ea_at") }}
+
+      - name: eor_early_invoice_enabled_at
+        description: |
+          {{ doc("deel_public_organization__eor_early_invoice_enabled_at") }}
+
+      - name: deel_sign_sow_at
+        description: |
+          {{ doc("dim_eor_contracts__deel_sign_sow_at") }}
+
+      - name: ea_client_reviewed_at
+        description: |
+          {{ doc("dim_eor_contracts__ea_client_reviewed_at") }}
+
+      - name: employee_selected_health_plan_enrolled_at
+        description: |
+          {{ doc("dim_eor_contracts__employee_selected_health_plan_enrolled_at") }}
+
+      - name: employee_sign_ea_at
+        description: |
+          {{ doc("dim_eor_contracts__employee_sign_ea_at") }}
+
+      - name: end_date_confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__end_date_confirmed_at") }}
+
+      - name: ending_approved_at
+        description: |
+          {{ doc("dim_eor_contracts__ending_approved_at") }}
+
+      - name: ending_documents_confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__ending_documents_confirmed_at") }}
+
+      - name: ending_final_payment_confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__ending_final_payment_confirmed_at") }}
+
+      - name: eor_contract_updated_at
+        description: |
+          {{ doc("dim_eor_contracts__eor_contract_updated_at") }}
+
+      - name: eor_expected_pay_date
+        description: |
+          {{ doc("dim_eor_contracts__eor_expected_pay_date") }}
+
+      - name: first_deposit_created_at
+        description: |
+          {{ doc("dim_eor_contracts__first_deposit_created_at") }}
+
+      - name: first_deposit_due_at
+        description: |
+          {{ doc("dim_eor_contracts__first_deposit_due_at") }}
+
+      - name: first_deposit_paid_at
+        description: |
+          {{ doc("dim_eor_contracts__first_deposit_paid_at") }}
+
+      - name: first_redline_requested_at
+        description: |
+          {{ doc("dim_eor_contracts__first_redline_requested_at") }}
+
+      - name: first_rejection_at
+        description: |
+          {{ doc("dim_eor_contracts__first_rejection_at") }}
+
+      - name: last_onhold_note_created_at
+        description: |
+          {{ doc("dim_eor_contracts__last_onhold_note_created_at") }}
+
+      - name: last_profile_note_created_at
+        description: |
+          {{ doc("dim_eor_contracts__last_profile_note_created_at") }}
+
+      - name: late_start_date
+        description: |
+          {{ doc("dim_eor_contracts__late_start_date") }}
+
+      - name: msa_client_signed_at
+        description: |
+          {{ doc("dim_eor_contracts__msa_client_signed_at") }}
+
+      - name: msa_deel_signed_at
+        description: |
+          {{ doc("dim_eor_contracts__msa_deel_signed_at") }}
+
+      - name: msa_effective_date
+        description: |
+          {{ doc("dim_eor_contracts__msa_effective_date") }}
+
+      - name: onboarding_created_at
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_created_at") }}
+
+      - name: onboarding_ea_signing_paused_estimated_resume_date
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_ea_signing_paused_estimated_resume_date") }}
+
+      - name: onboarding_updated_at
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_updated_at") }}
+
+      - name: onboarding_work_eligibility_data_onhold_eta_resume_date
+        description: |
+          {{ doc("dim_eor_contracts__onboarding_work_eligibility_data_onhold_eta_resume_date") }}
+
+      - name: proof_of_work_expiration_date
+        description: |
+          {{ doc("dim_eor_contracts__proof_of_work_expiration_date") }}
+
+      - name: quote_requested_at
+        description: |
+          {{ doc("dim_eor_contracts__quote_requested_at") }}
+
+      - name: quote_responded_at
+        description: |
+          {{ doc("dim_eor_contracts__quote_responded_at") }}
+
+      - name: quote_sent_to_client_at
+        description: |
+          {{ doc("dim_eor_contracts__quote_sent_to_client_at") }}
+
+      - name: registered_by_icp_at
+        description: |
+          {{ doc("dim_eor_contracts__registered_by_icp_at") }}
+
+      - name: salary_effective_at
+        description: |
+          {{ doc("dim_eor_contracts__salary_effective_at") }}
+
+      - name: sent_to_client_at
+        description: |
+          {{ doc("dim_eor_contracts__sent_to_client_at") }}
+
+      - name: sent_to_employee_at
+        description: |
+          {{ doc("dim_eor_contracts__sent_to_employee_at") }}
+
+      - name: sow_client_signed_at
+        description: |
+          {{ doc("dim_eor_contracts__sow_client_signed_at") }}
+
+      - name: sow_created_at
+        description: |
+          {{ doc("dim_eor_contracts__sow_created_at") }}
+
+      - name: sow_deel_countersign_ea_at
+        description: |
+          {{ doc("dim_eor_contracts__sow_deel_countersign_ea_at") }}
+
+      - name: sow_effective_date
+        description: |
+          {{ doc("dim_eor_contracts__sow_effective_date") }}
+
+      - name: sow_employee_signed_at
+        description: |
+          {{ doc("dim_eor_contracts__sow_employee_signed_at") }}
+
+      - name: sow_eor_client_signed_at
+        description: |
+          {{ doc("dim_eor_contracts__sow_eor_client_signed_at") }}
+
+      - name: sow_eor_employee_signed_at
+        description: |
+          {{ doc("dim_eor_contracts__sow_eor_employee_signed_at") }}
+
+      - name: sow_updated_at
+        description: |
+          {{ doc("dim_eor_contracts__sow_updated_at") }}
+
+      - name: start_date
+        description: |
+          {{ doc("dim_eor_contracts__start_date") }}
+
+      - name: start_end_date_updated_at
+        description: |
+          {{ doc("dim_eor_contracts__start_end_date_updated_at") }}
+
+      - name: step_signup_at
+        description: |
+          {{ doc("dim_eor_contracts__step_signup_at") }}
+
+      - name: termination_cancelled_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_cancelled_at") }}
+
+      - name: termination_completed_end_date
+        description: |
+          {{ doc("dim_eor_contracts__termination_completed_end_date") }}
+
+      - name: termination_created_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_created_at") }}
+
+      - name: termination_csm_review_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_csm_review_step__confirmed_at") }}
+
+      - name: termination_deposit_refund_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_deposit_refund_step__confirmed_at") }}
+
+      - name: termination_deposit_refund_step__sent_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_deposit_refund_step__sent_at") }}
+
+      - name: termination_desired_end_date
+        description: |
+          {{ doc("dim_eor_contracts__termination_desired_end_date") }}
+
+      - name: termination_documents_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_documents_step__confirmed_at") }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("dim_eor_contracts__termination_end_date") }}
+
+      - name: termination_end_details_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_end_details_step__confirmed_at") }}
+
+      - name: termination_ex_review_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_ex_review_step__confirmed_at") }}
+
+      - name: termination_fee_and_adjustments_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_fee_and_adjustments_step__confirmed_at") }}
+
+      - name: termination_last_step_confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_last_step_confirmed_at") }}
+
+      - name: termination_legal_review_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_legal_review_step__confirmed_at") }}
+
+      - name: termination_off_cycle_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_off_cycle_step__confirmed_at") }}
+
+      - name: termination_offboarding_payments_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_offboarding_payments_step__confirmed_at") }}
+
+      - name: termination_request_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_request_step__confirmed_at") }}
+
+      - name: termination_resignation_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_resignation_step__confirmed_at") }}
+
+      - name: termination_unenrollment_step__confirmed_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_unenrollment_step__confirmed_at") }}
+
+      - name: termination_updated_at
+        description: |
+          {{ doc("dim_eor_contracts__termination_updated_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_eor_contracts__updated_at") }}
+
+      - name: is_healthcare_benefit_offered
+        description: |
+          {{ doc("dim_eor_contracts__is_healthcare_benefit_offered") }}
+
+      - name: is_life_benefit_offered
+        description: |
+          {{ doc("dim_eor_contracts__is_life_benefit_offered") }}
+
+      - name: is_pension_benefit_offered
+        description: |
+          {{ doc("dim_eor_contracts__is_pension_benefit_offered") }}
+
+      - name: is_meal_voucher_benefit_offered
+        description: |
+          {{ doc("dim_eor_contracts__is_meal_voucher_benefit_offered") }}
+
+      - name: is_enrolled_to_healthcare_benefit
+        description: |
+          {{ doc("dim_eor_contracts__is_enrolled_to_healthcare_benefit") }}
+
+      - name: is_enrolled_to_life_benefit
+        description: |
+          {{ doc("dim_eor_contracts__is_enrolled_to_life_benefit") }}
+
+      - name: is_enrolled_to_pension_benefit
+        description: |
+          {{ doc("dim_eor_contracts__is_enrolled_to_pension_benefit") }}
+
+      - name: is_enrolled_to_meal_voucher_benefit
+        description: |
+          {{ doc("dim_eor_contracts__is_enrolled_to_meal_voucher_benefit") }}
+
+      - name: tax_reduction_id
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_id") }}
+
+      - name: tax_reduction_rule_id
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_rule_id") }}
+
+      - name: tax_reduction_application_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__application_status") }}
+
+      - name: tax_reduction_slack_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__slack_sent_at") }}
+
+      - name: tax_reduction_email_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__email_sent_at") }}
+
+      - name: tax_reduction_employee_confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__employee_confirmed_at") }}
+
+      - name: tax_reduction_created_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__created_at") }}
+
+      - name: tax_reduction_deleted_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__deleted_at") }}
+
+      - name: tax_reduction_application_status_updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__application_status_updated_at") }}
+
+      - name: tax_reduction_client_confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__client_confirmed_at") }}
+
+      - name: tax_reduction_updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__updated_at") }}
+
+      - name: tax_reduction_slack_in_progress_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__slack_in_progress_sent_at") }}
+
+      - name: tax_reduction_client_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__client_status") }}
+
+      - name: tax_reduction_employee_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__employee_status") }}
+
+      - name: is_early_invoice_in_contract_currency
+        description: |
+          {{ doc("deel_public_organization__is_early_invoice_in_contract_currency") }}
+
+      - name: is_ai_validation_task_1_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_1_passed") }}
+
+      - name: is_ai_validation_task_2_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_2_passed") }}
+
+      - name: is_ai_validation_task_38_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_38_passed") }}
+
+      - name: is_ai_validation_task_3_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_3_passed") }}
+
+      - name: is_ai_validation_task_4_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_4_passed") }}
+
+      - name: is_ai_validation_task_5_passed
+        description: |
+          {{ doc("eor_quote_validation_logs__is_ai_validation_task_5_passed") }}
+
+      - name: resubmitted_at
+        description: |
+          {{ doc("deel_public_eor_contracts__resubmitted_at") }}
+
+      - name: is_job_scope_and_title_from_template
+        description: |
+          {{ doc("dim_eor_contracts__is_job_scope_and_title_from_template") }}
+
+      - name: total_monthly_allowance
+        description: |
+          {{ doc("dim_eor_contracts__total_monthly_allowance") }}
+
+      - name: total_non_recurring_allowance
+        description: |
+          {{ doc("dim_eor_contracts__total_non_recurring_allowance") }}
+
+      - name: has_background_check
+        description: |
+          {{ doc("int_contracts__has_background_check") }}
+
+      - name: is_probable_fake_quote
+        description: |
+          {{ doc("dim_eor_contracts__is_probable_fake_quote") }}
+
+      - name: org_first_eor_contract_onboarded_at
+        description: |
+          {{ doc("dim_eor_contracts__org_first_eor_contract_onboarded_at") }}
+
+      - name: is_org_first_eor_contract_onboarded
+        description: |
+          {{ doc("dim_eor_contracts__is_org_first_eor_contract_onboarded") }}
+
+      - name: org_first_eor_contract_created_at
+        description: |
+          {{ doc("dim_eor_contracts__org_first_eor_contract_created_at") }}
+
+      - name: is_org_first_eor_contract_created
+        description: |
+          {{ doc("dim_eor_contracts__is_org_first_eor_contract_created") }}

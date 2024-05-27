@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_worker_addon_activation_dates
+    description: |
+      Data Owner: AE team
+
+      DEV Owner: TBD
+
+      This model is a log of activation dates of hris profile addons.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_hris_profiles__hris_profile_id") }}
+
+      - name: product_id
+        description: |
+          {{ doc("int_worker_addon_activation_dates__product_id") }}
+
+      - name: product_type
+        description: |
+          {{ doc("int_worker_addon_activation_dates__product_type") }}
+
+      - name: service_type
+        description: |
+          {{ doc("int_worker_addon_activation_dates__service_type") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_worker_addon_activation_dates__is_active") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_worker_addon_activation_dates__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_worker_addon_activation_dates__deactivated_at") }}

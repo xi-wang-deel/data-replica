@@ -1,4 +1,4 @@
---- base__int_zendesk_support_deel__tags_events.sql
+--- base_int_zendesk_support_deel__tags_events.sql
 
 {{ config(
     materialized = 'table',

@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: fact_eor_revenues
+    description: ""
+    columns:
+      - name: invoice_id
+        description: 'Technical ID representing invoice ID from fact_invoices table'
+
+      - name: invoice_issued_at
+        description: ''
+
+      - name: invoice_amount
+        description: ''
+
+      - name: invoice_currency
+        description: ''
+
+      - name: contract_id
+        description: 'Technical ID representing contract ID (numerical value) from fact_contracts table'
+
+      - name: invoice_status
+        description: ''
+
+      - name: contract_currency
+        description: ''
+
+      - name: eor_country
+        description: ''
+
+      - name: eor_type
+        description: ''
+
+      - name: employee_legal_name
+        description: ''
+
+      - name: employee_email
+        description: ''
+
+      - name: eor_email
+        description: ''
+
+      - name: eor_name
+        description: ''
+
+      - name: management_fee
+        description: ''
+
+      - name: management_fee_usd
+        description: ''
+
+      - name: eor_management_commission
+        description: ''
+
+      - name: adjustments
+        description: ''
+
+      - name: adjustments_usd
+        description: ''
+
+      - name: mobility_revenue
+        description: ''
+
+      - name: mobility_revenue_usd
+        description: ''
+
+      - name: fx_rate
+        description: ''
+
+      - name: revenue_amount
+        description: ''
+
+      - name: revenue_amount_usd
+        description: ''
+
+      - name: latest_fx_date
+        description: ""
+
+      - name: latest_fx_rate
+        description: ""
+
+      - name: revenue_amount_usd_latest_rate
+        description: ""

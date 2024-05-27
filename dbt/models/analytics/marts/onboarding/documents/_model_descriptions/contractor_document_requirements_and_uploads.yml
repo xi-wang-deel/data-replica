@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: contractor_document_requirements_and_uploads
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C053J8H89K2
+
+      Model Description: Detail table used by onboarding to understand how contractors are uploading required compliance documents.
+      Allows user to compare individual files uploaded by profile and requirement.
+
+    columns:
+      - name: unique_key
+        description: "Unique identifier of each row"
+        tests:
+          - unique
+          - not_null

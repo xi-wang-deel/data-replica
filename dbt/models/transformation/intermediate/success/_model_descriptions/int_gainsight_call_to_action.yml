@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_gainsight_call_to_action
+    description: |
+      Data Owner: CS Analytics Engineering
+
+      This table is for enriching our call_to_action data with gainsight objects. On rows in this table will represent a CTA.
+    columns:
+      - name: cta_id
+        description: "Primary Key"
+        tests:
+          - unique
+          - not_null

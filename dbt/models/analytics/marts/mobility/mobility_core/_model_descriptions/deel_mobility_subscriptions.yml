@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: deel_mobility_subscriptions
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing the mobility subscriptions.
+
+    columns:
+      - name: subscription_id
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "profile id of the client who has a mobility subscription"
+
+      - name: contract_oid
+        description: "oid of the contract to which the subscription is attached to"
+
+      - name: contract_id
+        description: "id of the contract to which the subscription is attached to"
+
+      - name: has_visa_management_fee_discount
+        description: "the client is elected not to be charged the mobility fee even though it has a subscription"
+
+      - name: management_fee_amount
+        description: "amount charged for the subscription in local currency"
+
+      - name: management_fee_amount_usd
+        description: "amount charged for the subscription in usd"
+
+      - name: management_fee_local_currency
+        description: "currency the subscription is charged in"
+
+      - name: created_at
+        description: "date the subscription is created"
+
+      - name: updated_at
+        description: "date the subscription was last updated"

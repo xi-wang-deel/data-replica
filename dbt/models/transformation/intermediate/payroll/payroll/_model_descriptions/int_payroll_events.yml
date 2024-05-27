@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: int_payroll_events
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Intermediate model with transformation at payroll event ID granularity. This table contains information about the payroll cycle events
+
+    columns:
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_payroll_events__payroll_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: icp_id
+        description: |
+          {{ doc("int_payroll_events__icp_id") }}
+
+      - name: payroll_calendar_id
+        description: |
+          {{ doc("int_payroll_events__payroll_calendar_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_payroll_events__payroll_legal_entity_id") }}
+
+      - name: payroll_schedule_id
+        description: |
+          {{ doc("int_payroll_events__payroll_schedule_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("int_payroll_events__payroll_settings_id") }}
+
+      - name: action_state
+        description: |
+          {{ doc("int_payroll_events__action_state") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("int_payroll_events__cycle_type") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("int_payroll_events__experience_type") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("int_payroll_events__is_payroll_entity_setting_active") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("int_payroll_events__is_soft_gp_enabled") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("int_payroll_events__payroll_cycle_reference") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("int_payroll_events__payroll_event_type") }}
+
+      - name: state
+        description: |
+          {{ doc("int_payroll_events__state") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("int_payroll_events__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("int_payroll_events__cycle_lock_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("int_payroll_events__cycle_start_date") }}
+
+      - name: payroll_event_created_at
+        description: |
+          {{ doc("int_payroll_events__payroll_event_created_at") }}
+
+      - name: payroll_current_version
+        description: |
+          {{ doc("int_payroll_events__payroll_current_version") }}
+
+      - name: global_ledger_report_id
+        description: |
+          {{ doc("int_payroll_events__global_ledger_report_id") }}
+
+      - name: global_ledger_log_id
+        description: |
+          {{ doc("int_payroll_events__global_ledger_log_id") }}
+
+      - name: has_gl_generation_error
+        description: |
+          {{ doc("int_payroll_events__has_gl_generation_error") }}

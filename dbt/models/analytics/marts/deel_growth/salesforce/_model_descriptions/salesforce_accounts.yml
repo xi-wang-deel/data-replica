@@ -1,0 +1,168 @@
+version: 2
+
+models:
+  - name: salesforce_accounts
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      Model for Salesforce accounts; one row for each account. Account Owner is included both based on current value
+      and the time when the account was created, Onboarding Manager is only included for account creation time.
+
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
+      - name: account_owner_id_current
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
+
+      - name: sdr_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sdr_owner_id") }}
+
+      - name: account_owner_id_account_creation
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
+
+      - name: account_onboarding_manager_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_onboarding_manager_id") }}
+
+      - name: account_alliance_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_alliance_manager_id") }}
+
+      - name: record_type_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__record_type_id") }}
+
+      - name: partnership_manager_id
+        description: |
+          {{ doc("int_partnership_managers__partnership_manager_id") }}
+
+      - name: partnership_team_opportunity_id
+        description: |
+          {{ doc("int_partnership_managers__partnership_team_opportunity_id") }}
+
+      - name: opportunity_team_partnership_manager_id
+        description: |
+          {{ doc("int_partnership_managers__opportunity_team_partnership_manager_id") }}
+
+      - name: account_team_partnership_manager_id
+        description: |
+          {{ doc("int_partnership_managers__account_team_partnership_manager_id") }}
+
+      - name: true_partner_manager_id
+        description: |
+          {{ doc("int_partnership_managers__true_partner_manager_id") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: csm_journey
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_journey") }}
+
+      - name: account_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_website") }}
+
+      - name: account_billing_country_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_billing_country_name") }}
+
+      - name: partner_type
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_type") }}
+
+      - name: partner_priority
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_priority") }}
+
+      - name: account_company_size
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_company_size") }}
+
+      - name: account_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: account_initial_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_initial_mrr") }}
+
+      - name: is_reseller
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_reseller") }}
+
+      - name: pre_qualification_completion_score
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__pre_qualification_completion_score") }}
+
+      - name: crunchbase_latest_round_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_date") }}
+
+      - name: crunchbase_url
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_url") }}
+
+      - name: crunchbase_rank
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_rank") }}
+
+      - name: crunchbase_categories
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_categories") }}
+
+      - name: crunchbase_acquired_by
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_acquired_by") }}
+
+      - name: crunchbase_country
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_country") }}
+
+      - name: crunchbase_latest_round_funding_type_series
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_funding_type_series") }}
+
+      - name: crunchbase_number_of_acquisitions
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_number_of_acquisitions") }}
+
+      - name: crunchbase_all_investors
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_all_investors") }}
+
+      - name: crunchbase_latest_round_money_raised_in_usd
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_money_raised_in_usd") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__created_at") }}
+
+      - name: account
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
+
+      - name: account_onboarding_manager_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_onboarding_manager_id") }}
+
+      - name: account_owner_id_current
+        description: |
+          {{ doc("salesforce_accounts__account_owner_id_current") }}
+
+      - name: account_owner_id_account_creation
+        description: |
+          {{ doc("salesforce_accounts__account_owner_id_account_creation") }}

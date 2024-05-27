@@ -1,0 +1,185 @@
+version: 2
+
+models:
+  - name: withdrawals
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-out
+
+      This model is for surfacing the withdrawal payments data in the Analytics database. 
+      This dataset is used to power the Looker withdrawals explore.
+
+    columns:
+      - name: withdrawal_id
+        description: |
+          {{ doc("stg_deel_public__withdrawal__withdrawal_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: automation_rule_id
+        description: |
+          {{ doc("stg_deel_public__withdrawal__automation_rule_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public__withdrawal__transaction_id") }}
+
+      - name: external_transaction_id
+        description: |
+          {{ doc("stg_deel_public__withdrawal__external_transaction_id") }}
+
+      - name: withdrawer_profile_id
+        description: |
+          {{ doc("stg_deel_public__transactions__profile_id") }}
+
+      - name: account_number
+        description: |
+          {{ doc("stg_deel_public__withdrawal__account_number") }}
+
+      - name: withdrawal_method
+        description: |
+          {{ doc("stg_deel_public__withdrawal__withdrawal_method") }}
+
+      - name: client_method
+        description: |
+          {{ doc("stg_deel_public__withdrawal__client_method") }}
+
+      - name: payments_method_uuid
+        description: |
+          {{ doc("stg_deel_public__withdrawal__payments_method_uuid") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__withdrawal__status") }}
+
+      - name: reference
+        description: |
+          {{ doc("stg_deel_public__withdrawal__reference") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__withdrawal__payment_method") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__withdrawal__type") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_public__withdrawal__city") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_public__withdrawal__state") }}
+
+      - name: post_code
+        description: |
+          {{ doc("stg_deel_public__withdrawal__post_code") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__withdrawal__country") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__withdrawal__currency") }}
+
+      - name: conversion_rate
+        description: |
+          {{ doc("fact_withdrawals__conversion_rate") }}
+
+      - name: settlement_currency
+        description: |
+          {{ doc("stg_deel_public__withdrawal__settlement_currency") }}
+
+      - name: beneficiary_name
+        description: |
+          {{ doc("stg_deel_public__withdrawal__beneficiary_name") }}
+
+      - name: ict_card_brand
+        description: |
+          {{ doc("stg_deel_public__withdrawal__ict_card_brand") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("stg_deel_public__transactions__currency") }}
+
+      - name: transaction_currency_with_crypto
+        description: |
+          {{ doc("fact_withdrawals__transaction_currency_with_crypto") }}
+
+      - name: used_psp
+        description: |
+          {{ doc("stg_deel_public__withdrawal__used_psp") }}
+
+      - name: purpose
+        description: |
+          {{ doc("stg_deel_public__withdrawal__purpose") }}
+
+      - name: approval_required_reason
+        description: |
+          {{ doc("stg_deel_public__withdrawal__approval_required_reason") }}
+
+      - name: custom_payment_method
+        description: |
+          {{ doc("fact_withdrawals__custom_payment_method") }}
+
+      - name: payment_provider
+        description: |
+          {{ doc("stg_deel_payments__payment__provider") }}
+
+      - name: settlement_amount
+        description: |
+          {{ doc("stg_deel_public__withdrawal__settlement_amount") }}
+
+      - name: revenue
+        description: |
+          {{ doc("stg_deel_public__withdrawal__revenue") }}
+
+      - name: transaction_amount
+        description: |
+          {{ doc("fact_withdrawals__transaction_amount") }}
+
+      - name: withdrawal_amount_usd
+        description: |
+          {{ doc("fact_withdrawals__withdrawal_amount_usd") }}
+
+      - name: skip_fees
+        description: |
+          {{ doc("stg_deel_public__withdrawal__skip_fees") }}
+
+      - name: is_net_new_per_withdrawer_profile_id_payment_provider
+        description: |
+          {{ doc("fact_withdrawals__is_net_new_per_withdrawer_profile_id_payment_provider") }}
+
+      - name: is_net_new_per_withdrawer_profile_id_payment_provider_currency
+        description: |
+          {{ doc("fact_withdrawals__is_net_new_per_withdrawer_profile_id_payment_provider") }}
+
+      - name: is_delayed
+        description: |
+          {{ doc("fact_withdrawals__is_delayed") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__withdrawal__paid_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__withdrawal__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__withdrawal__updated_at") }}
+
+      - name: first_ever_failed_cancelled_at
+        description: |
+          {{ doc("fact_withdrawals__first_ever_failed_cancelled_at") }}
+
+      - name: first_ever_paid_at
+        description: |
+          {{ doc("fact_withdrawals__first_ever_paid_at") }}

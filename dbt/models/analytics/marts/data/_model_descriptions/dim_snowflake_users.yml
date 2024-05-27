@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: dim_snowflake_users
+    description: |
+      Data Owner: Data Platform Team
+
+      Model Description: Model for storing active snowflake user information. We provide information specific to the Snowflake system, as well as Deel Org Chart dimensions to see info by department.
+      
+      For each user, you will see an aggregate of Snowflake activity over the last few months.
+      
+      A single row in this table represents a unique snowflake user.
+
+    columns:
+      - name: snowflake_username
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__user_name") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: deel_work_email
+        description: |
+          {{ doc("int_deel_engage_deel_org_chart_daily__deel_work_email") }}
+
+      - name: org_chart_name
+        description: |
+          {{ doc("int_deel_engage_deel_org_chart_daily__name") }}
+
+      - name: job_title
+        description: |
+          {{ doc("int_deel_engage_deel_org_chart_daily__job_title") }}
+
+      - name: department
+        description: |
+          {{ doc("int_deel_engage_deel_org_chart_daily__department") }}
+
+      - name: default_warehouse
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__users_active__default_warehouse") }}
+
+      - name: default_role
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__users_active__default_role") }}
+
+      - name: disabled
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__users_active__disabled") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__users_active__created_at") }}
+
+      - name: last_success_login
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__users_active__last_success_login") }}
+
+      - name: is_service_user
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__users_active__is_service_user") }}
+
+      - name: query_last_3
+        description: |
+          {{ doc("dim_snowflake_users__query_last_3m") }}

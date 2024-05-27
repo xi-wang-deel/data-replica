@@ -1,0 +1,63 @@
+version: 2
+
+models:
+
+  - name: sales_organization_product_signals
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      This model takes the most recently created product signals and aggregates to the organization level. We then ingest the aggregated data into Salesforce through syncari. 
+
+      In this aggregation, we count the number of signals per organizations, and aggregate the signal names and unit details into a list.
+      * For the referral name, we utilize the first 70 characters of the organization name, combined with the created quarter
+      * For the unit details, we apply a condition when the character length is >10000, in which we display # Units Impacted
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: sf_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: sf_owner_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: sf_main_poc_id
+        description: ""
+
+      - name: organization_id
+        description: ""
+
+      - name: organization_name
+        description: ""
+
+      - name: referral_name
+        description: "Concatenated value using the first 70 Characters of the organization name, in addition to the created quarter and year"
+
+      - name: signal_names
+        description: "List aggregation of all available signal names"
+
+      - name: unit_details
+        description: "List aggregation of the unit details per signal. If the length of this value is >10000, we alter to read # of units impacted"
+
+      - name: recommended_product
+        description: |
+          {{ doc("sales_product_signals__recommended_product") }}
+
+      - name: created_quarter
+        description: |
+          {{ doc("sales_product_signals__created_quarter") }}
+
+      - name: created_at
+        description: |
+          {{ doc("sales_product_signals__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("sales_product_signals__updated_at") }}

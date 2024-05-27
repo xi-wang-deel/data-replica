@@ -1,0 +1,35 @@
+
+
+# int_gainsight_success_plan
+
+{% docs int_gainsight_success_plan__gs_manager_id %}
+Gainsight manager id.
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__country_code %}
+Success plan country codes - applicable only for GP.
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__owner_email %}
+Gainsight user email of the success plan owner.
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__owner_name %}
+Gainsight user name of the success plan owner.
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__manager_email %}
+Gainsight user email of the manager of the success plan owner.
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__manager_name %}
+Gainsight user name of the manager of the success plan owner.
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__is_cancelled %}
+Returns TRUE if the Success Plan has a status of 'Cancelled'
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__cancelled_date %}
+Date that the success plan status was changed to Cancelled - this is created through an activity timeline triggered on the status change for a given SP. Please note we backfill some data using the closed_date, this is due to the cancellation event being created after Gainsight implementation.
+{% enddocs %}

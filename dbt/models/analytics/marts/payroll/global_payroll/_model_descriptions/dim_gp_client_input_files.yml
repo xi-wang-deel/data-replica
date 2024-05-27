@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: dim_gp_client_input_files
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Dim database storing the client payroll input files per legal entity and payroll event
+
+    columns:
+      - name: client_payroll_input_file_id
+        description: |
+          {{ doc("dim_gp_client_input_files__client_payroll_input_file_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("dim_gp_client_input_files__legal_entity_id") }}
+
+      - name: payroll_automation_external_id
+        description: |
+          {{ doc("dim_gp_client_input_files__payroll_automation_external_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("dim_gp_client_input_files__payroll_event_external_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("dim_gp_client_input_files__public_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("dim_gp_client_input_files__uploader_id") }}
+
+      - name: automation_result
+        description: |
+          {{ doc("dim_gp_client_input_files__automation_result") }}
+
+      - name: file_description
+        description: |
+          {{ doc("dim_gp_client_input_files__file_description") }}
+
+      - name: file_name
+        description: |
+          {{ doc("dim_gp_client_input_files__file_name") }}
+
+      - name: file_status
+        description: |
+          {{ doc("dim_gp_client_input_files__file_status") }}
+
+      - name: file_type
+        description: |
+          {{ doc("dim_gp_client_input_files__file_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_gp_client_input_files__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("dim_gp_client_input_files__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_gp_client_input_files__updated_at") }}

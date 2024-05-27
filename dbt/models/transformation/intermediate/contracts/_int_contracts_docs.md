@@ -1343,3 +1343,4 @@ Report date of the last hourly report. Only for EOR and IC contracts
 {% docs int_contract_payment_aggregates__next_payment_due_at %}
 Next payment date for workers. It is an expected date and will not necessarily be the actual date of payment
 {% enddocs %}
+

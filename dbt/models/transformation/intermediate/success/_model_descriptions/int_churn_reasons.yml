@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_churn_reasons
+    description: |
+      Data Owner: CS Analytics Engineering
+            
+      This model is for tracking churn reasons from the Gainsight and Historical Vitally api data (captured in a seed file). 
+
+      We utilize this model to build a union between both tables. This is to capture all historical Vitally Churn data that captured within the Gainsight System.
+    columns:
+      - name: churn_reasons_id
+        description: ""
+        tests:
+          - unique
+          - not_null

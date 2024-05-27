@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: dim_treasury_account
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+            
+      Description: TMS financial accounts
+
+    columns:
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_dim_treasury_account__financial_account_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("treasury_dim_treasury_account__created_at") }}
+
+      - name: financial_institution_id
+        description: |
+          {{ doc("treasury_dim_treasury_account__financial_institution_id") }}
+
+      - name: treasury_legal_entity_id
+        description: |
+          {{ doc("treasury_dim_treasury_account__treasury_legal_entity_id") }}
+
+      - name: netsuite_account_id
+        description: |
+          {{ doc("deel_treasury__accounts__netsuite_account_id") }}
+
+      - name: master_financial_account_id
+        description: |
+          {{ doc("deel_treasury__accounts__master_financial_account_id") }}          
+
+      - name: currency_code
+        description: |
+          {{ doc("treasury_dim_treasury_account__currency_code") }}
+
+      - name: currency_name
+        description: |
+          {{ doc("treasury_dim_treasury_account__currency_name") }}
+
+      - name: currency_type
+        description: |
+          {{ doc("treasury_dim_treasury_account__currency_type") }}
+        tests:
+          - accepted_values:
+              values: ["Fiat", "Crypto"]
+
+      - name: iban
+        description: |
+          {{ doc("treasury_dim_treasury_account__iban") }}
+
+      - name: account_use
+        description: |
+          {{ doc("treasury_dim_treasury_account__account_use") }}
+
+      - name: account_type
+        description: |
+          {{ doc("treasury_dim_treasury_account__account_type") }}
+
+      - name: swift
+        description: |
+          {{ doc("treasury_dim_treasury_account__swift") }}
+
+      - name: account_number
+        description: |
+          {{ doc("treasury_dim_treasury_account__account_number") }}
+
+      - name: is_active
+        description: |
+          {{ doc("treasury_dim_treasury_account__is_active") }}
+
+      - name: is_subledger_account
+        description: |
+          {{ doc("treasury_dim_treasury_account__is_subledger_account") }}          
+
+      - name: routing_number
+        description: |
+          {{ doc("treasury_dim_treasury_account__routing_number") }}
+
+      - name: name
+        description: |
+          {{ doc("treasury_dim_treasury_account__name") }}
+
+      - name: name
+        description: |
+          {{ doc("treasury_dim_treasury_account__account_deel_group") }}                    
+
+      - name: opening_date
+        description: |
+          {{ doc("treasury_dim_treasury_account__opening_date") }}
+
+      - name: closing_date
+        description: |
+          {{ doc("treasury_dim_treasury_account__closing_date") }}

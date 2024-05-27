@@ -24,8 +24,8 @@
 
 
 # All staging dbt model changes to Vitally and Gainsight require Monika/Trevor approval
-/dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian-deel @monika-pavlova-deel
-/dbt/models/transformation/staging/gainsight_deel/ @trevor-pahigian-deel @monika-pavlova-deel
+/dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian-deel @monika-pavlova-deel @elaine-lu-deel @juliano-garcia-deel
+/dbt/models/transformation/staging/gainsight_deel/ @trevor-pahigian-deel @monika-pavlova-deel @elaine-lu-deel @juliano-garcia-deel
 
 
 # All dbt and looker model changes to Core require Trevor, Elijah, or Petter's approval
@@ -49,7 +49,7 @@
 
 
 # All DBT Model changes to int_organization_deelhr_daily require Orest's approval
-/dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql @orest-tokovenko-deel
+/dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql @orest-tokovenko-deel @trevor-pahigian-deel @elijah-evans-deel
 
 
 # All Looker view changes to EOR require EOR Data Analytics approval

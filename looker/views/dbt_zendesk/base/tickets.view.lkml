@@ -1776,6 +1776,13 @@ view: tickets{
     description: "AI assigns a reason for the sentiment it assigned to the customer messages in the conversation"
   }
 
+  dimension: ai_summary {
+    label: "AI Summary"
+    type: string
+    sql: ${TABLE}.ai_summary ;;
+    description: "AI summary of the ticket."
+  }
+
   dimension: ai_sentiment_comment_count {
     type: number
     sql: ${TABLE}.ai_sentiment_comment_count ;;

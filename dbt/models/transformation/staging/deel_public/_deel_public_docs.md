@@ -2293,23 +2293,23 @@ Country state (location) of the contract
 
 Current contract status. One of the following values: 
 
-| status                            | definition                                       |
-|-----------------------------------|--------------------------------------------------|
-| new                               |                                                  |
-| under_review                      |                                                  |
-| waiting_for_employee_contract     |                                                  |
-| waiting_for_client_sign           |                                                  |
-| waiting_for_contractor_sign       |                                                  |
-| waiting_for_eor_sign              |                                                  |
-| waiting_for_employee_sign         |                                                  |
-| processing_payment                |                                                  |
-| awaiting_deposit_paymen           |                                                  |
-| in_progress                       |                                                  |
-| rejected                          |                                                  |
-| waiting_for_client_payment        |                                                  |
-| user_cancelled                    |                                                  |
-| cancelled                         |                                                  |
-| completed                         |                                                  |
+| status                        | description                                |
+|-------------------------------|--------------------------------------------|
+| new                           | Contract is new                            |
+| onboarding                    | Contract is onboarding                     |
+| under_review                  | Contract is under review                   |
+| processing_payment            | Contract is processing payment             |
+| in_progress                   | Contract is in progress                    |
+| awaiting_deposit_payment      | Contract is awaiting deposit payment       |
+| waiting_for_employee_contract | Contract is waiting for employee contract  |
+| waiting_for_client_payment    | Contract is waiting for client payment     |
+| waiting_for_eor_sign          | Contract is waiting for EOR signature      |
+| waiting_for_contractor_sign   | Contract is waiting for contractor sign    |
+| waiting_for_employee_sign     | Contract is waiting for employee signature |
+| waiting_for_client_sign       | Contract is waiting for client signature   |
+| completed                     | Contract is completed                      |
+| user_cancelled                | Contract has been cancelled by the user    |
+| rejected                      | Contract has been rejected                 |
 
 {% enddocs %}
 

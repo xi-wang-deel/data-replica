@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: fact_csat_ratings
+    description: |
+      Owner: Michaela Luecke
+      This table contains CSAT ratings of Deel products.
+    columns:
+      - name: review_id
+        description: "The unique id of the product review."
+        tests:
+          - unique
+          - not_null
+
+      - name: product
+        description: "What product is the Rating for."
+
+      - name: contract_oid
+        description: "The contract id of the person assigned to the product."
+
+      - name: client_id
+        description: "The contract id of the person assigned to the product."
+
+      - name: profile_id
+        description: "The profile id of the person assigned to the product."
+
+      - name: rating
+        description: "The score given to the product."
+
+      - name: action
+        description: "what action was the user doing before giving the rating"
+
+      - name: client_id
+        description: "The contract id of the person assigned to the product."
+
+      - name: category
+        description: "The category of the product"
+
+      - name: message
+        description: "Any message the client might have given to the feedback"
+
+      - name: message_category
+        description: "The message category"
+
+      - name: team_name
+        description: "The assigned team name based on the product."
+
+      - name: product_vertical
+        description: |
+          {{ doc("fact_admin_csat_ratings__product_vertical") }}
+
+      - name: open_replay_session_id
+        description: "The session id for Open Replay"
+
+      - name: created_at
+        description: "Timestamp for when the rating was created"
+
+      - name: updated_at
+        description: "Timestamp for when the rating was updated"
