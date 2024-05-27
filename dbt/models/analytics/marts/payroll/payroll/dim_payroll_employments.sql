@@ -44,7 +44,7 @@ final as (
         employments.employment_id,
         employments.contract_oid,
         employments.payroll_legal_entity_id,
-        employments.gp_contract_id,
+        employments.contract_id as gp_contract_id,
         employments.client_team_id,
         contracts.organization_id,
 
