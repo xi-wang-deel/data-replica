@@ -9,12 +9,6 @@
   )
 }}
 
-/*
-    CTE referencing models
- */
-
--- payroll aggregated data for employments with payroll event
-
 with max_min_employment_cycle_dates as (
     select
         employment_id,
