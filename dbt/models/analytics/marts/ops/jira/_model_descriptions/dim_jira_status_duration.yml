@@ -21,424 +21,424 @@ models:
 
       - name: total_hours_as_new
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_new") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_new") }}
 
       - name: total_hours_as_backlog
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_backlog") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_backlog") }}
 
       - name: total_hours_as_blocked
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_blocked") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_blocked") }}
 
       - name: total_hours_as_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_in_progress") }}
 
       - name: total_hours_as_pending_external
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_pending_external") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending_external") }}
 
       - name: total_hours_as_awaiting_feedback
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_awaiting_feedback") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_awaiting_feedback") }}
 
       - name: total_hours_as_pending_internal
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_pending_internal") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending_internal") }}
 
       - name: total_hours_as_onhold
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_onhold") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_onhold") }}
 
       - name: total_hours_as_open
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_open") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_open") }}
 
       - name: total_hours_as_reopened
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_reopened") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_reopened") }}
 
       - name: total_hours_as_priority_triage
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_priority_triage") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_priority_triage") }}
 
-      - name: total_hours_as_selected_for_dev
+      - name: total_hours_as_selected_for_development
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_selected_for_dev") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_selected_for_development") }}
 
-      - name: total_hours_as_ready_for_dev
+      - name: total_hours_as_ready_for_development
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_ready_for_dev") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_ready_for_development") }}
 
       - name: total_hours_as_pending
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_pending") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending") }}
 
       - name: total_hours_as_pending_call
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_pending_call") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending_call") }}
 
       - name: total_hours_as_pending_requestor
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_pending_requestor") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending_requestor") }}
 
       - name: total_hours_until_final_solved_without_inbetween_temporary_solved
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_until_final_solved_without_inbetween_temporary_solved") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_until_final_solved_without_inbetween_temporary_solved") }}
 
       - name: total_hours_as_in_review
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_in_review") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_in_review") }}
 
       - name: total_hours_as_in_testing
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_in_testing") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_in_testing") }}
 
       - name: total_hours_as_pending_merge
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_pending_merge") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending_merge") }}
 
       - name: total_hours_as_ready_to_deploy
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_ready_to_deploy") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_ready_to_deploy") }}
 
       - name: total_hours_as_pending_customer
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_pending_customer") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending_customer") }}
 
       - name: total_hours_as_pending_external_party
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_pending_external_party") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending_external_party") }}
 
       - name: total_hours_as_hrx_to_execute
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_hrx_to_execute") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_hrx_to_execute") }}
 
       - name: total_hours_as_escalated
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_escalated") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_escalated") }}
 
       - name: total_hours_as_approval_required
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_approval_required") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_approval_required") }}
 
       - name: total_hours_as_resolved_on_branch
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_resolved_on_branch") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_resolved_on_branch") }}
 
       - name: total_hours_as_resolved
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_resolved") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_resolved") }}
 
       - name: total_hours_as_qa_blocked
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_qa_blocked") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_qa_blocked") }}
 
       - name: total_hours_as_not_started
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_not_started") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_not_started") }}
 
       - name: total_hours_as_in_discovery
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_in_discovery") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_in_discovery") }}
 
       - name: total_hours_as_in_design
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_in_design") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_in_design") }}
 
       - name: total_hours_as_parked
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_parked") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_parked") }}
 
       - name: total_hours_as_archive
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_archive") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_archive") }}
 
       - name: total_hours_as_clarification_needed
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_clarification_needed") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_clarification_needed") }}
 
       - name: total_hours_as_doc_check_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_doc_check_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_doc_check_in_progress") }}
 
       - name: total_hours_as_sent_to_vensure
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_sent_to_vensure") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_sent_to_vensure") }}
 
       - name: total_hours_as_rebranding_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_rebranding_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_rebranding_in_progress") }}
 
-      - name: total_hours_as_getting_info_from_reporter
+      - name: total_hours_as_getting_more_info_from_reporter
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_getting_info_from_reporter") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_getting_more_info_from_reporter") }}
 
       - name: total_hours_as_upload_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_upload_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_upload_in_progress") }}
 
       - name: total_hours_as_pending_another_team
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_pending_another_team") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending_another_team") }}
 
       - name: total_hours_as_legal_review
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_legal_review") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_legal_review") }}
 
       - name: total_hours_as_pending_entity_setup
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_pending_entity_setup") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_pending_entity_setup") }}
 
       - name: total_hours_as_rfp_team_to_execute
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_rfp_team_to_execute") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_rfp_team_to_execute") }}
 
       - name: total_hours_as_any_pending_status
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_any_pending_status") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_any_pending_status") }}
 
       - name: total_business_hours_as_new
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_new") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_new") }}
 
       - name: total_business_hours_as_backlog
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_backlog") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_backlog") }}
 
       - name: total_business_hours_as_blocked
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_blocked") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_blocked") }}
 
       - name: total_business_hours_as_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_in_progress") }}
 
       - name: total_business_hours_as_pending_external
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_external") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_external") }}
 
       - name: total_business_hours_as_awaiting_feedback
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_awaiting_feedback") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_awaiting_feedback") }}
 
       - name: total_business_hours_as_pending_internal
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_internal") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_internal") }}
 
       - name: total_business_hours_as_onhold
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_onhold") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_onhold") }}
 
       - name: total_business_hours_as_open
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_open") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_open") }}
 
       - name: total_business_hours_as_reopened
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_reopened") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_reopened") }}
 
       - name: total_business_hours_as_priority_triage
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_priority_triage") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_priority_triage") }}
 
-      - name: total_business_hours_as_selected_for_dev
+      - name: total_business_hours_as_selected_for_development
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_selected_for_dev") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_selected_for_development") }}
 
-      - name: total_business_hours_as_ready_for_dev
+      - name: total_business_hours_as_ready_for_development
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_ready_for_dev") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_ready_for_development") }}
 
       - name: total_business_hours_as_pending
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_pending") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending") }}
 
       - name: total_business_hours_as_pending_call
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_call") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_call") }}
 
       - name: total_business_hours_as_pending_requestor
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_requestor") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_requestor") }}
 
       - name: total_business_hours_until_final_solved_without_inbetween_temporary_solved
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_until_final_solved_without_inbetween_temporary_solved") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_until_final_solved_without_inbetween_temporary_solved") }}
 
       - name: total_business_hours_as_in_review
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_in_review") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_in_review") }}
 
       - name: total_business_hours_as_in_testing
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_in_testing") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_in_testing") }}
 
       - name: total_business_hours_as_pending_merge
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_merge") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_merge") }}
 
       - name: total_business_hours_as_ready_to_deploy
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_ready_to_deploy") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_ready_to_deploy") }}
 
       - name: total_business_hours_as_pending_customer
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_customer") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_customer") }}
 
       - name: total_business_hours_as_pending_external_party
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_external_party") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_external_party") }}
 
       - name: total_business_hours_as_hrx_to_execute
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_hrx_to_execute") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_hrx_to_execute") }}
 
       - name: total_business_hours_as_escalated
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_escalated") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_escalated") }}
 
       - name: total_business_hours_as_approval_required
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_approval_required") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_approval_required") }}
 
       - name: total_business_hours_as_resolved_on_branch
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_resolved_on_branch") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_resolved_on_branch") }}
 
       - name: total_business_hours_as_resolved
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_resolved") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_resolved") }}
 
       - name: total_business_hours_as_qa_blocked
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_qa_blocked") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_qa_blocked") }}
 
       - name: total_business_hours_as_not_started
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_not_started") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_not_started") }}
 
       - name: total_business_hours_as_not_started
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_not_started") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_not_started") }}
 
       - name: total_business_hours_as_in_discovery
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_in_discovery") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_in_discovery") }}
 
       - name: total_business_hours_as_in_design
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_in_design") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_in_design") }}
 
       - name: total_business_hours_as_parked
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_parked") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_parked") }}
 
       - name: total_business_hours_as_archive
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_archive") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_archive") }}
 
       - name: total_business_hours_as_clarification_needed
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_clarification_needed") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_clarification_needed") }}
 
       - name: total_business_hours_as_doc_check_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_doc_check_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_doc_check_in_progress") }}
 
       - name: total_business_hours_as_sent_to_vensure
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_sent_to_vensure") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_sent_to_vensure") }}
 
       - name: total_business_hours_as_rebranding_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_rebranding_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_rebranding_in_progress") }}
 
-      - name: total_business_hours_as_getting_info_from_reporter
+      - name: total_business_hours_as_getting_more_info_from_reporter
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_getting_info_from_reporter") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_getting_more_info_from_reporter") }}
 
       - name: total_business_hours_as_upload_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_upload_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_upload_in_progress") }}
 
       - name: total_business_hours_as_pending_another_team
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_another_team") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_another_team") }}
 
       - name: total_business_hours_as_legal_review
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_legal_review") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_legal_review") }}
 
       - name: total_business_hours_as_pending_entity_setup
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_pending_entity_setup") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_pending_entity_setup") }}
 
       - name: total_business_hours_as_rfp_team_to_execute
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_rfp_team_to_execute") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_rfp_team_to_execute") }}
 
       - name: total_business_hours_as_any_pending_status
         description: |
-          {{ doc("dim_jira_status_duration__total_business_hours_as_any_pending_status") }}
+          {{ doc("int_jira_deel_status_duration__total_business_hours_as_any_pending_status") }}
 
       - name: total_hours_as_new_in_sprint
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_new_in_sprint") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_new_in_sprint") }}
 
       - name: total_hours_as_backlog_in_sprint
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_backlog_in_sprint") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_backlog_in_sprint") }}
 
       - name: total_hours_as_blocked_in_sprint
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_blocked_in_sprint") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_blocked_in_sprint") }}
 
       - name: total_hours_as_in_progress_in_sprint
         description: |
-          {{ doc("dim_jira_status_duration__total_hours_as_in_progress_in_sprint") }}
+          {{ doc("int_jira_deel_status_duration__total_hours_as_in_progress_in_sprint") }}
 
       - name: total_times_as_new
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_new") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_new") }}
 
       - name: total_times_as_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_in_progress") }}
 
       - name: total_times_as_pending_requestor
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_pending_requestor") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_pending_requestor") }}
 
       - name: total_times_as_pending_customer
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_pending_customer") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_pending_customer") }}
 
       - name: total_times_as_open
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_open") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_open") }}
 
       - name: total_times_as_reopened
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_reopened") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_reopened") }}
 
       - name: total_times_as_cancel
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_cancel") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_cancel") }}
 
       - name: total_times_as_clarification_needed
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_clarification_needed") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_clarification_needed") }}
 
       - name: total_times_as_doc_check_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_doc_check_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_doc_check_in_progress") }}
 
       - name: total_times_as_sent_to_vensure
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_sent_to_vensure") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_sent_to_vensure") }}
 
       - name: total_times_as_rebranding_in_progress
         description: |
-          {{ doc("dim_jira_status_duration__total_times_as_rebranding_in_progress") }}
+          {{ doc("int_jira_deel_status_duration__total_times_as_rebranding_in_progress") }}
