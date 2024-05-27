@@ -50,6 +50,7 @@ final as (
         e.contract_oid,
         c.contract_id,
         e.eor_contract_id,
+        ee.first_name || ' ' || ee.last_name as employee_name,
         e.payroll_legal_entity_id,
         e.client_team_id,
         e.icp_id,
@@ -84,6 +85,8 @@ final as (
         e.onboarding_due_date
 
     from {{ ref('stg_deel_employment__employments') }} as e
+        left join {{ ref('stg_deel_employment__employees') }} as ee
+            on e.employee_id = ee.employee_id
         left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
             on cpp.country = e.employment_country
         left join {{ ref('stg_deel_public__contract') }} as c
