@@ -39,8 +39,8 @@ with items as (
 employees as (
     select
         i.*,
-        ee.employee_id,
-        ee.first_name || ' ' || ee.last_name as employee_name,
+        emp.employee_id,
+        emp.employee_name,
         pe.payroll_event_id,
         emp.employment_id,
         epe.employment_payroll_event_id
@@ -49,7 +49,6 @@ employees as (
         inner join {{ ref('int_payroll_events') }} as pe on i.legal_entity_id = pe.payroll_legal_entity_id
         inner join {{ ref('stg_deel_employment__employment_payroll_events') }} as epe on pe.payroll_event_id = epe.payroll_event_id
         inner join {{ ref('int_deel_employment_enriched') }} as emp on epe.employment_id = emp.employment_id
-        inner join {{ ref('stg_deel_employment__employees') }} as ee on emp.employee_id = ee.employee_id
 ),
 
 join_all as (

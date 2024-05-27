@@ -13,7 +13,7 @@ with payroll_taxes as (
         epe.payroll_event_id,
         e.payroll_legal_entity_id,
         e.contract_oid,
-        e2.first_name || ' ' || e2.last_name as employee_name,
+        e.employee_name,
         t.name as tax_name,
         t.tax_code,
         t.tax_type,
@@ -27,10 +27,8 @@ with payroll_taxes as (
     from {{ ref('stg_deel_employment__payroll_taxes') }} as pt
         inner join {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
             on pt.employment_payroll_event_id = epe.employment_payroll_event_id
-        inner join {{ ref('stg_deel_employment__employments') }} as e
+        inner join {{ ref('int_deel_employment_enriched') }} as e
             on epe.employment_id = e.employment_id
-        inner join {{ ref('stg_deel_employment__employees') }} as e2
-            on e.employee_id = e2.employee_id
         left join {{ ref('stg_deel_tax_store__taxes') }} as t
             on pt.tax_id = t.tax_id
 ),
@@ -40,7 +38,7 @@ adjustments as (
         adj.payroll_event_to_make_adjustment_in_id as payroll_event_id,
         e.payroll_legal_entity_id,
         e.contract_oid,
-        e2.first_name || ' ' || e2.last_name as employee_name,
+        e.employee_name,
         t.name as tax_name,
         t.tax_code,
         t.tax_type,
@@ -56,8 +54,6 @@ adjustments as (
             on adj.payroll_adjustments_id = pai.payroll_adjustment_id
         inner join {{ ref('int_deel_employment_enriched') }} as e
             on pai.employment_id = e.employment_id
-        inner join {{ ref('stg_deel_employment__employees') }} as e2
-            on e.employee_id = e2.employee_id
         left join {{ ref('stg_deel_tax_store__taxes') }} as t
             on pai.tax_id = t.tax_id
 ),
