@@ -1,4 +1,4 @@
--- int_employment_enriched.sql
+-- int_deel_employment_enriched.sql
 
 {{
   config(
