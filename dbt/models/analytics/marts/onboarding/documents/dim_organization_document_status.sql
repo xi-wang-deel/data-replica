@@ -6,13 +6,14 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
     unique_key = 'dim_organization_document_status_id',
-    tags = ['daily', 'documents'],
+    tags = ['hourly', 'documents'],
 ) }}
 
 with first_payroll as (
     select
         payroll_legal_entity_id,
-        min(payroll_event_created_at) as first_payroll_at
+        min(payroll_event_created_at) as first_payroll_at,
+        min(case when payroll_event_type = 'REGULAR' then payroll_event_created_at end) as first_regular_payroll_at
     from {{ ref('int_payroll_events') }}
     group by payroll_legal_entity_id
 ),
@@ -63,6 +64,8 @@ final as (
         ledsc.created_at as legal_entity_document_submission_checks_created_at,
         ledsf.file_id,
         fp.first_payroll_at,
+        fp.first_regular_payroll_at,
+        leds.archived_at,
         case
             when ledr.target_entities = upper('only_new') then datediff(days, legal_entity_created_at, legal_entity_document_submission_created_at)
             when

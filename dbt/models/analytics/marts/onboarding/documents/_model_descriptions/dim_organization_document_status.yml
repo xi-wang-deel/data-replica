@@ -141,6 +141,14 @@ models:
         description: |
           {{ doc("dim_organization_document_status__first_payroll_at") }}
 
+      - name: first_regular_payroll_at
+        description: |
+          {{ doc("dim_organization_document_status__first_regular_payroll_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("dim_organization_document_status__archived_at") }}
+
       - name: legal_entity_created_at
         description: |
           {{ doc("dim_organization_document_status__legal_entity_created_at") }}

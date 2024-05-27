@@ -156,6 +156,14 @@ timestamp for submission creation
 "timestamp of first payroll per organization"
 {% enddocs %}
 
+{% docs dim_organization_document_status__first_regular_payroll_at %}
+"timestamp of first regular payroll per organization"
+{% enddocs %}
+
+{% docs dim_organization_document_status__archived_at %}
+"timestamp when the document has been archived"
+{% enddocs %}
+
 {% docs dim_organization_document_status__legal_entity_created_at %}
 ""
 {% enddocs %}

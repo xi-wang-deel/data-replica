@@ -293,6 +293,12 @@ explore: fact_fx_orders {
   description: "Table with FX orders created in TMS"
 }
 
+explore: tms_cash_classified {
+  label: "Treasury | Cash Classified"
+  view_label: "» Cash Classified"
+  description: "Cash Classified"
+}
+
 #
 
 #######################
