@@ -5,7 +5,8 @@
     materialized = 'table',
     unique_key = 'employment_payroll_event_id',
     schema = 'payroll',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 
