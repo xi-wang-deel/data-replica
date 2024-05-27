@@ -153,3 +153,207 @@ models:
       - name: reconciled_at
         description: |
           {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}
+
+  - name: classified_tms_transactions
+    description: |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        Dev Owner: none
+        
+        Table description: classification of tms financial transactions 
+
+    columns:
+      - name: deel_platform_id
+        description: |
+          {{ doc("classified_tms_transactions__deel_platform_id") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("classified_tms_transactions__financial_account_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("classified_tms_transactions__financial_transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("classified_tms_transactions__reconciliation_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("classified_tms_transactions__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("classified_tms_transactions__currency") }}
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("classified_tms_transactions__deel_platform_type") }}
+
+      - name: direction
+        description: |
+          {{ doc("classified_tms_transactions__direction") }}
+
+      - name: is_cash_pooling
+        description: |
+          {{ doc("classified_tms_transactions__is_cash_pooling") }}
+
+      - name: is_deel_emp_internal
+        description: |
+          {{ doc("classified_tms_transactions__is_deel_emp_internal") }}
+
+      - name: is_investments
+        description: |
+          {{ doc("classified_tms_transactions__is_investments") }}
+
+      - name: is_null_amount_usd
+        description: |
+          {{ doc("classified_tms_transactions__is_null_amount_usd") }}
+
+      - name: is_paygroup
+        description: |
+          {{ doc("classified_tms_transactions__is_paygroup") }}
+
+      - name: is_payroll_software_serv
+        description: |
+          {{ doc("classified_tms_transactions__is_payroll_software_serv") }}
+
+      - name: is_reconciled
+        description: |
+          {{ doc("classified_tms_transactions__is_reconciled") }}
+
+      - name: is_taxes_exp
+        description: |
+          {{ doc("classified_tms_transactions__is_taxes_exp") }}
+
+      - name: is_tms_tags_ap_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_ap_payin") }}
+
+      - name: is_tms_tags_ap_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_ap_payout") }}
+
+      - name: is_tms_tags_bank_fee_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_bank_fee_payin") }}
+
+      - name: is_tms_tags_bank_fee_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_bank_fee_payout") }}
+
+      - name: is_tms_tags_eor_gp_ap_others_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_eor_gp_ap_others_payin") }}
+
+      - name: is_tms_tags_eor_gp_ap_others_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_eor_gp_ap_others_payout") }}
+
+      - name: is_tms_tags_eor_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_eor_payin") }}
+
+      - name: is_tms_tags_eor_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_eor_payout") }}
+
+      - name: is_tms_tags_gp_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_gp_payin") }}
+
+      - name: is_tms_tags_gp_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_gp_payout") }}
+
+      - name: is_tms_tags_ic_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_ic_payin") }}
+
+      - name: is_tms_tags_ic_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_ic_payout") }}
+
+      - name: is_tms_tags_intercompany_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_intercompany_payin") }}
+
+      - name: is_tms_tags_intercompany_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_intercompany_payout") }}
+
+      - name: is_tms_tags_investments_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_investments_payin") }}
+
+      - name: is_tms_tags_investments_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_investments_payout") }}
+
+      - name: is_tms_tags_mobility_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_mobility_payin") }}
+
+      - name: is_tms_tags_mobility_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_mobility_payout") }}
+
+      - name: is_tms_tags_others_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_others_payin") }}
+
+      - name: is_tms_tags_others_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_others_payout") }}
+
+      - name: is_tms_tags_payout_ma_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_payout_ma_payin") }}
+
+      - name: is_tms_tags_payout_ma_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_payout_ma_payout") }}
+
+      - name: is_tms_tags_pyg_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_pyg_payin") }}
+
+      - name: is_tms_tags_pyg_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_pyg_payout") }}
+
+      - name: is_tms_tags_refund_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_refund_payin") }}
+
+      - name: is_tms_tags_refund_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_refund_payout") }}
+
+      - name: is_tms_tags_stock_options_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_stock_options_payin") }}
+
+      - name: is_tms_tags_stock_options_payout
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_tags_stock_options_payout") }}
+
+      - name: provider
+        description: |
+          {{ doc("classified_tms_transactions__provider") }}
+
+      - name: type
+        description: |
+          {{ doc("classified_tms_transactions__type") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("classified_tms_transactions__usd_amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("classified_tms_transactions__created_at") }}
