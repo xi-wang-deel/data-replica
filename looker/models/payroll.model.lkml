@@ -1192,3 +1192,24 @@ explore: fact_payroll_features_adoption {
   view_label: "» Payroll Features Adoption"
   description: "This explore stores calculated adoption rate for the payroll features"
 }
+
+explore: fact_payroll_implement_quality_score {
+  label: "Payroll Implement Quality Score"
+  view_label: "» Payroll Implement Quality Score"
+  description: "This explore stores the first payroll cycles and implement quality scores of new entities"
+
+  join: dim_gp_entities {
+    view_label: "GP Legal Entities"
+    type: inner
+    relationship: one_to_one
+    sql_on: ${fact_payroll_implement_quality_score.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [dim_organization.legal_company_name, dim_organization.legal_company_name_clean]
+  }
+}
