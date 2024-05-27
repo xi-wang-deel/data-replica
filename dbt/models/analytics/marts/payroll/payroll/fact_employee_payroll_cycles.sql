@@ -100,7 +100,7 @@ final as (
                 and e.contract_oid = ap.contract_oid
         left join employee_recurring_items_agg as items
             on
-                items.employment_id = e.employment_id
+                e.employment_id = items.employment_id
                 and e.payroll_event_id = items.payroll_event_id
 )
 

@@ -11,7 +11,7 @@
 
 with max_min_employment_cycle_dates as (
     select
-        employment_id,
+        epe.employment_id,
 
         -- First cycle dates
         min(pe.cycle_start_date) as first_cycle_start_date,
