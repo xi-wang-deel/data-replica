@@ -15,6 +15,8 @@ with final as (
         deellegalentityid as treasury_legal_entity_id,
         currencyid as currency_id,
         financialinstitutionid as financial_institution_id,
+        netsuiteaccountid as netsuite_account_id,
+        master_financial_account_id,
         -- Strings
         accountuse as account_use,
         accounttype as account_type,
@@ -26,7 +28,6 @@ with final as (
         accountnumber as account_number,
         routingnumber as routing_number,
         -- Booleans
-        null as is_active,
         -- Dates
         -- Timestamps
         openingdate as opening_date,
@@ -35,8 +36,9 @@ with final as (
         updatedat as updated_at,
         deletedat as deleted_at
     from {{ source('deel_treasury', 'financial_accounts') }}
-    where not _fivetran_deleted
-    and deletedat is null
+    where
+        not _fivetran_deleted
+        and deletedat is null
 )
 
 select *

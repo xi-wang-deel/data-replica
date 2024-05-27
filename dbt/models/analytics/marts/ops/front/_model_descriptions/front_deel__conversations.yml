@@ -1,0 +1,120 @@
+version: 2
+
+models:
+  - name: front_deel__conversations
+    description: |
+      Data Owner: Hannah Webb
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: "Fact Front Conversations" is on a conversation level.
+
+    columns:
+      - name: conversation_id
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: teammate_id
+        description: |
+          {{ doc("stg_front_deel_conversation__teammate_id") }}
+
+      - name: most_frequent_message_author_id
+        description: |
+          {{ doc("front_conversations__most_frequent_message_author_id") }}
+
+      - name: conversation_recipient
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_recipient") }}
+
+      - name: conversation_status
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_status") }}
+
+      - name: conversation_subject
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_subject") }}
+
+      - name: conversation_created_at
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_created_at") }}
+
+      - name: conversation_inbox_names
+        description: |
+          {{ doc("int_front_deel_conversation__conversation_inbox_names") }}
+
+      - name: conversation_inbox_sender_accounts
+        description: |
+          {{ doc("int_front_deel_conversation__conversation_inbox_sender_accounts") }}
+
+      - name: conversation_tag_names
+        description: |
+          {{ doc("int_front_deel_conversation__conversation_tag_names") }}
+
+      - name: visa_types
+        description: |
+          {{ doc("front_conversations__visa_types") }}
+
+      - name: message_type
+        description: |
+          {{ doc("stg_front_deel_message__message_type") }}
+
+      - name: inbox_type
+        description: |
+          {{ doc("stg_front_deel_inbox__inbox_type") }}
+
+      - name: inbound_message_count
+        description: |
+          {{ doc("front_conversations__inbound_message_count") }}
+
+      - name: outbound_message_count
+        description: |
+          {{ doc("front_conversations__outbound_message_count") }}
+
+      - name: sla_breach_tag_count
+        description: |
+          {{ doc("front_conversations__sla_breach_tag_count") }}
+
+      - name: sla_warning_tag_count
+        description: |
+          {{ doc("front_conversations__sla_warning_tag_count") }}
+
+      - name: sla_applies_tag_count
+        description: |
+          {{ doc("front_conversations__sla_applies_tag_count") }}
+
+      - name: has_sla_breach_tag
+        description: |
+          {{ doc("front_conversations__has_sla_breach_tag") }}
+
+      - name: has_sla_warning_tag
+        description: |
+          {{ doc("front_conversations__has_sla_warning_tag") }}
+
+      - name: has_sla_applies_tag
+        description: |
+          {{ doc("front_conversations__has_sla_applies_tag") }}
+
+      - name: conversation_initiation_direction
+        description: |
+          {{ doc("front_conversations__conversation_initiation_direction") }}
+
+      - name: last_message_direction
+        description: |
+          {{ doc("front_conversations__last_message_direction") }}
+
+      - name: first_sla_breach_tag_at
+        description: |
+          {{ doc("front_conversations__first_sla_breach_tag_at") }}
+
+      - name: first_sla_warning_tag_at
+        description: |
+          {{ doc("front_conversations__first_sla_warning_tag_at") }}
+
+      - name: last_message_in_conversation_created_at
+        description: |
+          {{ doc("front_conversations__last_message_in_conversation_created_at") }}

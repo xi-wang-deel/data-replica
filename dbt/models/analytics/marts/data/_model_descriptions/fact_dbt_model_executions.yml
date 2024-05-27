@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: fact_dbt_model_executions
+    description: |
+      Owner: Petter Premberg
+      Mash-up of dbt_artifacts for query performance data on specific dbt models and dbt_snowflake_monitoring for
+      cost / and detailed compute information on Snowflake query level. Individual fields are described here:
+      - dbt_artifacts: https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.model_executions
+      - dbt_snowflake_monitoring: https://get-select.github.io/dbt-snowflake-monitoring/#!/overview
+    columns:
+      - name: invocation_id
+        description: |
+          {{ doc("fact_dbt_model_executions__invocation_id") }}
+          - not_null
+      - name: database
+        description: |
+          {{ doc("fact_dbt_model_executions__database") }}
+      - name: schema
+        description: |
+          {{ doc("fact_dbt_model_executions__schema") }}
+      - name: node_id
+        description: |
+          {{ doc("fact_dbt_model_executions__node_id") }}
+      - name: model
+        description: |
+          {{ doc("fact_dbt_model_executions__model") }}
+      - name: folder
+        description: |
+          {{ doc("fact_dbt_model_executions__folder") }}
+      - name: materialization
+        description: |
+          {{ doc("fact_dbt_model_executions__materialization") }}
+      - name: tags
+        description: |
+          {{ doc("fact_dbt_model_executions__tags") }}
+      - name: depends_on_nodes
+        description: |
+          {{ doc("fact_dbt_model_executions__depends_on_nodes") }}
+      - name: cloud_services_cost
+        description: |
+          {{ doc("fact_dbt_model_executions__cloud_services_cost") }}
+      - name: compute_cost
+        description: |
+          {{ doc("fact_dbt_model_executions__compute_cost") }}
+      - name: warehouse_name
+        description: |
+          {{ doc("fact_dbt_model_executions__warehouse_name") }}
+      - name: warehouse_size
+        description: |
+          {{ doc("fact_dbt_model_executions__warehouse_size") }}
+      - name: total_run_time_seconds_dbt
+        description: |
+          {{ doc("fact_dbt_model_executions__total_run_time_seconds_dbt") }}
+      - name: total_run_time_seconds_snowflake
+        description: |
+          {{ doc("fact_dbt_model_executions__total_run_time_seconds_snowflake") }}
+      - name: execution_time_seconds_snowflake
+        description: |
+          {{ doc("fact_dbt_model_executions__execution_time_seconds_snowflake") }}
+      - name: dbt_queries.compilation_time_seconds_snowflake
+        description: |
+          {{ doc("fact_dbt_model_executions__compilation_time_seconds_snowflake") }}
+      - name: queued_provisioning_time_seconds_snowflake
+        description: |
+          {{ doc("fact_dbt_model_executions__queued_provisioning_time_seconds_snowflake") }}
+      - name: queued_repair_time_seconds_snowflake
+        description: |
+          {{ doc("fact_dbt_model_executions__queued_repair_time_seconds_snowflake") }}
+      - name: queued_overload_time_seconds_snowflake
+        description: |
+          {{ doc("fact_dbt_model_executions__queued_overload_time_seconds_snowflake") }}
+      - name: bytes_scanned
+        description: |
+          {{ doc("fact_dbt_model_executions__bytes_scanned") }}
+      - name: bytes_written
+        description: |
+          {{ doc("fact_dbt_model_executions__bytes_written") }}
+      - name: rows_produced
+        description: |
+          {{ doc("fact_dbt_model_executions__rows_produced") }}
+      - name: partitions_scanned
+        description: |
+          {{ doc("fact_dbt_model_executions__partitions_scanned") }}
+      - name: partitions_total
+        description: |
+          {{ doc("fact_dbt_model_executions__partitions_total") }}
+      - name: credits_used
+        description: |
+          {{ doc("fact_dbt_model_executions__credits_used") }}
+      - name: dbt_run_started_at
+        description: |
+          {{ doc("fact_dbt_model_executions__dbt_run_started_at") }}
+      - name: dbt_run_completed_at
+        description: |
+          {{ doc("fact_dbt_model_executions__dbt_run_completed_at") }}
+      - name: query_started_at
+        description: |
+          {{ doc("fact_dbt_model_executions__query_started_at") }}
+      - name: query_completed_at
+        description: |
+          {{ doc("fact_dbt_model_executions__query_completed_at") }}

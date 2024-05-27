@@ -92,7 +92,7 @@ monthly_revenue as ( -- import all revenue data and define KPIs
             {% endfor %}
         ), fr.revenue_in_usd, 0)) as other_revenue_in_usd
     from {{ ref('fact_revenues_base') }} as fr
-        inner join {{ ref('int_revenue_stream') }} as rs
+        inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
         left join {{ ref('int_contracts') }} as fc
             on fr.contract_id = fc.contract_id

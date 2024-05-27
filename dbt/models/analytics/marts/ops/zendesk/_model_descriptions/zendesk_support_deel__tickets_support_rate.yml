@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__tickets_support_rate
+    description: |
+      Table with aggregations to see tickets by support rate by different ratios.
+      Table highlights how many support tickets are raised per different ratios

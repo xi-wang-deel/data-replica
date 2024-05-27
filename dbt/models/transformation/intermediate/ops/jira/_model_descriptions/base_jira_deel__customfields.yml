@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: base_jira_deel__customfields
+    description: |
+      Data Owner: Javier Gamboa
+
+      Model Description: This model is for storing manual mappings between customfields and looker fields defined by endusers.This table stores manual mappings automatized through a macro ingested from this link: https://docs.google.com/spreadsheets/d/1seJv660TuglDcnmOLxmA8eMAImec6aWqapBXu1JwI30/edit#gid=563289971
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - unique
+          - not_null

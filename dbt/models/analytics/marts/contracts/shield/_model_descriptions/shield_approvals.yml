@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: shield_approvals
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N      
+
+      DEV Owner: Hansel Mendoza, Shield Team
+
+      Final model of the deel_public.shield_approvals source.
+
+    columns:
+      - name: shield_approval_id
+        description: |
+          {{ doc("deel_public_shield_approvals__shield_agreement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_shield_approvals__contract_id") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_shield_approvals__type") }}
+
+      - name: contract_name
+        description: |
+          {{ doc("deel_public_shield_approvals__contract_name") }}
+
+      - name: job_title
+        description: |
+          {{ doc("deel_public_shield_approvals__job_title") }}
+
+      - name: contract_scope
+        description: |
+          {{ doc("deel_public_shield_approvals__contract_scope") }}
+
+      - name: notice_period
+        description: |
+          {{ doc("deel_public_shield_approvals__notice_period") }}
+
+      - name: special_clauses
+        description: |
+          {{ doc("deel_public_shield_approvals__special_clauses") }}
+
+      - name: additional_documents
+        description: |
+          {{ doc("deel_public_shield_approvals__additional_documents") }}
+
+      - name: seniority_level
+        description: |
+          {{ doc("deel_public_shield_approvals__seniority_level") }}
+
+      - name: wav_review
+        description: |
+          {{ doc("deel_public_shield_approvals__wav_review") }}
+
+      - name: is_active
+        description: |
+          {{ doc("deel_public_shield_approvals__is_active") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_shield_approvals__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_shield_approvals__updated_at") }}

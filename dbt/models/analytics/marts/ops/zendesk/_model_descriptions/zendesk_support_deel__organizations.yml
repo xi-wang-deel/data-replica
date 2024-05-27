@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__organizations
+    description: "Organization  details from zendesk support"
+    columns:
+      - name: organization_id
+        description: PK
+        tests:
+          - unique
+          - not_null
+      - name: details
+        description: organization details
+      - name: external_id
+        description: link to external id
+      - name: group_id
+        description: link to group table
+      - name: created_at
+        description: timestamp for organization creation
+      - name: name
+        description: shows the organization name
+      - name: notes
+        description: shows details about the organization
+      - name: shared_comments
+        description: flags if organization has shared comments - not currently used in our organization
+      - name: shared_tickets
+        description: flags if organization has shared comments - not currently used in our organization
+      - name: updated_at
+        description: timestamp for organization last update
+      - name: url
+        description: shows the organization profile url for zendesk
+      - name: custom_account_type
+        description: detail for custom account type - not currently used in our organization
+      - name: custom_company
+        description: detail for custom company - not currently used in our organization

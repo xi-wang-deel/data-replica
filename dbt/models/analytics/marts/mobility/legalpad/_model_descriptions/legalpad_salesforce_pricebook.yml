@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: legalpad_salesforce_pricebook
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: Elijah Evans
+
+      This model is for storing Legalpad Sales product and price data from Salesforce.
+
+    columns:
+      - name: product_id
+        description: |
+          {{ doc("product_id_lp") }}
+        tests:
+          - unique
+          - not_null

@@ -1,4 +1,4 @@
--- int_organization_revenue_daily.sql
+-- int_organization_revenue_daily
 
 {{
   config(
@@ -67,9 +67,9 @@ final as ( -- combine date spine and key revenue metrics at organization level
         rods.is_month_last_day_or_now,
         rods.organization_id,
         rods.business_unit,
-        rmd.revenue_usd,
-        rmd.mrr_usd,
-        rmd.arr_usd
+        round(rmd.revenue_usd, 2) as revenue_usd,
+        round(rmd.mrr_usd, 2) as mrr_usd,
+        round(rmd.arr_usd, 2) as arr_usd
     from
         revenue_org_date_spine as rods
         left join revenue_metrics_daily as rmd

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: dim_gp_expenses
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Dim model for GP expenses
+
+    columns:
+      - name: expense_request_id
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null

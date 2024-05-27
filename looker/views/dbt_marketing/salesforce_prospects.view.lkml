@@ -189,7 +189,6 @@ view: salesforce_prospects {
   ################
 
   dimension_group: prospect_created {
-    view_label: "Milestones"
     type: time
     timeframes: [
       raw,
@@ -361,6 +360,21 @@ view: salesforce_prospects {
       year
     ]
     sql: CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: qualified_meeting {
+    view_label: "Milestones"
+    description: "The time the prospect's furthest advanced opportunity had a qualified meeting, if it did"
+    type: time
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."QUALIFIED_MEETING_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: close {
@@ -605,6 +619,15 @@ view: salesforce_prospects {
     drill_fields: [drill_set*]
   }
 
+  measure: num_qualified_meeting {
+    label: "# Qualified Meeting"
+    description: "Number of prospects that have had a qualified meeting"
+    type: count
+    filters: [
+      qualified_meeting_date: "-NULL"
+    ]
+    drill_fields: [drill_set*]
+  }
 
   measure: num_closed_won {
     label: "# Closed Won"

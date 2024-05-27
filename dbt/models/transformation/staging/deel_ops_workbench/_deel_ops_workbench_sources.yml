@@ -4,6 +4,7 @@ sources:
   - name: deel_ops_workbench
     database: RAW
     tables:
+      - name: activity_logs
       - name: ops_workbench_tasks
       - name: ops_workbench_task_logs
       - name: ops_users

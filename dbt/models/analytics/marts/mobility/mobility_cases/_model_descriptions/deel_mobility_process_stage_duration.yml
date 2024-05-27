@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: deel_mobility_process_stage_duration
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table that contains data on how long each process stayed in each stage
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__process_id") }}
+
+      - name: is_last_stage
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__is_last_stage") }}
+
+      - name: minutes_in_status
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__minutes_in_status") }}
+
+      - name: next_status
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__next_status") }}
+
+      - name: process_status_name
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__process_status_name") }}
+
+      - name: next_status_updated_at
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__next_status_updated_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_process_stage_duration__updated_at") }}

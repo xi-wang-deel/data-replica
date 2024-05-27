@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__map_marketing_campaign_category_primary_product
+    description: |
+      Data Owner: Petter Premberg, Growth & Revenue
+      Slack Channel ID: C04SEHYPA85
+      Dev Owner: None
+
+      This model is for mapping marketing campaign categories to primary products
+      Gsheet documentation link: https://docs.google.com/spreadsheets/d/1BuaH7ppNQEA0hVilt2JlBaPa8TKPG8Z8iOKSgi-a0bU/edit#gid=438518749
+
+    columns:
+      - name: domain_product_name
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__domain_product_name") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__business_unit") }}

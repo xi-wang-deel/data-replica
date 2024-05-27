@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: payroll_qa_flags
+    description: |
+      Data Owner: Joao Ducatti, Payroll and GP Team
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Dev Owner: TBD
+
+      This model is for storing the source records for the deel_payroll_qa flags database
+
+    columns:
+      - name: unique_key
+        description: |
+          Unique Key generated using dbt_utils.generate_surrogate_key macro with fields calendar_date and flag_id
+        tests:
+          - unique
+          - not_null
+
+      - name: flag_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__flag_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__public_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__legal_entity_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__payroll_event_id") }}
+
+      - name: runs_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__runs_id") }}
+
+      - name: eor_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__eor_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__icp_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_payroll_qa_flags__contract_oid") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_payroll_qa_flags__country") }}
+
+      - name: flag_description
+        description: |
+          {{ doc("deel_payroll_qa_flags__flag_description") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("deel_payroll_qa_flags__contract_type") }}
+
+      - name: flag_type
+        description: |
+          {{ doc("deel_payroll_qa_flags__flag_type") }}
+
+      - name: qa_type
+        description: |
+          {{ doc("deel_payroll_qa_flags__qa_type") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("deel_payroll_qa_flags__employee_name") }}
+
+      - name: target
+        description: |
+          {{ doc("deel_payroll_qa_flags__target") }}
+
+      - name: aggregator_alias
+        description: |
+          {{ doc("deel_payroll_qa_flags__aggregator_alias") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("deel_payroll_qa_flags__legal_entity_name") }}
+
+      - name: flag_status
+        description: |
+          {{ doc("deel_payroll_qa_flags__flag_status") }}
+
+      - name: count_daily_active_gp_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_daily_active_gp_contracts") }}
+
+      - name: count_daily_active_eor_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_daily_active_eor_contracts") }}
+
+      - name: count_weekly_active_gp_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_weekly_active_gp_contracts") }}
+
+      - name: count_weekly_active_eor_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_weekly_active_eor_contracts") }}
+
+      - name: count_monthly_active_gp_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_monthly_active_gp_contracts") }}
+
+      - name: count_monthly_active_eor_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_monthly_active_eor_contracts") }}
+
+      - name: lock_date
+        description: |
+          {{ doc("deel_payroll_qa_flags__lock_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payroll_qa_flags__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payroll_qa_flags__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_payroll_qa_flags__deleted_at") }}
+
+      - name: last_change_log_message
+        description: |
+          {{ doc("deel_payroll_qa_flags__last_change_log_message") }}
+
+      - name: change_log_message_list
+        description: |
+          {{ doc("deel_payroll_qa_flags__change_log_message_list") }}
+
+      - name: change_log_message_created_at_list
+        description: |
+          {{ doc("deel_payroll_qa_flags__change_log_message_created_at_list") }}
+
+      - name: last_change_log_message_created_at
+        description: |
+          {{ doc("deel_payroll_qa_flags__last_change_log_message_created_at") }}

@@ -46,7 +46,7 @@ view: +fact_connectivity_org_monthly_activity {
 
   dimension: has_adopted_calendar {
      type: yesno
-     sql: contains(${product_category},"calendar") ;;
+     sql: contains(${product_category},'calendar') ;;
      group_label: "product category flags"
      description: "yes if organization has adopted calendar as product category"
  }
@@ -60,7 +60,7 @@ view: +fact_connectivity_org_monthly_activity {
 
   dimension: has_adopted_company_communications {
     type: yesno
-    sql: contains(${product_category},'company_communications') ;;
+    sql: contains(${product_category},'company communications') ;;
     group_label: "product category flags"
     description: "yes if organization has adopted company communications as product category"
   }
@@ -166,6 +166,14 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${organization_id} ;;
     drill_fields: [detail*]
     description: "Count unique organizations."
+  }
+
+  measure: count_organizations_adopted_connectivity {
+    type: count_distinct
+    filters: [has_active_connectivity_usage: "yes"]
+    sql: ${organization_id} ;;
+    drill_fields: [detail*]
+    description: "Count unique organizations with connectivity product usage."
   }
 
   measure: count_organizations_adopted_deel_built_integrations {

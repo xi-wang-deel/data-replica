@@ -160,9 +160,9 @@ view: fact_pcc_tasks {
   dimension: task_type {
     type: string
     sql: case
-          when ${task_template_id} in (6, 7,  30, 9,  10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 31) then 'Manual'
+          when ${task_template_id} in (6, 7,  30, 9,  10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 31, 36, 37, 38) then 'Manual'
           when ${task_template_id} in (305, 306,  307, 316, 317,  318,  319,  320,  321,  322, 324, 325,  326,  327,  328,  329,  330,  331, 334, 335, 336) then 'Manual'
-          when ${task_template_id} in (13, 14, 26, 27, 28) then 'System'
+          when ${task_template_id} in (13, 14, 26, 27, 28, 35) then 'System'
           when ${task_template_id} in (5, 29) then 'Client Action'
           else ${task_label}
           end;;

@@ -20,7 +20,15 @@ with final as (
         overtime_status,
         product_area,
         location,
-        scale,
+        case --matching the nomenclature from public.hris_employments database
+            when scale = 'WEEK' then 'weekly'
+            when scale = 'MONTH' then 'monthly'
+            when scale = 'TWO_WEEK' then 'biweekly'
+            when scale = 'BI_MONTHLY' then 'semimonthly'
+            when scale = 'HOUR' then 'hourly'
+            when scale = 'DAY' then 'daily'
+            when scale = 'YEAR' then 'annual'
+        end as scale,
         type,
         change_type,
         pay_currency,

@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: legalpad_product_user_events
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner:
+
+      This model is for storing transformed data on a user's events in the LP product.
+
+    columns:
+      - name: lp_product_event_id
+        description: |
+          {{ doc("lp_product_event_id") }}
+        tests:
+          - unique
+          - not_null

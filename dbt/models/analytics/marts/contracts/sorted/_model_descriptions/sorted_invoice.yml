@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: sorted_invoice
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      Table storing sorted invoice records from Stripe.
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("stripe_sorted__invoice_invoice_id") }}
+        test:
+          - unique
+          - not-null
+
+      - name: customer_id
+        description: |
+          {{ doc("stripe_sorted__invoice_customer_id") }}
+
+      - name: payment_intent_id
+        description: |
+          {{ doc("stripe_sorted__invoice_payment_intent_id") }}
+
+      - name: subscription_id
+        description: |
+          {{ doc("stripe_sorted__invoice_invoice_subscription_id") }}
+
+      - name: billing
+        description: |
+          {{ doc("stripe_sorted__invoice_billing") }}
+
+      - name: billing_reason
+        description: |
+          {{ doc("stripe_sorted__invoice_billing_reason") }}
+
+      - name: currency
+        description: |
+          {{ doc("stripe_sorted__invoice_currency") }}
+
+      - name: status
+        description: |
+          {{ doc("stripe_sorted__invoice_status") }}
+
+      - name: amount_due
+        description: |
+          {{ doc("stripe_sorted__invoice_amount_due") }}
+
+      - name: amount_paid
+        description: |
+          {{ doc("stripe_sorted__invoice_amount_paid") }}
+
+      - name: amount_remaining
+        description: |
+          {{ doc("stripe_sorted__invoice_amount_remaining") }}
+
+      - name: attempt_count
+        description: |
+          {{ doc("stripe_sorted__invoice_attempt_count") }}
+
+      - name: attempted
+        description: |
+          {{ doc("stripe_sorted__invoice_attempted") }}
+
+      - name: auto_advance
+        description: |
+          {{ doc("stripe_sorted__invoice_auto_advance") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stripe_sorted__invoice_created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stripe_sorted__invoice_due_date") }}
+
+      - name: finalized_at
+        description: |
+          {{ doc("stripe_sorted__invoice_finalized_at") }}

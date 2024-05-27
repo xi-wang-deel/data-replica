@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_gainsight_activity_timeline
+    description: |
+      Data Owner: CS Analytics Engineering
+
+      This table is for enriching our activity_timeline data with gainsight objects. On rows in this table will represent an Activity Timeline.
+    columns:
+      - name: activity_timeline_id
+        description: ""
+        tests:
+          - unique
+          - not_null

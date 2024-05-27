@@ -288,7 +288,7 @@ explore: saas_driver_tree {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${account_owner.user_id} = ${contracts.owner_id};;
+    sql_on: ${account_owner.user_id} = ${contracts.account_owner_id};;
   }
 
   join: customer_success_manager {
@@ -319,7 +319,7 @@ explore: shield_driver_tree {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${account_owner.user_id} = ${contracts.owner_id};;
+    sql_on: ${account_owner.user_id} = ${contracts.account_owner_id};;
   }
 
   join: customer_success_manager {
@@ -386,7 +386,7 @@ explore: eor_driver_tree {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${account_owner.user_id} = ${contracts.owner_id};;
+    sql_on: ${account_owner.user_id} = ${contracts.account_owner_id};;
   }
 
   join: customer_success_manager {

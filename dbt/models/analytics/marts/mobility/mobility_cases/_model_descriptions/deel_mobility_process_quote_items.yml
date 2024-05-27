@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: deel_mobility_process_quote_items
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table that contains data on the different items that compose a process quote
+
+    columns:
+      - name: quote_id
+        description: |
+          {{ doc("deel_mobility_process_quotes__quote_id") }}
+
+      - name: quote_item_id
+        description: |
+          {{ doc("deel_mobility_process_quote_items__quote_item_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: amount
+        description: |
+          {{ doc("deel_mobility_process_quote_items__amount") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_mobility_process_quote_items__description") }}
+
+      - name: quote_item_type_name
+        description: |
+          {{ doc("deel_mobility_process_quote_items__quote_item_type_name") }}
+
+      - name: report_type
+        description: |
+          {{ doc("deel_mobility_process_quote_items__report_type") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("deel_mobility_process_quote_items__usd_amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_process_quote_items__created_at") }}

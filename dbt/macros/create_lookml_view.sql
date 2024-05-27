@@ -2,7 +2,7 @@
 --dbt run-operation create_lookml_view --args '{model_name: XXX}' |pbcopy   ==> to get the ouput directly in clipboard
 --dbt run-operation create_lookml_view --args '{model_name: XXX, owner: XXX, created_date: XXX, view_label:XXX}' |pbcopy
 --persist_docs={"relation": true, "columns": true} ==> model configuration
-{% macro create_lookml_view(model_name, alias='none', database='none', schema='none', view_label='none', owner = 'none', created_date = 'none') -%}
+{% macro create_lookml_view(model_name, alias='none', database='none', schema='none', view_label='none', owner = 'none', created_date = 'none', lookml_exists = 'none') -%}
 
     {% set lookml_view=[] %}
     {% set relation=ref(model_name) %}
@@ -40,6 +40,29 @@
         {% set created_date_at =  run_started_at.strftime("%x") %}
     {% endif %}
 
+    {% if lookml_exists != 'none' %}
+        {% set query = "select distinct
+                field_name,
+                macro_label_short,
+                macro_field_group_label,
+                iff(is_field_primary_key = true, 'yes', '') as is_field_primary_key,
+                iff(is_field_hidden = true, 'yes', '') as is_field_hidden
+                from transformation.data_team.stg_data_observability__looker_data_dictionary
+                where field_category = 'Dimension'
+                and original_view = '" ~ table_name ~ "'
+                and lookml_link like '%2Fbase%'" %}
+        {% set dimensions_filter_query_result = run_query(query) %}
+
+    {% set dimensions_filter = [] %}
+    {% for row in dimensions_filter_query_result.rows %}
+        {% set _ = dimensions_filter.append(row.values()) %}
+    {% endfor %}
+
+    {% set dimensions_filter = '(' ~ dimensions_filter|join(', ') ~ ')' %}
+    {% else %}
+        {% set dimensions_filter = '()' %}
+    {% endif %}
+
     {% set updated_date_at = run_started_at.strftime("%x") %}
 
 -- First, fetch the table description from Snowflake information schema
@@ -61,8 +84,6 @@
     {% else %}
         {% set results_descriptions = [] %}
     {% endif %}
-
-
 
     -- Next, create the view header
     {% do lookml_view.append('') %}
@@ -135,6 +156,39 @@
             {% set description = '' %}
         {% endif %}
 
+        {% set label_values = [] %}
+        {% set group_label_values = [] %}
+        {% set is_pk = [] %}
+        {% set is_hidden = [] %}
+        {% if lookml_exists != 'none' %}
+        {% for row in dimensions_filter_query_result.rows %}
+            {% if row[0] == column.name | lower %}
+                {% set label = row[1] %}
+                {% set group_label = row[2] %}
+                {% set pk = row[3] %}
+                {% set hidden = row[4] %}
+                {% set sql_text = row[6] %}
+                {% if is_pk is not none %}
+                    {% do is_pk.append(pk) %}
+                {% endif %}
+                {% if is_hidden is not none %}
+                    {% do is_hidden.append(hidden) %}
+                {% endif %}
+                {% if label_values is not none %}
+                    {% do label_values.append(label) %}
+                {% endif %}
+                {% if group_label is not none %}
+                    {% do group_label_values.append(group_label) %}
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+        {% endif %}
+
+        {% set is_pk_str = is_pk | join(', ') %}
+        {% set is_hidden_str = is_hidden | join(', ') %}
+        {% set label_values_str = label_values | join(', ') %}
+        {% set group_label_values_str = group_label_values | join(', ') %}
+
         {% do set_detail_fields.append(column.name) %}
 
         {% set dimension_declaration = 'dimension: ' %}
@@ -153,6 +207,18 @@
         {% endif %}
 
         {% do lookml_view.append('  ' ~ dimension_declaration ~ column.name | lower ~ ' {') %}
+        {% if is_pk_str != '' %}
+            {% do lookml_view.append('    primary_key: ' ~ is_pk_str) %}
+        {% endif %}
+        {% if is_hidden_str != '' %}
+            {% do lookml_view.append('    hidden: ' ~ is_hidden_str) %}
+        {% endif %}
+        {% if label_values_str != '' %}
+            {% do lookml_view.append('    label: "' ~ label_values_str ~ '"') %}
+        {% endif %}
+        {% if group_label_values_str != '' %}
+            {% do lookml_view.append('    group_label: "' ~ group_label_values_str ~ '"') %}
+        {% endif %}
         {% do lookml_view.append('    type: ' ~ dimension_type) %}
 
         {% if dimension_declaration == 'dimension_group: ' %}

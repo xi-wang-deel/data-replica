@@ -1,0 +1,133 @@
+view: dim_organization_all_document_status {
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_product.dim_organization_all_document_status
+   -- if prod -- analytics.dbt_product.dim_organization_all_document_status
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_DIEZ' ;;
+## Created date:05/22/24;;
+## Updated date:05/22/24;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: document_name {
+    type: string
+    sql: ${TABLE}.document_name ;;
+    description: "Name of the Requested Document"
+  }
+
+  dimension: document_compliance_status {
+    type: string
+    sql: ${TABLE}.document_compliance_status ;;
+    description: "Status of the submission"
+  }
+
+  dimension: time_to_be_submitted {
+    type: string
+    sql: ${TABLE}.time_to_be_submitted ;;
+    description: "When is the client supposed to submit the document"
+  }
+
+  dimension_group: requested_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.requested_at ;;
+    description: "Time of Document request"
+  }
+
+  dimension_group: submitted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.submitted_at ;;
+    description: "Time of Document Submission"
+  }
+
+  dimension: legal_entity_id {
+    type: number
+    sql: ${TABLE}.legal_entity_id ;;
+    description: "Unique ID of the Entity"
+  }
+
+  dimension: legal_entity_name {
+    type: string
+    sql: ${TABLE}.legal_entity_name ;;
+    description: "Name of the Entity"
+  }
+
+  dimension: legal_entity_country {
+    type: string
+    sql: ${TABLE}.legal_entity_country ;;
+    description: "Country of the Entity"
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "Unique ID of the Organization"
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: "Name of the Organization"
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+#}
+
+}

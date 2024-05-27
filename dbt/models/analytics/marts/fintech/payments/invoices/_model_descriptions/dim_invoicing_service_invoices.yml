@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_invoicing_service_invoices
+
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Maksim Kobozev, Invoices Team
+
+      This model saves relation between invoices created in Backend DB and Invoicing DB.
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoicing_service_invoices__invoice_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: invoicing_service_invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoicing_service_invoices__invoicing_service_invoice_id") }}
+
+      - name: is_created_via_interface
+        description: |
+          {{ doc("stg_deel_public__invoicing_service_invoices__is_created_via_interface") }}
+
+      - name: is_issued_via_interface
+        description: |
+          {{ doc("stg_deel_public__invoicing_service_invoices__is_issued_via_interface") }}

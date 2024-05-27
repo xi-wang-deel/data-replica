@@ -881,6 +881,14 @@ Specifies if probation period can be removed from probation period or not
 Specifies if amendment backdating (effective date in the past) is allowed or not
 {% enddocs %}
 
+{% docs deel_eor_experience__amendment_settings__created_at %}
+Timestamp when the setting was created.
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_settings__updated_at %}
+Timestamp when the setting was last updated.
+{% enddocs %}
+
 
 -- AMENDMENT SETTINGS ITEMS
 
@@ -1041,4 +1049,142 @@ It does temp storage of change reasons, change reason tracking works based on th
 so we have to do temp storage of the change reasons until amendment activation
 {% enddocs %}
 
+{% docs deel_eor_experience__contract_change_requests__note_to_employee %}
+Note that is visible to both worker and client about the amendment
+{% enddocs %}
 
+-- TEMPLATES
+
+{% docs stg_deel_eor_experience__templates__google_drive_file_id %}
+GDrive ID of the template file
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__legal_owner_profile_id %}
+Legal owner profile id
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__organization_id %}
+Organization ID that template belongs to
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__origin_template_id %}
+ID of origin template
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__review_jira_ticket_id %}
+JIRA Ticket ID
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__secondary_language_locale_id %}
+Secondary language locale id. Links to language_locales table
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__template_id %}
+Template ID
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__type_id %}
+Type ID
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__contract_type %}
+Contract type that the template applies to
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__country_code %}
+Country code
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__name %}
+Name of template
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__prefix %}
+Prefix of template name
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__region_code %}
+Region Code
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__status %}
+Status of template
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__templates__suffix %}
+Suffix of template name
+{% enddocs %}
+
+-- TEMPLATE TYPES
+
+{% docs stg_deel_eor_experience__template_types__base_file_google_drive_id %}
+GDrive ID of master stub of templates of this type
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_types__template_type_id %}
+Template Type ID; Primary Key
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_types__code %}
+Template type code
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_types__description %}
+Template type description
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_types__name %}
+Template type name
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_types__review_jira_project_key %}
+Jira project key for review, if null, no Jira ticket needs to be created on review
+{% enddocs %}
+
+-- EOR Employee Agreement Template Details
+
+{% docs stg_deel_eor_experience__eor_employee_agreement_template_details__deel_entity_id %}
+Deel EOR entity id
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__eor_employee_agreement_template_details__template_id %}
+ID of main template record
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__eor_employee_agreement_template_details__is_auto_send_out_enabled %}
+Enable auto send-out for this EA template
+{% enddocs %}
+
+# stg_deel_eor_experience__template_instances
+
+{% docs stg_deel_eor_experience__template_instances__google_drive_file_id %}
+GDrive ID of the template instance file
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_instances__secondary_language_locale_id %}
+Secondary language locale id of the template instance
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_instances__template_id %}
+Template id from which this instance was created
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_instances__template_instance_id %}
+Unique identifier of template instance
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_instances__country_code %}
+Country code of the template instance
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_instances__exported_s3_key %}
+Exported S3 file key
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_instances__name %}
+Name of the template instance
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__template_instances__region_code %}
+Region code of the template instance
+{% enddocs %}

@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: deel_mobility_quotes
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing the flexible quote information from the Mobility product database.
+
+    columns:
+      - name: quote_id
+        description: |
+          {{ doc("deel_mobility_quote__quote_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "unique identifier for the quote contract"
+
+      - name: contract_oid
+        description: "unique identifier for the quote contract"
+
+      - name: invoice_id
+        description: "unique identifier for the quote invoice"
+
+      - name: related_ticket_id
+        description: "unique identifier to the product this quote is related to, it can be VIA/WAV/Application"
+
+      - name: related_ticket_type
+        description: "product this quote is related to, it can be VIA/WAV/Application"
+
+      - name: related_ticket_status_on_quote_creation
+        description: "what status was the product at when the quote was created"
+
+      - name: status
+        description: "current quote status, this field is also used to check if the quote was completed or not"
+
+      - name: process_type
+        description: "product this quote is related to, it can be VIA/WAV/Application"
+
+      - name: description
+        description: "brief description for the client to know what the quote is composed of"
+
+      - name: note
+        description: "internal note for deel employees to check later"
+
+      - name: monthly_fee
+        description: "does this quote come with a mobility subscription and how much is it"
+
+      - name: is_invoice_issued
+        description: "has an invoice been created and sent to the client"
+
+      - name: quote_processed_at
+        description: "date the quote was completed"
+
+      - name: quote_accepted_at
+        description: "date the client accepted the quote"
+
+      - name: invoice_issued_at
+        description: "what date the invoice is sent to the client"
+
+      - name: invoice_paid_at
+        description: "what date the invoice is paid by the client"
+
+      - name: invoice_issued_at
+        description: "product this quote is related to, it can be VIA/WAV/Application"
+
+      - name: created_at
+        description: "date the quote is created"
+
+      - name: updated_at
+        description: "date the quote was last updated"

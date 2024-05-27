@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: deel_mobility_work_authorization_verifications
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing enriched Mobility Work Authorization Verification information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__id") }}
+        tests:
+          - unique
+          - not_null

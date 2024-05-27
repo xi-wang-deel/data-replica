@@ -12,6 +12,7 @@ select
     {{ dbt_utils.generate_surrogate_key(['target_month',
                                 'region',
                                 'subregion',
+                                'segment',
                                 'horseman'
                                 ]
                                 ) }} as horseman_subregion_month_id,

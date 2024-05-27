@@ -35,7 +35,7 @@ active_contractors as (
     select
         null as employee_id,
         null as employment_id,
-        ic.contractor_profile_id as profile_id,
+        ic.worker_profile_id as profile_id,
         ic.hris_profile_id,
         null as employee_number,
         ic.contract_id,
@@ -57,26 +57,27 @@ active_contractors as (
 
         ic.job_title_name as job_title,
         null as deel_payroll_start_date,
-        null as start_date,
+        ic.start_date,
         ws.status,
-        ws.cycle_scale as scale,
+        ic.payment_cycle_scale as scale,
         'contractor' as type,
         'null' as pay_type,
-        ws.currency as pay_currency,
-        ws.rate,
-        ws.effective_date,
+        ic.compensation_currency as pay_currency,
+        ic.compensation_rate as rate,
+        ic.employment_term_effective_date as effective_date,
         ws.amended_fields as amended_items
     from {{ ref('int_contracts') }} as ic
         left join latest_ic_work_statement_info as ws
             on ic.contract_id = ws.contract_id
         left join {{ ref('int_profile') }} as e
-            on ic.contractor_profile_id = e.profile_id
+            on ic.worker_profile_id = e.profile_id
         left join {{ ref('int_deel_hr__hris_profiles') }} as hp
             on
                 ic.hris_profile_id = hp.hris_profile_id
                 and ic.organization_id = hp.organization_id
     where
         ic.contract_type_main = 'ic'
+        --and ic.worker_profile_type = 'contractor'
         and ws.status = 'active'
         and hp.is_hris_profile_active = true -- selecting only records only where the matching hris profile is active
         and ic.is_active_now = true
@@ -111,13 +112,13 @@ active_employments as (
         -- note we are selecting the Active Employment Term for this Employment_id
         et.job_title,
         emp.deel_payroll_start_date,
-        et.start_date,
+        c.start_date,
         et.status,
-        et.scale,
+        c.compensation_scale as scale,
         et.type,
         et.pay_type,
-        et.pay_currency,
-        et.rate,
+        c.compensation_currency as pay_currency,
+        c.compensation_rate as rate,
         et.effective_date,
         et.amended_items
     from

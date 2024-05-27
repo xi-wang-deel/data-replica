@@ -25,11 +25,14 @@ with final as (
         financial_poc_full_name,
         financial_poc_email,
         eor_early_invoice_currency,
+        screening_status,
 
         -- Numbers
         eor_deposit_months,
         count_eor_overdue_invoices,
         total_eor_overdue_invoices_amount,
+        credit_score_probability,
+        credit_score,
 
         -- Booleans
         canskipdeposit as can_skip_deposit,
@@ -47,6 +50,9 @@ with final as (
         hris_demographic_gender_enabled as is_hris_gender_field_enabled,
         hris_demographic_ethnicity_enabled as is_hris_ethnicity_field_enabled,
         is_early_invoice_in_contract_currency,
+        is_contractor_payout_blocked,
+        is_deposit_refund_blocked,
+        credit_score_prediction,
 
         -- Dates
 

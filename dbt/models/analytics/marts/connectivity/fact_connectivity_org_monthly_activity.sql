@@ -1,0 +1,125 @@
+-- fact_connectivity_org_monthly_activity.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_connectivity',
+    tags = ['bi_daily']
+) }}
+
+with active_orgs_monthly as (
+
+    select distinct
+        organization_id,
+        date as activity_month
+    from {{ ref('int_organization_contracts_monthly') }}
+    where
+        contracts_active > 0
+        and (organization_id is not null and organization_id != 'no_organization_attributed')
+
+),
+
+api_activity as (
+
+    select distinct
+        organization_id,
+        activity_month::date as activity_month,
+        'api' as product_name_agg,
+        'api' as product_category_agg,
+        'Deel API' as product_segment_agg,
+        true as has_active_api
+    from {{ ref('fact_api_org_monthly_activity') }}
+    where has_active_api_usage = true
+
+),
+
+integrations as (
+
+    select
+        organization_id,
+        activity_month,
+        integration_built_by,
+        integration_category as product_category,
+        integration_name as product_name,
+        iff(integration_built_by = 'deel', 'Deel-built integration', 'Partner-built integration') as product_segment
+    from {{ ref('fact_integration_monthly_activity') }}
+    where is_active = true
+
+),
+
+integration_activity as (
+
+    select
+        organization_id,
+        activity_month,
+        listagg(distinct product_name, ', ') within group (order by product_name) as product_name_agg,
+        listagg(distinct product_category, ', ') within group (order by product_category) as product_category_agg,
+        listagg(distinct product_segment, ', ') within group (order by product_segment) as product_segment_agg
+    from integrations
+    group by 1, 2
+
+),
+
+connectivity_activity as (
+
+    select
+        coalesce(integration_activity.organization_id, api_activity.organization_id) as organization_id,
+        coalesce(integration_activity.activity_month, api_activity.activity_month) as activity_month,
+
+        -- strings concatenated
+        coalesce(
+            integration_activity.product_name_agg || ', ' || api_activity.product_name_agg,
+            integration_activity.product_name_agg,
+            api_activity.product_name_agg
+        ) as product_name,
+        coalesce(
+            integration_activity.product_category_agg || ', ' || api_activity.product_category_agg,
+            integration_activity.product_category_agg,
+            api_activity.product_category_agg
+        ) as product_category,
+        coalesce(
+            integration_activity.product_segment_agg || ', ' || api_activity.product_segment_agg,
+            integration_activity.product_segment_agg,
+            api_activity.product_segment_agg
+        ) as product_segment,
+
+        coalesce(api_activity.has_active_api, false) as has_active_api_usage,
+        iff(contains(product_segment, 'Deel-built integration'), true, false) as has_active_deel_integration,
+        iff(contains(product_segment, 'Partner-built integration'), true, false) as has_active_partner_integration,
+
+        array_size(strtok_to_array(product_name, ',')) as number_of_products_used
+
+    from integration_activity
+        full join api_activity
+            on
+                integration_activity.organization_id = api_activity.organization_id
+                and integration_activity.activity_month = api_activity.activity_month
+
+),
+
+final as (
+
+    select
+        {{ dbt_utils.generate_surrogate_key(['active_orgs_monthly.activity_month', 'active_orgs_monthly.organization_id']) }} as pk,
+        active_orgs_monthly.organization_id,
+        active_orgs_monthly.activity_month,
+        connectivity_activity.product_name,
+        connectivity_activity.product_category,
+        connectivity_activity.product_segment,
+        connectivity_activity.number_of_products_used,
+        iff(connectivity_activity.organization_id is not null and connectivity_activity.activity_month is not null, true, false)
+            as has_active_connectivity_usage,
+        connectivity_activity.has_active_api_usage,
+        connectivity_activity.has_active_deel_integration,
+        connectivity_activity.has_active_partner_integration
+
+    from active_orgs_monthly
+        left join connectivity_activity  /* left joining to get all orgs with active contract as the denominator of adoption metric,
+                                            will be changed when required upstream models are created */
+            on
+                active_orgs_monthly.organization_id = connectivity_activity.organization_id
+                and active_orgs_monthly.activity_month = connectivity_activity.activity_month
+
+)
+
+select * from final

@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_deel_engage_pto_requests
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering Team
+
+      Dev Owner: Douglas Franklin, Deel HR Eng Director
+
+    columns:
+      - name: deel_pto_request_id
+        description: "Id for each row and PTO request"
+        tests:
+          - unique
+          - not_null

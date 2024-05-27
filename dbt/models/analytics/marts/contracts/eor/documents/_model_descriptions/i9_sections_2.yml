@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: i9_sections_2
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR Team
+
+      Table contains data related to I9 section 2 in Employee Manager.
+
+    columns:
+      - name: id
+        description: "Primary key for table"
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "Contract ID - foreign key to contracts table where contract type = 'employee'."
+
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__reviewer_id") }}
+
+      - name: i9_representative_invitation_id
+        description: "Invitation ID of a I9 representative."
+
+      - name: representative_zip
+        description: "ZIP code of a representative."
+
+      - name: employee_last_name
+        description: "Last name of an employee."
+
+      - name: employee_middle_name
+        description: "Middle name of an employee (first letter)"
+
+      - name: representative_title
+        description: "Title of a representative."
+
+      - name: representative_first_name
+        description: "First name of a representative."
+
+      - name: employee_citizenship
+        description: "Citizenship of an employee."
+
+      - name: representative_city
+        description: "City of a representative."
+
+      - name: supporting_document_type
+        description: "Supporting document type."
+
+      - name: representative_business_name
+        description: "Business name of a representative."
+
+      - name: representative_last_name
+        description: "Last name of a representative."
+
+      - name: representative_business_address
+        description: "Business address of a representative."
+
+      - name: rejection_reason
+        description: "I9 section 2 rejection reason."
+
+      - name: documents_additional_info
+        description: "Documents additional info."
+
+      - name: representative_state
+        description: "State of a representative."
+
+      - name: employee_first_name
+        description: "First name of an employee"
+
+      - name: status
+        description: "I9 section 2 status"
+
+      - name: reviewer_name
+        description: |
+          {{ doc("i9_sections_1__reviewer_name") }}
+
+      - name: reviewer_username
+        description: |
+          {{ doc("i9_sections_1__reviewer_username") }}
+
+      - name: rejected_at
+        description: "Timestamp when I9 section 2 was rejected."
+
+      - name: created_at
+        description: "Timestamp when I9 section 2 was created."
+
+      - name: updated_at
+        description: "Timestamp when I9 section 2 was updated."
+
+      - name: approved_at
+        description: "Timestamp when I9 section 2 was approved."

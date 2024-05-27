@@ -193,6 +193,13 @@ view: fact_contracts_activity {
       description: "Boolean showing whether the contract is after effective date"
     }
 
+    dimension: is_hourly_compensation {
+      type: yesno
+      group_label: "Contract fields"
+      sql: ${TABLE}.is_hourly_compensation ;;
+      description: "Boolean showing whether the contract compensation scale hourly"
+    }
+
     dimension: is_msa {
       type: yesno
       group_label: "Contract fields"
@@ -271,7 +278,7 @@ view: fact_contracts_activity {
         quarter,
         year
       ]
-      sql: ${TABLE}.completed_date ;;
+      sql: ${TABLE}.actual_end_date ;;
       description: "Date of (actual) contract completion"
     }
 
@@ -571,7 +578,7 @@ view: fact_contracts_activity {
       dimension: owner_id {
       type: string
       group_label: "Salesforce"
-      sql: ${TABLE}.owner_id ;;
+      sql: ${TABLE}.account_owner_id ;;
       description: "User ID of the account owner, mapping to Salesforce Users"
     }
 
@@ -592,7 +599,7 @@ view: fact_contracts_activity {
     dimension: account_owner {
       type: string
       group_label: "Salesforce"
-      sql: ${TABLE}.account_owner ;;
+      sql: ${TABLE}.account_owner_name ;;
       description: "The user's name          "
     }
 
@@ -606,7 +613,7 @@ view: fact_contracts_activity {
     dimension: csm {
       type: string
       group_label: "Salesforce"
-      sql: ${TABLE}.csm ;;
+      sql: ${TABLE}.csm_name ;;
       description: "CSM name."
     }
 
@@ -624,13 +631,6 @@ view: fact_contracts_activity {
       description: "Tier value captured in the sfdc.CS_Customer_Tier__c field"
       }
 
-      dimension: account_owner_user_name {
-      type: string
-        group_label: "Salesforce"
-      sql: ${TABLE}.account_owner_user_name ;;
-      description: "The user's name"
-    }
-
     dimension: account_owner_manager_name {
       type: string
       group_label: "Salesforce"
@@ -639,9 +639,9 @@ view: fact_contracts_activity {
     }
 
     dimension: annual_salary_usd {
-      type: string
+      type: number
       group_label: "Payments/Salary"
-      sql: ${TABLE}.annual_salary_usd ;;
+      sql: ${TABLE}.annualized_compensation_estimated_usd ;;
       description: "Annual salary in USD"
     }
 
@@ -649,7 +649,14 @@ view: fact_contracts_activity {
       type: string
       group_label: "Payments/Salary"
       sql: ${TABLE}.payment_cycle_scale ;;
-      description: "Cycle scale from work statements"
+      description: "Frequency of compensation payments"
+    }
+
+    dimension: compensation_scale {
+      type: string
+      group_label: "Payments/Salary"
+      sql: ${TABLE}.compensation_scale ;;
+      description: "Contract compensation scale"
     }
 
     dimension: payment_cycle_status {
@@ -657,20 +664,6 @@ view: fact_contracts_activity {
       group_label: "Payments/Salary"
       sql: ${TABLE}.payment_cycle_status ;;
       description: "Contract's payment cycle status"
-    }
-
-    dimension: month_scaling {
-      type: number
-      group_label: "Payments/Salary"
-      sql: ${TABLE}.month_scaling ;;
-      description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
-    }
-
-    dimension: salary_histogram_bucket {
-      type: number
-      group_label: "Payments/Salary"
-      sql: ${TABLE}.salary_histogram_bucket ;;
-      description: "Salary distribution bucket for which the contract's salary fits into"
     }
 
     dimension_group: latest_hourly_report_reported_at {
@@ -864,6 +857,14 @@ view: fact_contracts_activity {
     group_label: "Contract"
     sql: ${TABLE}."CONTRACT_ID" ;;
     description: "Count distinct contracts"
+    drill_fields: [detail*]
+  }
+
+  measure: distinct_count_organizations {
+    type: count_distinct
+    group_label: "Organizations"
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+    description: "Count distinct organizations"
     drill_fields: [detail*]
   }
 

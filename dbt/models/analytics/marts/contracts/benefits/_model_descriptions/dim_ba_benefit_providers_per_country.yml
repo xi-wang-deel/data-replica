@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: dim_ba_benefit_providers_per_country
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Shows benefit providers and types available per country
+
+    columns:
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__legal_entity_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__country_name") }}
+
+      - name: global_providers_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_health") }}
+
+      - name: global_providers_life
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_life") }}
+
+      - name: global_providers_meal_vouchers
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_meal_vouchers") }}
+
+      - name: global_providers_pension
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_pension") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__legal_entity_name") }}
+
+      - name: local_providers_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_health") }}
+
+      - name: local_providers_life
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_life") }}
+
+      - name: local_providers_meal_vouchers
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_meal_vouchers") }}
+
+      - name: local_providers_pension
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_pension") }}

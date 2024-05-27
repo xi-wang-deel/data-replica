@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: sorted_plan
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      Table storing sorted plan records from Stripe.
+      This model defines the base price, currency, and billing cycle for recurring purchases of products.
+
+    columns:
+      - name: plan_id
+        description: |
+          {{ doc("stripe_sorted__plan_plan_id") }}
+
+      - name: product_id
+        description: |
+          {{ doc("stripe_sorted__plan_product_id") }}
+
+      - name: aggregate_usage
+        description: |
+          {{ doc("stripe_sorted__plan_aggregate_usage") }}
+
+      - name: billing_scheme
+        description: |
+          {{ doc("stripe_sorted__plan_billing_scheme") }}
+
+      - name: currency
+        description: |
+          {{ doc("stripe_sorted__plan_currency") }}
+
+      - name: interval
+        description: |
+          {{ doc("stripe_sorted__plan_interval") }}
+
+      - name: nickname
+        description: |
+          {{ doc("stripe_sorted__plan_nickname") }}
+
+      - name: active
+        description: |
+          {{ doc("stripe_sorted__plan_active") }}
+
+      - name: is_deleted
+        description: |
+          {{ doc("stripe_sorted__plan_plan_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stripe_sorted__plan_created_at") }}

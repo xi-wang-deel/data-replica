@@ -36,7 +36,23 @@ sf_campaigns as (
 ),
 
 website_sessions as (
-    select * from {{ ref('int_website_sessions') }}
+    select
+        *,
+        case
+            when utm_term ilike any ('%eor%', '%employer of record%') then 'EOR'
+            when utm_term ilike any ('%contractor%', '%freelancer%') then 'IC'
+            when utm_term ilike '%payroll%' then 'GP'
+            when utm_term ilike '%visa%' then 'MOB'
+            when utm_term ilike '%peo%' then 'PEO'
+        end as utm_term_product,
+        case
+            when utm_term ilike any ('%eor%', '%employer of record%') then 'EOR'
+            when utm_term ilike any ('%contractor%', '%freelancer%') then 'Contractor'
+            when utm_term ilike '%payroll%' then 'Payroll'
+            when utm_term ilike '%visa%' then 'Payroll'
+            when utm_term ilike '%peo%' then 'Incubation'
+        end as utm_term_business_unit
+    from {{ ref('int_website_sessions') }}
 ),
 
 website_touchpoints as (
@@ -68,6 +84,8 @@ website_touchpoints as (
         website_sessions.utm_term,
         website_sessions.utm_place,
         website_sessions.referrer,
+        website_sessions.utm_term_product,
+        website_sessions.utm_term_business_unit,
         website_sessions.session_started_at as touched_at,
         null as salesforce_campaign_name,
         null as downloads,
@@ -91,6 +109,8 @@ campaign_touchpoints as (
         sf_touches.utm_term,
         null as utm_place,
         null as referrer,
+        null as utm_term_product,
+        null as utm_term_business_unit,
         sf_touches.created_at as touched_at,
         max(sf_campaigns.campaign_name) as salesforce_campaign_name,
         max(coalesce(sf_touches.is_download_status, sf_campaigns.downloads)) as downloads,
@@ -106,8 +126,8 @@ campaign_touchpoints as (
         left join prospects as prospects_leads
             on
                 sf_touches.contact_id is null
-                and sf_touches.lead_id = prospects_leads.lead_id
-    {{ dbt_utils.group_by(n=12) }}
+                and sf_touches.lead_id = prospects_leads.lead_id --noqa
+    {{ dbt_utils.group_by(n=14) }} --noqa
 ),
 
 unioned as (

@@ -1,0 +1,136 @@
+version: 2
+
+models:
+  - name: dim_eors
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about EOR entities (Employer or record). Each EOR entity can be joined to dim_profile table in order to get more details.
+    columns:
+      - name: eor_id
+        description: "ID of an EOR."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_profile_id
+        description: "Profile ID of an EOR - can be used to join dim_profile table."
+        tests:
+          - not_null
+
+      - name: team_id
+        description: "Team ID of an EOR - can be used to join dim_team table."
+        tests:
+          - not_null
+
+      - name: eor_taxdata_id
+        description: "ID of a tax data."
+
+      - name: last_health_provider_id #todo: this dimension can be removed - is null for all EORs
+        description: ""
+
+      - name: icp_id
+        description: "ID of an ICP (In Country Partner)."
+
+      - name: legal_entity_id
+        description: "ID of a EOR legal entity - can be used to join dim_legal_entity table."
+        tests:
+          - not_null
+
+      - name: billing_legal_entity_id
+        description: "ID of a billing legal entity - can be used to join dim_legal_entity table."
+
+      - name: country
+        description: "Country where EOR operates / is registered."
+        tests:
+          - not_null
+
+      - name: original_eor_management_commission
+        description: "EOR management commission - what % out of management fee goes to Deel."
+
+      - name: is_deel
+        description: "Flag - is EOR a Deel entity."
+        tests:
+          - not_null
+
+      - name: is_affiliate
+        description: "Flag - is EOR an affiliate."
+        tests:
+          - not_null
+
+      - name: eor_type
+        description: "Type of an EOR - deel, partner or affiliate."
+        tests:
+          - not_null
+
+      - name: is_enabled
+        description: "Flag indicates if EOR is currently active - can be used to hire employees."
+        tests:
+          - not_null
+
+      - name: has_health_insurance
+        description: "Info about health insurance offered by EOR - enabled or disabled."
+
+      - name: payment_due_day
+        description: "Due day of a payment."
+
+      - name: has_work_visa
+        description: ""
+
+      - name: is_deposit_accrual_enabled
+        description: "Flag that informs if deposit can be accrued over some number of months."
+
+      - name: quote_currency
+        description: "Quote currency."
+
+      - name: is_internal
+        description: "Is it EOR for hiring internal Deel employees?"
+        tests:
+          - not_null
+
+      - name: first_payroll_lock
+        description: "First payroll lock day."
+
+      - name: second_payroll_lock
+        description: "Second payroll lock day (only for bimonthly cycle type)."
+
+      - name: first_payroll_end
+        description: "Payroll end day (only for bimonthly cycle type) - for monthly it's last day of the month."
+
+      - name: payroll_cycle_type
+        description: "Payroll cycle type - monthly or bimonthly."
+        tests:
+          - not_null
+
+      - name: is_invoice_breakdown_enabled
+        description: "Flag that informs if invoice breakdown is enabled."
+
+      - name: pay_day_type
+        description: "Type of a pay day - fixed or offset."
+        tests:
+          - not_null
+
+      - name: pay_day
+        description: "Pay day."
+
+      - name: eor_name
+        description: "EOR short name - used for analytical purposes."
+
+      - name: eor_email
+        description: "EOR email."
+        tests:
+          - not_null
+
+      - name: eor_legal_name
+        description: "EOR legal entity name."
+
+      - name: core_ops_country_owner_name
+        description: "Core OPS Country owner name from Deel Platform - EOR -> EOR Dashboard -> Select Country -> Select EOR -> Additional Data -> Core OPS"
+
+      - name: core_ops_country_owner_email
+        description: "Core OPS Country owner email from Deel Platform - EOR -> EOR Dashboard -> Select Country -> Select EOR -> Additional Data -> Core OPS"
+
+      - name: is_employee_agreement_countersign_enabled
+        description: |
+          {{ doc("deel_public_eor__is_employee_agreement_countersign_enabled") }}

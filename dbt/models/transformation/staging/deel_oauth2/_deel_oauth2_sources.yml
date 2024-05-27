@@ -11,3 +11,5 @@ sources:
     database: RAW
     tables:
       - name: webhooks
+      - name: raw_events
+      - name: event_types

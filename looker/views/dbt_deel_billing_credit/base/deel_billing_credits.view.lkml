@@ -10,7 +10,7 @@ view: deel_billing_credits {
 ## Owner: DENNIS LUO
 ## Created date:12/12/23
 ## Updated date:12/12/23
-## Data Owner: Dennis Luo (Revenue & Growth) & Matt Chequers (Payments)
+## Data Owner: Dennis Luo (Revenue & Growth) & Aaron Hockey (Payments)
 ## Slack Channel ID: D059V4XUXFW
 ## View used to provide Deel Billing Credit Stats for CSM Metrics
 

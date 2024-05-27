@@ -23,6 +23,7 @@ sources:
       - name: referral_c
       - name: partner_relationship_c
       - name: quote
+      - name: quote_line_item
 
     freshness:
       warn_after: { count: 24, period: hour }

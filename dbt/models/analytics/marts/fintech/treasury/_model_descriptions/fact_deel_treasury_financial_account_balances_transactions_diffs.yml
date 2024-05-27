@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fact_deel_treasury_financial_account_balances_transactions_diffs
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Capturing financial account differences in balance transactions
+
+    columns:
+      - name: transaction_diff_id
+        description: |
+          {{ doc("deel_treasury__financial_account_balances_transaction_diffs__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("deel_treasury__financial_account_balances_transaction_diffs__financial_account_id") }}
+
+      - name: transactions_sum
+        description: |
+          {{ doc("deel_treasury__financial_account_balances_transaction_diffs__transactions_sum") }}
+
+      - name: balance_diff
+        description: |
+          {{ doc("deel_treasury__financial_account_balances_transaction_diffs__balance_diff") }}
+
+      - name: calculation_day
+        description: |
+          {{ doc("deel_treasury__financial_account_balances_transaction_diffs__calculation_day") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__financial_account_balances_transaction_diffs__created_at") }}

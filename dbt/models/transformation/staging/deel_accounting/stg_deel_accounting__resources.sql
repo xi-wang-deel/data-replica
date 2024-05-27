@@ -1,83 +1,111 @@
 -- stg_deel_accounting__resources.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_accounting",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_accounting',
+    tags = ['hourly']
 ) }}
 
-select
-    -- IDs
-    id as resource_id,
-    integration_id,
-    iff(
-        lower(type) in ('bill', 'bill_payment', 'bill_pdf'),
-        iff(contains(reference, 'deel'), replace(reference, 'deel'), reference),
-        null
-    )::string as invoice_id,
-    iff(lower(type) = 'bill', data['vendor']['providerId'], null)::string as provider_vendor_id,
-    iff(lower(type) = 'bill', data['vendor']['id'], null)::string as vendor_id,
+-- mapping sync resource types to plugins
+{% set resource_types_mapping = {
+    'invoice_sync': "'bill', 'shield_invoice'",
+    'payment_sync': "'bill_payment', 'invoice_payment', 'shield_invoice_payment'",
+    'document_sync': "'bill_pdf', 'invoice_pdf', 'shield_invoice_pdf', 'bill_line_attachment', 'invoice_attachment'",
+    'vendor_management': "'vendor', 'eor_vendor'"
+} %}
 
-    -- Strings
-    lower(type) as type,
-    iff(lower(type) = 'vendor', data['deel']['type'], null)::string as contractor_type,
-    case
-        when lower(type) in ('vendor', 'eor_vendor')
-            then 'vendor_management'
-        when lower(type) = 'bill'
-            then 'bill_sync'
-        when lower(type) in ('bill_payment', 'invoice_payment')
-            then 'payment_sync'
-        when lower(type) in ('bill_pdf', 'bill_line_attachment', 'invoice_attachment', 'invoice_pdf')
-            then 'documents'
-    end as module,
+with renamed as (
 
-    case
-        when check_json(data['result']) is not null
-            then data['result']
-        else coalesce(
-            try_parse_json(data['result']) ['detailed']['AttachableResponse'][0]['Fault']['Error'][0]['Message'],
-            try_parse_json(data['result']) ['Fault']['Error'][0]['Message'],
-            try_parse_json(data['result']) ['message']['Message'],
-            try_parse_json(data['result']) ['message']['Title'],
-            try_parse_json(data['result']) ['Message'],
-            try_parse_json(data['result']) ['message'],
-            try_parse_json(data['result']) ['Title']
-        )::string
-    end as provider_error_message,
+    select
+        id as sync_attempt_id,
+        integration_id::varchar as integration_id,
+        reference::varchar as reference_id,
+        case
+            when lower(type) in ('bill', 'shield_invoice') and contains(reference, 'deel') then replace(reference, 'deel')
+            when lower(type) in ('bill', 'shield_invoice') then reference
+        end as invoice_id,
 
-    case
-        when check_json(data['error']) is not null
-            then data['error']
-        else coalesce(
-            try_parse_json(data['error']) ['message'],
-            try_parse_json(data['error']) ['Message'],
-            try_parse_json(data['error']) ['Fault']['Error'][0]['Message'],
-            try_parse_json(data['error']) ['fault']['error'][0]['Message'],
-            try_parse_json(data['error']) ['fault']['error'][0]['message'],
-            try_parse_json(data['error']) [0]['message'],
-            try_parse_json(data['error']) [1]['message'],
-            data['error']['data']
-        )::string
-    end as deel_error_message,
+        lower(type) as sync_resource_type,
+        lower(data:status)::varchar as sync_attempt_status,
+        case
+            {% for key, value in resource_types_mapping.items() -%}
+                when sync_resource_type in ({{ value }}) then '{{ key }}'
+            {% endfor -%}
+        end as plugin,
 
-    lower(data['status'])::string as resource_status,
+        is_synced,
+        iff(
+            sync_resource_type in ('bill', 'shield_invoice')
+            and is_synced = true,
+            true, false
+        ) as is_invoice_synced,
+        iff(
+            is_synced = false
+            -- error should not be empty string in JSON
+            and not coalesce(data:result:message::varchar = '""', data:result::varchar in ('[]', '""'), data:error::varchar = '[]'),
+            true, false
+        ) as is_error,
 
-    -- Numerics
-    -- Booleans
-    is_synced,
-    _fivetran_deleted,
+        created_at::timestamp as sync_attempt_created_at,
+        updated_at::timestamp as sync_attempt_updated_at,
+        _fivetran_synced::timestamp as fivetran_synced_at,
 
-    -- Dates
-    -- Timestamps
-    updated_at,
-    --populate lost timestamp due to dev migration
-    coalesce(created_at, '2022-11-27') as created_at,
-    _fivetran_synced,
-    dbt_updated_at,
-    dbt_valid_from,
-    dbt_valid_to
+        data as v
 
-    -- Semi-structured data
-from {{ ref('deel_accounting__resources_snapshot') }}
--- where try_to_number(resource_id) is null -- change in data source Nov '23 - new data type for primary key
+    from {{ source('deel_accounting', 'resources') }}
+    where _fivetran_deleted = false
+
+),
+
+final as (
+    select
+        -- IDs
+        sync_attempt_id,
+        integration_id,
+        reference_id,
+        invoice_id,
+
+        -- Strings
+        sync_resource_type,
+        sync_attempt_status,
+        plugin,
+        -- error stored in different JSON objects and paths
+        iff(
+            is_error,
+            coalesce(
+                try_parse_json(v:result:message):Message,
+                v:result:message,
+                try_parse_json(v):result:detailed:AttachableResponse[0]:Fault:Error[0]:Message,
+                try_parse_json(v:error):Message,
+                try_parse_json(v:error):fault:error[0]:Message,
+                try_parse_json(v:error):fault:error[0]:message,
+                try_parse_json(v:error):Fault:Error[0]:Message,
+                try_parse_json(v:result):Elements[0]:ValidationErrors[0]:Message,
+                v:error[0]:message,
+                try_parse_json(v):result:message,
+                v:error:message,
+                v:result:message,
+                v:error:data,
+                v:result,
+                v:error
+            )::varchar, null
+        ) as error_message,
+
+        -- Booleans
+        is_synced,
+        is_invoice_synced,
+        is_error,
+
+        -- Timestamps
+        sync_attempt_created_at,
+        sync_attempt_updated_at,
+        fivetran_synced_at,
+
+        -- Semi-structured data
+        v as data_json
+
+    from renamed
+
+)
+
+select * from final

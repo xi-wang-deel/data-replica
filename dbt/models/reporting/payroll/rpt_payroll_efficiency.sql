@@ -76,24 +76,15 @@ published_payslips as (
 
 --prm based on the [Master] Country Teams V3: https://docs.google.com/spreadsheets/d/1sgePyFb5GdJG0ESrlJ5jXxQ_-m8djw1BRh9W8wwl_-U/edit#gid=824182807
 --used for prm data on and after Jan 2024
-int_prm as (
+int_prm_agg as (
     select
-        date_trunc('month', ingested_date) as prm_month,
-        deel_work_email
+        date_month as prm_month,
+        count(distinct deel_work_email) as count_master_prms
     from {{ ref('int_prm_cfm_countries') }}
     where
         manager_type in ('prm')
         and deel_work_email != 'country_without_prm'
-    -- selects 1 prm record per month with the most recent ingested_date
-    qualify row_number() over (partition by prm_month, deel_work_email order by ingested_date desc) = 1
-),
-
-int_prm_agg as (
-    select
-        prm_month,
-        count(distinct deel_work_email) as count_master_prms
-    from int_prm
-    group by prm_month
+    group by all
 ),
 
 final as (

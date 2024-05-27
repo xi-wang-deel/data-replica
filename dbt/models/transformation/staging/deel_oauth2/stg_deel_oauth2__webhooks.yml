@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: stg_deel_oauth2__webhooks
+    description: |
+        {{ doc("stg_deel_oauth2__webhooks") }}
+
+    columns:
+      - name: webhook_id
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_id") }}
+        tests:
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: webhook_status
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_status") }}
+        tests:
+          - accepted_values:
+              values: ['enabled', 'disabled']
+              config:
+                severity: warn
+
+      - name: webhook_name
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_name") }}
+
+      - name: api_version
+        description: |
+          {{ doc("deel_oauth2__webhooks__api_version") }}
+
+      - name: webhook_url
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_url") }}
+
+      - name: webhook_events
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_events") }}
+
+      - name: webhook_description
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_description") }}
+
+      - name: version_number
+        description: |
+          {{ doc("common_fields__version_number") }}
+
+      - name: is_internal
+        description: |
+          {{ doc("deel_oauth2__webhooks__is_internal") }}
+
+      - name: is_hidden
+        description: |
+          {{ doc("deel_oauth2__webhooks__is_hidden") }}
+
+      - name: is_current_version
+        description: |
+          {{ doc("common_fields__is_current_version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: valid_from
+        description: |
+          {{ doc("common_fields__dbt_valid_from") }}
+
+      - name: valid_to
+        description: |
+          {{ doc("common_fields__dbt_valid_to") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}

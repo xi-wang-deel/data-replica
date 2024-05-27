@@ -1,0 +1,169 @@
+version: 2
+
+models:
+  - name: fintech_intercompany_transactions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Capturing the movement of money between deel owned entities
+
+    columns:
+      - name: intercompany_transaction_id
+        description: |
+          {{ doc("treasury_intercompany_transactions__intercompany_transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: buyer_tms_transaction_id
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_tms_transaction_id") }}
+
+      - name: receiver_tms_transaction_id
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_tms_transaction_id") }}
+
+      - name: buyer_account_no
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_account_no") }}
+
+      - name: receiver_account_no
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_account_no") }}
+
+      - name: buyer_account_name
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_account_name") }}
+
+      - name: buyer_account
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_account") }}
+
+      - name: buyer_description
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_description") }}
+
+      - name: receiver_account_name
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_account_name") }}
+
+      - name: receiver_account
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_account") }}
+
+      - name: receiver_description
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_description") }}
+
+      - name: is_wise
+        description: |
+          {{ doc("treasury_intercompany_transactions__is_wise") }}
+
+      - name: buyer_currency
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_currency") }}
+
+      - name: buyer_provider
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_provider") }}
+
+      - name: receiver_provider
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_provider") }}
+
+      - name: receiver_currency
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_currency") }}
+
+      - name: buyer_amount
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_amount") }}
+
+      - name: buyer_amount_usd
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_amount_usd") }}
+
+      - name: buyer_counter_party_amount
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_counter_party_amount") }}
+
+      - name: receiver_amount
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_amount") }}
+
+      - name: receiver_amount_usd
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_amount_usd") }}
+
+      - name: buyer_fixed_fee
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_fixed_fee") }}
+
+      - name: buyer_provider_rate
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_provider_rate") }}
+
+      - name: buyer_market_fx_rate
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_market_fx_rate") }}
+
+      - name: receiver_fixed_fee
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_fixed_fee") }}
+
+      - name: fintech_reconciliation
+        description: |
+          {{ doc("treasury_intercompany_transactions__fintech_reconciliation") }}
+
+      - name: conversion_fx_impact_lc
+        description: |
+          {{ doc("treasury_intercompany_transactions__conversion_fx_impact_lc") }}
+
+      - name: total_costs_lc
+        description: |
+          {{ doc("treasury_intercompany_transactions__total_costs_lc") }}
+
+      - name: accounting_fx_impact_usd
+        description: |
+          {{ doc("treasury_intercompany_transactions__accounting_fx_impact_usd") }}
+
+      - name: gap_between_in_and_out_usd
+        description: |
+          {{ doc("treasury_intercompany_transactions__gap_between_in_and_out_usd") }}
+
+      - name: total_costs
+        description: |
+          {{ doc("treasury_intercompany_transactions__total_costs") }}
+
+      - name: bool_is_currency_buyer_receiver_the_same
+        description: |
+          {{ doc("treasury_intercompany_transactions__bool_is_currency_buyer_receiver_the_same") }}
+
+      - name: created_at
+        description: |
+          {{ doc("treasury_intercompany_transactions__created_at") }}
+
+      - name: buyer_legal_entity_id
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_legal_entity_id") }}
+
+      - name: buyer_display_name
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_display_name") }}
+
+      - name: buyer_name
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_name") }}
+
+      - name: receiver_legal_entity_id
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_legal_entity_id") }}
+
+      - name: receiver_display_name
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_display_name") }}
+
+      - name: receiver_name
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_name") }}

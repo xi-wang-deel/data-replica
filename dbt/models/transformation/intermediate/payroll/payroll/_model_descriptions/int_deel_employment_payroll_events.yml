@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: int_deel_employment_payroll_events
+    description: |
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Dev Owner: GP & EOR
+
+    columns:
+      - name: payroll_event_id
+        description: |
+          {{ doc("deel_employment__payroll_events__payroll_event_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("deel_employment__payroll_events__payroll_settings_id") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("deel_employment__payroll_events__payroll_cycle_reference") }}
+
+      - name: payroll_schedule_id
+        description: |
+          {{ doc("deel_employment__payroll_events__payroll_schedule_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment__payroll_events__payroll_legal_entity_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("deel_employment__payroll_events__icp_id") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_employment__payroll_events__state") }}
+
+      - name: action_state
+        description: |
+          {{ doc("deel_employment__payroll_events__action_state") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("deel_employment__payroll_events__cycle_type") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("deel_employment__payroll_events__is_payroll_entity_setting_active") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("deel_employment__payroll_events__cycle_start_date") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("deel_employment__payroll_events__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("deel_employment__payroll_events__cycle_lock_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_employment__payroll_events__created_at") }}

@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: eor_employee_onboarding_escalations
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      This table contains details on all events in which an onboarding flow was escalated from GSC to HRX.
+
+    columns:
+    - name: escalation_event_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__escalation_event_id") }}
+
+    - name: onboarding_flow_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__onboarding_flow_id") }}
+
+    - name: onboarding_status_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__onboarding_status_id") }}
+
+    - name: profile_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__profile_id") }}
+
+    - name: escalation_reporter_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__escalation_reporter_id") }}
+
+    - name: leading_event_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__leading_event_id") }}
+
+    - name: resolution_event_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__resolution_event_id") }}
+
+    - name: resolution_next_status_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__resolution_next_status_id") }}
+
+    - name: return_event_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__return_event_id") }}
+
+    - name: return_reporter_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__return_reporter_id") }}
+
+    - name: onboarding_status_name
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__onboarding_status_name") }}
+
+    - name: user_email
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__user_email") }}
+
+    - name: employment_country
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__employment_country") }}
+
+    - name: escalation_status
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__escalation_status") }}
+
+    - name: escalation_reporter_email
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__escalation_reporter_email") }}
+
+    - name: escalation_reason
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__escalation_reason") }}
+
+    - name: leading_event_name
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__leading_event_name") }}
+
+    - name: resolution_event_name
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__resolution_event_name") }}
+
+    - name: return_reporter_email
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__return_reporter_email") }}
+
+    - name: return_reason
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__return_reason") }}
+
+    - name: escalation_timestamp
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__escalation_timestamp") }}
+
+    - name: leading_event_timestamp
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__leading_event_timestamp") }}
+
+    - name: resolution_timestamp
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__resolution_timestamp") }}
+
+    - name: return_timestamp
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__return_timestamp") }}

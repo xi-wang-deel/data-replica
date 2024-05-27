@@ -226,7 +226,7 @@ internal: request having the internal header or internal endpoint"
     drill_fields: [detail*]
   }
 
-  measure: toal_post_requests {
+  measure: total_post_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_post} ;;
@@ -234,7 +234,7 @@ internal: request having the internal header or internal endpoint"
     drill_fields: [detail*]
   }
 
-  measure: toal_patch_requests {
+  measure: total_patch_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_patch} ;;
@@ -242,7 +242,7 @@ internal: request having the internal header or internal endpoint"
     drill_fields: [detail*]
   }
 
-  measure: toal_delete_requests {
+  measure: total_delete_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_delete} ;;
@@ -250,7 +250,7 @@ internal: request having the internal header or internal endpoint"
     drill_fields: [detail*]
   }
 
-  measure: toal_put_requests {
+  measure: total_put_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_put} ;;
@@ -258,7 +258,7 @@ internal: request having the internal header or internal endpoint"
     drill_fields: [detail*]
   }
 
-  measure: toal_get_requests {
+  measure: total_get_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_get} ;;
@@ -266,7 +266,7 @@ internal: request having the internal header or internal endpoint"
     drill_fields: [detail*]
   }
 
-  measure: toal_requests {
+  measure: total_requests {
     type: sum
     group_label: "API request measures"
     sql: ${count_post} + ${count_patch} + ${count_delete} + ${count_put} + ${count_get} ;;

@@ -37,18 +37,6 @@ models:
         description: |
           {{ doc("rpt_treasury_financial_accounts__balance_diff_2024") }}
 
-      - name: balance_diff_2023s1
-        description: |
-          {{ doc("rpt_treasury_financial_accounts__balance_diff_2023s1") }}
-
-      - name: balance_diff_op_202307
-        description: |
-          {{ doc("rpt_treasury_financial_accounts__balance_diff_op_202307") }}
-
-      - name: balance_diff_op_202310
-        description: |
-          {{ doc("rpt_treasury_financial_accounts__balance_diff_op_202310") }}
-
       - name: balance_diff_op_202401
         description: |
           {{ doc("rpt_treasury_financial_accounts__balance_diff_op_202401") }}
@@ -189,6 +177,54 @@ models:
         description: |
           {{ doc("rpt_false_positive_reconciliations__created_at") }}
 
+  - name: rpt_financial_account_missing_balances_backlog
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: None
+
+      Table description : Table to calculate the amount of missing balance for each day of the month 
+
+    columns:
+      - name: missing_balance_backlog_id
+        description: |
+          {{ doc("rpt_financial_account_missing_balances_backlog__missing_balance_backlog_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__financial_account_id") }}
+
+      - name: balance_id
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_id") }}
+
+      - name: balance_creation_status
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status") }}
+
+      - name: balance_creation_status_agg
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status_agg") }}   
+
+      - name: is_eom
+        description: |
+          {{ doc("rpt_financial_account_missing_balances_backlog__is_eom") }}
+
+      - name: ref_date
+        description: |
+          {{ doc("rpt_financial_account_missing_balances_backlog__ref_date") }}
+
+      - name: balance_at
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_at") }}     
+
+      - name: balance_created_at
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_created_at") }}            
+
   - name: rpt_reconciliation_metric
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
@@ -217,3 +253,160 @@ models:
       - name: date
         description: |
           {{ doc("rpt_reconciliation_metric_snapshot__date") }}
+
+  - name: rpt_cash_burn
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: None
+
+      Table description : This reporting model aggregates products, cash, investments and 'other' transactions to surface an overall picture of our cash burn.
+
+    columns:
+      - name: contractor_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__contractor_usd_amount_in") }}
+
+      - name: contractor_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__contractor_usd_amount_out") }}
+
+      - name: deposit_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__deposit_usd_amount_in") }}
+
+      - name: eor_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__eor_usd_amount_in") }}
+
+      - name: eor_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__eor_usd_amount_out") }}
+
+      - name: gp_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__gp_usd_amount_in") }}
+
+      - name: gp_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__gp_usd_amount_out") }}
+
+      - name: mobility_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__mobility_usd_amount_in") }}
+
+      - name: mobility_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__mobility_usd_amount_out") }}
+
+      - name: month
+        description: |
+          {{ doc("rpt_cash_burn__month") }}
+
+      - name: others_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__others_usd_amount_in") }}
+
+      - name: others_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__others_usd_amount_out") }}
+
+      - name: tms_ap_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_ap_usd_amount_in") }}
+
+      - name: tms_ap_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_ap_usd_amount_out") }}
+
+      - name: tms_bank_fee_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_bank_fee_usd_amount_out") }}
+
+      - name: tms_cash_pooling_and_wise_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_cash_pooling_and_wise_usd_amount_in") }}
+
+      - name: tms_cash_pooling_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_cash_pooling_usd_amount_out") }}
+
+      - name: tms_cashout_usd
+        description: |
+          {{ doc("rpt_cash_burn__tms_cashout_usd") }}
+
+      - name: tms_eor_gp_ap_others_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_eor_gp_ap_others_amount_in") }}
+
+      - name: tms_eor_gp_ap_others_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_eor_gp_ap_others_usd_amount_out") }}
+
+      - name: tms_intercompany_interaccount_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_intercompany_interaccount_usd_amount_in") }}
+
+      - name: tms_intercompany_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_intercompany_usd_amount_out") }}
+
+      - name: tms_investments_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_investments_usd_amount_in") }}
+
+      - name: tms_investments_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_investments_usd_amount_out") }}
+
+      - name: tms_not_reconciled_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_not_reconciled_usd_amount_in") }}
+
+      - name: tms_not_reconciled_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_not_reconciled_usd_amount_out") }}
+
+      - name: tms_null_deel_platform_type_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_null_deel_platform_type_usd_amount_in") }}
+
+      - name: tms_null_deel_platform_type_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_null_deel_platform_type_usd_amount_out") }}
+
+      - name: tms_paygroup_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_paygroup_usd_amount_in") }}
+
+      - name: tms_paygroup_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_paygroup_usd_amount_out") }}
+
+      - name: tms_payroll_software_serv_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_payroll_software_serv_usd_amount_in") }}
+
+      - name: tms_payroll_software_serv_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_payroll_software_serv_usd_amount_out") }}
+
+      - name: tms_refund_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_refund_usd_amount_in") }}
+
+      - name: tms_refund_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_refund_usd_amount_out") }}
+
+      - name: tms_stock_option_usd_amount_in
+        description: |
+          {{ doc("rpt_cash_burn__tms_stock_option_usd_amount_in") }}
+
+      - name: tms_taxes_and_exp_usd_amount_out
+        description: |
+          {{ doc("rpt_cash_burn__tms_taxes_and_exp_usd_amount_out") }}
+
+      - name: total_cashin_usd_in
+        description: |
+          {{ doc("rpt_cash_burn__total_cashin_usd_in") }}

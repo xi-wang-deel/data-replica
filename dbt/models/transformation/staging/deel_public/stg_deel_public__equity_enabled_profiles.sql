@@ -16,7 +16,15 @@ with final as (
         hris_profile_id,
         organization_id,
 
+        -- Strings
+        enabled_as_type,
+
+        --Booleans
+        enabled as is_enabled,
+
         -- Timestamps
+        enabled_at,
+        disabled_at,
         created_at,
         updated_at
 

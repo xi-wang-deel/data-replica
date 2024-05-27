@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: prepaid_billing_client_contracts
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      This table stores an agreement between Deel and the client where it is defined they will pay an amount which will be used to pay Deel Fees.
+      As a reward, Deel agrees to give the client an extra amount of credit only to pay Deel Fees. 
+      The invoice for the amount of the contract is created at the start date of the contract.
+
+    columns:
+      - name: prepaid_billing_client_contract_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__prepaid_billing_client_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__organization_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__invoice_id") }}
+
+      - name: contract_pdf_url
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__contract_pdf_url") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__currency") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__status") }}
+        tests:
+          - accepted_values:
+              values: ["ACTIVE", "NOT_STARTED", "CANCELLED", "COMPLETED"]
+
+      - name: prepaid_amount_total
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__prepaid_amount_total") }}
+
+      - name: amount_granted
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__amount_granted") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__end_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__created_at") }}
+
+      - name: canceled_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__canceled_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__updated_at") }}
+
+      - name: client_billing_entity_id
+        description: |
+          {{ doc("stg_deel_public__client_billing_entity_id") }}
+
+      - name: billing_frequency
+        description: |
+          {{ doc("stg_deel_public__billing_frequency") }}
+
+      - name: sync_reference
+        description: |
+          {{ doc("stg_deel_public__sync_reference") }}

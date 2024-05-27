@@ -31,7 +31,7 @@ contracts as (
 
 active_contractor_contracts as (
     select
-        contractor_profile_id as profile_id,
+        worker_profile_id as profile_id,
         count(distinct contract_id) as num_active_contractor_contracts
     from contracts
     where
@@ -54,7 +54,7 @@ active_employee_contracts as (
 
 active_direct_employee_contracts as (
     select
-        contractor_profile_id as profile_id,
+        worker_profile_id as profile_id,
         count(distinct contract_id) as num_active_direct_employee_contracts
     from contracts
     where
@@ -64,7 +64,7 @@ active_direct_employee_contracts as (
 
 active_hris_direct_employee_contracts as (
     select
-        contractor_profile_id as profile_id,
+        worker_profile_id as profile_id,
         count(distinct contract_id) as num_active_hris_direct_employee_contracts
     from contracts
     where
@@ -74,7 +74,7 @@ active_hris_direct_employee_contracts as (
 
 active_peo_employee_contracts as (
     select
-        contractor_profile_id as profile_id,
+        worker_profile_id as profile_id,
         count(distinct contract_id) as num_active_peo_employee_contracts
     from contracts
     where

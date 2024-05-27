@@ -19,10 +19,11 @@ with final as (
         relationship_id,
         status_id,
         nullif(vitaly_entity_id_gc, '') as entity_id,
+        sfdc_opportunity_id_gc as sf_opportunity_id,
 
         -- Strings
         name as success_plan_name,
-        country_gc as success_plan_country,
+        country_gc as success_plan_country, -- only applicable for GP products
         nullif(entity_name_gc, '') as entity_name,
         'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan_id as success_plan_url,
         prmpim_email_gc as prmpim_email,
@@ -40,17 +41,32 @@ with final as (
         closed_task_count as task_closed,
         of_gp_gc as employees_onboarded_gp,
         of_eors_gc as employees_onboarded_eor,
-        of_hris_gc as employees_onboarded_hris,
+        coalesce(of_hris_gc, expected_total_hris_first_pay_cycle_gc) as employees_onboarded_hris,
         of_ics_gc as employees_onboarded_ic,
         of_shield_gc as employees_onboarded_shield,
         of_peo_gc as employees_onboarded_peo,
         of_usp_gc as employees_onboarded_usp,
+        expected_total_gp_sales_gc as sales_expected_total_quantity_gp,
+        expected_total_eors_sales_gc as sales_expected_total_quantity_eor,
+        expected_total_hris_sales_gc as sales_expected_total_quantity_hris,
+        expected_total_ics_sales_gc as sales_expected_total_quantity_ic,
+        expected_total_shield_sales_gc as sales_expected_total_quantity_shield,
+        expected_total_peo_sales_gc as sales_expected_total_quantity_peo,
+        expected_total_usp_sales_gc as sales_expected_total_quantity_usp,
+        gp_sales_price_cpq_gc as sales_price_cpq_gp,
+        eor_sales_price_cpq_gc as sales_price_cpq_eor,
+        hris_sales_price_cpq_gc as sales_price_cpq_hris,
+        ic_sales_price_cpq_gc as sales_price_cpq_ic,
+        shield_sales_price_cpq_gc as sales_price_cpq_shield,
+        peo_sales_price_cpq_gc as sales_price_cpq_peo,
+        usp_sales_price_cpq_gc as sales_price_cpq_usp,
         percent_complete / 100.0 as percent_complete,
         iff(
             planned_go_live_date_gc::date <= actual_go_live_date_gc::date,
             datediff(days, planned_go_live_date_gc::date, actual_go_live_date_gc::date),
             null
         ) as days_onboarding_delay,
+        datediff(days, actual_start_date_gc::date, closed_date::date) as days_onboarding_completion,
 
         -- Booleans
         created_date::date = current_date() as is_created,
@@ -62,6 +78,7 @@ with final as (
 
         -- Timestamps
         start_date::date as start_date,
+        actual_start_date_gc::date as actual_start_date,
         due_date::date as due_date,
         created_date::date as created_date,
         closed_date::date as closed_date,

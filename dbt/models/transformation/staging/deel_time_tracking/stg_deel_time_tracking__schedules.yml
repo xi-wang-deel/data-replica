@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_deel_time_tracking__schedules
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      Slack Channel ID: C05B5SLE8CX
+
+    columns:
+      - name: schedule_id

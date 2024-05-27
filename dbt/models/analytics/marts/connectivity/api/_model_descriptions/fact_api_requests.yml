@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: fact_api_requests
+    description: |
+        {{ doc("fact_api_requests") }}
+    tests:
+      - dbt_utils.equal_rowcount: # to check if incremental run is correct
+            compare_model: ref('int_datadog_external_api_logs')
+            config:
+              severity: warn
+
+    columns:
+      - name: request_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__organization_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__user_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__profile_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("dim_eor_contracts__contract_oid") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("int_datadog_external_api_logs__hris_profile_id") }}
+
+      - name: oauth_client_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__oauth_client_id") }}
+
+      - name: resource_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource_id") }}
+
+      - name: worker_id
+        description: |
+          {{ doc("int_datadog_external_api_logs__worker_id") }}
+
+      - name: api_endpoint
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__raw_endpoint") }}
+
+      - name: method
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__method") }}
+
+      - name: resource
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource") }}
+
+      - name: api_version
+        description: |
+          {{ doc("fact_api_org_daily_activity__api_version") }}
+
+      - name: request_type
+        description: |
+          {{ doc("fact_api_org_daily_activity__request_type") }}
+
+      - name: status_code_category
+        description: |
+          {{ doc("fact_api_requests__status_code_category") }}
+
+      - name: status_code
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__status_code") }}
+
+      - name: is_success
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__is_success") }}
+
+      - name: is_contract_created
+        description: |
+          {{ doc("int_datadog_external_api_logs__is_contract_created") }}
+
+      - name: is_contract_terminated
+        description: |
+          {{ doc("int_datadog_external_api_logs__is_contract_terminated") }}
+
+      - name: is_employee_cost_calculator
+        description: |
+          {{ doc("int_datadog_external_api_logs__is_employee_cost_calculator") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__requested_at") }}
+
+      - name: response_at
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__response_at") }}
+
+      - name: dbt_processed_at
+        description: |
+          {{ doc("common_fields__dbt_processed_at") }}

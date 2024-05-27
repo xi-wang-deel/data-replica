@@ -501,6 +501,20 @@ view: peo_contracts {
     description: "Phone number of an organization POC"
   }
 
+  dimension: peo_client_id {
+    type: number
+    group_label: "Organization details"
+    sql: ${TABLE}.peo_client_id ;;
+    description: "ID of the PEO client"
+  }
+
+  dimension: client_name {
+    type: string
+    group_label: "Organization details"
+    sql: ${TABLE}.client_name ;;
+    description: "Name of the client"
+  }
+
   dimension: is_employee_profile_created {
     type: yesno
     group_label: "Flags"
@@ -1038,7 +1052,113 @@ view: peo_contracts {
     label: ""
     description: "Profile created timestamp"
   }
+  dimension: termination_reason {
+    type: string
+    group_label: "Termination details"
+    description: "Reason of the employee termination"
+    sql: ${TABLE}.termination_reason ;;
+  }
 
+  dimension: termination_type {
+    type: string
+    group_label: "Termination details"
+    description: "Type of the termination"
+    sql: ${TABLE}.termination_type ;;
+  }
+
+  dimension: termination_status {
+    type: string
+    group_label: "Termination details"
+    description: "Status of the termination"
+    sql: ${TABLE}.termination_status ;;
+  }
+
+  dimension: termination_eligible_for_rehire {
+    type: string
+    group_label: "Termination details"
+    description: "The flag to indicate if the employee is eligible for rehire"
+    sql: ${TABLE}.termination_eligible_for_rehire ;;
+  }
+
+  dimension: termination_eligible_for_rehire_reason {
+    type: string
+    group_label: "Termination details"
+    description: "The reason why the option eligible for rehire was selected"
+    sql: ${TABLE}.termination_eligible_for_rehire_reason ;;
+  }
+
+  dimension: termination_has_informed_employee {
+    type: yesno
+    group_label: "Termination details"
+    description: "Flag indicating if employee has been informed of termination"
+    sql: ${TABLE}.termination_has_informed_employee ;;
+  }
+
+  dimension: termination_is_sensitive {
+    type: yesno
+    group_label: "Termination details"
+    description: "Flag indiciating if termination contains sensitive details"
+    sql: ${TABLE}.termination_is_sensitive ;;
+  }
+
+  dimension: termination_desired_contract_end_date {
+    type: date
+    group_label: "Termination details"
+    description: "Date of the desire end contract"
+    sql: ${TABLE}.termination_desired_contract_end_date ;;
+  }
+  
+  dimension: previous_address {
+    type: string
+    group_label: "Employee details"
+    description: "Previous address of contract"
+    sql: ${TABLE}.previous_address ;;
+  }
+
+  dimension_group: address_updated_at {
+    type: time
+    group_label: "Employee details"
+    description: "Timestamp when address was updated to its current value"
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.address_updated_at ;;
+  }
+
+  dimension_group: termination_created_at {
+    label: ""
+    type: time
+    timeframes: [
+      time,
+      date,
+      month,
+      week,
+      week_of_year,
+      day_of_week
+    ]
+    group_label: "Termination Created at"
+    description: "Timestamp when PEO Termination was created"
+    sql: ${TABLE}.termination_created_at ;;
+  }
+
+  dimension_group: termination_updated_at {
+    label: ""
+    type: time
+    timeframes: [
+      time,
+      date,
+      month,
+      week,
+      week_of_year,
+      day_of_week
+    ]
+    group_label: "Termination Updated at"
+    description: "Timestamp when PEO Termination was updated"
+    sql: ${TABLE}.termination_updated_at ;;
+  }
 #}
 
 }

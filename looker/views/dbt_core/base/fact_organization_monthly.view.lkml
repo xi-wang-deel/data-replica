@@ -85,13 +85,6 @@ view: fact_organization_monthly {
     sql: ${TABLE}.is_organization_active ;;
   }
 
-  dimension: organization_custom_new_status {
-    # group_label: "Organization Dimensions"
-    description: "Custom status for an organization, dependent on first revenue date. * pre_new - prior to the date of first revenue recorded * new - within the first three months of revenue recorded * existing - activity is after the third month since the first revenue recorded"
-    type: string
-    sql: ${TABLE}.organization_custom_new_status ;;
-  }
-
   dimension: contracts_active {
     group_label: "Contract Dimensions"
     description: "Total number of contracts active for an organization"
@@ -116,14 +109,6 @@ view: fact_organization_monthly {
     sql: ${TABLE}.terminations_addressable_executed ;;
   }
 
-  dimension: eor_contracts_gp_migrated {
-    group_label: "Contract Dimensions"
-    description: "Number of EOR contracts migrated to GP for an organization, we utilize the migration date to capture this activity"
-    hidden: yes
-    type: number
-    sql: ${TABLE}.eor_contracts_gp_migrated ;;
-  }
-
   dimension: addons_active {
     group_label: "Contract Dimensions"
     description: "Number of contracts with an active Benefits Add-on for an organization"
@@ -132,44 +117,12 @@ view: fact_organization_monthly {
     sql: ${TABLE}.addons_active ;;
   }
 
-  dimension: equities_created {
-    group_label: "Product Usage Dimensions"
-    description: "Number of Equity records created in the specified period"
-    hidden: yes
-    type: number
-    sql: ${TABLE}.equities_created ;;
-  }
-
   dimension: engage_plugins_active {
     group_label: "Product Usage Dimensions"
     description: "Number of Deel Engage Plugins active"
     hidden: yes
     type: number
     sql: ${TABLE}.engage_plugins_active ;;
-  }
-
-  dimension: deel_cards_active {
-    group_label: "Product Usage Dimensions"
-    description: ""
-    hidden: yes
-    type: number
-    sql: ${TABLE}.deel_cards_active ;;
-  }
-
-  dimension: deel_advances_used {
-    group_label: "Product Usage Dimensions"
-    description: ""
-    hidden: yes
-    type: number
-    sql: ${TABLE}.deel_advances_used ;;
-  }
-
-  dimension: api_calls_requested {
-    group_label: "Product Usage Dimensions"
-    description: "Number of API calls made by an organization"
-    hidden: yes
-    type: number
-    sql: ${TABLE}.api_calls_requested ;;
   }
 
   dimension: zd_tickets_created {
@@ -307,104 +260,6 @@ view: fact_organization_monthly {
     hidden: yes
     type: number
     sql: ${TABLE}.contracts_revenue_contributing ;;
-  }
-
-#}
-
-##################
-#--- Churn Dimensions---#
-##################
-
-#{
-
-  dimension: is_organization_qual_1m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_qual_1m ;;
-  }
-
-  dimension: is_organization_retained_1m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_retained_1m ;;
-  }
-
-  dimension: is_organization_churn_1m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_churn_1m ;;
-  }
-
-  dimension: is_organization_new_1m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_1m ;;
-  }
-
-  dimension: is_organization_qual_3m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_qual_3m ;;
-  }
-
-  dimension: is_organization_retained_3m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_retained_3m ;;
-  }
-
-  dimension: is_organization_churn_3m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_churn_3m ;;
-  }
-
-  dimension: is_organization_new_3m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_3m ;;
-  }
-
-  dimension: is_organization_qual_12m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_qual_12m ;;
-  }
-
-  dimension: is_organization_retained_12m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_retained_12m ;;
-  }
-
-  dimension: is_organization_churn_12m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_churn_12m ;;
-  }
-
-  dimension: is_organization_new_12m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_12m ;;
-  }
-
-  dimension: is_organization_new_or_returning_1m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_or_returning_1m ;;
-  }
-
-  dimension: is_organization_new_or_returning_3m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_or_returning_3m ;;
-  }
-
-  dimension: is_organization_new_or_returning_12m {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_organization_new_or_returning_12m ;;
   }
 
 #}

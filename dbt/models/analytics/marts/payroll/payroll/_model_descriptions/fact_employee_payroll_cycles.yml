@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: fact_employee_payroll_cycles
+    description: |
+      Data Owner: Lam Dinh, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Active employees in each payroll cycle and whether they have their payment request completed
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_employee_payroll_cycles__unique_key") }}
+        test:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_employee_payroll_cycles__contract_oid") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payroll_legal_entity_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("fact_employee_payroll_cycles__contract_type_main") }}
+
+      - name: has_payment_request_completed
+        description: |
+          {{ doc("fact_employee_payroll_cycles__has_payment_request_completed") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("fact_employee_payroll_cycles__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("fact_employee_payroll_cycles__cycle_start_date") }}
+
+      - name: pay_cycle_due_date
+        description: |
+          {{ doc("fact_employee_payroll_cycles__pay_cycle_due_date") }}
+
+      - name: payment_request_completed_at
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_completed_at") }}
+
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("fact_employee_payroll_cycles__first_payroll_submitted_at") }}
+
+      - name: payment_request_created_at
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_created_at") }}
+
+      - name: payment_request_initiated_at
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_initiated_at") }}
+
+      - name: payment_request_execution_date
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_execution_date") }}
+
+      - name: payment_request_max_arrival_time
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_max_arrival_time") }}

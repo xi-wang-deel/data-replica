@@ -1,0 +1,189 @@
+version: 2
+
+models:
+  - name: payments
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-out
+
+      This model is for surfacing the payments data in the Analytics database. This dataset is used to power the Looker payments explore.
+
+    columns:
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_payments__payment__payment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: transaction_id
+        description: |
+          {{ doc("int_payments_payment__transaction_id") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("stg_deel_payments__payment__provider_ref") }}
+
+      - name: beneficiary_swift
+        description: |
+          {{ doc("stg_deel_payments__payment__beneficiary_swift") }}
+
+      - name: intermediary_swift
+        description: |
+          {{ doc("stg_deel_payments__payment__intermediary_swift") }}
+
+      - name: method_id
+        description: |
+          {{ doc("stg_deel_payments__payment__method_id") }}
+
+      - name: method_uuid
+        description: |
+          {{ doc("stg_deel_payments__payment__method_uuid") }}
+
+      - name: paysend_global_id
+        description: |
+          {{ doc("stg_deel_payments__payment__paysend_global_id") }}
+
+      - name: jpm_ach_trace_id
+        description: |
+          {{ doc("stg_deel_payments__payment__jpm_ach_trace_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments__payment__status") }}
+        tests:
+          - accepted_values:
+              values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED"]
+              config:
+                severity: warn
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments__payment__provider") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_payments__payment__country") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments__payment__currency") }}
+
+      - name: to_currency
+        description: |
+          {{ doc("stg_deel_payments__payment__to_currency") }}
+
+      - name: fx_rate_currency
+        description: |
+          {{ doc("stg_deel_payments__payment__fx_rate_currency") }}
+
+      - name: settlement_currency
+        description: |
+          {{ doc("stg_deel_payments__payment__settlement_currency") }}
+
+      - name: legal_type
+        description: |
+          {{ doc("stg_deel_payments__payment__legal_type") }}
+
+      - name: uetr
+        description: |
+          {{ doc("stg_deel_payments__payment__uetr") }}
+
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_payments__payment__error_message") }}
+
+      - name: fx_rate_usd
+        description: |
+          {{ doc("fact_payments__fx_rate_usd") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_payments__payment__amount") }}
+
+      - name: to_currency_amount
+        description: |
+          {{ doc("fact_payments__to_currency_amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("fact_payments__amount_usd") }}
+
+      - name: settlement_amount
+        description: |
+          {{ doc("stg_deel_payments__payment__settlement_amount") }}
+
+      - name: settlement_amount_usd
+        description: |
+          {{ doc("fact_payments__settlement_amount_usd") }}
+
+      - name: fees_exchange_fixed
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_exchange_fixed") }}
+
+      - name: fees_exchange_variable
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_exchange_variable") }}
+
+      - name: fees_exchange_total
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_exchange_total") }}
+
+      - name: fees_fx_spread
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_fx_spread") }}
+
+      - name: fees_provider_fixed
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_fixed") }}
+
+      - name: fees_provider_variable
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_variable") }}
+
+      - name: fees_provider_cost_transaction
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_cost_transaction") }}
+
+      - name: fees_provider_cross_border
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_provider_cross_border") }}
+
+      - name: fees_user_rate
+        description: |
+          {{ doc("stg_deel_payments__payment__fees_user_rate") }}
+
+      - name: is_error
+        description: |
+          {{ doc("stg_deel_payments__payment__is_error") }}
+
+      - name: first_succeeded_at
+        description: |
+          {{ doc("fact_payments__first_succeeded_at") }}
+
+      - name: last_succeeded_at
+        description: |
+          {{ doc("fact_payments__last_succeeded_at") }}
+
+      - name: first_failed_at
+        description: |
+          {{ doc("fact_payments__first_failed_at") }}
+
+      - name: first_eta_at
+        description: |
+          {{ doc("fact_payments__first_eta_at") }}
+
+      - name: last_eta_at
+        description: |
+          {{ doc("fact_payments__last_eta_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__payment__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__payment__updated_at") }}

@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: deel_card_deliveries
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel Cards
+
+      Deliveries are not managed in the database currently and ops team organizes it in a Google Docs spreadsheet.
+
+    columns:
+      - name: delivery_id
+        description: |
+          {{ doc("stg_deel_cards__deliveries__delivery_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: card_id
+        description: |
+          {{ doc("stg_deel_cards__deliveries__card_id") }}
+
+      - name: recipient_id
+        description: |
+          {{ doc("stg_deel_cards__deliveries__recipient_id") }}
+
+      - name: delivery_address_id
+        description: |
+          {{ doc("stg_deel_cards__deliveries__delivery_address_id") }}
+
+      - name: carrier
+        description: |
+          {{ doc("stg_deel_cards__deliveries__carrier") }}
+
+      - name: tracking_number
+        description: |
+          {{ doc("stg_deel_cards__deliveries__tracking_number") }}
+
+      - name: is_sent
+        description: |
+          {{ doc("stg_deel_cards__deliveries__is_sent") }}
+
+      - name: is_delivered
+        description: |
+          {{ doc("stg_deel_cards__deliveries__is_delivered") }}
+
+      - name: order_date
+        description: |
+          {{ doc("stg_deel_cards__deliveries__order_date") }}
+
+      - name: sent_at
+        description: |
+          {{ doc("stg_deel_cards__deliveries__sent_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cards__deliveries__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cards__deliveries__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_cards__deliveries__deleted_at") }}

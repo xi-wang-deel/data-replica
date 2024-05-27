@@ -88,16 +88,19 @@ view: eor_offcycle_payroll_requests {
   dimension: hours_open_payment {
     type: number
     sql: ${TABLE}."HOURS_OPEN_PAYMENT" ;;
+    description: "Number of hours from On-demand payroll payment request created to payment request completed"
   }
 
   dimension: hours_open_prm {
     type: number
     sql: ${TABLE}."HOURS_OPEN_PRM" ;;
+    description: "Number of hours from On-demand payroll request submitted to offcycle cycle closed"
   }
 
   dimension: hours_open_total {
     type: number
     sql: ${TABLE}."HOURS_OPEN_TOTAL" ;;
+    description: "Number of hours from On-demand payroll request submitted to payment request completed"
   }
 
   dimension: invoice_id {
@@ -225,6 +228,18 @@ view: eor_offcycle_payroll_requests {
       year
     ]
     sql: ${TABLE}."UPDATED_AT" ;;
+  }
+
+  dimension: odp_payroll_processing_sla {
+    type: number
+    sql: ${TABLE}."ODP_PAYROLL_PROCESSING_SLA" ;;
+    description: "On-demand payroll SLAs for processing payroll in specific country (# days: 1 = 24hrs)"
+  }
+
+  dimension: odp_payment_processing_sla {
+    type: number
+    sql: ${TABLE}."ODP_PAYMENT_PROCESSING_SLA" ;;
+    description: "On-demand payroll SLAs for processing payment in specific country (# days: 1 = 24hrs)"
   }
 
   measure: count {

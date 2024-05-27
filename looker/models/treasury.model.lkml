@@ -5,6 +5,8 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_payments/*.view.lkml"
+include: "../views/dbt_payroll/payroll/base/fact_payslips.view.lkml"
+include: "../views/dbt_payroll/payroll/refined/+fact_payslips.view.lkml"
 include: "../views/dbt_treasury/base/*.view.lkml"
 include: "../views/dbt_treasury/refined/*.view.lkml"
 
@@ -47,10 +49,18 @@ explore: financial_account {
   }
   join: fact_invoices {
     type: left_outer
-    view_label: "05. Fact Invoices"
+    view_label: "05.01 Fact Invoices"
     relationship: many_to_one
     sql_on: lower(${reconciliations.deel_platform_type}) = 'invoice'
       and ${reconciliations.deel_platform_id} = ${fact_invoices.invoice_id};;
+  }
+  join: fact_payslips {
+    type: left_outer
+    view_label: "05.02 Fact Payslips"
+    relationship: many_to_one
+    sql_on: lower(${reconciliations.deel_platform_type}) = 'payslip'
+      and ${reconciliations.deel_platform_id} = ${fact_payslips.payslip_id};;
+    fields: [payslip_id, status]
   }
   join: fact_contracts {
     type: left_outer
@@ -60,14 +70,14 @@ explore: financial_account {
   }
   join: withdrawals {
     type: left_outer
-    view_label: "07. Withdrawals"
+    view_label: "05.03 Withdrawals"
     relationship: many_to_one
     sql_on: lower(${reconciliations.deel_platform_type}) = 'withdrawal'
       and ${reconciliations.deel_platform_id} = ${withdrawals.withdrawal_id};;
   }
   join: payments {
     type: left_outer
-    view_label: "08. Payments"
+    view_label: "05.03.01 Withdrawals Payments"
     relationship: many_to_one
     sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
   }
@@ -87,7 +97,7 @@ explore: financial_account {
   }
   join: withdrawal_notifications {
     from: withdrawal_notifications
-    view_label: "07.01. Withdrawal Notifications"
+    view_label: "05.03.02 Withdrawal Notifications"
     type: left_outer
     relationship: many_to_one
     sql_on: ${withdrawal_notifications.payment_id} = ${payments.payment_id};;
@@ -107,7 +117,7 @@ explore: financial_account {
     relationship: many_to_one
     type: full_outer
     sql_on: ${all_balances.financial_account_id} = ${financial_account.financial_account_id}
-      and ${all_balances.created_date} = ${treasury_missing_balances.ref_date} ;;
+      and ${all_balances.created_date} = ${treasury_missing_balances.balance_at_date} ;;
   }
   join: monthly_transactions {
     from: fact_treasury_transactions
@@ -189,7 +199,7 @@ explore: fact_treasury_missing_balances {
     relationship: one_to_one
     type: left_outer
     sql_on:  ${fact_treasury_missing_balances.financial_account_id} = ${treasury_account.financial_account_id}
-            and ${fact_treasury_missing_balances.ref_date} = ${treasury_account_balance_diffs.balance_at_date} ;;
+            and ${fact_treasury_missing_balances.balance_at_date} = ${treasury_account_balance_diffs.balance_at_date} ;;
   }
   join: legal_entity {
     from:  dim_treasury_deel_entity
@@ -236,22 +246,51 @@ explore: fact_treasury_account_balance_diffs {
 
 explore: rpt_false_positive_reconciliations {
   label: "False Positive Reconciliations"
+  from: rpt_false_positive_reconciliations
   view_label: "» False Positive Reconciliations"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/rpt_false_positive_reconciliations.md"
+  join: all_transactions {
+    from: fact_treasury_transactions
+    view_label: "Treasury Transactions"
+    relationship: one_to_one
+    type: full_outer
+    sql_on: ${rpt_false_positive_reconciliations.id} = ${all_transactions.financial_transaction_id} ;;
+  }
+
+  join: reconciliations {
+    from: fact_treasury_reconciliations
+    view_label: "04. Treasury Reconciliations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
+    fields: []
+  }
+
   join: treasury_account {
     from:  dim_treasury_account
-    view_label: "02. Treasury Account"
+    view_label: "Treasury Account"
     relationship: many_to_one
     type: left_outer
-    sql_on:  ${rpt_false_positive_reconciliations.financial_account_id} = ${treasury_account.financial_account_id} ;;
+    sql_on: ${all_transactions.financial_account_id} = ${treasury_account.financial_account_id} ;;
   }
 }
-
 
 explore: rpt_reconciliation_metric {
   label: "Treasury | North Star Metric"
   view_label: "» Treasury | North Star Metric"
   description: "This reporting model captures four metrics which assesses our ability to reconcile financial transactions correctly over time"
+}
+
+explore: rpt_financial_account_missing_balances_backlog {
+  label: "Treasury | Financial Account Missing Balances Backlog"
+  view_label: "» Treasury | Financial Account Missing Balances Backlog"
+  description: "Table to calculate the amount of missing balance for each day of the month"
+}
+
+explore: fact_fx_orders {
+  label: "Treasury | FX Orders"
+  view_label: "» Treasury | FX Orders"
+  description: "Table with FX orders created in TMS"
 }
 
 #

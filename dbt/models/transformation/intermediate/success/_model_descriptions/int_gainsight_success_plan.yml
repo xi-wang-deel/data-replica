@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_gainsight_success_plan
+    description: |
+      Data Owner: CS Analytics Engineering
+
+      This table is for enriching our success_plan data with gainsight objects. On rows in this table will represent a Success Plan.
+    columns:
+      - name: success_plan_id
+        description: ""
+        tests:
+          - unique
+          - not_null

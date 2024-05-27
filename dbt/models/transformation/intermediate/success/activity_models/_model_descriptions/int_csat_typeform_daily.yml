@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_csat_typeform_daily
+    description: |
+      Data Owner: CS Analytics Engineering
+
+      This model is utilized to track CS CSAT submissions (Typeform) by day. For each submission, we track when the survey was recieved and the value for key questions of interest.
+    columns:
+      - name: unique_key
+        description: "Primary Key"
+        tests:
+          - unique
+          - not_null

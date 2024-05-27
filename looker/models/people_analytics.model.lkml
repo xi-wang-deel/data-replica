@@ -7,15 +7,15 @@ include: "../views/dbt_admin/*.view.lkml"
 # # Select the views that should be a part of this model,
 # # and define the joins that connect them together.
 #
-explore: dim_deel_employees {
-  label: "Deel Employee Records"
-  description: "This contains Deel employee information for the People team"
+explore: dim_deel_employees_ssot {
+  label: "Deel Employee Data"
+  description: "This contains Deel employee information for the People team. This pulls directly from Deel HR."
 
   join: deel_pto_requests {
     view_label: "Deel Employee PTO Requests"
     relationship: one_to_many
     type: left_outer
-    sql_on: ${dim_deel_employees.deel_work_email} = ${deel_pto_requests.deel_work_email};;
+    sql_on: ${dim_deel_employees_ssot.work_email} = ${deel_pto_requests.deel_work_email};;
   }
 
   join: deel_pto_logs {
@@ -31,4 +31,29 @@ explore: dim_deel_employees {
     sql_on: ${deel_pto_requests.requestor_profile_id} = ${dim_deel_profile.profile_id} ;;
   }
 
+  join: dim_terminations {
+    view_label: "Terminations"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${dim_deel_employees_ssot.contract_oid} = ${dim_terminations.contract_id} ;;
+  }
+
+}
+
+explore: fact_employee_contracts_monthly {
+  view_label: "Employee Contract Activity"
+
+  join: dim_terminations {
+    view_label: "Contract Terminations"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${fact_employee_contracts_monthly.contract_id} = ${dim_terminations.contract_id} ;;
+  }
+
+  join: dim_deel_employees_ssot {
+    view_label: "Employee Dimensions"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${fact_employee_contracts_monthly.contract_oid} = ${dim_deel_employees_ssot.contract_oid} ;;
+  }
 }

@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_deel_time_tracking_new
+    columns:
+      - name: deel_time_tracking_id
+        description: "unique key"
+        tests:
+          - unique
+          - not_null

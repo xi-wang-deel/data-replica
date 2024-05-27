@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fact_payment_rfis
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      Table for RFIs (Request for informations) loaded from google sheets https://docs.google.com/spreadsheets/d/1P8ZqEci9veva1ut0w7spK7xwo-uGkB9oEXKZHOQ-Ucw/edit#gid=0.
+
+    columns:
+      - name: rfi_id
+        description: |
+          {{ doc("fact_payment_rfis__rfi_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: deel_invoice_id
+        description: |
+          {{ doc("fact_payment_rfis__deel_invoice_id") }}
+
+      - name: deel_withdrawal_id
+        description: |
+          {{ doc("fact_payment_rfis__deel_withdrawal_id") }}
+
+      - name: psp
+        description: |
+          {{ doc("fact_payment_rfis__psp") }}
+
+      - name: type
+        description: |
+          {{ doc("fact_payment_rfis__type") }}
+
+      - name: link
+        description: |
+          {{ doc("fact_payment_rfis__link") }}
+
+      - name: deel_responed
+        description: |
+          {{ doc("fact_payment_rfis__deel_responed") }}
+
+      - name: psp_last_status
+        description: |
+          {{ doc("fact_payment_rfis__psp_last_status") }}
+
+      - name: rfi_created_at
+        description: |
+          {{ doc("fact_payment_rfis__rfi_created_at") }}
+
+      - name: rfi_subject
+        description: |
+          {{ doc("fact_payment_rfis__rfi_subject") }}

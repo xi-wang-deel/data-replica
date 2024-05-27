@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: deel_hr_hris_triggers
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      N/A
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - hris_trigger_type_id
+            - hris_triggers_id
+
+    columns:
+      - name: hris_trigger_type_id
+        description: ""
+
+      - name: hris_triggers_id
+        description: ""
+
+      - name: hris_workflow_id
+        description: ""
+
+      - name: next_step_id
+        description: ""
+
+      - name: assigned_event
+        description: ""
+
+      - name: date_offset
+        description: ""
+
+      - name: is_fully_defined
+        description: ""
+
+      - name: offset_direction
+        description: ""
+
+      - name: offset_units
+        description: ""
+
+      - name: repeat_interval
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""

@@ -14,6 +14,15 @@ with gp_entity_settings as (
     where experience_type = 'GP'
 ),
 
+agg_entity_settings as (
+    select
+        payroll_legal_entity_id,
+        min(created_at) as first_payroll_setting_created_at,
+        max(created_at) as last_payroll_setting_created_at
+    from gp_entity_settings
+    group by 1
+),
+
 icp as (
     select *
     from {{ ref('stg_deel_public__icps') }}
@@ -29,7 +38,7 @@ gp_enabled_date as (
         payroll_legal_entity_id,
         min(created_at) as gp_enabled_at
     from gp_entity_settings
-    group by payroll_legal_entity_id
+    group by 1
 ),
 
 active_contracts as (
@@ -38,7 +47,7 @@ active_contracts as (
         count(distinct contract_oid) as count_active_gp_contracts
     from {{ ref('fact_gp_employments_activity') }}
     where activity_date = current_date()
-    group by payroll_legal_entity_id
+    group by 1
 ),
 
 entities as (
@@ -63,7 +72,7 @@ entities_w_active_payroll_event as (
     where
         cycle_state in ('LOCKED', 'OPEN')
         and experience_type = 'GP'
-    group by payroll_legal_entity_id
+    group by 1
 ),
 
 first_payroll_cycle_by_entity as (
@@ -73,7 +82,7 @@ first_payroll_cycle_by_entity as (
         min(cycle_end_date) as first_payroll_cycle_completed_at,
         min(first_payroll_submitted_at) as first_payroll_submitted_at
     from {{ ref('int_payroll_calendar_steps_mapped') }}
-    group by payroll_legal_entity_id
+    group by 1
 ),
 
 first_parallel_cycle_date_by_entity as (
@@ -85,7 +94,7 @@ first_parallel_cycle_date_by_entity as (
         min(first_payroll_approved_at) as first_parallel_payroll_approved_at
     from {{ ref('int_payroll_calendar_steps_mapped') }}
     where is_first_parallel_cycle = true
-    group by payroll_legal_entity_id
+    group by 1
 ),
 
 first_regular_cycle_date_by_entity as (
@@ -97,7 +106,7 @@ first_regular_cycle_date_by_entity as (
         min(first_payroll_approved_at) as first_regular_payroll_approved_at
     from {{ ref('int_payroll_calendar_steps_mapped') }}
     where is_first_regular_cycle = true
-    group by payroll_legal_entity_id
+    group by 1
 ),
 
 payment_method_update as (
@@ -105,7 +114,7 @@ payment_method_update as (
         legal_entity_id,
         min(case when payment_method = 'DEEL' then updated_at::date end) as switched_to_deel_payment_at
     from entities
-    group by legal_entity_id
+    group by 1
 ),
 
 chart_accounts as (
@@ -113,7 +122,7 @@ chart_accounts as (
         payroll_legal_entity_id,
         count(gp_gl_chart_account_id) as number_chart_account
     from {{ ref('stg_deel_employment__global_ledger_chart_accounts') }}
-    group by payroll_legal_entity_id
+    group by 1
 ),
 
 customer_deliverables as (
@@ -121,7 +130,7 @@ customer_deliverables as (
         legal_entity_id,
         count(distinct customer_deliverable_id) as count_customer_deliverables
     from {{ ref('int_gp_customer_deliverables') }}
-    group by legal_entity_id
+    group by 1
 ),
 
 cost_centers as (
@@ -129,7 +138,7 @@ cost_centers as (
         client_legal_entity_id,
         count(distinct cost_centers_id) as count_cost_centers
     from {{ ref('stg_deel_public__cost_centers') }}
-    group by client_legal_entity_id
+    group by 1
 ),
 
 gp_pricing as (
@@ -143,7 +152,7 @@ funding_request_g2n_feature as (
         max(created_at) as funding_request_g2n_feature_enabled_at
     from {{ ref('stg_deel_public__legal_entity_settings') }}
     where key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
-    group by legal_entity_id
+    group by 1
 ),
 
 most_recent_approved_cycle_by_entity as (
@@ -157,7 +166,16 @@ most_recent_approved_cycle_by_entity as (
         cycle_start_date < date_trunc(month, current_date())
         and experience_type = 'GP'
         and first_payroll_approved_at is not null
-    group by payroll_legal_entity_id
+    group by 1
+),
+
+gp_app_access as (
+    select
+        legal_entity_id,
+        value,
+        created_at as gp_employee_app_access_allowed_at
+    from {{ ref('stg_deel_public__legal_entity_settings') }}
+    where key = 'ALLOW_GP_EMPLOYEE_APP_ACCESS'
 ),
 
 final as (
@@ -182,7 +200,11 @@ final as (
         settings.has_embedded_payroll_enabled,
         settings.is_soft_gp_enabled,
         entities.was_onboarded_with_existing_payroll_provider,
-        entities.has_allowed_gp_employee_app_access,
+
+        /* by default, all entities have the value TRUE for the ALLOW_GP_EMPLOYEE_APP_ACCESS key and
+            it is not stored in the datasource if it has not been changed  */
+        coalesce(gp_app_access.value, true) as has_allowed_gp_employee_app_access,
+
         entities.is_gp_customer_deliverables_enabled,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
         active_payroll_event.payroll_legal_entity_id is not null as has_active_payroll_events,
@@ -201,7 +223,15 @@ final as (
         coalesce(cc.count_cost_centers, 0) as count_cost_centers,
 
         -- Timestamps
-        entities.gp_employee_app_access_allowed_at,
+
+        /* in case the entity does not have an entry in datasource bc it is a true by default
+            the gp_employee_app_access_allowed_at will be the date when gp was enabled
+        */
+        case
+            when gp_app_access.value = false then null
+            else coalesce(gp_app_access.gp_employee_app_access_allowed_at, gp_enabled_date.gp_enabled_at)
+        end as gp_employee_app_access_allowed_at,
+
         entities.gp_customer_deliverables_enabled_at,
         payment_method_update.switched_to_deel_payment_at,
         gp_enabled_date.gp_enabled_at,
@@ -221,6 +251,8 @@ final as (
         entities.created_at,
         entities.updated_at,
         settings.created_at as entity_setting_created_at,
+        aes.first_payroll_setting_created_at,
+        aes.last_payroll_setting_created_at,
         settings.deactivated_at,
         frce.first_regular_payroll_cycle_generated_at,
         frce.first_regular_payroll_cycle_completed_at,
@@ -235,28 +267,40 @@ final as (
             when
                 --entity run at least one approved regular cycle (already onboarded) before the previous complete month 
                 frce.first_regular_payroll_approved_at::date < date_trunc(month, current_date()) - interval '1 months'
-                --entity run the last approved cycle in the month immediately before the previous complete month
-                and date_trunc(month, mrc.most_recent_approved_cycle_start_date) = date_trunc(month, current_date()) - interval '2 months'
                 --entity has no approved cycle run in the previous complete month
                 and mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '1 months'
                 then true
             else false
         end as is_gp_soft_churn,
         case
-            when is_gp_soft_churn then mrc.most_recent_approved_cycle_end_date
+            --we identify an entity as soft churn a month after the last approved cycle
+            when is_gp_soft_churn then mrc.most_recent_approved_cycle_end_date + interval '1 months'
         end as gp_soft_churn_date,
         case
             when mrc.most_recent_approved_cycle_start_date is null then null
             when
                 --entity run at least one approved regular cycle (already onboarded) before the previous 2 complete month
                 frce.first_regular_payroll_approved_at::date < date_trunc(month, current_date()) - interval '2 months'
-                --entity has no approved cycle run in the previous 2 complete month
-                and mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '2 months'
+                and (
+                    -- entity deactivated 
+                    not settings.is_payroll_entity_setting_active
+                    --entity has no approved cycle run in the previous 2 complete month
+                    or mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '2 months'
+                )
                 then true
             else false
         end as is_gp_hard_churn,
         case
-            when is_gp_hard_churn then mrc.most_recent_approved_cycle_end_date
+            /*
+            --use the earliest of "deactivated date" or "when entity was identified as hard churn"
+            --we identify an entity as hard churn 2 months after the last approved cycle
+            */
+            when is_gp_hard_churn then to_date(
+                array_min(
+                    array_construct(settings.deactivated_at::date, mrc.most_recent_approved_cycle_end_date + interval '2 months')
+                )
+            )
+        -- coalesce(settings.deactivated_at::date, mrc.most_recent_approved_cycle_end_date + interval '2 months')
         end as gp_hard_churn_date,
 
         fr.funding_request_g2n_feature_enabled_at,
@@ -268,6 +312,8 @@ final as (
     from gp_entity_settings as settings
         inner join entities
             on settings.payroll_legal_entity_id = entities.legal_entity_id
+        left join agg_entity_settings as aes
+            on settings.payroll_legal_entity_id = aes.payroll_legal_entity_id
         left join active_entities
             on settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
         left join active_contracts
@@ -299,6 +345,8 @@ final as (
             on settings.payroll_legal_entity_id = cc.client_legal_entity_id
         left join gp_enabled_date
             on settings.payroll_legal_entity_id = gp_enabled_date.payroll_legal_entity_id
+        left join gp_app_access
+            on settings.payroll_legal_entity_id = gp_app_access.legal_entity_id
 )
 
 select * exclude row_num

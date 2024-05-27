@@ -1,0 +1,49 @@
+# invoice_event_log
+
+{% docs invoice_event_log__unique_key %}
+Surrogate primary key
+{% enddocs %}
+
+{% docs invoice_event_log__invoice_id %}
+Invoice id corresponding to the event. References public.invoice.id
+{% enddocs %}
+
+{% docs invoice_event_log__hourly_report_id %}
+Hourly report id (invoice line item id) corresponding to the event. References public.hourly_report.id
+{% enddocs %}
+
+{% docs invoice_event_log__contract_id %}
+Contract id attached to the invoice for the corresponding event. References public.contract.id
+{% enddocs %}
+
+{% docs invoice_event_log__contractor_profile_id %}
+Contractor profile id attached to the invoice for the corresponding event. References public.profile.id for contractor type
+{% enddocs %}
+
+{% docs invoice_event_log__invoice_status %}
+Status of the invoice
+{% enddocs %}
+
+{% docs invoice_event_log__line_item_status %}
+Status of the invoice line item
+{% enddocs %}
+
+{% docs invoice_event_log__event_type %}
+Type of event corresponding to the change: invoice or line_item
+{% enddocs %}
+
+{% docs invoice_event_log__modification_type %}
+Column name corresponding to the change
+{% enddocs %}
+
+{% docs invoice_event_log__old_value %}
+The previous value that was changed, for the modification_type column
+{% enddocs %}
+
+{% docs invoice_event_log__new_value %}
+Value that the modification_type column was changed to
+{% enddocs %}
+
+{% docs invoice_event_log__snapshot_at %}
+Timestamp of the snapshot that the change occurred at
+{% enddocs %}

@@ -101,12 +101,28 @@ view: +fact_treasury_transactions {
   measure: count_reconciled_transactions {
     type: count_distinct
     group_label: "Count"
+    label: "Count Reconciled Transactions"
+    description: "Count of reconciled transactions (is_reconciled_within_window = true)"
+    sql: iff(${reconciliations.is_reconciled} = true, ${financial_transaction_id}, null) ;;
+    drill_fields: [detail*]
+  }
+  measure: count_unreconciled_transactions {
+    type: count_distinct
+    group_label: "Count"
+    label: "Count Unreconciled Transactions"
+    description: "Count of unreconciled transactions (is_reconciled_within_window = false)"
+    sql: iff(${reconciliations.is_reconciled} = false or ${reconciliations.is_reconciled} is null, ${financial_transaction_id}, null) ;;
+    drill_fields: [detail*]
+  }
+  measure: count_reconciled_transactions_window {
+    type: count_distinct
+    group_label: "Count"
     label: "Count Reconciled Transactions (Window)"
     description: "Count of reconciled transactions (is_reconciled_within_window = true)"
     sql: iff(${is_reconciled_within_window} = true, ${financial_transaction_id}, null) ;;
     drill_fields: [detail*]
   }
-  measure: count_unreconciled_transactions {
+  measure: count_unreconciled_transactions_window {
     type: count_distinct
     group_label: "Count"
     label: "Count Unreconciled Transactions (Window)"
@@ -207,19 +223,38 @@ view: +fact_treasury_transactions {
   measure: percentage_reconciled_transactions {
     type: number
     group_label: "Percentage"
-    label: "Percentage Reconciled Transactions (Window)"
-    value_format_name: percent_1
-    description: "Percentage of reconciled transactions (count_reconciled_transactions / Total)"
-    sql: DIV0(${count_reconciled_transactions},${count}) ;;
+    label: "Percentage Reconciled Transactions"
+    value_format_name: percent_2
+    description: "Percentage of reconciled transactions (count_reconciled_transactions_window / Total)"
+    sql: DIV0(${count_reconciled_transactions},${count_transactions}) ;;
     drill_fields: [detail*]
   }
   measure: percentage_unreconciled_transactions {
     type: number
     group_label: "Percentage"
+    label: "Percentage unreconciled Transactions"
+    value_format_name: percent_2
+    description: "Percentage of unreconciled transactions (count_unreconciled_transactions_window / Total)"
+    sql: DIV0(${count_unreconciled_transactions},${count_transactions}) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: percentage_reconciled_transactions_window {
+    type: number
+    group_label: "Percentage"
+    label: "Percentage Reconciled Transactions (Window)"
+    value_format_name: percent_2
+    description: "Percentage of reconciled transactions (count_reconciled_transactions_window / Total)"
+    sql: DIV0(${count_reconciled_transactions_window},${count_transactions}) ;;
+    drill_fields: [detail*]
+  }
+  measure: percentage_unreconciled_transactions_window {
+    type: number
+    group_label: "Percentage"
     label: "Percentage unreconciled Transactions (Window)"
-    value_format_name: percent_1
-    description: "Percentage of unreconciled transactions (count_unreconciled_transactions / Total)"
-    sql: DIV0(${count_unreconciled_transactions},${count}) ;;
+    value_format_name: percent_2
+    description: "Percentage of unreconciled transactions (count_unreconciled_transactions_window / Total)"
+    sql: DIV0(${count_unreconciled_transactions_window},${count_transactions}) ;;
     drill_fields: [detail*]
   }
   #}

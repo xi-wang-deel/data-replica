@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_gainsight_success_plan_by_product
+    description: |
+      Data Owner: CS Analytics Engineering
+
+      This table is for unpivoting the success_plan data by product.
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null

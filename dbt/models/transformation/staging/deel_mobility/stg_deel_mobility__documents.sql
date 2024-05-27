@@ -16,6 +16,7 @@ with final as (
         owner_id,
         immigration_document_requirement_id,
         document_type_id,
+        author_id,
 
         -- Strings
 

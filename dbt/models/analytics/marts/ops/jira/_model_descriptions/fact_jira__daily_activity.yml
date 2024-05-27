@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: fact_jira__daily_activity
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring - Project Falcon.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("jira_deel_user__id") }}
+
+      - name: status
+        description: |
+          {{ doc("int_jira_daily_activity__status") }}
+
+      - name: status_category
+        description: |
+          {{ doc("int_jira_daily_activity__status_category") }}
+
+      - name: team_assigned
+        description: |
+          {{ doc("int_jira_daily_activity__team_assigned") }}
+
+      - name: ops_sd_subcategory
+        description: |
+          {{ doc("int_jira_daily_activity__ops_sd_subcategory") }}
+
+      - name: assignee
+        description: |
+          {{ doc("int_jira_daily_activity__assignee") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("int_jira_daily_activity__assignee_email") }}
+
+      - name: d_day_number
+        description: "Month Day number"
+
+      - name: days_since_created
+        description: |
+          {{ doc("int_jira_deel_issues__days_open") }}
+
+      - name: is_tpt_sla_breached
+        description: |
+          {{ doc("int_jira_daily_activity__is_tpt_sla_breached") }}
+
+      - name: is_created
+        description: |
+          {{ doc("int_jira_daily_activity__is_created") }}
+
+      - name: is_reopened
+        description: |
+          {{ doc("int_jira_daily_activity__is_reopened") }}
+
+      - name: is_backlog
+        description: |
+          {{ doc("int_jira_daily_activity__is_backlog") }}
+
+      - name: is_solved
+        description: |
+          {{ doc("int_jira_daily_activity__is_solved") }}
+
+      - name: d_date
+        description: "Calendar Date"

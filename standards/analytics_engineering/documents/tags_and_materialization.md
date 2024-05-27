@@ -57,11 +57,50 @@ See below for more details about each and links to helpful materials on the dbt 
   * Make sure to read up about different [incremental strategies](https://docs.getdbt.com/docs/build/incremental-models#about-incremental_strategy) to ensure you utilize the best fit.
 </details>
 
-### Incremental Strategies
-<details>
-<summary><code>merge</code></summary><p></p>
+### Incremental Modeling
+Incremental modeling can be extremely helpful as our data objects grow in size, as well as performing complex transformations that are computationally heavy.
 
-The merge strategy solves the duplicated records problem. It can handle duplicate records if you specify a unique key (which may be composed of one or more columns). If the unique key already exists in the destination table, merge will update the record, so you will not have duplicates. And if the records don’t exist, merge will insert them.
+We need 3 key things in order to accomplish the above:
+1. A configuration that tells dbt we want to build incrementally and the unique identifier for modifications/updates
+2. A conditional block that wraps a filter and only applies it when we want it
+3. A filter to select just the new or updated records
+
+See [dbt example](https://docs.getdbt.com/best-practices/materializations/4-incremental-models#incremental-conditions) for an incremental model. This example utilizes a `merge` strategy by default as a unique_id is present, signaling to dbt a record may need to be updated. See section below for more details about **incremental strategies**.
+
+```
+    {{
+        config(
+            materialized='incremental',
+            unique_key='order_id'
+        )
+    }}
+    
+    select * 
+    from orders
+    
+    {% if is_incremental() %} 
+    -- this condition will execute when the materialization is set to incremental
+    
+      where updated_at > (select coalesce(max(event_time), '1900-01-01') from {{ this }}) 
+      -- utilize the {{ this }} parameter to reference the current table
+    
+    {% endif %}
+```
+
+**🕒 Considerations for Late Arriving Data**
+* In some cases, we will have data objects that update within an understood timeframe. For example, you may have an invoice that is issued on a given day. Over the next 2 weeks, you expect updated values to appear on the invoice object. 
+  * We can adjust the filter to account for this window of time as such, `where updated_at > (select max(updated_at) - interval '2 weeks' from {{ this }})`.
+* In other cases, we may have extremely late data, or data fixes to historical records. We will not always be able to handle large windows of time in the `WHERE` clause.
+  * We have options for handling these cases:
+    * If we have an adhoc data fix applied, we can utilize the `adhoc` DAG to run our model with the `--full-refresh` command. See [here](https://wiki.deel.network/i/5987) for more details about this functionality.
+      * If your model CANNOT be full refreshed, then you can reach out to the Data Engineering team for assistance in back-filling historical records.
+    * If we have a data model with a high volume of historical data changes, we can implement a **scheduled full refresh** on a separate DAG. An example would be an incremental model running daily, however we run the model on a DAG with a `--full-refresh` on Sundays.
+
+
+### Incremental Strategies
+#### merge
+<details>
+<summary>The <code>merge</code> strategy solves the duplicated records problem. It can handle duplicate records if you specify a unique key (which may be composed of one or more columns). If the unique key already exists in the destination table, merge will update the record, so you will not have duplicates. And if the records don’t exist, merge will insert them.</summary><p></p>
 
   * Pros:
     * Can handle duplicates
@@ -72,10 +111,9 @@ The merge strategy solves the duplicated records problem. It can handle duplicat
     * Requires a unique key to identify duplicates, which may not always be available or easy to define.
 </details>
 
+#### delete+insert
 <details>
-<summary><code>insert+delete</code></summary><p></p>
-
-The delete+insert strategy is very similar to merge, but instead of updating existing records and inserting new records, it deletes existing records and inserts both new and existing records. As it deletes the existing records in the destination table, you also don’t have duplicates.
+<summary>The <code>delete+insert</code> strategy is very similar to merge, but instead of updating existing records and inserting new records, it deletes existing records and inserts both new and existing records. As it deletes the existing records in the destination table, you also don’t have duplicates.</summary><p></p>
 
 * Pros:
   * Can handle duplicates
@@ -86,25 +124,94 @@ The delete+insert strategy is very similar to merge, but instead of updating exi
   * Can be slower than merge for smaller tables or when only a small portion of the records need to be updated
 </details>
 
+#### append
 <details>
-<summary><code>append</code></summary><p></p>
-
-The append strategy is very straightforward, it just takes the selected records and inserts them into the destination table. It can’t update or delete records, just insert. You can only use this strategy if duplicates aren’t a problem for you.
+<summary>The <code>append</code> strategy is very straightforward, it just takes the selected records and inserts them into the destination table. It can’t update or delete records, just insert. You can only use this strategy if duplicates aren’t a problem for you.
+<br>
+<br>
+📝 Toggle for <code>append</code> implementation details.</summary><p></p>
 
 * Pros:
   * Very simple approach
   * Low computation
 * Cons:
   * Does not account for duplicates
+    
+**How can you implement an `append` strategy?**
+* In order to apply the `append` starategy, you simply **EXCLUDE** a `unique_key` configuration in dbt.
+* Often, you'll want to filter for "new" rows, as in, rows that have been created since the last time dbt ran this model. 
+  * The best way to find the timestamp of the most recent run of this model is by checking the most recent timestamp in your target table. dbt makes it easy to query your target table by using the "{{ this }}" variable.
+
+
+(_example from [dbt documentation](https://docs.getdbt.com/docs/build/incremental-models#filtering-rows-on-an-incremental-run))_
+<pre>
+
+{{
+    config(
+        materialized='incremental'
+    )
+}}
+
+select
+    *
+from {{ ref('app_data_events') }}
+
+{% if is_incremental() %}
+
+  -- this filter will only be applied on an incremental run
+  -- (uses >= to include records whose timestamp occurred since the last run of this model)
+  where event_time >= (select coalesce(max(event_time), '1900-01-01') from {{ this }})
+
+{% endif %}
+
+</pre> 
+
+**Additional Uses**
+
+At Deel, we also use `append` incremental models to mimic the behavior of a snapshot. This can be very helpful as the computation is usually much lighter for the `append` model. We accomplish this through an execution of a query with an `inserted_at` timestamp. (_see below for example_)
+
+<pre>
+
+{{
+  config(
+    materialized = 'incremental',
+    on_schema_change='append_new_columns',
+    schema = 'gainsight_deel',
+    tags = ['daily'],
+    full_refresh = false
+  )
+}}
+
+-- This table is for building a daily perspective into Gainsight Company API data over time
+-- We append each day so that we can track things like churn reasons historically
+
+with final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['organization_id_2_gc', 'current_date()']) }} as unique_key,
+        current_date() as inserted_at,
+        *
+    from {{ source('gainsight_customer_success', 'company') }}
+)
+
+select *
+from final
+{% if is_incremental() %}
+  -- add this condition to avoid duplicates on consecutive runs for the daily DAG
+  where inserted_at > (select max(inserted_at) from {{ this }}) 
+{% endif %}
+
+</pre>    
 </details>
 
-
-<details>
-<summary> What if the columns of my model change? </summary><p></p>
+### What if the columns of my model change?
 
 * Unlike with the other models, here we have to configure the behavior of the model in case the schema changes (e.g., a new column is introduced, something is renamed, etc…).
-* ✅ We advise to use the `append_new_columns` configuration:
-  * Append new columns to the existing table. Note that this setting does not remove columns from the existing table that are not present in the new data.
-* ⚠️ Note: None of the `on_schema_change` behaviors backfill values in old records for newly added columns. If you need to populate those values, we recommend running manual updates, or triggering a `--full-refresh`
-* Read more about other configurations [here](https://docs.getdbt.com/docs/build/incremental-models#what-if-the-columns-of-my-incremental-model-change).
-</details>
+  * `ignore`: dbt default behavior
+  * `fail`: Triggers an error message when the source and target schemas diverge
+  * `append_new_columns`: Append new columns to the existing table. Note that this setting does not remove columns from the existing table that are not present in the new data.
+  * `sync_all_columns`: Adds any new columns to the existing table, and removes any columns that are now missing. Note that this is inclusive of data type changes.
+
+⚠️ Note: None of the `on_schema_change` behaviors backfill values in old records for newly added columns. If you need to populate those values, we recommend running manual updates, or triggering a `--full-refresh`
+
+Read more about configurations [here](https://docs.getdbt.com/docs/build/incremental-models#what-if-the-columns-of-my-incremental-model-change).

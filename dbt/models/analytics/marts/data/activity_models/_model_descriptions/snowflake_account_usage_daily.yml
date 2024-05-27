@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: snowflake_account_usage_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model is designed to output a row per day.
+      The columns show remaining credit balance, daily credit usage, and daily spend across various categories.
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

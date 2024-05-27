@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_salesforce_legalpad_revenue_per_case
+    description: |
+      Owner: Elijah Evans
+
+      Table that calculates the revenue per case, split by contribution date
+
+    columns:
+      - name: case_rev_surrogate_key
+        description: ''
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: application_survey_submissions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Connectivity - API
+
+      This model is a joined version of survey submissions with survey applications data.
+
+      The grain of this model is 1 row per app submitted.
+
+    columns:
+      - name: survey_submission_id
+        description: |
+          {{ doc("int_augmented_application_survey_submissions__survey_submission_id") }}
+        tests:
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_integrations__survey_submissions__organization_id") }}
+        tests:
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_integrations__survey_submissions__user_id") }}
+        tests:
+          - not_null
+
+      - name: submission_application_id
+        description: |
+          {{ doc("int_augmented_application_survey_submissions__submission_application_id") }}
+
+      - name: variant
+        description: |
+          {{ doc("stg_deel_integrations__survey_submissions__variant") }}
+
+      - name: application_name
+        description: |
+          {{ doc("application_survey_submissions__application_name") }}
+
+      - name: category
+        description: |
+          {{ doc("stg_deel_integrations__survey_applications__category") }}
+
+      - name: tier
+        description: |
+          {{ doc("stg_deel_integrations__survey_applications__tier") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_integrations__survey_submissions__created_at") }}

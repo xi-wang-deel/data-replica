@@ -8,6 +8,8 @@ include: "../views/dbt_deel_peo/refined/+peo_contracts.view.lkml"
 include: "../views/dbt_postgres_rds/fact_contracts.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_emails/fact_emails.view.lkml"
+include: "../views/dbt_deel_peo/base/peo_benefit_groups.view.lkml"
+include: "../views/dbt_deel_peo/base/peo_organization_applications.view.lkml"
 
 
 ################
@@ -39,5 +41,21 @@ explore: peo_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_emails.email_address} = ${peo_contracts.employee_email} ;;
+  }
+
+  join: peo_benefit_groups {
+    from: peo_benefit_groups
+    view_label: "PEO Benefit Groups"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${peo_benefit_groups.peo_client_id} = ${peo_contracts.peo_client_id} ;;
+  }
+
+  join: peo_organization_applications {
+    from: peo_organization_applications
+    view_label: "PEO Organization Applications"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${peo_organization_applications.organization_id} = ${peo_contracts.organization_id} ;;
   }
 }

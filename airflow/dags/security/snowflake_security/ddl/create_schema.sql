@@ -37,7 +37,9 @@ create table if not exists {{ roles_table }}
     comment varchar,
     run_id varchar,
     run_timestamp timestamp_ltz
-);
+)
+cluster by (name, run_timestamp::date)
+;
 
 create or replace view {{ roles_view }} as
 select
@@ -103,7 +105,9 @@ create table if not exists {{ users_table }}
     has_rsa_public_key varchar,
     run_id varchar,
     run_timestamp timestamp_ltz
-);
+)
+cluster by (login_name, run_timestamp::date)
+;
 
 create or replace view {{ users_view }} as
 select
@@ -186,7 +190,9 @@ create table if not exists {{ grants_table }}
     type varchar,
     run_id varchar,
     run_timestamp timestamp_ltz
-);
+)
+cluster by (type, name, role, run_timestamp::date)
+;
 
 create or replace view {{ grants_view }} as
 select
@@ -428,7 +434,9 @@ create table if not exists {{ access_history_table }}
     policies_referenced variant,
     run_id varchar,
     run_timestamp timestamp_ltz
-);
+)
+cluster by (query_start_time::date, run_timestamp::date, query_id)
+;
 
 create or replace view {{ access_history_view }} as
 select
@@ -443,7 +451,6 @@ select
     run_id,
     run_timestamp
 from {{ access_history_table }}
-qualify row_number() over (partition by query_id order by run_timestamp desc) = 1
 ;
 
 
@@ -521,7 +528,7 @@ create table if not exists {{ account_usage_query_history_table }}
     query_parameterized_hash_version varchar,
     run_id varchar,
     run_timestamp timestamp_ltz
-) cluster by (start_time, warehouse_name);
+) cluster by (start_time::date, database_name, query_type, user_name);
 
 create or replace view {{ account_usage_query_history_view }} as
 select

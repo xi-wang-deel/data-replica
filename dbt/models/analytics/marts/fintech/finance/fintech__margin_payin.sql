@@ -1,0 +1,596 @@
+-- fintech__margin_payin.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'finance',
+    unique_key = 'payin_id',
+    tags = ['hourly']
+  )
+}}
+
+with aggregated_payin_revenue as (
+    select
+        parent_invoice_id,
+        sum(iff(revenue_stream_id = 16, revenue_local_currency, 0)) as fx_payin_spread,
+        sum(iff(revenue_stream_id = 16, revenue_usd, 0)) as fx_payin_spread_usd,
+        sum(iff(revenue_stream_id = 18, revenue_local_currency, 0)) as payin_provider_fixed_revenue,
+        sum(iff(revenue_stream_id = 18, revenue_usd, 0)) as payin_provider_fixed_revenue_usd,
+        sum(iff(revenue_stream_id = 19, revenue_local_currency, 0)) as provider_variable_revenue,
+        sum(iff(revenue_stream_id = 19, revenue_usd, 0)) as provider_variable_revenue_usd,
+        sum(iff(revenue_stream_id = 20, revenue_local_currency, 0)) as payment_fees_revenue,
+        sum(iff(revenue_stream_id = 20, revenue_usd, 0)) as payment_fees_revenue_usd,
+        sum(iff(revenue_stream_id = 76, revenue_local_currency, 0)) as late_payment_fee_revenue,
+        sum(iff(revenue_stream_id = 76, revenue_usd, 0)) as late_payment_fee_revenue_usd,
+        sum(iff(revenue_stream_id = 29, revenue_local_currency, 0)) as service_fees_revenue,
+        sum(iff(revenue_stream_id = 29, revenue_usd, 0)) as service_fees_revenue_usd,
+        sum(iff(revenue_stream_id = 5, revenue_local_currency, 0)) as shield_revenue,
+        sum(iff(revenue_stream_id = 5, revenue_usd, 0)) as shield_revenue_usd,
+        sum(iff(revenue_category = 'Fintech invoice', revenue_local_currency, 0)) as fintech_revenue,
+        sum(iff(revenue_category = 'Fintech invoice', revenue_usd, 0)) as fintech_revenue_usd
+    from {{ ref('transactional_revenue') }}
+    where revenue_category = 'Fintech invoice' or revenue_stream_id in (5, 29)
+    group by 1
+),
+
+outstanding_balance as (
+    select
+        invoice_id,
+        parent_invoice_id,
+        try_cast(outstanding_balance_payment_id as number) as outstanding_balance_invoice_id,
+        payment_amount,
+        payment_amount_usd,
+        amount as invoice_outstanding_balance_payment,
+        amount_usd as invoice_outstanding_balance_payment_usd,
+        amount_usd / nullif(amount, 0) as fx_outstanding_balance_invoice
+    from {{ ref('base_invoices') }}
+    where
+        outstanding_balance_payment_id is not null
+        and is_parent_invoice = false
+        and parent_invoice_id is not null
+        and status = 'paid'
+        and type = 'PAYMENT'
+),
+
+base_outstanding_balance as (
+    select
+        ir.invoice_id,
+        sum(ir.invoice_payment_amount) over (partition by ir.financial_transaction_id) as total_invoice_payment_amount,
+        ir.invoice_payment_amount / nullif(total_invoice_payment_amount, 0) as ratio,
+        /*
+        For outstanding_balance_payment_usd from invoices with InvoicePaymentTransaction financial_transaction,
+        it is necessary to proportionally distribute the amount to all the invoices that are linked through
+        InvoicePaymentTransaction for the calculation of fintech_cost_reconciliation.
+        */
+        sum(ob.invoice_outstanding_balance_payment) over (partition by ir.financial_transaction_id) as sum_outstanding_balance_payment,
+        sum_outstanding_balance_payment * ratio as outstanding_balance_payment_fixed,
+        round(iff(ir.deel_platform_type = 'InvoicePaymentTransaction', outstanding_balance_payment_fixed, ob.invoice_outstanding_balance_payment), 2)
+            as outstanding_balance_payment,
+        max(ob.fx_outstanding_balance_invoice) over (partition by ir.financial_transaction_id) as max_fx_outstanding_balance_invoice,
+        outstanding_balance_payment * max_fx_outstanding_balance_invoice as outstanding_balance_payment_usd
+
+    from {{ ref('int_reconciliation_invoices') }} as ir
+        left join outstanding_balance as ob
+            on ir.invoice_id = ob.outstanding_balance_invoice_id
+    where
+        ir.direction = 'INCOMING'
+    qualify
+        /*
+        as an invoice may have many financial_transactions, the window function will remove duplications
+        */
+        row_number() over (partition by ir.invoice_id order by ir.reconciled_at desc) = 1
+        and outstanding_balance_payment is not null
+),
+
+base_client_balance_transactions as (
+    select
+        item_id as invoice_id,
+        sum(iff(type = 'PAYMENT', amount_usd, 0)) as payment_from_client_balance_usd_,
+        sum(iff(type = 'OVERPAYMENT', amount_usd, 0)) as overpayment_from_client_balance_usd_,
+        sum(iff(type = 'PAYMENT', amount, 0)) as payment_from_client_balance_,
+        sum(iff(type = 'OVERPAYMENT', amount, 0)) as overpayment_from_client_balance_
+
+    from {{ ref('client_balance_transactions') }}
+    where
+        type in ('OVERPAYMENT', 'PAYMENT')
+        and cancelled_at is null
+    group by all
+),
+
+paygroup_organization as (
+    select distinct organization_id
+    from {{ ref('fact_admin_tags') }}
+    where tag_name = 'pay group customer'
+),
+
+child_invoice_total_amount as (
+    select
+        parent_invoice_id as invoice_id,
+        sum(amount) as sum_child_invoice_amount,
+        sum(amount_usd) as sum_child_invoice_amount_usd
+    from
+        {{ ref('base_invoices') }}
+    where
+        is_parent_invoice = false
+        and status in ('paid', 'refunded', 'cancelled', 'skipped', 'processing', 'processed')
+    group by 1
+),
+
+fact_invoices as (
+    select
+        i.invoice_id,
+        i.invoice_oid,
+        i.client_profile_id,
+        i.organization_id,
+        i.payment_method,
+        i.status,
+        i.type,
+        i.currency,
+        i.payment_currency,
+        i.amount,
+        i.amount_usd,
+        i.payment_amount,
+        i.payment_amount_usd,
+        i.issued_at,
+        i.paid_at,
+        i.money_received_at,
+        i.is_parent_invoice,
+        i.shield_msa_invoice_id,
+
+        i.payment_amount_usd / nullif(i.payment_amount, 0) as invoice_fx_rate,
+        i.deel_fee,
+        i.deel_fee * invoice_fx_rate as deel_fee_usd,
+        i.fee_credit_applied,
+        i.fee_credit_applied * invoice_fx_rate as fee_credit_applied_usd,
+        abs(coalesce(bc.payment_from_client_balance_usd_, 0)) as payment_from_client_balance_usd,
+        abs(coalesce(bc.payment_from_client_balance_, 0)) as payment_from_client_balance,
+        abs(coalesce(bc.overpayment_from_client_balance_usd_, 0)) * -1 as overpayment_from_client_balance_usd,
+        abs(coalesce(bc.overpayment_from_client_balance_, 0)) * -1 as overpayment_from_client_balance,
+        i.payment_amount - (i.fee_credit_applied + payment_from_client_balance + overpayment_from_client_balance) as net_payment_amount,
+        i.payment_amount_usd
+        - (fee_credit_applied_usd + payment_from_client_balance_usd + overpayment_from_client_balance_usd) as net_payment_amount_usd,
+        ob.outstanding_balance_payment,
+        ob.outstanding_balance_payment_usd,
+        case
+            when i.organization_id in (5230, 72564, 3536) then 'deel_internal'
+            when pg.organization_id is not null then 'pay_group'
+            else 'deel_external'
+        end as deel_organization_type,
+        ci.sum_child_invoice_amount,
+        ci.sum_child_invoice_amount_usd
+
+    from {{ ref('base_invoices') }} as i
+        left join base_client_balance_transactions as bc
+            on i.invoice_id = bc.invoice_id
+        left join base_outstanding_balance as ob
+            on i.invoice_id = ob.invoice_id
+        left join paygroup_organization as pg
+            on i.organization_id = pg.organization_id
+        left join child_invoice_total_amount as ci
+            on i.invoice_id = ci.invoice_id
+
+    where
+        (i.is_parent_invoice = true or (i.is_parent_invoice = false and i.parent_invoice_id is null))
+        and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+        and i.status in ('paid', 'processing')
+),
+
+fx_shield_revenue_usd as (
+    select
+        fi.parent_invoice_id as internal_msa_parent_invoice_id,
+        date_trunc(month, i.paid_at) as shield_invoice_paid_at,
+        sum(revenue.fintech_revenue_usd) as fintech_fx_shield_revenue_usd
+
+    from fact_invoices as i
+        left join aggregated_payin_revenue as revenue
+            on i.invoice_id = revenue.parent_invoice_id
+        left join {{ ref('fact_invoices') }} as fi
+            on i.shield_msa_invoice_id = fi.invoice_id
+    where
+        i.payment_method in ('internal')
+        and revenue.fintech_revenue is not null
+    group by all
+),
+
+tms_reconciliations_invoices as (
+    select
+        rec_inv.deel_platform_id,
+        rec_inv.invoice_id,
+        rec_inv.deel_platform_type,
+        array_agg(rec_inv.provider) within group (order by rec_inv.direction asc, rec_inv.reconciled_at desc)[0]::string as provider,
+        sum(rec_inv.transaction_amount) as net_tms_cashin,
+        sum(rec_inv.transaction_usd_amount) as net_tms_cashin_usd,
+        sum(iff(rec_inv.direction = 'INCOMING', rec_inv.transaction_amount, 0)) as tms_cashin,
+        sum(iff(rec_inv.direction = 'INCOMING', rec_inv.transaction_usd_amount, 0)) as tms_cashin_usd,
+        sum(iff(rec_inv.direction = 'OUTGOING', rec_inv.transaction_amount, 0)) as tms_cashout,
+        sum(iff(rec_inv.direction = 'OUTGOING', rec_inv.transaction_usd_amount, 0)) as tms_cashout_usd,
+        sum(rec_inv.transactions_fees) as tms_fees,
+        sum(rec_inv.invoice_payment_amount) as invoice_payment_amount,
+        array_agg(rec_inv.financial_account_id) within group (order by rec_inv.direction asc, rec_inv.reconciled_at desc)[0]::string
+            as financial_account_id,
+        count(distinct rec_inv.financial_account_id) as count_financial_accounts,
+        sum(iff(rec_inv.direction = 'OUTGOING', 1, 0)) > 0 as has_outgoing_tms_transaction,
+        count(distinct rec_inv.transaction_currency) as count_currency,
+        avg(i.net_payment_amount) as net_payment_amount,
+        avg(i.net_payment_amount_usd) as net_payment_amount_usd
+
+    from {{ ref('int_reconciliation_invoices') }} as rec_inv
+        left join {{ ref('dim_treasury_account') }} as treasury_account
+            on rec_inv.financial_account_id = treasury_account.financial_account_id
+        left join fact_invoices as i
+            on rec_inv.invoice_id = i.invoice_id
+
+    group by all
+    having count_currency = 1
+
+    union all
+
+    /*
+    there are cases where one invoice is paid with many transactions with different accounts with different currencies.
+    For cases with different currencies, we'll convert the transaction_amount (local currency) to USD
+     */
+    select
+        rec_inv.deel_platform_id,
+        rec_inv.invoice_id,
+        rec_inv.deel_platform_type,
+        array_agg(rec_inv.provider) within group (order by rec_inv.direction asc, rec_inv.reconciled_at desc)[0]::string as provider,
+        sum(rec_inv.transaction_usd_amount) as net_tms_cashin,
+        sum(rec_inv.transaction_usd_amount) as net_tms_cashin_usd,
+        sum(iff(rec_inv.direction = 'INCOMING', rec_inv.transaction_usd_amount, 0)) as tms_cashin,
+        sum(iff(rec_inv.direction = 'INCOMING', rec_inv.transaction_usd_amount, 0)) as tms_cashin_usd,
+        sum(iff(rec_inv.direction = 'OUTGOING', rec_inv.transaction_usd_amount, 0)) as tms_cashout,
+        sum(iff(rec_inv.direction = 'OUTGOING', rec_inv.transaction_usd_amount, 0)) as tms_cashout_usd,
+        sum(rec_inv.transactions_fees_usd) as tms_fees,
+        sum(iff(rec_inv.direction = 'INCOMING', rec_inv.invoice_payment_amount_usd, 0)) as invoice_payment_amount,
+        array_agg(rec_inv.financial_account_id) within group (order by rec_inv.direction asc, rec_inv.reconciled_at desc)[0]::string
+            as financial_account_id,
+        count(distinct rec_inv.financial_account_id) as count_financial_accounts,
+        sum(iff(rec_inv.direction = 'OUTGOING', 1, 0)) > 0 as has_outgoing_tms_transaction,
+        count(distinct rec_inv.transaction_currency) as count_currency,
+        avg(i.net_payment_amount_usd) as net_payment_amount,
+        avg(i.net_payment_amount_usd) as net_payment_amount_usd
+
+    from {{ ref('int_reconciliation_invoices') }} as rec_inv
+        left join {{ ref('dim_treasury_account') }} as treasury_account
+            on rec_inv.financial_account_id = treasury_account.financial_account_id
+        left join fact_invoices as i
+            on rec_inv.invoice_id = i.invoice_id
+    group by all
+    having count_currency > 1
+),
+
+reconciliation_invoices_agg as (
+    select
+        invoice_id,
+        count(distinct reconciliation_id) as total_reconciliations,
+        count(distinct reconciliation_id) > 1 as has_invoice_more_than_1_reconciliation,
+        count(distinct deel_platform_type) as count_deel_platform_type,
+        array_agg(reconciliation_id) within group (order by direction asc, reconciled_at desc)[0]::string as reconciliation_id,
+        array_agg(netsuite_journal_entry_id) within group (order by direction asc, reconciled_at desc)[0]::string as netsuite_journal_entry_id,
+        array_agg(financial_transaction_id) within group (order by direction asc, reconciled_at desc)[0]::string as financial_transaction_id,
+        array_agg(reconciled_at) within group (order by direction asc, reconciled_at desc)[0]::string as reconciled_at
+
+    from {{ ref('int_reconciliation_invoices') }}
+    where invoice_id is not null
+    group by 1
+),
+
+tms_base_table as (
+    select
+        tmt.invoice_id,
+        tmt.financial_account_id,
+        tmt.invoice_payment_amount,
+        tmt.deel_platform_type,
+        tmt.count_currency,
+        tmt.provider,
+        tmt.count_financial_accounts,
+        tmt.has_outgoing_tms_transaction,
+        tmt.tms_cashin,
+        tmt.tms_cashin_usd,
+        tmt.tms_cashout,
+        tmt.tms_cashout_usd,
+        tmt.net_payment_amount,
+        tmt.net_payment_amount_usd,
+        sum(tmt.net_payment_amount) over (partition by tmt.deel_platform_id, tmt.deel_platform_type) as total_invoice_payment_amount,
+        iff(tmt.deel_platform_type = 'InvoicePaymentTransaction', tmt.net_payment_amount / nullif(total_invoice_payment_amount, 0), 1)
+            as transaction_ratio,
+        /*
+        for reconciliations deel_platform_type = 'InvoicePaymentTransaction' it's possible for a transaction to have more than 1 invoice.
+        for these cases, it's necesssary to apply a normalization to calculate the proportion that was paid for each invoice
+        */
+        tmt.tms_fees * transaction_ratio as tms_fees,
+        tmt.net_tms_cashin * transaction_ratio as net_tms_cashin,
+        tmt.net_tms_cashin_usd * transaction_ratio as net_tms_cashin_usd,
+        ria.total_reconciliations,
+        ria.reconciliation_id,
+        ria.netsuite_journal_entry_id,
+        ria.financial_transaction_id,
+        ria.has_invoice_more_than_1_reconciliation,
+        ria.reconciled_at,
+        a.currency_code,
+        a.name
+
+    from tms_reconciliations_invoices as tmt
+        left join reconciliation_invoices_agg as ria
+            on tmt.invoice_id = ria.invoice_id
+        left join fact_invoices as i
+            on tmt.invoice_id = i.invoice_id
+        left join {{ ref('dim_treasury_account') }} as a
+            on tmt.financial_account_id = a.financial_account_id
+    where
+        tmt.invoice_id is not null
+),
+
+final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['i.invoice_id','i.client_profile_id','i.organization_id','t.financial_account_id',
+                                    't.reconciliation_id', 't.deel_platform_type']) }} as payin_id,
+        i.invoice_id,
+        i.invoice_oid,
+        i.client_profile_id,
+        i.organization_id,
+        t.financial_account_id,
+        t.financial_transaction_id,
+        t.netsuite_journal_entry_id,
+        t.reconciliation_id,
+        -- Strings
+        i.payment_method,
+        i.status,
+        i.type,
+        i.currency,
+        i.payment_currency,
+        t.name,
+        t.provider,
+        iff(t.count_currency > 1, 'USD', t.currency_code) as account_currency,
+        case
+            when t.deel_platform_type = 'Invoice' and t.total_reconciliations = 1
+                then 'one invoice one transaction'
+            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts = 1 and t.count_currency = 1
+                then 'one invoice many transactions - same account'
+            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts > 1 and t.count_currency = 1
+                then 'one invoice many transactions - same currency multiple accounts'
+            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts > 1 and t.count_currency > 1
+                then 'one invoice many transactions - multiple currencies'
+            when t.deel_platform_type = 'InvoicePaymentTransaction' and t.count_financial_accounts = 1 and t.count_currency = 1
+                then 'many invoices one transaction'
+            when
+                t.deel_platform_type = 'InvoicePaymentTransaction'
+                and t.total_reconciliations > 1
+                and t.count_financial_accounts > 1
+                and t.count_currency = 1
+                then 'many invoice many transactions - same currency multiple accounts'
+            when t.deel_platform_type = 'InvoicePaymentTransaction' and t.count_financial_accounts > 1 and t.count_currency > 1
+                then 'many invoices many transaction - multiple currencies'
+            when t.financial_account_id is null
+                then 'not paired tms transaction'
+        end as client_payment_invoice_type,
+        i.deel_organization_type,
+        -- Numerics
+        coalesce(
+            t.net_tms_cashin_usd / nullif(t.net_tms_cashin, 0),
+            i.payment_amount_usd / nullif(i.payment_amount, 0)
+        ) as tms_fx_rate,
+        i.amount,
+        i.amount_usd,
+        i.payment_amount,
+        i.payment_amount_usd,
+        i.deel_fee,
+        i.deel_fee_usd,
+        i.sum_child_invoice_amount,
+        i.sum_child_invoice_amount_usd,
+        r.fx_payin_spread,
+        round(r.fx_payin_spread_usd, 2) as fx_payin_spread_usd,
+        r.payin_provider_fixed_revenue,
+        round(r.payin_provider_fixed_revenue_usd, 2) as payin_provider_fixed_revenue_usd,
+        r.provider_variable_revenue,
+        r.provider_variable_revenue_usd,
+        r.payment_fees_revenue,
+        r.payment_fees_revenue_usd,
+        r.late_payment_fee_revenue,
+        r.late_payment_fee_revenue_usd,
+        r.shield_revenue,
+        r.shield_revenue_usd,
+        r.fintech_revenue,
+        r.fintech_revenue_usd,
+        sr.fintech_fx_shield_revenue_usd,
+        r.service_fees_revenue,
+        r.service_fees_revenue_usd,
+        round((i.payment_amount - i.amount - i.deel_fee - (coalesce(r.fintech_revenue, 0) - coalesce(r.late_payment_fee_revenue, 0))), 2)
+            as fintech_revenue_reconciliation,
+        round(
+            (
+                i.payment_amount_usd
+                - i.amount_usd
+                - i.deel_fee_usd
+                - (coalesce(r.fintech_revenue_usd, 0) - coalesce(r.late_payment_fee_revenue_usd, 0))
+            ),
+            2
+        )
+            as fintech_revenue_reconciliation_usd,
+        i.payment_from_client_balance_usd,
+        i.payment_from_client_balance,
+        i.overpayment_from_client_balance_usd,
+        i.overpayment_from_client_balance,
+        i.fee_credit_applied,
+        i.fee_credit_applied_usd,
+        i.net_payment_amount,
+        i.net_payment_amount_usd,
+        t.tms_fees,
+        t.tms_fees * tms_fx_rate as tms_fees_usd,
+        t.net_tms_cashin,
+        t.net_tms_cashin_usd,
+        t.tms_cashin,
+        t.tms_cashin_usd,
+        t.tms_cashout,
+        t.tms_cashout_usd,
+        i.outstanding_balance_payment,
+        i.outstanding_balance_payment_usd,
+        (coalesce(r.fintech_revenue, 0) - coalesce(t.tms_fees, 0)) as fintech_margin,
+        (coalesce(r.fintech_revenue_usd, 0) - (coalesce(t.tms_fees, 0) * tms_fx_rate)) as fintech_margin_usd,
+        case
+            when
+                (
+                    t.count_currency > 1
+                    or iff(t.currency_code = i.payment_currency, true, false) = false
+                )
+                and t.currency_code is not null --iff is not paired, calculate the cost reconciliation in LC
+                then
+                    round(
+                        coalesce(i.net_payment_amount_usd, 0)
+                        - coalesce(t.net_tms_cashin_usd, 0)
+                        - coalesce(tms_fees_usd, 0)
+                        - coalesce(i.outstanding_balance_payment_usd, 0),
+                        2
+                    )
+            else
+                round(
+                    coalesce(i.net_payment_amount, 0)
+                    - coalesce(t.net_tms_cashin, 0)
+                    - coalesce(t.tms_fees, 0)
+                    - coalesce(i.outstanding_balance_payment, 0),
+                    2
+                )
+        end as fintech_cost_reconciliation,
+        round(fintech_cost_reconciliation * tms_fx_rate, 2) as fintech_cost_reconciliation_usd,
+        -- Booleans
+        i.is_parent_invoice,
+        t.has_invoice_more_than_1_reconciliation,
+        t.has_outgoing_tms_transaction,
+        iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,
+        iff(t.currency_code = i.payment_currency, true, false) as is_currency_consistent,
+        iff(i.is_parent_invoice = true, coalesce(abs(i.sum_child_invoice_amount_usd - i.amount_usd) < 1, false), true)
+            as is_parent_child_amount_consistent,
+        -- Timestamps
+        i.issued_at,
+        i.paid_at,
+        sr.shield_invoice_paid_at,
+        t.reconciled_at,
+        i.money_received_at
+
+    from
+        fact_invoices as i
+        left join aggregated_payin_revenue as r
+            on i.invoice_id = r.parent_invoice_id
+        left join tms_base_table as t
+            on i.invoice_id = t.invoice_id
+        left join fx_shield_revenue_usd as sr
+            on i.invoice_id = sr.internal_msa_parent_invoice_id
+
+    where
+        i.payment_method not in ('internal')
+)
+
+select
+    -- IDs
+    payin_id,
+    invoice_id,
+    invoice_oid,
+    client_profile_id,
+    organization_id,
+    financial_account_id,
+    financial_transaction_id,
+    netsuite_journal_entry_id,
+    reconciliation_id,
+    -- Strings
+    payment_method,
+    status,
+    type,
+    currency,
+    payment_currency,
+    provider,
+    name,
+    account_currency,
+    client_payment_invoice_type,
+    case
+        when is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 and coalesce(payment_from_client_balance, 0) = 0 then 'unpaid'
+        when abs(fintech_cost_reconciliation_usd) <= 2 then 'fully paid'
+        when fintech_cost_reconciliation_usd > 10 then 'major underpaid'
+        when fintech_cost_reconciliation_usd > 2 then 'underpaid'
+        when fintech_cost_reconciliation_usd < -2 then 'overpaid'
+    end as fintech_invoice_payment_status,
+    case
+        when
+            is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 and coalesce(payment_from_client_balance, 0) = 0
+            then '1. unpaid'
+        when abs(fintech_cost_reconciliation_usd) <= 2 then '2. fully paid'
+        when fintech_cost_reconciliation_usd >= 4.9 and fintech_cost_reconciliation_usd <= 5.1 then '3.1.1 underpaid_5_usd'
+        when fintech_cost_reconciliation_usd >= 9.9 and fintech_cost_reconciliation_usd <= 10.1 then '3.1.2 underpaid_10_usd'
+        when fintech_cost_reconciliation_usd >= 20.9 and fintech_cost_reconciliation_usd <= 20.1 then '3.1.3 underpaid_20_usd'
+        when fintech_cost_reconciliation_usd >= 24.9 and fintech_cost_reconciliation_usd <= 25.1 then '3.1.4 underpaid_25_usd'
+        when fintech_cost_reconciliation_usd >= 29.9 and fintech_cost_reconciliation_usd <= 30.1 then '3.1.5 underpaid_30_usd'
+        when fintech_cost_reconciliation_usd >= 1000 then '3.4 underpaid_1000_above'
+        when fintech_cost_reconciliation_usd >= 100 then '3.3 underpaid_100_1000'
+        when fintech_cost_reconciliation_usd >= 50 then '3.2 underpaid_50_100'
+        when fintech_cost_reconciliation_usd >= 2 then '3.1 underpaid_2_50'
+        when fintech_cost_reconciliation_usd <= -2 and abs(fintech_cost_reconciliation_usd + tms_fees_usd) < 1 then '4.4 overpaid_tms_fee'
+        when fintech_cost_reconciliation_usd <= -1000 then '4.3 overpaid_1000_above'
+        when fintech_cost_reconciliation_usd <= -50 then '4.2 overpaid_50_1000'
+        when fintech_cost_reconciliation_usd <= -2 then '4.1 overpaid_2_50'
+    end as fintech_invoice_payment_sub_status,
+    deel_organization_type,
+    -- Numerics
+    amount,
+    amount_usd,
+    payment_amount,
+    payment_amount_usd,
+    deel_fee,
+    deel_fee_usd,
+    sum_child_invoice_amount,
+    sum_child_invoice_amount_usd,
+    fx_payin_spread,
+    fx_payin_spread_usd,
+    payin_provider_fixed_revenue,
+    payin_provider_fixed_revenue_usd,
+    provider_variable_revenue,
+    provider_variable_revenue_usd,
+    payment_fees_revenue,
+    payment_fees_revenue_usd,
+    late_payment_fee_revenue,
+    late_payment_fee_revenue_usd,
+    shield_revenue,
+    shield_revenue_usd,
+    fintech_revenue,
+    fintech_revenue_usd,
+    fintech_fx_shield_revenue_usd,
+    service_fees_revenue,
+    service_fees_revenue_usd,
+    fintech_revenue_reconciliation,
+    fintech_revenue_reconciliation_usd,
+    payment_from_client_balance,
+    payment_from_client_balance_usd,
+    overpayment_from_client_balance,
+    overpayment_from_client_balance_usd,
+    fee_credit_applied,
+    fee_credit_applied_usd,
+    net_payment_amount,
+    net_payment_amount_usd,
+    tms_fees,
+    tms_fees_usd,
+    tms_cashin,
+    tms_cashin_usd,
+    tms_cashout,
+    tms_cashout_usd,
+    net_tms_cashin,
+    net_tms_cashin_usd,
+    outstanding_balance_payment,
+    outstanding_balance_payment_usd,
+    fintech_cost_reconciliation,
+    fintech_cost_reconciliation_usd,
+    fintech_margin,
+    fintech_margin_usd,
+    -- Booleans
+    is_parent_invoice,
+    has_invoice_more_than_1_reconciliation,
+    has_outgoing_tms_transaction,
+    is_paired_tms_transaction,
+    is_currency_consistent,
+    is_parent_child_amount_consistent,
+    -- Timestamps
+    issued_at,
+    paid_at,
+    shield_invoice_paid_at,
+    reconciled_at,
+    money_received_at
+from final

@@ -55,7 +55,7 @@ channel_mappings as (
                 when {{ row[2] }} then {{ row[0] }}
                 {% if not loop.last %}
                 {% else %}
-                else via_channel
+                    else via_channel
                 {% endif %}
             {% endfor %}
         end as via_channel,
@@ -64,14 +64,14 @@ channel_mappings as (
                 when {{ row[2] }} then {{ row[1] }}
                 {% if not loop.last %}
                 {% else %}
-                else via_channel
+                    else via_channel
                 {% endif %}
             {% endfor %}
         end as via_channel_category
     from
         tickets
-    left join tickets_tags
-        on tickets.id = tickets_tags.ticket_id
+        left join tickets_tags
+            on tickets.id = tickets_tags.ticket_id
 
 ),
 
@@ -139,6 +139,9 @@ final as (
             as custom_agent_csat_score,
         tic.custom_deel_cs_csat_score,
         tic.custom_agent_empathy_score,
+        tic.custom_csat_answer_1 as csat_answer1,
+        tic.custom_csat_answer_2 as csat_answer2,
+        tic.custom_csat_additional_feedback as csat_additional_feedback,
         tic.custom_domain,
         tic.custom_product_team,
         tic.custom_internal_help_reason,
@@ -190,7 +193,7 @@ final as (
         case
             {% for row in results_mapping_ops_programs %}
                 when {{ row[1] }} then {{ row[0] }}
-                {% else %}
+            {% else %}
                 null
             {% endfor %}
         end as core_ops_program,
@@ -203,6 +206,11 @@ final as (
         tic.custom_please_choose_the_stakeholder as choose_the_stakeholder,
         tic.custom_ai_sentiment as ai_sentiment,
         tic.custom_ai_sentiment_reasoning as ai_sentiment_reasoning,
+        tic.custom_ai_summary as ai_summary,
+        tic.custom_reason_for_fast_lane as reason_for_fast_lane,
+        nullif(tic.custom_vensure_issue_reporter_name_and_department, '') as vensure_issue_reporter_name_and_department,
+        nullif(tic.custom_vensure_escalation_topic, '') as vensure_escalation_topic,
+        nullif(tic.custom_vensure_issue_urgency, '') as vensure_issue_urgency,
         iff(tic.custom_is_this_a_long_process_ = false, null, tic.custom_long_process) as manual_long_process_category,
 
         -- Numerics
@@ -232,8 +240,8 @@ final as (
         -- Semi-structured data
 
     from tickets as tic
-    left join channel_mappings as b
-        on tic.id = b.id
+        left join channel_mappings as b
+            on tic.id = b.id
 
 )
 

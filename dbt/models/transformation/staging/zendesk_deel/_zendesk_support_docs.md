@@ -509,11 +509,6 @@ Shows the custom dropdown value index in the Ticket - Tickets can have multiple 
 
 
 
-
-
-
-
-
 # stg_zendesk_support_deel__tickets_field_history
 
 {% docs zendesk_support_deel_tickets_field_history__field_name %} 
@@ -524,11 +519,17 @@ Shows the name for the updated field
 Timestamp for the moment the update happened
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets_field_history__is_update_active %} 
+Boolean indicating if this field update is still active
+{% enddocs %}
 
+{% docs zendesk_support_deel_tickets_field_history___fivetran_synced %} 
+Timestamp for the moment the fivetran sync happened
+{% enddocs %}
 
-
-
-
+{% docs zendesk_support_deel_tickets_field_history__user_id %} 
+Unique identifier of the user that triggered the change
+{% enddocs %}
 
 
 # stg_zendesk_support_deel__tickets_field_option
@@ -548,12 +549,6 @@ Shows the value option - how it shows in Database
 {% docs zendesk_support_deel_tickets_field_option__ticket_custom_field_id %} 
 Related custom field id to this option field
 {% enddocs %}
-
-
-
-
-
-
 
 # stg_zendesk_support_deel__tickets_field_profile_type
 
@@ -1372,6 +1367,18 @@ CSAT internal score
 CSAT empathy score
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__csat_answer1 %} 
+Captures the CSAT first answer related to the main driver for the score.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__csat_answer2 %} 
+Captures the CSAT second answer related to the main driver for the score.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__csat_additional_feedback %} 
+CSAT freetext additional feedback.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__custom_manager_involved %} 
 HRX Form to flag if Manager was Involved
 {% enddocs %}
@@ -1420,6 +1427,26 @@ AI assigns a sentiment to the customer messages in the conversation
 AI assigns a reason for the sentiment it assigned to the customer messages in the conversation
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__ai_summary%} 
+AI summary of the overall ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__reason_for_fast_lane%} 
+Custom Reason to request Support Fast Lane help
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__ai_sentiment_comment_count%} 
 Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. 
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__vensure_issue_reporter_name_and_department%} 
+Vensure Form Customfield to identify Reporter & Department
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__vensure_escalation_topic%} 
+Vensure Form Customfield to identify escalation topic
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__vensure_issue_urgency%} 
+Vensure Form Customfield to identify issue urgency
 {% enddocs %}

@@ -281,6 +281,18 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_agent_empathy_score") }}
 
+      - name: csat_answer1
+        description: |
+          {{ doc("zendesk_support_deel_tickets__csat_answer1") }}
+
+      - name: csat_answer2
+        description: |
+          {{ doc("zendesk_support_deel_tickets__csat_answer2") }}
+
+      - name: csat_additional_feedback
+        description: |
+          {{ doc("zendesk_support_deel_tickets__csat_additional_feedback") }}
+
       - name: custom_manager_involved
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_manager_involved") }}
@@ -325,6 +337,26 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__ai_sentiment_reasoning") }}
 
+      - name: ai_summary
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ai_summary") }}
+
+      - name: reason_for_fast_lane
+        description: |
+          {{ doc("zendesk_support_deel_tickets__reason_for_fast_lane") }}
+
       - name: ai_sentiment_comment_count
         description: |
           {{ doc("zendesk_support_deel_tickets__ai_sentiment_comment_count") }}
+
+      - name: vensure_issue_reporter_name_and_department
+        description: |
+          {{ doc("zendesk_support_deel_tickets__vensure_issue_reporter_name_and_department") }}
+
+      - name: vensure_escalation_topic
+        description: |
+          {{ doc("zendesk_support_deel_tickets__vensure_escalation_topic") }}
+
+      - name: vensure_issue_urgency
+        description: |
+          {{ doc("zendesk_support_deel_tickets__vensure_issue_urgency") }}

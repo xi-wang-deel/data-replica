@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: first_contract_type_per_organization
+    description: |
+      Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      Aggregated table for when is the first time an organization creates a contract for each aggregated contract type
+
+    columns:
+      - name: organization_id
+        description: "Unique identifier of each row"
+        tests:
+          - unique
+          - not_null
+
+      - name: gp_activated_at
+        description: "The first date a gp_client_agreement contract was created for the company"
+
+      - name: gp_first_contract_at
+        description: "The first date a global_payroll contract was created for the company"
+
+      - name: hris_first_contract_at
+        description: "The first date a hris_service_agreement or hris_direct_employee contract was created for the company"
+
+      - name: eor_first_contract_at
+        description: "The first date a eor, eor_one_off_management_fee or eor_management_fee contract was created for the company"
+
+      - name: eor_first_contract_at
+        description: "The first date a individual contractor contract was created for the company"

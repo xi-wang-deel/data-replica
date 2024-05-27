@@ -82,6 +82,13 @@ view: golden_deel {
     description: "CSM name"
   }
 
+  dimension: csm_journey {
+    type: string
+    group_label: "Organization details"
+    sql: ${TABLE}.csm_journey ;;
+    description: "The account's csm journey which is a filter between Escalations Only / CSM Owned accounts"
+  }
+
   dimension: is_organization_churned {
     type: yesno
     group_label: "Organization details"
@@ -713,6 +720,22 @@ view: golden_deel {
     description: "Number of active SSO integrations"
   }
 
+  dimension: count_active_equity_integrations {
+    type: number
+    label: "Count active equity integrations"
+    group_label: "Integrations"
+    sql: ${TABLE}.count_active_equity_integrations ;;
+    description: "Number of active equity integrations"
+  }
+
+  dimension: count_active_time_tracking_integrations {
+    type: number
+    label: "Count active time tracking integrations"
+    group_label: "Integrations"
+    sql: ${TABLE}.count_active_time_tracking_integrations ;;
+    description: "Number of active time tracking integrations"
+  }
+
   dimension: total_active_workflows_per_org {
     type: number
     label: "Total active workflows per org"
@@ -974,6 +997,20 @@ view: golden_deel {
     group_label: "Points - integrations"
     sql:  ${TABLE}.points_integration_sso ;;
     description: "1 point per Org if SSO integration is active (no matter how many unique integrations)."
+  }
+
+  dimension: points_integration_equity {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_equity ;;
+    description: "1 point per Org if Equity integration is active (no matter how many unique integrations)."
+  }
+
+  dimension: points_integration_time_tracking {
+    type: number
+    group_label: "Points - integrations"
+    sql:  ${TABLE}.points_integration_time_tracking ;;
+    description: "1 point per Org if Time tracking integration is active (no matter how many unique integrations)."
   }
 
   dimension: points_integration_api {

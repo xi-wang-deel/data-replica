@@ -57,11 +57,14 @@ time_off_request_data as (
 
 time_off_request_approved_data as (
     select
-        organization_id,
-        date_trunc(day, approved_at) as request_approved_date
-    from {{ ref('time_off_requests') }}
-    where status in ('USED', 'APPROVED')
-    qualify row_number() over (partition by organization_id order by created_at asc) = 1
+        tor.organization_id,
+        date_trunc(day, tor.approved_at) as request_approved_date
+    from {{ ref('time_off_requests') }} as tor
+        inner join setup_data as sd on tor.organization_id = sd.organization_id
+    where
+        tor.status in ('USED', 'APPROVED')
+        and tor.approved_at >= sd.snapshot_date
+    qualify row_number() over (partition by tor.organization_id order by tor.created_at asc) = 1
 ),
 
 workflow_data as (
@@ -88,12 +91,32 @@ current_workers as (
     qualify row_number() over (partition by organization_id order by snapshot_date desc) = 1
 ),
 
-habit_moment as (
+pre_habit as (
     select
         organization_id,
-        min(snapshot_date) as habit_date
-    from {{ ref('deel_hr_usage') }}
-    where active_count >= 3
+        date,
+        sum(
+            count_time_offs + count_custom_data_reports
+            + count_custom_fields + count_dashboards + count_direct_employees_offboarded + count_direct_employees_onboarded
+            + count_mass_edits + count_org_chart + count_workflows_used
+        ) over (partition by organization_id order by date rows between 30 preceding and current row) as rolling_30_day_count
+    from {{ ref('int_organization_deelhr_daily') }}
+    where
+        business_unit = 'hris'
+        and organization_id != 'no_organization_attributed'
+        and date >= '2023-01-01'
+),
+
+habit_moment as (
+    select
+        ph.organization_id,
+        min(ph.date) as habit_date
+    from pre_habit as ph
+        inner join time_off_request_approved_data as torad
+            on ph.organization_id = torad.organization_id
+    where
+        ph.rolling_30_day_count >= 5
+        and ph.date >= torad.request_approved_date
     group by 1
 ),
 
@@ -141,6 +164,7 @@ new_existing_client_flag as (
         aca.organization_id,
         min(case when aca.contract_type_group != 'hris' then aca.activated_at end) as first_activated_contracts_non_hr_direct_employee
     from {{ ref('int_all_contracts_activity') }} as aca
+    where aca.is_active = true
     group by 1
 ),
 

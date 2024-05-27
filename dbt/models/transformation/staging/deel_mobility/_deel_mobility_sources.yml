@@ -92,4 +92,6 @@ sources:
         identifier: country_requirement_processes
       - name: country_requirements
         identifier: country_requirements
+      - name: document_reviews_ai
+      - name: document_reviews_ai_attempt
 

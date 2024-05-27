@@ -32,11 +32,6 @@ view: withdrawal_notifications {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: data {
-    type: string
-    sql: ${TABLE}."DATA" ;;
-  }
-
   dimension: external_ref {
     type: string
     sql: ${TABLE}."EXTERNAL_REF" ;;

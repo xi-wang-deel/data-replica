@@ -41,7 +41,8 @@ view: +sales_activities_daily {
     label: "$ MRR Pipeline Expected to Close"
     type: number
     sql: ${eor_mrr_pipeline_expected_to_close} + ${gp_mrr_pipeline_expected_to_close} + ${ic_mrr_pipeline_expected_to_close} + ${peo_mrr_pipeline_expected_to_close}
-    + ${shield_mrr_pipeline_expected_to_close} + ${us_payroll_mrr_pipeline_expected_to_close} ;;
+    + ${shd_mrr_pipeline_expected_to_close} + ${usp_mrr_pipeline_expected_to_close} + ${dhr_mrr_pipeline_expected_to_close} + ${eng_mrr_pipeline_expected_to_close}
+    + ${mob_mrr_pipeline_expected_to_close} ;;
     value_format_name: usd_0
   }
 
@@ -50,7 +51,8 @@ view: +sales_activities_daily {
     label: "$ MRR Pipeline Not Yet Closed"
     type: number
     sql: ${eor_mrr_pipeline_not_closed} + ${gp_mrr_pipeline_not_closed} + ${ic_mrr_pipeline_not_closed} + ${peo_mrr_pipeline_not_closed}
-      + ${shield_mrr_pipeline_not_closed} + ${us_payroll_mrr_pipeline_not_closed} ;;
+      + ${shd_mrr_pipeline_not_closed} + ${usp_mrr_pipeline_not_closed} + ${dhr_mrr_pipeline_not_closed}
+      + ${eng_mrr_pipeline_not_closed} + ${mob_mrr_pipeline_not_closed};;
     value_format_name: usd_0
   }
 

@@ -285,19 +285,32 @@ view: dim_eor_contracts {
 
   dimension: employee_legal_name {
     type: string
-    sql: ${TABLE}.employee_legal_name ;;
+    sql:
+      case
+        when ${organization_id} = '3536' then sha2(${TABLE}.employee_legal_name, 224)
+        else ${TABLE}.employee_legal_name
+      end ;;
     description: ""
   }
 
   dimension: employee_email {
     type: string
-    sql: ${TABLE}.employee_email ;;
+    sql:
+      case
+         when ${organization_id} = '3536' then sha2(${TABLE}.employee_email, 224)
+        else ${TABLE}.employee_email
+      end
+     ;;
     description: ""
   }
 
   dimension: employee_address {
     type: string
-    sql: ${TABLE}.employee_address ;;
+    sql:
+      case
+         when ${organization_id} = '3536' then sha2(${TABLE}.employee_address, 224)
+        else ${TABLE}.employee_address
+      end  ;;
     description: ""
   }
 
@@ -416,6 +429,12 @@ view: dim_eor_contracts {
     type: string
     sql: ${TABLE}.step_signing_bonus ;;
     description: ""
+  }
+
+  dimension: step_verify_your_identity {
+    type: string
+    sql: ${TABLE}.step_verify_your_identity ;;
+    description: "Identity verification step in the onboarding process"
   }
 
   dimension: proof_of_work_status {
@@ -632,6 +651,18 @@ view: dim_eor_contracts {
     type: number
     sql: ${TABLE}.redline_request_count ;;
     description: ""
+  }
+
+  dimension: total_monthly_allowance {
+    type: number
+    sql: ${TABLE}.total_monthly_allowance ;;
+    description: "Total recurring monthly allowance received in contract currency."
+  }
+
+  dimension: total_non_recurring_allowance {
+    type: number
+    sql: ${TABLE}.total_non_recurring_allowance ;;
+    description: "Total non-recurring (one-off) allowance ever received in contract currency."
   }
 
   dimension: is_internal {
@@ -1604,13 +1635,21 @@ view: dim_eor_contracts {
 
   dimension: sow_eor_employee_signature {
     type: string
-    sql: ${TABLE}.sow_eor_employee_signature ;;
+    sql:
+      case
+        when ${organization_id} = '3536' then sha2(${TABLE}.sow_eor_employee_signature, 224)
+        else ${TABLE}.sow_eor_employee_signature
+      end ;;
     description: ""
   }
 
   dimension: sow_employee_signature {
     type: string
-    sql: ${TABLE}.sow_employee_signature ;;
+    sql:
+      case
+        when ${organization_id} = '3536' then sha2(${TABLE}.sow_employee_signature, 224)
+        else ${TABLE}.sow_employee_signature
+      end ;;
     description: ""
   }
 
@@ -4554,6 +4593,62 @@ view: dim_eor_contracts {
     type: yesno
     description: "Boolean field to determine if contract currency for early invoice is activated."
     sql: ${TABLE}."IS_EARLY_INVOICE_IN_CONTRACT_CURRENCY" ;;
+  }
+  dimension_group: org_first_eor_contract_onboarded_at {
+    type: time
+    description: "Timestamp when the contract's organization had its first EOR contract onboarding completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."ORG_FIRST_EOR_CONTRACT_ONBOARDED_AT" ;;
+  }
+  dimension: is_org_first_eor_contract_onboarded {
+    type: yesno
+    description: "Flag indicating if the contract is its organization's first EOR contract that completed onboarding."
+    sql: ${TABLE}."IS_ORG_FIRST_EOR_CONTRACT_ONBOARDED" ;;
+  }
+  dimension_group: org_first_eor_contract_created_at {
+    type: time
+    description: "Timestamp when the contract's organization created its first EOR contract."
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."ORG_FIRST_EOR_CONTRACT_CREATED_AT" ;;
+  }
+  dimension: is_org_first_eor_contract_created {
+    type: yesno
+    description: "Flag indicating if the contract is its organization's first EOR contract created."
+    sql: ${TABLE}."IS_ORG_FIRST_EOR_CONTRACT_CREATED" ;;
+  }
+  dimension: eor_is_employee_agreement_countersign_enabled {
+    type: yesno
+    description: "Controls the automatic countersignature by Deel on the Employment Agreement docs"
+    sql: ${TABLE}."EOR_IS_EMPLOYEE_AGREEMENT_COUNTERSIGN_ENABLED" ;;
+  }
+  dimension: has_background_check {
+    type: yesno
+    description: "True if the contract is associated with a background check."
+    sql: ${TABLE}."HAS_BACKGROUND_CHECK" ;;
+  }
+  dimension: is_job_scope_and_title_from_template {
+    type: yesno
+    description: "Flag indicating if job scope was filled via a pre-existing template."
+    sql: ${TABLE}."IS_JOB_SCOPE_AND_TITLE_FROM_TEMPLATE" ;;
+  }
+  dimension: is_probable_fake_quote {
+    type: yesno
+    description: "Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate."
+    sql: ${TABLE}."IS_PROBABLE_FAKE_QUOTE" ;;
   }
 
 #}

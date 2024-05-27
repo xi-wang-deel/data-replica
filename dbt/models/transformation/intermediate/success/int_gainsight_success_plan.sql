@@ -23,6 +23,8 @@ gs_user as (
     select
         gs_user_id,
         sf_user_id,
+        gs_manager_id,
+        name,
         email as user_email
     from {{ ref('stg_gainsight_deel__user') }}
 ),
@@ -55,6 +57,13 @@ call_to_action_latest as ( -- for each success plan get the latest non completed
     qualify row_number() over (partition by success_plan_id order by due_date, cta_name) = 1
 ),
 
+countries as (
+    select
+        name,
+        alpha_2 as country_code
+    from {{ ref('dim_country') }}
+),
+
 final as (
     select
         -- IDs
@@ -62,7 +71,7 @@ final as (
         success_plan.gs_creator_id,
         success_plan.gs_owner_id,
         gs_user.sf_user_id as sf_owner_id,
-        gs_user.user_email as owner_email,
+        gs_user.gs_manager_id,
         success_plan.success_plan_type_id,
         success_plan.gs_company_id,
         gs_company.organization_id,
@@ -70,10 +79,12 @@ final as (
         success_plan.entity_id,
         success_plan.relationship_id,
         success_plan.status_id,
+        success_plan.sf_opportunity_id,
 
         -- Strings
         success_plan.success_plan_name,
         success_plan.success_plan_country,
+        countries.country_code,
         success_plan_type.picklist_name as success_plan_type,
         success_plan_status.picklist_name as success_plan_status,
         call_to_action.cta_name as current_status,
@@ -84,6 +95,10 @@ final as (
         success_plan.prm_2_email,
         success_plan.pim_1_email,
         success_plan.pim_2_email,
+        gs_user.user_email as owner_email,
+        gs_user.name as owner_name,
+        gs_manager.user_email as manager_email,
+        gs_manager.name as manager_name,
 
         -- Numbers
         success_plan.objective_closed_won,
@@ -100,8 +115,22 @@ final as (
         success_plan.employees_onboarded_shield,
         success_plan.employees_onboarded_peo,
         success_plan.employees_onboarded_usp,
+        success_plan.sales_expected_total_quantity_gp,
+        success_plan.sales_expected_total_quantity_eor,
+        success_plan.sales_expected_total_quantity_hris,
+        success_plan.sales_expected_total_quantity_ic,
+        success_plan.sales_expected_total_quantity_shield,
+        success_plan.sales_expected_total_quantity_peo,
+        success_plan.sales_expected_total_quantity_usp,
+        success_plan.sales_price_cpq_gp,
+        success_plan.sales_price_cpq_eor,
+        success_plan.sales_price_cpq_hris,
+        success_plan.sales_price_cpq_ic,
+        success_plan.sales_price_cpq_shield,
+        success_plan.sales_price_cpq_peo,
+        success_plan.sales_price_cpq_usp,
         success_plan.days_onboarding_delay,
-
+        success_plan.days_onboarding_completion,
 
         -- Booleans
         success_plan.is_created,
@@ -114,6 +143,7 @@ final as (
 
         -- Timestamps
         success_plan.start_date,
+        success_plan.actual_start_date,
         success_plan.due_date,
         success_plan.created_date,
         iff(is_cancelled = true, coalesce(ocm.onboarding_cancelled_activity_date, success_plan.closed_date), null) as cancelled_date, -- we began tracking these events at a given point, use a coalesce to backfill with closed_date
@@ -140,6 +170,10 @@ final as (
             on success_plan.gs_company_id = gs_company.gs_company_id
         left join onboarding_cancellation_milestone as ocm
             on success_plan.relationship_id = ocm.relationship_id
+        left join gs_user as gs_manager
+            on gs_user.gs_manager_id = gs_manager.gs_user_id
+        left join countries as countries
+            on success_plan.success_plan_country = countries.name
 )
 
 select *

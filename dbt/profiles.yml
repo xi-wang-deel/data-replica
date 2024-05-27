@@ -15,7 +15,7 @@ snowflake:
       client_session_keep_alive: False
       query_tag: dbt_airflow
 
-    analitics:
+    analytics:
       <<: *snowflake-common
       database: ANALYTICS
 

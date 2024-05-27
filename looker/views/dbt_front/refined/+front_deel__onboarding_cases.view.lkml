@@ -50,10 +50,10 @@ view: +front_deel__onboarding_cases {
   dimension: dynamic_timeframe_onboarding_case_opened_at {
     sql:
     case
-      when {% parameter timeframe_picker %} = 'Date' then to_char(${onboarding_case_closed_at_date})
-      when {% parameter timeframe_picker %} = 'Week' then to_char(${onboarding_case_closed_at_week})
-      when {% parameter timeframe_picker %} = 'Month' then to_char(${onboarding_case_closed_at_month})
-      when {% parameter timeframe_picker %} = 'Quarter' then to_char(${onboarding_case_closed_at_quarter})
+      when {% parameter timeframe_picker %} = 'Date' then to_char(${onboarding_case_opened_at_date})
+      when {% parameter timeframe_picker %} = 'Week' then to_char(${onboarding_case_opened_at_week})
+      when {% parameter timeframe_picker %} = 'Month' then to_char(${onboarding_case_opened_at_month})
+      when {% parameter timeframe_picker %} = 'Quarter' then to_char(${onboarding_case_opened_at_quarter})
     end ;;
     description: "Dynamic timeframe for Onboarding Case Opened At time, filtered using 'date picker' filter"
   }

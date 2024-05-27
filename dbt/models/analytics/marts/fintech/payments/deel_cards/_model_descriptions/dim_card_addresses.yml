@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: dim_card_addresses
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel Cards
+
+      Deel Card addresses
+
+    columns:
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_cards__addresses__address_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_cards__addresses__country") }}
+
+      - name: zip_code
+        description: |
+          {{ doc("stg_deel_cards__addresses__zip_code") }}
+
+      - name: address1
+        description: |
+          {{ doc("stg_deel_cards__addresses__address1") }}
+
+      - name: address2
+        description: |
+          {{ doc("stg_deel_cards__addresses__address2") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_cards__addresses__city") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_cards__addresses__state") }}

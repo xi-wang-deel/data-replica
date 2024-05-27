@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: equity_organization_agreements
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Final model of organizations agreements for eor equity service.
+
+    columns:
+      - name: unique_key
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
+
+      - name: equity_organization_agreement_id
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__equity_organization_agreement_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__file_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__public_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements_hris_profiles__hris_profile_id") }}
+
+      - name: created_as_type
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__created_as_type") }}
+
+      - name: date_of_msa
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__date_of_msa") }}
+
+      - name: exhibit_letter
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__exhibit_letter") }}
+
+      - name: price_per_eor
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__price_per_eor") }}
+
+      - name: section_number
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__section_number") }}
+
+      - name: is_equity_enabled_eor_profile
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__is_equity_enabled_eor_profile") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__status") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__created_at") }}
+
+      - name: signed_at
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__signed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements__updated_at") }}
+
+      - name: is_enabled_as_deel_grant
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__is_enabled_as_deel_grant") }}
+
+      - name: is_enabled_as_direct_grant
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__is_enabled_as_direct_grant") }}
+
+      - name: enabled_as_direct_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__enabled_as_direct_grant_date") }}
+
+      - name: disabled_as_direct_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__disabled_as_direct_grant_date") }}
+
+      - name: enabled_as_deel_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__enabled_as_deel_grant_date") }}
+
+      - name: disabled_as_deel_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__disabled_as_deel_grant_date") }}

@@ -1,0 +1,73 @@
+version: 2
+
+models:
+
+  - name: fact_paygroup_invoices
+
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Maksim Kobozev, Invoices Team
+
+      Paygroup migrated their invoices from Xero to Deel. As a crucial step in this transition, each invoice generated through Deel must be imported into Xero to generate a tax report. This model helps to streamline this shift in Paygroup's invoicing process to Deel.
+
+    columns:
+      - name: invoice_number
+        description: |
+          {{ doc("fact_paygroup_invoices__invoice_number") }}
+        tests:
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
+
+      - name: bill_to_legal_entity_name
+        description: |
+          {{ doc("fact_paygroup_invoices__bill_to_legal_entity_name") }}
+
+      - name: bill_from_legal_entity_name
+        description: |
+          {{ doc("fact_paygroup_invoices__bill_from_legal_entity_name") }}
+
+      - name: description
+        description: |
+          {{ doc("fact_paygroup_invoices__description") }}
+
+      - name: currency
+        description: |
+          {{ doc("fact_paygroup_invoices__currency") }}
+
+      - name: service_report_type
+        description: |
+          {{ doc("fact_paygroup_invoices__service_report_type") }}
+
+      - name: service_period
+        description: |
+          {{ doc("fact_paygroup_invoices__service_period") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("fact_paygroup_invoices__invoice_status") }}
+
+      - name: service_items_count
+        description: |
+          {{ doc("fact_paygroup_invoices__service_items_count") }}
+
+      - name: net_amount
+        description: |
+          {{ doc("fact_paygroup_invoices__net_amount") }}
+
+      - name: tax_amount
+        description: |
+          {{ doc("fact_paygroup_invoices__tax_amount") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("fact_paygroup_invoices__issued_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("fact_paygroup_invoices__due_date") }}

@@ -24,18 +24,6 @@ Sum of balance_diff in 2023
 Sum of balance_diff in 2024
 {% enddocs %}
 
-{% docs rpt_treasury_financial_accounts__balance_diff_2023s1 %}
-Sum of balance_diff in the first semester of 2023 
-{% enddocs %}
-
-{% docs rpt_treasury_financial_accounts__balance_diff_op_202307 %}
-Sum of balance_diff between account opening date and balance_at < '2023-07-01' 
-{% enddocs %}
-
-{% docs rpt_treasury_financial_accounts__balance_diff_op_202310 %}
-Sum of balance_diff between account opening date and balance_at < '2023-10-01'
-{% enddocs %}
-
 {% docs rpt_treasury_financial_accounts__balance_diff_op_202401 %}
 Sum of balance_diff between account opening date and balance_at < '2024-01-01'
 {% enddocs %}
@@ -132,6 +120,19 @@ Count of balances before the opening date. It should be 0.
 Count of TMS transactions before the opening date. It should be 0.
 {% enddocs %}
 
+## rpt_financial_account_missing_balances_backlog
+{% docs rpt_financial_account_missing_balances_backlog__missing_balance_backlog_id %}
+PK
+{% enddocs %}
+
+{% docs rpt_financial_account_missing_balances_backlog__is_eom %}
+boolean, is ref_date end-of-month
+{% enddocs %}
+
+{% docs rpt_financial_account_missing_balances_backlog__ref_date %}
+Reference date for how many missing balances existed in the date. 
+{% enddocs %}
+
 ## rpt_false_positive_reconciliations
 
 {% docs rpt_false_positive_reconciliations__false_positive_reconciliation_id %}
@@ -158,3 +159,152 @@ TMS usd_amount or buyer_tms_transaction_id (intercompany)
 TMS created_at or buyer_created_at (Intercompany)
 {% enddocs %}
  
+# rpt_cash_burn
+
+{% docs rpt_cash_burn__contractor_usd_amount_in %}
+""IC amount in USD in""
+{% enddocs %}
+
+{% docs rpt_cash_burn__contractor_usd_amount_out %}
+"IC usd amount out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__deposit_usd_amount_in %}
+""Deposit amount in USD in""
+{% enddocs %}
+
+{% docs rpt_cash_burn__eor_usd_amount_in %}
+""EOR amount in USD in""
+{% enddocs %}
+
+{% docs rpt_cash_burn__eor_usd_amount_out %}
+""EOR amount in USD out ""
+{% enddocs %}
+
+{% docs rpt_cash_burn__gp_usd_amount_in %}
+""GP amount USD in""
+{% enddocs %}
+
+{% docs rpt_cash_burn__gp_usd_amount_out %}
+""GP amount USD out""
+{% enddocs %}
+
+{% docs rpt_cash_burn__mobility_usd_amount_in %}
+""Mobility usd amount in""
+{% enddocs %}
+
+{% docs rpt_cash_burn__mobility_usd_amount_out %}
+""Mobility usd amount out""
+{% enddocs %}
+
+{% docs rpt_cash_burn__month %}
+"monthly date"
+{% enddocs %}
+
+{% docs rpt_cash_burn__others_usd_amount_in %}
+""other category USD in""
+{% enddocs %}
+
+{% docs rpt_cash_burn__others_usd_amount_out %}
+""other category USD out""
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_ap_usd_amount_in %}
+"aggregated monthly total for tms_ap_usd_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_ap_usd_amount_out %}
+"aggregated monthly total for tms_ap_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_bank_fee_usd_amount_out %}
+"aggregated monthly total for tms_bank_fee_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_cash_pooling_and_wise_usd_amount_in %}
+"aggregated monthly total for tms_cash_pooling_and_wise_usd_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_cash_pooling_usd_amount_out %}
+"aggregated monthly total for tms_cash_pooling_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_cashout_usd %}
+""tms total cashout usd""
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_eor_gp_ap_others_amount_in %}
+"aggregated monthly total for eor_gp_ap_others_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_eor_gp_ap_others_usd_amount_out %}
+"aggregated monthly total for eor_gp_ap_others_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_intercompany_interaccount_usd_amount_in %}
+"aggregated monthly total for intercompany_interaccount_usd_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_intercompany_usd_amount_out %}
+"aggregated monthly total for intercompany_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_investments_usd_amount_in %}
+"aggregated monthly total for investments_usd_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_investments_usd_amount_out %}
+"aggregated monthly total for investments_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_not_reconciled_usd_amount_in %}
+"aggregated monthly total for not_reconciled_usd_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_not_reconciled_usd_amount_out %}
+"aggregated monthly total for not_reconciled_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_null_deel_platform_type_usd_amount_in %}
+"aggregated monthly total for"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_null_deel_platform_type_usd_amount_out %}
+"aggregated monthly total for null_deel_platform_type_usd_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_paygroup_usd_amount_in %}
+"aggregated monthly total for paygroup_usd_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_paygroup_usd_amount_out %}
+"aggregated monthly total for paygroup_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_payroll_software_serv_usd_amount_in %}
+"aggregated monthly total for payroll_software_serv_usd_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_payroll_software_serv_usd_amount_out %}
+"aggregated monthly total for payroll_software_serv_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_refund_usd_amount_in %}
+"aggregated monthly total for refund_usd_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_refund_usd_amount_out %}
+"aggregated monthly total for efund_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_stock_option_usd_amount_in %}
+"aggregated monthly total for stock_option_usd_amount_in"
+{% enddocs %}
+
+{% docs rpt_cash_burn__tms_taxes_and_exp_usd_amount_out %}
+"aggregated monthly total for taxes_and_exp_usd_amount_out"
+{% enddocs %}
+
+{% docs rpt_cash_burn__total_cashin_usd_in %}
+"aggregated monthly total for tms total cashin USD"
+{% enddocs %}

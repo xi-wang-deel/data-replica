@@ -192,7 +192,28 @@ view: attribution {
     type: string
     sql: SPLIT_PART(${content_details}, '-', 3) ;;
   }
+
+  dimension: utm_ad_product_category {
+    view_label: "Marketing Contents"
+    label: "Ad/Content Name: Product"
+    type: string
+    sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'mobility'
+          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'ic'
+            when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'eor'
+              when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'hris'
+                when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'peo / usp'
+              when lower(replace(${utm_content},'_','-')) like any ('%compliance%','%legal%','%-lc-%','%lc-rtgall%') then 'compliance'
+            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'gp'
+          else 'general' end;;
+  }
 #}
+
+  dimension: utm_product_combo {
+    label: "UTM Product Combo"
+    type: string
+    description: "UTM campaign name and UTM ad/content name product combo. It uses product info from ad/content name if possible. If not, it uses product info from campaign name. Else general"
+    sql: case when ${utm_ad_product_category} != 'general' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
+  }
 
   dimension: lead_source_category {
     group_label: "Prospect Details"
@@ -516,6 +537,17 @@ view: attribution {
     sql: ${TABLE}."SALES_QUALIFIED_DATE";;
   }
 
+  dimension_group: qualified_meeting {
+    view_label: "Milestones"
+    description: "The date the prospect's furthest advanced opportunity had a qualified meeting, if it did"
+    type: time
+    timeframes: [day_of_week, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."QUALIFIED_MEETING_DATE";;
+  }
+
+
   dimension_group: opportunity_close {
     view_label: "Milestones"
     description: "The date when the prospect's furthest advanced opportunity was closed"
@@ -809,7 +841,7 @@ view: attribution {
 #{
   set: drill_set {
     fields: [contact_id, lead_id, opportunity_id, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
-      touched_date, marketing_qualified_date, sales_ready_date, demo_occurred_date, sales_qualified_date, opportunity_close_date,
+      touched_date, marketing_qualified_date, sales_ready_date, demo_occurred_date, qualified_meeting_date, sales_qualified_date, opportunity_close_date,
       num_downloads, num_marketing_qualified, num_sales_ready, num_demo, num_sales_qualified, num_closed_won]
   }
 #}
@@ -1139,6 +1171,16 @@ view: attribution {
     value_format_name: decimal_1
     filters: [mtd_sqo_flag: "yes"]
   }
+
+  measure: num_qualified_meetings {
+    description: "Count of Qualified Meeting Opportunities"
+    label: "# Qualified Meeting"
+    type: sum
+    sql: ${TABLE}."QUALIFIED_MEETING" * ${opportunity_multiplier} ;;
+    value_format_name: decimal_1
+    filters: [qualified_meeting_date: "-NULL"]
+  }
+
 
   measure: d_num_sales_qualified {
     label: "# SQO"

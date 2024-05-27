@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: fact_admin_tags
+    description: |
+      Owner: Penko Atanaschev
+      Admin tags product is a tag management system, where the Deel team can create and manage tags and apply then in organizations and in their employees/contractors.
+      Who can use it: only admin roles at Deel.
+      The purpose is to create a simple way to identify clients/contractor/employees with specific cases and situations In order to better manage and serve our customer base.
+    columns:
+      - name: id
+        description:
+          "The unique id of the usage of the admin tags.Every row and thus id is a new usage of the corresponding tag.
+          We dont have a test for not null as we might have tags which have not been used but are created and they will appear
+          in this table due to full outer join in the transformation table.
+          If we have multiple not used tags we will have null more than once so no unique test as well."
+
+      - name: profile_id
+        description: "The profile id on which this tag was used"
+
+      - name: contract_id
+        description: "The contract id on which the tag was used"
+
+      - name: organization_id
+        description: "The organization id on which the tag was used"
+
+      - name: creator_id
+        description: "The id of the creator of the tag"
+
+      - name: tag_assigned_at
+        description: "The timestamp of when the tag was assigned to the relevant profile, contract or organization"
+
+      - name: tag_id
+        description: "The unique tag id. Every distinct tag_id represents one unique tag"
+
+      - name: tag_name
+        description: "The corresponding distinct unique name of each tag"
+
+      - name: tag_description
+        description: "The corresponding distinct unique description of each tag"
+
+      - name: tag_created_at
+        description: "The timestamp of the creation of the tag"

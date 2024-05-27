@@ -16,13 +16,22 @@ with final as (
         icp_id,
         schedule_id,
         rate_policy_id,
+
         -- Strings
         contract_type,
         country as contract_country,
+
         -- Numerics
         hourly_rate as contract_hourly_rate,
+
+        -- Timestamps
+        _fivetran_synced,
+        created_at,
+        updated_at,
+
         -- Booleans
         is_hourly
+
     from {{ source('deel_time_tracking', 'contracts') }}
     where _fivetran_deleted = false
 )

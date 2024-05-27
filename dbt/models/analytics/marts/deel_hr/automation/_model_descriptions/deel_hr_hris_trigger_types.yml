@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: deel_hr_hris_trigger_types
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      N/A
+
+    columns:
+      - name: trigger_type_id
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: trigger_type_oid
+        description: ""
+
+      - name: description
+        description: ""
+
+      - name: trigger_display_name
+        description: ""
+
+      - name: firing_rule
+        description: ""
+
+      - name: icon
+        description: ""
+
+      - name: name
+        description: ""
+
+      - name: ordinal
+        description: ""
+
+      - name: parameter_schema
+        description: ""
+
+      - name: parameters
+        description: ""
+
+      - name: schema
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""

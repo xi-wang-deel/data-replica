@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: deel_mobility_via_stage_duration
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing the time in status for every VIA ticket from the Mobility product database.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_mobility_via_stage_duration__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__id") }}
+        tests:
+          - not_null

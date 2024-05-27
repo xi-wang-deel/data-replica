@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: deel_hr_hris_workflow_action_types
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      N/A
+
+    columns:
+      - name: workflow_action_types_id
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: workflow_action_types_oid
+        description: ""
+
+      - name: description
+        description: ""
+
+      - name: display_name
+        description: ""
+
+      - name: input_schema
+        description: ""
+
+      - name: name
+        description: ""
+
+      - name: output_schema
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""

@@ -1,0 +1,268 @@
+version: 2
+
+models:
+  - name: fact_churn_and_retention
+    description: |
+      Data Owner: CS Analytics Engineering      
+            
+      This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. We only account for SaaS revenues where a contract_id is present (unless it's a Deel Engage (soon to be renamed Deel Plugins) then contract id = -1). A row in this table represents a contract per organization per month.
+
+      In this layer of the Churn Model, we joing to external models to add insightful attributes around contracts and organizations, such as terminations and churn reasons.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_churn_and_retention__unique_key") }}
+        tests:
+          - unique
+
+      - name: analysed_month
+        description: |
+          {{ doc("int_churn_and_retention__analysed_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_churn_and_retention__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_churn_and_retention__contract_oid") }}
+
+      - name: contract_activity_type
+        description: |
+          {{ doc("int_churn_and_retention__contract_activity_type") }}
+
+      - name: is_contract_churn_final
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_churn_final") }}
+
+      - name: organization_activity_type
+        description: |
+          {{ doc("int_churn_and_retention__organization_activity_type") }}
+
+      - name: is_org_jira_client_escalated
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_jira_client_escalated") }}
+
+      - name: is_org_wework
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_wework") }}
+
+      - name: is_org_provided
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_provided") }}
+
+      - name: is_org_hofy
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_hofy") }}
+
+      - name: is_org_nda
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_nda") }}
+
+      - name: is_org_travel_insurance
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_travel_insurance") }}
+
+      - name: is_org_dpa
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_dpa") }}
+
+      - name: is_org_shield
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_shield") }}
+
+      - name: is_org_churn_final
+        description: |
+          {{ doc("int_churn_and_retention__is_org_churn_final") }}
+
+      - name: is_contract_free
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_free") }}
+
+      - name: was_migrated_to_gp
+        description: |
+          {{ doc("deel_public_eor_contracts__was_migrated_to_gp") }}
+
+      - name: is_discount_end
+        description: |
+          {{ doc("int_churn_and_retention__is_discount_end") }}
+
+      - name: contract_first_month
+        description: |
+          {{ doc("int_churn_and_retention__contract_first_month") }}
+
+      - name: contract_completed_at
+        description: |
+          {{ doc("int_churn_and_retention__contract_completed_at") }}
+
+      - name: is_contract_first_month
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_first_month") }}
+
+      - name: is_contract_saved
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_saved") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_churn_and_retention__organization_id") }}
+
+      - name: has_onboarding_assignment
+        description: |
+          {{ doc("fact_churn_and_retention__has_onboarding_assignment") }}
+
+      - name: org_first_month
+        description: |
+          {{ doc("int_churn_and_retention__org_first_month") }}
+
+      - name: is_org_first_month
+        description: |
+          {{ doc("int_churn_and_retention__is_org_first_month") }}
+
+      - name: prev_org_churn_month
+        description: |
+          {{ doc("int_churn_and_retention__prev_org_churn_month") }}
+
+      - name: churned_reason
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_reason") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_sub_reason") }}
+
+      - name: churned_addressable
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_addressable") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("int_churn_and_retention__revenue_stream") }}
+
+      - name: local_currency
+        description: |
+          {{ doc("int_churn_and_retention__local_currency") }}
+
+      - name: contracts_expected
+        description: |
+          {{ doc("int_churn_and_retention__contracts_expected") }}
+
+      - name: contracts_new
+        description: |
+          {{ doc("int_churn_and_retention__contracts_new") }}
+
+      - name: contracts_upsell
+        description: |
+          {{ doc("int_churn_and_retention__contracts_upsell") }}
+
+      - name: contracts_price_up
+        description: |
+          {{ doc("int_churn_and_retention__contracts_price_up") }}
+
+      - name: contracts_flat
+        description: |
+          {{ doc("int_churn_and_retention__contracts_flat") }}
+
+      - name: contracts_price_down
+        description: |
+          {{ doc("int_churn_and_retention__contracts_price_down") }}
+
+      - name: contracts_at_risk
+        description: |
+          {{ doc("int_churn_and_retention__contracts_at_risk") }}
+
+      - name: contracts_no_payment
+        description: |
+          {{ doc("int_churn_and_retention__contracts_no_payment") }}
+
+      - name: contracts_realized
+        description: |
+          {{ doc("int_churn_and_retention__contracts_realized") }}
+
+      - name: contracts_retained
+        description: |
+          {{ doc("int_churn_and_retention__contracts_retained") }}
+
+      - name: mrr_expected
+        description: |
+          {{ doc("int_churn_and_retention__mrr_expected") }}
+
+      - name: mrr_new
+        description: |
+          {{ doc("int_churn_and_retention__mrr_new") }}
+
+      - name: mrr_upsell
+        description: |
+          {{ doc("int_churn_and_retention__mrr_upsell") }}
+
+      - name: mrr_price_up
+        description: |
+          {{ doc("int_churn_and_retention__mrr_price_up") }}
+
+      - name: mrr_flat
+        description: |
+          {{ doc("int_churn_and_retention__mrr_flat") }}
+
+      - name: mrr_price_down
+        description: |
+          {{ doc("int_churn_and_retention__mrr_price_down") }}
+
+      - name: mrr_at_risk
+        description: |
+          {{ doc("int_churn_and_retention__mrr_at_risk") }}
+
+      - name: mrr_no_payment
+        description: |
+          {{ doc("int_churn_and_retention__mrr_no_payment") }}
+
+      - name: mrr_retained
+        description: |
+          {{ doc("int_churn_and_retention__mrr_retained") }}
+
+      - name: mrr_realized
+        description: |
+          {{ doc("int_churn_and_retention__mrr_realized") }}
+
+      - name: mrr_diff
+        description: |
+          {{ doc("int_churn_and_retention__mrr_diff") }}
+
+      - name: orgs_expected
+        description: |
+          {{ doc("int_churn_and_retention__orgs_expected") }}
+
+      - name: orgs_new
+        description: |
+          {{ doc("int_churn_and_retention__orgs_new") }}
+
+      - name: orgs_growth
+        description: |
+          {{ doc("int_churn_and_retention__orgs_growth") }}
+
+      - name: orgs_flat
+        description: |
+          {{ doc("int_churn_and_retention__orgs_flat") }}
+
+      - name: orgs_contraction
+        description: |
+          {{ doc("int_churn_and_retention__orgs_contraction") }}
+
+      - name: orgs_at_risk
+        description: |
+          {{ doc("int_churn_and_retention__orgs_at_risk") }}
+
+      - name: orgs_return
+        description: |
+          {{ doc("int_churn_and_retention__orgs_return") }}
+
+      - name: orgs_churned
+        description: |
+          {{ doc("int_churn_and_retention__orgs_churned") }}
+
+      - name: orgs_retained
+        description: |
+          {{ doc("int_churn_and_retention__orgs_retained") }}
+
+      - name: orgs_active
+        description: |
+          {{ doc("int_churn_and_retention__orgs_active") }}

@@ -1,39 +1,40 @@
 --stg_deel_revenue__revenue_streams.sql
-{{
-  config(
+
+{{ config(
     materialized = 'view',
     schema = 'deel_revenue',
-    tags = ['hourly', 'revenue']
-  )
-}}
+    tags = ['hourly']
+) }}
 
 with final as (
     select
         -- IDs
-        id as revenue_stream_id,
-        category_id as revenue_stream_category_id,
+        revenue_stream_id,
 
         -- Strings
-        name as revenue_stream,
-        general_description,
-        pricing_description,
-        bod_revenue_category as revenue_category,
+        revenue_stream,
+        description,
+        revenue_category,
+        bod_revenue_category,
+        revenue_type,
+        business_unit,
+        new_revenue_type,
+        new_revenue_stream,
 
-        -- Numerics
+        -- Numbers
+        active,
 
         -- Booleans
         is_saas,
         is_mrr,
         is_arr,
+        is_manual,
 
-        -- Timestamps
-        created_at,
-        updated_at
+        -- Dates
+        valid_from,
+        valid_to
 
-        --JSON
-
-    from {{ source('deel_revenue', 'revenue_streams') }}
-    where _fivetran_deleted = false
+    from {{ ref('revenue_streams') }}
 )
 
 select *

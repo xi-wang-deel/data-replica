@@ -1,0 +1,142 @@
+version: 2
+
+models:
+  - name: i9_sections_1
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR Team
+
+      Table contains data related to I9 section 1 in Employee Manager.
+
+    columns:
+      - name: id
+        description: "Primary key for table"
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "Contract ID - foreign key to contracts table where contract type = 'employee'."
+
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__reviewer_id") }}
+
+      - name: arn_uscis_number
+        description: "Alien Registration Number - USCIS"
+
+      - name: preparer_or_translator_zip
+        description: "ZIP of a preparer or a translator."
+
+      - name: city
+        description: "City name."
+
+      - name: us_ssn
+        description: "Social security number (US)."
+
+      - name: signature
+        description: "Signature of an employee."
+
+      - name: i94_number
+        description: "I94 number (US)."
+
+      - name: additional_document_type
+        description: "Additional document type."
+
+      - name: preparer_or_translator_address
+        description: "Address c"
+
+      - name: preparer_or_translator_city
+        description: "City of a preparer or a translator."
+
+      - name: street
+        description: "Street of an employee."
+
+      - name: rejection_reason
+        description: "I9 section 1 rejection reason."
+
+      - name: state
+        description: "State of an employee."
+
+      - name: legal_status
+        description: "Legal status of an employee."
+
+      - name: first_name
+        description: "First name of an employee."
+
+      - name: email
+        description: "Email of an employee."
+
+      - name: zip
+        description: "ZIP code of an employee."
+
+      - name: last_name
+        description: "Last name of an employee."
+
+      - name: middle_name
+        description: "Middle name (first letter) of an employee."
+
+      - name: other_last_name
+        description: "Other last name of an employee."
+
+      - name: preparer_or_translator_first_name
+        description: "First name of a preparer or a translator."
+
+      - name: preparer_or_translator_state
+        description: "State of a preparer or a translator."
+
+      - name: phone
+        description: "Phone number of an employee."
+
+      - name: preparer_or_translator_last_name
+        description: "Last name of a preparer or a translator."
+
+      - name: passport_number
+        description: "Passport number of an employee."
+
+      - name: passport_issuing_country
+        description: "Passport issuing country of an employee."
+
+      - name: apartment
+        description: "Apartment number of an employee."
+
+      - name: status
+        description: "Status of a I9 section 1."
+
+      - name: reviewer_name
+        description: |
+          {{ doc("i9_sections_1__reviewer_name") }}
+
+      - name: reviewer_username
+        description: |
+          {{ doc("i9_sections_1__reviewer_username") }}
+
+      - name: preparer_or_translator
+        description: "Is preparer or translator? (T/F)"
+
+      - name: dob
+        description: "Date of birth of an employee."
+
+      - name: rejected_at
+        description: "Timestamp when I9 section 1 was rejected."
+
+      - name: created_at
+        description: "Timestamp when I9 section 1 was created."
+
+      - name: updated_at
+        description: "Timestamp when I9 section 1 was updated."
+
+      - name: approved_at
+        description: "Timestamp when I9 section 1 was approved."
+
+      - name: authorized_to_work_until
+        description: "Timestamp indicating date till when employee is authorised to work."
+
+      - name: _fivetran_deleted
+        description: "Flag indicating if record was deleted from production DB."
+
+      - name: _fivetran_synced
+        description: "Timestamp when record was synced."

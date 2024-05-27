@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fact_contractor_liabilities
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Calculates the Contractor Liabilities Aggregation to show later the FX Exposure
+    columns:
+      - name: currency
+        description: |
+          {{ doc("treasury_fact_contractor_liabilities__currency") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: amount
+        description: |
+          {{ doc("treasury_fact_contractor_liabilities__amount") }}

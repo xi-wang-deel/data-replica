@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: fact_email_templates
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering Team
+
+    columns:
+      - name: template_id
+        description: "Primary key - the unique identifier for every email template"
+        tests:
+          - not_null
+          - unique

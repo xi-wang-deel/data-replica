@@ -1,0 +1,156 @@
+version: 2
+
+models:
+  - name: fact_payslips
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing payslips for EOR, GP, PEO and HRIS contracts in the Analytics database.
+
+    columns:
+      - name: payslip_id
+        description: |
+          {{ doc("deel_public__payslips_payslip_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_payslips__contract_oid") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_payslips__contract_id") }}
+
+      - name: is_missing_contract_id
+        description: |
+          {{ doc("fact_payslips__is_missing_contract_id") }}
+
+      - name: is_deleted_contract_id
+        description: |
+          {{ doc("fact_payslips__is_deleted_contract_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("deel_public__payslips_payroll_package_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public__payslips_eor_contract_id") }}
+
+      - name: employee_profile_id
+        description: |
+          {{ doc("deel_public__payslips_employee_profile_id") }}
+
+      - name: global_payroll_details_id
+        description: |
+          {{ doc("deel_public__payslips_global_payroll_details_id") }}
+
+      - name: global_payroll_contract_id
+        description: |
+          {{ doc("deel_public__payslips_global_payroll_contract_id") }}
+
+      - name: rejected_by_user_id
+        description: |
+          {{ doc("deel_public__payslips_rejected_by_user_id") }}
+
+      - name: uploader_user_id
+        description: |
+          {{ doc("deel_public__payslips_uploader_user_id") }}
+
+      - name: published_by
+        description: |
+          {{ doc("deel_public__payslips_published_by") }}
+
+      - name: cycle_start
+        description: |
+          {{ doc("deel_public__payslips_from_date") }}
+
+      - name: cycle_end
+        description: |
+          {{ doc("deel_public__payslips_to_date") }}
+
+      - name: filename
+        description: |
+          {{ doc("deel_public__payslips_filename") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__payslips_status") }}
+
+      - name: rejected_reason
+        description: |
+          {{ doc("deel_public__payslips_rejected_reason") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("deel_public__payslips_rejected_at") }}
+
+      - name: uploaded_at
+        description: |
+          {{ doc("deel_public__payslips_uploaded_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("deel_public__payslips_published_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__payslips_created_at") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("deel_public__payslips_payroll_event_external_id") }}
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("deel_public__payslips_peo_contract_id") }}
+
+      - name: hris_contract_id
+        description: |
+          {{ doc("deel_public__payslips_hris_contract_id") }}
+
+      - name: payroll_event_external_type
+        description: |
+          {{ doc("deel_public__payslips_payroll_event_external_type") }}
+
+      - name: expected_payslips_published_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payslips_published_date") }}
+
+      - name: payslip_type
+        description: |
+          {{ doc("fact_payslips__payslip_type") }}
+
+      - name: payslip_publishing_status
+        description: |
+          {{ doc("fact_payslips__payslip_publishing_status") }}
+
+      - name: bot_approved_at
+        description: |
+          {{ doc("fact_payslips__bot_approved_at") }}
+
+      - name: manual_approved_at
+        description: |
+          {{ doc("fact_payslips__manual_approved_at") }}
+
+      - name: last_published_payslip_uploaded_at
+        description: |
+          {{ doc("fact_payslips__last_published_payslip_uploaded_at") }}
+
+      - name: payslip_publishing_datediff
+        description: |
+          {{ doc("fact_payslips__payslip_publishing_datediff") }}
+
+      - name: days_till_expected_payslip_publishing
+        description: |
+          {{ doc("fact_payslips__days_till_expected_payslip_publishing") }}
+
+      - name: count_approver
+        description: |
+          {{ doc("fact_payslips__count_approver") }}

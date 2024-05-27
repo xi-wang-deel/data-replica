@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: legalpad_salesforce_contacts
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: Elijah Evans
+
+      This model is for storing Legalpad Sales contact data from Salesforce.
+
+    columns:
+      - name: contact_id
+        description: |
+          {{ doc("contact_id_lp") }}
+        tests:
+          - unique
+          - not_null

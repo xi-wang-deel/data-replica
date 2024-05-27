@@ -33,3 +33,11 @@ models:
       - name: value
         description: |
           {{ doc("zendesk_support_deel_tickets_field_option__value") }}
+
+      - name: is_update_active
+        description: |
+          {{ doc("zendesk_support_deel_tickets_field_history__is_update_active") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("zendesk_support_deel_tickets_field_history___fivetran_synced") }}

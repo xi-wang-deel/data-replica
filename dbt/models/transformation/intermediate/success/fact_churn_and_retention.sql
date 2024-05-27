@@ -33,6 +33,7 @@ contract_terminations as (
             else 'ic termination'
         end as termination_type_main
     from {{ ref('int_contract_terminations') }}
+    where contract_type_main = 'ic'
 ),
 
 jira_escalation_activity as ( -- grab the organization and month that a escalation ticket was create in jira

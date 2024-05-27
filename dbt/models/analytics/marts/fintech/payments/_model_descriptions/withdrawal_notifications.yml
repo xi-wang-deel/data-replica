@@ -1,0 +1,127 @@
+version: 2
+
+models:
+  - name: withdrawal_notifications
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-out
+
+      This model is for surfacing the withdrawal notifications data in the Analytics database. 
+      This dataset is used to power the Looker withdrawal notifications explore.
+
+    columns:
+      - name: withdrawal_notification_id
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__withdrawal_notification_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_id") }}
+
+      - name: external_ref
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__external_ref") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__provider") }}
+
+      - name: notification_type
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__notification_type") }}
+        tests:
+          - accepted_values:
+              values:
+                [
+                  "UPDATE",
+                  "RFI",
+                  "STATUS_UPDATE",
+                  "ETA_UPDATE",
+                  "FAILURE",
+                  "PROVIDER_DELAY",
+                ]
+              config:
+                severity: warn
+
+      - name: ops_review_status
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__ops_review_status") }}
+        tests:
+          - accepted_values:
+              values: ["PENDING", "IN_PROGRESS", "COMPLETED", "SKIPPED"]
+              config:
+                severity: warn
+
+      - name: notes
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__notes") }}
+
+      - name: rfi_type
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__rfi_type") }}
+
+      - name: payment_status
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_status") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_type") }}
+
+      - name: provider_delay_duration
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__provider_delay_duration") }}
+
+      - name: is_known_error
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__is_known_error") }}
+
+      - name: is_linked_to_payment
+        description: |
+          {{ doc("fact_withdrawal_notifications__is_linked_to_payment") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__updated_at") }}
+
+      - name: linked_to_withdrawal_at
+        description: |
+          {{ doc("fact_withdrawal_notifications__linked_to_withdrawal_at") }}
+
+      - name: moved_to_in_progress_at
+        description: |
+          {{ doc("fact_withdrawal_notifications__moved_to_in_progress_at") }}
+
+      - name: moved_to_completed_at
+        description: |
+          {{ doc("fact_withdrawal_notifications__moved_to_completed_at") }}
+
+      - name: linked_payment_created_at
+        description: |
+          {{ doc("fact_withdrawal_notifications__linked_payment_created_at") }}
+
+      - name: first_response_time
+        description: |
+          {{ doc("fact_withdrawal_notifications__first_response_time") }}
+
+      - name: first_completion_time
+        description: |
+          {{ doc("fact_withdrawal_notifications__first_completion_time") }}
+
+      - name: eta_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__eta_at") }}

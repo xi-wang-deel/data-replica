@@ -1,0 +1,305 @@
+ # int_ba_benefits
+
+{% docs int_ba_benefits__ba_contract_benefit_id %}
+"Unique ID of the ContractBenefit."
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_plan_id %}
+"Plan ID selected by a client."
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_provider_id %}
+"Provider ID selected by a client."
+{% enddocs %}
+
+{% docs int_ba_benefits__contract_id %}
+"Numerical contract ID from Deel platform"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_selected_plan_id %}
+"Plan ID selected by an employee. If selected this is the one that actually is in force."
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_selected_provider_id %}
+"Provider ID selected by an employee. If selected this is the one that actually is in force."
+{% enddocs %}
+
+{% docs int_ba_benefits__offered_through_oe_id %}
+"The open enrollment through which the benefit was offered."
+{% enddocs %}
+
+{% docs int_ba_benefits__offered_through_qle_id %}
+"The qualifying life event through which the benefit was offered."
+{% enddocs %}
+
+{% docs int_ba_benefits__benefit_class %}
+"Concatenated value: Client company name - client selected plan name"
+{% enddocs %}
+
+{% docs int_ba_benefits__benefit_type %}
+"The type of benefit the provider offers"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_contribution_type %}
+"This is the type the client contribution limits are based on"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_contribution_value %}
+"This is the value the client is expected to contribute to the Employee Benefit"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_dependent_contribution_type %}
+""
+{% enddocs %}
+
+{% docs int_ba_benefits__client_dependent_contribution_value %}
+""
+{% enddocs %}
+
+{% docs int_ba_benefits__client_employee_contribution_type %}
+""
+{% enddocs %}
+
+{% docs int_ba_benefits__client_employee_contribution_value %}
+""
+{% enddocs %}
+
+{% docs int_ba_benefits__client_max_contribution %}
+"Maximum amount the client is willing to contribute to the employee’s benefit"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_min_contribution %}
+"Minimum amount the client is willing to contribute to the employee’s benefit"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_period_contribution %}
+"Client period contribution in local currency. Corresponds to Standard Employer's Monthly Contribution in Deel Admin."
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_plan_description %}
+"Description of a plan selected by client"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_plan_name %}
+"Client selected plan name"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_plan_policy_number %}
+"Client selected plan policy number"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_plan_price_period %}
+"Client selected plan price period"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_provider_billing_period_rule %}
+"Client selected provider billing period rule"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_provider_currency %}
+"Plan cost currency configured for a provider selected by client."
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_provider_eligibility_rule %}
+"Client selected provider eligibility rule"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_provider_eligibility_value %}
+"Client selected provider eligibility value"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_selected_provider_name %}
+"Client selected provider name"
+{% enddocs %}
+
+{% docs int_ba_benefits__client_total_contribution %}
+"This is the total value the client committed to pay for the employee benefit in local currency. This total is the result of adding all client periodical contributions over the contract_benefit duration. Corresponds to Current cycle employer’s contribution in Deel Admin."
+{% enddocs %}
+
+{% docs int_ba_benefits__confirmed_end_date_dd_mm_yyyy %}
+"Actual contract start date in dd_mm_yyyy format"
+{% enddocs %}
+
+{% docs int_ba_benefits__contract_type %}
+"Type of contract (payg tasks, time based, etc.)"
+{% enddocs %}
+
+{% docs int_ba_benefits__contribution_period %}
+"Contribution period"
+{% enddocs %}
+
+{% docs int_ba_benefits__cover_all %}
+"Flag indicating if benefit will fully cover the employee"
+{% enddocs %}
+
+{% docs int_ba_benefits__cover_dependents %}
+"Flag indicating if benefit will cover dependents"
+{% enddocs %}
+
+{% docs int_ba_benefits__coverage_group %}
+"The coverage group of the benefit provider plan contribution rule. This is the group of people that are covered by the benefit, and the group that the contribution rule applies to."
+{% enddocs %}
+
+{% docs int_ba_benefits__dependents_coverage_cost %}
+"Cost of dependents coverage in local currency"
+{% enddocs %}
+
+{% docs int_ba_benefits__does_allow_dependents %}
+"True if plan allows to add dependents"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_age %}
+"Age of the employee"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_contribution_type %}
+"The value type of the contribution the client pays for the employee benefit cost. Can be fixed or percentage."
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_contribution_value %}
+"The value of the contribution the client pays for the employee."
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_coverage_cost %}
+"Coverage cost of the employee in local currency"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_gender %}
+"Gender of an employee"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_max_contribution %}
+"Maximum amount in local currency the employee is allowed to contribute to their benefit"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_min_contribution %}
+"Minimum amount in local currency the employee is requested to contribute to their benefit"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_period_contribution %}
+"Employee period contribution in local currency. Corresponds to Standard Monthly Cost of Plan in Deel Admin."
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_selected_benefit_type %}
+"Benefit type selected by an employee"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_selected_plan_description %}
+"Description of a plan selected by an employee"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_selected_plan_name %}
+"Plan name selected by an employee"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_selected_plan_policy_number %}
+"Plan policy number selected by an employee"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_selected_provider_currency %}
+"Plan cost currency configured for a provider selected by an employee."
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_selected_provider_name %}
+"Provider name selected by an employee"
+{% enddocs %}
+
+{% docs int_ba_benefits__employee_total_contribution %}
+"This is the annual value the employee committed to pay for the benefit. This total is the result of adding all employee periodical contributions over a full year duration. Corresponds to Current Cycle Cost of Plan in Deel Admin."
+{% enddocs %}
+
+{% docs int_ba_benefits__has_admin_benefit_change %}
+"Flag (T/F) - indicates if the benefits record was altered."
+{% enddocs %}
+
+{% docs int_ba_benefits__has_employee_disability %}
+"Flag (T/F) - indicates if an employee has disability"
+{% enddocs %}
+
+{% docs int_ba_benefits__is_employee_tobacco_user %}
+"Flag (T/F) - indicates if an employee is an tobacco user"
+{% enddocs %}
+
+{% docs int_ba_benefits__is_hsa_compatible %}
+"Whether the plan is HSA compatible or not. This means that an employee enrolled into this plan is eligible to open an Health Savings Account (if their employer offers one)"
+{% enddocs %}
+
+{% docs int_ba_benefits__is_insurer_list_3_months %}
+"Flag (T/F) - indicates if an employee benefits is currently active or was active in the last 3 months."
+{% enddocs %}
+
+{% docs int_ba_benefits__provider_country %}
+"Country of the provider selected by client."
+{% enddocs %}
+
+{% docs int_ba_benefits__provider_custom_status %}
+"Provider custom status: Active, Terminated, Inactive"
+{% enddocs %}
+
+{% docs int_ba_benefits__rejection_reason %}
+"The reason why the benefit was rejected."
+{% enddocs %}
+
+{% docs int_ba_benefits__status %}
+"Current termination status"
+{% enddocs %}
+
+{% docs int_ba_benefits__total_period_contribution %}
+"Client period contribution + employee period contribution in local currency"
+{% enddocs %}
+
+{% docs int_ba_benefits__benefit_enrollment_window_ends_at %}
+"The time the benefit is no longer available to enroll or make changes in."
+{% enddocs %}
+
+{% docs int_ba_benefits__benefit_enrollment_window_starts_at %}
+"The time the benefit becomes available to enroll in."
+{% enddocs %}
+
+{% docs int_ba_benefits__billing_ended_at %}
+"The time when the employee benefit billing ended."
+{% enddocs %}
+
+{% docs int_ba_benefits__coverage_start_at %}
+"The time when the employee benefit coverage started."
+{% enddocs %}
+
+{% docs int_ba_benefits__created_at %}
+"Timestamp of creation"
+{% enddocs %}
+
+{% docs int_ba_benefits__deleted_at %}
+"Timestamp when record was deleted"
+{% enddocs %}
+
+{% docs int_ba_benefits__end_at %}
+"Contract end date"
+{% enddocs %}
+
+{% docs int_ba_benefits__ended_at %}
+"The time since the benefit completed its cycle and is no longer available for the user."
+{% enddocs %}
+
+{% docs int_ba_benefits__enrolled_at %}
+"The time from the moment the Employee enrolls into an offered benefit."
+{% enddocs %}
+
+{% docs int_ba_benefits__first_billing_at %}
+"The time when the employee benefit billing will first commence."
+{% enddocs %}
+
+{% docs int_ba_benefits__is_admin_benefit_change_pre_contract_start_date %}
+"Flag (T/F) - indicates if a benefit record was altered before contract start date."
+{% enddocs %}
+
+{% docs int_ba_benefits__start_at %}
+"Contract start date"
+{% enddocs %}
+
+{% docs int_ba_benefits__updated_at %}
+"Timestamp when record was last updated."
+{% enddocs %}
+
+{% docs int_ba_benefits__total_annual_contribution %}
+"Total annual contribution calculated as employee total contribution + client total contribution."
+{% enddocs %}

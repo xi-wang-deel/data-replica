@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: dim_deel_org_chart_relationships
+    description: |
+      Data Owner: Analytics Engineering Team
+      Slack Channel ID: C0514AZSN9Z
+
+      Mart table that shows Deel Company manager <> direct report relationships
+
+    columns:
+      - name: engage_org_profile_id
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_roots_engage_org__profile__slack_user_id") }}

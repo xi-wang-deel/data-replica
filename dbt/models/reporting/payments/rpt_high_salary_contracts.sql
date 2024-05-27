@@ -21,12 +21,12 @@ enriched_contracts as (
     select
         fc.contract_id,
         fc.contract_oid,
-        fc.employee_or_contractor_name,
+        fc.worker_name as employee_or_contractor_name,
         fc.job_title_name as job_title,
         o.name as organization_name,
         fc.country as employment_country,
         fc.contract_type_group,
-        fc.currency,
+        fc.compensation_currency as currency,
         fc.status as contract_status,
         fc.created_at,
         fc.effective_date,
@@ -34,9 +34,9 @@ enriched_contracts as (
     from
         {{ ref('int_contracts') }} as fc
         left join {{ ref('dim_legal_entity') }} as le
-            on le.legal_entity_id = fc.client_legal_entity_id
+            on fc.client_legal_entity_id = le.legal_entity_id
         left join {{ ref('dim_organization') }} as o
-            on o.organization_id = le.organization_id
+            on le.organization_id = o.organization_id
     where
         fc.status not in ('user_cancelled', 'cancelled', 'completed', 'rejected')
         and fc.is_active_now = true
@@ -53,7 +53,7 @@ latest_work_statement_info as (
         cycle_scale in ('monthly', 'semimonthly', 'weekly', 'biweekly')
         and latest_rate > 0
     -- getting the latest salary for each IC contract
-    qualify row_number() over(partition by contract_id order by created_at desc) = 1
+    qualify row_number() over (partition by contract_id order by created_at desc) = 1
 ),
 
 gp_contracts as (
@@ -66,22 +66,23 @@ gp_contracts as (
         ec.employment_country,
         'global_payroll' as contract_type,
         ec.contract_status,
-        iff(et.scale = 'YEAR', et.rate / forex.fx, (et.rate / forex.fx) * 12) as annual_rate_usd,
+        iff(et.scale = 'annual', et.rate / forex.fx, (et.rate / forex.fx) * 12) as annual_rate_usd,
         ec.created_at,
         et.effective_date,
         ec.admin_dash_link
     from {{ ref('stg_deel_employment__employments') }} as emp
         left join {{ ref('stg_deel_employment__employment_terms') }} as et
-            on et.employment_id = emp.employment_id
+            on emp.employment_id = et.employment_id
         left join enriched_contracts as ec
-            on ec.contract_oid = emp.contract_oid
+            on emp.contract_oid = ec.contract_oid
         left join forex
-            on forex.to_currency = ec.currency
-            and forex.conversion_date = date(et.effective_date)
+            on
+                ec.currency = forex.to_currency
+                and forex.conversion_date = date(et.effective_date)
     where
         emp.employment_status = 'ACTIVE'
         and et.status = 'ACTIVE'
-        and et.scale in ('YEAR', 'MONTH')
+        and et.scale in ('annual', 'monthly')
         and ec.organization_name not ilike ('%Deel%')
         and emp.gp_contract_id is not null
         and annual_rate_usd > 300000
@@ -104,7 +105,7 @@ eor_contracts as (
     from
         {{ ref('fact_eor_contracts') }} as fec
         inner join enriched_contracts as ec
-            on ec.contract_id = fec.contract_id
+            on fec.contract_id = ec.contract_id
     where fec.salary_usd > 300000
 ),
 
@@ -133,8 +134,9 @@ ic_contracts as (
         left join latest_work_statement_info as wsi
             on ec.contract_id = wsi.contract_id
         left join forex
-            on forex.to_currency = wsi.latest_currency
-            and forex.conversion_date = date(ec.created_at)
+            on
+                wsi.latest_currency = forex.to_currency
+                and forex.conversion_date = date(ec.created_at)
     where
         ec.contract_type_group in ('milestone', 'payg', 'fixed')
         and annual_rate_usd > 300000
@@ -176,5 +178,5 @@ final as (
 select *
 from final
 {% if is_incremental() %}
-where created_at > (select max(created_at) from {{ this }})
+    where created_at > (select max(created_at) from {{ this }})
 {% endif %}
