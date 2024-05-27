@@ -106,8 +106,9 @@ view: fact_api_gmv {
   }
 
   dimension: gmv_amount_usd {
-    type: string
-    sql: ${TABLE}.gmv_amount_usd ;;
+    type: number
+    value_format_name: currency_value_format
+    sql: round(${TABLE}.gmv_amount_usd,2) ;;
     description: "The total transaction value handled by Deel API in USD."
   }
 
@@ -134,38 +135,44 @@ view: fact_api_gmv {
 
 #{
 
-  measure: count_request_id {
+  measure: count_requests {
     type: count_distinct
+    sql: ${request_id} ;;
     description: "count unique Deel API requests"
     drill_fields: [detail*]
   }
 
-  measure: count_organization_id {
+  measure: count_organizations {
     type: count_distinct
+    sql: ${organization_id} ;;
     description: "count unique organizations"
     drill_fields: [detail*]
   }
 
-  measure: count_resource_id {
+  measure: count_resources {
     type: count_distinct
+    sql: ${resource_id} ;;
     description: "count unique resource id"
     drill_fields: [detail*]
   }
 
-  measure: count_hourly_report_id {
+  measure: count_timesheets {
     type: count_distinct
+    sql: ${hourly_report_id} ;;
     description: "count unique hourly report id"
     drill_fields: [detail*]
   }
 
-  measure: count_contract_oid {
+  measure: count_contracts {
     type: count_distinct
+    sql: ${contract_oid} ;;
     description: "count unique contract oid"
     drill_fields: [detail*]
   }
 
-  measure: total_gmv_amount_usd {
+  measure: sum_gmv_amount_usd {
     type: sum
+    sql: ${gmv_amount_usd} ;;
     description: "total amount of GMV in USD handled by Deel API"
     drill_fields: [detail*]
   }
