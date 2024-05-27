@@ -516,7 +516,6 @@ final as (
         ec.end_date_confirmed_at,
         ec.ending_documents_confirmed_at,
         ec.ending_final_payment_confirmed_at,
-        ec.data
         ec.registered_by_icp as is_registered_by_icp,
         ec.registered_by_icp_at,
         ec.was_migrated_to_gp,
