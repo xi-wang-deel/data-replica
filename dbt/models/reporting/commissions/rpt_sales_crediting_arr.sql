@@ -798,7 +798,8 @@ greatest_exception as ( -- Support CTE to deduplicate exception requests in case
 deelhr_manager as ( -- Support CTE to get the assigned manager in DeelHR for each worker
     select distinct
         hp.work_email,
-        manager_information.work_email as manager_email
+        manager_information.work_email as manager_email,
+        hps.job_title,
     from hris_profiles as hp
         left join hris_profile_static as hps
             on hp.id = hps.hris_profile_id
@@ -842,6 +843,7 @@ final as ( -- Adds crediting window exception rules
         s.email as credited_owner_email,
         s.manager as credited_owner_manager_sfdc,
         m.manager_email as credited_owner_manager_email_deelhr,
+        m.job_title as credited_owner_job_title,
         case
             when e.exception_days is null
                 then o.credit_status

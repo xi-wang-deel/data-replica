@@ -104,6 +104,10 @@ models:
         description: |
             {{ doc("rpt_sales_crediting_arr__credited_owner_manager_email_deelhr") }}
 
+      - name: CREDITED_OWNER_JOB_TITLE
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_job_title") }}
+
       - name: CREDIT_STATUS
         description: |
             {{ doc("rpt_sales_crediting_arr__credit_status") }}
@@ -259,6 +263,10 @@ models:
       - name: credited_owner_manager_email_deelhr
         description: |
             {{ doc("rpt_sales_crediting_bookings__credited_owner_manager_email_deelhr") }}
+
+      - name: credited_owner_job_title
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_job_title") }}
 
       - name: credit_status
         description: |
