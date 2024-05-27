@@ -116,7 +116,6 @@ final as (
         gp_contracts.people_list_status,
         gp_contracts.name as name,
         gp_employments.employee_number,
---         gp_employments.email_type,
         gp_employments.employment_country,
         gp_employments.employment_state,
         gpeo.onboarding_method,
