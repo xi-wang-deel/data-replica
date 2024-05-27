@@ -17,6 +17,7 @@ include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
 include: "../views/dbt_zendesk/base/agent_handling_time.view.lkml"
 include: "../views/dbt_zendesk/refined/+agent_handling_time.view.lkml"
+include: "../views/dbt_product/base/*.view.lkml"
 
 
 
@@ -591,7 +592,10 @@ explore: dim_gp_entities {
     fields: [
       fact_payroll_cycles.payroll_event_id,
       fact_payroll_cycles.global_ledger_log_id,
-      fact_payroll_cycles.is_deel_liabilities_report_uploaded
+      fact_payroll_cycles.is_deel_liabilities_report_uploaded,
+      fact_payroll_cycles.count_payroll_closed,
+      fact_payroll_cycles.payroll_event_type,
+      fact_payroll_cycles.count
     ]
   }
 
@@ -600,6 +604,13 @@ explore: dim_gp_entities {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_gp_entities.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
+  join: dim_organization_document_status {
+    view_label: "Entity Documents Status"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_organization_document_status.legal_entity_id} ;;
   }
 
 }
