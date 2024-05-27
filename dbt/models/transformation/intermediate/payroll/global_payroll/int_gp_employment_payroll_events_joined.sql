@@ -37,7 +37,7 @@ final as (
         gp_employment.employment_id,
         gp_employment.contract_oid,
         gp_employment.payroll_legal_entity_id,
-        gp_employment.gp_contract_id,
+--         gp_employment.gp_contract_id,
         gp_employment.client_team_id,
         gp_employment.icp_id,
         payroll_events.payroll_settings_id,
