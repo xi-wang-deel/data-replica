@@ -49,44 +49,57 @@ view: dim_organization_document_status {
     description: "unique id of the organization"
   }
 
+  dimension: legal_entity_id {
+    type: number
+    sql: ${TABLE}.legal_entity_id ;;
+    description: "unique id of the entity"
+  }
+
   dimension: legal_entity_document_submissions_id {
     type: number
+    label: "Document Submissions ID"
     sql: ${TABLE}.legal_entity_document_submissions_id ;;
     description: "unique id for the submission"
   }
 
   dimension: legal_entity_document_requirements_id {
     type: number
+    label: "Document Requirements ID"
     sql: ${TABLE}.legal_entity_document_requirements_id ;;
     description: "unique id for the requirement"
   }
 
   dimension: legal_entity_document_requirement_locations_id {
     type: number
+    label: "Document Requirement Locations ID"
     sql: ${TABLE}.legal_entity_document_requirement_locations_id ;;
     description: "unique id for the requirement location"
   }
 
   dimension: legal_entity_document_submission_checks_id {
     type: number
+    label: "Document Submission Checks ID"
     sql: ${TABLE}.legal_entity_document_submission_checks_id ;;
     description: "unique id for the submission check"
   }
 
   dimension: legal_entity_document_requirement_checks_id {
     type: number
+    label: "Document Requirement Checks ID"
     sql: ${TABLE}.legal_entity_document_requirement_checks_id ;;
     description: "unique id for the requirement check"
   }
 
   dimension: legal_entity_document_requirement_checks_description {
     type: string
+    label: "Document Requirement Checks Description"
     sql: ${TABLE}.legal_entity_document_requirement_checks_description ;;
     description: ""
   }
 
   dimension_group: legal_entity_document_requirement_checks_created_at {
     type: time
+    label: "Document Requirement Checks Created AT"
     timeframes: [
       raw,
       time,
@@ -102,6 +115,7 @@ view: dim_organization_document_status {
 
   dimension_group: legal_entity_document_submission_created_at {
     type: time
+    label: "Document Submission Created AT"
     timeframes: [
       raw,
       time,
@@ -117,36 +131,42 @@ view: dim_organization_document_status {
 
   dimension: legal_entity_document_requirement_locations_country {
     type: string
+    label: "Document Requirement Location Country"
     sql: ${TABLE}.legal_entity_document_requirement_locations_country ;;
     description: ""
   }
 
   dimension: legal_entity_document_requirement_locations_province {
     type: string
+    label: "Document Requirement Location Province"
     sql: ${TABLE}.legal_entity_document_requirement_locations_province ;;
     description: ""
   }
 
   dimension: legal_entity_document_requirements_template_file_id {
     type: number
+    label: "Document Requirements Template File ID"
     sql: ${TABLE}.legal_entity_document_requirements_template_file_id ;;
     description: ""
   }
 
   dimension: legal_entity_document_requirements_name {
     type: string
+    label: "Document Requirements Name"
     sql: ${TABLE}.legal_entity_document_requirements_name ;;
     description: ""
   }
 
   dimension: legal_entity_document_requirements_product_type {
     type: string
+    label: "Document Requirements Product Type"
     sql: ${TABLE}.legal_entity_document_requirements_product_type ;;
     description: ""
   }
 
   dimension: legal_entity_document_requirements_ownership_email {
     type: string
+    label: "Document Requirements Ownership Email"
     sql: ${TABLE}.legal_entity_document_requirements_ownership_email ;;
     description: ""
   }
@@ -183,12 +203,14 @@ view: dim_organization_document_status {
 
   dimension: legal_entity_document_requirements_applicable_stage {
     type: string
+    label: "Document Applicable Stage"
     sql: ${TABLE}.legal_entity_document_requirements_applicable_stage ;;
     description: ""
   }
 
   dimension_group: legal_entity_document_requirements_published_at {
     type: time
+    label: "Document Requirements Published AT"
     timeframes: [
       raw,
       time,
@@ -204,6 +226,7 @@ view: dim_organization_document_status {
 
   dimension: legal_entity_document_submission_checks_description {
     type: string
+    label: "Document Submission Checks Description"
     sql: ${TABLE}.legal_entity_document_submission_checks_description ;;
     description: ""
   }
@@ -266,6 +289,51 @@ view: dim_organization_document_status {
     type: number
     sql: ${TABLE}.days_to_check ;;
     description: "How long it took deel operations to check a document after it was submitted"
+  }
+
+  dimension_group: first_payroll_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_at ;;
+    description: "Datetime where has been the first payroll event for the entity"
+  }
+
+  dimension_group: first_regular_payroll_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_regular_regular_at ;;
+    description: "Datetime where has been the first regular payroll event for the entity"
+  }
+
+  dimension_group: archived_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.archived_at ;;
+    description: "Datetime  where the document has been archived"
   }
 
 #}
