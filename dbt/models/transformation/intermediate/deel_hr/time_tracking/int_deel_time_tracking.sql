@@ -39,7 +39,7 @@ with time_tracking_contracts as (
             on pc.contract_id = eorc.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow
             on eorc.eor_contract_id = sow.eor_contract_id
-        left join {{ ref('int_deel_employment_enriched') }} as emp
+        left join {{ ref('stg_deel_employment__employments') }} as emp
             on c.contract_oid = emp.contract_oid
     where sow.status = 'active'
 
