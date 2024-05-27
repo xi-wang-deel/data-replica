@@ -1,4 +1,4 @@
--- int_deel_employment_enriched.sql
+-- int_employment_enriched.sql
 
 {{
   config(
@@ -15,7 +15,7 @@
 
 -- payroll aggregated data for employments with payroll event
 
-with employment_cycle_dates as (
+with max_min_employment_cycle_dates as (
     select
         employment_id,
 
@@ -89,7 +89,7 @@ final as (
             on cpp.country = e.employment_country
         left join {{ ref('stg_deel_public__contract') }} as c
             on e.contract_oid = c.contract_oid
-        left join employment_cycle_dates as ecd
+        left join max_min_employment_cycle_dates as ecd
             on e.employment_id = ecd.employment_id
 )
 
