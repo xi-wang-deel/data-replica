@@ -51,6 +51,7 @@ final as (
         ticket_field_history.assigned_user_id,
         ticket_field_history.assigned_group_id,
 
+        ticket_field_history.field_name_raw,
         ticket_field_history.field_name,
         ticket_field_history.field_value_raw,
         ticket_field_history.field_value,
@@ -60,6 +61,9 @@ final as (
         ticket_field_history.assigned_group_name,
         groups.group_category as assigned_group_category,
         ticket_field_history.ticket_status,
+
+        ticket_field_history.field_sequence_order_asc,
+        ticket_field_history.field_sequence_order_desc,
 
         ticket_field_history.field_updated_at,
 

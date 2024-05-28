@@ -24,3 +24,7 @@ Name of the user that has triggered the update. Linked by "user id"
 {% docs base_zendesk_support_deel_tickets_field_history__updated_by_user_role %} 
 Role of the user that has triggered the update. Linked by "user id"
 {% enddocs %}
+
+{% docs base_zendesk_support_deel_tickets_field_history__field_name_raw %} 
+Raw name of the field that has changed. This might be an ID field.
+{% enddocs %}

@@ -26,6 +26,10 @@ models:
           - not_null
           - unique
 
+      - name: field_name_raw
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__field_name_raw") }}
+
       - name: field_name
         description: |
           {{ doc("base_zendesk_support_deel_tickets_field_history__field_name") }}
