@@ -3565,7 +3565,7 @@ dimension_group: sla_start_timer{
     group_label: "Product Feedback"
     sql: ${TABLE}.pf_product_team ;;
     description: "PF Project: Product Team  -
-                  Source: JIRA customfield_12773 -
+                  Source: JIRA coalesce customfield_12773 + customfield_14681 -
                   Business Owner: Jaafar Al Tell"
   }
 
