@@ -1458,7 +1458,7 @@ explore: organization {
   join: contracts {
     from: fact_contracts
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
   }
 
@@ -1472,21 +1472,21 @@ explore: organization {
   join: dim_legal_entity {
     from: dim_legal_entity
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${dim_legal_entity.organization_id} ;;
   }
 
   join: dim_organization_profiles {
     from: dim_organization_profiles
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${dim_organization_profiles.organization_id} ;;
   }
 
   join: dim_team_profiles {
     from: dim_team_profiles
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${dim_team_profiles.organization_id} ;;
   }
 
