@@ -51,3 +51,15 @@ models:
       - name: activity_month
         description: |
           {{ doc("common_fields__activity_month") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__revenue_usd") }}
+
+      - name: gmv_usd
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__gmv_usd") }}
+
+      - name: api_gmv_usd
+        description: |
+          {{ doc("fact_api_gmv__gmv_amount_usd") }}

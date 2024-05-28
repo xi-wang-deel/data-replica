@@ -39,3 +39,7 @@ Flag whether the organization has active usage of a partner-built integration.
 {% docs fact_connectivity_org_monthly_activity__has_active_connectivity_usage %}
 Flag whether the organization has active usage of a Connectivity product.
 {% enddocs %}
+
+{% docs fact_connectivity_org_monthly_activity__gmv_usd %}
+Total amount of GMV associated with paid and processing invoices.
+{% enddocs %}
