@@ -823,7 +823,7 @@ Business Owner: Jaafar Al Tell.
 {% docs int_jira_deel_issues__pf_product_team %}
 Product Feedback Project: Product Team -
 label: Product Team - 
-Source: JIRA  -customfield_12773 - 
+Source: JIRA  -coalesce customfield_12773 + customfield_14681 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
