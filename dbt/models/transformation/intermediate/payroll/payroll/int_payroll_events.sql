@@ -1,4 +1,4 @@
--- int_payroll_events
+-- int_payroll_events.sql
 
 {{
   config(
@@ -9,17 +9,7 @@
   )
 }}
 
-with payroll_events as (
-    select *
-    from {{ ref('stg_deel_employment__payroll_events') }}
-),
-
-payroll_settings as (
-    select *
-    from {{ ref('stg_deel_employment__payroll_settings') }}
-),
-
-final as (
+with final as (
     select
         -- IDs
         pe.payroll_event_id,
@@ -27,11 +17,15 @@ final as (
         pe.payroll_schedule_id,
         pe.payroll_calendar_id,
         ps.payroll_legal_entity_id,
+        le.organization_id,
         ps.icp_id,
         pe.global_ledger_report_id,
         pe.global_ledger_log_id,
 
         -- Strings
+        le.name as payroll_legal_entity_name,
+        org.name as organization_name,
+        pe.payroll_payment_method,
         pe.payroll_cycle_reference,
         pe.state,
         pe.action_state,
@@ -59,9 +53,13 @@ final as (
         pe.created_at as payroll_event_created_at,
         ps.deactivated_at as payroll_setting_deactivated_at
 
-    from payroll_events as pe
-        inner join payroll_settings as ps
+    from {{ ref('stg_deel_employment__payroll_events') }} as pe
+        inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps
             on pe.payroll_settings_id = ps.payroll_settings_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on ps.payroll_legal_entity_id = le.legal_entity_id
+        left join {{ ref('base_organization') }} as org
+            on le.organization_id = org.organization_id
 )
 
 select *
