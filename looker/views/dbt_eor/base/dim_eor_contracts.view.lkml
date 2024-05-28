@@ -4650,6 +4650,19 @@ view: dim_eor_contracts {
     description: "Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate."
     sql: ${TABLE}."IS_PROBABLE_FAKE_QUOTE" ;;
   }
+  dimension_group: invitation_sent_at {
+    type: time
+    description: "Timestamp when the invitation email is sent to the EOR worker."
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."INVITATION_SENT_AT" ;;
+  }
 
 #}
 
