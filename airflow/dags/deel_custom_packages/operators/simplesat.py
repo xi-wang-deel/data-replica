@@ -39,7 +39,7 @@ class SimplesatApiOperator(BaseOperator, SkipMixin):
             return sql_command
         elif self.table_name == "simplesat_responses":
             url = self.base_url + "v1/responses/search"
-            self.get_data_v1(url=url, backfill=self.backfill, context=context)
+            return self.get_data_v1(url=url, backfill=self.backfill, context=context)
 
     def flatten_data(self, y):
         out = {}
@@ -197,5 +197,4 @@ class SimplesatApiOperator(BaseOperator, SkipMixin):
         logging.info(csv_files)
         s3 = S3Interface()
         sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
-        print(sql_copy)
         return sql_copy
