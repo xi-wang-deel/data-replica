@@ -11,16 +11,7 @@
 with date_base as ( -- import month values for date spine
     select distinct date_trunc(month, date) as date
     from {{ ref('dim_date') }}
-    where date between '2018-11-14' and current_date()
-),
-
-distinct_business_unit as ( -- get all revenues records
-    select distinct business_unit
-    from {{ ref('business_unit_revenue_mapping') }}
-
-    union all
-
-    select 'n/a'
+    where date <= current_date()
 ),
 
 -- Importing CTEs for different activity models
@@ -34,59 +25,46 @@ active_contract_addons as (
     from {{ ref('int_contract_addon_daily') }}
 ),
 
-contract_metrics as (
-    select *
-    from {{ ref('int_organization_contracts_daily') }}
-),
-
 active_org_ranges as ( -- Union all datasets with start and end date per object
     select
         organization_id::text as organization_id,
+        business_unit,
         min(date)::date as start_date,
         max(date)::date as end_date
     from active_contracts
-    group by 1
+    group by 1, 2
 
     union all
 
     select
         organization_id::text,
+        business_unit,
         min(date)::date as start_date,
         max(date)::date as end_date
     from active_contract_addons
-    group by 1
-
-    union all
-
-    select
-        organization_id,
-        min(date)::date as start_date,
-        max(date)::date as end_date
-    from contract_metrics
-    group by 1
+    group by 1, 2
 ),
 
 combined_org_ranges as ( -- get start and end date per org per - used in date spine
     select
         organization_id,
+        business_unit,
         date_trunc(month, min(start_date))::date as start_date,
         date_trunc(month, max(end_date))::date as end_date
     from active_org_ranges
-    group by 1
+    group by 1, 2
 ),
 
 active_org_date_spine as ( -- create spine using start and end dates for each org
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'cor.organization_id', 'dbu.business_unit']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'cor.organization_id', 'cor.business_unit']) }} as unique_key,
         d.date,
         cor.organization_id,
-        dbu.business_unit
+        cor.business_unit
     from
         date_base as d
-        left join combined_org_ranges as cor
+        inner join combined_org_ranges as cor
             on d.date between cor.start_date and cor.end_date
-            -- use start and end date so that we have a record for each day in between
-        left join distinct_business_unit as dbu
 ),
 
 org_active_contracts_monthly as ( -- aggregate and define KPIs for organization active contracts

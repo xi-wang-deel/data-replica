@@ -86,11 +86,11 @@ orgs_with_placeholder as (
 
 distinct_business_unit as (
     select distinct business_unit
-    from {{ ref('business_unit_revenue_mapping') }}
+    from {{ ref('business_units') }}
 
     union all
 
-    select 'n/a' -- temp union while we are developing
+    select 'no_business_unit_attributed' -- temp union while we are developing
 ),
 
 orgs_enhanced as (
@@ -115,7 +115,7 @@ final as (
         org.business_unit
     from
         date_base as d
-        left join orgs_enhanced as org
+        inner join orgs_enhanced as org
             on d.date between org.start_date and current_date()
 )
 

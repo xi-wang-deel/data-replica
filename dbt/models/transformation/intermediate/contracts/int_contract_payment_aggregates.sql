@@ -1,4 +1,4 @@
--- int_contract_payment_aggregates.sql
+-- int_contract_payment_aggregates
 
 {{ config(
     materialized = 'table',

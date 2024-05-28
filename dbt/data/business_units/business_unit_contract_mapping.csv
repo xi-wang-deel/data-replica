@@ -1,9 +1,6 @@
-business_unit,contract_type_main,contract_type_group,contract_type
-contractors,ic,payg,payg_tasks
-peo,peo,peo,peo
-hris,hris,hris,hris_direct_employee
-contractors,ic,payg,pay_as_you_go_time_based
-eor,eor,eor,eor
-contractors,ic,fixed,ongoing_time_based
-contractors,ic,milestone,payg_milestones
-gp & us payroll,gp,gp,global_payroll
+business_unit,contract_type_main
+hris_people_software,hris
+incubation,peo
+contractor,ic
+payroll,gp
+eor,eor
