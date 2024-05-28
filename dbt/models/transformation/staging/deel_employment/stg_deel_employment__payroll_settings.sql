@@ -11,6 +11,10 @@
 with payroll_settings as (
     select
         ps.*,
+        case
+            when ps.deactivated_at is not null then ps.deactivated_at
+            when ps.deactivated_at is null and ps.is_active = false then ps.updated_at
+        end as deactivated_at,
         row_number() over (partition by ps.payroll_legal_entity_id order by ps.is_active desc, ps.created_at desc) as setting_order
     from {{ source('deel_employment', 'payroll_settings') }} as ps
         left join {{ ref('bad_entities_data') }} as be
