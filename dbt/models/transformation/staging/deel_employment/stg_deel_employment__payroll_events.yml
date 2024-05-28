@@ -81,3 +81,7 @@ models:
       - name: global_ledger_log_id
         description: |
           {{ doc("stg_deel_employment__payroll_events___global_ledger_log_id") }}
+
+      - name: payroll_payment_method
+        description: |
+          {{ doc("stg_deel_employment__payroll_events___payroll_payment_method") }}
