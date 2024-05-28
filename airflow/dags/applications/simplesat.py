@@ -66,7 +66,7 @@ dbt_build = BashOperator(
     on_failure_callback=send_dbt_failure_alert,
 )
 
-api_task = SimplesatApiOperator(task_id="fetch_endpoints", dag=dag)
+api_task = SimplesatApiOperator(task_id="fetch_endpoints", dataset="simplesat_api_data", dag=dag)
 
 load = SnowflakeOperator(
     task_id="stage_data",
