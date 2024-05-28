@@ -22,25 +22,22 @@ with success_plan as (
 
 contracts_activity as (
     select
-        ca.contract_id,
-        ca.organization_id,
-        ca.client_legal_entity_id,
+        contract_id,
+        organization_id,
+        client_legal_entity_id,
         case
             when
-                ca.contract_type_main = 'ic'
-                and ca.is_shielded = true
+                contract_type_main = 'ic'
+                and is_shielded = true
                 then 'shield'
-            when gp.has_embedded_payroll_enabled = true
+            when is_usp_embedded_contract = true
                 then 'usp'
-            else ca.contract_type_main
+            else contract_type_main
         end as contract_type_main,
-        ca.country,
-        ca.activated_at::date as activated_date
-    from
-        {{ ref('int_contracts') }} as ca
-        left join {{ ref('dim_gp_entities') }} as gp
-            on ca.client_legal_entity_id = gp.payroll_legal_entity_id
-    where ca.activated_at::date >= '2024-01-01'
+        country,
+        activated_at::date as activated_date
+    from {{ ref('int_contracts') }}
+    where activated_at::date >= '2024-01-01'
 ),
 
 success_plan_enriched_by_contract as (

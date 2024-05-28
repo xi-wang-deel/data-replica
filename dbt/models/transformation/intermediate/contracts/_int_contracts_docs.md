@@ -643,6 +643,9 @@ Number of screening made per organization
 Date of the screening if organization has at least 1 screening
 {% enddocs %}
 
+{% docs int_contracts__is_usp_embedded_contract %}
+TRUE for US Payroll (USP) contracts, also called Embedded Payroll. USP is not a type of contract in itself, it is a global payroll contract, but with specificities of the payroll process
+{% enddocs %}
 
 # int_all_contracts_activity
 
