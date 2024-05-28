@@ -467,6 +467,14 @@ contract_payments as (
     from {{ ref('int_contract_payment_aggregates') }}
 ),
 
+embedded_contracts as (
+    select
+        payroll_legal_entity_id,
+        has_embedded_payroll_enabled
+    left join {{ ref('stg_deel_employment__payroll_settings') }}
+    where is_payroll_entity_setting_active
+),
+
 final as (
     select
         -- IDs
@@ -576,6 +584,7 @@ final as (
         shield_contracts.contract_id is not null as is_shielded,
         coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
         iff(contracts.contract_type_main = 'ic', iff(aic.contract_id is not null, true, false), null) as is_abandoned_ic_contract,
+        embedded.has_embedded_payroll_enabled = true as is_usp_embedded_payroll,
 
         -- Dates
         contracts.signed_completion_date,
@@ -879,6 +888,8 @@ final as (
             on contracts.contract_id = aic.contract_id
         left join contract_payments
             on contracts.contract_id = contract_payments.contract_id
+        left join embedded_contracts as embedded
+            on contracts.client_legal_entity_id = embedded.payroll_legal_entity_id
 )
 
 select *
