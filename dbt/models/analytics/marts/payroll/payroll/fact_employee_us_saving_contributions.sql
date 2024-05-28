@@ -39,18 +39,16 @@ with items as (
 employees as (
     select
         i.*,
-        ee.employee_id,
-        ee.first_name || ' ' || ee.last_name as employee_name,
+        emp.employee_id,
+        emp.employee_name,
         pe.payroll_event_id,
         emp.employment_id,
         epe.employment_payroll_event_id
 
     from items as i
-        inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps on ps.payroll_legal_entity_id::text = i.legal_entity_id
-        inner join {{ ref('stg_deel_employment__payroll_events') }} as pe on ps.payroll_settings_id = pe.payroll_settings_id
+        inner join {{ ref('int_payroll_events') }} as pe on i.legal_entity_id = pe.payroll_legal_entity_id
         inner join {{ ref('stg_deel_employment__employment_payroll_events') }} as epe on pe.payroll_event_id = epe.payroll_event_id
-        inner join {{ ref('stg_deel_employment__employments') }} as emp on epe.employment_id = emp.employment_id
-        inner join {{ ref('stg_deel_employment__employees') }} as ee on emp.employee_id = ee.employee_id
+        inner join {{ ref('int_deel_employment_enriched') }} as emp on epe.employment_id = emp.employment_id
 ),
 
 join_all as (
@@ -86,7 +84,7 @@ group_by as (
         sum(ja.output_value) as output_value
 
     from join_all as ja
-        left join {{ ref('dim_gp_employments') }} as e
+        left join {{ ref('int_deel_employment_enriched') }} as e
             on ja.employment_id = e.employment_id
         inner join {{ ref('stg_deel_employment__payroll_report_configurations') }} as prc
             on prc.payroll_report_column_id in (ja.input_column_id, ja.output_column_id)

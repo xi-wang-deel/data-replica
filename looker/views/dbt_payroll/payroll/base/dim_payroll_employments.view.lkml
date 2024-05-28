@@ -98,12 +98,6 @@ view: dim_payroll_employments {
     description: "Pay date of the EOR"
   }
 
-  dimension: is_payroll_entity_setting_active {
-    type: yesno
-    sql: ${TABLE}.is_payroll_entity_setting_active ;;
-    description: "Boolean flag from payroll settings to identify if payroll entity is active"
-  }
-
   dimension: is_migrated_from_previous_payroll_provider {
     type: yesno
     sql: ${TABLE}.is_migrated_from_previous_payroll_provider ;;

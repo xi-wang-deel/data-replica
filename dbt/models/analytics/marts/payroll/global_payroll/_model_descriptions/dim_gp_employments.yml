@@ -33,9 +33,6 @@ models:
       - name: contract_status
         description: Original status in the global_payroll contract
 
-      - name: actual_contract_status
-        description: Actual contract status depending on payroll events of the employment
-
       - name: name
         description: |
           Contract(or) Name

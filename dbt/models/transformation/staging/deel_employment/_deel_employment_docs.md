@@ -260,10 +260,6 @@ Name of the chart account
 "Timestamp to identify when a payroll event dimension has changed" 
 {% enddocs %}
 
-{% docs stg_deel_employment__payroll_events___fivetran_synced %}
-""
-{% enddocs %}
-
 {% docs stg_deel_employment__payroll_events___payroll_current_version %}
 Current version of the same payroll cycle
 {% enddocs %}

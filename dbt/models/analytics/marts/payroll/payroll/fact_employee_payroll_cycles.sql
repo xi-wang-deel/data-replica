@@ -44,7 +44,7 @@ employees_in_paycycle as (
         p.first_payroll_submitted_at,
         p.expected_pay_date as pay_cycle_due_date
     from
-        {{ ref('int_gp_employment_payroll_events_joined') }} as e
+        {{ ref('int_deel_employment_payroll_events_joined') }} as e
         left join {{ ref('dim_legal_entity') }} as et
             on e.payroll_legal_entity_id = et.legal_entity_id
         left join {{ ref('int_contracts') }} as c
@@ -53,6 +53,7 @@ employees_in_paycycle as (
             on e.payroll_event_id = p.payroll_event_id
     where
         et.payment_method = 'DEEL'
+        and c.contract_type_main = 'gp'
 ),
 
 employee_recurring_items_agg as (
@@ -99,7 +100,7 @@ final as (
                 and e.contract_oid = ap.contract_oid
         left join employee_recurring_items_agg as items
             on
-                items.employment_id = e.employment_id
+                e.employment_id = items.employment_id
                 and e.payroll_event_id = items.payroll_event_id
 )
 
