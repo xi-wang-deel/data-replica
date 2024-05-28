@@ -31,11 +31,7 @@ with final as (
         -- Timestamps
         ps.created_at,
         ps.updated_at,
-        case
-            when ps.deactivated_at is not null then ps.deactivated_at
-            when ps.deactivated_at is null and ps.is_active = false then ps.updated_at
-            else null
-        end as deactivated_at,
+        ps.deactivated_at,
         ps._fivetran_synced
 
         -- Semi-structured data
