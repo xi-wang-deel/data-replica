@@ -101,6 +101,7 @@ final as (
         contracts.is_paid_outside_of_deel,
         contracts.is_latest_contract_for_worker,
         contracts.is_abandoned_ic_contract,
+        contracts.is_usp_embedded_contract,
         -- Dates
         contracts.signed_completion_date,
         contracts.effective_date,
