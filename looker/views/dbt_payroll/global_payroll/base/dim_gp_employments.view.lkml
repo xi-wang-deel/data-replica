@@ -99,11 +99,6 @@ view: dim_gp_employments {
     sql: ${TABLE}."EMPLOYMENT_ID" ;;
   }
 
-  dimension: employee_number {
-    type: string
-    sql: ${TABLE}."EMPLOYEE_NUMBER" ;;
-  }
-
   dimension: employment_country {
     type: string
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
@@ -250,11 +245,6 @@ view: dim_gp_employments {
     sql: ${TABLE}."LEAVER_CYCLE_START_DATE" ;;
   }
 
-  dimension: name {
-    type: string
-    sql: ${TABLE}."NAME" ;;
-  }
-
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
@@ -375,7 +365,7 @@ view: dim_gp_employments {
 #########################
 
   set: employment_drill_fields {
-    fields: [dim_gp_entities.legal_entity_name, dim_gp_entities.country_code, name, contract_status, is_onboarded, onboarding_due_date_date, onboarding_completed_at_date, admin_link_to_contract]
+    fields: [dim_gp_entities.legal_entity_name, dim_gp_entities.country_code, contract_status, is_onboarded, onboarding_due_date_date, onboarding_completed_at_date, admin_link_to_contract]
   }
 
 
