@@ -293,19 +293,19 @@ view: +dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
-  measure: avg_total_hours_as_selected_for_dev {
+  measure: avg_total_hours_as_selected_for_development {
     group_label: "Hs on a Status - Avg"
     type: average
-    sql: ${total_hours_as_selected_for_dev} ;;
+    sql: ${total_hours_as_selected_for_development} ;;
     description: "Average hours on status Selected for Development"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
 
-  measure: avg_total_hours_as_ready_for_dev {
+  measure: avg_total_hours_as_ready_for_development {
     group_label: "Avg Hs on a Status"
     type: average
-    sql: ${total_hours_as_ready_for_dev} ;;
+    sql: ${total_hours_as_ready_for_development} ;;
     description: "Average hours on status Ready for Development"
     drill_fields: [details*]
     value_format_name: duration_hours
@@ -374,10 +374,10 @@ view: +dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
-  measure: avg_total_hours_as_getting_info_from_reporter {
+  measure: avg_total_hours_as_getting_more_info_from_reporter {
     group_label: "Hs on a Status - Avg"
     type: average
-    sql: ${total_hours_as_getting_info_from_reporter} ;;
+    sql: ${total_hours_as_getting_more_info_from_reporter} ;;
     description: "Average hours on status Getting More Info from Reporter"
     drill_fields: [gsc_details*]
     value_format_name: duration_hours
@@ -628,10 +628,10 @@ view: +dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
-  measure: median_total_hours_as_getting_info_from_reporter {
+  measure: median_total_hours_as_getting_more_info_from_reporter {
     group_label: "Hs on a Status - Median"
     type: number
-    sql: median(${total_hours_as_getting_info_from_reporter}) ;;
+    sql: median(${total_hours_as_getting_more_info_from_reporter}) ;;
     description: "Median hours on status Getting more Info from Reporter"
     drill_fields: [gsc_details*]
     value_format_name: duration_hours
