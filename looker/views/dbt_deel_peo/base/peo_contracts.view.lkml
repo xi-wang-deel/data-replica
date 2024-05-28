@@ -837,13 +837,6 @@ view: peo_contracts {
     description: "Contact name of the prospect"
   }
 
-  dimension: prospects_contact_email {
-    type: string
-    sql: ${TABLE}.prospects_contact_email ;;
-    group_label: "Prospects"
-    description: "Contact email of the prospect"
-  }
-
   dimension: prospects_owned_by_peo_specialist {
     type: yesno
     sql: ${TABLE}.prospects_owned_by_peo_specialist ;;
