@@ -128,7 +128,7 @@ view: tickets{
 
  dimension: custom_root_cause_employee_experience {
    type: string
-   sql: ${TABLE}.custom_root_cause_employee_experience_ ;;
+   sql: ${TABLE}.root_cause_employee_experience ;;
    description: "L2 HRX assignes a root cause to identify and address the underlying issues related to the ticket"
  }
 
@@ -149,19 +149,19 @@ view: tickets{
 
   dimension: timezone {
     type: string
-    sql: ${TABLE}.custom_timezone ;;
+    sql: ${TABLE}.timezone ;;
     description: "Core Ops Program linked to the ticket Root Cause"
   }
 
   dimension: ex_escalated_ticket {
     type: string
-    sql: ${TABLE}.custom_ex_escalated_ticket ;;
+    sql: ${TABLE}.ex_escalated_ticket_id ;;
     description: "Indicates the Ticket ID for the HRX escalation"
   }
 
   dimension: ticket_escalated_from {
     type: string
-    sql: ${TABLE}.custom_ticket_escalated_from ;;
+    sql: ${TABLE}.escalated_from_ticket_id ;;
     html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
     link: {
       label: "Zendesk Ticket"
@@ -201,37 +201,37 @@ view: tickets{
 
   dimension: fin_crime_escalated_ticket {
     type: string
-    sql: ${TABLE}.custom_fin_crime_escalated_ticket ;;
+    sql: ${TABLE}.fin_crime_escalated_ticket_id ;;
     description: "Indicates the Ticket ID for the Fincrime escalation"
   }
 
   dimension: payroll_escalated_ticket {
     type: string
-    sql: ${TABLE}.custom_payroll_escalated_ticket ;;
+    sql: ${TABLE}.payroll_escalated_ticket_id ;;
     description: "Indicates the Ticket ID for the Payroll escalation"
   }
 
   dimension: legal_escalated_ticket {
     type: string
-    sql: ${TABLE}.custom_legal_escalated_ticket ;;
+    sql: ${TABLE}.legal_escalated_ticket_id ;;
     description: "Indicates the Ticket ID for the Legal escalation"
   }
 
   dimension: mobility_escalated_ticket {
     type: string
-    sql: ${TABLE}.custom_mobility_escalated_ticket ;;
+    sql: ${TABLE}.mobility_escalated_ticket_id ;;
     description: "Indicates the Ticket ID for the Mobility escalation"
   }
 
   dimension: global_payroll_escalated_ticket {
     type: string
-    sql: ${TABLE}.custom_global_payroll_escalated_ticket ;;
+    sql: ${TABLE}.global_payroll_escalated_ticket_id ;;
     description: "Indicates the Ticket ID for the GP escalation"
   }
 
   dimension: escalated_side_ticket_id {
     type: string
-    sql: ${TABLE}.escalated_side_ticket ;;
+    sql: ${TABLE}.escalated_side_ticket_id ;;
     html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
     link: {
       label: "Zendesk Ticket"
@@ -774,7 +774,7 @@ view: tickets{
 
   dimension: custom_internal_help_reason {
     type: string
-    sql: ${TABLE}.custom_internal_help_reason ;;
+    sql: ${TABLE}.internal_help_reason ;;
     description: "Reason Agent requests Internal Help from another team member"
   }
 
@@ -782,7 +782,7 @@ view: tickets{
     label: "How easy/difficult was this to handle?"
     group_label: "CX DTS"
     type: string
-    sql: ${TABLE}.custom_how_easy_difficult_was_this_to_handle ;;
+    sql: ${TABLE}.how_easy_difficult_was_this_to_handle ;;
     description: "Agent defines ticket difficulty"
   }
 
@@ -790,7 +790,7 @@ view: tickets{
     label: "Agent Feedback"
     group_label: "CX DTS"
     type: string
-    sql: ${TABLE}.custom_agent_feedback ;;
+    sql: ${TABLE}.agent_feedback ;;
     description: "Agents input on an internal process question"
   }
 
@@ -798,7 +798,7 @@ view: tickets{
     label: "Is there a relevant OpenDeel article?"
     group_label: "CX DTS"
     type: string
-    sql: ${TABLE}.custom_is_there_a_relevant_open_deel_article ;;
+    sql: ${TABLE}.is_there_a_relevant_open_deel_article ;;
     description: "Agent confirms if there is an open deel article related to the ticket issue"
   }
 
@@ -806,7 +806,7 @@ view: tickets{
     label: "Is the relevant information available in OpenDeel?"
     group_label: "CX DTS"
     type: string
-    sql: ${TABLE}.custom_is_the_relevant_information_available_in_open_deel ;;
+    sql: ${TABLE}.is_the_relevant_information_available_in_open_deel ;;
     description: "Agent confirms if there is an open deel article with relevant information related to the ticket issue"
   }
 
@@ -814,7 +814,7 @@ view: tickets{
     label: "Would you suggest adding it in OpenDeel?"
     group_label: "CX DTS"
     type: string
-    sql: ${TABLE}.custom_would_you_suggest_adding_it_in_open_deel ;;
+    sql: ${TABLE}.would_you_suggest_adding_it_in_open_deel ;;
     description: "If Agent confirms there is no open deel article with relevant information related to the ticket issue, he can reply yes to this questions & add his feedback"
   }
 
@@ -822,7 +822,7 @@ view: tickets{
     label: "Link to OpenDeel article used"
     group_label: "CX DTS"
     type: string
-    sql: ${TABLE}.custom_link_to_open_deel_article_used ;;
+    sql: ${TABLE}.link_to_open_deel_article_used ;;
     description: "Agent shares the open deel article related to the ticket issue"
   }
 
@@ -830,7 +830,7 @@ view: tickets{
     label: "Was screen sharing used?"
     group_label: "CX DTS"
     type: string
-    sql: ${TABLE}.custom_was_screen_sharing_used ;;
+    sql: ${TABLE}.was_screen_sharing_used ;;
     description: "Agent confirms if screensharing function was used with customer"
   }
 
@@ -898,7 +898,7 @@ view: tickets{
 
  dimension: custom_employee_country {
    type: string
-   sql: ${TABLE}.custom_employee_country ;;
+   sql: ${TABLE}.employee_country ;;
    description: "Employee Country* Field & Employee Country(Enterprise)* Field"
  }
 
@@ -1200,19 +1200,19 @@ view: tickets{
 
   dimension: support_internal_help_request_type {
     type: string
-    sql: ${TABLE}.custom_support_internal_help_request_type;;
+    sql: ${TABLE}.support_internal_help_request_type;;
     description: "Internal Help Type Field"
   }
 
   dimension: custom_role {
     type: string
-    sql: ${TABLE}.custom_role;;
+    sql: ${TABLE}.user_role_in_admin;;
     description: "User Custom Role"
   }
 
   dimension: custom_destination_country {
     type: string
-    sql: ${TABLE}.custom_destination_country;;
+    sql: ${TABLE}.destination_country;;
     description: "Destination Country* used mainly by mobility team"
   }
 
@@ -2068,49 +2068,49 @@ view: tickets{
   dimension: is_jira_active {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.is_custom_jira_active_ ;;
+    sql: ${TABLE}.is_jira_active ;;
     description: "True if JIRA linked ticket is active"
   }
 
   dimension: custom_issue_type {
     group_label: "CX dimensions"
     type: string
-    sql: ${TABLE}.custom_issue_type ;;
+    sql: ${TABLE}.issue_type ;;
     description: "Issue Type defined in Ticket"
   }
 
   dimension: manual_kyc_root_cause {
     group_label: "CX dimensions"
     type: string
-    sql: ${TABLE}.custom_manual_kyc_root_cause ;;
+    sql: ${TABLE}.manual_kyc_root_cause ;;
     description: "KYC Root Cause"
   }
 
   dimension: country {
     group_label: "CX dimensions"
     type: string
-    sql: ${TABLE}.custom_country ;;
+    sql: ${TABLE}.requester_country ;;
     description: "Country Defined in Ticket"
   }
 
   dimension: new_kyc_request_root_cause {
     group_label: "CX dimensions"
     type: string
-    sql: ${TABLE}.custom_new_kyc_request_root_cause ;;
+    sql: ${TABLE}.new_kyc_request_root_cause ;;
     description: "New KYC Root Cause"
   }
 
   dimension: sunshine_user_id {
     group_label: "CX dimensions"
     type: number
-    sql: ${TABLE}.custom_sunshine_user_id ;;
+    sql: ${TABLE}.sunshine_user_id ;;
     description: "Identifier for Sunshine user"
   }
 
   dimension: sunshine_conversation_id {
     group_label: "CX dimensions"
     type: number
-    sql: ${TABLE}.custom_sunshine_conversation_id ;;
+    sql: ${TABLE}.sunshine_conversation_id ;;
     description: "Identifier for Sunshine conversation"
   }
 
@@ -2163,28 +2163,28 @@ view: tickets{
 # dimension: csat_reason {
 #   group_label: "CX CSAT"
 #   type: string
-#   sql: ${TABLE}.custom_csat_reason ;;
+#   sql: ${TABLE}.csat_reason ;;
 #   description: "Indicates reason behind CSAT score"
 # }
 
 # dimension: agent_resolution {
 #   group_label: "CX CSAT"
 #   type: string
-#   sql: ${TABLE}.custom_agent_resolution ;;
+#   sql: ${TABLE}.agent_resolution ;;
 #   description: "Indicates deel agent resolution score"
 # }
 
 # dimension: csat_other_feedback {
 #   group_label: "CX CSAT"
 #   type: string
-#   sql: ${TABLE}.custom_other_feedback ;;
+#   sql: ${TABLE}.other_feedback ;;
 #   description: "Indicates csat other feedback"
 # }
 
 # dimension: agent_csat_followup {
 #   group_label: "CX CSAT"
 #   type: string
-#   sql: ${TABLE}.custom_agent_csat_followup ;;
+#   sql: ${TABLE}.agent_csat_followup ;;
 #   description: "Indicates csat followup"
 # }
 
@@ -2221,7 +2221,7 @@ view: tickets{
 # dimension: agent_owning_csat {
 #   group_label: "CX CSAT"
 #   type: string
-#   sql: ${TABLE}.custom_agent_owning_csat ;;
+#   sql: ${TABLE}.agent_owning_csat ;;
 #   description: "Agent who received the CSAT score"
 # }
 
@@ -2415,7 +2415,7 @@ view: tickets{
 
   dimension: what_is_your_request_or_inquiry_related_to_ {
     type: string
-    sql: ${TABLE}.custom_what_is_your_request_or_inquiry_related_to_ ;;
+    sql: ${TABLE}.what_is_your_request_or_inquiry_related_to ;;
     description: "Custom Field named 'what is your request or inquiry related to?'"
   }
 
@@ -2427,7 +2427,7 @@ view: tickets{
 
   dimension: why_did_the_user_reach_out {
     type: string
-    sql: ${TABLE}.custom_why_did_the_user_reach_out ;;
+    sql: ${TABLE}.why_did_the_user_reach_out ;;
     description: "Custom Field named 'why did the user reach out?'"
   }
 

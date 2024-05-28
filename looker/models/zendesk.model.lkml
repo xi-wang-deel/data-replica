@@ -137,11 +137,11 @@ explore: tickets {
   sql_always_where: ${is_deleted} = FALSE;;
   #extension: required
 
-  join: tickets_comment {
-    type: left_outer
-    sql_on: ${tickets.id} = ${tickets_comment.ticket_id} ;;
-    relationship: one_to_many
-  }
+  # join: tickets_comment {
+  #   type: left_outer
+  #   sql_on: ${tickets.id} = ${tickets_comment.ticket_id} ;;
+  #   relationship: one_to_many
+  # }
 
   join: zendesk_support_deel__events_history {
     view_label: "Events History (Handlings)"
@@ -155,11 +155,11 @@ explore: tickets {
     sql_on: ${tickets.id} = ${tickets_field_history.ticket_id} ;;
     relationship: one_to_many
   }
-  join: tickets_tag {
-   type: left_outer
-   sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
-   relationship: many_to_many
-  }
+  # join: tickets_tag {
+  # type: left_outer
+  # sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
+  # relationship: many_to_many
+  # }
 
   join: assignee {
     from: users
@@ -173,13 +173,13 @@ explore: tickets {
     sql_on: ${tickets.requester_id} = ${requester.id} ;;
   }
 
- join: tickets_commenter {
-  view_label: "Tickets Comment"
-   from: users
-   relationship: many_to_one
-   sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
-  fields: [tickets_commenter.email,tickets_commenter.is_agent, tickets_commenter.name, tickets_commenter.profile_type]
- }
+  # join: tickets_commenter {
+  #   view_label: "Tickets Comment"
+  #   from: users
+  #   relationship: many_to_one
+  #   sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
+  #   fields: [tickets_commenter.email,tickets_commenter.is_agent, tickets_commenter.name, tickets_commenter.profile_type]
+  # }
 
   join: tickets_history_fact {
     relationship: one_to_one

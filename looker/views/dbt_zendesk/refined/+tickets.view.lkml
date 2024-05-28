@@ -464,18 +464,18 @@ view: +tickets {
   dimension: standardised_custom_employee_country {
     type: string
     sql: case
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Aland Islands' then 'Åland Islands'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Bolivia' then 'Bolivia, Plurinational State of'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Cocos Islands' then 'Cocos (Keeling) Islands'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Czech Republic' then 'Czechia'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Laos' then 'Lao People''s Democratic Republic'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Moldova' then 'Moldova, Republic of'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Russia' then 'Russian Federation'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'South Korea' then 'Korea, Republic of'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Taiwan' then 'Taiwan, Province of China'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Tanzania' then 'Tanzania, United Republic of'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Venezuela' then 'Venezuela, Bolivarian Republic of'
-            else initcap(replace(${TABLE}.custom_employee_country,'_',' '))
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Aland Islands' then 'Åland Islands'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Bolivia' then 'Bolivia, Plurinational State of'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Cocos Islands' then 'Cocos (Keeling) Islands'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Czech Republic' then 'Czechia'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Laos' then 'Lao People''s Democratic Republic'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Moldova' then 'Moldova, Republic of'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Russia' then 'Russian Federation'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'South Korea' then 'Korea, Republic of'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Taiwan' then 'Taiwan, Province of China'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Tanzania' then 'Tanzania, United Republic of'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Venezuela' then 'Venezuela, Bolivarian Republic of'
+            else initcap(replace(${custom_employee_country},'_',' '))
         end;;
     description: "Custom Standarized Employee Country field to align name gaps"
   }
@@ -643,7 +643,27 @@ view: +tickets {
     description: "Descriptive information about statuses with organized numerical order."
   }
 
+  dimension_group: last_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    description: "Timestamp when the last comment was left"
+    sql: least(${last_agent_comment_created_at_raw}, ${last_requester_comment_created_at_raw}) ;;
+  }
+
+  ### TIME SINCE LAST
+
   dimension: hours_since_last_agent_comment {
+    group_label: "Time since last Agent Comment"
+    group_item_label: "Hour"
     type: number
     sql: datediff(minute, ${last_agent_comment_created_at_time}, current_timestamp()) / 60  ;;
     value_format_name: duration_hours
@@ -651,10 +671,48 @@ view: +tickets {
   }
 
   dimension: hours_since_last_requester_comment {
+    group_label: "Time since last Requester Comment"
+    group_item_label: "Hour"
     type: number
     sql: datediff(minute, ${last_requester_comment_created_at_time}, current_timestamp()) / 60  ;;
     value_format_name: duration_hours
     description: "Hs between Requester Comment and current timestamp"
+  }
+
+  dimension: hours_since_last_comment {
+    group_label: "Time since last Comment"
+    group_item_label: "Hour"
+    type: number
+    sql: datediff(minute, ${last_comment_created_at_raw}, current_timestamp()) / 60  ;;
+    value_format_name: duration_hours
+    description: "Hs between Comment and current timestamp"
+  }
+
+  dimension: days_since_last_agent_comment {
+    group_label: "Time since last Agent Comment"
+    group_item_label: "Day"
+    type: number
+    sql: ${hours_since_last_agent_comment} / 24  ;;
+    value_format_name: duration_days
+    description: "Days between Agent Comment and current timestamp"
+  }
+
+  dimension: days_since_last_requester_comment {
+    group_label: "Time since last Requester Comment"
+    group_item_label: "Day"
+    type: number
+    sql: ${hours_since_last_requester_comment} / 24  ;;
+    value_format_name: duration_days
+    description: "Days between Requester Comment and current timestamp"
+  }
+
+  dimension: days_since_last_comment {
+    group_label: "Time since last Comment"
+    group_item_label: "Day"
+    type: number
+    sql: ${hours_since_last_comment} / 24  ;;
+    value_format_name: duration_days
+    description: "Days between Requester Comment and current timestamp"
   }
 
   #### TIME TO X fields ####
