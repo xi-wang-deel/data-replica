@@ -33,6 +33,7 @@ contract_activation_details as (
         ad.contract_type_group,
         c.is_shielded,
         c.is_termination_addressable,
+        c.is_usp_embedded_contract,
         eor.is_internal,
         c.effective_date,
         c.termination_end_date,
@@ -64,6 +65,7 @@ final as (
         c.contractor_profile_id,
         c.organization_id,
         c.is_shielded,
+        c.is_usp_embedded_contract,
         c.is_internal,
         iff(c.effective_date <= d.date, true, false) as is_effective,
         iff(

@@ -1894,6 +1894,10 @@ models:
         description: |
           {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
 
+      - name: is_usp_embedded_contract
+        description: |
+          {{ doc("int_contracts__is_usp_embedded_contract") }}          
+
   - name: int_contract_movements
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
