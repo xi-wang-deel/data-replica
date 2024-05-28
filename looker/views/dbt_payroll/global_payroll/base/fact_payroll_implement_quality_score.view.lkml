@@ -20,7 +20,7 @@ view: fact_payroll_implement_quality_score {
              case when c.has_gl_generation_error = true then 1 else 0 end as gl_implementation_issue,
              case when f.count_qa_flag >= 2 then 1 else 0 end as entity_g2n_issue,
              case when p.first_parallel_not_approved is not null then 1 else 0 end as parallel_payroll_issue,
-             pim_1_email as pim_email
+             coalesce(g.pim_1_email,g.pim_2_email) as pim_email,
        from DBT_PAYROLL.RPT_PAYROLL_CYCLE_QUALITY_FRAMEWORK f
       left join DBT_PAYROLL.FACT_PAYROLL_CYCLES c
       on f.payroll_event_id = c.payroll_event_id
@@ -55,13 +55,33 @@ view: fact_payroll_implement_quality_score {
     sql: ${TABLE}."LEGAL_ENTITY_NAME" ;;
   }
 
-  dimension: cycle_start_date {
-    type: date
+  dimension_group: cycle_start {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
     sql: ${TABLE}."CYCLE_START_DATE" ;;
   }
 
-  dimension: cycle_end_date {
-    type: date
+  dimension_group: cycle_end {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
     sql: ${TABLE}."CYCLE_END_DATE" ;;
   }
 
@@ -389,9 +409,84 @@ view: fact_payroll_implement_quality_score {
     sql:  ${entity_g2n_issue}+${gl_implementation_issue}+${parallel_payroll_issue}+${payroll_discovery_issue}+${payroll_implement_issue}+${payroll_platform_adoption};;
   }
 
+  dimension: implementation_quality {
+    type: string
+    group_label: "Implementation Quality Score"
+    sql: case
+    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 0 then 'Perfect'
+    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 1 then 'Good'
+    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 2 then 'Bad'
+    when ${fact_payroll_implement_quality_score.implementation_quality_score} >= 3 then 'Very Bad'
+    else null
+    end
+     ;;
+  }
+
   measure: count_entities {
     type: count_distinct
+    group_label: "Implementation Quality Metrics"
     sql: ${payroll_legal_entity_id} ;;
     drill_fields: [detail*]
   }
+
+  measure: count_perfect_implementation {
+    type: count_distinct
+    group_label: "Implementation Quality Metrics"
+    sql: ${payroll_legal_entity_id} ;;
+    drill_fields: [detail*]
+    filters: [implementation_quality: "Perfect"]
+  }
+
+  measure: count_good_implementation {
+    type: count_distinct
+    group_label: "Implementation Quality Metrics"
+    sql: ${payroll_legal_entity_id} ;;
+    drill_fields: [detail*]
+    filters: [implementation_quality: "Good"]
+  }
+
+  measure: count_bad_implementation {
+    type: count_distinct
+    group_label: "Implementation Quality Metrics"
+    sql: ${payroll_legal_entity_id} ;;
+    drill_fields: [detail*]
+    filters: [implementation_quality: "Bad"]
+  }
+
+  measure: count_very_bad_implementation {
+    type: count_distinct
+    group_label: "Implementation Quality Metrics"
+    sql: ${payroll_legal_entity_id} ;;
+    drill_fields: [detail*]
+    filters: [implementation_quality: "Very Bad"]
+  }
+
+  measure: perfect_implementation_rate {
+    type: number
+    value_format_name: percent_2
+    group_label: "Implementation Quality Metrics"
+    sql: ${count_perfect_implementation}/${count_entities} ;;
+  }
+
+  measure: good_implementation_rate {
+    type: number
+    value_format_name: percent_2
+    group_label: "Implementation Quality Metrics"
+    sql: ${count_good_implementation}/${count_entities} ;;
+  }
+
+  measure: bad_implementation_rate {
+    type: number
+    value_format_name: percent_2
+    group_label: "Implementation Quality Metrics"
+    sql: ${count_bad_implementation}/${count_entities} ;;
+  }
+
+  measure: very_bad_implementation_rate {
+    type: number
+    value_format_name: percent_2
+    group_label: "Implementation Quality Metrics"
+    sql: ${count_very_bad_implementation}/${count_entities} ;;
+  }
+
 }

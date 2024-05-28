@@ -1222,6 +1222,5 @@ explore: fact_payroll_implement_quality_score {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
-    fields: [dim_organization.legal_company_name, dim_organization.legal_company_name_clean]
   }
 }
