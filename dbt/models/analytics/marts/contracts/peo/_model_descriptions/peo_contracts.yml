@@ -509,3 +509,11 @@ models:
       - name: termination_updated_at
         description: |
           {{ doc("stg_deel_peo__peo_employee_terminations__updated_at") }}
+
+      - name: is_org_first_peo_contract_created
+        description: |
+          {{ doc("int_peo_contracts__is_org_first_peo_contract_created") }}
+
+      - name: org_first_peo_contract_created_at
+        description: |
+          {{ doc("int_peo_contracts__org_first_peo_contract_created_at") }}
