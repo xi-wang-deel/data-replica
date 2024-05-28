@@ -48,7 +48,7 @@ dag_params = set_start_and_schedule("simplesat_api_bf_responses_start_dt")
 
 default_args = {
     "owner": "Martin",
-    "depends_on_past": False,
+    "depends_on_past": True,
     "start_date": dag_params["start_date"],
     "on_failure_callback": slack_alert,
     "retries": 1,
@@ -116,8 +116,8 @@ def read_simplesat_responses():
         )
 
     @task
-    def load_delta():
-        load_delta_table(task_id="get_data")
+    def load_delta(ti):
+        load_delta_table(task_id="get_data", ti=ti)
 
     @task
     def merge_data():

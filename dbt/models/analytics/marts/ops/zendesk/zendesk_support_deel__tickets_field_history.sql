@@ -81,7 +81,7 @@ select
     t.agent_cohort_starting_flag,
     t.assigned_agent_cohort_flag,
     t.assigned_agent_timezone,
-    t.custom_country,
+    t.requester_country,
     t.was_reopened,
     t.tag,
     t.reopened_by,

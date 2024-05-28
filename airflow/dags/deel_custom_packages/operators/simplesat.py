@@ -1,5 +1,5 @@
 from airflow import AirflowException
-from airflow.models import Variable
+from airflow.models import SkipMixin, Variable
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timezone, timedelta
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
@@ -10,7 +10,7 @@ import logging
 import os
 
 
-class SimplesatApiOperator(BaseOperator):
+class SimplesatApiOperator(BaseOperator, SkipMixin):
     def __init__(self, dataset: str = None, backfill: bool = False, **kwargs):
         super().__init__(**kwargs)
         self.SIMPLESAT_TOKEN = aws_secret("SIMPLESAT_TOKEN")
@@ -39,7 +39,7 @@ class SimplesatApiOperator(BaseOperator):
             return sql_command
         elif self.table_name == "simplesat_responses":
             url = self.base_url + "v1/responses/search"
-            self.get_data_v1(url=url, backfill=self.backfill, context=context)
+            return self.get_data_v1(url=url, backfill=self.backfill, context=context)
 
     def flatten_data(self, y):
         out = {}
@@ -175,6 +175,17 @@ class SimplesatApiOperator(BaseOperator):
             else:
                 logging.info("All pages successfully accessed and data appended.")
                 has_more = False
+
+        if not merged_data:
+            downstream_tasks = context["task"].get_flat_relatives(upstream=False)
+            logging.info(
+                f"NO NEW DATA TO BE INSERTED! SKIPPING NEXT STEPS... {downstream_tasks}"
+            )
+            if downstream_tasks:
+                self.skip(
+                    context["dag_run"], context["ti"].execution_date, downstream_tasks
+                )
+            return
 
         csv_headers = list({key for dat in merged_data for key in dat.keys()})
         csv_files = [

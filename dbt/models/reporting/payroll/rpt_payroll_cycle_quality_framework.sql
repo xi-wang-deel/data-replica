@@ -58,7 +58,7 @@ zendesk_payroll_tickets as (
     from
         {{ ref('zendesk_support_deel__tickets') }} as t
         left join {{ ref('countries') }} as d
-            on t.custom_employee_country = d.zendesk_employee_country
+            on t.employee_country = d.zendesk_employee_country
     where
         t.domain_product_team_mapping in ('Payroll', 'Global Payroll')
         and t.custom_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')

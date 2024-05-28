@@ -47,7 +47,7 @@ with counts as (
 tickets as (
     select
         date_trunc(day, t.created_at) as day,
-        t.custom_employee_country,
+        t.employee_country as custom_employee_country,
         zd.last_chat_load_root_cause,
         count(t.ticket_id) as tickets,
         count_if(
@@ -77,7 +77,7 @@ tickets as (
             on
                 t.ticket_id = zd.ticket_id
                 and zd.last_chat_load_root_cause ilike ('%benefits%') -- pension / health
-                and t.custom_employee_country is not null
+                and t.employee_country is not null
                 and t.via_channel != 'side_conversation'
     group by 1, 2, 3
 ),

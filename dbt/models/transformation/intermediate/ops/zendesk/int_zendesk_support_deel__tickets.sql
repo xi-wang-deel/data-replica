@@ -8,26 +8,11 @@
 
 with zd_tickets_field_history as (-- noqa: PRS
     select *
-    from {{ ref('stg_zendesk_support_deel__tickets_field_history') }} -- noqa: PRS
+    from {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }} -- noqa: PRS
 ),
 
-zd_groups as (
-    select *
-    from {{ ref('stg_zendesk_support_deel__groups') }}
-),
-
-zd_users as (
-    select *
-    from {{ ref('stg_zendesk_support_deel__users') }}
-),
-
-all_tags_aggregated as (
-    select
-        tg.ticket_id,
-        listagg(distinct tg.tag, ', ') within group (order by tg.tag) as all_tags_aggregated
-    from
-        {{ ref('stg_zendesk_support_deel__tickets_tag') }} as tg
-    group by 1
+tickets_base as (
+    select * from {{ ref('base_zendesk_support_deel__tickets') }}
 ),
 
 mapped_tagged_events as (
@@ -37,175 +22,121 @@ mapped_tagged_events as (
         {{ ref('base_int_zendesk_support_deel__tags_events') }}
 ),
 
-first_ever_group as (
+group_positions as (
     select
-        t.ticket_id,
-        t.value as first_group_id,
-        fg.name as first_group_ever
-    from
-        zd_tickets_field_history as t
-        left join zd_groups as fg
-            on t.value = fg.group_id
-    where t.field_name = 'group_id'
-    qualify row_number() over (partition by t.ticket_id order by t.updated asc) = 1
-),
-
-second_ever_group as (
-    select
-        t.ticket_id,
-        t.value as second_group_id,
-        sg.name as second_group_ever
-    from
-        zd_tickets_field_history as t
-        left join zd_groups as sg
-            on t.value = sg.group_id
-    where t.field_name = 'group_id'
-    qualify row_number() over (partition by t.ticket_id order by t.updated asc) = 2
-),
-
-last_ever_group as (
-    select
-        t.ticket_id,
-        t.value as last_group_id,
+        ticket_id,
+        max(iff(field_sequence_order_asc = 1, field_value, null)) as first_group_ever,
+        max(iff(field_sequence_order_asc = 2, field_value, null)) as second_group_ever,
+        max(iff(field_sequence_order_desc = 1, field_value, null)) as last_group_ever_base,
         case
-            when fg.name like '%CSM%' then 'CSM'
-            when fg.name like '%L2%' then 'L2 Support'
-            else fg.name
+            when last_group_ever_base like '%CSM%' then 'CSM'
+            when last_group_ever_base like '%L2%' then 'L2 Support'
+            else last_group_ever_base
         end as last_group_ever,
-        fg.group_category as last_group_category_ever
+        max(iff(field_sequence_order_desc = 1, assigned_group_category, null)) as last_group_category_ever
     from
-        zd_tickets_field_history as t
-        left join zd_groups as fg
-            on t.value = fg.group_id
-    where t.field_name = 'group_id'
-    qualify row_number() over (partition by t.ticket_id order by t.updated desc) = 1
-),
-
-hrx_form_sla_breached_explain_what_happened as (
-    select
-        t.ticket_id,
-        t.value as hrx_form_sla_breached_explain_what_happened
-    from
-        zd_tickets_field_history as t
-    where t.field_name = '15434374746641'
-    qualify row_number() over (partition by t.ticket_id order by t.updated desc) = 1
-),
-
-hrx_form_why_was_sla_breached as (
-    select
-        t.ticket_id,
-        t.value as hrx_form_why_was_sla_breached
-    from
-        zd_tickets_field_history as t
-    where t.field_name = '15238652109841'
-    qualify row_number() over (partition by t.ticket_id order by t.updated desc) = 1
-),
-
-ticket_form as (
-    select
-        tf.form_id,
-        case
-            when tf.name in ('Employee Experience', 'HR Experience') then 'HR Experience'
-            else tf.name
-        end as form_name
-    from {{ ref('stg_zendesk_support_deel__tickets_form_history') }} as tf
-    qualify row_number() over (partition by tf.form_id order by tf.created_at asc) = 1
-),
-
-first_ever_form as (
-    select
-        t.ticket_id,
-        t.value as first_form_id,
-        tf.form_name as first_ever_form_name
-
-    from
-        zd_tickets_field_history as t
-        left join ticket_form as tf
-            on t.value = tf.form_id
-    where t.field_name = 'ticket_form_id'
-    qualify row_number() over (partition by t.ticket_id order by t.updated asc) = 1
-),
-
-zd_profile_type as (
-    select
-        pt.ticket_id,
-        listagg(distinct split_part(pt.value, '_', 1), ', ') within group (order by split_part(pt.value, '_', 1)) as zd_profile_type
-    from
-        {{ ref('stg_zendesk_support_deel__tickets_field_profile_type') }} as pt
+        zd_tickets_field_history
+    where field_name = 'group_id'
     group by 1
 ),
 
-admin_tag as (
+ticket_first_features as (
+/*
+    This CTE takes the first value of various features for each ticket from the tickets field history.
+    */
     select
-        atg.ticket_id,
-        listagg(distinct atg.value, ', ') within group (order by atg.value) as admin_tag
-    from
-        {{ ref('stg_zendesk_support_deel__tickets_field_admin_tag') }} as atg
-    group by 1
-),
+        ticket_id,
+        max(iff(field_name_raw = '15434374746641', field_value, null)) as hrx_form_sla_breached_explain_what_happened,
+        max(iff(field_name_raw = '15238652109841', field_value, null)) as hrx_form_why_was_sla_breached,
 
-sf_tier as (
-    select
-        sft.ticket_id,
-        listagg(distinct sft.value, ', ') within group (order by sft.value) as sf_tier
+        max(iff(field_name_raw = 'ticket_form_id', field_value, null)) as first_ever_form_name
     from
-        {{ ref('stg_zendesk_support_deel__tickets_field_sf_customer_tier') }} as sft
-    group by 1
-),
-
-sf_team_size as (
-    select
-        sfz.ticket_id,
-        listagg(distinct sfz.value, ', ') within group (order by sfz.value) as sf_team_size
-    from
-        {{ ref('stg_zendesk_support_deel__tickets_field_sf_team_size_category') }} as sfz
-    group by 1
-),
-
-first_ever_assignee as (
-    select
-        tfh.ticket_id,
-        u.name as first_assignee_name,
-        u.support_team_lead as first_assignee_support_team_lead,
-        u.pod_affiliation as first_assignee_pod_affiliation,
-        u.user_age as first_assignee_age,
-        u.agent_cohort as first_assignee_cohort,
-        u.agent_cohort_starting_flag as first_assignee_cohort_starting_flag,
-        (case when tfh.field_name = 'assignee_id' then tfh.updated end) as initially_assigned
-    from {{ ref('stg_zendesk_support_deel__tickets_field_history') }} as tfh
-        left join {{ ref('stg_zendesk_support_deel__users') }} as u
-            on u.user_id = try_cast(tfh.value as integer)
+        zd_tickets_field_history
     where
-        tfh.field_name = 'assignee_id'
-        and tfh.value is not null
-        and u.role in ('agent')
-    qualify row_number() over (partition by tfh.ticket_id order by tfh.updated asc) = 1
+        field_name_raw in ('15434374746641', '15238652109841', 'ticket_form_id')
+        and field_sequence_order_asc = 1
+    --         and field_value_raw is not null
+    group by 1
 ),
 
 first_ever_solver as (
     select
-        tfh.ticket_id,
-        u.name as first_solver_name
-    from {{ ref('stg_zendesk_support_deel__tickets_field_history') }} as tfh
-        left join {{ ref('stg_zendesk_support_deel__users') }} as u
-            on tfh.user_id = u.user_id
-    where tfh.field_name = 'status' and tfh.value = 'solved'
-    qualify row_number() over (partition by tfh.ticket_id order by tfh.updated asc) = 1
+        ticket_id,
+        updated_by_user_name as first_solver_name
+    from zd_tickets_field_history
+    where field_value_raw = 'solved'
+    qualify row_number() over (partition by ticket_id order by field_updated_at asc) = 1
+),
+
+count_l2_escalated_tickets as (
+    select
+        ticket_id,
+        count(*) as times_l2_escalated
+    from zd_tickets_field_history
+    where
+        field_name in ('Payroll Escalated ticket', 'Ex escalated ticket')
+        and field_value_raw != ''
+    group by 1
+    having times_l2_escalated > 0
+),
+
+ticket_features_still_active as (
+    select
+        ticket_id,
+        max(iff(field_name = '1900004961013', field_value_raw, null)) as deel_advance_decision,
+        max(iff(field_name = '1900004963053', field_value_raw, null)) as poa_decision,
+        max(iff(field_name = 'EOR Quotes - Root Cause', field_value_raw, null)) as eor_quote_decision, -- is a custom_field, already joined in field_history
+        max(iff(field_name = 'Product Area', field_value_raw, null)) as product_area,
+        max(iff(field_name = 'What is your request or inquiry related to?', field_value_raw, null)) as request_type,
+        max(iff(field_name = 'How easy/difficult was this to handle?', user_id, null)) as agent_filling_difficulty_user_id,
+        max(iff(field_name = 'Agent Feedback', user_id, null)) as agent_filling_feedback_user_id,
+
+        max(iff(
+            field_name in (
+                'Is there a relevant OpenDeel article?',
+                'Is the relevant information available in Open Deel?',
+                'Would you suggest adding it in Open Deel?'
+            ),
+            user_id, null
+        )) as agent_filling_if_article_user_id,
+        max(iff(field_name = 'Link to OpenDeel article used', user_id, null)) as agent_filling_article_link_user_id,
+        max(iff(field_name = 'Was screen sharing used?', user_id, null)) as agent_filling_screensharing_user_id,
+        max(iff(field_name = 'Incident Type', assigned_user_id, null)) as agent_assigned_atm_incident_raised_user_id
+    from
+        zd_tickets_field_history
+    where
+        field_name in (
+            -- below field names relate to Deel Decision on Root cause
+            '1900004961013',
+            '1900004963053',
+            'EOR Quotes - Root Cause',
+            'Product Area',
+            'What is your request or inquiry related to?',
+            -- below field names relate to "Agent feedback fields"
+            'How easy/difficult was this to handle?',
+            'Agent Feedback',
+            'Is there a relevant OpenDeel article?',
+            'Link to OpenDeel article used',
+            'Was screen sharing used?',
+            'Incident Type'
+        )
+        and is_update_active = true
+    group by 1
 ),
 
 first_solved_after_escalated_to_l2_support as (
     select
         tg.ticket_id,
         tg.is_tagged__escalated_to_l2_support_min_at,
-        min(case when tfh.updated >= tg.is_tagged__escalated_to_l2_support_min_at then tfh.updated end)
+        min(case when tfh.field_updated_at >= tg.is_tagged__escalated_to_l2_support_min_at then tfh.field_updated_at end)
             as first_solved_after_escalated_to_l2_support_at
 
     from mapped_tagged_events as tg
-        left join {{ ref('stg_zendesk_support_deel__tickets_field_history') }} as tfh
+        left join zd_tickets_field_history as tfh
             on tg.ticket_id = tfh.ticket_id
     where
         tg.is_tagged__escalated_to_l2_support_min_at is not null
-        and tfh.field_name = 'status' and tfh.value = 'solved'
+        and tfh.field_name = 'status' and tfh.field_value_raw = 'solved'
     group by 1, 2
 )
 
@@ -228,11 +159,31 @@ select
     t.organization_id,
     t.priority,
     t.problem_id,
-    t.recipient,
+    t.recipient_email,
     t.requester_id,
     t.status,
     t.subject,
     t.submitter_id,
+    t.sunshine_user_id,
+    t.sunshine_conversation_id,
+    t.ex_escalated_ticket_id,
+    t.escalated_from_ticket_id,
+    t.fin_crime_escalated_ticket_id,
+    t.payroll_escalated_ticket_id,
+    t.legal_escalated_ticket_id,
+    t.mobility_escalated_ticket_id,
+    t.global_payroll_escalated_ticket_id,
+    t.escalated_side_ticket_id,
+    t.escalator_user_id,
+    t.side_ticket_id,
+    coalesce(
+        active_features.agent_filling_difficulty_user_id,
+        active_features.agent_filling_feedback_user_id,
+        active_features.agent_filling_if_article_user_id,
+        active_features.agent_filling_article_link_user_id,
+        active_features.agent_filling_screensharing_user_id
+    ) as feedback_agent_id,
+    active_features.agent_assigned_atm_incident_raised_user_id,
 
     t.ticket_form_id,
 
@@ -257,57 +208,44 @@ select
     end as via_channel_category,
     t.via_source_from_id,
     t.via_source_from_title,
-    t.via_source_rel,
-    t.custom_root_cause_employee_experience_,
+    t.relationship_to_source,
+    t.root_cause_employee_experience,
     t.custom_root_cause_support,
-    t.custom_role,
-    t.is_custom_jira_active_,
-    t.custom_issue_type,
-    t.custom_manual_kyc_root_cause,
-    t.custom_country,
-    t.custom_new_kyc_request_root_cause,
-    t.custom_sunshine_user_id,
-    t.custom_sunshine_conversation_id,
-    coalesce(t.custom_employee_country, t.custom_employee_country_enterprise) as custom_employee_country,
-    t.custom_support_internal_help_request_type,
+    t.user_role_in_admin,
+    t.issue_type,
+    t.manual_kyc_root_cause,
+    t.requester_country,
+    t.new_kyc_request_root_cause,
+    coalesce(t.employee_country, t.employee_country_enterprise) as employee_country,
+    t.support_internal_help_request_type,
     t.opening_team_identity,
-    t.custom_what_is_your_request_or_inquiry_related_to_,
+    t.what_is_your_request_or_inquiry_related_to,
     t.what_is_the_target_pod,
-    t.custom_why_did_the_user_reach_out,
-    t.custom_ex_escalated_ticket,
-    t.custom_ticket_escalated_from,
-    t.custom_fin_crime_escalated_ticket,
-    t.custom_payroll_escalated_ticket,
-    t.custom_legal_escalated_ticket,
-    t.custom_mobility_escalated_ticket,
-    t.custom_global_payroll_escalated_ticket,
-    t.escalated_side_ticket,
-    t.custom_escalator_id,
-    t.custom_side_ticket_id,
-    t.custom_domain,
-    t.custom_internal_help_reason,
-    t.custom_agent_owning_csat_id,
-    t.custom_agent_owning_csat,
-    t.custom_csat_reason,
-    t.custom_agent_resolution,
-    t.custom_other_feedback,
-    t.custom_agent_csat_followup,
-    t.custom_agent_csat_score,
+    t.why_did_the_user_reach_out,
+    t.csat_owner_agent_id,
+    t.csat_owner_agent_name,
+    t.csat_reason,
+    t.agent_resolution,
+    t.other_feedback,
+    t.agent_csat_followup,
+    t.agent_csat_score,
     t.csat_answer1,
     t.csat_answer2,
     t.csat_additional_feedback,
+    t.custom_domain, --will update name later
     t.core_ops_program,
-    t.custom_timezone,
+    t.internal_help_reason,
+    t.why_sla_missed,
+    t.how_easy_difficult_was_this_to_handle,
+    t.agent_feedback,
+    t.timezone,
     t.was_manager_involved,
-    t.custom_why_sla_missed,
-    t.custom_how_easy_difficult_was_this_to_handle,
-    t.custom_agent_feedback,
-    t.custom_is_there_a_relevant_open_deel_article,
-    t.custom_is_the_relevant_information_available_in_open_deel,
-    t.custom_would_you_suggest_adding_it_in_open_deel,
-    t.custom_link_to_open_deel_article_used,
-    t.custom_was_screen_sharing_used,
-    t.custom_destination_country,
+    t.is_there_a_relevant_open_deel_article,
+    t.is_the_relevant_information_available_in_open_deel,
+    t.would_you_suggest_adding_it_in_open_deel,
+    t.link_to_open_deel_article_used,
+    t.was_screen_sharing_used,
+    t.destination_country,
     t.incident_type,
     t.has_manager_reviewed,
     t.is_this_a_long_process,
@@ -318,57 +256,44 @@ select
     t.choose_the_stakeholder,
     t.ai_sentiment,
     t.ai_sentiment_reasoning,
-    t.ai_summary,
     t.reason_for_fast_lane,
     t.ai_sentiment_comment_count,
+    t.ai_summary,
     t.vensure_issue_reporter_name_and_department,
     t.vensure_escalation_topic,
     t.vensure_issue_urgency,
     t.manual_long_process_category,
 
+    active_features.deel_advance_decision,
+    active_features.poa_decision,
+    active_features.eor_quote_decision,
+    active_features.product_area,
+    active_features.request_type,
+    t.brand_name,
+    t.sf_tier,
+    t.sf_team_size,
+    t.zd_profile_type,
+    t.admin_tag,
+
+
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
     substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
-    {{ datediff_hours_excluding_weekends('t.created_at', current_timestamp()) }} as time_from_created_to_now_business_hours, -- dimension for HRX
-    datediff(minute, t.created_at, current_timestamp()) / 60 as time_from_created_to_now_hours,
+    {{ datediff_hours_excluding_weekends('t.created_at', current_timestamp()) }} as time_from_created_to_now_business_hours,
+    (datediff(minute, t.created_at, current_timestamp()) / 60) as time_from_created_to_now_hours,
+    l2_count.times_l2_escalated,
 
-
-    ur.name as submitter_name,
-    ur.role as submitter_role,
-    iff(ur.role = 'agent', true, false) as is_submitter_agent,
-    iff(is_submitter_agent = true, 'outbound', 'inbound') as inbound_or_outbound,
-    ur.email as submitter_email,
-    iff(ur.email like '%@deel.com%', 'internal', 'customer') as submitter_category,
-    ur.support_team_lead as submitter_team_lead,
-    ur.pod_affiliation as submitter_pod,
-
-    ur.agent_cohort as internal_help_requester_cohort,
-    ur.agent_cohort_starting_flag as internal_help_requester_cohort_starting_flag,
-    iff(t.created_at > ur.agent_cohort_starting_flag, true, false) as internal_help_requester_cohort_flag,
-    ur4.name as escalator_name,
-    ur4.support_team_lead as escalator_team_lead,
-    ur4.pod_affiliation as escalator_pod,
-    ur4.user_age as escalator_age,
-    ur4.agent_cohort as escalator_cohort,
-    ur4.agent_cohort_starting_flag as escalator_cohort_starting_flag,
-    iff(t.created_at > ur4.agent_cohort_starting_flag, true, false) as escalator_cohort_flag,
-
-    tf.form_name,
+    iff(t.form_name in ('Employee Experience', 'HR Experience'), 'HR Experience', t.form_name) as form_name,
     case
-        when tf.form_name = 'Support Internal requests' and ur.role = 'agent'
-            then ur.support_team_lead
-    end as internal_help_requester_team_lead,
-    case
-        when tf.form_name = 'Support Internal requests' and ur.role = 'agent'
-            then ur.pod_affiliation
-    end as internal_help_requester_pod,
-    case
-        when tf.form_name = 'Support Internal requests' and t.external_id is not null
+        when t.form_name = 'Support Internal requests' and t.external_id is not null
             then nullif(substring(t.external_id, position('ticket:', t.external_id) + 7), '')
     end as internal_request_original_ticket_id,
-    fef.first_ever_form_name,
+    first_features.first_ever_form_name,
+    t.all_tags_aggregated,
 
+    t.is_jira_active,
+    t.brand_is_active,
+    t.brand_is_default,
     --Tickets tagging for different flows
-    tags.all_tags_aggregated,
     tg.is_tagged_norah_pod as is_norah,
     tg.is_tagged_norah_spam as is_norah_spam,
     tg.is_tagged_csm_email as is_csm_email,
@@ -566,23 +491,7 @@ select
         true
     )
         as has_tag_l2_slack_consult,
-    case
-        when
-            tg.is_tagged_auto_closed is null
-            and inbound_or_outbound = 'inbound'
-            and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
-            and leg.last_group_category_ever in ('L1 Support', 'L2 Support')
-            and tg.is_tagged_cx_escalated_to_external_teams is null
-            then 'L1'
-        when
-            tg.is_tagged_auto_closed is null
-            and inbound_or_outbound = 'inbound'
-            and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
-            and leg.last_group_category_ever not in ('L1 Support', 'L2 Support')
-            and tg.is_tagged_escalated_from_support = true
-            then 'L2'
-    end as ticket_absorbed_by,
-    leg.last_group_category_ever,
+    gp.last_group_category_ever,
     iff(tg.is_tagged_smb_pooled_scale = true, true, false) as has_smb_pooled_scale_tag,
     iff(tg.is_tagged_pooled_scale_tx_to_support = true, true, false) as has_pooled_scale_tx_to_support_tag,
     iff(tg.is_tagged_smb = true, true, false) as has_smb_tag,
@@ -629,76 +538,33 @@ select
     tg.is_tagged__1_zd_incident_reviewed_at_min_at as tag_l1_incident_reviewed_at,
     tg.csat_score_min_at as tag_agent_csat_at,
 
-    feg.first_group_ever,
-    seg.second_group_ever,
-    leg.last_group_ever,
-    eleg.last_group_ever as escalated_ticket_last_group_ever,
-    coalesce(eleg.last_group_ever, leg.last_group_ever) as last_group_ever_incl_escalated_ticket,
-    ewh.hrx_form_sla_breached_explain_what_happened,
-    wwb.hrx_form_why_was_sla_breached,
+    gp.first_group_ever,
+    gp.second_group_ever,
+    gp.last_group_ever,
+    escalated_gp.last_group_ever as escalated_ticket_last_group_ever,
+    coalesce(escalated_gp.last_group_ever, gp.last_group_ever) as last_group_ever_incl_escalated_ticket,
+    first_features.hrx_form_sla_breached_explain_what_happened,
+    first_features.hrx_form_why_was_sla_breached,
 
     iff(tg.is_tagged_cx_escalated_to_external_teams = true, tg.is_tagged_cx_escalated_to_external_teams_min_at, null) as first_escalated_at,
-
-    pt.zd_profile_type,
-    atg.admin_tag,
-    sft.sf_tier,
-    sfz.sf_team_size,
-
-    b.name as brand_name,
-    b.is_active as brand_is_active,
-    b.is_default as brand_is_default,
-
-    fea.first_assignee_name,
-    fea.first_assignee_support_team_lead,
-    fea.first_assignee_pod_affiliation,
-    fea.first_assignee_age,
-    fea.first_assignee_cohort,
-    fea.first_assignee_cohort_starting_flag,
-    fes.first_solver_name
+    first_solver.first_solver_name
 
 
 from
-    {{ ref('stg_zendesk_support_deel__tickets') }} as t
-    left join {{ ref('stg_zendesk_support_deel__brands') }} as b
-        on t.brand_id = b.brand_id
-    left join zd_users as ur4
-        on t.custom_escalator_id = ur4.user_id
-    left join zd_users as ur
-        on t.submitter_id = ur.user_id
-    left join zd_users as req
-        on t.requester_id = req.user_id
-    left join zd_profile_type as pt
-        on t.ticket_id = pt.ticket_id
-    left join admin_tag as atg
-        on t.ticket_id = atg.ticket_id
-    left join sf_tier as sft
-        on t.ticket_id = sft.ticket_id
-    left join sf_team_size as sfz
-        on t.ticket_id = sfz.ticket_id
-    left join all_tags_aggregated as tags
-        on t.ticket_id = tags.ticket_id
+    tickets_base as t
     left join mapped_tagged_events as tg
         on t.ticket_id = tg.ticket_id
-    left join ticket_form as tf
-        on t.ticket_form_id = tf.form_id
-    left join first_ever_group as feg
-        on t.ticket_id = feg.ticket_id
-    left join second_ever_group as seg
-        on t.ticket_id = seg.ticket_id
-    left join last_ever_group as leg
-        on t.ticket_id = leg.ticket_id
-    left join last_ever_group as eleg
-        on t.escalated_side_ticket = eleg.ticket_id
-    left join first_ever_assignee as fea
-        on t.ticket_id = fea.ticket_id
-    left join first_ever_solver as fes
-        on t.ticket_id = fes.ticket_id
-    left join hrx_form_sla_breached_explain_what_happened as ewh
-        on t.ticket_id = ewh.ticket_id
-    left join hrx_form_why_was_sla_breached as wwb
-        on t.ticket_id = wwb.ticket_id
-    left join first_ever_form as fef
-        on t.ticket_id = fef.ticket_id
+    left join ticket_first_features as first_features
+        on t.ticket_id = first_features.ticket_id
+    left join ticket_features_still_active as active_features
+        on t.ticket_id = active_features.ticket_id
+    left join group_positions as gp
+        on t.ticket_id = gp.ticket_id
+    left join first_ever_solver as first_solver
+        on t.ticket_id = first_solver.ticket_id
+    left join group_positions as escalated_gp
+        on t.escalated_side_ticket_id = escalated_gp.ticket_id
     left join first_solved_after_escalated_to_l2_support as tia2
         on t.ticket_id = tia2.ticket_id
-where tg.is_tagged_sunshine_error is null
+    left join count_l2_escalated_tickets as l2_count
+        on t.ticket_id = l2_count.ticket_id

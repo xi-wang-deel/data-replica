@@ -242,12 +242,12 @@ assignment_time as (
 side_convo_type as ( --- TO BE REPLACED by int_tickets o en mart
     select
         t.ticket_id,
-        ti.custom_support_internal_help_request_type
+        ti.support_internal_help_request_type
     from
         zd_tickets as t
         left join zd_tickets as ti
-            on t.custom_side_ticket_id = ti.ticket_id
-    where ti.custom_support_internal_help_request_type is not null
+            on t.side_ticket_id = ti.ticket_id
+    where ti.support_internal_help_request_type is not null
 ),
 
 last_daily_status as (
@@ -309,7 +309,7 @@ select
     ur2.agent_cohort_starting_flag as agent_cohort_starting_flag,
     iff(t.updated > ur2.agent_cohort_starting_flag, true, false) as assigned_agent_cohort_flag,
     ur2.iana_time_zone as assigned_agent_timezone,
-    zdt.custom_country,
+    zdt.requester_country,
     ca.was_reopened,
     ca.tag,
     --iff(ca.reopened_by = 'end_user' and uc.user_comment_time is null, null, ca.reopened_by) as reopened_by,
@@ -333,7 +333,7 @@ select
     datediff(seconds, coalesce(agt.initially_assigned, t.updated), coalesce(mr.response_time, ca.following_status_update)) as waiting_time_seconds,    ----time between assignment and response/status change
     datediff(seconds, coalesce(agt.initially_assigned, t.updated), ca.following_status_update) as time_from_assignment_to_status_change_seconds,    ----time between assignment and status change
     iff(ca.new_status = 'new' and riht.tagger_id is not null, true, null) as requested_internal_help, --null so that matches current in prod, we can fix later
-    iff(requested_internal_help = true, sct.custom_support_internal_help_request_type, null) as internal_help_request_type,
+    iff(requested_internal_help = true, sct.support_internal_help_request_type, null) as internal_help_request_type,
     iff(t.field_name = '360026775198', t.value, null) as root_cause,
     iff(t.field_name = '1900004961013', t.value, null) as deel_advance_root_cause, -- to be reviewed if we can delete
     iff(lds.last_daily_status is not null, 'Yes', null) as is_last_daily_status,
@@ -396,31 +396,3 @@ from ticket_field_history as t
         on
             t.ticket_id = lds.ticket_id
             and t.updated = lds.date_status
-
-
-
-
-
-
-
-
-
--- IDs
-
-
--- Strings
-
-
--- Numerics
-
-
--- Booleans
-
-
--- Dates
-
-
--- Timestamps
-
-
--- Semi-structured data
