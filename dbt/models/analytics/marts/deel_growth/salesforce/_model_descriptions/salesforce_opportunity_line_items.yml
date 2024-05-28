@@ -28,6 +28,14 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_name") }}
 
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__business_unit") }}
+
       - name: line_item_quantity
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity") }}

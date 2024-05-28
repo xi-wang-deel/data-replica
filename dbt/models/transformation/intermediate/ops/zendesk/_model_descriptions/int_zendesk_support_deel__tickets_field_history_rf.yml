@@ -25,6 +25,10 @@ models:
           - not_null
           - unique
 
+      - name: field_name_raw
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__field_name_raw") }}
+
       - name: field_name
         description: |
           {{ doc("base_zendesk_support_deel_tickets_field_history__field_name") }}
@@ -76,3 +80,19 @@ models:
       - name: ticket_status
         description: |
           {{ doc("int_zendesk_support_deel_tickets_field_history__ticket_status") }}
+
+      - name: is_field_first_activity
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets_field_history__is_field_first_activity") }}
+
+      - name: is_field_last_activity
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets_field_history__is_field_last_activity") }}
+
+      - name: field_sequence_order_asc
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets_field_history__field_sequence_order_asc") }}
+
+      - name: field_sequence_order_desc
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets_field_history__field_sequence_order_desc") }}

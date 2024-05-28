@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: rpt_large_adhoc_payments
+    description: |
+      Data Owner: Elijah Evans, Team Player
+      Slack Channel ID: C0514AZSN9Z
+
+      Description: Requested by Dan / Alex, this model flags one off payments greater than $40k.
+
+    columns:
+      - name: one_off_payment_id
+        description: "Unique key"
+        tests:
+          - not_null

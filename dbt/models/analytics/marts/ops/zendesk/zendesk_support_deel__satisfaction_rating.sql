@@ -16,15 +16,15 @@ zd_tickets as (
     select
         ticket_id,
         created_at,
-        custom_agent_csat_score,
-        custom_agent_resolution,
-        custom_other_feedback,
+        agent_csat_score,
+        agent_resolution,
+        other_feedback,
         csat_answer1,
         csat_answer2,
         csat_additional_feedback,
         tag_agent_csat_at,
         last_group_category_ever,
-        custom_ticket_escalated_from,
+        escalated_from_ticket_id,
         is_tagged_cx_dsat_followup_created,
         is_tagged_phone_support_dsat_ticket,
         is_tagged_dsat
@@ -111,7 +111,7 @@ final as (
 
         -- IDs
         t.ticket_id,
-        t.custom_ticket_escalated_from,
+        t.escalated_from_ticket_id,
         coalesce(history_l1_csats.csat_group_assigned_category, history_l2_csats.csat_group_assigned_category) as csat_group_assigned_category,
 
         -- Strings
@@ -122,7 +122,7 @@ final as (
                 ) is not null
                 then 'Cohere'
             when coalesce(simplesat_l1_csat.agent_csat_score, simplesat_l2_csat.agent_csat_score) is not null then 'Simplesat'
-            when t.custom_agent_csat_score is not null then 'Zendesk'
+            when t.agent_csat_score is not null then 'Zendesk'
         end as csat_source,
 
         l1_users.name as l1_csat_agent_name,
@@ -131,9 +131,9 @@ final as (
         l1_users.pod_affiliation as l1_csat_agent_pod,
         coalesce(cohere_l1_csat.csat_reason, amplitude_l1_csat.csat_reason, simplesat_l1_csat.agent_csat_reason, history_l1_csats.csat_reason)
             as l1_csat_reason,
-        coalesce(simplesat_l1_csat.agent_resolution, t.custom_agent_resolution) as l1_csat_agent_resolution,
+        coalesce(simplesat_l1_csat.agent_resolution, t.agent_resolution) as l1_csat_agent_resolution,
         coalesce(
-            cohere_l1_csat.csat_other_feedback, amplitude_l1_csat.csat_other_feedback, simplesat_l1_csat.other_feedback, t.custom_other_feedback
+            cohere_l1_csat.csat_other_feedback, amplitude_l1_csat.csat_other_feedback, simplesat_l1_csat.other_feedback, t.other_feedback
         ) as l1_csat_other_feedback,
         coalesce(
             cohere_l1_csat.csat_followup_answer,
@@ -277,5 +277,5 @@ from
     final as f
     left join final as remediation_ticket
         on
-            f.ticket_id = remediation_ticket.custom_ticket_escalated_from
+            f.ticket_id = remediation_ticket.escalated_from_ticket_id
             and remediation_ticket.is_tagged_dsat = true

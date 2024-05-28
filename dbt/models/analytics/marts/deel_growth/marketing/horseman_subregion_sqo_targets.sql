@@ -13,7 +13,8 @@ select
                                 'region',
                                 'subregion',
                                 'segment',
-                                'horseman'
+                                'horseman',
+                                'product'
                                 ]
                                 ) }} as horseman_subregion_month_id,
     *

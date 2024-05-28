@@ -1,0 +1,293 @@
+-- base_zendesk_support_deel__tickets.sql
+
+{{ config(
+    materialized = 'table',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
+) }}
+
+{% set my_seed_channel_mapping_query %}
+ select via_channel, via_channel_category, sql_key from {{ ref('stg_google_sheets_deel__zendesk_manual_mappings_channels') }}
+{% endset %}
+
+{% set results_channels = run_query(my_seed_channel_mapping_query) %}
+{% if execute %}
+    {% set results_mapping_channels = results_channels.rows.values() %}
+{% else %}
+        {% set results_mapping_channels = [] %}
+    {% endif %}
+
+{% set my_seed_ops_program_mapping_query %}
+ select core_ops_program, sql_key from {{ ref('stg_google_sheets_deel__zendesk_manual_mappings_core_ops_programs') }}
+{% endset %}
+
+{% set results_ops_programs = run_query(my_seed_ops_program_mapping_query) %}
+{% if execute %}
+    {% set results_mapping_ops_programs = results_ops_programs.rows.values() %}
+{% else %}
+        {% set results_mapping_ops_programs = [] %}
+    {% endif %}
+
+
+with tickets as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__tickets') }}
+),
+
+tickets_tags as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__tickets_tag') }}
+    where tag in ('phone_support_ticket', 'scheduled_call', 'client_node_slack_ticket')
+),
+
+brands as (
+    select * from {{ ref('stg_zendesk_support_deel__brands') }}
+),
+
+ticket_form as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__tickets_form_history') }}
+    qualify row_number() over (partition by form_id order by created_at asc) = 1
+),
+
+sf_tier as (
+    select
+        sft.ticket_id,
+        listagg(distinct sft.value, ', ') within group (order by sft.value) as sf_tier
+    from
+        {{ ref('stg_zendesk_support_deel__tickets_field_sf_customer_tier') }} as sft
+    group by 1
+),
+
+sf_team_size as (
+    select
+        sfz.ticket_id,
+        listagg(distinct sfz.value, ', ') within group (order by sfz.value) as sf_team_size
+    from
+        {{ ref('stg_zendesk_support_deel__tickets_field_sf_team_size_category') }} as sfz
+    group by 1
+),
+
+zd_profile_type as (
+    select
+        pt.ticket_id,
+        listagg(distinct split_part(pt.value, '_', 1), ', ') within group (order by split_part(pt.value, '_', 1)) as zd_profile_type
+    from
+        {{ ref('stg_zendesk_support_deel__tickets_field_profile_type') }} as pt
+    group by 1
+),
+
+admin_tag as (
+    select
+        atg.ticket_id,
+        listagg(distinct atg.value, ', ') within group (order by atg.value) as admin_tag
+    from
+        {{ ref('stg_zendesk_support_deel__tickets_field_admin_tag') }} as atg
+    group by 1
+),
+
+all_tags_aggregated as (
+    select
+        tg.ticket_id,
+        listagg(distinct tg.tag, ', ') within group (order by tg.tag) as all_tags_aggregated
+    from
+        {{ ref('stg_zendesk_support_deel__tickets_tag') }} as tg
+    group by 1
+),
+
+channel_mappings as (
+/* --noqa
+    This CTE creates a mapping for ticket channels based on a google sheet
+    */
+    select
+        tickets.ticket_id,
+        case
+            {% for row in results_mapping_channels %}
+                when {{ row[2] }} then {{ row[0] }}
+                {% if not loop.last %}
+                {% else %}
+                    else via_channel
+                {% endif %}
+            {% endfor %}
+        end as via_channel,
+        case
+            {% for row in results_mapping_channels %}
+                when {{ row[2] }} then {{ row[1] }}
+                {% if not loop.last %}
+                {% else %}
+                    else via_channel
+                {% endif %}
+            {% endfor %}
+        end as via_channel_category
+    from
+        tickets
+        left join tickets_tags
+            on tickets.ticket_id = tickets_tags.ticket_id
+
+),
+
+final as (
+    select
+
+        -- IDs
+        tickets.ticket_id,
+        tickets.assignee_id,
+        tickets.brand_id,
+        tickets.external_id,
+        tickets.forum_topic_id,
+        tickets.group_id,
+        tickets.organization_id,
+        tickets.requester_id,
+        tickets.problem_id,
+        tickets.submitter_id,
+        tickets.ticket_form_id,
+        tickets.via_source_from_id,
+        tickets.sunshine_user_id,
+        tickets.sunshine_conversation_id,
+        tickets.ex_escalated_ticket_id,
+        tickets.escalated_from_ticket_id,
+        tickets.fin_crime_escalated_ticket_id,
+        tickets.payroll_escalated_ticket_id,
+        tickets.legal_escalated_ticket_id,
+        tickets.mobility_escalated_ticket_id,
+        tickets.global_payroll_escalated_ticket_id,
+        tickets.escalator_user_id,
+        tickets.side_ticket_id,
+        tickets.escalated_side_ticket_id,
+
+        -- Strings
+        tickets.description,
+        tickets.priority,
+        tickets.recipient_email,
+        tickets.status,
+        tickets.subject,
+        tickets.type,
+        tickets.url,
+        channel.via_channel,
+        channel.via_channel_category,
+        tickets.via_source_from_title,
+        tickets.relationship_to_source,
+        tickets.root_cause_employee_experience,
+        tickets.custom_root_cause_support,
+        tickets.user_role_in_admin,
+        tickets.issue_type,
+        tickets.manual_kyc_root_cause,
+        tickets.requester_country,
+        tickets.new_kyc_request_root_cause,
+        tickets.employee_country,
+        tickets.employee_country_enterprise,
+        tickets.support_internal_help_request_type,
+        tickets.opening_team_identity,
+        tickets.what_is_your_request_or_inquiry_related_to,
+        tickets.what_is_the_target_pod,
+        tickets.why_did_the_user_reach_out,
+        tickets.csat_owner_agent_id,
+        tickets.csat_owner_agent_name,
+        tickets.csat_reason,
+        tickets.agent_resolution,
+        tickets.other_feedback,
+        tickets.agent_csat_followup,
+        tickets.agent_csat_score,
+        tickets.deel_cs_csat_score,
+        tickets.agent_empathy_score,
+        tickets.csat_answer1,
+        tickets.csat_answer2,
+        tickets.csat_additional_feedback,
+        tickets.custom_domain,
+        tickets.custom_product_team,
+        tickets.internal_help_reason,
+        tickets.why_sla_missed,
+        tickets.how_easy_difficult_was_this_to_handle,
+        tickets.agent_feedback,
+        tickets.is_there_a_relevant_open_deel_article,
+        tickets.is_the_relevant_information_available_in_open_deel,
+        tickets.would_you_suggest_adding_it_in_open_deel,
+        tickets.link_to_open_deel_article_used,
+        tickets.was_screen_sharing_used,
+        tickets.created_half_interval,
+        tickets.created_date_category,
+        case
+            {% for row in results_mapping_ops_programs %}
+                when {{ row[1] }} then {{ row[0] }}
+            {% else %}
+                null
+            {% endfor %}
+        end as core_ops_program,
+        tickets.timezone,
+        tickets.destination_country,
+        tickets.incident_type,
+        tickets.reason_for_incident_and_action,
+        tickets.incident_comment,
+        tickets.what_action_is_required_from_payroll,
+        tickets.choose_the_stakeholder,
+        tickets.ai_sentiment,
+        tickets.ai_sentiment_reasoning,
+        tickets.ai_summary,
+        tickets.vensure_issue_reporter_name_and_department,
+        tickets.vensure_escalation_topic,
+        tickets.vensure_issue_urgency,
+        tickets.manual_long_process_category,
+        tickets.reason_for_fast_lane,
+
+        sft.sf_tier,
+        sfz.sf_team_size,
+
+        b.name as brand_name,
+
+        profile_type.zd_profile_type,
+
+        admin_tag.admin_tag,
+
+        all_tags.all_tags_aggregated,
+
+        ticket_form.name as form_name,
+
+        -- Numerics
+        tickets.ai_sentiment_comment_count,
+
+        -- Booleans
+        tickets.is_allow_channelback,
+        tickets.has_incidents,
+        tickets.is_public,
+        tickets.is_jira_active,
+        tickets.was_manager_involved,
+        tickets.has_manager_reviewed,
+        tickets.is_this_a_long_process,
+        tickets.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
+        b.is_active as brand_is_active,
+        b.is_default as brand_is_default,
+
+        -- Dates
+
+        -- Timestamps
+        tickets.created_at,
+        tickets.due_at,
+        tickets.updated_at
+
+        -- Semi-structured data
+
+    from
+        tickets
+        left join channel_mappings as channel
+            on tickets.ticket_id = channel.ticket_id
+        left join sf_tier as sft
+            on tickets.ticket_id = sft.ticket_id
+        left join sf_team_size as sfz
+            on tickets.ticket_id = sfz.ticket_id
+        left join brands as b
+            on tickets.brand_id = b.brand_id
+        left join zd_profile_type as profile_type
+            on tickets.ticket_id = profile_type.ticket_id
+        left join admin_tag
+            on tickets.ticket_id = admin_tag.ticket_id
+        left join all_tags_aggregated as all_tags
+            on tickets.ticket_id = all_tags.ticket_id
+        left join ticket_form
+            on tickets.ticket_form_id = ticket_form.form_id
+    -- removes duplicates due to sunshine error --noqa
+    where contains(all_tags.all_tags_aggregated, 'sunshine_error1201') = false --noqa
+
+)
+
+select *
+from final

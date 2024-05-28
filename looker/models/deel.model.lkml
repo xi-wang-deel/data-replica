@@ -1458,7 +1458,7 @@ explore: organization {
   join: contracts {
     from: fact_contracts
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
   }
 
@@ -1472,21 +1472,21 @@ explore: organization {
   join: dim_legal_entity {
     from: dim_legal_entity
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${dim_legal_entity.organization_id} ;;
   }
 
   join: dim_organization_profiles {
     from: dim_organization_profiles
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${dim_organization_profiles.organization_id} ;;
   }
 
   join: dim_team_profiles {
     from: dim_team_profiles
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${dim_team_profiles.organization_id} ;;
   }
 
@@ -1794,6 +1794,11 @@ explore: ba_benefit_enrollment_history {
     sql_on: ${fact_contracts.contract_id} = ${ba_benefit_enrollment_history.contract_id} and ${fact_contracts.activated_month} <= ${ba_benefit_enrollment_history.observed_month} and (${fact_contracts.deactivated_month} >= ${ba_benefit_enrollment_history.observed_month} or ${fact_contracts.deactivated_month} is null);;
     relationship: many_to_one
   }
+}
+
+
+explore: hris_and_gp_contract_amendments {
+  view_label: "» HRIS and GP Contract Amendments"
 }
 
 # VALUE FORMATS

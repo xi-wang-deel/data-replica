@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: rpt_ic_eor_offboardings
+    description: |
+      Data Owner: Dennis Luo, Revenue & Growth
+
+
+      This model is for providing eor/ic terminations and associated revenue,jira,vitally and csm org data. Specifically, this model is designed to provide a monthly report in looker on ic & eor terminations to the customer success team for the board slide deck.
+
+      A row in this model represents an ic or eor contract data + revenue data. The vitally and jira columns per row represent the contract's organization level jira tickets/vitally notes.
+      This report is ingested into looker as an explore
+      Example output of table shown here: https://docs.google.com/spreadsheets/d/1obgXY7xejbkVUFF6pWmC8ZBXNmqbh66RjAU4CmeWhQY/edit?pli=1#gid=1864960187
+
+    columns:
+      - name: completion_month_date
+        description: "End month of contract i.e. completion month"
+
+      - name: organization_id
+        description: "Organization ID"
+
+      - name: termination_id
+        description: |
+          {{ doc("deel_public_contract_terminations__id") }}
+
+      - name: is_terminated
+        description: "Boolean to see if contract has been terminated - True | False"
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_terminations__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_eor_termination_upsell__contract_oid") }}
+        tests:
+          - unique
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: contract_type
+        description: |
+          {{ doc("deel_employment__entities__contract_type") }}
+
+      - name: is_addressable
+        description: |
+          {{ doc("deel_public_termination_reasons__is_addressable") }}
+
+      - name: is_shielded
+        description: |
+          {{ doc("int_all_contracts_activity__is_shielded") }}
+
+      - name: termination_created_date
+        description: "Date that the IC or EOR termination was created"
+
+      - name: end_date
+        description: "End date for a terminated contracts."
+
+      - name: desired_end_date
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_desired_end_date") }}
+
+      - name: completion_date
+        description: |
+          {{ doc("stg_deel_public__contract__completion_date") }}
+
+      - name: request_step__reason
+        description: "Reason why termination was requested"
+
+      - name: employment_country
+        description: "Country of the employment"
+
+      - name: management_fee_usd
+        description: "Monthly management fee amount [USD]."
+
+      - name: eor_management_commission
+        description: "Management commission %."
+
+      - name: saas_revenue
+        description: "The amount of saas revenue generated in the latest completed month"
+
+      - name: avg_6month_saas_revenue
+        description: "The average saas revenue generated in the last 6 completed months"
+
+      - name: count_5_month_jira_esc
+        description: "The number of Jira escalation tickets raised by that organisation in the past 5 completed months"
+
+      - name: count_5_month_jira_feedback
+        description: "The number of Jira feedback tickets raised by that organisation in the past 5 completed months"
+
+      - name: count_6_month_jira_esc
+        description: "The number of Jira escalation tickets raised by that organisation in the past 6 completed months"
+
+      - name: count_6_month_jira_feedback
+        description: "The number of Jira feedback tickets raised by that organisation in the past 6 completed months"

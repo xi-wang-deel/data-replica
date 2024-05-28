@@ -1,4 +1,4 @@
-# first_contract_type_per_country.sql
+# rpt_mobility_deel_vs_legalpad_revenue.sql
 
 {% docs deel_vs_legalpad_revenue__transaction_id %}
 Unique identifier for the transaction, for deel revenue streams it is the contract id, for Legalpad is the opportunity id
