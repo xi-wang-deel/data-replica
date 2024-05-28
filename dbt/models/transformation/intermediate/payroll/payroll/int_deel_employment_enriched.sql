@@ -44,6 +44,7 @@ final as (
         e.contract_oid,
         c.contract_id,
         e.eor_contract_id,
+        ee.profile_id,
         ee.first_name || ' ' || ee.last_name as employee_name,
         e.payroll_legal_entity_id,
         e.client_team_id,

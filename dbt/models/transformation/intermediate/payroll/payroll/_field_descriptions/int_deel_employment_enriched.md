@@ -118,3 +118,7 @@ End date of the employment's first payroll cycle with when the employee has the 
 {% docs int_deel_employment_enriched__starter_cycle_start_date %}
 Start date of the employment's first payroll cycle with when the employee has the status of "starter". The starter cycle is not always the first cycle created for the employment
 {% enddocs %}
+
+{% docs int_deel_employment_enriched__profile_id %}
+Employment profile ID from data source employment.employees
+{% enddocs %}

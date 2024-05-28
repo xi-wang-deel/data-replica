@@ -125,4 +125,7 @@ models:
       - name: starter_cycle_start_date
         description: |
           {{ doc("int_deel_employment_enriched__starter_cycle_start_date") }}
-          
+
+      - name: profile_id
+        description: |
+          {{ doc("int_deel_employment_enriched__profile_id") }}
