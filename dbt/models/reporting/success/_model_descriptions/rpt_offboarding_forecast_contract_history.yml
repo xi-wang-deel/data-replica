@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: rpt_offboarding_forecast_contract_history
+    description: |
+      Data Owner: CS Analytics & Product Analytics (contractor)
+
+      Table storing features for contract offboarding prediction model.
+
+    columns:
+      - name: id
+        description: |
+          Unique key representing an organization & contract id per week.
+        tests:
+          - unique
+          - not_null

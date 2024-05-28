@@ -18,6 +18,7 @@ models:
             - subregion
             - segment
             - horseman
+            - product
 
     columns:
       - name: target_month
@@ -40,6 +41,14 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__segment") }}
 
+      - name: product
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__product") }}
+
       - name: sqo_target
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target") }}
+
+      - name: mrr_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__mrr_target") }}

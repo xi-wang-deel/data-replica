@@ -1796,6 +1796,11 @@ explore: ba_benefit_enrollment_history {
   }
 }
 
+
+explore: hris_and_gp_contract_amendments {
+  view_label: "» HRIS and GP Contract Amendments"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

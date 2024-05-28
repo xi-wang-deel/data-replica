@@ -15,6 +15,10 @@ with product_codes as (
     qualify row_number() over (partition by product_code order by product_last_modified_date desc) = 1
 ),
 
+business_unit_mapping as (
+    select * from {{ ref('stg_google_sheets_deel__map_sales_product_code_primary_product') }}
+),
+
 final as (
     select
         -- IDs
@@ -27,6 +31,8 @@ final as (
         pn.product_name,
         oli.line_item_country_name,
         oli.order_form_year,
+        bu.primary_product_code,
+        bu.business_unit,
 
         -- Numerics
         oli.line_item_quantity,
@@ -62,6 +68,8 @@ final as (
         {{ ref('stg_salesforce_deel__opportunity_line_items') }} as oli
         left join product_codes as pn
             on oli.product_code = pn.product_code
+        left join business_unit_mapping as bu
+            on oli.product_code = bu.domain_product_name
 )
 
 select * from final

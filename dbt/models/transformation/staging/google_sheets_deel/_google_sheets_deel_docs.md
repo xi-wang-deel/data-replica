@@ -526,10 +526,17 @@ Subregion of target - that are defined by RevOps team - UKI, BENELUX, DACH, LATA
 Horseman of target - GROWTH-DIRECT, SDR-GROWTH-INFLUENCED, OUTBOUND-AE, OUTBOUND-SDR, PTNR-DIRECT, SDR-PTNR-INFLUENCED, INBOUND-PRODUCT
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__product %}
+Product included in the sales qualified opportunity (note: each opportunity can be attributed to multiple products)
+{% enddocs %}
+
 {% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target %}
 Sales Qualified Opportunity(SQO) target value
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__mrr_target %}
+Expected MRR target value
+{% enddocs %}
 
 # stg_google_sheets_deel__jira_manual_mappings_customfields
 
