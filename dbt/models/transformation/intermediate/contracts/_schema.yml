@@ -985,6 +985,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_users__is_currently_active") }}
 
+      - name: is_usp_embedded_contract
+        description: |
+          {{ doc("int_contracts__is_usp_embedded_contract") }}        
+
   - name: int_ic_contract_terminations
     description: |
       Data Owner: 
