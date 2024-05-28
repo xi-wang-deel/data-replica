@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: rpt_high_salary_contracts
+    description: |
+      Data Owner: Elijah Evans, Team Player
+      Slack Channel ID: C0514AZSN9Z
+
+      Description: Requested by Dan / Alex, this model flags contracts with an annual salary / rate greater than $300k. It covers GP, IC, and EOR contracts.
+
+    columns:
+      - name: contract_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
