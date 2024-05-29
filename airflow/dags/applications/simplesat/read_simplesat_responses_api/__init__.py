@@ -80,7 +80,7 @@ def read_simplesat_responses():
             end_date=default_args["params"]["end_date"],
             on_failure_callback=send_task_failure_alert,
         )
-        get_simplesat_data.execute({})
+        return get_simplesat_data.execute({})
 
     @task
     def create_main_table():
