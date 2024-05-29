@@ -51,8 +51,8 @@ view: paid_marketing_performance {
   dimension: utm_product_combo {
     label: "UTM Product Combo"
     type: string
-    description: "UTM campaign name and UTM ad/content name product combo. It uses product info from ad/content name if possible. If not, it uses product info from campaign name. Else general"
-    sql: case when ${utm_ad_product_category} != 'general' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
+    description: "UTM campaign name and UTM ad/content name product combo. It uses product info from ad/content name if possible. If not, it uses product info from campaign name. Else 'General / Other'"
+    sql: case when ${utm_ad_product_category} != 'General / Other' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
   }
 
 #marketing_contents{
