@@ -38,4 +38,4 @@ refresh_external_tables = SnowflakeOperator(
     sql="ALTER EXTERNAL TABLE  RAW.API.ext_invoice_summary_reports refresh;",
 )
 
-[dbt_build, refresh_external_tables]
+dbt_build
