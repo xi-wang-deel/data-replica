@@ -346,6 +346,59 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Sum revenue in usd"
   }
 
+  measure: connectivity_revenue {
+    type: sum
+    sql: ${revenue_usd} ;;
+    drill_fields: [detail*]
+    filters: [has_active_connectivity_usage: "yes"]
+    group_label: "Revenue Metrics"
+    description: "Sum revenue in usd for organizations with connectivity usage"
+  }
+
+  measure: api_revenue {
+    type: sum
+    sql: ${revenue_usd} ;;
+    drill_fields: [detail*]
+    filters: [has_active_api_usage: "yes"]
+    group_label: "Revenue Metrics"
+    description: "Sum revenue in usd for organizations with api usage usage"
+  }
+
+  measure: deel_integration_revenue {
+    type: sum
+    sql: ${revenue_usd} ;;
+    drill_fields: [detail*]
+    filters: [has_active_deel_integration: "yes"]
+    group_label: "Revenue Metrics"
+    description: "Sum revenue in usd for organization with deel built integrations usage"
+  }
+
+  measure: perc_revenue_adopted_connectivity {
+    type: number
+    sql: ${connectivity_revenue}/NULLIF(${total_revenue_usd},0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    group_label: "Revenue Metrics"
+    description: "Percentage revenue in usd for organizations with connectivity usage"
+  }
+
+  measure: perc_revenue_adopted_api {
+    type: number
+    sql: ${api_revenue}/NULLIF(${total_revenue_usd},0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    group_label: "Revenue Metrics"
+    description: "Percentage revenue in usd for organizations with api usage"
+  }
+
+  measure: perc_revenue_adopted_deel_intg {
+    type: number
+    sql: ${deel_integration_revenue}/NULLIF(${total_revenue_usd},0) ;;
+    drill_fields: [detail*]
+    group_label: "Revenue Metrics"
+    description: "Percentage revenue in usd for organizations with deel integrations usage"
+  }
+
   measure: total_gmv_usd {
     type: sum
     sql: ${gmv_usd} ;;
@@ -359,7 +412,16 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${api_gmv_usd} ;;
     drill_fields: [detail*]
     group_label: "Revenue Metrics"
-    description: "Sum api related gmv in usd"
+    description: "Sum api handled by gmv in usd"
+  }
+
+  measure: perc_api_gmv {
+    type: number
+    sql: ${total_api_gmv_usd}/NULLIF(${total_gmv_usd},0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    group_label: "Revenue Metrics"
+    description: "Percentage gmv is handled by api"
   }
 
 
