@@ -193,19 +193,20 @@ view: attribution {
       sql: SPLIT_PART(${content_details}, '-', 3) ;;
     }
 
-    dimension: utm_ad_product_category {
-      view_label: "Marketing Contents"
-      label: "Ad/Content Name: Product"
-      type: string
-      sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'mobility'
-          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'ic'
-            when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'eor'
-              when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'hris'
-                when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'peo / usp'
-              when lower(replace(${utm_content},'_','-')) like any ('%compliance%','%legal%','%-lc-%','%lc-rtgall%') then 'compliance'
-            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'gp'
-          else 'general' end;;
-    }
+  dimension: utm_ad_product_category {
+    view_label: "Marketing Contents"
+    label: "Ad/Content Name: Product"
+    type: string
+    sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'MOB'
+          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'IC / SHD'
+            when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'EOR'
+              when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'DHR'
+                when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'PEO / USP'
+            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'GP'
+          else 'General / Other' end;;
+  }
+
+
 #}
 
     dimension: utm_product_combo {
@@ -333,6 +334,20 @@ view: attribution {
       type: string
       sql: ${TABLE}."PRODUCT_CODE_LIST" ;;
     }
+
+    dimension: product_code_list_category_grouping {
+      group_label: "Opportunity Details"
+      label: "Product Code List (Marketing Grouping)"
+      type: string
+      sql: case when replace(${product_code_list},'_','-')  like any ('%GP%','%PGGP%') then 'GP'
+              when replace(${product_code_list},'_','-')  like any ('MOB-EOR','MOB-SA') then 'MOB'
+                when replace(${product_code_list},'_','-')  like any ('EOR') then 'EOR'
+                  when replace(${product_code_list},'_','-')  like any ('IC','SHD-A','SHD') then 'IC / SHD'
+                when replace(${product_code_list},'_','-')  like any ('PEO-T1','PEO-T2','USP','PEO Implementation fee','BAM','PRC') then 'PEO / USP'
+              when replace(${product_code_list},'_','-')  like any ('DHR','DHR-P','ENG','Deel HR + Engage') then 'DHR'
+            else 'General / Other' end;;
+    }
+
 
     dimension: is_multiple_product {
       group_label: "Opportunity Details"
