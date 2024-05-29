@@ -11,6 +11,19 @@ with zd_users as (
     from {{ ref('stg_zendesk_support_deel__users') }}
 ),
 
+group_members as (
+    select
+        gm.user_id,
+        listagg(distinct gm.group_id, ', ') within group (order by gm.group_id) as group_ids,
+        listagg(distinct g.name, ', ') within group (order by g.name) as group_names,
+        listagg(distinct g.group_category, ', ') within group (order by g.group_category) as group_categories
+    from
+        {{ ref('stg_zendesk_support_deel__groups_members') }} as gm
+        left join {{ ref('stg_zendesk_support_deel__groups') }} as g
+            on gm.group_id = g.group_id
+    group by 1
+),
+
 zd_email_admin_data as (
     select
         u.user_id,
@@ -69,6 +82,9 @@ select
         as profile_type,
     ad.is_profile_tagged_in_admin_as_vip_eor,
     ad.organization_name,
+    g.group_names,
+    g.group_categories,
+    g.group_ids,
 
     -- Numerics
     u.user_age,
@@ -102,3 +118,5 @@ from
     zd_users as u
     left join zd_email_admin_data as ad
         on u.user_id = ad.user_id
+    left join group_members as g
+        on u.user_id = g.user_id

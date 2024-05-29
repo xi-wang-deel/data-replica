@@ -62,7 +62,7 @@ models:
     columns:
       - name: invoice_id
         description: |
-          {{ doc("invoice_id") }}
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
 
   - name: int_eors
     description: |

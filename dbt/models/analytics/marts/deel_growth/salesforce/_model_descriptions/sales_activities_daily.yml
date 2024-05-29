@@ -1,0 +1,167 @@
+version: 2
+
+models:
+  - name: sales_activities_daily
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      Activity table on Day + Sales rep user ID level, with info about opportunities, activities and revenue
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("sales_activities_daily__user_id") }}
+
+      - name: closed_lost_arr_forecast
+        description: |
+          {{ doc("sales_activities_daily__closed_lost_arr_forecast") }}
+
+      - name: closed_won_arr_forecast
+        description: |
+          {{ doc("sales_activities_daily__closed_won_arr_forecast") }}
+
+      - name: eor_quantity
+        description: |
+          {{ doc("sales_activities_daily__quantity") }}
+
+      - name: eor_total_price
+        description: |
+          {{ doc("sales_activities_daily__total_price") }}
+
+      - name: gp_quantity
+        description: |
+          {{ doc("sales_activities_daily__quantity") }}
+
+      - name: gp_total_price
+        description: |
+          {{ doc("sales_activities_daily__total_price") }}
+
+      - name: ic_quantity
+        description: |
+          {{ doc("sales_activities_daily__quantity") }}
+
+      - name: ic_total_price
+        description: |
+          {{ doc("sales_activities_daily__total_price") }}
+
+      - name: num_calls
+        description: |
+          {{ doc("sales_activities_daily__num_calls") }}
+
+      - name: num_calls_answered
+        description: |
+          {{ doc("sales_activities_daily__num_calls_answered") }}
+
+      - name: num_demos
+        description: |
+          {{ doc("sales_activities_daily__num_demos") }}
+
+      - name: num_emails
+        description: |
+          {{ doc("sales_activities_daily__num_emails") }}
+
+      - name: num_evaluation_opportunities
+        description: |
+          {{ doc("sales_activities_daily__num_stage_opportunities") }}
+
+      - name: num_interest_opportunities
+        description: |
+          {{ doc("sales_activities_daily__num_stage_opportunities") }}
+
+      - name: num_mutual_agreement_opportunities
+        description: |
+          {{ doc("sales_activities_daily__num_stage_opportunities") }}
+
+      - name: num_onboarding_opps
+        description: |
+          {{ doc("sales_activities_daily__num_stage_opportunities") }}
+
+      - name: num_opportunities_closed_lost
+        description: |
+          {{ doc("sales_activities_daily__num_opportunities_closed_lost") }}
+
+      - name: num_opportunities_closed_won
+        description: |
+          {{ doc("sales_activities_daily__num_opportunities_closed_won") }}
+
+      - name: num_opportunities_created
+        description: |
+          {{ doc("sales_activities_daily__num_opportunities_created") }}
+
+      - name: num_opportunities_sales_qualified
+        description: |
+          {{ doc("sales_activities_daily__num_opportunities_sales_qualified") }}
+
+      - name: num_pre_qualification_opportunities
+        description: |
+          {{ doc("sales_activities_daily__num_stage_opportunities") }}
+
+      - name: num_proposal_negotiation_opportunities
+        description: |
+          {{ doc("sales_activities_daily__num_stage_opportunities") }}
+
+      - name: num_sales_qualified_opportunities
+        description: |
+          {{ doc("sales_activities_daily__num_stage_opportunities") }}
+
+      - name: peo_quantity
+        description: |
+          {{ doc("sales_activities_daily__quantity") }}
+
+      - name: peo_total_price
+        description: |
+          {{ doc("sales_activities_daily__total_price") }}
+
+      - name: realized_revenue
+        description: |
+          {{ doc("sales_activities_daily__realized_revenue") }}
+
+      - name: shield_quantity
+        description: |
+          {{ doc("sales_activities_daily__quantity") }}
+
+      - name: shield_total_price
+        description: |
+          {{ doc("sales_activities_daily__total_price") }}
+
+      - name: total_evaluation_arr_pipeline
+        description: |
+          {{ doc("sales_activities_daily__arr_pipeline") }}
+
+      - name: total_interest_arr_pipeline
+        description: |
+          {{ doc("sales_activities_daily__arr_pipeline") }}
+
+      - name: total_mutual_agreement_arr_pipeline
+        description: |
+          {{ doc("sales_activities_daily__arr_pipeline") }}
+
+      - name: total_onboarding_arr_pipeline
+        description: |
+          {{ doc("sales_activities_daily__arr_pipeline") }}
+
+      - name: total_pre_qualification_arr_pipeline
+        description: |
+          {{ doc("sales_activities_daily__arr_pipeline") }}
+
+      - name: total_proposal_negotiation_arr_pipeline
+        description: |
+          {{ doc("sales_activities_daily__arr_pipeline") }}
+
+      - name: total_sales_qualified_arr_pipeline
+        description: |
+          {{ doc("sales_activities_daily__arr_pipeline") }}
+
+      - name: us_payroll_quantity
+        description: |
+          {{ doc("sales_activities_daily__quantity") }}
+
+      - name: us_payroll_total_price
+        description: |
+          {{ doc("sales_activities_daily__total_price") }}
+
+      - name: activity_date
+        description: |
+          {{ doc("sales_activities_daily__activity_date") }}

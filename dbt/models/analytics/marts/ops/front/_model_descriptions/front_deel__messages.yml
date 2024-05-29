@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: front_deel__messages
+    description: |
+      Data Owner: Hannah Webb
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: "Front Deel Messages" is on a message level.
+
+    columns:
+      - name: message_id
+        description: |
+          {{ doc("stg_front_deel_message__message_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: conversation_id
+        description: |
+          {{ doc("stg_front_deel_message__conversation_id") }}
+
+      - name: message_created_at
+        description: |
+          {{ doc("stg_front_deel_message__message_created_at") }}
+
+      - name: author_id
+        description: |
+          {{ doc("stg_front_deel_message__author_id") }}
+
+      - name: last_assigned_teammate_id
+        description: |
+          {{ doc("front_messages__last_assigned_teammate_id") }}
+
+      - name: portal_message_id
+        description: |
+          {{ doc("stg_front_deel_events_export__portal_message_id") }}
+
+      - name: onboarding_case_id
+        description: |
+          {{ doc("int_front_deel_messages__onboarding_case_id") }}
+
+      - name: message_type
+        description: |
+          {{ doc("stg_front_deel_message__message_type") }}
+
+      - name: message_blurb
+        description: |
+          {{ doc("stg_front_deel_message__message_blurb") }}
+
+      - name: message_direction
+        description: |
+          {{ doc("int_front_deel_messages__message_direction") }}
+
+      - name: message_from_email
+        description: |
+          {{ doc("int_front_deel_messages__message_from_email") }}
+
+      - name: attachment_count
+        description: |
+          {{ doc("int_front_deel_messages__attachment_count") }}
+
+      - name: handle_time_secs
+        description: |
+          {{ doc("stg_front_deel_events_export__handle_time_secs") }}
+
+      - name: message_recipient_count
+        description: |
+          {{ doc("int_front_deel_messages__message_recipient_count") }}
+
+      - name: business_hours_since_previous_incoming_message
+        description: |
+          {{ doc("front_messages__business_hours_since_previous_incoming_message") }}
+
+      - name: next_replied_at
+        description: |
+          {{ doc("int_front_deel_messages__next_replied_at") }}
+
+      - name: previous_incoming_message_at
+        description: |
+          {{ doc("int_front_deel_messages__previous_incoming_message_at") }}
+
+      - name: last_assigned_at
+        description: |
+          {{ doc("front_messages__last_assigned_at") }}
+
+      - name: first_message_in_conversation
+        description: |
+          {{ doc("front_messages__first_message_in_conversation") }}
+
+      - name: first_inbound_message_in_conversation
+        description: |
+          {{ doc("front_messages__first_inbound_message_in_conversation") }}
+
+      - name: first_outbound_message_in_conversation
+        description: |
+          {{ doc("front_messages__first_outbound_message_in_conversation") }}
+
+      - name: follow_up_message_without_response
+        description: |
+          {{ doc("front_messages__follow_up_message_without_response") }}

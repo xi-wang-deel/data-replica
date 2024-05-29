@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: zavvy_public
+    database: "RAW"
+    tables:
+      - name: misc_company_administrative_infos
+      - name: users
+      - name: companies
+      - name: company_users
+      - name: company_sample_objects
+      - name: assignments
+      - name: feedback_cycle_company_users
+      - name: company_user_role_card_levels
+      

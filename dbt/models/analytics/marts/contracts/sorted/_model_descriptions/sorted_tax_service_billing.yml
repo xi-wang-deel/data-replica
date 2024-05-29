@@ -1,0 +1,142 @@
+version: 2
+
+models:
+  - name: sorted_tax_service_billing
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      This model is for storing the Sorted tax service billings.
+
+    columns:
+      - name: tax_service_billing_id
+        description: |
+          {{ doc("sorted_public__tax_service_billing_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: business_id
+        description: |
+          {{ doc("sorted_public__business_id") }}
+
+      - name: tax_advisory_id
+        description: |
+          {{ doc("sorted_public__tax_advisory_id") }}
+
+      - name: tax_advisor_id
+        description: |
+          {{ doc("sorted_public__tax_advisor_id") }}
+
+      - name: payment_intent_id
+        description: |
+          {{ doc("sorted_public__payment_intent_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("sorted_public__ticket_id") }}
+
+      - name: platform_fee_total
+        description: |
+          {{ doc("sorted_public__platform_fee_total") }}
+
+      - name: platform_fee_total_currency
+        description: |
+          {{ doc("sorted_public__platform_fee_total_currency") }}
+
+      - name: conversion_rate_platform_fee_total
+        description: |
+          {{ doc("sorted_public__conversion_rate_platform_fee_total") }}
+
+      - name: platform_fee_total_usd
+        description: |
+          {{ doc("sorted_public__platform_fee_total_usd") }}
+
+      - name: platform_fee_net
+        description: |
+          {{ doc("sorted_public__platform_fee_net") }}
+
+      - name: platform_fee_net_currency
+        description: |
+          {{ doc("sorted_public__platform_fee_net_currency") }}
+
+      - name: conversion_rate_platform_fee_net
+        description: |
+          {{ doc("sorted_public__conversion_rate_platform_fee_net") }}
+
+      - name: platform_fee_net_usd
+        description: |
+          {{ doc("sorted_public__platform_fee_net_usd") }}
+
+      - name: total_net_amount
+        description: |
+          {{ doc("sorted_public__total_net_amount") }}
+
+      - name: total_net_amount_currency
+        description: |
+          {{ doc("sorted_public__total_net_amount_currency") }}
+
+      - name: conversion_rate_total_net_amount
+        description: |
+          {{ doc("sorted_public__conversion_rate_total_net_amount") }}
+
+      - name: total_net_amount_usd
+        description: |
+          {{ doc("sorted_public__total_net_amount_usd") }}
+
+      - name: service_type
+        description: |
+          {{ doc("sorted_public__service_type") }}
+
+      - name: state
+        description: |
+          {{ doc("sorted_public__state") }}
+
+      - name: invoice_number
+        description: |
+          {{ doc("sorted_public__invoice_number") }}
+
+      - name: custom_description
+        description: |
+          {{ doc("sorted_public__custom_description") }}
+
+      - name: reason
+        description: |
+          {{ doc("sorted_public__reason") }}
+
+      - name: billing_country_code
+        description: |
+          {{ doc("sorted_public__billing_country_code") }}
+
+      - name: has_failed_attempt
+        description: |
+          {{ doc("sorted_public__has_failed_attempt") }}
+
+      - name: has_invoice_error
+        description: |
+          {{ doc("sorted_public__has_invoice_error") }}
+
+      - name: has_notification_error
+        description: |
+          {{ doc("sorted_public__has_notification_error") }}
+
+      - name: service_date
+        description: |
+          {{ doc("sorted_public__service_date") }}
+
+      - name: payment_date
+        description: |
+          {{ doc("sorted_public__payment_date") }}
+
+      - name: price_set_on_date
+        description: |
+          {{ doc("sorted_public__price_set_on_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("sorted_public__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("sorted_public__updated_at") }}

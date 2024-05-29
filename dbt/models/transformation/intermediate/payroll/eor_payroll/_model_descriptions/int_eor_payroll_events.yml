@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_eor_payroll_events
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is a base core payroll model that includes only EOR payroll events
+
+    columns:
+      - name: payroll_event_id
+        tests:
+          - not_null
+          - unique

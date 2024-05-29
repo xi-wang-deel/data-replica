@@ -19,6 +19,46 @@ with active_orgs_monthly as (
 
 ),
 
+revenue_monthly as (
+    select
+        date as revenue_month,
+        organization_id,
+        sum(revenue_usd) as revenue_usd
+    from {{ ref('int_organization_revenue_monthly') }}
+    where
+        revenue_usd is not null
+        and (organization_id is not null and organization_id != 'no_organization_attributed')
+    group by 1, 2
+
+),
+
+gmv_monthly as (
+
+    select
+        date_trunc('month', date) as gmv_month,
+        organization_id,
+        /* processed + paid GMV are taken */
+        sum(coalesce(gmv_paid_amount_usd, 0) + coalesce(gmv_processing_amount_usd, 0)) as gmv_usd
+    from {{ ref('int_organization_gmv_daily') }}
+    where
+        date <= current_date
+        and (gmv_paid_amount_usd is not null or gmv_processing_amount_usd is not null)
+        and (organization_id is not null and organization_id != 'no_organization_attributed')
+    group by 1, 2
+
+),
+
+api_gmv_monthly as (
+
+    select
+        date_trunc('month', processed_at) as gmv_month,
+        organization_id,
+        sum(gmv_amount_usd) as api_gmv_usd
+    from {{ ref('fact_api_gmv') }}
+    group by 1, 2
+
+),
+
 api_activity as (
 
     select distinct
@@ -107,6 +147,9 @@ final as (
         connectivity_activity.product_category,
         connectivity_activity.product_segment,
         connectivity_activity.number_of_products_used,
+        coalesce(revenue_monthly.revenue_usd, 0) as revenue_usd,
+        coalesce(gmv_monthly.gmv_usd, 0) as gmv_usd,
+        coalesce(api_gmv_monthly.api_gmv_usd, 0) as api_gmv_usd,
         iff(connectivity_activity.organization_id is not null and connectivity_activity.activity_month is not null, true, false)
             as has_active_connectivity_usage,
         connectivity_activity.has_active_api_usage,
@@ -114,12 +157,27 @@ final as (
         connectivity_activity.has_active_partner_integration
 
     from active_orgs_monthly
-        left join connectivity_activity  /* left joining to get all orgs with active contract as the denominator of adoption metric,
-                                            will be changed when required upstream models are created */
+    /* left joining to get all orgs with active contract as the denominator of adoption metric,
+    and to get revenue/GMV from those orgs,
+    will be changed when required upstream models are created */
+        left join connectivity_activity
             on
                 active_orgs_monthly.organization_id = connectivity_activity.organization_id
                 and active_orgs_monthly.activity_month = connectivity_activity.activity_month
+        left join revenue_monthly
+            on
+                active_orgs_monthly.organization_id = revenue_monthly.organization_id
+                and active_orgs_monthly.activity_month = revenue_monthly.revenue_month
+        left join gmv_monthly
+            on
+                active_orgs_monthly.organization_id = gmv_monthly.organization_id
+                and active_orgs_monthly.activity_month = gmv_monthly.gmv_month
+        left join api_gmv_monthly
+            on
+                active_orgs_monthly.organization_id = api_gmv_monthly.organization_id
+                and active_orgs_monthly.activity_month = api_gmv_monthly.gmv_month
 
 )
 
-select * from final
+select *
+from final

@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: fact_fx_exposure
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Calculation to see the current FX Exposure in each currency. Table links many-to-many days and currencies and therefore has no primary key.
+
+    columns:
+      - name: currency
+        description: |
+          {{ doc("treasury_fact_fx_exposure__currency") }}
+
+      - name: total_exposure_in_local_currency
+        description: |
+          {{ doc("treasury_fact_fx_exposure__total_exposure_in_local_currency") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("treasury_fact_fx_exposure__fx_rate") }}
+
+      - name: total_exposure_in_usd
+        description: |
+          {{ doc("treasury_fact_fx_exposure__total_exposure_in_usd") }}

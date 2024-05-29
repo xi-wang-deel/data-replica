@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: deel_mobility_visa_applications
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing enriched Mobility Visa application information from the Mobility product database.
+
+    columns:
+      - name: unique_key
+        description: "Unique key for each row in model, a surrogate key of va id and contract id"
+        tests:
+          - unique
+          - not_null
+
+      - name: visa_application_id
+        description: "unique identifier for the visa application, there can be more than one record in the table based on contracts/profiles"
+
+      - name: applicant_id
+        description: "unique identifier for the applicant"
+
+      - name: eor_contract_id
+        description: "unique identifier for the applicants eor contract"
+
+      - name: contract_id
+        description: "unique identifier for the applicants contract"
+
+      - name: contract_oid
+        description: "unique identifier for the applicants contract"
+
+      - name: company_name
+        description: "name of the client requesting this visa application"
+
+      - name: employment_country
+        description: "country for which the visa is being processed"
+
+      - name: hours to process visa_application
+        description: "how many hours does it take to reach a decision on an application from creation"
+
+      - name: visa_application_decision_date
+        description: "the date a decision was reached for the application"
+
+      - name: created_at
+        description: "date the application was created"
+
+      - name: updated_at
+        description: "date the application was last updated"

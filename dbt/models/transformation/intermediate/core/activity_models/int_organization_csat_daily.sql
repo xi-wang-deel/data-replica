@@ -8,19 +8,12 @@
   )
 }}
 
-with date_base as ( -- import date values for date spine
-    select
-        date,
-        is_month_last_day_or_now
-    from {{ ref('dim_date') }}
-),
-
-ratings as ( -- import rating records and count by profile_id and day
+with ratings as ( -- import rating records and count by profile_id and day
     select
         coalesce(p.last_organization_id::text, 'no_organization_attributed') as organization_id,
         csat.profile_id,
         csat.created_at::date as date,
-        'n/a' as business_unit,
+        coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         count(distinct csat.review_id) as reviews,
         count_if(csat.rating = 'good') as good_reviews,
         count_if(csat.rating = 'bad') as bad_reviews,
@@ -36,24 +29,23 @@ ratings as ( -- import rating records and count by profile_id and day
         {{ ref('stg_deel_public__product_reviews') }} as csat
         left join {{ ref('stg_deel_public__profile') }} as p
             on csat.profile_id = p.profile_id
+        left join {{ ref('business_unit_csat_mapping') }} as bucm
+            on csat.product_vertical = bucm.product_vertical
     group by all
 ),
 
 final as ( -- aggregate by day and organization
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date' , 'r.organization_id', 'r.business_unit']) }} as unique_key,
-        d.date,
-        r.organization_id,
-        r.business_unit,
-        sum(r.reviews) as reviews_submitted,
-        sum(r.good_reviews) as good_reviews_submitted,
-        sum(r.bad_reviews) as bad_reviews_submitted,
-        sum(r.neutral_reviews) as neutral_reviews_submitted,
-        object_agg(uuid_string(), r.rating_details) as daily_rating_details
-    from date_base as d
-        left join ratings as r
-            on d.date = r.date
-            -- join on review submitted date
+        {{ dbt_utils.generate_surrogate_key(['date' , 'organization_id', 'business_unit']) }} as unique_key,
+        date,
+        organization_id,
+        business_unit,
+        sum(reviews) as reviews_submitted,
+        sum(good_reviews) as good_reviews_submitted,
+        sum(bad_reviews) as bad_reviews_submitted,
+        sum(neutral_reviews) as neutral_reviews_submitted,
+        object_agg(uuid_string(), rating_details) as daily_rating_details
+    from ratings
     group by 1, 2, 3, 4
 )
 

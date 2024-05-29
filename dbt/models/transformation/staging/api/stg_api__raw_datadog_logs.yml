@@ -25,22 +25,18 @@ models:
       - name: organization_id
         description: |
           {{ doc("stg_api__raw_datadog_logs__organization_id") }}
-        tests:
-          - not_null:
-              config:
-                severity: warn
 
       - name: profile_id
         description: |
           {{ doc("stg_api__raw_datadog_logs__profile_id") }}
-        tests:
-          - not_null:
-              config:
-                severity: warn
 
       - name: oauth_client_id
         description: |
           {{ doc("stg_api__raw_datadog_logs__oauth_client_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("dim_eor_contracts__contract_oid") }}
 
       - name: resource_id
         description: |
@@ -63,9 +59,9 @@ models:
               config:
                 severity: warn
 
-      - name: resource
+      - name: api_version
         description: |
-          {{ doc("stg_api__raw_datadog_logs__resource") }}
+          {{ doc("fact_api_org_daily_activity__api_version") }}
 
       - name: status_code
         description: |
@@ -74,6 +70,10 @@ models:
       - name: resource_amount 
         description: |
           {{ doc("stg_api__raw_datadog_logs__resource_amount") }}
+
+      - name: resource_quantity
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource_quantity") }}
 
       - name: is_success
         description: |
@@ -88,10 +88,18 @@ models:
                 severity: warn
                 warn_if: ">1"
 
-      - name: response_at
+      - name: responsed_at
         description: |
           {{ doc("stg_api__raw_datadog_logs__response_at") }}
 
       - name: record_synced_on
         description: |
           {{ doc("stg_api__raw_datadog_logs__record_synced_on") }}
+
+      - name: request
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__request") }}
+
+      - name: response
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__response") }}

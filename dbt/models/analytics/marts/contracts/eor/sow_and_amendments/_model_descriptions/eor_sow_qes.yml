@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: eor_sow_qes
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner:
+
+      This mart contains info about on platform and off platform QES (qualified electronig signatures).
+
+    columns:
+      - name: qes_db_id
+        description: |
+          {{ doc("stg_deel_public__eor_sow_qes__qes_db_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: qes_id
+        description: |
+          {{ doc("stg_deel_public__eor_sow_qes__qes_id") }}
+
+      - name: eor_sow_id
+        description: |
+          {{ doc("stg_deel_public__eor_sow_qes__eor_sow_id") }}
+
+      - name: qes_verification_program_id
+        description: |
+          {{ doc("stg_deel_public__eor_sow_qes__qes_verification_program_id") }}
+
+      - name: qes_status
+        description: |
+          {{ doc("stg_deel_public__eor_sow_qes__qes_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__eor_sow_qes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__eor_sow_qes__updated_at") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__eor_sow_qes__fivetran_synced") }}
+
+      - name: is_on_platform
+        description: |
+          {{ doc("stg_deel_public__eor_sow_qes__is_on_platform") }}
+
+      - name: is_off_platform
+        description: |
+          {{ doc("stg_deel_public__eor_sow_qes__is_off_platform") }}

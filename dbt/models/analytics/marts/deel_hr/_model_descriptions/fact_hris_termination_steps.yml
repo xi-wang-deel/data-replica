@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: fact_hris_termination_steps
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: N/A
+
+      Fact model with information on each termination step
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_hris_termination_step_duration_unique_key") }}
+        test:
+          - unique
+          - not_null
+
+      - name: termination_details_id
+        description: |
+          {{ doc("int_hris_termination_step_duration_termination_details_id") }}
+
+      - name: action
+        description: |
+          {{ doc("int_hris_termination_step_duration_action") }}
+
+      - name: is_current_step
+        description: |
+          {{ doc("int_hris_termination_step_duration_is_current_step") }}
+
+      - name: is_final_step
+        description: |
+          {{ doc("int_hris_termination_step_duration_is_final_step") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_hris_termination_step_duration_created_at") }}
+
+      - name: minutes_in_step
+        description: |
+          {{ doc("int_hris_termination_step_duration_minutes_in_step") }}

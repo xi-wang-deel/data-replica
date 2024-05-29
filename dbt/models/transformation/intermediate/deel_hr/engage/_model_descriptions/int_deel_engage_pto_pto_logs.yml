@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_deel_engage_pto_pto_logs
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering Team
+
+      Dev Owner: Douglas Franklin, Roots
+
+    columns:
+      - name: engage_ninja_pto_day_id
+        description: "Id for each row and day of PTO"
+        tests:
+          - unique
+          - not_null

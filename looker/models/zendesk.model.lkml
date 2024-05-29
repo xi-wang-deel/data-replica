@@ -42,13 +42,14 @@ explore: zendesk_support_deel__country_tickets {
   }
 }
 
-explore: zendesk_agg_daily_backlog {
-  label: "Daily Backlog"
+explore: zendesk_support_deel__daily_activity {
+  label: "Daily Activity"
+  view_label: "» Zendesk Daily Activity"
   join: tickets {
     view_label: "Tickets Details"
     from: tickets
     type: left_outer
-    sql_on: ${zendesk_agg_daily_backlog.ticket_id} = ${tickets.id} ;;
+    sql_on: ${zendesk_support_deel__daily_activity.ticket_id} = ${tickets.id} ;;
     relationship: many_to_one
     fields: [tickets.tickets_view_pure_set*]
 }
@@ -65,13 +66,13 @@ explore: zendesk_agg_daily_backlog {
     view_label: ""
     from: users
     type: left_outer
-    sql_on: ${users.id} = ${zendesk_agg_daily_backlog.assigned_agent_id} ;;
+    sql_on: ${users.id} = ${zendesk_support_deel__daily_activity.assigned_agent_id} ;;
     relationship: many_to_one
     fields: [users.email]
   }
 
   join: dim_deel_org_chart_relationships {
-    view_label: "Zendesk Aggregated Daily Backlog"
+    view_label: "» Zendesk Daily Activity"
     from: dim_deel_org_chart_relationships
     type: left_outer
     sql_on: ${users.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
@@ -136,11 +137,11 @@ explore: tickets {
   sql_always_where: ${is_deleted} = FALSE;;
   #extension: required
 
-  join: tickets_comment {
-    type: left_outer
-    sql_on: ${tickets.id} = ${tickets_comment.ticket_id} ;;
-    relationship: one_to_many
-  }
+  # join: tickets_comment {
+  #   type: left_outer
+  #   sql_on: ${tickets.id} = ${tickets_comment.ticket_id} ;;
+  #   relationship: one_to_many
+  # }
 
   join: zendesk_support_deel__events_history {
     view_label: "Events History (Handlings)"
@@ -154,11 +155,11 @@ explore: tickets {
     sql_on: ${tickets.id} = ${tickets_field_history.ticket_id} ;;
     relationship: one_to_many
   }
-  join: tickets_tag {
-   type: left_outer
-   sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
-   relationship: many_to_many
-  }
+  # join: tickets_tag {
+  # type: left_outer
+  # sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
+  # relationship: many_to_many
+  # }
 
   join: assignee {
     from: users
@@ -172,13 +173,13 @@ explore: tickets {
     sql_on: ${tickets.requester_id} = ${requester.id} ;;
   }
 
- join: tickets_commenter {
-  view_label: "Tickets Comment"
-   from: users
-   relationship: many_to_one
-   sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
-  fields: [tickets_commenter.email,tickets_commenter.is_agent, tickets_commenter.name, tickets_commenter.profile_type]
- }
+  # join: tickets_commenter {
+  #   view_label: "Tickets Comment"
+  #   from: users
+  #   relationship: many_to_one
+  #   sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
+  #   fields: [tickets_commenter.email,tickets_commenter.is_agent, tickets_commenter.name, tickets_commenter.profile_type]
+  # }
 
   join: tickets_history_fact {
     relationship: one_to_one

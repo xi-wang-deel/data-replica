@@ -13,38 +13,22 @@
 }}
 
 /*  The macro below is for our incremental modeling for core models.
-    We execute two sets to establish variables:
-        - current day of the week
-        - lookback value of one rolling month from the max date in the existing table.
-
-    We utilize the current day of the week to either build the model with or without a date filter.
-    In the case that the current day of the week is Sunday/0 then we will not run the model with any incremental condition.
-    This will mimic a full refresh of the data source.
-
-    In the case that the day of the week is not Sunday, we execute an incremental build using the lookback date value on each importing CTE to reduce the volume of records for joins and transformations.
+    Using the tag = 'weekly_full_refresh', we execute a full refresh weekly.
+    On a daily schedule, we execute an incremental build using the lookback date value on each importing CTE to reduce the volume of records for joins and transformations.
+    This lookback value is captured in the `date_query` value below.
     During the execution of the model, we will log the date value for reference. */
 
-{%- set date_query -%}
-    select max(date)::date from {{ this }}
-{% endset %}
-
-{%- set current_day_of_week_query -%}
-    select dayofweek(current_date)
-{% endset %}
-
-{%- if execute -%}
+{%- if execute and is_incremental() -%}
+    {%- set date_query -%}
+        select max(date)::date from {{ this }}
+    {% endset %}
     {%- set date_result = run_query(date_query) -%}
     {%- set max_date = date_result.columns[0].values()[0] -%}
 
-    {%- set current_day_of_week_results = run_query(current_day_of_week_query) -%}
-    {%- set current_day_of_week = current_day_of_week_results.columns[0].values()[0] -%}
-{% endif %}
-
-{%- if execute and current_day_of_week != 0 -%}
     {{ log("Utilizing incremental materialization with date filtering.", True) }}
     {{ log("Date Filter Value: " ~ max_date, True) }}
 {% elif execute %}
-    {{ log("The current day of week is Sunday [" ~ current_day_of_week ~ "], materializing with NO date filtering (full refresh).", True) }}
+    {{ log("Running as table materialization.", True) }}
 {% endif %}
 
 ------------
@@ -56,7 +40,7 @@ with date_base as (
         date >= '2018-11-11'
         and date <= current_date() - interval '1 day'
 
-        {% if is_incremental() and current_day_of_week != 0 %}
+        {% if is_incremental() %}
         /* utilize incremental flag for the date import, this way we ingest only a single day to perform transformations and insert */
           and date >= '{{ max_date }}' --noqa
         {% endif %}
@@ -86,11 +70,11 @@ orgs_with_placeholder as (
 
 distinct_business_unit as (
     select distinct business_unit
-    from {{ ref('business_unit_revenue_mapping') }}
+    from {{ ref('business_units') }}
 
     union all
 
-    select 'n/a' -- temp union while we are developing
+    select 'no_business_unit_attributed' -- temp union while we are developing
 ),
 
 orgs_enhanced as (
@@ -115,7 +99,7 @@ final as (
         org.business_unit
     from
         date_base as d
-        left join orgs_enhanced as org
+        inner join orgs_enhanced as org
             on d.date between org.start_date and current_date()
 )
 

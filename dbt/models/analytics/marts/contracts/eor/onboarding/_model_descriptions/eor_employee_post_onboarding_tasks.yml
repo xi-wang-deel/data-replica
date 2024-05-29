@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: eor_employee_post_onboarding_tasks
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: Dmitry Shamshurin, EOR OC Team
+
+      Table contains information about current statuses of all post onboarding tasks from employee manager. Unique key in this table is created based on eor_contract_id and task_name.
+
+    columns:
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public_eor_contracts__eor_contract_id") }}
+        tests:
+          - not_null
+
+      - name: unique_key
+        description: |
+          Unique key based on eor_contract_id and task_name
+        tests:
+          - unique
+          - not_null
+
+      - name: task_name
+        description: |
+          Post onboarding task name
+
+      - name: task_status
+        description: |
+          Current status of a post onboarding task

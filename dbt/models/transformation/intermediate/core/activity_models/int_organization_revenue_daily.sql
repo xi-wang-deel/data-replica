@@ -13,6 +13,7 @@ with date_base as ( -- import date values for date spine
         date,
         is_month_last_day_or_now
     from {{ ref('dim_date') }}
+    where date <= current_date()
 ),
 
 revenues as ( -- get all revenues records
@@ -20,18 +21,14 @@ revenues as ( -- get all revenues records
     from {{ ref('int_contract_revenue_daily') }}
 ),
 
-distinct_bu as (
-    select distinct business_unit
-    from revenues
-),
-
 revenue_org_ranges as ( -- get start and end date per org - used in date spine
     select
         organization_id,
+        business_unit,
         min(date)::date as start_date,
         max(date)::date as end_date
     from revenues
-    group by 1
+    group by 1, 2
 ),
 
 revenue_org_date_spine as ( -- create spine using start and end dates for each org
@@ -39,13 +36,11 @@ revenue_org_date_spine as ( -- create spine using start and end dates for each o
         d.date,
         d.is_month_last_day_or_now,
         ror.organization_id,
-        dbu.business_unit
+        ror.business_unit
     from
         date_base as d
-        left join revenue_org_ranges as ror
+        inner join revenue_org_ranges as ror
             on d.date between ror.start_date and ror.end_date
-        left join distinct_bu as dbu
-
 ),
 
 revenue_metrics_daily as ( -- group by day and list key revenue KPIs at organization level

@@ -106,6 +106,8 @@ view: +golden_deel_history {
     allowed_value: { value: "Integration: HRIS" }
     allowed_value: { value: "Integration: Deel Engage" }
     allowed_value: { value: "Integration: API" }
+    allowed_value: { value: "Integration: Equity" }
+    allowed_value: { value: "Integration: Time Tracking" }
   }
 
 #}
@@ -238,6 +240,8 @@ view: +golden_deel_history {
           when {% parameter golden_deel_item_parameter %} = 'Integration: HRIS' then ${points_integration_hris}
           when {% parameter golden_deel_item_parameter %} = 'Integration: Deel Engage' then ${points_integration_deel_engage}
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' then ${points_integration_api}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' then ${points_integration_equity}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' then ${points_integration_time_tracking}
         end ;;
     description: "Dimension controlled by parameter golden_deel_item_parameter. After selecting Golden Deel item (product/feature/integration) this dimension will result with points grated for a given item over time."
   }
@@ -360,6 +364,12 @@ view: +golden_deel_history {
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' and {% parameter timeframe_picker %} = 'Day' then ${is_org_churned_adopter_of_integration_api_day}
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' and {% parameter timeframe_picker %} = 'Week' then ${is_org_churned_adopter_of_integration_api_week}
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' and {% parameter timeframe_picker %} = 'Month' then ${is_org_churned_adopter_of_integration_api_month}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' and {% parameter timeframe_picker %} = 'Day' then ${is_org_churned_adopter_of_integration_equity_day}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' and {% parameter timeframe_picker %} = 'Week' then ${is_org_churned_adopter_of_integration_equity_week}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' and {% parameter timeframe_picker %} = 'Month' then ${is_org_churned_adopter_of_integration_equity_month}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' and {% parameter timeframe_picker %} = 'Day' then ${is_org_churned_adopter_of_integration_time_tracking_day}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' and {% parameter timeframe_picker %} = 'Week' then ${is_org_churned_adopter_of_integration_time_tracking_week}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' and {% parameter timeframe_picker %} = 'Month' then ${is_org_churned_adopter_of_integration_time_tracking_month}
      end ;;
   }
 
@@ -480,6 +490,12 @@ view: +golden_deel_history {
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' and {% parameter timeframe_picker %} = 'Day' then ${is_org_new_adopter_of_integration_api_day}
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' and {% parameter timeframe_picker %} = 'Week' then ${is_org_new_adopter_of_integration_api_week}
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' and {% parameter timeframe_picker %} = 'Month' then ${is_org_new_adopter_of_integration_api_month}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' and {% parameter timeframe_picker %} = 'Day' then ${is_org_new_adopter_of_integration_equity_day}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' and {% parameter timeframe_picker %} = 'Week' then ${is_org_new_adopter_of_integration_equity_week}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' and {% parameter timeframe_picker %} = 'Month' then ${is_org_new_adopter_of_integration_equity_month}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' and {% parameter timeframe_picker %} = 'Day' then ${is_org_new_adopter_of_integration_time_tracking_day}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' and {% parameter timeframe_picker %} = 'Week' then ${is_org_new_adopter_of_integration_time_tracking_week}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' and {% parameter timeframe_picker %} = 'Month' then ${is_org_new_adopter_of_integration_time_tracking_month}
       end ;;
   }
 
@@ -601,6 +617,12 @@ view: +golden_deel_history {
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' and {% parameter timeframe_picker %} = 'Day' then ${is_org_ongoing_adopter_of_integration_api_day}
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' and {% parameter timeframe_picker %} = 'Week' then ${is_org_ongoing_adopter_of_integration_api_week}
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' and {% parameter timeframe_picker %} = 'Month' then ${is_org_ongoing_adopter_of_integration_api_month}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' and {% parameter timeframe_picker %} = 'Day' then ${is_org_ongoing_adopter_of_integration_equity_day}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' and {% parameter timeframe_picker %} = 'Week' then ${is_org_ongoing_adopter_of_integration_equity_week}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' and {% parameter timeframe_picker %} = 'Month' then ${is_org_ongoing_adopter_of_integration_equity_month}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' and {% parameter timeframe_picker %} = 'Day' then ${is_org_ongoing_adopter_of_integration_time_tracking_day}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' and {% parameter timeframe_picker %} = 'Week' then ${is_org_ongoing_adopter_of_integration_time_tracking_week}
+          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' and {% parameter timeframe_picker %} = 'Month' then ${is_org_ongoing_adopter_of_integration_time_tracking_month}
       end ;;
   }
 

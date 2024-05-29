@@ -491,32 +491,6 @@ models:
         description: |
           {{ doc("base_organization__legal_entity_country_code") }}
 
-      - name: account_id
-        description: |
-          {{ doc("base_organization__account_id") }}
-
-      - name: account_name
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__account_name") }}
-
-      - name: account_owner_name
-        description: |
-          {{ doc("stg_salesforce_deel_users__name") }}
-
-      - name: account_csm_segment
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
-
-      - name: csm_name
-        description: "User name of the CSM agent/team"
-
-      - name: csm_email
-        description: "Email of the CSM agent/team"
-
-      - name: cs_customer_tier
-        description: |
-          {{ doc("base_organization__cs_customer_tier") }}
-
       - name: deel_hr_access_status_changed_at
         description: |
           {{ doc("base_organization__deel_hr_access_status_changed_at") }}
@@ -737,10 +711,6 @@ models:
         description: |
           {{ doc("deel_public_contract_terminations__updated_at") }}
 
-      - name: account_owner_manager_name
-        description: |
-          {{ doc("stg_salesforce_deel_users__name") }}
-
       - name: latest_hourly_report_type
         description: |
           {{ doc("int_contracts__hourly_report_type") }}
@@ -753,29 +723,29 @@ models:
         description: |
           {{ doc("int_contracts__latest_hourly_report_reported_at") }}
 
-      - name: latest_cdd1_status
+      - name: cdd1_status
         description: |
-          {{ doc("int_contracts__latest_cdd1_status") }}
+          {{ doc("int_contracts__cdd1_status") }}
 
-      - name: latest_cdd1_created_at
+      - name: cdd1_created_at
         description: |
-          {{ doc("int_contracts__latest_cdd1_created_at") }}
+          {{ doc("int_contracts__cdd1_created_at") }}
 
-      - name: latest_cdd1_updated_at
+      - name: cdd1_updated_at
         description: |
-          {{ doc("int_contracts__latest_cdd1_updated_at") }}
+          {{ doc("int_contracts__cdd1_updated_at") }}
 
-      - name: latest_cdd2_status
+      - name: cdd2_status
         description: |
-          {{ doc("int_contracts__latest_cdd2_status") }}
+          {{ doc("int_contracts__cdd2_status") }}
 
-      - name: latest_cdd2_created_at
+      - name: cdd2_created_at
         description: |
-          {{ doc("int_contracts__latest_cdd2_created_at") }}
+          {{ doc("int_contracts__cdd2_created_at") }}
 
-      - name: latest_cdd2_updated_at
+      - name: cdd2_updated_at
         description: |
-          {{ doc("int_contracts__latest_cdd2_updated_at") }}
+          {{ doc("int_contracts__cdd2_updated_at") }}
 
       - name: has_nda_active
         description: |
@@ -952,6 +922,86 @@ models:
       - name: org_country_full_name
         description: |
           {{ doc("int_contracts__org_country_full_name") }}
+
+      - name: is_abandoned_ic_contract
+        description: |
+          {{ doc("int_contracts__is_abandoned_ic_contract") }}
+
+      - name: cdd1_screening_number_per_organization
+        description: |
+          {{ doc("int_contracts__cdd1_screening_number_per_organization") }}
+
+      - name: cdd1_date_of_screening
+        description: |
+          {{ doc("int_contracts__cdd1_date_of_screening") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("int_contracts__account_owner_id") }}
+
+      - name: account_owner_manager_id
+        description: |
+          {{ doc("int_contracts__account_owner_manager_id") }}
+
+      - name: account_owner_name
+        description: |
+          {{ doc("int_contracts__account_owner_name") }}
+
+      - name: account_owner_products
+        description: |
+          {{ doc("int_contracts__account_owner_products") }}
+
+      - name: is_account_owner_active
+        description: |
+          {{ doc("int_contracts__is_account_owner_active") }}
+
+      - name: account_owner_manager_name
+        description: |
+          {{ doc("int_contracts__account_owner_manager_name") }}
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_csm_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("base_organization__cs_customer_tier") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("int_contracts__csm_name") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("int_contracts__csm_email") }}
+
+      - name: csm_manager_name
+        description: |
+          {{ doc("int_contracts__csm_manager_name") }}
+
+      - name: csm_segment
+        description: |
+          {{ doc("int_contracts__csm_segment") }}
+
+      - name: csm_title
+        description: |
+          {{ doc("int_contracts__csm_title") }}
+
+      - name: csm_sub_department
+        description: |
+          {{ doc("int_contracts__csm_sub_department") }}
+
+      - name: is_usp_embedded_contract
+        description: |
+          {{ doc("int_contracts__is_usp_embedded_contract") }}        
 
   - name: int_ic_contract_terminations
     description: |
@@ -1858,6 +1908,10 @@ models:
         description: |
           {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
 
+      - name: is_usp_embedded_contract
+        description: |
+          {{ doc("int_contracts__is_usp_embedded_contract") }}          
+
   - name: int_contract_movements
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
@@ -2358,7 +2412,7 @@ models:
         description: |
           {{ doc("int_contract_msa__msa_updated_at") }}
 
-  - name: int_fake_contracts
+  - name: int_fake_contract_flags
     description:  |
         Data Owner: Mikael Alafriz, EOR
         Slack Channel ID: C05C6K760TA
@@ -2374,65 +2428,85 @@ models:
           - unique
           - not_null
 
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signature") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public__contract__client_signature") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__work_statements__status") }}
+
+      - name: is_fully_countersigned
+        description: |
+          {{ doc("int_fake_contract_flags__is_fully_countersigned") }}
+
       - name: contains_example
         description: |
-          {{ doc("int_fake_contracts__contains_example") }}
+          {{ doc("int_fake_contract_flags__contains_example") }}
 
       - name: contains_fake
         description: |
-          {{ doc("int_fake_contracts__contains_fake") }}
+          {{ doc("int_fake_contract_flags__contains_fake") }}
 
       - name: contains_sample
         description: |
-          {{ doc("int_fake_contracts__contains_sample") }}
+          {{ doc("int_fake_contract_flags__contains_sample") }}
 
       - name: contains_tbc
         description: |
-          {{ doc("int_fake_contracts__contains_tbc") }}
+          {{ doc("int_fake_contract_flags__contains_tbc") }}
 
       - name: contains_tbd
         description: |
-          {{ doc("int_fake_contracts__contains_tbd") }}
+          {{ doc("int_fake_contract_flags__contains_tbd") }}
 
       - name: contains_test
         description: |
-          {{ doc("int_fake_contracts__contains_test") }}
+          {{ doc("int_fake_contract_flags__contains_test") }}
 
       - name: employee_address
         description: |
-          {{ doc("int_fake_contracts__employee_address") }}
+          {{ doc("int_fake_contract_flags__employee_address") }}
 
       - name: is_manually_reviewed_fake_contract
         description: |
-          {{ doc("int_fake_contracts__is_manually_reviewed_fake_contract") }}
+          {{ doc("int_fake_contract_flags__is_manually_reviewed_fake_contract") }}
 
       - name: is_probable_fake_contract
         description: |
-          {{ doc("int_fake_contracts__is_probable_fake_contract") }}
+          {{ doc("int_fake_contract_flags__is_probable_fake_contract") }}
 
       - name: job_title
         description: |
-          {{ doc("int_fake_contracts__job_title") }}
+          {{ doc("int_fake_contract_flags__job_title") }}
 
       - name: quote
         description: |
-          {{ doc("int_fake_contracts__quote") }}
+          {{ doc("int_fake_contract_flags__quote") }}
 
       - name: quote_rejection_reason
         description: |
-          {{ doc("int_fake_contracts__quote_rejection_reason") }}
+          {{ doc("int_fake_contract_flags__quote_rejection_reason") }}
 
       - name: scope
         description: |
-          {{ doc("int_fake_contracts__scope") }}
+          {{ doc("int_fake_contract_flags__scope") }}
 
       - name: worker_email
         description: |
-          {{ doc("int_fake_contracts__worker_email") }}
+          {{ doc("int_fake_contract_flags__worker_email") }}
 
       - name: worker_name
         description: |
-          {{ doc("int_fake_contracts__worker_name") }}
+          {{ doc("int_fake_contract_flags__worker_name") }}
 
   - name: int_eor_contract_mapping
     description: |
@@ -2728,3 +2802,181 @@ models:
       - name: is_paid_outside_of_deel
         description: |
           {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
+
+  - name: int_contract_gibberish_scores
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing scores indicating the probability of each contract field (name, email, job title, etc.) being gibberish. 
+        Intended to aid manual review. Also contains all columns found in int_fake_contract_flags.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signature") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public__contract__client_signature") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__work_statements__status") }}
+
+      - name: is_fully_countersigned
+        description: |
+          {{ doc("int_fake_contract_flags__is_fully_countersigned") }}
+
+      - name: contains_example
+        description: |
+          {{ doc("int_fake_contract_flags__contains_example") }}
+
+      - name: contains_fake
+        description: |
+          {{ doc("int_fake_contract_flags__contains_fake") }}
+
+      - name: contains_sample
+        description: |
+          {{ doc("int_fake_contract_flags__contains_sample") }}
+
+      - name: contains_tbc
+        description: |
+          {{ doc("int_fake_contract_flags__contains_tbc") }}
+
+      - name: contains_tbd
+        description: |
+          {{ doc("int_fake_contract_flags__contains_tbd") }}
+
+      - name: contains_test
+        description: |
+          {{ doc("int_fake_contract_flags__contains_test") }}
+
+      - name: employee_address
+        description: |
+          {{ doc("int_fake_contract_flags__employee_address") }}
+
+      - name: is_manually_reviewed_fake_contract
+        description: |
+          {{ doc("int_fake_contract_flags__is_manually_reviewed_fake_contract") }}
+
+      - name: is_probable_fake_contract
+        description: |
+          {{ doc("int_fake_contract_flags__is_probable_fake_contract") }}
+
+      - name: job_title
+        description: |
+          {{ doc("int_fake_contract_flags__job_title") }}
+
+      - name: quote
+        description: |
+          {{ doc("int_fake_contract_flags__quote") }}
+
+      - name: quote_rejection_reason
+        description: |
+          {{ doc("int_fake_contract_flags__quote_rejection_reason") }}
+
+      - name: scope
+        description: |
+          {{ doc("int_fake_contract_flags__scope") }}
+
+      - name: worker_email
+        description: |
+          {{ doc("int_fake_contract_flags__worker_email") }}
+
+      - name: worker_name
+        description: |
+          {{ doc("int_fake_contract_flags__worker_name") }}
+
+      - name: gibberish_score_address
+        description: |
+          {{ doc("int_contract_gibberish_scores__gibberish_score_address") }}
+
+      - name: gibberish_score_email
+        description: |
+          {{ doc("int_contract_gibberish_scores__gibberish_score_email") }}
+
+      - name: gibberish_score_job_title
+        description: |
+          {{ doc("int_contract_gibberish_scores__gibberish_score_job_title") }}
+
+      - name: gibberish_score_name
+        description: |
+          {{ doc("int_contract_gibberish_scores__gibberish_score_name") }}
+
+      - name: gibberish_score_scope
+        description: |
+          {{ doc("int_contract_gibberish_scores__gibberish_score_scope") }}
+
+  - name: int_contract_payment_aggregates
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This model aggregates payment data at contract level for workers in one row per contract.
+        Each contract and piece of information is present in different data sources and this model seeks to centralize and unite common information. The only exceptions are the hourly report and payment cycle fields which are only for EOR and IC
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_oid") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_type_main") }}
+
+      - name: latest_hourly_report_status
+        description: |
+          {{ doc("int_contract_payment_aggregates__latest_hourly_report_status") }}
+
+      - name: latest_hourly_report_type
+        description: |
+          {{ doc("int_contract_payment_aggregates__latest_hourly_report_type") }}
+
+      - name: new_or_renewal_payment
+        description: |
+          {{ doc("int_contract_payment_aggregates__new_or_renewal_payment") }}
+
+      - name: paid_work_last_complete_month_amount_usd
+        description: |
+          {{ doc("int_contract_payment_aggregates__paid_work_last_complete_month_amount_usd") }}
+
+      - name: payment_cycle_status
+        description: |
+          {{ doc("int_contract_payment_aggregates__payment_cycle_status") }}
+
+      - name: first_payment_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__first_payment_at") }}
+
+      - name: last_payment_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__last_payment_at") }}
+
+      - name: latest_hourly_report_reported_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__latest_hourly_report_reported_at") }}
+
+      - name: next_payment_due_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__next_payment_due_at") }}

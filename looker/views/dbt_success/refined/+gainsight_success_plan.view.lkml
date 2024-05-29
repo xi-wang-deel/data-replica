@@ -160,7 +160,6 @@ view: +gainsight_success_plan {
     description: "The percent of success plans that were cancelled out of the total count of success plans"
   }
 
-
   parameter: gp_onboarding_kpi_param {
     group_label: "Parameters"
     label: "GP Onboarding KPI Param"
@@ -169,7 +168,6 @@ view: +gainsight_success_plan {
     allowed_value: {label: "GP Onboarding Cancellations" value: "gp_onboarding_cancelled"}
     allowed_value: {label: "GP Employee Onboardings Cancelled" value: "gp_employee_cancelled"}
   }
-
 
   measure: dynamic_gp_onboarding_kpi {
     group_label: "Dynamic Fields"

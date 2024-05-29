@@ -19,10 +19,11 @@ with final as (
         relationship_id,
         status_id,
         nullif(vitaly_entity_id_gc, '') as entity_id,
+        sfdc_opportunity_id_gc as sf_opportunity_id,
 
         -- Strings
         name as success_plan_name,
-        country_gc as success_plan_country,
+        country_gc as success_plan_country, -- only applicable for GP products
         nullif(entity_name_gc, '') as entity_name,
         'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan_id as success_plan_url,
         prmpim_email_gc as prmpim_email,
@@ -30,6 +31,7 @@ with final as (
         prm_2_email_gc as prm_2_email,
         pim_1_email_gc as pim_1_email,
         pim_2_email_gc as pim_2_email,
+        onboarding_journey_gc as onboarding_journey,
 
         -- Numbers
         closed_won_objective_count as objective_closed_won,
@@ -38,19 +40,46 @@ with final as (
         total_objective_count as objective_total,
         open_task_count as task_open,
         closed_task_count as task_closed,
+
+        {% set product = {
+            "gp" : "gp",
+            "eors" : "eor",
+            "hris" : "hris",
+            "ics" : "ic",
+            "shield" : "shield",
+            "peo" : "peo",
+            "usp" : "usp"
+        }
+        %}
+
+        {% for (key, value) in product.items() %}
+
+            expected_total_{{ key }}_sales_gc as sales_expected_total_quantity_{{ value }},
+            expected_{{ key }}_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_{{ value }},
+
+        {% endfor %}
+
         of_gp_gc as employees_onboarded_gp,
         of_eors_gc as employees_onboarded_eor,
-        of_hris_gc as employees_onboarded_hris,
+        coalesce(of_hris_gc, expected_total_hris_first_pay_cycle_gc) as employees_onboarded_hris,
         of_ics_gc as employees_onboarded_ic,
         of_shield_gc as employees_onboarded_shield,
         of_peo_gc as employees_onboarded_peo,
         of_usp_gc as employees_onboarded_usp,
+        gp_sales_price_cpq_gc as sales_price_cpq_gp,
+        eor_sales_price_cpq_gc as sales_price_cpq_eor,
+        hris_sales_price_cpq_gc as sales_price_cpq_hris,
+        ic_sales_price_cpq_gc as sales_price_cpq_ic,
+        shield_sales_price_cpq_gc as sales_price_cpq_shield,
+        peo_sales_price_cpq_gc as sales_price_cpq_peo,
+        usp_sales_price_cpq_gc as sales_price_cpq_usp,
         percent_complete / 100.0 as percent_complete,
         iff(
             planned_go_live_date_gc::date <= actual_go_live_date_gc::date,
             datediff(days, planned_go_live_date_gc::date, actual_go_live_date_gc::date),
             null
         ) as days_onboarding_delay,
+        datediff(days, actual_start_date_gc::date, closed_date::date) as days_onboarding_completion,
 
         -- Booleans
         created_date::date = current_date() as is_created,
@@ -62,11 +91,14 @@ with final as (
 
         -- Timestamps
         start_date::date as start_date,
+        actual_start_date_gc::date as actual_start_date,
         due_date::date as due_date,
         created_date::date as created_date,
         closed_date::date as closed_date,
         actual_go_live_date_gc::date as actual_go_live_date,
         planned_go_live_date_gc::date as planned_go_live_date,
+        target_first_payment_date_gc::date as target_first_payment_date,
+        expected_first_payroll_start_date_gc::date as expected_first_payroll_start_date,
 
         -- Timestamps
         created_date as created_at,

@@ -11,7 +11,7 @@
 with date_base as ( -- import month values for date spine
     select distinct date_trunc(month, date) as date
     from {{ ref('dim_date') }}
-    where date between '2018-11-14' and current_date()
+    where date <= current_date()
 ),
 
 revenues as ( -- get all revenues records
@@ -19,32 +19,30 @@ revenues as ( -- get all revenues records
     from {{ ref('int_organization_revenue_daily') }}
 ),
 
-distinct_bu as ( -- todo: move business unit mapping upstream
-    select distinct business_unit
-    from revenues
-),
-
 revenue_org_ranges_unioned as ( -- union all sources with min and max date -- get start and end date per org - used in date spine
     select
         organization_id,
+        business_unit,
         min(date)::date as start_date,
         max(date)::date as end_date
     from revenues
-    group by 1
+    group by 1, 2
 ),
 
 revenue_org_ranges as ( -- get start and end date per org - used in date spine
     select
         organization_id,
+        business_unit,
         min(start_date)::date as start_date,
         max(end_date)::date as end_date
     from revenue_org_ranges_unioned
-    group by 1
+    group by 1, 2
 ),
 
 enhanced_revenue_org_ranges as (
     select
         organization_id,
+        business_unit,
         date_trunc(month, start_date)::date as start_date,
         date_trunc(month, end_date)::date as end_date
     from revenue_org_ranges
@@ -54,14 +52,11 @@ revenue_org_date_spine as ( -- create spine using start and end dates for each o
     select
         d.date,
         ror.organization_id,
-        burm.business_unit
+        ror.business_unit
     from
         date_base as d
-        left join enhanced_revenue_org_ranges as ror
+        inner join enhanced_revenue_org_ranges as ror
             on d.date::date between ror.start_date::date and ror.end_date::date
-            -- use start and end date so that we have a record for each day in between
-        left join distinct_bu as burm -- todo: move business unit mapping upstream
--- no join key
 ),
 
 revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at organization level

@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fact_employee_contract_additional_info_changes
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about any changes in the employee additional info data. Thanks to it you can know what datapoint changed when. Based on that you can build analytics how often certain datapoints are being modified and if it's update of the data or input that was previously missing.
+    columns:
+      - name: unique_key
+        description: "Unique composite key."
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "Employee contract ID."
+
+      - name: change_date
+        description: "Date when record was changed."
+
+      - name: changed_at
+        description: "Timestamp when record was changed."
+
+      - name: path_name
+        description: "Path name of an item (from JSON file)."
+
+      - name: field_name
+        description: "Name of the field that changed."
+
+      - name: change_type
+        description: "Type of the change - new or update."

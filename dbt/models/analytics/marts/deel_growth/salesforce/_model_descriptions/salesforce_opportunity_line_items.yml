@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: salesforce_opportunity_line_items
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      Model for Salesforce line items, with information of estimated quantity and price set for each opportunity. Note
+      that these values are estimates set by Sales when the opportunity is created, and we currently have no way of 
+      confirming how many items were actually used, or at what price.
+
+    columns:
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__opportunity_id") }}
+
+      - name: line_item_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_id") }}
+
+      - name: product_code
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__product_code") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__business_unit") }}
+
+      - name: product_opportunity_type
+        description: |
+          {{ doc("salesforce_opportunity_line_items__product_opportunity_type") }}
+
+      - name: line_item_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_name") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__business_unit") }}
+
+      - name: line_item_quantity
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity") }}
+
+      - name: line_item_unit_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_unit_price") }}
+
+      - name: line_item_list_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_list_price") }}
+
+      - name: line_item_country_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_country_name") }}
+
+      - name: line_item_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_created_at") }}
+
+      - name: line_item_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at") }}
+
+      - name: first_invoice_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}
+
+      - name: is_first_start_year
+        description: |
+          {{ doc("salesforce_opportunity_line_items__is_first_start_year") }}  
+
+      - name: is_first_invoice_year
+        description: |
+          {{ doc("salesforce_opportunity_line_items__is_first_invoice_year") }}            
+
+      - name: order_form_year
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_year") }}
+
+      - name: net_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__net_price") }}
+
+      - name: expected_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__expected_mrr") }}
+
+      - name: order_form_minimum_payment
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_minimum_payment") }}
+
+      - name: order_form_duration
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_duration") }}
+
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_start_date") }}
+
+      - name: expected_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_end_date") }}

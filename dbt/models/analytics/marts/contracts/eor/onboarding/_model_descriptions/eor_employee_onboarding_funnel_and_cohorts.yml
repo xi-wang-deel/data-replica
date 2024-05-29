@@ -1,0 +1,452 @@
+version: 2
+
+models:
+  - name: eor_employee_onboarding_funnel_and_cohorts
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains dimensions necessary to create employee onboarding funnel and cohorts. Is based solely on base_eor_employee_onboarding_flows table.
+    columns:
+      - name: onboarding_id
+        description: |
+          {{ doc("onboarding_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public_eor_contracts__eor_contract_id") }}
+        tests:
+          - not_null
+
+      - name: is_completed
+        description: |
+          {{ doc("is_completed") }}
+        tests:
+          - not_null
+
+      - name: step0_has_client_signed_sow
+        description: |
+          {{ doc("step0_has_client_signed_sow") }}
+        tests:
+          - not_null
+
+      - name: step0_client_signed_sow_timestamp
+        description: |
+          {{ doc("step0_client_signed_sow_timestamp") }}
+
+      - name: step1_has_employee_clicked_activation_link
+        description: |
+          {{ doc("step1_has_employee_clicked_activation_link") }}
+        tests:
+          - not_null
+
+      - name: step1_employee_clicked_activation_link_timestamp
+        description: |
+          {{ doc("step1_employee_clicked_activation_link_timestamp") }}
+
+      - name: step1_hours_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step1_hours_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step1_days_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step1_days_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step1_weeks_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step1_weeks_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step1_months_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step1_months_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step1_hours_to_completed_since_previous_step
+        description: |
+          {{ doc("step1_hours_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step1_days_to_completed_since_previous_step
+        description: |
+          {{ doc("step1_days_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step1_weeks_to_completed_since_previous_step
+        description: |
+          {{ doc("step1_weeks_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step1_months_to_completed_since_previous_step
+        description: |
+          {{ doc("step1_months_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step2_has_additional_details_provided
+        description: |
+          {{ doc("step2_has_additional_details_provided") }}
+        tests:
+          - not_null
+
+      - name: step2_additional_details_provided_timestamp
+        description: |
+          {{ doc("step2_additional_details_provided_timestamp") }}
+
+      - name: step2_hours_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step2_hours_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step2_days_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step2_days_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step2_weeks_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step2_weeks_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step2_months_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step2_months_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step2_hours_to_completed_since_previous_step
+        description: |
+          {{ doc("step2_hours_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step2_days_to_completed_since_previous_step
+        description: |
+          {{ doc("step2_days_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step2_weeks_to_completed_since_previous_step
+        description: |
+          {{ doc("step2_weeks_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step2_months_to_completed_since_previous_step
+        description: |
+          {{ doc("step2_months_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step3_has_additional_details_approved
+        description: |
+          {{ doc("step3_has_additional_details_approved") }}
+        tests:
+          - not_null
+
+      - name: step3_additional_details_approved_timestamp
+        description: |
+          {{ doc("step3_additional_details_approved_timestamp") }}
+
+      - name: step3_hours_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step3_hours_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step3_days_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step3_days_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step3_weeks_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step3_weeks_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step3_months_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step3_months_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step3_hours_to_completed_since_previous_step
+        description: |
+          {{ doc("step3_hours_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step3_days_to_completed_since_previous_step
+        description: |
+          {{ doc("step3_days_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step3_weeks_to_completed_since_previous_step
+        description: |
+          {{ doc("step3_weeks_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step3_months_to_completed_since_previous_step
+        description: |
+          {{ doc("step3_months_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step3b_has_compliance_docs_provided
+        description: |
+          {{ doc("step3b_has_compliance_docs_provided") }}
+
+      - name: step3c_has_work_eligibility_details_provided
+        description: |
+          {{ doc("step3c_has_work_eligibility_details_provided") }}
+
+      - name: step3d_has_payroll_and_compliance_details_provided
+        description: |
+          {{ doc("step3d_has_payroll_and_compliance_details_provided") }}
+
+      - name: step4_is_employee_agreement_sent
+        description: |
+          {{ doc("step4_is_employee_agreement_sent") }}
+        tests:
+          - not_null
+
+      - name: step4_employee_agreement_sent_timestamp
+        description: |
+          {{ doc("step4_employee_agreement_sent_timestamp") }}
+
+      - name: step4_hours_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step4_hours_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step4_days_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step4_days_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step4_weeks_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step4_weeks_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step4_months_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step4_months_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step4_hours_to_completed_since_previous_step
+        description: |
+          {{ doc("step4_hours_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step4_days_to_completed_since_previous_step
+        description: |
+          {{ doc("step4_days_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step4_weeks_to_completed_since_previous_step
+        description: |
+          {{ doc("step4_weeks_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step4_months_to_completed_since_previous_step
+        description: |
+          {{ doc("step4_months_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step5_is_employee_agreement_signed_by_employee
+        description: |
+          {{ doc("step5_is_employee_agreement_signed_by_employee") }}
+        tests:
+          - not_null
+
+      - name: step5_employee_agreement_signed_by_employee_timestamp
+        description: |
+          {{ doc("step5_employee_agreement_signed_by_employee_timestamp") }}
+
+      - name: step5_hours_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step5_hours_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step5_days_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step5_days_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step5_weeks_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step5_weeks_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step5_months_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step5_months_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step5_hours_to_completed_since_previous_step
+        description: |
+          {{ doc("step5_hours_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step5_days_to_completed_since_previous_step
+        description: |
+          {{ doc("step5_days_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step5_weeks_to_completed_since_previous_step
+        description: |
+          {{ doc("step5_weeks_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step5_months_to_completed_since_previous_step
+        description: |
+          {{ doc("step5_months_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step6_is_employee_agreement_countersigned_by_deel
+        description: |
+          {{ doc("step6_is_employee_agreement_countersigned_by_deel") }}
+        tests:
+          - not_null
+
+      - name: step6_employee_agreement_countersigned_by_deel_timestamp
+        description: |
+          {{ doc("step6_employee_agreement_countersigned_by_deel_timestamp") }}
+
+      - name: step6_hours_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step6_hours_to_completed_since_onboarding_created") }}\
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step6_days_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step6_days_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step6_weeks_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step6_weeks_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step6_months_to_completed_since_onboarding_created
+        description: |
+          {{ doc("step6_months_to_completed_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step6_hours_to_completed_since_previous_step
+        description: |
+          {{ doc("step6_hours_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step6_days_to_completed_since_previous_step
+        description: |
+          {{ doc("step6_days_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step6_weeks_to_completed_since_previous_step
+        description: |
+          {{ doc("step6_weeks_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: step6_months_to_completed_since_previous_step
+        description: |
+          {{ doc("step6_months_to_completed_since_previous_step") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: is_cancelled
+        description: |
+          {{ doc("is_cancelled") }}
+        tests:
+          - not_null
+
+      - name: cancelled_timestamp
+        description: |
+          {{ doc("cancelled_timestamp") }}
+
+      - name: hours_to_cancelled_since_onboarding_created
+        description: |
+          {{ doc("hours_to_cancelled_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: days_to_cancelled_since_onboarding_created
+        description: |
+          {{ doc("days_to_cancelled_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: weeks_to_cancelled_since_onboarding_created
+        description: |
+          {{ doc("weeks_to_cancelled_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: months_to_cancelled_since_onboarding_created
+        description: |
+          {{ doc("months_to_cancelled_since_onboarding_created") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: has_deposit_paid
+        description: |
+          {{ doc("has_deposit_paid") }}
+        tests:
+          - not_null
+
+      - name: has_bank_details_submitted
+        description: |
+          {{ doc("has_bank_details_submitted") }}
+        tests:
+          - not_null
+
+      - name: last_completed_funnel_step
+        description: |
+          {{ doc("last_completed_funnel_step") }}
+
+      - name: cancellation_step
+        description:  |
+          {{ doc("cancellation_step") }}

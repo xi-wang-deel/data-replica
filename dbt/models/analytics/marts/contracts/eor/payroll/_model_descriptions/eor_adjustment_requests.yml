@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: eor_adjustment_requests
+    description: |
+      Data Owner: Charles Verrell, EOR Analytics
+  
+      DEV Owner: EOR ACT
+
+    columns:
+      - name: adjustment_request_id
+        description: Unique key to identify single adjustment request
+        tests:
+          - unique
+          - not_null

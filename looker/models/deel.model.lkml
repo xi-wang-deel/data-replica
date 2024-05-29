@@ -216,20 +216,6 @@ explore: fact_contracts {
     sql_on: ${client.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
 
-  join: client_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${client.country} = ${client_country.alpha_2} ;;
-  }
-
-  join: organization_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.billing_country_code} = ${organization_country.alpha_2} ;;
-  }
-
   join: worker {
     view_label: "Worker Profile"
     from:  dim_profile
@@ -244,13 +230,6 @@ explore: fact_contracts {
     fields: [email, first_client_invoice_date, last_email_login_date, email_onboarded_date]
     relationship: many_to_one
     sql_on: ${client_profile.profile_id} = ${fact_contracts.client_profile_id} ;;
-  }
-
-  join: worker_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${worker.country} = ${worker_country.alpha_2} ;;
   }
 
   join: client_activity {
@@ -284,12 +263,6 @@ explore: fact_contracts {
     type: left_outer
     sql_on: ${contract_hourly_report.reporter_profile_id} = ${contract_hourly_report_reporter_profile.profile_id} ;;
     relationship: many_to_one
-  }
-  join: shield_approvals {
-    from: shield_approvals
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} = ${shield_approvals.contract_id} ;;
   }
   join: work_statements {
     from: fact_work_statements
@@ -1485,7 +1458,7 @@ explore: organization {
   join: contracts {
     from: fact_contracts
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
   }
 
@@ -1499,21 +1472,21 @@ explore: organization {
   join: dim_legal_entity {
     from: dim_legal_entity
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${dim_legal_entity.organization_id} ;;
   }
 
   join: dim_organization_profiles {
     from: dim_organization_profiles
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${dim_organization_profiles.organization_id} ;;
   }
 
   join: dim_team_profiles {
     from: dim_team_profiles
     type: left_outer
-    relationship: many_to_one
+    relationship: one_to_many
     sql_on: ${organization.id} = ${dim_team_profiles.organization_id} ;;
   }
 
@@ -1587,6 +1560,12 @@ explore: organization {
   join: dim_organization_document_status {
     type: left_outer
     sql_on: ${organization.organization_id} = ${dim_organization_document_status.organization_id};;
+    relationship: one_to_many
+  }
+
+  join: dim_organization_all_document_status {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${dim_organization_all_document_status.organization_id};;
     relationship: one_to_many
   }
 
@@ -1815,6 +1794,11 @@ explore: ba_benefit_enrollment_history {
     sql_on: ${fact_contracts.contract_id} = ${ba_benefit_enrollment_history.contract_id} and ${fact_contracts.activated_month} <= ${ba_benefit_enrollment_history.observed_month} and (${fact_contracts.deactivated_month} >= ${ba_benefit_enrollment_history.observed_month} or ${fact_contracts.deactivated_month} is null);;
     relationship: many_to_one
   }
+}
+
+
+explore: hris_and_gp_contract_amendments {
+  view_label: "» HRIS and GP Contract Amendments"
 }
 
 # VALUE FORMATS

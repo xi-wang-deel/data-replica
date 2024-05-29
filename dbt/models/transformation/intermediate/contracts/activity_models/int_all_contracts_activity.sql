@@ -16,7 +16,7 @@ with date_base as (
             else 0
         end as is_month_last_day_or_now
     from {{ ref('dim_date') }}
-    where date between '2018-11-14' and current_date()
+    where date <= current_date()
 ),
 
 
@@ -33,6 +33,7 @@ contract_activation_details as (
         ad.contract_type_group,
         c.is_shielded,
         c.is_termination_addressable,
+        c.is_usp_embedded_contract,
         eor.is_internal,
         c.effective_date,
         c.termination_end_date,
@@ -64,6 +65,7 @@ final as (
         c.contractor_profile_id,
         c.organization_id,
         c.is_shielded,
+        c.is_usp_embedded_contract,
         c.is_internal,
         iff(c.effective_date <= d.date, true, false) as is_effective,
         iff(
@@ -81,7 +83,7 @@ final as (
         c.activated_at,
         c.deactivated_at
     from date_base as d
-        left join contract_activation_details as c
+        inner join contract_activation_details as c
             on d.date between date(c.custom_start_date) and date(c.custom_end_date)
     where d.date <= current_date
 )

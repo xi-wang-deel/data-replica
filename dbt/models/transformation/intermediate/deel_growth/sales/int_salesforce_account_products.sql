@@ -57,7 +57,10 @@ account_campaigns as (
             content_product.primary_product_code, attribution_touchpoints.utm_term_product,
             campaign_product.primary_product_code
         ) as primary_product_code,
-        coalesce(campaign_product.business_unit, content_product.business_unit) as business_unit
+        coalesce(
+            content_product.business_unit, attribution_touchpoints.utm_term_business_unit,
+            campaign_product.business_unit
+        ) as business_unit
     from
         attribution_touchpoints
         left join contacts

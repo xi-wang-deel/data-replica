@@ -248,6 +248,24 @@ explore: cs_activity_monthly {
   }
 }
 
+explore: cs_onboarding {
+  label: "[IN DEVELOPMENT] CS Onboarding"
+  view_label: "CS Onboarding"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_onboarding.organization_id} = ${dim_organization.organization_id} ;;
+  }
+  join: dim_salesforce_user {
+    from: dim_salesforce_user
+    view_label: "Salesforce Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_onboarding.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
+  }
+}
+
 explore: rpt_big_dot_gtm_pipeline {
   label: "BigDOT GTM"
   view_label: "BigDOT GTM"

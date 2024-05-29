@@ -23,7 +23,7 @@ view: +rpt_mobility_invoicing_by_type {
 
   dimension: invoice_is_on_platform {
     type: yesno
-    sql: ${TABLE}."RELATED_TICKET_TYPE" in ('VISA_IMMIGRATION_ASSESSMENT', 'WORK_AUTHORIZATION_VERIFICATION');;
+    sql: ${TABLE}."RELATED_TICKET_TYPE" in ('VISA_IMMIGRATION_ASSESSMENT', 'WORK_AUTHORIZATION_VERIFICATION', 'VISA_APPLICATION');;
     description: "Is the ticket invoiced though Mobility Teams Products"
   }
 

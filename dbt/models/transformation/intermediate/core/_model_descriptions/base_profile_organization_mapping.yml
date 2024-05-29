@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: base_profile_organization_mapping
+    description: Profile to org mapping
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

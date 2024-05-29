@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: dim_background_check_retention
+    description: |
+      Owner: Javier Diez
+
+      Table used by the KYC team to know how many clients return month on month to get a background check 
+      after they first requested one
+
+    columns:
+      - name: background_checks_retention_id
+        description: "Unique key for each record"
+        tests:
+          - unique
+          - not_null
+
+      - name: first_month
+        description: "Aggregate for the first month of each organization requesting a background check"
+
+      - name: number_orgs
+        description: "Number of organizations that requested a background check for the first time in the first_month variable"
+
+      - name: months
+        description: "Placeholder for the number of months after the first month for returning customers"
+
+      - name: month_number_orgs
+        description: "How many organizations requested a background check after x number of months, where the number of months is the months column"
+
+      - name: percentage_orgs
+        description: "Percentage of organizations that requested a background check after x months, compared to how many requested a background check on the first month"

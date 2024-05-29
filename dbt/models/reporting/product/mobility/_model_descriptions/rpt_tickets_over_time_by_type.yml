@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: rpt_tickets_over_time_by_type
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      Description: This report combines Mobility Jira tickets with on-platform tickets, un-aggregated. 
+        This will allow us to evaluate change in counts over time, without joining the full tables together in Looker.
+
+    columns:
+      - name: unique_key
+        description: "Unique Key for each row"
+        tests:
+          - unique
+          - not_null
+
+      - name: id
+        description: "Id related to object"
+        tests:
+          - not_null
+
+      - name: type
+        description: "Indicates whether ticket is from Jira or Platform"
+
+      - name: process
+        description: "Indicates the type of Jira or Platform ticket (ie wav, via, visa, etc)"
+
+      - name: project_key
+        description: "Jira project key"
+
+      - name: ticket_url
+        description: "URL to ticket in source system"
+
+      - name: status
+        description: "Status of ticket from source system"
+
+      - name: created_date
+        description: "Date record was created"
+
+      - name: close_date
+        description: "Date record was resolved / closed"

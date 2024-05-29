@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: fact_admin_csat_ratings
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table contains CSAT ratings of Deel products by admin users
+
+    columns:
+      - name: admin_product_review_id
+        description: |
+          {{ doc("fact_admin_csat_ratings__admin_product_review_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("fact_admin_csat_ratings__user_id") }}
+
+      - name: action
+        description: |
+          {{ doc("fact_admin_csat_ratings__action") }}
+
+      - name: category
+        description: |
+          {{ doc("fact_admin_csat_ratings__category") }}
+
+      - name: data
+        description: |
+          {{ doc("fact_admin_csat_ratings__data") }}
+
+      - name: message
+        description: |
+          {{ doc("fact_admin_csat_ratings__message") }}
+
+      - name: message_category
+        description: |
+          {{ doc("fact_admin_csat_ratings__message_category") }}
+
+      - name: product
+        description: |
+          {{ doc("fact_admin_csat_ratings__product") }}
+
+      - name: rating
+        description: |
+          {{ doc("fact_admin_csat_ratings__rating") }}
+
+      - name: team_name
+        description: |
+          {{ doc("fact_admin_csat_ratings__team_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_admin_csat_ratings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_admin_csat_ratings__updated_at") }}

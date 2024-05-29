@@ -231,3 +231,7 @@ Timestamp specific to the event schema
 {% docs gainsight_events__unique_key %}
 Unique identifier for the vitally event
 {% enddocs %}
+
+{% docs gainsight_events__events_count %}
+Total number of data records represented in the event
+{% enddocs %}

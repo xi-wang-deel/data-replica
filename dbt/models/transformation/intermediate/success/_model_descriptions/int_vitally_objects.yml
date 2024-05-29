@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_vitally_objects
+    description: |
+      Data Owner: CS Analytics Engineering      
+            
+      This model returns the Vitally-created data for tasks and notes. A row in this model represents a task or note.
+
+      This data set is used to build out the CS Leaderboard models.
+    columns:
+      - name: vitally_object_id
+        description: |
+          {{ doc("int_vitally_objects__vitally_object_id") }}
+        tests:
+          - unique
+          - not_null

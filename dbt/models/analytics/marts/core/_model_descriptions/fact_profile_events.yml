@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fact_profile_events
+    description: |
+      Owner: Anthony Li
+      Table of profile events, usually triggered on Deel admin.
+    columns:
+      - name: profile_event_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "Link to profile table"
+
+      - name: actor_id
+        description: "Link to user table of who made the change"
+
+      - name: actor_type
+        description: "'AdminAgent' (admin) or 'Profile' (external)"
+
+      - name: type
+        description: "Type of the change"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: deletion_type
+        description: "this tracks how profiles delete their accounts using one of two ways: admin or self-serve"

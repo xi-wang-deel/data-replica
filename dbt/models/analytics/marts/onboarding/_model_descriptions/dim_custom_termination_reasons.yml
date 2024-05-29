@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: dim_custom_termination_reasons
+    description: |
+      Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This table captures all the created custom termination reasons by clients, part of the offboarding experience.
+
+    columns:
+      - name: custom_termination_reason_id
+        description: |
+          {{ doc("custom_termination_reasons__custom_termination_reason_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("custom_termination_reasons__organization_id") }}
+
+      - name: name
+        description: |
+          {{ doc("custom_termination_reasons__name") }}
+
+      - name: description
+        description: |
+          {{ doc("custom_termination_reasons__description") }}
+
+      - name: suggested_termination_reason
+        description: |
+          {{ doc("custom_termination_reasons__suggested_termination_reason") }}
+
+      - name: created_at
+        description: |
+          {{ doc("custom_termination_reasons__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("custom_termination_reasons__updated_at") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("custom_termination_reasons__cancelled_at") }}
+
+      - name: hiring_types
+        description: |
+          {{ doc("custom_termination_reasons__hiring_types") }}

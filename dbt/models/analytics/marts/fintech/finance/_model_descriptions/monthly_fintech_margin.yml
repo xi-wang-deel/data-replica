@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: monthly_fintech_margin
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+
+      Slack Channel ID: None
+
+      Dev Owner: None
+
+      Working to combine inter-company transactions and contractor margins to get fintech monthly margin
+
+    columns:
+      - name: monthly_fintech_margin_id
+        description: |
+          {{ doc("monthly_fintech_margin__monthly_fintech_margin_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: cost_usd
+        description: |
+          {{ doc("monthly_fintech_margin__cost_usd") }}
+
+      - name: margin_usd
+        description: |
+          {{ doc("monthly_fintech_margin__margin_usd") }}
+
+      - name: month
+        description: |
+          {{ doc("monthly_fintech_margin__month") }}
+
+      - name: provider
+        description: |
+          {{ doc("monthly_fintech_margin__provider") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("monthly_fintech_margin__revenue_usd") }}
+
+      - name: sub_type
+        description: |
+          {{ doc("monthly_fintech_margin__sub_type") }}
+
+      - name: total_volumes_usd
+        description: |
+          {{ doc("monthly_fintech_margin__total_volumes_usd") }}
+
+      - name: type
+        description: |
+          {{ doc("monthly_fintech_margin__type") }}
+
+      - name: fx_final_usd_amount
+        description: |
+          {{ doc("monthly_fintech_margin__fx_final_usd_amount") }}
+
+      - name: payment_exchange_fixed_revenue_usd
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd") }}
+
+      - name: count_transactions
+        description: |
+          {{ doc("monthly_fintech_margin__count_transactions") }}
+
+      - name: is_not_paid_revenue
+        description: |
+          {{ doc("monthly_fintech_margin__is_not_paid_revenue") }}

@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_zavvy__feedback_cycle_company_users
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table description 
+
+    columns:
+      - name: feedback_cycle_company_user_id
+        description: |
+          {{ doc("stg_zavvy__feedback_cycle_company_users__feedback_cycle_company_user_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: company_user_id
+        description: |
+          {{ doc("stg_zavvy__feedback_cycle_company_users__company_user_id") }}
+
+      - name: created_by_feedback_cycle_participation_automation_id
+        description: |
+          {{ doc("stg_zavvy__feedback_cycle_company_users__created_by_feedback_cycle_participation_automation_id") }}
+
+      - name: duplicated_from_id
+        description: |
+          {{ doc("stg_zavvy__feedback_cycle_company_users__duplicated_from_id") }}
+
+      - name: feedback_cycle_id
+        description: |
+          {{ doc("stg_zavvy__feedback_cycle_company_users__feedback_cycle_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_zavvy__feedback_cycle_company_users__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_zavvy__feedback_cycle_company_users__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_zavvy__feedback_cycle_company_users__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_zavvy__feedback_cycle_company_users___fivetran_synced") }}

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: bod_revenues
+    description: |
+      Owner: Piotr Rosiak
+
+      Dataset contains only realised revenue shared with BoD (Board of Directors).
+    columns:
+      - name: pkey
+        description: "Primary key, generated based on month + category"
+        tests:
+          - unique
+          - not_null
+
+      - name: month
+        description: Revenue month
+
+      - name: bod_category
+        description: "Revenue category for BoD deck purposes: 'shield' and 'premium' together as 'saas_contractor'"
+
+      - name: revenue
+        description: Total revenue realised in a given category

@@ -132,5 +132,10 @@ Job title of an employee
 Timestamp when all mandatory compliance documents were submitted.
 {% enddocs %}
 
+{% docs int_peo_contracts__is_org_first_peo_contract_created %}
+Flag indicating whether the contract was the first PEO contract (or part of the first batch of PEO contracts) created by the organization
+{% enddocs %}
 
-
+{% docs int_peo_contracts__org_first_peo_contract_created_at %}
+Timestamp when the organization's first PEO contracted was created
+{% enddocs %}

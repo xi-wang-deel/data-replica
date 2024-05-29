@@ -19,20 +19,21 @@ to clean it up
 
 select
     -- All enrolments
-    {{ dbt_utils.generate_surrogate_key(['c.contract_id', 'baben.ba_contract_benefit_id']) }} as primary_key,
-    c.contract_id,
-    c.contract_oid,
+    {{ dbt_utils.generate_surrogate_key(['ec.contract_id', 'baben.ba_contract_benefit_id']) }} as primary_key,
+    ec.contract_id,
+    ec.contract_oid,
     ec.eor_contract_id,
     null as health_plan_id,  -- numeric id deprecated with fact_ba_benefits
     ec.employment_country,
-    eor.eor_type,
-    eor.eor_name,
-    org.name as company_name,
+    ec.eor_type,
+    ec.eor_name,
+    ec.organization_name,
     baben.client_selected_provider_name as health_provider,
     baben.client_selected_plan_name as health_plan,
     baben.start_at as benefit_start_date,
     baben.end_at as confirmed_benefit_end_date,
     baben.provider_custom_status as status,
+
     -- Personal details
     trim(ec.employee_legal_name) as employee_legal_name,
     coalesce(iff(trim(p.first_name) = '', null, trim(p.first_name)), split_part(trim(ec.employee_legal_name), ' ', 1)) as first_name,
@@ -56,7 +57,7 @@ select
     coninfo.national_insurance_number,
     coninfo.tax_payer_number,
     ec.employment_type,
-    c.compensation_currency as currency,
+    ec.currency,
     ec.salary,
     ec.salary_effective_at,
 
@@ -66,40 +67,28 @@ select
     -- Sterling (Canada)
     coalesce(p.residential_province, ec.employment_state) as residential_province,
     p.residential_country as residential_country_code,
-    coalesce(rescoun.name, coun.name) as residential_country,
+    coalesce(rescoun.name, ec.employment_country_name) as residential_country,
     coalesce(ec.employment_state, p.residential_province) as working_province,
-    coun.name as working_country,
+    ec.employment_country_name as working_country,
     org.legal_company_name_clean,
+
     -- Unisure
-    ec.health_allowance,
-    ec.health_setting_cover_all,
-    ec.health_setting_cover_dependents
+    null as health_allowance, -- Deprecated
+    null as health_setting_cover_all, -- Deprecated
+    null as health_setting_cover_dependents -- Deprecated
 
 from
-    {{ ref('fact_eor_contracts') }} as ec
-    left join {{ ref('dim_eors') }} as eor
-        on ec.eor_id = eor.eor_id
-    left join {{ ref('int_contracts') }} as c
-        on ec.contract_id = c.contract_id
-    left join {{ ref('int_contracts') }} as empc
-        on ec.employee_contract_id = empc.contract_id
-    left join {{ ref('dim_profile') }} as p
+    {{ ref('int_eor_contracts') }} as ec
+    left join {{ ref('int_profile') }} as p
         on ec.employee_profile_id = p.profile_id
-    left join {{ ref('dim_organization') }} as org
-        on c.organization_id = org.organization_id
-    left join {{ ref('fact_ba_benefits') }} as baben
-        on baben.contract_id = ec.contract_id
-    left join {{ ref('eor_termination_flows') }} as term
-        on
-            ec.eor_contract_id = term.eor_contract_id
-            and term.status != 'CANCELLED'
-            and term.cancelled_at is null
+    left join {{ ref('int_ba_benefits') }} as baben
+        on ec.contract_id = baben.contract_id
     left join {{ ref('dim_employee_contract_additional_info') }} as coninfo
-        on empc.contract_id = coninfo.employee_contract_id
-    left join {{ ref('dim_country') }} as coun
-        on ec.employment_country = coun.alpha_2
-    left join {{ ref('dim_country') }} as rescoun
+        on ec.employee_contract_id = coninfo.employee_contract_id
+    left join {{ ref('countries') }} as rescoun
         on p.residential_country = rescoun.alpha_2
+    left join {{ ref('base_organization') }} as org
+        on ec.organization_id = org.organization_id
 where
     ec.is_fully_countersigned = true
     -- 1 is healthcare, 2 is pension

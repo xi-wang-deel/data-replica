@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: financial_account_locks
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+
+      Slack Channel ID: C05BE04PLTF  
+
+      DEV Owner: Felix Weizman, R&D - Engineering 
+
+      Description: Accounts are locked once they have graduated from QA for each cycle month
+
+    columns:
+      - name: financial_account_id
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__financial_account_id") }}
+
+      - name: is_locked
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__is_locked") }}
+
+      - name: month
+        description: |
+          {{ doc("deel_treasury__financial_account_locks__cycle") }}

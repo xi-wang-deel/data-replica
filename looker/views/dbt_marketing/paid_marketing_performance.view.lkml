@@ -131,6 +131,12 @@ view: paid_marketing_performance {
     sql: case
           when ${dim_country.region_tier} is not null then ${dim_country.region_tier}
           when ${marketing_campaigns.campaign_region} = 'ww' then upper(${marketing_campaigns.campaign_region})
+          when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't1' then 'AMS-T1'
+          when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T3'
+          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1a' then 'EMEA-T1'
+          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1b' then 'EMEA-T1'
+          when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't1' then 'BRAZIL-T1'
+          when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T2'
           else upper(concat(${marketing_campaigns.campaign_region}, '-', ${marketing_campaigns.campaign_tier}))
         end ;;
   }
@@ -733,6 +739,40 @@ view: paid_marketing_performance {
   }
 #}
 
+#qm{
+  measure: num_qualified_meetings {
+    hidden: yes
+    description: "Count of Qualified Meetings"
+    type: sum
+    sql: ${TABLE}."NUM_QUALIFIED_MEETING" ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_qualified_meetings_mtd {
+    hidden: yes
+    description: "Count of Qualified Meetings - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_QUALIFIED_MEETING" ;;
+    filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
+  }
+
+  measure: d_num_qualified_meetings {
+    label: "# QM"
+    type: number
+    group_label: "Conversions"
+    description: "Dynamic count of qualified meetings. This measure is updated by Metric Aggregation Level parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_qualified_meetings_mtd}
+      {% else %}
+        ${num_qualified_meetings}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+#}
+
 #sqo{
   measure: num_sales_qualified {
     hidden: yes
@@ -1177,6 +1217,22 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_sales_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: mql_to_qm {
+    label: "% MQL to QM"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_qualified_meetings} / nullif(${d_num_sales_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: qm_to_sqo {
+    label: "% QM to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_qualified_meetings}, 0) ;;
     value_format_name: percent_2
   }
 

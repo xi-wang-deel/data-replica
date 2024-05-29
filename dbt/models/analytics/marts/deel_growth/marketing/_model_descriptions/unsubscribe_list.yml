@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: unsubscribe_list
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      Data on users who have unsubscribed from our communication channels, and should not be contacted
+
+    columns:
+      - name: email
+        description: |
+          {{ doc("marketing_deel_unsubscribe_list__email") }}
+
+      - name: channel
+        description: |
+          {{ doc("marketing_deel_unsubscribe_list__channel") }}
+
+      - name: unsubscribe_time
+        description: |
+          {{ doc("marketing_deel_unsubscribe_list__email") }}
+
+      - name: first_unsubscribe_time
+        description: |
+          {{ doc("marketing_deel_unsubscribe_list__first_unsubscribe_time") }}

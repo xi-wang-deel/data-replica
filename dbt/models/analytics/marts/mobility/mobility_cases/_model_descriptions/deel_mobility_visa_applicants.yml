@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: deel_mobility_visa_applicants
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing Mobility Visa Applicant information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_applicants__id") }}
+        tests:
+          - unique
+          - not_null

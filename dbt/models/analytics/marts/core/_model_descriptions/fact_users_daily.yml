@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: fact_user_daily
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table captures daily historical data for users, tracking their 2FA status, activity based on a 90-day login window, and categorizes their email domain as work or personal
+
+    columns:
+      - name: unique_id
+        description: |
+          {{ doc("fact_user_daily__unique_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("fact_user_daily__user_id") }}
+
+      - name: is_2fa_enabled
+        description: |
+          {{ doc("fact_user_daily__is_2fa_enabled") }}
+
+      - name: is_90_day_active_user
+        description: |
+          {{ doc("fact_user_daily__is_90_day_active_user") }}
+
+      - name: is_7_day_trusted_user_device
+        description: |
+          {{ doc("fact_user_daily__is_7_day_trusted_user_device") }}
+
+      - name: is_personal_email
+        description: |
+          {{ doc("fact_user_daily__is_personal_email") }}
+
+      - name: is_backup_email_verified
+        description: |
+          {{ doc("fact_user_daily__is_backup_email_verified") }}
+
+      - name: backup_updated_date
+        description: |
+          {{ doc("fact_user_daily__backup_updated_date") }}
+
+      - name: is_backup_email_verified
+        description: |
+          {{ doc("fact_user_daily__is_backup_email_verified") }}
+
+      - name: trusted_device_expiry_days
+        description: |
+          {{ doc("fact_user_daily__trusted_device_expiry_days") }}

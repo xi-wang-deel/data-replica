@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: legalpad_opportunities_with_product_line_items
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: Elijah Evans
+
+      This model is for storing Legalpad Sales opportunity with product line item data from Salesforce.
+
+    columns:
+      - name: opportunity_line_item_id
+        description: |
+          {{ doc("opportunity_line_item_id_lp") }}
+        tests:
+          - unique
+          - not_null

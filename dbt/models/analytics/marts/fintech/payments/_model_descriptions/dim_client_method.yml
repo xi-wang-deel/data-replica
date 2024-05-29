@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: dim_client_method
+    description: |
+      Owner: Anthony Li
+      Table which stores saved client payment methods, this is also where the eor deposit is refunded.
+    columns:
+      - name: client_method_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "Link to profile table where profile_type = 'client'"
+
+      - name: is_default
+        description: "True/False, default payment method"
+
+      - name: payment_method
+        description: "'bank_transfer'"
+
+      - name: bank_details_name
+        description: "Bank payee name"
+
+      - name: bank_details_email
+        description: "Bank payee email"
+
+      - name: bank_details_currency
+        description: "Bank account currency"
+
+      - name: bank_details_legal_type
+        description: "'BUSINESS'"
+
+      - name: bank_details_account_number
+        description: "null"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""

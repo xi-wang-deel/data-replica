@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: fact_saas_fees
+    description: "Fact table of SaaS (software as a service) fees"
+    Owner: Guillermo Garcia
+    columns:
+      - name: saas_fees_id
+        description: Technical ID
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "Contract ID to which the SaaS fee corresponds to"
+
+      - name: team_id
+        description: "Team ID to which the SaaS fee corresponds to"
+
+      - name: organization_id
+        description: "Organization ID to which the SaaS fee corresponds to"
+
+      - name: profile_id
+        description: "Profile ID to which the SaaS fee corresponds to"
+
+      - name: type
+        description: "Type of SaaS fee"
+
+      - name: amount
+        description: "Amount of the SaaS fee"
+
+      - name: reason_for_trial
+        description: ""
+
+      - name: trial_end_at
+        description: "Trial period ending date"
+
+      - name: pricing_type
+        description: "Type of pricing (Startup, standard, custom, etc.)"
+
+      - name: deel_fee_percent
+        description: "Percentage of Deel Fee"
+
+      - name: saas_fee_pricing
+        description: "Description of SaaS fee pricing"
+
+      - name: created_at
+        description: "SaaS fee record creation date"
+
+      - name: updated_at
+        description: "Saas fee record update date"
+
+      - name: deleted_at
+        description: "Saas fee record deletion date"

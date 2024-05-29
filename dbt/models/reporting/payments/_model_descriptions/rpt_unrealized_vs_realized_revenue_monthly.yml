@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: rpt_unrealized_vs_realized_revenue_monthly
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      Description: Incremental model build on top of rpt_unrealized_vs_realized_revenue to get a monthly snapshot of the data.
+      Shows the realized and unrealized revenue in org and revenue stream granularity.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_unrealized_vs_realized_revenue_monthly__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: month
+        description: |
+          {{ doc("rpt_unrealized_vs_realized_revenue_monthly__month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_unrealized_vs_realized_revenue_monthly__organization_id") }}
+
+      - name: category
+        description: |
+          {{ doc("rpt_unrealized_vs_realized_revenue_monthly__category") }}
+
+      - name: revenue_category
+        description: |
+          {{ doc("rpt_unrealized_vs_realized_revenue_monthly__revenue_category") }}
+
+      - name: pending_revenue_amount
+        description: |
+          {{ doc("rpt_unrealized_vs_realized_revenue_monthly__pending_revenue_amount") }}
+
+      - name: paid_revenue_amount
+        description: |
+          {{ doc("rpt_unrealized_vs_realized_revenue_monthly__paid_revenue_amount") }}

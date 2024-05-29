@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: snowflake_warehouse_usage_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model is designed to output a row per day per warehouse.
+      The columns show credit usage and computed spend across warehouses.
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

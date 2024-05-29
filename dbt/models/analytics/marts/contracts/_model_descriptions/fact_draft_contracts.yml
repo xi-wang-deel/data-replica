@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: fact_draft_contracts
+    description: "Fact table for contract drafts"
+    Owner: Guillermo Garcia
+    columns:
+      - name: draft_contract_id
+        description: Technical ID
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "Contract's ID that was created from contract draft. Null if no contracts were created using draft"
+
+      - name: organization_id
+        description: "Organization ID for organization that created draft"
+
+      - name: integration_type
+        description: "Integrated software used for contract draft"
+
+      - name: draft_name
+        description: "Name assigned to contract draft"
+
+      - name: contract_type
+        description: "Contract type of the contract draft"
+
+      - name: created_at
+        description: "Contract draft creation date"
+
+      - name: updated_at
+        description: "Contract draft update date"
+
+      - name: deleted_at
+        description: "Contract draft deletion date"

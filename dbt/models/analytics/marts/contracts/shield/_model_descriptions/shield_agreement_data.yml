@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: shield_agreement_data
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N      
+
+      DEV Owner: Hansel Mendoza, Shield Team
+
+      Final model of the deel_public.shield_agreement source.
+
+    columns:
+      - name: shield_agreement_id
+        description: |
+          {{ doc("deel_public_shield_agreements__shield_agreement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: msa_contract_id
+        description: |
+          {{ doc("deel_public_shield_agreements__msa_contract_id") }}
+
+      - name: provider_legal_entity_id
+        description: |
+          {{ doc("deel_public_shield_agreements__provider_legal_entity_id") }}
+
+      - name: provider_organization_id
+        description: |
+          {{ doc("deel_public_shield_agreements__provider_organization_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("deel_public_shield_agreements__client_legal_entity_id") }}
+
+      - name: client_organization_id
+        description: |
+          {{ doc("deel_public_shield_agreements__client_organization_id") }}
+
+      - name: agreement_id
+        description: |
+          {{ doc("deel_public_shield_agreements__agreement_id") }}
+
+      - name: provider_id
+        description: |
+          {{ doc("deel_public_shield_agreements__provider_id") }}
+
+      - name: shielded_min_termination_notice_days
+        description: |
+          {{ doc("deel_public_shield_agreements__shielded_min_termination_notice_days") }}
+
+      - name: is_auto_sign_contracts_by_provider
+        description: |
+          {{ doc("deel_public_shield_agreements__is_auto_sign_contracts_by_provider") }}
+
+      - name: is_signed_off_platform
+        description: |
+          {{ doc("deel_public_shield_agreements__is_signed_off_platform") }}
+
+      - name: last_client_invitation_sent_at
+        description: |
+          {{ doc("deel_public_shield_agreements__last_client_invitation_sent_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_shield_agreements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_shield_agreements__updated_at") }}

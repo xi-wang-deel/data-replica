@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: fact_webhook_subscriptions_daily
+    description: |
+        {{ doc("fact_webhook_subscriptions_daily") }}
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("common_fields__date_day") }}
+
+      - name: webhook_id
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__organization_id") }}
+
+      - name: webhook_name
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_name") }}
+
+      - name: api_version
+        description: |
+          {{ doc("deel_oauth2__webhooks__api_version") }}
+
+      - name: webhook_url
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_url") }}
+
+      - name: webhook_events
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_events") }}
+
+      - name: webhook_description
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_description") }}
+
+      - name: is_internal
+        description: |
+          {{ doc("deel_oauth2__webhooks__is_internal") }}
+
+      - name: is_hidden
+        description: |
+          {{ doc("deel_oauth2__webhooks__is_hidden") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: valid_from
+        description: |
+          {{ doc("common_fields__dbt_valid_from") }}
+
+      - name: valid_to
+        description: |
+          {{ doc("common_fields__dbt_valid_to") }}

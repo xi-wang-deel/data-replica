@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: hofy_equipments
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Final model for storing Deel rental equipment in the Hofy system
+
+    columns:
+      - name: hofy_equipment_id
+        description: |
+          {{ doc("deel_public_hofy_equipment__hofy_equipment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: assignment_id
+        description: |
+          {{ doc("deel_public_hofy_equipment__assignment_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("deel_public_hofy_equipment__variant_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_hofy_equipment__contract_id") }}
+
+      - name: rental_term
+        description: |
+          {{ doc("deel_public_hofy_equipment__rental_term") }}
+
+      - name: brand
+        description: |
+          {{ doc("deel_public_hofy_equipment__brand") }}
+
+      - name: product_name
+        description: |
+          {{ doc("deel_public_hofy_equipment__product_name") }}
+
+      - name: category
+        description: |
+          {{ doc("deel_public_hofy_equipment__category") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_hofy_equipment__status") }}
+
+      - name: monthly_invoicing_start_date
+        description: |
+          {{ doc("deel_public_hofy_equipment__monthly_invoicing_start_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_hofy_equipment__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_hofy_equipment__updated_at") }}
+
+      - name: collection_requested_at
+        description: |
+          {{ doc("deel_public_hofy_equipment__collection_requested_at") }}
+
+      - name: delivered_at
+        description: |
+          {{ doc("deel_public_hofy_equipment__collection_delivered_at") }}

@@ -40,7 +40,7 @@ select
     zdu.name as zd_ticket_assignee,
     t.status as zd_status,
     t.custom_root_cause_support as zd_root_cause,
-    t.custom_country as zd_country,
+    t.requester_country as zd_country,
     t.sf_tier as zd_customer_tier,
     t.all_tags_aggregated as zd_admin_tags,
     t.priority as zd_priority,

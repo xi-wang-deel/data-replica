@@ -824,6 +824,247 @@ view: peo_contracts {
     sql: ${TABLE}.is_client_active ;;
   }
 
+  dimension_group: org_first_peo_contract_created_at {
+    type: time
+    group_label: "Activity details"
+    description: "Timestamp when the organization's first PEO contracted was created"
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.org_first_peo_contract_created_at ;;
+  }
+
+  dimension: is_org_first_peo_contract_created {
+    type: yesno
+    group_label: "Activity details"
+    description: "Flag indicating whether the contract was the first PEO contract (or part of the first batch of PEO contracts) created by the organization"
+    sql: ${TABLE}.is_org_first_peo_contract_created ;;
+  }
+
+  dimension: peo_prospect_id {
+    type: number
+    sql: ${TABLE}.peo_prospect_id ;;
+    description: "Table row identification value"
+  }
+
+  dimension: prospects_public_id {
+    type: string
+    sql: ${TABLE}.prospects_public_id ;;
+    group_label: "Prospects"
+    description: "Public ID of the prospect"
+  }
+
+  dimension: prospects_organization_name {
+    type: string
+    sql: ${TABLE}.prospects_organization_name ;;
+    group_label: "Prospects"
+    description: "Record public unique id"
+  }
+
+  dimension: prospects_contact_name {
+    type: string
+    sql: ${TABLE}.prospects_contact_name ;;
+    group_label: "Prospects"
+    description: "Contact name of the prospect"
+  }
+
+  dimension: prospects_owned_by_peo_specialist {
+    type: yesno
+    sql: ${TABLE}.prospects_owned_by_peo_specialist ;;
+    group_label: "Prospects"
+    description: "Flag to indicate if the PEO specialist have ownership of the prospect onboarding"
+  }
+
+  dimension: prospects_deel_profile_id {
+    type: number
+    sql: ${TABLE}.prospects_deel_profile_id ;;
+    group_label: "Prospects"
+    description: "Profile ID of the prospect"
+  }
+
+  dimension: prospects_organization_id {
+    type: number
+    sql: ${TABLE}.prospects_organization_id ;;
+    group_label: "Prospects"
+    description: "Organization ID of the prospect"
+  }
+
+  dimension: prospects_services {
+    type: string
+    sql: ${TABLE}.prospects_services ;;
+    group_label: "Prospects"
+    description: "Services included in the prospect"
+  }
+
+  dimension: prospects_has_epli_insurance {
+    type: yesno
+    sql: ${TABLE}.prospects_has_epli_insurance ;;
+    group_label: "Prospects"
+    description: "Flag to indicate of prospect has EPLI insurance"
+  }
+
+  dimension_group: prospects_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_created_at ;;
+    group_label: "Prospects Created at"
+    label: ""
+    description: "Creation timestamp of the prospect"
+  }
+
+  dimension_group: prospects_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_updated_at ;;
+    group_label: "Prospects Updated at"
+    label: ""
+    description: "Last Update timestamps of the prospect"
+  }
+
+  dimension: prospects_current_status {
+    type: string
+    sql: ${TABLE}.prospects_current_status ;;
+    group_label: "Prospects"
+    description: "Current status of the prospect"
+  }
+
+  dimension_group: prospects_risk_under_writing_submitted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_risk_under_writing_submitted_at ;;
+    group_label: "Prospects Risk underwriting submitted at"
+    label: ""
+    description: "Timestamp when Risk under writing is submitted"
+  }
+
+  dimension_group: prospects_risk_underwriting_started_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_risk_underwriting_started_at ;;
+    group_label: "Prospects Risk underwriting started at"
+    label: ""
+    description: "Timestamp when Risk underwriting is started"
+  }
+
+  dimension_group: prospects_ghq_submitted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_ghq_submitted_at ;;
+    group_label: "Prospects GHQ submitted at"
+    label: ""
+    description: "GHQ Submitted timestamp"
+  }
+
+  dimension_group: prospects_ghq_started_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_ghq_started_at ;;
+    group_label: "Prospects GHQ started at"
+    label: ""
+    description: "GHQ Updated timestamp"
+  }
+
+  dimension_group: prospects_services_selected_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_services_selected_at ;;
+    group_label: "Prospects Services selected at"
+    label: ""
+    description: "Services selected timestamp"
+  }
+
+  dimension_group: prospects_entity_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_entity_created_at ;;
+    group_label: "Prospects Entity created at"
+    label: ""
+    description: "Entity created timestamp"
+  }
+
+  dimension_group: prospects_profile_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_profile_created_at ;;
+    group_label: "Prospects Profile created at"
+    label: ""
+    description: "Profile created timestamp"
+  }
   dimension: termination_reason {
     type: string
     group_label: "Termination details"

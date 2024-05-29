@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: int_jira_deel__slas
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      This model stores all SLAs with their metrics.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - not_null
+
+      - name: sla_name
+        description: |
+          {{ doc("base_jira_deel_slas__sla_name") }}
+
+      - name: sla_start_time
+        description: |
+          {{ doc("base_jira_deel_slas__sla_start_time") }}
+
+      - name: sla_stop_time
+        description: |
+          {{ doc("base_jira_deel_slas__sla_stop_time") }}
+
+      - name: is_sla_breached
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_breached") }}
+
+      - name: sla_goal_duration_hs
+        description: |
+          {{ doc("base_jira_deel_slas__sla_goal_duration_hs") }}
+
+      - name: sla_remaining_time_hs
+        description: |
+          {{ doc("base_jira_deel_slas__sla_remaining_time_hs") }}
+
+      - name: elapsed_time_business_hs_open
+        description: |
+          {{ doc("base_jira_deel_slas__elapsed_time_business_hs_open") }}
+
+      - name: elapsed_time_calendar_hs_open
+        description: |
+          {{ doc("base_jira_deel_slas__elapsed_time_calendar_hs_open") }}
+
+      - name: is_sla_paused
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_paused") }}
+
+      - name: sla_breached_at
+        description: |
+          {{ doc("base_jira_deel_slas__sla_breached_at") }}
+
+      - name: first_status_update_after_breach_at
+        description: |
+          {{ doc("base_jira_deel_slas__first_status_update_after_breach_at") }}
+
+      - name: first_comment_after_breach_at
+        description: |
+          {{ doc("base_jira_deel_slas__first_comment_after_breach_at") }}
+
+      - name: sla_occurrence_order_asc
+        description: |
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_asc") }}
+
+      - name: sla_occurrence_order_desc
+        description: |
+          {{ doc("base_jira_deel_slas__sla_occurrence_order_desc") }}
+
+      - name: is_sla_first_occurrence
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_first_occurrence") }}
+
+      - name: is_sla_last_occurrence
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_last_occurrence") }}
+
+      - name: is_sla_to_be_filtered
+        description: |
+          {{ doc("base_jira_deel_slas__is_sla_to_be_filtered") }}

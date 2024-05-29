@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: fintech_driver_tree
+    description: |
+      Owner: Kevyn Borges
+
+      Dashboard: 
+
+      Description: Fintech Driver Tree is focused on FX Payin Spread revenue stream once is the most representing one inside
+      of Fintech Invoice. When the currency we invoice the client with is different than the currency the client wants to pay 
+      the contractor with, Deel charges the client with an fx spread.
+    columns:
+      - name: mth_to_analyse
+        description: "Month selected for analysis - driver tree will compare values for that month VS previous month"
+
+      - name: organization_id
+        description: organization_id coming from the parent invoice
+
+      - name: profile_id
+        description: profile_id from the parent invoice
+
+      - name: revenue_usd
+        description: total revenue coming from fact_revenues with revenue_stream_id = 16
+
+      - name: total_fx_invoices
+        description: "Number of invoices that was FX (paid in a different currency)"
+
+      - name: amount_usd_fx_per_invoice
+        description: "Average of amount per fx invoice in USD"
+
+      - name: total_fx_transactions
+        description: "Number of FX transactions in a given month"
+
+      - name: revenue_impact
+        description: "Difference between revenue_usd minus previous revenue"
+
+      - name: exchange_fee
+        description: "Sum of exchange fee from the parent invoice"
+
+      - name: level_1
+        description: |
+          3 possible values:
+          - 1) Negative
+          - 2) Positive
+          - 3) The same
+        tests:
+          - accepted_values:
+              values: ["1) Negative", "2) Positive", "3) The same"]
+
+      - name: level_2
+        description: |
+          Details of negative and positive changes. Can be for example:
+          - 1.1) Number of fx invoices decreased'
+          - 1.2) Amount per fx invoice down'
+          - 1.3) total fx transactions down
+          - 1.4) Amount of exchange fee was decreased'
+          - 1.5) FX rate down
+          - 1.6) No fx invoices
+          - 2.1) New profiles
+          - 2.2) Number of fx invoices increased
+          - 2.3) Amount per fx invoice up
+          - 2.4) Total fx transactions up
+          - 2.5) Amount of exchange fee was increased
+          - 2.6) FX rate up
+          - 3) The same
+          - Unknown
+
+          Different from EOR, SAAS and Shield driver trees, we don't have contracts for Fintech so we are working with organization and profile
+          and for Fintech we have more fields to consider to analyse a increase/decrease at Revenue like FX Rate, number of FX Invoices, 
+          amount per fx invoice, fx transactions and etc.

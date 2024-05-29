@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: salesforce_contacts
+    description: "Brings information regarding last use of Deel from each contact inside of an account_id."

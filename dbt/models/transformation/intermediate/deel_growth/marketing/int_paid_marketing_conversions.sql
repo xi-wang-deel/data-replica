@@ -52,6 +52,7 @@ aggregated as (
 
         sum(attribution.opportunity_multiplier) as num_opportinities,
         sum(attribution.opportunity_multiplier * attribution.sales_qualified) as num_sales_qualified,
+        sum(attribution.opportunity_multiplier * attribution.qualified_meeting) as num_qualified_meeting,
         sum(attribution.opportunity_multiplier * attribution.closed_won) as num_closed_won,
         sum(attribution.opportunity_multiplier * attribution.pipeline_arr_generated) as pipeline_arr_generated,
         sum(attribution.opportunity_multiplier * attribution.pipeline_arr_open) as pipeline_arr_open,
@@ -72,7 +73,7 @@ aggregated as (
             'article', 'ctv', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle',
             'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'print-ad', 'sponsored-newsletter',
             'sponsored-post'
-        )
+        ) --noqa
     {{ dbt_utils.group_by(n=6) }} --noqa
 ),
 

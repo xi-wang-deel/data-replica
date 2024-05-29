@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: sorted_subscription_item
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      Table storing sorted subscription item records from Stripe.
+
+    columns:
+      - name: subscription_item_id
+        description: |
+          {{ doc("stripe_sorted__subscription_item_subscription_item_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: subscription_id
+        description: |
+          {{ doc("stripe_sorted__subscription_item_subscription_id") }}
+
+      - name: plan_id
+        description: |
+          {{ doc("stripe_sorted__subscription_item_plan_id") }}
+
+      - name: billing_thresholds_amount_gte
+        description: |
+          {{ doc("stripe_sorted__subscription_item_billing_thresholds_amount_gte") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stripe_sorted__subscription_item_quantity") }}
+
+      - name: billing_thresholds_reset_billing_cycle_anchor
+        description: |
+          {{ doc("stripe_sorted__subscription_item_billing_thresholds_reset_billing_cycle_anchor") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stripe_sorted__subscription_item_created_at") }}

@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: transactional_revenue
+    description: |
+      Owner: Javier Gamboa
+      Table has all revenue transaction aggregated by unique identifier (without team split) - Used to compare revenue with Netsuite
+    columns:
+      - name: revenue_date
+        description: ''
+
+      - name: revenue_stream_id
+        description: ''
+
+      - name: transaction_id
+        description: ''
+
+      - name: card_transaction_id
+        description: ''
+
+      - name: card_id
+        description: ''
+
+      - name: invoice_id
+        description: ''
+
+      - name: parent_invoice_id
+        description: ''
+
+      - name: withdrawal_id
+        description: ''
+
+      - name: advance_id
+        description: ''
+
+      - name: profile_id
+        description: ''
+
+      - name: revenue_stream
+        description: ''
+
+      - name: revenue_category
+        description: ''
+
+      - name: currency
+        description: Shows the record local currency
+
+      - name: fx_rate
+        description: ''
+
+      - name: revenue_local_currency
+        description: Shows the revenue amount in Local Currency
+
+      - name: revenue_usd
+        description: Shows the revenue amount in USD

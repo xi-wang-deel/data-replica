@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: rpt_organization_document_summary
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("rpt_organization_document_summary__organization_id")}}
+        tests:
+          - unique
+          - not_null
+
+      - name: are_all_documents_approved
+        description: |
+          {{ doc("rpt_organization_document_summary__are_all_documents_approved")}}
+
+      - name: total_required_documents
+        description: |
+          {{ doc("rpt_organization_document_summary__total_required_documents")}}
+
+      - name: total_submitted_documents
+        description: |
+          {{ doc("rpt_organization_document_summary__total_submitted_documents")}}
+
+      - name: total_approved_documents
+        description: |
+          {{ doc("rpt_organization_document_summary__total_approved_documents")}}

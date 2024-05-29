@@ -308,7 +308,7 @@ view: dim_eor_contracts {
     type: string
     sql:
       case
-         when ${organization_id} = '3536' then sha(${TABLE}.employee_address, 224)
+         when ${organization_id} = '3536' then sha2(${TABLE}.employee_address, 224)
         else ${TABLE}.employee_address
       end  ;;
     description: ""
@@ -4629,7 +4629,7 @@ view: dim_eor_contracts {
     type: yesno
     description: "Flag indicating if the contract is its organization's first EOR contract created."
     sql: ${TABLE}."IS_ORG_FIRST_EOR_CONTRACT_CREATED" ;;
-  } 
+  }
   dimension: eor_is_employee_agreement_countersign_enabled {
     type: yesno
     description: "Controls the automatic countersignature by Deel on the Employment Agreement docs"
@@ -4649,6 +4649,19 @@ view: dim_eor_contracts {
     type: yesno
     description: "Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate."
     sql: ${TABLE}."IS_PROBABLE_FAKE_QUOTE" ;;
+  }
+  dimension_group: invitation_sent_at {
+    type: time
+    description: "Timestamp when the invitation email is sent to the EOR worker."
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."INVITATION_SENT_AT" ;;
   }
 
 #}

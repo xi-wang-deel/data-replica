@@ -1,0 +1,140 @@
+version: 2
+
+models:
+  - name: deel_hr_hris_profiles
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: 
+
+      Final analytics model for the hris profiles.
+
+    columns:
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_hris_profiles__hris_profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: oid
+        description: |
+          {{ doc("deel_public_hris_profiles__oid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("deel_public_hris_profiles__user_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("deel_public_hris_profiles__first_name") }}
+
+      - name: middle_name
+        description: |
+          {{ doc("deel_public_hris_profiles__middle_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("deel_public_hris_profiles__last_name") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_public_hris_profiles__country") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_public_hris_profiles__state") }}
+
+      - name: email
+        description: |
+          {{ doc("deel_public_hris_profiles__email") }}
+
+      - name: work_email
+        description: |
+          {{ doc("deel_public_hris_profiles__work_email") }}
+
+      - name: nationality
+        description: |
+          {{ doc("deel_public_hris_profiles__nationality") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_hris_profiles__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_hris_profiles__updated_at") }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc("deel_public_hris_profiles__slack_user_id") }}
+
+      - name: start_date
+        description: |
+          {{ doc("deel_public_hris_profiles__start_date") }}
+
+      - name: is_hris_profile_active
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__is_hris_profile_active") }}
+
+      - name: is_hris_profile_equity_eligible
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__is_hris_profile_equity_eligible") }}
+
+      - name: is_hris_profile_misclass_assesment_eligible
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__is_hris_profile_misclass_assesment_eligible") }}
+
+      - name: has_misclassification_assessment
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__has_misclassification_assessment") }}
+
+      - name: missclassification_status
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_status") }}
+
+      - name: misclassification_assessment_result
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_result") }}
+
+      - name: eor_equity_enabled_at
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__eor_equity_enabled_at") }}
+
+      - name: is_equity_enabled_eor_profile
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__is_equity_enabled_eor_profile") }}
+
+      - name: has_manual_equity
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__has_manual_equity") }}
+
+      - name: has_equity_from_carta
+        description: |
+          {{ doc("int_deel_hr_hris_profiles__has_equity_from_carta") }}
+
+      - name: is_eor_equity_enabled
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__is_enabled") }}
+
+      - name: eor_equity_created_at
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__created_at") }}
+
+      - name: eor_equity_enabled_at
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_at") }}
+
+      - name: eor_equity_disabled_at
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_at") }}
+
+      - name: eor_equity_enabled_as_type
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_as_type") }}

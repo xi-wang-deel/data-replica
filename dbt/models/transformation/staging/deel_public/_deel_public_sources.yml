@@ -205,6 +205,8 @@ sources:
       - name: ba_contract_benefit_offerings
       - name: advance_eligibility_intervals
       - name: prepaid_billing_client_contracts
+      - name: prepaid_billing_order_cost
+      - name: prepaid_billing_periods
       - name: travel_insurances
       - name: invoice_sanity_checks
       - name: ba_qualifying_life_events
@@ -291,6 +293,8 @@ sources:
       - name: hris_compensations
       - name: g2n_report_items_variance_automated_explanations
       - name: async_tasks
+      - name: legal_entity_document_unsolicited_submissions
+      - name: sale_exception_requests
 
 
 

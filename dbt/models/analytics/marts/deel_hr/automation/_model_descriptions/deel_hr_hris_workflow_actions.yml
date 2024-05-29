@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: deel_hr_hris_workflow_actions
+    description: |
+      Data Owner: First Last, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - hris_workflow_id
+            - workflow_action_id
+
+    columns:
+      - name: hris_workflow_id
+        description: ""
+
+      - name: next_step_id
+        description: ""
+
+      - name: workflow_action_id
+        description: ""
+
+      - name: workflow_action_oid
+        description: ""
+
+      - name: action_name
+        description: ""
+
+      - name: action_description
+        description: ""
+
+      - name: action_display_name
+        description: ""
+
+      - name: is_fully_defined
+        description: ""
+
+      - name: payload
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""

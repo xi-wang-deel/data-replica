@@ -1,326 +1,551 @@
 view: dim_deel_employees_ssot {
-  sql_table_name: "DBT_EMPLOYEES"."DIM_DEEL_EMPLOYEES_SSOT" ;;
+  sql_table_name:
+   -- if dev -- sand_elijahe_analytics.dbt_employees.dim_deel_employees_hris
+   -- if prod -- people_analytics.dbt_employees.dim_deel_employees_hris
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'ELIJAH_EVANS' ;;
+## Created date:05/20/24;;
+## Updated date:05/20/24;;
+## Description:None;;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+# ----- Sets of fields for drilling ------
+ set: detail {
+   fields: [
+  legal_first_name,
+  legal_middle_name,
+  first_name,
+  legal_entity_name,
+  preferred_name,
+  legal_last_name,
+  middle_name,
+  last_name
+  ]
+ }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: hris_profile_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}.hris_profile_id ;;
+    description: ""
+  }
+
+  dimension: hris_employment_id {
+    type: string
+    sql: ${TABLE}.hris_employment_id ;;
+    description: ""
+  }
+
+  dimension: client_legal_entity_id {
+    type: number
+    sql: ${TABLE}.client_legal_entity_id ;;
+    description: ""
+  }
+
+  dimension: team_id {
+    type: number
+    sql: ${TABLE}.team_id ;;
+    description: ""
+  }
+
+  dimension: contract_oid {
+    type: string
+    sql: ${TABLE}.contract_oid ;;
+    description: ""
+  }
+
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}.contract_id ;;
+    description: ""
+  }
+
+  dimension: worker_id {
+    type: number
+    sql: ${TABLE}.worker_id ;;
+    description: ""
+  }
+
+  dimension: preferred_name {
+    type: string
+    sql: ${TABLE}.preferred_name ;;
+    description: ""
+  }
+
+  dimension: first_name {
+    type: string
+    sql: ${TABLE}.first_name ;;
+    description: ""
+  }
+
+  dimension: middle_name {
+    type: string
+    sql: ${TABLE}.middle_name ;;
+    description: ""
+  }
+
+  dimension: last_name {
+    type: string
+    sql: ${TABLE}.last_name ;;
+    description: ""
+  }
+
+  dimension: legal_first_name {
+    type: string
+    sql: ${TABLE}.legal_first_name ;;
+    description: ""
+  }
+
+  dimension: legal_middle_name {
+    type: string
+    sql: ${TABLE}.legal_middle_name ;;
+    description: ""
+  }
+
+  dimension: legal_last_name {
+    type: string
+    sql: ${TABLE}.legal_last_name ;;
+    description: ""
+  }
+
+  dimension: work_email {
+    type: string
+    sql: ${TABLE}.work_email ;;
+    description: ""
+  }
+
+  dimension: invite_email {
+    type: string
+    sql: ${TABLE}.invite_email ;;
+    description: ""
+  }
+
+  dimension: personal_email {
+    type: string
+    sql: ${TABLE}.personal_email ;;
+    description: ""
+  }
+
+  dimension: phone_number {
+    type: string
+    sql: ${TABLE}.phone_number ;;
+    description: ""
+  }
+
+  dimension: date_of_birth {
+    type: date
+    sql: ${TABLE}.date_of_birth ;;
+    description: ""
+  }
+
+  dimension: birthday {
+    type: string
+    sql: ${TABLE}.birthday ;;
+    description: ""
+  }
+
+  dimension: ssn {
+    type: string
+    sql: ${TABLE}.ssn ;;
+    description: ""
+  }
+
+  dimension: passport_number {
+    type: string
+    sql: ${TABLE}.passport_number ;;
+    description: ""
+  }
+
+  dimension: full_address {
+    type: string
+    sql: ${TABLE}.full_address ;;
+    description: ""
+  }
+
+  dimension: street {
+    type: string
+    sql: ${TABLE}.street ;;
+    description: ""
+  }
+
+  dimension: state_province {
+    type: string
+    sql: ${TABLE}.state_province ;;
+    description: ""
+  }
+
+  dimension: city {
+    type: string
+    sql: ${TABLE}.city ;;
+    description: ""
+  }
+
+  dimension: country_code {
+    type: string
+    sql: ${TABLE}.country_code ;;
+    description: ""
+  }
+
+  dimension: country {
+    type: string
+    sql: ${TABLE}.country ;;
+    description: ""
+  }
+
+  dimension: contract_country {
+    type: string
+    sql: ${TABLE}.contract_country ;;
+    description: ""
+  }
+
+  dimension: year_end_compensation_increase_pct {
+    type: string
+    sql: ${TABLE}.year_end_compensation_increase_pct ;;
+    description: ""
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}.currency ;;
+    description: ""
+  }
+
+  dimension: base_compensation {
+    type: string
+    sql: ${TABLE}.base_compensation ;;
+    description: ""
+  }
+
+  dimension: target_annual_bonus {
+    type: number
+    sql: ${TABLE}.target_annual_bonus ;;
+    description: ""
+  }
+
+  dimension: target_annual_bonus_pct {
+    type: string
+    sql: ${TABLE}.target_annual_bonus_pct ;;
+    description: ""
+  }
+
+  dimension: on_target_commision {
+    type: number
+    sql: ${TABLE}.on_target_commision ;;
+    description: ""
+  }
+
+  dimension: commission_pct_split {
+    type: string
+    sql: ${TABLE}.commission_pct_split ;;
+    description: ""
+  }
+
+  dimension: ote_compensation {
+    type: string
+    sql: ${TABLE}.ote_compensation ;;
+    description: ""
+  }
+
+  dimension: offer_accepted_date {
+    type: string
+    sql: ${TABLE}.offer_accepted_date ;;
+    description: ""
+  }
+
+  dimension: start_date {
+    type: date
+    sql: ${TABLE}.start_date ;;
+    description: ""
+  }
+
+  dimension: original_start_date {
+    type: string
+    sql: ${TABLE}.original_start_date ;;
+    description: ""
+  }
+
+  dimension_group: completion_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.completion_date ;;
+    description: ""
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+    description: ""
+  }
+
+  dimension: is_contract_active_now {
+    type: string
+    sql: ${TABLE}.is_contract_active_now ;;
+    description: ""
+  }
+
+  dimension: type {
+    type: string
+    sql: ${TABLE}.type ;;
+    description: ""
+  }
+
+  dimension: overtime_exemption {
+    type: string
+    sql: ${TABLE}.overtime_exemption ;;
+    description: ""
+  }
+
+  dimension: department {
+    type: string
+    sql: ${TABLE}.department ;;
+    description: ""
+  }
+
+  dimension: team_name {
+    type: string
+    sql: ${TABLE}.team_name ;;
+    description: ""
+  }
+
+  dimension: people_list_group {
+    type: string
+    sql: ${TABLE}.people_list_group ;;
+    description: ""
+  }
+
+  dimension: manager {
+    type: string
+    sql: ${TABLE}.manager ;;
+    description: ""
+  }
+
+  dimension: is_manager {
+    type: string
+    sql: ${TABLE}.is_manager ;;
+    description: ""
+  }
+
+  dimension: manager_worker_id {
+    type: string
+    sql: ${TABLE}.manager_worker_id ;;
+    description: ""
+  }
+
+  dimension: manager_email {
+    type: string
+    sql: ${TABLE}.manager_email ;;
+    description: ""
+  }
+
+  dimension: teams {
+    type: string
+    sql: ${TABLE}.teams ;;
+    description: ""
+  }
+
+  dimension: sales_region {
+    type: string
+    sql: ${TABLE}.sales_region ;;
+    description: ""
+  }
+
+  dimension: sales_segment {
+    type: string
+    sql: ${TABLE}.sales_segment ;;
+    description: ""
+  }
+
+  dimension: sales_product_line {
+    type: string
+    sql: ${TABLE}.sales_product_line ;;
+    description: ""
+  }
+
+  dimension: sales_team {
+    type: string
+    sql: ${TABLE}.sales_team ;;
+    description: ""
+  }
+
+  dimension: seniority_level {
+    type: string
+    sql: ${TABLE}.seniority_level ;;
+    description: ""
+  }
+
+  dimension: job_title {
+    type: string
+    sql: ${TABLE}.job_title ;;
+    description: ""
+  }
+
+  dimension: location {
+    type: string
+    sql: ${TABLE}.location ;;
+    description: ""
+  }
+
+  dimension: duties {
+    type: string
+    sql: ${TABLE}.duties ;;
+    description: ""
+  }
+
+  dimension: weekly_hours {
+    type: string
+    sql: ${TABLE}.weekly_hours ;;
+    description: ""
+  }
+
+  dimension: referred_by {
+    type: string
+    sql: ${TABLE}.referred_by ;;
+    description: ""
+  }
 
   dimension: ats_req_number {
     type: string
-    sql: ${TABLE}."ATS_REQ_NUMBER" ;;
+    sql: ${TABLE}.ats_req_number ;;
+    description: ""
   }
-  dimension: base_compensation {
-    type: number
-    sql: ${TABLE}."BASE_COMPENSATION" ;;
-  }
-  dimension: birthday {
-    type: string
-    sql: ${TABLE}."BIRTHDAY" ;;
-  }
-  dimension: city {
-    type: string
-    sql: ${TABLE}."CITY" ;;
-  }
-  dimension: client_legal_entity_id {
-    type: number
-    sql: ${TABLE}."CLIENT_LEGAL_ENTITY_ID" ;;
-  }
-  dimension: commission_pct_split {
-    type: string
-    sql: ${TABLE}."COMMISSION_PCT_SPLIT" ;;
-  }
-  dimension_group: completion {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."COMPLETION_DATE" AS TIMESTAMP_NTZ) ;;
-  }
-  dimension: contract_oid {
-    type: string
-    sql: ${TABLE}."CONTRACT_OID" ;;
-  }
-  dimension: country {
-    type: string
-    map_layer_name: countries
-    sql: ${TABLE}."COUNTRY" ;;
-  }
-  dimension: country_code {
-    type: string
-    sql: ${TABLE}."COUNTRY_CODE" ;;
-  }
-  dimension: currency {
-    type: string
-    sql: ${TABLE}."CURRENCY" ;;
-  }
-  dimension_group: date_of_birth {
-    type: time
-    timeframes: [raw, date, week, month, quarter, year]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."DATE_OF_BIRTH" ;;
-  }
-  dimension: duties {
-    type: string
-    sql: ${TABLE}."DUTIES" ;;
-  }
-    dimension: department {
-    type: string
-    sql: ${TABLE}."DEPARTMENT" ;;
-  }
-  dimension: eeo_reporting_classification {
-    type: string
-    sql: ${TABLE}."EEO_REPORTING_CLASSIFICATION" ;;
-  }
-  dimension: eligible_for_rehire {
-    type: string
-    sql: ${TABLE}."ELIGIBLE_FOR_REHIRE" ;;
-  }
-  dimension: ethnicity {
-    type: string
-    sql: ${TABLE}."ETHNICITY" ;;
-  }
-  dimension: first_name {
-    type: string
-    sql: ${TABLE}."FIRST_NAME" ;;
-  }
-  dimension: full_address {
-    type: string
-    sql: ${TABLE}."FULL_ADDRESS" ;;
-  }
-  dimension: gender {
-    type: string
-    sql: ${TABLE}."GENDER" ;;
-  }
-  dimension: hris_employment_id {
-    type: string
-    sql: ${TABLE}."HRIS_EMPLOYMENT_ID" ;;
-  }
-  dimension: hris_profile_id {
-    type: number
-    sql: ${TABLE}."HRIS_PROFILE_ID" ;;
-  }
-  dimension: invite_email {
-    type: string
-    sql: ${TABLE}."INVITE_EMAIL" ;;
-  }
-  dimension: is_manager {
-    type: string
-    sql: ${TABLE}."IS_MANAGER" ;;
-  }
-  dimension: job_title {
-    type: string
-    sql: ${TABLE}."JOB_TITLE" ;;
-  }
-  dimension: language {
-    type: string
-    sql: ${TABLE}."LANGUAGE" ;;
-  }
-  dimension: last_name {
-    type: string
-    sql: ${TABLE}."LAST_NAME" ;;
-  }
-  dimension: legal_entity_name {
-    type: string
-    sql: ${TABLE}."LEGAL_ENTITY_NAME" ;;
-  }
-  dimension: legal_first_name {
-    type: string
-    sql: ${TABLE}."LEGAL_FIRST_NAME" ;;
-  }
-  dimension: legal_last_name {
-    type: string
-    sql: ${TABLE}."LEGAL_LAST_NAME" ;;
-  }
-  dimension: legal_middle_name {
-    type: string
-    sql: ${TABLE}."LEGAL_MIDDLE_NAME" ;;
-  }
-  dimension: location {
-    type: string
-    sql: ${TABLE}."LOCATION" ;;
-  }
-  dimension: manager {
-    type: string
-    sql: ${TABLE}."MANAGER" ;;
-  }
-  dimension: manager_email {
-    type: string
-    sql: ${TABLE}."MANAGER_EMAIL" ;;
-  }
-  dimension: manager_worker_id {
-    type: string
-    sql: ${TABLE}."MANAGER_WORKER_ID" ;;
-  }
-  dimension: middle_name {
-    type: string
-    sql: ${TABLE}."MIDDLE_NAME" ;;
-  }
-  dimension: offer_accepted_date {
-    type: string
-    sql: ${TABLE}."OFFER_ACCEPTED_DATE" ;;
-  }
-  dimension: on_target_commision {
-    type: string
-    sql: ${TABLE}."ON_TARGET_COMMISION" ;;
-  }
-  dimension: options_holder_type {
-    type: string
-    sql: ${TABLE}."OPTIONS_HOLDER_TYPE" ;;
-  }
-  dimension: original_start_date {
-    type: string
-    sql: ${TABLE}."ORIGINAL_START_DATE" ;;
-  }
-  dimension: ote_compensation {
-    type: string
-    sql: ${TABLE}."OTE_COMPENSATION" ;;
-  }
-  dimension: overtime_exemption {
-    type: string
-    sql: ${TABLE}."OVERTIME_EXEMPTION" ;;
-  }
-  dimension: passport_number {
-    type: string
-    sql: ${TABLE}."PASSPORT_NUMBER" ;;
-  }
-  dimension: personal_email {
-    type: string
-    sql: ${TABLE}."PERSONAL_EMAIL" ;;
-  }
-  dimension: phone_number {
-    type: string
-    sql: ${TABLE}."PHONE_NUMBER" ;;
-  }
-  dimension: preferred_name {
-    type: string
-    sql: ${TABLE}."PREFERRED_NAME" ;;
-  }
-  dimension: referred_by {
-    type: string
-    sql: ${TABLE}."REFERRED_BY" ;;
-  }
-  dimension: sales_product_line {
-    type: string
-    sql: ${TABLE}."SALES_PRODUCT_LINE" ;;
-  }
-  dimension: sales_region {
-    type: string
-    sql: ${TABLE}."SALES_REGION" ;;
-  }
-  dimension: sales_segment {
-    type: string
-    sql: ${TABLE}."SALES_SEGMENT" ;;
-  }
-  dimension: sales_team {
-    type: string
-    sql: ${TABLE}."SALES_TEAM" ;;
-  }
-  dimension: seniority_level {
-    type: string
-    sql: ${TABLE}."SENIORITY_LEVEL" ;;
-  }
-  dimension: severance_amount {
-    type: number
-    sql: ${TABLE}."SEVERANCE_AMOUNT" ;;
-  }
+
   dimension: source_ats {
     type: string
-    sql: ${TABLE}."SOURCE_ATS" ;;
+    sql: ${TABLE}.source_ats ;;
+    description: ""
   }
-  dimension: ssn {
-    type: string
-    sql: ${TABLE}."SSN" ;;
-  }
-  dimension_group: start_date {
-    type: time
-    timeframes: [raw, date, week, month, quarter, year]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."START_DATE" ;;
-  }
-  dimension: state_province {
-    type: string
-    sql: ${TABLE}."STATE_PROVINCE" ;;
-  }
-  dimension: status {
-    type: string
-    sql: ${TABLE}."STATUS" ;;
-  }
-  dimension: street {
-    type: string
-    sql: ${TABLE}."STREET" ;;
-  }
-  dimension: target_annual_bonus {
-    type: string
-    sql: ${TABLE}."TARGET_ANNUAL_BONUS" ;;
-  }
-  dimension: target_annual_bonus_pct {
-    type: string
-    sql: ${TABLE}."TARGET_ANNUAL_BONUS_PCT" ;;
-  }
-  dimension: team_id {
-    type: number
-    sql: ${TABLE}."TEAM_ID" ;;
-  }
-    dimension: team_name {
-    type: number
-    sql: ${TABLE}."TEAM_NAME" ;;
-  }
-  dimension: teams {
-    type: string
-    sql: ${TABLE}."TEAMS" ;;
-  }
+
   dimension: is_termination_addressable {
     type: yesno
-    sql: ${TABLE}."IS_TERMINATION_ADDRESSABLE" ;;
+    sql: ${TABLE}.is_termination_addressable ;;
+    description: ""
   }
+
   dimension: termination_reason {
     type: string
-    sql: ${TABLE}."TERMINATION_REASON" ;;
+    sql: ${TABLE}.termination_reason ;;
+    description: ""
   }
+
   dimension_group: termination_end_date {
     type: time
-    timeframes: [raw, date, week, month, quarter, year]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."TERMINATION_END_DATE" ;;
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.termination_end_date ;;
+    description: ""
   }
+
+  dimension: legal_entity_name {
+    type: string
+    sql: ${TABLE}.legal_entity_name ;;
+    description: ""
+  }
+
+  dimension: ethnicity {
+    type: string
+    sql: ${TABLE}.ethnicity ;;
+    description: ""
+  }
+
+  dimension: gender {
+    type: string
+    sql: ${TABLE}.gender ;;
+    description: ""
+  }
+
+  dimension: eeo_reporting_classification {
+    type: string
+    sql: ${TABLE}.eeo_reporting_classification ;;
+    description: ""
+  }
+
+  dimension: language {
+    type: string
+    sql: ${TABLE}.language ;;
+    description: ""
+  }
+
+  dimension: options_holder_type {
+    type: string
+    sql: ${TABLE}.options_holder_type ;;
+    description: ""
+  }
+
   dimension: timezone {
     type: string
-    sql: ${TABLE}."TIMEZONE" ;;
+    sql: ${TABLE}.timezone ;;
+    description: ""
   }
-  dimension: type {
+
+  dimension: acquired_org {
     type: string
-    sql: ${TABLE}."TYPE" ;;
+    sql: ${TABLE}.acquired_org ;;
+    description: ""
   }
-  dimension: weekly_hours {
+
+  dimension: region {
     type: string
-    sql: ${TABLE}."WEEKLY_HOURS" ;;
+    sql: ${TABLE}.region ;;
+    description: ""
   }
-  dimension: work_email {
+
+  dimension: tshirt_size {
     type: string
-    sql: ${TABLE}."WORK_EMAIL" ;;
+    sql: ${TABLE}.tshirt_size ;;
+    description: ""
   }
-  dimension: worker_id {
-    type: number
-    sql: ${TABLE}."WORKER_ID" ;;
-  }
-  dimension: year_end_compensation_increase_pct {
-    type: string
-    sql: ${TABLE}."YEAR_END_COMPENSATION_INCREASE_PCT" ;;
-  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
   measure: count {
+    hidden: no
     type: count
     drill_fields: [detail*]
   }
 
-  # ----- Sets of fields for drilling ------
-  set: detail {
-    fields: [
-	legal_first_name,
-	legal_middle_name,
-	first_name,
-	legal_entity_name,
-	preferred_name,
-	legal_last_name,
-	middle_name,
-	last_name
-	]
-  }
+#}
 
 }

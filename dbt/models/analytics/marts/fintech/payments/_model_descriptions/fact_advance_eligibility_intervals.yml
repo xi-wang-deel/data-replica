@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: fact_advance_eligibility_intervals
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Elia Cogodi, Back-End Engineer
+
+      This model is for storing information about contractors eligibility checks. 
+      The table allows for multiple rows per contractor_id, each one represents an interval of past or present eligibility.
+
+    columns:
+      - name: eligibility_check_id
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__eligibility_check_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contractor_id
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__contractor_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__contract_id") }}
+
+      - name: client_name
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__client_name") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__contract_type") }}
+
+      - name: current_payment_cycle_length
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__current_payment_cycle_length") }}
+
+      - name: max_payment_cycle_length_threshold
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__max_payment_cycle_length_threshold") }}
+
+      - name: payments_count
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__payments_count") }}
+
+      - name: min_payments_threshold
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__min_payments_threshold") }}
+
+      - name: has_eligible_cycle_length
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__has_eligible_cycle_length") }}
+
+      - name: has_payment_continuity
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__has_payment_continuity") }}
+
+      - name: is_eligible_contract_type
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__is_eligible_contract_type") }}
+
+      - name: is_not_pending_termination
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__is_not_pending_termination") }}
+
+      - name: is_eligible_organization
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__is_eligible_organization") }}
+
+      - name: is_contract_eligible_for_advance
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__is_contract_eligible_for_advance") }}
+
+      - name: is_kyc_verified
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__is_kyc_verified") }}
+
+      - name: contract_end_at
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__contract_end_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__created_at") }}
+
+      - name: validity_start_at
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__validity_start_at") }}
+
+      - name: validity_end_at
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__validity_end_at") }}
+
+      - name: last_checked_at
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__last_checked_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__advance_eligibility_intervals___fivetran_synced") }}

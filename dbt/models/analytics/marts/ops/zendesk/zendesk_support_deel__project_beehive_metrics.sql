@@ -12,7 +12,7 @@
 with beehive_l1_l2_tickets as (
     select
         t.ticket_id,
-        t.custom_ticket_escalated_from,
+        t.escalated_from_ticket_id,
         t.created_at,
         t.via_channel_category,
         g.group_category,
@@ -77,7 +77,7 @@ l1_root_tickets as (
     from
         beehive_l1_l2_tickets as b1
         left join beehive_l1_l2_tickets as b2
-            on b1.ticket_id = b2.custom_ticket_escalated_from
+            on b1.ticket_id = b2.escalated_from_ticket_id
     where
         b1.group_category = 'L1 Support'
         and b1.via_channel_category in ('email', 'native_messaging')

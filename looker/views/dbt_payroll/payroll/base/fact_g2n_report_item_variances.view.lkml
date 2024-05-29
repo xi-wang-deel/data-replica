@@ -317,6 +317,15 @@ view: fact_g2n_report_item_variances {
     drill_fields: [detail*]
   }
 
+  measure: count_prepopulated_reason_variance {
+    type: count_distinct
+    label: "Count Prepopulated Variance"
+    sql:  ${g2n_report_item_variance_id};;
+    filters: [has_auto_prepopulated_reason: "yes"]
+    description: "Number of prepopulated reason variance"
+    drill_fields: [detail*]
+  }
+
   measure: avg_confidence {
     hidden: no
     type: average
@@ -325,6 +334,43 @@ view: fact_g2n_report_item_variances {
     description: "Number of confidence for automated variance explanation"
     drill_fields: [detail*]
   }
+
+  measure: count_explained_variance {
+    type: count_distinct
+    label: "Count Explained Variance"
+    sql:  ${g2n_report_item_variance_id};;
+    filters: [is_variance_reason_active: "yes"]
+    description: "Number of explained variance"
+    drill_fields: [detail*]
+  }
+
+  measure: count_auto_explained_variance {
+    type: count_distinct
+    label: "Count Auto Explained Variance"
+    sql:  ${g2n_report_item_variance_id};;
+    filters: [is_automated_explanation: "yes"]
+    description: "Number of auto explained variance"
+    drill_fields: [detail*]
+  }
+
+  measure: explained_variance_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_explained_variance}/ NULLIF(${count_variances},0) ;;
+  }
+
+  measure: auto_explained_variance_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_auto_explained_variance}/ NULLIF(${count_variances},0) ;;
+  }
+
+  measure: prepopulated_reason_variance_rate {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_prepopulated_reason_variance}/ NULLIF(${count_variances},0) ;;
+  }
+
 
 #}
 

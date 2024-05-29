@@ -1,0 +1,306 @@
+version: 2
+
+models:
+  - name: fintech__margin_payin
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: A table that summarizes our Pay-in movements and help capture both Fintech revenue and costs from these transactions
+
+    columns:
+      - name: payin_id
+        description: surrogate key using invoice_id, client_profile_id, organization_id & financial_account_id
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: unique invoice id {{ doc("deel_invoicing_line_item__invoice_id") }}
+
+      - name: invoice_oid
+        description: unique invoice id {{ doc("deel_invoicing_line_item__invoice_id") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__tms_financial_account_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
+
+      - name: netsuite_journal_entry_id
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__netsuite_journal_entry_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__reconciliation_id") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("fintech_margin_payin__payment_method") }}
+
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider") }}
+
+      - name: status
+        description: |
+          {{ doc("fintech_margin_payin__status") }}
+
+      - name: type
+        description: |
+          {{ doc("fintech_margin_payin__type") }}
+
+      - name: currency
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__currency") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__payment_currency") }}
+
+      - name: name
+        description: |
+          {{ doc("fintech_margin_payin__name") }}
+
+      - name: account_currency
+        description: |
+          {{ doc("fintech_margin_payin__account_currency") }}
+
+      - name: client_payment_invoice_type
+        description: |
+          {{ doc("fintech_margin_payin__client_payment_invoice_type") }}
+
+      - name: fintech_invoice_payment_status
+        description: |
+          {{ doc("fintech_margin_payin__fintech_invoice_payment_status") }}
+
+      - name: fintech_invoice_payment_sub_status
+        description: |
+          {{ doc("fintech_margin_payin__fintech_invoice_payment_sub_status") }}
+
+      - name: deel_organization_type
+        description: |
+          {{ doc("fintech_margin_payin__deel_organization_type") }}
+
+      - name: amount
+        description: |
+          {{ doc("fintech_margin_payin__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("fintech_margin_payin__amount_usd") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("fintech_margin_payin__payment_amount") }}
+
+      - name: payment_amount_usd
+        description: |
+          {{ doc("fintech_margin_payin__payment_amount_usd") }}
+
+      - name: sum_child_invoice_amount
+        description: |
+          {{ doc("fintech_margin_payin__sum_child_invoice_amount") }}
+
+      - name: sum_child_invoice_amount_usd
+        description: |
+          {{ doc("fintech_margin_payin__sum_child_invoice_amount_usd") }}
+
+      - name: fx_payin_spread
+        description: |
+          {{ doc("fintech_margin_payin__fx_payin_spread") }}
+
+      - name: fx_payin_spread_usd
+        description: |
+          {{ doc("fintech_margin_payin__fx_payin_spread_usd") }}
+
+      - name: payin_provider_fixed_revenue
+        description: |
+          {{ doc("fintech_margin_payin__payin_provider_fixed_revenue") }}
+
+      - name: payin_provider_fixed_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__payin_provider_fixed_revenue_usd") }}
+
+      - name: provider_variable_revenue
+        description: |
+          {{ doc("fintech_margin_payin__provider_variable_revenue") }}
+
+      - name: provider_variable_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__provider_variable_revenue_usd") }}
+
+      - name: payment_fees_revenue
+        description: |
+          {{ doc("fintech_margin_payin__payment_fees_revenue") }}
+
+      - name: payment_fees_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__payment_fees_revenue_usd") }}
+
+      - name: late_payment_fee_revenue
+        description: |
+          {{ doc("fintech_margin_payin__late_payment_fee_revenue") }}
+
+      - name: late_payment_fee_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__late_payment_fee_revenue_usd") }}
+
+      - name: shield_revenue
+        description: |
+          {{ doc("fintech_margin_payin__shield_revenue") }}
+
+      - name: shield_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__shield_revenue_usd") }}
+
+      - name: fintech_revenue
+        description: |
+          {{ doc("fintech_margin_payin__fintech_revenue") }}
+
+      - name: fintech_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__fintech_revenue_usd") }}
+
+      - name: fintech_fx_shield_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__fintech_fx_shield_revenue_usd") }}
+
+      - name: service_fees_revenue
+        description: |
+          {{ doc("fintech_margin_payin__service_fees_revenue") }}
+
+      - name: service_fees_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__service_fees_revenue_usd") }}
+
+      - name: fintech_revenue_reconciliation
+        description: |
+          {{ doc("fintech_margin_payin__fintech_revenue_reconciliation") }}
+
+      - name: fintech_revenue_reconciliation_usd
+        description: |
+          {{ doc("fintech_margin_payin__fintech_revenue_reconciliation_usd") }}
+
+      - name: tms_fees
+        description: |
+          {{ doc("fintech_margin_payin__tms_fees") }}
+
+      - name: tms_fees_usd
+        description: |
+          {{ doc("fintech_margin_payin__tms_fees_usd") }}
+
+      - name: net_tms_cashin
+        description: |
+          {{ doc("fintech_margin_payin__net_tms_cashin") }}
+
+      - name: net_tms_cashin_usd
+        description: |
+          {{ doc("fintech_margin_payin__net_tms_cashin_usd") }}
+
+      - name: outstanding_balance_payment
+        description: |
+          {{ doc("fintech_margin_payin__outstanding_balance_payment") }}
+
+      - name: outstanding_balance_payment_usd
+        description: |
+          {{ doc("fintech_margin_payin__outstanding_balance_payment_usd") }}
+
+      - name: tms_fees
+        description: |
+          {{ doc("fintech_margin_payin__tms_fees") }}
+
+      - name: tms_fees_usd
+        description: |
+          {{ doc("fintech_margin_payin__tms_fees_usd") }}
+
+      - name: payment_from_client_balance_usd
+        description: |
+          {{ doc("fintech_margin_payin__payment_from_client_balance_usd") }}
+
+      - name: payment_from_client_balance
+        description: |
+          {{ doc("fintech_margin_payin__payment_from_client_balance") }}
+
+      - name: overpayment_from_client_balance_usd
+        description: |
+          {{ doc("fintech_margin_payin__overpayment_from_client_balance_usd") }}
+
+      - name: overpayment_from_client_balance
+        description: |
+          {{ doc("fintech_margin_payin__overpayment_from_client_balance") }}
+
+      - name: fee_credit_applied
+        description: |
+          {{ doc("fintech_margin_payin__fee_credit_applied") }}
+
+      - name: fee_credit_applied_usd
+        description: |
+          {{ doc("fintech_margin_payin__fee_credit_applied_usd") }}
+
+      - name: net_payment_amount
+        description: |
+          {{ doc("fintech_margin_payin__net_payment_amount") }}
+
+      - name: net_payment_amount_usd
+        description: |
+          {{ doc("fintech_margin_payin__net_payment_amount_usd") }}
+
+      - name: fintech_margin
+        description: |
+          {{ doc("fintech_margin_payin__fintech_margin") }}
+
+      - name: fintech_margin_usd
+        description: |
+          {{ doc("fintech_margin_payin__fintech_margin_usd") }}
+
+      - name: fintech_cost_reconciliation
+        description: |
+          {{ doc("fintech_margin_payin__fintech_cost_reconciliation") }}
+
+      - name: fintech_cost_reconciliation_usd
+        description: |
+          {{ doc("fintech_margin_payin__fintech_cost_reconciliation_usd") }}
+
+      - name: has_invoice_more_than_1_reconciliation
+        description: |
+          {{ doc("fintech_margin_payin__has_invoice_more_than_1_reconciliation") }}
+
+      - name: is_paired_tms_transaction
+        description: |
+          {{ doc("fintech_margin_payin__is_paired_tms_transaction") }}
+
+      - name: is_currency_consistent
+        description: |
+          {{ doc("fintech_margin_payin__is_currency_consistent") }}
+
+      - name: is_parent_child_amount_consistent
+        description: |
+          {{ doc("fintech_margin_payin__is_parent_child_amount_consistent") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("fintech_margin_payin__issued_at") }}
+
+      - name: shield_invoice_paid_at
+        description: |
+          {{ doc("fintech_margin_payin__shield_invoice_paid_at") }}                    
+
+      - name: reconciled_at
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("fintech_margin_payin__paid_at") }}

@@ -13,8 +13,10 @@ with final as (
         le.id as legal_entity_id,
         le.organizationid as organization_id,
         le.vatid as vat_id,
+        le.vatcountry as legal_entity_country,
         le.creatorid as creator_profile_id,
         le.individualprofileid as individual_profile_id,
+        le.public_id,
 
         le.name,
         le.entitytype as entity_type,
@@ -41,6 +43,7 @@ with final as (
         le.useaddressaspostaladdress as is_use_addressas_postal_address,
         le.is_gp_expenses_enabled,
         le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
+        le.onboarding_completed_at,
 
         le.email,
         le.phone,

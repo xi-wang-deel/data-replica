@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: deel_mobility_processes
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        
+        Table that contains all data related with deel mobility process
+
+    columns:
+      - name: agent_id
+        description: |
+          {{ doc("deel_mobility_processes__agent_id") }}
+
+      - name: case_id
+        description: |
+          {{ doc("deel_mobility_cases__case_id") }}
+
+      - name: csm_agent_id
+        description: |
+          {{ doc("deel_mobility_processes__csm_agent_id") }}
+
+      - name: gm_agent_id
+        description: |
+          {{ doc("deel_mobility_processes__gm_agent_id") }}
+
+      - name: hrx_agent_id
+        description: |
+          {{ doc("deel_mobility_processes__hrx_agent_id") }}
+
+      - name: last_status_changed_by_id
+        description: |
+          {{ doc("deel_mobility_processes__last_status_changed_by_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_processes__process_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: is_closed
+        description: |
+          {{ doc("deel_mobility_processes__is_closed") }}
+
+      - name: minutes_in_application_preparation
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_application_preparation") }}
+
+      - name: minutes_in_awaiting_applicant
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_awaiting_applicant") }}
+
+      - name: minutes_in_awaiting_documents
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_awaiting_documents") }}
+
+      - name: minutes_in_awaiting_information
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_awaiting_information") }}
+
+      - name: minutes_in_document_review
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_document_review") }}
+
+      - name: minutes_in_eligible
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_eligible") }}
+
+      - name: minutes_in_in_review
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_in_review") }}
+
+      - name: minutes_in_local_procedures
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_local_procedures") }}
+
+      - name: minutes_in_new
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_new") }}
+
+      - name: minutes_in_progress
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_progress") }}
+
+      - name: minutes_in_with_authorities
+        description: |
+          {{ doc("deel_mobility_processes__minutes_in_with_authorities") }}
+
+      - name: process_status_kind
+        description: |
+          {{ doc("deel_mobility_processes__process_status_kind") }}
+
+      - name: process_status_name
+        description: |
+          {{ doc("deel_mobility_processes__process_status_name") }}
+
+      - name: process_type_name
+        description: |
+          {{ doc("deel_mobility_processes__process_type_name") }}
+
+      - name: rejection_additional_details
+        description: |
+          {{ doc("deel_mobility_processes__rejection_additional_details") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_mobility_processes__rejection_reason") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("deel_mobility_processes__closed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_processes__created_at") }}
+
+      - name: expected_completion_date
+        description: |
+          {{ doc("deel_mobility_processes__expected_completion_date") }}
+
+      - name: last_status_change_at
+        description: |
+          {{ doc("deel_mobility_processes__last_status_change_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_processes__updated_at") }}

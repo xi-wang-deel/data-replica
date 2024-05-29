@@ -337,6 +337,14 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__ai_sentiment_reasoning") }}
 
+      - name: ai_summary
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ai_summary") }}
+
+      - name: reason_for_fast_lane
+        description: |
+          {{ doc("zendesk_support_deel_tickets__reason_for_fast_lane") }}
+
       - name: ai_sentiment_comment_count
         description: |
           {{ doc("zendesk_support_deel_tickets__ai_sentiment_comment_count") }}

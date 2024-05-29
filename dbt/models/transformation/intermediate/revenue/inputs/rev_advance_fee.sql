@@ -28,7 +28,11 @@ final as (
         abs(a.advance_amount) as advance_amount,
         a.discount_rate,
         case
-            when tr.currency = 'USD' then abs(a.discount_amount)
+        --Feb24 was introduced by product non-USD advances
+        --For this, the column discount_amount will be already converted to USD no matter what the transaction currency is
+            when
+                tr.created_at >= '2024-02-01'
+                or tr.currency = 'USD' then abs(a.discount_amount)
             else abs(a.discount_amount / c.fx_rate_from_forex)
         end as amount_usd
     from

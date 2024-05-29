@@ -58,27 +58,29 @@ view: horseman_subregion_sqo_targets {
   }
 
   dimension: region {
-    hidden: yes
     type: string
     sql: ${TABLE}.region ;;
     description: "Region of target - that are defined by RevOps team - AMS, EMEA, BRAZIL or APAC"
   }
 
   dimension: subregion {
-    hidden: yes
     type: string
     sql: ${TABLE}.subregion ;;
     description: "Subregion of target - that are defined by RevOps team - UKI, BENELUX, DACH, LATAM NON-BRAZIL etc."
   }
 
   dimension: horseman {
-    hidden: yes
     type: string
     sql: ${TABLE}.horseman ;;
     description: "Horseman of target - Inbound Marketing Direct, Inbound Marketing Influenced, Inbound Product, Inbound Partner, Inbound Partner Influenced, Outbound SDR, Outbound AE"
   }
 
-#}
+  dimension: segment {
+    type: string
+    sql: ${TABLE}.segment ;;
+    description: "Company size segment the target is for (SMB, ENT, MM)"
+  }
+
 
 ##################
 #----MEASURES----#
@@ -96,7 +98,7 @@ view: horseman_subregion_sqo_targets {
     group_label: "Counts"
     label: "SQO Target"
     type: sum
-    sql:iff(date_trunc(month, current_date) = ${target_date}, div0(${TABLE}.sqo_target, dayofmonth(last_day(current_date))) *dayofmonth(current_date), ${TABLE}.sqo_target) ;;
+    sql: iff(date_trunc(month, current_date) = cast(${target_date} as datetime), div0(${TABLE}.sqo_target, dayofmonth(last_day(current_date))) *dayofmonth(current_date), ${TABLE}.sqo_target)  ;;
     value_format_name: decimal_0
     description: "Sales Qualified Opportunity(SQO) target value - for current month, it is realized for number of day of month passed"
     sql_distinct_key: ${horseman_subregion_month_id} ;;

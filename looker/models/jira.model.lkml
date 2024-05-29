@@ -328,13 +328,14 @@ explore: fact_jira_sprints_history {
 }
 
 
-  explore: jira_agg_daily_backlog {
-    label: "Daily Backlog"
+  explore: fact_jira__daily_activity {
+    label: "Daily Activity"
+    view_label: "» JIRA Daily Activity"
     join: fact_jira_issues {
-      view_label: "Jira Issues Details"
+      view_label: "Issues Details"
       from: fact_jira_issues
       type: left_outer
-      sql_on: ${jira_agg_daily_backlog.issue_id} = ${fact_jira_issues.id} ;;
+      sql_on: ${fact_jira__daily_activity.issue_id} = ${fact_jira_issues.id} ;;
       relationship: many_to_one
       fields: [fact_jira_issues.issues_view_pure_set*]
     }
@@ -355,10 +356,10 @@ explore: fact_jira_sprints_history {
     }
 
     join: dim_deel_org_chart_relationships {
-      view_label: "Jira Aggregated Daily Backlog"
+      view_label: "» JIRA Daily Activity"
       from: dim_deel_org_chart_relationships
       type: left_outer
-      sql_on: ${jira_agg_daily_backlog.assignee_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+      sql_on: ${fact_jira__daily_activity.assignee_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
       relationship: many_to_one
       fields: [dim_deel_org_chart_relationships.view_pure_set*]
     }

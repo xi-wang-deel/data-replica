@@ -230,29 +230,38 @@ def cleanup_db_fn(**db_object):
     session = settings.Session()
     print("session: ", str(session))
 
-    if airflow_db_model.__name__ == "DagRun":
+    keep_objects = {"DagRun": DagRun, "Log": Log}
+    if airflow_db_model.__name__ in keep_objects.keys():
+        logging.info(f"working on {airflow_db_model.__name__}")
         for dag_id, max_date in dagrun_maxdate().items():
-            query = session.query(airflow_db_model).filter(DagRun.dag_id == dag_id, age_check_column < max_date)
+            query = session.query(airflow_db_model).filter(
+                keep_objects[airflow_db_model.__name__].dag_id == dag_id, age_check_column < max_date
+            )
 
             result = query.all()
             if result:
-                logging.info(f"Deleting DagRuns for dag {dag_id} older than {max_date.strftime('%Y-%m-%d')}")
+                logging.info(
+                    f"Deleting {airflow_db_model.__name__} for dag {dag_id} older than {max_date.strftime('%Y-%m-%d')}"
+                )
                 query.delete(synchronize_session=False)
 
                 session.commit()
 
+            return "OK"
+
+    else:
+        oldest_date = days_ago(
+            int(Variable.get("max_metadb_storage_days", default_var=DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS))
+        )
+        print("oldest_date: ", oldest_date)
+
+        query = session.query(airflow_db_model).filter(age_check_column <= oldest_date)
+        print(str(airflow_db_model), ": ", str(query.all()))
+        query.delete(synchronize_session=False)
+
+        session.commit()
+
         return "OK"
-
-    oldest_date = days_ago(int(Variable.get("max_metadb_storage_days", default_var=DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS)))
-    print("oldest_date: ", oldest_date)
-
-    query = session.query(airflow_db_model).filter(age_check_column <= oldest_date)
-    print(str(airflow_db_model), ": ", str(query.all()))
-    query.delete(synchronize_session=False)
-
-    session.commit()
-
-    return "OK"
 
 
 def store_csv_on_s3(
