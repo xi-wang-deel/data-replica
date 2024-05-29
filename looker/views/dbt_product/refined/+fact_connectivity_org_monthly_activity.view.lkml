@@ -412,7 +412,7 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${api_gmv_usd} ;;
     drill_fields: [detail*]
     group_label: "Revenue Metrics"
-    description: "Sum api handled by gmv in usd"
+    description: "Sum gmv handled by api in usd"
   }
 
   measure: perc_api_gmv {
