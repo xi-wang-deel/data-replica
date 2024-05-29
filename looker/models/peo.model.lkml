@@ -10,6 +10,8 @@ include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_emails/fact_emails.view.lkml"
 include: "../views/dbt_deel_peo/base/peo_benefit_groups.view.lkml"
 include: "../views/dbt_deel_peo/base/peo_organization_applications.view.lkml"
+include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
+include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 
 
 ################
@@ -57,5 +59,21 @@ explore: peo_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${peo_organization_applications.organization_id} = ${peo_contracts.organization_id} ;;
+  }
+
+  join: salesforce_accounts {
+    from: salesforce_accounts
+    fields: []
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.organization_id} = ${peo_contracts.organization_id} ;;
+  }
+
+  join: salesforce_opportunities {
+    from: salesforce_opportunities
+    fields: []
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
   }
 }
