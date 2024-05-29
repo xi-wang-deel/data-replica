@@ -407,15 +407,6 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Sum gmv in usd"
   }
 
-  measure: connectivity_gmv_usd {
-    type: sum
-    sql: ${gmv_usd} ;;
-    drill_fields: [detail*]
-    filters: [has_active_connectivity_usage: "yes"]
-    group_label: "Revenue Metrics"
-    description: "Sum gmv in usd for organization which has active connectivity usage"
-  }
-
   measure: deel_built_integrations_gmv_usd {
     type: sum
     sql: ${gmv_usd} ;;
@@ -449,15 +440,6 @@ view: +fact_connectivity_org_monthly_activity {
     drill_fields: [detail*]
     group_label: "Revenue Metrics"
     description: "Percentage gmv is from org that has deel built integrations"
-  }
-
-  measure: perc_connectivity_gmv {
-    type: number
-    sql: ${connectivity_gmv_usd}/NULLIF(${total_gmv_usd},0) ;;
-    value_format_name: percent_1
-    drill_fields: [detail*]
-    group_label: "Revenue Metrics"
-    description: "Percentage gmv is "
   }
 
 #}
