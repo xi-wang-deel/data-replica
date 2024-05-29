@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_zavvy__company_sample_objects
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table description 
+
+    columns:
+      - name: sample_object_id
+        description: |
+          {{ doc("stg_zavvy__company_sample_objects__sample_object_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("stg_zavvy__company_sample_objects__company_id") }}
+
+      - name: objectable_id
+        description: |
+          {{ doc("stg_zavvy__company_sample_objects__objectable_id") }}
+
+      - name: source_objectable_id
+        description: |
+          {{ doc("stg_zavvy__company_sample_objects__source_objectable_id") }}
+
+      - name: objectable_type
+        description: |
+          {{ doc("stg_zavvy__company_sample_objects__objectable_type") }}
+
+      - name: source_objectable_type
+        description: |
+          {{ doc("stg_zavvy__company_sample_objects__source_objectable_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_zavvy__company_sample_objects__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_zavvy__company_sample_objects___fivetran_synced") }}

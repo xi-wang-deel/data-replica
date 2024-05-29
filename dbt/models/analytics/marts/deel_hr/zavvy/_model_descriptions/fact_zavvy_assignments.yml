@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: fact_zavvy_assignments
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains data about assignments within Zavvy
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_zavvy_assignments__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_zavvy__assignments__assignment_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("stg_zavvy__company_users__company_id") }}
+
+      - name: company_user_id
+        description: |
+          {{ doc("stg_zavvy__company_users__company_user_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_zavvy__company_users__user_id") }}
+
+      - name: assignment_type
+        description: |
+          {{ doc("fact_zavvy_assignments__assignment_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_zavvy__assignments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_zavvy__assignments__updated_at") }}

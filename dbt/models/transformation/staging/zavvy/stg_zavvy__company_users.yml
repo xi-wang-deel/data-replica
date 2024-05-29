@@ -1,0 +1,142 @@
+version: 2
+
+models:
+  - name: stg_zavvy__company_users
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This model is for staging the data from the zavvy_public.company_users source
+
+    columns:
+      - name: company_user_id
+        description: |
+          {{ doc("stg_zavvy__company_users__company_user_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("stg_zavvy__company_users__company_id") }}
+
+      - name: invited_by_user_id
+        description: |
+          {{ doc("stg_zavvy__company_users__invited_by_user_id") }}
+
+      - name: latest_analytics_company_user_snapshot_id
+        description: |
+          {{ doc("stg_zavvy__company_users__latest_analytics_company_user_snapshot_id") }}
+
+      - name: ms_bot_teams_channel_acc_id
+        description: |
+          {{ doc("stg_zavvy__company_users__ms_bot_teams_channel_acc_id") }}
+
+      - name: ms_teams_user_id
+        description: |
+          {{ doc("stg_zavvy__company_users__ms_teams_user_id") }}
+
+      - name: sendinblue_contact_id
+        description: |
+          {{ doc("stg_zavvy__company_users__sendinblue_contact_id") }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_zavvy__company_users__slack_user_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_zavvy__company_users__user_id") }}
+
+      - name: auto_generated_tz_name
+        description: |
+          {{ doc("stg_zavvy__company_users__auto_generated_tz_name") }}
+
+      - name: date_of_birth
+        description: |
+          {{ doc("stg_zavvy__company_users__date_of_birth") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_zavvy__company_users__email") }}
+
+      - name: invite_code
+        description: |
+          {{ doc("stg_zavvy__company_users__invite_code") }}
+
+      - name: is_active_on_zavvy
+        description: |
+          {{ doc("stg_zavvy__company_users__is_active_on_zavvy") }}
+
+      - name: is_ms_teams_guest
+        description: |
+          {{ doc("stg_zavvy__company_users__is_ms_teams_guest") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_zavvy__company_users__job_title") }}
+
+      - name: mailchimp_subscriber_hash
+        description: |
+          {{ doc("stg_zavvy__company_users__mailchimp_subscriber_hash") }}
+
+      - name: private_email
+        description: |
+          {{ doc("stg_zavvy__company_users__private_email") }}
+
+      - name: should_send_invitation
+        description: |
+          {{ doc("stg_zavvy__company_users__should_send_invitation") }}
+
+      - name: timezone_name
+        description: |
+          {{ doc("stg_zavvy__company_users__timezone_name") }}
+
+      - name: work_email
+        description: |
+          {{ doc("stg_zavvy__company_users__work_email") }}
+
+      - name: active_on_zavvy_at
+        description: |
+          {{ doc("stg_zavvy__company_users__active_on_zavvy_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_zavvy__company_users__created_at") }}
+
+      - name: delete_requested_at
+        description: |
+          {{ doc("stg_zavvy__company_users__delete_requested_at") }}
+
+      - name: hire_date
+        description: |
+          {{ doc("stg_zavvy__company_users__hire_date") }}
+
+      - name: hired_at
+        description: |
+          {{ doc("stg_zavvy__company_users__hired_at") }}
+
+      - name: invite_expires_at
+        description: |
+          {{ doc("stg_zavvy__company_users__invite_expires_at") }}
+
+      - name: last_invite_scheduled_at
+        description: |
+          {{ doc("stg_zavvy__company_users__last_invite_scheduled_at") }}
+
+      - name: soft_deleted_at
+        description: |
+          {{ doc("stg_zavvy__company_users__soft_deleted_at") }}
+
+      - name: termination_at
+        description: |
+          {{ doc("stg_zavvy__company_users__termination_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_zavvy__company_users__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_zavvy__company_users___fivetran_synced") }}

@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_zavvy__assignments
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This model is for staging the data from the zavvy_public.assignments source
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("stg_zavvy__assignments__assignment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: assignable_id
+        description: |
+          {{ doc("stg_zavvy__assignments__assignable_id") }}
+
+      - name: assigned_by_company_user_id
+        description: |
+          {{ doc("stg_zavvy__assignments__assigned_by_company_user_id") }}
+
+      - name: assignment_schedule_id
+        description: |
+          {{ doc("stg_zavvy__assignments__assignment_schedule_id") }}
+
+      - name: cohort_id
+        description: |
+          {{ doc("stg_zavvy__assignments__cohort_id") }}
+
+      - name: company_user_id
+        description: |
+          {{ doc("stg_zavvy__assignments__company_user_id") }}
+
+      - name: created_by_assignment_automation_id
+        description: |
+          {{ doc("stg_zavvy__assignments__created_by_assignment_automation_id") }}
+
+      - name: created_by_repetition_schedule_id
+        description: |
+          {{ doc("stg_zavvy__assignments__created_by_repetition_schedule_id") }}
+
+      - name: assignable_type
+        description: |
+          {{ doc("stg_zavvy__assignments__assignable_type") }}
+
+      - name: is_self_assignment
+        description: |
+          {{ doc("stg_zavvy__assignments__is_self_assignment") }}
+
+      - name: repeat_due_date_reminder_in_unit
+        description: |
+          {{ doc("stg_zavvy__assignments__repeat_due_date_reminder_in_unit") }}
+
+      - name: repeat_due_date_reminder_unit_slug
+        description: |
+          {{ doc("stg_zavvy__assignments__repeat_due_date_reminder_unit_slug") }}
+
+      - name: should_send_due_date_reminder
+        description: |
+          {{ doc("stg_zavvy__assignments__should_send_due_date_reminder") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_zavvy__assignments__created_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("stg_zavvy__assignments__deactivated_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("stg_zavvy__assignments__due_at") }}
+
+      - name: expires_at
+        description: |
+          {{ doc("stg_zavvy__assignments__expires_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_zavvy__assignments__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_zavvy__assignments___fivetran_synced") }}

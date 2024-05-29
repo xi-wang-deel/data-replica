@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_zavvy__misc_company_administrative_infos
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains miscellaneous administrative information about companies within the Zavvy
+
+    columns:
+      - name: company_id
+        description: |
+          {{ doc("stg_zavvy__misc_company_administrative_infos__company_id") }}
+
+      - name: misc_company_administrative_infos_id
+        description: |
+          {{ doc("stg_zavvy__misc_company_administrative_infos__misc_company_administrative_infos_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: is_paying
+        description: |
+          {{ doc("stg_zavvy__misc_company_administrative_infos__is_paying") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_zavvy__misc_company_administrative_infos__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_zavvy__misc_company_administrative_infos__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_zavvy__misc_company_administrative_infos___fivetran_synced") }}
