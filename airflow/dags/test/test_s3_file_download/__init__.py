@@ -6,18 +6,36 @@ import logging
 import os
 
 
-@dag(dag_id=get_current_folder_name(), schedule_interval=None, start_date=datetime(2024, 5, 1), catchup=False)
+default_args = {
+    "owner": "Martin",
+    "depends_on_past": False,
+    "start_date": datetime(2024, 5, 1),
+    "params": {
+        "s3_key": "airflow/dags/dbt/target/manifest.json",
+        "local_path": "/manifest.json",
+        "wait_time_seconds": 30,
+        "max_api_retry": 5,
+    },
+}
+
+@dag(
+    dag_id=get_current_folder_name(),
+    schedule_interval=None,
+    start_date=datetime(2024, 5, 1),
+    catchup=False,
+    default_args=default_args,
+)
 def download_file_from_s3_dag():
 
     @task
-    def download_manifest():
+    def download_manifest(**kwargs):
         dbt_path = os.getenv("DBT_TARGET_PATH")
         try:
             logging.info(os.listdir(dbt_path))
         except FileNotFoundError:
             logging.info("folder does not exist")
-        s3_key = "airflow/dags/dbt/target/manifest.json"
-        local_path = dbt_path + "/manifest.json"
+        s3_key = kwargs["params"]["s3_key"]
+        local_path = dbt_path + kwargs["params"]["local_path"]
         logging.info(f"downloading file from {s3_key} to {local_path}")
         download_file_from_s3(s3_key=s3_key, local_path=local_path)
         logging.info(os.listdir(dbt_path))
