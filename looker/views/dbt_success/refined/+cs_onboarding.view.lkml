@@ -40,11 +40,43 @@ view:  +cs_onboarding {
     drill_fields: [detail*]
   }
 
-  measure: sum_days_onboarding_completion {
+  measure: avg_days_onboarding_completion {
+    group_label: "SP Onboarding Measures"
+    type: average
+    sql: ${TABLE}.days_onboarding_completion ;;
+    description: "AVG of the number of days between the actual start date and closed date of a success plan"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_sales_expected_first_pay_cycle_quantity {
+    group_label: "SP Sales Measures"
+    type: sum
+    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
+    description: "Sum of the first pay-cycle expected sales quantity"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_initial_mrr_sales {
+    group_label: "SP Sales Measures"
+    type: sum
+    sql: ${TABLE}.initial_mrr_sales ;;
+    description: "Sum of the intitial MRR from sales perspective"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_initial_mrr_obm {
     group_label: "SP Onboarding Measures"
     type: sum
-    sql: ${TABLE}.days_onboarding_completion ;;
-    description: "Sum of the number of days between the actual start date and closed date of a success plan"
+    sql: ${TABLE}.initial_mrr_obm ;;
+    description: "Sum of the intitial MRR from OBM perspective"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_realized_mrr {
+    group_label: "SP Contract Measures"
+    type: sum
+    sql: ${TABLE}.realized_mrr ;;
+    description: "Sum of the realized MRR"
     drill_fields: [detail*]
   }
 
