@@ -54,6 +54,7 @@ with base_contracts as (
         peo_contracts.activated_at,
         peo_contracts.deactivated_at,
         peo_contracts.is_active,
+        peo_contracts.prism_active_date,
         contract.country,
         contract.state,
         contract.contractor_profile_id as peo_employee_profile_id,
