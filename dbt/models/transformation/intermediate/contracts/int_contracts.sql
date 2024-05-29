@@ -719,19 +719,21 @@ final as (
 
         -- Salesforce
         org.account_id,
-        sf_owner.account_owner_id,
         org.account_name,
-        org.account_owner as account_owner_name,
+        org.account_csm_segment,
+        org.cs_customer_tier,
+        sf_owner.account_owner_id,
+        account_owner.name as account_owner_name,
+        account_owner.is_currently_active as is_account_owner_active,
+        account_owner.products as account_owner_products,
         mgr.manager_id as account_owner_manager_id,
         mgr.name as account_owner_manager_name,
-        org.account_csm_segment,
-        org.csm as csm_name,
-        org.csm_email,
-        org.cs_customer_tier,
-        user.user_id as sf_user_id,
-        user.name as sf_user_name,
-        user.is_currently_active as is_sf_user_active,
-        user.products as sf_user_products,
+        csm_user.name as csm_name,
+        csm_user.email as csm_email,
+        csm_mgr.name as csm_manager_name,
+        csm_user.segment as csm_segment,
+        csm_user.title as csm_title,
+        csm_user.sub_department as csm_sub_department,
 
         -- Hourly report
         contract_payments.latest_hourly_report_type,
@@ -797,12 +799,18 @@ final as (
             on
                 contracts.contract_id = work_statments.contract_id
                 and work_statments.status = 'active'
+        left join {{ ref('base_organization') }} as org
+            on coalesce(base_team.organization_id, employee_org.organization_id) = org.organization_id
         left join salesforce_owner as sf_owner
             on base_team.organization_id = sf_owner.organization_id
-        left join {{ ref('stg_salesforce_deel__users') }} as user
-            on sf_owner.account_owner_id = user.user_id
+        left join {{ ref('stg_salesforce_deel__users') }} as account_owner
+            on sf_owner.account_owner_id = account_owner.user_id
         left join {{ ref('stg_salesforce_deel__users') }} as mgr
-            on user.manager_id = mgr.user_id
+            on account_owner.manager_id = mgr.user_id
+        left join {{ ref('stg_salesforce_deel__users') }} as csm_user
+            on org.csm_id = csm_user.user_id
+        left join {{ ref('stg_salesforce_deel__users') }} as csm_mgr
+            on csm_user.manager_id = csm_mgr.user_id
         left join {{ ref('stg_deel_public__work_statements') }} as ws_pending
             on
                 contracts.contract_id = ws_pending.contract_id
@@ -837,8 +845,6 @@ final as (
             on
                 contracts.hris_profile_id = hpd.hris_profile_id
                 and contracts.contract_id = hpd.primary_contract_id
-        left join {{ ref('base_organization') }} as org
-            on coalesce(base_team.organization_id, employee_org.organization_id) = org.organization_id
         left join {{ ref('countries') }} as org_country
             on org.billing_country_code = org_country.alpha_2
         left join {{ ref('int_client_profile_to_contract_mapping') }} as client_profiles

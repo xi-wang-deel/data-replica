@@ -485,33 +485,6 @@ models:
         description: |
           {{ doc("base_organization__legal_entity_country_code") }}
 
-      - name: account_id
-        description: |
-          {{ doc("base_organization__account_id") }}
-
-      - name: account_name
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__account_name") }}
-
-      - name: account_owner_name
-        description: |
-          {{ doc("stg_salesforce_deel_users__name") }}
-
-      - name: account_csm_segment
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
-
-      - name: csm_name
-        description: "User name of the CSM agent/team"
-
-      - name: csm_email
-        description: |
-          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
-
-      - name: cs_customer_tier
-        description: |
-          {{ doc("base_organization__cs_customer_tier") }}
-
       - name: deel_hr_access_status_changed_at
         description: |
           {{ doc("base_organization__deel_hr_access_status_changed_at") }}
@@ -740,9 +713,7 @@ models:
         description: |
           {{ doc("int_contract_terminations__termination_created_at") }}
 
-      - name: account_owner_manager_name
-        description: |
-          {{ doc("stg_salesforce_deel_users__name") }}
+
 
       - name: latest_hourly_report_type
         description: |
@@ -1052,22 +1023,66 @@ models:
         description: |
           {{ doc("int_contracts__cdd1_date_of_screening") }}
 
-      - name: sf_user_id
+      - name: account_owner_id
         description: |
-          {{ doc("stg_salesforce_deel_users__user_id") }}
+          {{ doc("int_contracts__account_owner_id") }}
 
       - name: account_owner_manager_id
         description: |
-          {{ doc("stg_salesforce_deel_users__manager_id") }}
+          {{ doc("int_contracts__account_owner_manager_id") }}
 
-      - name: sf_user_name
+      - name: account_owner_name
         description: |
-          {{ doc("stg_salesforce_deel_users__name") }}
+          {{ doc("int_contracts__account_owner_name") }}
 
-      - name: sf_user_products
+      - name: account_owner_products
         description: |
-          {{ doc("stg_salesforce_deel_users__products") }}
+          {{ doc("int_contracts__account_owner_products") }}
 
-      - name: is_sf_user_active
+      - name: is_account_owner_active
         description: |
-          {{ doc("stg_salesforce_deel_users__is_currently_active") }}
+          {{ doc("int_contracts__is_account_owner_active") }}
+
+      - name: account_owner_manager_name
+        description: |
+          {{ doc("int_contracts__account_owner_manager_name") }}
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_csm_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("base_organization__cs_customer_tier") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("int_contracts__csm_name") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("int_contracts__csm_email") }}
+
+      - name: csm_manager_name
+        description: |
+          {{ doc("int_contracts__csm_manager_name") }}
+
+      - name: csm_segment
+        description: |
+          {{ doc("int_contracts__csm_segment") }}
+
+      - name: csm_title
+        description: |
+          {{ doc("int_contracts__csm_title") }}
+
+      - name: csm_sub_department
+        description: |
+          {{ doc("int_contracts__csm_sub_department") }}

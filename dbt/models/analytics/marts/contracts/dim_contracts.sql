@@ -269,19 +269,21 @@ final as (
 
         -- Salesforce fields
         contracts.account_id,
-        contracts.account_owner_id,
         contracts.account_name,
+        contracts.account_csm_segment,
+        contracts.cs_customer_tier,
+        contracts.account_owner_id,
         contracts.account_owner_name,
+        contracts.is_account_owner_active,
+        contracts.account_owner_products,
         contracts.account_owner_manager_id,
         contracts.account_owner_manager_name,
-        contracts.account_csm_segment,
         contracts.csm_name,
         contracts.csm_email,
-        contracts.cs_customer_tier,
-        contracts.sf_user_id,
-        contracts.sf_user_name,
-        contracts.is_sf_user_active,
-        contracts.sf_user_products,
+        contracts.csm_manager_name,
+        contracts.csm_segment,
+        contracts.csm_title,
+        contracts.csm_sub_department,
 
         -- Terminations
         contracts.termination_id,
