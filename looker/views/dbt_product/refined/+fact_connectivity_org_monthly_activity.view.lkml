@@ -407,14 +407,6 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Sum gmv in usd"
   }
 
-  measure: total_api_gmv_usd {
-    type: sum
-    sql: ${api_gmv_usd} ;;
-    drill_fields: [detail*]
-    group_label: "Revenue Metrics"
-    description: "Sum gmv handled by api in usd"
-  }
-
   measure: connectivity_gmv_usd {
     type: sum
     sql: ${gmv_usd} ;;
