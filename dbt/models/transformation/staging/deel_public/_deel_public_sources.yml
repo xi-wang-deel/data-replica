@@ -295,6 +295,9 @@ sources:
       - name: async_tasks
       - name: legal_entity_document_unsolicited_submissions
       - name: sale_exception_requests
+      - name: hris_org_structures
+      - name: hris_positions
+      - name: hris_teams
 
 
 
