@@ -72,12 +72,12 @@ def read_simplesat_responses():
         logging.info("starting task")
 
     @task
-    def get_data():
+    def get_data(**kwargs):
         get_simplesat_data = SimplesatApiOperator(
             task_id="get_data",
             dataset=responses_table,
-            start_date=default_args["params"]["start_date"],
-            end_date=default_args["params"]["end_date"],
+            start_date=kwargs["params"]["start_date"],
+            end_date=kwargs["params"]["end_date"],
             on_failure_callback=send_task_failure_alert,
         )
         return get_simplesat_data.execute({})
