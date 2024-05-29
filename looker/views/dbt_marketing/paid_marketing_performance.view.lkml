@@ -107,6 +107,7 @@ view: paid_marketing_performance {
   dimension: utm_ad_product_category {
     view_label: "Marketing Contents"
     label: "Ad/Content Name: Product"
+    description: "Product category extracted from the ad-name (utm_content)."
     type: string
     sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'MOB'
           when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'IC / SHD'

@@ -109,6 +109,7 @@ view: marketing_campaigns {
 
   dimension: campaign_name_product {
     label: "Campaign Name: Product"
+    description: "Product category extracted from the campaign-name."
     hidden: no
     type: string
     sql: case when lower(replace(${campaign_name},'_','-')) like any ('%gmobil%','%mobility%') then 'MOB'

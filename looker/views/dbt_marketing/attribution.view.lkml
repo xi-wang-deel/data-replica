@@ -196,6 +196,7 @@ view: attribution {
   dimension: utm_ad_product_category {
     view_label: "Marketing Contents"
     label: "Ad/Content Name: Product"
+    description: "Product category extracted from the ad-name (utm_content)."
     type: string
     sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'MOB'
           when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'IC / SHD'
@@ -338,6 +339,7 @@ view: attribution {
     dimension: product_code_list_category_grouping {
       group_label: "Opportunity Details"
       label: "Product Code List (Marketing Grouping)"
+      description: "Marketing product grouping based on the 'Product Code List'. Multi-product SQOs are grouped under 'General / Other'."
       type: string
       sql: case when replace(${product_code_list},'_','-')  like any ('%GP%','%PGGP%') then 'GP'
               when replace(${product_code_list},'_','-')  like any ('MOB-EOR','MOB-SA') then 'MOB'

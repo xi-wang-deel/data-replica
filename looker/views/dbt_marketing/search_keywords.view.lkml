@@ -51,6 +51,7 @@ view: search_keywords {
     }
 
   dimension: product_category {
+    description: "Product category extracted from keyword."
     type: string
     sql: case when lower(${keyword}) like any ('%eor%','%employer of record%','%global hiring%','%employee of record%', '%global hiring%','%hiring in%', '%hire%', '%hiring%') then 'EOR'
           when lower(${keyword}) like any ('%contractor%', '%contingent%','%shield%','%freelancer%','%1099%','%contratistas%') then 'IC / SHD'
