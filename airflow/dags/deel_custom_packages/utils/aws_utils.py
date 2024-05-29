@@ -133,6 +133,12 @@ class S3Interface(S3Hook):
             file_path, f"archives/{s3_folder}/{folder_date}", replace, archive_file_name
         )
 
+    def download_file(self, s3_key, local_path):
+        """
+        download file from the s3_key to the local path
+        """
+        self.get_key(key=s3_key, bucket_name=self.bucket_name).download_file(local_path)
+
 
 def prep_copy_file(
     s3: S3Interface,
@@ -198,3 +204,17 @@ def log_output(output, log_level="info"):
             logging.info(log_line)
         elif log_level == "warning":
             logging.warning(log_line)
+
+
+def download_file_from_s3(s3_key, local_path):
+    """
+    Downloads a file from S3 to the local file system.
+    Args:
+        s3_key (str): Key of the file in the S3 bucket.
+        local_path (str): Local path where the file will be downloaded.
+    """
+    # Create an instance of your custom S3Interface
+    s3 = S3Interface()
+
+    # Download the file from S3
+    s3.download_file(s3_key=s3_key, local_path=local_path)
