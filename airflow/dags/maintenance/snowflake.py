@@ -17,10 +17,8 @@ from deel_custom_packages.utils.snowflake_utils import (
 )
 from deel_custom_packages.utils.airflow_utils import make_request
 
-EXTERNAL_TABLES = [
-    {"table_name": "EXT_INVOICE_SUMMARY_REPORTS"},
-    {"table_name": "ext_manual_margins_fintech"},
-]
+EXTERNAL_TABLES = ["EXT_INVOICE_SUMMARY_REPORTS", "ext_manual_margins_fintech"]
+
 DBS = Variable.get("snowflake_dev_dbs")
 DB_EXCEPTIONS = Variable.get("snowflake_drop_db_exceptions", "")
 default_args = {
@@ -268,10 +266,11 @@ for db in DBS.split(","):
     )
 
 refresh_ext_tables = PythonOperator.partial(
-    dag_id=dag,
+    dag=dag,
     task_id="refresh_external_tables",
     python_callable=refresh_external_tables,
-).expand_kwargs(EXTERNAL_TABLES)
+).expand(op_args=EXTERNAL_TABLES)
+
 refresh_ext_tables
 SQLTestOperator(dag=dag, task_id="data_quality_tests", test_folders="daily")
 
