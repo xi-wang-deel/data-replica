@@ -480,6 +480,14 @@ view: fact_payment_requests {
     description: "Boolean field indicates whether the payout package was initiated before the execution date. It can only be No for applies for EOR and GP SALARY and not manual request parts"
   }
 
+  dimension: penny_test_flow {
+    type: string
+    sql: case when ${payout_type} in ('GP_PENNY_TEST', 'EOR_PENNY_TEST') and ${package_id} is null then 'Auto'
+              when ${payout_type} in ('GP_PENNY_TEST', 'EOR_PENNY_TEST') and ${package_id} is not null then 'Manual'
+              else 'Not penny test' end;;
+    description: "Indicates if the penny test is manual or automatized with the new flow, which means that the package id is null"
+  }
+
 
   ##### MEASURES #####
 
