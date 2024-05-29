@@ -2090,3 +2090,19 @@ models:
       - name: is_org_first_eor_contract_created
         description: |
           {{ doc("dim_eor_contracts__is_org_first_eor_contract_created") }}
+
+      - name: contract_tags
+        description: |
+          {{ doc("dim_eor_contracts__contract_tags") }}
+
+      - name: profile_tags
+        description: |
+          {{ doc("dim_eor_contracts__profile_tags") }}
+
+      - name: organization_tags
+        description: |
+          {{ doc("dim_eor_contracts__organization_tags") }}
+
+      - name: all_tags
+        description: |
+          {{ doc("dim_eor_contracts__all_tags") }}
