@@ -393,20 +393,4 @@
     description: "Expected start date coming from the opportunity product which is linked to the onboarding project"
   }
 
-#}
-
-##################
-#----MEASURES----#
-##################
-
-#{
-
-  measure: count_success_plan {
-    hidden: no
-    type: count_distinct
-    drill_fields: [detail*]
-  }
-
-#}
-
 }
