@@ -1,0 +1,129 @@
+version: 2
+
+models:
+  - name: fact_contractor_activity
+    description: "Contractor activity table, each row is the contract activity (count of active contractor, etc. contracts) on a given day for a given contractor."
+    columns:
+      - name: key
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: day
+        description: "Given day of client activity"
+
+      - name: contractor_id
+        description: "Contractor ID"
+
+      - name: organization_id
+        description: "Organization ID"
+
+      - name: is_month_last_day_or_now
+        description: "Flag to identify if the day of activity is the last day of the month or the current day"
+
+      - name: is_end_of_quarter_or_now
+        description: "Flag to identify if the day of activity is the last day of the quarter or the current day"
+
+      - name: count_total_contracts_active
+        description: "Count of total active contracts"
+
+      - name: count_contractor_contracts_active
+        description: "Count of active contractor contracts"
+
+      - name: count_unique_contracts_active
+        description: "Count of unique active contracts"
+
+      - name: count_eor_contracts_active
+        description: "Count of active EOR contracts"
+
+      - name: count_exclusive_eor_contracts_active
+        description: "Count of active exclusive EOR contracts"
+
+      - name: count_nonexclusive_eor_contracts_active
+        description: "Count of active non exclusive EOR contracts"
+
+      - name: count_milestone_contracts_active
+        description: "Count of active milestone contracts"
+
+      - name: count_fixed_contracts_active
+        description: "Count of active fixed contracts"
+
+      - name: count_payg_contracts_active
+        description: "Count of active pay-as-you-go contracts"
+
+      - name: count_active_shielded_contracts
+        description: "Count of active shielded contracts"
+
+      - name: count_eor_contracts_effective
+        description: "Count of effective EOR contracts"
+
+      - name: count_exclusive_eor_contracts_effective
+        description: "Count of effective and exclusive EOR contracts"
+
+      - name: count_nonexclusive_eor_contracts_effective
+        description: "Count of effective and non-exclusive EOR contracts"
+
+      - name: count_total_invoices_paid_at
+        description: "Count of total invoices paid at a given activity day"
+
+      - name: count_contractor_invoices_paid_at
+        description: "Count of contractor invoices paid at a given activity day"
+
+      - name: sum_contractor_invoices_paid_at_usd
+        description: "USD amount sum of contractor invoices paid at a given activity day"
+
+      - name: count_contractor_fx_invoices_paid_at
+        description: "Count of contractor FX invoices paid at a given activity day"
+
+      - name: sum_contractor_fx_invoices_paid_at_usd
+        description: "USD amount sum of contractor FX invoices paid at a given activity day"
+
+      - name: count_deel_invoices_paid_at
+        description: "Count of Deel invoices (DPA, equipment, advances, etc.) paid at a given activity day"
+
+      - name: sum_deel_invoices_paid_at_usd
+        description: "USD amount sum of Deel invoices (DPA, equipment, advances, etc.) paid at a given activity day"
+
+      - name: count_deel_fx_invoices_paid_at
+        description: "Count of Deel FX invoices (DPA, equipment, advances, etc.) paid at a given activity day"
+
+      - name: sum_deel_fx_invoices_paid_at_usd
+        description: "USD amount sum of Deel FX invoices (DPA, equipment, advances, etc.) paid at a given activity day"
+
+      - name: count_mass_pay_invoices_paid_at
+        description: "Count of mass pay invoices paid at a given activity day"
+
+      - name: sum_mass_pay_invoices_paid_at_usd
+        description: "USD amount sum of mass pay invoices paid at a given activity day"
+
+      - name: count_mass_pay_fx_invoices_paid_at
+        description: "Count of mass pay FX invoices paid at a given activity day"
+
+      - name: sum_mass_pay_fx_invoices_paid_at_usd
+        description: "USD amount sum of mass pay FX invoices paid at a given activity day"
+
+      - name: count_total_advances_active
+        description: ""
+
+      - name: sum_total_advance_amount_active_usd
+        description: "USD amount sum of contractor advances on a given activity day"
+
+      - name: sum_total_advance_revenue_active_usd
+        description: "USD amount of contractor advances revenue on a given activity day"
+
+      - name: sum_total_advance_purchased_active_usd
+        description: "USD amount of purchased advances (discount + advance amounts) on a given activity day"
+
+      - name: sum_total_advance_outstanding_usd
+        description: "Outstanding USD amount of advances on a given activity day"
+
+      - name: is_eligible_for_advance
+        description: "True if contractor is eligible for deel advance"
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - day
+            - contractor_id
+            - organization_id

@@ -37,21 +37,21 @@
 
     ic_terminations as (
         select
-            fc.organization_id,
-            fc.client_profile_id as profile_id,
-            ct.contract_termination_id as tech_id,
-            fc.contract_oid,
-            fc.country,
-            fc.contractor_profile_id,
-            ct.termination_reason,
-            fc.completion_date,
-            ct.is_addressable,
-            fc.is_shielded,
-            ct.created_at
-        from
-            {{ ref('contract_terminations') }} as ct
-            inner join {{ ref('int_contracts') }} as fc
-                on ct.contract_id = fc.contract_id
+            organization_id,
+            client_profile_id as profile_id,
+            termination_id as tech_id,
+            contract_oid,
+            country,
+            worker_profile_id as contractor_profile_id,
+            termination_reason,
+            expected_end_date,
+            is_termination_addressable as is_addressable,
+            is_shielded,
+            termination_created_at as created_at
+        from {{ ref('int_contracts') }}
+        where contract_type_main = 'ic'
+        and termination_id is not null
+
     ),
 
     eor_amendments as (
@@ -160,6 +160,92 @@
         where organization_activity_type = 'return after churn'
     ),
 
+    accounting_integration_pending as (
+        select
+            organization_id,
+            creator_profile_id as profile_id,
+            integration_id as tech_id,
+            integration_name,
+            integration_category,
+            integration_created_at
+        from {{ ref('stg_deel_accounting__tmp_integrations') }}
+        where
+            integration_status = 'ready'
+            and is_auto_sync_enabled = false -- checks that all 3 product types (eor, ic & shield) have flag set to disabled
+            and integration_created_at >= current_date - interval '2 days'
+            and integration_created_at <= current_date - interval '1 day'
+            and is_fivetran_deleted = false
+
+    ),
+
+    hris_pto_integration_pending as (
+        select
+            organization_id,
+            creator_profile_id as profile_id,
+            (regexp_replace(created_at::date, '[^0-9_]') || profile_id)::int as tech_id, -- due to snapshot having tech id as int, we utilize this field as a unique identifier
+            integration_id,
+            type as integration_type,
+            created_at as integration_created_at,
+            coalesce(settings:timeOffPlugin:isEnabled::boolean, false) as is_timeoff_plugin_enabled, -- definition differs from stg model
+            coalesce(settings:timeOffGPPlugin:isEnabled::boolean, false) as is_timeoff_gp_plugin_enabled -- definition differs from stg model
+        from {{ ref('stg_deel_hr__integrations') }}
+        /*
+         * There is a central source table storing all types of integrations - stg_deel_integrations__integrations_base.
+         * This central table serves most analytics use cases.
+         * However, the activation definition does not necessary mean that the plugins we watch for were activated.
+         * This information can only be derived from integration settings, which are available in stg_deel_hr__integrations.
+         *
+         * The reason for deriving the definitions from integration settings here and not in stg_deel_hr__integrations
+         * is a deviation in the conditions and legacy model definitions.
+         *
+         * To do: Once stg_deel_hr__integrations undergoes revision, please take into account the metrics from this cte.
+         */
+        where
+            integration_type in ('bamboohr', 'hibob', 'workday', 'personio') -- definition differs from stg model
+            and integration_created_at >= current_date - interval '2 days'
+            and integration_created_at <= current_date - interval '1 day'
+            and status = 'ready'
+            and is_timeoff_plugin_enabled = false
+            and is_timeoff_gp_plugin_enabled = false
+            and deleted_at is null
+
+    ),
+
+    sso_integration_pending as (
+        select
+            organization_id,
+            null as profile_id,
+            integration_id as tech_id,
+            integration_name,
+            integration_type,
+            integration_created_at
+        from {{ ref('int_integration_schemas_mapped') }}
+        where
+            is_active = true
+            and integration_name in ('saml 2.0 connect', 'openid connect')
+            and integration_created_at >= current_date - interval '2 days'
+            and integration_created_at <= current_date - interval '1 day'
+            and is_sso_plugin_enabled = false
+            and integration_deleted_at is null
+
+    ),
+
+    gp_document_download as (
+        select
+            organization_id,
+            profile_id,
+            (profile_id || replace(event_at::date,'-'))::int as tech_id,
+            event_at::date as event_date,
+            count(*) as num_of_downloads,
+            max(event_at::timestamp_tz) as timestamp
+        from {{ ref('int_amplitude_events') }}
+        where 
+            lower(event_type) in ('gp payment - download', 'gp reports - download', 'gp payroll - download report')
+            and is_deel_internal = false
+            and event_at::date < current_date -- look into complete days
+        group by all
+
+    ),
     -----------------------
     -----------------------
 
@@ -172,6 +258,7 @@
             it.organization_id,
             it.profile_id,
             it.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Date Requested', it.created_at::date,
@@ -179,7 +266,7 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.completion_date
+                'Completion Date', it.expected_end_date
             ) as meta_data
         from ic_terminations as it
         where
@@ -194,6 +281,7 @@
             it.organization_id,
             it.profile_id,
             it.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Date Requested', it.created_at::date,
@@ -201,7 +289,7 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.completion_date
+                'Completion Date', it.expected_end_date
             ) as meta_data
         from ic_terminations as it
         where
@@ -216,6 +304,7 @@
             it.organization_id,
             it.profile_id,
             it.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Date Requested', it.created_at::date,
@@ -223,7 +312,7 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.completion_date
+                'Completion Date', it.expected_end_date
             ) as meta_data
         from ic_terminations as it
         where
@@ -238,6 +327,7 @@
             it.organization_id,
             it.profile_id,
             it.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Date Requested', it.created_at::date,
@@ -245,7 +335,7 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.completion_date
+                'Completion Date', it.expected_end_date
             ) as meta_data
         from ic_terminations as it
         where
@@ -260,6 +350,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -281,6 +372,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -302,6 +394,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -322,6 +415,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -342,6 +436,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -362,6 +457,7 @@
             ea.organization_id,
             ea.client_profile_id as profile_id,
             ea.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
             object_construct(
                 'Document Type', ea.document_type,
@@ -383,6 +479,7 @@
             ea.organization_id,
             ea.client_profile_id as profile_id,
             ea.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
             object_construct(
                 'Document Type', ea.document_type,
@@ -404,6 +501,7 @@
             ea.organization_id,
             ea.client_profile_id as profile_id,
             ea.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
             object_construct(
                 'Document Type', ea.document_type,
@@ -426,6 +524,7 @@
             eq.organization_id,
             eq.client_profile_id as profile_id,
             eq.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
             object_construct(
                 'EOR Quote Requested', eq.quote_requested_at,
@@ -449,6 +548,7 @@
             eq.organization_id,
             eq.client_profile_id as profile_id,
             eq.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Client Profile ID', eq.client_profile_id,
@@ -469,6 +569,7 @@
             eq.organization_id,
             eq.client_profile_id as profile_id,
             eq.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Client Profile ID', eq.client_profile_id,
@@ -491,6 +592,7 @@
             eq.organization_id,
             eq.client_profile_id as profile_id,
             eq.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Client Profile ID', eq.client_profile_id,
@@ -514,6 +616,7 @@
             es.organization_id,
             es.client_profile_id as profile_id,
             es.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || es.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Employee Profile ID', es.profile_id,
@@ -534,6 +637,7 @@
             eag.organization_id,
             eag.client_profile_id as profile_id,
             eag.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || eag.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Employee Profile ID', eag.profile_id,
@@ -555,12 +659,80 @@
             ocr.organization_id,
             null as profile_id,
             ocr.tech_id,
+            null as events_count,
             'https://admin.deel.network/organizations/' || ocr.organization_id || '/overview' as admin_link,
             object_construct(
                 'Returning Month', ocr.analysed_month,
                 'Previous Churn Month', ocr.prev_org_churn_month
             ) as meta_data
         from organization_churn_and_return as ocr
+
+        union all
+
+        select
+            'Accounting Integration Configuration Pending' as event,
+            current_timestamp as timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
+            object_construct(
+                'Integration Name', integration_name,
+                'Integration Category', integration_category,
+                'Integration Creation Timestamp', integration_created_at
+            ) as meta_data
+        from accounting_integration_pending
+
+        union all
+
+        select
+            'HRIS PTO Integration Configuration Pending' as event,
+            current_timestamp as timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
+            object_construct(
+                'Integration Type', integration_type,
+                'Integration Creation Timestamp', integration_created_at,
+                'Integration ID', integration_id
+            ) as meta_data
+        from hris_pto_integration_pending
+
+        union all
+
+        select
+            'SSO Integration Configuration Pending' as event,
+            current_timestamp as timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
+            object_construct(
+                'Integration Name', integration_name,
+                'Integration Type', integration_type,
+                'Integration Creation Timestamp', integration_created_at
+            ) as meta_data
+        from sso_integration_pending
+
+        union all
+
+        select
+            'GP Entity Document Download' as event,
+            timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            num_of_downloads as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
+            object_construct(
+                'Event Date', event_date
+            ) as meta_data
+        from gp_document_download
+
     )
 
     select
@@ -571,6 +743,7 @@
         profile_id,
         tech_id,
         admin_link,
+        events_count,
         meta_data
     from final
 

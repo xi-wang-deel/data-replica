@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: treasury_forecasts
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Table with TMS current Forecast
+
+    columns:
+      - name: forecast_id
+        description: |
+          {{ doc("treasury_treasury_forecasts__forecast_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_treasury_forecasts__financial_account_id") }}
+
+      - name: forecast_category_id
+        description: |
+          {{ doc("treasury_treasury_forecasts__forecast_category_id") }}
+
+      - name: forecast_type
+        description: |
+          {{ doc("treasury_treasury_forecasts__forecast_type") }}
+
+      - name: amount
+        description: |
+          {{ doc("treasury_treasury_forecasts__amount") }}
+
+      - name: forecast_date
+        description: |
+          {{ doc("treasury_treasury_forecasts__forecast_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("treasury_treasury_forecasts__created_at") }}

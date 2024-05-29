@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fact_role_tier_summary
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description
+
+    columns:
+      - name: cs_customer_tier
+        description: |
+          {{ doc("fact_role_tier_summary__cs_customer_tier") }}
+
+      - name: orgs_with_role
+        description: |
+          {{ doc("fact_role_tier_summary__orgs_with_role") }}
+
+      - name: percent_orgs_with_roles
+        description: |
+          {{ doc("fact_role_tier_summary__percent_orgs_with_roles") }}
+
+      - name: profiles_with_role
+        description: |
+          {{ doc("fact_role_tier_summary__profiles_with_role") }}
+
+      - name: role
+        description: |
+          {{ doc("fact_role_tier_summary__role") }}
+
+      - name: role_type
+        description: |
+          {{ doc("fact_role_tier_summary__role_type") }}
+
+      - name: total_orgs
+        description: |
+          {{ doc("fact_role_tier_summary__total_orgs") }}
+
+      - name: total_profiles_with_org_role_per_tier
+        description: |
+          {{ doc("fact_role_tier_summary__total_profiles_with_org_role_per_tier") }}
+
+      - name: total_profiles_with_team_role_per_tier
+        description: |
+          {{ doc("fact_role_tier_summary__total_profiles_with_team_role_per_tier") }}

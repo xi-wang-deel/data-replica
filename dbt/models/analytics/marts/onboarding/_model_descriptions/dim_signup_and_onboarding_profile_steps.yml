@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_signup_and_onboarding_profile_steps
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Onboarding steps table for profiles on the profile_id + onboarding step grain
+
+    columns:
+      - name: profile_step_id
+        description: |
+          {{ doc("dim_signup_and_onboarding_profile_steps__profile_step_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("dim_signup_and_onboarding_profile_steps__profile_id") }}
+
+      - name: current_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_profile_steps__current_step") }}
+
+      - name: current_step_completed_datetime
+        description: |
+          {{ doc("dim_signup_and_onboarding_profile_steps__current_step_completed_datetime") }}
+
+      - name: previous_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_profile_steps__previous_step") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("dim_signup_and_onboarding_profile_steps__profile_type") }}
+
+      - name: groups_minutes_spent_on_each_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_profile_steps__groups_minutes_spent_on_each_step") }}
+
+      - name: groups_minutes_spent_on_each_step_number
+        description: |
+          {{ doc("dim_signup_and_onboarding_profile_steps__groups_minutes_spent_on_each_step_number") }}

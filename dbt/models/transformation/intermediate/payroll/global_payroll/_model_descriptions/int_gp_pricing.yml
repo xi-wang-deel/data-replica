@@ -1,0 +1,198 @@
+version: 2
+
+models:
+  - name: int_gp_pricing
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Intermediate model with gp pricing per entity
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_gp_pricing__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: creator_id
+        description: |
+          {{ doc("int_gp_pricing__creator_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_gp_pricing__legal_entity_id") }}
+
+      - name: pricing_id
+        description: |
+          {{ doc("int_gp_pricing__pricing_id") }}
+
+      - name: advance_repayment_fee_per_employee
+        description: |
+          {{ doc("int_gp_pricing__advance_repayment_fee_per_employee") }}
+
+      - name: assistance_creating_branch_fee_per_branch
+        description: |
+          {{ doc("int_gp_pricing__assistance_creating_branch_fee_per_branch") }}
+
+      - name: assistance_legal_control_fee_per_hour
+        description: |
+          {{ doc("int_gp_pricing__assistance_legal_control_fee_per_hour") }}
+
+      - name: assistance_opening_bank_account_fee_per_account
+        description: |
+          {{ doc("int_gp_pricing__assistance_opening_bank_account_fee_per_account") }}
+
+      - name: breakpoint_sequence
+        description: |
+          {{ doc("int_gp_pricing__breakpoint_sequence") }}
+
+      - name: china_iit_declaration_fee_per_declaration
+        description: |
+          {{ doc("int_gp_pricing__china_iit_declaration_fee_per_declaration") }}
+
+      - name: contracts_count
+        description: |
+          {{ doc("int_gp_pricing__contracts_count") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_gp_pricing__currency") }}
+
+      - name: electronic_safe_payslips_fee_per_employee
+        description: |
+          {{ doc("int_gp_pricing__electronic_safe_payslips_fee_per_employee") }}
+
+      - name: employee_agreement_fee_per_contract
+        description: |
+          {{ doc("int_gp_pricing__employee_agreement_fee_per_contract") }}
+
+      - name: eoy_report_fee_per_employee
+        description: |
+          {{ doc("int_gp_pricing__eoy_report_fee_per_employee") }}
+
+      - name: exceptional_matters_fee_per_hour
+        description: |
+          {{ doc("int_gp_pricing__exceptional_matters_fee_per_hour") }}
+
+      - name: fee
+        description: |
+          {{ doc("int_gp_pricing__fee") }}
+
+      - name: fee_leaver
+        description: |
+          {{ doc("int_gp_pricing__fee_leaver") }}
+
+      - name: fee_starter
+        description: |
+          {{ doc("int_gp_pricing__fee_starter") }}
+
+      - name: fee_type
+        description: |
+          {{ doc("int_gp_pricing__fee_type") }}
+
+      - name: funding_fee
+        description: |
+          {{ doc("int_gp_pricing__funding_fee") }}
+
+      - name: global_rerun_fee_flat
+        description: |
+          {{ doc("int_gp_pricing__global_rerun_fee_flat") }}
+
+      - name: is_standard
+        description: |
+          {{ doc("int_gp_pricing__is_standard") }}
+
+      - name: meal_voucher_fee_per_employee
+        description: |
+          {{ doc("int_gp_pricing__meal_voucher_fee_per_employee") }}
+
+      - name: medical_visit_fee_per_employee
+        description: |
+          {{ doc("int_gp_pricing__medical_visit_fee_per_employee") }}
+
+      - name: minimum_monthly_fee
+        description: |
+          {{ doc("int_gp_pricing__minimum_monthly_fee") }}
+
+      - name: non_automated_lodgement_fee_per_employee
+        description: |
+          {{ doc("int_gp_pricing__non_automated_lodgement_fee_per_employee") }}
+
+      - name: off_cycle_fee_flat
+        description: |
+          {{ doc("int_gp_pricing__off_cycle_fee_flat") }}
+
+      - name: off_cycle_fee_per_employee
+        description: |
+          {{ doc("int_gp_pricing__off_cycle_fee_per_employee") }}
+
+      - name: payroll_connect_fee_min_flat
+        description: |
+          {{ doc("int_gp_pricing__payroll_connect_fee_min_flat") }}
+
+      - name: payroll_connect_fee_per_employee
+        description: |
+          {{ doc("int_gp_pricing__payroll_connect_fee_per_employee") }}
+
+      - name: payroll_connect_setup_entity_fee_flat
+        description: |
+          {{ doc("int_gp_pricing__payroll_connect_setup_entity_fee_flat") }}
+
+      - name: platform_fee_discount
+        description: |
+          {{ doc("int_gp_pricing__platform_fee_discount") }}
+
+      - name: pricing_plan_fee
+        description: |
+          {{ doc("int_gp_pricing__pricing_plan_fee") }}
+
+      - name: pricing_plan_name
+        description: |
+          {{ doc("int_gp_pricing__pricing_plan_name") }}
+
+      - name: reports_fee_per_hour
+        description: |
+          {{ doc("int_gp_pricing__reports_fee_per_hour") }}
+
+      - name: salary_fee
+        description: |
+          {{ doc("int_gp_pricing__salary_fee") }}
+
+      - name: setup_entity_fee_flat
+        description: |
+          {{ doc("int_gp_pricing__setup_entity_fee_flat") }}
+
+      - name: treasury_fee_breakpoints
+        description: |
+          {{ doc("int_gp_pricing__treasury_fee_breakpoints") }}
+
+      - name: treasury_fee_key
+        description: |
+          {{ doc("int_gp_pricing__treasury_fee_key") }}
+
+      - name: treasury_fee_price
+        description: |
+          {{ doc("int_gp_pricing__treasury_fee_price") }}
+
+      - name: treasury_fee_type
+        description: |
+          {{ doc("int_gp_pricing__treasury_fee_type") }}
+
+      - name: type
+        description: |
+          {{ doc("int_gp_pricing__type") }}
+
+      - name: warranty_amount
+        description: |
+          {{ doc("int_gp_pricing__warranty_amount") }}
+
+      - name: work_visa_fee_per_visa
+        description: |
+          {{ doc("int_gp_pricing__work_visa_fee_per_visa") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_gp_pricing__created_at") }}

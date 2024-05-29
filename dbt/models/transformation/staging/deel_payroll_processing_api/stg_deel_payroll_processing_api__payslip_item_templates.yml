@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_processing_api__payslip_item_templates
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Juliano Bosco
+        
+        This table stores payslip item templates 
+
+    columns:
+      - name: payslip_item_template_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__payslip_item_template_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__public_id") }}
+
+      - name: input_category
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__input_category") }}
+      
+      - name: input_unit_of_measure
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__input_unit_of_measure") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__is_active") }}
+
+      - name: is_added_tp_employer_cost
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__is_added_to_employer_cost") }}
+
+      - name: is_adjustable
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__is_adjustable") }}
+
+      - name: is_client_enabled
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__is_client_enabled") }}
+
+      - name: is_deel_enabled
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__is_deel_enabled") }}
+
+      - name: is_employee_item
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__is_employee_item") }}
+
+      - name: is_included_in_g2n_report
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__is_included_in_g2n_report") }}
+
+      - name: is_on_g2n
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__is_on_g2n") }}
+
+      - name: is_recurring
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__is_recurring") }}
+
+      - name: is_supported_in_payroll_report
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__is_supported_in_payroll_report") }}
+
+      - name: item_type
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__item_type") }}
+
+      - name: item_category
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__item_category") }}
+
+      - name: input_sub_category
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__input_sub_category") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__payslip_item_templates__updated_at") }}

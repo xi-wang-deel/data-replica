@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: sorted_expenses
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      Dev Owner: Victor Lombardi, Contractor Sorted team
+
+      This table stores expenses that are imported/inserted into the platform by the user and the transformation for exchange rates.
+
+    columns:
+      - name: expense_id
+        description: |
+          {{ doc("sorted_public__expense_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: business_id
+        description: |
+          {{ doc("sorted_public__business_id") }}
+
+      - name: recurring_activity_id
+        description: |
+          {{ doc("sorted_public__recurring_activity_id") }}
+
+      - name: description
+        description: |
+          {{ doc("sorted_public__description") }}
+
+      - name: supplier_country_code
+        description: |
+          {{ doc("sorted_public__supplier_country_code") }}
+
+      - name: category
+        description: |
+          {{ doc("sorted_public__category") }}
+
+      - name: currency
+        description: |
+          {{ doc("sorted_public__currency") }}
+
+      - name: vat
+        description: |
+          {{ doc("sorted_public__vat") }}
+
+      - name: total_amount
+        description: |
+          {{ doc("sorted_public__total_amount") }}
+
+      - name: conversion_rate_total_amount
+        description: |
+          {{ doc("int_sorted_public_expenses__conversion_rate_total_amount") }}
+
+      - name: total_amount_usd
+        description: |
+          {{ doc("int_sorted_public_expenses__total_amount_usd") }}
+
+      - name: expense_date
+        description: |
+          {{ doc("sorted_public__expense_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("sorted_public__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("sorted_public__updated_at") }}

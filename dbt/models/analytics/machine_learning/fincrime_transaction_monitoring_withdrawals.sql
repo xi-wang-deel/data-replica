@@ -158,6 +158,7 @@ withdrawals as (
             on withdraw.withdrawer_profile_id = grwi.withdrawer_profile_id
     where
         withdraw.created_at >= dateadd(day, -30, current_timestamp())
+        and withdraw.purpose != 'client_refund'
 ),
 
 -- (2) Retrieve records where risky payment methods were used for the first time within the last month.
@@ -258,7 +259,6 @@ admin_tags as (
 )
 
 select
-    adt.is_deeler,
     withd.withdrawal_id,
     withd.withdrawer_profile_id,
     withd.payment_method,
@@ -306,4 +306,4 @@ from
         on withd.withdrawer_profile_id = adt.profile_id
 where
     prof.domain not in ('deel', 'letsdeel')
-    and adt.is_deeler = false
+    and coalesce(adt.is_deeler, false) = false

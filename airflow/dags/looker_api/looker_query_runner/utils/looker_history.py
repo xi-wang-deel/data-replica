@@ -7,7 +7,11 @@ from dateutil.parser import parse
 import logging as log
 from deel_custom_packages.utils.looker_utils import DeelLooker
 from deel_custom_packages.utils.aws_utils import prep_copy_file, S3Interface
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import (
+    get_table_column_names,
+    add_column,
+    execute_query,
+)
 
 
 # TODO: Implement Backfill process!
@@ -50,7 +54,7 @@ class LookerRunInlineQuery(DeelLooker):
     def _write_csv(self, file_name, headers, data):
         path = f"/tmp/{file_name}.csv"
         with open(path, "w") as f:
-            writer = csv.writer(f)
+            writer = csv.writer(f, escapechar="\\")
             writer.writerow(headers)
             writer.writerows(data)
         return path
@@ -67,8 +71,13 @@ class LookerRunInlineQuery(DeelLooker):
         path = self._write_csv(self.file_name, headers, data)
 
         # Prepare the S3 copy query
-        qry = prep_copy_file(S3Interface(), [path], "looker_history")
-        return qry
+        qry = prep_copy_file(
+            S3Interface(),
+            [path],
+            "looker_history",
+            destination_table="looker_history_delta",
+        )
+        return {"query": qry, "headers": headers}
 
     def backfill(self, start_date, end_date, batch_size=7):
         """
@@ -78,8 +87,9 @@ class LookerRunInlineQuery(DeelLooker):
         We need to review the S3 interface lib to make things a bit more flexible.
         """
         raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+        table_name = self.file_name + "_delta"
         copy_sql = (
-            f"use schema {raw_db}.api; truncate table {raw_db}.api.{self.file_name}; "
+            f"use schema {raw_db}.api; truncate table {raw_db}.api.{table_name}; "
         )
         start_date = parse(start_date)
         end_date = parse(end_date)
@@ -110,29 +120,29 @@ class LookerRunInlineQuery(DeelLooker):
             )
             copy_sql += f"""
 
-                copy into {raw_db}.api.{self.file_name}({headers})
+                copy into {raw_db}.api.{table_name}({headers})
                 from @s3_stage/{self.file_name}_backfill/{file_name}
                 file_format = (format_name = csv_format skip_header = 1
                     FIELD_OPTIONALLY_ENCLOSED_BY = '"');
             """
             start_date = curr_end_date
-        return copy_sql
+        return {"query": copy_sql, "headers": headers}
 
 
 def append_delta_rows(source_table, destination_table, join_key: list):
     """Appends all new rows into the base table"""
+    delta_cols = get_table_column_names(*source_table.split("."))
     join_key_enriched = [f"delta.{col} = history.{col}" for col in join_key]
     join_condition = " AND ".join(join_key_enriched)
     sql = f"""
-        insert into {destination_table}
-        select delta.*, current_timestamp() as inserted_at
+        insert into {destination_table}({','.join(delta_cols)}, inserted_at)
+        select {",".join(list(map(lambda x: "delta."+x, delta_cols)))}, current_timestamp() as inserted_at
         from {source_table} as delta
             left join {destination_table} as history on {join_condition}
         where history.{join_key[0]} is null;
     """
     print(sql)
-    with snowflake_connection() as conn:
-        conn.cursor().execute(sql)
+    execute_query(query=sql, role="LOADER", warehouse="LOADING")
 
 
 def get_query_file():
@@ -149,3 +159,17 @@ def prepare_query(query_filter):
     qry = get_query_file()
     qry["filters"]["history.created_date"] = f"{query_filter}"
     return qry
+
+
+def apply_schema_changes(tables_to_check: list[str], headers: list[str]) -> None:
+    """Checks and applies schema changes"""
+    for table in tables_to_check:
+        print(table)
+        table_cols = get_table_column_names(*table.split("."))
+        new_cols = [col for col in headers if col.upper() not in table_cols]
+        print(new_cols)
+        if new_cols:
+            log.info(f"Table {table} has new columns: {new_cols}")
+            for col in new_cols:
+                add_column(*table.split("."), col)
+    return

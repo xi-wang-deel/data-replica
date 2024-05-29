@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: manual_screenings_per_active_contractor
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Model Description: This table captures the number of manual screenings per active contractor per month
+
+    columns:
+      - name: month
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__month") }}
+
+      - name: new_contractors_and_eor
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__new_contractors_and_eor") }}
+
+      - name: total_active_contractors
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__total_active_contractors") }}
+
+      - name: total_screenings
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__total_screenings") }}

@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_dos
+    database: RAW
+    tables: 
+      - name: change_requests
+      - name: change_request_objects

@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fact_activation_payable_contracts
+    description: |
+      Data Owner: Kevyn Borges
+      This model is responsible for concentrating the activation/deactivation of payable_contracts
+    columns:
+      - name: payable_activation_key
+        description: | 
+          {{ doc("fact_activation_payable_contracts__payable_activation_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date_month
+        description: |
+          {{ doc("fact_activation_payable_contracts__date_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_activation_payable_contracts__contract_id") }}
+
+      - name: is_payable
+        description: |
+          {{ doc("fact_activation_payable_contracts__is_payable") }}
+
+      - name: is_payable_activated
+        description: |
+          {{ doc("fact_activation_payable_contracts__is_payable_activated") }}
+
+      - name: is_payable_deactivated
+        description: |
+          {{ doc("fact_activation_payable_contracts__is_payable_deactivated") }}

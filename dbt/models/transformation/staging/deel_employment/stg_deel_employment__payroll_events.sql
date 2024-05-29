@@ -38,8 +38,7 @@ with final as (
         -- Timestamps
         "LOCK" as cycle_lock_at,
         created_at,
-        updated_at,
-        _fivetran_synced
+        updated_at
 
         -- Semi-structured data
 

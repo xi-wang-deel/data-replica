@@ -142,3 +142,7 @@ models:
       - name: pay_day
         description: |
           {{ doc("deel_public_eor__eors_pay_day") }}
+          
+      - name: is_employee_agreement_countersign_enabled
+        description: |
+          {{ doc("deel_public_eor__is_employee_agreement_countersign_enabled") }}

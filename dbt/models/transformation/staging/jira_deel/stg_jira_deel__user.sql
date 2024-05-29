@@ -16,6 +16,7 @@ with final as (
         coalesce(u.email, g.email) as email,
         u.name as user_name,
         u.username,
+        iff(u.is_active = false, true, false) as is_user_account_deactivated,
         u._fivetran_synced
     from
         {{ source('jira', 'user') }} as u

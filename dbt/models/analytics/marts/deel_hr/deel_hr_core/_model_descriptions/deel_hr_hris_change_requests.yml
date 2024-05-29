@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: deel_hr_hris_change_requests
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Nick Papirniy | Contracts
+
+      Table storing data for hris change requests.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: change_request_object_id
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_object_id") }}
+
+      - name: main_object_id
+        description: |
+          {{ doc("deel_hr_hris_change_requests__main_object_id") }}
+
+      - name: reason_id
+        description: |
+          {{ doc("deel_hr_hris_change_requests__reason_id") }}
+
+      - name: change_request_initiator
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_initiator") }}
+
+      - name: change_request_object_operation
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_object_operation") }}
+
+      - name: change_request_object_reason
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_object_reason") }}
+
+      - name: change_request_object_schema
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_object_schema") }}
+
+      - name: change_request_object_status
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_object_status") }}
+
+      - name: change_request_object_table_name
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_object_table_name") }}
+
+      - name: change_request_object_type
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_object_type") }}
+
+      - name: change_request_reason
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_reason") }}
+
+      - name: change_request_status
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_status") }}
+
+      - name: change_request_type
+        description: |
+          {{ doc("deel_hr_hris_change_requests__change_request_type") }}
+
+      - name: effective_time
+        description: |
+          {{ doc("deel_hr_hris_change_requests__effective_time") }}
+
+      - name: json_value
+        description: |
+          {{ doc("deel_hr_hris_change_requests__json_value") }}
+
+      - name: main_object_type
+        description: |
+          {{ doc("deel_hr_hris_change_requests__main_object_type") }}
+
+      - name: public_id_column_name
+        description: |
+          {{ doc("deel_hr_hris_change_requests__public_id_column_name") }}
+
+      - name: public_id_column_type
+        description: |
+          {{ doc("deel_hr_hris_change_requests__public_id_column_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_hr_hris_change_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_hr_hris_change_requests__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_hr_hris_change_requests___fivetran_synced") }}

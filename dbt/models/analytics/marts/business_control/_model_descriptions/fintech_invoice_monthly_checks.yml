@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: fintech_invoice_monthly_checks
+    description: |
+      Data Owner: Marketing & Revenue Analytics
+      This model brings the business controls monthly checks for the revenue streams under Fintech Invoice
+    columns:
+      - name: analysed_month
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__analysed_month") }}
+
+      - name: parent_fx_rate
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__parent_fx_rate") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__revenue_stream") }}
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__parent_invoice_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__currency") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__payment_currency") }}
+
+      - name: parent_calculated_rate
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__parent_amount_in_local_currency") }}
+
+      - name: parent_amount_usd
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__parent_amount_usd") }}
+
+      - name: child_exchange_fee_usd
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__child_exchange_fee_usd") }}
+
+      - name: parent_exchange_fee_usd
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__parent_exchange_fee_usd") }}
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__revenue_in_usd") }}
+
+      - name: impact
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__impact") }}
+
+      - name: impact_flags
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__impact_flags") }}

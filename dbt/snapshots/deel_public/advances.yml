@@ -3,7 +3,7 @@ version: 2
 snapshots:
   - name: deel_public__advances_snapshot
     description: |
-      Data Owner: Matt Chequers, Connectivity & Fintech
+      Data Owner: Aaron Hockey, Connectivity & Fintech
 
       Slack Channel ID: C05BE04PLTF
 

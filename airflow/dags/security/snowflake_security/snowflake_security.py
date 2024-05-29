@@ -57,15 +57,21 @@ with DAG(
                 dag=dag,
                 do_xcom_push=True,
                 sql=f"sql/load_{grant_type}.sql",
-                snowflake_conn_id="snowflake_load_conn",
+                snowflake_conn_id="snowflake_security_conn",
             )
-            archive_type = "query_history" if grant_type == "warehouses" else "grants"
-            if grant_type not in ["access_history", "account_usage_query_history"]:
+            archive_type = "grants"
+            if grant_type not in [
+                "access_history",
+                "account_usage_query_history",
+                "warehouses",
+                "users",  # TODO: Added because we have lots of users and it should be reduced before removing it
+                "roles",  # TODO: Added because we have lots of roles and timing out
+            ]:
                 load_data = SnowflakeOperator(
                     task_id=f"ingest_{archive_type}_{grant_type}",
                     dag=dag,
                     sql=f"sql/load_{archive_type}_{grant_type}.sql",
-                    snowflake_conn_id="snowflake_load_conn",
+                    snowflake_conn_id="snowflake_security_conn",
                 )
 
                 read_data >> load_data

@@ -501,6 +501,20 @@ view: peo_contracts {
     description: "Phone number of an organization POC"
   }
 
+  dimension: peo_client_id {
+    type: number
+    group_label: "Organization details"
+    sql: ${TABLE}.peo_client_id ;;
+    description: "ID of the PEO client"
+  }
+
+  dimension: client_name {
+    type: string
+    group_label: "Organization details"
+    sql: ${TABLE}.client_name ;;
+    description: "Name of the client"
+  }
+
   dimension: is_employee_profile_created {
     type: yesno
     group_label: "Flags"
@@ -830,7 +844,334 @@ view: peo_contracts {
     sql: ${TABLE}.is_org_first_peo_contract_created ;;
   }
 
+  dimension: peo_prospect_id {
+    type: number
+    sql: ${TABLE}.peo_prospect_id ;;
+    description: "Table row identification value"
+  }
 
+  dimension: prospects_public_id {
+    type: string
+    sql: ${TABLE}.prospects_public_id ;;
+    group_label: "Prospects"
+    description: "Public ID of the prospect"
+  }
+
+  dimension: prospects_organization_name {
+    type: string
+    sql: ${TABLE}.prospects_organization_name ;;
+    group_label: "Prospects"
+    description: "Record public unique id"
+  }
+
+  dimension: prospects_contact_name {
+    type: string
+    sql: ${TABLE}.prospects_contact_name ;;
+    group_label: "Prospects"
+    description: "Contact name of the prospect"
+  }
+
+  dimension: prospects_owned_by_peo_specialist {
+    type: yesno
+    sql: ${TABLE}.prospects_owned_by_peo_specialist ;;
+    group_label: "Prospects"
+    description: "Flag to indicate if the PEO specialist have ownership of the prospect onboarding"
+  }
+
+  dimension: prospects_deel_profile_id {
+    type: number
+    sql: ${TABLE}.prospects_deel_profile_id ;;
+    group_label: "Prospects"
+    description: "Profile ID of the prospect"
+  }
+
+  dimension: prospects_organization_id {
+    type: number
+    sql: ${TABLE}.prospects_organization_id ;;
+    group_label: "Prospects"
+    description: "Organization ID of the prospect"
+  }
+
+  dimension: prospects_services {
+    type: string
+    sql: ${TABLE}.prospects_services ;;
+    group_label: "Prospects"
+    description: "Services included in the prospect"
+  }
+
+  dimension: prospects_has_epli_insurance {
+    type: yesno
+    sql: ${TABLE}.prospects_has_epli_insurance ;;
+    group_label: "Prospects"
+    description: "Flag to indicate of prospect has EPLI insurance"
+  }
+
+  dimension_group: prospects_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_created_at ;;
+    group_label: "Prospects Created at"
+    label: ""
+    description: "Creation timestamp of the prospect"
+  }
+
+  dimension_group: prospects_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_updated_at ;;
+    group_label: "Prospects Updated at"
+    label: ""
+    description: "Last Update timestamps of the prospect"
+  }
+
+  dimension: prospects_current_status {
+    type: string
+    sql: ${TABLE}.prospects_current_status ;;
+    group_label: "Prospects"
+    description: "Current status of the prospect"
+  }
+
+  dimension_group: prospects_risk_under_writing_submitted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_risk_under_writing_submitted_at ;;
+    group_label: "Prospects Risk underwriting submitted at"
+    label: ""
+    description: "Timestamp when Risk under writing is submitted"
+  }
+
+  dimension_group: prospects_risk_underwriting_started_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_risk_underwriting_started_at ;;
+    group_label: "Prospects Risk underwriting started at"
+    label: ""
+    description: "Timestamp when Risk underwriting is started"
+  }
+
+  dimension_group: prospects_ghq_submitted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_ghq_submitted_at ;;
+    group_label: "Prospects GHQ submitted at"
+    label: ""
+    description: "GHQ Submitted timestamp"
+  }
+
+  dimension_group: prospects_ghq_started_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_ghq_started_at ;;
+    group_label: "Prospects GHQ started at"
+    label: ""
+    description: "GHQ Updated timestamp"
+  }
+
+  dimension_group: prospects_services_selected_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_services_selected_at ;;
+    group_label: "Prospects Services selected at"
+    label: ""
+    description: "Services selected timestamp"
+  }
+
+  dimension_group: prospects_entity_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_entity_created_at ;;
+    group_label: "Prospects Entity created at"
+    label: ""
+    description: "Entity created timestamp"
+  }
+
+  dimension_group: prospects_profile_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prospects_profile_created_at ;;
+    group_label: "Prospects Profile created at"
+    label: ""
+    description: "Profile created timestamp"
+  }
+  dimension: termination_reason {
+    type: string
+    group_label: "Termination details"
+    description: "Reason of the employee termination"
+    sql: ${TABLE}.termination_reason ;;
+  }
+
+  dimension: termination_type {
+    type: string
+    group_label: "Termination details"
+    description: "Type of the termination"
+    sql: ${TABLE}.termination_type ;;
+  }
+
+  dimension: termination_status {
+    type: string
+    group_label: "Termination details"
+    description: "Status of the termination"
+    sql: ${TABLE}.termination_status ;;
+  }
+
+  dimension: termination_eligible_for_rehire {
+    type: string
+    group_label: "Termination details"
+    description: "The flag to indicate if the employee is eligible for rehire"
+    sql: ${TABLE}.termination_eligible_for_rehire ;;
+  }
+
+  dimension: termination_eligible_for_rehire_reason {
+    type: string
+    group_label: "Termination details"
+    description: "The reason why the option eligible for rehire was selected"
+    sql: ${TABLE}.termination_eligible_for_rehire_reason ;;
+  }
+
+  dimension: termination_has_informed_employee {
+    type: yesno
+    group_label: "Termination details"
+    description: "Flag indicating if employee has been informed of termination"
+    sql: ${TABLE}.termination_has_informed_employee ;;
+  }
+
+  dimension: termination_is_sensitive {
+    type: yesno
+    group_label: "Termination details"
+    description: "Flag indiciating if termination contains sensitive details"
+    sql: ${TABLE}.termination_is_sensitive ;;
+  }
+
+  dimension: termination_desired_contract_end_date {
+    type: date
+    group_label: "Termination details"
+    description: "Date of the desire end contract"
+    sql: ${TABLE}.termination_desired_contract_end_date ;;
+  }
+  
+  dimension: previous_address {
+    type: string
+    group_label: "Employee details"
+    description: "Previous address of contract"
+    sql: ${TABLE}.previous_address ;;
+  }
+
+  dimension_group: address_updated_at {
+    type: time
+    group_label: "Employee details"
+    description: "Timestamp when address was updated to its current value"
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.address_updated_at ;;
+  }
+
+  dimension_group: termination_created_at {
+    label: ""
+    type: time
+    timeframes: [
+      time,
+      date,
+      month,
+      week,
+      week_of_year,
+      day_of_week
+    ]
+    group_label: "Termination Created at"
+    description: "Timestamp when PEO Termination was created"
+    sql: ${TABLE}.termination_created_at ;;
+  }
+
+  dimension_group: termination_updated_at {
+    label: ""
+    type: time
+    timeframes: [
+      time,
+      date,
+      month,
+      week,
+      week_of_year,
+      day_of_week
+    ]
+    group_label: "Termination Updated at"
+    description: "Timestamp when PEO Termination was updated"
+    sql: ${TABLE}.termination_updated_at ;;
+  }
 #}
 
 }

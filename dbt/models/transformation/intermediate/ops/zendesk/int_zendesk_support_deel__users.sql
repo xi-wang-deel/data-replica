@@ -1,0 +1,122 @@
+--int_zendesk_support_deel__users.sql
+
+{{ config(
+    materialized = 'table',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
+) }}
+
+with zd_users as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__users') }}
+),
+
+group_members as (
+    select
+        gm.user_id,
+        listagg(distinct gm.group_id, ', ') within group (order by gm.group_id) as group_ids,
+        listagg(distinct g.name, ', ') within group (order by g.name) as group_names,
+        listagg(distinct g.group_category, ', ') within group (order by g.group_category) as group_categories
+    from
+        {{ ref('stg_zendesk_support_deel__groups_members') }} as gm
+        left join {{ ref('stg_zendesk_support_deel__groups') }} as g
+            on gm.group_id = g.group_id
+    group by 1
+),
+
+zd_email_admin_data as (
+    select
+        u.user_id,
+        listagg(distinct p.profile_type, ', ') within group (order by p.profile_type) as profile_type,
+        max(iff(pt.tag_name = 'vip eor', true, false)) as is_profile_tagged_in_admin_as_vip_eor,
+        max(org.organization_id) as profile_organization_id,
+        listagg(distinct org.name, ', ') within group (order by org.name) as organization_name,
+        min(eor.start_date) as employee_start_date,
+        min(p.is_employee) as is_employee
+    from
+        zd_users as u
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on lower(u.email) = lower(p.email)
+        left join {{ ref('product_admin_tags') }} as pt
+            on p.profile_id = pt.profile_id
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on p.last_organization_id = org.organization_id
+        left join {{ ref('base_eor_contracts') }} as eor
+            on p.profile_id = eor.employee_profile_id
+    where
+        p.profile_type not in ('icp')
+        and p.kyc not in ('suspected', 'rejected')
+    group by 1
+)
+
+select
+
+    -- IDs
+    u.user_id,
+    u.custom_role_id,
+    u.external_id,
+    u.locale_id,
+    u.organization_id,
+    ad.profile_organization_id,
+
+    -- Strings
+    u.name,
+    u.alias,
+    u.authenticity_token,
+    u.details,
+    u.email,
+    u.standarized_deel_email,
+    u.locale,
+    u.notes,
+    u.phone,
+    u.remote_photo_url,
+    u.role,
+    u.signature,
+    u.ticket_restriction,
+    u.time_zone,
+    u.iana_time_zone,
+    u.url,
+    u.support_team_lead,
+    u.pod_affiliation,
+    iff(ad.is_employee = true and ad.profile_type like '%contractor%', replace(ad.profile_type, 'contractor', 'eor_employee'), ad.profile_type)
+        as profile_type,
+    ad.is_profile_tagged_in_admin_as_vip_eor,
+    ad.organization_name,
+    g.group_names,
+    g.group_categories,
+    g.group_ids,
+
+    -- Numerics
+    u.user_age,
+
+    -- Booleans
+    u.is_active,
+    u.is_chat_only,
+    u.is_suspended,
+    u.is_moderator,
+    u.has_only_private_comments,
+    u.is_restricted_agent,
+    u.is_shared,
+    u.is_shared_agent,
+    u.has_two_factor_auth_enabled,
+    u.is_verified,
+
+    -- Dates
+    u.agent_cohort,
+    u.agent_cohort_starting_flag,
+    ad.employee_start_date,
+
+    -- Timestamps
+    u.created_at,
+    u.last_login_at,
+    u.updated_at
+
+    -- Semi-structured data
+
+
+from
+    zd_users as u
+    left join zd_email_admin_data as ad
+        on u.user_id = ad.user_id
+    left join group_members as g
+        on u.user_id = g.user_id

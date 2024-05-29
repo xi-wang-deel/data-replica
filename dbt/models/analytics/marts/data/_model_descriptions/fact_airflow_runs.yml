@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: fact_airflow_runs
+    description: |
+      Data Owner: Analytics Engineering Team
+              
+      Model Description: This model will output a row per dag run and error message. We can utilize this table to role up daily metrics per dag run.
+    columns:
+      - name: unique_key
+        description: ""
+        test:
+          - unique
+          - not_null

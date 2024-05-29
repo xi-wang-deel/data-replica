@@ -40,6 +40,12 @@ with final as (
         loss_detail_c as loss_detail,
         competitor_detail_c as competitor_detail,
         closed_lost_competitor_list_c as competitor,
+        split_part(split_part(ai_notes_c, '*Close Lost Reason Category:* ', 2), '*', 1) as ai_notes_closed_lost_reason_category,
+        split_part(split_part(ai_notes_c, '*Close Lost Summary:*', 2), '*', 1) as ai_notes_closed_lost_summary,
+        split_part(split_part(ai_notes_c, '*Competitor:*', 2), '*', 1) as ai_notes_competitor,
+        split_part(split_part(ai_notes_c, '*Pricing Specifics:* ', 2), '*', 1) as ai_notes_pricing_specifics,
+        split_part(split_part(ai_notes_c, '*Prospects Pain Points:*', 2), '*', 1) as ai_notes_prospects_pain_points,
+        split_part(split_part(ai_notes_c, '*Existing Systems:*', 2), '*', 1) as ai_notes_existing_systems,
         lead_source_category_v_2_c as opportunity_lead_source_category,
         case
             when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c != 'Inbound-Deel-Website'
@@ -57,6 +63,7 @@ with final as (
         missing_product_features_c as missing_product_features,
         missing_product_features_detail_c as missing_product_features_detail,
         deal_room_status_c as deal_room_status,
+        sale_type_c as payspace_sale_type,
 
         -- Booleans
         is_won,
@@ -74,7 +81,8 @@ with final as (
         created_date as opportunity_created_at,
         first_demo_date_c as first_demo_date,
         sales_qualified_date_c as sales_qualified_date,
-        close_date as opportunity_close_date
+        close_date as opportunity_close_date,
+        qualified_meeting_date_c as qualified_meeting_date
 
     from -- raw.salesforce.opportunity
         {{ source('salesforce', 'opportunity') }}

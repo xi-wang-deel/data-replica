@@ -50,8 +50,8 @@ mvfglobal as (
     select * from {{ ref('int_paid_platforms_mvfglobal') }}
 ),
 
-mountain as (
-    select * from {{ ref('int_paid_platforms_mountain') }}
+stackadapt as (
+    select * from {{ ref('int_paid_platforms_stackadapt') }}
 ),
 
 unioned as (
@@ -77,7 +77,7 @@ unioned as (
     union all
     select * from mvfglobal
     union all
-    select * from mountain
+    select * from stackadapt
 ),
 
 aggregated as (

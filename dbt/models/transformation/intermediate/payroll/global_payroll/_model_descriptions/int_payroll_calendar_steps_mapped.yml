@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: int_payroll_calendar_steps_mapped
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: GP
+
+      This model is for storing joined payroll event steps and payroll calendar data.
+
+    columns:
+      - name: payroll_event_id
+        tests:
+          - not_null
+          - unique
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment_payroll_calendar__updated_at") }}
+
+      - name: first_payslip_published_at
+        description: |
+          {{ doc("int_payroll_calendar_first_payslip_published_at") }}
+
+      - name: last_payslip_published_at
+        description: |
+          {{ doc("int_payroll_calendar_last_payslip_published_at") }}
+
+      - name: is_liability_payment_uploaded
+        description: |
+          {{ doc("int_payroll_calendar_is_liability_payment_uploaded") }}
+
+      - name: is_salary_payment_uploaded
+        description: |
+          {{ doc("int_payroll_calendar_is_salary_payment_uploaded") }}
+
+      - name: is_gl_report_uploaded
+        description: |
+          {{ doc("int_payroll_calendar_is_gl_report_uploaded") }}
+
+      - name: is_liabilities_report_uploaded
+        description: |
+          {{ doc("int_payroll_calendar_is_liabilities_report_uploaded") }}
+
+      - name: is_g2n_report_uploaded
+        description: |
+          {{ doc("int_payroll_calendar_is_g2n_report_uploaded") }}
+
+      - name: expected_payroll_submission_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_submission_date") }}
+
+      - name: expected_payroll_publishing_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_processing_date") }}
+
+      - name: expected_payroll_approval_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_approval_date") }}
+
+      - name: expected_payroll_funding_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_funding_date") }}
+
+      - name: expected_payment_receipt_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payment_receipt_date") }}
+
+      - name: expected_payslips_published_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payslips_published_date") }}
+
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("int_payroll_event_first_payroll_submitted_at") }}
+
+      - name: last_payroll_submitted_at
+        description: |
+          {{ doc("int_payroll_event_last_payroll_submitted_at") }}
+
+      - name: first_payroll_prm_uploaded_at
+        description: |
+          {{ doc("int_payroll_event_first_payroll_prm_uploaded_at") }}
+
+      - name: last_payroll_prm_uploaded_at
+        description: |
+          {{ doc("int_payroll_event_last_payroll_prm_uploaded_at") }}
+
+      - name: first_payroll_published_at
+        description: |
+          {{ doc("int_payroll_event_first_payroll_published_at") }}
+
+      - name: last_payroll_published_at
+        description: |
+          {{ doc("int_payroll_event_last_payroll_published_at") }}
+
+      - name: first_payroll_approved_at
+        description: |
+          {{ doc("int_payroll_event_first_payroll_approved_at") }}
+
+      - name: last_payroll_approved_at
+        description: |
+          {{ doc("int_payroll_event_last_payroll_approved_at") }}

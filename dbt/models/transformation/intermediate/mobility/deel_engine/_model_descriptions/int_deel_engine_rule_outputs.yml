@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: int_deel_engine_rule_outputs
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      This intermediate models joins outputs staging models
+
+    columns:
+      - name: rule_output_id
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__rule_output_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: definition_id
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__definition_id") }}
+
+      - name: rule_id
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__rule_id") }}
+
+      - name: type_id
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__type_id") }}
+
+      - name: is_currency
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__is_currency") }}
+
+      - name: is_overridable
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__is_overridable") }}
+
+      - name: is_required
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__is_required") }}
+
+      - name: rule_output_definition_label
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__rule_output_definition_label") }}
+
+      - name: rule_output_definition_name
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__rule_output_definition_name") }}
+
+      - name: rule_output_value
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__rule_output_value") }}
+
+      - name: rule_output_created_at
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__rule_output_created_at") }}
+
+      - name: rule_output_updated_at
+        description: |
+          {{ doc("int_deel_engine_rule_outputs__rule_output_updated_at") }}

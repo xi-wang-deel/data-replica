@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: deel_mobility_visa_immigration_assessments
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing enriched visa immigration assessment information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: applicant_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__applicant_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments_company_id") }}
+
+      - name: agent_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__agent_id") }}
+
+      - name: customer_success_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__customer_success_id") }}
+
+      - name: employee_experience_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__employee_experience_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__status") }}
+
+      - name: note
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__note") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__updated_at") }}

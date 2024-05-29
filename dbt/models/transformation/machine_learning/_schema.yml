@@ -151,3 +151,30 @@ models:
       - name: organization_relation
         description: |
           Whether the submitter is a owning the contract ('client') or an employee/contractor ('contractor').
+
+  - name: int_zd_sentiment
+    description: |
+      Data Owner: Julien Denes
+
+      Intermediate model for storing Zendesk tickets IDs with their associated org and inferred sentiment by AI/ML team.
+
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("machine_learning_analytics_deel__ticket_id") }}
+        tests:
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("machine_learning_deel__org_churn_prediction_organization_id") }}
+        tests:
+          - not_null
+
+      - name: ticket_sentiment
+        description: |
+          {{ doc("machine_learning_analytics_deel__ticket_sentiment") }}
+
+      - name: created_at
+        description: |
+          Creation timestamp of the ticket.

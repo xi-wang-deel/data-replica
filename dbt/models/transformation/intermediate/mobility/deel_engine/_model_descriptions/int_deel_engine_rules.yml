@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: int_deel_engine_rules
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+
+      Slack Channel ID: C05BGTUMZ9Q      
+
+      DEV Owner: Deel Engineer and EOR Contract Management Dev
+
+      This intermediate models joins rule staging models
+
+    columns:
+      - name: rule_id
+        description: |
+          {{ doc("stg_deel_engine__rules__rule_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: rule_type_id
+        description: |
+          {{ doc("stg_deel_engine__rule_types__rule_type_id") }}
+
+      - name: last_updated_by_id
+        description: |
+          {{ doc("stg_deel_engine__rules__last_updated_by_id") }}
+
+      - name: rule_name
+        description: |
+          {{ doc("stg_deel_engine__rules__rule_name") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_engine__rules__country_code") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_engine__rules__currency") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_engine__rules__status") }}
+
+      - name: user_types
+        description: |
+          {{ doc("stg_deel_engine__rules__user_types") }}
+
+      - name: region_codes
+        description: |
+          {{ doc("stg_deel_engine__rules__region_codes") }}
+
+      - name: notes
+        description: |
+          {{ doc("stg_deel_engine__rules__notes") }}
+
+      - name: rule_type
+        description: |
+          {{ doc("stg_deel_engine__rule_types__rule_type") }}
+
+      - name: code
+        description: |
+          {{ doc("stg_deel_engine__rule_types__code") }}

@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: fact_revenues_history
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None  
+
+      Model Description: This is an append only table, which we utilize to store historical revenue record each week. We print all records to this model, so that we have the ability to look back in time to what we had records on a given month in history. The timestamp that the revenue record was inserted can be found under inserted_at.

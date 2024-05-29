@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: onboarding_kyc_status
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Table description: This table captures the onboarding kyc status of each contractor
+
+    columns:
+      - name: signup_profile_id
+        description: |
+          {{ doc("onboarding_kyc_status__signup_profile_id") }}
+
+      - name: verification_profile_id
+        description: |
+          {{ doc("onboarding_kyc_status__verification_profile_id") }}
+
+      - name: filter_30_days
+        description: |
+          {{ doc("onboarding_kyc_status__filter_30_days") }}
+
+      - name: final_kyc_status
+        description: |
+          {{ doc("onboarding_kyc_status__final_kyc_status") }}
+
+      - name: final_manual_verification_status
+        description: |
+          {{ doc("onboarding_kyc_status__final_manual_verification_status") }}
+
+      - name: final_veriff_status
+        description: |
+          {{ doc("onboarding_kyc_status__final_veriff_status") }}
+
+      - name: manual_verification_status
+        description: |
+          {{ doc("onboarding_kyc_status__manual_verification_status") }}
+
+      - name: manual_verification_time_from_signup
+        description: |
+          {{ doc("onboarding_kyc_status__manual_verification_time_from_signup") }}
+
+      - name: pending_verification_time_from_signup
+        description: |
+          {{ doc("onboarding_kyc_status__pending_verification_time_from_signup") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("onboarding_kyc_status__profile_type") }}
+
+      - name: signup_completed_timestamp
+        description: |
+          {{ doc("onboarding_kyc_status__signup_completed_timestamp") }}
+
+      - name: veriff_screening_status
+        description: |
+          {{ doc("onboarding_kyc_status__veriff_screening_status") }}
+
+      - name: veriff_verification_time_from_signup
+        description: |
+          {{ doc("onboarding_kyc_status__veriff_verification_time_from_signup") }}
+
+      - name: manual_verification_screening_at
+        description: |
+          {{ doc("onboarding_kyc_status__manual_verification_screening_at") }}
+
+      - name: veriff_screening_screening_at
+        description: |
+          {{ doc("onboarding_kyc_status__veriff_screening_screening_at") }}

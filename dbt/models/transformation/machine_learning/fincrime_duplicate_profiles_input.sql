@@ -52,11 +52,11 @@ all_withdraw_methods as (
 
 contract_info as (
     select
-        contractor_profile_id as profile_id,
+        worker_profile_id as profile_id,
         count(case when status = 'in_progress' then 0 end) > 0 as has_active_contract
     from {{ ref('int_contracts') }}
-    where contractor_profile_id > 0
-    group by contractor_profile_id
+    where worker_profile_id > 0
+    group by worker_profile_id
 
     union
 

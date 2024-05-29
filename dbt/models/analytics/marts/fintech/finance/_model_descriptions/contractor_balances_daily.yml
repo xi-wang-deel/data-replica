@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: contractor_balances_daily
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Mart table for tracking contractor balances daily. Each row is the contractors end of day balance
+
+    columns:
+      - name: contractor_balances_daily_id
+        description: |
+          {{ doc("contractor_balances_daily__contractor_balances_daily_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("contractor_balances_daily__profile_id") }}
+
+      - name: admin_link_to_profile
+        description: |
+          {{ doc("contractor_balances__admin_link_to_profile") }}
+
+      - name: count_balance_days_type
+        description: |
+          {{ doc("contractor_balances__count_balance_days_type") }}
+
+      - name: last_initial_withdrawal_currency
+        description: |
+          {{ doc("contractor_balances_daily__last_initial_withdrawal_currency") }}
+
+      - name: balance_eod_usd
+        description: |
+          {{ doc("contractor_balances_daily__balance_eod_usd") }}
+
+      - name: is_last_day_month
+        description: |
+          {{ doc("contractor_balances_daily__is_last_day_month") }}
+
+      - name: is_deel_internal
+        description: |
+          {{ doc("contractor_balances__is_deel_internal") }}
+
+      - name: count_positives_balance_days
+        description: |
+          {{ doc("contractor_balances_daily__count_positives_balance_days") }}
+
+      - name: count_negative_balance_days
+        description: |
+          {{ doc("contractor_balances_daily__count_negative_balance_days") }}
+
+      - name: balance_date
+        description: |
+          {{ doc("contractor_balances_daily__balance_date") }}

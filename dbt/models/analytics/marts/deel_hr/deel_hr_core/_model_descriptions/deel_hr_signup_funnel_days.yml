@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: deel_hr_signup_funnel_days
+    description: |
+      Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      Table used by Deel HR product team to understand when specific organizations completed each step of funnel.

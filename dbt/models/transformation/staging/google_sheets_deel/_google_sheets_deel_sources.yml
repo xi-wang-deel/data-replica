@@ -28,3 +28,6 @@ sources:
       - name: data_zendesk_manual_mappings_repository_core_ops_programs
       - name: data_jira_manual_mappings_repository_customfields
       - name: horseman_subregion_sqo_targets
+      - name: revenue_streams
+      - name: map_marketing_campaign_category_primary_product
+      - name: map_sales_product_code_primary_product

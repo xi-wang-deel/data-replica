@@ -104,6 +104,27 @@
     description: "Customer freetext feedback"
   }
 
+  dimension: csat_answer1 {
+    group_label: "CSAT"
+    type: string
+    sql: ${TABLE}.csat_answer1 ;;
+    description: "Enduser First Question Answer"
+  }
+
+  dimension: csat_answer2 {
+    group_label: "CSAT"
+    type: string
+    sql: ${TABLE}.csat_answer2 ;;
+    description: "Enduser Second Question Answer"
+  }
+
+  dimension: csat_additional_feedback {
+    group_label: "CSAT"
+    type: string
+    sql: ${TABLE}.csat_additional_feedback ;;
+    description: "Enduser Freetext Additional Feeddbackr"
+  }
+
   dimension: l2_csat_follow_up_answer {
     group_label: "L2 CSAT"
     type: string
@@ -134,7 +155,7 @@
 
   dimension: l1_csat_score {
     group_label: "L1 CSAT"
-    type: string
+    type: number
     sql: ${TABLE}.l1_csat_score ;;
     description: "Customers' L1 csat score (1 to 5)"
   }
@@ -158,6 +179,22 @@
  #  sql: ${TABLE}.is_negative_csat ;;
  #  description: "Field in the Zendesk Ticket that indicates if the csat is still negative or was reverted afterwards"
  #}
+
+  dimension: is_dsat_remediated_in_followup {
+    group_label: "L1 CSAT"
+    label: "Is DSAT Remediated in Follow up?"
+    type: yesno
+    sql: ${TABLE}.is_dsat_remediated_in_followup ;;
+    description: "Flag to indicate tickets where the DSAT was remediated in a following interaction and the enduser gave a new score of 4 or 5"
+  }
+
+  dimension: is_successfull_dsat_followup_remediation {
+    group_label: "L1 CSAT"
+    label: "Is a Successful DSAT Follow up Remediation?"
+    type: yesno
+    sql: ${TABLE}.is_successfull_dsat_followup_remediation ;;
+    description: "Flag to indicate tickets that are a  remediation for a previous DSAT and now the enduser gave a new score of 4 or 5"
+  }
 
   dimension_group: l1_csat_agent_cohort {
     type: time

@@ -4,28 +4,42 @@
 {% macro compare_models(database, schema, model, dev_model, pk, exclude_columns=[], renamed_columns={}) %}
 
 
-    --this section is for testing the renamed column argument
-    ----create a case statement to add in the column comparison where replace values with aliases values.
-    ----line 52 - 54 introduces this usage in the column comparison
+    /* This section is for cleaning the renamed_columns argument.
+       In the case that there is a column exclusion in the source table, we will exclude the renamed column as well.
+       After the list is refined, we create our case statements to alias */
+
+    {%- set renamed_columns_cleaned = {} -%}
+    {%- for key, value in renamed_columns.items() %}
+        {%- if key not in exclude_columns -%}
+            {%- set _ = renamed_columns_cleaned.update({key: value}) -%}
+        {%- endif -%}
+    {%- endfor -%}
+
+    {%- set exclude_columns_cleaned = exclude_columns.copy() -%}
+    {%- for key, value in renamed_columns.items() %}
+        {%- if key in exclude_columns -%}
+            {%- do exclude_columns_cleaned.append(value) -%}
+        {%- endif -%}
+    {%- endfor -%}
+
     {% set renamed_column_names_case = [] %}
-    {% for key, value in renamed_columns.items() %}
-        {% set renamed_case = 'when column_name = ' ~ "'" ~ (key | upper) ~ "'" ~ ' then ' ~ "'" ~ (renamed_columns[key] | upper) ~ "'" %}
+    {% for key, value in renamed_columns_cleaned.items() %}
+        {% set renamed_case = 'when column_name = ' ~ "'" ~ (key | upper) ~ "'" ~ ' then ' ~ "'" ~ (renamed_columns_cleaned[key] | upper) ~ "'" %}
         {% do renamed_column_names_case.append(renamed_case) %}
     {% endfor %}
     {% set test_case = renamed_column_names_case|join(' ') %}
-    ------------------------------------------------------------
 
+    /* Set production relation (ground truth)
+       Set development relation (refactored/modified)
+       Standardize table naming convention */
 
-    -- Set production relation (ground truth)
     {%- set original_relation = adapter.get_relation(
           database = database,
           schema = schema,
           identifier = model) -%}
 
-    -- Set development relation (refactored/modified)
     {% set tested_relation = ref(dev_model) %}
 
-    -- Standardize table names:
     {% set original_table_name = (original_relation.database | upper) ~ '.' ~ (original_relation.schema | upper) ~ '.' ~ (original_relation.identifier | upper) %}
     {% set tested_table_name = (tested_relation.database | upper) ~ '.' ~ (tested_relation.schema | upper) ~ '.' ~ (tested_relation.identifier | upper) %}
 
@@ -38,7 +52,7 @@
           true
         ) }}
 
-    -- Compare columns of the models if they are the same or not
+    /* Compare columns of the models if they are the same or not */
     {{ log('\n\nColumn comparison of the models:\n', true) }}
 
     {% set column_comparison_sql %}
@@ -47,7 +61,7 @@
                 table_catalog as table_catalog_old,
                 table_schema as table_schema_old,
                 column_name as column_name_old,
-                {% if renamed_columns|length > 0 %} -- add if statements to handle cases when we have aliased columns
+                {% if renamed_columns_cleaned|length > 0 %} -- add if statements to handle cases when we have aliased columns
                     case {{ test_case }} else column_name end as column_name_old_aliased,
                 {% endif %}
                 ordinal_position as ordinal_position_old,
@@ -55,8 +69,8 @@
             from {{ original_relation.database }}.information_schema.columns
             where true
                 and table_name ilike '{{ original_relation.identifier }}'
-                {% if exclude_columns|length > 0 %}
-                    and column_name not in ({% for col in exclude_columns %}'{{ col }}'{{ ", " if not loop.last else "" }}{% endfor %})
+                {% if exclude_columns_cleaned|length > 0 %}
+                    and lower(column_name) not in ({% for col in exclude_columns_cleaned %}'{{ col }}'{{ ", " if not loop.last else "" }}{% endfor %})
                 {% endif %}
         ),
 
@@ -71,8 +85,8 @@
             from {{ tested_relation.database }}.information_schema.columns
             where true
                 and table_name ilike '{{ tested_relation.identifier }}'
-                {% if exclude_columns|length > 0 %}
-                    and column_name not in ({% for col in exclude_columns %}'{{ col }}'{{ ", " if not loop.last else "" }}{% endfor %})
+                {% if exclude_columns_cleaned|length > 0 %}
+                    and lower(column_name) not in ({% for col in exclude_columns_cleaned %}'{{ col }}'{{ ", " if not loop.last else "" }}{% endfor %})
                 {% endif %}
         ),
 
@@ -82,7 +96,7 @@
                 new_table.*
             from old_table
             full outer join new_table
-                {% if renamed_columns|length > 0 %}  -- add if statements to handle cases when we have aliased columns
+                {% if renamed_columns_cleaned|length > 0 %}  -- add if statements to handle cases when we have aliased columns
                     on old_table.column_name_old_aliased = new_table.column_name_new
                 {% else %}
                     on old_table.column_name_old = new_table.column_name_new
@@ -94,10 +108,10 @@
             case
                 when column_name_new is null and column_name_old is not null then 'Removed'
                 when column_name_new is not null and column_name_old is null then 'Added'
-                {% if renamed_columns|length > 0 %}  -- add if statements to handle cases when we have aliased columns
+                {% if renamed_columns_cleaned|length > 0 %}  -- add if statements to handle cases when we have aliased columns
                     when column_name_new = column_name_old_aliased and column_name_new != column_name_old then 'Renamed'
                 {% endif %}
-                -- likely need to add something around treating renamed columns with different types...
+                -- Todo: likely need to add something around treating renamed columns with different types...
                 when column_name_new = column_name_old and data_type_new != data_type_old then 'Same name (but data type changed)'
                 else 'Same'
             end as column_name_status,
@@ -111,9 +125,10 @@
 
     {% do query_results.print_table(max_rows = none, max_columns = none, max_column_width = 100) %}
 
-    ------------------------------------------------------------------------------------------
-    -- We need a list of matching columns with their data types, however we also want to know which columns do not match to warn that they are not tested
-    -- The macro should iterate through them to list out all of them
+
+
+    /* We need a list of matching columns with their data types, however we also want to know which columns do not match to warn that they are not tested
+       The macro should iterate through them to list out all of them */
 
     {% set column_name_lister_sql %}
         with old_table as (
@@ -126,8 +141,8 @@
             from {{ original_relation.database }}.information_schema.columns
             where true
                 and table_name ilike '{{ original_relation.identifier }}'
-                {% if exclude_columns|length > 0 %}
-                    and column_name not in ({% for col in exclude_columns %}'{{ col }}'{{ ", " if not loop.last else "" }}{% endfor %})
+                {% if exclude_columns_cleaned|length > 0 %}
+                    and lower(column_name) not in ({% for col in exclude_columns_cleaned %}'{{ col }}'{{ ", " if not loop.last else "" }}{% endfor %})
                 {% endif %}
         ),
 
@@ -137,10 +152,10 @@
                 table_schema as table_schema_new,
                 column_name as column_name_new,
 
-                            {% if renamed_columns|length > 0 %} -- add a section to output the aliased names from the renamed dictionary (used later in status column)
+                            {% if renamed_columns_cleaned|length > 0 %} -- add a section to output the aliased names from the renamed dictionary (used later in status column)
                                 {% set aliased_case_list = [] %}
-                                {% for key, value in renamed_columns.items() %}
-                                        {% set aliased_case_item = 'when column_name = ' ~ "'" ~ (renamed_columns[key] | upper) ~ "'" ~ ' then ' ~ "'" ~ (key | upper) ~ "'" %}
+                                {% for key, value in renamed_columns_cleaned.items() %}
+                                        {% set aliased_case_item = 'when column_name = ' ~ "'" ~ (renamed_columns_cleaned[key] | upper) ~ "'" ~ ' then ' ~ "'" ~ (key | upper) ~ "'" %}
                                         {% do aliased_case_list.append(aliased_case_item) %}
                                 {% endfor %}
                                 {% set aliased_case = aliased_case_list|join(' ') %}
@@ -155,8 +170,8 @@
             from {{ tested_relation.database }}.information_schema.columns
             where true
                 and table_name ilike '{{ tested_relation.identifier }}'
-                {% if exclude_columns|length > 0 %}
-                    and column_name not in ({% for col in exclude_columns %}'{{ col }}'{{ ", " if not loop.last else "" }}{% endfor %})
+                {% if exclude_columns_cleaned|length > 0 %}
+                    and lower(column_name) not in ({% for col in exclude_columns_cleaned %}'{{ col }}'{{ ", " if not loop.last else "" }}{% endfor %})
                 {% endif %}
         ),
 
@@ -192,41 +207,40 @@
 
     {% set column_names_with_data_types = run_query(column_name_lister_sql) %}
 
-    ------------------------------------------------------------------------------------------
-    -- Generate the list of the column names
-    -- We'll be able to realias renamed columns here, or treat FLOATs differently than the rest
+
+    /* Generate the list of the column names
+       We'll be able to alias renamed columns here, or treat FLOATs differently than the rest
+
+       - chose not to add aliasing in this section as we join the column into a single string in the select statement
+       - appending the aliases fields seems easier in this current format (line 199 - 201 / 207 - 209) */
 
     {% set matching_column_names = [] %}
-    -- chose not to add aliasing in this section as we join the column into a single string in the select statement
-        -- appending the aliases fields seems easier in this current format (line 199 - 201 / 207 - 209)
 
     {% for row in column_names_with_data_types.rows %}
         {% if row[2] == 'match_and_tested' %}
             {% set column_name = row[0] %}
-            {% if column_name not in exclude_columns %}
+            {% if (column_name | lower) not in exclude_columns_cleaned %}
                 {% do matching_column_names.append(column_name) %}
             {% endif %}
         {% endif %}
     {% endfor %}
 
-    {% set tested_column_names = [] %}
-    -- create an array of columns that were matching and tested due to alias change - this is the numerator for the warning percentage
+    {% set tested_column_names = [] %} -- create an array of columns that were matching and tested due to alias change - this is the numerator for the warning percentage
     {% for row in column_names_with_data_types.rows %}
         {% if row[2] == 'tested' or row[2] == 'match_and_tested' %}
             {% set column_name = row[0] %}
-            {% if column_name not in exclude_columns %}
+            {% if (column_name | lower) not in exclude_columns_cleaned %}
                 {% do tested_column_names.append(column_name) %}
             {% endif %}
         {% endif %}
     {% endfor %}
 
-    {% set non_tested_column_names = [] %}
-    -- grab non matching columns to warn user around columns not tested
+    {% set non_tested_column_names = [] %} -- grab non matching columns to warn user around columns not tested
 
     {% for row in column_names_with_data_types.rows %}
         {% if row[2] == 'skipped' %}
             {% set column_name = row[0] %}
-            {% if column_name not in exclude_columns %}
+            {% if (column_name | lower) not in exclude_columns_cleaned %}
                 {% do non_tested_column_names.append(column_name) %}
             {% endif %}
         {% endif %}
@@ -242,14 +256,14 @@
         {{ log('\n\n\033[32m[SUCCESS]\033[0m ALL columns are tested.\n', true) }}
     {% endif %}
 
-    ------------------------------------------------------------------------------------------
-    -- Generate queries to compare records for exact match by set operations
+
+    /* Generate queries to compare records for exact match by set operations */
 
     {% set compare_records_sql %}
         with old_table as (
             select
-                {{ matching_column_names | join(', ') }} -- append renamed columns as orginal version
-                {% for key, value in renamed_columns.items() %}
+                {{ matching_column_names | join(', ') }} -- append renamed columns as original version
+                {% for key, value in renamed_columns_cleaned.items() %}
                    , {{ key }}
                 {% endfor %}
             from {{ original_relation }}
@@ -257,8 +271,8 @@
         new_table as (
             select
                 {{ matching_column_names | join(', ') }}
-                {% for key, value in renamed_columns.items() %}
-                   , {{ renamed_columns[key] }} as {{ key }}
+                {% for key, value in renamed_columns_cleaned.items() %}
+                   , {{ renamed_columns_cleaned[key] }} as {{ key }}
                 {% endfor %}
             from {{ tested_relation }}
         ),
@@ -298,31 +312,26 @@
 
     {% set full_table_comparison_results = run_query(compare_records_sql) %}
 
-    {{ log('\n\nRow-level comparison on entire table:\n', true) }}
+    {{ log('\n\nRow-level comparison on entire table:\n', true) }} -- Check if there is a full match between the models
     {% do full_table_comparison_results.print_table(max_rows = none, max_columns = none) %}
     {{ log("", true) }}
 
-    ------------------------------------------------------------------------------------------
-    -- Check if there is a full match between the models
 
-    -- Compact setting by slicing
-
-    ------------------------------------------------------------------------------------------
-    -- Find out which fields are responsible for the difference
-    -- Loop through all the columns with the PK to find violating fields
+    /* Find out which fields are responsible for the difference
+       Loop through all the columns with the PK to find violating fields */
 
     {% set looping_matching_column_names = [] %} -- create a new matching columns set where we also append the renamed original columns
 
     {% for row in column_names_with_data_types.rows %}
         {% if row[2] == 'match_and_tested' %}
             {% set column_name = row[0] %}
-            {% if column_name not in exclude_columns %}
+            {% if (column_name | lower) not in exclude_columns_cleaned %}
                 {% do looping_matching_column_names.append(column_name) %}
             {% endif %}
             {% endif %}
     {% endfor %}
-    {% if renamed_columns|length > 0 %} -- add in the renamed columns as original format
-        {% for key, value in renamed_columns.items() %}
+    {% if renamed_columns_cleaned|length > 0 %} -- add in the renamed columns as original format
+        {% for key, value in renamed_columns_cleaned.items() %}
             {% do looping_matching_column_names.append(key | upper) %}
         {% endfor %}
     {% endif %}
@@ -348,15 +357,15 @@
                     new_table as (
                         select
                             {{ pk }},
-                            {% if renamed_columns|length > 0 %} -- if there are renamed columns present
-                                {% for key, value in renamed_columns.items() %}
+                            {% if renamed_columns_cleaned|length > 0 %} -- if there are renamed columns present
+                                {% for key, value in renamed_columns_cleaned.items() %}
                                     {% if field == (key | upper) %} -- check if the current field matches a key in renamed columns
-                                        {{ renamed_columns[key] }} as {{ key }} -- if it doesn print the alias
+                                        {{ renamed_columns_cleaned[key] }} as {{ key }} -- if it doesnt print the alias
                                     {% endif %}
                                 {% endfor %}
                             {% endif %}
 
-                            {% if (field | lower) not in renamed_columns.keys() %} -- if the field is not in the renamed columns, print is as is
+                            {% if (field | lower) not in renamed_columns_cleaned.keys() %} -- if the field is not in the renamed columns, print is as is
                                 {{ field }}
                             {% endif %}
                             from {{ tested_relation }}
@@ -416,15 +425,15 @@
                     new_table as (
                             select
                                 {{ pk }},
-                                {% if renamed_columns|length > 0 %}
-                                    {% for key, value in renamed_columns.items() %}
+                                {% if renamed_columns_cleaned|length > 0 %}
+                                    {% for key, value in renamed_columns_cleaned.items() %}
                                         {% if field == (key | upper) %}
-                                            {{ renamed_columns[key] }} as {{ key }}
+                                            {{ renamed_columns_cleaned[key] }} as {{ key }}
                                         {% endif %}
                                     {% endfor %}
                                 {% endif %}
 
-                                {% if (field | lower) not in renamed_columns.keys() %}
+                                {% if (field | lower) not in renamed_columns_cleaned.keys() %}
                                     {{ field }}
                                 {% endif %}
                             from {{ tested_relation }}

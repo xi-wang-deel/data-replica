@@ -227,7 +227,7 @@ Terminal id (from NIUM transaction)
 {% enddocs %}
 
 {% docs stg_deel_cards__transactions__card_issuer_id %}
-For card transactions, identify if issuer is NIUM (1) or airwallex (2)
+For card transactions, identify if issuer is NIUM (1) or Airwallex (2)
 {% enddocs %}
 
 {% docs stg_deel_cards__transactions__transaction_currency %}
@@ -493,6 +493,10 @@ When the record was deleted
 
 {% docs stg_deel_cards__cards___fivetran_synced %}
 When the record was synced in Fivetran
+{% enddocs %}
+
+{% docs stg_deel_cards__cards__card_issuer %}
+Identifies if issuer is NIUM (1) or Airwallex (2)
 {% enddocs %}
 
 

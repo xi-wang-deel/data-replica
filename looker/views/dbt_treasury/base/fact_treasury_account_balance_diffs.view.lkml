@@ -214,6 +214,27 @@ view: fact_treasury_account_balance_diffs {
     description: "treasury management system balance difference"
   }
 
+  dimension: is_eor_gp_account {
+    type: yesno
+    group_label: "Boolean"
+    sql: ${TABLE}.is_eor_gp_account ;;
+    description: "Checks if financial_account product is EOR or GP"
+  }
+
+  dimension: is_eor_gp_account_fundable {
+    type: yesno
+    group_label: "Boolean"
+    sql: ${TABLE}.is_eor_gp_account_fundable ;;
+    description: "Checks if financial_account product is EOR or GP AND if financial account can be funded by TMS"
+  }
+
+  dimension: is_eor_gp_account_funded {
+    type: yesno
+    group_label: "Boolean"
+    sql: ${TABLE}.is_eor_gp_account_funded ;;
+    description: "Checks if financial_account product is EOR or GP AND if financial account can be funded by TMS AND was funded by TMS in the month"
+  }
+
   dimension_group: balance_at {
     type: time
     timeframes: [

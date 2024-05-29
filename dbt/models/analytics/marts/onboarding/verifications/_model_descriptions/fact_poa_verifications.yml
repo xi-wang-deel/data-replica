@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: fact_poa_verifications
+
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: Platform Engineering
+
+      Model Description: This model saves the results of proof of address verification process.
+
+    columns:
+      - name: poa_verification_id
+        description: |
+          {{ doc("fact_poa_verifications__poa_verification_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: profile_id
+        description: |
+          {{ doc("fact_poa_verifications__profile_id") }}
+        tests:
+          - not_null
+
+      - name: status
+        description: |
+          {{ doc("fact_poa_verifications__status") }}
+
+      - name: rejection_reasons
+        description: |
+          {{ doc("fact_poa_verifications__rejection_reasons") }}
+
+      - name: rejection_comment
+        description: |
+          {{ doc("fact_poa_verifications__rejection_comment") }}
+
+      - name: verifier_error
+        description: |
+          {{ doc("fact_poa_verifications__verifier_error") }}
+
+      - name: billing_country
+        description: |
+          {{ doc("fact_poa_verifications__billing_country") }}
+
+      - name: billing_state
+        description: |
+          {{ doc("fact_poa_verifications__billing_state") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_poa_verifications__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_poa_verifications__updated_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("fact_poa_verifications__completed_at") }}
+
+      - name: personal_info
+        description: |
+          {{ doc("fact_poa_verifications__personal_info") }}
+
+      - name: billing_address
+        description: |
+          {{ doc("fact_poa_verifications__billing_address") }}
+
+      - name: created_date_category
+        description: |
+          {{ doc("fact_poa_verifications__created_date_category") }}

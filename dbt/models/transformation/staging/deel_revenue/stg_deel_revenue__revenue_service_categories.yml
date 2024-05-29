@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_revenue__revenue_service_categories
+    description: |
+      Data Owner: Kevyn Borges, GTM Analytics team
+      Slack Channel ID: C04SEHYPA85
+
+      DEV Owner: Cezar Manea, Revenue
+
+      This model is for storing the current records revenue categories.
+
+    columns:
+      - name: revenue_stream_category_id
+        description: |
+          {{ doc("deel_revenue__revenue_stream_category_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: revenue_category
+        description: |
+          {{ doc("deel_revenue__revenue_category") }}
+        tests:
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("deel_revenue__created_at") }}
+        tests:
+          - not_null
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_revenue__updated_at") }}
+        tests:
+          - not_null

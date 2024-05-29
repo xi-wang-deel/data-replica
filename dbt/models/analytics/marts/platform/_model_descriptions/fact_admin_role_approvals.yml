@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: fact_admin_role_approvals
+    description: |
+      Data Owner: Penko Atanaschev, Platform Vertical, Internal Tools team
+      Slack Channel ID: C034Z0KT8BB
+      DEV Owner: Internal tools team - Konstantin Mikhaliukovich
+      This model represents gets all the approvals for requests for access for our Admin tool.
+      Each row is a new approval. This table is linked to the admin_role_requests table.
+
+    columns:
+      - name: admin_role_approval_id
+        description: |
+          {{ doc("stg_deel_public__admin_role_approvals__admin_role_approval_id") }}
+
+      - name: approver_id
+        description: |
+          {{ doc("stg_deel_public__admin_role_approvals__approver_id") }}
+
+      - name: admin_role_request_id
+        description: |
+          {{ doc("stg_deel_public__admin_role_approvals__admin_role_request_id") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_public__admin_role_approvals__approved_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_public__admin_role_approvals__rejected_at") }}

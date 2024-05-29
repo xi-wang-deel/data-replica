@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: int_activation_revenue_contributors
+    description: |
+      Data Owner: Kevyn Borges
+      This model flags the months that each contract contract was a revenue contributor and their activation/deactivation.

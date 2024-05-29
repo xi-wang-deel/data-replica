@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_deel_public__document_signatures
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Dmitry Shamshurin
+
+      This table stores signatures for documents from both client and contractor sides
+
+    columns:
+
+    - name: document_signature_id
+      description: |
+       {{ doc("stg_deel_public__document_signatures__document_signature_id") }}
+      tests:
+        - unique
+        - not_null
+
+    - name: client_signer_profile_id
+      description: |
+        {{ doc("stg_deel_public__document_signatures__client_signer_profile_id") }}
+
+    - name: contractor_signer_profile_id
+      description: |
+        {{ doc("stg_deel_public__document_signatures__contractor_signer_profile_id") }}
+
+    - name: client_job_title
+      description: |
+        {{ doc("stg_deel_public__document_signatures__client_job_title") }}
+
+    - name: client_signature
+      description: |
+        {{ doc("stg_deel_public__document_signatures__client_signature") }}
+
+    - name: contractor_job_title
+      description: |
+        {{ doc("stg_deel_public__document_signatures__contractor_job_title") }}
+
+    - name: contractor_signature
+      description: |
+        {{ doc("stg_deel_public__document_signatures__contractor_signature") }}
+
+    - name: client_signed_at
+      description: |
+        {{ doc("stg_deel_public__document_signatures__client_signed_at") }}
+
+    - name: contractor_signed_at
+      description: |
+        {{ doc("stg_deel_public__document_signatures__contractor_signed_at") }}
+
+    - name: signed_at
+      description: |
+        {{ doc("stg_deel_public__document_signatures__signed_at") }}
+

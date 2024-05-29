@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_organization_invoices_paid_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a daily log of invoices paid by organization at the granularity of date / organization id
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_invoices_paid_daily__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_organization_invoices_paid_daily__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_month_last_day_or_now") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_invoices_paid_daily__organization_id") }}
+
+      - name: business_unit
+        description: 'n/a'
+
+      - name: invoices_paid
+        description: |
+          {{ doc("int_organization_invoices_paid_daily__invoices_paid") }}
+
+      - name: amount_usd_paid
+        description: |
+          {{ doc("int_organization_invoices_paid_daily__amount_usd_paid") }}

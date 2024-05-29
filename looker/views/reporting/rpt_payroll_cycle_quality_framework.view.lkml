@@ -338,6 +338,24 @@ view: rpt_payroll_cycle_quality_framework {
     description: "The ID of the last task that was manually completed of the cycle"
   }
 
+  dimension: cycle_order {
+    type: string
+    sql: ${TABLE}.cycle_order ;;
+    description: "The order of the cycle per entity, for example, 1 refer to the entity's first order"
+  }
+
+  dimension: is_entity_mature {
+    type: yesno
+    sql: ${TABLE}.is_entity_mature ;;
+    description: "Boolean field indicates whether the entity is mature, meaning they have at least 3 or more cycles"
+  }
+
+  dimension: is_first_cycle {
+    type: yesno
+    sql: ${TABLE}.is_first_cycle ;;
+    description: "Boolean field indicates the first cycle for the entity"
+  }
+
 
 #}
 

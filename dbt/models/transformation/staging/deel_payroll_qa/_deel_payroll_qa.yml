@@ -6,3 +6,4 @@ sources:
     database: RAW
     tables:
       - name: flags
+      - name: flags_changelog

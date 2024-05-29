@@ -1,0 +1,73 @@
+-- golden_deel_max_adoption_per_org.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'product',
+    unique_key = 'organization_id',
+    tags = ['daily', 'product'],
+) }}
+
+
+with final as (
+    select
+        organization_id,
+        max(coalesce(total_points, 0)) as max_total_points,
+        max(coalesce(points_feature_workflows, 0)) as max_points_feature_workflows,
+        max(coalesce(points_feature_org_chart, 0)) as max_points_feature_org_chart,
+        max(coalesce(points_feature_deel_hr, 0)) as max_points_feature_deel_hr,
+        max(coalesce(points_feature_roles, 0)) as max_points_feature_roles,
+        max(coalesce(points_feature_equipment, 0)) as max_points_feature_equipment,
+        max(coalesce(points_feature_autopay, 0)) as max_points_feature_autopay,
+        max(coalesce(points_feature_documents, 0)) as max_points_feature_documents,
+        max(coalesce(points_feature_travel_insurance, 0)) as max_points_feature_travel_insurance,
+        max(coalesce(points_feature_background_check, 0)) as max_points_feature_background_check,
+        max(coalesce(points_feature_expenses, 0)) as max_points_feature_expenses,
+        max(coalesce(points_feature_equity, 0)) as max_points_feature_equity,
+        max(coalesce(points_feature_time_off, 0)) as max_points_feature_time_off,
+        max(coalesce(points_feature_custom_field, 0)) as max_points_feature_custom_field,
+        max(coalesce(points_feature_benefits, 0)) as max_points_feature_benefits,
+        max(coalesce(points_feature_misclassification_assessment, 0)) as max_points_feature_misclassification_assessment,
+        max(coalesce(points_feature_deel_ai, 0)) as max_points_feature_deel_ai,
+
+        max(coalesce(points_engagement_referral_made, 0)) as max_points_engagement_referral_made,
+        max(coalesce(points_engagement_referral_closed, 0)) as max_points_engagement_referral_closed,
+        max(coalesce(points_engagement_stakeholder_seniority_finance, 0)) as max_points_engagement_stakeholder_seniority_finance,
+        max(coalesce(points_engagement_stakeholder_seniority_hr, 0)) as max_points_engagement_stakeholder_seniority_hr,
+
+        max(coalesce(points_product_gp, 0)) as max_points_product_gp,
+        max(coalesce(points_product_eor, 0)) as max_points_product_eor,
+        max(coalesce(points_product_peo, 0)) as max_points_product_peo,
+        max(coalesce(points_product_ic, 0)) as max_points_product_ic,
+        max(coalesce(points_product_ic_shielded, 0)) as max_points_product_ic_shielded,
+        max(coalesce(points_product_eor_with_mobility, 0)) as max_points_product_eor_with_mobility,
+        max(coalesce(points_product_hourly_eor, 0)) as max_points_product_hourly_eor,
+        max(coalesce(points_product_org_entities, 0)) as max_points_product_org_entities,
+
+        max(coalesce(points_integration_ats, 0)) as max_points_integration_ats,
+        max(coalesce(points_integration_bookkeeping, 0)) as max_points_integration_bookkeeping,
+        max(coalesce(points_integration_calendar, 0)) as max_points_integration_calendar,
+        max(coalesce(points_integration_company_communications, 0)) as max_points_integration_company_communications,
+        max(coalesce(points_integration_expense_management, 0)) as max_points_integration_expense_management,
+        max(coalesce(points_integration_hris, 0)) as max_points_integration_hris,
+        max(coalesce(points_integration_deel_engage, 0)) as max_points_integration_deel_engage,
+        max(coalesce(points_integration_sso, 0)) as max_points_integration_sso,
+        max(coalesce(points_integration_equity, 0)) as max_points_integration_equity,
+        max(coalesce(points_integration_time_tracking, 0)) as max_points_integration_time_tracking,
+        max(coalesce(points_integration_api, 0)) as max_points_integration_api,
+
+
+        max(coalesce(feature_points, 0)) as max_feature_points,
+        max(coalesce(product_points, 0)) as max_product_points,
+        max(coalesce(integration_points, 0)) as max_integration_points,
+        max(coalesce(engagement_points, 0)) as max_engagement_points
+
+    from {{ ref('int_golden_deel_history') }}
+    where
+        observed_at >= '2023-11-20'
+        and (is_organization_churned = false or is_organization_churned is null) -- org wasn't churned throughout Golden Deel existence
+        and total_active_contracts > 0  -- org had at least 1 active contract throughout Golden Deel existence
+    group by 1
+)
+
+select * from final

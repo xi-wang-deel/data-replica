@@ -4,6 +4,8 @@
 
 For each model, we need to create a description and assign a model owner in one of our `.yml` files. In the model description, make sure to touch on the purpose of the model, as well as any nuances to the model that another developer should understand before working with the dataset. Lastly, it is helpful to include context to a model's granularity. This can be as simple as declaring what a single row in the model represents.
 
+There should be **one unique `.yml` file per `.sql` model**, storing all files in a single `_model_descriptions` subdirectory.
+
 <details>
 <summary> We have created a template version to apply to all model descriptions: </summary><p></p>
 <pre>
@@ -20,7 +22,9 @@ For each model, we need to create a description and assign a model owner in one 
 
 ### Field Descriptions
 
-For data models, we need to maintain thorough documentation to provide context to specific fields and calculations. We organize this information in `docs.md` files, containing the string descriptions for all fields included in a given table. Using a markdown file, we can leverage `doc blocks` and assign a description to a variable and reuse the same string in downstream `.yml` files.
+For data models, we need to maintain thorough documentation to provide context to specific fields and calculations. We organize this information in `.md` files, containing the string descriptions for all fields included in a given table. Our standard is that we document fields in the same directory that we perform the defining transformation.
+
+When applicable, there should be **one unique `.md` file per `.sql` model**, storing all files in a single `_field_descriptions` subdirectory. Using a markdown file, we can leverage `doc blocks` and assign a description to a variable and reuse the same string in downstream `.yml` files.
 
 <details>
 <summary> <b>Descriptions should describe what is not obvious️❗</b> </summary><p></p>
@@ -129,7 +133,7 @@ seeds:
 ### Snapshot Documentation
 Snapshots should be documented in `dbt/snapshots/[schema]/[file_name].yml` per snapshot, such as  `dbt/snapshots/deel_mobility/applications.yml`.
 
-All fields should be documented in a single `_[schema]_docs.md` file per schema, such as `_deel_mobility_docs.md`.
+All fields should be documented in a single `[file_name].md` file per snapshot, such as `applications.md`.
 
 <details>
 <summary>Example</summary>

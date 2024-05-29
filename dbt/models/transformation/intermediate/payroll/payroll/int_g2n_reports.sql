@@ -9,16 +9,6 @@
   )
 }}
 
-{{
-  config(
-    materialized = 'table',
-    unique_key = 'g2n_report_id',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'payroll',
-    tags = ['hourly']
-  )
-}}
-
 with g2n_report as (
     select * from {{ ref('stg_deel_public__g2n_report') }}
 ),

@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_report_configurations
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Juliano Bosco
+
+        This table stores records for payroll report configurations 
+
+    columns:
+      - name: payroll_report_configurations_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_configurations__payroll_report_configurations_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_configurations__icp_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_configurations__payroll_legal_entity_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_configurations__payroll_report_column_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_configurations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_configurations__updated_at") }}

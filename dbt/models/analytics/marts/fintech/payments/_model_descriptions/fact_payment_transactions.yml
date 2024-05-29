@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: fact_payment_transactions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: 
+
+      Model Description:
+      Table of payment transactions which makes up all Deel payments for transactions between client and Deel accounts (and vise versa)
+
+    columns:
+      - name: payment_transaction_id
+        description: |
+          {{ doc("stg_deel_payments__transaction__payment_transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments__transaction__provider") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("stg_deel_payments__transaction__provider_ref") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_payments__transaction__type") }}
+
+      - name: account
+        description: |
+          {{ doc("stg_deel_payments__transaction__account") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments__transaction__currency") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_payments__transaction__description") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments__transaction__data") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__payment_type") }}
+
+      - name: review_status
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__review_status") }}
+
+      - name: amount
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__amount") }}
+
+      - name: fixerio_rate
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__fixerio_rate") }}
+
+      - name: hours_to_first_status_change_by_agent
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__hours_to_first_status_change_by_agent") }}
+
+      - name: hours_to_completed_by_agent
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__hours_to_completed_by_agent") }}
+
+      - name: is_first_status_change_duration_sla_breached
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__is_first_status_change_duration_sla_breached") }}
+
+      - name: is_completed_duration_sla_breached
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__is_completed_duration_sla_breached") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__transaction__created_at") }}
+
+      - name: first_status_change_by_agent_timestamp
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__first_status_change_by_agent_timestamp") }}
+
+      - name: status_changed_by_agent_to_completed_timestamp
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_completed_timestamp") }}
+
+      - name: status_changed_by_agent_to_in_progress_timestamp
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_in_progress_timestamp") }}
+
+      - name: status_changed_by_agent_to_skipped_timestamp
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_skipped_timestamp") }}
+
+      - name: status_changed_by_agent_to_pending_timestamp
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_pending_timestamp") }}

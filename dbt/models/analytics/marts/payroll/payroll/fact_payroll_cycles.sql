@@ -39,6 +39,7 @@ gross_to_net as (
     where
         has_blocking_errors = false
         and g2n_deleted_at is null
+    qualify row_number() over (partition by payroll_event_external_id order by g2n_created_at desc) = 1
 ),
 
 client_report_contracts as (
@@ -216,6 +217,15 @@ legal_entity as (
     from {{ ref('dim_legal_entity') }}
 ),
 
+first_g2n_variance as (
+    select
+        payroll_event_id,
+        min(variance_created_at) as first_g2n_variance_created_at,
+        min(variance_explanation_created_at) as first_g2n_variance_explained_at
+    from {{ ref('int_g2n_report_items_variance') }}
+    group by payroll_event_id
+),
+
 final as (
     select
         -- IDs
@@ -302,6 +312,8 @@ final as (
         ) as has_payroll_milestone_overdue,
         iff(calendar_comparison.payment_receipt_status = 'due_today', true, false) as has_payment_milestone_due_today,
         iff(calendar_comparison.payment_receipt_status = 'overdue', true, false) as has_payment_milestone_overdue,
+        iff(calendar_comparison.payroll_approval_status = 'overdue', true, false) as has_approval_milestone_overdue,
+        iff(calendar_comparison.payroll_submission_status = 'overdue', true, false) as has_submission_milestone_overdue,
         iff(has_payroll_milestone_due_today = true or has_payment_milestone_due_today = true, true, false) as has_milestone_due_today,
         iff(has_payroll_milestone_overdue = true or has_payment_milestone_overdue = true, true, false) as has_milestone_overdue,
         coalesce(date_trunc(day, ps.deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
@@ -336,6 +348,8 @@ final as (
         scheduled_publish.created_at as auto_publish_created_at,
         g2n.g2n_created_at,
         g2n.g2n_updated_at,
+        g2nv.first_g2n_variance_created_at,
+        g2nv.first_g2n_variance_explained_at,
         ps.deactivated_at as payroll_setting_deactivated_at
 
     from payroll_events as pe
@@ -356,8 +370,10 @@ final as (
         left join legal_entity as le
             on pe.payroll_legal_entity_id = le.legal_entity_id
         left join payroll_settings as ps
-            on
-                pe.payroll_settings_id = ps.payroll_settings_id
+            on pe.payroll_settings_id = ps.payroll_settings_id
+        left join first_g2n_variance as g2nv
+            on pe.payroll_event_id = g2nv.payroll_event_id
+
 )
 
 select *

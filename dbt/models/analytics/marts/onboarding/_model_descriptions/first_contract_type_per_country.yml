@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: first_contract_type_per_country
+    description: |
+      Owner: Orest Tokovenko, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This table captures the earliest contract creation date for each contract type, organized by organization id and contract country
+
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("first_contract_type_per_country__organization_id") }}
+
+      - name: country
+        description: |
+          {{ doc("first_contract_type_per_country__country") }}
+
+      - name: first_contract_created
+        description: |
+          {{ doc("first_contract_type_per_country__first_contract_activated_at") }}
+
+      - name: hris_first_contract_activated_at
+        description: |
+          {{ doc("first_contract_type_per_country__hris_first_contract_activated_at") }}
+
+      - name: gp_first_contract_activated_at
+        description: |
+          {{ doc("first_contract_type_per_country__gp_first_contract_activated_at") }}
+
+      - name: eor_first_contract_activated_at
+        description: |
+          {{ doc("first_contract_type_per_country__eor_first_contract_activated_at") }}
+
+      - name: ic_first_contract_activated_at
+        description: |
+          {{ doc("first_contract_type_per_country__ic_first_contract_activated_at") }}

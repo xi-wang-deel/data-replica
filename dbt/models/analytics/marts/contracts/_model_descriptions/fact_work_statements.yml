@@ -1,0 +1,260 @@
+version: 2
+
+models:
+  - name: fact_work_statements
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Herman Havrysh, Contractor Team
+
+      Final model for storing work statements.
+
+    columns:
+      - name: work_statement_id
+        description: |
+          {{ doc("deel_public_work_statements__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public__work_statements__contractid") }}
+
+      - name: client_id
+        description: |
+          {{ doc("deel_public__work_statements__clientid") }}
+
+      - name: delegatee_id
+        description: |
+          {{ doc("deel_public__work_statements__delegateeid") }}
+
+      - name: job_title_id
+        description: |
+          {{ doc("deel_public__work_statements__jobtitleid") }}
+
+      - name: seniority_id
+        description: |
+          {{ doc("deel_public__work_statements__seniorityid") }}
+
+      - name: job_title_name
+        description: |
+          {{ doc("deel_public__work_statements__jobtitlename") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__work_statements__status") }}
+
+      - name: rate
+        description: |
+          {{ doc("deel_public__work_statements__rate") }}
+
+      - name: scale
+        description: |
+          {{ doc("deel_public__work_statements__scale") }}
+
+      - name: scope
+        description: |
+          {{ doc("deel_public__work_statements__scope") }}
+
+      - name: cycle_scale
+        description: |
+          {{ doc("deel_public__work_statements__cyclescale") }}
+
+      - name: first_cycle_day
+        description: |
+          {{ doc("deel_public__work_statements__firstcycleday") }}
+
+      - name: second_cycle_day
+        description: |
+          {{ doc("deel_public__work_statements__secondcycleday") }}
+
+      - name: cycle_end
+        description: |
+          {{ doc("deel_public__work_statements__cycleend") }}
+
+      - name: cycle_end_type
+        description: |
+          {{ doc("deel_public__work_statements__cycleendtype") }}
+
+      - name: first_pay_date
+        description: |
+          {{ doc("deel_public__work_statements__firstpaydate") }}
+
+      - name: custom_payment_due_days
+        description: |
+          {{ doc("deel_public__work_statements__custompaymentduedays") }}
+
+      - name: payment_due_type
+        description: |
+          {{ doc("deel_public__work_statements__paymentduetype") }}
+
+      - name: payment_due_days
+        description: |
+          {{ doc("deel_public__work_statements__paymentduedays") }}
+
+      - name: is_pay_before_weekends
+        description: |
+          {{ doc("deel_public__work_statements__paybeforeweekends") }}
+
+      - name: first_payment
+        description: |
+          {{ doc("deel_public__work_statements__firstpayment") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("deel_public__work_statements__clientsignature") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("deel_public__work_statements__clientsignedat") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("deel_public__work_statements__contractor_signature") }}
+
+      - name: contractor_signed_at
+        description: |
+          {{ doc("deel_public__work_statements__contractorsignedat") }}
+
+      - name: signed_at
+        description: |
+          {{ doc("deel_public__work_statements__signed_at") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("deel_public__work_statements__effectivedate") }}
+
+      - name: completion_date
+        description: |
+          {{ doc("deel_public__work_statements__completiondate") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_public__work_statements__currency") }}
+
+      - name: attachment
+        description: |
+          {{ doc("deel_public__work_statements__attachment") }}
+
+      - name: special_clause
+        description: |
+          {{ doc("deel_public__work_statements__specialclause") }}
+
+      - name: custom_name
+        description: |
+          {{ doc("deel_public__work_statements__customname") }}
+
+      - name: termination_notice_days
+        description: |
+          {{ doc("deel_public__work_statements__terminationnoticedays") }}
+
+      - name: is_only_client_reports
+        description: |
+          {{ doc("deel_public__work_statements__onlyclientreports") }}
+
+      - name: amended_fields
+        description: |
+          {{ doc("deel_public__work_statements__amended_fields") }}
+
+      - name: effective_plain_date
+        description: |
+          {{ doc("deel_public__work_statements__effective_plain_date") }}
+
+      - name: first_pay_plain_date
+        description: |
+          {{ doc("deel_public__work_statements__first_pay_plain_date") }}
+
+      - name: last_edited_by_profile_id
+        description: |
+          {{ doc("deel_public__work_statements__last_edited_by_profile_id") }}
+
+      - name: last_edited_at
+        description: |
+          {{ doc("deel_public__work_statements__last_edited_at") }}
+
+      - name: attachment_filename
+        description: |
+          {{ doc("deel_public__work_statements__attachment_filename") }}
+
+      - name: attachment_updated_at
+        description: |
+          {{ doc("deel_public__work_statements__attachment_updated_at") }}
+
+      - name: sign_status
+        description: |
+          {{ doc("deel_public__work_statements__sign_status") }}
+
+      - name: contractor_sign_status
+        description: |
+          {{ doc("deel_public__work_statements__contractor_sign_status") }}
+
+      - name: contractor_sign_status_changed_at
+        description: |
+          {{ doc("deel_public__work_statements__contractor_sign_status_changed_at") }}
+
+      - name: contractor_sign_notes
+        description: |
+          {{ doc("deel_public__work_statements__contractor_sign_notes") }}
+
+      - name: client_sign_status
+        description: |
+          {{ doc("deel_public__work_statements__client_sign_status") }}
+
+      - name: client_sign_status_changed_at
+        description: |
+          {{ doc("deel_public__work_statements__client_sign_status_changed_at") }}
+
+      - name: client_sign_notes
+        description: |
+          {{ doc("deel_public__work_statements__client_sign_notes") }}
+
+      - name: client_sign_status_changed_by_profile_id
+        description: |
+          {{ doc("deel_public__work_statements__client_sign_status_changed_by_profile_id") }}
+
+      - name: contractor_sign_status_changed_by_profile_id
+        description: |
+          {{ doc("deel_public__work_statements__contractor_sign_status_changed_by_profile_id") }}
+
+      - name: expected_delete_as_declined_at
+        description: |
+          {{ doc("deel_public__work_statements__expected_delete_as_declined_at") }}
+
+      - name: reminded_to_approve_at
+        description: |
+          {{ doc("deel_public__work_statements__reminded_to_approve_at") }}
+
+      - name: to_be_applied_date
+        description: |
+          {{ doc("deel_public__work_statements__to_be_applied_date") }}
+
+      - name: to_be_applied_at
+        description: |
+          {{ doc("deel_public__work_statements__to_be_applied_at") }}
+
+      - name: closest_affected_pay_date
+        description: |
+          {{ doc("deel_public__work_statements__closest_affected_pay_date") }}
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public__work_statements__public_id") }}
+
+      - name: invite_sent_at
+        description: |
+          {{ doc("int_work_statements__invite_sent_at") }}
+
+      - name: createdat
+        description: |
+          {{ doc("deel_public__work_statements__createdat") }}
+
+      - name: updatedat
+        description: |
+          {{ doc("deel_public__work_statements__updatedat") }}
+
+      - name: next_or_current_effective_date
+        description: |
+          {{ doc("int_work_statements__next_or_current_effective_date") }}

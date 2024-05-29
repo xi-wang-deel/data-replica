@@ -113,6 +113,38 @@ view: +contractor_withdrawals_fintech_margin {
     sql: ${initial_withdrawal_currency} = ${final_withdrawal_currency} ;;
   }
 
+  dimension: abs_fintech_revenue_reconciliation_usd {
+    group_label: " USD"
+    type: number
+    value_format_name: decimal_2
+    description: "Abs Revenue reconciliation calculation, initial_withdrawal_amount_usd - final_withdrawal_amount_usd - fintech_revenue_usd."
+    sql: abs(${fintech_revenue_reconciliation_usd}) ;;
+  }
+
+  dimension: pct_fintech_revenue_reconciliation_usd {
+    group_label: " USD"
+    type: number
+    value_format_name: percent_2
+    description: "${abs_fintech_revenue_reconciliation_usd} / ${initial_withdrawal_amount_usd}"
+    sql: ${abs_fintech_revenue_reconciliation_usd} / ${initial_withdrawal_amount_usd};;
+  }
+
+  dimension: abs_fintech_cost_reconciliation_usd {
+    group_label: " USD"
+    type: number
+    value_format_name: decimal_2
+    description: "Abs Cost reconciliation calculation, total_cashout_usd - final_withdrawal_amount_usd - fintech_cost_usd."
+    sql: abs(${fintech_cost_reconciliation_usd}) ;;
+  }
+
+  dimension: pct_fintech_cost_reconciliation_usd {
+    group_label: " USD"
+    type: number
+    value_format_name: percent_2
+    description: "${abs_fintech_cost_reconciliation_usd} / ${initial_withdrawal_amount_usd}"
+    sql: ${abs_fintech_cost_reconciliation_usd} / ${initial_withdrawal_amount_usd} ;;
+  }
+
   dimension: fx_revenue_usd{
     type: number
     group_label: "Calculated Fields"
@@ -232,12 +264,12 @@ view: +contractor_withdrawals_fintech_margin {
     value_format_name: currency_value_format
     sql: ${fintech_revenue_reconciliation_usd} ;;
   }
-  measure: total_fintech_revenue_cost_usd {
+  measure: total_fintech_cost_reconciliation_usd {
     type: sum
     group_label: "Sum USD"
     description: "Cost reconciliation calculation, total_cashout_usd - final_withdrawal_amount_usd - fintech_cost_usd."
     value_format_name: currency_value_format
-    sql: ${fintech_revenue_cost_usd} ;;
+    sql: ${fintech_cost_reconciliation_usd} ;;
   }
   measure: fintech_margin_usd_per_payment {
     type: number

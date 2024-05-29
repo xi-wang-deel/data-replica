@@ -1,4 +1,4 @@
---int_contract_movements
+-- int_contract_movements.sql
 
 {{ config(
     materialized = 'table',
@@ -8,6 +8,7 @@
 
 with int_contracts as (
     select * from {{ ref('int_contracts') }}
+    where hris_profile_id is not null
 ),
 
 int_shield_contracts as (
@@ -87,7 +88,7 @@ gp_contracts_mapped as (
             on gp_contract.client_legal_entity_id = entity_agreement.client_legal_entity_id
         left join fact_revenues_base as f
             on entity_agreement.gp_client_agreement_contract_id = f.contract_id
-        left join {{ ref('int_revenue_stream') }} as i
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as i
             on f.revenue_stream_id = i.revenue_stream_id
     where
         i.revenue_category = 'Global payroll'

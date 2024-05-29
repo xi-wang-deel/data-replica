@@ -72,7 +72,7 @@ Build the Docker container image using the following command:
 ./mwaa-local-env build-image
 ```
 
-**Note**: it takes several minutes to build the Docker image locally.
+**Note**: it takes several minutes to build the Docker image locally. Ensure you are not connected to the VPN, otherwise you will encounter download issues. 
 
 ### Step three: Running Apache Airflow
 

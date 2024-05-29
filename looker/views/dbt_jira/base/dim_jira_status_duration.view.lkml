@@ -121,17 +121,17 @@ view: dim_jira_status_duration {
     description: "Hours a ticket was in Priority Triage Status"
   }
 
-  dimension: total_hours_as_selected_for_dev {
+  dimension: total_hours_as_selected_for_development {
     type: number
-    sql: ${TABLE}.total_hours_as_selected_for_dev ;;
+    sql: ${TABLE}.total_hours_as_selected_for_development ;;
     group_label: "Time on status - hours"
     value_format_name: duration_hours
     description: "Hours a ticket was in Selected for Dev Status"
   }
 
-  dimension: total_hours_as_ready_for_dev {
+  dimension: total_hours_as_ready_for_development {
     type: number
-    sql: ${TABLE}.total_hours_as_ready_for_dev ;;
+    sql: ${TABLE}.total_hours_as_ready_for_development ;;
     group_label: "Time on status - hours"
     value_format_name: duration_hours
     description: "Hours a ticket was in Ready for Dev Status"
@@ -338,9 +338,9 @@ view: dim_jira_status_duration {
     description: "Hours a ticket was in Rebranding In Progress Status"
   }
 
-  dimension: total_hours_as_getting_info_from_reporter {
+  dimension: total_hours_as_getting_more_info_from_reporter {
     type: number
-    sql: ${TABLE}.total_hours_as_getting_info_from_reporter ;;
+    sql: ${TABLE}.total_hours_as_getting_more_info_from_reporter ;;
     group_label: "Time on status - hours"
     value_format_name: duration_hours
     description: "Hours a ticket was in Getting More info from Reporter Status"
@@ -376,6 +376,22 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     value_format_name: duration_hours
     description: "Hours a ticket was in Pending Entity Setup"
+  }
+
+  dimension: total_hours_as_rfp_team_to_execute {
+    type: number
+    sql: ${TABLE}.total_hours_as_rfp_team_to_execute ;;
+    group_label: "Time on status - hours"
+    value_format_name: duration_hours
+    description: "Hours a ticket was in RFP Team to Execute"
+  }
+
+  dimension: total_hours_as_any_pending_status {
+    type: number
+    sql: ${TABLE}.total_hours_as_any_pending_status ;;
+    group_label: "Time on status - hours"
+    value_format_name: duration_hours
+    description: "Hours a ticket was in any 'Pending' status."
   }
 
   dimension: total_business_hours_as_new {
@@ -464,17 +480,17 @@ view: dim_jira_status_duration {
     description: "Business Hours a ticket was in Priority Triage Status"
   }
 
-  dimension: total_business_hours_as_selected_for_dev {
+  dimension: total_business_hours_as_selected_for_development {
     type: number
-    sql: ${TABLE}.total_business_hours_as_selected_for_dev ;;
+    sql: ${TABLE}.total_business_hours_as_selected_for_development ;;
     group_label: "Time on status - business hours"
     value_format_name: duration_hours
     description: "Business Hours a ticket was in Selected for Dev Status"
   }
 
-  dimension: total_business_hours_as_ready_for_dev {
+  dimension: total_business_hours_as_ready_for_development {
     type: number
-    sql: ${TABLE}.total_business_hours_as_ready_for_dev ;;
+    sql: ${TABLE}.total_business_hours_as_ready_for_development ;;
     group_label: "Time on status - business hours"
     value_format_name: duration_hours
     description: "Business Hours a ticket was in Ready for Dev Status"
@@ -680,9 +696,9 @@ view: dim_jira_status_duration {
     description: "Business Hours a ticket was in Rebranding In Progress Status"
   }
 
-  dimension: total_business_hours_as_getting_info_from_reporter {
+  dimension: total_business_hours_as_getting_more_info_from_reporter {
     type: number
-    sql: ${TABLE}.total_business_hours_as_getting_info_from_reporter ;;
+    sql: ${TABLE}.total_business_hours_as_getting_more_info_from_reporter ;;
     group_label: "Time on status - business hours"
     value_format_name: duration_hours
     description: "Business Hours a ticket was in Getting more Info from Reporter Status"
@@ -718,6 +734,22 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     value_format_name: duration_hours
     description: "Business Hours a ticket was in Pending Entity Setup"
+  }
+
+  dimension: total_business_hours_as_rfp_team_to_execute {
+    type: number
+    sql: ${TABLE}.total_business_hours_as_rfp_team_to_execute ;;
+    group_label: "Time on status - business hours"
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in RFP Team to Execute"
+  }
+
+  dimension: total_business_hours_as_any_pending_status {
+    type: number
+    sql: ${TABLE}.total_business_hours_as_any_pending_status ;;
+    group_label: "Time on status - business hours"
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in any 'Pending' status. This is currently any status with 'pending' in the name."
   }
 
   dimension: total_hours_as_new_in_sprint {

@@ -1,0 +1,131 @@
+version: 2
+
+models:
+  - name: int_deel_employment_enriched
+    description: |
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Dev Owner: GP & EOR
+
+      Model storing fist/last payroll cycle dates and employment data for EOR, GP and PEO contract types
+
+    columns:
+      - name: employment_id
+        description: |
+          {{ doc("int_deel_employment_enriched__employment_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: client_team_id
+        description: |
+          {{ doc("int_deel_employment_enriched__client_team_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_employment_enriched__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_deel_employment_enriched__contract_oid") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("int_deel_employment_enriched__employee_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("int_deel_employment_enriched__eor_contract_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("int_deel_employment_enriched__icp_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_deel_employment_enriched__payroll_legal_entity_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_deel_employment_enriched__contract_type_main") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("int_deel_employment_enriched__employee_name") }}
+
+      - name: employee_number
+        description: |
+          {{ doc("int_deel_employment_enriched__employee_number") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("int_deel_employment_enriched__employment_country") }}
+
+      - name: employment_state
+        description: |
+          {{ doc("int_deel_employment_enriched__employment_state") }}
+
+      - name: employment_status
+        description: |
+          {{ doc("int_deel_employment_enriched__employment_status") }}
+
+      - name: is_migrated_from_previous_payroll_provider
+        description: |
+          {{ doc("int_deel_employment_enriched__is_migrated_from_previous_payroll_provider") }}
+
+      - name: is_registered_by_icp
+        description: |
+          {{ doc("int_deel_employment_enriched__is_registered_by_icp") }}
+
+      - name: registration_lead_time
+        description: |
+          {{ doc("int_deel_employment_enriched__registration_lead_time") }}
+
+      - name: deel_payroll_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__deel_payroll_start_date") }}
+
+      - name: first_cycle_end_date
+        description: |
+          {{ doc("int_deel_employment_enriched__first_cycle_end_date") }}
+
+      - name: first_cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__first_cycle_start_date") }}
+
+      - name: last_cycle_end_date
+        description: |
+          {{ doc("int_deel_employment_enriched__last_cycle_end_date") }}
+
+      - name: last_cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__last_cycle_start_date") }}
+
+      - name: leaver_cycle_end_date
+        description: |
+          {{ doc("int_deel_employment_enriched__leaver_cycle_end_date") }}
+
+      - name: leaver_cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__leaver_cycle_start_date") }}
+
+      - name: onboarding_due_date
+        description: |
+          {{ doc("int_deel_employment_enriched__onboarding_due_date") }}
+
+      - name: registered_by_icp_date
+        description: |
+          {{ doc("int_deel_employment_enriched__registered_by_icp_date") }}
+
+      - name: starter_cycle_end_date
+        description: |
+          {{ doc("int_deel_employment_enriched__starter_cycle_end_date") }}
+
+      - name: starter_cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__starter_cycle_start_date") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_deel_employment_enriched__profile_id") }}

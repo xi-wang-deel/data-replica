@@ -95,6 +95,12 @@ view: fact_admin_tags {
           end;;
   }
 
+  dimension: is_pay_group{
+    type: yesno
+    description: "identifies organizations with paygroup tags"
+    sql: ${TABLE}."TAG_NAME" in ('paygroup', 'pay group customer');;
+  }
+
   ##### MEASURES #####
 
   measure: count {

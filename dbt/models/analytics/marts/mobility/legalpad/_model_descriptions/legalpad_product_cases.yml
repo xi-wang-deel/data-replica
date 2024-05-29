@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: legalpad_product_cases
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner:
+
+      This model is for storing transformed data on each case in the LP product.
+
+    columns:
+      - name: case_id
+        description: |
+          {{ doc("case_id_lp") }}
+        tests:
+          - unique
+          - not_null

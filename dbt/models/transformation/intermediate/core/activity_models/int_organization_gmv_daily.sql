@@ -13,22 +13,24 @@ with date_base as ( -- import date values for date spine
         date,
         is_month_last_day_or_now
     from {{ ref('dim_date') }}
+    where date <= current_date()
 ),
 
 invoices as ( -- import invoices for gmv calcs
     select *
     from {{ ref('base_invoices') }}
     where
-        type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+        (type not in ('REFUND_STATEMENT', 'CREDIT_NOTE') or type is null)
         and status in ('paid', 'processing', 'pending', 'open')
-        and contract_id not in ('-223', '-200')
+        and status is not null
+        and (contract_id not in ('-223', '-200') or contract_id is null)
 ),
 
 invoice_gmv_metrics as ( -- define KPIs for gmv metrics
     select
         i.issued_at::date as date, -- categorize issued_at as date field
         coalesce(te.organization_id::text, 'no_organization_attributed') as organization_id,
-        i.business_unit,
+        coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         count(distinct i.invoice_id) as count_invoices,
         count(distinct iff(i.status = 'paid', i.invoice_id, null)) as count_invoices_paid,
         round(sum(iff(i.status in ('paid', 'processing', 'pending', 'open'), i.amount_usd, null)), 2) as gmv_amount_usd,
@@ -61,7 +63,7 @@ final as ( -- combine gmv KPIs and date spine
         igm.gmv_open_amount_usd
     from
         date_base as d
-        left join invoice_gmv_metrics as igm
+        inner join invoice_gmv_metrics as igm
             on d.date = igm.date
             -- joining on issued date so we have a record per day where organization has gmv recorded
 )

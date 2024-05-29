@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_zavvy_company_user_role_card_levels
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains data about the role card levels assigned to users within a company, including details on assignment, completion, and notification preferences
+
+    columns:
+      - name: company_user_role_card_level_id
+        description: |
+          {{ doc("stg_zavvy_company_user_role_card_levels__company_user_role_card_level_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: assigned_by_company_user_id
+        description: |
+          {{ doc("stg_zavvy_company_user_role_card_levels__assigned_by_company_user_id") }}
+
+      - name: company_user_id
+        description: |
+          {{ doc("stg_zavvy_company_user_role_card_levels__company_user_id") }}
+
+      - name: role_card_id
+        description: |
+          {{ doc("stg_zavvy_company_user_role_card_levels__role_card_id") }}
+
+      - name: role_card_level_id
+        description: |
+          {{ doc("stg_zavvy_company_user_role_card_levels__role_card_level_id") }}
+
+      - name: should_skip_assignment_notification
+        description: |
+          {{ doc("stg_zavvy_company_user_role_card_levels__should_skip_assignment_notification") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_zavvy_company_user_role_card_levels__created_at") }}
+
+      - name: finished_at
+        description: |
+          {{ doc("stg_zavvy_company_user_role_card_levels__finished_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_zavvy_company_user_role_card_levels__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_zavvy_company_user_role_card_levels___fivetran_synced") }}

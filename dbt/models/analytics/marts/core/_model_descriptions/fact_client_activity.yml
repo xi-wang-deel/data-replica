@@ -1,0 +1,126 @@
+version: 2
+
+models:
+  - name: fact_client_activity
+    description: "Client activity table, each row is the contract activity (count of active EOR, contractor, etc. contracts) on a given day for a given client."
+    columns:
+      - name: key
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: day
+        description: "Given day of client activity"
+
+      - name: client_id
+        description: "Client ID"
+
+      - name: organization_id
+        description: "Organization ID"
+
+      - name: is_month_last_day_or_now
+        description: "Flag to identify if the day of activity is the last day of the month or the current day"
+
+      - name: client_buckets
+        description: "Size bucket that client fits into (based on the number of active contracts)"
+
+      - name: count_total_contracts_active
+        description: "Count of total active contracts"
+
+      - name: count_contractor_contracts_active
+        description: "Count of active contractor contracts"
+
+      - name: count_unique_contracts_active
+        description: "Count of unique active contracts"
+
+      - name: count_eor_contracts_active
+        description: "Count of active EOR contracts"
+
+      - name: count_exclusive_eor_contracts_active
+        description: "Count of active exclusive EOR contracts"
+
+      - name: count_nonexclusive_eor_contracts_active
+        description: "Count of active non-exclusive EOR contracts"
+
+      - name: count_milestone_contracts_active
+        description: "Count of active milestone contracts"
+
+      - name: count_fixed_contracts_active
+        description: "Count of active fixed contracts"
+
+      - name: count_payg_contracts_active
+        description: "Count of active pay-as-you-go contracts"
+
+      - name: count_shield_msas_active
+        description: "Count of active Shield MSAs"
+
+      - name: count_active_shielded_contracts
+        description: "Count of active shielded contracts"
+
+      - name: count_total_contracts_active_w_work_visa
+        description: "Count of active contracts with a work visa"
+
+      - name: count_total_contracts_active_w_mob_mgmt_fee_subscription
+        description: "Count of active contracts with a mobility management fee subscription"
+
+      - name: count_eor_contracts_active_w_work_visa
+        description: "Count of active EOR contracts with a work visa"
+
+      - name: count_eor_contracts_active_w_mob_mgmt_fee_subscription
+        description: "Count of active EOR contracts with a mobility management fee subscription"
+
+      - name: count_eor_contracts_effective
+        description: "Count of effective EOR contracts"
+
+      - name: count_exclusive_eor_contracts_effective
+        description: "Count of effective and exclusive EOR contracts"
+
+      - name: count_nonexclusive_eor_contracts_effective
+        description: "Count of effective and non-exclusive EOR contracts"
+
+      - name: count_total_invoices_paid_at
+        description: "Count of total invoices paid by a client"
+
+      - name: count_contractor_invoices_paid_at
+        description: "Count of contractor invoices paid by a client"
+
+      - name: sum_contractor_invoices_paid_at_usd
+        description: "USD Amount sum of contractor invoices paid"
+
+      - name: count_contractor_fx_invoices_paid_at
+        description: "Count of FX invoices paid by a client"
+
+      - name: sum_contractor_fx_invoices_paid_at_usd
+        description: "Amount sum of FX invoices paid by a client"
+
+      - name: count_deel_invoices_paid_at
+        description: "Count of Deel invoices (DPA, equipment, advances, etc.) paid by a client"
+
+      - name: sum_deel_invoices_paid_at_usd
+        description: "USD Amount sum of Deel invoices (DPA, equipment, advances, etc.) paid by a client"
+
+      - name: count_deel_fx_invoices_paid_at
+        description: "Count of FX Deel invoices (DPA, equipment, advances, etc.) paid by a client"
+
+      - name: sum_deel_fx_invoices_paid_at_usd
+        description: "Amount sum of FX Deel invoices (DPA, equipment, advances, etc.) paid by a client"
+
+      - name: count_mass_pay_invoices_paid_at
+        description: "Count of mass invoices paid by a client"
+
+      - name: sum_mass_pay_invoices_paid_at_usd
+        description: "USD Amount sum of mass invoices paid by a client"
+
+      - name: count_mass_pay_fx_invoices_paid_at
+        description: "Count of FX mass invoices paid by a client"
+
+      - name: sum_mass_pay_fx_invoices_paid_at_usd
+        description: "USD amount sum of FX mass invoices paid by a client"
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - day
+            - client_id
+            - organization_id

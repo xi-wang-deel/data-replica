@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: int_admin_role_requests
+    description: |
+      Data Owner: Penko Atanaschev, Product analyst
+      Slack Channel ID: C034Z0KT8BB
+
+      Dev Owner: Internal tools team - Konstantin Mikhaliukovich 
+
+      This model represents gets all the requests for access for our Admin tool. 
+      Each row is a new request. 
+      Moving forward anyone who wants access to Admin will follow the access flow in Slack, which will create a new request here.
+
+    columns:
+      - name: admin_role_request_id
+        description: |
+          {{ doc("stg_deel_public__admin_role_requests__admin_role_request_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__admin_role_requests__user_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__admin_role_requests__status") }}
+
+      - name: expiration_date
+        description: |
+          {{ doc("stg_deel_public__admin_role_requests__expiration_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__admin_role_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__admin_role_requests__updated_at") }}
+
+      - name: approved_or_rejected_last_timestamp
+        description: |
+          {{ doc("int_platform_admin_role_requests__approved_or_rejected_last_timestamp") }}
+
+      - name: time_spent_on_approval_or_rejection
+        description: |
+          {{ doc("int_platform_admin_role_requests__time_spent_on_approval_or_rejection") }}

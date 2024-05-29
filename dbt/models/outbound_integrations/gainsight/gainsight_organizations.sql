@@ -57,6 +57,7 @@ final as (
         financial_poc_email,
         churn_status,
         engage_billing_status,
+        engage_apps_active_list,
 
         -- Numbers
         -- Misc
@@ -66,6 +67,9 @@ final as (
         count_netx_days_until_payment_due,
         count_gp_entities_milestone_due_today,
         count_gp_entities_milestone_overdue,
+        count_gp_entities_submission_milestone_overdue,
+        count_gp_entities_approval_milestone_overdue,
+        count_gp_entities_payment_receipt_milestone_overdue,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,

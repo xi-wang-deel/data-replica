@@ -1,4 +1,4 @@
--- gainsight_events
+-- gainsight_events.sql
 
 {{ config(
     materialized = 'table',
@@ -51,6 +51,7 @@ final as (
         profile_id,
         tech_id,
         admin_link,
+        events_count,
         meta_data,
 
         greatest(coalesce(deleted_at, '1999-9-1'), dbt_valid_from) as updated_at,

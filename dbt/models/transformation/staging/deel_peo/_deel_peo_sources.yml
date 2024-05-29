@@ -5,8 +5,17 @@ sources:
     schema: deel_peo
     database: RAW
     tables:
+      - name: peo_benefit_groups
       - name: peo_contracts
       - name: peo_clients
       - name: peo_employee_profiles
+      - name: peo_employee_terminations
       - name: peo_agreements
       - name: peo_file_submissions
+      - name: peo_files
+      - name: peo_general_employer_questionnaires
+      - name: peo_ghq_files
+      - name: peo_organization_applications
+      - name: peo_prospects
+      - name: peo_risk_underwritings
+      - name: prism_resource_requests

@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__tickets_comments
+    description: "Ticket Comment table shows all existing comments in tickets - chats not included"
+    columns:
+      - name: comment_id
+        description: PK
+        tests:
+          - unique
+          - not_null
+      - name: ticket_id
+        description: link to tickets table
+      - name: created
+        description: timestamp for comment creation
+      - name: body
+        description: full text body detail
+      - name: facebook_comment
+        description: shows the details for facebook messages
+      - name: public
+        description: flags if the message is public
+      - name: tweet
+        description: tweet message detail
+      - name: user_id
+        description: link to users table
+      - name: voice_comment
+        description: voice comment detail
+      - name: is_deel_agent
+        description: Flags if comment was done by deel agent
+      - name: is_employee_experience
+        description: Flags if comment was done by EX agent
+      - name: is_customer_support
+        description: Flags if comment was done by CX agent
+      - name: is_payroll
+        description: Flags if comment was done by Payroll agent
+      - name: comment_author_role
+        description: Shows the User role

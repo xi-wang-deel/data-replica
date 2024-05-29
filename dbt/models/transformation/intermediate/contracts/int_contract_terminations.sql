@@ -1,94 +1,280 @@
--- int_contract_terminations.sql
+--int_contract_terminations.sql
 
 {{
   config(
     materialized = 'table',
-    unique_key = 'contract_termination_id',
     schema = 'contracts',
     tags = ['hourly']
   )
 }}
 
-with contract_terminations as (
-    select *
-    from {{ ref('stg_deel_public__contract_terminations') }}
-),
-
-termination_reasons as (
-    select *
-    from {{ ref('stg_deel_public__termination_reasons') }}
-),
+with
 
 contracts as (
+
     select *
     from {{ ref('stg_deel_public__contract') }}
+
 ),
 
-teams as (
-    select *
-    from {{ ref('base_team') }}
+ic_eor_and_peo as (
+
+    select
+        t.contract_termination_id as termination_id,
+        t.termination_reason_id,
+        t.contract_id,
+        'ic' as contract_type_main,
+        t.termination_reason,
+        t.termination_type,
+        t.description as termination_description,
+        t.is_addressable as is_termination_addressable,
+        t.created_at as termination_created_at,
+        t.updated_at as termination_updated_at,
+        coalesce(c.completed_at, c.completion_date)::date as termination_end_date,
+        t.initiated_by_profile_id as ic_termination_initiated_by_profile_id,
+        t.termination_letter_id as ic_termination_letter_id,
+        t.termination_letter_file_id as ic_termination_letter_file_id,
+        t.frequency as ic_termination_frequency,
+        t.initiated_by_side as ic_termination_initiated_by_side,
+        t.cancel_signature_reason as ic_termination_cancel_signature_reason,
+        t.signature_requirement_type as ic_termination_signature_requirement_type,
+        t.is_termination_letter_signed as ic_is_termination_letter_signed,
+        t.termination_letter_client_signed_at as ic_termination_letter_client_signed_at,
+        t.termination_letter_worker_signed_at as ic_termination_letter_worker_signed_at,
+        t.termination_letter_signed_at as ic_termination_letter_signed_at,
+        t.termination_letter_created_at as ic_termination_letter_created_at
+
+    from {{ ref('int_ic_contract_terminations') }} as t
+        left join contracts as c
+            on t.contract_id = c.contract_id
+
+    union all
+
+    select
+        termination_id,
+        null as termination_reason_id,
+        contract_id,
+        'eor' as contract_type_main,
+        initcap(replace(request_step__reason, '_', ' ')) as termination_reason,
+        type as termination_type,
+        request_step__reason_detail as termination_description,
+        is_addressable as is_termination_addressable,
+        created_at as termination_created_at,
+        updated_at as termination_updated_at,
+        end_date::date as termination_end_date,
+
+        null as ic_termination_initiated_by_profile_id,
+        null as ic_termination_letter_id,
+        null as ic_termination_letter_file_id,
+        null as ic_termination_frequency,
+        null as ic_termination_initiated_by_side,
+        null as ic_termination_cancel_signature_reason,
+        null as ic_termination_signature_requirement_type,
+        null as ic_is_termination_letter_signed,
+        null as ic_termination_letter_client_signed_at,
+        null as ic_termination_letter_worker_signed_at,
+        null as ic_termination_letter_signed_at,
+        null as ic_termination_letter_created_at
+
+    from {{ ref('int_eor_termination_flows') }}
+    where status != 'CANCELLED'
+
+    union all
+
+    select
+        t.peo_employee_termination_id as termination_id,
+        null as termination_reason_id,
+        c.deel_contract_id as contract_id,
+        'peo' as contract_type_main,
+        t.reason as termination_reason,
+        t.type as termination_type,
+        null as termination_description,
+        null as is_termination_addressable,
+        t.created_at as termination_created_at,
+        t.updated_at as termination_updated_at,
+        t.desired_contract_end_date as termination_end_date,
+
+        null as ic_termination_initiated_by_profile_id,
+        null as ic_termination_letter_id,
+        null as ic_termination_letter_file_id,
+        null as ic_termination_frequency,
+        null as ic_termination_initiated_by_side,
+        null as ic_termination_cancel_signature_reason,
+        null as ic_termination_signature_requirement_type,
+        null as ic_is_termination_letter_signed,
+        null as ic_termination_letter_client_signed_at,
+        null as ic_termination_letter_worker_signed_at,
+        null as ic_termination_letter_signed_at,
+        null as ic_termination_letter_created_at
+
+    from {{ ref('stg_deel_peo__peo_employee_terminations') }} as t
+        inner join {{ ref('stg_deel_peo__peo_contracts') }} as c
+            on t.peo_contract_id = c.id
+
 ),
 
-letters as (
-    select *
-    from {{ ref('stg_deel_public__termination_letters') }}
+hris_generic as (
+
+    select
+        t.*,
+        c.contract_type_main,
+        -- Assign numeric values to each status for the purpose of ordering
+        case
+            when t.status = 'EXECUTED' then 0
+            when t.status = 'PENDING' then 1
+            when t.status = 'REQUESTED' then 2
+            else 3
+        end as status_custom_order
+    from {{ ref('int_hris_termination_details') }} as t
+        inner join contracts as c
+            on t.contract_id = c.contract_id
+    where t.status != 'CANCELED'
+    qualify row_number() over (partition by t.contract_id order by status_custom_order) = 1
+
+),
+
+all_contracts as (
+
+    select
+        -- Fields to Coalesce
+        coalesce(iep.termination_id, hris.termination_id) as termination_id,
+        coalesce(iep.termination_reason_id, hris.termination_reason_id) as termination_reason_id,
+        coalesce(iep.contract_id, hris.contract_id) as contract_id,
+        coalesce(iep.contract_type_main, hris.contract_type_main) as contract_type_main,
+        coalesce(iep.termination_reason, hris.termination_reason) as termination_reason,
+        coalesce(iep.termination_type, hris.type) as termination_type,
+        coalesce(iep.termination_created_at, hris.created_at) as termination_created_at,
+        coalesce(iep.termination_updated_at, hris.updated_at) as termination_updated_at,
+        coalesce(iep.termination_end_date, hris.last_date_of_work) as termination_end_date,
+
+        -- IC/EOR/PEO Specific Fields
+        iep.termination_description,
+        iep.is_termination_addressable,
+        iep.ic_termination_initiated_by_profile_id,
+        iep.ic_termination_letter_id,
+        iep.ic_termination_letter_file_id,
+        iep.ic_termination_frequency,
+        iep.ic_termination_initiated_by_side,
+        iep.ic_termination_cancel_signature_reason,
+        iep.ic_termination_signature_requirement_type,
+        iep.ic_is_termination_letter_signed,
+        iep.ic_termination_letter_client_signed_at,
+        iep.ic_termination_letter_worker_signed_at,
+        iep.ic_termination_letter_signed_at,
+        iep.ic_termination_letter_created_at,
+
+        -- HRIS Termination-specific Fields
+        hris.last_date_of_work as hris_termination_last_date_of_work,
+        hris.termination_id as hris_termination_id,
+        hris.status as hris_termination_status,
+        hris.effective_from as hris_termination_effective_from,
+        hris.desired_end_date as hris_termination_desired_end_date,
+        hris.client_confirmed_at as hris_termination_client_confirmed_at,
+        hris.profile_id as hris_termination_profile_id,
+        hris.responsibility_assignee as hris_termination_responsibility_assignee,
+        hris.executed_by as hris_termination_executed_by,
+        hris.agent_profile_id as hris_termination_agent_profile_id,
+        hris.icp_profile_id as hris_termination_icp_profile_id,
+        hris.additional_details as hris_termination_additional_details,
+        hris.state as hris_termination_state,
+        hris.payroll_type as hris_termination_payroll_type,
+        hris.severance_state as hris_termination_severance_state,
+        hris.severance_type as hris_termination_severance_type,
+        hris.severance_time_unit as hris_termination_severance_time_unit,
+        hris.severance_amount as hris_termination_severance_amount,
+        hris.severance_currency as hris_termination_severance_currency,
+        hris.confirmed_vacation_days_used as hris_termination_confirmed_vacation_days_used,
+        hris.total_processing_minutes as hris_termination_total_processing_minutes,
+        hris.minutes_to_submit_termination_request as hris_termination_minutes_to_submit_termination_request,
+        hris.is_voluntary as hris_termination_is_voluntary,
+        hris.confirmed_client_notification as hris_termination_confirmed_client_notification,
+        hris.is_termination_marked_open as hris_termination_is_termination_marked_open,
+        hris.is_vacation_days_confirmed_with_client as hris_termination_is_vacation_days_confirmed_with_client,
+        hris.is_severance_confirmed_with_icp as hris_termination_is_severance_confirmed_with_icp,
+        hris.is_end_date_confirmed_with_client as hris_termination_is_end_date_confirmed_with_client,
+        hris.prm_confirmed_at as hris_termination_prm_confirmed_at
+
+    from ic_eor_and_peo as iep
+        full outer join hris_generic as hris
+            on iep.contract_id = hris.contract_id
+
 ),
 
 final as (
+
     select
-        -- IDs
-        contract_terminations.contract_termination_id,
-        termination_reasons.termination_reason_id,
-        teams.organization_id,
-        contract_terminations.initiated_by_profile_id,
-        contract_terminations.contract_id,
-        contract_terminations.termination_letter_id,
-        letters.file_id as termination_letter_file_id,
+
+        -- Primary Key
+        ac.termination_id,
+
+        -- ID's
+        ac.contract_id,
+        ac.hris_termination_id,
+        ac.termination_reason_id,
+        t.organization_id,
+        ac.ic_termination_initiated_by_profile_id,
+        ac.ic_termination_letter_id,
+        ac.ic_termination_letter_file_id,
+        ac.hris_termination_responsibility_assignee,
+        ac.hris_termination_executed_by,
+        ac.hris_termination_agent_profile_id,
+        ac.hris_termination_icp_profile_id,
 
         -- Strings
-        contracts.contract_type,
-        contracts.contract_type_group,
-        termination_reasons.termination_reason,
-        termination_reasons.termination_type,
-        termination_reasons.frequency,
-        contract_terminations.initiated_by_side,
-        contract_terminations.description,
-        letters.signature_requirement_type,
-        letters.cancel_signature_reason,
-
+        ac.contract_type_main,
+        ac.termination_reason,
+        ac.termination_type,
+        ac.termination_description,
+        ac.ic_termination_frequency,
+        ac.ic_termination_initiated_by_side,
+        ac.ic_termination_cancel_signature_reason,
+        ac.ic_termination_signature_requirement_type,
+        ac.hris_termination_status,
+        ac.hris_termination_additional_details,
+        ac.hris_termination_state,
+        ac.hris_termination_payroll_type,
+        ac.hris_termination_severance_state,
+        ac.hris_termination_severance_type,
+        ac.hris_termination_severance_time_unit,
+        ac.hris_termination_severance_currency,
 
         -- Numerics
+        ac.hris_termination_severance_amount,
+        ac.hris_termination_confirmed_vacation_days_used,
+        ac.hris_termination_total_processing_minutes,
+        ac.hris_termination_minutes_to_submit_termination_request,
 
         -- Booleans
-        coalesce(termination_reasons.is_addressable, false) as is_addressable, -- coalesce so terms with no reason are not addressable
-        case
-            when letters.signature_requirement_type in ('NOT_REQUIRED', 'LETTER_ALREADY_SIGNED') then true
-            else
-                coalesce(letters.client_signed_at is not null and letters.worker_signed_at is not null, false)
-        end as is_termination_letter_signed,
+        ac.is_termination_addressable,
+        ac.ic_is_termination_letter_signed,
+        ac.hris_termination_is_voluntary,
+        ac.hris_termination_confirmed_client_notification,
+        ac.hris_termination_is_termination_marked_open,
+        ac.hris_termination_is_vacation_days_confirmed_with_client,
+        ac.hris_termination_is_severance_confirmed_with_icp,
+        ac.hris_termination_is_end_date_confirmed_with_client,
 
         -- Dates
+        ac.termination_end_date,
+        ac.hris_termination_last_date_of_work,
+        ac.hris_termination_desired_end_date,
 
         -- Timestamps
-        contract_terminations.created_at,
-        contract_terminations.updated_at,
-        letters.created_at as termination_letter_created_at,
-        letters.client_signed_at as termination_letter_client_signed_at,
-        letters.worker_signed_at as termination_letter_worker_signed_at,
-        greatest(letters.client_signed_at, letters.worker_signed_at) as termination_letter_signed_at
+        ac.termination_created_at,
+        ac.termination_updated_at,
+        ac.ic_termination_letter_client_signed_at,
+        ac.ic_termination_letter_worker_signed_at,
+        ac.ic_termination_letter_signed_at,
+        ac.ic_termination_letter_created_at,
+        ac.hris_termination_effective_from,
+        ac.hris_termination_client_confirmed_at,
+        ac.hris_termination_prm_confirmed_at
 
-        -- Semi-structured data
-
-    from
-        contract_terminations
-        left join termination_reasons
-            on contract_terminations.termination_reason_id = termination_reasons.termination_reason_id
-        left join contracts
-            on contract_terminations.contract_id = contracts.contract_id
-        left join teams
-            on contracts.team_id = teams.team_id
-        left join letters
-            on contract_terminations.termination_letter_id = letters.termination_letter_id
+    from all_contracts as ac
+        inner join contracts as c
+            on ac.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public__teams') }} as t
+            on c.team_id = t.team_id
 )
 
 select *

@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: eor_redline_requests
+    description: |
+      Data Owner: Charles Verrell, EOR Data Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      This staging file is for preparing eor contract redline request data for downstream data modeling.
+
+    columns:
+      - name: redline_request_id
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request__redline_request_id") }}
+        tests:
+          - not_null
+
+      - name: redline_request_status
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request__status") }}
+
+      - name: redline_request_status_on_admin_platform
+        description: |
+          {{ doc("eor_redline_requests__redline_request_status_on_admin_platform") }}
+
+      - name: current_step
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request__current_step") }}
+
+      - name: confirmed_completed
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request__confirmed_completed") }}
+
+      - name: is_applied_to_all_eor_employees
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request__apply_to_all_eor_employees") }}
+
+      - name: resolution_at
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request__resolution_date") }}
+
+      - name: cancellation_at
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request__cancellation_date") }}
+
+      - name: redline_request_item_id
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request_item__redline_request_item_id") }}
+        tests:
+          - unique
+
+      - name: redline_request_item_settings_id
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request_item__item_settings_id") }}
+
+      - name: redline_request_item_status
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request__status") }}
+
+      - name: redline_request_reason_type
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request_item__redline_request_reason_type") }}
+
+      - name: custom_redline_request_reason_type
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request_item__custom_redline_request_reason_type") }}
+
+      - name: redline_request_type
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request_item__redline_request_type") }}
+
+      - name: is_advanced
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request_item_settings__is_advanced") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("deel_eor_experience__contract_redline_request_item_settings__is_enabled") }}

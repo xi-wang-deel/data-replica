@@ -1,0 +1,152 @@
+version: 2
+
+models:
+  - name: deel_time_tracking_new
+    description: |
+      Data Owner: Luiza Milene, EOR
+      Slack Channel ID: C05C6K760TA
+
+      Description: Mart table with individual shifts and associated information about client, worker and payment cycles
+
+    columns:
+      - name: deel_time_tracking_id
+        description: "unique key"
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_deel_time_tracking__contract_oid") }}
+
+      - name: shift_id
+        description: |
+          {{ doc("int_deel_time_tracking__shift_id") }}
+
+      - name: employee_contract_id
+        description: |
+          {{ doc("int_deel_time_tracking__employee_contract_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_deel_time_tracking__contract_type") }}
+
+      - name: contract_country
+        description: |
+          {{ doc("int_deel_time_tracking__contract_country") }}
+
+      - name: is_hourly
+        description: |
+          {{ doc("int_deel_time_tracking__is_hourly") }}
+
+      - name: contract_hourly_rate
+        description: |
+          {{ doc("int_deel_time_tracking__contract_hourly_rate") }}
+
+      - name: name
+        description: |
+          {{ doc("int_deel_time_tracking__name") }}
+
+      - name: invited_client_email
+        description: |
+          {{ doc("int_deel_time_tracking__invited_client_email") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("int_deel_time_tracking__client_profile_id") }}
+
+      - name: contract_status
+        description: |
+          {{ doc("int_deel_time_tracking__contract_status") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_time_tracking__contract_id") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("int_deel_time_tracking__admin_dash_link") }}
+
+      - name: invited_contractor_email
+        description: |
+          {{ doc("int_deel_time_tracking__invited_contractor_email") }}
+
+      - name: work_hours_per_week
+        description: |
+          {{ doc("int_deel_time_tracking__work_hours_per_week") }}
+
+      - name: time_sheet_id
+        description: |
+          {{ doc("int_deel_time_tracking__time_sheet_id") }}
+
+      - name: shift_start_at
+        description: |
+          {{ doc("int_deel_time_tracking__shift_start_at") }}
+
+      - name: shift_end_at
+        description: |
+          {{ doc("int_deel_time_tracking__shift_end_at") }}
+
+      - name: shift_description
+        description: |
+          {{ doc("int_deel_time_tracking__shift_description") }}
+
+      - name: shift_type
+        description: |
+          {{ doc("int_deel_time_tracking__shift_type") }}
+
+      - name: shift_total_hours
+        description: |
+          {{ doc("int_deel_time_tracking__shift_total_hours") }}
+
+      - name: shift_total_break
+        description: |
+          {{ doc("int_deel_time_tracking__shift_total_break") }}
+
+      - name: shift_worked_hours
+        description: |
+          {{ doc("int_deel_time_tracking__shift_worked_hours") }}
+
+      - name: shift_approval_due_date
+        description: |
+          {{ doc("int_deel_time_tracking__shift_approval_due_date") }}
+
+      - name: time_sheet_status
+        description: |
+          {{ doc("int_deel_time_tracking__time_sheet_status") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_deel_time_tracking__payroll_event_id") }}
+
+      - name: payroll_event_created_at
+        description: |
+          {{ doc("int_deel_time_tracking__payroll_event_created_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("int_deel_time_tracking__cycle_start_date") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("int_deel_time_tracking__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("int_deel_time_tracking__cycle_lock_at") }}
+
+      - name: days_in_cycle
+        description: |
+          {{ doc("int_deel_time_tracking__days_in_cycle") }}
+
+      - name: weekdays_in_cycle
+        description: |
+          {{ doc("int_deel_time_tracking__weekdays_in_cycle") }}
+
+      - name: cycle_rank
+        description: |
+          {{ doc("int_deel_time_tracking__cycle_rank") }}
+
+      - name: submission_cut_off_date
+        description: |
+          {{ doc("int_deel_time_tracking__submission_cut_off_date") }}

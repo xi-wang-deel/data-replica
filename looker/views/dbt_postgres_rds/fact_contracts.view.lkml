@@ -19,15 +19,15 @@ view: fact_contracts {
       description: "Client profile ID"
     }
 
-    dimension: contractor_profile_id {
-      group_label: "Contract Info"
+    dimension: worker_profile_id {
+      group_label: "Worker"
       type: number
-      sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
+      sql: ${TABLE}."WORKER_PROFILE_ID" ;;
       description: "Profile ID in the profile table"
     }
 
     dimension: hris_profile_id {
-      group_label: "Contract Info"
+      group_label: "Worker"
       type: number
       sql: ${TABLE}."HRIS_PROFILE_ID" ;;
       description: "Reference to profile on hris_profiles table"
@@ -142,11 +142,11 @@ view: fact_contracts {
       description: "Related id to organization table"
     }
 
-    dimension: owner_id {
+    dimension: account_owner_id {
       group_label: "Salesforce"
       type: number
       hidden: yes
-      sql: ${TABLE}."OWNER_ID" ;;
+      sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
       description: "User ID of the account owner, mapping to Salesforce Users"
     }
 
@@ -199,7 +199,11 @@ view: fact_contracts {
     dimension: name {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."NAME" ;;
+      sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}."NAME", 224)
+          else ${TABLE}."NAME"
+        end ;;
       description: "Contract(or) Name"
     }
 
@@ -301,6 +305,7 @@ view: fact_contracts {
     dimension: contract_label {
       group_label: "Contract Info"
       type: string
+      description: "Label for contract being of type EOR, Contractor, or Other"
       sql:
       case
         when ${TABLE}."CONTRACT_TYPE" in ('eor')
@@ -313,14 +318,14 @@ view: fact_contracts {
     dimension_group: completed_at {
       group_label: "Contract Info"
       type: time
-      sql: ${TABLE}."COMPLETED_AT" ;;
+      sql: ${TABLE}."ACTUAL_END_DATE" ;;
       description: "Date of (actual) contract completion"
     }
 
     dimension_group: completion_date {
       group_label: "Contract Info"
       type: time
-      sql: ${TABLE}."COMPLETION_DATE" ;;
+      sql: ${TABLE}."EXPECTED_END_DATE" ;;
       description: "Date of (estimated) contract completion"
     }
 
@@ -329,13 +334,6 @@ view: fact_contracts {
       type: time
       sql: ${TABLE}."EFFECTIVE_DATE" ;;
       description: "Date when contract becomes effective (start date)"
-    }
-
-    dimension_group: initial_effective_date {
-      group_label: "Contract Info"
-      type: time
-      sql: ${TABLE}."INITIAL_EFFECTIVE_DATE" ;;
-      description: "The start date when the contract was first signed"
     }
 
     dimension_group: client_signed {
@@ -409,7 +407,7 @@ view: fact_contracts {
     dimension: currency {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."CURRENCY" ;;
+      sql: ${TABLE}."COMPENSATION_CURRENCY" ;;
       description: "Payment currency of the contract"
     }
 
@@ -489,7 +487,42 @@ view: fact_contracts {
       description: "Client email when sending invitation"
     }
 
-    dimension_group: invited_client_at {
+    dimension: client_country_id {
+      group_label: "Client"
+      type: number
+      sql: ${TABLE}.client_country_id ;;
+      description: "Numeric ID of the client country"
+    }
+
+    dimension: client_country {
+      group_label: "Client"
+      type: string
+      sql: ${TABLE}.client_country ;;
+      description: "2 letter client country code"
+    }
+
+    dimension: client_country_full_name {
+      group_label: "Client"
+      type: string
+      sql: ${TABLE}.client_country_full_name ;;
+      description: "Full name of the client country"
+    }
+
+    dimension: client_deel_region {
+      group_label: "Client"
+      type: string
+      sql: ${TABLE}.client_deel_region ;;
+      description: "Region the client country is in, as defined by the RevOps team"
+    }
+
+    dimension: client_sub_region {
+      group_label: "Client"
+      type: string
+      sql: ${TABLE}.client_sub_region ;;
+      description: "Sub-region the client country is in, as defined by the RevOps team"
+    }
+
+    dimension_group: ic_client_invited_at {
       group_label: "Contract Info"
       type: time
       timeframes: [
@@ -503,7 +536,7 @@ view: fact_contracts {
         hour_of_day,
         day_of_week
       ]
-      sql: CAST(${TABLE}."CLIENT_INVITED_AT" AS TIMESTAMP_NTZ) ;;
+      sql: CAST(${TABLE}."IC_CLIENT_INVITED_AT" AS TIMESTAMP_NTZ) ;;
       description: "Timestamp of the last invitation sent by the creator of the contract (contractor) to the other signing party (client)"
     }
 
@@ -531,11 +564,16 @@ view: fact_contracts {
     dimension: invited_contractor_email {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."INVITED_CONTRACTOR_EMAIL" ;;
+      sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}."INVITED_CONTRACTOR_EMAIL", 224)
+          else ${TABLE}."INVITED_CONTRACTOR_EMAIL"
+        end
+       ;;
       description: "Contractor email when sending invitation"
     }
 
-    dimension_group: invited_contractor_at {
+    dimension_group: ic_contractor_invited_at {
       group_label: "Contract Info"
       type: time
       timeframes: [
@@ -549,21 +587,31 @@ view: fact_contracts {
         hour_of_day,
         day_of_week
       ]
-      sql: CAST(${TABLE}."CONTRACTOR_INVITED_AT" AS TIMESTAMP_NTZ) ;;
+      sql: CAST(${TABLE}."IC_CONTRACTOR_INVITED_AT" AS TIMESTAMP_NTZ) ;;
       description: "Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)"
     }
 
     dimension: invited_employee_or_contractor_email {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."INVITED_EMPLOYEE_OR_CONTRACTOR_EMAIL" ;;
+      sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}."INVITED_EMPLOYEE_OR_CONTRACTOR_EMAIL", 224)
+          else ${TABLE}."INVITED_EMPLOYEE_OR_CONTRACTOR_EMAIL"
+        end
+       ;;
       description: "Contractor email when sending invitation"
     }
 
-    dimension: employee_or_contractor_name {
-      group_label: "Contract Info"
+    dimension: worker_name {
+      group_label: "Worker"
       type: string
-      sql: ${TABLE}."EMPLOYEE_OR_CONTRACTOR_NAME" ;;
+      sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}."WORKER_NAME", 224)
+          else ${TABLE}."WORKER_NAME"
+        end
+       ;;
       description: "Name of the employee or contractor"
     }
 
@@ -581,18 +629,11 @@ view: fact_contracts {
       description: "Boolean flag to indicate that contractor is paid through external payment provider"
     }
 
-    dimension: is_latest_contract_for_contractor {
+    dimension: is_latest_contract_for_worker {
       group_label: "Contract Info"
       type: number
-      sql: ${TABLE}."IS_LATEST_CONTRACT_FOR_CONTRACTOR" ;;
+      sql: ${TABLE}."IS_LATEST_CONTRACT_FOR_WORKER" ;;
       description: "Boolean flag (true/false) to identify if contract is latest contract"
-    }
-
-    dimension: may_have_equity {
-      group_label: "Addon/Feature"
-      type: string
-      sql: ${TABLE}."MAY_HAVE_EQUITY" ;;
-      description: "Boolean flag to identify if contract could have equity"
     }
 
     dimension: description {
@@ -647,7 +688,12 @@ view: fact_contracts {
     dimension: contractor_signature {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."CONTRACTOR_SIGNATURE" ;;
+      sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}."CONTRACTOR_SIGNATURE", 224)
+          else ${TABLE}."CONTRACTOR_SIGNATURE"
+        end
+       ;;
       description: "Contractor signature"
     }
 
@@ -682,6 +728,7 @@ view: fact_contracts {
     dimension: new_or_renewal_payment {
       type: string
       sql: ${TABLE}."NEW_OR_RENEWAL_PAYMENT" ;;
+      description: "Shows the status of the payment, whether it is a new or a renewal"
     }
 
     dimension: termination_notice_days_group {
@@ -754,64 +801,11 @@ view: fact_contracts {
       description: "Confidence level from salaryinsights table"
     }
 
-    dimension: is_only_missing_country {
-      group_label: "Payments / Salary"
-      type: string
-      sql: ${TABLE}."IS_ONLY_MISSING_COUNTRY" ;;
-      description: "Boolean flag to identify if contract is missing country data"
-    }
-
-    dimension: is_only_missing_seniority {
-      group_label: "Payments / Salary"
-      type: string
-      sql: ${TABLE}."IS_ONLY_MISSING_SENIORITY" ;;
-      description: "Boolean flag to identify if contract is missing seniority data"
-    }
-
-    dimension: is_only_missing_jobtitle {
-      group_label: "Payments / Salary"
-      type: string
-      sql: ${TABLE}."IS_ONLY_MISSING_JOBTITLE" ;;
-      description: "Boolean flag to identify if contract is missing job title data"
-    }
-
-    dimension: month_scaling {
-      group_label: "Payments / Salary"
-      type: number
-      sql: ${TABLE}."MONTH_SCALING" ;;
-      description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
-    }
-
     dimension: payment_cycle_scale {
       group_label: "Payments / Salary"
       type: string
       sql: ${TABLE}."PAYMENT_CYCLE_SCALE" ;;
       description: "Cycle scale from work statements"
-    }
-
-    dimension: salary_histogram_bucket {
-      group_label: "Payments / Salary"
-      type: number
-      sql: ${TABLE}."SALARY_HISTOGRAM_BUCKET" ;;
-      description: "Salary distribution bucket for which the contract's salary fits into"
-    }
-
-    dimension_group: contractor_signed_at_updated_date {
-      group_label: "Contract Info"
-      type: time
-      timeframes: [
-        raw,
-        time,
-        date,
-        week,
-        month,
-        quarter,
-        year,
-        hour_of_day,
-        day_of_week
-      ]
-      sql: CAST(${TABLE}."CONTRACTOR_SIGNED_AT_UPDATED_DATE" AS TIMESTAMP_NTZ) ;;
-      description: "Date of the first contract update related to the fact that contract was signed by contractor."
     }
 
     dimension_group: last_status_updated {
@@ -828,6 +822,22 @@ view: fact_contracts {
       ]
       sql: CAST(${TABLE}."LAST_STATUS_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
       description: "Date of the last status update."
+    }
+
+    dimension_group: start_date {
+      group_label: "Contract Info"
+      type: time
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      sql: CAST(${TABLE}."START_DATE" AS TIMESTAMP_NTZ) ;;
+      description: "Contract start date"
     }
 
     dimension: eor_start_date_buffer {
@@ -848,7 +858,7 @@ view: fact_contracts {
       group_label: "Contract Info"
       type: string
       sql: ${TABLE}."NATIONAL_REGISTER_NUMBER";;
-      description: ""
+      description: "Worker national ID number"
     }
 
     dimension: has_start_date_on_creation {
@@ -887,9 +897,9 @@ view: fact_contracts {
     }
 
     dimension: is_eligible_for_advance {
-      group_label: "Addon/Feature"
+      group_label: "Worker"
       type: yesno
-      sql: ${TABLE}."IS_ELIGIBLE_FOR_ADVANCE" ;;
+      sql: ${TABLE}.is_eligible_for_advance ;;
       description: "True if contractor is eligible for deel advance"
     }
 
@@ -924,7 +934,7 @@ view: fact_contracts {
     dimension: is_hourly {
       group_label: "Contract Info"
       type: yesno
-      sql: ${TABLE}.is_hourly ;;
+      sql: ${TABLE}.is_hourly_compensation ;;
       description: "Shows whether the contract is an hourly (time tracking) contract."
     }
 
@@ -970,8 +980,8 @@ view: fact_contracts {
       description: "Category for contract creation date (created in the last 30 days or +30 days ago)"
     }
 
-    dimension_group: gp_start {
-      group_label: "Global payroll"
+    dimension_group: start {
+      group_label: "Contract Info"
       type: time
       timeframes: [
         raw,
@@ -982,8 +992,8 @@ view: fact_contracts {
         quarter,
         year
       ]
-      sql: CAST(${TABLE}."GP_START_DATE" AS TIMESTAMP_NTZ) ;;
-      description: "Date of GP contract start."
+      sql: CAST(${TABLE}."START_DATE" AS TIMESTAMP_NTZ) ;;
+      description: "Date of contract start."
     }
 
   dimension: account_csm_segment {
@@ -1007,13 +1017,6 @@ view: fact_contracts {
     description: "Name of an account in Salesforce"
   }
 
-  dimension: account_owner {
-    group_label: "Salesforce"
-    type: string
-    sql: ${TABLE}.account_owner ;;
-    description: "The user's name          "
-  }
-
   dimension: account_owner_manager_name {
     group_label: "Salesforce"
     type: string
@@ -1021,10 +1024,10 @@ view: fact_contracts {
     description: "The user's name "
   }
 
-  dimension: account_owner_user_name {
+  dimension: account_owner_name {
     group_label: "Salesforce"
     type: string
-    sql: ${TABLE}.account_owner_user_name ;;
+    sql: ${TABLE}.account_owner_name ;;
     description: "The user's name"
   }
 
@@ -1032,14 +1035,7 @@ view: fact_contracts {
     group_label: "Client"
     type: string
     sql: ${TABLE}.client_company_country ;;
-    description: ""
-  }
-
-  dimension: client_country {
-    group_label: "Client"
-    type: string
-    sql: ${TABLE}.client_country ;;
-    description: "The user's country"
+    description: "The country of the client company"
   }
 
   dimension_group: client_created_at {
@@ -1055,14 +1051,14 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.client_created_at ;;
-    description: " "
+    description: "Timestamp for when the client profile was created"
   }
 
   dimension: client_domain {
     group_label: "Client"
     type: string
     sql: ${TABLE}.client_domain ;;
-    description: " "
+    description: "Client email domain"
   }
 
   dimension: client_email {
@@ -1092,35 +1088,35 @@ view: fact_contracts {
     group_label: "Client"
     type: string
     sql: ${TABLE}.client_job_title ;;
-    description: " "
+    description: "Client job title"
   }
 
   dimension: client_kyc {
     group_label: "Client"
     type: string
     sql: ${TABLE}.client_kyc ;;
-    description: " "
+    description: "Client Know Your Customer status"
   }
 
   dimension: client_legal_company_name {
     group_label: "Client"
     type: string
     sql: ${TABLE}.client_legal_company_name ;;
-    description: ""
+    description: "Client legal company name"
   }
 
   dimension: client_name {
     group_label: "Client"
     type: string
     sql: ${TABLE}.client_name ;;
-    description: "generated full name"
+    description: "Generated full name"
   }
 
   dimension: client_profile_type {
     group_label: "Client"
     type: string
     sql: ${TABLE}.client_profile_type ;;
-    description: ""
+    description: "Client profile type"
   }
 
   dimension: client_user_id {
@@ -1156,14 +1152,56 @@ view: fact_contracts {
     group_label: "Worker"
     type: string
     sql: ${TABLE}.worker_company_country ;;
-    description: ""
+    description: "Worker company country"
   }
 
   dimension: worker_country {
     group_label: "Worker"
     type: string
     sql: ${TABLE}.worker_country ;;
-    description: "The user's country"
+    description: "2 letter worker country code"
+  }
+
+  dimension: worker_country_id {
+    group_label: "Worker"
+    type: number
+    sql: ${TABLE}.worker_country_id ;;
+    description: "Numeric ID of the worker country"
+  }
+
+  dimension: worker_country_full_name {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_country_full_name ;;
+    description: "Full name of the worker country"
+  }
+
+  dimension: worker_country_common_name {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_country_common_name ;;
+    description: "Common name of the worker country"
+  }
+
+  dimension: worker_country_deel_region {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_country_deel_region ;;
+    description: "Region the worker country is in, as defined by the RevOps team"
+  }
+
+  dimension: worker_country_sub_region {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_country_sub_region ;;
+    description: "Sub-region the worker country is in, as defined by the RevOps team"
+  }
+
+  dimension: worker_country_official_name {
+    group_label: "Worker"
+    type: string
+    sql: ${TABLE}.worker_country_official_name ;;
+    description: "Official name of the worker country"
   }
 
   dimension_group: worker_created_at {
@@ -1179,20 +1217,25 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.worker_created_at ;;
-    description: " "
+    description: "When the worker profile was created"
   }
 
   dimension: worker_domain {
     group_label: "Worker"
     type: string
     sql: ${TABLE}.worker_domain ;;
-    description: " "
+    description: "the domain of the worker email"
   }
 
-  dimension: contractor_email {
-    group_label: "Employee/Contractor"
+  dimension: worker_email {
+    group_label: "Worker"
     type: string
-    sql: ${TABLE}.worker_email ;;
+    sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}.worker_email, 224)
+          else ${TABLE}.worker_email
+        end
+     ;;
     description: "user email address (not being used anymore)"
   }
 
@@ -1215,21 +1258,34 @@ view: fact_contracts {
   dimension: worker_job_title {
     group_label: "Worker"
     type: string
-    sql: ${TABLE}.worker_job_title ;;
-    description: " "
+    sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}.worker_job_title, 224)
+          else ${TABLE}.worker_job_title
+        end ;;
+    description: "Worker job title"
   }
 
   dimension: worker_first_name {
     group_label: "Worker"
     type: string
-    sql: ${TABLE}.worker_first_name ;;
+    sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}.worker_first_name, 224)
+          else ${TABLE}.worker_first_name
+        end
+     ;;
     description: "first name"
   }
 
   dimension: worker_last_name {
     group_label: "Worker"
     type: string
-    sql: ${TABLE}.worker_last_name ;;
+    sql:
+        case
+          when ${organization_id} = '3536' then sha2(${TABLE}.worker_last_name, 224)
+          else ${TABLE}.worker_last_name
+        end;;
     description: "last name/ surname / family name"
   }
 
@@ -1237,7 +1293,7 @@ view: fact_contracts {
     group_label: "Worker"
     type: string
     sql: ${TABLE}.worker_kyc ;;
-    description: " "
+    description: "Worker Know Your Customer status"
   }
 
   dimension: worker_citizen_country {
@@ -1274,7 +1330,7 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.client_last_login_at ;;
-    description: ""
+    description: "Client last login timestamp"
   }
 
   dimension_group: worker_last_login_at {
@@ -1290,22 +1346,16 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.worker_last_login_at ;;
-    description: ""
+    description: "Worker last login timestamp"
   }
 
   dimension: worker_legal_company_name {
     group_label: "Worker"
     type: string
     sql: ${TABLE}.worker_legal_company_name ;;
-    description: ""
+    description: "Worker legal company name"
   }
 
-  dimension: worker_name {
-    group_label: "Worker"
-    type: string
-    sql: ${TABLE}.worker_name ;;
-    description: "generated full name"
-  }
 
   dimension: worker_profile_type {
     group_label: "Worker"
@@ -1334,10 +1384,10 @@ view: fact_contracts {
     description: "Tier value captured in the sfdc.CS_Customer_Tier__c field"
   }
 
-  dimension: csm {
+  dimension: csm_name {
     group_label: "Salesforce"
     type: string
-    sql: ${TABLE}.csm ;;
+    sql: ${TABLE}.csm_name ;;
     description: "CSM name."
   }
 
@@ -1364,6 +1414,13 @@ view: fact_contracts {
     description: "When the organization most recently gained or lost access to HRIS features. Related to hrisEnabled field."
   }
 
+  # Custom dimension requested by Gabriela Guidoli in DR-15196
+  dimension: combined_contract_name_and_type {
+    type: string
+    group_label: "Contract Info"
+    sql: iff(${contract_id} < 0, ${name}, ${contract_type});;
+    description: "When the contract_id is negative —> it shows contract name, otherwise contract type."
+  }
 
 #  dimension: first_payment_date {
 #    type: date
@@ -1428,7 +1485,7 @@ view: fact_contracts {
     group_label: "cdd screenings"
     type: string
     sql: ${TABLE}.latest_cdd2_status ;;
-    description: "Status of the last cdd1 screening"
+    description: "Status of the last cdd2 screening"
   }
 
   dimension_group: latest_cdd2_created_at {
@@ -1444,7 +1501,7 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.latest_cdd2_created_at ;;
-    description: "Timestamp of creation of the last cdd1 screening"
+    description: "Timestamp of creation of the last cdd2 screening"
   }
 
   dimension_group: latest_cdd2_updated_at {
@@ -1460,7 +1517,7 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.latest_cdd2_updated_at ;;
-    description: "Timestamp of update of the last cdd1 screening"
+    description: "Timestamp of update of the last cdd2 screening"
   }
 
   dimension: latest_hourly_report_type {
@@ -1507,11 +1564,74 @@ view: fact_contracts {
     description: "Country code of the legal entity of the organization with the most active contracts"
   }
 
-  dimension: termination_desciption {
+  dimension: org_country_id {
+    group_label: "Organization"
+    type: number
+    sql: ${TABLE}.org_country_id ;;
+    description: "Numeric ID of the org country"
+  }
+
+  dimension: organization_country {
+    group_label: "Organization"
+    type: number
+    sql: ${TABLE}.organization_country ;;
+    description: "2 letter org country code"
+  }
+
+  dimension: org_country_full_name {
+    group_label: "Organization"
+    type: string
+    sql: ${TABLE}.org_country_full_name ;;
+    description: "Full name of the org country"
+  }
+
+  dimension: org_country_common_name {
+    group_label: "Organization"
+    type: string
+    sql: ${TABLE}.org_country_common_name ;;
+    description: "Common name of the org country"
+  }
+
+  dimension: org_country_official_name {
+    group_label: "Organization"
+    type: string
+    sql: ${TABLE}.org_country_official_name ;;
+    description: "Official name of the org country"
+  }
+
+  dimension: org_country_deel_region {
+    group_label: "Organization"
+    type: string
+    sql: ${TABLE}.org_country_deel_region ;;
+    description: "Region the org country is in, as defined by the RevOps team"
+  }
+
+  dimension: org_country_sub_region {
+    group_label: "Organization"
+    type: string
+    sql: ${TABLE}.org_country_sub_region ;;
+    description: "Sub-region the org country is in, as defined by the RevOps team"
+  }
+
+  dimension: termination_description {
     group_label: "Contract Terminations"
     type: string
-    sql: ${TABLE}.termination_desciption ;;
-    description: ""
+    sql: ${TABLE}.termination_description ;;
+    description: "Freetext description for termination"
+  }
+
+  dimension: termination_id {
+    group_label: "Contract Terminations"
+    type: number
+    sql: ${TABLE}.termination_id ;;
+    description: "Termination id"
+  }
+
+  dimension: termination_reason_id {
+    group_label: "Contract Terminations"
+    type: number
+    sql: ${TABLE}.termination_reason_id ;;
+    description: "Id of the termination reason. Doesn't exist for eor contracts."
   }
 
   dimension: termination_reason {
@@ -1519,6 +1639,13 @@ view: fact_contracts {
     type: string
     sql: ${TABLE}.termination_reason ;;
     description: "name of termination reason"
+  }
+
+  dimension: termination_type {
+    group_label: "Contract Terminations"
+    type: string
+    sql: ${TABLE}.termination_type ;;
+    description: "Type of the termination"
   }
 
   dimension_group: termination_created_at {
@@ -1534,7 +1661,7 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.termination_created_at ;;
-    description: ""
+    description: "Timestamp for the termination creation"
   }
 
   dimension_group: termination_updated_at {
@@ -1550,7 +1677,149 @@ view: fact_contracts {
       year
     ]
     sql: ${TABLE}.termination_updated_at ;;
-    description: ""
+    description: "Timestamp for the termination update"
+  }
+
+  dimension: ic_termination_initiated_by_side {
+    group_label: "Contract Terminations"
+    type: string
+    sql: ${TABLE}.ic_termination_initiated_by_side ;;
+    description: "CONTRACTOR | CLIENT - side who initiate termination"
+  }
+
+  dimension_group: ic_termination_letter_created_at {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ic_termination_letter_created_at ;;
+    description: "timestamp for the creation of the termination letter"
+  }
+
+  dimension_group: ic_termination_letter_signed_at {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ic_termination_letter_signed_at ;;
+    description: "timestamp for both parties signing the termination letter"
+  }
+
+  dimension_group: ic_termination_letter_client_signed_at {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ic_termination_letter_client_signed_at ;;
+    description: "timestamp for the client signing the termination letter"
+  }
+
+  dimension_group: ic_termination_letter_worker_signed_at {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ic_termination_letter_worker_signed_at ;;
+    description: "timestamp for the worker signing the termination letter"
+  }
+
+  dimension_group: hris_termination_effective_from {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_termination_effective_from ;;
+    description: "termination date"
+  }
+
+  dimension_group: hris_termination_desired_end_date {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_termination_desired_end_date ;;
+    description: "desired end date"
+  }
+
+  dimension_group: hris_termination_last_date_of_work {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_termination_last_date_of_work ;;
+    description: "date of the last work day"
+  }
+
+  dimension_group: hris_termination_client_confirmed_at {
+    group_label: "Contract Terminations"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_termination_client_confirmed_at ;;
+    description: "Datetime when client confirmed contract termination. Action = 'CLIENT_CONFIRMED'"
+  }
+
+  dimension: hris_termination_status {
+    group_label: "Contract Terminations"
+    type: string
+    sql: ${TABLE}.hris_termination_status ;;
+    description: "HRIS Termination Status"
   }
 
   dimension: contract_id_next {
@@ -1609,6 +1878,66 @@ view: fact_contracts {
     description: "Boolean showing whether the next contract is activated before the deactivation of the previous contract."
   }
 
+  dimension_group: activated_next {
+    group_label: "Contract movements"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ACTIVATED_AT_NEXT" AS TIMESTAMP_NTZ) ;;
+    description: "Timestamp where the next contract becomes active (activation logic is different for each contract type)"
+  }
+
+  dimension_group: deactivated_next {
+    group_label: "Contract movements"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DEACTIVATED_AT_NEXT" AS TIMESTAMP_NTZ) ;;
+    description: "Timestamp where the contract becomes deactive (deactivation logic is different for each contract type)"
+  }
+
+  dimension: avg_monthly_revenue {
+    type: number
+    group_label: "Revenue"
+    sql: ${TABLE}.avg_monthly_revenue ;;
+    description: "Avg monthly revenue generated by the contract"
+  }
+
+  dimension: total_revenue {
+    type: number
+    group_label: "Revenue"
+    sql: ${TABLE}.total_revenue ;;
+    description: "Total revenue generated by the contract"
+  }
+
+  dimension: unique_months_generating_revenue {
+    type: number
+    group_label: "Revenue"
+    sql: ${TABLE}.unique_months_generating_revenue ;;
+    description: "Distinct number of months where there is a revenue figure against the contract"
+  }
+
+  dimension: is_abandoned_ic_contract {
+    type: yesno
+    group_label: "Contract Info"
+    sql: ${TABLE}.is_abandoned_ic_contract ;;
+    description: "Returns true if it has been more than 4 months since last invoice submission for that ic contract."
+  }
+
 
 
     ################
@@ -1623,7 +1952,7 @@ view: fact_contracts {
         account_owner.user_name,
         organization.account_name,
         client_profile_id,
-        contractor_profile_id,
+        worker_profile_id,
         creator_profile_id,
         time_to_countersign,
         contract_type_group,
@@ -1683,6 +2012,7 @@ view: fact_contracts {
     }
 
     dimension_group: client_signed_timezone {
+      group_label: "Contract Info"
       type: time
       timeframes: [
         date,
@@ -1813,7 +2143,7 @@ view: fact_contracts {
       description: "Total amount paid to the contractor for the submitted work in the last complete month (USD)"
       type: number
       value_format: "0.00"
-      sql: ${TABLE}."IC_PAID_WORK_LAST_COMPLETE_MONTH" ;;
+      sql: ${TABLE}."PAID_WORK_LAST_COMPLETE_MONTH_AMOUNT_USD" ;;
     }
 
     dimension: annualized_ic_earnings {
@@ -1849,7 +2179,7 @@ view: fact_contracts {
       description: "Number of hours between the moment the client is invited to sign the contract (by the contractor) and the moment the client signs"
       type: number
       value_format: "0.00"
-      sql: datediff('hour', ${invited_client_at_raw}, ${client_signed_raw}) ;;
+      sql: datediff('hour', ${ic_client_invited_at_raw}, ${client_signed_raw}) ;;
     }
 
     # to calculate contractor signing time when (i) the contractor creates the contract and (ii) the contractor signs before the client
@@ -1876,7 +2206,7 @@ view: fact_contracts {
       description: "Number of hours between the moment the contractor is invited to sign the contract (by the client) and the moment the contractor signs"
       type: number
       value_format: "0.00"
-      sql: datediff('hour', ${invited_contractor_at_raw}, ${contractor_signed_raw}) ;;
+      sql: datediff('hour', ${ic_contractor_invited_at_raw}, ${contractor_signed_raw}) ;;
     }
 
 
@@ -1911,7 +2241,7 @@ view: fact_contracts {
       type: yesno
       sql: case
           when ${contract_type} = 'employee' and ${client_signed_date} >= '2023-08-01'::date then true
-          when ${contract_type} = 'global_payroll' and ${gp_start_date} >= '2023-08-16'::date then true
+          when ${contract_type} = 'global_payroll' and ${start_date} >= '2023-08-16'::date then true
           else false
          end
           ;;
@@ -1929,7 +2259,7 @@ view: fact_contracts {
       sql: case
             when ${country} = 'US' and ${is_new_i9_process} = 'no' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then '2023-08-31'::date
             when ${contract_type} = 'employee' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${client_signed_date}::date)
-            when ${contract_type} = 'global_payroll' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${gp_start_date}::date)
+            when ${contract_type} = 'global_payroll' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${start_date}::date)
          end;;
     }
 
@@ -1958,11 +2288,13 @@ view: fact_contracts {
 
     measure: count {
       type: count
+      group_label: "Contract Info measures"
       drill_fields: [detail*]
     }
 
     measure: count_po_number {
       label: "Count contracts with PO number"
+      group_label: "Contract Info measures"
       description: "Count of contracts with a PO number attached to them"
       type: count
       filters: [po_number: "-NULL"]
@@ -1982,28 +2314,8 @@ view: fact_contracts {
       drill_fields: [details*]
     }
 
-    measure: count_missing_country {
-      type: sum
-      group_label: "Salary insight measures"
-      sql: case when ${is_only_missing_country} = 'true' then 1 else 0 end ;;
-      drill_fields: [details*]
-    }
-
-    measure: count_missing_seniority {
-      type: sum
-      group_label: "Salary insight measures"
-      sql: case when ${is_only_missing_seniority} = 'true' then 1 else 0 end ;;
-      drill_fields: [details*]
-    }
-
-    measure: count_missing_jobtitle {
-      type: sum
-      group_label: "Salary insight measures"
-      sql: case when ${is_only_missing_jobtitle} = 'true' then 1 else 0 end ;;
-      drill_fields: [details*]
-    }
-
     measure: avg_time_countersign {
+      group_label: "Contract Info measures"
       type:  average
       precision: 2
       value_format: "0.00"
@@ -2012,6 +2324,7 @@ view: fact_contracts {
     }
 
     measure: median_time_countersign {
+      group_label: "Contract Info measures"
       type:  number
       value_format: "0.00"
       sql: median(${time_to_countersign}) ;;
@@ -2019,6 +2332,7 @@ view: fact_contracts {
     }
 
     measure: avg_days_since_last_update {
+      group_label: "Contract Info measures"
       type: average
       label: "Avg days since last contract update"
       value_format: "0.00"
@@ -2027,6 +2341,7 @@ view: fact_contracts {
     }
 
     measure: avg_days_since_last_status_updated {
+      group_label: "Contract Info measures"
       type: average
       label: "Avg days since last status updated"
       value_format: "0.00"
@@ -2035,6 +2350,7 @@ view: fact_contracts {
     }
 
     measure: avg_time_contract_create_to_client_signed {
+      group_label: "Contract Info measures"
       type: average
       label: "Avg # Hours Contract Create To Client Signed"
       description: "Avg number of hours between the moment the contract is created and the moment the client signs"
@@ -2044,6 +2360,7 @@ view: fact_contracts {
     }
 
     measure: median_time_contract_create_to_client_signed {
+      group_label: "Contract Info measures"
       type: median
       label: "Median # Hours Contract Create To Client Signed"
       description: "Median number of hours between the moment the contract is created and the moment the client signs"
@@ -2053,6 +2370,7 @@ view: fact_contracts {
     }
 
     measure: avg_time_contractor_signed_to_client_signed {
+      group_label: "Contract Info measures"
       type: average
       label: "Avg # Hours Contractor Signed To Client Signed"
       description: "Avg number of hours between the moment the contractor signs and the moment the client signs"
@@ -2062,6 +2380,7 @@ view: fact_contracts {
     }
 
     measure: median_time_invited_client_at_to_client_signed {
+      group_label: "Contract Info measures"
       type: median
       label: "Median # Hours Invited Client At To Client Signed"
       description: "Median number of hours between the moment the client is invited to sign the contract (by the contractor) and the moment the client signs"
@@ -2071,6 +2390,7 @@ view: fact_contracts {
     }
 
     measure: avg_time_invited_client_at_to_client_signed {
+      group_label: "Contract Info measures"
       type: average
       label: "Avg # Hours Invited Client At To Client Signed"
       description: "Average number of hours between the moment the client is invited to sign the contract (by the contractor) and the moment the client signs"
@@ -2080,6 +2400,7 @@ view: fact_contracts {
     }
 
     measure: median_time_contractor_signed_to_client_signed {
+      group_label: "Contract Info measures"
       type: median
       label: "Median # Hours Contractor Signed To Client Signed"
       description: "Median number of hours between the moment the contractor signs and the moment the client signs"
@@ -2089,6 +2410,7 @@ view: fact_contracts {
     }
 
     measure: avg_time_contract_create_to_contractor_signed {
+      group_label: "Contract Info measures"
       type: average
       label: "Avg # Hours Contract Create To Contractor Signed"
       description: "Avg number of hours between the moment the contract is created and the moment the contractor signs"
@@ -2098,6 +2420,7 @@ view: fact_contracts {
     }
 
     measure: median_time_contract_create_to_contractor_signed {
+      group_label: "Contract Info measures"
       type: median
       label: "Median # Hours Contract Create To Contractor Signed"
       description: "Median number of hours between the moment the contract is created and the moment the contractor signs"
@@ -2107,6 +2430,7 @@ view: fact_contracts {
     }
 
     measure: avg_time_client_signed_to_contractor_signed {
+      group_label: "Contract Info measures"
       type: average
       label: "Avg # Hours Client Signed To Contractor Signed"
       description: "Avg number of hours between the moment the client signs and the moment the contractor signs"
@@ -2116,6 +2440,7 @@ view: fact_contracts {
     }
 
     measure: median_time_client_signed_to_contractor_signed {
+      group_label: "Contract Info measures"
       type: median
       label: "Median # Hours Client Signed To Contractor Signed"
       description: "Median number of hours between the moment the client signs and the moment the contractor signs"
@@ -2125,6 +2450,7 @@ view: fact_contracts {
     }
 
     measure: average_time_invited_contractor_at_to_contractor_signed {
+      group_label: "Contract Info measures"
       type: average
       label: "Avg # Hours Invited Contractor At To Contractor Signed"
       description: "Average number of hours between the moment the contractor is invited to sign the contract (by the client) and the moment the contractor signs"
@@ -2134,6 +2460,7 @@ view: fact_contracts {
     }
 
     measure: median_time_invited_contractor_at_to_contractor_signed {
+      group_label: "Contract Info measures"
       type: median
       label: "Median # Hours Invited Contractor At To Contractor Signed"
       description: "Median number of hours between the moment the contractor is invited to sign the contract (by the client) and the moment the contractor signs"
@@ -2142,13 +2469,15 @@ view: fact_contracts {
       drill_fields: [detail*]
     }
 
-    measure: count_eligible_contractors_for_advance {
-      type: count_distinct
-      sql: ${contractor_profile_id} ;;
-      drill_fields: [detail*]
-      filters: [is_eligible_for_advance: "yes"]
-      description: "The number of contractors eligible for deel advance"
-    }
+    # measure: count_eligible_workers_for_advance {
+    #   group_label: "Worker Info measures"
+    #   type: count_distinct
+    #   sql: ${worker_profile_id} ;;
+    #   drill_fields: [detail*]
+    #   filters: [is_eligible_for_advance: "yes"]
+    #   description: "The number of workers eligible for deel advance"
+    # }
+
 
     measure: count_i9_section_2_approved {
       type: count

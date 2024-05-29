@@ -754,6 +754,14 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${contract.contract_oid} = ${cases.contract_oid};;
   }
 
+    join: cases_country {
+      from: dim_country
+      view_label: "SP Cases Country"
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${cases.country} = ${cases_country.alpha_2};;
+    }
+
     join: processes {
       from: deel_mobility_processes
       view_label: "MBP Processes"
@@ -784,6 +792,22 @@ explore:  deel_mobility_visa_applicants {
           type: left_outer
           relationship: one_to_many
           sql_on: ${process_quotes.quote_id} = ${process_quote_items.quote_id};;
+        }
+
+      join: process_document_submissions {
+        from: deel_mobility_process_document_submissions
+        view_label: "MBP Process Document Submissions"
+        type: left_outer
+        relationship: one_to_many
+        sql_on: ${processes.process_id} = ${process_document_submissions.process_id};;
+      }
+
+        join: ai_document_reviews {
+          from: deel_mobility_ai_document_reviews
+          view_label: "MBP AI Document Reviews"
+          type: full_outer
+          relationship: one_to_many
+          sql_on: ${ai_document_reviews.document_id} = ${process_document_submissions.document_id};;
         }
 
     join: immigration_wallets {

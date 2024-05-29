@@ -142,6 +142,7 @@ cython_debug/
 
 # Mac files
 .DS_Store
+/scripts/.DS_Store
 
 # Data files
 scripts/salary_data/enhancement/datasets/glassdoor/*
@@ -157,7 +158,7 @@ data/MNIST/raw/*
 # Airflow
 airflow/__pypackages__/
 airflow/logs/
-airflow/dags/deel/de_test_dag.py
+airflow/dags/*/de_test_dag.py
 
 # dbt
 dbt/.user.yml

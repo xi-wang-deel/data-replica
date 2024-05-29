@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: invoice_event_log
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-in
+
+      This table creates an invoice event log for changes to a subset of fields on an invoice.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("invoice_event_log__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("invoice_event_log__invoice_id") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("invoice_event_log__hourly_report_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("invoice_event_log__contract_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("invoice_event_log__contractor_profile_id") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("invoice_event_log__invoice_status") }}
+
+      - name: line_item_status
+        description: |
+          {{ doc("invoice_event_log__line_item_status") }}
+
+      - name: event_type
+        description: |
+          {{ doc("invoice_event_log__event_type") }}
+
+      - name: modification_type
+        description: |
+          {{ doc("invoice_event_log__modification_type") }}
+
+      - name: old_value
+        description: |
+          {{ doc("invoice_event_log__old_value") }}
+
+      - name: new_value
+        description: |
+          {{ doc("invoice_event_log__new_value") }}
+
+      - name: snapshot_at
+        description: |
+          {{ doc("invoice_event_log__snapshot_at") }}

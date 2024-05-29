@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: snowflake_column_lineage_edgelist
+    description: |
+      Data Owner: Analytics Engineering Team
+      Slack Channel ID: C0514AZSN9Z
+
+      Table containing column lineages in the form of an edgelist. Each source column is a dependency of the target column.
+
+    columns:
+      - name: unique_key
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
+
+      - name: source
+        description: |
+          {{ doc("snowflake_column_lineage_edgelist__source") }}
+
+      - name: target
+        description: |
+          {{ doc("snowflake_column_lineage_edgelist__target") }}
+
+      - name: source_table_reference
+        description: |
+          {{ doc("snowflake_column_lineage_edgelist__source_table_reference") }}
+
+      - name: source_column
+        description: |
+          {{ doc("snowflake_column_lineage_edgelist__source_column") }}
+
+      - name: target_table_reference
+        description: |
+          {{ doc("snowflake_column_lineage_edgelist__target_table_reference") }}
+
+      - name: target_column
+        description: |
+          {{ doc("snowflake_column_lineage_edgelist__target_column") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("snowflake_column_lineage_edgelist__is_sensitive") }}

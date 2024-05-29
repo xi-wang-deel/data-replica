@@ -8,14 +8,7 @@
   )
 }}
 
-with business_unit_contract_mapping as ( -- get all revenues records
-    select distinct
-        contract_type_main,
-        business_unit
-    from {{ ref('business_unit_contract_mapping') }}
-),
-
-saas_fees as (
+with saas_fees as (
     select
         parent_invoice_id,
         transformed_contract_oid,
@@ -33,6 +26,7 @@ base as (
         i.invoice_id,
         c.contract_id,
         c.organization_id,
+        coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         case
             when c.contract_type_main = 'ic' then least(i.issued_at, sf.min_issued)
             else i.issued_at
@@ -57,6 +51,8 @@ base as (
     from {{ ref('int_contracts') }} as c
         left join {{ ref('base_invoices') }} as i
             on c.contract_id = i.contract_id
+        left join {{ ref('business_unit_contract_mapping') }} as bucm
+            on i.final_invoice_contract_type = bucm.contract_type_main
         left join saas_fees as sf
             on
                 i.parent_invoice_id = sf.parent_invoice_id
@@ -73,19 +69,17 @@ base as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['b.contract_id', 'b.issued_month', 'b.organization_id']) }} as unique_key,
-        b.issued_month,
-        b.contract_id,
-        b.organization_id,
-        bucm.business_unit,
-        b.contract_type,
-        b.is_shielded,
-        b.is_premium,
-        count(distinct b.invoice_id) as invoices_payable,
-        round(sum(b.amount_usd), 2) as amount_usd_payable
-    from base as b
-        left join business_unit_contract_mapping as bucm
-            on b.contract_type = bucm.contract_type_main
+        {{ dbt_utils.generate_surrogate_key(['contract_id', 'issued_month', 'organization_id']) }} as unique_key,
+        issued_month,
+        contract_id,
+        organization_id,
+        business_unit,
+        contract_type,
+        is_shielded,
+        is_premium,
+        count(distinct invoice_id) as invoices_payable,
+        round(sum(amount_usd), 2) as amount_usd_payable
+    from base
     group by all
 )
 

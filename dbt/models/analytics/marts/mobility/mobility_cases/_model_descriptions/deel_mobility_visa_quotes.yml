@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: deel_mobility_visa_quotes
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing Mobility Visa quote information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_quotes__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: id
+        description: "unique identifier for the quote, also called quote id in other tables"
+
+      - name: assessment_id
+        description: "unique identifier for Visa Immigration Assessment this quote is related too"
+
+      - name: visa_type_id
+        description: "id for the visa type, it is used to join to a different table and get the name of the type"
+
+      - name: applicant_profile_id
+        description: "profile id of the visa applicant"
+
+      - name: invoice_id
+        description: "invoice identifier for the quote, it allows to join on invoices table and get amounts"
+
+      - name: visa_type
+        description: "type of visa depending on the immigration requirements of the country/applicant"
+
+      - name: visa_type_country
+        description: "country of the visa type"
+
+      - name: quote_status
+        description: "current status for the quote this field is also used to check if the quote has been completed or not"
+
+      - name: quote_rejection_reason
+        description: "reason the client gives for rejecting the quote amount"
+
+      - name: estimated_weeks_to_completion
+        description: "string to tell more or less how much it will take to complete the assessment based on the country and visa type"
+
+      - name: acceptance_date
+        description: "date the quote was accepted by the client"
+
+      - name: applicant_cost_currency
+        description: "currency of the assessment for the applicant"
+
+      - name: dependent_cost_currency
+        description: "currency of the assessment for the applicants dependents"
+
+      - name: applicant_cost_amount
+        description: "applicants assessment cost in applicants currency"
+
+      - name: dependent_cost_amount
+        description: "applicants dependents assessment cost in applicants currency"
+
+      - name: dependents_quantity
+        description: "how many dependents does the applicant have"
+
+      - name: invoice_processed_at
+        description: "when was the invoice created and processed for this quote"
+
+      - name: dependent_cost_amount
+        description: "applicants dependents assessment cost in applicants currency"
+
+      - name: applicant_residence_country
+        description: "where does the applicant want to work"
+
+      - name: applicant_nationality
+        description: "where is the applicant from"
+
+      - name: created_at
+        description: "date the quote is created"
+
+      - name: updated_at
+        description: "date the quote was last updated"

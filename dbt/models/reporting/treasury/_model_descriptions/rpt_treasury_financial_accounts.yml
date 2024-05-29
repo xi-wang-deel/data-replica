@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: rpt_treasury_financial_accounts
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: None
+      Dev Owner: None
+
+      Table description
+
+    columns:
+      - name: financial_account_id
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__financial_account_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: account_status
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__account_status") }}
+
+      - name: balance_diff_2021
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_2021") }}
+
+      - name: balance_diff_2022
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_2022") }}
+
+      - name: balance_diff_2023
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_2023") }}
+
+      - name: balance_diff_2024
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_2024") }}
+
+      - name: balance_diff_op_202401
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_op_202401") }}
+
+      - name: balance_diff_total
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_total") }}
+
+      - name: count_not_null_opening_balance_local_currency
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__count_not_null_opening_balance_local_currency") }}
+
+      - name: count_of_missing_balances
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__count_of_missing_balances") }}
+
+      - name: count_transactions
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__count_transactions") }}
+
+      - name: currency_code
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__currency_code") }}
+
+      - name: display_name
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__display_name") }}
+
+      - name: min_unlocked_month
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__min_unlocked_month") }}
+
+      - name: name
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__name") }}
+
+      - name: first_balance_type
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__first_balance_type") }}
+
+      - name: last_balance_type
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__last_balance_type") }}
+
+      - name: percentage_locked_months
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__percentage_locked_months") }}
+
+      - name: provider
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__provider") }}
+
+      - name: quality_issues
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__quality_issues") }}
+
+      - name: quality_control_flag
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__quality_control_flag") }}
+
+      - name: treasury_transactions_after_closing
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__treasury_transactions_after_closing") }}
+
+      - name: balances_after_closing_date
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balances_after_closing_date") }}
+
+      - name: closing_date
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__closing_date") }}
+
+      - name: first_missing_balance_at
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__first_missing_balance_at") }}
+
+      - name: date_diff_current_opening_date
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__date_diff_current_opening_date") }}
+
+      - name: opening_date
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__opening_date") }}
+
+      - name: start_balance_diff_at
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__start_balance_diff_at") }}
+
+      - name: total_balances_before_opening_date
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__total_balances_before_opening_date") }}
+
+      - name: treasury_transactions_before_opening_date
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__treasury_transactions_before_opening_date") }}

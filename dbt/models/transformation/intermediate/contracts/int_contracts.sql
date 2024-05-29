@@ -6,21 +6,190 @@
     tags = ['hourly']
 ) }}
 
-with contracts_with_last_info as (
+with contracts as (
+
     select
-        *,
-        iff(row_number() over (partition by contractor_profile_id order by created_at desc) = 1, true, false) as is_latest_contract_for_contractor
-    from {{ ref('stg_deel_public__contract') }}
+
+        -- IDs
+        c.contract_id,
+        c.contract_oid,
+        null as eor_contract_id,
+        null as eor_employee_contract_id,
+        null as eor_employee_contract_oid,
+        c.contract_id as employee_contract_id, -- Temporary field for joining
+        c.client_legal_entity_id,
+        c.client_profile_id,
+        c.contractor_profile_id,
+        c.creator_profile_id,
+        c.eor_team_id,
+        c.hris_profile_id,
+        c.team_id,
+        c.template_id,
+        c.job_title_id,
+        c.seniority_id,
+        c.custom_template_id,
+
+        -- Strings
+        c.admin_dash_link,
+        null as eor_employee_contract_admin_dash_link,
+        c.status,
+        c.name,
+        c.state,
+        c.job_title_name,
+        c.contract_type,
+        c.contract_type_group,
+        c.contract_type_main,
+        c.first_sign,
+        c.currency,
+        c.country,
+        c.timezone,
+        c.invited_client_email,
+        c.note,
+        c.who_reports,
+        c.invited_contractor_email,
+        c.description,
+        c.special_clause,
+        c.client_signature,
+        null as eor_signature_on_ea,
+        c.pdf,
+        c.attachment,
+        c.contractor_signature,
+        null as eor_signature_on_sow,
+        c.national_register_number,
+        c.termination_notice_days_group,
+        c.days_to_start,
+
+        -- Numbers
+        c.termination_notice_days,
+        c.withholding_tax_percentage,
+        c.approves,
+        c.time_to_countersign,
+        null as time_to_countersign_eor_ea,
+        c.days_to_start_bucket,
+
+        -- Booleans
+        c.is_contractor_invited,
+        c.may_have_equity,
+        c.is_main_income,
+        c.country_specific_check_items_done,
+        c.has_required_docs,
+        c.is_paid_outside_of_deel,
+
+        -- Dates
+        c.completed_at,
+        c.completion_date,
+        c.effective_date,
+        c.initial_effective_date,
+        c.signed_completion_date,
+
+        -- Timestamps
+        c.client_signed_at,
+        c.contractor_signed_at,
+        null as eor_signed_sow_at,
+        null as eor_signed_ea_at,
+        c.additional_information_reviewed_at,
+        c.created_at,
+        c.updated_at
+
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('int_eor_contract_mapping') }} as eor
+            on c.contract_id = eor.contract_id
+    where eor.contract_id is null
+
+    union all
+
+    select
+
+        -- IDs
+        contract_id,
+        contract_oid,
+        eor_contract_id,
+        eor_employee_contract_id,
+        eor_employee_contract_oid,
+        eor_employee_contract_id as employee_contract_id, -- Temporary field for joining
+        client_legal_entity_id,
+        client_profile_id,
+        contractor_profile_id,
+        creator_profile_id,
+        eor_team_id,
+        hris_profile_id,
+        team_id,
+        template_id,
+        job_title_id,
+        seniority_id,
+        custom_template_id,
+
+        -- Strings
+        admin_dash_link,
+        eor_employee_contract_admin_dash_link,
+        status,
+        name,
+        state,
+        job_title_name,
+        contract_type,
+        contract_type_group,
+        contract_type_main,
+        first_sign,
+        currency,
+        country,
+        timezone,
+        invited_client_email,
+        note,
+        who_reports,
+        invited_contractor_email,
+        description,
+        special_clause,
+        client_signature,
+        eor_signature_on_ea,
+        pdf,
+        attachment,
+        contractor_signature,
+        eor_signature_on_sow,
+        national_register_number,
+        termination_notice_days_group,
+        days_to_start,
+
+        -- Numbers
+        termination_notice_days,
+        withholding_tax_percentage,
+        approves,
+        time_to_countersign,
+        time_to_countersign_eor_ea,
+        days_to_start_bucket,
+
+        -- Booleans
+        is_contractor_invited,
+        may_have_equity,
+        is_main_income,
+        country_specific_check_items_done,
+        has_required_docs,
+        is_paid_outside_of_deel,
+
+        -- Dates
+        completed_at,
+        completion_date,
+        effective_date,
+        initial_effective_date,
+        signed_completion_date,
+
+        -- Timestamps
+        client_signed_at,
+        contractor_signed_at,
+        eor_signed_sow_at,
+        eor_signed_ea_at,
+        additional_information_reviewed_at,
+        created_at,
+        updated_at
+
+    from {{ ref('int_eor_contract_mapping') }}
+
 ),
 
--- Todo: deprecate this cte, these columns are not used anywhere in dbt or in looker
-update_of_contractor_signed_date as ( -- Todo: why is this needed? is this used outside of tracking when the actual signature occurred
-    select
-        contract_id,
-        min(updated_at) as contractor_signed_at_updated_date
-    from {{ ref('contract_snapshot') }}
-    where contractor_signed_at is not null
-    group by 1
+business_unit_contract_mapping as (
+    select distinct
+        contract_type_main,
+        business_unit
+    from {{ ref('business_unit_contract_mapping') }}
 ),
 
 -- Todo: deprecate this cte, these columns are not used anywhere in dbt or in looker
@@ -33,56 +202,6 @@ contract_first_version as (
     qualify row_number() over (partition by contract_id order by dbt_valid_from asc) = 1
 ),
 
-salary_missing_country as (
-    select distinct
-        job_title,
-        seniority_level
-    from {{ ref('stg_deel_public__salary_insights') }}
-),
-
-salary_missing_seniority as (
-    select distinct
-        job_title,
-        country
-    from {{ ref('stg_deel_public__salary_insights') }}
-),
-
-salary_missing_jobtitle as (
-    select distinct
-        seniority_level,
-        country
-    from {{ ref('stg_deel_public__salary_insights') }}
-),
-
-conversion as (
-    select
-        conversion_date,
-        from_currency,
-        to_currency,
-        fx_rate
-    from {{ ref('int_forex') }}
-),
-
-inv_first_last as (
-    select
-        contract_id,
-        min(paid_at) as first_payment_at,
-        max(paid_at) as last_payment_at
-    from {{ ref('base_invoices') }}
-    where
-        is_paid = true
-    group by 1
-),
-
-payment_cycle_status as (
-    select
-        contract_id,
-        due_at as next_payment_due_at,
-        status as payment_cycle_status
-    from {{ ref('stg_deel_public__payment_cycle') }}
-    qualify row_number() over (partition by contract_id order by created_at desc, start_at desc) = 1
-),
-
 tags as (
     select
         entity_tags.contract_id,
@@ -91,14 +210,6 @@ tags as (
         left join {{ ref('stg_deel_public__tags') }} as public_tags on entity_tags.tag_id = public_tags.id
     where entity_tags.contract_id is not null
     group by 1
-),
-
-hiring_objectives as (
-    select distinct
-        ic_contract_id as contract_id,
-        hiring_objective,
-        hiring_objective_details
-    from {{ ref('stg_deel_public__ic_contract_hiring_objectives') }}
 ),
 
 payg_work_submitted as (
@@ -111,7 +222,19 @@ payg_work_submitted as (
         and type not in ('deduction', 'time_off')
 ),
 
--- this is the timestamp of the last invitation sent by the creator of the contract (i.e. client or contractor)
+first_revenue as (
+    select
+        contract_id,
+        min(revenue_date) as first_revenue_date
+
+    from
+        {{ ref('fact_revenues_base') }}
+    where
+        revenue_in_usd > 0
+    group by 1
+),
+
+-- this is the timestamp of the last invitation sent by the creator of the ic contract (i.e. client or contractor)
 -- to the other signing party (i.e. client or contractor)
 invitation_sent_at as (
     select
@@ -153,13 +276,13 @@ ic_paid_work_last_complete_month as (
         sum(fact_hourly_report.total_usd) as ic_paid_work_last_complete_month
 
     from {{ ref('int_hourly_report') }} as fact_hourly_report
-        left join contracts_with_last_info as contracts_with_last_info
-            on fact_hourly_report.contract_id = contracts_with_last_info.contract_id
+        left join contracts as contracts
+            on fact_hourly_report.contract_id = contracts.contract_id
 
     where
         1 = 1
         -- filtering for IC contracts only
-        and contracts_with_last_info.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks', 'payg_milestones')
+        and contracts.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks', 'payg_milestones')
         -- filtering for work submissions for fixed, payg fixed, payg task and milestone contracts
         and fact_hourly_report.type in ('work', 'task', 'milestone')
         -- filtering for work submitted in the last completed month
@@ -208,30 +331,6 @@ has_background_check as (
             on contract.contract_oid = background_checks.contract_oid
 ),
 
-gp_contract_start_date as (
-    select
-        employments.contract_oid,
-        employment_terms.start_date as gp_start_date,
-        employment_terms.rate
-    from
-        {{ ref('stg_deel_employment__employments') }} as employments
-        left join {{ ref('stg_deel_employment__employment_terms') }} as employment_terms
-            on employments.employment_id = employment_terms.employment_id
-    where
-        employments.gp_contract_id is not null
-        and employment_terms.status = 'ACTIVE'
-    qualify row_number() over (partition by employments.contract_oid order by employment_terms.created_at desc) = 1
-),
-
-eligible_for_advance as (
-    select distinct
-        contractor_id,
-        validity_start_at::date as validity_start_date,
-        validity_end_at::date as validity_end_date
-    from {{ ref('stg_deel_public__advance_eligibility_intervals') }}
-    where validity_end_at is null
-),
-
 salesforce_owner as (
     select
         account_owner_id,
@@ -268,24 +367,25 @@ latest_hourly_report as (
     group by 1
 ),
 
-latest_cdd1_screenings as (
+cdd1_screenings as (
     select
-        profile_id,
-        max(status) as latest_cdd1_status,
-        max(created_at) as latest_cdd1_created_at,
-        max(updated_at) as latest_cdd1_updated_at
+        organization_id,
+        status as cdd1_status,
+        created_at as cdd1_created_at,
+        updated_at as cdd1_updated_at,
+        row_number() over (partition by organization_id order by created_at asc) as cdd1_screening_number_per_organization,
+        case when cdd1_screening_number_per_organization > 1 then date_trunc(day, created_at)::date end as cdd1_date_of_screening
     from {{ ref('stg_deel_public__cdd1_screenings') }}
-    group by 1
 ),
 
-latest_cdd2_screenings as (
+cdd2_screenings as (
     select
-        profile_id,
-        max(status) as latest_cdd2_status,
-        max(created_at) as latest_cdd2_created_at,
-        max(updated_at) as latest_cdd2_updated_at
+        organization_id,
+        status as cdd2_status,
+        created_at as cdd2_created_at,
+        updated_at as cdd2_updated_at
     from {{ ref('stg_deel_public__cdd2_screenings') }}
-    group by 1
+    where is_active
 ),
 
 last_status_change as (
@@ -331,15 +431,50 @@ provided_equipments as (
     group by 1
 ),
 
-time_tracking as (
-
+last_contract_per_worker as (
     select
-        pc.contract_id,
-        max(c.is_hourly) as is_hourly -- Should only have 1 value per contract, but the group by enforces uniqueness
-    from {{ ref('stg_deel_time_tracking__contracts') }} as c
-        left join {{ ref('stg_deel_public__contract') }} as pc
-            on c.contract_oid = pc.contract_oid
-    group by 1
+        c.contract_id,
+        iff(row_number() over (partition by wp.profile_id order by c.created_at desc) = 1, true, false) as is_latest_contract_for_worker
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('int_worker_profile_to_contract_mapping') }} as wp
+            on c.contract_id = wp.contract_id
+),
+
+abandoned_ic_contracts as (
+    select
+        contract_id,
+        max(issued_at) as last_issued_at
+    from {{ ref('base_invoices') }}
+    where
+        status = 'paid'
+        and is_parent_invoice = false
+    group by all
+    having last_issued_at < dateadd(month, -4, current_date)
+),
+
+contract_payments as (
+    select
+        contract_id,
+        payment_cycle_status,
+        new_or_renewal_payment,
+        paid_work_last_complete_month_amount_usd,
+        latest_hourly_report_type,
+        latest_hourly_report_status,
+        latest_hourly_report_reported_at,
+        first_payment_at,
+        last_payment_at,
+        next_payment_due_at
+    from {{ ref('int_contract_payment_aggregates') }}
+),
+
+embedded_contracts as (
+    select
+        payroll_legal_entity_id,
+        has_embedded_payroll_enabled
+    from {{ ref('stg_deel_employment__payroll_settings') }}
+    where
+        is_latest_payroll_setting = true
+        and experience_type = 'GP'
 ),
 
 final as (
@@ -347,8 +482,9 @@ final as (
         -- IDs
         contracts.contract_id,
         contracts.contract_oid,
-        contracts.client_profile_id,
-        contracts.contractor_profile_id,
+        contracts.eor_contract_id,
+        contracts.eor_employee_contract_id,
+        contracts.eor_employee_contract_oid,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
         coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
@@ -361,26 +497,25 @@ final as (
         contracts.template_id,
         contracts.custom_template_id,
         contracts.national_register_number,
-        shield_aggreements.msa_contract_id as shield_msa_contract_id,
-        sf_owner.account_owner_id as owner_id,
-
 
         -- Strings
-        'https://admin.deel.network/contracts/' || contracts.contract_oid as admin_dash_link,
+        contracts.admin_dash_link,
+        contracts.eor_employee_contract_admin_dash_link,
         contracts.name,
-        coalesce(cs_employee.name, contracts.name) as employee_or_contractor_name, -- For EOR type take this info from employee contract
         contracts.job_title_name,
         seniority.seniority_name as seniority_name,
+        coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         contracts.contract_type_main,
         contracts.contract_type_group,
         contracts.contract_type,
         contracts.status,
-        contracts.currency,
+        coalesce(et.compensation_currency, contracts.currency) as compensation_currency, ----coalesce for missing contracts in employment_terms
+        et.compensation_scale,
+        coalesce(et.payment_cycle_scale, work_statments.cycle_scale) as payment_cycle_scale, --coalesce for missing contracts in employment_terms
         contracts.state,
         contracts.country,
         contracts.timezone,
         contracts.who_reports,
-        contracts.invited_client_email,
         contracts.invited_contractor_email,
         coalesce(cs_employee.invited_contractor_email, contracts.invited_contractor_email) as invited_employee_or_contractor_email,
         contracts.note,
@@ -388,22 +523,16 @@ final as (
         contracts.special_clause,
         contracts.pdf,
         contracts.attachment,
-        contracts.client_signature,
         contracts.contractor_signature,
+        contracts.eor_signature_on_sow,
         contracts.days_to_start_bucket,
         contracts.termination_notice_days_group,
         hpd.people_list_status,
         tags.current_tags,
-        salary_insights.confidence,
         i9_sections_1.status as i9_sections_1_status,
         i9_sections_2.status as i9_sections_2_status,
-        case
-            when inv_first_last.contract_id is null then 'no_payment'
-            when date_trunc('month', inv_first_last.first_payment_at) = date_trunc('month', current_date) then 'new'
-            else 'renewal'
-        end as new_or_renewal_payment,
-        work_statments.cycle_scale as payment_cycle_scale,
-        payment_cycle.payment_cycle_status,
+        contract_payments.new_or_renewal_payment,
+        contract_payments.payment_cycle_status,
         case
             when datediff('day', contracts.created_at, current_date()) > 30 then ' 30 days +'
             else to_char(contracts.created_at, 'yyyy-mm-dd')
@@ -414,33 +543,25 @@ final as (
 
         -- Numbers
         contracts.time_to_countersign,
+        contracts.time_to_countersign_eor_ea,
         contracts.days_to_start,
         contracts.termination_notice_days,
         contracts.withholding_tax_percentage,
         contracts.approves,
         seniority.seniority_level,
-        gp_contracts.rate,
-        case
-            when work_statments.scale = 'hourly' then 240
-            when work_statments.scale = 'daily' then 30
-            when work_statments.scale = 'weekly' then 4
-            when work_statments.scale = 'biweekly' then 2
-            when work_statments.scale = 'semimonthly' then 2
-            when work_statments.scale = 'monthly' then 1
-        end as month_scaling,
-        {{ generate_salary_histogram_bucket('work_statments.rate', 'frxcs.fx_rate',
-            'frxsn.fx_rate', 'month_scaling', 'salary_insights.d1', 'salary_insights.d9') }} as salary_histogram_bucket,
+        et.compensation_rate,
+        et.compensation_rate_usd,
+        et.annualized_compensation_estimated,
+        et.annualized_compensation_estimated_usd,
 
         -- Booleans
         contracts.is_main_income,
-        contracts.is_latest_contract_for_contractor,
-        contracts.may_have_equity,
+        lcpw.is_latest_contract_for_worker,
         contracts.has_required_docs,
         contracts.country_specific_check_items_done,
         contracts.is_paid_outside_of_deel,
         activation_dates.is_active_now, -- this includes internal eors as well
         iff(contracts.invited_contractor_email is not null, 1, 0) as is_contractor_invited,
-        shield_contracts.contract_id is not null as is_shielded,
         premium_contracts.contract_id is not null as is_premium,
         coalesce(eor_contracts.has_work_visa, eor_emp_contracts.has_work_visa) as has_work_visa,
         coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,
@@ -448,85 +569,96 @@ final as (
         coalesce(was_mass_upload.was_in_mass_upload, false) as was_in_mass_upload,
         coalesce(has_background_check.has_background_check, false) as has_background_check,
         ws_pending.contract_id is not null as has_pending_ws,
-        eligible_for_advance.contractor_id is not null as is_eligible_for_advance,
         iff(contracts.contract_type_group in ('payg'), payg_work_submitted.contract_id is not null, null) as has_work_submitted_payg,
-        case
-            when date(contracts.created_at) < '2021-11-29' then null  -- not in product before this date
-            else iff(salary_insights.job_title is not null, true, false)
-        end as is_salary_insight_match,
         coalesce(required_contracts.is_w9_tax_form_required, false) as is_w9_tax_form_required,
         coalesce(required_contracts.has_w9_tax_form_uploaded, false) as has_w9_tax_form_uploaded,
         iff(contract_first_version.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
         iff(contract_first_version.end_date_on_creation is not null, true, false) as has_end_date_on_creation,
-        iff(salary_missing_country.job_title is not null, true, false) as is_only_missing_country,
-        iff(salary_missing_seniority.job_title is not null, true, false) as is_only_missing_seniority,
-        iff(salary_missing_jobtitle.seniority_level is not null, true, false) as is_only_missing_jobtitle,
         iff(ms.contract_id is not null, true, false) as has_misclassification_signal,
-        iff(addons.is_active and addons.product_type = 'nda', true, false) as has_nda_active,
-        iff(addons.is_active and addons.product_type = 'dpa', true, false) as has_dpa_active,
-        iff(addons.is_active and addons.product_type = 'hofy', true, false) as has_hofy_active,
-        iff(addons.is_active and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
-        iff(addons.is_active and addons.product_type = 'we_work', true, false) as has_wework_active,
-        iff(addons.is_active and addons.product_type = 'provided_equipment', true, false) as has_provided_equipment_active,
-        iff(tt.is_hourly, true, false) as is_hourly,
-
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'nda', true, false)) as has_nda_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'dpa', true, false)) as has_dpa_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'hofy', true, false)) as has_hofy_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'travel_insurance', true, false))
+            as has_travel_insurance_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'we_work', true, false)) as has_wework_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'provided_equipment', true, false))
+            as has_provided_equipment_active,
+        shield_contracts.contract_id is not null as is_shielded,
+        coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
+        iff(contracts.contract_type_main = 'ic', iff(aic.contract_id is not null, true, false), null) as is_abandoned_ic_contract,
+        iff(contracts.contract_type_main = 'gp' and embedded.payroll_legal_entity_id is not null, embedded.has_embedded_payroll_enabled, false)
+            as is_usp_embedded_contract,
 
         -- Dates
         contracts.signed_completion_date,
-        contracts.initial_effective_date,
         contracts.effective_date,
-        contracts.completion_date,
-        uocsd.contractor_signed_at_updated_date,
-        gp_contracts.gp_start_date,
+        et.start_date,
+        coalesce(et.actual_end_date, contracts.completed_at) as actual_end_date,
+        coalesce(et.expected_end_date, contracts.completion_date) as expected_end_date,
+        coalesce(actual_end_date, expected_end_date) as end_date,
+        et.employment_term_effective_date,
         eor_pay_dates.eor_expected_pay_date,
-        coalesce(ic_paid_work.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month,
+        contract_payments.paid_work_last_complete_month_amount_usd,
         start_date_buffer.start_date_buffer as eor_start_date_buffer,
+        fr.first_revenue_date,
 
         -- Timestamps
         contracts.first_sign,
         contracts.contractor_signed_at,
-        contracts.client_signed_at,
+        contracts.eor_signed_sow_at,
+        contracts.eor_signed_ea_at,
         contracts.additional_information_reviewed_at,
-        contracts.completed_at,
         contracts.created_at,
         contracts.updated_at,
         activation_dates.activated_at,
         activation_dates.deactivated_at,
-        inv_first_last.first_payment_at,
-        inv_first_last.last_payment_at,
-        invitation_sent_at.contractor_invited_at,
-        invitation_sent_at.client_invited_at,
-        payment_cycle.next_payment_due_at,
+        contract_payments.first_payment_at,
+        contract_payments.last_payment_at,
+        invitation_sent_at.contractor_invited_at as ic_contractor_invited_at,
+        invitation_sent_at.client_invited_at as ic_client_invited_at,
+        contract_payments.next_payment_due_at,
         last_stat_change.last_status_updated_at,
         ms.latest_misclassification_signal_created_at,
 
-        -- Joins for dim_contracts
+        --Salary insights
+        case
+            when date(contracts.created_at) < '2021-11-29' then null  -- not in product before this date
+            else iff(salary_insights.job_title is not null, true, false)
+        end as is_salary_insight_match,
+        salary_insights.confidence,
+
         -- Organizations
+        org_country.numeric as org_country_id,
         org.name as company_name,
         org.legal_company_name_clean,
         org.company_size_segment,
         org.company_segment,
         org.industry,
         org.legal_entity_country_code,
-        org.account_id,
-        org.account_name,
-        org.account_owner,
-        org.account_csm_segment,
-        org.csm,
-        org.csm_email,
-        org.cs_customer_tier,
+        org_country.numeric as organization_country,
+        org_country.name as org_country_full_name,
+        org_country.common_name as org_country_common_name,
+        org_country.official_name as org_country_official_name,
+        org_country.deel_region as org_country_deel_region,
+        org_country.sub_region as org_country_sub_region,
         org.deel_hr_access_status_changed_at,
         org.first_payment_date,
 
         -- Worker fields (profile of the worker of all contracts types)
         worker_profiles.profile_id as worker_profile_id,
         worker_profiles.user_id as worker_user_id,
+        worker_country.numeric as worker_country_id,
         worker_profiles.worker_profile_type as worker_profile_type,
         worker_profiles.name as worker_name,
         worker_profiles.first_name as worker_first_name,
         worker_profiles.last_name as worker_last_name,
         worker_profiles.email as worker_email,
-        worker_profiles.country as worker_country,
+        worker_country.alpha_2 as worker_country,
+        worker_country.name as worker_country_full_name,
+        worker_country.common_name as worker_country_common_name,
+        worker_country.official_name as worker_country_official_name,
+        worker_country.deel_region as worker_country_deel_region,
+        worker_country.sub_region as worker_country_sub_region,
         worker_profiles.citizen_country as worker_citizen_country,
         worker_profiles.residential_country as worker_residential_country,
         worker_profiles.tax_residence_country as worker_tax_residence_country,
@@ -540,50 +672,102 @@ final as (
         worker_profiles.last_login as worker_last_login_at,
 
         -- Client fields
+        client_profiles.profile_id as client_profile_id,
         client_profiles.user_id as client_user_id,
+        client_country.numeric as client_country_id,
         client_profiles.profile_type as client_profile_type,
         client_profiles.name as client_name,
         client_profiles.job_title as client_job_title,
         client_profiles.email as client_email,
-        client_profiles.country as client_country,
+        client_country.alpha_2 as client_country,
+        client_country.name as client_country_full_name,
+        client_country.deel_region as client_deel_region,
+        client_country.sub_region as client_sub_region,
         client_profiles.legal_company_name as client_legal_company_name,
         client_profiles.company_country as client_company_country,
         client_profiles.domain as client_domain,
         client_profiles.kyc as client_kyc,
+        contracts.client_signature,
+        contracts.eor_signature_on_ea,
+        contracts.client_signed_at,
+        contracts.invited_client_email,
         client_profiles.created_at as client_created_at,
         client_profiles.email_onboarded_at as client_email_onboarded_at,
         client_profiles.last_login as client_last_login_at,
 
         -- Terminations
-        iff(ct.contract_id is not null or (eor_ct.eor_contract_id is not null and eor_ct.status = 'COMPLETED'), true, false)
-            as is_contract_terminated,
-        coalesce(ct.termination_reason, initcap(replace(eor_ct.request_step__reason, '_', ' '))) as termination_reason,
-        coalesce(ct.description, eor_ct.request_step__reason_detail) as termination_desciption,
-        coalesce(ct.is_addressable, eor_ct.is_addressable) as is_termination_addressable,
-        coalesce(ct.created_at, eor_ct.created_at) as termination_created_at,
-        coalesce(ct.updated_at, eor_ct.updated_at) as termination_updated_at,
+        ct.termination_id,
+        ct.termination_reason_id,
+        ct.termination_reason,
+        ct.ic_termination_initiated_by_side,
+        ct.termination_type,
+        ct.termination_description,
+        ct.hris_termination_status,
+        ct.contract_id is not null as is_contract_terminated, -- To do: Check if status needs to be COMPLETED for EOR
+        ct.is_termination_addressable,
+        ct.termination_end_date,
+        ct.termination_created_at,
+        ct.termination_updated_at,
+        ct.ic_termination_letter_created_at,
+        ct.ic_termination_letter_signed_at,
+        ct.ic_termination_letter_client_signed_at,
+        ct.ic_termination_letter_worker_signed_at,
+        ct.hris_termination_effective_from,
+        ct.hris_termination_desired_end_date,
+        ct.hris_termination_last_date_of_work,
+        ct.hris_termination_client_confirmed_at,
 
-        -- Account owner
-        user.name as account_owner_user_name,
+        -- Salesforce
+        org.account_id,
+        sf_owner.account_owner_id,
+        org.account_name,
+        org.account_owner as account_owner_name,
+        mgr.manager_id as account_owner_manager_id,
         mgr.name as account_owner_manager_name,
+        org.account_csm_segment,
+        org.csm as csm_name,
+        org.csm_email,
+        org.cs_customer_tier,
+        user.user_id as sf_user_id,
+        user.name as sf_user_name,
+        user.is_currently_active as is_sf_user_active,
+        user.products as sf_user_products,
 
         -- Hourly report
-        hr.latest_hourly_report_type,
-        hr.latest_hourly_report_status,
-        hr.latest_hourly_report_reported_at,
+        contract_payments.latest_hourly_report_type,
+        contract_payments.latest_hourly_report_status,
+        contract_payments.latest_hourly_report_reported_at,
 
         -- cdd1 screenings
-        cdd1.latest_cdd1_status,
-        cdd1.latest_cdd1_created_at,
-        cdd1.latest_cdd1_updated_at,
+        cdd1.cdd1_status,
+        cdd1.cdd1_created_at,
+        cdd1.cdd1_updated_at,
+        cdd1.cdd1_screening_number_per_organization,
+        cdd1.cdd1_date_of_screening,
 
         -- cdd2 screenings
-        cdd2.latest_cdd2_status,
-        cdd2.latest_cdd2_created_at,
-        cdd2.latest_cdd2_updated_at
+        cdd2.cdd2_status,
+        cdd2.cdd2_created_at,
+        cdd2.cdd2_updated_at,
+
+        -- MSA Data
+        msa.msa_unique_key,
+        msa.msa_contract_id,
+        -- To Do: Deprecate shield_msa_contract_id. Keeping it for now in case it is still used.
+        shield_aggreements.msa_contract_id as shield_msa_contract_id,
+        msa.msa_document_id,
+        msa.msa_type,
+        msa.msa_admin_dash_link,
+        msa.msa_effective_date,
+        msa.msa_deel_signed_at,
+        msa.msa_client_signed_at,
+        msa.msa_created_at,
+        msa.msa_updated_at
 
     from
-        contracts_with_last_info as contracts
+        contracts as contracts
+        left join business_unit_contract_mapping as bucm
+            on contracts.contract_type_main = bucm.contract_type_main
         left join {{ ref('base_team') }} as base_team
             on contracts.team_id = base_team.team_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
@@ -592,70 +776,37 @@ final as (
             on contracts.contract_id = eor_emp_contracts.employee_contract_id
         left join {{ ref('int_eor_expected_pay_dates') }} as eor_pay_dates
             on coalesce(eor_contracts.eor_id, eor_emp_contracts.eor_id) = eor_pay_dates.eor_id
-        left join contracts_with_last_info as cs_employee
+        left join contracts as cs_employee
             on eor_contracts.employee_contract_id = cs_employee.contract_id
-        left join inv_first_last as inv_first_last
-            on contracts.contract_id = inv_first_last.contract_id
-        left join payment_cycle_status as payment_cycle
-            on contracts.contract_id = payment_cycle.contract_id
         left join {{ ref('stg_deel_public__seniority') }} as seniority
             on contracts.seniority_id = seniority.seniority_id
-        left join update_of_contractor_signed_date as uocsd
-            on contracts.contract_id = uocsd.contract_id
         left join {{ ref('int_eor_contract_org_referential') }} as employee_org
             on contracts.contract_id = employee_org.employee_contract_id
         left join {{ ref('stg_deel_mobility__subscriptions') }} as sub
             on contracts.contract_oid = sub.contract_oid
         left join contract_po_number as po_number
             on contracts.contract_id = po_number.contract_id
-
-        -- Salary insight joins
-        left join {{ ref('fact_salary_insights') }} as salary_insights
+        left join {{ ref('stg_deel_public__salary_insights') }} as salary_insights
             on
                 lower(salary_insights.job_title) = lower(contracts.job_title_name)
                 and salary_insights.seniority_level = iff(contracts.seniority_id = 34, 2, contracts.seniority_id)
                 and contracts.country = salary_insights.country
                 and date(contracts.created_at) >= '2021-11-29'
                 and contracts.created_at >= salary_insights.created_at
-        -- coverage increases over time for salary insights but we take all-time for missing 1 field
-        left join salary_missing_country as salary_missing_country
-            on
-                lower(salary_missing_country.job_title) = lower(contracts.job_title_name)
-                and contracts.seniority_id = salary_missing_country.seniority_level
-                and date(contracts.created_at) >= '2021-11-29'
-        left join salary_missing_seniority as salary_missing_seniority
-            on
-                lower(salary_missing_seniority.job_title) = lower(contracts.job_title_name)
-                and contracts.country = salary_missing_seniority.country
-                and date(contracts.created_at) >= '2021-11-29'
-        left join salary_missing_jobtitle as salary_missing_jobtitle
-            on
-                contracts.seniority_id = salary_missing_jobtitle.seniority_level
-                and contracts.country = salary_missing_jobtitle.country
-                and date(contracts.created_at) >= '2021-11-29'
         left join {{ ref('stg_deel_public__work_statements') }} as work_statments
             on
                 contracts.contract_id = work_statments.contract_id
                 and work_statments.status = 'active'
-        left join conversion as frxcs
-            on
-                contracts.currency = frxcs.to_currency
-                and frxcs.conversion_date = contracts.created_at::date
-        left join conversion as frxsn
-            on
-                salary_insights.currency = frxsn.to_currency
-                and frxsn.conversion_date = '2021-11-29'
         left join salesforce_owner as sf_owner
             on base_team.organization_id = sf_owner.organization_id
-        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
-            on contracts.contract_id = shield_contracts.contract_id
-        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
-            on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
+        left join {{ ref('stg_salesforce_deel__users') }} as user
+            on sf_owner.account_owner_id = user.user_id
+        left join {{ ref('stg_salesforce_deel__users') }} as mgr
+            on user.manager_id = mgr.user_id
         left join {{ ref('stg_deel_public__work_statements') }} as ws_pending
             on
                 contracts.contract_id = ws_pending.contract_id
                 and ws_pending.status = 'pending'
-        --and ws_pending.client_signature is null
         left join tags
             on contracts.contract_id = tags.contract_id
         left join contract_first_version
@@ -679,39 +830,35 @@ final as (
         left join {{ ref('int_all_contracts_activation_dates') }} as activation_dates
             on contracts.contract_oid = activation_dates.contract_oid
         left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_sections_2
-            on contracts.contract_id = i9_sections_2.contract_id
+            on contracts.employee_contract_id = i9_sections_2.contract_id
         left join {{ ref('stg_deel_public__i9_sections_1') }} as i9_sections_1
-            on contracts.contract_id = i9_sections_1.contract_id
-        left join gp_contract_start_date as gp_contracts
-            on contracts.contract_oid = gp_contracts.contract_oid
-        left join eligible_for_advance as eligible_for_advance
-            on contracts.contractor_profile_id = eligible_for_advance.contractor_id
+            on contracts.employee_contract_id = i9_sections_1.contract_id
         left join hris_profile_dimensions as hpd
             on
                 contracts.hris_profile_id = hpd.hris_profile_id
                 and contracts.contract_id = hpd.primary_contract_id
         left join {{ ref('base_organization') }} as org
             on coalesce(base_team.organization_id, employee_org.organization_id) = org.organization_id
+        left join {{ ref('countries') }} as org_country
+            on org.billing_country_code = org_country.alpha_2
         left join {{ ref('int_client_profile_to_contract_mapping') }} as client_profiles
             on contracts.contract_id = client_profiles.contract_id
+        left join {{ ref('countries') }} as client_country
+            on client_profiles.country = client_country.alpha_2
         left join {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profiles
             on contracts.contract_id = worker_profiles.contract_id
+        left join {{ ref('countries') }} as worker_country
+            on worker_profiles.country = worker_country.alpha_2
         left join {{ ref('int_contract_terminations') }} as ct
             on contracts.contract_id = ct.contract_id
-        left join {{ ref('stg_deel_eor_experience__termination_flows') }} as eor_ct
-            on
-                coalesce(eor_contracts.eor_contract_id, eor_emp_contracts.eor_contract_id) = eor_ct.eor_contract_id
-                and eor_ct.status != 'CANCELLED'
-        left join {{ ref('int_salesforce_users_daily') }} as user
-            on sf_owner.account_owner_id = user.user_id and user.partition_date = user.max_partition_date
-        left join {{ ref('int_salesforce_users_daily') }} as mgr
-            on user.manager_id = mgr.user_id and mgr.partition_date = mgr.max_partition_date
+        left join {{ ref('int_ic_contract_terminations') }} as ict
+            on contracts.contract_id = ict.contract_id
         left join latest_hourly_report as hr
             on contracts.contract_id = hr.contract_id
-        left join latest_cdd1_screenings as cdd1
-            on contracts.client_profile_id = cdd1.profile_id
-        left join latest_cdd2_screenings as cdd2
-            on contracts.client_profile_id = cdd2.profile_id
+        left join cdd1_screenings as cdd1
+            on org.organization_id = cdd1.organization_id
+        left join cdd2_screenings as cdd2
+            on org.organization_id = cdd2.organization_id
         left join last_status_change as last_stat_change
             on contracts.contract_id = last_stat_change.contract_id
         left join start_date_buffer as start_date_buffer
@@ -724,10 +871,28 @@ final as (
             on contracts.contract_id = addons.contract_id
         left join provided_equipments as pe
             on contracts.contract_id = pe.contract_id
-        left join time_tracking as tt
-            on contracts.contract_id = tt.contract_id
-        left join hiring_objectives as ho
+        left join {{ ref('int_contract_hiring_objectives') }} as ho
             on contracts.contract_id = ho.contract_id
+        left join last_contract_per_worker as lcpw
+            on contracts.contract_id = lcpw.contract_id
+        left join first_revenue as fr
+            on contracts.contract_id = fr.contract_id
+        left join {{ ref('int_contract_msa') }} as msa
+            on contracts.contract_id = msa.contract_id
+        left join {{ ref('int_employment_terms') }} as et
+            on
+                contracts.contract_id = et.contract_id
+                and et.is_active_employment_term
+        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
+            on contracts.contract_id = shield_contracts.contract_id
+        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
+            on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
+        left join abandoned_ic_contracts as aic
+            on contracts.contract_id = aic.contract_id
+        left join contract_payments
+            on contracts.contract_id = contract_payments.contract_id
+        left join embedded_contracts as embedded
+            on contracts.client_legal_entity_id = embedded.payroll_legal_entity_id
 )
 
 select *

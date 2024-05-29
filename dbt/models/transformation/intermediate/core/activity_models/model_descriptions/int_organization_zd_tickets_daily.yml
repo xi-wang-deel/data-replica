@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: int_organization_zd_tickets_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a daily log of Zendesk ticket creation by organization at the granularity of date / organization id
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_month_last_day_or_now") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_zendesk_mapping__business_unit") }}
+
+      - name: zd_tickets_created
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_created") }}

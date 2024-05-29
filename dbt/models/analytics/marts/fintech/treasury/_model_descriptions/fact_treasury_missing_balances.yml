@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: fact_treasury_missing_balances
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Capture missing financial account balances as a metric of operational capacity and quality
+
+    columns:
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__financial_account_id") }}
+        tests:
+          - not_null
+
+      - name: balance_id
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_id") }}
+        tests:
+          - unique
+
+      - name: balance_creation_status
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status") }}
+
+      - name: balance_creation_status_agg
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status_agg") }}
+
+      - name: currency
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__currency") }}
+
+      - name: usd_balance
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__usd_balance") }}
+
+      - name: has_missing_balance
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__has_missing_balance") }}
+
+      - name: has_system_creator_type
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__has_system_creator_type") }}
+
+      - name: balance_at
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_at") }}
+
+      - name: balance_created_at
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__balance_created_at") }}          
+
+      - name: first_system_creator_type_at
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__first_system_creator_type_at") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("treasury_fact_treasury_missing_balances__creator_type") }}

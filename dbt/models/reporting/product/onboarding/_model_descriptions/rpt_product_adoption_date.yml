@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: rpt_product_adoption_date
+    description:  |
+        Data Owner: First Last, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table description 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_product_adoption_date__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_product_adoption_date__organization_id") }}
+
+      - name: days_to_activate
+        description: |
+          {{ doc("rpt_product_adoption_date__days_to_activate") }}
+
+      - name: product
+        description: |
+          {{ doc("rpt_product_adoption_date__product") }}
+
+      - name: created_date
+        description: |
+          {{ doc("rpt_product_adoption_date__created_date") }}
+
+      - name: product_adoption_date
+        description: |
+          {{ doc("rpt_product_adoption_date__product_adoption_date") }}

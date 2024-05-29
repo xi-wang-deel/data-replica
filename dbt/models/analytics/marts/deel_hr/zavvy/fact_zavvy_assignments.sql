@@ -1,0 +1,111 @@
+-- fact_zavvy_assignments.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'zavvy',
+    tags = ['daily', 'zavvy']
+  )
+}}
+
+with company_users as (
+    select
+        company_user_id,
+        user_id,
+        company_id
+    from {{ ref("stg_zavvy__company_users") }}
+),
+
+assignments as (
+    select
+        assignment_id,
+        created_at,
+        updated_at,
+        company_user_id,
+        assignable_type
+    from {{ ref("stg_zavvy__assignments") }}
+),
+
+goals as (
+    select
+        assignments.assignment_id,
+        assignments.created_at,
+        assignments.updated_at,
+        company_users.company_user_id,
+        company_users.user_id,
+        company_users.company_id,
+        'goal' as assignment_type
+    from assignments
+        inner join company_users
+            on assignments.company_user_id = company_users.company_user_id
+    where assignments.assignable_type = 'Goal'
+),
+
+journeys as (
+    select
+        assignments.assignment_id,
+        assignments.created_at,
+        assignments.updated_at,
+        company_users.company_user_id,
+        company_users.user_id,
+        company_users.company_id,
+        'journey' as assignment_type
+    from assignments
+        inner join company_users
+            on assignments.company_user_id = company_users.company_user_id
+    where assignments.assignable_type = 'Journey'
+),
+
+career_assignments as (
+    select
+        role_card_levels.company_user_role_card_level_id as assignment_id,
+        role_card_levels.created_at,
+        role_card_levels.updated_at,
+        company_users.company_user_id,
+        company_users.user_id,
+        company_users.company_id,
+        'career_assignment' as assignment_type
+    from {{ ref("stg_zavvy_company_user_role_card_levels") }} as role_card_levels
+        inner join company_users
+            on role_card_levels.company_user_id = company_users.company_user_id
+),
+
+reviews as (
+    select
+        fccu.feedback_cycle_company_user_id as assignment_id,
+        fccu.created_at,
+        fccu.updated_at,
+        company_users.company_user_id,
+        company_users.user_id,
+        company_users.company_id,
+        'review' as assignment_type
+    from {{ ref('stg_zavvy__feedback_cycle_company_users') }} as fccu
+        inner join company_users
+            on fccu.company_user_id = company_users.company_user_id
+),
+
+union_cte as (
+    select * from goals
+    union all
+    select * from journeys
+    union all
+    select * from career_assignments
+    union all
+    select * from reviews
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['assignment_id', 'company_user_id']) }} as unique_key,
+        assignment_id,
+        created_at,
+        updated_at,
+        company_user_id,
+        user_id,
+        company_id,
+        assignment_type
+    from union_cte
+)
+
+select * from final

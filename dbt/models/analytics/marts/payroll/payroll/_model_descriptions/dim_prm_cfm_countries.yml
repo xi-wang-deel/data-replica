@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: dim_prm_cfm_countries
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Dim model with most updated data for countries assigned to PRMs, backup PRMs and CFMs
+      Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_prm_cfm_countries__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: deel_profile_id
+        description: |
+          {{ doc("dim_prm_cfm_countries__deel_profile_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("dim_prm_cfm_countries__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("dim_prm_cfm_countries__country_name") }}
+
+      - name: deel_work_email
+        description: |
+          {{ doc("dim_prm_cfm_countries__deel_work_email") }}
+
+      - name: is_employee_active_now
+        description: |
+          {{ doc("dim_prm_cfm_countries__is_employee_active_now") }}
+
+      - name: manager_type
+        description: |
+          {{ doc("dim_prm_cfm_countries__manager_type") }}
+
+      - name: name
+        description: |
+          {{ doc("dim_prm_cfm_countries__name") }}
+
+      - name: ingested_date
+        description: |
+          {{ doc("dim_prm_cfm_countries__ingested_date") }}
+
+      - name: employee_end_date
+        description: |
+          {{ doc("dim_prm_cfm_countries__employee_end_date") }}
+
+      - name: employee_start_date
+        description: |
+          {{ doc("dim_prm_cfm_countries__employee_start_date") }}

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_organization_settings
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table stores settings for the organization
+
+    columns:
+      - name: organization_settings_id
+        description: |
+          {{ doc("dim_organization_settings__organization_settings_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_organization_settings__organization_id") }}
+
+      - name: key
+        description: |
+          {{ doc("dim_organization_settings__key") }}
+
+      - name: value
+        description: |
+          {{ doc("dim_organization_settings__value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_organization_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_organization_settings__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("dim_organization_settings___fivetran_synced") }}

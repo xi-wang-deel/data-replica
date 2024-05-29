@@ -25,6 +25,7 @@
                 when is_churn = false then 'Not churned'
             end as churn_status,
             engage_billing_status,
+            replace(engage_apps_active_list, ', ', ';') as engage_apps_active_list, -- requested format by Jen - DR-14900
             org_age_in_months,
             average_ticket_sentiment,
             churn_predicted_probability,
@@ -73,6 +74,9 @@
             count_eor_overdue_invoices,
             count_gp_entities_milestone_due_today,
             count_gp_entities_milestone_overdue,
+            count_gp_entities_submission_milestone_overdue,
+            count_gp_entities_approval_milestone_overdue,
+            count_gp_entities_payment_receipt_milestone_overdue,
             total_eor_overdue_invoices_amount,
             has_early_invoice_processing,
             first_payment_date as min_payment_date,
@@ -133,13 +137,12 @@
 
     rolling_ic_terminations as (
         select
-            c.organization_id,
-            count(distinct iff(c.is_shielded = false, c.contract_id, null)) as count_terminations_ic_requested_last30d,
-            count(distinct iff(c.is_shielded = true, c.contract_id, null)) as count_terminations_shield_requested_last30d
-        from {{ ref('int_contracts') }} as c
-            inner join {{ ref('int_contract_terminations') }} as ct
-                on c.contract_id = ct.contract_id
-        where ct.created_at >= current_date - interval '30 days'
+            organization_id,
+            count(distinct iff(is_shielded = false, contract_id, null)) as count_terminations_ic_requested_last30d,
+            count(distinct iff(is_shielded = true, contract_id, null)) as count_terminations_shield_requested_last30d
+        from {{ ref('int_contracts') }}
+        where termination_created_at >= current_date - interval '30 days'
+        and contract_type_main = 'ic'
         group by 1
     ),
 
@@ -184,6 +187,7 @@
             o.financial_poc_email,
             o.churn_status,
             o.engage_billing_status,
+            o.engage_apps_active_list,
 
             -- Numbers
             -- Misc
@@ -193,6 +197,10 @@
             o.count_netx_days_until_payment_due,
             o.count_gp_entities_milestone_due_today,
             o.count_gp_entities_milestone_overdue,
+            o.count_gp_entities_submission_milestone_overdue,
+            o.count_gp_entities_approval_milestone_overdue,
+            o.count_gp_entities_payment_receipt_milestone_overdue,
+
             -- Contracts
             o.count_total_contracts_active as count_contracts_active_total,
             o.count_eor_contracts_active as count_contracts_active_eor,

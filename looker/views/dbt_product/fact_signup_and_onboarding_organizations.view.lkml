@@ -211,6 +211,21 @@ view: fact_signup_and_onboarding_organizations {
     sql: CAST(${TABLE}."ONBOARDING_COMPLETED_STEP_DATETIME" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: link_services_step {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LINK_SERVICES_STEP_DATETIME" AS TIMESTAMP_NTZ) ;;
+    description: "time when the organization completed the link your services step"
+  }
+
 
 ##### If the step was completed or not
 
@@ -257,6 +272,12 @@ view: fact_signup_and_onboarding_organizations {
   dimension: all_onboarding_steps_completed {
     type: yesno
     sql: ${TABLE}."ALL_ONBOARDING_STEPS_COMPLETED" ;;
+  }
+
+  dimension: has_services_linked {
+    type: yesno
+    sql: coalesce(${link_services_step_date} is not null, false) ;;
+    description: "Boolean for has the organization completed the link your services (integration) step"
   }
 
 ##### METRICS ######
@@ -510,6 +531,13 @@ view: fact_signup_and_onboarding_organizations {
     sql:  ${count_activated_60days_after_onboarding} / nullif(${count_onboarding_completions},0);;
   }
 
+  measure: link_your_services_out_of_total_onboarded {
+    label: "Ratio - Link your Services over Total Onboarded"
+    type: number
+    value_format_name: percent_0
+    sql:  ${count_services_linked_completions} / nullif(${count_onboarding_completions},0);;
+  }
+
 
 
 ###### How many orgs completed the respective steps
@@ -554,6 +582,12 @@ view: fact_signup_and_onboarding_organizations {
     label: "Count Payment Method Completions"
     type: count_distinct
     sql:  case when ${is_payment_method_set_up} = true then ${organization_id} end ;;
+  }
+
+  measure: count_services_linked_completions {
+    label: "Count Link your Services Completions"
+    type: count_distinct
+    sql:  case when ${has_services_linked} = true then ${organization_id} end ;;
   }
 
 
@@ -608,7 +642,5 @@ view: fact_signup_and_onboarding_organizations {
     value_format_name: percent_0
     sql:  ${count_is_payment_method_set_up_not_completed} / nullif(${count_signup_completions},0);;
   }
-
-
 
 }

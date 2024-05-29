@@ -1,7 +1,7 @@
 version: 2
 
-models:
-  - name: rpt_reconciliation_metric_snapshot
+snapshots:
+  - name: reconciliation_metric_snapshot
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
       Slack Channel ID: C05BE04PLTF
@@ -30,5 +30,6 @@ models:
         description: |
           {{ doc("rpt_reconciliation_metric_snapshot__date") }}
         tests:
-          - unique
+          - unique:
+              where: "dbt_valid_to is null"
           - not_null

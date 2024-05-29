@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: int_jira_deel__oshd_tier_mapping
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      This model is a Data team Custom Logic to map Product OSHD Issues to a Tier. This whole mapping should be done directly in JIRA.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: fintech_and_connectivity_team
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_team") }}
+
+      - name: fintech_and_connectivity_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_oshd_tier") }}
+
+      - name: payin_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__payin_oshd_tier") }}
+
+      - name: payin_oshd_tier_3
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__payin_oshd_tier_3") }}
+
+      - name: payouts_contractors_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__payouts_contractors_oshd_tier") }}
+
+      - name: payouts_eor_gp_payouts_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__payouts_eor_gp_payouts_oshd_tier") }}
+
+      - name: payout_oshd_tier_3
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__payout_oshd_tier_3") }}
+
+      - name: deel_advance_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier") }}
+
+      - name: deel_card_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier") }}
+
+      - name: deel_advance_oshd_tier_3
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier_3") }}
+
+      - name: deel_card_oshd_tier_3
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier_3") }}
+
+      - name: deel_undefined_card_and_advance_oshd_tier_3
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__deel_undefined_card_and_advance_oshd_tier_3") }}
+
+      - name: onboarding_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__onboarding_oshd_tier") }}
+
+      - name: platform_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__platform_oshd_tier") }}
+
+      - name: contracts_core_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__contracts_core_oshd_tier") }}
+
+      - name: extra_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__extra_oshd_tier") }}
+
+      - name: shield_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__shield_oshd_tier") }}
+
+      - name: integrations_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__integrations_oshd_tier") }}
+
+      - name: api_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__api_oshd_tier") }}
+
+      - name: eor_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__eor_oshd_tier") }}
+
+      - name: verification_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__verification_oshd_tier") }}
+
+      - name: documents_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__documents_oshd_tier") }}

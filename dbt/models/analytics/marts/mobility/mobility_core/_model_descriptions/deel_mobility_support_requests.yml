@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: deel_mobility_support_requests
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing Mobility Support Requests information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_support_requests__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: jira_issue_id
+        description: |
+          {{ doc("deel_mobility_support_requests__jira_issue_id") }}
+
+      - name: authorization_id
+        description: |
+          {{ doc("deel_mobility_support_requests__authorization_id") }}
+
+      - name: assessment_id
+        description: |
+          {{ doc("deel_mobility_support_requests__assessment_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("deel_mobility_support_requests__assignee_id") }}
+
+      - name: reporter_id
+        description: |
+          {{ doc("deel_mobility_support_requests__reporter_id") }}
+
+      - name: jira_issue_url
+        description: |
+          {{ doc("deel_mobility_support_requests__jira_issue_url") }}
+
+      - name: request_type
+        description: |
+          {{ doc("deel_mobility_support_requests__request_type") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_mobility_support_requests__description") }}
+
+      - name: expiration_date
+        description: |
+          {{ doc("deel_mobility_support_requests__expiration_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_support_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_support_requests__updated_at") }}

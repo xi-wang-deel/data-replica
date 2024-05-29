@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: |
+      Data Owner: Analytics Engineering
+
+      DEV Owner: None
+
+      Model Description: Date dimension model containing various date-related fields.
+
+    columns:
+      - name: date
+        description: |
+          {{ doc("dim_date__date") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date_time
+        description: |
+          {{ doc("dim_date__date_time") }}
+
+      - name: year
+        description: |
+          {{ doc("dim_date__year") }}
+
+      - name: quarter
+        description: |
+          {{ doc("dim_date__quarter") }}
+
+      - name: month
+        description: |
+          {{ doc("dim_date__month") }}
+
+      - name: month_name
+        description: |
+          {{ doc("dim_date__month_name") }}
+
+      - name: day_name
+        description: |
+          {{ doc("dim_date__day_name") }}
+
+      - name: week_of_year
+        description: |
+          {{ doc("dim_date__week_of_year") }}
+
+      - name: day
+        description: |
+          {{ doc("dim_date__day") }}
+
+      - name: day_of_week
+        description: |
+          {{ doc("dim_date__day_of_week") }}
+
+      - name: day_of_year
+        description: |
+          {{ doc("dim_date__day_of_year") }}
+
+      - name: first_day_of_week
+        description: |
+          {{ doc("dim_date__first_day_of_week") }}
+
+      - name: last_day_of_week
+        description: |
+          {{ doc("dim_date__last_day_of_week") }}
+
+      - name: first_day_of_month
+        description: |
+          {{ doc("dim_date__first_day_of_month") }}
+
+      - name: last_day_of_month
+        description: |
+          {{ doc("dim_date__last_day_of_month") }}
+
+      - name: first_day_of_quarter
+        description: |
+          {{ doc("dim_date__first_day_of_quarter") }}
+
+      - name: last_day_of_quarter
+        description: |
+          {{ doc("dim_date__last_day_of_quarter") }}
+
+      - name: first_day_of_year
+        description: |
+          {{ doc("dim_date__first_day_of_year") }}
+
+      - name: last_day_of_year
+        description: |
+          {{ doc("dim_date__last_day_of_year") }}
+
+      - name: is_week_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_week_last_day_or_now") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_month_last_day_or_now") }}
+
+      - name: is_quarter_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_quarter_last_day_or_now") }}
+
+      - name: is_year_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_year_last_day_or_now") }}

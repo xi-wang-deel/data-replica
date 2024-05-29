@@ -18,7 +18,7 @@ with final as (
 
         -- Strings
         key,
-        value,
+        value::boolean as value,
 
         -- Numerics
 

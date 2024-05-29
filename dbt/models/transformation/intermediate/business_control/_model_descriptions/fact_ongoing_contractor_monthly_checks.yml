@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: fact_ongoing_contractor_monthly_checks
+    description: |
+      Data Owner: Kevyn Borges
+      This model brings the business controls monthly checks for on going contracts. More info in ("https://www.notion.so/deel/Contractor-SaaS-Fee-Revenue-Control-f5a0861db71e45cc9e25d742994c5c56")

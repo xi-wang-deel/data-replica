@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: base_zendesk_support_deel__tickets_field_history
+    description: |
+      Data Owner: Hannah Webb
+      
+      Incremental Base Table to track changes to fields on ZD tickets, as well as the user who triggered the update. 
+      It surfaces the fields from 'stg_zendesk_support_deel__tickets_field_history', as well as a more readable field value by bringing in other staging models such as group and user names.
+
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+        tests:
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets_field_history__user_id") }}
+
+      - name: tickets_field_history_unique_id
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__tickets_field_history_unique_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: field_name_raw
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__field_name_raw") }}
+
+      - name: field_name
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__field_name") }}
+
+      - name: field_value_raw
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__field_value_raw") }}
+
+      - name: field_value
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__field_value") }}
+
+      - name: updated_by_user_name
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_name") }}
+
+      - name: updated_by_user_role
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_role") }}
+
+      - name: field_updated_at
+        description: |
+          {{ doc("zendesk_support_deel_tickets_field_history__updated") }}
+
+      - name: is_update_active
+        description: |
+          {{ doc("zendesk_support_deel_tickets_field_history__is_update_active") }}

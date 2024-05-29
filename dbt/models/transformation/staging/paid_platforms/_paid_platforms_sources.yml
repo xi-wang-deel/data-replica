@@ -100,11 +100,13 @@ sources:
     freshness:
       warn_after: { count: 24, period: hour }
 
-  - name: mountain
+
+  - name: stackadapt
     database: RAW
     tables:
-      - name: campaign_group
-      - name: campaign_group_info
+      - name: stats_delivery
+      - name: campaign
 
     freshness:
       warn_after: { count: 24, period: hour }
+

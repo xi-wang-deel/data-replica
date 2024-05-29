@@ -19,6 +19,12 @@ view: fact_payment_requests {
     sql: ${TABLE}."BENEFICIARY_ID" ;;
   }
 
+  dimension: payroll_event_id {
+    type: string
+    description: "Payroll event id of the payroll cycle"
+    sql: ${TABLE}.payroll_event_id ;;
+  }
+
   dimension: beneficiary_name {
     type: string
     sql: ${TABLE}."BENEFICIARY_NAME" ;;

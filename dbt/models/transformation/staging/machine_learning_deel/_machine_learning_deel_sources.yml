@@ -6,3 +6,7 @@ sources:
     tables:
       - name: org_churn_prediction
       - name: client_scoring_predictions
+  - name: dbt_machine_learning
+    database: transformation
+    tables:
+      - name: product_recs_v1

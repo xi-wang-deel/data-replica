@@ -44,20 +44,18 @@ final as (
         employments.employment_id,
         employments.contract_oid,
         employments.payroll_legal_entity_id,
-        employments.gp_contract_id,
+        employments.contract_id as gp_contract_id,
         employments.client_team_id,
         contracts.organization_id,
 
         -- Strings
         contracts.status as contract_status,
-        /* custom logic in the upstream model to reflect the correct contract status for all types of contracts */
         active_contracts.is_active_now,
         contracts.contract_type,
         -- Numerics
         base_eor_contracts.eor_pay_day,
 
         -- Booleans
-        employments.is_payroll_entity_setting_active,
         employments.is_migrated_from_previous_payroll_provider,
         employments.is_registered_by_icp,
         iff(onboarding_integration.contract_oid is not null, true, false) as is_onboarding_integrated_api,

@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: fact_referral_invitations
+    description: |
+      Owner: Penko Atanaschev
+      The Referral Program allows clients, contractors and employees to invite businesses to join Deel via a user-specific referral link. 
+      The inviter receives up to 400 dollars Amazon Gift Card upon eligibility.
+    columns:
+      - name: referrals_id
+        description: "Primary key - the unique identifier for every invitee"
+        tests:
+          - unique
+          - not_null
+
+      - name: inviter_profile_id
+        description: "The profile id of the inviter"
+
+      - name: inviter_email
+        description: "Email of the inviter"
+
+      - name: inviter_type
+        description: "The type of the inviter - might be client, contractor, employee"
+
+      - name: invitee_profile_id
+        description: "The id of the Invitee"
+
+      - name: invitee_email
+        description: "Email of the invitee"
+
+      - name: invitee_first_name
+        description: "First name of the invitee"
+
+      - name: invitee_last_name
+        description: "Last name of the invitee"
+
+      - name: status
+        description: "The status of the referral eligibility and the following payment to the inviter"
+
+      - name: source
+        description: "The source of the referral invitation"
+
+      - name: reward_amount
+        description: "The amount eligible for payment"
+
+      - name: eligible_popup_dismissed
+        description: "True/False if the the pop up in the app for eligibility was dismissed or not"
+
+      - name: gift_order_number
+        description: "The id number of the gift card"
+
+      - name: status_description
+        description: "Additional description for the different statuses - mostly used as clarification why the status is INVALID"
+
+      - name: suspicious_existing_invitee
+        description: "True/False - when another user has the same name or date of birth with the invitee"
+
+      - name: existing_invitee_id
+        description: "The id of the existing invitee "
+
+      - name: gift_country
+        description: "The country where the gift card has to be issued"
+
+      - name: suspicious_many_eligible
+        description: "True/False - when a user has more than 3 eligible already at a given time"
+
+      - name: suspicious_too_fast
+        description: "True/False - when an invitation becomes eligible in less then 7 days after sent"
+
+      - name: qualify_date
+        description: "When an invitation is done (contracts created, cards sent, $400 is taken)"
+
+      - name: claim_date
+        description: "When a user selects a country to get a gift card"
+
+      - name: expire_date
+        description: "All invitations will expire after 120 days following creation"
+
+      - name: invalid_date
+        description: "Timestamp of when the invitee was claimed as invalid"
+
+      - name: signup_date
+        description: "Timestamp of the sign up date of the invitee"
+
+      - name: gift_issue_date
+        description: "Timestamp of when the gift card was issued"
+
+      - name: demo_date
+        description: "Timestamp of when the Demo was held"
+
+      - name: notified_at
+        description: "We remind the invitees on the second day of their invitation to book a Demo "
+
+      - name: updated_at
+        description: "Timestamp with custom report last update date"
+
+      - name: created_at
+        description: "Timestamp with custom report creation date"
+
+      - name: deleted_at
+        description: "Timestamp with custom report deletion date"
+
+      - name: clients_with_1_contract
+        description: "clients (referrals) with only one contractor - this field was introduced so we can track for scams - the invitee signs to Deel platform just to get he gift card "

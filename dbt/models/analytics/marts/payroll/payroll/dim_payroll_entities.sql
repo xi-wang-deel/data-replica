@@ -4,6 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
+    unique_key = 'payroll_legal_entity_id',
     tags = ['hourly']
 ) }}
 
@@ -23,7 +24,7 @@ entities as (
 payment_method_update as (
     select
         legal_entity_id,
-        min(case when payment_method = 'DEEL' then updated_at::date end) as switched_to_deel_payment_at
+        min(case when payment_method = 'DEEL' then updated_at::date end) as switched_to_deel_payment_date
     from entities
     group by 1
 ),
@@ -56,7 +57,9 @@ final as (
         entities.is_gp_expenses_enabled,
 
         -- Dates
-        payment_method_update.switched_to_deel_payment_at,
+        payment_method_update.switched_to_deel_payment_date,
+
+        -- Timestamps
         entities.created_at,
         entities.updated_at
 

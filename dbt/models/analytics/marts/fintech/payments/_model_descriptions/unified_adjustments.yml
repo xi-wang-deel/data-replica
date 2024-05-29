@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: unified_adjustments
+    description:  |
+        Data Owner: Aaron Hockey, Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Table surfacing expense adjustments made on an invoice along with organization and team information
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("unified_adjustments__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: adjustments_id
+        description: |
+          {{ doc("unified_adjustments__adjustments_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("unified_adjustments__contract_oid") }}
+
+      - name: adjustment_category_label
+        description: |
+          {{ doc("unified_adjustments__adjustment_category_label") }}
+
+      - name: adjustment_status
+        description: |
+          {{ doc("unified_adjustments__adjustment_status") }}
+
+      - name: adjustment_title
+        description: |
+          {{ doc("unified_adjustments__adjustment_title") }}
+
+      - name: adjustment_amount
+        description: |
+          {{ doc("unified_adjustments__amount") }}
+
+      - name: category_group_label
+        description: |
+          {{ doc("unified_adjustments__category_group_label") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("unified_adjustments__contract_type") }}
+
+      - name: date_of_adjustment
+        description: |
+          {{ doc("unified_adjustments__date_of_adjustment") }}
+
+      - name: original_currency
+        description: |
+          {{ doc("unified_adjustments__original_currency") }}
+
+      - name: worker_name
+        description: |
+          {{ doc("unified_adjustments__worker_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("unified_adjustments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("unified_adjustments__updated_at") }}

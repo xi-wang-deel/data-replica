@@ -1,0 +1,121 @@
+version: 2
+
+models:
+
+  - name: fact_treasury_account_balance_diffs
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Capturing treasury account balance differences
+
+    columns:
+      - name: balance_diff_id
+        description: surrogate unique key generated from financial_account_id and date
+        tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__tms_financial_account_id") }}
+
+      - name: balance_at
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__balance_at") }}
+
+      - name: closing_balance_local_currency
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__closing_balance_local_currency") }}
+
+      - name: opening_balance_local_currency
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__opening_balance_local_currency") }}
+
+      - name: opening_balance_usd
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__opening_balance_usd") }}
+
+      - name: closing_balance_usd
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__closing_balance_usd") }}
+
+      - name: interest_credit_rate
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__interest_credit_rate") }}
+
+      - name: interest_debit_rate
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__interest_debit_rate") }}
+
+      - name: notional_pool_interest_usd
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__notional_pool_interest_usd") }}
+
+      - name: close_open_diff
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__close_open_diff") }}
+
+      - name: is_eor_gp_account
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__is_eor_gp_account") }}
+
+      - name: is_eor_gp_account_fundable
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__is_eor_gp_account_fundable") }}
+
+      - name: is_eor_gp_account_funded
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__is_eor_gp_account_funded") }}          
+
+      - name: incoming_amount
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__incoming_amount") }}
+
+      - name: outgoing_amount
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__outgoing_amount") }}
+
+      - name: total_incoming_transactions
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__total_incoming_transactions") }}
+
+      - name: total_outgoing_transactions
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__total_outgoing_transactions") }}
+
+      - name: total_transactions
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__total_transactions") }}
+
+      - name: total_incoming_is_reconciled
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__total_incoming_is_reconciled") }}
+
+      - name: total_outgoing_is_reconciled
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__total_outgoing_is_reconciled") }}
+
+      - name: total_is_reconciled
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__total_is_reconciled") }}
+
+      - name: net_transactions_lc
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__net_transactions_lc") }}
+
+      - name: balance_diff
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__balance_diff") }}
+
+      - name: balance_diff_usd
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__balance_diff_usd") }}
+
+      - name: tms_transactions_sum
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__tms_transactions_sum") }}
+
+      - name: tms_balance_diff
+        description: |
+          {{ doc("treasury_fact_treasury_account_balance_diffs__tms_balance_diff") }}

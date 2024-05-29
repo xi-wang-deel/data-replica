@@ -1,12 +1,11 @@
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-# from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.operators.simplesat import SimplesatApiOperator
 from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
-from deel_custom_packages.operators.custom_snowflake_op import CustomSnowflakeOperator
 
 
 default_args = {
@@ -67,32 +66,18 @@ dbt_build = BashOperator(
     on_failure_callback=send_dbt_failure_alert,
 )
 
-api_task = SimplesatApiOperator(task_id="fetch_endpoints", dag=dag)
+api_task = SimplesatApiOperator(task_id="fetch_endpoints", dataset="simplesat_api_data", dag=dag)
 
-# load = SnowflakeOperator(
-#     task_id="stage_data",
-#     snowflake_conn_id="snowflake_load_conn",
-#     sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
-#     dag=dag,
-# )
-
-# remove_duplicates = SnowflakeOperator(
-#     task_id="remove_duplicates",
-#     snowflake_conn_id="snowflake_load_conn",
-#     sql=dedup_query,
-#     dag=dag,
-# )
-
-load = CustomSnowflakeOperator(
+load = SnowflakeOperator(
     task_id="stage_data",
-    script_type="xcom",
-    sql="fetch_endpoints",
+    snowflake_conn_id="snowflake_load_conn",
+    sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
     dag=dag,
 )
 
-remove_duplicates = CustomSnowflakeOperator(
+remove_duplicates = SnowflakeOperator(
     task_id="remove_duplicates",
-    script_type="query",
+    snowflake_conn_id="snowflake_load_conn",
     sql=dedup_query,
     dag=dag,
 )

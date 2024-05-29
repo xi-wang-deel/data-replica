@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: tms_cash_classified
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        Dev Owner: none
+        
+        Table description: classification of tms financial transactions by cash burn classification
+
+    columns:
+      - name: financial_transaction_id
+        description: |
+          {{ doc("tms_cash_classified__financial_transaction_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("tms_cash_classified__reconciliation_id") }}
+
+      - name: cash_burn_sub_type
+        description: |
+          {{ doc("tms_cash_classified__cash_burn_sub_type") }}
+
+      - name: cash_burn_type
+        description: |
+          {{ doc("tms_cash_classified__cash_burn_type") }}
+
+      - name: contractor_usd_amount_in
+        description: |
+          {{ doc("tms_cash_classified__contractor_usd_amount_in") }}
+
+      - name: currency
+        description: |
+          {{ doc("tms_cash_classified__currency") }}
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("tms_cash_classified__deel_platform_type") }}
+
+      - name: deposit_usd_amount_in
+        description: |
+          {{ doc("tms_cash_classified__deposit_usd_amount_in") }}
+
+      - name: direction
+        description: |
+          {{ doc("tms_cash_classified__direction") }}
+
+      - name: eor_usd_amount_in
+        description: |
+          {{ doc("tms_cash_classified__eor_usd_amount_in") }}
+
+      - name: eor_usd_amount_out
+        description: |
+          {{ doc("tms_cash_classified__eor_usd_amount_out") }}
+
+      - name: gp_usd_amount_in
+        description: |
+          {{ doc("tms_cash_classified__gp_usd_amount_in") }}
+
+      - name: gp_usd_amount_out
+        description: |
+          {{ doc("tms_cash_classified__gp_usd_amount_out") }}
+
+      - name: ic_usd_amount_out
+        description: |
+          {{ doc("tms_cash_classified__ic_usd_amount_out") }}
+
+      - name: invoice_payment_method
+        description: |
+          {{ doc("tms_cash_classified__invoice_payment_method") }}
+
+      - name: mobility_usd_amount_in
+        description: |
+          {{ doc("tms_cash_classified__mobility_usd_amount_in") }}
+
+      - name: mobility_usd_amount_out
+        description: |
+          {{ doc("tms_cash_classified__mobility_usd_amount_out") }}
+
+      - name: others_usd_amount_in
+        description: |
+          {{ doc("tms_cash_classified__others_usd_amount_in") }}
+
+      - name: others_usd_amount_out
+        description: |
+          {{ doc("tms_cash_classified__others_usd_amount_out") }}
+
+      - name: provider
+        description: |
+          {{ doc("tms_cash_classified__provider") }}
+
+      - name: tms_cashin_usd
+        description: |
+          {{ doc("tms_cash_classified__tms_cashin_usd") }}
+
+      - name: tms_cashout_usd
+        description: |
+          {{ doc("tms_cash_classified__tms_cashout_usd") }}
+
+      - name: created_at
+        description: |
+          {{ doc("tms_cash_classified__created_at") }}

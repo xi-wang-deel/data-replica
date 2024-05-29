@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: int_peo_prospects
+    description: |
+      Data Owner: Javier Gismero, EOR Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: Ronaldo Rangel, PEO Team
+
+      Table joining multiple staging tables in order to bring all PEO prospects related data to one place. Organization granularity.
+
+    columns:
+
+      - name: peo_prospect_id
+        description: |
+          {{ doc("stg_deel_peo__peo_prospects__peo_prospect_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_peo__peo_prospects__public_id") }}
+
+      - name: deel_profile_id
+        description: |
+          {{ doc("stg_deel_peo__peo_prospects__deel_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_peo__peo_prospects__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_deel_peo__peo_prospects__organization_name") }}
+
+      - name: contact_name
+        description: |
+          {{ doc("stg_deel_peo__peo_prospects__contact_name") }}
+
+      - name: contact_email
+        description: |
+          {{ doc("stg_deel_peo__peo_prospects__contact_email") }}
+
+      - name: owned_by_peo_specialist
+        description: |
+          {{ doc("stg_deel_peo__peo_prospects__owned_by_peo_specialist") }}
+
+      - name: services
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__services") }}
+
+      - name: has_epli_insurance
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__has_epli_insurance") }}
+
+      - name: current_status
+        description: "Status of the given prospect."
+
+      - name: risk_under_writing_submitted_at
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__updated_at") }}
+
+      - name: risk_underwriting_started_at
+        description: |
+          {{ doc("stg_deel_peo__peo_risk_underwritings__updated_at") }}
+
+      - name: ghq_submitted_at
+        description: |
+          {{ doc("stg_deel_peo__peo_ghq_files__updated_at") }}
+
+      - name: ghq_started_at
+        description: |
+          {{ doc("stg_deel_peo__peo_ghq_files__updated_at") }}
+
+      - name: services_selected_at
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__updated_at") }}
+
+      - name: profile_created_at
+        description: |
+          {{ doc("stg_deel_public__profile__updated_at") }}

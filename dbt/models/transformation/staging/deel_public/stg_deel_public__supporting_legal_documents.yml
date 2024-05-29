@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg_deel_public__supporting_legal_documents
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Dmitry Shamshurin
+
+      This table stores supporting legal documents for contracts
+
+    columns:
+
+      - name: supporting_legal_document_id
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__supporting_legal_document_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__client_legal_entity_id") }}
+
+      - name: contractor_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__contractor_legal_entity_id") }}
+
+      - name: document_template_id
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__document_template_id") }}
+
+      - name: old_id
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__old_id") }}
+
+      - name: related_document_id
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__related_document_id") }}
+
+      - name: signature_id
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__signature_id") }}
+
+      - name: template_instance_id
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__template_instance_id") }}
+
+      - name: attachment
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__attachment") }}
+
+      - name: domains
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__domains") }}
+
+      - name: file_path
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__file_path") }}
+
+      - name: is_migrated
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__is_migrated") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__type") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_public__supporting_legal_documents__effective_date") }}

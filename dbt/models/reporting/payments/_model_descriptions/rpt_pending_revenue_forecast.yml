@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: rpt_pending_revenue_forecast
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      Description: Requested by Markiyan in order to know when we’re really behind vs when payments are just lagging.
+      This table predicts the monthly revenue that will be paid based on historic payments.
+
+    columns:
+      - name: month
+        description: |
+          {{ doc("rpt_pending_revenue_forecast__month") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: high_confidence_pending_revenue_amount
+        description: |
+          {{ doc("rpt_pending_revenue_forecast__high_confidence_pending_revenue_amount") }}
+
+      - name: paid_revenue_amount
+        description: |
+          {{ doc("rpt_pending_revenue_forecast__paid_revenue_amount") }}

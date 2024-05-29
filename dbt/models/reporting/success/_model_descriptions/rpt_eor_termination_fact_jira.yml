@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: rpt_eor_termination_fact_jira
+    description: |
+      Data Owner: Dennis Luo, Revenue & Growth
+
+
+      This model is for providing eor termination and associated jira ticket data. Specifically, this model is designed to provide a daily report in looker on eor termination to the customer success team.
+
+      A row in this model represents a eor contract and the jira ticket columns per row represent the eor's organization level jira tickets.
+
+    columns:
+      - name: contract_id
+        description: "ID of a main contract (foreign key to fact_contracts table)."
+        tests:
+          - not_null
+
+      - name: organization_id
+        description: "Organization ID"
+
+      - name: employee_name
+        description: "Name of EOR associated with contract"
+
+      - name: employment_country
+        description: "Country of the employment"
+
+      - name: company_name
+        description: "Company name"
+
+      - name: company_country
+        description: "Country of the employment where registered"
+
+      - name: actual_start_at
+        description: "Actual start date of a contract - either late start date if applicable or start date"
+
+      - name: desired_end_at
+        description: "Requested termination date of contract"
+
+      - name: end_at
+        description: "End date of a contract derived from the last active SOW."
+
+      - name: salary
+        description: "Annual salary in contract's currency."
+
+      - name: management_fee_usd
+        description: "Monthly management fee amount [USD]."
+
+      - name: eor_management_commission
+        description: "Management commission %."
+
+      - name: request_step__reason
+        description: "Reason why termination was requested"
+
+      - name: request_step__additional_reason
+        description: "Additional reason why termination was requested"
+
+      - name: request_step__reason_detail
+        description: "Detailed reason / open comment why termination was requested"
+
+      - name: benefits_operations_log
+        description: "Number of benefits_operations_log jira tickets associated to that organization."
+
+      - name: client_escalation
+        description: "Number of client_escalation jira tickets associated to that organization."
+
+      - name: general_operations_log
+        description: "Number of general_operations_log jira tickets associated to that organization."
+
+      - name: gp_operations_log
+        description: "Number of gp_operations_log jira tickets associated to that organization."
+
+      - name: hrx_operations_log
+        description: "Number of hrx_operations_log jira tickets associated to that organization."
+
+      - name: operational_excellence
+        description: "Number of operational_excellence jira tickets associated to that organization."
+
+      - name: sales_ops_feedback
+        description: "Number of sales_ops_feedback jira tickets associated to that organization."
+
+      - name: scale_client_escalations
+        description: "Number of scale_client_escalations jira tickets associated to that organization."
+
+      - name: success_ops_feedback
+        description: "Number of success_ops_feedback jira tickets associated to that organization."
+
+      - name: latest_saas_change
+        description: "Percent (%) change in realized SaaS revenue during the last two completed months. This compares the sum in both months to see how large of a change the organization exhibited."

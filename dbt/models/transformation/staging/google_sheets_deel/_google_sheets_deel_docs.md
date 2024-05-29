@@ -24,6 +24,10 @@ The segment the target is for (eg SMB)
 The horsemen the target is for, as a string (eg Marketing)
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__segment %}
+The company size segment the target is for, as a string (SMB, MM, ENT)
+{% enddocs %}
+
 {% docs google_sheets_deel_revops_sales_targets__metric %}
 Metric that what target is for (eg SQO)
 {% enddocs %}
@@ -522,10 +526,17 @@ Subregion of target - that are defined by RevOps team - UKI, BENELUX, DACH, LATA
 Horseman of target - GROWTH-DIRECT, SDR-GROWTH-INFLUENCED, OUTBOUND-AE, OUTBOUND-SDR, PTNR-DIRECT, SDR-PTNR-INFLUENCED, INBOUND-PRODUCT
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__product %}
+Product included in the sales qualified opportunity (note: each opportunity can be attributed to multiple products)
+{% enddocs %}
+
 {% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target %}
 Sales Qualified Opportunity(SQO) target value
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__mrr_target %}
+Expected MRR target value
+{% enddocs %}
 
 # stg_google_sheets_deel__jira_manual_mappings_customfields
 
@@ -559,4 +570,16 @@ Assigns the custom field a fiendly-user name in Snowflake
 
 {% docs stg_google_sheets_deel_jira_manual_mappings_customfields__snowflake_field_selection %}
 Indicates what field type is used by the custom field, to map it and get the logic automatically in the macro
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__map_primary_product__domain_product_name %}
+The product name as written in the domain being mapped, e.g. the marketing campaign category string to map to a primary product
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__map_primary_product__primary_product_code %}
+The product code of the primary product, as written in Salesforce's Product 2 object (e.g. EOR)
+{% enddocs %}
+
+{% docs stg_google_sheets_deel__map_primary_product__business_unit %}
+The business unit that the primary product in question belongs to
 {% enddocs %}

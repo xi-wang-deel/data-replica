@@ -1,3 +1,5 @@
+connection: "snowflake_analytics"
+
 # Standard includes
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
@@ -9,11 +11,14 @@ include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
 include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
-include: "../models/eor.model.lkml"
 include: "../views/dbt_deel_hr/base/*.view.lkml"
 include: "../views/dbt_deel_hr/refined/*.view.lkml"
 include: "../views/dbt_deel_extra/base/*.view.lkml"
 include: "../views/dbt_deel_extra/refined/*.view.lkml"
+include: "../views/dbt_deel_time_tracking/base/*.view.lkml"
+include: "../views/dbt_deel_time_tracking/refined/*.view.lkml"
+include: "../views/dbt_contracts/base/*.view.lkml"
+include: "../views/dbt_contracts/refined/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -70,7 +75,7 @@ explore: time_off_requests {
   join: fact_contracts {
     type: left_outer
     relationship: one_to_one
-    fields: [fact_contracts.contract_oid, fact_contracts.contract_type, fact_contracts.admin_dash_link, fact_contracts.client_profile_id, fact_contracts.contract_type_group, fact_contracts.country, fact_contracts.effective_date_date, fact_contracts.employee_or_contractor_name]
+    fields: [fact_contracts.contract_oid, fact_contracts.contract_type, fact_contracts.admin_dash_link, fact_contracts.client_profile_id, fact_contracts.contract_type_group, fact_contracts.country, fact_contracts.effective_date_date, fact_contracts.worker_name]
     #JOIN TO BE CHANGED
     sql_on: ${dim_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
   }
@@ -278,6 +283,35 @@ explore: time_off_activity {
     view_label: "Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_organization.organization_id} =  ${time_off_activity.organization_id} ;;
+    sql_on: ${time_off_activity.organization_id} = ${dim_organization.organization_id};;
+  }
+}
+
+explore: deel_time_tracking_new {
+  label: "Deel Time Tracking"
+
+  # Leaving this join if necessary for future joins, but commenting it out as its not necessary for the current metrics.
+  # join: contracts_activity {
+  #   view_label: "Contracts Activity"
+  #   from: fact_contracts_activity
+  #   type: full_outer
+  #   relationship: one_to_many
+  #   sql_on: ${deel_time_tracking_new.contract_oid} =  ${contracts_activity.contract_oid} ;;
+  # }
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    from: fact_contracts
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_time_tracking_new.contract_oid} =  ${fact_contracts.contract_oid} ;;
+  }
+
+  join: organization {
+    view_label: "Organizations"
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.organization_id} = ${organization.id} ;;
   }
 }

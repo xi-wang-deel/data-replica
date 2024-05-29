@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: dim_gp_countries
+    description: |
+      Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Country level dimension table for GP
+    columns:
+      - name: alpha_2
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: sorted_auth_user
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      This model is for storing the Sorted user data.
+
+    columns:
+      - name: auth_user_id
+        description: |
+          {{ doc("sorted_public__auth_user_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: deel_profile_id
+        description: |
+          {{ doc("sorted_public__deel_profile_id") }}
+
+      - name: last_name
+        description: |
+          {{ doc("sorted_public__last_name") }}
+
+      - name: deel_profile_type
+        description: |
+          {{ doc("sorted_public__deel_profile_type") }}
+
+      - name: first_name
+        description: |
+          {{ doc("sorted_public__first_name") }}
+
+      - name: email
+        description: |
+          {{ doc("sorted_public__email") }}
+
+      - name: username
+        description: |
+          {{ doc("sorted_public__username") }}
+
+      - name: is_superuser
+        description: |
+          {{ doc("sorted_public__is_superuser") }}
+
+      - name: is_active
+        description: |
+          {{ doc("sorted_public__is_active") }}
+
+      - name: is_staff
+        description: |
+          {{ doc("sorted_public__is_staff") }}
+
+      - name: last_login
+        description: |
+          {{ doc("sorted_public__last_login") }}
+
+      - name: date_joined
+        description: |
+          {{ doc("sorted_public__date_joined") }}

@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: fact_employee_us_saving_contributions
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Juliano Bosco
+        
+        This table stores all contributions to FHA, HSA, 401k from US Payroll employees
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__unique_key") }}
+        tests:
+          - not_null
+          - unique
+    
+      - name: employee_id
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__employee_id") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__employment_id") }}
+
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__employment_payroll_event_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__legal_entity_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__payroll_event_id") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__employee_name") }}
+
+      - name: input_value
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__input_value") }}
+
+      - name: input_payroll_report_column_id
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__input_payroll_report_column_id") }}
+
+      - name: item_type
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__item_type") }}
+      
+      - name: input_unit_of_measure
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__input_unit_of_measure") }}
+
+      - name: label
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__label") }}
+
+      - name: output_value
+        description: |
+          {{ doc("fact_employee_us_saving_contributions__output_value") }}

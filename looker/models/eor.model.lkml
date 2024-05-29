@@ -37,7 +37,7 @@ access_grant: can_access_pii_data {
 explore: eor_contracts_base {
   from: dim_eor_contracts
   view_name: eor_contracts_base
-  view_label: "EOR Contracts"
+  view_label: "» EOR Contracts"
 
   # join: dim_eor_contracts {
   #   view_label: "EOR Contracts Consolidated"
@@ -49,7 +49,7 @@ explore: eor_contracts_base {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contract.owner_id} = ${account_owner.user_id} ;;
+    sql_on: ${contract.account_owner_id} = ${account_owner.user_id} ;;
   }
   join: client {
     from: dim_profile
@@ -553,11 +553,16 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id} ;;
   }
-
+  join: fact_compliance_docs_validation_logs {
+    view_label: "Compliance Docs Validation Logs"
+    relationship: one_to_many
+    sql_on: ${fact_compliance_docs_validation_logs.contract_id} = ${eor_contracts_base.employee_contract_id} ;;
+  }
 }
 
 explore: eor_payslip_approvals {
   from: fact_eor_payslip_approvals
+  view_label: "» EOR Payslip Approvals"
   join: users {
     from: dim_user
     type: left_outer
@@ -598,7 +603,7 @@ explore: eor_payslip_approvals {
 
 explore: eor_active_contracts_aggregated {
   from: agg_eor_active_contracts
-
+  view_label: "» EOR Active Contracts Aggregated"
   join: employment_country {
     from: dim_country
     type: left_outer
@@ -608,7 +613,9 @@ explore: eor_active_contracts_aggregated {
 }
 
 explore: eor_contracts_expected_to_start_aggregated {
-  from: agg_eor_contracts_expected_to_start}
+  from: agg_eor_contracts_expected_to_start
+  view_label: "» EOR Contracts Expected to Start Aggregated"
+}
 
 explore: eor_quote_validation_logs {
   from: eor_quote_validation_logs
@@ -630,7 +637,7 @@ explore: eor_incorrect_quote_validation_reports {
 
 explore: eor_overlapping_contracts {
   from: eor_overlapping_contracts
-  label: "EOR Overlapping contracts"
+  view_label: "» EOR Overlapping contracts"
 
   join: eor_contracts_first {
     view_label: "EOR First Contracts"
@@ -691,6 +698,17 @@ explore: eor_overlapping_contracts {
     relationship: many_to_one
     sql_on: ${organization_second.id} = ${eor_contracts_second.organization_id} ;;
   }
+}
+
+explore: eor_contract_templates {
+  from: eor_contract_templates
+  label: "EOR Template Manager"
+  description: "This explore contains information about the Template Manager, an internal system that Legal/HRX team use to draft and publish internal templates like EOR EA and MSA."
+}
+
+explore: eor_amendment_settings {
+  from: eor_amendment_settings
+  label: "EOR Amendment Settings"
 }
 
 # VALUE FORMATS

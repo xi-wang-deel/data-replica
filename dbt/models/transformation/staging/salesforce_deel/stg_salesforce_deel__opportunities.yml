@@ -133,6 +133,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__first_demo_date") }}
 
+      - name: qualified_meeting_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__qualified_meeting_date") }}
+
       - name: sales_qualified_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
@@ -164,3 +168,31 @@ models:
       - name: missing_product_features_detail
         description: |
           {{ doc("stg_salesforce_deel_opportunities__missing_product_features_detail") }}         
+
+      - name: ai_notes_closed_lost_reason_category
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_closed_lost_reason_category") }}  
+
+      - name: ai_notes_closed_lost_summary
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_closed_lost_summary") }}  
+
+      - name: ai_notes_competitor
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_competitor") }}  
+
+      - name: ai_notes_pricing_specifics
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_pricing_specifics") }}  
+
+      - name: prospects_pain_points
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_prospects_pain_points") }}  
+
+      - name: ai_notes_existing_systems
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__ai_notes_existing_systems") }}
+
+      - name: payspace_sale_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__payspace_sale_type") }}  

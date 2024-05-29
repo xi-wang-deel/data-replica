@@ -1,8 +1,36 @@
 view: contract_terminations {
-  sql_table_name:
-    -- if dev -- dev_analytics.dbt_contracts.contract_terminations
-    -- if prod -- analytics.dbt_contracts.contract_terminations
-    ;;
+
+  derived_table: {
+    sql:
+        select
+            termination_id as contract_termination_id,
+            contract_id,
+            termination_reason_id,
+            organization_id,
+            ic_termination_initiated_by_profile_id as initiated_by_profile_id,
+            ic_termination_letter_id as termination_letter_id,
+            ic_termination_letter_file_id as termination_letter_file_id,
+            termination_reason,
+            termination_type,
+            termination_description as description,
+            ic_termination_frequency as frequency,
+            ic_termination_initiated_by_side as initiated_by_side,
+            ic_termination_cancel_signature_reason as cancel_signature_reason,
+            ic_termination_signature_requirement_type as signature_requirement_type,
+            is_termination_addressable as is_addressable,
+            ic_is_termination_letter_signed as is_termination_letter_signed,
+            termination_created_at as created_at,
+            termination_updated_at as updated_at,
+            ic_termination_letter_client_signed_at as termination_letter_client_signed_at,
+            ic_termination_letter_worker_signed_at as termination_letter_worker_signed_at,
+            ic_termination_letter_signed_at as termination_letter_signed_at,
+            ic_termination_letter_created_at as termination_letter_created_at
+        from
+        -- if dev -- dev_analytics.dbt_contracts.fact_contract_terminations
+        -- if prod -- analytics.dbt_contracts.fact_contract_terminations
+        where contract_type_main = 'ic'
+        ;;
+  }
 
   dimension: contract_id {
     type: number

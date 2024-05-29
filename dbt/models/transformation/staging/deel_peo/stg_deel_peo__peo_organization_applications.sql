@@ -1,0 +1,41 @@
+--stg_deel_peo__peo_organization_applications.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'deel_peo',
+    tags = ['hourly'],
+) }}
+
+with final as (
+    select
+        -- IDs
+        id as peo_organization_application_id,
+        organization_id,
+        legal_entity_public_id,
+
+        -- Strings'
+        status,
+
+        -- Numerics
+
+        -- Booleans
+        epli_insurance as has_epli_insurance,
+        create_new_entity as is_new_entity_creation_required,
+
+        -- Dates
+        peo_start_date,
+
+        -- Timestamps
+        created_at,
+        updated_at,
+
+        -- Semi-structured data
+        services
+
+
+    from {{ source('deel_peo', 'peo_organization_applications') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

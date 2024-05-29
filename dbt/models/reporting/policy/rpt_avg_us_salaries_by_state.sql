@@ -24,11 +24,11 @@ with eor_contracts as (
             on ec.employee_contract_id = fce.contract_id
         left join {{ ref('dim_profile') }} as employee
             on
-                fce.contractor_profile_id = employee.profile_id
+                fce.worker_profile_id = employee.profile_id
                 and fc.contract_type = 'eor'
         left join {{ ref('dim_profile') }} as contractor
             on
-                fc.contractor_profile_id = contractor.profile_id
+                fc.worker_profile_id = contractor.profile_id
                 and fc.contract_type != 'eor'
     where
         fc.is_active_now = true
@@ -74,7 +74,7 @@ ic_salary_data as ( -- this cte gets salary data for IC contracts as the salary 
         left join latest_work_statement_info as ws
             on fc.contract_id = ws.contract_id
         left join {{ ref('dim_profile') }} as e
-            on fc.contractor_profile_id = e.profile_id
+            on fc.worker_profile_id = e.profile_id
         left join {{ ref('int_forex') }} as fx
             on
                 fx.conversion_date::date = ws.effective_date::date
@@ -102,9 +102,9 @@ emp_salary_data as ( -- this cte gets salary data for both EOR and GP as both ar
         et.pay_currency,
         et.scale,
         case
-            when et.scale = 'YEAR' then et.rate
-            when et.scale = 'MONTH' then et.rate * 12
-            when et.scale = 'TWO_WEEK' then et.rate * 24
+            when et.scale = 'annual' then et.rate
+            when et.scale = 'monthly' then et.rate * 12
+            when et.scale = 'biweekly' then et.rate * 24
         end as annualized_salary_usd
     from
         {{ ref('stg_deel_employment__employments') }} as em
@@ -124,7 +124,7 @@ emp_salary_data as ( -- this cte gets salary data for both EOR and GP as both ar
         (a.country = 'US' or ec.contract_oid is not null)
         and em.employment_status = 'ACTIVE'
         and et.pay_currency = 'USD'
-        and et.scale in ('MONTH', 'YEAR', 'TWO_WEEK')
+        and et.scale in ('monthly', 'annual', 'biweekly')
     group by all
 ),
 

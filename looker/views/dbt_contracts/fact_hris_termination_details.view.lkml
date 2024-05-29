@@ -1,8 +1,47 @@
 view: fact_hris_termination_details {
-  sql_table_name:
-    -- if dev -- dev_analytics.dbt_contracts.fact_hris_termination_details
-    -- if prod -- analytics.dbt_contracts.fact_hris_termination_details
-    ;;
+
+  derived_table: {
+    sql:
+        select
+            termination_id,
+            contract_id,
+            termination_reason_id,
+            hris_termination_responsibility_assignee as responsibility_assignee,
+            hris_termination_executed_by as executed_by,
+            hris_termination_agent_profile_id as agent_profile_id,
+            hris_termination_icp_profile_id as icp_profile_id,
+            termination_reason,
+            termination_type as type,
+            hris_termination_status as status,
+            hris_termination_additional_details as additional_details,
+            hris_termination_state as state,
+            hris_termination_payroll_type as payroll_type,
+            hris_termination_severance_state as severance_state,
+            hris_termination_severance_type as severance_type,
+            hris_termination_severance_time_unit as severance_time_unit,
+            hris_termination_severance_currency as severance_currency,
+            hris_termination_severance_amount as severance_amount,
+            hris_termination_confirmed_vacation_days_used as confirmed_vacation_days_used,
+            hris_termination_total_processing_minutes as total_processing_minutes,
+            hris_termination_minutes_to_submit_termination_request as minutes_to_submit_termination_request,
+            hris_termination_is_voluntary as is_voluntary,
+            hris_termination_confirmed_client_notification as confirmed_client_notification,
+            hris_termination_is_termination_marked_open as is_termination_marked_open,
+            hris_termination_is_vacation_days_confirmed_with_client as is_vacation_days_confirmed_with_client,
+            hris_termination_is_severance_confirmed_with_icp as is_severance_confirmed_with_icp,
+            hris_termination_is_end_date_confirmed_with_client as is_end_date_confirmed_with_client,
+            hris_termination_last_date_of_work as last_date_of_work,
+            hris_termination_desired_end_date as desired_end_date,
+            termination_created_at as created_at,
+            hris_termination_effective_from as effective_from,
+            hris_termination_client_confirmed_at as client_confirmed_at,
+            hris_termination_prm_confirmed_at as prm_confirmed_at
+        from
+        -- if dev -- dev_analytics.dbt_contracts.fact_contract_terminations
+        -- if prod -- analytics.dbt_contracts.fact_contract_terminations
+        where hris_termination_id is not null
+        ;;
+  }
 
 ##################
 #---PARAMETERS---#

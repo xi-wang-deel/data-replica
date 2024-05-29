@@ -8,34 +8,10 @@
   )
 }}
 
-with final as (
+with payroll_settings as (
     select
-        -- IDs
-        ps.id as payroll_settings_id,
-        ps.icp_id,
-        ps.payroll_legal_entity_id,
-
-        -- Strings
-        ps.experience_type,
-        ps.cycle_type,
-
-        -- Numerics
-
-        -- Booleans
-        ps.embedded_payroll_enabled as has_embedded_payroll_enabled,
-        ps.is_active as is_payroll_entity_setting_active,
-        ps.is_soft_gp_enabled,
-
-        -- Dates
-
-        -- Timestamps
-        ps.created_at,
-        ps.updated_at,
-        ps.deactivated_at,
-        ps._fivetran_synced
-
-        -- Semi-structured data
-
+        ps.*,
+        row_number() over (partition by ps.payroll_legal_entity_id order by ps.is_active desc, ps.created_at desc) as setting_order
     from {{ source('deel_employment', 'payroll_settings') }} as ps
         left join {{ ref('bad_entities_data') }} as be
             on ps.payroll_legal_entity_id = be.entity_id
@@ -43,6 +19,38 @@ with final as (
         ps._fivetran_deleted = false
         and {{ filter_out_test_entity_id('ps.payroll_legal_entity_id') }}
         and be.entity_id is null
+),
+
+final as (
+    select
+        -- IDs
+        id as payroll_settings_id,
+        icp_id,
+        payroll_legal_entity_id,
+
+        -- Strings
+        experience_type,
+        cycle_type,
+
+        -- Numerics
+
+        -- Booleans
+        embedded_payroll_enabled as has_embedded_payroll_enabled,
+        is_active as is_payroll_entity_setting_active,
+        iff(setting_order = 1, true, false) as is_latest_payroll_setting,
+        is_soft_gp_enabled,
+
+        -- Dates
+
+        -- Timestamps
+        created_at,
+        updated_at,
+        deactivated_at,
+        _fivetran_synced
+
+        -- Semi-structured data
+
+    from payroll_settings
 )
 
 select *

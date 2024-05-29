@@ -27,8 +27,10 @@ final as (
         session_id,
         _session_id,
         organization_id,
+        organization_uuid,
         user_uuid,
         user_id,
+        profile_uuid,
         contractor_profile_uuid,
         client_profile_uuid,
         employee_profile_uuid,
@@ -38,6 +40,8 @@ final as (
         profile_id,
         zendesk_ticket_id,
         agent_id,
+        -- this is a workaround to fetch all profile_ids in one column
+        coalesce(try_to_number(contractor_profile_uuid::varchar), try_to_number(client_profile_uuid::varchar), profile_id) as combined_profile_id,
 
         -- Strings
         page_domain,
@@ -64,6 +68,7 @@ final as (
         slide_name,
         article_name,
         contract_oid,
+        feature,
 
         -- Booleans
         is_deel_internal,

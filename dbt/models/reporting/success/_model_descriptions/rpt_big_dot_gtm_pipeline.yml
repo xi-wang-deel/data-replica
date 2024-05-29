@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: rpt_big_dot_gtm_pipeline
+    description: |
+      Data Owner: CS Analytics Engineering      
+
+      This model is for providing reporting data for BigDOT course completion, gong call tracking, and salesforce oppurtuntiy actiivty.
+
+      A row in this model represents a class enrollment for a user, as well as the aggregated call stats and oppurtunity stats tied to that training/keyword
+
+    columns:
+      - name: unique_course_id
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__unique_course_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_email_address
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__user_email_address") }}
+
+      - name: user_segment
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__user_segment") }}
+
+      - name: region
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__region") }}
+
+      - name: direct_manager
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__direct_manager") }}
+
+      - name: manager_email
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__manager_email") }}
+
+      - name: course_name
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_name") }}
+
+      - name: course_enrollment_status
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_enrollment_status") }}
+
+      - name: keyword
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__keyword") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__product") }}
+
+      - name: final_score
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__final_score") }}
+
+      - name: course_progress
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_progress") }}
+
+      - name: training_material_time
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__training_material_time") }}
+
+      - name: count_calls
+        description: "Number of calls started AFTER the course enrollment date"
+
+      - name: count_calls_with_call_tracker
+        description: "Count of call tracker word usage (all phrases)"
+
+      - name: count_call_tracker
+        description: "Count of call tracker word usage"
+
+      - name: count_opportunities_total
+        description: "Count of opportunities associated with the call records"
+
+      - name: count_opportunities_won
+        description: "Count of WON opportunities associated with the call record"
+
+      - name: count_opportunities_total_with_call_tracker
+        description: "Count of total opportunities associated with a call that has a call tracker count above 0"
+
+      - name: count_opportunities_won_with_call_tracker
+        description: "Count of WON opportunities associated with a call record that has a call tracker count above 0"
+
+      - name: count_opportunities_with_product_match
+        description: "Count of total opportunities associated with a BigDOT course Product Code - pulled from the opp line item"
+
+      - name: count_opportunities_won_with_product_match
+        description: "Count of WON opportunities associated with a BigDOT course Product Code - pulled from the opp line item"
+
+      - name: is_course_required
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__is_course_required") }}
+
+      - name: is_course_completed
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__is_course_completed") }}
+
+      - name: enrollment_date
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__enrollment_date") }}
+
+      - name: completion_date
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__completion_date") }}
+
+      - name: course_first_access_date
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_first_access_date") }}
+
+      - name: course_last_access_date
+        description: |
+          {{ doc("stg_google_sheets_deel___big_dot_course__course_last_access_date") }}

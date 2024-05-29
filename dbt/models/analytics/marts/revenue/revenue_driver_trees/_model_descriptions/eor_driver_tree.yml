@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: eor_driver_tree
+    description: |
+      Owner: Kevyn Borges
+
+      Dashboard: https://deel.cloud.looker.com/dashboards/123?Analysed%20Month%20(only%20for%20driver%20tree)=2022-06
+
+      Description: EOR is one of the most important revenue streams. Every month we get a lot of questions like:
+        - why EOR revenue changed?
+        - why EOR revenue is not aligned with employees growth?
+      The goal of this dataset is to answer all these questions.
+      It works like a value driver tree, so takes the overal monthly change and then split into 3 levels (negative impact, positive impact, no change).
+      Important to mention that this revenue driver tree just works with the revenue stream eorRevenues as requested per business.
+    columns:
+      - name: mth_to_analyse
+        description: "Month selected for analysis - driver tree will compare values for that month VS previous month"
+
+      - name: level_1
+        description: |
+          3 possible values:
+          - 1) Negative
+          - 2) Positive
+          - 3) The same
+        tests:
+          - accepted_values:
+              values: ["1) Negative", "2) Positive", "3) The same"]
+
+      - name: level_2
+        description: |
+          Details of negative and positive changes. Can be for example:
+          - 1.1) No payment
+          - 1.2) The same pricing - FX down
+          - 1.3) Pricing down
+          - 2.1) New contracts
+          - 2.2) The same pricing - FX up
+          - 2.3) Pricing up
+          - 3) The same
+
+      - name: level_3
+        description: |
+          Further split of level 2 category: 1.1) No payment into the following buckets:
+          - 1.1.1) Resignation
+          - 1.1.2) Termination
+          - 1.1.3) Contract ended
+          - 1.1.4) Employee resigned
+          - 1.1.5) Client cancelled a contract
+          - 1.1.6) Overdue payment
+          - 1.1.7) Unknown
+
+      - name: count_number_of_contracts
+        description: "Number of contracts in a given bucket"
+
+      - name: prev_revenue
+        description: "Average revenue for a given bucket from the previous month - helps to understand all the pricing changes"
+
+      - name: revenue
+        description: "Average revenue for a given bucket in the current month"
+
+      - name: revenue_impact
+        description: "Total impact of a given bucket. Calculated as: (avg_revenue - avg_previous_revenue) * count_number_of_contracts)"

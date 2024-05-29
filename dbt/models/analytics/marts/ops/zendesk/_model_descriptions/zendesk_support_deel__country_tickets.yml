@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__country_tickets
+    description: |
+      Table with monthly aggregations to see tickets by country.
+      Table highlights how many support tickets are raised per eor contract
+    columns:
+      - name: country_ticket_id
+        description: surrogate key using zendesk_employee_country and month to generate unique id
+
+      - name: month
+        description: date
+
+      - name: zendesk_employee_country
+        description: residing country of employee
+
+      - name: tickets
+        description: sum of tickets over the month period
+
+      - name: avg_monthly_eor_contracts_w_benefits
+        description: average count of monthly eor contracts with benefits
+
+      - name: support_tickets_per_contract
+        description: sum of tickets divided by avg count of monthly eor contracts with benefits. Gives a good indication of support required for each contract

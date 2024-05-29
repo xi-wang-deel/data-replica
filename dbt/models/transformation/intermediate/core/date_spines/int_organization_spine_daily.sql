@@ -3,59 +3,92 @@
 {{
   config(
     materialized = 'incremental',
+    snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'core',
-    tags = ['daily', 'core'],
-    on_schema_change = 'append_new_columns',
-    unique_key = 'unique_key'
+    unique_key = 'unique_key',
+    incremental_strategy = 'delete+insert',
+    on_schema_change = 'sync_all_columns',
+    tags = ['daily', 'core', 'weekly_full_refresh']
   )
 }}
 
-with orgs_with_placeholder as ( -- import organization object
+/*  The macro below is for our incremental modeling for core models.
+    Using the tag = 'weekly_full_refresh', we execute a full refresh weekly.
+    On a daily schedule, we execute an incremental build using the lookback date value on each importing CTE to reduce the volume of records for joins and transformations.
+    This lookback value is captured in the `date_query` value below.
+    During the execution of the model, we will log the date value for reference. */
+
+{%- if execute and is_incremental() -%}
+    {%- set date_query -%}
+        select max(date)::date from {{ this }}
+    {% endset %}
+    {%- set date_result = run_query(date_query) -%}
+    {%- set max_date = date_result.columns[0].values()[0] -%}
+
+    {{ log("Utilizing incremental materialization with date filtering.", True) }}
+    {{ log("Date Filter Value: " ~ max_date, True) }}
+{% elif execute %}
+    {{ log("Running as table materialization.", True) }}
+{% endif %}
+
+------------
+
+with date_base as (
+    select *
+    from {{ ref('dim_date') }}
+    where
+        date >= '2018-11-11'
+        and date <= current_date() - interval '1 day'
+
+        {% if is_incremental() %}
+        /* utilize incremental flag for the date import, this way we ingest only a single day to perform transformations and insert */
+          and date >= '{{ max_date }}' --noqa
+        {% endif %}
+),
+
+orgs_with_placeholder as (
+    /* import all organizations and add a placeholder for non attributed stats */
     select
         organization_id::text as organization_id,
         account_id,
-        created_at::date as created_at
+        created_at,
+        min_revenue_date,
+        date_trunc(month, min_revenue_date)::date as min_revenue_month,
+        least(created_at, min_revenue_date) as start_date
     from {{ ref('base_organization') }}
 
     union all
 
-    select -- add in placeholder field for records with no org id
+    select
         'no_organization_attributed' as organization_id,
         'n/a' as account_id,
-        '2018-11-14'::date as created_at
+        '2018-11-01'::date as created_at,
+        '2018-11-01'::date as min_revenue_date,
+        '2018-11-01'::date as min_revenue_month,
+        '2018-11-01'::date as start_date
 ),
 
-distinct_business_unit as ( -- import business unit object
+distinct_business_unit as (
     select distinct business_unit
-    from {{ ref('business_unit_revenue_mapping') }}
+    from {{ ref('business_units') }}
 
     union all
 
-    select 'n/a' -- temp union while we are developing
-),
-
-first_revenue_month_per_org as ( -- todo: move to dim_org
-    select
-        coalesce(organization_id::text, 'no_organization_attributed') as organization_id,
-        min(revenue_date) as min_revenue_date
-    from {{ ref('fact_revenues_base') }}
-    group by 1
+    select 'no_business_unit_attributed' -- temp union while we are developing
 ),
 
 orgs_enhanced as (
     select
-        owp.organization_id,
-        owp.account_id,
-        date_trunc(month, frm.min_revenue_date)::date as min_revenue_month,
-        owp.created_at
-    from orgs_with_placeholder as owp
-        left join first_revenue_month_per_org as frm
-            on owp.organization_id = frm.organization_id
+        orgs_with_placeholder.*,
+        distinct_business_unit.*
+    from
+        orgs_with_placeholder
+        left join distinct_business_unit
 ),
 
 final as (
     select distinct
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'org.organization_id::text', 'dbu.business_unit']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'org.organization_id::text', 'org.business_unit']) }} as unique_key,
         d.date,
         d.is_week_last_day_or_now,
         d.is_month_last_day_or_now,
@@ -63,25 +96,12 @@ final as (
         d.is_year_last_day_or_now,
         org.organization_id::text as organization_id,
         org.account_id,
-        case  -- todo: move to dim_org
-            when date_trunc(month, d.date) between org.min_revenue_month and org.min_revenue_month + interval '2 months' then 'new'
-            when date_trunc(month, d.date) > org.min_revenue_month + interval '2 months' then 'existing'
-            else 'pre_new'
-        end as organization_custom_new_status,
-        dbu.business_unit
+        org.business_unit
     from
-        {{ ref('dim_date') }} as d
-        left join orgs_enhanced as org
-            on d.date between org.created_at and current_date()
-        left join distinct_business_unit as dbu
-    where
-        d.date between '2018-11-14' and current_date()
-        --         and organization_id in ('3742', '4936', '64939', '24695', 'no_organization_attributed')
+        date_base as d
+        inner join orgs_enhanced as org
+            on d.date between org.start_date and current_date()
 )
 
 select *
 from final
--- inserting only the dates that do not already exist in the target table
-{% if is_incremental() %} --noqa
-    where date > (select max(date) from {{ this }})
-{% endif %}

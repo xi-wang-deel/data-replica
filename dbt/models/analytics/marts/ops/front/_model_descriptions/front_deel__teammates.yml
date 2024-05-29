@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: front_deel__teammates
+    description: |
+      Data Owner: Hannah Webb
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: "Dim Front Teammates" creates a profile for each Deel/Legalpad user of Front. It can be used to drill down into actions on Fact Conversations and Fact Messages.
+
+    columns:
+      - name: teammate_id
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: teammate_email
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_email") }}
+
+      - name: teammate_username
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_username") }}
+
+      - name: teammate_first_name
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_first_name") }}
+
+      - name: teammate_last_name
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_last_name") }}
+
+      - name: team_name
+        description: |
+          {{ doc("stg_front_deel_team__team_name") }}
+
+      - name: is_teammate_admin
+        description: |
+          {{ doc("stg_front_deel_teammate__is_teammate_admin") }}
+
+      - name: is_teammate_available
+        description: |
+          {{ doc("stg_front_deel_teammate__is_teammate_available") }}

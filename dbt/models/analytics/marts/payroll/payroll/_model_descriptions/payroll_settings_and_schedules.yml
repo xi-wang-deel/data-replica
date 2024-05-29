@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: payroll_settings_and_schedules
+    description: |
+      Data Owner: Maciej Szturo
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Dev Owner: GP & EOR
+
+      Table contains information about payroll settings and schedules per each ICP.
+
+    columns:
+      - name: payroll_settings_id
+        description: |
+          {{ doc("deel_employment__payroll_settings__payroll_settings_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("deel_employment__payroll_settings__icp_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment__payroll_settings__payroll_legal_entity_id") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("deel_employment__payroll_settings__experience_type") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("deel_employment__payroll_settings__cycle_type") }}
+
+      - name: lock_days_in_month
+        description: |
+          {{ doc("deel_employment__payroll_settings__lock_days_in_month") }}
+
+      - name: pay_days_in_month
+        description: |
+          {{ doc("deel_employment__payroll_settings__pay_days_in_month") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("deel_employment__payroll_settings__has_embedded_payroll_enabled") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("deel_employment__payroll_settings__is_payroll_entity_setting_active") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_employment__payroll_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment__payroll_settings__updated_at") }}

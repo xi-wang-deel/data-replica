@@ -45,3 +45,7 @@ models:
       - name: change_reasons
         description: |
           {{ doc("deel_eor_experience__contract_change_requests__change_reasons") }}
+
+      - name: note_to_employee
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__note_to_employee") }}

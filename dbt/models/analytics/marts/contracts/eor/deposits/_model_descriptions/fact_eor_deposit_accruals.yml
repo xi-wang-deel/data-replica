@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: fact_eor_deposit_accruals
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info about deposit accruals for EOR contracts.
+    columns:
+      - name: deposit_accrual_id
+        description: "Unique ID of a deposit accrual."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: total_months
+        description: "Total number of months for accrual."
+
+      - name: months_left
+        description: "Number of months left."
+
+      - name: status
+        description: "Status of a deposit accrual - 'completed', 'active', 'pending', 'cancelled'."
+
+      - name: total
+        description: "Total amount of accrual deposit in local currency."
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."

@@ -1,0 +1,2 @@
+alter table transformation.dbt_machine_learning.fincrime_organization_risk_scoring_features_history rename column edd2_review_status to cdd2_review_status;
+alter table transformation.dbt_machine_learning.fincrime_organization_risk_scoring_features_history rename column edd2_reject_reason to cdd2_reject_reason;

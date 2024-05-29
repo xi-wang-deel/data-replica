@@ -2182,6 +2182,7 @@ Shows the type of contract. There are 3 main contract types deel has;
 3. Direct Employee
     a. GP: global_payroll
     b. HRIS: hris_direct_employee
+    C. CMOD: contractor_outside_deel
 4. PEO: peo 
 {% enddocs %}
 
@@ -2192,6 +2193,7 @@ Main contract type:
 3. GP
 4. HRIS
 5. PEO
+6. CMOD
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contractor_signature %}
@@ -2291,23 +2293,23 @@ Country state (location) of the contract
 
 Current contract status. One of the following values: 
 
-| status                            | definition                                       |
-|-----------------------------------|--------------------------------------------------|
-| new                               |                                                  |
-| under_review                      |                                                  |
-| waiting_for_employee_contract     |                                                  |
-| waiting_for_client_sign           |                                                  |
-| waiting_for_contractor_sign       |                                                  |
-| waiting_for_eor_sign              |                                                  |
-| waiting_for_employee_sign         |                                                  |
-| processing_payment                |                                                  |
-| awaiting_deposit_paymen           |                                                  |
-| in_progress                       |                                                  |
-| rejected                          |                                                  |
-| waiting_for_client_payment        |                                                  |
-| user_cancelled                    |                                                  |
-| cancelled                         |                                                  |
-| completed                         |                                                  |
+| status                        | description                                |
+|-------------------------------|--------------------------------------------|
+| new                           | Contract is new                            |
+| onboarding                    | Contract is onboarding                     |
+| under_review                  | Contract is under review                   |
+| processing_payment            | Contract is processing payment             |
+| in_progress                   | Contract is in progress                    |
+| awaiting_deposit_payment      | Contract is awaiting deposit payment       |
+| waiting_for_employee_contract | Contract is waiting for employee contract  |
+| waiting_for_client_payment    | Contract is waiting for client payment     |
+| waiting_for_eor_sign          | Contract is waiting for EOR signature      |
+| waiting_for_contractor_sign   | Contract is waiting for contractor sign    |
+| waiting_for_employee_sign     | Contract is waiting for employee signature |
+| waiting_for_client_sign       | Contract is waiting for client signature   |
+| completed                     | Contract is completed                      |
+| user_cancelled                | Contract has been cancelled by the user    |
+| rejected                      | Contract has been rejected                 |
 
 {% enddocs %}
 
@@ -2484,7 +2486,8 @@ Primary key for eor contract
 {% enddocs %}
 
 {% docs deel_public_eor_contracts__employee_contract_id %}
-Link to contracts table for contract between entity and employee
+Link to contracts table for contract between EOR entity (usually Deel) and employee.
+Can be joined to contract_id where contract_type = 'employee'.
 {% enddocs %}
 
 {% docs deel_public_eor_contracts__employee_profile_id %}
@@ -2496,7 +2499,8 @@ Link to healthplan table
 {% enddocs %}
 
 {% docs deel_public_eor_contracts__contract_id %}
-Link to contracts table
+Link to contracts table for contract between EOR entity (usually Deel) and client. 
+Can be joined to contract_id where contract_type = 'eor'.
 {% enddocs %}
 
 {% docs deel_public_eor_contracts__eor_id %}
@@ -3177,6 +3181,18 @@ Timestamp when the agreement was canceled
 Timestamp when the agreement record was last updated
 {% enddocs %}
 
+{% docs stg_deel_public__client_billing_entity_id %}
+Client legal entity id used for billing
+{% enddocs %}
+
+{% docs stg_deel_public__billing_frequency %}
+The frequency with which the prepaid billing statement is issued
+{% enddocs %}
+
+{% docs stg_deel_public__sync_reference %}
+The Salesforce synchronization reference key to match each contract with its opportunity
+{% enddocs %}
+
 
 # stg_deel_public__hris_termination_requests_prms
 
@@ -3638,6 +3654,10 @@ Id of the ContractBenefitDependent.
 Id of the dependent
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_contract_benefit_dependents__dependent_benefit_amount %}
+Dependent Benefit Amount
+{% enddocs %}
+
 # stg_deel_public__ba_benefit_dependents
 
 {% docs  stg_deel_public__ba_benefit_dependents__beneficiary_type %}
@@ -4066,6 +4086,18 @@ version of the limit calculation strategy used
 version of the terms of service the user accepted to request the Advance
 {% enddocs %}
 
+{% docs stg_deel_public__advances__exchange_currency %}
+Target currency for amount exchange from USD
+{% enddocs %}
+
+{% docs stg_deel_public__advances__advance_amount_bucket %}
+Advance amount bucket label, e.g. 1001-2000, etc
+{% enddocs %}
+
+{% docs stg_deel_public__advances__origin %}
+origin identifier of creation, for analytics purposes
+{% enddocs %}
+
 {% docs stg_deel_public__advances__limit_amount %}
 maximum advance amount that was available at the moment of request
 {% enddocs %}
@@ -4084,6 +4116,14 @@ Rate of cost of the advance
 
 {% docs stg_deel_public__advances__discount_amount %}
 Total cost of the advance for the user in contract's currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__exchange_amount %}
+Amount after exchange from USD into target currency
+{% enddocs %}
+
+{% docs stg_deel_public__advances__exchange_rate %}
+Exchange rate from USD to target currency
 {% enddocs %}
 
 {% docs stg_deel_public__advances__agreed_at %}
@@ -4124,18 +4164,6 @@ Whether or not the record has been deleted via Fivetran
 
 {% docs stg_deel_public__advances___fivetran_synced %}
 Timestamp when the record was synced via Fivetran
-{% enddocs %}
-
-{% docs stg_deel_public__advances__exchange_currency %}
-Target currency for amount exchange from USD
-{% enddocs %}
-
-{% docs stg_deel_public__advances__exchange_amount %}
-Amount after exchange from USD into target currency
-{% enddocs %}
-
-{% docs stg_deel_public__advances__exchange_rate %}
-Exchange rate from USD to target currency
 {% enddocs %}
 
 
@@ -4496,7 +4524,29 @@ Time when organization has enabled insights // this is null if insights were ena
 {% docs deel_public_organization__updatedat %}
 {% enddocs %}
 
+{% docs deel_public_organization__is_contractor_payout_blocked %}
+Indicates if contractor payouts are blocked
+{% enddocs %}
 
+{% docs deel_public_organization__is_deposit_refund_blocked %}
+Indicates if deposit refunds are blocked
+{% enddocs %}
+
+{% docs deel_public_organization__credit_score_prediction %}
+Prediction whether an organization will not pay the invoice in the next 3 months. Is visible only for deel admins
+{% enddocs %}
+
+{% docs deel_public_organization__credit_score_probability %}
+Prediction whether an organization will not pay the invoice in the next 3 months. Value between 0 and 1. Is visible only for deel admins
+{% enddocs %}
+
+{% docs deel_public_organization__credit_score %}
+The credit score that deel admins assign for the given organization. Is visible only for deel admins
+{% enddocs %}
+
+{% docs deel_public_organization__screening_status %}
+Indicates the screening result of the organization
+{% enddocs %}
 
 # stg_deel_public__ba_benefit_provider_plan_contribution_rules
 
@@ -6690,6 +6740,22 @@ Date when the flag was created
 Date when the flag was updated
 {% enddocs %}
 
+{% docs stg_deel_public__equity_enabled_profiles__enabled_as_type %}
+Type of grant that the profile is enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__is_enabled %}
+Flag that indicates if the profile is enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__enabled_at %}
+Date when the profile was enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_profiles__disabled_at %}
+Date when the profile was disabled to Equity service
+{% enddocs %}
+
 # stg_deel_public__equity_enabled_organizations
 
 {% docs stg_deel_public__equity_enabled_organizations__equity_enabled_organization_id %}
@@ -6715,6 +6781,34 @@ Date when the flag was created
 {% docs stg_deel_public__equity_enabled_organizations__updated_at %}
 Date when the flag was updated
 {% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__is_enabled_as_deel_grant %}
+Flag that indicate if the organization is enabled to Equity service
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__is_enabled_as_direct_grant %}
+Flag that indicate if the organization is enabled to Equity service with Direct Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__enabled_as_direct_grant_date %}
+Date when the organization was enabled to Equity service with Direct Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__disabled_as_direct_grant_date %}
+Date when the organization was disabled to Equity service with Direct Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__enabled_as_deel_grant_date %}
+Date when the organization was enabled to Equity service with Deel Grant
+{% enddocs %}
+
+{% docs stg_deel_public__equity_enabled_organizations__disabled_as_deel_grant_date %}
+Date when the organization was disabled to Equity service with Deel Grant
+{% enddocs %}
+
+
+
+
 
 
 # stg_deel_public__invoice_sanity_checks
@@ -8409,4 +8503,506 @@ Variance explanation created at timestamp
 
 {% docs stg_deel_public__g2n_report_items_variance_explanations__updated_at %}
 Variance explanation updated at timestamp
+{% enddocs %}
+
+# stg_deel_public__hris_employments
+
+{% docs stg_deel_public__hris_employments__client_legal_entity_id %}
+Reference to the client legal entity
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__contract_oid %}
+Reference to the contract
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__hris_employment_id %}
+System public id. Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__hris_profile_id %}
+Reference to the hris profile
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__team_id %}
+Reference to Team
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__amendment_status %}
+Employment amendment status
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__contract_coverage %}
+Employment contract coverage
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__country %}
+Employment country
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__hiring_status %}
+Employment hiring status
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__is_primary %}
+Indicates if the employment is the primary one
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__job_title %}
+Employment job title
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__name %}
+Employment name
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__seniority_level %}
+Employment seniority level
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__state %}
+Employment state
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__completion_date %}
+Date when the employment finishes
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__created_at %}
+Date when the entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__start_date %}
+Date when the employment starts
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__updated_at %}
+Date when the entry was last updated
+{% enddocs %}
+
+# stg_deel_public__hris_compensations
+
+{% docs stg_deel_public__hris_compensations__hris_compensation_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__hris_employment_id %}
+Reference to the hris employment
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__compensation_type %}
+Employment compensation type
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__currency %}
+Employment compensation currency
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__rate %}
+Employment compensation rate
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__scale %}
+Employment compensation scale
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__created_at %}
+Date when the entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__hris_compensations__updated_at %}
+Date when the entry was last updated
+{% enddocs %}
+
+# stg_deel_public__hourly_report_root_presets
+
+{% docs deel_public__hourly_report_root_presets__hourly_report_root_preset_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__public_id %}
+System public id
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__organization_id %}
+Organization reference
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__title %}
+Title of root preset
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__description %}
+Description of root preset
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__status %}
+Current status of root preset
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__attachment_key %}
+Storage key of attachment
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__attachment_filename %}
+Readable name of attachment file
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__created_at %}
+Timestamp when the record was created
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__updated_at %}
+Timestamp when the record was updated
+{% enddocs %}
+
+{% docs deel_public__hourly_report_root_presets__attachment_updated_at %}
+Timestamp when attachment was changed
+{% enddocs %}
+
+# stg_deel_public__hourly_report_presets
+
+{% docs deel_public__hourly_report_presets__hourly_report_preset_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__public_id %}
+System public id
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__contract_id %}
+Reference to the contract
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__work_statement_id %}
+Reference to the work statement
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__hourly_report_root_preset_id %}
+{% enddocs %}
+
+
+{% docs deel_public__hourly_report_presets__title %}
+Title of root preset
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__description %}
+Description of root preset
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__attachment_key %}
+Storage key of attachment
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__attachment_filename %}
+Readable name of attachment file
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__rate %}
+Custom rate for connected hourly report
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__created_at %}
+Timestamp when the record was created
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__updated_at %}
+Timestamp when the record was updated
+{% enddocs %}
+
+{% docs deel_public__hourly_report_presets__attachment_updated_at %}
+Timestamp when attachment was changed
+{% enddocs %}
+
+# stg_deel_public__document_signatures
+
+{% docs stg_deel_public__document_signatures__client_signer_profile_id %}
+The profile who signed as client
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__contractor_signer_profile_id %}
+The profile who signed as contractor, usually Deel
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__document_signature_id %}
+Unique identifier of Document Signature
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__client_job_title %}
+Client job title used in signature
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__client_signature %}
+Signature of the client
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__contractor_job_title %}
+Contractor job title used in signature
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__contractor_signature %}
+Signature of the contractor
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__client_signed_at %}
+Date of signature by client side of the document
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__contractor_signed_at %}
+Date of signature by contractor side of the document, usually Dee
+{% enddocs %}
+
+{% docs stg_deel_public__document_signatures__signed_at %}
+Source of truth for the last signature date - when document was signed by both parties, should duplicate either client or contractor signed field
+{% enddocs %}
+
+# stg_deel_public__supporting_legal_documents
+
+{% docs stg_deel_public__supporting_legal_documents__client_legal_entity_id %}
+The legal entity of the client who signed this document
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__contractor_legal_entity_id %}
+The legal entity of the contractor who signed this document, usually Deel
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__document_template_id %}
+Reference to the supporting document template
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__old_id %}
+Temp column with EORAddon id to be able to track possible migration bugs
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__related_document_id %}
+Reference to the related document in case the documents are connected with each other
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__signature_id %}
+Join key to document_signatures
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__supporting_legal_document_id %}
+Unique identifier for supporting legal document
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__template_instance_id %}
+Template instance id (references eor_experience.template_instances)
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__attachment %}
+Name of the file attachment, if it is present it means there was a non-standard (custom) file uploaded
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__domains %}
+The domains to which this document belongs
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__file_path %}
+S3 path to the document
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__is_migrated %}
+If the document is migrated from old structure
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__type %}
+Type of the document, e.g. MSA addendum
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_legal_documents__effective_date %}
+The effective date of this document
+{% enddocs %}
+
+# stg_deel_public__contract_supporting_legal_documents
+
+{% docs stg_deel_public__contract_supporting_legal_documents__contract_id %}
+Contract ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract_supporting_legal_documents__contract_supporting_legal_document_id %}
+Unique identifier for the link between Contract and Supporting Legal Document
+{% enddocs %}
+
+{% docs stg_deel_public__contract_supporting_legal_documents__supporting_legal_document_id %}
+Supporting Legal Document ID
+{% enddocs %}
+
+# stg_deel_public__supporting_document_templates
+
+{% docs stg_deel_public__supporting_document_templates__supporting_document_template_id %}
+Unique identifier of supporting document template
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_document_templates__country %}
+Country for which the template is active. Renamed to country_old on prod - to be confirmed if this is deprecated.
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_document_templates__domains %}
+The domains to which this document belongs
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_document_templates__is_active %}
+Specify if the template is currently used
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_document_templates__name %}
+Name of the template
+{% enddocs %}
+
+{% docs stg_deel_public__supporting_document_templates__type %}
+Type of the document, e.g. MSA addendum
+{% enddocs %}
+
+# stg_deel_public__g2n_report_items_variance_automated_explanations
+
+{% docs stg_deel_public__g2n_report_items_variance_automated_explanations__reason_id %}
+The reason id of the variance explanation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_automated_explanations__g2n_item_variance_automated_explanation_id %}
+The id of the automated variance explanation
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_automated_explanations__variance_id %}
+The id of the variance
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_automated_explanations__confidence %}
+The probability that the model defines reason correctly
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_automated_explanations__created_at %}
+Variance explanation created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_automated_explanations__updated_at %}
+Variance explanation updated at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__g2n_report_items_variance_automated_explanations___fivetran_synced %}
+Timestamp when fivetran was synced
+{% enddocs %}
+
+# stg_deel_public__async_tasks
+
+{% docs stg_deel_public__async_tasks__async_task_id %}
+Table PK
+{% enddocs %}
+
+{% docs stg_deel_public__async_tasks__payroll_event_id %}
+Reference to payroll events
+{% enddocs %}
+
+{% docs stg_deel_public__async_tasks__public_id %}
+System public id
+{% enddocs %}
+
+{% docs stg_deel_public__async_tasks__task_description %}
+User friendly description of an individual task
+{% enddocs %}
+
+{% docs stg_deel_public__async_tasks__task_status %}
+The status of the async task
+{% enddocs %}
+
+{% docs stg_deel_public__async_tasks__task_type %}
+Type of the task, decided by the client
+{% enddocs %}
+
+{% docs stg_deel_public__async_tasks__created_at %}
+Date when table record was created
+{% enddocs %}
+
+{% docs stg_deel_public__async_tasks__task_ended_at %}
+The time the task finished executing, can be used to track the time it took to complete the task
+{% enddocs %}
+
+{% docs stg_deel_public__async_tasks__task_started_at %}
+The time the task started executing, can be used to track the time it took to complete the task
+{% enddocs %}
+
+{% docs stg_deel_public__async_tasks__updated_at %}
+Date when table record was last updated
+{% enddocs %}
+
+# stg_deel_public__compliance_docs_validation_logs
+
+{% docs stg_deel_public__compliance_docs_validation_logs__compliance_doc_validation_id %}
+Unique Identifier for each document validation. Primary key of this model.
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__public_id %}
+Public identifier of the document validation
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__contract_id %}
+ID of the employee contract that the document has been submitted for
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__s3_key %}
+S3 bucket location that the document is stored in
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__document_type %}
+Type of document that has been submitted for validation eg. passport
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__is_submitted_with_failure %}
+Boolean to indicate whether the document validation was submitted with a failure
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__is_validation_passed %}
+Boolean to indicate whether the document validation passed
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__is_rejected_for_wrong_document %}
+Boolean to indicate whether the document had the rejection reason 'WRONG_DOCUMENT'
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__is_rejected_for_poor_quality %}
+Boolean to indicate whether the document had the rejection reason 'POOR_QUALITY'
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__is_rejected_for_document_expired %}
+Boolean to indicate whether the document had the rejection reason 'DOCUMENT_EXPIRED'
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__is_rejected_for_inaccurate_data %}
+Boolean to indicate whether the document had the rejection reason 'INACCURATE_DATA'
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__has_valid_date_of_birth %}
+Boolean to indicate whether the validation could find a valid date of birth on the document
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__has_valid_first_name %}
+Boolean to indicate whether the validation could find a valid first name on the document
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__has_valid_last_name %}
+Boolean to indicate whether the validation could find a valid last name on the document
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__has_valid_nationality %}
+Boolean to indicate whether the validation could find a valid nationality on the document
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__validation_expires_at %}
+Timestamp of when the document validation expires. This is 15 days after the validation was created.
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__validation_updated_at %}
+Timestamp of when the document validation was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__validation_created_at %}
+Timestamp of when the document validation was created
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__rejection_reasons %}
+Raw JSON field that lists the rejection reasons linked to the document validation 
+{% enddocs %}
+
+{% docs stg_deel_public__compliance_docs_validation_logs__verification_response %}
+Raw variant field that contains all details of the validation
 {% enddocs %}

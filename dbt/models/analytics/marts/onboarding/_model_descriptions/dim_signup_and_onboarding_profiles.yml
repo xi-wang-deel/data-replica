@@ -1,0 +1,210 @@
+version: 2
+
+models:
+  - name: dim_signup_and_onboarding_profiles
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      dimensional model which unifies onboarding steps, profiles, invoices and contracts
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: add_bank_details
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__add_bank_details") }}
+
+      - name: additional_details
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__additional_details") }}
+
+      - name: bank_details
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__bank_details") }}
+
+      - name: company_address_updated
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__company_address_updated") }}
+
+      - name: company_created
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__company_created") }}
+
+      - name: compliance_docs
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__compliance_docs") }}
+
+      - name: configure_your_organization
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__configure_your_organization") }}
+
+      - name: create_a_contract
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__create_a_contract") }}
+
+      - name: create_employee_account
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__create_employee_account") }}
+
+      - name: create_time_off_policy
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__create_time_off_policy") }}
+
+      - name: days_start_to_finish
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__days_start_to_finish") }}
+
+      - name: first_legal_entity_address_updated
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_legal_entity_address_updated") }}
+
+      - name: first_legal_entity_created
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_legal_entity_created") }}
+
+      - name: first_team_created
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_team_created") }}
+
+      - name: onboarding_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__onboarding_completed") }}
+
+      - name: payroll_additional_info
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__payroll_additional_info") }}
+
+      - name: payroll_and_compliance_info
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__payroll_and_compliance_info") }}
+
+      - name: personal_address_updated
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__personal_address_updated") }}
+
+      - name: personal_details_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__personal_details_completed") }}
+
+      - name: personal_general_updated
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__personal_general_updated") }}
+
+      - name: profile_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__profile_completed") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__profile_type") }}
+
+      - name: profile_type_chosen
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__profile_type_chosen") }}
+
+      - name: provide_your_company_details
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__provide_your_company_details") }}
+
+      - name: set_a_withdrawal_method
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__set_a_withdrawal_method") }}
+
+      - name: set_up_a_payment_method
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__set_up_a_payment_method") }}
+
+      - name: sexual_harassment_training
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__sexual_harassment_training") }}
+
+      - name: sign_your_agreement
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__sign_your_agreement") }}
+
+      - name: sign_your_contract
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__sign_your_contract") }}
+
+      - name: submit_additional_details
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__submit_additional_details") }}
+
+      - name: sync_employee_and_job_information
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__sync_employee_and_job_information") }}
+
+      - name: upload_compliance_documents
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__upload_compliance_documents") }}
+
+      - name: user_registered
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__user_registered") }}
+
+      - name: user_verified
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__user_verified") }}
+
+      - name: verify_your_identity
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__verify_your_identity") }}
+
+      - name: verify_your_shareholders
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__verify_your_shareholders") }}
+
+      - name: visa_assessment_information
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__visa_assessment_information") }}
+
+      - name: visa_assessment_information_additional_questions
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__visa_assessment_information_additional_questions") }}
+
+      - name: first_invoice_paid_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_invoice_paid_at") }}
+
+      - name: first_contract_effective_date
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_effective_date") }}
+
+      - name: first_contract_client_signed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_client_signed_at") }}
+
+      - name: first_contract_contractor_signed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_contractor_signed_at") }}
+
+      - name: first_contract_created_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_created_at") }}
+
+      - name: first_contract_updated_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_updated_at") }}
+
+      - name: first_contract_status
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_status") }}
+
+      - name: is_activation_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__is_activation_completed") }}
+
+      - name: is_onboarding_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__is_onboarding_completed") }}
+
+      - name: is_signup_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__is_signup_completed") }}

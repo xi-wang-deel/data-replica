@@ -165,7 +165,15 @@ explore: salesforce_opportunities {
     view_label: "Partner Relationship"
     from: salesforce_partner_relationship
     relationship: many_to_one
-    sql_on: ${account_partner_relationship.account_id} = ${salesforce_accounts.account_id};;
+    sql_on: ${account_partner_relationship.opportunity_id} = ${salesforce_opportunities.opportunity_id};;
+  }
+
+  join: partner_account {
+    fields: [account_name]
+    view_label: "Partner Account Name - Partner Relationship"
+    from: salesforce_accounts
+    relationship: many_to_one
+    sql_on: ${account_partner_relationship.partner_account_id} = ${partner_account.account_id};;
   }
 
   join: account_partner_owner_manager{
@@ -301,13 +309,14 @@ explore: salesforce_opportunities {
 
 
   join: horseman_subregion_sqo_targets {
-    view_label: "Salesforce Opportunities"
-    type: left_outer
+    view_label: "Sales Targets"
+    type: full_outer
     relationship: many_to_one
     sql_on: ${horseman_subregion_sqo_targets.region} = ${opportunity_owner_current.region}
             and ${horseman_subregion_sqo_targets.subregion} = ${opportunity_owner_current.sub_region}
             and ${horseman_subregion_sqo_targets.horseman} = ${salesforce_opportunities.qualifying_source_category}
-            and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.sales_qualified_month};;
+            and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.sales_qualified_month}
+            and ${horseman_subregion_sqo_targets.segment} = ${salesforce_accounts.account_company_size_segment} ;;
   }
 }
 
@@ -464,6 +473,13 @@ explore: heap_website_sessions {
     from:  dim_country
     relationship: many_to_one
     sql_on: ${heap_website_sessions.country} = ${session_country.country}  ;;
+  }
+}
+
+explore: salesforce_account_products {
+  join: salesforce_accounts {
+    relationship: many_to_one
+    sql_on: ${salesforce_account_products.account_id} = ${salesforce_accounts.account_id} ;;
   }
 }
 
