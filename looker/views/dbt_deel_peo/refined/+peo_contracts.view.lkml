@@ -1,4 +1,5 @@
 include: "/looker/views/dbt_deel_peo/base/peo_contracts.view.lkml"
+
 view: +peo_contracts {
 
 ##################
@@ -140,6 +141,13 @@ view: +peo_contracts {
     If start date of PEO contract is within 10 calendar days from now, then it is at risk."
   }
 
+  dimension: product_code_list {
+    type: string
+    hidden: yes
+    sql: ${salesforce_opportunities.product_code_list} ;;
+    description: "Product code list"
+  }
+
 #}
 
 #################
@@ -163,6 +171,16 @@ view: +peo_contracts {
     sql: ${organization_id} ;;
     drill_fields: [detail*]
     description: "Count PEO clients"
+  }
+
+  measure: days_onboarded_to_first_contract {
+    type: average
+    label: "Avg days from client onboarding to first PEO contract"
+    sql: datediff('day',${salesforce_opportunities.min_onboarding_date},${org_first_peo_contract_created_at_date}) ;;
+    filters: [product_code_list: "%PEO%"]
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average days from client onboarding to first PEO contract"
   }
 
 #}

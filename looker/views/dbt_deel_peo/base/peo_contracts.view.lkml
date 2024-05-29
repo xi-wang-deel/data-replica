@@ -824,6 +824,26 @@ view: peo_contracts {
     sql: ${TABLE}.is_client_active ;;
   }
 
+  dimension_group: org_first_peo_contract_created_at {
+    type: time
+    group_label: "Activity details"
+    description: "Timestamp when the organization's first PEO contracted was created"
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.org_first_peo_contract_created_at ;;
+  }
+
+  dimension: is_org_first_peo_contract_created {
+    type: yesno
+    group_label: "Activity details"
+    description: "Flag indicating whether the contract was the first PEO contract (or part of the first batch of PEO contracts) created by the organization"
+    sql: ${TABLE}.is_org_first_peo_contract_created ;;
+  }
+
   dimension: peo_prospect_id {
     type: number
     sql: ${TABLE}.peo_prospect_id ;;
