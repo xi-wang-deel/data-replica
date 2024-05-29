@@ -98,7 +98,7 @@
             eor.start_date,
             eor.quote_requested_at,
             eor.quote_responded_at,
-            fc.contractor_signed_at,
+            fc.worker_signed_at as contractor_signed_at,
             eor.first_deposit_paid_at
         from
             {{ ref('fact_eor_contracts') }} as eor
@@ -118,8 +118,8 @@
             fc.contract_oid,
             fc.contract_type,
             eor.employment_country,
-            datediff('days', eor.start_date, fc.contractor_signed_at) as days_to_start,
-            fc.contractor_signed_at
+            datediff('days', eor.start_date, fc.worker_signed_at) as days_to_start,
+            fc.worker_signed_at as contractor_signed_at
         from
             {{ ref('fact_eor_contracts') }} as eor
             inner join {{ ref('int_contracts') }} as fc

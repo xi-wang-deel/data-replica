@@ -345,14 +345,6 @@ Boolean flag to identify if w9 tax form is required
 Boolean flag to identify if w9 tax form is uploaded
 {% enddocs %}
 
-{% docs int_contracts__has_start_date_on_creation %}
-Boolean flag to identify if the contract had any start date during contract creation
-{% enddocs %}
-
-{% docs int_contracts__has_end_date_on_creation %}
-Boolean flag to identify if the contract had any end date during contract creation
-{% enddocs %}
-
 {% docs int_contracts__has_misclassification_signal %}
 Boolean flag to identify if contract has a missclassification signal
 {% enddocs %}

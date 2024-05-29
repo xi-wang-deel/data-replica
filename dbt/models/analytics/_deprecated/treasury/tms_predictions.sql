@@ -122,9 +122,9 @@ contracts as (
             on tde.treasury_legal_entity_id = ta.treasury_legal_entity_id
     where
         c.client_signed_at is not null
-        and c.contractor_signed_at is not null
+        and c.worker_signed_at is not null
         and empc.client_signed_at is not null
-        and empc.contractor_signed_at is not null
+        and empc.worker_signed_at is not null
         and c.status in ('in_progress', 'processing_payment', 'user_cancelled', 'cancelled', 'completed')
 ),
 
@@ -298,9 +298,9 @@ invoices as (
             -- TODO: join on active period for each SOW
     where
         c.client_signed_at is not null
-        and c.contractor_signed_at is not null
+        and c.worker_signed_at is not null
         and empc.client_signed_at is not null
-        and empc.contractor_signed_at is not null
+        and empc.worker_signed_at is not null
         and i.status in ('preprocessing', 'pending', 'processing', 'paid')
         and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
         and (
