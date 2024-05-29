@@ -142,13 +142,6 @@ view: fact_contracts {
       description: "Related id to organization table"
     }
 
-    dimension: account_owner_id {
-      group_label: "Salesforce"
-      type: number
-      hidden: yes
-      sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
-      description: "User ID of the account owner, mapping to Salesforce Users"
-    }
 
     dimension: template_id {
       group_label: "Contract Info"
@@ -1000,7 +993,7 @@ view: fact_contracts {
     group_label: "Salesforce"
     type: string
     sql: ${TABLE}.account_csm_segment ;;
-    description: "Classification of the account for CS purposes          "
+    description: "Classification of the account for CS purposes"
   }
 
   dimension: account_id {
@@ -1021,13 +1014,6 @@ view: fact_contracts {
     group_label: "Salesforce"
     type: string
     sql: ${TABLE}.account_owner_manager_name ;;
-    description: "The user's name "
-  }
-
-  dimension: account_owner_name {
-    group_label: "Salesforce"
-    type: string
-    sql: ${TABLE}.account_owner_name ;;
     description: "The user's name"
   }
 
@@ -1384,19 +1370,6 @@ view: fact_contracts {
     description: "Tier value captured in the sfdc.CS_Customer_Tier__c field"
   }
 
-  dimension: csm_name {
-    group_label: "Salesforce"
-    type: string
-    sql: ${TABLE}.csm_name ;;
-    description: "CSM name."
-  }
-
-  dimension: csm_email {
-    group_label: "Salesforce"
-    type: string
-    sql: ${TABLE}.csm_email ;;
-    description: "CSM email pulled from the SF_CSM_EMAIL in Salesforce"
-  }
 
   dimension_group: deel_hr_access_status_changed_at {
     group_label: "Organization"
@@ -1938,6 +1911,168 @@ view: fact_contracts {
     description: "Returns true if it has been more than 4 months since last invoice submission for that ic contract."
   }
 
+  dimension: account_owner_manager_id {
+    type: string
+    sql: ${TABLE}.account_owner_manager_id ;;
+    description: "ID of the user's manager"
+  }
+
+  dimension: account_owner_id {
+    group_label: "Salesforce"
+    type: number
+    hidden: yes
+    sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
+    description: "User ID of the account owner, mapping to Salesforce Users"
+  }
+
+  dimension: account_owner_name {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.account_owner_name ;;
+    description: "The user's name"
+  }
+
+  dimension: is_account_owner_active {
+    group_label: "Salesforce"
+    type: yesno
+    sql: ${TABLE}.is_account_owner_active ;;
+    description: "True if the user is currently employed at Deel (for analysis of old cohorts we include past employees as well in our datasets)"
+  }
+
+  dimension: account_owner_products {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.account_owner_products ;;
+    description: "List of Products the user is supporting"
+  }
+
+  dimension: cdd1_date_of_screening {
+    group_label: "cdd screenings"
+    type: date
+    sql: ${TABLE}.cdd1_date_of_screening ;;
+    description: "Date of the screening if organization has at least 1 screening"
+  }
+
+  dimension_group: cdd1_created_at {
+    group_label: "cdd screenings"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cdd1_created_at ;;
+    description: "Timestamp of creation of the cdd1 screening"
+  }
+
+  dimension_group: cdd1_updated_at {
+    group_label: "cdd screenings"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cdd1_updated_at ;;
+    description: "Timestamp of update of the cdd1 screening"
+  }
+
+  dimension: cdd1_status {
+    group_label: "cdd screenings"
+    type: string
+    sql: ${TABLE}.cdd1_status ;;
+    description: "Status of the last cdd1 screening"
+  }
+
+  dimension: cdd2_status {
+    group_label: "cdd screenings"
+    type: string
+    sql: ${TABLE}.cdd2_status ;;
+    description: "Status of the cdd2 screening"
+  }
+
+  dimension_group: cdd2_created_at {
+    group_label: "cdd screenings"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cdd2_created_at ;;
+    description: "Timestamp of creation of the  cdd2 screening"
+  }
+
+  dimension_group: cdd2_updated_at {
+    group_label: "cdd screenings"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cdd2_updated_at ;;
+    description: "Timestamp of update of the cdd2 screening"
+  }
+
+  dimension: csm_name {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_name ;;
+    description: "CSM name."
+  }
+
+  dimension: csm_email {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_email ;;
+    description: "CSM email pulled from the SF_CSM_EMAIL in Salesforce"
+  }
+
+  dimension: csm_manager_name {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_manager_name ;;
+    description: "Csm's manager name"
+  }
+
+  dimension: csm_segment {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_segment ;;
+    description: "Csm segment"
+  }
+
+  dimension: csm_title {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_title ;;
+    description: "Csm title"
+  }
+
+  dimension: csm_sub_department {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_sub_department ;;
+    description: "Csm sub department"
+  }
+
 
 
     ################
@@ -2281,6 +2416,7 @@ view: fact_contracts {
             <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
           {% endif %} ;;
     }
+
 
     ###############
     # MEASURES
