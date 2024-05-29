@@ -76,6 +76,20 @@ view: fact_deel_engine_rule_outputs {
     description: "Output''s default value definied during creation flow"
   }
 
+  dimension: rule_output_value_is_through_deel {
+    type: yesno
+    group_label: "Rule Output Information"
+    sql: ${TABLE}.rule_output_value = 'Yes, through Deel' ;;
+    description: "Output value = yes, through Deel"
+  }
+
+  dimension: rule_output_value_is_not_permitted {
+    type: yesno
+    group_label: "Rule Output Information"
+    sql: ${TABLE}.rule_output_value = 'Not Permitted' ;;
+    description: "Output value = not permitted"
+  }
+
   dimension: rule_output_definition_name {
     type: string
     group_label: "Rule Output Information"

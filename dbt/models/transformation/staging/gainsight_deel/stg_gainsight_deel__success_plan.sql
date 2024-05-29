@@ -31,6 +31,7 @@ with final as (
         prm_2_email_gc as prm_2_email,
         pim_1_email_gc as pim_1_email,
         pim_2_email_gc as pim_2_email,
+        onboarding_journey_gc as onboarding_journey,
 
         -- Numbers
         closed_won_objective_count as objective_closed_won,
@@ -39,6 +40,25 @@ with final as (
         total_objective_count as objective_total,
         open_task_count as task_open,
         closed_task_count as task_closed,
+
+        {% set product = {
+            "gp" : "gp",
+            "eors" : "eor",
+            "hris" : "hris",
+            "ics" : "ic",
+            "shield" : "shield",
+            "peo" : "peo",
+            "usp" : "usp"
+        }
+        %}
+
+        {% for (key, value) in product.items() %}
+
+            expected_total_{{ key }}_sales_gc as sales_expected_total_quantity_{{ value }},
+            expected_{{ key }}_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_{{ value }},
+
+        {% endfor %}
+
         of_gp_gc as employees_onboarded_gp,
         of_eors_gc as employees_onboarded_eor,
         coalesce(of_hris_gc, expected_total_hris_first_pay_cycle_gc) as employees_onboarded_hris,
@@ -46,13 +66,6 @@ with final as (
         of_shield_gc as employees_onboarded_shield,
         of_peo_gc as employees_onboarded_peo,
         of_usp_gc as employees_onboarded_usp,
-        expected_total_gp_sales_gc as sales_expected_total_quantity_gp,
-        expected_total_eors_sales_gc as sales_expected_total_quantity_eor,
-        expected_total_hris_sales_gc as sales_expected_total_quantity_hris,
-        expected_total_ics_sales_gc as sales_expected_total_quantity_ic,
-        expected_total_shield_sales_gc as sales_expected_total_quantity_shield,
-        expected_total_peo_sales_gc as sales_expected_total_quantity_peo,
-        expected_total_usp_sales_gc as sales_expected_total_quantity_usp,
         gp_sales_price_cpq_gc as sales_price_cpq_gp,
         eor_sales_price_cpq_gc as sales_price_cpq_eor,
         hris_sales_price_cpq_gc as sales_price_cpq_hris,
@@ -84,6 +97,8 @@ with final as (
         closed_date::date as closed_date,
         actual_go_live_date_gc::date as actual_go_live_date,
         planned_go_live_date_gc::date as planned_go_live_date,
+        target_first_payment_date_gc::date as target_first_payment_date,
+        expected_first_payroll_start_date_gc::date as expected_first_payroll_start_date,
 
         -- Timestamps
         created_date as created_at,

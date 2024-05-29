@@ -131,6 +131,10 @@ The initial MRR agreed for the account when they became a customer of Deel
 True if the account represents a re-seller
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__is_high_potential_account %}
+A High Potential Account is an account that has been identified as having significant potential for growth and is therefore given special attention during onboarding and CS processes
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__pre_qualification_completion_score %}
 % of pre-qual fields filled out
 {% enddocs %}

@@ -634,6 +634,10 @@ Email for the first Payroll Manager who was involved in the GP/USP project
 Email for the second Payroll Manager who was involved in the GP/USP project
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__onboarding_journey %}
+Name of the onboarding journey.
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__objective_total %}
 The total number of objectives in a success plan
 {% enddocs %}
@@ -712,6 +716,34 @@ Total expected sales PEO quantity. Auto-populated from Salesforce.
 
 {% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_usp %}
 Total expected sales USP quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_gp %}
+First paycycle expected sales GP quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_eor %}
+First paycycle expected sales EOR quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_hris %}
+First paycycle expected sales HRIS quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_ic %}
+First paycycle expected sales IC quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_shield %}
+First paycycle expected sales Shield quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_peo %}
+First paycycle expected sales PEO quantity. Auto-populated from Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_usp %}
+First paycycle expected sales USP quantity. Auto-populated from Salesforce.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__sales_price_cpq_gp %}
@@ -820,6 +852,14 @@ The date that the success plan started.
 
 {% docs stg_gainsight_deel__success_plan__actual_start_date %}
 The actual date when the OBM or PIM completed the first task in the success plan.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__target_first_payment_date %}
+Target first payment date as confirmed by the OBM with the client at the commencement of onboarding. Manual input by OBM.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__expected_first_payroll_start_date %}
+Start date coming from the opportunity product which is linked to the onboarding project.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__updated_at %}

@@ -643,9 +643,58 @@ Number of screening made per organization
 Date of the screening if organization has at least 1 screening
 {% enddocs %}
 
+{% docs int_contracts__account_owner_id %}
+Id of the account owner
+{% enddocs %}
+
+{% docs int_contracts__account_owner_manager_id %}
+Id of the manager of the account owner
+{% enddocs %}
+
+{% docs int_contracts__account_owner_name %}
+Name of the account owner
+{% enddocs %}
+
+{% docs int_contracts__account_owner_products %}
+Products of account owner
+{% enddocs %}
+
+{% docs int_contracts__is_account_owner_active %}
+True if the account owner is active atm
+{% enddocs %}
+
+{% docs int_contracts__account_owner_manager_name %}
+Manager name of the account owner
+{% enddocs %}
+
+{% docs int_contracts__csm_name %}
+Csm name
+{% enddocs %}
+
+{% docs int_contracts__csm_email %}
+Csm email
+{% enddocs %}
+
+{% docs int_contracts__csm_manager_name %}
+Csm's manager name
+{% enddocs %}
+
+{% docs int_contracts__csm_segment %}
+Csm segment
+{% enddocs %}
+
+{% docs int_contracts__csm_title %}
+Csm title
+{% enddocs %}
+
+{% docs int_contracts__csm_sub_department %}
+Csm sub department
+{% enddocs %}
+
 {% docs int_contracts__is_usp_embedded_contract %}
 TRUE for US Payroll (USP) contracts, also called Embedded Payroll. USP is not a type of contract in itself, it is a global payroll contract, but with specificities of the payroll process
 {% enddocs %}
+
 
 # int_all_contracts_activity
 

@@ -14,73 +14,22 @@ with success_plan as (
 ),
 
 unpivot_by_product as (
-    select
-        success_plan_id,
-        'gp' as product,
-        sales_expected_total_quantity_gp as sales_expected_total_quantity,
-        employees_onboarded_gp as employees_onboarded,
-        sales_price_cpq_gp as sales_price_cpq
-    from success_plan
 
-    union all
+    {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
+    {% for field in product %}
 
-    select
-        success_plan_id,
-        'eor' as product,
-        sales_expected_total_quantity_eor as sales_expected_total_quantity,
-        employees_onboarded_eor as employees_onboarded,
-        sales_price_cpq_eor as sales_price_cpq
-    from success_plan
+        select
+            success_plan_id,
+            '{{ field }}' as product,
+            sales_expected_total_quantity_{{ field }} as sales_expected_total_quantity,
+            employees_onboarded_{{ field }} as employees_onboarded,
+            sales_price_cpq_{{ field }} as sales_price_cpq,
+            sales_expected_first_pay_cycle_quantity_{{ field }} as sales_expected_first_pay_cycle_quantity
+        from success_plan
 
-    union all
+        {% if not loop.last -%} union all {%- endif %}
+    {% endfor %}
 
-    select
-        success_plan_id,
-        'hris' as product,
-        sales_expected_total_quantity_hris as sales_expected_total_quantity,
-        employees_onboarded_hris as employees_onboarded,
-        sales_price_cpq_hris as sales_price_cpq
-    from success_plan
-
-    union all
-
-    select
-        success_plan_id,
-        'ic' as product,
-        sales_expected_total_quantity_ic as sales_expected_total_quantity,
-        employees_onboarded_ic as employees_onboarded,
-        sales_price_cpq_ic as sales_price_cpq
-    from success_plan
-
-    union all
-
-    select
-        success_plan_id,
-        'shield' as product,
-        sales_expected_total_quantity_shield as sales_expected_total_quantity,
-        employees_onboarded_shield as employees_onboarded,
-        sales_price_cpq_shield as sales_price_cpq
-    from success_plan
-
-    union all
-
-    select
-        success_plan_id,
-        'peo' as product,
-        sales_expected_total_quantity_peo as sales_expected_total_quantity,
-        employees_onboarded_peo as employees_onboarded,
-        sales_price_cpq_peo as sales_price_cpq
-    from success_plan
-
-    union all
-
-    select
-        success_plan_id,
-        'usp' as product,
-        sales_expected_total_quantity_usp as sales_expected_total_quantity,
-        employees_onboarded_usp as employees_onboarded,
-        sales_price_cpq_usp as sales_price_cpq
-    from success_plan
 ),
 
 existing_products as (
@@ -122,6 +71,7 @@ final as (
         success_plan.prm_2_email,
         success_plan.pim_1_email,
         success_plan.pim_2_email,
+        success_plan.onboarding_journey,
         success_plan.owner_email,
         success_plan.owner_name,
         success_plan.manager_email,
@@ -141,6 +91,9 @@ final as (
         products.sales_expected_total_quantity,
         products.employees_onboarded,
         products.sales_price_cpq,
+        products.sales_expected_first_pay_cycle_quantity,
+        products.sales_expected_first_pay_cycle_quantity * products.sales_price_cpq as initial_mrr_sales,
+        products.employees_onboarded * products.sales_price_cpq as initial_mrr_obm,
 
         -- Booleans
         success_plan.is_created,
@@ -150,6 +103,7 @@ final as (
         success_plan.is_cancelled,
         success_plan.is_closed,
         success_plan.is_onboarding_delayed,
+        success_plan.is_high_potential_account,
 
         -- Timestamps
         success_plan.start_date,
@@ -160,6 +114,8 @@ final as (
         success_plan.closed_date,
         success_plan.actual_go_live_date,
         success_plan.planned_go_live_date,
+        success_plan.target_first_payment_date,
+        success_plan.expected_first_payroll_start_date,
 
         -- Timestamps
         success_plan.created_at,
