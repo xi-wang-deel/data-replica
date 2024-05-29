@@ -1100,7 +1100,7 @@ view: peo_contracts {
     description: "Date of the desire end contract"
     sql: ${TABLE}.termination_desired_contract_end_date ;;
   }
-  
+
   dimension: previous_address {
     type: string
     group_label: "Employee details"
@@ -1151,6 +1151,21 @@ view: peo_contracts {
     group_label: "Termination Updated at"
     description: "Timestamp when PEO Termination was updated"
     sql: ${TABLE}.termination_updated_at ;;
+  }
+
+  dimension_group: prism_active_date {
+    label: ""
+    type: time
+    timeframes: [
+      date,
+      month,
+      week,
+      week_of_year,
+      day_of_week
+    ]
+    group_label: "Prism active at"
+    description: "Date when the employee was synced with prism"
+    sql: ${TABLE}.prism_active_date ;;
   }
 #}
 
