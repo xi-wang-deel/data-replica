@@ -336,6 +336,33 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Count organizations that have adopted unknown as product category."
   }
 
+  # # # # # # # # # # # # # # # Revenue specific categories # # # # # # # # # # # # # # #
+
+  measure: total_revenue_usd {
+    type: sum
+    sql: ${revenue_usd} ;;
+    drill_fields: [detail*]
+    group_label: "Revenue Metrics"
+    description: "Sum revenue in usd"
+  }
+
+  measure: total_gmv_usd {
+    type: sum
+    sql: ${gmv_usd} ;;
+    drill_fields: [detail*]
+    group_label: "Revenue Metrics"
+    description: "Sum gmv in usd"
+  }
+
+  measure: total_api_gmv_usd {
+    type: sum
+    sql: ${api_gmv_usd} ;;
+    drill_fields: [detail*]
+    group_label: "Revenue Metrics"
+    description: "Sum api related gmv in usd"
+  }
+
+
 #}
 
 #########################################
