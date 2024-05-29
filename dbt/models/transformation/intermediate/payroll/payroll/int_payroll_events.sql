@@ -24,7 +24,7 @@ with final as (
 
         -- Strings
         le.name as payroll_legal_entity_name,
-        org.name as organization_name,
+        le.country_code as payroll_legal_country_code,
         pe.payroll_payment_method,
         pe.payroll_cycle_reference,
         pe.state,
@@ -58,8 +58,6 @@ with final as (
             on pe.payroll_settings_id = ps.payroll_settings_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on ps.payroll_legal_entity_id = le.legal_entity_id
-        left join {{ ref('base_organization') }} as org
-            on le.organization_id = org.organization_id
 )
 
 select *
