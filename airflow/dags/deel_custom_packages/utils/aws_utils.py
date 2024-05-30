@@ -133,12 +133,6 @@ class S3Interface(S3Hook):
             file_path, f"archives/{s3_folder}/{folder_date}", replace, archive_file_name
         )
 
-    def download_file(self, s3_key, local_path):
-        """
-        download file from the s3_key to the local path
-        """
-        self.get_key(key=s3_key, bucket_name=self.bucket_name).download_file(local_path)
-
 
 def prep_copy_file(
     s3: S3Interface,
