@@ -6,11 +6,16 @@ sources:
     tables:
       - name: conversations
       - name: conversation_content
+      - name: page_views
 
   - name: wiki_public
     database: RAW
     tables:
       - name: database_model_details
+      - name: groups
+      - name: pages
+      - name: users
+      - name: usergroups
 
   - name: dbt_machine_learning
     database: transformation

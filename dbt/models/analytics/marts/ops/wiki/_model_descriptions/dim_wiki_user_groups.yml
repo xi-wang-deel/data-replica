@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_wiki_user_groups
+    description: |
+      Data Owner: Analytics Engineering Team
+
+
+      Model Description: This model is the mart layer for wiki users groups details.
+
+    columns:
+      - name: group_id
+        description: |
+          {{ doc("stg_deel_wiki__user_groups__group_id") }}
+
+      - name: user_group_id
+        description: |
+          {{ doc("stg_deel_wiki__user_groups__user_group_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_wiki__user_groups__user_id") }}
+
