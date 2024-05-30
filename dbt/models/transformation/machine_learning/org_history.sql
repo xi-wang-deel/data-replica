@@ -606,41 +606,35 @@ active_integrations_metrics as (
 
 accounting_integrations_synced as (
     select
-        te.organization_id,
+        oma.organization_id,
         oma.analysed_month,
-        count(distinct acci.type) as total_synced_integrations,
-        count(*) as total_synced_contractors
+        count(distinct syncs.integration_name) as total_synced_integrations,
+        count(distinct syncs.integration_id) as total_synced_contractors
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_team') }} as te
-            on oma.organization_id = te.organization_id
-        left join {{ ref('stg_deel_accounting__vendors') }} as accv
-            on accv.team_id = te.team_id::varchar
-        left join {{ ref('stg_deel_accounting__integrations') }} as acci
-            on
-                accv.accounting_integration_id = acci.integration_id
-                and acci.status != 'failed'
-    where acci.created_at < oma.analysed_month
+        left join {{ ref('int_accounting_integration_syncs') }} as syncs
+            on oma.organization_id = syncs.organization_id
+    where
+        syncs.sync_created_at < oma.analysed_month
+        and syncs.sync_item in ('vendor', 'eor_vendor')
+        and syncs.is_synced = true
     group by 1, 2
 ),
 
 hr_integrations_synced as (
     select
-        te.organization_id,
+        oma.organization_id,
         oma.analysed_month,
-        count(distinct hri.type) as total_synced_integrations,
-        count(*) as total_synced_contractors
+        count(distinct syncs.integration_name) as total_synced_integrations,
+        count(distinct syncs.integration_id) as total_synced_contractors
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_team') }} as te
-            on oma.organization_id = te.organization_id
-        left join {{ ref('stg_deel_hr__employee_mappings') }} as hrem
-            on hrem.team_id = te.team_id::varchar
-        left join {{ ref('int_hr_integrations') }} as hri
-            on
-                hrem.hr_integration_id = hri.integration_id
-                and hri.status != 'failed'
-    where hri.created_at < oma.analysed_month
+        left join {{ ref('int_integration_syncs') }} as syncs
+            on oma.organization_id = syncs.organization_id
+    where
+        syncs.sync_created_at < oma.analysed_month
+        and syncs.sync_item in ('employee', 'person')
+        and syncs.is_synced = true
     group by 1, 2
 ),
 

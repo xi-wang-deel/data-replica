@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_accounting__vendors
+    description: |
+      {{ doc("stg_deel_accounting__vendors") }}
+
+    columns:
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_accounting__vendors__vendor_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: accounting_integration_id
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_id") }}
+
+      - name: provider_id
+        description: |
+          {{ doc("stg_deel_accounting__vendors__provider_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_accounting__vendors__team_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: vendor_name
+        description: |
+          {{ doc("stg_deel_accounting__vendors__vendor_name") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_accounting__vendors__currency") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_accounting__vendors__data") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}
