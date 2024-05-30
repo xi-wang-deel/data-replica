@@ -398,6 +398,7 @@ view: +fact_connectivity_org_monthly_activity {
   measure: perc_revenue_adopted_deel_intg {
     type: number
     sql: ${deel_integration_revenue}/NULLIF(${total_revenue_usd},0) ;;
+    value_format_name: percent_1
     drill_fields: [detail*]
     group_label: "Revenue Metrics"
     description: "Percentage revenue in usd for organizations with deel integrations usage"
