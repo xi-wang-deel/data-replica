@@ -18,6 +18,7 @@ default_args = {
     },
 }
 
+
 @dag(
     dag_id=get_current_folder_name(),
     schedule_interval=None,
@@ -39,6 +40,9 @@ def download_file_from_s3_dag():
         logging.info(f"downloading file from {s3_key} to {local_path}")
         download_file_from_s3(s3_key=s3_key, local_path=local_path)
         logging.info(os.listdir(dbt_path))
+        with open(local_path, 'r') as file:
+            file_contents = file.read()
+            logging.info(f"Contents of the file {local_path}:\n{file_contents}")
 
     download_manifest()
 
