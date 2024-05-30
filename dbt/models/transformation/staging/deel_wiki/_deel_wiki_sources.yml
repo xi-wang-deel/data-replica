@@ -11,3 +11,8 @@ sources:
     database: RAW
     tables:
       - name: database_model_details
+
+  - name: dbt_machine_learning
+    database: transformation
+    tables:
+      - name: deel_ai_conversation_tag

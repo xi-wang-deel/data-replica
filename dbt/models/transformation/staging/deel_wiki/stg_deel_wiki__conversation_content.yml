@@ -50,6 +50,11 @@ models:
       - name: status
         description: |
           {{ doc("deel_wiki_conversation_content__status") }}
+        tests:
+          - accepted_values:
+              values: ['DISMISSED', 'IN_PROGRESS', 'OPEN', 'PENDING', 'RESOLVED']
+              config:
+                severity: warn
 
       - name: answer_type
         description: |
