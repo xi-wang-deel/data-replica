@@ -653,7 +653,7 @@ quality_join as (
         left join {{ ref('dim_gp_entities') }} as gp
             on pc.payroll_legal_entity_id = gp.payroll_legal_entity_id
     where
-        rpt.cycle_end_date between '2023-06-01' and current_date()
+        rpt.cycle_start_date between '2023-06-01' and current_date()
         and pc.payroll_event_type = 'REGULAR'
 ),
 
