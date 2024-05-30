@@ -211,4 +211,4 @@ def download_file_from_s3(s3_key, local_path):
     s3 = S3Interface()
 
     # Download the file from S3
-    s3.download_file(s3_key=s3_key, local_path=local_path)
+    s3.download_file(bucket_name=s3.bucket_name, key=s3_key, local_path=local_path)
