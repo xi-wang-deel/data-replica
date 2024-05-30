@@ -375,11 +375,6 @@ view: revenues {
       organization.company_name, organization.company_size, revenue_mtd_in_usd]
   }
 
-  measure: count_distinct_organizations {
-    type: count_distinct
-    sql: ${organization_id} ;;
-  }
-
   measure: arr_in_usd {
     type: sum
     precision: 2
@@ -424,6 +419,44 @@ view: revenues {
     sql: case when ${revenue_usd} > 0 then ${revenue_usd} end ;;
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
       organization.company_name, organization.company_size, revenue_in_usd]
+  }
+
+  measure: count_distinct_organizations {
+    type: count_distinct
+    description: "Number of distinct organization IDs. Not all revenue entries have organization IDs, and this depends on the individual revenue stream."
+    sql: ${organization_id} ;;
+    drill_fields: [organization_id, organization.company_name, revenue_in_usd]
+  }
+
+  measure: avg_revenue_in_usd_per_organization {
+    type: number
+    value_format_name: usd
+    label: "AVG Revenue In USD per Organization"
+    description: "Average revenue (USD) per distinct organization. We use distinct because some organizations have multiple revenue entries."
+    sql: ${revenue_in_usd} / nullif(${count_distinct_organizations}, 0) ;;
+    link: {
+      label: "Revenue In USD by Organization"
+      url: "{{ count_distinct_organizations._link }}"
+    }
+  }
+
+  measure: count_distinct_contracts {
+    type:  count_distinct
+    description: "Number of distinct contract IDs. Not all revenue entries have contract IDs, and this depends on the individual revenue stream."
+    sql:  ${contract_id} ;;
+    drill_fields: [contract_id, revenue_in_usd]
+  }
+
+  measure: avg_revenue_in_usd_per_contract {
+    type: number
+    value_format_name: usd
+    label: "AVG Revenue In USD per Contract"
+    description: "Average revenue (USD) per distinct contract. We use distinct because some contracts have multiple revenue entries."
+    sql: ${revenue_in_usd} / nullif(${count_distinct_contracts}, 0) ;;
+    link: {
+      label: "Revenue In USD by Contract"
+      url: "{{ count_distinct_contracts._link }}"
+    }
   }
 
   parameter: recognition_type_parameter {
