@@ -153,6 +153,49 @@ adoption_auto_explanation as (
     from cum_auto_explained
 ),
 
+/* EOR Payroll Calendar*/
+
+eor_calendar as (
+    select
+        pe.payroll_legal_entity_id,
+        min(pc.created_at::date) as first_calendar_created_at
+    from {{ ref('int_payroll_events') }} as pe
+        left join {{ ref('stg_deel_employment__payroll_calendar') }} as pc
+            on pe.payroll_calendar_id = pc.payroll_calendar_id
+    where pe.experience_type = 'EOR'
+    group by 1
+),
+
+agg_eor_calendar as (
+    select
+        first_calendar_created_at,
+        count(distinct payroll_legal_entity_id) as count_entities_adopted_eor_calendar
+    from eor_calendar
+    group by 1
+),
+
+cum_eor_calendar as (
+    select
+        dim_date.date,
+        sum(agg_eor_calendar.count_entities_adopted_eor_calendar) over (order by dim_date.date) as cum_entities_adopted_eor_calendar
+    from dim_date
+        left join agg_eor_calendar
+            on dim_date.date = agg_eor_calendar.first_calendar_created_at
+),
+
+adoption_eor_calendar as (
+    select
+        cec.date,
+        round(cec.cum_entities_adopted_eor_calendar / ee.count_active_eor_entities, 4) as adoption_rate,
+        cec.cum_entities_adopted_eor_calendar as adoption_rate_numerator,
+        ee.count_active_eor_entities as adoption_rate_denominator,
+        'EOR Payroll Calendar' as feature_name,
+        'EOR Payroll Calendar Adoption' as adoption_metric_name,
+        'prm' as feature_users
+    from cum_eor_calendar as cec
+        left join active_eor_entities as ee
+            on cec.date = ee.date
+),
 
 
 /* UNION ALL FEATURES
@@ -176,6 +219,9 @@ union_all_features as (
     union all
     select *
     from adoption_auto_explanation
+    union all
+    select *
+    from adoption_eor_calendar
 ),
 
 final as (
