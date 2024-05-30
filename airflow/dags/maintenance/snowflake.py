@@ -39,7 +39,7 @@ dag = DAG(
 def refresh_external_tables(table_name):
 
     full_table_name = f"RAW.EXTERNAL_TABLES.{table_name}"
-    sql = f"alter table {full_table_name} refresh;"
+    sql = f"alter external table {full_table_name} refresh;"
     execute_query(sql, role="LOADER", warehouse="LOADING")
 
 
