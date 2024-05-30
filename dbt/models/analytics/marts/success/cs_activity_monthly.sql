@@ -103,9 +103,34 @@ csat_typeform_daily as (
     where endpoint in ('dMKUxHlw', 'fiTacGjM')
 ),
 
+salesforce_user as ( -- Todo: remove this join from this file and place it upstream
+    select
+        user_id as sf_user_id,
+        email
+    from {{ ref('int_salesforce_users_daily') }}
+    where
+        email is not null
+        and partition_date = max_partition_date
+),
+
 jira_escalations_daily as (
-    select *
-    from {{ ref('int_jira_escalations_daily') }}
+    select
+        ji.created_at::date as date,
+        ji.opsf_org_id as organization_id,
+        su.sf_user_id as salesforce_reporter_id,
+        ji.reporter_email,
+        count(distinct ji.issue_id) as jira_cs_esc_total,
+        count(distinct iff(ji.opsf_churn_risk_score = 'High', ji.issue_id, null)) as jira_cs_esc_high,
+        count(distinct iff(ji.opsf_churn_risk_score = 'Medium', ji.issue_id, null)) as jira_cs_esc_med,
+        count(distinct iff(ji.opsf_churn_risk_score = 'Low', ji.issue_id, null)) as jira_cs_esc_low,
+        avg(ji.days_to_resolution) as jira_cs_esc_avg_days_to_resolution
+    from {{ ref('int_jira_deel__issues') }} as ji
+        left join salesforce_user as su
+            on ji.reporter_email = su.email
+    where
+        ji.issue_type in ('Client Escalation', 'Scale Client Escalations')
+        and ji.project_key = 'POST'
+    group by 1, 2, 3, 4
 ),
 
 golden_deel_history as (
@@ -183,7 +208,7 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
 
     select
         organization_id,
-        sf_reporter_id as sf_owner_id,
+        salesforce_reporter_id as sf_owner_id,
         min(date)::date as start_date,
         max(date)::date as end_date
     from jira_escalations_daily
@@ -360,7 +385,7 @@ jira_escalations_daily_agg as ( -- aggregate and define KPIs for organization JI
     select
         date_trunc(month, date) as date,
         organization_id,
-        sf_reporter_id as sf_owner_id,
+        salesforce_reporter_id as sf_owner_id,
         sum(jira_cs_esc_total) as jira_cs_esc_total,
         sum(jira_cs_esc_high) as jira_cs_esc_high,
         sum(jira_cs_esc_med) as jira_cs_esc_med,

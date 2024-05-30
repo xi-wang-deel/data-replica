@@ -457,7 +457,7 @@ final as ( -- final to combine all CTEs
         iff(datediff('day', ilspr.created_at, current_date()) > 30, ' 30 days +', to_char(ilspr.created_at, 'yyyy-mm-dd')) as created_date_category,
         iff(ilspr.resolved_at is null, timestampdiff(day, ilspr.created_at, current_date()), null) as days_open,
         datediff('hours', ilspr.created_at, ilspr.resolved_at) as hours_to_resolution,
-        datediff('day', ilspr.created_at, ilspr.resolved_at) as days_to_resolution,
+        datediff('day', ilspr.created_at, ilspr.resolved_at) as days_to_resolution,--to be deleted
 
         ---OSHD_subcategory & SOP fields
         aifhf.oshd_level,
@@ -670,6 +670,8 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_simplesat_survey_id,
         aifhf.opsf_has_deel_credits_applied,
         aifhf.opsf_deel_credits_amount,
+        aifhf.is_case_remediated,
+        aifhf.if_not_remediated_explanation,
         --ops_feedback_project --NPS
         aifhf.opsf_nps_issue_type,
         coalesce(aifhf.opsf_nps_score, aifhf.opsf_nps_rating) as opsf_nps_score,
