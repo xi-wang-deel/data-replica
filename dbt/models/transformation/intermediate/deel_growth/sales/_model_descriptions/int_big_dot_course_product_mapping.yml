@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_big_dot_course_product_mapping
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      DEV Owner: N/A
+
+      Model Description: Intermediate model dedicated for flattening the bigDOT data from Google Sheets. This flattens the product column which contains multiple values separated by a comma.
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null

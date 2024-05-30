@@ -1,0 +1,416 @@
+
+# int_contracts
+
+{% docs int_contracts__contract_po_number %}
+PO number attached to the contract from contract custom fields.
+{% enddocs %}
+
+{% docs int_contracts__hiring_objective %}
+Reason for hiring the given IC or EOR contract. Applies to IC and EOR only.
+{% enddocs %}
+
+{% docs int_contracts__hiring_objective_details %}
+Extended details on the reason for hiring the given IC or EOR contract (nullable field). Applies to IC and EOR only.
+{% enddocs %}
+
+{% docs int_contracts__seniority_name %}
+Job seniority name
+{% enddocs %}
+
+{% docs int_contracts__i9_sections_1_status %}
+I9 section 1 status
+{% enddocs %}
+
+{% docs int_contracts__i9_sections_2_status %}
+I9 section 2 status
+{% enddocs %}
+
+{% docs int_contracts__payment_cycle_status %}
+Contract's payment cycle status
+{% enddocs %}
+
+{% docs int_contracts__created_date_category %}
+Category for contract creation date (created in the last 30 days or +30 days ago)
+{% enddocs %}
+
+{% docs int_contracts__seniority_level %}
+Job seniority level
+{% enddocs %}
+
+{% docs int_contracts__is_shielded %}
+Boolean flag to identify if contract is shielded
+{% enddocs %}
+
+{% docs int_contracts__is_premium %}
+Boolean flag to identify if contract is premium
+{% enddocs %}
+
+{% docs int_contracts__is_latest_contract_for_worker %}
+Boolean flag (true/false) to identify if contract is latest contract
+{% enddocs %}
+
+{% docs int_contracts__was_in_mass_upload %}
+ True if the contract was created using the mass upload tool from the add people page
+{% enddocs %}
+
+{% docs int_contracts__has_background_check %}
+True if the contract is associated with a background check
+{% enddocs %}
+
+{% docs int_contracts__has_pending_ws %}
+Boolean flag to identify if the contract has pending work statement
+{% enddocs %}
+
+{% docs int_contracts__is_salary_insight_match %}
+Boolean flag to identify if contract is match for salary insights product
+{% enddocs %}
+
+{% docs int_contracts__is_w9_tax_form_required %}
+Boolean flag to identify if w9 tax form is required
+{% enddocs %}
+
+{% docs int_contracts__has_w9_tax_form_uploaded %}
+Boolean flag to identify if w9 tax form is uploaded
+{% enddocs %}
+
+{% docs int_contracts__has_misclassification_signal %}
+Boolean flag to identify if contract has a missclassification signal
+{% enddocs %}
+
+{% docs int_contracts__first_payment_at %}
+Contract's first payment date
+{% enddocs %}
+
+{% docs int_contracts__last_payment_at %}
+Last payment date for the contract
+{% enddocs %}
+
+{% docs int_contracts__next_payment_due_at %}
+Contract's next payment due date
+{% enddocs %}
+
+{% docs int_contracts__people_list_status %} 
+Is the status that shows up in App People List for each workers status
+{% enddocs %}
+
+{% docs int_contracts__has_work_visa %} 
+Boolean flag to identify if worker has work visa from contract object
+{% enddocs %}
+
+{% docs int_contracts__has_mobility_management_fee_subscription %} 
+Indicates if a contract has a subscription in mobility.subscriptions
+{% enddocs %}
+
+{% docs int_contracts__has_work_submitted_payg %} 
+Indicates if a payg contract has work submitted during current month. Criteria:
+status not in ('new', 'not_payable', 'declined') and type not in ('deduction', 'time_off')
+{% enddocs %}
+
+{% docs int_contracts__has_benefits %} 
+Boolean flag to identify contacts with benefits
+{% enddocs %}
+
+{% docs int_contracts__current_tags %} 
+Name from the tags object
+{% enddocs %}
+
+{% docs int_contracts__compensation_currency %} 
+Currency chosen by the contract in the term of employment to receive the money
+{% enddocs %}
+
+{% docs int_contracts__compensation_scale %} 
+Contract compensation scale
+{% enddocs %}
+
+{% docs int_contracts__compensation_rate %} 
+The compensation rate (gross value) in contract payment currency
+{% enddocs %}
+
+{% docs int_contracts__annualized_compensation_estimated_usd %} 
+The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale
+{% enddocs %}
+
+{% docs int_contracts__annualized_compensation_estimated %} 
+Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale
+{% enddocs %}
+
+{% docs int_contracts__compensation_rate_usd %} 
+The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)
+{% enddocs %}
+
+{% docs int_contracts__is_hourly_compensation %} 
+TRUE if the compensation scale is hourly
+{% enddocs %}
+
+{% docs int_contracts__confidence %} 
+Confidence level from salaryinsights table
+{% enddocs %}
+
+{% docs int_contracts__payment_cycle_scale %} 
+Cycle scale from work statements
+{% enddocs %}
+
+{% docs int_contracts__new_or_renewal_payment %} 
+Shows the status of the payment, whether it is a new or a renewal.
+{% enddocs %}
+
+{% docs int_contracts__ic_paid_work_last_complete_month %} 
+Total amount paid to the contractor for the submitted work in the last complete month (USD)
+{% enddocs %}
+
+{% docs int_contracts__ic_contractor_invited_at %} 
+Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)
+{% enddocs %}
+
+{% docs int_contracts__start_date %} 
+Date when the employment starts
+{% enddocs %}
+
+{% docs int_contracts__expected_end_date %} 
+Date when the employment is expected to end
+{% enddocs %}
+
+{% docs int_contracts__actual_end_date %} 
+Date when the employment ends
+{% enddocs %}
+
+{% docs int_contracts__end_date %} 
+Date when the employment ends. In case of missing the end date, the expected end date will be stored
+{% enddocs %}
+
+{% docs int_contracts__employment_term_effective_date %} 
+The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts
+{% enddocs %}
+
+{% docs int_contracts__ic_client_invited_at %} 
+Timestamp of the last invitation sent by the creator of the contract (contractor) to the other signing party (client)
+{% enddocs %}
+
+{% docs int_contracts__eor_start_date_buffer %}
+Buffer for start date of eor employee
+{% enddocs %}
+
+{% docs int_contracts__last_status_updated_at %}
+Timestamp of last update of status field
+{% enddocs %}
+
+{% docs int_contracts__email_onboarded_at %} 
+ Date when an email started to use the platform or was deemed Onboarded
+{% enddocs %}
+
+{% docs int_contracts__first_client_invoice_at %}
+The first instance when the user pays or gets paid through Deel
+{% enddocs %}
+
+{% docs int_contracts__last_paid_invoice %}
+Timestamp of the last paid invoice (only consider type PAYMENT)
+{% enddocs %}
+
+{% docs int_contracts__is_contract_terminated %}
+Boolean showing whether the contract is terminated or not
+{% enddocs %}
+
+{% docs int_contracts__hourly_report_type %}
+Type of the last line item
+{% enddocs %}
+
+{% docs int_contracts__hourly_report_status %}
+Status of the last line item
+{% enddocs %}
+
+{% docs int_contracts__latest_hourly_report_reported_at %}
+When the last line item was reported
+{% enddocs %}
+
+{% docs int_contracts__cdd1_status %}
+Status of the last cdd1 screening
+{% enddocs %}
+
+{% docs int_contracts__cdd1_created_at %}
+Timestamp of creation of the cdd1 screening
+{% enddocs %}
+
+{% docs int_contracts__cdd1_updated_at %}
+Timestamp of update of the cdd1 screening
+{% enddocs %}
+
+{% docs int_contracts__cdd2_status %}
+Status of the cdd1 screening
+{% enddocs %}
+
+{% docs int_contracts__cdd2_created_at %}
+Timestamp of creation of the  cdd1 screening
+{% enddocs %}
+
+{% docs int_contracts__cdd2_updated_at %}
+Timestamp of update of the cdd1 screening
+{% enddocs %}
+
+{% docs int_contracts__has_nda_active %}
+Shows whether there is any ndas active related to this contract
+{% enddocs %}
+
+{% docs int_contracts__has_dpa_active %}
+Shows whether there is any dpa active related to this contract
+{% enddocs %}
+
+{% docs int_contracts__has_hofy_active %}
+Shows whether there is any hofy equipment active related to this contract
+{% enddocs %}
+
+{% docs int_contracts__has_travel_insurance_active %}
+Shows whether there is any travel_insurance active related to this contract
+{% enddocs %}
+
+{% docs int_contracts__has_wework_active %}
+Shows whether there is any wework access active related to this contract
+{% enddocs %}
+
+{% docs int_contracts__has_provided_equipment_active %}
+Shows whether there is any active provided equipment related to this contract
+{% enddocs %}
+
+{% docs int_contracts__worker_profile_id %}
+This is the profile id that corresponds to the contractor_profile_id of the relevant contract.
+For eor contracts, this shows the contractor_profile_id of the corresponding employee contract
+{% enddocs %}
+
+{% docs int_contracts__organization_country %}
+2 letter org country code
+{% enddocs %}
+
+{% docs int_contracts__org_country_official_name %}
+Official name of the org country
+{% enddocs %}
+
+{% docs int_contracts__org_country_deel_region %}
+Region the org country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__org_country_sub_region %}
+Sub-region the org country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__org_country_id %}
+Numeric ID of the org country
+{% enddocs %}
+
+{% docs int_contracts__org_country_common_name %}
+Common name of the org country
+{% enddocs %}
+
+{% docs int_contracts__worker_country %}
+2 letter worker country code
+{% enddocs %}
+
+{% docs int_contracts__worker_country_official_name %}
+Official name of the worker country
+{% enddocs %}
+
+{% docs int_contracts__worker_country_deel_region %}
+Region the worker country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__worker_country_sub_region %}
+Sub-region the worker country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__worker_country_id %}
+Numeric ID of the worker country
+{% enddocs %}
+
+{% docs int_contracts__worker_country_common_name %}
+Common name of the worker country
+{% enddocs %}
+
+{% docs int_contracts__client_country %}
+2 letter client country code
+{% enddocs %}
+
+{% docs int_contracts__client_deel_region %}
+Region the client country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__client_sub_region %}
+Sub-region the client country is in, as defined by the RevOps team
+{% enddocs %}
+
+{% docs int_contracts__client_country_id %}
+Numeric ID of the client country
+{% enddocs %}
+
+{% docs int_contracts__worker_country_full_name %}
+Full name of the worker country
+{% enddocs %}
+
+{% docs int_contracts__client_country_full_name %}
+Full name of the client country
+{% enddocs %}
+
+{% docs int_contracts__org_country_full_name %}
+Full name of the org country
+{% enddocs %}
+
+{% docs int_contracts__is_abandoned_ic_contract %}
+Returns true if it has been more than 4 months since last invoice submission for that ic contract.
+{% enddocs %}
+
+{% docs int_contracts__cdd1_screening_number_per_organization %}
+Number of screening made per organization
+{% enddocs %}
+
+{% docs int_contracts__cdd1_date_of_screening %}
+Date of the screening if organization has at least 1 screening
+{% enddocs %}
+
+{% docs int_contracts__account_owner_id %}
+Id of the account owner
+{% enddocs %}
+
+{% docs int_contracts__account_owner_manager_id %}
+Id of the manager of the account owner
+{% enddocs %}
+
+{% docs int_contracts__account_owner_name %}
+Name of the account owner
+{% enddocs %}
+
+{% docs int_contracts__account_owner_products %}
+Products of account owner
+{% enddocs %}
+
+{% docs int_contracts__is_account_owner_active %}
+True if the account owner is active atm
+{% enddocs %}
+
+{% docs int_contracts__account_owner_manager_name %}
+Manager name of the account owner
+{% enddocs %}
+
+{% docs int_contracts__csm_name %}
+Csm name
+{% enddocs %}
+
+{% docs int_contracts__csm_email %}
+Csm email
+{% enddocs %}
+
+{% docs int_contracts__csm_manager_name %}
+Csm's manager name
+{% enddocs %}
+
+{% docs int_contracts__csm_segment %}
+Csm segment
+{% enddocs %}
+
+{% docs int_contracts__csm_title %}
+Csm title
+{% enddocs %}
+
+{% docs int_contracts__csm_sub_department %}
+Csm sub department
+{% enddocs %}
+
+{% docs int_contracts__is_usp_embedded_contract %}
+TRUE for US Payroll (USP) contracts, also called Embedded Payroll. USP is not a type of contract in itself, it is a global payroll contract, but with specificities of the payroll process
+{% enddocs %}

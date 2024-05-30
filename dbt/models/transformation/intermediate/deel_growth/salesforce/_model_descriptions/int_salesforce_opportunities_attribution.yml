@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_salesforce_opportunities_attribution
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores marketing touch-points on opportunity level. A touch-point in our case is either interaction
+      with an ad generating a website session, or a form fill on our website. We collect all touch-points up until
+      the opportunity is closed, and apply a few different possible attribution multipliers
+      based on number of touch-points and order for each opportunity.
+
+    columns:
+      - name: touchpoint_id
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
+
+      - name: prospect_id
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
+
+      - name: surrogate_campaign_id
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
+
+      - name: touchpoint_source
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
+
+      - name: prospect_multiplier
+        description: |
+          {{ doc("deel_marketing_int_attribution__prospect_multiplier") }}
+
+      - name: sales_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
+
+      - name: closed_won
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }} 
+          1 if the opportunity was closed won, 0 if lost or still open
+
+      - name: opportunity_close_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}

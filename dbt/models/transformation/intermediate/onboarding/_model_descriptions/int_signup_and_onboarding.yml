@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_signup_and_onboarding
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Intermediate model which unifies profiles and profile events
+
+    columns:
+      - name: profile_step_id
+        description: |
+          {{ doc("int_signup_and_onboarding__profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("int_signup_and_onboarding__profile_id") }}
+
+      - name: current_step
+        description: |
+          {{ doc("int_signup_and_onboarding__current_step") }}
+
+      - name: current_step_completed_at
+        description: |
+          {{ doc("int_signup_and_onboarding__current_step_completed_at") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_signup_and_onboarding__profile_type") }}

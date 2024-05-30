@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: int_shield_contracts
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Hansel Mendoza, Shield Team
+
+      This model is for storing transformed data of shield contracts
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_shield_contracts__contractId") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: shield_agreement_datum_id
+        description: |
+          {{ doc("deel_public_shield_contracts__shieldAgreementDatumId") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_shield_contracts__createdAt") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_shield_contracts__updatedAt") }}
+
+      - name: is_shield_deposit_required_before_sign
+        description: |
+          {{ doc("deel_public_shield_contracts__shieldDepositRequiredBeforeSign") }}
+
+      - name: is_deposit_required
+        description: |
+          {{ doc("deel_public_shield_contracts__is_deposit_required") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("deel_public_shield_contracts__client_signature") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("deel_public_shield_contracts__client_signed_at") }}
+
+      - name: client_signature_audit
+        description: |
+          {{ doc("deel_public_shield_contracts__client_signature_audit") }}
+
+      - name: latest_contractor_signature
+        description: |
+          {{ doc("int_shield_contracts__latest_contractor_signature") }}
+
+      - name: latest_contractor_signed_at
+        description: |
+          {{ doc("int_shield_contracts__latest_contractor_signed_at") }}
+
+      - name: latest_deel_signature
+        description: |
+          {{ doc("int_shield_contracts__latest_deel_signature") }}
+
+      - name: latest_deel_signed_at
+        description: |
+          {{ doc("int_shield_contracts__latest_deel_signed_at") }}
+
+      - name: hours_deel_signs_after_last_party
+        description: |
+          {{ doc("int_shield_contracts__hours_deel_signs_after_last_party") }}
+
+      - name: ct_work_statements
+        description: |
+          {{ doc("int_shield_contracts__ct_work_statements") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_shield_contracts__activated_at") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("int_shield_contracts__ended_at") }}

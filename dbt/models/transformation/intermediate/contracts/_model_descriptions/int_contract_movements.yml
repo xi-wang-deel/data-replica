@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: int_contract_movements
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: 
+
+      This model is for tracking contract movements (eg. ic -> eor) and ordering the contracts that are started by same hris profile id.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_contract_movements__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("int_contract_movements__hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_movements__organization_id") }}
+
+      - name: activated_at_next
+        description: |
+          {{ doc("int_contract_movements__activated_at_next") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_contract_movements__activated_at") }}
+
+      - name: is_activated_before_reactivation
+        description: |
+          {{ doc("int_contract_movements__is_activated_before_reactivation") }}
+
+      - name: active_duration_next
+        description: |
+          {{ doc("int_contract_movements__active_duration_next") }}
+
+      - name: active_duration
+        description: |
+          {{ doc("int_contract_movements__active_duration") }}
+
+      - name: avg_monthly_revenue_next
+        description: |
+          {{ doc("int_contract_movements__avg_monthly_revenue_next") }}
+
+      - name: avg_monthly_revenue
+        description: |
+          {{ doc("int_contract_movements__avg_monthly_revenue") }}
+
+      - name: contract_id_next
+        description: |
+          {{ doc("int_contract_movements__contract_id_next") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_movements__contract_id") }}
+
+      - name: contract_type_group_next
+        description: |
+          {{ doc("int_contract_movements__contract_type_group_next") }}
+
+      - name: contract_main_group
+        description: |
+          {{ doc("int_contract_movements__contract_type_group") }}
+
+      - name: contract_type_main_next
+        description: |
+          {{ doc("int_contract_movements__contract_type_main_next") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_contract_movements__contract_type_main") }}
+
+      - name: days_to_reactivate
+        description: |
+          {{ doc("int_contract_movements__days_to_reactivate") }}
+
+      - name: deactivated_at_next
+        description: |
+          {{ doc("int_contract_movements__deactivated_at_next") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_contract_movements__deactivated_at") }}
+
+      - name: reactivation_is_within_abs90_days
+        description: |
+          {{ doc("int_contract_movements__reactivation_is_within_abs90_days") }}
+
+      - name: total_revenue_diff
+        description: |
+          {{ doc("int_contract_movements__total_revenue_diff") }}
+
+      - name: total_revenue_next
+        description: |
+          {{ doc("int_contract_movements__total_revenue_next") }}
+
+      - name: total_revenue
+        description: |
+          {{ doc("int_contract_movements__total_revenue") }}

@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: int_all_contracts_activation_dates
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Herman Havrysh, Contractor Team
+
+      Intermediate model to calculate the activation and deactivation dates of all contract types.
+
+      Activity rules for contract types (agreed with product teams):
+      (More info -> https://docs.google.com/document/d/1HkM1Vo3c27ekheivobUVoaseitcItxmccpxnCXoTzN4/edit?pli=1)
+
+      1. IC Contracts ( Fixed term contract, Pay as you go, Milestone, Shield)
+        Activity start criteria: Signed by both the client and the contractor
+        Activity end criteria: The contract has a completed date
+
+      2. EOR Contracts
+        Activity start criteria: Contract is both signed by the client and the employee.
+        Activity end criteria: Contract is terminated or ended
+
+      3. Direct Employee Contracts
+        a. Global Payroll
+          Activity start criteria: start date of employee’s first payroll cycle at deel
+          Activity end criteria: last day of the month of employee's last generated payroll cycle at deel, including one-off payments.
+        b. HRIS
+          Activity start criteria: Contract is onboarded to the deel HR platform.
+          Activity end criteria: Contract is ended or terminated
+
+      4. PEO
+          Activation and deactivation dates are directly read from peo_contracts table.
+
+    columns:
+      - name: contract_oid
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_oid") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_id") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_type_group") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_type_main") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_all_contracts_activation_dates__is_active_now") }}

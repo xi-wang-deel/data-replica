@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_email_events
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores email events from Hubspot / Sendgrid; one row per event
+
+    columns:
+      - name: source
+        description: |
+          {{ doc("int_email_events__source") }}
+
+      - name: email_event_id
+        description: |
+          {{ doc("stg_deel_email_hubspot_email_events__email_event_id") }}
+          / {{ doc("stg_deel_email_sendgrid_email_events__email_event_id") }}
+
+      - name: email_campaign_id
+        description: |
+          {{ doc("stg_deel_email_hubspot_email_campaigns__email_campaign_id") }}
+          / {{ doc("stg_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
+
+      - name: email_chain_id
+        description: |
+          {{ doc("stg_deel_email_sendgrid_email_events__email_chain_id") }}
+          / {{ doc("stg_deel_email_hubspot_email_events__email_chain_id") }}
+
+      - name: recipient_email_address
+        description: |
+          {{ doc("stg_deel_email_hubspot_email_events__recipient_email_address") }}
+          / {{ doc("stg_deel_email_sendgrid_email_events__recipient_email_address") }}
+
+      - name: email_event
+        description: |
+          {{ doc("int_email_events__event") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_email_hubspot_email_events__created_at") }}
+          / {{ doc("stg_deel_email_sendgrid_email_events__created_at") }}

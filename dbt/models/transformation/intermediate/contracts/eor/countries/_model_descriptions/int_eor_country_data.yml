@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_eor_country_data
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C05C6K760TA
+
+      Intermediate model consolidating data per EOR country
+
+    columns:
+      - name: country_data_id
+        tests:
+          - unique
+          - not_null
