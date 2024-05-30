@@ -39,10 +39,11 @@ def download_file_from_s3_dag():
         s3_path = kwargs["params"]["s3_path"]
         local_path = dbt_path + kwargs["params"]["local_path"]
         file_name = kwargs["params"]["file_name"]
+        local_file_path = local_path + file_name
         logging.info(f"downloading file {file_name} from {s3_path} to {local_path}")
         download_file_from_s3(s3_path=s3_path, local_path=local_path, file_name=file_name)
         logging.info(os.listdir(dbt_path))
-        with open(local_path, 'r') as file:
+        with open(local_file_path, 'r') as file:
             file_contents = file.read()
             logging.info(f"Contents of the file {local_path}:\n{file_contents}")
 
