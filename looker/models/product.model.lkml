@@ -53,6 +53,7 @@ explore: shield_msas {
 
 explore: fact_api_org_monthly_activity {
   label: "API Organization Monthly Activity"
+  group_label: "Connectivity - API"
   view_label: "» Fact API Org Monthly Activity"
   description: "This table returns active months organizations using API. One row per organization_id per month. Active implies that organization is actively using Deel API or has a webhook subscription in a given month."
   join: dim_organization {
@@ -66,6 +67,7 @@ explore: fact_api_org_monthly_activity {
 
 explore: fact_api_org_daily_activity {
   label: "API Organization Daily Activity"
+  group_label: "Connectivity - API"
   view_label: "» Fact API Org Daily Activity"
   description: "This table returns active days organizations using API. One row per resource per organization_id per day. It shows the successful API requests made for the organization per resource "
   join: dim_organization {
@@ -77,6 +79,7 @@ explore: fact_api_org_daily_activity {
 
 explore: fact_webhook_events {
   label: "Webhook Activity"
+  group_label: "Connectivity - API"
   view_label: "» Fact Webhook Events"
   description: "This model returns webhook events, one row per event. Every webhook subscription by the client results in Deel sending events to the url in webhook subscription."
 
@@ -84,6 +87,7 @@ explore: fact_webhook_events {
 
 explore: fact_webhook_subscriptions_daily {
   label: "Webhook subscriptions daily"
+  group_label: "Connectivity - API"
   view_label: "» Webhook subscriptions daily"
   description: "This model returns active webhook subscriptions for each day, with one row per day per webhook."
 
@@ -97,6 +101,7 @@ explore: fact_webhook_subscriptions_daily {
 
 explore: fact_api_requests {
   label: "API Activity"
+  group_label: "Connectivity - API"
   view_label: "» Fact API Requests"
   description: "This model returns API requests (calls) to Deel API, one row per request."
 
@@ -117,6 +122,7 @@ explore: fact_api_requests {
 
 explore: fact_api_gmv {
   label: "GMV of Deel API"
+  group_label: "Connectivity - API"
   view_label: "» Fact API GMV"
   description: "This model returns GMV of transactions handled by Deel API. It includes various transactions like the amount of off-cycle payments, invoice adjustments, task payments or contract adjustments etc."
 
@@ -153,6 +159,7 @@ explore: data_access_tokens_compliance  {
 
 explore: fact_connectivity_org_monthly_activity {
   label: "Connectivity Org Monthly Activity"
+  group_label: "Connectivity"
   description: "This table returns active months of organizations using Connectivity products with one row per organization_id per month.
   One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row."
   from: fact_connectivity_org_monthly_activity
@@ -168,7 +175,7 @@ explore: fact_connectivity_org_monthly_activity {
 explore: fact_integrations {
   view_label: "» fact integrations"
   description: "This table returns integrations including both Deel-built and partner-built with one row per integration."
-
+  group_label: "Connectivity - Integrations"
   from: fact_integrations
   join: organization {
     from: dim_organization
@@ -180,8 +187,8 @@ explore: fact_integrations {
 
 explore: fact_integration_syncs {
   view_label: "» Integration sync attempts"
+  group_label: "Connectivity - Integrations"
   description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
-
   from: fact_integration_syncs
   join: organization {
     from: dim_organization
@@ -193,6 +200,7 @@ explore: fact_integration_syncs {
 
 explore: fact_gp_integration_syncs {
   view_label: "» GP Integration sync attempts"
+  group_label: "Connectivity - Integrations"
   description: "This table returns GP integration sync events per day per external employee.
 It is designed to find GP sync errors of employees to report on outstanding (unresolved) errors over time."
 
@@ -207,8 +215,8 @@ It is designed to find GP sync errors of employees to report on outstanding (unr
 
 explore: fact_eod_gp_integration_errors_daily {
   view_label: "» Daily GP integration errors Eod"
+  group_label: "Connectivity - Integrations"
   description: "This table returns the accumulative GP integration sync errors per day."
-
   from: dim_date
   always_filter: {
     filters:[date_time_month : "after 2023-07-01",
@@ -238,6 +246,7 @@ explore: fact_eod_gp_integration_errors_daily {
 
 explore: fact_integration_monthly_activity {
   label: "Integration Monthly Activity"
+  group_label: "Connectivity - Integrations"
   description: "This table returns active months of integrations, with one row per integration per month.
 For integrations syncing data, activity means a successful sync in a month. For integrations not syncing data, activity indicates the integration remains active (not deleted).
 Active months span from when the integration was first activated until it is deleted or the current month."
@@ -253,6 +262,7 @@ Active months span from when the integration was first activated until it is del
 
 explore: fact_org_integration_lifecycle_events {
   label: "Organization Integration Lifecycle"
+  group_label: "Connectivity - Integrations"
   description: "This table returns organization lifecycle events on Deel-built integrations, with one row per organization per month. It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`."
 
   from: fact_org_integration_lifecycle_events
