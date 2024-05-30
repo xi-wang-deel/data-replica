@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: base_eor_employee_onboarding_flows
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR  
+
+      TBD
+
+    columns:
+      - name: onboarding_id
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: ""
+        tests:
+          - unique
+          - not_null

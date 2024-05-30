@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: int_signup_and_onboarding_contracts
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for storing a contractor contracts for every profile type
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_type
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__profile_type") }}
+
+      - name: status
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__status") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__client_signed_at") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__contract_created_at") }}
+
+      - name: contractor_signed_at
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__contractor_signed_at") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__effective_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_signup_and_onboarding_contracts__updated_at") }}
