@@ -53,7 +53,9 @@ contracts_monthly as (
 final as (
     select
         *,
-        coalesce(termination_end_date is not null and date_trunc(month, termination_end_date) = month, false) as was_terminated_this_month
+        lead(job_title) over (partition by contract_oid order by month desc) as last_month_job_title,
+        coalesce(termination_end_date is not null and date_trunc(month, termination_end_date) = month, false) as was_terminated_this_month,
+        coalesce(lead(job_title) over (partition by contract_oid order by month desc) != job_title, false) as was_job_title_changed
     from contracts_monthly
 )
 
