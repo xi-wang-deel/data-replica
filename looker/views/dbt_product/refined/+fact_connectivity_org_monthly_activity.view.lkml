@@ -342,6 +342,7 @@ view: +fact_connectivity_org_monthly_activity {
     type: sum
     sql: ${revenue_usd} ;;
     drill_fields: [detail*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Revenue Metrics"
     description: "Sum revenue in usd"
   }
@@ -351,6 +352,7 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${revenue_usd} ;;
     drill_fields: [detail*]
     filters: [has_active_connectivity_usage: "yes"]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Revenue Metrics"
     description: "Sum revenue in usd for organizations with connectivity usage"
   }
@@ -360,6 +362,7 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${revenue_usd} ;;
     drill_fields: [detail*]
     filters: [has_active_api_usage: "yes"]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Revenue Metrics"
     description: "Sum revenue in usd for organizations with api usage usage"
   }
@@ -369,6 +372,7 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${revenue_usd} ;;
     drill_fields: [detail*]
     filters: [has_active_deel_integration: "yes"]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Revenue Metrics"
     description: "Sum revenue in usd for organization with deel built integrations usage"
   }
@@ -403,6 +407,7 @@ view: +fact_connectivity_org_monthly_activity {
     type: sum
     sql: ${gmv_usd} ;;
     drill_fields: [detail*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Revenue Metrics"
     description: "Sum gmv in usd"
   }
@@ -411,6 +416,7 @@ view: +fact_connectivity_org_monthly_activity {
     type: sum
     sql: ${gmv_usd} ;;
     drill_fields: [detail*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     filters: [has_active_deel_integration: "yes"]
     group_label: "Revenue Metrics"
     description: "Sum gmv in usd for organization which has active integrations usage"
@@ -420,6 +426,7 @@ view: +fact_connectivity_org_monthly_activity {
     type: sum
     sql: ${api_gmv_usd} ;;
     drill_fields: [detail*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Revenue Metrics"
     description: "Sum gmv handled by api in usd"
   }
