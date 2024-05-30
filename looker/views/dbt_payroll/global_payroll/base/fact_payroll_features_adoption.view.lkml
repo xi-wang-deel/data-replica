@@ -94,7 +94,7 @@ view: fact_payroll_features_adoption {
 
   measure: adoption_rate {
     type: number
-    value_format: "0.00\%"
+    value_format: "0.0%"
     sql: sum(${adoption_rate_numerator}) / sum(${adoption_rate_denominator}) ;;
   }
 
