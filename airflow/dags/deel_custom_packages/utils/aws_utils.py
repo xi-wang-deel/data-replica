@@ -200,7 +200,7 @@ def log_output(output, log_level="info"):
             logging.warning(log_line)
 
 
-def download_file_from_s3(s3_key, local_path):
+def download_file_from_s3(s3_path, local_path, file_name):
     """
     Downloads a file from S3 to the local file system.
     Args:
@@ -211,9 +211,11 @@ def download_file_from_s3(s3_key, local_path):
     s3 = S3Interface()
 
     # Download the file from S3
-    if os.path.exists(local_path):
-        logging.info(f"file {local_path} already exists, removing it first...")
-        os.remove(local_path)
+    local_file = local_path + file_name
+    s3_key = s3_path + file_name
+    if os.path.exists(local_file):
+        logging.info(f"file {local_file} already exists, removing it first...")
+        os.remove(local_file)
         s3.download_file(
             bucket_name=s3.bucket_name,
             key=s3_key,
