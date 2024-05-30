@@ -22,6 +22,7 @@ base_conversation as (
         end as role,
         tc.user_id,
         'comment' as type,
+        tc.is_public,
         row_number() over (partition by tc.ticket_id order by tc.created asc) as comment_sequence
     from
         {{ ref('stg_zendesk_support_deel__tickets_comments') }} as tc
@@ -29,7 +30,6 @@ base_conversation as (
             on tc.ticket_id = t.ticket_id
         left join zd_users as u
             on tc.user_id = u.user_id
-    where tc.is_public = 'TRUE' --and tc.is_deel_agent = 'TRUE'
     union all
     select
         tchat.ticket_id,
@@ -38,6 +38,7 @@ base_conversation as (
         tchat.actor_type as role,
         tchat.actor_id as user_id,
         'chat' as type,
+        true as is_public,
         row_number() over (partition by tchat.ticket_id order by tchat.timestamp asc) as comment_sequence
     from
         {{ ref('stg_api_zendesk_support_deel__ticket_audit_event_history') }} as tchat
@@ -66,6 +67,7 @@ select
     contains(users.group_categories, 'HR Experience') as is_employee_experience,
     (contains(users.group_categories, 'Support L1') or contains(users.group_categories, 'Support L2')) as is_customer_support,
     contains(users.group_categories, 'Payroll') as is_payroll,
+    conversation.is_public,
 
 
     -- Dates

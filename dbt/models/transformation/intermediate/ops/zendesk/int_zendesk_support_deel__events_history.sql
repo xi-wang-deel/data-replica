@@ -17,6 +17,7 @@ with ticket_field_history_base as (
 base_conversation as (
     select *
     from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
+    where is_public = true
 ),
 
 agent_ooo as (
