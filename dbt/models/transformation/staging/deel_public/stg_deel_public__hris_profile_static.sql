@@ -14,6 +14,7 @@ with final as (
         hris_profile_id,
         client_legal_entity_id,
         primary_contract_id,
+        direct_manager_id,
         hiring_status,
         hiring_type,
         country,

@@ -198,3 +198,17 @@ def log_output(output, log_level="info"):
             logging.info(log_line)
         elif log_level == "warning":
             logging.warning(log_line)
+
+
+def download_file_from_s3(s3_key, local_path):
+    """
+    Downloads a file from S3 to the local file system.
+    Args:
+        s3_key (str): Key of the file in the S3 bucket.
+        local_path (str): Local path where the file will be downloaded.
+    """
+    # Create an instance of your custom S3Interface
+    s3 = S3Interface()
+
+    # Download the file from S3
+    s3.download_file(s3_key=s3_key, local_path=local_path)

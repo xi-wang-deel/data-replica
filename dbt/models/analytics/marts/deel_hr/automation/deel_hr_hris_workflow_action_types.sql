@@ -11,8 +11,7 @@
 
 with final as (
     select *
-    from
-        {{ ref('stg_deel_public__hris_workflow_action_types') }}
+    from {{ ref('stg_deel_public__hris_workflow_action_types') }}
 )
 
 select * from final

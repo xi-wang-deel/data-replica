@@ -79,7 +79,7 @@ contracts_input as (
             and fact_contracts.status in ('in_progress', 'processing_payment')
         ) as noneor_contracts_count,
         count_if(fact_contracts.contract_type = 'eor') as total_eor_contracts_ever,
-        count_if(fact_contracts.has_work_visa = true) as total_contracts_ever_w_work_visa,
+        count_if(fact_contracts.eor_has_work_visa = true) as total_contracts_ever_w_work_visa,
         count_if(fact_contracts.has_background_check = true) as total_contracts_ever_w_bgc,
         min(case
             when
@@ -98,7 +98,7 @@ contracts_input as (
                 fact_contracts.contract_type = 'eor'
                 and fact_eor_contracts.first_deposit_paid_at is null
                 and fact_contracts.first_payment_at is null
-                and fact_contracts.contractor_signed_at is not null
+                and fact_contracts.worker_signed_at is not null
                 and fact_contracts.client_signed_at is not null
                 then fact_eor_contracts.sow_effective_date
             when fact_contracts.contract_type != 'eor' then fact_contracts.first_payment_at
@@ -131,7 +131,7 @@ active_contract_stats as (
         count(distinct iff(aca.contract_type_group = 'hris', aca.contract_oid, null)) as count_hris_contracts_active,
         count(distinct iff(aca.contract_type_group = 'gp', aca.contract_oid, null)) as count_gp_contracts_active,
         count(distinct iff(aca.contract_type_group = 'peo', aca.contract_oid, null)) as count_peo_contracts_active,
-        count(distinct iff(fc.has_work_visa = true, aca.contract_oid, null)) as count_total_contracts_active_w_work_visa,
+        count(distinct iff(fc.eor_has_work_visa = true, aca.contract_oid, null)) as count_total_contracts_active_w_work_visa,
         count(distinct iff(fc.is_premium = true, aca.contract_oid, null)) as count_total_contracts_active_w_premium,
         count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility,
         count(distinct iff(tt.contract_type = 'EOR' and tt.is_hourly, aca.contract_oid, null))

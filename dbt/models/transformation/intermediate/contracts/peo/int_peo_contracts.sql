@@ -54,6 +54,7 @@ with base_contracts as (
         peo_contracts.activated_at,
         peo_contracts.deactivated_at,
         peo_contracts.is_active,
+        peo_contracts.prism_active_date,
         contract.country,
         contract.state,
         contract.contractor_profile_id as peo_employee_profile_id,
@@ -408,6 +409,7 @@ final as (
         base_contracts.orig_hire_date,
         base_contracts.last_hire_date,
         base_contracts.i9_alien_registration_expiration_date,
+        base_contracts.prism_active_date,
 
         -- Timestamps
         base_contracts.created_at,

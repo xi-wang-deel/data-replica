@@ -185,11 +185,7 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__invited_client_email") }}
 
-      - name: invited_contractor_email
-        description: |
-          {{ doc("stg_deel_public__contract__invited_contractor_email") }}
-
-      - name: invited_employee_or_contractor_email
+      - name: invited_worker_email
         description: |
           {{ doc("stg_deel_public__contract__invited_contractor_email") }}
 
@@ -249,7 +245,7 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__client_signature") }}
 
-      - name: contractor_signature
+      - name: worker_signature
         description: |
           {{ doc("stg_deel_public__contract__contractor_signature") }}
 
@@ -369,14 +365,6 @@ models:
         description: |
           {{ doc("int_contracts__has_w9_tax_form_uploaded") }}
 
-      - name: has_start_date_on_creation
-        description: |
-          { { doc("int_contracts__has_start_date_on_creation") } }
-
-      - name: has_end_date_on_creation
-        description: |
-          { { doc("int_contracts__has_end_date_on_creation") } }
-
       - name: has_misclassification_signal
         description: |
           {{ doc("int_contracts__has_misclassification_signal") }}
@@ -413,7 +401,7 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__first_sign") }}
 
-      - name: contractor_signed_at
+      - name: worker_signed_at
         description: |
           {{ doc("stg_deel_public__contract__contractor_signed_at") }}
 
@@ -751,7 +739,7 @@ models:
         description: |
           {{ doc("int_contracts__cdd2_updated_at") }}
 
-      - name: latest_misclassification_signal_created_at
+      - name: ic_latest_misclassification_signal_created_at
         description: |
           {{ doc("stg_deel_public__misclassification_signals__updated_at") }}
 

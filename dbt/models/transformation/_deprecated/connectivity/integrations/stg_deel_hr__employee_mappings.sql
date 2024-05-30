@@ -3,9 +3,11 @@
 {{ config(
     materialized = 'view',
     schema = 'deel_hr',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
+-- DEPRECATED, DO NOT USE!
 with final as (
     select
         id as employee_mapping_id,
@@ -18,11 +20,11 @@ with final as (
         createdat as created_at,
         updatedat as updated_at,
         _fivetran_synced
-    from {{ source('deel_hr', 'employeemappings') }} as e
+    from {{ source('deel_hr', 'employeemappings') }}
     where
         deletedat is null
         and _fivetran_deleted = false
-        and exists (select 1 as v from {{ ref('int_hr_integrations') }} as i where i.integration_id::text = e.integrationid::text)
+
 )
 
 select *
