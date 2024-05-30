@@ -79,7 +79,7 @@
 - name: people_analytics
   owner: Elijah Evans
   schedule_interval: "0 */12 * * *"
-  dbt_models_tags: people_analytics
+  dbt_models_tags: people
   description: "Runs models with People tag every 12 hours. This is for Deel People team internal HR analytics."
 
 - name: psps
