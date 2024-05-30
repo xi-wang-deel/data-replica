@@ -438,10 +438,22 @@ final as (
         iff(contracts.contract_type_main in ('ic', 'eor'), contracts.termination_notice_days, null) as termination_notice_days,
         contracts.withholding_tax_percentage as ic_withholding_tax_percentage,
         seniority.seniority_level,
-        et.compensation_rate,
-        et.compensation_rate_usd,
-        et.annualized_compensation_estimated,
-        et.annualized_compensation_estimated_usd,
+        case
+            when coalesce(base_team.organization_id, employee_org.organization_id) = '3536' then null
+            else et.compensation_rate
+        end as compensation_rate,
+        case
+            when coalesce(base_team.organization_id, employee_org.organization_id) = '3536' then null
+            else et.compensation_rate_usd
+        end as compensation_rate_usd,
+        case
+            when coalesce(base_team.organization_id, employee_org.organization_id) = '3536' then null
+            else et.annualized_compensation_estimated
+        end as annualized_compensation_estimated,
+        case
+            when coalesce(base_team.organization_id, employee_org.organization_id) = '3536' then null
+            else et.annualized_compensation_estimated_usd
+        end as annualized_compensation_estimated_usd,
 
         -- Booleans
         iff(contracts.contract_type_main = 'ic', contracts.is_main_income, null) as ic_is_main_income,

@@ -4,7 +4,7 @@ models:
   - name: dim_deel_employees_hris
     description: |
       Data Owner: Elijah Evans 
-      Table of all Deel Employees
+      Table of all Deel Employees pulling from Deel HRIS system
 
     columns:
       - name: hris_profile_id

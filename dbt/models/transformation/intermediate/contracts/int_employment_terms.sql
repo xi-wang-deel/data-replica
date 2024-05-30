@@ -57,6 +57,7 @@ base_employment_terms as ( --could have multiples rows per contract
         s_et.employment_terms_id,
         s_e.contract_oid,
         lower(s_et.status) as employment_term_status,
+        s_et.job_title,
         s_et.scope,
         s_et.scale as compensation_scale,
         s_et.pay_currency as compensation_currency,
@@ -76,6 +77,7 @@ base_work_statements as ( --could have multiples rows per contract
         i_ws.contract_id,
         c.contract_oid,
         c.contract_type_main,
+        i_ws.job_title_name as job_title,
         i_ws.scope,
         i_ws.status as employment_term_status,
         i_ws.currency as compensation_currency,
@@ -83,7 +85,7 @@ base_work_statements as ( --could have multiples rows per contract
         i_ws.scale as compensation_scale,
         i_ws.cycle_scale as payment_cycle_scale,
         to_timestamp_ntz(i_ws.completion_date)::date as expected_end_date,
-        i_ws.effective_plain_date as employment_term_effective_date
+        coalesce(i_ws.to_be_applied_date, i_ws.effective_plain_date) as employment_term_effective_date
     from {{ ref('int_work_statements') }} as i_ws
         left join contracts as c
             on i_ws.contract_id = c.contract_id
@@ -108,6 +110,7 @@ missing_contracts as (
         contracts.contract_oid,
         base_employment_terms.employment_terms_id,
         base_employment_terms.scope,
+        base_employment_terms.job_title,
         base_employment_terms.compensation_scale,
         base_employment_terms.compensation_currency,
         base_employment_terms.compensation_rate,
@@ -177,6 +180,7 @@ all_employment_terms as (
         contract_oid,
         employment_terms_id,
         work_statement_id,
+        job_title,
         compensation_rate,
         compensation_scale,
         compensation_currency,
@@ -191,6 +195,7 @@ all_employment_terms as (
         contract_oid,
         employment_terms_id,
         null as work_statement_id,
+        job_title,
         compensation_rate,
         compensation_scale,
         compensation_currency,
@@ -206,6 +211,7 @@ all_employment_terms as (
         contract_oid,
         null as employment_terms_id,
         work_statement_id,
+        job_title,
         compensation_rate,
         compensation_scale,
         compensation_currency,
@@ -223,6 +229,7 @@ all_employment_terms as (
         contract_oid,
         employment_terms_id,
         null as work_statement_id,
+        job_title,
         compensation_rate,
         compensation_scale,
         compensation_currency,
@@ -250,7 +257,7 @@ employment_terms as (
         he.hris_profile_id,
         he.team_id,
         he.client_legal_entity_id,
-        he.job_title,
+        aet.job_title,
         he.hiring_status,
         he.name,
         he.state,
@@ -355,6 +362,7 @@ final as (
         employment_terms.contract_oid,
         employment_terms.client_legal_entity_id,
         employment_terms.team_id,
+        le.organization_id,
 
         -- Strings
         employment_terms.contract_type,
@@ -397,7 +405,6 @@ final as (
             on employment_terms.unique_key = usd_comp.unique_key
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on employment_terms.client_legal_entity_id = le.legal_entity_id
-    where le.organization_id != '3536'
 )
 
 select *
