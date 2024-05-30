@@ -269,7 +269,7 @@ refresh_ext_tables = PythonOperator.partial(
     dag=dag,
     task_id="refresh_external_tables",
     python_callable=refresh_external_tables,
-).expand(op_args=EXTERNAL_TABLES)
+).expand(op_args=[[table] for table in EXTERNAL_TABLES])  # The input has to be a list of lists.
 
 refresh_ext_tables
 SQLTestOperator(dag=dag, task_id="data_quality_tests", test_folders="daily")

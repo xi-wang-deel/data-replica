@@ -8,6 +8,7 @@ import subprocess
 import random
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
+from airflow.models import Variable
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
@@ -22,7 +23,7 @@ def is_prod() -> bool:
     Returns:
         bool: True if 'is_prod' is set to 'true', False otherwise.
     """
-    return os.environ.get("is_prod", "false") == "true"
+    return Variable.get("is_prod", "false") == "true"
 
 
 def make_request(
