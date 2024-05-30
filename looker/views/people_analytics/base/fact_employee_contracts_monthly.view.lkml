@@ -36,8 +36,13 @@
 
 #{
 
-  dimension: month {
-    type: date
+  dimension_group: month {
+    type: time
+    timeframes: [
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.month ;;
     description: ""
   }
