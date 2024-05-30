@@ -2392,14 +2392,6 @@ view: fact_contracts {
       drill_fields: [detail*]
     }
 
-    measure: count_po_number {
-      label: "Count contracts with PO number"
-      group_label: "Contract Info measures"
-      description: "Count of contracts with a PO number attached to them"
-      type: count
-      filters: [po_number: "-NULL"]
-    }
-
     measure: count_contracts_w_visa {
       type: sum
       group_label: "Global mobility measures"
