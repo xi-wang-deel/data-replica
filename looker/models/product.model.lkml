@@ -51,44 +51,6 @@ explore: shield_msas {
   from: shield_msas
 }
 
-explore: fact_external_api_logs {
-  hidden: yes
-  label: "API Usage"
-  join: fact_organization_activity {
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${fact_external_api_logs.requested_month} = ${fact_organization_activity.activity_month}
-      and ${fact_external_api_logs.organization_id} = ${fact_organization_activity.organization_id};;
-  }
-
-  join: dim_organization {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_external_api_logs.organization_id} = ${dim_organization.organization_id} ;;
-  }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_organization.owner_id} = ${account_owner.user_id} ;;
-  }
-
-  join: fact_contracts {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_external_api_logs.resource_id} = ${fact_contracts.contract_oid}
-        and ${fact_external_api_logs.resource} = 'contracts';;
-  }
-
-  join: fact_hourly_report {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_external_api_logs.resource_id} = ${fact_hourly_report.hourly_report_id}
-      and ${fact_external_api_logs.resource} = 'timesheets';;
-  }
-}
-
 explore: fact_api_org_monthly_activity {
   label: "API Organization Monthly Activity"
   view_label: "» Fact API Org Monthly Activity"
