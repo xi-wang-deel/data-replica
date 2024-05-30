@@ -359,16 +359,14 @@ view: +zendesk_support_deel__events_history {
   }
 
   measure: median_hs_to_handle {
-    type: median
+    type: number
     group_label: "Handling Metrics (only for 'handling' events)"
     label: "Median hs to Handle"
-    sql: ${event_duration_in_hours};;
+    sql: median(case when event_category = 'handling' then ${event_duration_in_hours} end);;
     drill_fields: [detail*]
-    filters: [event_category: "handling"]
     description: "Median Hours between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)"
     value_format_name: duration_hours
   }
-
 
   measure: avg_hs_to_response {
     type: average
@@ -392,6 +390,56 @@ view: +zendesk_support_deel__events_history {
     sql: median(${response_time_in_minutes});;
     drill_fields: [detail*]
     description: "Median Hours between ticket handling started(Status Open/Assigment) & Response"
+  }
+
+  measure: avg_minutes_to_handle {
+    type: average
+    group_label: "Handling Metrics (only for 'handling' events)"
+    label: "Average minutes to Handle"
+    sql: ${event_duration_in_minutes};;
+    drill_fields: [detail*]
+    tags: ["Relevant KPI"]
+    description: "Average minutes between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)
+    Calculates the time duration between:
+    A) Moment an agent is assigned or the ticket reopens
+    B) Until the ticket's status is changed or ticket is reassigned"
+    filters: [event_category: "handling"]
+    value_format_name: duration_minutes
+  }
+
+  measure: median_minutes_to_handle {
+    type: number
+    group_label: "Handling Metrics (only for 'handling' events)"
+    label: "Median minutes to Handle"
+    sql: median(case when event_category = 'handling' then ${event_duration_in_minutes} end);;
+    drill_fields: [detail*]
+    description: "Median minutes between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)"
+    value_format_name: duration_minutes
+  }
+
+  measure: avg_minutes_to_action {
+    type: average
+    group_label: "Action Time Metrics"
+    label: "Average minutes to Action"
+    sql: ${action_time_in_minutes};;
+    drill_fields: [detail*]
+    tags: ["Relevant KPI"]
+    description: "Average minutes between ticket handling started(Status Open/Assigment) & first action occurred (handling ended OR agent response)
+    Calculates the time duration between:
+    A) Moment an agent is assigned or the ticket reopens
+    B) Until the agent response, ticket's status is changed or ticket is reassigned"
+    filters: [event_category: "handling"]
+    value_format_name: duration_minutes
+  }
+
+  measure: median_minutes_to_action {
+    type: number # had to make this a number due to symmetric aggregate issues
+    group_label: "Action Time Metrics"
+    label: "Median minutes to Action"
+    sql: median(case when event_category = 'handling' then ${action_time_in_minutes} end);;
+    drill_fields: [detail*]
+    description: "Median minutes between ticket handling started(Status Open/Assigment) & first action occurred (handling ended OR agent response)"
+    value_format_name: duration_minutes
   }
 
   measure: pct_new_tickets_breach_frt_higher_2m {
