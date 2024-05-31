@@ -264,6 +264,7 @@ adoption_funding_request as (
         - adoption_rate_denominator
         - feature_name
         - adoption_metric_name
+        - feature_users
         - gtm_epic
         - gtm_data_task
 */
