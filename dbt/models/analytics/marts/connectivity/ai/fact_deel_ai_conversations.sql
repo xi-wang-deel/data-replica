@@ -31,9 +31,9 @@ select
     c.user_category,
     c.channel,
     c.worker_type,
-    tags.items_in_interest,
-    tags.business_lines,
-    tags.country_codes,
+    null as items_in_interest, --temp fix
+    null as business_lines,    --temp fix
+    null as country_codes,     --temp fix
 
     -- Numerics
     cc.feedback_score,
@@ -49,7 +49,7 @@ select
     cc.is_answered,
     cc.is_advanced,
     cc.is_cached,
-    tags.is_tagged,
+    false as is_tagged,        --temp fix
 
     -- Dates
     -- Timestamps
@@ -65,5 +65,6 @@ from {{ ref('stg_deel_wiki__conversations') }} as c
     inner join {{ ref('stg_deel_wiki__conversation_content') }} as cc
         on c.conversation_id = cc.conversation_id /* conversations without content will be excluded this INNER JOIN;
                                                   As of 2024 Jan, there are ~1% of conversations without contents due to bugs/network */
-    left join {{ ref('stg_deel_wiki__conversation_tags') }} as tags
-        on cc.conversation_content_id = tags.conversation_content_id
+
+{#    left join {{ ref('stg_deel_wiki__conversation_tags') }} as tags#} --temp fix
+{#        on cc.conversation_content_id = tags.conversation_content_id#}

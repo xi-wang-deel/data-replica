@@ -24,7 +24,7 @@ final as (
 
         trim(question) as question,
 
-        parse_json(tag) as tag_json,
+        try_parse_json(tag) as tag_json,
         nullif(array_to_string(tag_json:region::array, ', '), '') as country_codes,
         lower(
             nullif(regexp_replace(
@@ -61,3 +61,4 @@ final as (
 
 select * exclude (tag_json, business_lines_raw)
 from final
+where conversation_content_id not in (473100, 480529) --temp fix
