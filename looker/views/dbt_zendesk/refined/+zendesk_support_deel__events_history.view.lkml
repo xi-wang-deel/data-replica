@@ -234,6 +234,14 @@ view: +zendesk_support_deel__events_history {
         end ;;
     description: "Replicating previous ticket status logic. 'New' if the ticket was only just opened, otherwise 'reopened'"
   }
+
+  dimension_group: agent_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${agent.agent_cohort_starting_flag_raw};;
+    sql_end: ${event_started_at_raw};;
+    description: "The week age between the Agent finished Oboarding and the tickets creation"
+  }
 #}
 
 ##################
