@@ -20,6 +20,32 @@ with date_base as (
         and date >= '2023-01-01' -- deel hr release date
 ),
 
+deel_hr_orgs as (
+    select distinct fom.organization_id
+    from {{ ref('int_organization_deelhr_daily') }} as fom
+        left join {{ ref('dim_organization') }} as org
+            on fom.organization_id = org.organization_id
+    where
+        org.count_total_contracts_active >= 1
+        and fom.date >= '2023-01-01'
+        and not org.is_churn
+),
+
+contract_types as (
+    select distinct contract_type
+    from {{ ref('time_off_requests') }}
+    where contract_type in ('employee', 'global_payroll')
+),
+
+cross_join as (
+    select date,
+            organization_id,
+            contract_type
+    from date_base
+    cross join deel_hr_orgs
+    cross join contract_types
+),
+
 orgs_with_integrations as ( -- in order to exclude all orgs who have had a time off sync in the last 3 months
     select distinct organization_id
     from {{ ref('fact_integration_syncs') }}
@@ -30,40 +56,37 @@ orgs_with_integrations as ( -- in order to exclude all orgs who have had a time 
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['db.date', 'time_offs.organization_id', 'time_offs.contract_type']) }}
+        {{ dbt_utils.generate_surrogate_key(['db.date', 'db.organization_id', 'db.contract_type']) }}
             as time_off_activity_id,
         db.date,
-        time_offs.contract_type,
-        time_offs.organization_id,
+        db.contract_type,
+        db.organization_id,
         org.company_size_segment,
         datediff(month, org.first_payment_date, current_date) as time_since_onboarding,
-        dhru.active_count as count_active_workers_on_date,
-        coalesce(count(distinct time_offs.requestor_profile_id), 0) as count_requestors_last_3_months,
-        case
-            when count_active_workers_on_date != 0
-                then
-                    cast(count_requestors_last_3_months / count_active_workers_on_date as decimal(10, 2))
-        end as ratio
+        coalesce(dhru.active_count,0) as count_active_workers_on_date,
+        coalesce(count(distinct time_offs.REQUESTOR_PROFILE_ID),0) as count_requestors_on_date,
+        sum(count_requestors_on_date) over (partition by db.organization_id, db.contract_type order by db.date asc rows between 90 preceding and current row) as count_requestors_last_3_months,
+        cast(div0(count_requestors_last_3_months, count_active_workers_on_date)  as decimal(10,2)) as ratio
 
-    from date_base as db
+    from cross_join as db
         left join {{ ref('time_off_requests') }} as time_offs -- creating a 3 month moving window
             on
-                db.date >= time_offs.created_at
-                and time_offs.created_at >= dateadd(month, -3, db.date)
+                db.organization_id = time_offs.organization_id
+                and date_trunc(day, time_offs.CREATED_AT) = db.date
+                and db.contract_type = time_offs.contract_type
         left join {{ ref('base_organization') }} as org
             on time_offs.organization_id = org.organization_id
         left join {{ ref('stg_deel_hr__usage') }} as dhru
             on
                 db.date = dhru.snapshot_date
-                and time_offs.organization_id = dhru.organization_id
+                and db.organization_id = dhru.organization_id
     where
-        time_offs.contract_type in ('employee', 'global_payroll')
-        and time_offs.organization_id not in (select organization_id from orgs_with_integrations)
+        db.organization_id not in (select organization_id from orgs_with_integrations)
     group by
         time_off_activity_id,
         db.date,
-        time_offs.contract_type,
-        time_offs.organization_id,
+        db.contract_type,
+        db.organization_id,
         org.company_size_segment,
         time_since_onboarding,
         dhru.active_count
