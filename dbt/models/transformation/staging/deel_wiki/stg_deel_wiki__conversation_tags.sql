@@ -24,8 +24,8 @@ final as (
 
         trim(question) as question,
 
-        parse_json(tag) as tag_json,
-        NULL as country_codes, --to be fixed with incomplete array issue
+        try_parse_json(tag)::string as tag_json,
+        lower(nullif(array_to_string(tag_json:region::string, ', '), '')) as country_codes, --to be fixed with incomplete array issue
         lower(
             nullif(regexp_replace(
                 regexp_replace(
@@ -36,7 +36,7 @@ final as (
             ), /* add a space after each comma */
             '')
         ) as items_in_interest,
-        lower(nullif(array_to_string(tag_json:line_of_business::array, ', '), '')) as business_lines_raw,
+        lower(nullif(array_to_string(tag_json:line_of_business::string, ', '), '')) as business_lines_raw,
         case
             when business_lines_raw = 'employer of record, eor' then 'eor'
             when business_lines_raw = 'employer of record, independent contractors' then 'eor, ic'
