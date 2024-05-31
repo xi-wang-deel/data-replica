@@ -25,7 +25,7 @@ final as (
         trim(question) as question,
 
         parse_json(tag) as tag_json,
-        try_cast(tag_json:region as string) as country_codes,
+        NULL as country_codes, --to be fixed with incomplete array issue
         lower(
             nullif(regexp_replace(
                 regexp_replace(
