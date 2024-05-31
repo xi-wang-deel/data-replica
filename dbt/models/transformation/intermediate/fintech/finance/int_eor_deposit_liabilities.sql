@@ -64,9 +64,13 @@ deposit_hourly_report as (
         case
             when
                 -- standard accrual deposit
-                (hr.type = 'deposit' and hr.deposit_accrual_type = 'STANDARD')
+                (hr.type = 'deposit' and hr.deposit_accrual_type = 'STANDARD') then 'standard_accrual'
+            when
+                -- standard accrual deposit
+                (hr.type = 'deposit' and hr.deposit_accrual_type = 'SEVERANCE') then 'severance_accrual'
+            when
                 -- standard one-off/amendment deposit
-                or (hr.type = 'deposit' and hr.deposit_id is not null)
+                (hr.type = 'deposit' and hr.deposit_id is not null)
                 -- standard deposit
                 or (hr.type != 'deposit' and hr.deposit_id is not null) then 'standard'
             when hr.type = 'deposit' and hr.deposit_accrual_type = 'SEVERANCE' then 'severance'

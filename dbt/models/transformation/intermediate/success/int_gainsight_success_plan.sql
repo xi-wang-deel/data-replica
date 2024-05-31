@@ -37,6 +37,13 @@ gs_company as (
     from {{ ref('stg_gainsight_deel__company') }}
 ),
 
+sf_account as (
+    select
+        account_id,
+        is_high_potential_account
+    from {{ ref('stg_salesforce_deel__accounts') }}
+),
+
 onboarding_cancellation_milestone as ( -- CS uses milestones to captures success plan status changes as an activity
     select
         gs_company_id,
@@ -95,6 +102,7 @@ final as (
         success_plan.prm_2_email,
         success_plan.pim_1_email,
         success_plan.pim_2_email,
+        success_plan.onboarding_journey,
         gs_user.user_email as owner_email,
         gs_user.name as owner_name,
         gs_manager.user_email as manager_email,
@@ -108,27 +116,17 @@ final as (
         success_plan.task_open,
         success_plan.task_closed,
         success_plan.percent_complete,
-        success_plan.employees_onboarded_gp,
-        success_plan.employees_onboarded_eor,
-        success_plan.employees_onboarded_hris,
-        success_plan.employees_onboarded_ic,
-        success_plan.employees_onboarded_shield,
-        success_plan.employees_onboarded_peo,
-        success_plan.employees_onboarded_usp,
-        success_plan.sales_expected_total_quantity_gp,
-        success_plan.sales_expected_total_quantity_eor,
-        success_plan.sales_expected_total_quantity_hris,
-        success_plan.sales_expected_total_quantity_ic,
-        success_plan.sales_expected_total_quantity_shield,
-        success_plan.sales_expected_total_quantity_peo,
-        success_plan.sales_expected_total_quantity_usp,
-        success_plan.sales_price_cpq_gp,
-        success_plan.sales_price_cpq_eor,
-        success_plan.sales_price_cpq_hris,
-        success_plan.sales_price_cpq_ic,
-        success_plan.sales_price_cpq_shield,
-        success_plan.sales_price_cpq_peo,
-        success_plan.sales_price_cpq_usp,
+
+        {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
+        {% for field in product %}
+
+            success_plan.employees_onboarded_{{ field }},
+            success_plan.sales_expected_total_quantity_{{ field }},
+            success_plan.sales_price_cpq_{{ field }},
+            success_plan.sales_expected_first_pay_cycle_quantity_{{ field }},
+
+        {% endfor %}
+
         success_plan.days_onboarding_delay,
         success_plan.days_onboarding_completion,
 
@@ -140,6 +138,7 @@ final as (
         success_plan_status = 'Cancelled' as is_cancelled,
         success_plan.is_closed,
         success_plan.is_onboarding_delayed,
+        sf_account.is_high_potential_account,
 
         -- Timestamps
         success_plan.start_date,
@@ -150,6 +149,8 @@ final as (
         success_plan.closed_date,
         success_plan.actual_go_live_date,
         success_plan.planned_go_live_date,
+        success_plan.target_first_payment_date,
+        success_plan.expected_first_payroll_start_date,
 
         -- Timestamps
         success_plan.created_at,
@@ -174,6 +175,8 @@ final as (
             on gs_user.gs_manager_id = gs_manager.gs_user_id
         left join countries as countries
             on success_plan.success_plan_country = countries.name
+        left join sf_account as sf_account
+            on gs_company.sf_account_id = sf_account.account_id
 )
 
 select *

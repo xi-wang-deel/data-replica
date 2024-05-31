@@ -824,6 +824,26 @@ view: peo_contracts {
     sql: ${TABLE}.is_client_active ;;
   }
 
+  dimension_group: org_first_peo_contract_created_at {
+    type: time
+    group_label: "Activity details"
+    description: "Timestamp when the organization's first PEO contracted was created"
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.org_first_peo_contract_created_at ;;
+  }
+
+  dimension: is_org_first_peo_contract_created {
+    type: yesno
+    group_label: "Activity details"
+    description: "Flag indicating whether the contract was the first PEO contract (or part of the first batch of PEO contracts) created by the organization"
+    sql: ${TABLE}.is_org_first_peo_contract_created ;;
+  }
+
   dimension: peo_prospect_id {
     type: number
     sql: ${TABLE}.peo_prospect_id ;;
@@ -1100,7 +1120,7 @@ view: peo_contracts {
     description: "Date of the desire end contract"
     sql: ${TABLE}.termination_desired_contract_end_date ;;
   }
-  
+
   dimension: previous_address {
     type: string
     group_label: "Employee details"
@@ -1151,6 +1171,21 @@ view: peo_contracts {
     group_label: "Termination Updated at"
     description: "Timestamp when PEO Termination was updated"
     sql: ${TABLE}.termination_updated_at ;;
+  }
+
+  dimension_group: prism_active_date {
+    label: ""
+    type: time
+    timeframes: [
+      date,
+      month,
+      week,
+      week_of_year,
+      day_of_week
+    ]
+    group_label: "Prism active at"
+    description: "Date when the employee was synced with prism"
+    sql: ${TABLE}.prism_active_date ;;
   }
 #}
 

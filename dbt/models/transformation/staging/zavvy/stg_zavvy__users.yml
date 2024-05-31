@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: stg_zavvy__users
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This model is for staging the data from the zavvy_public.users source
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("stg_zavvy__users__user_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: sendinblue_contact_id
+        description: |
+          {{ doc("stg_zavvy__users__sendinblue_contact_id") }}
+
+      - name: user_uuid
+        description: |
+          {{ doc("stg_zavvy__users__user_uuid") }}
+
+      - name: confirmation_token
+        description: |
+          {{ doc("stg_zavvy__users__confirmation_token") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_zavvy__users__email") }}
+
+      - name: encrypted_password
+        description: |
+          {{ doc("stg_zavvy__users__encrypted_password") }}
+
+      - name: failed_attempts
+        description: |
+          {{ doc("stg_zavvy__users__failed_attempts") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_zavvy__users__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_zavvy__users__last_name") }}
+
+      - name: mailchimp_subscriber_hash
+        description: |
+          {{ doc("stg_zavvy__users__mailchimp_subscriber_hash") }}
+
+      - name: preferred_locale
+        description: |
+          {{ doc("stg_zavvy__users__preferred_locale") }}
+
+      - name: reset_password_token
+        description: |
+          {{ doc("stg_zavvy__users__reset_password_token") }}
+
+      - name: sign_in_count
+        description: |
+          {{ doc("stg_zavvy__users__sign_in_count") }}
+
+      - name: unconfirmed_email
+        description: |
+          {{ doc("stg_zavvy__users__unconfirmed_email") }}
+
+      - name: unlock_token
+        description: |
+          {{ doc("stg_zavvy__users__unlock_token") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_zavvy__users__utm_campaign") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("stg_zavvy__users__utm_content") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("stg_zavvy__users__utm_medium") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("stg_zavvy__users__utm_source") }}
+
+      - name: confirmation_sent_at
+        description: |
+          {{ doc("stg_zavvy__users__confirmation_sent_at") }}
+
+      - name: confirmed_at
+        description: |
+          {{ doc("stg_zavvy__users__confirmed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_zavvy__users__created_at") }}
+
+      - name: current_sign_in_at
+        description: |
+          {{ doc("stg_zavvy__users__current_sign_in_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_zavvy__users__deleted_at") }}
+
+      - name: last_sign_in_at
+        description: |
+          {{ doc("stg_zavvy__users__last_sign_in_at") }}
+
+      - name: locked_at
+        description: |
+          {{ doc("stg_zavvy__users__locked_at") }}
+
+      - name: remember_created_at
+        description: |
+          {{ doc("stg_zavvy__users__remember_created_at") }}
+
+      - name: reset_password_sent_at
+        description: |
+          {{ doc("stg_zavvy__users__reset_password_sent_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_zavvy__users__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_zavvy__users___fivetran_synced") }}

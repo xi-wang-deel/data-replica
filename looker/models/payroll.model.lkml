@@ -1104,6 +1104,7 @@ explore: fact_employee_payroll_taxes {
     relationship: many_to_one
     sql_on: ${fact_employee_payroll_taxes.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
 }
 
 explore: fact_prm_pcc_activity {
@@ -1223,4 +1224,10 @@ explore: fact_payroll_implement_quality_score {
     relationship: many_to_one
     sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
   }
-}
+  }
+
+explore: derived_g2n_report_item_variances {
+  label: "Employees with Variances"
+  view_label: "» Employees with Variances"
+  description: "This explore stores aggregated variances metrics by contract by month"
+  }

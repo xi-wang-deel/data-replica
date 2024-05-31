@@ -32,7 +32,7 @@ min_conversation as (
         {{ ref('int_zendesk_support_deel__tickets_base_conversation') }} as bc
         left join first_escalated_at as fe
             on bc.ticket_id = fe.ticket_id
-    where bc.role = 'agent' --and comment_sequence = 1
+    where bc.role = 'agent' and bc.is_public = true
     group by 1
 ),
 

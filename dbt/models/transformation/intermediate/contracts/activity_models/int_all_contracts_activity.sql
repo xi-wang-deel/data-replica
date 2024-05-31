@@ -1,4 +1,4 @@
---int_all_contracts_activity
+-- int_all_contracts_activity
 
 {{ config(
     materialized = 'table',
@@ -19,6 +19,19 @@ with date_base as (
     where date <= current_date()
 ),
 
+employment_terms as (
+    select
+        contract_id,
+        job_title,
+        compensation_rate,
+        annualized_compensation_estimated,
+        compensation_rate_usd,
+        annualized_compensation_estimated_usd,
+        effective_from,
+        effective_to
+    from {{ ref('int_employment_terms_scd') }}
+    where organization_id = 3536
+),
 
 contract_activation_details as (
     select
@@ -80,11 +93,20 @@ final as (
         c.business_unit,
         c.contract_type_main,
         c.contract_type_group,
+        emp_terms.job_title,
+        emp_terms.compensation_rate,
+        emp_terms.annualized_compensation_estimated,
+        emp_terms.compensation_rate_usd,
+        emp_terms.annualized_compensation_estimated_usd,
         c.activated_at,
         c.deactivated_at
     from date_base as d
         inner join contract_activation_details as c
             on d.date between date(c.custom_start_date) and date(c.custom_end_date)
+        left join employment_terms as emp_terms
+            on
+                c.contract_id = emp_terms.contract_id
+                and d.date between date(emp_terms.effective_from) and date(emp_terms.effective_to)
     where d.date <= current_date
 )
 

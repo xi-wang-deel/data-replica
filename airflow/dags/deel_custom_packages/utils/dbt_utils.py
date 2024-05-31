@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 from collections import namedtuple
 from collections.abc import Iterable
 from typing import Optional, List, Tuple, Union
@@ -12,7 +13,7 @@ from airflow.operators.bash import BashOperator
 from airflow.models.taskmixin import TaskMixin
 from airflow.models.baseoperator import BaseOperator
 from deel_custom_packages.utils.dbt_log_parser import DBTLogParser
-from deel_custom_packages.utils.aws_utils import S3Interface
+from deel_custom_packages.utils.aws_utils import S3Interface, download_file_from_s3
 
 
 DBT_HOME = Variable.get("dbt_home")
@@ -80,7 +81,7 @@ class DbtTaskGenerator(TaskMixin):
         super().__init__()
         self.dag = dag or DagContext.get_current_dag()
         self.tag = (
-            tag if isinstance(tag, Iterable) and type(tag) != str else tag.split()
+            tag if isinstance(tag, Iterable) and not isinstance(tag, str) else tag.split()
         )
         self.kwargs = kwargs
 
@@ -131,7 +132,7 @@ class DbtTaskGenerator(TaskMixin):
 
             # Set upstream nodes
             if upstream and not [up for up in upstream_nodes if up in node_names]:
-                if type(upstream) != dict:
+                if isinstance(upstream, dict):
                     upstream >> self.dbt_tasks[node.name]
                 elif isinstance(upstream.get(node.tag), Iterable):
                     [up >> self.dbt_tasks[node.name] for up in upstream.get(node.tag)]
@@ -216,3 +217,38 @@ def upload_dbt_log_to_s3(dbt_log_path: str):
     except Exception as e:
         logging.error(f"Error writing dbt.log to S3: {str(e)}")
         return False
+
+
+def get_manifest_generated_timestamp(manifest_path):
+
+    if os.path.exists(manifest_path):
+        logging.info("manifest exists, opening the file...")
+        try:
+            with open(manifest_path, 'r') as file:
+                manifest = json.load(file)
+        except json.JSONDecodeError as e:
+            logging.info(f"Error decoding JSON: {e}")
+            return None
+        except Exception as e:
+            logging.info(f"An error occurred: {e}")
+            return None
+
+        logging.info(f"The {manifest_path} file was generated at: {manifest.get('metadata', {}).get('generated_at')}")
+
+    else:
+        logging.info(f"manifest.json was not found in {manifest_path}")
+
+
+def download_latest_manifest():
+    """
+    Downloads the latest manifest from S3 to DBT_TARGET_PATH, replacing the current version if exists.
+    """
+    dbt_path = os.getenv("DBT_TARGET_PATH")
+    s3_path = "airflow/dags/dbt/target/"
+    local_path = dbt_path + "/"
+    file_name = "manifest.json"
+    local_file = local_path + file_name
+    get_manifest_generated_timestamp(local_file)
+    logging.info(f"downloading {file_name} from {s3_path} to {local_path}")
+    download_file_from_s3(s3_path=s3_path, local_path=local_path, file_name=file_name)
+    get_manifest_generated_timestamp(local_file)

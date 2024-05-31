@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: int_reconciliation_invoices
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+            
+      Description: Joins TMS reconciliations with invoices. This model has only pay-in financial transactions, it can be both incoming or outgoing.
+
+    columns:
+      - name: reconciliation_invoice_id
+        description: "Primary Key created from 'deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id'"
+        tests:
+          - unique
+          - not_null
+
+      - name: deel_platform_id
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__deel_platform_id") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__financial_account_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
+
+      - name: netsuite_journal_entry_id
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__netsuite_journal_entry_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__reconciliation_id") }}
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__deel_platform_type") }}
+
+      - name: direction
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__direction") }}
+
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("int_reconciliation_invoices__transaction_currency") }}
+
+      - name: invoice_currency
+        description: |
+          {{ doc("int_reconciliation_invoices__invoice_currency") }}
+
+      - name: transactions_fees
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__fee") }}
+
+      - name: transactions_fees_usd
+        description: |
+          {{ doc("int_reconciliation_invoices__transactions_fees_usd") }}
+
+      - name: transaction_amount
+        description: |
+          {{ doc("int_reconciliation_invoices__transaction_amount") }}
+
+      - name: transaction_usd_amount
+        description: |
+          {{ doc("int_reconciliation_invoices__transaction_usd_amount") }}
+
+      - name: invoice_payment_amount
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_amount") }}
+
+      - name: invoice_payment_amount_usd
+        description: |
+          {{ doc("base_invoices__payment_amount_usd") }}
+
+      - name: is_currency_consistent
+        description: |
+          {{ doc("int_reconciliation_invoices__is_currency_consistent") }}
+
+      - name: reconciled_at
+        description: |
+          {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}

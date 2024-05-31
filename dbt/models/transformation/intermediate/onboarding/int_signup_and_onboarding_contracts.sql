@@ -23,7 +23,7 @@ client_contracts as (
         profile.profile_type,
         int_contracts.effective_date,
         int_contracts.client_signed_at,
-        int_contracts.contractor_signed_at,
+        int_contracts.worker_signed_at as contractor_signed_at,
         int_contracts.created_at as contract_created_at,
         int_contracts.updated_at,
         int_contracts.status
@@ -40,7 +40,7 @@ contractor_contracts as (
         profile.profile_type,
         int_contracts.effective_date,
         int_contracts.client_signed_at,
-        int_contracts.contractor_signed_at,
+        int_contracts.worker_signed_at as contractor_signed_at,
         int_contracts.created_at as contract_created_at,
         int_contracts.updated_at,
         int_contracts.status
@@ -59,7 +59,7 @@ eor_contracts as (
         profile.profile_type,
         int_contracts.effective_date,
         int_contracts.client_signed_at,
-        int_contracts.contractor_signed_at,
+        int_contracts.worker_signed_at as contractor_signed_at,
         int_contracts.created_at as contract_created_at,
         int_contracts.updated_at,
         int_contracts.status

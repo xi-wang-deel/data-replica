@@ -234,8 +234,8 @@ org_churn_prediction as (
 ticket_sentiment_indicator as (
     select
         organization_id,
-        avg(ticket_sentiment) as average_ticket_sentiment
-    from {{ ref('int_zd_sentiment') }}
+        avg(ai_sentiment) as average_ticket_sentiment
+    from {{ ref('zd_tickets_org_mapping') }}
     where created_at >= current_date() - interval '3 months'
     group by 1
 ),

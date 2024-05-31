@@ -5,7 +5,6 @@ from airflow.operators.bash import BashOperator
 from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
 default_args = {
@@ -31,11 +30,4 @@ dbt_build = BashOperator(
     on_failure_callback=send_dbt_failure_alert,
 )
 
-refresh_external_tables = SnowflakeOperator(
-    dag=dag,
-    snowflake_conn_id="snowflake_load_conn",
-    task_id="refresh_external_tables",
-    sql="ALTER EXTERNAL TABLE  RAW.API.ext_invoice_summary_reports refresh;",
-)
-
-[dbt_build, refresh_external_tables]
+dbt_build

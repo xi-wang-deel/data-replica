@@ -57,3 +57,11 @@ TRUE if the date is the last day of the respective year
 {% docs fact_payroll_features_adoption__unique_key %}
 Table PK. Concat of date and feature name
 {% enddocs %}
+
+{% docs fact_payroll_features_adoption__gtm_epic %}
+GTM epic key
+{% enddocs %}
+
+{% docs fact_payroll_features_adoption__gtm_data_task %}
+GTM data task key
+{% enddocs %}

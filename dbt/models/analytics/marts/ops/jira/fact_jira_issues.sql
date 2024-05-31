@@ -571,6 +571,8 @@ final as (
         try_to_number(issues.opsf_org_id) as opsf_org_id,
         issues.gsc_weekly_score,
         issues.opsf_deel_credits_amount,
+        issues.is_case_remediated,
+        issues.if_not_remediated_explanation,
         issues.pf_times_duedate_updated,
         case
             when issues.project_key = 'OSHD' and issues.issue_type != 'Subtask' then epics_child_esca.number_of_escalated_tickets

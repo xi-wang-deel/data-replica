@@ -77,6 +77,7 @@ with final as (
 
         -- Booleans
         is_reseller_c as is_reseller,
+        high_potential_account_c as is_high_potential_account,
 
         -- Timestamps
         created_date as account_created_at,

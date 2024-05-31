@@ -1,18 +1,16 @@
 version: 2
 
 models:
-  - name: dim_deel_employees
+  - name: dim_deel_employees_hris
     description: |
       Data Owner: Elijah Evans 
-      Table of all Deel Employees
+      Table of all Deel Employees pulling from Deel HRIS system
 
     columns:
-      - name: engage_org_profile_id
+      - name: hris_profile_id
         description: "Primary key"
         tests:
-          - unique:
-              config:
-                severity: warn
+          - unique
           - not_null
 
   - name: dim_deel_profile

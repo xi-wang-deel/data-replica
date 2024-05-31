@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: int_equipment_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Equipment activity table containing info for both hofy equipments and equipments provided by the client externally. Each row is: day + id of the equipment that was active on that day
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: date
+        description: |
+          {{ doc("int_nda_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
+
+      - name: hofy_equipment_id
+        description: |
+          {{ doc("deel_public_hofy_equipment__hofy_equipment_id") }}
+
+      - name: delivered_at
+        description: |
+          {{ doc("deel_public_hofy_equipment__collection_delivered_at") }}
+
+      - name: collection_requested_at
+        description: |
+          {{ doc("deel_public_hofy_equipment__collection_requested_at") }}
+
+      - name: hofy_equipment_contract_id
+        description: |
+          {{ doc("deel_public_hofy_equipment__contract_id") }}
+
+      - name: hofy_equipment_created_at
+        description: |
+          {{ doc("deel_public_hofy_equipment__created_at") }}
+
+      - name: monthly_invoicing_start_date
+        description: |
+          {{ doc("deel_public_hofy_equipment__monthly_invoicing_start_date") }}
+
+      - name: hofy_organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
+
+      - name: provided_equipment_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__equipment_contract_id") }}
+
+      - name: provided_equipment_ended_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__ended_at") }}
+
+      - name: provided_equipment_created_at
+        description: |
+          {{ doc("stg_deel_public__equipment_usages__created_at") }}
+
+      - name: provided_equipment_contract_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__contract_id") }}
+
+      - name: provided_equipment_created_at
+        description: |
+          {{ doc("deel_public_equipment_contracts__created_at") }}
+
+      - name: provided_equipment_organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
+
+      - name: provided_equipment_type
+        description: |
+          {{ doc("deel_public_equipment_contracts__type") }}
+
+      - name: is_provided_equipment_created_or_modified
+        description: |
+          {{ doc("int_equipment_activity__is_provided_equipment_created_or_modified") }}
+
+      - name: any_equipment_id
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_id") }}
+
+      - name: any_equipment_contract_id
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_contract_id") }}
+
+      - name: any_equipment_activated_at
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_activated_at") }}
+
+      - name: any_equipment_deactivated_at
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_deactivated_at") }}
+
+      - name: any_equipment_organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}

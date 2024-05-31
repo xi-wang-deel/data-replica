@@ -54,6 +54,7 @@ transaction_history as (
     where
         true
         and profile_id > 0
+        and amount_local_currency != 0
 ),
 
 transaction_history_with_cumulative_sums as (
@@ -238,8 +239,8 @@ treasury_reconciliations as (
         sum(iff(t.direction = 'INCOMING', t.fee * t.usd_amount / t.amount, t.fee * t.usd_amount / t.amount * -1)) as usd_fee,
         sum(iff(t.direction = 'INCOMING', t.amount, t.amount * -1)) as amount,
         sum(iff(t.direction = 'INCOMING', t.fee, t.fee * -1)) as fee
-    from {{ ref('fact_treasury_reconciliations') }} as r
-        left join {{ ref('fact_treasury_transactions') }} as t
+    from {{ ref('fact_treasury_transactions') }} as t
+        left join {{ ref('fact_treasury_reconciliations') }} as r
             on r.reconciliation_id = t.reconciliation_id
     where
         r.is_reconciled = true
@@ -355,6 +356,7 @@ base_contractors_balance as (
         cb.transaction_type,
         cb.transaction_currency,
         fi.payment_method,
+        fi.amount as invoice_amount,
         fi.amount_usd as invoice_amount_usd,
         -- Numerics
         cb.amount_local_currency::number(30, 2) as amount_local_currency,
@@ -484,6 +486,7 @@ final as (
             when bc.transaction_id is not null then cb.amount_local_currency - bc.transaction_amount --payin_card
             when r.deel_platform_id is not null then cb.amount_usd - r.usd_amount --funding_transaction
             when br.transaction_id is not null then cb.amount_usd + br.revenue_usd --early payout rev
+            when cb.payment_method = 'internal' then cb.amount_local_currency - cb.invoice_amount --shield invoices
         end as amount_diff,
 
         -- Booleans
@@ -501,12 +504,15 @@ final as (
         coalesce(re.transaction_id is not null, false) as is_payout_client_refund,
         cb.is_deel_advance,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, fmp.invoice_id is not null) as is_paired_margin_model,
-        is_payout_client_refund
-        or is_payin_card
-        or is_funding_transaction
-        or cb.is_deel_advance
-        or is_paired_margin_model
-        or is_early_payout_revenue as is_paired_transaction,
+        coalesce(
+            is_payout_client_refund
+            or is_deel_shield
+            or is_payin_card
+            or is_funding_transaction
+            or cb.is_deel_advance
+            or is_paired_margin_model
+            or is_early_payout_revenue, false
+        ) as is_paired_transaction,
         abs(amount_diff) < 1 as is_amount_consistent,
 
         -- Dates

@@ -11,6 +11,7 @@ view: deel_pto_logs {
   }
   dimension: engage_ninja_pto_day_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."ENGAGE_NINJA_PTO_DAY_ID" ;;
   }
   dimension: engage_ninja_pto_request_id {

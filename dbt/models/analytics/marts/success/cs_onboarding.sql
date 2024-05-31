@@ -78,6 +78,7 @@ final as (
         gs_company_id,
         organization_id,
         sf_account_id,
+        entity_id,
         status_id,
         sf_opportunity_id,
 
@@ -88,6 +89,13 @@ final as (
         success_plan_type,
         success_plan_status,
         entity_name,
+        success_plan_url,
+        prmpim_email,
+        prm_1_email,
+        prm_2_email,
+        pim_1_email,
+        pim_2_email,
+        onboarding_journey,
         owner_email,
         owner_name,
         manager_email,
@@ -96,10 +104,18 @@ final as (
 
         -- Numbers
         sales_expected_total_quantity,
+        sales_expected_first_pay_cycle_quantity,
         employees_onboarded,
         sales_price_cpq,
         activated_contracts,
+        initial_mrr_sales,
+        initial_mrr_obm,
+        activated_contracts * sales_price_cpq as realized_mrr,
         days_onboarding_completion,
+        percent_complete,
+
+        -- Booleans
+        is_high_potential_account,
 
         -- Dates
         start_date,
@@ -110,6 +126,8 @@ final as (
         closed_date,
         actual_go_live_date,
         planned_go_live_date,
+        target_first_payment_date,
+        expected_first_payroll_start_date,
 
         -- Timestamps
         created_at,

@@ -904,6 +904,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__opsf_deel_credits_amount") }}
 
+      - name: is_case_remediated
+        description: |
+          {{ doc("int_jira_deel_issues__is_case_remediated") }}
+
+      - name: if_not_remediated_explanation
+        description: |
+          {{ doc("int_jira_deel_issues__if_not_remediated_explanation") }}
+
       - name: opsf_nps_issue_type
         description: |
           {{doc("int_jira_deel_issues__opsf_nps_issue_type") }}

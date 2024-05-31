@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: int_transactions
+    description: |
+
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: TBD
+
+      This table is for joining our transaction data to invoice and contract datasets.
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__transactions__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__transactions__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_oid") }}
+
+      - name: team_id
+        description: |
+          {{ doc("int_transactions__team_id") }}
+
+      - name: advance_id
+        description: |
+          {{ doc("stg_deel_public__transactions__advance_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_public__transactions__item_id") }}
+
+      - name: deel_card_tx_id
+        description: |
+          {{ doc("stg_deel_public__transactions__deel_card_tx_id") }}
+
+      - name: repayment_id
+        description: |
+          {{ doc("stg_deel_public__transactions__repayment_id") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__transactions__currency") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__transactions__amount") }}
+
+      - name: pending
+        description: |
+          {{ doc("stg_deel_public__transactions__pending") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__transactions__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__transactions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__transactions__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__transactions__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__transactions___fivetran_synced") }}
