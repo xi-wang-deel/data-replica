@@ -25,7 +25,7 @@ with payroll_events as ( --TODO: refactor this model to only have payroll steps 
         ps.experience_type,
         ps.is_payroll_entity_setting_active,
         ps.is_soft_gp_enabled,
-        pe.payroll_event_created_at,
+        pe.created_at as payroll_event_created_at,
         pe.cycle_start_date,
         pe.cycle_end_date,
         pe.cycle_lock_at
@@ -96,8 +96,8 @@ final as (
 
 
         -- Strings
-        payroll_events.state as cycle_state,
-        payroll_events.action_state as cycle_action_state,
+        payroll_events.cycle_state,
+        payroll_events.cycle_action_state,
         payroll_events.cycle_type,
         payroll_events.payroll_event_type,
         payroll_events.experience_type,
