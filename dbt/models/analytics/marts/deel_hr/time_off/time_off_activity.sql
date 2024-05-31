@@ -38,12 +38,13 @@ contract_types as (
 ),
 
 cross_join as (
-    select date,
-            organization_id,
-            contract_type
-    from date_base
-    cross join deel_hr_orgs
-    cross join contract_types
+    select
+        db.date,
+        dhr.organization_id,
+        ct.contract_type
+    from date_base as db
+        cross join deel_hr_orgs as dhr
+        cross join contract_types as ct
 ),
 
 orgs_with_integrations as ( -- in order to exclude all orgs who have had a time off sync in the last 3 months
@@ -63,16 +64,18 @@ final as (
         db.organization_id,
         org.company_size_segment,
         datediff(month, org.first_payment_date, current_date) as time_since_onboarding,
-        coalesce(dhru.active_count,0) as count_active_workers_on_date,
-        coalesce(count(distinct time_offs.REQUESTOR_PROFILE_ID),0) as count_requestors_on_date,
-        sum(count_requestors_on_date) over (partition by db.organization_id, db.contract_type order by db.date asc rows between 90 preceding and current row) as count_requestors_last_3_months,
-        cast(div0(count_requestors_last_3_months, count_active_workers_on_date)  as decimal(10,2)) as ratio
+        coalesce(dhru.active_count, 0) as count_active_workers_on_date,
+        coalesce(count(distinct time_offs.requestor_profile_id), 0) as count_requestors_on_date,
+        sum(count_requestors_on_date)
+            over (partition by db.organization_id, db.contract_type order by db.date asc rows between 90 preceding and current row)
+            as count_requestors_last_3_months,
+        cast(div0(count_requestors_last_3_months, count_active_workers_on_date) as decimal(10, 2)) as ratio
 
     from cross_join as db
         left join {{ ref('time_off_requests') }} as time_offs -- creating a 3 month moving window
             on
                 db.organization_id = time_offs.organization_id
-                and date_trunc(day, time_offs.CREATED_AT) = db.date
+                and date_trunc(day, time_offs.created_at) = db.date
                 and db.contract_type = time_offs.contract_type
         left join {{ ref('base_organization') }} as org
             on time_offs.organization_id = org.organization_id
