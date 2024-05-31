@@ -15,7 +15,19 @@ with final as (
         id as group_id,
 
         -- Strings
-        name as group_name,
+        replace(
+            replace(
+                replace(
+                    replace(
+                        replace(name, 'Content Manager -', 'CM -'),
+                        'Content Managers -', 'CM -'
+                    ),
+                    'Admin -', 'A -'
+                ),
+                'Help Center -', 'HC -'
+            ),
+            'Group -', 'G -'
+        ) as group_name,
 
         -- Numerics
 

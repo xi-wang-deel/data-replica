@@ -34,6 +34,7 @@ with final as (
         -- Booleans
         ispublished as is_page_published,
         isprivate as is_page_private,
+        iff(kb_deleted_at is not null, true, false) as is_page_deleted,
         preventscraping as is_page_scraping_prevented,
 
         -- Dates

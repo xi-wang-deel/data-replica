@@ -1435,6 +1435,14 @@ AI summary of the overall ticket.
 Custom Reason to request Support Fast Lane help
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__proactive_call_rejection_reason%} 
+Custom Field to explain the reason for rejecting the proactive call
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__proactive_call_rejection_reason_other%} 
+Custom Field to explain the reason for rejecting the proactive call when choosing "Other"
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__ai_sentiment_comment_count%} 
 Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. 
 {% enddocs %}

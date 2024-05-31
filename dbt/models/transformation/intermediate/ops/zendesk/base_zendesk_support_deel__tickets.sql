@@ -234,6 +234,8 @@ final as (
         tickets.vensure_issue_urgency,
         tickets.manual_long_process_category,
         tickets.reason_for_fast_lane,
+        tickets.proactive_call_rejection_reason,
+        tickets.proactive_call_rejection_reason_other,
 
         sft.sf_tier,
         sfz.sf_team_size,

@@ -44,6 +44,10 @@ models:
         description: |
           {{ doc("stg_deel_wiki__pages__is_page_published") }}
 
+      - name: is_page_deleted
+        description: |
+          {{ doc("stg_deel_wiki__pages__is_page_deleted") }}
+
       - name: is_page_scraping_prevented
         description: |
           {{ doc("stg_deel_wiki__pages__is_page_scraping_prevented") }}

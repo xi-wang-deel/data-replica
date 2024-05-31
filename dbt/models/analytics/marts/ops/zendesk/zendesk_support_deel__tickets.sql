@@ -306,6 +306,8 @@ select
     t.ai_sentiment_reasoning,
     t.ai_summary,
     t.reason_for_fast_lane,
+    t.proactive_call_rejection_reason,
+    t.proactive_call_rejection_reason_other,
     t.vensure_issue_reporter_name_and_department,
     t.vensure_escalation_topic,
     t.vensure_issue_urgency,
