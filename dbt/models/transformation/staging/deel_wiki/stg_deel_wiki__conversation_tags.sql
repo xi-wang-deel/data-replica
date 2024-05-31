@@ -61,4 +61,4 @@ final as (
 
 select * exclude (tag_json, business_lines_raw)
 from final
-where conversation_content_id not in (473100,480529) --temp fix
+where conversation_content_id not in (473100, 480529) --temp fix
