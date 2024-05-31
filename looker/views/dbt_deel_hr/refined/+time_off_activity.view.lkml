@@ -50,9 +50,16 @@ view: +time_off_activity {
 
   measure: count_organizations_with_requests_in_the_last_3_months {
     type: count_distinct
-    sql: ${organization_id} ;;
+    sql: case when ${requestors_last_3_months} > 0 then ${organization_id} end;;
     drill_fields: [organization_id]
     description: "Count of distinct organizations that had time off requests in the prior 3 months to the activity date"
+  }
+
+  measure: count_organizations_without_requests_in_the_last_3_months {
+    type: count_distinct
+    sql: case when ${requestors_last_3_months} = 0 then ${organization_id} end;;
+    drill_fields: [organization_id]
+    description: "Count of distinct organizations that did not have any time off requests in the prior 3 months to the activity date"
   }
 
   measure: count_adopted_organizations {
