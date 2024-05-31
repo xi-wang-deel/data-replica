@@ -33,7 +33,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['dim_date.date', 'ewp.payroll_event_id']) }} as unique_key,
         ewp.payroll_legal_entity_id,
         ewp.payroll_event_id,
-        le.organization_id,
+        ewp.organization_id,
 
         -- Strings
         ewp.payroll_event_type,
@@ -54,8 +54,6 @@ final as (
         inner join entities_with_payroll as ewp
             on
                 dim_date.date between ewp.cycle_start_date and ewp.cycle_end_date
-        left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on ewp.payroll_legal_entity_id = le.legal_entity_id
 )
 
 select *
