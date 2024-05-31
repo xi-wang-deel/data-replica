@@ -16,7 +16,7 @@ view: +fact_wiki_page_views {
 #{
 
   set: detail {
-    fields: [fact_wiki_pages.page_title, fact_wiki_pages.owner_group_name, fact_wiki_pages.owner_name, page_viewer_name, sum_total_user_page_views,
+    fields: [fact_wiki_pages.page_id_link, fact_wiki_pages.page_title, fact_wiki_pages.owner_group_name, fact_wiki_pages.owner_name, page_viewer_name, last_viewed_by_user_at_date, sum_total_user_page_views,
             sum_total_user_page_views_in_admin, sum_total_user_page_views_in_extension, sum_total_user_page_views_in_wiki]
   }
 
@@ -57,6 +57,26 @@ dimension: dynamic_timeframe_last_viewed_by_user {
 #---DIMENSIONS---#
 ##################
 
+  dimension: is_total_user_page_views_in_admin_more_than_0 {
+    hidden: yes
+    type: yesno
+    sql: ${total_user_page_views_in_admin} > 0 ;;
+    description: "Flags if total views in admin is higher than 0"
+  }
+
+dimension: is_total_user_page_views_in_extension_more_than_0 {
+  hidden: yes
+  type: yesno
+  sql: ${total_user_page_views_in_extension} > 0 ;;
+  description: "Flags if total views in extensions is higher than 0"
+}
+
+  dimension: is_total_user_page_views_in_wiki_more_than_0 {
+    hidden: yes
+    type: yesno
+    sql: ${total_user_page_views_in_wiki} > 0 ;;
+    description: "Flags if total views in wiki is higher than 0"
+  }
 
 ##################
 #----MEASURES----#
@@ -73,6 +93,8 @@ dimension: dynamic_timeframe_last_viewed_by_user {
     label: "Total User views in Admin"
     type: sum
     sql: ${total_user_page_views_in_admin} ;;
+    filters: [is_total_user_page_views_in_admin_more_than_0: "Yes"]
+    drill_fields: [detail*]
     description: "Total aggregated page views in admin for the user"
   }
 
@@ -80,6 +102,8 @@ dimension: dynamic_timeframe_last_viewed_by_user {
     label: "Total User views in Extension"
     type: sum
     sql: ${total_user_page_views_in_extension} ;;
+    filters: [is_total_user_page_views_in_extension_more_than_0: "Yes"]
+    drill_fields: [detail*]
     description: "Total aggregated page views in Extension for the user"
   }
 
@@ -87,6 +111,8 @@ dimension: dynamic_timeframe_last_viewed_by_user {
     label: "Total User views in Wiki"
     type: sum
     sql: ${total_user_page_views_in_wiki} ;;
+    filters: [is_total_user_page_views_in_wiki_more_than_0: "Yes"]
+    drill_fields: [detail*]
     description: "Total aggregated page views in Wiki for the user"
   }
 
@@ -94,6 +120,7 @@ dimension: dynamic_timeframe_last_viewed_by_user {
     label: "Total User views"
     type: sum
     sql: (${total_user_page_views_in_admin}+ ${total_user_page_views_in_extension} + ${total_user_page_views_in_wiki});;
+    drill_fields: [detail*]
     description: "Total aggregated page views in any format for the user"
   }
 

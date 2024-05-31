@@ -14,16 +14,17 @@ include: "../views/dbt_deel_wiki/*/*.view.lkml"
 
 #{
 
-explore: deel_wiki_pages {
-  label: "Wiki Pages (Open Deel - Knowledge Base)"
+explore: fact_wiki_pages {
+  label: "Wiki Pages (Knowledge Base)"
   description: "This Explore measures the Wiki Pages views by content and users"
-  from: fact_wiki_pages
-  view_label: "1. Pages"
+
+    from: fact_wiki_pages
+    view_label: "1. Pages"
 
   join: fact_wiki_page_views {
     view_label: "2. User Views"
     type: left_outer
-    sql_on:${deel_wiki_pages.page_id} = ${fact_wiki_page_views.page_id};;
+    sql_on:${fact_wiki_pages.page_id} = ${fact_wiki_page_views.page_id};;
     relationship: one_to_many
   }
 

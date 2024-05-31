@@ -209,6 +209,7 @@ view: fact_wiki_pages {
   }
 
   dimension_group: page_created_at {
+    label: "Created"
     type: time
     timeframes: [
       raw,
@@ -224,6 +225,7 @@ view: fact_wiki_pages {
   }
 
   dimension_group: page_deleted_at {
+    label: "Deleted"
     type: time
     timeframes: [
       raw,

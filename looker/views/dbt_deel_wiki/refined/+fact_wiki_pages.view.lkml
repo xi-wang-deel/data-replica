@@ -17,7 +17,7 @@ view: +fact_wiki_pages {
 #{
 
   set: detail {
-    fields: [page_title, owner_group_name, owner_name, total_page_views, is_page_published, is_page_private, page_updated_at_date, page_created_at_date]
+    fields: [page_id_link, page_title, owner_group_name, owner_name, total_page_views, is_page_published, is_page_private, page_updated_at_date, page_created_at_date]
   }
 
 #}
@@ -69,6 +69,16 @@ view: +fact_wiki_pages {
 #---DIMENSIONS---#
 ##################
 
+#{
+  dimension: page_id_link {
+    type: string
+    sql: ${page_id}  ;;
+    html: <a href="https://wiki.deel.network/i/{{ value }}" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "Hyperlink to Wiki Page"
+  }
+
+
+#}
 
 ##################
 #----MEASURES----#
@@ -81,10 +91,17 @@ view: +fact_wiki_pages {
     drill_fields: [detail*]
   }
 
+  measure: count_distinct {
+    type: count_distinct
+    sql: ${page_id} ;;
+    drill_fields: [detail*]
+  }
+
   measure: sum_total_page_views {
     label: "Total Page Views"
     type: sum
     sql: ${total_page_views} ;;
+    drill_fields: [detail*]
     description: "Total aggregated page views"
   }
 
