@@ -25,7 +25,16 @@ final as (
         trim(question) as question,
 
         parse_json(tag) as tag_json,
-        nullif(array_to_string(tag_json:region::array, ', '), '') as country_codes,
+        upper(
+            nullif(regexp_replace(
+                regexp_replace(
+                    regexp_replace(tag_json:region::string, '\\[|\\]', ''), /* remove square brackets */
+                    '"', ''
+                ), /* remove quotes */
+                ',', ', '
+            ), /* add a space after each comma */
+            '')
+        ) as country_codes,
         lower(
             nullif(regexp_replace(
                 regexp_replace(
