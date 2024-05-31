@@ -209,16 +209,16 @@ adoption_eor_calendar as (
 
 funding_request as (
     select
-        legal_entity_id,
+        les.legal_entity_id,
         max(les.created_at::date) as created_date
     from {{ ref('stg_deel_public__legal_entity_settings') }} as les
         left join {{ ref('dim_gp_entities') }} as gpe
             on les.legal_entity_id = gpe.payroll_legal_entity_id
     where
         1 = 1
-        and key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
-        and is_deactivated_entity = false
-        and first_regular_payroll_cycle_generated_at < current_date()
+        and les.key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
+        and gpe.is_deactivated_entity = false
+        and gpe.first_regular_payroll_cycle_generated_at < current_date()
     group by 1
 ),
 
@@ -233,10 +233,10 @@ sum_funding_request as (
 cum_sum_funding_request as (
     select distinct
         dim_date.date,
-        count_entities,
-        sum(count_entities) over (order by dim_date.date) as cum_sum
+        fr.count_entities,
+        sum(fr.count_entities) over (order by dim_date.date) as cum_sum
     from dim_date
-        left join sum_funding_request on dim_date.date = sum_funding_request.created_date
+        left join sum_funding_request fr on dim_date.date = fr.created_date
 ),
 
 adoption_funding_request as (
