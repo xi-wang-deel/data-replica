@@ -34,6 +34,11 @@ with tickets as (
     from {{ ref('stg_zendesk_support_deel__tickets') }}
 ),
 
+business_unit_zendesk_mapping as (
+    select *
+    from {{ ref('business_unit_zendesk_mapping') }}
+),
+
 tickets_tags as (
     select *
     from {{ ref('stg_zendesk_support_deel__tickets_tag') }}
@@ -195,6 +200,7 @@ final as (
         tickets.csat_additional_feedback,
         tickets.custom_domain,
         tickets.custom_product_team,
+        coalesce(buzm.business_unit, 'no_business_unit_attributed') as business_unit, -- used for core modeling
         tickets.internal_help_reason,
         tickets.why_sla_missed,
         tickets.how_easy_difficult_was_this_to_handle,
@@ -284,6 +290,8 @@ final as (
             on tickets.ticket_id = all_tags.ticket_id
         left join ticket_form
             on tickets.ticket_form_id = ticket_form.form_id
+        left join business_unit_zendesk_mapping as buzm
+            on tickets.custom_product_team = buzm.custom_product_team
     -- removes duplicates due to sunshine error --noqa
     where contains(all_tags.all_tags_aggregated, 'sunshine_error1201') = false --noqa
 
