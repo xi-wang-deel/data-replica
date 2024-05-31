@@ -246,6 +246,24 @@
         group by all
 
     ),
+
+    gp_pending_deactivation as (
+        select
+            organization_id,
+            (organization_id || replace(gp_hard_churn_date,'-'))::int as tech_id,
+            gp_hard_churn_date,
+            payroll_legal_entity_id,
+            legal_entity_name,
+            is_gp_hard_churn,
+            is_payroll_entity_setting_active
+        from {{ ref('dim_gp_entities') }}
+        where
+            is_gp_hard_churn = true -- GP entity that hasn't approved their payroll for two consecutive months or is deactivated
+            and is_payroll_entity_setting_active = true -- GP entity not deactivated
+            and organization_id not in (64628, 66092, 61108)
+            and has_embedded_payroll_enabled = false
+            and is_soft_gp_enabled = false
+    ),
     -----------------------
     -----------------------
 
@@ -732,6 +750,25 @@
                 'Event Date', event_date
             ) as meta_data
         from gp_document_download
+
+        union all
+
+        select
+            'GP Pending Deactivation' as event,
+            current_timestamp as timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
+            object_construct(
+                'Payroll Legal Entity Id', payroll_legal_entity_id,
+                'Legal Entity Name', legal_entity_name,
+                'Is GP Hard Churn', is_gp_hard_churn,
+                'Is Payroll Entity Setting Active', is_payroll_entity_setting_active,
+                'GP Hard Churn Date', gp_hard_churn_date
+            ) as meta_data
+        from gp_pending_deactivation
 
     )
 
