@@ -31,9 +31,9 @@ select
     c.user_category,
     c.channel,
     c.worker_type,
-    NULL AS items_in_interest, --temp fix
-    NULL AS business_lines,    --temp fix
-    NULL AS country_codes,     --temp fix
+    null as items_in_interest, --temp fix
+    null as business_lines,    --temp fix
+    null as country_codes,     --temp fix
 
     -- Numerics
     cc.feedback_score,
@@ -49,7 +49,7 @@ select
     cc.is_answered,
     cc.is_advanced,
     cc.is_cached,
-    FALSE as is_tagged,        --temp fix
+    false as is_tagged,        --temp fix
 
     -- Dates
     -- Timestamps
