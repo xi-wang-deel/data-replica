@@ -2,8 +2,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
-    tags = ['daily'],
-    enabled = false
+    tags = ['daily']
 ) }}
 
 -- Initial data pulls
