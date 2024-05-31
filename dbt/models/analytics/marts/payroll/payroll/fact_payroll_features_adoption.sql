@@ -289,7 +289,7 @@ union_all_features as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['date', 'adoption_metric_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['date', 'gtm_epic', 'adoption_metric_name']) }} as unique_key,
 
         -- Strings
         feature_name,
