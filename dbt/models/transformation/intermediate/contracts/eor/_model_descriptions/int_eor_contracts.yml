@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_eor_contracts
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team 
+
+      Slack Channel ID: C05C6K760TA
+
+      Intermediate model consolidating "base" data on EOR Contracts
+
+    columns:
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public_eor_contracts__eor_contract_id") }}
+        tests:
+          - unique
+          - not_null

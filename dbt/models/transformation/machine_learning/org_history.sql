@@ -606,69 +606,57 @@ active_integrations_metrics as (
 
 accounting_integrations_synced as (
     select
-        te.organization_id,
+        oma.organization_id,
         oma.analysed_month,
-        count(distinct acci.type) as total_synced_integrations,
-        count(*) as total_synced_contractors
+        count(distinct syncs.integration_name) as total_synced_integrations,
+        count(distinct syncs.integration_id) as total_synced_contractors
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_team') }} as te
-            on oma.organization_id = te.organization_id
-        left join {{ ref('stg_deel_accounting__vendors') }} as accv
-            on accv.team_id = te.team_id::varchar
-        left join {{ ref('stg_deel_accounting__integrations') }} as acci
-            on
-                accv.accounting_integration_id = acci.integration_id
-                and acci.status != 'failed'
-    where acci.created_at < oma.analysed_month
+        left join {{ ref('int_accounting_integration_syncs') }} as syncs
+            on oma.organization_id = syncs.organization_id
+    where
+        syncs.sync_created_at < oma.analysed_month
+        and syncs.sync_item in ('vendor', 'eor_vendor')
+        and syncs.is_synced = true
     group by 1, 2
 ),
 
 hr_integrations_synced as (
     select
-        te.organization_id,
+        oma.organization_id,
         oma.analysed_month,
-        count(distinct hri.type) as total_synced_integrations,
-        count(*) as total_synced_contractors
+        count(distinct syncs.integration_name) as total_synced_integrations,
+        count(distinct syncs.integration_id) as total_synced_contractors
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_team') }} as te
-            on oma.organization_id = te.organization_id
-        left join {{ ref('stg_deel_hr__employee_mappings') }} as hrem
-            on hrem.team_id = te.team_id::varchar
-        left join {{ ref('int_hr_integrations') }} as hri
-            on
-                hrem.hr_integration_id = hri.integration_id
-                and hri.status != 'failed'
-    where hri.created_at < oma.analysed_month
+        left join {{ ref('int_integration_syncs') }} as syncs
+            on oma.organization_id = syncs.organization_id
+    where
+        syncs.sync_created_at < oma.analysed_month
+        and syncs.sync_item in ('employee', 'person')
+        and syncs.is_synced = true
     group by 1, 2
 ),
 
 support_tickets as (
     select
-        t.ticket_id,
+        m.ticket_id,
         m.organization_id,
-        t.created_at,
-        s.ticket_sentiment as sentiment,
+        m.created_at,
+        m.ai_sentiment as sentiment,
         sr.l1_csat_score,
-        t.count_requester_wait_time,
-        t.last_chat_load_root_cause,
-        sum(case when co.comment_author_role = 'Requester' then 1 else 0 end) as count_user_comments,
-        sum(case when ch.actor_type = 'end-user' then 1 else 0 end) as count_user_chat_messages
+        t.custom_root_cause_support as last_chat_load_root_cause,
+        count(case when sla.metric = 'requester_wait_time' then sla.ticket_id end) as count_requester_wait_time
     from
         {{ ref('zd_tickets_org_mapping') }} as m
-        left join {{ ref('zendesk_support_deel__tickets') }} as t
+        left join {{ ref('base_zendesk_support_deel__tickets') }} as t
             on m.ticket_id = t.ticket_id
-        left join {{ ref('zendesk_support_deel__satisfaction_rating') }} as sr
-            on m.ticket_id = sr.ticket_id
-        left join {{ ref('zendesk_support_deel__tickets_comments') }} as co
-            on t.ticket_id = co.ticket_id
-        left join {{ ref('stg_api_zendesk_support_deel__ticket_audit_event_history') }} as ch
-            on t.ticket_id = ch.ticket_id
-        left join {{ ref('zendesk_support_deel__groups') }} as g
+        left join {{ ref('stg_zendesk_support_deel__groups') }} as g
             on t.group_id = g.group_id
-        left join {{ ref('stg_machine_learning_analytics_deel__zd_sentiment') }} as s
-            on t.ticket_id = s.ticket_id
+        left join {{ ref('int_zendesk_support_deel__slas') }} as sla
+            on t.ticket_id = sla.ticket_id
+        left join {{ ref('zendesk_support_deel__satisfaction_rating') }} as sr --to be replaced in the future for zowie staging file
+            on m.ticket_id = sr.ticket_id
     where
         t.status != 'deleted'
         --- the following filters out anything that's not a user-created ticket
@@ -676,11 +664,11 @@ support_tickets as (
         and (t.form_name != 'Support Internal requests' or t.form_name is null)
         and g.group_category = 'L1 Support'
         --- the following filters out noise (spam and duplicates)
-        and t.last_chat_load_root_cause is not null
-        and t.last_chat_load_root_cause not like '%other__internal_email'
-        and t.last_chat_load_root_cause not like '%other__random/spam__random/spam'
-        and t.last_chat_load_root_cause not like '%other__duplicate_conversation__duplicate_conversation'
-    group by 1, 2, 3, 4, 5, 6, 7
+        and t.custom_root_cause_support is not null
+        and t.custom_root_cause_support not like '%other__internal_email'
+        and t.custom_root_cause_support not like '%other__random/spam__random/spam'
+        and t.custom_root_cause_support not like '%other__duplicate_conversation__duplicate_conversation'
+    group by 1, 2, 3, 4, 5, 6
 ),
 
 support_tickets_metrics as (

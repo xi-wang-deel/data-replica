@@ -180,6 +180,10 @@ Previous address of contract
 Timestamp when address was updated to its current value
 {% enddocs %}
 
+{% docs deel_peo_contracts__prism_active_date %}
+Date when the employee was synced with prism
+{% enddocs %}
+
 #stg_deel_peo__peo_clients
 
 {% docs deel_peo_clients__id %}

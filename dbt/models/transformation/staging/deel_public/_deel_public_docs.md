@@ -9006,3 +9006,113 @@ Raw JSON field that lists the rejection reasons linked to the document validatio
 {% docs stg_deel_public__compliance_docs_validation_logs__verification_response %}
 Raw variant field that contains all details of the validation
 {% enddocs %}
+
+# stg_deel_public__hris_teams
+
+{% docs stg_deel_public__hris_teams__external_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__hris_org_structure_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__hris_team_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__parent_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__hris_team_name %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__created_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__updated_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams___fivetran_synced %}
+""
+{% enddocs %}
+
+# stg_deel_public__hris_positions
+
+{% docs stg_deel_public__hris_positions__hris_position_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__hris_profile_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__hris_team_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__role_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__is_supportive %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__created_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__updated_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions___fivetran_synced %}
+""
+{% enddocs %}
+
+# stg_deel_public__hris_org_structures
+
+{% docs stg_deel_public__hris_org_structures__external_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__hris_org_structure_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__organization_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__are_roles_enabled %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__is_multiselect %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__org_structure_name %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__org_structure_type %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__created_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__updated_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures___fivetran_synced %}
+""
+{% enddocs %}

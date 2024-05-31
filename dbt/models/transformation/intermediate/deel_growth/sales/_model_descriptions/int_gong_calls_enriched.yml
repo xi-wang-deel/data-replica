@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_gong_calls_enriched
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      DEV Owner: N/A
+
+      Model Description: This model enriches the gong call data with conversation object and tracker information. Objects associate the call with an opportunity or account. The tracker information is tied to keyword utilized during the gong call.
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null

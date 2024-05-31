@@ -24,7 +24,7 @@ models:
 
       - name: deel_region
         description: |
-          {{ doc("dim_country__deel_region") }}
+          {{ doc("int_country__deel_region") }}
 
       - name: name
         description: |

@@ -169,6 +169,15 @@
         group by 1
     ),
 
+    --------- Import further CTEs ---------
+
+    golden_deel_points as (
+        select
+            organization_id,
+            total_points as golden_deel_total_points
+        from {{ ref('int_golden_deel') }}
+
+    ),
     -----------------------
     -----------------------
 
@@ -200,6 +209,7 @@
             o.count_gp_entities_submission_milestone_overdue,
             o.count_gp_entities_approval_milestone_overdue,
             o.count_gp_entities_payment_receipt_milestone_overdue,
+            gd.golden_deel_total_points,
 
             -- Contracts
             o.count_total_contracts_active as count_contracts_active_total,
@@ -295,6 +305,8 @@
                 on o.organization_id = lsmac.organization_id
             left join current_payg_no_work_submitted as nws
                 on o.organization_id = nws.organization_id
+            left join golden_deel_points as gd
+                on o.organization_id = gd.organization_id
     )
 
     select *

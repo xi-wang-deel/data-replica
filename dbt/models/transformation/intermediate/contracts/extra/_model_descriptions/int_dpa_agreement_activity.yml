@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: int_dpa_agreement_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      DPA agreement activity table. Each row is: day + id of the DPA that was active on that day
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_nda_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
+
+      - name: dpa_agreement_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__dpa_agreement_id") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_dpa_activity__activated_at") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__contract_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_dpa_agreements__created_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}

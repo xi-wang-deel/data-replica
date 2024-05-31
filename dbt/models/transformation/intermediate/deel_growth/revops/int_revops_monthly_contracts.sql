@@ -10,7 +10,7 @@ with contract_flags as (
     select
         contract_id,
         has_benefits,
-        has_work_visa,
+        eor_has_work_visa as has_work_visa,
         has_mobility_management_fee_subscription,
         is_premium,
         is_shielded,

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__groups
+    description: |
+      Data Owner: Analytics Engineering Team
+
+
+      This model is the staging layer for wiki groups details.
+
+    columns:
+      - name: group_id
+        description: |
+          {{ doc("stg_deel_wiki__groups__group_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: group_name
+        description: |
+          {{ doc("stg_deel_wiki__groups__group_name") }}
+
+      - name: group_page_rules
+        description: |
+          {{ doc("stg_deel_wiki__groups__group_page_rules") }}
+
+      - name: group_permissions
+        description: |
+          {{ doc("stg_deel_wiki__groups__group_permissions") }}
+
+      - name: group_created_at
+        description: |
+          {{ doc("stg_deel_wiki__groups__group_created_at") }}
+
+      - name: group_updated_at
+        description: |
+          {{ doc("stg_deel_wiki__groups__group_updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_wiki__groups___fivetran_synced") }}
+

@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__conversation_tags
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+      Dev Owner: Marco Mong, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      Model Description: This table stores tags of the conversation contents on Deel AI.
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: conversation_content_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_content_id") }}
+
+      - name: question
+        description: |
+          {{ doc("deel_wiki_conversation_content__question") }}
+
+      - name: country_codes
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__country_codes") }}
+
+      - name: items_in_interest
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__items_in_interest") }}
+
+      - name: business_lines
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__business_lines") }}
+
+      - name: is_tagged
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__is_tagged") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+

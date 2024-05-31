@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: dim_wiki_users
+    description: |
+      Data Owner: Analytics Engineering Team
+
+
+      Model Description: This model is the mart layer for wiki users details.
+
+    columns:
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_wiki__users__user_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_email
+        description: |
+          {{ doc("stg_deel_wiki__users__user_email") }}
+
+      - name: user_name
+        description: |
+          {{ doc("stg_deel_wiki__users__user_name") }}
+
+      - name: user_created_at
+        description: |
+          {{ doc("stg_deel_wiki__users__user_created_at") }}
+
+      - name: user_last_login_at
+        description: |
+          {{ doc("stg_deel_wiki__users__user_last_login_at") }}
+
+      - name: user_updated_at
+        description: |
+          {{ doc("stg_deel_wiki__users__user_updated_at") }}
+
+      - name: user_department
+        description: |
+          {{ doc("int_deel_engage_deel_org_chart_daily__department") }}
+
+      - name: user_direct_manager_email
+        description: |
+          {{ doc("int_deel_engage_deel_org_chart_daily__deel_work_email") }}
+
+      - name: user_direct_manager_name
+        description: |
+          {{ doc("int_deel_engage_deel_org_chart_daily__name") }}

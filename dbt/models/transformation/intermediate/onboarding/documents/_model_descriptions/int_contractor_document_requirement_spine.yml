@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_contractor_document_requirement_spine
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+
+      DEV Owner: TBD
+
+      Model Description: This model is for storing a contractor compliance document requirement spine for every contractor profile_id.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_contractor_document_requirement_spine__unique_key") }}
+        tests:
+          - unique
+          - not_null

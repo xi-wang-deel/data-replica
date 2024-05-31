@@ -25,6 +25,33 @@ view: +zendesk_support_deel__events_history {
     fields: [tickets.ticket_link, ticket_id, agent.name, event_started_at_time, event_ended_at_time, avg_hs_to_handle, response_at_time, avg_hs_to_response]
   }
 
+  set: cx_response_detail {
+    fields: [
+      tickets.ticket_link,
+      event_started_at_time,
+      event_assigned_agent_id,
+      agent.name,
+      cx_ticket_status,
+      response_at_time,
+      event_ended_at_time,
+      response_time_in_minutes,
+      action_time_in_minutes
+    ]
+  }
+
+#}
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+
+  parameter: date_selector {
+    type: date_time
+    description: "Use this field to select a date to filter results by."
+  }
+
 #}
 
 ##################
@@ -32,6 +59,46 @@ view: +zendesk_support_deel__events_history {
 ##################
 
 #{
+
+  dimension_group: event_action_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: coalesce(${response_at_raw}, ${event_ended_at_raw}) ;;
+    description: "If there was a response, then response_at time, otherwise event_ended_at time"
+  }
+
+  dimension: action_time_in_seconds {
+    group_label: "Action Time"
+    group_item_label: "Seconds"
+    type: number
+    sql: coalesce(${response_time_in_seconds}, ${event_duration_in_seconds}) ;;
+    description: "Seconds from beginning of the event until the next thing happened (response or event ended at)"
+  }
+
+  dimension: action_time_in_minutes {
+    group_label: "Action Time"
+    group_item_label: "Minutes"
+    type: number
+    value_format_name: duration_minutes
+    sql: ${action_time_in_seconds}/ 60.0 ;;
+    description: "Minutes between event started & first action (response or event ended)"
+  }
+
+  dimension: action_time_in_hours {
+    group_label: "Action Time"
+    group_item_label: "Hours"
+    type: number
+    value_format_name: duration_hours
+    sql: ${action_time_in_seconds}/ 3600.0 ;;
+    description: "Hours between event started & first action (response or event ended)"
+  }
 
   dimension: is_responded_to {
     type: yesno
@@ -75,8 +142,8 @@ view: +zendesk_support_deel__events_history {
     description: "Days between event started & event ended"
   }
 
-  dimension: response_duration_in_minutes_formatted {
-    group_label: "Response Duration"
+  dimension: response_time_in_minutes_formatted {
+    group_label: "Response Time"
     group_item_label: "HH:MM:SS"
     type: number
     value_format: "[hh]:mm:ss"
@@ -84,8 +151,8 @@ view: +zendesk_support_deel__events_history {
     description: "Time between event started & response time formatted like HH:MM:SS"
   }
 
-  dimension: response_duration_in_minutes {
-    group_label: "Response Duration"
+  dimension: response_time_in_minutes {
+    group_label: "Response Time"
     group_item_label: "Minutes"
     type: number
     value_format_name: decimal_0
@@ -93,8 +160,8 @@ view: +zendesk_support_deel__events_history {
     description: "Minutes between event started & response time"
   }
 
-  dimension: response_duration_in_hours {
-    group_label: "Response Duration"
+  dimension: response_time_in_hours {
+    group_label: "Response Time"
     group_item_label: "Hours"
     type: number
     value_format_name: duration_hours
@@ -102,8 +169,8 @@ view: +zendesk_support_deel__events_history {
     description: "Hours between event started & response time"
   }
 
-  dimension: response_duration_in_days {
-    group_label: "Response Duration"
+  dimension: response_time_in_days {
+    group_label: "Response Time"
     group_item_label: "Days"
     type: number
     value_format_name: decimal_1
@@ -117,7 +184,7 @@ view: +zendesk_support_deel__events_history {
               when ${event_starting_value_name} = 'first_opened' then 'New'
               when ${is_cx_volume} = true and coalesce(${author_role},'end-user') = 'end_user' then 'Reopened - end_user'
               when ${is_cx_volume} = true and ${author_role} = 'agent' then 'Reopened - agent'
-              when ${is_cx_volume} = 'reopened' and ${author_role} = 'jira' then 'Reopened - jira'
+              when ${is_cx_volume} = true and ${author_role} in ('384010408438', '384005931138', '4957301690897', '9663047298449') then 'Reopened - jira'
           end;;
     description: "Custom Logic to consider a ticket interaction in CX volumne only when is new or reopened. Other statuses combinations are not taken into account - Owner: Yoav Le Ran"
     group_label: "CX dimensions"
@@ -137,6 +204,36 @@ view: +zendesk_support_deel__events_history {
     group_label: "CX dimensions"
   }
 
+  dimension: is_cx_volume_rt_higher_2m {
+    hidden: yes
+    type: yesno
+    sql: ${is_cx_volume} = true and (${action_time_in_minutes}>2) ;;
+    description: "True if response time for CX Interaction is higher than 2 minutes"
+  }
+
+  dimension: is_cx_volume_rt_higher_8hs {
+    hidden: yes
+    type: yesno
+    sql: ${is_cx_volume} = true and (${action_time_in_hours}>8) ;;
+    description: "True if response time for CX Interaction is higher than 8 hours"
+  }
+
+  dimension: is_cx_volume_rt_higher_24hs {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${is_cx_volume} = true and (${action_time_in_hours}>24)  ;;
+    description: "True if response time for a reopened CX Interaction is higher than 24 hours"
+  }
+
+  dimension: cx_ticket_status {
+    group_label: "CX dimensions"
+    type: string
+    sql: case
+          when ${is_cx_new_volume} then 'new'
+          when ${is_cx_reopened_volume} then 'reopened'
+        end ;;
+    description: "Replicating previous ticket status logic. 'New' if the ticket was only just opened, otherwise 'reopened'"
+  }
 #}
 
 ##################
@@ -146,7 +243,6 @@ view: +zendesk_support_deel__events_history {
 #{
 
   measure: count {
-    hidden: yes
     type: count
     drill_fields: [detail*]
   }
@@ -217,6 +313,36 @@ view: +zendesk_support_deel__events_history {
     description: "Count tickets considered as reopened in an CX Interaction"
   }
 
+  measure: count_new_tickets_rt_breach_higher_2m {
+    type: count_distinct
+    label: "Count New Tickets Breach RT in Chats (More than 2m) "
+    group_label: "CX measures"
+    filters:  [is_cx_volume_rt_higher_2m: "Yes", is_cx_new_volume: "Yes"]
+    sql: ${ticket_id} ;;
+    drill_fields: [cx_response_detail*]
+    description: "Count new tickets where response time for CX Interaction is higher than 2 minutes"
+  }
+
+  measure: count_new_tickets_rt_breach_higher_8hs {
+    type: count_distinct
+    label: "Count new Tickets Breach RT in Emails (More than 8hs) "
+    group_label: "CX measures"
+    filters:  [is_cx_volume_rt_higher_8hs: "Yes", is_cx_new_volume: "Yes"]
+    sql: ${ticket_id} ;;
+    drill_fields: [cx_response_detail*]
+    description: "Count new tickets where response time for CX Interaction is higher than 8 hours"
+  }
+
+  measure: count_reopened_tickets_rt_breach_higher_24hs {
+    type: count_distinct
+    label: "Count Reopened Tickets Breach RT in Emails (More than 24hs) "
+    group_label: "CX measures"
+    filters:  [is_cx_volume_rt_higher_24hs: "Yes", is_cx_reopened_volume: "Yes"]
+    sql: ${ticket_id} ;;
+    drill_fields: [cx_response_detail*]
+    description: "Count reopened tickets where response time for CX Interaction is higher than 24 hours"
+  }
+
   measure: avg_hs_to_handle {
     type: average
     group_label: "Handling Metrics (only for 'handling' events)"
@@ -233,23 +359,21 @@ view: +zendesk_support_deel__events_history {
   }
 
   measure: median_hs_to_handle {
-    type: median
+    type: number
     group_label: "Handling Metrics (only for 'handling' events)"
     label: "Median hs to Handle"
-    sql: ${event_duration_in_hours};;
+    sql: median(case when event_category = 'handling' then ${event_duration_in_hours} end);;
     drill_fields: [detail*]
-    filters: [event_category: "handling"]
     description: "Median Hours between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)"
     value_format_name: duration_hours
   }
-
 
   measure: avg_hs_to_response {
     type: average
     value_format: "[hh]:mm:ss"
     group_label: "Time to Response [hs]"
     label: "Average hs to Reponse"
-    sql: ${response_duration_in_minutes};;
+    sql: ${response_time_in_minutes};;
     drill_fields: [detail*]
     tags: ["Relevant KPI", "Time Processing"]
     description: "Average Hours between ticket handling started(Status Open/Assigment) & Response
@@ -263,9 +387,207 @@ view: +zendesk_support_deel__events_history {
     value_format: "[hh]:mm:ss"
     group_label: "Time to Response [hs]"
     label: "Median hs to Reponse"
-    sql: median(${response_duration_in_minutes});;
+    sql: median(${response_time_in_minutes});;
     drill_fields: [detail*]
     description: "Median Hours between ticket handling started(Status Open/Assigment) & Response"
+  }
+
+  measure: avg_minutes_to_handle {
+    type: average
+    group_label: "Handling Metrics (only for 'handling' events)"
+    label: "Average minutes to Handle"
+    sql: ${event_duration_in_minutes};;
+    drill_fields: [detail*]
+    tags: ["Relevant KPI"]
+    description: "Average minutes between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)
+    Calculates the time duration between:
+    A) Moment an agent is assigned or the ticket reopens
+    B) Until the ticket's status is changed or ticket is reassigned"
+    filters: [event_category: "handling"]
+    value_format_name: duration_minutes
+  }
+
+  measure: median_minutes_to_handle {
+    type: number
+    group_label: "Handling Metrics (only for 'handling' events)"
+    label: "Median minutes to Handle"
+    sql: median(case when event_category = 'handling' then ${event_duration_in_minutes} end);;
+    drill_fields: [detail*]
+    description: "Median minutes between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)"
+    value_format_name: duration_minutes
+  }
+
+  measure: avg_minutes_to_action {
+    type: average
+    group_label: "Action Time Metrics"
+    label: "Average minutes to Action"
+    sql: ${action_time_in_minutes};;
+    drill_fields: [detail*]
+    tags: ["Relevant KPI"]
+    description: "Average minutes between ticket handling started(Status Open/Assigment) & first action occurred (handling ended OR agent response)
+    Calculates the time duration between:
+    A) Moment an agent is assigned or the ticket reopens
+    B) Until the agent response, ticket's status is changed or ticket is reassigned"
+    filters: [event_category: "handling"]
+    value_format_name: duration_minutes
+  }
+
+  measure: median_minutes_to_action {
+    type: number # had to make this a number due to symmetric aggregate issues
+    group_label: "Action Time Metrics"
+    label: "Median minutes to Action"
+    sql: median(case when event_category = 'handling' then ${action_time_in_minutes} end);;
+    drill_fields: [detail*]
+    description: "Median minutes between ticket handling started(Status Open/Assigment) & first action occurred (handling ended OR agent response)"
+    value_format_name: duration_minutes
+  }
+
+  measure: pct_new_tickets_breach_frt_higher_2m {
+    type: number
+    label: "% New Tickets Breach FRT in Chats Over New+Reopens (More than 2m) "
+    group_label: "CX measures"
+    value_format_name: percent_2
+    sql: ${count_new_tickets_rt_breach_higher_2m}/nullif(${count_cx_volume},0);;
+    drill_fields: [cx_response_detail*]
+    description: "Percentage of new tickets where response time for CX Interaction is higher than 2 minutes"
+  }
+
+  measure: pct_new_tickets_breach_frt_higher_8hs {
+    type: number
+    label: "% New Tickets Breach FRT in Emails Over New+Reopens (More than 8hs) "
+    group_label: "CX measures"
+    value_format_name: percent_2
+    sql: ${count_new_tickets_rt_breach_higher_8hs}/nullif(${count_cx_volume},0);;
+    drill_fields: [cx_response_detail*]
+    description: "Percentage of new tickets where response time for CX Interaction is higher than 8 hours over total volume"
+  }
+
+  measure: count_distinct_event_dates {
+    type: count_distinct
+    label: "Count Distinct Event Start Dates"
+    group_label: "CX measures"
+    sql: ${event_started_at_date} ;;
+    drill_fields: [cx_response_detail*]
+    description: "Count distinct dates for the cases filtered"
+  }
+
+  measure: count_distinct_agents {
+    label: "Count Distinct Agents"
+    type: count_distinct
+    sql: ${author_user_id} ;;
+    filters: {
+      field: author_role
+      value: "agent"
+    }
+    drill_fields: [tickets.ticket_detail*]
+    description: "Count distinct cases where user role is agent"
+  }
+
+  measure: count_distinct_assigned_agents {
+    label: "Count Distinct Assigned Agents"
+    type: count_distinct
+    sql: ${event_assigned_agent_id} ;;
+    drill_fields: [ticket_id , agent.name]
+    description: "Count distinct assigned agents"
+  }
+
+  dimension: is_updated_following_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${event_started_at_raw} is not null
+            and ${event_started_at_raw} between date_trunc('day', {% parameter date_selector %})
+            and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
+            then 'true'
+            else 'false'
+          end;;
+    description: "Custom Filter to capture tickets that were updated in the following 7 days of the 'updated' date selected"
+  }
+
+  dimension: is_updated_last_14_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${event_started_at_raw} is not null
+            and ${event_started_at_raw} between date_trunc('day', {% parameter date_selector %}) - interval '13 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+    description: "Custom Filter to capture tickets that were updated in the following 14 days of the 'updated' date selected"
+  }
+
+  dimension: is_updated_last_7_weeks {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${event_started_at_raw} is not null
+            and ${event_started_at_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
+            else 'false'
+          end;;
+    description: "Custom Filter to capture tickets that were updated in the last 7 weeks of the 'updated' date selected"
+  }
+
+  dimension: is_updated_last_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+            when ${event_started_at_raw} is not null
+              and ${event_started_at_raw} between date_trunc('day', {% parameter date_selector %}) - interval '6 day'
+              and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+              else 'false'
+            end;;
+    description: "Custom Filter to capture tickets that were updated in the last 7 days of the 'updated' date selected"
+  }
+
+
+  dimension: is_cx_updated_last_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+            when ${event_started_at_raw} is not null and ${is_cx_volume} = true
+              and ${event_started_at_raw} between date_trunc('day', {% parameter date_selector %}) - interval '6 day'
+              and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+              else 'false'
+            end;;
+    description: "Custom Filter to capture tickets that are considered CX volume in the last 7 days of the 'updated' date selected"
+  }
+
+  dimension: is_cx_updated_following_7_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${event_started_at_raw} is not null and ${is_cx_volume} = true
+            and ${event_started_at_raw} between date_trunc('day', {% parameter date_selector %})
+            and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
+            then 'true'
+            else 'false'
+          end;;
+    description: "Custom Filter to capture tickets that are considered CX volume in the following 7 days of the 'updated' date selected"
+  }
+
+  dimension: is_cx_updated_last_14_days {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${event_started_at_raw} is not null and ${is_cx_volume} = true
+            and ${event_started_at_raw} between date_trunc('day', {% parameter date_selector %}) - interval '13 day'
+            and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
+            else 'false'
+          end;;
+    description: "Custom Filter to capture tickets that are considered CX volume in the last 14 days of the 'updated' date selected"
+  }
+
+  dimension: is_cx_updated_last_7_weeks {
+    type: yesno
+    group_label: "CX report filters"
+    sql: case
+          when ${event_started_at_raw} is not null and ${is_cx_volume} = true
+            and ${event_started_at_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+            and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
+            else 'false'
+          end;;
+    description: "Custom Filter to capture tickets that are considered CX volume in the last 7 weeks of the 'updated' date selected"
   }
 
 #}

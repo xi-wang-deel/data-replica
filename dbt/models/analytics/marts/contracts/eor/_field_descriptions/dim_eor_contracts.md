@@ -1945,3 +1945,19 @@ Timestamp when the contract's organization created its first EOR contract.
 {% docs dim_eor_contracts__is_org_first_eor_contract_created %}
 Flag indicating if the contract is its organization's first EOR contract created.
 {% enddocs %}
+
+{% docs dim_eor_contracts__contract_tags %}
+Tags existing at contract-level
+{% enddocs %}
+
+{% docs dim_eor_contracts__profile_tags %}
+Tags existing at the contract's profile-level
+{% enddocs %}
+
+{% docs dim_eor_contracts__organization_tags %}
+Tags existing at the contract's organization-level
+{% enddocs %}
+
+{% docs dim_eor_contracts__all_tags %}
+All tags existing at either contract-level, profile-level, or organization-level
+{% enddocs %}

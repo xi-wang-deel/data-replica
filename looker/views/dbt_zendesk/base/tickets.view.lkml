@@ -2903,6 +2903,22 @@ view: tickets{
     description: "Is true if a call was registered for this ticket"
   }
 
+  dimension: agent_comments_list {
+    label: "Agent Comments Aggregated"
+    group_label: "Tickets Comments filter"
+    type: string
+    sql: ${TABLE}.agent_comments_list ;;
+    description: "List of all comments left on the ticket by an agent. Should only be used with 'contains' filter."
+  }
+
+  dimension: end_user_comments_list {
+    label: "End User Comments Aggregated"
+    group_label: "Tickets Comments filter"
+    type: string
+    sql: ${TABLE}.end_user_comments_list ;;
+    description: "List of all comments left on the ticket by an end user. Should only be used with 'contains' filter."
+  }
+
 #}
 
 }

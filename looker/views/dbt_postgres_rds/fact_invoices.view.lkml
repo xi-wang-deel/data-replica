@@ -839,7 +839,7 @@ view: fact_invoices {
     description: "Difference in days between now and the time the invoice was issued"
   }
 
-  dimension: days_since_issued_date_bracket {
+  dimension: days_since_issued_date_brackets {
     type: tier
     tiers: [0, 30, 60, 90, 120]
     style: interval

@@ -27,8 +27,8 @@ with aggregated_payin_revenue as (
         sum(iff(revenue_stream_id = 29, revenue_usd, 0)) as service_fees_revenue_usd,
         sum(iff(revenue_stream_id = 5, revenue_local_currency, 0)) as shield_revenue,
         sum(iff(revenue_stream_id = 5, revenue_usd, 0)) as shield_revenue_usd,
-        sum(iff(revenue_category = 'Fintech invoice', revenue_local_currency, 0)) as fintech_revenue,
-        sum(iff(revenue_category = 'Fintech invoice', revenue_usd, 0)) as fintech_revenue_usd
+        sum(iff(revenue_category = 'Fintech invoice' and revenue_stream_id not in ('76'), revenue_local_currency, 0)) as fintech_revenue,
+        sum(iff(revenue_category = 'Fintech invoice' and revenue_stream_id not in ('76'), revenue_usd, 0)) as fintech_revenue_usd
     from {{ ref('transactional_revenue') }}
     where revenue_category = 'Fintech invoice' or revenue_stream_id in (5, 29)
     group by 1
@@ -137,7 +137,8 @@ fact_invoices as (
         i.money_received_at,
         i.is_parent_invoice,
         i.shield_msa_invoice_id,
-
+        i.adjustment as adjustment_vat,
+        i.adjustment * div0(i.payment_amount_usd, i.payment_amount) as adjustment_vat_usd,
         i.payment_amount_usd / nullif(i.payment_amount, 0) as invoice_fx_rate,
         i.deel_fee,
         i.deel_fee * invoice_fx_rate as deel_fee_usd,
@@ -171,7 +172,7 @@ fact_invoices as (
             on i.invoice_id = ci.invoice_id
 
     where
-        (i.is_parent_invoice = true or (i.is_parent_invoice = false and i.parent_invoice_id is null))
+        i.is_parent_invoice = true
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
         and i.status in ('paid', 'processing')
 ),
@@ -378,6 +379,8 @@ final as (
         i.payment_amount_usd,
         i.deel_fee,
         i.deel_fee_usd,
+        i.adjustment_vat,
+        i.adjustment_vat_usd,
         i.sum_child_invoice_amount,
         i.sum_child_invoice_amount_usd,
         r.fx_payin_spread,
@@ -397,14 +400,24 @@ final as (
         sr.fintech_fx_shield_revenue_usd,
         r.service_fees_revenue,
         r.service_fees_revenue_usd,
-        round((i.payment_amount - i.amount - i.deel_fee - (coalesce(r.fintech_revenue, 0) - coalesce(r.late_payment_fee_revenue, 0))), 2)
+        round(
+            (
+                i.payment_amount
+                - i.amount
+                - i.deel_fee
+                - coalesce(i.adjustment_vat, 0)
+                - coalesce(r.fintech_revenue, 0)
+            ),
+            2
+        )
             as fintech_revenue_reconciliation,
         round(
             (
                 i.payment_amount_usd
                 - i.amount_usd
                 - i.deel_fee_usd
-                - (coalesce(r.fintech_revenue_usd, 0) - coalesce(r.late_payment_fee_revenue_usd, 0))
+                - coalesce(i.adjustment_vat_usd, 0)
+                - coalesce(r.fintech_revenue_usd, 0)
             ),
             2
         )
@@ -537,6 +550,8 @@ select
     payment_amount_usd,
     deel_fee,
     deel_fee_usd,
+    adjustment_vat,
+    adjustment_vat_usd,
     sum_child_invoice_amount,
     sum_child_invoice_amount_usd,
     fx_payin_spread,

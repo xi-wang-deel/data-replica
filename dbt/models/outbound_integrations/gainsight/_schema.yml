@@ -169,6 +169,10 @@ models:
         description: |
           {{ doc("base_organization__netx_days_until_payment_due") }}
 
+      - name: golden_deel_total_points
+        description: |
+          {{ doc("int_golden_deel__total_points") }}
+
       - name: count_contracts_active_total
         description: |
           {{ doc("dim_organization__count_total_contracts_active") }}

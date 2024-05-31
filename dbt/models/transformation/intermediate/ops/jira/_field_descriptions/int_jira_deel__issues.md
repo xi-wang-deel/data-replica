@@ -1203,6 +1203,20 @@ Source: JIRA  -customfield_14541 -
 Business Owner: georgi.tomov@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__is_case_remediated %}
+POST OPS Feedback Project: R&C case remediated?-
+label: R&C case remediated? - 
+Source: JIRA  -customfield_14383 - 
+Business Owner: georgi.tomov@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__if_not_remediated_explanation %}
+POST OPS Feedback Project: If not remediated, please explain why -
+label: If not remediated, please explain why - 
+Source: JIRA  -customfield_14384 - 
+Business Owner: georgi.tomov@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__opsf_simplesat_id %}
 POST OPS Feedback Project: Simplesat ID -
 label: Simplesat ID - 
