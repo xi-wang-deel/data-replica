@@ -48,7 +48,7 @@ models:
           {{ doc("deel_wiki_conversations__profile_type") }}
         tests:
           - accepted_values:
-              values: ['client', 'deel', 'direct_employee', 'employee', 'peo_employee']
+              values: ['client', 'deel', 'direct_employee', 'employee', 'peo_employee', 'contractor']
               config:
                 severity: warn
 
