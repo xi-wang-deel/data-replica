@@ -231,7 +231,7 @@ view: deel_hr_activation {
   dimension_group: setup_to_habit_duration {
     type: duration
     group_label: "2) Duration dimensions"
-    label: "Setup to AHA moment"
+    label: "Setup to Habit moment"
     sql_start: ${setup_date_date} ;;
     sql_end: ${habit_date_date} ;;
   }
