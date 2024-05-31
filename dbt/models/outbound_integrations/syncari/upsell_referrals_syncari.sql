@@ -20,7 +20,7 @@ upsell_referrals as (
     select
         {{ dbt_utils.generate_surrogate_key(['sf.sf_account_id', 'a.event_at']) }} as unique_key,
         org.organization_id,
-        CONCAT(pr.profile_id,"-", a.upsell_product) as details,
+        CONCAT(a.upsell_product,"-", pr.profile_id) as details,
         sf.sf_account_id,
         a.slide_name as referral_name,
          as product,
