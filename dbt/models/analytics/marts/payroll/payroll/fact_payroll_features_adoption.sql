@@ -65,7 +65,9 @@ adoption_feature_template as (
         gpe.count_active_gp_entities as adoption_rate_denominator,
         'Payroll report item template' as feature_name,
         'GP active entity adoption rate' as adoption_metric_name,
-        'client' as feature_users
+        'client' as feature_users,
+        'GTM-19034' as gtm_epic,
+        'GTM-21548' as gtm_data_task
     from cum_feature_template as cft
         left join active_gp_entities as gpe
             on cft.date = gpe.date
@@ -135,7 +137,9 @@ adoption_variance_explained as (
         ee.count_active_eor_entities as adoption_rate_denominator,
         'EOR G2N Variances Explanation' as feature_name,
         'EOR Entities Adopted Variances Explanation' as adoption_metric_name,
-        'prm' as feature_users
+        'prm' as feature_users,
+        'GTM-36583' as gtm_epic,
+        'GTM-36587' as gtm_data_task
     from cum_variances_explained as cve
         left join active_eor_entities as ee
             on cve.date = ee.date
@@ -149,7 +153,9 @@ adoption_auto_explanation as (
         cum_variances_explained as adoption_rate_denominator,
         'EOR G2N Variances Explanation' as feature_name,
         'Automated Variances Explanation Adoption' as adoption_metric_name,
-        'prm' as feature_users
+        'prm' as feature_users,
+        'GTM-38276' as gtm_epic,
+        'GTM-38304' as gtm_data_task
     from cum_auto_explained
 ),
 
@@ -191,10 +197,61 @@ adoption_eor_calendar as (
         ee.count_active_eor_entities as adoption_rate_denominator,
         'EOR Payroll Calendar' as feature_name,
         'EOR Payroll Calendar Adoption' as adoption_metric_name,
-        'prm' as feature_users
+        'prm' as feature_users,
+        'GTM-31218' as gtm_epic,
+        'GTM-38533' as gtm_data_task
     from cum_eor_calendar as cec
         left join active_eor_entities as ee
             on cec.date = ee.date
+),
+
+/* Funding Request based on Liabilities Report
+Add to favorites
+ */
+funding_request as (
+    select
+        legal_entity_id,
+        max(les.created_at::date) as created_date
+    from {{ ref('stg_deel_public__legal_entity_settings') }} as les
+        left join {{ ref('dim_gp_entities') }} as gpe
+            on les.legal_entity_id = gpe.payroll_legal_entity_id
+    where
+        1 = 1
+        and key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
+        and is_deactivated_entity = false
+        and first_regular_payroll_cycle_generated_at < current_date()
+    group by 1
+),
+
+sum_funding_request as (
+    select
+        created_date,
+        count(distinct legal_entity_id) as count_entities
+    from funding_request
+    group by 1
+),
+
+cum_sum_funding_request as (
+    select distinct
+        dim_date.date,
+        count_entities,
+        sum(count_entities) over (order by dim_date.date) as cum_sum
+    from dim_date
+        left join sum_funding_request on dim_date.date = sum_funding_request.created_date
+),
+
+adoption_funding_request as (
+    select
+        cs.date,
+        round(cs.cum_sum / ae.count_active_gp_entities, 4) as adoption_rate,
+        cs.cum_sum as adoption_rate_numerator,
+        ae.count_active_gp_entities as adoption_rate_denominator,
+        'Funding Request based on Liabilities Report' as feature_name,
+        'GP active entity adoption rate' as adoption_metric_name,
+        'client' as feature_users,
+        'GTM-20072' as gtm_epic,
+        'GTM-20077' as gtm_data_task
+    from cum_sum_funding_request as cs left join active_gp_entities as ae on cs.date = ae.date
 ),
 
 
@@ -208,6 +265,8 @@ adoption_eor_calendar as (
         - adoption_rate_denominator
         - feature_name
         - adoption_metric_name
+        - gtm_epic
+        - gtm_data_task
 */
 
 union_all_features as (
@@ -222,6 +281,9 @@ union_all_features as (
     union all
     select *
     from adoption_eor_calendar
+    union all
+    select *
+    from adoption_funding_request
 ),
 
 final as (
@@ -233,6 +295,8 @@ final as (
         feature_name,
         adoption_metric_name,
         feature_users,
+        gtm_epic,
+        gtm_data_task,
 
         -- Numerics
         coalesce(adoption_rate, 0.0000) as adoption_rate,
