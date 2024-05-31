@@ -9,9 +9,29 @@
   )
 }}
 
-with payroll_events as (
-    select *
-    from {{ ref('int_payroll_events') }}
+with payroll_events as ( --TODO: refactor this model to only have payroll steps related fields
+    select
+        pe.payroll_event_id,
+        pe.payroll_calendar_id,
+        pe.payroll_settings_id,
+        pe.payroll_cycle_reference,
+        pe.payroll_schedule_id,
+        ps.payroll_legal_entity_id,
+        ps.icp_id,
+        pe.state as cycle_state,
+        pe.action_state as cycle_action_state,
+        pe.cycle_type,
+        pe.payroll_event_type,
+        ps.experience_type,
+        ps.is_payroll_entity_setting_active,
+        ps.is_soft_gp_enabled,
+        pe.payroll_event_created_at,
+        pe.cycle_start_date,
+        pe.cycle_end_date,
+        pe.cycle_lock_at
+    from {{ ref('stg_deel_employment__payroll_events') }} as pe
+        inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps
+            on pe.payroll_settings_id = ps.payroll_settings_id
 ),
 
 cycle_steps as (
