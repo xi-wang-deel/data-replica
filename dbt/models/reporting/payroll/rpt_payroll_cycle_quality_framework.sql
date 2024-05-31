@@ -144,13 +144,11 @@ count_items_changed as ( -- count of payroll items that were changed
 items_by_payroll_event as ( -- getting number of updated items per contract id and payroll event id
     select
         pri.value as contract_oid,
-        pe.payroll_event_id,
+        epe.payroll_event_id,
         max(count_items_changed.last_updated_at) as last_updated_at,
         sum(count_items_changed.count_updated_items) as items_adjusted_on_payslip
     from
         {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
-        left join {{ ref('stg_deel_employment__payroll_events') }} as pe
-            on epe.payroll_event_id = pe.payroll_event_id
         left join {{ ref('stg_deel_employment__payroll_report_items') }} as pri
             on epe.employment_payroll_event_id = pri.employment_payroll_event_id
         left join {{ ref('stg_deel_employment__payroll_report_columns') }} as prc
@@ -158,7 +156,7 @@ items_by_payroll_event as ( -- getting number of updated items per contract id a
         left join count_items_changed
             on epe.employment_payroll_event_id = count_items_changed.employment_payroll_event_id
     where prc.system_name = 'CONTRACT_OID'
-    group by pri.value, pe.payroll_event_id
+    group by pri.value, epe.payroll_event_id
 ),
 
 -- Adjusted Payroll Report Item logic - CTE 3
