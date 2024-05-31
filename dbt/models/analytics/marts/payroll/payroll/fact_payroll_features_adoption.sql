@@ -205,9 +205,8 @@ adoption_eor_calendar as (
             on cec.date = ee.date
 ),
 
-/* Funding Request based on Liabilities Report
-Add to favorites
- */
+/* Funding Request based on Liabilities Report */
+
 funding_request as (
     select
         legal_entity_id,
