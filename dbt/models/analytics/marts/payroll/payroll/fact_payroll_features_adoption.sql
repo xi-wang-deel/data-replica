@@ -233,10 +233,10 @@ sum_funding_request as (
 cum_sum_funding_request as (
     select distinct
         dim_date.date,
-        fr.count_entities,
-        sum(fr.count_entities) over (order by dim_date.date) as cum_sum
+        sum_funding_request.count_entities,
+        sum(sum_funding_request.count_entities) over (order by dim_date.date) as cum_sum
     from dim_date
-        left join sum_funding_request fr on dim_date.date = fr.created_date
+        left join sum_funding_request on dim_date.date = sum_funding_request.created_date
 ),
 
 adoption_funding_request as (
