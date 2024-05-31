@@ -23,7 +23,8 @@ entities_with_payroll as (
         is_soft_gp_enabled,
         has_embedded_payroll_enabled,
         cycle_start_date,
-        cycle_end_date
+        cycle_end_date,
+        organization_id
     from {{ ref('int_payroll_events') }}
 ),
 
