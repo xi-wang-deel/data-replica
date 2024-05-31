@@ -20,7 +20,7 @@ with payroll_events as ( --TODO: refactor this model to only have payroll steps 
         ps.icp_id,
         pe.state as cycle_state,
         pe.action_state as cycle_action_state,
-        pe.cycle_type,
+        ps.cycle_type,
         pe.payroll_event_type,
         ps.experience_type,
         ps.is_payroll_entity_setting_active,
