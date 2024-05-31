@@ -69,6 +69,7 @@ final as (
         article_name,
         contract_oid,
         feature,
+        upsell_product,
 
         -- Booleans
         is_deel_internal,

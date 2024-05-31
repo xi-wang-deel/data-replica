@@ -76,6 +76,7 @@ final as (
         event_properties['organization_id']::varchar as organization_id,
         event_properties['feature']::varchar as feature,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
+        event_properties['upsell_product']::varchar as upsell_product,
 
         -- Booleans
         try_cast(event_properties['deel_internal']::varchar as boolean) as is_deel_internal,
