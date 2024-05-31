@@ -58,8 +58,8 @@ with final as (
     from {{ ref('int_payroll_package_enriched') }} as packages
         left join {{ ref('int_payroll_events') }} as payroll_events
             on packages.payroll_event_external_id = payroll_events.payroll_event_id
-        left join {{ ref('int_payroll_calendar_steps_mapped') }}  as cycle_steps
-            on packages.payroll_event_external_id = payroll_cycles.payroll_event_id
+        left join {{ ref('int_payroll_calendar_steps_mapped') }} as cycle_steps
+            on packages.payroll_event_external_id = cycle_steps.payroll_event_id
 )
 
 select *
