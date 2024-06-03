@@ -265,6 +265,10 @@ True if page is private
 True if page is published
 {% enddocs %}
 
+{% docs stg_deel_wiki__pages__is_page_deleted %}
+True if page is deleted
+{% enddocs %}
+
 {% docs stg_deel_wiki__pages__is_page_scraping_prevented %}
 True if scraping is forbidden
 {% enddocs %}

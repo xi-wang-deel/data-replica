@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_wiki',
     unique_key = 'page_view_id',
     tags = ['daily']
@@ -43,6 +44,7 @@ final as (
     from {{ ref('stg_deel_wiki__page_views') }} as pv
         left join wiki_users as wu
             on pv.user_id = wu.user_id
+    where pv.user_id is not null
 )
 
 select *

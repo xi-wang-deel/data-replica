@@ -83,8 +83,8 @@ account_campaigns as (
 account_products as (
     select
         account_contacts.account_id,
-        coalesce(account_campaigns.primary_product_code, 'No Primary Product') as primary_product_code,
-        coalesce(account_campaigns.business_unit, 'No Business Unit') as business_unit,
+        coalesce(account_campaigns.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        coalesce(account_campaigns.business_unit, 'no_business_unit_attributed') as business_unit,
         account_contacts.marketing_qualified_date,
         account_contacts.sales_ready_date,
         account_contacts.sales_working_date,
@@ -104,8 +104,8 @@ account_products as (
 account_opportunities as (
     select
         opportunities.account_id,
-        coalesce(product_code_mapping.primary_product_code, 'No Primary Product') as primary_product_code,
-        coalesce(product_code_mapping.business_unit, 'No Business Unit') as business_unit,
+        coalesce(product_code_mapping.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        coalesce(product_code_mapping.business_unit, 'no_business_unit_attributed') as business_unit,
         opportunities.stage_name,
         opportunities.opportunity_type,
         opportunities.sales_qualified_date,

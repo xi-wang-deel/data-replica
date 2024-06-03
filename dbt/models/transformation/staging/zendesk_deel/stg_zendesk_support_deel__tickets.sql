@@ -133,6 +133,8 @@ with final as (
         nullif(tic.custom_vensure_escalation_topic, '') as vensure_escalation_topic,
         nullif(tic.custom_vensure_issue_urgency, '') as vensure_issue_urgency,
         tic.custom_reason_for_fast_lane as reason_for_fast_lane,
+        nullif(tic.custom_proactive_call_rejection_reason, '') as proactive_call_rejection_reason,
+        nullif(tic.custom_proactive_call_rejection_reason_other_, '') as proactive_call_rejection_reason_other,
         iff(tic.custom_is_this_a_long_process_ = false, null, tic.custom_long_process) as manual_long_process_category,
 
         -- Numerics

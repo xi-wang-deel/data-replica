@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_wiki',
     unique_key = 'page_id',
     tags = ['daily']
@@ -48,6 +49,7 @@ final as (
         -- Booleans
         p.is_page_published,
         p.is_page_private,
+        p.is_page_deleted,
         p.is_page_scraping_prevented,
 
         -- Dates
@@ -80,3 +82,6 @@ final as (
 
 select *
 from final
+where
+    is_page_deleted = false
+    and page_title not in ('Open Deel Home Page', 'Home')

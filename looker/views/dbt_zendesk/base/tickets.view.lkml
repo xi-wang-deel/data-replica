@@ -1764,6 +1764,20 @@ view: tickets{
     description: "Reason to request Support Fast Lane Help"
   }
 
+  dimension: proactive_call_rejection_reason {
+    label: "Proactive Call Rejection Reason"
+    type: string
+    sql: ${TABLE}.proactive_call_rejection_reason ;;
+    description: "Custom Field to explain the reason for rejecting the proactive call"
+  }
+
+  dimension: proactive_call_rejection_reason_other {
+    label: "Proactive Call Rejection Reason (Other)"
+    type: string
+    sql: ${TABLE}.proactive_call_rejection_reason_other ;;
+    description: "Custom Field to explain the reason for rejecting the proactive call when choosing Other"
+  }
+
   dimension: ai_sentiment {
     type: string
     sql: ${TABLE}.ai_sentiment ;;

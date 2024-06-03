@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_wiki',
     unique_key = 'user_id',
     tags = ['daily']

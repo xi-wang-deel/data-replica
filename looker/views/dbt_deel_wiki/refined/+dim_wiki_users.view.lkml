@@ -44,6 +44,13 @@ view: +dim_wiki_users {
     drill_fields: [detail*]
   }
 
+  measure: count_distinct {
+    type: count_distinct
+    sql: ${user_id} ;;
+    filters: [user_id: "NOT NULL"]
+    drill_fields: [detail*]
+  }
+
 #}
 
 }

@@ -3838,6 +3838,28 @@ dimension_group: sla_start_timer{
     Business Owner: georgi.tomov@deel.com"
   }
 
+  dimension: is_case_remediated {
+    type: string
+    label: "R&C case remediated?"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.is_case_remediated ;;
+    description: "POST OPS Feedback Project: R&C case remediated?-
+      label: R&C case remediated? -
+      Source: JIRA  -customfield_14383 -
+      Business Owner: georgi.tomov@deel.com."
+  }
+
+  dimension: if_not_remediated_explanation {
+    type: string
+    label: "If not remediated, please explain why"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.if_not_remediated_explanation ;;
+    description: "POST OPS Feedback Project: If not remediated, please explain why -
+    label: If not remediated, please explain why -
+    Source: JIRA  -customfield_14384 -
+    Business Owner: georgi.tomov@deel.com."
+  }
+
   dimension: opsf_case_summary {
     type: string
     label: "Case Summary"
