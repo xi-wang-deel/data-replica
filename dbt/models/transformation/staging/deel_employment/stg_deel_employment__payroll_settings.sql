@@ -45,7 +45,10 @@ final as (
         -- Timestamps
         created_at,
         updated_at,
-        deactivated_at,
+        case
+            when deactivated_at is not null then deactivated_at
+            when deactivated_at is null and is_active = false then updated_at
+        end as deactivated_at,
         _fivetran_synced
 
         -- Semi-structured data

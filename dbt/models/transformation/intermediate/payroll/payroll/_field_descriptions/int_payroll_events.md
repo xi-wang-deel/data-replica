@@ -12,6 +12,10 @@ Global Ledger report ID
 Reference to ICP database
 {% enddocs %}
 
+{% docs int_payroll_events__organization_id %}
+Reference to organization table
+{% enddocs %}
+
 {% docs int_payroll_events__payroll_calendar_id %}
 Referece to payroll calendar database
 {% enddocs %}
@@ -72,20 +76,32 @@ Payroll cycle name. It consists by the year and the type of payroll: weekly, bi-
 Indicates the type of payroll event
 {% enddocs %}
 
+{% docs int_payroll_events__payroll_legal_country_code %}
+Payroll legal entity country code in alpha-2 format 
+{% enddocs %}
+
+{% docs int_payroll_events__payroll_legal_entity_name %}
+Payroll legal entity name
+{% enddocs %}
+
+{% docs int_payroll_events__payroll_payment_method %}
+The entity responsible for paying the payroll, DEEL or the client themselves (SELF)
+{% enddocs %}
+
 {% docs int_payroll_events__state %}
 The state of payroll. It could be OPEN, LOCKED or CLOSED
 {% enddocs %}
 
 {% docs int_payroll_events__cycle_end_date %}
-Cycle end date
+Cycle end date. It represents the payroll cycle last day of work to consider for liabilities calculations (salary, wages and other liabilities) 
 {% enddocs %}
 
 {% docs int_payroll_events__cycle_lock_at %}
-Payroll event lock date
+Payroll event lock date. Once the lock date is reached, no further adjustments or changes can be made to the data for that specific payroll cycle.
 {% enddocs %}
 
 {% docs int_payroll_events__cycle_start_date %}
-Cycle start date
+Cycle start date. It represents the payroll cycle first day of work to consider for liabilities calculations (salary, wages and other liabilities)
 {% enddocs %}
 
 {% docs int_payroll_events__payroll_event_created_at %}

@@ -23,6 +23,7 @@ with final as (
         state,
         action_state,
         type as payroll_event_type,
+        payment_method as payroll_payment_method,
 
         -- Numerics
         current_version as payroll_current_version,

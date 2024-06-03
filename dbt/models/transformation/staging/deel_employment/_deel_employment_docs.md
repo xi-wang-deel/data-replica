@@ -272,6 +272,10 @@ Global Ledger report ID
 Global Ledger Log ID
 {% enddocs %}
 
+{% docs stg_deel_employment__payroll_events___payroll_payment_method %}
+The entity responsible for paying the payroll, DEEL or the client themselves (SELF)
+{% enddocs %}
+
 # stg_deel_employment__payout_request_changelogs
 
 {% docs stg_deel_employment__payout_request_changelogs__payout_request_changelogs_id %}
