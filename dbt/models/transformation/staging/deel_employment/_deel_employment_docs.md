@@ -439,6 +439,22 @@ Payout package payment due date
 When payout package is updated lastly
 {% enddocs %}
 
+{% docs stg_deel_employment__payout_packages__creation_reasons %}
+The reasons why the manual payout package was created
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__creation_reasons_description %}
+The description of reasons why the manual payout package was created
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__is_automated_flow %}
+Boolean indicates whether the payout package was created using automated flow
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__has_been_updated %}
+Boolean indicates whether the payout package was modified after submission
+{% enddocs %}
+
 # stg_deel_employment__payroll_event_versions
 
 {% docs stg_deel_employment__payroll_event_versions__payroll_event_id %}
