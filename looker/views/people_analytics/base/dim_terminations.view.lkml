@@ -33,6 +33,10 @@ view: dim_terminations {
     type: string
     sql: ${TABLE}."TERMINATION_REASON" ;;
   }
+  dimension: termination_impact {
+    type: string
+    sql: ${TABLE}."TERMINATION_IMPACT" ;;
+  }
   dimension_group: termination_updated {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]

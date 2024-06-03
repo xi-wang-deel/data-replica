@@ -31,6 +31,7 @@ with final as (
         -- Strings
         contract_type_main,
         termination_reason,
+        termination_impact,
         termination_type,
         termination_description,
         ic_termination_frequency,

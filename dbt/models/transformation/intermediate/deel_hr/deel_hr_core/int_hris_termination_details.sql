@@ -58,6 +58,7 @@ final as (
         t.termination_id,
         t.profile_id,
         t.termination_reason_id,
+        t.termination_impact_id,
         t.responsibility_assignee,
         t.executed_by,
         t.contract_id,
