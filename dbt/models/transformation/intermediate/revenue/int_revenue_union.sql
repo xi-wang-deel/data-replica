@@ -1883,6 +1883,7 @@ final as (
             else (revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1)) * 12
         end as arr_in_usd_new,
         rs.business_unit,
+        rs.primary_product_code,
         rs.new_revenue_type,
         {{ dbt_utils.generate_surrogate_key(
             ['revenue_union.transaction_id',

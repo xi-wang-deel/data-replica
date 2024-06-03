@@ -18,7 +18,7 @@
     This lookback value is captured in the `date_query` value below.
     During the execution of the model, we will log the date value for reference. */
 
-{%- if execute and is_incremental() -%}
+{%- if execute and is_incremental() -%} --noqa
     {%- set date_query -%}
         select max(date)::date from {{ this }}
     {% endset %}
@@ -42,7 +42,7 @@ with date_base as (
 
         {% if is_incremental() %}
         /* utilize incremental flag for the date import, this way we ingest only a single day to perform transformations and insert */
-          and date >= '{{ max_date }}' --noqa
+        and date >= '{{ max_date }}' --noqa
         {% endif %}
 ),
 
@@ -69,12 +69,23 @@ orgs_with_placeholder as (
 ),
 
 distinct_business_unit as (
-    select distinct business_unit
+    select distinct
+        business_unit,
+        coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code
+    from {{ ref('business_units') }}
+
+    union
+
+    select distinct
+        business_unit,
+        'no_primary_product_attributed' as primary_product_code
     from {{ ref('business_units') }}
 
     union all
 
-    select 'no_business_unit_attributed' -- temp union while we are developing
+    select -- temp union while we are developing
+        'no_business_unit_attributed' as business_unit,
+        'no_primary_product_attributed' as primary_product_code
 ),
 
 orgs_enhanced as (
@@ -88,7 +99,8 @@ orgs_enhanced as (
 
 final as (
     select distinct
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'org.organization_id::text', 'org.business_unit']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'org.organization_id::text', 'org.business_unit', 'org.primary_product_code']) }}
+            as unique_key,
         d.date,
         d.is_week_last_day_or_now,
         d.is_month_last_day_or_now,
@@ -96,7 +108,8 @@ final as (
         d.is_year_last_day_or_now,
         org.organization_id::text as organization_id,
         org.account_id,
-        org.business_unit
+        org.business_unit,
+        org.primary_product_code
     from
         date_base as d
         inner join orgs_enhanced as org

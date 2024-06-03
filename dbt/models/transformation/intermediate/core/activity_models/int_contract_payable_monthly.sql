@@ -27,6 +27,7 @@ base as (
         c.contract_id,
         c.organization_id,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         case
             when c.contract_type_main = 'ic' then least(i.issued_at, sf.min_issued)
             else i.issued_at
@@ -52,7 +53,7 @@ base as (
         left join {{ ref('base_invoices') }} as i
             on c.contract_id = i.contract_id
         left join {{ ref('business_unit_contract_mapping') }} as bucm
-            on i.final_invoice_contract_type = bucm.contract_type_main
+            on i.final_invoice_contract_type = bucm.contract_type
         left join saas_fees as sf
             on
                 i.parent_invoice_id = sf.parent_invoice_id
@@ -69,11 +70,12 @@ base as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['contract_id', 'issued_month', 'organization_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['contract_id', 'issued_month', 'organization_id', 'primary_product_code']) }} as unique_key,
         issued_month,
         contract_id,
         organization_id,
         business_unit,
+        primary_product_code,
         contract_type,
         is_shielded,
         is_premium,

@@ -185,8 +185,9 @@ with contracts as (
 
 business_unit_contract_mapping as (
     select distinct
-        contract_type_main,
-        business_unit
+        contract_type,
+        business_unit,
+        primary_product_code
     from {{ ref('business_unit_contract_mapping') }}
 ),
 
@@ -396,6 +397,7 @@ final as (
         contracts.job_title_name,
         seniority.seniority_name as seniority_name,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         contracts.contract_type_main,
         contracts.contract_type_group,
         contracts.contract_type,
@@ -677,7 +679,7 @@ final as (
 
         -- Object Mapping
         left join business_unit_contract_mapping as bucm
-            on contracts.contract_type_main = bucm.contract_type_main
+            on contracts.contract_type = bucm.contract_type
         left join {{ ref('base_team') }} as base_team
             on contracts.team_id = base_team.team_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
