@@ -413,6 +413,16 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Sum gmv in usd"
   }
 
+  measure: connectivity_gmv_usd {
+    type: sum
+    sql: ${gmv_usd} ;;
+    drill_fields: [detail*]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    filters: [has_active_connectivity_usage: "yes"]
+    group_label: "Revenue Metrics"
+    description: "Sum gmv in usd for organization which has connectivity usage"
+  }
+
   measure: deel_built_integrations_gmv_usd {
     type: sum
     sql: ${gmv_usd} ;;
