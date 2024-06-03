@@ -25,7 +25,7 @@ opportunity_line_items as (
 
 primary_products as (
     select *
-    from {{ ref('stg_google_sheets_deel__map_sales_product_code_primary_product') }}
+    from {{ ref('business_units_product_code_mapping') }}
 ),
 
 accounts as (
