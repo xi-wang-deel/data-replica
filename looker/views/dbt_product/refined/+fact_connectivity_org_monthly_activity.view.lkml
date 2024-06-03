@@ -377,7 +377,7 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Sum revenue in usd for organization with deel built integrations usage"
   }
 
-  measure: partner_integration_revenue {
+  measure: partner_built_integration_revenue {
     type: sum
     sql: ${revenue_usd} ;;
     drill_fields: [detail*]
