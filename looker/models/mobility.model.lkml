@@ -794,6 +794,15 @@ explore:  deel_mobility_visa_applicants {
           sql_on: ${process_quotes.quote_id} = ${process_quote_items.quote_id};;
         }
 
+        join: process_invoices {
+          from: fact_invoices
+          view_label: "MBP Process Invoices"
+          type: left_outer
+          relationship: one_to_one
+          sql_on: ${process_quotes.invoice_id} = ${process_invoices.invoice_id} ;;
+          fields: [process_invoices.amount_usd, process_invoices.sum_amount_usd, process_invoices.description, process_invoices.actual_amount_paid, process_invoices.admin_dash_link, process_invoices.receivable_status]
+        }
+
       join: process_document_submissions {
         from: deel_mobility_process_document_submissions
         view_label: "MBP Process Document Submissions"
@@ -877,7 +886,7 @@ explore:  deel_mobility_visa_applicants {
 
   join: mobility_quotes {
     from: deel_mobility_quotes
-    view_label: "MBP Quotes (Actual)"
+    view_label: "MBP Quotes (Previous)"
     type: full_outer
     relationship: one_to_many
     sql_on: ${contract.contract_id} = ${mobility_quotes.contract_id};;
@@ -885,7 +894,7 @@ explore:  deel_mobility_visa_applicants {
 
     join: mobility_quote_line_items {
       from: deel_mobility_quote_line_items
-      view_label: "MBP Quote Line Items (Actual)"
+      view_label: "MBP Quote Line Items (Previous)"
       type: left_outer
       relationship: one_to_many
       sql_on: ${mobility_quotes.quote_id} = ${mobility_quote_line_items.quote_id} ;;
@@ -893,7 +902,7 @@ explore:  deel_mobility_visa_applicants {
 
     join: mobility_invoices {
       from: fact_invoices
-      view_label: "MBP Invoices (Actual)"
+      view_label: "MBP Invoices (Previous)"
       type: left_outer
       relationship: one_to_one
       sql_on: ${mobility_quotes.invoice_id} = ${mobility_invoices.invoice_id} ;;
