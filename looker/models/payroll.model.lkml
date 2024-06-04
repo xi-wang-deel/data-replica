@@ -615,6 +615,13 @@ explore: dim_gp_entities {
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_organization_document_status.legal_entity_id} ;;
   }
 
+  join: dim_organization_all_document_status {
+    view_label: "Entity All Documents Status"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_organization_all_document_status.legal_entity_id} ;;
+  }
+
 }
 
 explore: fact_gp_employments_activity {
