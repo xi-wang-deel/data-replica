@@ -2630,7 +2630,7 @@ measure: count_cs_dev_tickets {
     label: "Product Feedback - Initial Product Review SLA NOT breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_not_breached} / ${count};;
     drill_fields: [issue_detail*]
-    description: "Ratio between the Initial Product Review SLA tickets which were not breached and total ticket"
+    description: "Ratio between the Initial Product Review SLA tickets which were not breached and total tickets"
   }
 
   measure: product_feedback_initial_product_review_sla_breached_ratio{
@@ -2640,7 +2640,47 @@ measure: count_cs_dev_tickets {
     label: "Product Feedback - Initial Product Review SLA breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_breached} / ${count};;
     drill_fields: [issue_detail*]
-    description: "Ratio between the breached Initial Product Review SLA tickets and total ticket"
+    description: "Ratio between the breached Initial Product Review SLA tickets and total tickets"
+  }
+
+  measure: count_product_feedback_requestor_response_time_not_breached{
+    type: count_distinct
+    group_label: "Product Feedback"
+    label: "Product Feedback - PF reqestor response time - SLA NOT breached"
+    sql: CASE WHEN ${jira_slas.sla_name} = 'PF reqestor response time' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
+    filters: [jira_slas.sla_name: "PF reqestor response time", jira_slas.is_sla_breached: "No"]
+    drill_fields: [issue_detail*]
+    description: "Count the distinct Product feedback tickets for which the PF reqestor response time was NOT breached"
+  }
+
+  measure: product_feedback_requestor_response_time_not_breached_ratio{
+    type: number
+    value_format: "0.0%"
+    group_label: "Product Feedback"
+    label: "Product Feedback - PF reqestor response time - Ratio %"
+    sql: ${count_product_feedback_requestor_response_time_not_breached} / ${count};;
+    drill_fields: [issue_detail*]
+    description: "Ratio between the PF reqestor response time SLA tickets which were not breached and total tickets"
+  }
+
+  measure: count_closing_feedback_loop_with_client_not_breached{
+    type: count_distinct
+    group_label: "Product Feedback"
+    label: "Product Feedback - Closing feedback loop with client - SLA NOT breached"
+    sql: CASE WHEN ${jira_slas.sla_name} = 'Closing feedback loop with client' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
+    filters: [jira_slas.sla_name: "Closing feedback loop with client", jira_slas.is_sla_breached: "No"]
+    drill_fields: [issue_detail*]
+    description: "Count the distinct Product feedback tickets for which the PF reqestor response time was NOT breached"
+  }
+
+  measure: count_closing_feedback_loop_with_client_not_breached_ratio{
+    type: number
+    value_format: "0.0%"
+    group_label: "Product Feedback"
+    label: "Product Feedback - Closing feedback loop with client - Ratio %"
+    sql: ${count_closing_feedback_loop_with_client_not_breached} / ${count};;
+    drill_fields: [issue_detail*]
+    description: "Ratio between the Closing feedback loop with client SLA tickets which were not breached and total tickets"
   }
 
   measure: count_status_completed_customer_informed {
