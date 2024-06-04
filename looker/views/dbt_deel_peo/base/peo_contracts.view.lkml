@@ -680,7 +680,7 @@ view: peo_contracts {
   dimension_group: created {
     type: time
     group_label: "Contract details"
-    timeframes: [time, date, week, month]
+    timeframes: [time, date, week, day_of_week ,month]
     sql: ${TABLE}.created_at ;;
     description: "Date of the record creation"
   }
@@ -1100,7 +1100,7 @@ view: peo_contracts {
     description: "Date of the desire end contract"
     sql: ${TABLE}.termination_desired_contract_end_date ;;
   }
-  
+
   dimension: previous_address {
     type: string
     group_label: "Employee details"
