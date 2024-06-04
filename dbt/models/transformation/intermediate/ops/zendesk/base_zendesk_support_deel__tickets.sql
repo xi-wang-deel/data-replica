@@ -297,6 +297,7 @@ final as (
             on tickets.custom_product_team = buzm.custom_product_team
     -- removes duplicates due to sunshine error --noqa
     where contains(all_tags.all_tags_aggregated, 'sunshine_error1201') = false --noqa
+        and tickets.status != 'deleted'
 
 )
 
