@@ -17,6 +17,11 @@ from typing import List, Tuple
 snowflake_config = BaseHook.get_connection("snowflake_conn")
 snowflake_extra = json.loads(snowflake_config.get_extra())
 
+FILE_TYPE_MAP = {
+    "JSON": "RAW.API.json_format_strip_array",
+    "CSV": "RAW.API.csv_format_parse_header",
+}
+
 
 def snowflake_connection(
     user: str = None, database: str = None, warehouse: str = "AIRFLOW"
@@ -535,10 +540,7 @@ def create_table_from_file(
     """Creates a table based on a file.
     Current supported file types: JSON, CSV
     """
-    FILE_TYPE_MAP = {
-        "JSON": "RAW.API.json_format_strip_array",
-        "CSV": "RAW.API.csv_format_parse_header",
-    }
+
     file_format = FILE_TYPE_MAP.get(file_type.upper())
     if not file_format:
         raise ValueError(

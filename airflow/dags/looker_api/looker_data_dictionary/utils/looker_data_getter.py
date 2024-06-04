@@ -10,6 +10,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     create_table,
     put_file,
     remove_file_from_stage,
+    FILE_TYPE_MAP
 )
 from deel_custom_packages.utils.airflow_utils import is_prod
 
@@ -176,6 +177,7 @@ class LookerDataGetter(DeelLooker):
             schema=self.schema,
             full_table_name=self.full_table_name,
             staged_file=staged_file,
+            file_format=FILE_TYPE_MAP["JSON"],
         )
         return [stmt for stmt in formatted_sql.split(";") if stmt]
 
