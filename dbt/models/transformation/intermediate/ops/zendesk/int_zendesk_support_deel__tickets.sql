@@ -235,6 +235,7 @@ select
     t.custom_domain, --will update name later
     t.custom_product_team, --will update name later
     t.business_unit, -- used for core modeling
+    t.primary_product_code, -- used for core modeling
     t.core_ops_program,
     t.internal_help_reason,
     t.why_sla_missed,

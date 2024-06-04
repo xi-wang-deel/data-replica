@@ -26,7 +26,7 @@ campaign_product_mapping as (
 ),
 
 product_code_mapping as (
-    select * from {{ ref('stg_google_sheets_deel__map_sales_product_code_primary_product') }}
+    select * from {{ ref('business_units_product_code_mapping') }}
 ),
 
 opportunities as (

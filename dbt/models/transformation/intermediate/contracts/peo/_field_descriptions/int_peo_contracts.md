@@ -139,3 +139,9 @@ Flag indicating whether the contract was the first PEO contract (or part of the 
 {% docs int_peo_contracts__org_first_peo_contract_created_at %}
 Timestamp when the organization's first PEO contracted was created
 {% enddocs %}
+
+# int_prism_resource_requests
+
+{% docs int_prism_resource_requests__contract_id %}
+Array containing contract ID's that applied for the resource
+{% enddocs %}

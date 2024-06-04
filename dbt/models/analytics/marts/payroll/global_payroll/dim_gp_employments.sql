@@ -96,8 +96,9 @@ payroll_settings as (
         payroll_legal_entity_id,
         is_payroll_entity_setting_active
     from {{ ref('stg_deel_employment__payroll_settings') }}
-    where experience_type = 'GP'
-    qualify row_number() over (partition by payroll_legal_entity_id order by created_at desc) = 1
+    where
+        experience_type = 'GP'
+        and is_latest_payroll_setting = true
 ),
 
 final as (

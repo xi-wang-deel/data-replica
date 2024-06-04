@@ -15,6 +15,7 @@ with final as (
         prism_resource_request_id,
         public_id,
         external_entity_id,
+        contract_id,
 
         -- Strings
         description,
@@ -25,7 +26,7 @@ with final as (
         created_at,
         updated_at
 
-    from {{ ref('stg_deel_peo__prism_resource_requests') }}
+    from {{ ref('int_prism_resource_requests') }}
 )
 
 select *

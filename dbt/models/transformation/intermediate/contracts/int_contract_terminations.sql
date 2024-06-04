@@ -1,4 +1,4 @@
---int_contract_terminations.sql
+-- int_contract_terminations.sql
 
 {{
   config(
@@ -22,6 +22,7 @@ ic_eor_and_peo as (
     select
         t.contract_termination_id as termination_id,
         t.termination_reason_id,
+        t.termination_impact_id,
         t.contract_id,
         'ic' as contract_type_main,
         t.termination_reason,
@@ -53,6 +54,7 @@ ic_eor_and_peo as (
     select
         termination_id,
         null as termination_reason_id,
+        termination_impact_id,
         contract_id,
         'eor' as contract_type_main,
         initcap(replace(request_step__reason, '_', ' ')) as termination_reason,
@@ -84,6 +86,7 @@ ic_eor_and_peo as (
     select
         t.peo_employee_termination_id as termination_id,
         null as termination_reason_id,
+        t.termination_impact_id,
         c.deel_contract_id as contract_id,
         'peo' as contract_type_main,
         t.reason as termination_reason,
@@ -139,6 +142,7 @@ all_contracts as (
         -- Fields to Coalesce
         coalesce(iep.termination_id, hris.termination_id) as termination_id,
         coalesce(iep.termination_reason_id, hris.termination_reason_id) as termination_reason_id,
+        coalesce(iep.termination_impact_id, hris.termination_impact_id) as termination_impact_id,
         coalesce(iep.contract_id, hris.contract_id) as contract_id,
         coalesce(iep.contract_type_main, hris.contract_type_main) as contract_type_main,
         coalesce(iep.termination_reason, hris.termination_reason) as termination_reason,
@@ -211,6 +215,7 @@ final as (
         ac.contract_id,
         ac.hris_termination_id,
         ac.termination_reason_id,
+        ac.termination_impact_id,
         t.organization_id,
         ac.ic_termination_initiated_by_profile_id,
         ac.ic_termination_letter_id,
@@ -223,6 +228,7 @@ final as (
         -- Strings
         ac.contract_type_main,
         ac.termination_reason,
+        term_impact.termination_impact,
         ac.termination_type,
         ac.termination_description,
         ac.ic_termination_frequency,
@@ -275,6 +281,8 @@ final as (
             on ac.contract_id = c.contract_id
         left join {{ ref('stg_deel_public__teams') }} as t
             on c.team_id = t.team_id
+        left join {{ ref('stg_deel_public__termination_impacts') }} as term_impact
+            on ac.termination_impact_id = term_impact.termination_impact_id
 )
 
 select *

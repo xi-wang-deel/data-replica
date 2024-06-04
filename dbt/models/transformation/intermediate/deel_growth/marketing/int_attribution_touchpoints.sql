@@ -46,11 +46,11 @@ website_sessions as (
             when utm_term ilike '%peo%' then 'peo'
         end as utm_term_product,
         case
-            when utm_term ilike any ('%eor%', '%employer of record%') then 'EOR'
-            when utm_term ilike any ('%contractor%', '%freelancer%') then 'Contractor'
-            when utm_term ilike '%payroll%' then 'Payroll'
-            when utm_term ilike '%visa%' then 'Mobility'
-            when utm_term ilike '%peo%' then 'Incubation'
+            when utm_term ilike any ('%eor%', '%employer of record%') then 'eor'
+            when utm_term ilike any ('%contractor%', '%freelancer%') then 'contractor'
+            when utm_term ilike '%payroll%' then 'payroll'
+            when utm_term ilike '%visa%' then 'mobility'
+            when utm_term ilike '%peo%' then 'incubation'
         end as utm_term_business_unit
     from {{ ref('int_website_sessions') }}
 ),

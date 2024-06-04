@@ -201,6 +201,7 @@ final as (
         tickets.custom_domain,
         tickets.custom_product_team,
         coalesce(buzm.business_unit, 'no_business_unit_attributed') as business_unit, -- used for core modeling
+        coalesce(buzm.primary_product_code, 'no_primary_product_attributed') as primary_product_code, -- used for core modeling
         tickets.internal_help_reason,
         tickets.why_sla_missed,
         tickets.how_easy_difficult_was_this_to_handle,

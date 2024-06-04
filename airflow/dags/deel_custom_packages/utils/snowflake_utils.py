@@ -529,12 +529,47 @@ def drop_table(
     )
 
 
+def create_table_from_file(
+    db: str, schema: str, table_name: str, file_location: str, file_type: str
+):
+    """Creates a table based on a file.
+    Current supported file types: JSON, CSV
+    """
+    FILE_TYPE_MAP = {
+        "JSON": "RAW.API.json_format_strip_array",
+        "CSV": "RAW.API.csv_format_parse_header",
+    }
+    file_format = FILE_TYPE_MAP.get(file_type.upper())
+    if not file_format:
+        raise ValueError(
+            f"Invalid file_type! Available file types: {','.join(FILE_TYPE_MAP.keys())}"
+        )
+    qry = [
+        f"use database {db}",
+        f"""
+            create table {db}.{schema}.{table_name}
+            using template (
+            select  array_agg(object_construct(*))
+                from table(
+                    infer_schema(
+                        location=>'{file_location}',
+                        file_format=>'{file_format}',
+                        IGNORE_CASE => TRUE
+                    )
+                )
+            )
+            """,
+    ]
+    return qry
+
+
 def create_table(
     db: str,
     schema: str,
     table_name: str,
     cols_dict: dict = None,
-    csv_file_location: str = None,
+    file_location: str = None,
+    file_type: str = None,
     drop_first: bool = False,
     role: str = None,
     warehouse: str = None,
@@ -545,32 +580,21 @@ def create_table(
         - If cols_dict has been provided, creates the table with columns defined in cols dict
         - If csv_file_location has been provided, creates the table with columns as defined on the csv in S3
     """
-    if not cols_dict and not csv_file_location:
-        raise ValueError("Provide cols_dict or csv_file_location to get table columns")
-    elif cols_dict and csv_file_location:
-        raise ValueError("Provide either cols_dict or csv_file_location")
+    if not cols_dict and not file_location:
+        raise ValueError("Provide cols_dict or file_location to get table columns")
+    elif cols_dict and file_location:
+        raise ValueError("Provide either cols_dict or file_location")
+    elif file_location and not file_type:
+        raise ValueError(
+            "Provide file_type to create table from file. Supported types: CSV, JSON."
+        )
     elif cols_dict:
         qry = f"""
             CREATE TABLE IF NOT EXISTS {db}.{schema}.{table_name}
             ({", ".join(f"{colname} {data_type}" for colname, data_type in cols_dict.items())});
         """
     else:
-        qry = [
-            f"use database {db}",
-            f"""
-            create table {db}.{schema}.{table_name}
-            using template (
-            select  array_agg(object_construct(*))
-                from table(
-                    infer_schema(
-                        location=>'{csv_file_location}',
-                        file_format=>'csv_format_parse_header',
-                        IGNORE_CASE => TRUE
-                    )
-                )
-            )
-            """,
-        ]
+        qry = create_table_from_file(db, schema, table_name, file_location, file_type)
     if drop_first:
         drop_table(
             db=db, schema=schema, table_name=table_name, role=role, warehouse=warehouse
@@ -637,3 +661,34 @@ def bulk_insert(sql: str, values: List[Tuple]):
     except snowflake.connector.errors.ProgrammingError as e:
         error = f"An error occurred while executing the query: {e}"
         raise Exception(error)
+
+
+def put_file(
+    local_file_path: str,
+    internal_stage: str = "@~",
+    log: str = "File PUT successfull!",
+    overwrite: str = "TRUE",
+):
+    """
+    Uploads a file from local storage to a Snowflake internal stage.
+    Args:
+        local_file_path: Path to the local file make sure the add the first '/'. e.g.: /tmp/file.json
+    """
+    logging.info(
+        f"Uploading file {local_file_path} to Snowflake internal stage {internal_stage}."
+    )
+    sql = f"PUT file://{local_file_path} {internal_stage} OVERWRITE = {overwrite};"
+    res = execute_query(sql, returns_results=True)[0]
+    if res["status"] != "UPLOADED":
+        raise FileExistsError(f"PUT Failed! The File was not uploaded. {res}")
+    else:
+        logging.info(log)
+        return os.path.join(internal_stage, res["target"])
+
+
+def remove_file_from_stage(filepath):
+    """Removes a file from a stage."""
+    sql = f"remove {filepath};"
+    res = execute_query(sql, returns_results=True)
+    logging.info(f"File {filepath} removed from Stage! {res}")
+    execute_query(sql)

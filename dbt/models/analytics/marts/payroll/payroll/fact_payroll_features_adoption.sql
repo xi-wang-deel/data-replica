@@ -253,6 +253,57 @@ adoption_funding_request as (
     from cum_sum_funding_request as cs left join active_gp_entities as ae on cs.date = ae.date
 ),
 
+/* Reducing Manual Payout Packages Features */
+manual_pp as (
+    select
+        created_at::date as payout_package_created_date,
+        count(distinct case when creation_reasons is not null then payout_package_id end) as count_manual_payout_packages,
+        count(distinct case when has_been_updated = true then payout_package_id end) as count_updated_payout_packages,
+        count(distinct payout_package_id) as count_total_payout_packages
+    from {{ ref('stg_deel_employment__payout_packages') }}
+    group by 1
+),
+
+cum_manual_pp as (
+    select
+        dim_date.date,
+        sum(manual_pp.count_manual_payout_packages) over (order by dim_date.date) as cum_manual_payout_packages,
+        sum(manual_pp.count_updated_payout_packages) over (order by dim_date.date) as cum_updated_payout_packages,
+        sum(manual_pp.count_total_payout_packages) over (order by dim_date.date) as cum_total_payout_packages
+    from dim_date
+        left join manual_pp
+            on dim_date.date = manual_pp.payout_package_created_date
+),
+
+adoption_manual_payout_package as (
+    select
+        date,
+        round(cum_manual_payout_packages / cum_total_payout_packages, 4) as adoption_rate,
+        cum_manual_payout_packages as adoption_rate_numerator,
+        cum_total_payout_packages as adoption_rate_denominator,
+        'Reducing Manual Payout Packages' as feature_name,
+        'Manual Payout Packages Rate' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-40006' as gtm_epic,
+        'GTM-40006' as gtm_data_task
+    from cum_manual_pp
+),
+
+adoption_updated_payout_package as (
+    select
+        date,
+        round(cum_updated_payout_packages / cum_total_payout_packages, 4) as adoption_rate,
+        cum_updated_payout_packages as adoption_rate_numerator,
+        cum_total_payout_packages as adoption_rate_denominator,
+        'Reducing Manual Payout Packages' as feature_name,
+        'Updated Payout Packages Rate' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-39838' as gtm_epic,
+        'GTM-39838' as gtm_data_task
+    from cum_manual_pp
+),
+
+
 
 /* UNION ALL FEATURES
     Right now, table only have one feature.
@@ -284,6 +335,12 @@ union_all_features as (
     union all
     select *
     from adoption_funding_request
+    union all
+    select *
+    from adoption_manual_payout_package
+    union all
+    select *
+    from adoption_updated_payout_package
 ),
 
 final as (

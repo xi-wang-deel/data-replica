@@ -64,3 +64,7 @@ Boolean flag to identify if a contract stopped work on a given day. This field c
 {% docs int_all_contracts_activity__is_termination_addressable %}
 Boolean flag to identify if the termination that occurred on a given date was due to an addressable reason. 
 {% enddocs %}
+
+{% docs int_all_contracts_activity__is_abandoned_ic_contract %}
+Returns true if it has been more than 4 months since last invoice submission for that ic contract for the date of concern
+{% enddocs %}

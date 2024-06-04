@@ -14,20 +14,7 @@ with date_base as ( -- import month values for date spine
 
 -- Import GTM int/stg tables
 account_products as (
-    select
-        *,
-        case
-            when business_unit = 'Payroll' then 'payroll'
-            when business_unit = 'Mobility' then 'mobility'
-            when business_unit = 'Incubation' then 'incubation'
-            when business_unit = 'HRIS/People Software' then 'hris_people_software'
-            when business_unit = 'Financial Services' then 'financial_services'
-            when business_unit = 'EOR' then 'eor'
-            when business_unit = 'Contractor' then 'contractor'
-            else 'no_business_unit_attributed'
-        end as business_unit_custom,
-        coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code_custom
-    from {{ ref('int_salesforce_account_products') }}
+    select * from {{ ref('int_salesforce_account_products') }}
 ),
 
 accounts as (
@@ -39,20 +26,7 @@ countries as (
 ),
 
 line_items as (
-    select
-        *,
-        case
-            when business_unit = 'Payroll' then 'payroll'
-            when business_unit = 'Mobility' then 'mobility'
-            when business_unit = 'Incubation' then 'incubation'
-            when business_unit = 'HRIS/People Software' then 'hris_people_software'
-            when business_unit = 'Financial Services' then 'financial_services'
-            when business_unit = 'EOR' then 'eor'
-            when business_unit = 'Contractor' then 'contractor'
-            else 'no_business_unit_attributed'
-        end as business_unit_custom,
-        coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code_custom
-    from {{ ref('int_salesforce_opportunity_line_items') }}
+    select * from {{ ref('int_salesforce_opportunity_line_items') }}
 ),
 
 opportunities as (
@@ -63,20 +37,35 @@ mqas as ( -- Grab all marketing qualified accounts, by first MQL date
     select
         date_trunc('month', marketing_qualified_date) as marketing_qualified_month,
         account_id,
-        primary_product_code_custom as primary_product_code,
-        business_unit_custom as business_unit,
-        1 as accounts_marketing_qualified
+        business_unit,
+        primary_product_code,
+        count(*) as accounts_marketing_qualified
     from
         account_products
     where marketing_qualified_date is not null
+    group by rollup (1, 2, 3, 4)
 ),
 
-line_item_conversions as ( -- Extract number of SQOs and Estimated MRR by account, by SQO date
+mqa_selected_rows as ( -- Filter out rows aggregated by business unit but not product code
+    select
+        marketing_qualified_month,
+        account_id,
+        coalesce(business_unit, 'aggregate') as business_unit,
+        coalesce(primary_product_code, 'aggregate') as primary_product_code,
+        accounts_marketing_qualified
+    from mqas
+    where (
+        (business_unit is not null and primary_product_code is not null)
+        or (business_unit is null and primary_product_code is null)
+    )
+),
+
+line_item_conversions_non_additive as ( -- Extract number of SQOs and Estimated MRR by account, by SQO date
     select
         date_trunc('month', opportunities.sales_qualified_date) as sales_qualified_month,
         opportunities.account_id,
-        line_items.primary_product_code_custom as primary_product_code,
-        line_items.business_unit_custom as business_unit,
+        coalesce(line_items.business_unit, 'aggregate') as business_unit,
+        coalesce(line_items.primary_product_code, 'aggregate') as primary_product_code,
         count(
             distinct case when line_items.product_opportunity_type = 'New Business' then line_items.opportunity_id
             end
@@ -88,7 +77,37 @@ line_item_conversions as ( -- Extract number of SQOs and Estimated MRR by accoun
         count(
             distinct case when line_items.product_opportunity_type = 'Cross-Sell' then line_items.opportunity_id
             end
-        ) as opportunities_cross_sell_sales_qualified,
+        ) as opportunities_cross_sell_sales_qualified
+    from
+        line_items
+        inner join opportunities
+            on line_items.opportunity_id = opportunities.opportunity_id
+    where opportunities.sales_qualified_date is not null
+    group by rollup (1, 2, 3, 4)
+),
+
+line_item_conversions_selected_rows as ( -- Filter out rows aggregated by business unit but not product code
+    select
+        sales_qualified_month,
+        account_id,
+        coalesce(business_unit, 'aggregate') as business_unit,
+        coalesce(primary_product_code, 'aggregate') as primary_product_code,
+        opportunities_new_business_sales_qualified,
+        opportunities_upsell_sales_qualified,
+        opportunities_cross_sell_sales_qualified
+    from line_item_conversions_non_additive
+    where (
+        (business_unit is not null and primary_product_code is not null)
+        or (business_unit is null and primary_product_code is null)
+    )
+),
+
+line_item_conversions_additive as ( -- Extract number of SQOs and Estimated MRR by account, by SQO date
+    select
+        date_trunc('month', opportunities.sales_qualified_date) as sales_qualified_month,
+        opportunities.account_id,
+        line_items.business_unit,
+        line_items.primary_product_code,
         sum(case when line_items.product_opportunity_type = 'New Business' then line_items.expected_mrr end) as mrr_new_business,
         sum(case when line_items.product_opportunity_type = 'Upsell' then line_items.expected_mrr end) as mrr_upsell,
         sum(case when line_items.product_opportunity_type = 'Cross-Sell' then line_items.expected_mrr end) as mrr_cross_sell
@@ -100,14 +119,14 @@ line_item_conversions as ( -- Extract number of SQOs and Estimated MRR by accoun
     group by 1, 2, 3, 4
 ),
 
-account_conversion_ranges_unioned as ( -- union all sources with min and max date -- get start and end date per org - used in date spine
+account_conversion_ranges_unioned as ( -- union all sources with min and max date -- get start and end date per account - used in date spine
     select
         account_id,
         business_unit,
         primary_product_code,
         min(marketing_qualified_month) as start_date,
         max(marketing_qualified_month) as end_date
-    from mqas
+    from mqa_selected_rows
     group by 1, 2, 3
     union
     select
@@ -116,7 +135,16 @@ account_conversion_ranges_unioned as ( -- union all sources with min and max dat
         primary_product_code,
         min(sales_qualified_month) as start_date,
         max(sales_qualified_month) as end_date
-    from line_item_conversions
+    from line_item_conversions_selected_rows
+    group by 1, 2, 3
+    union
+    select
+        account_id,
+        business_unit,
+        primary_product_code,
+        min(sales_qualified_month) as start_date,
+        max(sales_qualified_month) as end_date
+    from line_item_conversions_additive
     group by 1, 2, 3
 ),
 
@@ -148,32 +176,41 @@ combined as ( -- Combine MQA and SQO metrics, and add on region + sub_region + s
         acds.date as activity_month,
         a.organization_id,
         acds.account_id,
-        coalesce(acds.business_unit, 'no_business_unit_attributed') as business_unit,
-        coalesce(acds.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        acds.business_unit,
+        acds.primary_product_code,
         coalesce(c.deel_region, 'no_region_attributed') as region,
         coalesce(c.sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(a.account_company_size_segment, 'no_segment_attributed') as segment,
-        mqas.accounts_marketing_qualified,
-        lic.opportunities_new_business_sales_qualified,
-        lic.opportunities_upsell_sales_qualified,
-        lic.opportunities_cross_sell_sales_qualified,
-        lic.mrr_new_business,
-        lic.mrr_upsell,
-        lic.mrr_cross_sell
+        msr.accounts_marketing_qualified,
+        licsr.opportunities_new_business_sales_qualified,
+        licsr.opportunities_upsell_sales_qualified,
+        licsr.opportunities_cross_sell_sales_qualified,
+        lica.mrr_new_business,
+        lica.mrr_upsell,
+        lica.mrr_cross_sell
     from
         account_conversion_date_spine as acds
-        left join mqas
+        left join mqa_selected_rows as msr
             on
-                acds.date = mqas.marketing_qualified_month
-                and acds.account_id = mqas.account_id
-                and acds.business_unit = mqas.business_unit
-                and acds.primary_product_code = mqas.primary_product_code
-        left join line_item_conversions as lic
+                acds.date = msr.marketing_qualified_month
+                and acds.account_id = msr.account_id
+                and acds.business_unit = msr.business_unit
+                and acds.primary_product_code = msr.primary_product_code
+
+        left join line_item_conversions_selected_rows as licsr
             on
-                acds.date = lic.sales_qualified_month
-                and acds.account_id = lic.account_id
-                and acds.business_unit = lic.business_unit
-                and acds.primary_product_code = lic.primary_product_code
+                acds.date = licsr.sales_qualified_month
+                and acds.account_id = licsr.account_id
+                and acds.business_unit = licsr.business_unit
+                and acds.primary_product_code = licsr.primary_product_code
+
+        left join line_item_conversions_additive as lica
+            on
+                acds.date = lica.sales_qualified_month
+                and acds.account_id = lica.account_id
+                and acds.business_unit = lica.business_unit
+                and acds.primary_product_code = lica.primary_product_code
+
         inner join accounts as a
             on acds.account_id = a.account_id
         left join countries as c
@@ -182,7 +219,8 @@ combined as ( -- Combine MQA and SQO metrics, and add on region + sub_region + s
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['activity_month', 'organization_id', 'account_id', 'primary_product_code']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['activity_month', 'organization_id', 'account_id', 'business_unit',
+            'primary_product_code']) }} as unique_key,
         *
     from combined
 )

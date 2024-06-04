@@ -148,6 +148,7 @@ final as (
         t.group_assigned_category,
         t.assigned_agent,
         int_t.business_unit,
+        int_t.primary_product_code,
         int_t.custom_product_team,
 
         -- Numerics

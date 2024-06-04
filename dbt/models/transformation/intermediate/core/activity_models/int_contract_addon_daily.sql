@@ -32,6 +32,7 @@ final as ( -- use date spine to create table with record per day that a contract
         ca.contract_id,
         ca.product_id,
         'incubation' as business_unit, -- addons are always categorized as benefits
+        'no_primary_product_attributed' as primary_product_code,
         ca.product_type,
         ca.service_type,
         ca.activated_at,

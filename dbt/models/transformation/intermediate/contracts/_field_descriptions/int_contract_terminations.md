@@ -13,6 +13,10 @@ Termination id
 Type of the termination
 {% enddocs %} 
 
+{% docs int_contract_terminations__termination_impact %}
+Impact of termination, primary values are regrettable / non-regrettable
+{% enddocs %} 
+
 {% docs int_contract_terminations__contract_type_main %}
 Corresponds to contract_type_main on Contracts table ('ic' or 'eor')
 {% enddocs %}

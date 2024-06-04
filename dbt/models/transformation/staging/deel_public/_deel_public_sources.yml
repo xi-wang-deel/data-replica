@@ -126,6 +126,7 @@ sources:
       - name: teams
       - name: teamprofiles
       - name: termination_reasons
+      - name: termination_impacts
       - name: transaction
       - name: users
       - name: withdrawal

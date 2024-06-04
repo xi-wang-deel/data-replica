@@ -47,6 +47,7 @@ base_termination_flows as (
         termination_flows.old_termination_id,
         termination_flows.xstate_template_id,
         termination_flows.resignation_template_id,
+        termination_flows.termination_impact_id,
 
         --strings
         termination_flows.prm_status,
@@ -639,6 +640,7 @@ final as (
         base_termination_flows.old_termination_id,
         base_termination_flows.xstate_template_id,
         base_termination_flows.resignation_template_id,
+        base_termination_flows.termination_impact_id,
 
         --strings
         base_termination_flows.prm_status,

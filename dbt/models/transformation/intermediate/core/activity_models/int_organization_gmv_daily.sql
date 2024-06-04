@@ -31,6 +31,7 @@ invoice_gmv_metrics as ( -- define KPIs for gmv metrics
         i.issued_at::date as date, -- categorize issued_at as date field
         coalesce(te.organization_id::text, 'no_organization_attributed') as organization_id,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         count(distinct i.invoice_id) as count_invoices,
         count(distinct iff(i.status = 'paid', i.invoice_id, null)) as count_invoices_paid,
         round(sum(iff(i.status in ('paid', 'processing', 'pending', 'open'), i.amount_usd, null)), 2) as gmv_amount_usd,
@@ -43,7 +44,7 @@ invoice_gmv_metrics as ( -- define KPIs for gmv metrics
         left join {{ ref('stg_deel_public__teams') }} as te
             on i.team_id = te.team_id
         left join {{ ref('business_unit_contract_mapping') }} as bucm
-            on i.final_invoice_contract_type = bucm.contract_type_main
+            on i.final_invoice_contract_type = bucm.contract_type
     group by all
 ),
 
@@ -54,6 +55,7 @@ final as ( -- combine gmv KPIs and date spine
         d.is_month_last_day_or_now,
         igm.organization_id,
         igm.business_unit,
+        igm.primary_product_code,
         igm.count_invoices,
         igm.count_invoices_paid,
         igm.gmv_amount_usd,

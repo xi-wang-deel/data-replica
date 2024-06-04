@@ -33,6 +33,7 @@ employment_terms as (
     where organization_id = 3536
 ),
 
+
 contract_activation_details as (
     select
         ad.contract_oid,
@@ -42,6 +43,7 @@ contract_activation_details as (
         c.worker_profile_id as contractor_profile_id,
         c.organization_id,
         c.business_unit,
+        c.primary_product_code,
         ad.contract_type_main,
         ad.contract_type_group,
         c.is_shielded,
@@ -90,7 +92,12 @@ final as (
         d.date = c.end_date as is_last_day_of_work,
         d.date = c.termination_end_date as is_terminated,
         d.date = c.termination_end_date and c.is_termination_addressable = true as is_termination_addressable,
+        coalesce(
+            c.contract_type_main = 'ic' and d.date > dateadd(month, 4, cp.last_payment_at) and not cp.is_parent_invoice,
+            false
+        ) as is_abandoned_ic_contract,
         c.business_unit,
+        c.primary_product_code,
         c.contract_type_main,
         c.contract_type_group,
         emp_terms.job_title,
@@ -107,6 +114,8 @@ final as (
             on
                 c.contract_id = emp_terms.contract_id
                 and d.date between date(emp_terms.effective_from) and date(emp_terms.effective_to)
+        left join {{ ref('int_contract_payment_aggregates') }} as cp
+            on c.contract_id = cp.contract_id
     where d.date <= current_date
 )
 

@@ -401,7 +401,7 @@ explore: salesforce_opportunity_line_items {
             and ${horseman_subregion_sqo_targets_product.horseman} = ${salesforce_opportunities.qualifying_source_category}
             and ${horseman_subregion_sqo_targets_product.target_month} = ${salesforce_opportunities.sales_qualified_month}
             and ${horseman_subregion_sqo_targets_product.segment} = ${opportunity_owner_current.segment}
-            and ${horseman_subregion_sqo_targets_product.product} = ${salesforce_opportunity_line_items.primary_product_code} ;;
+            and ${horseman_subregion_sqo_targets_product.product} = upper(${salesforce_opportunity_line_items.primary_product_code}) ;;
   }
 }
 

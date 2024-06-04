@@ -185,8 +185,9 @@ with contracts as (
 
 business_unit_contract_mapping as (
     select distinct
-        contract_type_main,
-        business_unit
+        contract_type,
+        business_unit,
+        primary_product_code
     from {{ ref('business_unit_contract_mapping') }}
 ),
 
@@ -335,18 +336,7 @@ last_contract_per_worker as (
             on c.contract_id = wp.contract_id
 ),
 
--- Move to int_contract_payment_aggregates?
-abandoned_ic_contracts as (
-    select
-        contract_id,
-        max(issued_at) as last_issued_at
-    from {{ ref('base_invoices') }}
-    where
-        status = 'paid'
-        and is_parent_invoice = false
-    group by all
-    having last_issued_at < dateadd(month, -4, current_date)
-),
+
 
 contract_revenues as (
     select
@@ -396,6 +386,7 @@ final as (
         contracts.job_title_name,
         seniority.seniority_name as seniority_name,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         contracts.contract_type_main,
         contracts.contract_type_group,
         contracts.contract_type,
@@ -486,9 +477,14 @@ final as (
             as has_provided_equipment_active,
         shield_contracts.contract_id is not null as is_shielded,
         coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
-        iff(contracts.contract_type_main = 'ic', iff(aic.contract_id is not null, true, false), null) as is_abandoned_ic_contract,
         iff(contracts.contract_type_main = 'gp' and embedded.payroll_legal_entity_id is not null, embedded.has_embedded_payroll_enabled, false)
             as is_usp_embedded_contract,
+        coalesce(
+            contracts.contract_type_main = 'ic'
+            and current_date > dateadd(month, 4, contract_payments.last_payment_at)
+            and not contract_payments.is_parent_invoice,
+            false
+        ) as is_abandoned_ic_contract,
 
         -- Dates
         contracts.effective_date,
@@ -677,7 +673,7 @@ final as (
 
         -- Object Mapping
         left join business_unit_contract_mapping as bucm
-            on contracts.contract_type_main = bucm.contract_type_main
+            on contracts.contract_type = bucm.contract_type
         left join {{ ref('base_team') }} as base_team
             on contracts.team_id = base_team.team_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
@@ -761,8 +757,6 @@ final as (
             on contracts.contract_id = addons.contract_id
         left join last_contract_per_worker as lcpw
             on contracts.contract_id = lcpw.contract_id
-        left join abandoned_ic_contracts as aic
-            on contracts.contract_id = aic.contract_id
         left join contract_revenues as cr
             on contracts.contract_id = cr.contract_id
         left join embedded_contracts as embedded
