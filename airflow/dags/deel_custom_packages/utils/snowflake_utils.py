@@ -505,10 +505,16 @@ def execute_query(
                     return result_list
 
             elif isinstance(query, list):
+                result_list = [] if returns_results else None
                 for idx, qry in enumerate(query):
-                    logging.info(qry)
-                    cursor.execute(qry)
+                    results = cursor.execute(qry)
+                    if returns_results:
+                        rows = results.fetchall()
+                        # Get column names from the cursor description
+                        column_names = [desc[0] for desc in results.description]
+                        result_list.append([dict(zip(column_names, row)) for row in rows])
                     logging.info(f"executed query {idx+1}/{len(query)} successfully")
+                return result_list
             else:
                 raise ValueError("query is neither a string or a list of strings")
 
