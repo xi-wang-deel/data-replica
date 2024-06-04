@@ -2240,7 +2240,7 @@ measure: count_cs_dev_tickets {
       label: "Median days from Created to Compliance Release"
       group_label: "Time from Created to Compliance Release"
       value_format: "0.0"
-      sql: median(iff(${days_time_from_created_to_compliance_release_date} < 0, 0, ${days_time_from_created_to_compliance_release_date})) ;;
+      sql: median(${days_time_from_created_to_compliance_release_date}) ;;
       drill_fields: [issue_detail*]
       description: "Median days elapsed between the ticket was created and the indicated Compliance Release Date. If the Compliance Release Date is previous to the Create Date, the time is considered as 0 days"
     }

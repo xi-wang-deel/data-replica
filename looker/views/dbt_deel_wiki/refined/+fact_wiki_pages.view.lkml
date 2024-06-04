@@ -77,6 +77,22 @@ view: +fact_wiki_pages {
     description: "Hyperlink to Wiki Page"
   }
 
+  dimension: has_sop_kb_tag {
+    label: "Has SOP KB Tag?"
+    group_label: "Tags"
+    type: yesno
+    sql: contains(${tags_list}, 'sop kb')  ;;
+    description: "True if Page has SOP KB Tag"
+  }
+
+  dimension: has_sales_kb_tag {
+    label: "Has Sales KB Tag?"
+    group_label: "Tags"
+    type: yesno
+    sql: contains(${tags_list}, 'sales knowledge base')  ;;
+    description: "True if Page has Sales KB Tag"
+  }
+
 
 #}
 
