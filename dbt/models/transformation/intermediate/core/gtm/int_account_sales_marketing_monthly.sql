@@ -50,8 +50,8 @@ mqa_selected_rows as ( -- Filter out rows aggregated by business unit but not pr
     select
         marketing_qualified_month,
         account_id,
-        coalesce(business_unit, 'aggregated') as business_unit,
-        coalesce(primary_product_code, 'aggregated') as primary_product_code,
+        coalesce(business_unit, 'aggregate') as business_unit,
+        coalesce(primary_product_code, 'aggregate') as primary_product_code,
         accounts_marketing_qualified
     from mqas
     where (
@@ -90,8 +90,8 @@ line_item_conversions_selected_rows as ( -- Filter out rows aggregated by busine
     select
         sales_qualified_month,
         account_id,
-        coalesce(business_unit, 'aggregated') as business_unit,
-        coalesce(primary_product_code, 'aggregated') as primary_product_code,
+        coalesce(business_unit, 'aggregate') as business_unit,
+        coalesce(primary_product_code, 'aggregate') as primary_product_code,
         opportunities_new_business_sales_qualified,
         opportunities_upsell_sales_qualified,
         opportunities_cross_sell_sales_qualified
@@ -196,18 +196,21 @@ combined as ( -- Combine MQA and SQO metrics, and add on region + sub_region + s
                 and acds.account_id = msr.account_id
                 and acds.business_unit = msr.business_unit
                 and acds.primary_product_code = msr.primary_product_code
+
         left join line_item_conversions_selected_rows as licsr
             on
                 acds.date = licsr.sales_qualified_month
                 and acds.account_id = licsr.account_id
                 and acds.business_unit = licsr.business_unit
                 and acds.primary_product_code = licsr.primary_product_code
+
         left join line_item_conversions_additive as lica
             on
                 acds.date = lica.sales_qualified_month
                 and acds.account_id = lica.account_id
                 and acds.business_unit = lica.business_unit
                 and acds.primary_product_code = lica.primary_product_code
+
         inner join accounts as a
             on acds.account_id = a.account_id
         left join countries as c
