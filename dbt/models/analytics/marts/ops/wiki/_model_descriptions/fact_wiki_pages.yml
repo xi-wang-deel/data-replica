@@ -110,6 +110,10 @@ models:
 
       - name: deleted_by_name
         description: |
-          {{ doc("stg_deel_wiki__users__user_name") }}  
+          {{ doc("stg_deel_wiki__users__user_name") }} 
+
+      - name: tags_list
+        description: |
+          {{ doc("stg_deel_wiki__tags__tag") }}  
 
 
