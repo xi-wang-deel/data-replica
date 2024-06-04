@@ -228,6 +228,8 @@ class LookerDataGetter(DeelLooker):
             drop_first=True,
             file_location=staged_file,
             file_type="JSON",
+            role=ROLE,
+            warehouse=WAREHOUSE,
         )
         res = self.insert_table(staged_file)
         if res[1][0].get("status") == "LOADED":
