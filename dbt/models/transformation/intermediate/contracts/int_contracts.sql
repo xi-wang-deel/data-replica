@@ -336,18 +336,7 @@ last_contract_per_worker as (
             on c.contract_id = wp.contract_id
 ),
 
--- Move to int_contract_payment_aggregates?
-abandoned_ic_contracts as (
-    select
-        contract_id,
-        max(issued_at) as last_issued_at
-    from {{ ref('base_invoices') }}
-    where
-        status = 'paid'
-        and is_parent_invoice = false
-    group by all
-    having last_issued_at < dateadd(month, -4, current_date)
-),
+
 
 contract_revenues as (
     select
@@ -488,9 +477,14 @@ final as (
             as has_provided_equipment_active,
         shield_contracts.contract_id is not null as is_shielded,
         coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
-        iff(contracts.contract_type_main = 'ic', iff(aic.contract_id is not null, true, false), null) as is_abandoned_ic_contract,
         iff(contracts.contract_type_main = 'gp' and embedded.payroll_legal_entity_id is not null, embedded.has_embedded_payroll_enabled, false)
             as is_usp_embedded_contract,
+        coalesce(
+            contracts.contract_type_main = 'ic'
+            and current_date > dateadd(month, 4, contract_payments.last_payment_at)
+            and not contract_payments.is_parent_invoice,
+            false
+        ) as is_abandoned_ic_contract,
 
         -- Dates
         contracts.effective_date,
@@ -763,8 +757,6 @@ final as (
             on contracts.contract_id = addons.contract_id
         left join last_contract_per_worker as lcpw
             on contracts.contract_id = lcpw.contract_id
-        left join abandoned_ic_contracts as aic
-            on contracts.contract_id = aic.contract_id
         left join contract_revenues as cr
             on contracts.contract_id = cr.contract_id
         left join embedded_contracts as embedded

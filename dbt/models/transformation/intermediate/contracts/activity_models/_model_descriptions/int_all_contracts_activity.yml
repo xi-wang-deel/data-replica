@@ -127,4 +127,8 @@ models:
 
       - name: is_usp_embedded_contract
         description: |
-          {{ doc("int_contracts__is_usp_embedded_contract") }}          
+          {{ doc("int_contracts__is_usp_embedded_contract") }} 
+
+      - name: is_abandoned_ic_contract
+        description: |
+          {{ doc("int_all_contracts_activity__is_abandoned_ic_contract") }}
