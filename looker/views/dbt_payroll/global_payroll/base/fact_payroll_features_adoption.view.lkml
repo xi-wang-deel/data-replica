@@ -84,6 +84,38 @@ view: fact_payroll_features_adoption {
     sql: ${TABLE}."IS_LAST_DAY_YEAR" ;;
   }
 
+  dimension: gtm_epic_code {
+    type: string
+    hidden: yes
+    sql: ${TABLE}."GTM_EPIC" ;;
+  }
+
+  dimension: gtm_epic {
+    type: string
+    label: "GTM Epic Key"
+    sql: ${gtm_epic_code} ;;
+    link: {
+      label: "Go to Jira"
+      url: "https://letsdeel.atlassian.net/browse/{{value}}"
+    }
+  }
+
+  dimension: gtm_data_task_code {
+    type: string
+    label: "GTM Data Task Key"
+    hidden: yes
+    sql: ${TABLE}."GTM_DATA_TASK" ;;
+  }
+
+  dimension: gtm_data_task{
+    type: string
+    sql: ${gtm_data_task_code} ;;
+    link: {
+      label: "Go to Jira"
+      url: "https://letsdeel.atlassian.net/browse/{{value}}"
+    }
+  }
+
   #}
 
 ##################
