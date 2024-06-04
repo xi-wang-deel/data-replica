@@ -27,7 +27,7 @@ issues as (
         created_at::date as created_at,
         resolved_at::date as resolved_at
     from
-        {{ ref('base_jira_deel__issues') }}
+        {{ ref('int_jira_deel__issues') }}
 ),
 
 status_category as (
@@ -74,8 +74,12 @@ daily_valid_snapshot as (
         changelogs.field_value_name,
         status_category.status_category_name,
         date_trunc('day', changelogs.field_updated_at) as valid_from,
-        coalesce(lead(date_trunc('day', changelogs.field_updated_at))
-            over (partition by changelogs.issue_id, changelogs.field_name order by changelogs.field_updated_at asc),  dateadd(day, 1, resolved_at), dateadd(day, 1, current_date)) as valid_to
+        coalesce(
+            lead(date_trunc('day', changelogs.field_updated_at))
+                over (partition by changelogs.issue_id, changelogs.field_name order by changelogs.field_updated_at asc),
+            dateadd(day, 1, issues.resolved_at),
+            dateadd(day, 1, current_date)
+        ) as valid_to
 
     from
         issue_field_history as changelogs
@@ -190,7 +194,7 @@ final as (
         -- Numerics
         issues.d_day_number,
         issues.days_since_created,
-        iff(resolved_at = d_date, true, false) as resolved_on_this_date,
+        iff(issues.resolved_at = issues.d_date, true, false) as resolved_on_this_date,
 
 
         -- Booleans
