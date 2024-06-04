@@ -7,7 +7,7 @@
 with nps_surveys as (
     select *
     from
-        {{ ref('stg_simplesat__simplesat') }}
+        {{ ref('stg_simplesat__surveys') }}
 ),
 
 customer_support_tickets_to_date as (
