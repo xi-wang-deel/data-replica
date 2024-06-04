@@ -2,6 +2,10 @@ from datetime import datetime, timedelta
 from airflow.decorators import dag, task
 from deel_custom_packages.utils.slack_utils import slack_alert
 from looker_api.looker_data_dictionary.utils.looker_dictionary_utils import execute
+from looker_api.looker_data_dictionary.utils.looker_data_getter import (
+    LookerDataGetter,
+    CONFIGS,
+)
 
 default_args = {
     "depends_on_past": False,
@@ -28,7 +32,17 @@ def looker_data_dictionary():
     def run_etl(**context):
         execute()
 
-    run_etl()
+    @task
+    def get_data_from_config(config: dict):
+        """
+        Gets data for the looker endpoints, using the LookerDataGetter().
+        All data from defined in the CONFIG
+        """
+        LookerDataGetter(**config).execute_etl()
+
+    all_other_data = get_data_from_config.expand(config=CONFIGS)
+
+    [run_etl(), all_other_data]
 
 
 looker_data_dictionary()
