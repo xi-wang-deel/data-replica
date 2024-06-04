@@ -8,41 +8,68 @@
   )
 }}
 
-with filtered as (
+with parsed_json as (
 
-    select *
+    select
+        id as conversation_content_id,
+        trim(question) as question,
+        saved_at as created_at,
+        tag,
+        try_parse_json(tag) as tag_json
     from {{ source('dbt_machine_learning', 'deel_ai_conversation_tag') }}
     qualify row_number() over (partition by id order by saved_at desc) = 1 /* taking last row as some rows have multiple id's */
+
+),
+
+item_in_interest as (
+
+    select
+        parsed_json.conversation_content_id,
+        lower(listagg(distinct f.value::string, ', ') within group (order by f.value::string)) as item_in_interest_raw
+    from parsed_json,
+        lateral flatten(input => tag_json:item_in_interest) as f
+    group by 1
+
+),
+
+line_of_business as (
+
+    select
+        parsed_json.conversation_content_id,
+        lower(listagg(distinct f.value::string, ', ') within group (order by f.value::string)) as line_of_business_raw
+    from parsed_json,
+        lateral flatten(input => tag_json:line_of_business) as f
+    group by 1
+
+),
+
+region as (
+
+    select
+        parsed_json.conversation_content_id,
+        listagg(distinct f.value::string, ', ') within group (order by f.value::string) as regions_raw
+    from parsed_json,
+        lateral flatten(input => tag_json:region) as f
+    group by 1
 
 ),
 
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['id', 'saved_at']) }} as pk,
-        id as conversation_content_id,
+        {{ dbt_utils.generate_surrogate_key(['parsed_json.conversation_content_id', 'parsed_json.created_at']) }} as pk,
+        parsed_json.conversation_content_id,
+        parsed_json.question,
 
-        trim(question) as question,
-
-        try_parse_json(tag) as tag_json,
-        nullif(array_to_string(tag_json:region::array, ', '), '') as country_codes,
-        lower(
-            nullif(regexp_replace(
-                regexp_replace(
-                    regexp_replace(tag_json:item_in_interest::string, '\\[|\\]', ''), /* remove square brackets */
-                    '"', ''
-                ), /* remove quotes */
-                ',', ', '
-            ), /* add a space after each comma */
-            '')
-        ) as items_in_interest,
-        lower(nullif(array_to_string(tag_json:line_of_business::array, ', '), '')) as business_lines_raw,
+        parsed_json.tag_json,
+        nullif(region.regions_raw, '') as country_codes,
+        nullif(item_in_interest.item_in_interest_raw, '') as items_in_interest,
+        nullif(line_of_business.line_of_business_raw, '') as business_lines_raw,
         case
-            when business_lines_raw = 'employer of record, eor' then 'eor'
-            when business_lines_raw = 'employer of record, independent contractors' then 'eor, ic'
-            when business_lines_raw = 'employer of record, global payroll' then 'eor, gp'
-            when business_lines_raw = 'global payroll, employer of record' then 'eor, gp'
-            when business_lines_raw = 'independent contractors, employer of record' then 'eor, ic'
+            when business_lines_raw in ('employer of record, eor', 'eor, employer of record') then 'eor'
+            when business_lines_raw in ('global payroll, gp', 'gp, global payroll') then 'gp'
+            when business_lines_raw in ('employer of record, independent contractors', 'independent contractors, employer of record') then 'eor, ic'
+            when business_lines_raw in ('employer of record, global payroll', 'global payroll, employer of record') then 'eor, gp'
             when
                 contains(business_lines_raw, 'employer of record, eor, independent contractors, ic')
                 then replace(business_lines_raw, 'employer of record, eor, independent contractors, ic', 'eor, ic')
@@ -54,11 +81,14 @@ final as (
 
         iff(coalesce(business_lines, items_in_interest, country_codes) is not null, true, false) as is_tagged,
 
-        saved_at as created_at
-    from filtered
+        parsed_json.created_at
+    from parsed_json
+        left join item_in_interest on parsed_json.conversation_content_id = item_in_interest.conversation_content_id
+        left join line_of_business on parsed_json.conversation_content_id = line_of_business.conversation_content_id
+        left join region on parsed_json.conversation_content_id = region.conversation_content_id
+
 
 )
 
 select * exclude (tag_json, business_lines_raw)
 from final
-where conversation_content_id not in (473100, 480529) --temp fix
