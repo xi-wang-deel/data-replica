@@ -65,3 +65,193 @@ models:
 
       - name: has_onboarding_integration
         description: "Flags if the organization has an onboarding integration"
+
+  - name: fact_integrations_org_activity
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: API Team
+
+      DEPRECATED: DO NOT USE!
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("fact_integrations_org_activity__organization_id") }}
+
+      - name: ats_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__ats_integrations") }}
+
+      - name: bookkeeping_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__bookkeeping_integrations") }}
+
+      - name: communications_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__communications_integrations") }}
+
+      - name: expense_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__expense_integrations") }}
+
+      - name: hris_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__hris_integrations") }}
+
+      - name: sso_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__sso_integrations") }}
+
+      - name: calendar_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__calendar_integrations") }}
+
+      - name: equity_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__equity_integration") }}
+
+      - name: equity_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__equity_integrations") }}
+
+      - name: category_first_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__category_first_integration") }}
+
+      - name: category_first_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__category_first_active_integration") }}
+
+      - name: type_first_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__type_first_integration") }}
+
+      - name: type_first_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__type_first_active_integration") }}
+
+      - name: has_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_integration") }}
+
+      - name: has_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_active_integration") }}
+
+      - name: has_new_1st_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_new_1st_integration") }}
+
+      - name: has_new_1st_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_new_1st_active_integration") }}
+
+      - name: has_active_equity_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_active_equity_integration") }}
+
+      - name: activity_month
+        description: |
+          {{ doc("fact_integrations_org_activity__activity_month") }}
+
+  - name: fact_connectivity_org_activity
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: API Team
+
+      DEPRECATED: DO NOT USE!
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("fact_integrations_org_activity__organization_id") }}
+
+      - name: ats_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__ats_integrations") }}
+
+      - name: bookkeeping_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__bookkeeping_integrations") }}
+
+      - name: communications_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__communications_integrations") }}
+
+      - name: expense_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__expense_integrations") }}
+
+      - name: hris_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__hris_integrations") }}
+
+      - name: sso_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__sso_integrations") }}
+
+      - name: calendar_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__calendar_integrations") }}
+
+      - name: category_first_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__category_first_integration") }}
+
+      - name: category_first_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__category_first_active_integration") }}
+
+      - name: type_first_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__type_first_integration") }}
+
+      - name: type_first_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__type_first_active_integration") }}
+
+      - name: has_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_integration") }}
+
+      - name: has_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_active_integration") }}
+
+      - name: has_new_1st_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_new_1st_integration") }}
+
+      - name: has_new_1st_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_new_1st_active_integration") }}
+
+      - name: activity_month
+        description: |
+          {{ doc("fact_integrations_org_activity__activity_month") }}
+
+      - name: api_resource_list
+        description: |
+          {{ doc("fact_connectivity_org_activity__api_resource_list") }}
+
+      - name: is_org_using_api
+        description: |
+          {{ doc("fact_connectivity_org_activity__is_org_using_api") }}
+
+      - name: is_org_connected
+        description: |
+          {{ doc("fact_connectivity_org_activity__is_org_connected") }}
+
+      - name: has_active_equity_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_active_equity_integration") }}
+
+      - name: equity_integrations
+        description: |
+          {{ doc("fact_integrations_org_activity__equity_integrations") }}

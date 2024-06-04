@@ -5,7 +5,8 @@
     materialized = 'table',
     unique_key = 'surrogate_key',
     schema = 'product',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 
