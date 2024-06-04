@@ -45,7 +45,7 @@ class LookerDataGetter(DeelLooker):
         full_table_name: str,
         func: str,
         func_kwargs: Dict[str, Any] = None,
-        insert_sql_script: str = "utils/sql/copy_data_into_table.sql",
+        insert_sql_script: str = "sql/copy_data_into_table.sql",
         local_folder: str = "/tmp/",
     ):
         """
