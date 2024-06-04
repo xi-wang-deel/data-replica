@@ -195,6 +195,7 @@ view: attribution {
 
   dimension: utm_ad_product_category {
     view_label: "Marketing Contents"
+    group_label: "Product Category"
     label: "Ad/Content Name: Product"
     description: "Product category extracted from the ad-name (utm_content)."
     type: string
@@ -216,6 +217,22 @@ view: attribution {
       description: "UTM campaign name and UTM ad/content name product combo. It uses product info from ad/content name if possible. If not, it uses product info from campaign name. Else 'General / Other'"
       sql: case when ${utm_ad_product_category} != 'General / Other' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
     }
+
+  dimension: utm_term_product_category {
+    view_label: "Marketing Contents"
+    group_label: "Product Category"
+    label: "UTM Term: Product"
+    type: string
+    description: "Product category extracted from the utm_term (search keyword when filtering utm_medium = 'paid-search')."
+    sql: case when lower(${utm_term}) like any ('%eor%','%employer of record%','%global hiring%','%employee of record%', '%global hiring%','%hiring in%', '%hire%', '%hiring%') then 'EOR'
+          when lower(${utm_term}) like any ('%contractor%', '%contingent%','%shield%','%freelancer%','%1099%','%contratistas%') then 'IC / SHD'
+            when lower(${utm_term}) like any ('%payroll%','%pay%','%nomina%','%paie%','%portage salarial%','%pagos,paga%') then 'GP'
+                when lower(${utm_term}) like any ('%mobility%','%immigration%','%visa%','%relocate%','%relocation%','%sponsor%','%immigratie%','%legalpad%') then 'MOB'
+              when lower(${utm_term}) like any ('%peo%','%professional employer organization%','%professional employee organization%','%us payroll%','%domestic payroll%','%usa payroll%','%employee leasing%','%benefit%','%domestic payroll%','%local payroll%','%insurance%','%healthcare%','%401k%')  then 'PEO / USP'
+          when lower(${utm_term}) like any ('%deel hr%','%deal hr%','%hris%','%hrms%','%hrit%','%hcm%','%engage%','%onboarding%','%survey%','%pto%','%rh%','%free%','%performance%','%lms%','%zavvy%','%time off%') then 'DHR'
+        else 'General / Other' end;;
+  }
+
 
     dimension: lead_source_category {
       group_label: "Prospect Details"
