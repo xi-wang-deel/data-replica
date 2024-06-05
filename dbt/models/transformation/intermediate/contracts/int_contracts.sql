@@ -568,6 +568,7 @@ final as (
 
         -- Client fields
         client_profiles.profile_id as client_profile_id,
+        client_profiles.legal_client_profile_id,
         client_profiles.user_id as client_user_id,
         client_country.numeric as client_country_id,
         client_profiles.profile_type as client_profile_type,

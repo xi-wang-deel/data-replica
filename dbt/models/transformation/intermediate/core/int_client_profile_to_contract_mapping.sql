@@ -11,12 +11,15 @@ with gp_client_profiles as (
     select distinct
         p.*,
         c1.contract_id,
-        c1.contract_type_main
+        c1.contract_type_main,
+        p2.profile_id as legal_client_profile_id
     from {{ ref('stg_deel_public__contract') }} as c1
         left join {{ ref('stg_deel_public__contract') }} as c2
             on c1.client_legal_entity_id = c2.client_legal_entity_id
         left join {{ ref('stg_deel_public__profile') }} as p
             on c2.client_profile_id = p.profile_id
+        left join {{ ref('stg_deel_public__profile') }} as p2
+            on c1.client_profile_id = p2.profile_id
     where
         c1.contract_type = 'global_payroll'
         and c2.contract_type = 'gp_client_agreement'
@@ -28,14 +31,17 @@ shield_client_profiles as (
     select
         p.*,
         c1.contract_id,
-        c1.contract_type_main
-    from transformation.deel_public.stg_deel_public__contract as c1
-        left join transformation.dbt_contracts.int_contract_msa as c2
+        c1.contract_type_main,
+        p2.profile_id as legal_client_profile_id
+    from {{ ref('stg_deel_public__contract') }} as c1
+        left join {{ ref('int_contract_msa') }} as c2
             on c1.contract_id = c2.contract_id
-        left join transformation.deel_public.stg_deel_public__contract as c3
+        left join {{ ref('stg_deel_public__contract') }} as c3
             on c2.msa_contract_id = c3.contract_id
-        left join transformation.deel_public.stg_deel_public__profile as p
+        left join {{ ref('stg_deel_public__profile') }} as p
             on c3.client_profile_id = p.profile_id
+        left join {{ ref('stg_deel_public__profile') }} as p2
+            on c1.client_profile_id = p2.profile_id
     where
         c1.contract_type_main = 'ic'
         and c3.contract_type = 'shield_msa'
@@ -46,7 +52,8 @@ other_client_profiles as (
     select distinct
         p.*,
         c.contract_id,
-        c.contract_type_main
+        c.contract_type_main,
+        c.client_profile_id as legal_client_profile_id
     from {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('stg_deel_public__profile') }} as p
             on c.client_profile_id = p.profile_id

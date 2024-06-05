@@ -167,6 +167,7 @@ with final as (
         -- Client fields
         -- IDs
         contracts.client_profile_id,
+        contracts.legal_client_profile_id,
         contracts.client_legal_entity_id,
         contracts.client_user_id,
         contracts.client_country_id,
