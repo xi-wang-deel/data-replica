@@ -21,8 +21,8 @@ accounts as (
     select * from {{ ref('base_salesforce_deel__accounts') }}
 ),
 
-countries as (
-    select * from {{ ref('int_country') }}
+salesforce_users as (
+    select * from {{ ref('stg_salesforce_deel__users') }}
 ),
 
 line_items as (
@@ -37,12 +37,12 @@ accounts_enhanced as ( -- Pick out country + segment for accounts so dim country
     select
         a.account_id,
         a.organization_id,
-        coalesce(c.deel_region, 'no_region_attributed') as region,
-        coalesce(c.sub_region, 'no_sub_region_attributed') as sub_region,
+        coalesce(su.region, 'no_region_attributed') as region,
+        coalesce(su.sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(a.account_company_size_segment, 'no_segment_attributed') as segment
     from accounts as a
-        left join countries as c
-            on a.billing_country_code = c.alpha_2
+        left join salesforce_users as su
+            on a.account_owner_id = su.user_id
 ),
 
 mqas as ( -- Grab all marketing qualified accounts, by first MQL date
