@@ -489,7 +489,7 @@ final as (
         -- Dates
         contracts.effective_date,
         et.start_date,
-        coalesce(et.actual_end_date, contracts.completed_at) as actual_end_date,
+        coalesce(ct.termination_end_date, et.actual_end_date, contracts.completed_at) as actual_end_date,
         coalesce(et.expected_end_date, contracts.completion_date) as expected_end_date,
         coalesce(actual_end_date, expected_end_date) as end_date,
         et.employment_term_effective_date,
@@ -601,14 +601,13 @@ final as (
         ct.contract_id is not null as has_termination_details, -- Make sure documentation reflects definition (vs. is_contract_terminated)
         ct.is_termination_addressable,
         ct.termination_end_date,
+        ct.termination_desired_end_date,
         ct.termination_created_at,
         ct.termination_updated_at,
         ct.ic_termination_letter_created_at,
         ct.ic_termination_letter_signed_at,
         ct.ic_termination_letter_client_signed_at,
         ct.ic_termination_letter_worker_signed_at,
-        ct.hris_termination_effective_from,
-        ct.hris_termination_desired_end_date,
         ct.hris_termination_last_date_of_work,
         ct.hris_termination_client_confirmed_at,
 

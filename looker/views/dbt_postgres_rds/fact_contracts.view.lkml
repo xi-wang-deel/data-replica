@@ -1700,7 +1700,7 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.hris_termination_effective_from ;;
+    sql: ${TABLE}.termination_end_date ;;
     description: "termination date"
   }
 
@@ -1716,7 +1716,7 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.hris_termination_desired_end_date ;;
+    sql: ${TABLE}.termination_desired_end_date ;;
     description: "desired end date"
   }
 

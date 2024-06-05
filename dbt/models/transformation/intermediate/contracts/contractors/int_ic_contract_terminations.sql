@@ -69,6 +69,7 @@ final as (
         end as is_termination_letter_signed,
 
         -- Dates
+        contract_terminations.completion_date,
 
         -- Timestamps
         contract_terminations.created_at,
