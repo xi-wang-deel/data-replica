@@ -791,6 +791,14 @@ view: +fact_jira_issues {
     description: "The tickets stakeholder category - only relates to GTM project."
   }
 
+  dimension: was_nps_customer_contacted {
+  label: "Was NPS Customer Contacted?"
+  group_label: "OPS Feedback - NPS"
+  type: yesno
+  sql: iff( COALESCE(${opsf_nps_first_call_result}, ${opsf_nps_first_email_result}, ${opsf_nps_second_call_result}) IS NOT NULL, true, false);;
+  description: "Flags if NPS survey responder was reached out by team"
+  }
+
 #}
 
 #######################
