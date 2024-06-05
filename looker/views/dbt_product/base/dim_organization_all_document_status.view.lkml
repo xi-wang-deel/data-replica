@@ -120,6 +120,18 @@ view: dim_organization_all_document_status {
     description: "Name of the Organization"
   }
 
+  dimension: is_approval_required {
+    type: yesno
+    sql: ${TABLE}.is_approval_required ;;
+    description: "Does the document need to be approved?"
+  }
+
+  dimension: is_submission_required {
+    type: yesno
+    sql: ${TABLE}.is_submission_required ;;
+    description: "Does the document need to be submitted?"
+  }
+
 #}
 
 ##################
