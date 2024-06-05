@@ -25,6 +25,7 @@ view: dim_organization_all_document_status {
 
   set: detail {
     fields: [
+
     ]
   }
 
@@ -35,6 +36,11 @@ view: dim_organization_all_document_status {
 ##################
 
 #{
+
+  dimension: id {
+    primary_key: yes
+    sql: concat(${TABLE}.document_name, ${TABLE}.document_name,  ${TABLE}.requested_at );;
+  }
 
   dimension: document_name {
     type: string
@@ -112,6 +118,18 @@ view: dim_organization_all_document_status {
     type: string
     sql: ${TABLE}.organization_name ;;
     description: "Name of the Organization"
+  }
+
+  dimension: is_approval_required {
+    type: yesno
+    sql: ${TABLE}.is_approval_required ;;
+    description: "Does the document need to be approved?"
+  }
+
+  dimension: is_submission_required {
+    type: yesno
+    sql: ${TABLE}.is_submission_required ;;
+    description: "Does the document need to be submitted?"
   }
 
 #}
