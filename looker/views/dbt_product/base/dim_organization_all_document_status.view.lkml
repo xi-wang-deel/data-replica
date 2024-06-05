@@ -39,7 +39,7 @@ view: dim_organization_all_document_status {
 
   dimension: id {
     primary_key: yes
-    sql: concat(${TABLE}.document_name, ${TABLE}.document_name,  ${TABLE}.requested_at );;
+    sql: concat(${TABLE}.legal_entity_id, ${TABLE}.document_name,  ${TABLE}.requested_at );;
   }
 
   dimension: document_name {
