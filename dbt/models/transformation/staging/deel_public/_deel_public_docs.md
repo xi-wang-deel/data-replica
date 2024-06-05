@@ -7064,6 +7064,10 @@ Foreign key. References public.invoice.id
 Foreign key. References public.transaction.id
 {% enddocs %}
 
+{% docs stg_deel_public__invoice_payments_transactions__amount %}
+transaction amount
+{% enddocs %}
+
 {% docs stg_deel_public__invoice_payments_transactions___fivetran_deleted %}
 Whether or not the record has been (hard) deleted via Fivetran
 {% enddocs %}
