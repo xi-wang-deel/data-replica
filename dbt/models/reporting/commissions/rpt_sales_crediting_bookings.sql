@@ -97,6 +97,8 @@ sfdc_of_line_items as ( -- Gets the quote line items for all syncing OFs
                 then 'PREMIUM'
             when pr.product_code = 'USP'
                 then 'US_PAYROLL'
+            when pr.product_code = 'ENG'
+                then 'ENGAGE'
             else 'OTHER'
         end as product,
 
@@ -133,6 +135,7 @@ sfdc_opp_yearly as ( -- Aggregates the OF to yearly level pivoting the product t
         sum(iff(product = 'US_PAYROLL', total_price, null)) as us_payroll,
         sum(iff(product = 'GP', total_price, null)) as gp,
         sum(iff(product = 'PREMIUM', total_price, null)) as premium,
+        sum(iff(product = 'ENGAGE', total_price, null)) as engage,
         sum(iff(product = 'OTHER', total_price, null)) as other
     from sfdc_of_line_items
     where product is not null
@@ -167,6 +170,7 @@ admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admi
         nullif(round(div0(oc.cost_amount_us_payroll, cc.prepaid_amount_total) * fi.amount_usd, 2), 0) as us_payroll,
         nullif(round(div0(oc.cost_amount_global_payroll, cc.prepaid_amount_total) * fi.amount_usd, 2), 0) as gp,
         nullif(round(div0(oc.cost_amount_premium, cc.prepaid_amount_total) * fi.amount_usd, 2), 0) as premium,
+        nullif(round(div0(0, cc.prepaid_amount_total) * fi.amount_usd, 2), 0) as engage, -- So far there's no ENGAGE product in Admin (all falls in OTHER) by RevOps need that from SFDC
         nullif(round(div0(oc.cost_amount_other, cc.prepaid_amount_total) * fi.amount_usd, 2), 0) as other
 
     from prepaid_billing_client_contracts as cc
@@ -202,6 +206,7 @@ admin_contracts_yearly as ( -- Aggregates admin to year level so we can join wit
         sum(us_payroll) as us_payroll,
         sum(gp) as gp,
         sum(premium) as premium,
+        sum(engage) as engage,
         sum(other) as other
     from admin_prepaid_contract_periods
     group by all
@@ -232,6 +237,7 @@ sfdc_admin_contracts_yearly as ( -- Joins SFDC to Admin, SFDC being the preferab
         iff(sf.opportunity_id is not null, sf.us_payroll, ad.us_payroll) as us_payroll,
         iff(sf.opportunity_id is not null, sf.gp, ad.gp) as gp,
         iff(sf.opportunity_id is not null, sf.premium, ad.premium) as premium,
+        iff(sf.opportunity_id is not null, sf.engage, ad.engage) as engage,
         iff(sf.opportunity_id is not null, sf.other, ad.other) as other
 
     from admin_contracts_yearly as ad
@@ -246,7 +252,7 @@ sfdc_admin_contracts_yearly as ( -- Joins SFDC to Admin, SFDC being the preferab
 sfdc_admin_unpivot_products as ( -- Unpivots SFDC+Admin to get to Contract/ Year / Product level
     select *
     from sfdc_admin_contracts_yearly
-        unpivot (amount_usd for product in (eor, contractor, shield, peo, us_payroll, gp, premium, other))
+        unpivot (amount_usd for product in (eor, contractor, shield, peo, us_payroll, gp, premium, engage, other))
 ),
 
 pivot_year as ( -- Pivots the year field to get to Contract / Product level
@@ -287,7 +293,7 @@ core_specialist_double_credit as ( -- Duplicates the records for the Speciliast 
         'SPECIALIST' as crediting_owner_type,
         *
     from pivot_year
-    where product in ('GP', 'US_PAYROLL', 'PEO')
+    where product in ('GP', 'US_PAYROLL', 'PEO', 'ENGAGE')
 ),
 
 original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owner assignment -- Ignores exceptions
@@ -305,6 +311,8 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
                 then so.global_payroll_account_owner_c
             when dc.crediting_owner_type = 'SPECIALIST' and dc.product = 'PEO'
                 then so.peo_solutions_consultant_c
+            when dc.crediting_owner_type = 'SPECIALIST' and dc.product = 'ENGAGE'
+                then so.deel_hr_account_owner_c
         end as original_credited_owner_id,
         dc.organization_id,
         dc.prepaid_billing_client_contract_id as prepaid_contract,
