@@ -28,6 +28,7 @@ category_groups as (
 
 payroll_event_adjustments as (
     select * from {{ ref('stg_deel_adjustments__payroll_event_adjustments') }}
+    qualify row_number() over (partition by adjustment_id order by created_at desc) = 1
 ),
 
 organizations as (
