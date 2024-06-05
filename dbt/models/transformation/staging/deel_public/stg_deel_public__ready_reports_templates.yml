@@ -1,0 +1,71 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__ready_reports_templates
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Thiago Lima
+        
+        This table stores records of ready reports templates created by PRM. To improve PRM efficiency and reduce errors we built a report configurator tool, allowing PRMs to download reports ready for direct upload into their payroll software. 
+
+    columns:
+      - name: ready_report_template_id
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__ready_report_template_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: created_by_user_id
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__created_by_user_id") }}
+
+      - name: content
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__content") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__country_code") }}
+
+      - name: functions
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__functions") }}
+
+      - name: is_completed
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__is_completed") }}
+
+      - name: is_eor
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__is_eor") }}
+
+      - name: is_gp
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__is_gp") }}
+
+      - name: raw_data_content
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__raw_data_content") }}
+
+      - name: raw_data_file_key
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__raw_data_file_key") }}
+
+      - name: report_template_name
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__report_template_name") }}
+
+      - name: report_type
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__report_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__ready_reports_templates__updated_at") }}
