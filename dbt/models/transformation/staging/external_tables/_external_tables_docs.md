@@ -1,7 +1,7 @@
 # stg_external_tables__invoice_summary_reports
 
 {% docs stg_external_tables__invoice_summary_reports__invoice_summary_report_id %}
-Primary key
+One invoice summary report might have > 1 part (record)
 {% enddocs %}
 
 {% docs stg_external_tables__invoice_summary_reports__organization_id %}
@@ -121,6 +121,11 @@ Whether or not a contract oids filter is used to generate summary report
 Whether or not a contract ids filter is used to generate summary report
 {% enddocs %}
 
+
+{% docs stg_external_tables__invoice_summary_reports__primary_key %}
+Unique key for each record
+{% enddocs %}
+
 {% docs stg_external_tables__invoice_summary_reports__is_generated_using_custom_field_input %}
 Whether or not the invoice summary report was generated using custom field filters.
 
@@ -129,3 +134,8 @@ Thus, it is complex to model out every potentially possible custom field filter.
 
 In light of this, we can just flag reports generated using custom fields and filter out downstream if desired.
 {% enddocs %}
+
+{% docs stg_external_tables__invoice_summary_reports__output_rows %}
+Json with output of summary report.
+{% enddocs %}
+

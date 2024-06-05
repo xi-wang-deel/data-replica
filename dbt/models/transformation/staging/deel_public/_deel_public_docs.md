@@ -3193,6 +3193,10 @@ The frequency with which the prepaid billing statement is issued
 The Salesforce synchronization reference key to match each contract with its opportunity
 {% enddocs %}
 
+{% docs stg_deel_public__creation_method %}
+Can get two values AUTOMATICALLY and MANUALLY
+{% enddocs %}
+
 
 # stg_deel_public__hris_termination_requests_prms
 
