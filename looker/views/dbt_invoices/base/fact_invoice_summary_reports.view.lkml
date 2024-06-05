@@ -12,7 +12,7 @@ view: fact_invoice_summary_reports {
 
 ## Owner: Bohdan Karasov
 ## Created date: 05/21/24
-## Updated date: 05/21/24
+## Updated date: 06/05/24
 ## Description: Table for storing comparison between invoice summary report data from the platform and invoice platform data.
 
 #}
@@ -28,8 +28,14 @@ view: fact_invoice_summary_reports {
       invoice_summary_report_id,
       organization_id,
       num_rows,
+      num_report_invoices,
+      num_db_invoices,
       num_results,
-      num_invoices,
+      num_report_parts,
+      db_invoice_amount_total,
+      report_invoice_amount_total,
+      invoices_exist_only_in_db,
+      invoices_exist_only_in_report,
       created_raw
     ]
   }
@@ -42,11 +48,18 @@ view: fact_invoice_summary_reports {
 
 #{
 
-  dimension: invoice_summary_report_id {
+  dimension: primary_key {
     type: string
     primary_key: yes
+    hidden: yes
+    sql: ${TABLE}.primary_key ;;
+    description: "Unique key for each record"
+  }
+
+  dimension: invoice_summary_report_id {
+    type: string
     sql: ${TABLE}.invoice_summary_report_id ;;
-    description: "Primary key"
+    description: "One summary report might have > 1 record (part)"
   }
 
   dimension: organization_id {
@@ -59,12 +72,6 @@ view: fact_invoice_summary_reports {
     type: string
     sql: ${TABLE}.team_ids ;;
     description: "Array of foreign keys to team ids for which summary report is generated"
-  }
-
-  dimension: file_name {
-    type: string
-    sql: ${TABLE}.file_name ;;
-    description: "File name of the json file that is uploaded to S3 with the summary report data"
   }
 
   dimension: report_timezone {
@@ -93,16 +100,46 @@ view: fact_invoice_summary_reports {
     Note, this number cannot be larger than `limit`."
   }
 
-  dimension: query_offset {
+  dimension: num_db_invoices {
     type: number
-    sql: ${TABLE}.query_offset ;;
-    description: "Offset used in backend query to populate summary report"
+    sql: ${TABLE}.num_db_invoices ;;
+    description: "Number of invoices from invoices data associated with summary report using summary report input parameters"
   }
 
-  dimension: num_invoices {
+  dimension: num_report_invoices {
     type: number
-    sql: ${TABLE}.num_invoices ;;
-    description: "Number of invoices from invoices data associated with summary report using summary report input parameters"
+    sql: ${TABLE}.num_report_invoices ;;
+    description: "Number of invoices from report output data"
+  }
+
+  dimension: db_invoice_amount_total {
+    type: number
+    sql: ${TABLE}.db_invoice_amount_total ;;
+    description: "The sum of amounts of invoices from invoices data associated with summary report using summary report input parameters"
+  }
+
+  dimension: report_invoice_amount_total {
+    type: string
+    sql: ${TABLE}.report_invoice_amount_total ;;
+    description: "The sum of amounts of invoices from report output data"
+  }
+
+  dimension: is_total_amount_equal {
+    type: yesno
+    sql: ${TABLE}.is_total_amount_equal ;;
+    description: "True if db_invoice_amount_total = report_invoice_amount_total"
+  }
+
+  dimension: is_amount_of_matched_equal {
+    type: yesno
+    sql: ${TABLE}.is_amount_of_matched_equal ;;
+    description: "True if db_invoice_amount_total = report_invoice_amount_total of invoices that exist both in db an report"
+  }
+
+  dimension: num_report_parts {
+    type: number
+    sql: ${TABLE}.num_report_parts ;;
+    description: "The number of files that report includes"
   }
 
   dimension: is_all_results_lt_eq_limit {
@@ -326,10 +363,22 @@ view: fact_invoice_summary_reports {
     description: "Array of string numeric contract ids used for the summary report input filter"
   }
 
-  dimension: platform_invoice_ids {
+  dimension: file_names {
     type: string
-    sql: ${TABLE}.platform_invoice_ids ;;
-    description: "Array of invoice ids from invoices data that are associated with summary report using summary report input parameters"
+    sql: ${TABLE}.file_names ;;
+    description: "The names of files that report includes"
+  }
+
+  dimension: invoices_exist_only_in_db {
+    type: string
+    sql: ${TABLE}.invoices_exist_only_in_db ;;
+    description: "List of mismatched invoice oid that exist only in db"
+  }
+
+  dimension: invoices_exist_only_in_report {
+    type: string
+    sql: ${TABLE}.invoices_exist_only_in_report ;;
+    description: "List of mismatched invoice oid that exist only in report"
   }
 
 #}
