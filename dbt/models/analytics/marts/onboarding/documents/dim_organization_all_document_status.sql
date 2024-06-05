@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
     unique_key = 'dim_organization_document_status_id',
-    tags = ['daily', 'documents', 'onboarding']
+    tags = ['hourly', 'documents', 'onboarding']
 ) }}
 
 with resolved_legal_entity as (
@@ -22,6 +22,7 @@ with resolved_legal_entity as (
         coalesce(payroll_setting.has_embedded_payroll_enabled, false) as embedded_payroll_enabled,
         document_compliance.created_at as submitted_at,
         document_requirement.is_submission_required,
+        document_requirement.is_approval_required,
         document_requirement.legal_entity_document_requirements_id,
         document_requirement.legal_entity_document_requirements_oid,
         document_requirement.created_at as requested_at,
@@ -124,7 +125,9 @@ requested_documents as (
         resolved_legal_entity.legal_entity_name,
         resolved_legal_entity.legal_entity_country,
         resolved_legal_entity.organization_id,
-        resolved_legal_entity.organization_name
+        resolved_legal_entity.organization_name,
+        resolved_legal_entity.is_approval_required,
+        resolved_legal_entity.is_submission_required
     from resolved_legal_entity
     where ((
         resolved_legal_entity.document_compliance_status = 'REQUESTED'
@@ -147,7 +150,9 @@ submitted_docs as (
         dle.name as legal_entity_name,
         ds.legal_entity_document_requirement_locations_country as legal_entity_country,
         ds.organization_id,
-        dor.name as organization_name
+        dor.name as organization_name,
+        ds.is_approval_required,
+        ds.is_submission_required
     from {{ ref("dim_organization_document_status") }} as ds
         left join {{ ref("stg_deel_public__legal_entities") }} as dle
             on ds.legal_entity_id = dle.legal_entity_id
