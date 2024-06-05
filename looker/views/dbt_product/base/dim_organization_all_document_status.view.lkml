@@ -24,7 +24,9 @@ view: dim_organization_all_document_status {
 #{
 
   set: detail {
-    fields: []
+    fields: [
+
+    ]
   }
 
 #}
@@ -131,6 +133,7 @@ view: dim_organization_all_document_status {
     type: count
     drill_fields: [detail*]
   }
+
 #}
 
 }
