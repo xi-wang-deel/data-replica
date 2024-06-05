@@ -54,31 +54,31 @@
   }
 
   dimension: contract_id {
-    type: number
+    type: string
     sql: ${TABLE}.contract_id ;;
     description: ""
   }
 
   dimension: client_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}.client_profile_id ;;
     description: ""
   }
 
   dimension: client_legal_entity_id {
-    type: number
+    type: string
     sql: ${TABLE}.client_legal_entity_id ;;
     description: ""
   }
 
   dimension: contractor_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}.contractor_profile_id ;;
     description: ""
   }
 
   dimension: organization_id {
-    type: number
+    type: string
     sql: ${TABLE}.organization_id ;;
     description: ""
   }
