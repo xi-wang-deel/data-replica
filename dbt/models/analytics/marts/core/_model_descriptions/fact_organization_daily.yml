@@ -127,6 +127,10 @@ models:
         description: |
           {{ doc("int_organization_gmv_daily__gmv_open_amount_usd") }}
 
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__saas_revenue_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_organization_revenue_daily__revenue_usd") }}

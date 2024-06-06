@@ -314,6 +314,7 @@ active_prm as (
             inner join {{ ref('dim_prm_cfm_countries') }} as e
                 on
                     d.date between e.employee_start_date and coalesce(e.employee_end_date, current_date())
+                    and e.manager_type in ('prm', 'prm_backup')
         group by all
     )
 ),
@@ -371,6 +372,93 @@ adoption_data_change_report as (
     from cum_data_change_report as cr
         left join active_prm as p on cr.date = p.date
 ),
+/* QA Balancing Flag for GP and EOR */
+
+active_cycles as (
+    select
+        cycle_start_date,
+        count(distinct case when experience_type = 'GP' then payroll_event_id end) as count_gp_cycles,
+        count(distinct case when experience_type = 'EOR' then payroll_event_id end) as count_eor_cycles
+    from {{ ref('fact_payroll_cycles') }}
+    group by 1
+),
+
+cum_cycles as (
+    select
+        dim_date.date,
+        sum(active_cycles.count_gp_cycles) over (order by dim_date.date) as cum_gp_cycles,
+        sum(active_cycles.count_eor_cycles) over (order by dim_date.date) as cum_eor_cycles
+
+    from dim_date
+        left join active_cycles
+            on dim_date.date = active_cycles.cycle_start_date
+
+),
+
+flag_triggered as (
+    select
+        payroll_event_id,
+        min(case when flag_type = 'trigger_gp_balancing' then created_at::date end) as gp_flag_date,
+        min(case when flag_type = 'trigger_eor_balancing' then created_at::date end) as eor_flag_date
+
+    from {{ ref('payroll_qa_flags') }}
+    group by 1
+),
+
+agg_flag_cycles as (
+    select
+        c.cycle_start_date,
+        count(distinct case when c.experience_type = 'GP' and t.gp_flag_date is null then c.payroll_event_id end) as count_cycles_no_gp_flag,
+        count(distinct case when c.experience_type = 'EOR' and t.eor_flag_date is null then c.payroll_event_id end) as count_cycles_no_eor_flag
+
+    from {{ ref('fact_payroll_cycles') }} as c
+        left join flag_triggered as t
+            on c.payroll_event_id = t.payroll_event_id
+    where c.cycle_start_date <= current_date()
+    group by 1
+),
+
+cum_flag_cycles as (
+    select
+        dim_date.date,
+        sum(agg_flag_cycles.count_cycles_no_gp_flag) over (order by dim_date.date) as cum_cycles_no_gp_flag,
+        sum(agg_flag_cycles.count_cycles_no_eor_flag) over (order by dim_date.date) as cum_cycles_no_eor_flag
+    from dim_date
+        left join agg_flag_cycles
+            on dim_date.date = agg_flag_cycles.cycle_start_date
+),
+
+cycles_no_gp_balancing_flag as (
+    select
+        fc.date,
+        round(fc.cum_cycles_no_gp_flag / c.cum_gp_cycles, 4) as adoption_rate,
+        fc.cum_cycles_no_gp_flag as adoption_rate_numerator,
+        c.cum_gp_cycles as adoption_rate_denominator,
+        'GP Balancing Flag' as feature_name,
+        'Cumulative GP Cycles w/o Balancing Flag' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-37204' as gtm_epic,
+        'GTM-37204' as gtm_data_task
+    from cum_flag_cycles as fc
+        left join cum_cycles as c on fc.date = c.date
+),
+
+cycles_no_eor_balancing_flag as (
+    select
+        fc.date,
+        round(fc.cum_cycles_no_eor_flag / nullif(c.cum_eor_cycles, 0), 4) as adoption_rate,
+        fc.cum_cycles_no_eor_flag as adoption_rate_numerator,
+        c.cum_eor_cycles as adoption_rate_denominator,
+        'EOR Balancing Flag' as feature_name,
+        'Cumulative EOR Cycles w/o Balancing Flag' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-42388' as gtm_epic,
+        'GTM-42388' as gtm_data_task
+    from cum_flag_cycles as fc
+        left join cum_cycles as c on fc.date = c.date
+),
+
+
 
 /* UNION ALL FEATURES
     Right now, table only have one feature.
@@ -411,6 +499,12 @@ union_all_features as (
     union all
     select *
     from adoption_data_change_report
+    union all
+    select *
+    from cycles_no_gp_balancing_flag
+    union all
+    select *
+    from cycles_no_eor_balancing_flag
 ),
 
 final as (

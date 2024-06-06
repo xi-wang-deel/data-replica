@@ -247,7 +247,7 @@ view: salesforce_opportunities {
       quarter,
       year
     ]
-    sql: COALESCE(${min_onboarding_date} , ${opportunity_close_date}) ;;
+    sql: COALESCE(${TABLE}."MIN_ONBOARDING_DATE" , ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) ;;
   }
 
   dimension: forecasting_category {

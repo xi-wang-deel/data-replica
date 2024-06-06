@@ -51,6 +51,7 @@ revenue_metrics_daily as ( -- group by day and list key revenue KPIs at organiza
         r.business_unit,
         r.primary_product_code,
         r.date::date as date,
+        sum(r.saas_revenue_usd) as saas_revenue_usd,
         sum(r.revenue_usd) as revenue_usd,
         sum(r.mrr_usd) as mrr_usd,
         sum(r.arr_usd) as arr_usd
@@ -67,6 +68,7 @@ final as ( -- combine date spine and key revenue metrics at organization level
         rods.organization_id,
         rods.business_unit,
         rods.primary_product_code,
+        round(rmd.saas_revenue_usd, 2) as saas_revenue_usd,
         round(rmd.revenue_usd, 2) as revenue_usd,
         round(rmd.mrr_usd, 2) as mrr_usd,
         round(rmd.arr_usd, 2) as arr_usd
