@@ -32,14 +32,15 @@ view: attribution {
       group_label: "UTM Parameters"
       description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
       type: yesno
-      sql: ${utm_medium} in ('article','ctv','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') ;;
+      sql:  ${utm_source_pl_group} in ('other_paid','other_paid-social','paid-company-listing','paid-lead-buy','paid-listicle','paid-search / bing','paid-search / google','paid-social / facebook','paid-social / linkedin','sponsored-newsletter','sponsored-post');;
     }
 
     dimension: is_intl_mkt_medium {
       group_label: "UTM Parameters"
       description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
       type: yesno
-      sql: left(${utm_medium}, 4) = 'int-';;
+      #sql: left(${utm_medium}, 4) = 'int-';;
+      sql:  ${utm_source_pl_group} = 'international';;
     }
 
     dimension: is_content_cost_reported_paid_medium_source {
@@ -75,43 +76,64 @@ view: attribution {
       sql: CONCAT(${TABLE}."UTM_MEDIUM", ' / ', ${TABLE}."UTM_SOURCE") ;;
     }
 
-    dimension: utm_source_pl_group {
-      group_label: "UTM Parameters"
-      description: "facebook, linkedin, google,bing, paid listicles, review sites, newsletters, content syndication, all other paid sources are grouped for P&L analysis."
-      type: string
-      sql:case --paid new utm medium-source
-        when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-social' or (${TABLE}."UTM_MEDIUM" = 'article' and ${TABLE}."UTM_SOURCE" = 'quora') then 'other_paid-social'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-search' then 'paid-search / google'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-listicle' then 'paid-listicle'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-lead-buy' then 'paid-lead-buy'
-        when ${TABLE}."UTM_MEDIUM" = 'sponsored-post' then 'sponsored-post'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' then 'paid-company-listing'
-        when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' then 'sponsored-newsletter'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-content-syndication' then 'paid-content-syndication'
-        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-video','podcast','print-ad') then 'other_paid'
-        --paid old utm medium-source
-        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid', 'paidsocial', 'paid social') and ${TABLE}."UTM_SOURCE" in ('facebook', 'Facebook') then 'paid-social / facebook'
-        when ${TABLE}."UTM_MEDIUM" = 'facebook' and ${TABLE}."UTM_SOURCE" = 'paid-social' then 'paid-social / facebook'
-        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid') and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
-        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
-        when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
-        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
-        when ${TABLE}."UTM_SOURCE" in ('selectsoftwarereviews', 'mvf-global', 'peoplemanagingpeople', 'naturalint', 'recruiterslineup') then 'paid-listicle'
-        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'capterra' then 'paid-company-listing'
-        when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' or ${TABLE}."UTM_SOURCE" = 'hrgrapevine' then 'sponsored-newsletter'
-        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid-search', 'other_paid') or ${TABLE}."UTM_SOURCE" in ('BuiltToSellNews') then 'other_paid'
-        --nonpaid
-        when left(${TABLE}."UTM_MEDIUM", 4) = 'int-' then 'nonpaid'
-        when ${TABLE}."UTM_MEDIUM" in ('tradeshow-sponsorship', 'hosted-deel-event', 'Tradeshow', 'webinar', 'email', 'mql-email', 'referral', 'in-app', 'tradeshow-attendance-only', 'self-signup', 'deel-hosted-event', 'event', 'Event', 'direct-referral', 'free-company-profile', 'tradeshow', 'mm-content-synd', 'Webinar', 'organic-community', 'nonpaid', 'banner' ,'company_profile', 'email+sequence', 'prospect newsletter') then 'nonpaid'
-        when ${TABLE}."UTM_MEDIUM" is null and (${TABLE}."UTM_SOURCE" is null or ${TABLE}."UTM_SOURCE" in ('direct', 'tradeshow-sponsorship')) then 'nonpaid'
-        --organic
-        when ${TABLE}."UTM_MEDIUM" in ('organic', 'pdf', 'survey') or ${TABLE}."UTM_SOURCE" in ('organic', 'google') then 'organic'
-        else 'non-growth' end;;
-    }
+  dimension: utm_source_pl_group {
+    group_label: "UTM Parameters"
+    description: "Grouping of utm_mediums / utm_source as required for P&L analysis. Mapping based on Google sheet definitions (https://docs.google.com/spreadsheets/d/1MVwgjpBmrHb8GDuWlQydWXGKKUD86OY-QBhB1e6r3GA)."
+    type: string
+    sql:  case
+              --sponsored-post/newsletter
+              when ${utm_medium} in ('sponsored-post') then 'sponsored-post'
+              when ${utm_medium} in ('sponsored-newsletter') then 'sponsored-newsletter'
+              --social
+              when ${utm_medium} in ('social','organic-social','Linkedin','free-company-profile','company_profile','boosted-social') then 'social'
+              when ${utm_medium} is null and utm_source in ('linkedin') then 'social'
+              --paid-social facebook/linkedin/other
+              when ${utm_source} = 'linkedin' and ${utm_medium} in ('cpc','cpm','paid','paid-social') then 'paid-social / linkedin'
+              when ${utm_source} = 'facebook' and ${utm_medium} in ('cpc','paid','paid-social') then 'paid-social / facebook'
+              when ${utm_medium} in ('paid-social') and ${utm_source} not in ('facebook','linkedin') then 'other_paid-social'
+              --paid-search bing/google
+              when ${utm_medium} = 'paid-search' and ${utm_source} = 'bing' then 'paid-search / bing'
+              when ${utm_medium} = 'paid-search' and ${utm_source} != 'bing' then 'paid-search / google'
+              when ${utm_medium} = 'cpc' and ${utm_source} = 'google' then 'paid-search / google'
+              when regexp_like(${utm_medium}, '^[0-9]{11}$') and ${utm_source} = 'google' then 'paid-search / google'
+              --paid-listicle
+              when ${utm_medium} in ('paid-listicle') then 'paid-listicle'
+              when ${utm_medium} in ('cpc') and ${utm_source} in ('hrlineup','recruiterslineup') then 'paid-listicle'
+              --paid-lead-buy/paid-company-listing
+              when ${utm_medium} in ('paid-lead-buy') then 'paid-lead-buy'
+              when ${utm_medium} in ('paid-company-listing') then 'paid-company-listing'
+              --other_paid
+              when ${utm_medium} in ('display','paid-video','podcast') then 'other_paid'
+              when ${utm_medium} in ('cpc','cpm') and ${utm_source} in ('partner') then 'other_paid'
+              when ${utm_medium} in ('course','organic') and ${utm_source} in ('partner') then 'other_paid'
+              --organic
+              when ${utm_medium} in ('webinar','Webinar','banner','course') and ${utm_source} in ('webinar','Webinar','deel_blog','gated_assets') then 'organic'
+              when ${utm_medium} in ('organic','pdf') then 'organic'
+              when ${utm_medium} is null and ${utm_source} in ('webinar') then 'organic'
+              --mktg
+              when ${utm_medium} in ('webinar','Webinar') and ${utm_source} in ('partnership','pave','Partner') then 'mktg'
+              when ${utm_medium} in ('community','direct-referral','email','in-app','referral','self-signup','intercom','global-hiring-toolkit') then 'mktg'
+              when ${utm_medium} is null and ${utm_source} in ('direct','global-hiring-toolkit','intercom') then 'mktg'
+              --international
+              when ${utm_medium} in ('int-content-synd','int-email','int-event','int-lead-buy','int-partner','int-parner','int-social','int-tradeshow','int-sponsored-newsletter','int-webinar','int-website','mm-content-synd') then 'international'
+              when ${utm_medium} in ('event') and ${utm_source} in ('int-event') then 'international'
+              --events
+              when ${utm_medium} in ('event') and ${utm_source} in ('Partner','event','partnership','partner') then 'events'
+              when ${utm_medium} in ('deel-hosted-event','hosted-deel-event','tradeshow-attendance-only','tradeshow-sponsorship') then 'events'
+              -- null (no utm_medium/source)
+              when ${utm_medium} is null and ${utm_source} is null then null
+              -- The rest
+              else 'non-growth'
+            end ;;
+  }
+
+  dimension: utm_medium_inb_mktg_group {
+    group_label: "UTM Parameters"
+    label: "UTM Medium: Inb. Mktg Group"
+    description: "Inbound Marketing Grouping of utm_source_pl_grouping (utm_mediums / utm_sources), where 'non-growth' = 'other', else 'inbound-mktg-all'."
+    type: string
+    sql: case when ${utm_source_pl_group} = 'non-growth' then 'other' else 'inbound-mktg-all' end;;
+  }
 
     dimension: utm_campaign {
       group_label: "UTM Parameters"
