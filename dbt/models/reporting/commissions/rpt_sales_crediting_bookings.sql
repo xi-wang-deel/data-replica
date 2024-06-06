@@ -322,10 +322,10 @@ crediting_buckets as ( -- Defines the Crediting buckets for each organization
                 max(paid_at) as last_payment_or_deposit
             from fact_invoices
             where
-                type in ('PAYMENT','EOR_DEPOSIT','SHIELD_DEPOSIT','GP_DEPOSIT_STATEMENT')
+                type in ('PAYMENT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
                 and paid_at is not null
                 and status != 'failed'
-            group by 1,2
+            group by 1, 2
         )
         qualify
             days_since_last_payment_or_deposit >= 180
@@ -426,9 +426,10 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
         left join salesforce_users as ua
             on ua.user_id = original_credited_owner_id
         left join crediting_buckets as cb
-            on dc.organization_id = cb.organization_id
-            and dc.first_payment_at::date >= cb.bucket_start
-            and dc.first_payment_at::date <= cb.bucket_end
+            on
+                dc.organization_id = cb.organization_id
+                and dc.first_payment_at::date >= cb.bucket_start
+                and dc.first_payment_at::date <= cb.bucket_end
 ),
 
 greatest_exception as ( -- Support CTE to deduplicate exception requests in case more than 1 for each org

@@ -743,10 +743,10 @@ crediting_buckets as ( -- Defines the Crediting buckets for each organization
                 max(paid_at) as last_payment_or_deposit
             from fact_invoices
             where
-                type in ('PAYMENT','EOR_DEPOSIT','SHIELD_DEPOSIT','GP_DEPOSIT_STATEMENT')
+                type in ('PAYMENT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
                 and paid_at is not null
                 and status != 'failed'
-            group by 1,2
+            group by 1, 2
         )
         qualify
             days_since_last_payment_or_deposit >= 180
@@ -824,9 +824,10 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
         left join salesforce_users as s
             on original_credited_owner_id = s.user_id
         left join crediting_buckets as cb
-            on u.organization_id = cb.organization_id
-            and u.credit_at::date >= cb.bucket_start
-            and u.credit_at::date <= cb.bucket_end
+            on
+                u.organization_id = cb.organization_id
+                and u.credit_at::date >= cb.bucket_start
+                and u.credit_at::date <= cb.bucket_end
     where u.credited_mrr > 0
 ),
 
