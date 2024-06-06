@@ -27,12 +27,12 @@ with final as (
         replace(le.address['country'], '"', '') as country_code,
         coalesce(
             replace(
-                coalesce(le.address['province'], le.address['state']),
+                coalesce(le.address['province']::text, le.address['state']::text),
                 '"',
                 ''
             ),
             replace(
-                coalesce(le.postaladdress['province'], le.postaladdress['state']),
+                coalesce(le.postaladdress['province']::text, le.postaladdress['state']::text),
                 '"',
                 ''
             )
