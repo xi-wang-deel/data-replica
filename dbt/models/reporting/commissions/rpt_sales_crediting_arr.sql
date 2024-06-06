@@ -717,6 +717,43 @@ unified as ( -- Unites as crediting CTEs
     select * from hris_crediting
 ),
 
+crediting_buckets as ( -- Defines the Crediting buckets for each organization
+    select
+        organization_id,
+        first_payment_or_deposit::date as bucket_start,
+        coalesce(
+            dateadd('day', -1, lag(first_payment_or_deposit::date) over (partition by organization_id order by paid_month desc)),
+            current_date
+        ) as bucket_end
+    from (
+        select
+            organization_id,
+            paid_month,
+            first_payment_or_deposit,
+            datediff(
+                'day',
+                lag(last_payment_or_deposit) over (partition by organization_id order by paid_month),
+                first_payment_or_deposit
+            ) as days_since_last_payment_or_deposit
+        from (
+            select
+                organization_id,
+                date_trunc('month', paid_at::date) as paid_month,
+                min(paid_at) as first_payment_or_deposit,
+                max(paid_at) as last_payment_or_deposit
+            from fact_invoices
+            where
+                type in ('PAYMENT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+                and paid_at is not null
+                and status != 'failed'
+            group by 1, 2
+        )
+        qualify
+            days_since_last_payment_or_deposit >= 180
+            or days_since_last_payment_or_deposit is null
+    )
+),
+
 original as ( -- Adds SFDC data for crediting owner assignment - No accouting for window extensions
     select
         row_number() over (order by u.credit_at, u.organization_id, u.contract_id, u.crediting_value_rule) as id,
@@ -729,7 +766,8 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
         u.contract_category,
         u.crediting_value_rule,
         u.revenue_stream_id,
-        coalesce(o.first_payment_date_including_deposits, u.credit_at::date) as crediting_window_start,
+        -- coalesce(o.first_payment_date_including_deposits, u.credit_at::date) as crediting_window_start,
+        coalesce(cb.bucket_start, u.credit_at::date) as crediting_window_start,
         case
             when s.segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB')
                 then dateadd(day, 365, crediting_window_start)
@@ -785,6 +823,11 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
                 u.organization_id = a.organization_id
         left join salesforce_users as s
             on original_credited_owner_id = s.user_id
+        left join crediting_buckets as cb
+            on
+                u.organization_id = cb.organization_id
+                and u.credit_at::date >= cb.bucket_start
+                and u.credit_at::date <= cb.bucket_end
     where u.credited_mrr > 0
 ),
 
