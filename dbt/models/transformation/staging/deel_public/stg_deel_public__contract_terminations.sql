@@ -32,6 +32,7 @@ with final as (
         coalesce(eligible_for_rehire = 'YES', false) as is_eligible_for_rehire,
 
         -- Dates
+        completion_date,
 
         -- Timestamps
         created_at,

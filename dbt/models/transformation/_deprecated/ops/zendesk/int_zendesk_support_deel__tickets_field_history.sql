@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'zendesk_support',
-    tags = ['zendesk_support']
+    tags = ['zendesk_support'],
+    enabled = false
 ) }}
 
 with ticket_field_history as (

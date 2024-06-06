@@ -167,6 +167,7 @@ with final as (
         -- Client fields
         -- IDs
         contracts.client_profile_id,
+        contracts.legal_client_profile_id,
         contracts.client_legal_entity_id,
         contracts.client_user_id,
         contracts.client_country_id,
@@ -277,14 +278,13 @@ with final as (
         contracts.has_termination_details,
         contracts.is_termination_addressable,
         contracts.termination_end_date,
+        contracts.termination_desired_end_date,
         contracts.termination_created_at,
         contracts.termination_updated_at,
         contracts.ic_termination_letter_created_at,
         contracts.ic_termination_letter_signed_at,
         contracts.ic_termination_letter_client_signed_at,
         contracts.ic_termination_letter_worker_signed_at,
-        contracts.hris_termination_effective_from,
-        contracts.hris_termination_desired_end_date,
         contracts.hris_termination_last_date_of_work,
         contracts.hris_termination_client_confirmed_at,
 

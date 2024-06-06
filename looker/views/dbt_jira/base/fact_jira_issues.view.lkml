@@ -3860,6 +3860,83 @@ dimension_group: sla_start_timer{
     Business Owner: georgi.tomov@deel.com."
   }
 
+  dimension: is_cs_preventable {
+    type: yesno
+    label: "Is CS Preventable?"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.is_cs_preventable;;
+    description: "POST OPS Feedback Project: Is CS Preventable? -
+    label: Is CS Preventable? -
+    Source: JIRA  -customfield_14620 -
+    Business Owner: jaime.trope@deel.com."
+  }
+
+  dimension: client_sentiment {
+    type: string
+    label: "Client Sentiment"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.client_sentiment;;
+    description: "POST OPS Feedback Project: Client Sentiment -
+    label: Client Sentiment -
+    Source: JIRA  -customfield_14622 -
+    Business Owner: jaime.trope@deel.com."
+  }
+
+  dimension: steps_taken_to_mitigate {
+    type: string
+    label: "Steps taken to Mitigate"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.steps_taken_to_mitigate;;
+    description: "POST OPS Feedback Project: Steps taken to Mitigate -
+    label: Steps taken to Mitigate -
+    Source: JIRA  -customfield_14622 -
+    Business Owner: jaime.trope@deel.com."
+  }
+
+  dimension: was_successful_upsell_or_cross_sell {
+    type: yesno
+    label: "Successful upsell/cross-sell?"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.was_successful_upsell_or_cross_sell;;
+    description: "POST OPS Feedback Project: Successful upsell/cross-sell? -
+    label: Successful upsell/cross-sell? -
+    Source: JIRA  -customfield_14916 -
+    Business Owner: marina.lima@deel.com."
+  }
+
+  dimension: what_did_we_cross_sell {
+    type: string
+    label: "What did we cross-sell?"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.what_did_we_cross_sell;;
+    description: "POST OPS Feedback Project: What did we cross-sell? -
+    label: What did we cross-sell? -
+    Source: JIRA  -customfield_14917 -
+    Business Owner: marina.lima@deel.com."
+  }
+
+  dimension: reason_for_unsuccessful_upsell_or_cross_sell {
+    type: string
+    label: "Reason for unsuccessful upsell/cross-sell?"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.reason_for_unsuccessful_upsell_or_cross_sell;;
+    description: "POST OPS Feedback Project: Reason for unsuccessful upsell/cross-sell? -
+    label: Reason for unsuccessful upsell/cross-sell? -
+    Source: JIRA  -customfield_14919 -
+    Business Owner: marina.lima@deel.com."
+  }
+
+  dimension: cross_sell_arr_added {
+    type: number
+    label: "Cross-sell ARR added"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.cross_sell_arr_added;;
+    description: "POST OPS Feedback Project: Cross-sell ARR added -
+    label: Cross-sell ARR added -
+    Source: JIRA  -customfield_14927 -
+    Business Owner: marina.lima@deel.com."
+  }
+
   dimension: opsf_case_summary {
     type: string
     label: "Case Summary"

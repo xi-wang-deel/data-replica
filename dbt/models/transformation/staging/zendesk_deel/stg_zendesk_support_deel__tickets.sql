@@ -16,6 +16,7 @@ with final as (
         tic.forum_topic_id,
         tic.group_id,
         tic.organization_id,
+        tic.custom_admin_organization_id as admin_organization_id,
         tic.requester_id,
         tic.problem_id,
         tic.submitter_id,

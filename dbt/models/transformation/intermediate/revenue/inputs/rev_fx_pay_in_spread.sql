@@ -18,10 +18,20 @@ with conversion as (
 
 refunded_input as (
     select
-        root_invoice_id,
-        round(sum(child_invoice_exchange_fees), 2) as refunded_exchange_fee
-    from {{ ref('refunded_invoices') }}
-    where child_invoice_exchange_fees > 0
+        ri.root_invoice_id,
+        round(sum(ri.child_invoice_exchange_fees), 2) as refunded_exchange_fee
+    from {{ ref('refunded_invoices') }} as ri
+        left join {{ ref('base_invoices') }} as i
+            on ri.child_invoice_id = i.invoice_id
+    where
+        ri.child_invoice_exchange_fees > 0
+        --for deposits, we don't give back the fx amounts to the client when we refund the deposit starting in 2023
+        and (
+            i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT')
+            and i.issued_at >= '2023-01-01'
+        )
+        or i.issued_at < '2023-01-01'
+
     group by 1
 ),
 

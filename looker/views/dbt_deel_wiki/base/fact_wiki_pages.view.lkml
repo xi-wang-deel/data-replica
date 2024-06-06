@@ -136,6 +136,14 @@ view: fact_wiki_pages {
     description: "Page html path"
   }
 
+  dimension: tags_list {
+    label: "Tags List"
+    group_label: "Tags"
+    type: string
+    sql: ${TABLE}.tags_list ;;
+    description: "List containing all tags inserted into a wiki page"
+  }
+
   dimension: total_page_views {
     label: "Total Page Views"
     type: number

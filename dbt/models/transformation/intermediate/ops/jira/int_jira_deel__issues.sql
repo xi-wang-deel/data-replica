@@ -672,6 +672,13 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_deel_credits_amount,
         aifhf.is_case_remediated,
         aifhf.if_not_remediated_explanation,
+        iff(aifhf.is_cs_preventable = 'Yes', true, null) as is_cs_preventable,
+        aifhf.client_sentiment,
+        aifhf.steps_taken_to_mitigate,
+        iff(aifhf.was_successful_upsell_or_cross_sell = 'Yes', true, null) as was_successful_upsell_or_cross_sell,
+        aifhf.what_did_we_cross_sell,
+        aifhf.reason_for_unsuccessful_upsell_or_cross_sell,
+        try_to_number(aifhf.cross_sell_arr_added) as cross_sell_arr_added,
         --ops_feedback_project --NPS
         aifhf.opsf_nps_issue_type,
         coalesce(aifhf.opsf_nps_score, aifhf.opsf_nps_rating) as opsf_nps_score,

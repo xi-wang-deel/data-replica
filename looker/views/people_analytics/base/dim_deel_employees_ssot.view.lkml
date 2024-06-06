@@ -46,7 +46,7 @@ view: dim_deel_employees_ssot {
 #{
 
   dimension: hris_profile_id {
-    type: number
+    type: string
     primary_key: yes
     sql: ${TABLE}.hris_profile_id ;;
     description: ""
@@ -59,13 +59,13 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: client_legal_entity_id {
-    type: number
+    type: string
     sql: ${TABLE}.client_legal_entity_id ;;
     description: ""
   }
 
   dimension: team_id {
-    type: number
+    type: string
     sql: ${TABLE}.team_id ;;
     description: ""
   }
@@ -83,7 +83,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: worker_id {
-    type: number
+    type: string
     sql: ${TABLE}.worker_id ;;
     description: ""
   }
@@ -274,8 +274,15 @@ view: dim_deel_employees_ssot {
     description: ""
   }
 
-  dimension: start_date {
-    type: date
+  dimension_group: start_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.start_date ;;
     description: ""
   }

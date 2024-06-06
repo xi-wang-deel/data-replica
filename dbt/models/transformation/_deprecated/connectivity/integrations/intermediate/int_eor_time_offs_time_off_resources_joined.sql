@@ -5,7 +5,8 @@
     materialized = 'table',
     unique_key = 'eor_time_off_id',
     schema = 'product',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 

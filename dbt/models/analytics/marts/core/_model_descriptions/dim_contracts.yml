@@ -677,14 +677,6 @@ models:
         description: |
           {{ doc("int_ic_contract_terminations__termination_letter_worker_signed_at") }}
 
-      - name: hris_termination_effective_from
-        description: |
-          {{ doc("deel_public_hris_termination_details__effective_from") }}
-
-      - name: hris_termination_desired_end_date
-        description: |
-          {{ doc("deel_public_hris_termination_details__desired_end_date") }}
-
       - name: hris_termination_last_date_of_work
         description: |
           {{ doc("deel_public_hris_termination_details__last_date_of_work") }}
@@ -1074,3 +1066,16 @@ models:
       - name: csm_sub_department
         description: |
           {{ doc("int_contracts__csm_sub_department") }}
+
+      - name: legal_client_profile_id
+        description: |
+          {{ doc("int_client_profile_to_contract_mapping__profile__legal_client_profile_id") }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("int_contract_terminations__termination_end_date") }}
+
+      - name: termination_desired_end_date
+        description: |
+          {{ doc("int_contract_terminations__termination_desired_end_date") }}
+

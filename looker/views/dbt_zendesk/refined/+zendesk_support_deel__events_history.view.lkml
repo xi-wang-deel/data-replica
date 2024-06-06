@@ -182,9 +182,9 @@ view: +zendesk_support_deel__events_history {
     type: string
     sql:  case
               when ${event_starting_value_name} = 'first_opened' then 'New'
-              when ${is_cx_volume} = true and coalesce(${author_role},'end-user') = 'end_user' then 'Reopened - end_user'
+              when ${is_cx_volume} = true and coalesce(${author_role},'end-user') = 'end-user' then 'Reopened - end_user'
               when ${is_cx_volume} = true and ${author_role} = 'agent' then 'Reopened - agent'
-              when ${is_cx_volume} = true and ${author_role} in ('384010408438', '384005931138', '4957301690897', '9663047298449') then 'Reopened - jira'
+              when ${is_cx_volume} = true and ${author_user_id} in ('384010408438', '384005931138', '4957301690897', '9663047298449') then 'Reopened - jira'
           end;;
     description: "Custom Logic to consider a ticket interaction in CX volumne only when is new or reopened. Other statuses combinations are not taken into account - Owner: Yoav Le Ran"
     group_label: "CX dimensions"

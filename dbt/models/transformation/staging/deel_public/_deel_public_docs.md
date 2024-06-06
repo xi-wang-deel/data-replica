@@ -3193,6 +3193,10 @@ The frequency with which the prepaid billing statement is issued
 The Salesforce synchronization reference key to match each contract with its opportunity
 {% enddocs %}
 
+{% docs stg_deel_public__creation_method %}
+Can get two values AUTOMATICALLY and MANUALLY
+{% enddocs %}
+
 
 # stg_deel_public__hris_termination_requests_prms
 
@@ -7060,6 +7064,10 @@ Foreign key. References public.invoice.id
 Foreign key. References public.transaction.id
 {% enddocs %}
 
+{% docs stg_deel_public__invoice_payments_transactions__amount %}
+transaction amount
+{% enddocs %}
+
 {% docs stg_deel_public__invoice_payments_transactions___fivetran_deleted %}
 Whether or not the record has been (hard) deleted via Fivetran
 {% enddocs %}
@@ -9150,3 +9158,62 @@ FK to Organization table
 {% docs stg_deel_public__termination_impacts__hiring_types %}
 ""
 {% enddocs %}
+
+# stg_deel_public__ready_reports_templates
+
+{% docs stg_deel_public__ready_reports_templates__created_by_user_id %}
+The user id of the prm who created the template
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__ready_report_template_id %}
+Primary key of the table
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__content %}
+Content
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__country_code %}
+Country code of the report
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__functions %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__is_completed %}
+Boolean indidates whether the report template is completed
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__is_eor %}
+Boolean indidates whether the report template is for eor
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__is_gp %}
+Boolean indidates whether the report template is for gp
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__raw_data_content %}
+Raw data content
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__raw_data_file_key %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__report_template_name %}
+Report template name
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__report_type %}
+Report type
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__created_at %}
+Report created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__updated_at %}
+Report updated at timestamp
+{% enddocs %}
+

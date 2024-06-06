@@ -20,6 +20,16 @@ wiki_groups as (
     from {{ ref('stg_deel_wiki__groups') }}
 ),
 
+page_tags as (
+    select
+        pt.page_id,
+        listagg(distinct t.tag, ', ') within group (order by t.tag) as tags_list
+    from {{ ref('stg_deel_wiki__page_tags') }} as pt
+        left join {{ ref('stg_deel_wiki__tags') }} as t
+            on pt.tag_id = t.tag_id
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -40,6 +50,7 @@ final as (
         creator.user_name as creator_name,
         author.user_name as author_name,
         deletor.user_name as deleted_by_name,
+        pt.tags_list,
 
         p.page_path,
 
@@ -78,6 +89,8 @@ final as (
             on p.page_creator_id = author.user_id
         left join wiki_users as deletor
             on p.page_owner_id = deletor.user_id
+        left join page_tags as pt
+            on p.page_id = pt.page_id
 )
 
 select *

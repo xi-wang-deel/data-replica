@@ -3,6 +3,7 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.exceptions import AirflowException
+from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from fivetran_provider_async.operators import FivetranOperator
 
@@ -11,7 +12,7 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.operators.anonymization import AnonymizationOperator, AnonymizationTablesOperator
 from deel_custom_packages.utils.airflow_utils import exe_cmd
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, upload_dbt_log_to_s3
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, upload_dbt_log_to_s3, download_latest_manifest
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import (
     check_snapshot_duplicates,
@@ -78,6 +79,15 @@ dag = DAG(
     catchup=False,
 )
 
+start_task = DummyOperator(task_id='start_task', dag=dag)
+end_task = DummyOperator(task_id='end_task', dag=dag)
+
+download_manifest = PythonOperator(
+    dag=dag,
+    task_id="download_manifest",
+    provide_context=True,
+    python_callable=download_latest_manifest,
+)
 
 deel_trigger = FivetranOperator(
     task_id="deel_trigger",
@@ -124,5 +134,5 @@ anonymize_tables = AnonymizationOperator.partial(
     sla=None,
 ).expand(table=get_anon_tables.output)
 
-(deel_trigger >> dbt_build >> [contract_changes, delete_dups])
-deel_trigger >> get_anon_tables >> anonymize_tables
+start_task >> download_manifest >> deel_trigger >> dbt_build >> [contract_changes, delete_dups] >> end_task
+start_task >> deel_trigger >> get_anon_tables >> anonymize_tables >> end_task

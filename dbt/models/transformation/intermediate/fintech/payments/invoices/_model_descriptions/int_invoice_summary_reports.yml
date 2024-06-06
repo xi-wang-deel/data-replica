@@ -14,12 +14,16 @@ models:
       invoice platform data.
 
     columns:
-      - name: invoice_summary_report_id
+      - name: primary_key
         description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__invoice_summary_report_id") }}
+          {{ doc("stg_external_tables__invoice_summary_reports__primary_key") }}
         tests:
           - unique
           - not_null
+
+      - name: invoice_summary_report_id
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports__invoice_summary_report_id") }}
 
       - name: organization_id
         description: |
@@ -29,9 +33,9 @@ models:
         description: |
           {{ doc("stg_external_tables__invoice_summary_reports__team_ids") }}
 
-      - name: file_name
+      - name: file_names
         description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__file_name") }}
+          {{ doc("int_invoice_summary_reports__file_names") }}
 
       - name: report_timezone
         description: |
@@ -49,13 +53,13 @@ models:
         description: |
           {{ doc("stg_external_tables__invoice_summary_reports__num_rows") }}
 
-      - name: query_offset
+      - name: num_db_invoices
         description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__query_offset") }}
+          {{ doc("int_invoice_summary_reports__num_db_invoices") }}
 
-      - name: num_invoices
+      - name: num_report_invoices
         description: |
-          {{ doc("int_invoice_summary_reports__num_invoices") }}
+          {{ doc("int_invoice_summary_reports__num_report_invoices") }}
 
       - name: is_all_results_lt_eq_limit
         description: |
@@ -145,6 +149,30 @@ models:
         description: |
           {{ doc("stg_external_tables__invoice_summary_reports__input_contract_ids") }}
 
-      - name: platform_invoice_ids
+      - name: db_invoice_amount_total
         description: |
-          {{ doc("int_invoice_summary_reports__platform_invoice_ids") }}
+          {{ doc("int_invoice_summary_reports__db_invoice_amount_total") }}
+
+      - name: report_invoice_amount_total
+        description: |
+          {{ doc("int_invoice_summary_reports__report_invoice_amount_total") }}
+
+      - name: is_total_amount_equal
+        description: |
+          {{ doc("int_invoice_summary_reports__is_total_amount_equal") }}
+
+      - name: is_amount_of_matched_equal
+        description: |
+          {{ doc("int_invoice_summary_reports__is_amount_of_matched_equal") }}
+
+      - name: num_report_parts
+        description: |
+          {{ doc("int_invoice_summary_reports__num_report_parts") }}
+
+      - name: invoices_exist_only_in_db
+        description: |
+          {{ doc("int_invoice_summary_reports__invoices_exist_only_in_db") }}
+
+      - name: invoices_exist_only_in_report
+        description: |
+          {{ doc("int_invoice_summary_reports__invoices_exist_only_in_report") }}

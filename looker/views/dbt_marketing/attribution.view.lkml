@@ -910,7 +910,7 @@ view: attribution {
     set: drill_set {
       fields: [contact_id, lead_id, opportunity_id, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
         touched_date, marketing_qualified_date, sales_ready_date, demo_occurred_date, qualified_meeting_date, sales_qualified_date, opportunity_close_date,
-        num_downloads, num_marketing_qualified, num_sales_ready, num_demo, num_sales_qualified, num_closed_won]
+        num_downloads, num_marketing_qualified, num_sales_ready, num_demo, num_sales_qualified, num_closed_won, pipeline_arr_generated]
     }
 #}
 

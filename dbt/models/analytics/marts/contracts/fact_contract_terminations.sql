@@ -17,7 +17,6 @@ with final as (
 
         -- ID's
         contract_id,
-        hris_termination_id,
         termination_reason_id,
         organization_id,
         ic_termination_initiated_by_profile_id,
@@ -65,8 +64,8 @@ with final as (
 
         -- Dates
         termination_end_date,
+        termination_desired_end_date,
         hris_termination_last_date_of_work,
-        hris_termination_desired_end_date,
 
         -- Timestamps
         termination_created_at,
@@ -75,7 +74,6 @@ with final as (
         ic_termination_letter_worker_signed_at,
         ic_termination_letter_signed_at,
         ic_termination_letter_created_at,
-        hris_termination_effective_from,
         hris_termination_client_confirmed_at,
         hris_termination_prm_confirmed_at
 

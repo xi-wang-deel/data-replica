@@ -333,3 +333,7 @@ models:
       - name: email_onboarded_at
         description: |
           {{ doc("int_profile__email_onboarded_at") }}
+
+      - name: legal_client_profile_id
+        description: |
+          {{ doc("int_client_profile_to_contract_mapping__profile__legal_client_profile_id") }}

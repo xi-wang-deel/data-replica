@@ -972,7 +972,7 @@ view: tickets{
 
   dimension: recipient {
     type: string
-    sql: ${TABLE}.recipient ;;
+    sql: ${TABLE}.recipient_email ;;
     description: "The original recipient e-mail address of the ticket"
   }
 

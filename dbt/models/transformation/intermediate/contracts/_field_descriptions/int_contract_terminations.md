@@ -44,3 +44,7 @@ Id of the termination reason. Doesn't exist for eor contracts.
 {% docs int_contract_terminations__termination_end_date %}
 Actual end date associated with the termination object for the contract
 {% enddocs %}
+
+{% docs int_contract_terminations__termination_desired_end_date %}
+Desired termination date set upon initiation of termination
+{% enddocs %}

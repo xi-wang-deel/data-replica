@@ -47,7 +47,8 @@ with final as (
         creation_date as created_at,
         _fivetran_synced as updated_at,
         last_date_of_work,
-        desired_end_date
+        desired_end_date,
+        end_date
 
         -- Semi-structured data
 

@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'zendesk_support',
-    tags = ['zendesk_support']
+    tags = ['zendesk_support'],
+    enabled = false
 ) }}
 
 with ticket_field_history as (

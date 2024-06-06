@@ -1113,6 +1113,10 @@ When this record last got updated
 The organization of the requester. You can only specify the ID of an organization associated with the requester.
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__admin_org_id %} 
+Customfield that gets from ADMIN the requesters' organization ID.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__priority %} 
 The urgency with which the ticket should be addressed. Allowed values are "urgent", "high", "normal", or "low".
 {% enddocs %}

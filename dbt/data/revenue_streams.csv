@@ -10,7 +10,7 @@ Our providers (Nium and Airwallex) are the card issuance partners that processes
 An interchange fee of 0.25% or 0.5% is charged against the total transaction amount, depending if the total transaction amount is less than $50 or greater than $50, respectively.",Fintech cards,Card,Individual,FALSE,1,TRUE,TRUE,2000-01-01,2999-12-31,Financial Services,Payment Processing,Card Interchange,FALSE,
 4,deelCardsNewCardFee,"Deel Cards allow contractors to load their earnings (Deel account balance) onto their Deel Card. The Card can only hold USD.
 There is a fee for issuing a new Card, which can be virtual ($5 fee) or physical ($10 fee). Physical Cards are only available in certain countries.",Fintech cards,Card,Individual,FALSE,1,TRUE,TRUE,2000-01-01,2999-12-31,Financial Services,Services,New Card,FALSE,
-5,deelShield,"Deel Shield allows companies to hire contractors with zero employee misclassification risk. We act as the agent of record (AOR), and we are responsible with classifying, onboarding, paying, and other related HR tasks for the contractors.
+5,deelShield,"Deel Shield allows companies to hire contractors with zero employee misclassification risk. We act as the agent of record (AOR), and we are responsible with classifying, onboarding, paying, and other related HR tasks for the contractors. 
 
 Deel Shield is priced at the higher amount of a flat fee ($325) or a % of the contractor's salary (no less than 15%). Since some contractors are pay-as-you-go, the % of salary could be low in certain months, which is why the flat fee acts as a minimum fee for our services.",Deel shield,SaaS Contractor,Company,TRUE,1,TRUE,TRUE,2000-01-01,2999-12-31,Contractor,SaaS Subscription,Deel Shield Monthly Fee,FALSE,shd
 6,dlocal,Not active since April’21 as a separate revenue stream - all payment methods consolidated into fxPayoutSpread ,Fintech withdrawal,Payments,Individual,FALSE,0,TRUE,TRUE,2000-01-01,2021-04-06 10:33:14,,,,FALSE,
@@ -18,7 +18,7 @@ Deel Shield is priced at the higher amount of a flat fee ($325) or a % of the co
 
 As of November 2023, DPA has been made free for clients. It was previously $39 for creating a DPA.",DPA Agreement,SaaS Contractor,Company,FALSE,1,TRUE,TRUE,2000-01-01,2999-12-31,Incubation,Services,DPA Agreement,FALSE,
 8,earlyPayout,"Deel allows eligible Contractors to withdraw client payments up to 5 days before the payment due date. The client must have already paid the invoice in advance. Deel charges a 1% fee, up to a maximum of $15.",Fintech advance,Advance,Individual,FALSE,1,TRUE,TRUE,2000-01-01,2999-12-31,Financial Services,Payment Processing,Contractor Early Payout,FALSE,
-9,eorRevenues,"Deel charges a monthly management fee for our EOR services, which is typically $599/month (varies by country). This is also known as the EOR platform fee.
+9,eorRevenues,"Deel charges a monthly management fee for our EOR services, which is typically $599/month (varies by country). This is also known as the EOR platform fee. 
 This revenue stream also includes ""one-off management fees"".",EOR,SaaS EOR,Company,TRUE,1,TRUE,TRUE,2000-01-01,2999-12-31,EOR,SaaS Subscription,EOR Monthly Fee,FALSE,eor
 10,eorBenefitsAdmin,"Through Deel, clients can offer EOR employees additional benefits than the legal requirement. Benefits and pricing are dependent on the country, but some examples in our offering include healthcare, life insurance, and pension.
 
@@ -65,7 +65,7 @@ This is formerly known as ""Treasury fee"".",Global payroll,Global Payroll,Compa
 
 This was manual until February 2024.",Global HR Consulting,Other,Company,FALSE,1,TRUE,TRUE,2022-10-01,2999-12-31,Incubation,SaaS Subscription,Global HR Consulting Monthly Fee,FALSE,
 50,Payin,Not active since Dec22,Global payroll,Global Payroll,Company,FALSE,1,TRUE,TRUE,2022-01-01,2999-12-31,Payroll,Payment Processing,Payroll Payin,FALSE,gp
-51,GP Implementation Fee,"When onboarding our clients to Global Payroll, we can assist them with registering their company information into the payroll software. This fee is $1000 per entity.",Global payroll,Global Payroll,Company,FALSE,1,TRUE,TRUE,2022-12-01,2999-12-31,Payroll,Services,Payroll Employee Contracts,FALSE,gp
+51,GP Implementation Fee,"When onboarding our clients to Global Payroll, we can assist them with registering their company information into the payroll software. This fee is $1000 per entity.",Global payroll,Global Payroll,Company,FALSE,1,TRUE,TRUE,2022-12-01,2999-12-31,Payroll,Services,Payroll Entity Setup Fee,FALSE,gp
 54,New reports and Modifications,"An add-on service we can provide our Global Payroll clients is providing new reports and modification of standards ($300/hour), off-cycle modifications or rerun for specific employees ($30/employee), or global reruns and reporting ($400/rerun).",Global payroll,Global Payroll,Company,FALSE,1,TRUE,TRUE,2023-01-01,2999-12-31,Payroll,Services,Payroll New Report and Modifications,FALSE,gp
 56,eorLocalcollectionfee,"For EOR clients located in certain countries such as Brazil, Colombia, and Mexico, Deel charges an additional Local Collection Fee if the client is paying in their local currency. We charge a percentage based on the invoice amount. This covers the costs associated with the heavy tax penalties that are used to incentivize local hiring.",EOR,SaaS EOR,Company,TRUE,1,TRUE,TRUE,2023-03-01,2999-12-31,EOR,Payment Processing,EOR Local Collection,FALSE,eor
 57,offBoardingFee,"For any EOR termination, a standard fee equal to 1 month of EOR management fees is charged. This covers the administrative and operational costs associated with offboarding the EOR in a compliant manner.
@@ -106,7 +106,7 @@ Consulting Package 2: This package is priced at $6,000 per year. It includes 10 
 
 Consulting Package 3: This package is priced at $12,000 per year. It includes 20 hours of senior consultant time or 40 hours of mid-level consultant time. If additional time is needed beyond the package, it is billed at a discounted rate of $480 per hour for senior consultants and $240 per hour for mid-level consultants.
 
-It's important to note that the pricing structure may vary based on the complexity of the project, the country involved, and the specific requirements of the client.",Global HR Consulting,Other,Company,FALSE,1,TRUE,TRUE,2022-10-01,2999-12-31,Incubation,SaaS Subscription,Global HR Consulting Annual,FALSE,
+It's important to note that the pricing structure may vary based on the complexity of the project, the country involved, and the specific requirements of the client.",Global HR Consulting,Other,Company,FALSE,1,TRUE,TRUE,2022-10-01,2999-12-31,Incubation,SaaS Subscription,Global HR Consulting Annual Fee,FALSE,
 91,PYG - COR,"COR - this is mapped onto Services, as the COR margins for PayGroup lower, and we don't want our Margin to be impacted negatively.",PayGroup,PayGroup,Company,FALSE,1,TRUE,TRUE,2024-02-01,2999-12-31,Contractor,Services,PYG - COR,FALSE,
 111,Deel Entity Setup Fee,"The Deel Entity Setup Fee is a one-time service fee that is paid to Deel for their services during the initial setup of an entity. The fee varies depending on the country and the complexity tier of the entity setup.
 

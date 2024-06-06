@@ -50,11 +50,6 @@ parameters_pivoted as (
 
 final as (
     select
-        -- IDs
-        {{ dbt_utils.generate_surrogate_key(['sr.file_name', 'sr.organization_id']) }} as invoice_summary_report_id,
-        sr.organization_id,
-        sr.data['requestContext']['teams'] as team_ids,
-
         -- Strings
         sr.file_name,
         sr.data['requestContext']['timezone']::text as report_timezone,
@@ -79,9 +74,21 @@ final as (
         to_timestamp_ntz(sr.data['input']['issuedDateRange']['toDate']::text) as input_issued_date_range_to_at,
 
         -- Semi-structured data
-        sr.data['input']['invoiceStatuses'] as input_invoice_statuses,
-        sr.data['input']['contractIdsByName']['real'] as input_contract_oids,
-        sr.data['input']['contractIdsByName']['system'] as input_contract_ids,
+        array_sort(sr.data['input']['invoiceStatuses'], true) as input_invoice_statuses,
+        array_sort(sr.data['input']['contractIdsByName']['real'], true) as input_contract_oids,
+        array_sort(sr.data['input']['contractIdsByName']['system'], true) as input_contract_ids,
+        sr.data['output']['rows'] as output_rows,
+
+        -- IDs
+        sr.organization_id,
+        sr.data['requestContext']['teams'] as team_ids,
+        {{ dbt_utils.generate_surrogate_key(['sr.file_name', 'sr.organization_id']) }} as primary_key,
+        {{ dbt_utils.generate_surrogate_key(['row_limit', 'team_ids', 'report_timezone', 'sr.organization_id',
+        'input_due_date_range_from_at || input_due_date_range_to_at',
+        'input_invoice_statuses', 'input_issued_date_range_from_at || input_issued_date_range_to_at',
+        'input_paid_date_range_from_at || input_paid_date_range_to_at', 'input_processed_date_range_from_at || input_processed_date_range_to_at',
+        'input_contract_oids', 'num_results', 'date_trunc(hour, to_timestamp_ntz(pv.created_at))']) }}
+            as invoice_summary_report_id,
 
         -- Booleans
         num_results <= row_limit as is_all_results_lt_eq_limit,

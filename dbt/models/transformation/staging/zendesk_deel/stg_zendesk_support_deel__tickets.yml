@@ -368,3 +368,7 @@ models:
       - name: vensure_issue_urgency
         description: |
           {{ doc("zendesk_support_deel_tickets__vensure_issue_urgency") }}
+
+      - name: admin_org_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__admin_org_id") }}

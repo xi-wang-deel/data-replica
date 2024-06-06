@@ -1696,9 +1696,16 @@ explore: auto_billing_configurations {
   description: "Organization can have several configurations per include_contract_types and include_legal_entities. Measures from dim_organization will be duplicated for organizations with multiple configurations."
   join: organization {
     from: dim_organization
-    type: inner
+    type: left_outer
     relationship: many_to_one
     sql_on: ${auto_billing_configurations.organization_id} = ${organization.id} ;;
+  }
+  join: fact_admin_tags {
+    view_label: "Admin Tags"
+    from: fact_admin_tags
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${auto_billing_configurations.organization_id} = ${fact_admin_tags.organization_id} ;;
   }
 }
 
