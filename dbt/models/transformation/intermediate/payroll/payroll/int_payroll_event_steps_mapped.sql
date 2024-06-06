@@ -10,8 +10,14 @@
 }}
 
 with payroll_event_steps as (
-    select *
-    from {{ ref('stg_deel_employment__payroll_event_steps') }}
+    select
+        pes.*,
+        pe.has_embedded_payroll_enabled,
+        pe.experience_type
+    from {{ ref('stg_deel_employment__payroll_event_steps') }} as pes
+        left join {{ ref('int_payroll_events') }} as pe
+            on pes.payroll_event_id = pe. payroll_event_id
+    where experience_type in ('GP', 'PEO')
 ),
 
 payroll_event_with_steps as (
@@ -58,8 +64,6 @@ payroll_approval as (
     where action in ('SELF_PAYMENT', 'DEEL_PAYMENT', 'CLIENT_APPROVE')
     group by 1
 ),
-
--- missing steps: payroll_funding, payment_receipt, payslips_published
 
 final as (
     select
