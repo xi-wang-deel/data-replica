@@ -396,7 +396,7 @@ base_contractors_balance as (
             on cb.transaction_id = ft.transaction_id
         left join coalesce_repayments as cr
             on ft.repayment_id = cr.repayment_id
-        left join {{ ref('fact_invoices') }} as fi
+        left join {{ ref('int_fintech_child_invoices') }} as fi
             on
                 cb.transaction_id = fi.contractor_tx_id
                 and cb.transaction_type = 'pay_in'

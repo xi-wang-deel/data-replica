@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: int_fintech_child_invoices
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Description: A table that summarizes child invoices calculation
+
+    columns:
+      - name: invoice_id
+        description: description
+        tests:
+          - unique
+          - not_null
+
+      - name: adjustment_vat
+        description: |
+          {{ doc("stg_deel_public__invoice__adjustment") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contract_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contractor_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_invoices__organization_id") }}
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__root_invoice_id") }}
+
+      - name: contractor_tx_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contractor_tx_id") }} 
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__invoice__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("base_invoices__amount_usd") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__invoice__currency") }}
+
+      - name: exchange_fees
+        description: |
+          {{ doc("stg_deel_public__invoice__exchange_fee") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("base_invoices__fx_rate") }}
+
+      - name: fx_rate_payment
+        description: |
+          {{ doc("base_invoices__fx_rate_payment") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_amount") }}
+
+      - name: payment_amount_usd
+        description: |
+          {{ doc("base_invoices__payment_amount_usd") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_currency") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_method") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__invoice__status") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: shield_amount
+        description: |
+          {{ doc("int_fintech_child_invoices__shield_amount") }}
+
+      - name: shield_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__shield_amount_usd") }}
+
+      - name: shield_child_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices__shield_child_invoice_id") }}
+
+      - name: shield_contract_id
+        description: |
+          {{ doc("int_fintech_child_invoices__shield_contract_id") }}
+
+      - name: shield_parent_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices__shield_parent_invoice_id") }}
+
+      - name: shield_payment_method
+        description: |
+          {{ doc("int_fintech_child_invoices__shield_payment_method") }}
