@@ -101,6 +101,12 @@ payroll_settings as (
         and is_latest_payroll_setting = true
 ),
 
+gp_employee_onboarding as (
+    select *
+    from {{ ref('int_gp_employee_onboarding') }}
+    qualify row_number() over (partition by employment_id order by user_created_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -164,7 +170,7 @@ final as (
             on ll.profile_id = gp_contracts.contractor_profile_id
         left join gp_emails_aggregated as gpa
             on gpa.last_profile_id = gp_contracts.contractor_profile_id
-        left join {{ ref('int_gp_employee_onboarding') }} as gpeo
+        left join gp_employee_onboarding as gpeo
             on gpeo.employment_id = gp_employments.employment_id
         left join employees_entity_transfer as eet
             on gp_contracts.contractor_profile_id = eet.contractor_profile_id
