@@ -235,6 +235,21 @@ view: salesforce_opportunities {
     sql: ${TABLE}."MIN_EVALUATION_DATE" ;;
   }
 
+  dimension_group: opportunity_signed {
+    label: "Opportunity Signed"
+    type: time
+    description: "The date when the opportunity was signed: first onboarding date, if blank, opportunity close date"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: COALESCE(${min_onboarding_date} , ${opportunity_close_date}) ;;
+  }
+
   dimension: forecasting_category {
     group_label: "Source / Category"
     type: string
