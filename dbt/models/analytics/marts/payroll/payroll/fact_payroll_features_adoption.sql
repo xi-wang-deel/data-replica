@@ -303,7 +303,74 @@ adoption_updated_payout_package as (
     from cum_manual_pp
 ),
 
+/* Data Updates Configuration Adoption */
 
+active_prm as (
+    (
+        select
+            d.date,
+            count(distinct e.deel_work_email) as count_prms -- assumption deel_work_email unique per deeler
+        from dim_date as d
+            inner join {{ ref('dim_prm_cfm_countries') }} as e
+                on
+                    d.date between e.employee_start_date and coalesce(e.employee_end_date, current_date())
+        group by all
+    )
+),
+
+
+report_created as (
+    select
+        r.*,
+        p.name,
+        replace(lower(p.email), '+prm', '') as created_by_email,
+        ide.job_title as completed_by_title,
+        ide.department,
+        coalesce(prm.deel_work_email is not null, false) as is_prm
+
+    from {{ ref('stg_deel_public__ready_reports_templates') }} as r
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on r.created_by_user_id = p.user_id
+        left join {{ ref('int_deel_employees') }} as ide
+            on p.profile_id = ide.deel_profile_id
+        left join {{ ref('dim_prm_cfm_countries') }} as prm
+            on
+                replace(lower(p.email), '+prm', '') = prm.deel_work_email
+                and prm.manager_type ilike 'prm%'
+),
+
+
+prm_adopted_data_change_report as (
+    select
+        created_at::date as report_template_created_at,
+        count(distinct case when is_prm = true then created_by_user_id end) as count_prm_adopted
+    from report_created
+    group by 1
+),
+
+cum_data_change_report as (
+    select
+        dim_date.date,
+        sum(pr.count_prm_adopted) over (order by dim_date.date) as cum_prm_adopted_data_change_report
+    from dim_date
+        left join prm_adopted_data_change_report as pr
+            on dim_date.date = pr.report_template_created_at
+),
+
+adoption_data_change_report as (
+    select
+        cr.date,
+        round(cr.cum_prm_adopted_data_change_report / p.count_prms, 4) as adoption_rate,
+        cr.cum_prm_adopted_data_change_report as adoption_rate_numerator,
+        p.count_prms as adoption_rate_denominator,
+        'Data Updates Configuration' as feature_name,
+        'PRMs Adopted Data Updates Configuration' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-28577' as gtm_epic,
+        'GTM-28577' as gtm_data_task
+    from cum_data_change_report as cr
+        left join active_prm as p on cr.date = p.date
+),
 
 /* UNION ALL FEATURES
     Right now, table only have one feature.
@@ -341,6 +408,9 @@ union_all_features as (
     union all
     select *
     from adoption_updated_payout_package
+    union all
+    select *
+    from adoption_data_change_report
 ),
 
 final as (
