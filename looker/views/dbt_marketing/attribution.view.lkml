@@ -85,7 +85,7 @@ view: attribution {
               when ${utm_medium} in ('sponsored-newsletter') then 'sponsored-newsletter'
               --social
               when ${utm_medium} in ('social','organic-social','Linkedin','free-company-profile','company_profile','boosted-social') then 'social'
-              when ${utm_medium} is null and utm_source in ('linkedin') then 'social'
+              when ${utm_medium} is null and ${utm_source} in ('linkedin') then 'social'
               --paid-social facebook/linkedin/other
               when ${utm_source} = 'linkedin' and ${utm_medium} in ('cpc','cpm','paid','paid-social') then 'paid-social / linkedin'
               when ${utm_source} = 'facebook' and ${utm_medium} in ('cpc','paid','paid-social') then 'paid-social / facebook'
