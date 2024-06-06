@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: int_prm_cfm_countries
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None 
+
+      Intermediate model with historical data for countries assigned to PRMs, backup PRMs and CFMs
+      Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_prm_cfm_countries__unique_key") }}
+        test:
+          - not_null
+          - unique
+
+      - name: country_code
+        description: |
+          {{ doc("int_prm_cfm_countries__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_prm_cfm_countries__country_name") }}
+
+      - name: deel_work_email
+        description: |
+          {{ doc("int_prm_cfm_countries__deel_work_email") }}
+
+      - name: manager_type
+        description: |
+          {{ doc("int_prm_cfm_countries__manager_type") }}
+
+      - name: ingested_date
+        description: |
+          {{ doc("int_prm_cfm_countries__ingested_date") }}
+
+      - name: is_current_data
+        description: |
+          {{ doc("int_prm_cfm_countries__is_current_data") }}
+
+      - name: date_month
+        description: |
+          {{ doc("int_prm_cfm_countries__date_month") }}

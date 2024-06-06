@@ -1,37 +1,46 @@
+from airflow import AirflowException
+from airflow.models import SkipMixin, Variable
+from airflow.models.baseoperator import BaseOperator
+from datetime import datetime, timezone
+from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
+from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
+import json
 import logging
 import os
-from datetime import datetime, timezone
-from deel_custom_packages.utils.snowflake_utils import get_last_updated_at
-
-from airflow.models import Variable
-from airflow.models.baseoperator import BaseOperator
-
-from deel_custom_packages.utils.snowflake_utils import get_table_column_names
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
-from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
 
-class SimplesatApiOperator(BaseOperator):
-    def __init__(self, **kwargs):
+class SimplesatApiOperator(BaseOperator, SkipMixin):
+    def __init__(self, dataset: str = None, start_date: str = None, end_date: str = None, **kwargs):
         super().__init__(**kwargs)
         self.SIMPLESAT_TOKEN = aws_secret("SIMPLESAT_TOKEN")
-
-        self.base_url = "https://api.simplesat.io/api/answers?page=1&page_size=1000&modified__gte={modified__gte}"
+        self.base_url = "https://api.simplesat.io/api/"
+        self.headers = {
+            "X-Simplesat-Token": self.SIMPLESAT_TOKEN,
+            'Content-Type': 'application/json'
+        }
+        self.table_name = dataset
+        self.start_date = start_date
+        self.end_date = end_date
 
     def execute(self, context):
-        self.missing_cols = []
-        data = self.get_data()
-        csv_files = [write_dict_csv("SIMPLESAT_API_DATA.csv", data)]
-        if self.missing_cols:
-            logging.warning(
-                "******** Ignoring this list of new columns : ********\n{}".format(
-                    "\n".join(self.missing_cols)
+        if self.table_name == "simplesat_api_data":
+            self.missing_cols = []
+            data = self.get_data()
+            csv_files = [write_dict_csv("SIMPLESAT_API_DATA.csv", data)]
+            if self.missing_cols:
+                logging.warning(
+                    "******** Ignoring this list of new columns : ********\n{}".format(
+                        "\n".join(self.missing_cols)
+                    )
                 )
-            )
-        # Save and load into Snowflake
-        s3 = S3Interface()
-        sql_command = prep_copy_file(s3, csv_files, "simplesat", do_truncate=False)
-        return sql_command
+            # Save and load into Snowflake
+            s3 = S3Interface()
+            sql_command = prep_copy_file(s3, csv_files, "simplesat", do_truncate=False)
+            return sql_command
+        elif self.table_name == "simplesat_responses":
+            url = self.base_url + "v1/responses/search"
+            return self.get_data_v1(url=url, context=context)
 
     def flatten_data(self, y):
         out = {}
@@ -52,7 +61,6 @@ class SimplesatApiOperator(BaseOperator):
         return out
 
     def get_data(self):
-        headers = {"X-Simplesat-Token": self.SIMPLESAT_TOKEN}
 
         if Variable.get("simplesat_api_refresh", "false").lower() == "true":
             logging.info("Getting the full dataset for simplesat")
@@ -67,8 +75,9 @@ class SimplesatApiOperator(BaseOperator):
                 date_col="modified",
             )
         last_updated_at = last_updated_at if last_updated_at else ""
+        exact_url = self.base_url + "answers?page=1&page_size=1000&modified__gte={modified__gte}"
         results = make_request(
-            self.base_url.format(modified__gte=last_updated_at), headers=headers
+            exact_url.format(modified__gte=last_updated_at), headers=self.headers
         ).json()
 
         data_list = results.get("answers")
@@ -78,7 +87,7 @@ class SimplesatApiOperator(BaseOperator):
             try:
                 if results.get("next") == "null":
                     break
-                results = make_request(results.get("next"), headers=headers).json()
+                results = make_request(results.get("next"), headers=self.headers).json()
 
                 if "detail" in results:
                     break
@@ -116,3 +125,62 @@ class SimplesatApiOperator(BaseOperator):
                 self.missing_cols = missing_cols
 
             return {"headers": column_list, "rows": final_rsl}
+
+    def get_data_v1(self, url: str = None, context: dict = None):
+        """
+        This function gets data from simplesat v1 API.
+        The design of the API is a bit unusual, we are making POST requests with the start_date and end_date as the
+        json data. The pagination has both page number but no total number of pages. Instead, we get a link to the next
+        page, which informs us to increment the page number if it exists.
+        """
+        # API requires a timestamp in this format
+        from_ts = self.start_date + "T00:00:00Z"
+        to_ts = self.end_date + "T00:00:00Z"
+
+        payload = json.dumps({
+            "start_date": from_ts,
+            "end_date": to_ts
+        })
+        params = {"page": 1}
+
+        has_more = True
+        merged_data = []
+        while has_more:
+            logging.info(f"Making a POST request to url: {url} with params: {params} and data: {payload}")
+            response = make_request(url=url, headers=self.headers, params=params, request_type="POST", data=payload)
+            if response.status_code != 200:
+                logging.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
+                logging.error(f"RESPONSE: {response.text}")
+                raise AirflowException(f"Error in Simplesat API: {response.text}")
+            else:
+                results = response.json()
+                merged_data += results["responses"]
+
+            if results["next"]:
+                params["page"] += 1
+            else:
+                logging.info("All pages successfully accessed and data appended.")
+                has_more = False
+
+        if not merged_data:
+            downstream_tasks = context["task"].get_flat_relatives(upstream=False)
+            logging.info(
+                f"NO NEW DATA TO BE INSERTED! SKIPPING NEXT STEPS... {downstream_tasks}"
+            )
+            if downstream_tasks:
+                self.skip(
+                    context["dag_run"], context["ti"].execution_date, downstream_tasks
+                )
+            return
+
+        csv_headers = list({key for dat in merged_data for key in dat.keys()})
+        csv_files = [
+            write_dict_csv(
+                f"{self.table_name}_delta.csv",
+                {"headers": csv_headers, "rows": merged_data}
+            )
+        ]
+        logging.info(csv_files)
+        s3 = S3Interface()
+        sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
+        return sql_copy

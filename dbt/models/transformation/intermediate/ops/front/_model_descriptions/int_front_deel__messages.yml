@@ -1,0 +1,123 @@
+version: 2
+
+models:
+  - name: int_front_deel__messages
+    description: |
+      Data Owner: Hannah Webb
+
+      OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
+
+      A message is a resource which can be either received or sent via an inbox. Messages are grouped by conversations. A message can be either inbound (received) or outbound (sent). 
+      Front documentation link: https://dev.frontapp.com/reference/messages
+
+    columns:
+      - name: message_id
+        description: |
+          {{ doc("stg_front_deel_message__message_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: conversation_id
+        description: |
+          {{ doc("stg_front_deel_message__conversation_id") }}
+
+      - name: conversation_segment_id
+        description: |
+          {{ doc("stg_front_deel_events_export__conversation_segment_id") }}
+
+      - name: portal_message_id
+        description: |
+          {{ doc("stg_front_deel_events_export__portal_message_id") }}
+
+      - name: first_message_in_onboarding_case_id
+        description: |
+          {{ doc("int_front_deel_messages__first_message_in_onboarding_case_id") }}
+
+      - name: last_message_in_onboarding_case_id
+        description: |
+          {{ doc("int_front_deel_messages__last_message_in_onboarding_case_id") }}
+
+      - name: onboarding_case_id
+        description: |
+          {{ doc("int_front_deel_messages__onboarding_case_id") }}
+
+      - name: message_created_at
+        description: |
+          {{ doc("stg_front_deel_message__message_created_at") }}
+
+      - name: author_id
+        description: |
+          {{ doc("stg_front_deel_message__author_id") }}
+
+      - name: message_type
+        description: |
+          {{ doc("stg_front_deel_message__message_type") }}
+
+      - name: message_blurb
+        description: |
+          {{ doc("stg_front_deel_message__message_blurb") }}
+
+      - name: message_direction
+        description: |
+          {{ doc("int_front_deel_messages__message_direction") }}
+
+      - name: previous_message_direction
+        description: |
+          {{ doc("int_front_deel_messages__previous_message_direction") }}
+
+      - name: next_message_direction
+        description: |
+          {{ doc("int_front_deel_messages__next_message_direction") }}
+
+      - name: attachment_types
+        description: |
+          {{ doc("int_front_deel_messages__attachment_types") }}
+
+      - name: onboarding_case_recipient_email
+        description: |
+          {{ doc("int_front_deel_messages__onboarding_case_recipient_email") }}
+
+      - name: message_from_email
+        description: |
+          {{ doc("int_front_deel_messages__message_from_email") }}
+
+      - name: onboarding_case_visa_type
+        description: |
+          {{ doc("int_front_deel_messages__onboarding_case_visa_type") }}
+
+      - name: attachment_count
+        description: |
+          {{ doc("int_front_deel_messages__attachment_count") }}
+
+      - name: handle_time_secs
+        description: |
+          {{ doc("stg_front_deel_events_export__handle_time_secs") }}
+
+      - name: message_recipient_count
+        description: |
+          {{ doc("int_front_deel_messages__message_recipient_count") }}
+
+      - name: is_first_message_in_onboarding_case
+        description: |
+          {{ doc("int_front_deel_messages__is_first_message_in_onboarding_case") }}
+
+      - name: is_last_message_in_onboarding_case
+        description: |
+          {{ doc("int_front_deel_messages__is_last_message_in_onboarding_case") }}
+
+      - name: next_replied_at
+        description: |
+          {{ doc("int_front_deel_messages__next_replied_at") }}
+
+      - name: previous_incoming_message_at
+        description: |
+          {{ doc("int_front_deel_messages__previous_incoming_message_at") }}
+
+      - name: first_message_in_onboarding_case_created_at
+        description: |
+          {{ doc("int_front_deel_messages__first_message_in_onboarding_case_created_at") }}
+
+      - name: last_message_in_onboarding_case_created_at
+        description: |
+          {{ doc("int_front_deel_messages__last_message_in_onboarding_case_created_at") }}

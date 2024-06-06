@@ -1,0 +1,211 @@
+version: 2
+
+models:
+  - name: dim_employee_contract_additional_info
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains info from Contract Additional details section from Deel Platform.
+    columns:
+      - name: employee_contract_id
+        description: "Employee contract ID - can be joined to fact_contracts where contract_type = 'employee'."
+        tests:
+          - unique
+          - not_null
+
+      - name: dob
+        description: "Date of birth of an employee."
+
+      - name: marital_status
+        description: "Marital status of an employee."
+
+      - name: gender
+        description: "Gender of an employee."
+
+      - name: last_name
+        description: "Last name of an employee."
+
+      - name: first_name
+        description: "First name of an employee."
+
+      - name: emergency_contact_email
+        description: "Emergency contact email of an employee."
+
+      - name: emergency_contact_mobile
+        description: "Emergency contact mobile phone number of an employee."
+
+      - name: id_type
+        description: "Type of ID of an employee."
+
+      - name: emergency_contact_name
+        description: "Emergency contact person appointed by an employee."
+
+      - name: emergency_contact_relationship
+        description: "Relationship between an employee and emergency contact person."
+
+      - name: additional_name
+        description: "Additional name of an employee."
+
+      - name: middle_name
+        description: "Middle name of an employee."
+
+      - name: passport_issue_date
+        description: "Passport issue date."
+
+      - name: passport_number
+        description: "Passport number."
+
+      - name: passport_issue_place
+        description: "Passport issue place."
+
+      - name: passport_validate_date
+        description: "Passport validity date (expiration date)."
+
+      - name: id_number
+        description: "Number of ID."
+
+      - name: id_issue_place
+        description: "ID issue place."
+
+      - name: id_validate_date
+        description: "ID validity date (expiration date)."
+
+      - name: id_issue_date
+        description: "ID issue date."
+
+      - name: social_security
+        description: ""
+
+      - name: tax_id
+        description: ""
+
+      - name: social_insurance
+        description: ""
+
+      - name: occupation
+        description: ""
+
+      - name: deductions
+        description: ""
+
+      - name: signature_text
+        description: ""
+
+      - name: signature_date
+        description: ""
+
+      - name: nif
+        description: ""
+
+      - name: place_of_birth
+        description: ""
+
+      - name: level_of_education
+        description: ""
+
+      - name: age
+        description: ""
+
+      - name: id
+        description: ""
+
+      - name: national_insurance_number
+        description: ""
+
+      - name: rfc
+        description: ""
+
+      - name: curp
+        description: ""
+
+      - name: mother_name
+        description: ""
+
+      - name: mother_last_name
+        description: ""
+
+      - name: father_name
+        description: ""
+
+      - name: capital_forming_benefits_exists
+        description: ""
+
+      - name: insurance_number
+        description: ""
+
+      - name: denomination
+        description: ""
+
+      - name: tax_class
+        description: ""
+
+      - name: state_insurer
+        description: ""
+
+      - name: relationship_tiers
+        description: ""
+
+      - name: employee_tier
+        description: ""
+
+      - name: level_of_training
+        description: ""
+
+      - name: vwl_bic
+        description: ""
+
+      - name: vwl_amount
+        description: ""
+
+      - name: vwl_recipient
+        description: ""
+
+      - name: vwl_contractnumber
+        description: ""
+
+      - name: vwl_since
+        description: ""
+
+      - name: vwl_iban
+        description: ""
+
+      - name: number_of_children_exemptions
+        description: ""
+
+      - name: ssin
+        description: ""
+
+      - name: phone_number
+        description: ""
+
+      - name: child_tax_allowances
+        description: ""
+
+      - name: citizen_card_number
+        description: ""
+
+      - name: citizen_card_validation_date
+        description: ""
+
+      - name: tax_payer_number
+        description: ""
+
+      - name: cpf_number
+        description: ""
+
+      - name: obtain_30pct_ruling_subject
+        description: ""
+
+      - name: pan_card_number
+        description: ""
+
+      - name: adhar_card_number
+        description: ""
+
+      - name: uan_number
+        description: ""
+
+      - name: years_in_same_position
+        description: |
+          {{ doc("dim_employee_contract_additional_info__years_in_same_position") }}

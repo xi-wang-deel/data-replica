@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__tickets
+    description: |
+      Data Owner: Javier Gamboa, CX Data Team
+      
+      TBD 
+
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: custom_product_team
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_product_team") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_zendesk_mapping__business_unit") }}

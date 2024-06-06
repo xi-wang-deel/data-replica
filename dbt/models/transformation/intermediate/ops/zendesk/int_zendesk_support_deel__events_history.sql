@@ -17,6 +17,7 @@ with ticket_field_history_base as (
 base_conversation as (
     select *
     from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
+    where is_public = true
 ),
 
 agent_ooo as (
@@ -54,7 +55,7 @@ ticket_field_events as (
         event_category as event_starting_name,
         iff(is_update_active = true, null, event_category) as event_ending_name,
         case
-            when field_value = 'open' and count_open_ticket > 1 and previous_field_value in ('hold', 'solved')
+            when field_value = 'open' and count_open_ticket > 1 and previous_field_value in ('hold', 'solved', 'pending')
                 then 'reopened'
             when field_value = 'open' and count_open_ticket = 1
                 then 'first_opened'
@@ -189,9 +190,11 @@ final as (
 
         -- below field indicates whether a ticket moving to "open" should be counted towards CX volume
         -- false for all groups other than CX (L1 and L2 Support) and any status changes that aren't "open"
+        -- false when the previous status was 'pending' (as this was recently included in reopening logic)
         iff(
             ranked_activity.event_starting_value_name not in ('reopened', 'first_opened')
-            or ranked_activity.event_assigned_group_category not in ('L1 Support', 'L2 Support'),
+            or ranked_activity.event_assigned_group_category not in ('L1 Support', 'L2 Support')
+            or ranked_activity.previous_field_value = 'pending',
             false,
             -- below case statement defaults to false unless the following cases are true
             case

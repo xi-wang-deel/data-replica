@@ -15,6 +15,7 @@ WAREHOUSE = "DEV"
 RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 ANALYTICS_DB = os.getenv("SNOWFLAKE_ANALYTICS_DB", "ANALYTICS")
 ANALYTICS_DB_ROLE = os.getenv("SNOWFLAKE_ANALYTICS_DB_ROLE", "TRANSFORMER")
+ANALYTICS_WAREHOUSE = os.getenv("SNOWFLAKE_ANALYTICS_WAREHOUSE", "AIRFLOW")
 
 
 class AnonymizationTablesOperator(BaseOperator):
@@ -374,7 +375,7 @@ class AnonymizationOperator(BaseOperator):
             schema=schema,
             table_name="rid_mapping",
             cols_dict=self.analytics_rid_mapping_cols,
-            warehouse=WAREHOUSE,
+            warehouse=ANALYTICS_WAREHOUSE,
             role=ANALYTICS_DB_ROLE,
         )
 
@@ -411,7 +412,7 @@ class AnonymizationOperator(BaseOperator):
             )
         execute_query(
             query=merge_queries,
-            warehouse=WAREHOUSE,
+            warehouse=ANALYTICS_WAREHOUSE,
             role=ANALYTICS_DB_ROLE,
         )
 

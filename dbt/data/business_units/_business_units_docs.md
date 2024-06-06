@@ -1,3 +1,9 @@
+## business_units
+
+{% docs business_units__business_unit %}
+This field is under TESTING - Field to categorize data by different business categories within Deel
+{% enddocs %}
+
 ## business_unit_contract_mapping
 
 {% docs business_unit_contract_mapping__business_unit %}
@@ -14,4 +20,16 @@ This field is under TESTING - Field to categorize data by different business cat
 
 {% docs business_unit_zendesk_mapping__business_unit %}
 This field is under TESTING - Field to categorize data by different business categories within Deel. This field is utilizing Zendesk's custom_product_team to map to business categories.
+{% enddocs %}
+
+# business_unit_csat_mapping
+
+{% docs business_unit_csat_mapping__business_unit %}
+This field is under TESTING - Field to categorize data by different business categories within Deel. This field is utilizing the CSAT product_vertical field to map to business categories.
+{% enddocs %}
+
+# business_units_product_code_mapping
+
+{% docs business_units_product_code_mapping__business_unit %}
+This field is under TESTING - Field to categorize data by different business categories within Deel. This field is utilizing the Salesforce domain_product_name field to map to business categories.
 {% enddocs %}

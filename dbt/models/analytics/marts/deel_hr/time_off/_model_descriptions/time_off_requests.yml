@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: time_off_requests
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      Description: Mart table with individual time off requests and associated information about the request.
+
+    columns:
+      - name: time_off_id
+        description: "Unique key for model"
+        tests:
+          - unique
+          - not_null
+
+      - name: approval_rule_id
+        description: "Related id for approval rule"
+
+      - name: organization_id
+        description: "FK to public.Organizations.id"
+
+      - name: policy_id
+        description: "Key related to policies table"
+
+      - name: recipient_profile_id
+        description: "Key to profile table in time off schema for time off recipient"
+
+      - name: requestor_profile_id
+        description: ""
+
+      - name: time_off_event_id
+        description: "Event table primary key"
+
+      - name: time_off_id
+        description: "Related id for time off requests"
+
+      - name: contract_type
+        description: ""
+
+      - name: description
+        description: ""
+
+      - name: hris_relationship
+        description: ""
+
+      - name: is_client_profile
+        description: ""
+
+      - name: is_hris_profile
+        description: ""
+
+      - name: policy_country
+        description: "Country that policy applies to"
+
+      - name: profile_type
+        description: ""
+
+      - name: requires_attachment_for_time_off
+        description: ""
+
+      - name: status
+        description: "Status field for approval"
+
+      - name: time_off_can_allow_half_day
+        description: ""
+
+      - name: time_off_can_allow_unpaid_time_off
+        description: ""
+
+      - name: time_off_description
+        description: ""
+
+      - name: time_off_granted_amount
+        description: ""
+
+      - name: time_off_request_amount
+        description: ""
+
+      - name: time_off_type
+        description: ""
+
+      - name: time_off_type_requires_description_for_time_off
+        description: ""
+
+      - name: tracking_period
+        description: "First day of the tracking cycle"
+
+      - name: worker_country
+        description: ""
+
+      - name: approved_at
+        description: ""
+
+      - name: created_at
+        description: ""
+
+      - name: end_date
+        description: "employment ending date"
+
+      - name: event_date
+        description: ""
+
+      - name: start_date
+        description: "Date of employee start"
+
+      - name: updated_at
+        description: ""

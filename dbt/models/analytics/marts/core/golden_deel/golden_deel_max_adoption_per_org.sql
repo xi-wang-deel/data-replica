@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
     unique_key = 'organization_id',
-    tags = ['hourly', 'product'],
+    tags = ['daily', 'product'],
 ) }}
 
 
@@ -52,6 +52,8 @@ with final as (
         max(coalesce(points_integration_hris, 0)) as max_points_integration_hris,
         max(coalesce(points_integration_deel_engage, 0)) as max_points_integration_deel_engage,
         max(coalesce(points_integration_sso, 0)) as max_points_integration_sso,
+        max(coalesce(points_integration_equity, 0)) as max_points_integration_equity,
+        max(coalesce(points_integration_time_tracking, 0)) as max_points_integration_time_tracking,
         max(coalesce(points_integration_api, 0)) as max_points_integration_api,
 
 

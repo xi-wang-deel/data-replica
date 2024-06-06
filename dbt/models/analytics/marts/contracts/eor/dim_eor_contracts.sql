@@ -56,6 +56,24 @@ org_first_eor_contract_activity as (
     group by 1
 ),
 
+all_tags as (
+    select
+        ec.eor_contract_id,
+        array_agg(distinct c_tags.tag_name) as contract_tags,
+        array_agg(distinct p_tags.tag_name) as profile_tags,
+        array_agg(distinct o_tags.tag_name) as organization_tags,
+        array_distinct(array_cat(array_cat(contract_tags, profile_tags), organization_tags)) as all_tags
+    from {{ ref('int_eor_contracts') }} as ec
+        left join {{ ref('product_admin_tags') }} as c_tags
+            on ec.contract_id = c_tags.contract_id
+        left join {{ ref('product_admin_tags') }} as p_tags
+            on ec.employee_profile_id = p_tags.profile_id
+        left join {{ ref('product_admin_tags') }} as o_tags
+            on ec.organization_id = o_tags.organization_id
+    group by 1
+
+),
+
 final as (
     select
         ec.*,
@@ -73,6 +91,12 @@ final as (
         coalesce(ec.deel_countersign_ea_at = org_act.org_first_eor_contract_onboarded_at, false) as is_org_first_eor_contract_onboarded,
         org_act.org_first_eor_contract_created_at,
         coalesce(ec.created_at = org_act.org_first_eor_contract_created_at, false) as is_org_first_eor_contract_created,
+
+        -- Tags
+        all_tags.contract_tags,
+        all_tags.profile_tags,
+        all_tags.organization_tags,
+        all_tags.all_tags,
 
         -- Mobility Fields
         mob.has_mobility_revenue,
@@ -121,7 +145,6 @@ final as (
         eors.eor_profile_id,
         eors.eor_taxdata_id,
         eors.eor_internal_name,
-        eors.eor_name,
         eors.eor_email,
         eors.eor_legal_name,
         eors.eor_state,
@@ -230,6 +253,8 @@ final as (
             on ec.contract_id = bf.contract_id
         left join org_first_eor_contract_activity as org_act
             on ec.organization_id = org_act.organization_id
+        left join all_tags
+            on ec.eor_contract_id = all_tags.eor_contract_id
 
 )
 

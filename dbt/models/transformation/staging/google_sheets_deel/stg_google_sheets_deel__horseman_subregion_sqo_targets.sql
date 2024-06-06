@@ -13,11 +13,15 @@ with final as (
         -- Strings
         region,
         sub_region as subregion,
+        segment,
         horseman,
+        product,
         -- Numerics
-        sqo_target
+        sqo_target,
+        mrr_target
     from --raw.google_sheets.horseman_subregion_sqo_targets
         {{ source('google_sheets', 'horseman_subregion_sqo_targets') }}
+    where plan_version = '2024-05-01'
 )
 
 select *

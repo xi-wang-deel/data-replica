@@ -17,6 +17,8 @@ include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
 include: "../views/dbt_zendesk/base/agent_handling_time.view.lkml"
 include: "../views/dbt_zendesk/refined/+agent_handling_time.view.lkml"
+include: "../views/dbt_product/base/*.view.lkml"
+include: "../views/dbt_jira/base/fact_jira_issues.view.lkml"
 
 
 
@@ -591,7 +593,11 @@ explore: dim_gp_entities {
     fields: [
       fact_payroll_cycles.payroll_event_id,
       fact_payroll_cycles.global_ledger_log_id,
-      fact_payroll_cycles.is_deel_liabilities_report_uploaded
+      fact_payroll_cycles.is_deel_liabilities_report_uploaded,
+      fact_payroll_cycles.count_payroll_closed,
+      fact_payroll_cycles.payroll_event_type,
+      fact_payroll_cycles.count,
+      fact_payroll_cycles.cycle_state
     ]
   }
 
@@ -600,6 +606,20 @@ explore: dim_gp_entities {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_gp_entities.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
+  join: dim_organization_document_status {
+    view_label: "Entity Documents Status"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_organization_document_status.legal_entity_id} ;;
+  }
+
+  join: dim_organization_all_document_status {
+    view_label: "Entity All Documents Status"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_organization_all_document_status.legal_entity_id} ;;
   }
 
 }
@@ -1092,6 +1112,7 @@ explore: fact_employee_payroll_taxes {
     relationship: many_to_one
     sql_on: ${fact_employee_payroll_taxes.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
 }
 
 explore: fact_prm_pcc_activity {
@@ -1186,3 +1207,48 @@ explore: fact_employee_us_saving_contributions {
     sql_on: ${fact_employee_us_saving_contributions.legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 }
+
+explore: fact_payroll_features_adoption {
+  label: "Payroll Features Adoption"
+  view_label: "» Payroll Features Adoption"
+  description: "This explore stores calculated adoption rate for the payroll features"
+
+  join: fact_jira_issues {
+    view_label: "Issues - Epic Info"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_features_adoption.gtm_epic_code} = ${fact_jira_issues.issue_key} ;;
+    fields: [fact_jira_issues.assignee, fact_jira_issues.gtm_product_vertical,
+      fact_jira_issues.release_product_area, fact_jira_issues.gtm_product_director,
+      fact_jira_issues.gtm_product_ops_manager,fact_jira_issues.gtm_success_metric,
+      fact_jira_issues.gtm_release_friendly_name, fact_jira_issues.release_tier,
+      fact_jira_issues.release_date, fact_jira_issues.issue_summary,
+      fact_jira_issues.status_name]
+  }
+}
+
+explore: fact_payroll_implement_quality_score {
+  label: "Payroll Implement Quality Score"
+  view_label: "» Payroll Implement Quality Score"
+  description: "This explore stores the first payroll cycles and implement quality scores of new entities"
+
+  join: dim_gp_entities {
+    view_label: "GP Legal Entities"
+    type: inner
+    relationship: one_to_one
+    sql_on: ${fact_payroll_implement_quality_score.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
+  }
+  }
+
+explore: derived_g2n_report_item_variances {
+  label: "Employees with Variances"
+  view_label: "» Employees with Variances"
+  description: "This explore stores aggregated variances metrics by contract by month"
+  }

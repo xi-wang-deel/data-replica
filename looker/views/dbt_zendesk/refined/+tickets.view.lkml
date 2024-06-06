@@ -82,7 +82,7 @@ view: +tickets {
       organizations.name,
       organizations.id,
       tickets_comment.count,
-      tickets_field_history.count,
+      zendesk_support_deel__events_history.count,
       tickets_tag.count,
       tickets_tag_history.count
     ]
@@ -464,18 +464,18 @@ view: +tickets {
   dimension: standardised_custom_employee_country {
     type: string
     sql: case
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Aland Islands' then 'Åland Islands'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Bolivia' then 'Bolivia, Plurinational State of'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Cocos Islands' then 'Cocos (Keeling) Islands'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Czech Republic' then 'Czechia'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Laos' then 'Lao People''s Democratic Republic'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Moldova' then 'Moldova, Republic of'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Russia' then 'Russian Federation'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'South Korea' then 'Korea, Republic of'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Taiwan' then 'Taiwan, Province of China'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Tanzania' then 'Tanzania, United Republic of'
-            when initcap(replace(${TABLE}.custom_employee_country,'_',' ')) = 'Venezuela' then 'Venezuela, Bolivarian Republic of'
-            else initcap(replace(${TABLE}.custom_employee_country,'_',' '))
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Aland Islands' then 'Åland Islands'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Bolivia' then 'Bolivia, Plurinational State of'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Cocos Islands' then 'Cocos (Keeling) Islands'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Czech Republic' then 'Czechia'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Laos' then 'Lao People''s Democratic Republic'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Moldova' then 'Moldova, Republic of'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Russia' then 'Russian Federation'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'South Korea' then 'Korea, Republic of'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Taiwan' then 'Taiwan, Province of China'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Tanzania' then 'Tanzania, United Republic of'
+            when initcap(replace(${custom_employee_country},'_',' ')) = 'Venezuela' then 'Venezuela, Bolivarian Republic of'
+            else initcap(replace(${custom_employee_country},'_',' '))
         end;;
     description: "Custom Standarized Employee Country field to align name gaps"
   }
@@ -643,7 +643,27 @@ view: +tickets {
     description: "Descriptive information about statuses with organized numerical order."
   }
 
+  dimension_group: last_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    description: "Timestamp when the last comment was left"
+    sql: least(${last_agent_comment_created_at_raw}, ${last_requester_comment_created_at_raw}) ;;
+  }
+
+  ### TIME SINCE LAST
+
   dimension: hours_since_last_agent_comment {
+    group_label: "Time since last Agent Comment"
+    group_item_label: "Hour"
     type: number
     sql: datediff(minute, ${last_agent_comment_created_at_time}, current_timestamp()) / 60  ;;
     value_format_name: duration_hours
@@ -651,10 +671,48 @@ view: +tickets {
   }
 
   dimension: hours_since_last_requester_comment {
+    group_label: "Time since last Requester Comment"
+    group_item_label: "Hour"
     type: number
     sql: datediff(minute, ${last_requester_comment_created_at_time}, current_timestamp()) / 60  ;;
     value_format_name: duration_hours
     description: "Hs between Requester Comment and current timestamp"
+  }
+
+  dimension: hours_since_last_comment {
+    group_label: "Time since last Comment"
+    group_item_label: "Hour"
+    type: number
+    sql: datediff(minute, ${last_comment_created_at_raw}, current_timestamp()) / 60  ;;
+    value_format_name: duration_hours
+    description: "Hs between Comment and current timestamp"
+  }
+
+  dimension: days_since_last_agent_comment {
+    group_label: "Time since last Agent Comment"
+    group_item_label: "Day"
+    type: number
+    sql: ${hours_since_last_agent_comment} / 24  ;;
+    value_format_name: duration_days
+    description: "Days between Agent Comment and current timestamp"
+  }
+
+  dimension: days_since_last_requester_comment {
+    group_label: "Time since last Requester Comment"
+    group_item_label: "Day"
+    type: number
+    sql: ${hours_since_last_requester_comment} / 24  ;;
+    value_format_name: duration_days
+    description: "Days between Requester Comment and current timestamp"
+  }
+
+  dimension: days_since_last_comment {
+    group_label: "Time since last Comment"
+    group_item_label: "Day"
+    type: number
+    sql: ${hours_since_last_comment} / 24  ;;
+    value_format_name: duration_days
+    description: "Days between Requester Comment and current timestamp"
   }
 
   #### TIME TO X fields ####
@@ -1083,6 +1141,12 @@ view: +tickets {
       url: "https://deel.cloud.looker.com/dashboards/296"    }
   }
 
+  dimension: is_internal_help_ticket {
+    type: yesno
+    group_label: "CX dimensions"
+    sql: ${form_name} = "Support Internal requests" ;;
+  }
+
   measure: rate_csm_to_norah_drill {
     group_label: "CS Ops measures"
     label: "% to Norah (Drill)"
@@ -1108,15 +1172,46 @@ view: +tickets {
   }
 
   measure: count_requested_internal_help_tickets {
-    label: "Count Internal Help Requested Tickets (any Type) "
+    label: "Count Internal Help Requested Tickets (any Type)"
+    group_label: "CX measures"
     type: count_distinct
     sql: ${id};;
-    filters: {
-      field: form_name
-      value: "Support Internal requests"
-    }
+    filters: [is_internal_help_ticket: "Yes"]
     drill_fields: [ticket_detail*]
     description: "Count Internal Help Requested Tickets (indicated by using 'Support Internal request' form"
+  }
+
+  measure: count_requested_internal_help_assistance_tickets {
+    label: "Count Internal Help Assistance Requested Tickets "
+    type: count_distinct
+    group_label: "CX measures"
+    sql: ${id};;
+    filters: {
+      field: support_internal_help_request_type
+      value: "assistance_request"
+    }
+    drill_fields: [tickets.ticket_link]
+    description: "Count Internal tickets where Help Requested was of type 'assistance_request'"
+  }
+
+  measure: agent_assistance_rate {
+    type: number
+    group_label: "CX measures"
+    label: "Assistance Rate % "
+    value_format: "0.00\%"
+    sql: ${count_requested_internal_help_assistance_tickets}/nullif(${count_distinct_tickets},0) * 100;;
+    drill_fields: [count_requested_internal_help_assistance_tickets, count_distinct_tickets]
+    description: "Internal Assistance help tickets an agent raises compared to the amount of tickets they handle"
+  }
+
+  measure: agent_help_requested_rate {
+    type: number
+    group_label: "CX measures"
+    label: "Help Requested Rate % "
+    value_format: "0.00\%"
+    sql: ${count_requested_internal_help_tickets}/nullif(${count_distinct_tickets},0) * 100;;
+    drill_fields: [count_requested_internal_help_assistance_tickets, count_distinct_tickets]
+    description: "Internal help tickets (any Type) an agent raises compared to the amount of tickets they handle"
   }
 
   measure: count_csm_internal {
@@ -4039,8 +4134,8 @@ view: +tickets {
     type: yesno
     group_label: "CX report filters"
     sql: case
-          when ${tickets_field_history.updated_raw} is not null
-            and ${tickets_field_history.updated_raw} between date_trunc('day', {% parameter date_selector %})
+          when ${zendesk_support_deel__events_history.event_started_at_raw} is not null
+            and ${zendesk_support_deel__events_history.event_started_at_raw} between date_trunc('day', {% parameter date_selector %})
             and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
             then 'true'
             else 'false'
@@ -4073,8 +4168,8 @@ view: +tickets {
     type: yesno
     group_label: "CX report filters"
     sql: case
-          when ${tickets_field_history.updated_raw} is not null
-            and ${tickets_field_history.updated_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+          when ${zendesk_support_deel__events_history.event_started_at_raw} is not null
+            and ${zendesk_support_deel__events_history.event_started_at_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
             and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
             else 'false'
           end;;

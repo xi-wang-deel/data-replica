@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: fact_invoice_payments_transactions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      Table which links invoice to payment transaction in a many-to-many relationship and therefore has no primary key.
+      Used to determine invoice associated payments.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__invoice_id") }}
+        tests:
+          - not_null
+
+      - name: payments_transaction_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__payments_transaction_id") }}

@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: fact_eor_healthcare_events
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains log of enrolment and termination events related to healthcare insurance. Log is based on monthly data ingest.
+    columns:
+      - name: unique_key
+        description: "Unique key - technical."
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null
+
+      - name: event_type
+        description: "Name of the healthcare insurance event - enrolment or termination."
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+
+      - name: event_timestamp
+        description: "Date when event occurred."

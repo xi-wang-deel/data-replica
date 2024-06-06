@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: fact_eor_employee_onboarding_flows
+    description: |
+
+      Owner: Maciej Szturo
+
+      Table contains data from new employee manager (onboardings) - one row is one onboarding record. Table contains info about current onboarding statuses as well as main timestamps from onboarding logs table.
+    columns:
+      - name: onboarding_id
+        description: "Unique Onboarding ID."
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: "EOR contract ID that allows to join to fact_eor_contracts table."
+        tests:
+          - unique
+          - not_null
+
+      - name: current_step
+        description: "Currently active step."
+        tests:
+          - not_null
+
+      - name: is_completed
+        description: "T/F - is the onboarding fully completed?"
+
+      - name: onboarding_compliance_docs_status
+        description: "Current status of compliance_docs check."
+
+      - name: onboarding_payroll_and_compliance_details_status
+        description: "Current status of payroll_and_compliance_details step."
+
+      - name: onboarding_work_eligibility_status
+        description: "Current status of work_eligibility step."
+
+      - name: onboarding_ea_general_status
+        description: "Current status of ea_general step."
+
+      - name: onboarding_ea_additional_details_status
+        description: "Current status of ea_additional_details step."
+
+      - name: onboarding_ea_signing_status
+        description: "Current status of ea_signing step."
+
+      - name: awaiting_countersign_affiliate_status
+        description: "Current status of countersign_affiliate step."
+
+      - name: awaiting_countersign_bank_details_status
+        description: "Current status of countersign_bank_details step."
+
+      - name: awaiting_countersign_deposit_status
+        description: "Current status of countersign_deposit step."
+
+      - name: created_at
+        description: "Timestamp of a creation."
+
+      - name: updated_at
+        description: "Timestamp of a last update."
+
+      - name: employee_clicked_activation_link_timestamp
+        description: "Timestamp from onboarding logs - employee opened email and clicked activation link."
+
+      - name: employee_provided_additional_info_timestamp_first_attempt
+        description: "Timestamp from onboarding logs - first time employee provided us with additional info."
+
+      - name: employee_provided_additional_info_timestamp_last_attempt
+        description: "Timestamp from onboarding logs - last time employee provided us with additional info."
+
+      - name: employee_provided_payroll_compliance_details_timestamp_first_attempt
+        description: "Timestamp from onboarding logs - first time employee provided us with payroll compliance details."
+
+      - name: employee_provided_payroll_compliance_details_timestamp_last_attempt
+        description: "Timestamp from onboarding logs - last time employee provided us with payroll compliance details."
+
+      - name: employee_provided_work_eligibility_details_timestamp_first_attempt
+        description: "Timestamp from onboarding logs - first time employee provided us with work eligibility details."
+
+      - name: employee_provided_work_eligibility_details_timestamp_last_attempt
+        description: "Timestamp from onboarding logs - last time employee provided us with work eligibility details."
+
+      - name: employee_provided_compliance_docs_timestamp_first_attempt
+        description: "Timestamp from onboarding logs - first time employee provided us with compliance docs."
+
+      - name: employee_provided_compliance_docs_timestamp_last_attempt
+        description: "Timestamp from onboarding logs - last time employee provided us with compliance docs."
+
+      - name: employee_provided_bank_details_timestamp_first_attempt
+        description: "Timestamp from onboarding logs - first time employee provided us with bank details."
+
+      - name: employee_provided_bank_details_timestamp_last_attempt
+        description: "Timestamp from onboarding logs - last time employee provided us with bank details."
+
+      - name: ex_approved_additonal_info_timestamp
+        description: "Timestamp from onboarding logs - final EX approval of additional info."
+
+      - name: ex_approved_payroll_compliance_details_timestamp
+        description: "Timestamp from onboarding logs - final EX approval of payroll compliance details."
+
+      - name: ex_approved_compliance_docs_timestamp
+        description: "Timestamp from onboarding logs - final EX approval of payroll compliance docs."
+
+      - name: ex_approved_work_eligibility_details_timestamp
+        description: "Timestamp from onboarding logs - final EX approval of work eligibility details."
+
+      - name: ex_sent_ea_timestamp_first_attempt
+        description: "Timestamp from onboarding logs - first time EA was sent by EX agent."
+
+      - name: ex_sent_ea_timestamp_last_attempt
+        description: "Timestamp from onboarding logs - last time EA was sent by EX agent."
+
+      - name: employee_signed_ea_timestamp
+        description: "Timestamp from onboarding logs - EA was signed by employee"
+
+      - name: deposit_marked_as_paid_timestamp
+        description: "Timestamp from onboarding logs - deposit was marked as paid in Employee Manager."
+
+      - name: all_docs_approved_waiting_for_ea_countersign_timestamp
+        description: "Timestamp from onboarding logs - all docs were reviewed and approved - waiting for EA countersign."
+
+      - name: employee_onboarded_timestamp
+        description: "Timestamp from onboarding logs - employee was successfully onboarded."
+
+      - name: deel_countersigned_ea_timestamp
+        description: "Timestamp from onboarding logs - Deel countersigned EA."
+
+      - name: cancellation_actioner_email
+        description: "Actioner email who cancelled an onboarding."
+
+      - name: cancellation_actioner_type
+        description: "Type of an actioner who cancelled an onboarding - internal or external."

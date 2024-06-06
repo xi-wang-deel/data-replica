@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: dim_third_parties
+    description: |
+      Data Owner: Joao Ducatti, Payroll
+      Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
+
+      Dim model with records of third party ID per country and entity. When entity ID is null, it means that all entities in that country use the third party default
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_third_parties__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: external_method_id
+        description: |
+          {{ doc("dim_third_parties__external_method_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("dim_third_parties__legal_entity_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("dim_third_parties__third_party_id") }}
+
+      - name: default_payer
+        description: |
+          {{ doc("dim_third_parties__default_payer") }}
+
+      - name: remittance_cadence
+        description: |
+          {{ doc("dim_third_parties__remittance_cadence") }}
+
+      - name: remittance_cadence_description
+        description: |
+          {{ doc("dim_third_parties__remittance_cadence_description") }}
+
+      - name: third_party_country
+        description: |
+          {{ doc("dim_third_parties__third_party_country") }}
+
+      - name: third_party_label
+        description: |
+          {{ doc("dim_third_parties__third_party_label") }}
+
+      - name: third_party_name
+        description: |
+          {{ doc("dim_third_parties__third_party_name") }}
+
+      - name: third_party_type
+        description: |
+          {{ doc("dim_third_parties__third_party_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_third_parties__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_third_parties__updated_at") }}
+
+      - name: bank_country_code
+        description: |
+          {{ doc("dim_third_parties__bank_country_code") }}
+
+      - name: bank_name
+        description: |
+          {{ doc("dim_third_parties__bank_name") }}
+
+      - name: currency
+        description: |
+          {{ doc("dim_third_parties__currency") }}
+
+      - name: iban
+        description: |
+          {{ doc("dim_third_parties__iban") }}
+
+      - name: swift_bic
+        description: |
+          {{ doc("dim_third_parties__swift_bic") }}
+
+      - name: address_line_1
+        description: |
+          {{ doc("dim_third_parties__address_line_1") }}
+
+      - name: address_line_2
+        description: |
+          {{ doc("dim_third_parties__address_line_2") }}
+
+      - name: city
+        description: |
+          {{ doc("dim_third_parties__city") }}
+
+      - name: country_code
+        description: |
+          {{ doc("dim_third_parties__country_code") }}
+
+      - name: full_name
+        description: |
+          {{ doc("dim_third_parties__full_name") }}
+
+      - name: original_name
+        description: |
+          {{ doc("dim_third_parties__original_name") }}
+
+      - name: postal_code
+        description: |
+          {{ doc("dim_third_parties__postal_code") }}
+
+      - name: province_state
+        description: |
+          {{ doc("dim_third_parties__province_state") }}

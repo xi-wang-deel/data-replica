@@ -88,6 +88,12 @@ view: time_off_activity {
     description: "Number of active workers on a given date for an organization"
   }
 
+  dimension: requestors_on_date {
+    type: number
+    sql: ${TABLE}.count_requestors_on_date ;;
+    description: "Number of time off requestors on a given date for an organization"
+  }
+
   dimension: requestors_last_3_months {
     type: number
     sql: ${TABLE}.count_requestors_last_3_months ;;

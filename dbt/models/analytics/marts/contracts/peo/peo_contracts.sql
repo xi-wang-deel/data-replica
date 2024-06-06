@@ -27,14 +27,20 @@ with final as (
         t.termination_impact_id,
         {{ dbt_utils.star(from=ref('stg_deel_peo__peo_employee_terminations'),
                           except=['peo_employee_termination_id', 'peo_contract_id', 'public_id', 'termination_impact_id'],
-                                  relation_alias = 't', prefix = 'TERMINATION_') }}
+                                  relation_alias = 't', prefix = 'TERMINATION_') }},
+        -- Prospects
+        pp.peo_prospect_id,
+        {{ dbt_utils.star(from=ref('int_peo_prospects'),
+                  except=['peo_prospect_id'],
+                          relation_alias = 'pp', prefix = 'PROSPECTS_') }}
 
     from {{ ref('int_peo_contracts') }} as contracts
         left join {{ ref('stg_deel_peo__peo_organization_applications') }} as org_app
             on contracts.organization_id = org_app.organization_id
         left join {{ ref('stg_deel_peo__peo_employee_terminations') }} as t
             on contracts.peo_contract_id = t.peo_contract_id
-
+        left join {{ ref('int_peo_prospects') }} as pp
+            on pp.organization_id = contracts.organization_id
 )
 
 select *

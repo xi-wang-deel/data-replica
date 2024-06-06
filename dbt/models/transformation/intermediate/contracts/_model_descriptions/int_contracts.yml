@@ -1,0 +1,993 @@
+version: 2
+
+models:
+  - name: int_contracts
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: 
+
+      This model is for storing transformed contract data.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_profile_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
+
+      - name: creator_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__creator_profile_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__hris_profile_id") }}
+
+      - name: employee_profile_id
+        description: |
+          {{ doc("dim_eor_contracts__employee_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_legal_entity_id") }}
+
+      - name: eor_team_id
+        description: |
+          {{ doc("stg_deel_public__contract__eor_team_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__contract__team_id") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: job_title_id
+        description: |
+          {{ doc("stg_deel_public__contract__job_title_id") }}
+
+      - name: seniority_id
+        description: |
+          {{ doc("stg_deel_public__contract__seniority_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_public__contract__template_id") }}
+
+      - name: custom_template_id
+        description: |
+          {{ doc("stg_deel_public__contract__custom_template_id") }}
+
+      - name: shield_msa_contract_id
+        description: |
+          {{ doc("deel_public_shield_agreements__msa_contract_id") }}
+
+      - name: national_register_number
+        description: |
+          {{ doc("stg_deel_public__contract__national_register_number") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("stg_deel_public__contract__admin_dash_link") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__contract__name") }}
+
+      - name: job_title_name
+        description: |
+          {{ doc("stg_deel_public__contract__job_title_name") }}
+
+      - name: seniority_name
+        description: |
+          {{ doc("int_contracts__seniority_name") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}          
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: people_list_status
+        description: |
+          {{ doc("int_contracts__people_list_status") }}
+
+      - name: compensation_currency
+        description: |
+          {{ doc("int_contracts__compensation_currency") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_public__contract__state") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__contract__country") }}
+
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public__contract__timezone") }}
+
+      - name: who_reports
+        description: |
+          {{ doc("stg_deel_public__contract__who_reports") }}
+
+      - name: invited_client_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_client_email") }}
+
+      - name: invited_worker_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_contractor_email") }}
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_public__contract__note") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__contract__description") }}
+
+      - name: special_clause
+        description: |
+          {{ doc("stg_deel_public__contract__special_clause") }}
+
+      - name: pdf
+        description: |
+          {{ doc("stg_deel_public__contract__pdf") }}
+
+      - name: attachment
+        description: |
+          {{ doc("stg_deel_public__contract__attachment") }}
+
+      - name: current_tags
+        description: |
+          {{ doc("int_contracts__current_tags") }}
+
+      - name: confidence
+        description: |
+          {{ doc("int_contracts__confidence") }}
+
+      - name: i9_sections_1_status
+        description: |
+          {{ doc("int_contracts__i9_sections_1_status") }}
+
+      - name: i9_sections_2_status
+        description: |
+          {{ doc("int_contracts__i9_sections_2_status") }}
+
+      - name: new_or_renewal_payment
+        description: |
+          {{ doc("int_contracts__new_or_renewal_payment") }}
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("int_contracts__payment_cycle_scale") }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc("int_contracts__compensation_scale") }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc("int_contracts__compensation_rate") }}
+
+      - name: compensation_rate_usd
+        description: |
+          {{ doc("int_contracts__compensation_rate_usd") }}
+
+      - name: annualized_compensation_estimated
+        description: |
+          {{ doc("int_contracts__annualized_compensation_estimated") }}
+
+      - name: annualized_compensation_estimated_usd
+        description: |
+          {{ doc("int_contracts__annualized_compensation_estimated_usd") }}          
+
+      - name: payment_cycle_status
+        description: |
+          {{ doc("int_contracts__payment_cycle_status") }}
+
+      - name: created_date_category
+        description: |
+          {{ doc("int_contracts__created_date_category") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public__contract__client_signature") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signature") }}
+
+      - name: days_to_start_bucket
+        description: |
+          {{ doc("stg_deel_public__contract__days_to_start_bucket") }}
+
+      - name: termination_notice_days_group
+        description: |
+          {{ doc("stg_deel_public__contract__termination_notice_days_group") }}
+
+      - name: contract_po_number
+        description: |
+          {{ doc("int_contracts__contract_po_number") }}
+
+      - name: hiring_objective
+        description: |
+          {{ doc("int_contracts__hiring_objective") }}
+
+      - name: hiring_objective_details
+        description: |
+          {{ doc("int_contracts__hiring_objective_details") }}
+
+      - name: seniority_level
+        description: |
+          {{ doc("int_contracts__seniority_level") }}
+
+      - name: time_to_countersign
+        description: |
+          {{ doc("stg_deel_public__contract__time_to_countersign") }}
+
+      - name: days_to_start
+        description: |
+          {{ doc("stg_deel_public__contract__days_to_start") }}
+
+      - name: termination_notice_days
+        description: |
+          {{ doc("stg_deel_public__contract__termination_notice_days") }}
+
+      - name: withholding_tax_percentage
+        description: |
+          {{ doc("stg_deel_public__contract__withholding_tax_percentage") }}
+
+      - name: approves
+        description: |
+          {{ doc("stg_deel_public__contract__approves") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
+
+      - name: is_main_income
+        description: |
+          {{ doc("stg_deel_public__contract__is_main_income") }}
+
+      - name: is_contractor_invited
+        description: |
+          {{ doc("stg_deel_public__contract__is_contractor_invited") }}
+
+      - name: is_shielded
+        description: |
+          {{ doc("int_contracts__is_shielded") }}
+
+      - name: is_hourly_compensation
+        description: |
+          {{ doc("int_contracts__is_hourly_compensation") }}
+
+      - name: is_premium
+        description: |
+          {{ doc("int_contracts__is_premium") }}
+
+      - name: is_latest_contract_for_worker
+        description: |
+          {{ doc("int_contracts__is_latest_contract_for_worker") }}
+
+      - name: has_work_visa
+        description: |
+          {{ doc("int_contracts__has_work_visa") }}
+
+      - name: has_mobility_management_fee_subscription
+        description: |
+          {{ doc("int_contracts__has_mobility_management_fee_subscription") }}
+
+      - name: has_benefits
+        description: |
+          {{ doc("int_contracts__has_benefits") }}
+
+      - name: was_in_mass_upload
+        description: |
+          {{ doc("int_contracts__was_in_mass_upload") }}
+
+      - name: has_background_check
+        description: |
+          {{ doc("int_contracts__has_background_check") }}
+
+      - name: has_pending_ws
+        description: |
+          {{ doc("int_contracts__has_pending_ws") }}
+
+      - name: has_work_submitted_payg
+        description: |
+          {{ doc("int_contracts__has_work_submitted_payg") }}
+
+      - name: is_salary_insight_match
+        description: |
+          {{ doc("int_contracts__is_salary_insight_match") }}
+
+      - name: is_w9_tax_form_required
+        description: |
+          {{ doc("int_contracts__is_w9_tax_form_required") }}
+
+      - name: has_w9_tax_form_uploaded
+        description: |
+          {{ doc("int_contracts__has_w9_tax_form_uploaded") }}
+
+      - name: has_misclassification_signal
+        description: |
+          {{ doc("int_contracts__has_misclassification_signal") }}
+
+      - name: country_specific_check_items_done
+        description: |
+          {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
+
+      - name: signed_completion_date
+        description: |
+          {{ doc("stg_deel_public__contract__signed_completion_date") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_public__contract__effective_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("int_contracts__start_date") }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc("int_contracts__actual_end_date") }}
+
+      - name: expected_end_date
+        description: |
+          {{ doc("int_contracts__expected_end_date") }}          
+
+      - name: end_date
+        description: |
+          {{ doc("int_contracts__end_date") }}
+
+      - name: employment_term_effective_date
+        description: |
+          {{ doc("int_contracts__employment_term_effective_date") }}          
+
+      - name: eor_expected_pay_date
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__eor_expected_pay_date") }}
+
+      - name: ic_paid_work_last_complete_month
+        description: |
+          {{ doc("int_contracts__ic_paid_work_last_complete_month") }}
+
+      - name: ic_contractor_invited_at
+        description: |
+          {{ doc("int_contracts__ic_contractor_invited_at") }}
+
+      - name: ic_client_invited_at
+        description: |
+          {{ doc("int_contracts__ic_client_invited_at") }}
+
+      - name: first_sign
+        description: |
+          {{ doc("stg_deel_public__contract__first_sign") }}
+
+      - name: worker_signed_at
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signed_at") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_deel_public__contract__client_signed_at") }}
+
+      - name: additional_information_reviewed_at
+        description: |
+          {{ doc("stg_deel_public__contract__additional_information_reviewed_at") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__contract__updated_at") }}
+
+      - name: first_payment_at
+        description: |
+          {{ doc("int_contracts__first_payment_at") }}
+
+      - name: last_payment_at
+        description: |
+          {{ doc("int_contracts__last_payment_at") }}
+
+      - name: next_payment_due_at
+        description: |
+          {{ doc("int_contracts__next_payment_due_at") }}
+
+      - name: last_status_updated_at
+        description: |
+          {{ doc("int_contracts__last_status_updated_at") }}
+
+      - name: ic_latest_misclassification_signal_created_at
+        description: |
+          {{ doc("stg_deel_public__misclassification_signals__created_at") }}
+
+      - name: eor_start_date_buffer
+        description: |
+          {{ doc("int_contracts__eor_start_date_buffer") }}
+
+      - name: company_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: legal_company_name_clean
+        description: |
+          {{ doc("int_golden_deel__legal_company_name_clean") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("int_golden_deel__company_size_segment") }}
+
+      - name: company_segment
+        description: |
+          {{ doc("int_golden_deel__company_segment") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: legal_entity_country_code
+        description: |
+          {{ doc("base_organization__legal_entity_country_code") }}
+
+      - name: deel_hr_access_status_changed_at
+        description: |
+          {{ doc("base_organization__deel_hr_access_status_changed_at") }}
+
+      - name: first_payment_date
+        description: |
+          {{ doc("base_organization__first_payment_date") }}
+
+      - name: worker_user_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: worker_profile_id
+        description: |
+          {{ doc("int_contracts__worker_profile_id") }}
+
+      - name: worker_profile_type
+        description: |
+          {{ doc("int_worker__worker_profile_type") }}
+
+      - name: worker_name
+        description: |
+          {{ doc("stg_deel_public__profile__name") }}
+
+      - name: worker_first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+
+      - name: worker_last_name
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
+
+      - name: worker_job_title
+        description: |
+          {{ doc("stg_deel_public__profile__job_title") }}
+
+      - name: worker_email
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
+
+      - name: worker_country
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
+
+      - name: worker_citizen_country
+        description: |
+          {{ doc("stg_deel_public__profile__citizen_country") }}
+
+      - name: worker_residential_country
+        description: |
+          {{ doc("stg_deel_public__profile__residential_country") }}
+
+      - name: worker_tax_residence_country
+        description: |
+          {{ doc("stg_deel_public__profile__tax_residence_country") }}
+
+      - name: worker_legal_company_name
+        description: |
+          {{ doc("stg_deel_public__profile__legal_company_name") }}
+
+      - name: worker_company_country
+        description: |
+          {{ doc("stg_deel_public__profile__company_country") }}
+
+      - name: worker_domain
+        description: |
+          {{ doc("stg_deel_public__profile__domain") }}
+
+      - name: worker_kyc
+        description: |
+          {{ doc("stg_deel_public__profile__kyc") }}
+
+      - name: worker_created_at
+        description: |
+          {{ doc("stg_deel_public__profile__created_at") }}
+
+      - name: contractor_last_login
+        description: |
+          {{ doc("stg_deel_public__profile__last_login") }}
+
+      - name: worker_email_onboarded_at
+        description: |
+          {{ doc("int_contracts__email_onboarded_at") }}
+
+      - name: client_user_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: client_profile_type
+        description: |
+          {{ doc("stg_deel_public__profile__profile_type") }}
+
+      - name: client_name
+        description: |
+          {{ doc("stg_deel_public__profile__name") }}
+
+      - name: client_job_title
+        description: |
+          {{ doc("stg_deel_public__profile__job_title") }}
+
+      - name: client_email
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
+
+      - name: client_country
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
+
+      - name: client_legal_company_name
+        description: |
+          {{ doc("stg_deel_public__profile__legal_company_name") }}
+
+      - name: client_company_country
+        description: |
+          {{ doc("stg_deel_public__profile__company_country") }}
+
+      - name: client_domain
+        description: |
+          {{ doc("stg_deel_public__profile__domain") }}
+
+      - name: client_kyc
+        description: |
+          {{ doc("stg_deel_public__profile__kyc") }}
+
+      - name: client_created_at
+        description: |
+          {{ doc("stg_deel_public__profile__created_at") }}
+
+      - name: client_last_login
+        description: |
+          {{ doc("stg_deel_public__profile__last_login") }}
+
+      - name: client_email_onboarded_at
+        description: |
+          {{ doc("int_contracts__email_onboarded_at") }}
+
+      - name: is_contract_terminated
+        description: |
+          {{ doc("int_contracts__is_contract_terminated") }}
+
+      - name: is_termination_addressable
+        description: |
+          {{ doc("int_contract_terminations__is_termination_addressable") }}
+
+      - name: termination_description
+        description: |
+          {{ doc("int_contract_terminations__termination_description") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("int_contract_terminations__termination_reason") }}
+
+      - name: termination_reason_id
+        description: |
+          {{ doc("int_contract_terminations__termination_reason_id") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("int_contract_terminations__termination_type") }}
+
+      - name: termination_id
+        description: |
+          {{ doc("int_contract_terminations__termination_id") }}
+
+      - name: ic_termination_initiated_by_side
+        description: |
+          {{ doc("contract_terminations__initiated_by_side") }}
+
+      - name: ic_termination_letter_created_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_created_at") }}
+
+      - name: ic_termination_letter_signed_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_signed_at") }}
+
+      - name: ic_termination_letter_client_signed_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_client_signed_at") }}
+
+      - name: ic_termination_letter_worker_signed_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_worker_signed_at") }}
+
+      - name: hris_termination_last_date_of_work
+        description: |
+          {{ doc("deel_public_hris_termination_details__last_date_of_work") }}
+
+      - name: hris_termination_client_confirmed_at
+        description: |
+          {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
+
+      - name: hris_termination_status
+        description: |
+          {{ doc("deel_public_hris_termination_details__status") }}
+
+      - name: termination_created_at
+        description: |
+          {{ doc("int_contract_terminations__termination_created_at") }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("int_contract_terminations__termination_end_date") }}
+
+      - name: termination_desired_end_date
+        description: |
+          {{ doc("int_contract_terminations__termination_desired_end_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_terminations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contract_terminations__updated_at") }}
+
+      - name: latest_hourly_report_type
+        description: |
+          {{ doc("int_contracts__hourly_report_type") }}
+
+      - name: latest_hourly_report_status
+        description: |
+          {{ doc("int_contracts__hourly_report_status") }}
+
+      - name: latest_hourly_report_reported_at
+        description: |
+          {{ doc("int_contracts__latest_hourly_report_reported_at") }}
+
+      - name: cdd1_status
+        description: |
+          {{ doc("int_contracts__cdd1_status") }}
+
+      - name: cdd1_created_at
+        description: |
+          {{ doc("int_contracts__cdd1_created_at") }}
+
+      - name: cdd1_updated_at
+        description: |
+          {{ doc("int_contracts__cdd1_updated_at") }}
+
+      - name: cdd2_status
+        description: |
+          {{ doc("int_contracts__cdd2_status") }}
+
+      - name: cdd2_created_at
+        description: |
+          {{ doc("int_contracts__cdd2_created_at") }}
+
+      - name: cdd2_updated_at
+        description: |
+          {{ doc("int_contracts__cdd2_updated_at") }}
+
+      - name: has_nda_active
+        description: |
+          {{ doc("int_contracts__has_nda_active") }}
+
+      - name: has_dpa_active
+        description: |
+          {{ doc("int_contracts__has_dpa_active") }}
+
+      - name: has_hofy_active
+        description: |
+          {{ doc("int_contracts__has_hofy_active") }}
+
+      - name: has_travel_insurance_active
+        description: |
+          {{ doc("int_contracts__has_travel_insurance_active") }}
+
+      - name: has_wework_active
+        description: |
+          {{ doc("int_contracts__has_wework_active") }}
+
+      - name: has_provided_equipment_active
+        description: |
+          {{ doc("int_contracts__has_provided_equipment_active") }}
+
+      - name: is_paid_outside_of_deel
+        description: |
+          {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
+
+      - name: eor_employee_contract_id
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_id") }}
+
+      - name: eor_employee_contract_oid
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_oid") }}
+
+      - name: eor_employee_contract_admin_dash_link
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_admin_dash_link") }}
+
+      - name: eor_signature_on_ea
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signature_on_ea") }}
+
+      - name: eor_signature_on_sow
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signature_on_sow") }}
+
+      - name: time_to_countersign_eor_ea
+        description: |
+          {{ doc("int_eor_contract_mapping__time_to_countersign_eor_ea") }}
+
+      - name: eor_signed_sow_at
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signed_sow_at") }}
+
+      - name: eor_signed_ea_at
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_signed_ea_at") }}
+
+      - name: msa_unique_key
+        description: |
+          {{ doc("int_contract_msa__msa_unique_key") }}
+
+      - name: msa_contract_id
+        description: |
+          {{ doc("int_contract_msa__msa_contract_id") }}
+
+      - name: msa_document_id
+        description: |
+          {{ doc("int_contract_msa__msa_document_id") }}
+
+      - name: msa_admin_dash_link
+        description: |
+          {{ doc("int_contract_msa__msa_admin_dash_link") }}
+
+      - name: msa_type
+        description: |
+          {{ doc("int_contract_msa__msa_type") }}
+
+      - name: msa_client_signed_at
+        description: |
+          {{ doc("int_contract_msa__msa_client_signed_at") }}
+
+      - name: msa_created_at
+        description: |
+          {{ doc("int_contract_msa__msa_created_at") }}
+
+      - name: msa_deel_signed_at
+        description: |
+          {{ doc("int_contract_msa__msa_deel_signed_at") }}
+
+      - name: msa_effective_date
+        description: |
+          {{ doc("int_contract_msa__msa_effective_date") }}
+
+      - name: msa_updated_at
+        description: |
+          {{ doc("int_contract_msa__msa_updated_at") }}
+
+      - name: org_country_id
+        description: |
+          {{ doc("int_contracts__org_country_id") }}
+
+      - name: organization_country
+        description: |
+          {{ doc("int_contracts__organization_country") }}
+
+      - name: org_country_common_name
+        description: |
+          {{ doc("int_contracts__org_country_common_name") }}
+
+      - name: org_country_official_name
+        description: |
+          {{ doc("int_contracts__org_country_official_name") }}
+
+      - name: org_country_deel_region
+        description: |
+          {{ doc("int_contracts__org_country_deel_region") }}
+
+      - name: org_country_sub_region
+        description: |
+          {{ doc("int_contracts__org_country_sub_region") }}
+
+      - name: worker_country_id
+        description: |
+          {{ doc("int_contracts__worker_country_id") }}
+
+      - name: worker_country
+        description: |
+          {{ doc("int_contracts__worker_country") }}
+
+      - name: worker_country_common_name
+        description: |
+          {{ doc("int_contracts__worker_country_common_name") }}
+
+      - name: worker_country_official_name
+        description: |
+          {{ doc("int_contracts__worker_country_official_name") }}
+
+      - name: worker_country_deel_region
+        description: |
+          {{ doc("int_contracts__worker_country_deel_region") }}
+
+      - name: worker_country_sub_region
+        description: |
+          {{ doc("int_contracts__worker_country_sub_region") }}
+
+      - name: client_country_id
+        description: |
+          {{ doc("int_contracts__client_country_id") }}
+
+      - name: client_country
+        description: |
+          {{ doc("int_contracts__client_country") }}
+
+      - name: client_deel_region
+        description: |
+          {{ doc("int_contracts__client_deel_region") }}
+
+      - name: client_sub_region
+        description: |
+          {{ doc("int_contracts__client_sub_region") }}
+
+      - name: worker_country_full_name
+        description: |
+          {{ doc("int_contracts__worker_country_full_name") }}
+
+      - name: client_country_full_name
+        description: |
+          {{ doc("int_contracts__client_country_full_name") }}
+
+      - name: org_country_full_name
+        description: |
+          {{ doc("int_contracts__org_country_full_name") }}
+
+      - name: is_abandoned_ic_contract
+        description: |
+          {{ doc("int_contracts__is_abandoned_ic_contract") }}
+
+      - name: cdd1_screening_number_per_organization
+        description: |
+          {{ doc("int_contracts__cdd1_screening_number_per_organization") }}
+
+      - name: cdd1_date_of_screening
+        description: |
+          {{ doc("int_contracts__cdd1_date_of_screening") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("int_contracts__account_owner_id") }}
+
+      - name: account_owner_manager_id
+        description: |
+          {{ doc("int_contracts__account_owner_manager_id") }}
+
+      - name: account_owner_name
+        description: |
+          {{ doc("int_contracts__account_owner_name") }}
+
+      - name: account_owner_products
+        description: |
+          {{ doc("int_contracts__account_owner_products") }}
+
+      - name: is_account_owner_active
+        description: |
+          {{ doc("int_contracts__is_account_owner_active") }}
+
+      - name: account_owner_manager_name
+        description: |
+          {{ doc("int_contracts__account_owner_manager_name") }}
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_csm_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("base_organization__cs_customer_tier") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("int_contracts__csm_name") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("int_contracts__csm_email") }}
+
+      - name: csm_manager_name
+        description: |
+          {{ doc("int_contracts__csm_manager_name") }}
+
+      - name: csm_segment
+        description: |
+          {{ doc("int_contracts__csm_segment") }}
+
+      - name: csm_title
+        description: |
+          {{ doc("int_contracts__csm_title") }}
+
+      - name: csm_sub_department
+        description: |
+          {{ doc("int_contracts__csm_sub_department") }}
+
+      - name: is_usp_embedded_contract
+        description: |
+          {{ doc("int_contracts__is_usp_embedded_contract") }}    
+
+      - name: legal_client_profile_id
+        description: |
+          {{ doc("int_client_profile_to_contract_mapping__profile__legal_client_profile_id") }}
+

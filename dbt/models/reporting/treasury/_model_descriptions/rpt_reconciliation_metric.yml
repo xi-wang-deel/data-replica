@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: rpt_reconciliation_metric
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: None
+
+      Table description : This reporting model captures four metrics which assesses our ability to reconcile financial transactions correctly over time.
+
+    columns:
+      - name: reconciliation_percentage
+        description: |
+          {{ doc("rpt_reconciliation_metric_snapshot__reconciliation_percentage") }}
+
+      - name: false_positive_percentage
+        description: |
+          {{ doc("rpt_reconciliation_metric_snapshot__false_positive_percentage") }}
+
+      - name: balance_percentage
+        description: |
+          {{ doc("rpt_reconciliation_metric_snapshot__balance_percentage") }}
+
+      - name: north_star
+        description: |
+          {{ doc("rpt_reconciliation_metric_snapshot__north_star_metric") }}
+
+      - name: date
+        description: |
+          {{ doc("rpt_reconciliation_metric_snapshot__date") }}

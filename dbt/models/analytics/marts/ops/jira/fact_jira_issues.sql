@@ -571,6 +571,15 @@ final as (
         try_to_number(issues.opsf_org_id) as opsf_org_id,
         issues.gsc_weekly_score,
         issues.opsf_deel_credits_amount,
+        issues.is_case_remediated,
+        issues.if_not_remediated_explanation,
+        issues.is_cs_preventable,
+        issues.client_sentiment,
+        issues.steps_taken_to_mitigate,
+        issues.was_successful_upsell_or_cross_sell,
+        issues.what_did_we_cross_sell,
+        issues.reason_for_unsuccessful_upsell_or_cross_sell,
+        issues.cross_sell_arr_added,
         issues.pf_times_duedate_updated,
         case
             when issues.project_key = 'OSHD' and issues.issue_type != 'Subtask' then epics_child_esca.number_of_escalated_tickets
@@ -614,6 +623,7 @@ final as (
         issues.is_msa_negotiated_in_ms_word_required,
         issues.gtm_release_require_comms_to_be_sent,
         issues.gtm_release_caused_by_compliance_reason,
+        issues.is_pf_accepted,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,

@@ -54,6 +54,7 @@ with base_contracts as (
         peo_contracts.activated_at,
         peo_contracts.deactivated_at,
         peo_contracts.is_active,
+        peo_contracts.prism_active_date,
         contract.country,
         contract.state,
         contract.contractor_profile_id as peo_employee_profile_id,
@@ -278,6 +279,14 @@ address_history as (
 
 ),
 
+org_first_peo_contract_activity as (
+    select
+        organization_id,
+        min(created_at) as org_first_peo_contract_created_at
+    from base_contracts
+    group by 1
+),
+
 final as (
     select
 
@@ -392,12 +401,15 @@ final as (
         peo_documents.has_arbitration_agreement_completed,
         peo_documents.has_employee_communication_consent_completed,
 
+        coalesce(base_contracts.created_at = first_act.org_first_peo_contract_created_at, false) as is_org_first_peo_contract_created,
+
         -- Dates
         base_contracts.birth_date,
         base_contracts.peo_start_date,
         base_contracts.orig_hire_date,
         base_contracts.last_hire_date,
         base_contracts.i9_alien_registration_expiration_date,
+        base_contracts.prism_active_date,
 
         -- Timestamps
         base_contracts.created_at,
@@ -410,6 +422,7 @@ final as (
         i9sec1.i9_section_1_approved_at,
         i9sec1.i9_section_1_rejected_at,
         ah.address_updated_at,
+        first_act.org_first_peo_contract_created_at,
 
         peo_employees.employee_accepted_electronic_consent_fill_at,
         peo_employees.employee_acknowledged_wse_notice_at,
@@ -447,6 +460,8 @@ final as (
             on base_contracts.deel_contract_id = i9ri.contract_id
         left join address_history as ah
             on base_contracts.deel_contract_id = ah.deel_contract_id
+        left join org_first_peo_contract_activity as first_act
+            on base_contracts.organization_id = first_act.organization_id
 )
 
 select *

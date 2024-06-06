@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: time_off_policies
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      Description: Mart table with individual time off policies and associated information about the policies.
+
+    columns:
+      - name: time_off_policies_id
+        description: "Unique key for model"
+        tests:
+          - unique
+          - not_null

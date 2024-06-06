@@ -31,6 +31,7 @@ select
     tfa.financial_institution_id,
     tfa.treasury_legal_entity_id,
     tfa.netsuite_account_id,
+    tfa.master_financial_account_id,
     tfa.iban,
     tfa.swift,
     tfa.account_number,
@@ -57,7 +58,8 @@ select
     taa.total_transactions_before_opening_date,
     taa.total_transactions_after_closing_date,
     -- Booleans
-    tfa.is_active,
+    tfa.account_status = 'Active' as is_active,
+    tfa.master_financial_account_id is not null as is_subledger_account,
     -- Dates
     tfa.opening_date,
     tfa.closing_date,

@@ -1,0 +1,120 @@
+version: 2
+
+models:
+  - name: eor_amendment_timestamps
+    description: |
+      Data Owner (Ops): Maciej Szturo
+
+      DEV Owner: EOR
+
+      This model is for surfacing the eor amendment timestamps data in analytics. This source is used to power the Looker analytics.
+
+      Only amendments created on or after 2023-05-26.
+
+    columns:
+      - name: eor_sow_id
+        description: |
+          Unique SOW (amendment) ID
+        tests:
+          - unique
+          - not_null
+
+      - name: amendment_type
+        description: |
+          Type of the amendment.
+
+      - name: actioner_email
+        description: |
+          Email of the last actioner from users table.
+
+      - name: requester_name
+        description: |
+          Name of the amendment requester from profile table.
+
+      - name: requester_email
+        description: |
+          Email of the amendment requester from profile table.
+
+      - name: submitted_at
+        description: |
+          Timestamp when amendment request was submitted / created.
+
+      - name: first_opened_at
+        description: |
+          First timestamp of the amendment request being opened by Deel.
+
+      - name: last_opened_at
+        description: |
+          Last timestamp of the amendment request being opened by Deel.
+
+      - name: first_sow_template_opened_at
+        description: |
+          First timestamp of the SOW template being opened in doc editor.
+
+      - name: last_sow_template_opened_at
+        description: |
+          Last timestamp of the SOW template being opened in doc editor.
+
+      - name: first_sow_template_closed_at
+        description: |
+          First timestamp of the SOW template being closed in doc editor.
+
+      - name: last_sow_template_closed_at
+        description: |
+          Last timestamp of the SOW template being closed in doc editor.
+
+      - name: first_compensation_updated_at
+        description: |
+          First timestamp of compensation details being edited.
+
+      - name: last_compensation_updated_at
+        description: |
+          Last timestamp of compensation details being edited.
+
+      - name: first_sow_sent_at
+        description: |
+          First timestamp of SOW amendment sent to client.
+
+      - name: last_sow_sent_at
+        description: |
+          Last timestamp of SOW amendment sent to client.
+
+      - name: sow_signed_by_client_at
+        description: |
+          Timestamp when client signed SOW amendment.
+
+      - name: sow_signed_by_eor_at
+        description: |
+          Timestamp when EOR (Deel) signed SOW amendment.
+
+      - name: first_ea_opened_at
+        description: |
+          First timestamp of EA amendment being opened in doc editor.
+
+      - name: last_ea_opened_at
+        description: |
+          Last timestamp of EA amendment being opened in doc editor.
+
+      - name: first_ea_sent_at
+        description: |
+          First timestamp of EA amendment sent to employee.
+
+      - name: last_ea_sent_at
+        description: |
+          Last timestamp of EA amendment sent to employee.
+
+      - name: ea_signed_by_employee_at
+        description: |
+          Timestamp when employee signed EA amendment.
+
+      - name: ea_signed_by_eor_at
+        description: |
+          Timestamp when EOR (Deel) signed EA amendment.
+
+      - name: rejected_at
+        description: |
+          Timestamp when amendment was rejected.
+
+      - name: cancelled_at
+        description: |
+          Timestamp when amendment was cancelled.

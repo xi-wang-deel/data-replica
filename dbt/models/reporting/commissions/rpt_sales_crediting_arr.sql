@@ -30,6 +30,8 @@ fact_invoices as (select * from {{ ref('fact_invoices') }}),
 
 salesforce_users as (select * from {{ ref('salesforce_users') }}),
 
+salesforce_accounts as (select * from {{ ref('salesforce_accounts') }}),
+
 deel_hr_usage as (select * from {{ ref('deel_hr_usage') }}),
 
 int_salesforce_accounts_daily as (select * from {{ ref('int_salesforce_accounts_daily') }}),
@@ -43,6 +45,12 @@ stg_deel_public__shield_msa_data as (select * from {{ ref('stg_deel_public__shie
 stg_deel_public__service_reports as (select * from {{ ref('stg_deel_public__service_reports') }}),
 
 shieldsows as (select * from {{ source('deel_public','shieldsows') }}),
+
+sale_exception_requests as (select * from {{ source('deel_public','sale_exception_requests') }}),
+
+hris_profiles as (select * from {{ source('deel_public','hris_profiles') }}),
+
+hris_profile_static as (select * from {{ source('deel_public','hris_profile_static') }}),
 
 /*=========================================================================================================
   CONTRACT LEVEL SETUP SECTION
@@ -88,7 +96,8 @@ shield_deposit as ( -- Retrives each Shield contract first deposit amount and da
     from fact_invoices
     where
         type = 'SHIELD_DEPOSIT'
-        and status = 'paid'
+        and paid_at is not null
+        and status != 'failed'
     qualify row_number() over (partition by contract_id order by paid_at) = 1
 ),
 
@@ -129,7 +138,9 @@ first_payment as ( -- Defines dates for first sucessful payment, EOR first payro
         min(iff((status in ('paid', 'refunded') or (is_paid and status != 'failed')) and type = 'EOR_DEPOSIT', paid_at, null))
             as first_eor_deposit_paid_at
     from fact_invoices
-    where type not in ('CREDIT_NOTE', 'REFUND_STATEMENT')
+    where
+        type not in ('CREDIT_NOTE', 'REFUND_STATEMENT')
+        and issued_at <= current_date
     group by 1
 ),
 
@@ -361,6 +372,7 @@ eor_benefits_crediting as ( -- Gets the crediting values for EOR Benefits based 
     where
         ct.contract_category = 'eor'
         and rp.revenue is not null
+        and rp.paid_at is not null
 ),
 
 -- EOR IMMIGARTION FEES CREDITING
@@ -705,24 +717,62 @@ unified as ( -- Unites as crediting CTEs
     select * from hris_crediting
 ),
 
-final as ( -- Adds SFDC data for crediting owner assignment
+crediting_buckets as ( -- Defines the Crediting buckets for each organization
+    select
+        organization_id,
+        first_payment_or_deposit::date as bucket_start,
+        coalesce(
+            dateadd('day', -1, lag(first_payment_or_deposit::date) over (partition by organization_id order by paid_month desc)),
+            current_date
+        ) as bucket_end
+    from (
+        select
+            organization_id,
+            paid_month,
+            first_payment_or_deposit,
+            datediff(
+                'day',
+                lag(last_payment_or_deposit) over (partition by organization_id order by paid_month),
+                first_payment_or_deposit
+            ) as days_since_last_payment_or_deposit
+        from (
+            select
+                organization_id,
+                date_trunc('month', paid_at::date) as paid_month,
+                min(paid_at) as first_payment_or_deposit,
+                max(paid_at) as last_payment_or_deposit
+            from fact_invoices
+            where
+                type in ('PAYMENT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+                and paid_at is not null
+                and status != 'failed'
+            group by 1, 2
+        )
+        qualify
+            days_since_last_payment_or_deposit >= 180
+            or days_since_last_payment_or_deposit is null
+    )
+),
+
+original as ( -- Adds SFDC data for crediting owner assignment - No accouting for window extensions
     select
         row_number() over (order by u.credit_at, u.organization_id, u.contract_id, u.crediting_value_rule) as id,
         to_varchar(date_trunc('month', u.credit_at::date), 'yyyy-MM') as crediting_month,
-        a1.account_id,
-        o.account_name as company_name,
-        a1.account_owner_id as credited_owner_id,
+        coalesce(a1.account_id, a0.account_id, a.account_id) as account_id,
+        coalesce(o.account_name, a.account_name) as company_name,
+        coalesce(a1.account_owner_id, a0.account_owner_id_current, a.account_owner_id_current) as original_credited_owner_id,
         u.organization_id,
         u.contract_id::int as contract_id,
         u.contract_category,
         u.crediting_value_rule,
         u.revenue_stream_id,
-        o.first_payment_date_including_deposits as crediting_window_start,
+        -- coalesce(o.first_payment_date_including_deposits, u.credit_at::date) as crediting_window_start,
+        coalesce(cb.bucket_start, u.credit_at::date) as crediting_window_start,
         case
             when s.segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB')
-                then dateadd(day, 365, o.first_payment_date_including_deposits)
+                then dateadd(day, 365, crediting_window_start)
             when s.segment in ('MM', 'MM;SMB')
-                then dateadd(day, 120, o.first_payment_date_including_deposits)
+                then dateadd(day, 120, crediting_window_start)
             when
                 s.segment = 'SMB'
                 and upper(s.team) in (
@@ -737,9 +787,9 @@ final as ( -- Adds SFDC data for crediting owner assignment
                     'SALES HONG KONG',
                     'SALES ANZ'
                 )
-                then dateadd(day, 60, o.first_payment_date_including_deposits)
+                then dateadd(day, 60, crediting_window_start)
             when s.segment in ('SMB', 'Scale')
-                then dateadd(day, 90, o.first_payment_date_including_deposits)
+                then dateadd(day, 90, crediting_window_start)
         end as crediting_window_end,
         u.credit_at::date as credit_at,
         u.credited_mrr,
@@ -756,6 +806,7 @@ final as ( -- Adds SFDC data for crediting owner assignment
             when u.credit_at::date <= crediting_window_end then 'New'
             else 'Expansion'
         end as credit_status
+
     from unified as u
         left join dim_organization as o
             on u.organization_id = o.organization_id
@@ -763,9 +814,107 @@ final as ( -- Adds SFDC data for crediting owner assignment
             on
                 u.organization_id = a1.organization_id
                 and u.credit_at::date = a1.partition_date
+        left join salesforce_accounts as a0
+            on
+                o.account_id = a0.account_id
+                and u.credit_at::date = current_date
+        left join salesforce_accounts as a
+            on
+                u.organization_id = a.organization_id
         left join salesforce_users as s
-            on a1.account_owner_id = s.user_id
+            on original_credited_owner_id = s.user_id
+        left join crediting_buckets as cb
+            on
+                u.organization_id = cb.organization_id
+                and u.credit_at::date >= cb.bucket_start
+                and u.credit_at::date <= cb.bucket_end
     where u.credited_mrr > 0
+),
+
+greatest_exception as ( -- Support CTE to deduplicate exception requests in case more than 1 for each org
+    select *
+    from sale_exception_requests
+    where deal_type = 'ARR'
+    qualify row_number() over (partition by organization_id order by exception_days desc) = 1
+),
+
+deelhr_manager as ( -- Support CTE to get the assigned manager in DeelHR for each worker
+    select distinct
+        hp.work_email,
+        manager_information.work_email as manager_email,
+        hps.job_title
+    from hris_profiles as hp
+        left join hris_profile_static as hps
+            on hp.id = hps.hris_profile_id
+        inner join hris_profiles as manager_information
+            on hps.direct_manager_id = manager_information.id
+    where
+        hp.organization_id = 3536
+        and hp.work_email is not null
+    qualify row_number() over (partition by hp.work_email order by hp.created_at desc) = 1
+),
+
+final as ( -- Adds crediting window exception rules
+    select
+        o.id,
+        o.crediting_month,
+        o.account_id,
+        o.company_name,
+        case
+            when e.exception_days is null
+                then o.original_credited_owner_id
+            when o.credit_at::date > o.crediting_window_end and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+                then coalesce(a.account_owner_id, o.original_credited_owner_id)
+            else o.original_credited_owner_id
+        end as credited_owner_id,
+        o.organization_id,
+        o.contract_id,
+        o.contract_category,
+        o.crediting_value_rule,
+        o.revenue_stream_id,
+        o.crediting_window_start,
+        -- o.crediting_window_end,
+        dateadd('day', coalesce(e.exception_days, 0), o.crediting_window_end) as crediting_window_end,
+        o.credit_at,
+        o.credited_mrr,
+        o.credited_arr,
+        s.segment,
+        s.region,
+        s.sub_region,
+        s.team as credited_owner_team,
+        s.name as credited_owner_name,
+        s.email as credited_owner_email,
+        s.manager as credited_owner_manager_sfdc,
+        m.manager_email as credited_owner_manager_email_deelhr,
+        m.job_title as credited_owner_job_title,
+        case
+            when e.exception_days is null
+                then o.credit_status
+            when o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+                then 'New'
+            else 'Expansion'
+        end as credit_status,
+        case
+            when e.exception_days is null
+                then false
+            when o.credit_at::date > o.crediting_window_end and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+                then true
+            else false
+        end as is_window_exception,
+        e.exception_days as requested_exception_days
+
+    from original as o
+        left join greatest_exception as e
+            on
+                o.organization_id = e.organization_id
+        left join int_salesforce_accounts_daily as a
+            on
+                o.account_id = a.account_id
+                and o.crediting_window_end::date = a.partition_date
+        left join salesforce_users as s
+            on credited_owner_id = s.user_id
+        left join deelhr_manager as m
+            on s.email = m.work_email
 )
 
 select * from final

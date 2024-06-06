@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: running_active_clients
+    description: '{{ doc("running_active_clients") }}'
+
+    columns:
+      - name: running_30d_active_clients
+        description: '{{ doc("running_active_clients__running_30d_active_clients") }}'
+
+      - name: running_14d_active_clients
+        description: '{{ doc("running_active_clients__running_14d_active_clients") }}'
+
+      - name: running_7d_active_clients
+        description: '{{ doc("running_active_clients__running_7d_active_clients") }}'
+
+      - name: window_start_date_30d
+        description: '{{ doc("running_active_clients__window_start_date_30d") }}'
+
+      - name: window_start_date_14d
+        description: '{{ doc("running_active_clients__window_start_date_14d") }}'
+
+      - name: window_start_date_7d
+        description: '{{ doc("running_active_clients__window_start_date_7d") }}'
+
+      - name: window_end_date
+        description: '{{ doc("running_active_clients__window_end_date") }}'
+
+      - name: running_7d_insights_enabled_active_clients
+        description: '{{ doc("running_active_clients__running_7d_insights_enabled_active_clients") }}'
+
+      - name: running_14d_insights_enabled_active_clients
+        description: '{{ doc("running_active_clients__running_14d_insights_enabled_active_clients") }}'
+
+      - name: running_30d_insights_enabled_active_clients
+        description: '{{ doc("running_active_clients__running_30d_insights_enabled_active_clients") }}'

@@ -151,3 +151,7 @@ models:
       - name: organization_relation
         description: |
           Whether the submitter is a owning the contract ('client') or an employee/contractor ('contractor').
+
+      - name: ai_sentiment
+        description: |
+          Customer Sentiment assigned to the ticket.

@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: dim_user
+    description: |
+      Owner: Penko Atanaschev
+      Table with dimensions for Deel Users.
+      Users carry individual information. One user can have multiple profiles.
+      For example: User john@doe.com can have a client profile and a contractor profile.
+    columns:
+      - name: user_id
+        description: "Primary key - Unique id for each user"
+        tests:
+          - unique
+          - not_null
+
+      - name: user_uuid
+        description: |
+          {{ doc("deel_public_users__user_uuid") }}
+
+      - name: email
+        description: "Email of the user"
+
+      - name: signup_route
+        description: "Route of the signup process. Current values are : unknown, joinTeam, sales, self"
+
+      - name: source
+        description: "Free text - Additional notes for source"
+
+      - name: other_source_input
+        description: "Free text - Additional notes for source"
+
+      - name: created_at
+        description: "Timestamp of the creation of the user"
+
+      - name: updated_at
+        description: "Timestamp of the update (if any) of the user data"
+
+      - name: verified_at
+        description: "Timestamp of the verification of the user"
+
+      - name: logged_out_at
+        description: "Timestamp of the logging out of the user"
+
+      - name: resetted_at
+        description: "Timestamp of resetting the user"
+
+      - name: unique_profiles_per_user
+        description: "Number of unique profiles the user has"

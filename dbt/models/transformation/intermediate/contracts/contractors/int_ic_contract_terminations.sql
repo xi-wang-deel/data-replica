@@ -44,6 +44,7 @@ final as (
         contract_terminations.contract_id,
         contract_terminations.termination_letter_id,
         letters.file_id as termination_letter_file_id,
+        contract_terminations.termination_impact_id,
 
         -- Strings
         contracts.contract_type,
@@ -68,6 +69,7 @@ final as (
         end as is_termination_letter_signed,
 
         -- Dates
+        contract_terminations.completion_date,
 
         -- Timestamps
         contract_terminations.created_at,

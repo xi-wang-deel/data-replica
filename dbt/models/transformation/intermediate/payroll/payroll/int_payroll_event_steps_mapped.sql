@@ -19,20 +19,6 @@ payroll_event_with_steps as (
     from payroll_event_steps
 ),
 
-payroll_events as (
-    select
-        payroll_event_id,
-        payroll_settings_id
-    from {{ ref('stg_deel_employment__payroll_events') }}
-),
-
-payroll_settings as (
-    select
-        payroll_settings_id,
-        experience_type
-    from {{ ref('stg_deel_employment__payroll_settings') }}
-),
-
 payroll_submission as (
     select
         payroll_event_id,
@@ -81,7 +67,6 @@ final as (
         payroll_event_with_steps.payroll_event_id,
 
         -- Strings
-        payroll_settings.experience_type,
 
         -- Numerics
         -- Booleans
@@ -105,10 +90,6 @@ final as (
             on payroll_event_with_steps.payroll_event_id = payroll_published.payroll_event_id
         left join payroll_approval
             on payroll_event_with_steps.payroll_event_id = payroll_approval.payroll_event_id
-        left join payroll_events
-            on payroll_event_with_steps.payroll_event_id = payroll_events.payroll_event_id
-        left join payroll_settings
-            on payroll_events.payroll_settings_id = payroll_settings.payroll_settings_id
 )
 
 select *

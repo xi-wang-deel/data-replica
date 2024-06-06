@@ -1,0 +1,250 @@
+version: 2
+
+models:
+  - name: jira_roadmap
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      Model Description: Custom Table for Product team showing JIRA Issues containing a Product Roadmap label (i.e: q4_2023) with their EPICs. The table only shows records since 2022-12-01.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("jira_deel_issue__created") }}
+
+      - name: issue_key
+        description: |
+          {{ doc("jira_deel_issue__key") }}
+
+      - name: issue_summary
+        description: |
+          {{ doc("jira_deel_issue__summary") }}
+
+      - name: issue_description
+        description: |
+          {{ doc("jira_deel_issue__description") }}
+
+      - name: resolution
+        description: |
+          {{ doc("jira_deel_issue__resolution") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("jira_deel_issue__resolved") }}
+
+      - name: due_date
+        description: |
+          {{ doc("jira_deel_issue__due_date") }}
+
+      - name: project_key
+        description: |
+          {{ doc("jira_deel_project__key") }}
+
+      - name: project_name
+        description: |
+          {{ doc("jira_deel_project__name") }}
+
+      - name: project_category
+        description: |
+          {{ doc("jira_deel_project_category__name") }}
+
+      - name: assignee_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: lead_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
+      - name: is_user_group_dev
+        description: |
+          {{ doc("base_jira_deel_issues__is_user_group_dev") }}
+
+      - name: priority
+        description: |
+          {{ doc("jira_deel_issue__priority") }}
+
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status__status_category_id") }}
+
+      - name: label_tag
+        description: |
+          {{ doc("base_jira_deel_issues__labels_array") }}
+
+      - name: status_name
+        description: |
+          {{ doc("jira_deel_status__name") }}
+
+      - name: issue_type
+        description: |
+          {{ doc("jira_deel_issue__issue_type") }}
+
+      - name: created_date_category
+        description: |
+          {{ doc("int_jira_deel_issues__created_date_category") }}
+
+      - name: bug_discovered_on
+        description: |
+          {{ doc("int_jira_deel_issues__bug_discovered_on") }}
+
+      - name: epic_name
+        description: |
+          {{ doc("int_jira_deel_issues__epic_name") }}
+
+      - name: epic_issue_id
+        description: |
+          {{ doc("int_jira_deel_issues__epic_issue_id") }}
+
+      - name: has_code_changes
+        description: |
+          {{ doc("int_jira_deel_issues__has_code_changes") }}
+
+      - name: issue_category
+        description: |
+          {{ doc("int_jira_deel_issues__issue_category") }}
+
+      - name: team_handling
+        description: |
+          {{ doc("int_jira_deel_issues__team_handling") }}
+
+      - name: story_points
+        description: |
+          {{ doc("int_jira_deel_issues__story_points") }}
+
+      - name: times_reopened
+        description: |
+          {{ doc("int_jira_deel_issues__times_reopened") }}
+
+      - name: ticket_start_date
+        description: |
+          {{ doc("int_jira_deel_issues__ticket_start_date") }}
+
+      - name: target_kpi
+        description: |
+          {{ doc("int_jira_deel_issues__target_kpi") }}
+
+      - name: ticket_size
+        description: |
+          {{ doc("int_jira_deel_issues__ticket_size") }}
+
+      - name: impact_field
+        description: |
+          {{ doc("int_jira_deel_issues__impact_field") }}
+
+      - name: first_assigned_at
+        description: |
+          {{ doc("int_jira_deel_issues__first_assigned_at") }}
+
+      - name: hours_to_resolution
+        description: |
+          {{ doc("int_jira_deel_issues__hours_to_resolution") }}
+
+      - name: product_bug_type
+        description: |
+          {{ doc("int_jira_deel_issues__product_bug_type") }}
+
+      - name: production_bug
+        description: |
+          {{ doc("int_jira_deel_issues__production_bug") }}
+
+      - name: client_name_requester
+        description: |
+          {{ doc("int_jira_deel_issues__client_name_requester") }}
+
+      - name: legal_request_type
+        description: |
+          {{ doc("int_jira_deel_issues__legal_request_type") }}
+
+      - name: assigned_region_legal
+        description: |
+          {{ doc("int_jira_deel_issues__assigned_region_legal") }}
+
+      - name: days_open
+        description: |
+          {{ doc("int_jira_deel_issues__days_open") }}
+
+      - name: issue_link
+        description: |
+          {{ doc("jira_roadmap__issue_link") }}
+
+      - name: epic_summary
+        description: |
+          {{ doc("jira_deel_issue__summary") }}
+
+      - name: epic_name_needed
+        description: |
+          {{ doc("int_jira_deel_issues__epic_name") }}
+
+      - name: epic_start_date
+        description: |
+          {{ doc("int_jira_deel_issues__ticket_start_date") }}
+
+      - name: epic_due_date
+        description: |
+          {{ doc("jira_deel_issue__due_date") }}
+
+      - name: epic_project_name
+        description: |
+          {{ doc("jira_deel_project__name") }}
+
+      - name: epic_link
+        description: |
+          {{ doc("jira_roadmap__issue_link") }}
+
+      - name: epic_priority
+        description: |
+          {{ doc("jira_deel_issue__priority") }}
+
+      - name: epic_status
+        description: |
+          {{ doc("jira_deel_status__name") }}
+
+      - name: epic_label_tag
+        description: |
+          {{ doc("base_jira_deel_issues__labels_array") }}
+
+      - name: epic_impact_field
+        description: |
+          {{ doc("int_jira_deel_issues__impact_field") }}
+
+      - name: epic_ticket_size
+        description: |
+          {{ doc("int_jira_deel_issues__ticket_size") }}
+
+      - name: epic_target_kpi
+        description: |
+          {{ doc("int_jira_deel_issues__target_kpi") }}
+
+      - name: epic_are_issues_closed
+        description: |
+          {{ doc("jira_roadmap__epic_are_issues_closed") }}
+
+      - name: epic_label
+        description: |
+          {{ doc("base_jira_deel_issues__labels_array") }}
+
+      - name: issues_label
+        description: |
+          {{ doc("base_jira_deel_issues__labels_array") }}
+
+      - name: components_health
+        description: |
+          {{ doc("int_jira_deel_issues__components_health") }}
+
+      - name: des_figma_status
+        description: |
+          {{ doc("int_jira_deel_issues__des_figma_status") }}
+
+      - name: des_deel_ui_status
+        description: |
+          {{ doc("int_jira_deel_issues__des_deel_ui_status") }}
+
+      - name: des_documentation_status
+        description: |
+          {{ doc("int_jira_deel_issues__des_documentation_status") }}

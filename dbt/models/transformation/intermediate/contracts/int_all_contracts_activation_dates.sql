@@ -106,9 +106,9 @@ gp_activation_deactivation as (
         c.contract_id,
         c.contract_type_group,
         c.contract_type_main,
-        to_timestamp_ntz(gp.first_cycle_start_date_no_offcycle) as activated_at, -- activation date based on deel starts doing payroll
-        to_timestamp_ntz(gp.last_payroll_end_date_no_offcycle) as deactivated_at, -- deactivation date based on deel stops doing payroll
-        iff(current_timestamp() between gp.first_cycle_start_date_no_offcycle and gp.last_payroll_end_date_no_offcycle, true, false) as is_active_now
+        to_timestamp_ntz(gp.first_cycle_start_date) as activated_at, -- activation date based on deel starts doing payroll
+        to_timestamp_ntz(gp.last_cycle_end_date) as deactivated_at, -- deactivation date based on deel stops doing payroll
+        iff(current_timestamp() between gp.first_cycle_start_date and gp.last_cycle_end_date, true, false) as is_active_now
     from {{ ref('int_deel_employment_enriched') }} as gp
         left join all_contracts as c
             on gp.contract_oid = c.contract_oid

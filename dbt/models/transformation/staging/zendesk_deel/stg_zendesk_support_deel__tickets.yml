@@ -337,9 +337,21 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__ai_sentiment_reasoning") }}
 
+      - name: ai_summary
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ai_summary") }}
+
       - name: reason_for_fast_lane
         description: |
           {{ doc("zendesk_support_deel_tickets__reason_for_fast_lane") }}
+
+      - name: proactive_call_rejection_reason
+        description: |
+          {{ doc("zendesk_support_deel_tickets__proactive_call_rejection_reason") }}
+
+      - name: proactive_call_rejection_reason_other
+        description: |
+          {{ doc("zendesk_support_deel_tickets__proactive_call_rejection_reason_other") }}
 
       - name: ai_sentiment_comment_count
         description: |
@@ -356,3 +368,7 @@ models:
       - name: vensure_issue_urgency
         description: |
           {{ doc("zendesk_support_deel_tickets__vensure_issue_urgency") }}
+
+      - name: admin_org_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__admin_org_id") }}

@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: cs_activity_monthly
+    description: |
+      Data Owner: CS Analytics Engineering      
+            
+      This model is intended to present a record per month | organization | owner (differs across data objects).
+
+      The goal of this table is to define KPIs for CS monthly tracking, and aggregate different objects together on a single granularity. This include objects like Gainsight, Revenue, Terminations, JIRA, and more. In order to this, we import various activity models and aggregate to the monthly level per organization and given owner. 
+
+      Note: 
+      * This model is currently IN DEVELOPMENT
+      * This table will have iterations/addition in the forseeable future, more documentation to come as we progress through development
+    columns:
+      - name: unique_key
+        description: "Primary Key"
+        tests:
+          - unique
+          - not_null

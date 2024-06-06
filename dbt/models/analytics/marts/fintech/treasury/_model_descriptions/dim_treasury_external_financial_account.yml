@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_treasury_external_financial_account
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: TMS External Financial Account Details
+
+    columns:
+      - name: external_financial_account_id
+        description: |
+          {{ doc("treasury_dim_treasury_external_financial_account__external_financial_account_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: external_legal_entity_id
+        description: |
+          {{ doc("treasury_dim_treasury_external_financial_account__external_legal_entity_id") }}
+
+      - name: iban
+        description: |
+          {{ doc("treasury_dim_treasury_external_financial_account__iban") }}
+
+      - name: name
+        description: |
+          {{ doc("treasury_dim_treasury_external_financial_account__name") }}
+
+      - name: swift
+        description: |
+          {{ doc("treasury_dim_treasury_external_financial_account__swift") }}
+
+      - name: account_number
+        description: |
+          {{ doc("treasury_dim_treasury_external_financial_account__account_number") }}
+
+      - name: created_at
+        description: |
+          {{ doc("treasury_dim_treasury_external_financial_account__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("treasury_dim_treasury_external_financial_account__updated_at") }}

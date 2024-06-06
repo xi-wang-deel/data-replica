@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: travel_insurance_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Travel insurance activity table. Each row is: day + id of the travel insurance that was active on that day
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_nda_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
+
+      - name: travel_insurance_id
+        description: |
+          {{ doc("deel_public_travel_insurances__travel_insurance_id") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("deel_public_travel_insurances__activated_at") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_travel_insurances__contract_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_travel_insurances__created_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_travel_insurances__status") }}
+
+      - name: pricing_plan
+        description: |
+          {{ doc("deel_public_travel_insurances__pricing_plan") }}
+
+      - name: contract_type_attached
+        description: |
+          {{ doc("travel_insurance_activity__contract_type_attached") }}

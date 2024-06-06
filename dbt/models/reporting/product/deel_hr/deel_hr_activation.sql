@@ -102,7 +102,7 @@ pre_habit as (
         ) over (partition by organization_id order by date rows between 30 preceding and current row) as rolling_30_day_count
     from {{ ref('int_organization_deelhr_daily') }}
     where
-        business_unit = 'hris'
+        business_unit = 'hris_people_software'
         and organization_id != 'no_organization_attributed'
         and date >= '2023-01-01'
 ),

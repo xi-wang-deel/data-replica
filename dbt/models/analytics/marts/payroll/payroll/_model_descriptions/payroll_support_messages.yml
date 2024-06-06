@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: payroll_support_messages
+    description: |
+      Data Owner: Elijah Evans, Payroll Data
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing the Payroll Communication Center support message data from PCC in the Analytics database. 
+      It joins together messages and support requests.
+
+    columns:
+      - name: payroll_support_request_message_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

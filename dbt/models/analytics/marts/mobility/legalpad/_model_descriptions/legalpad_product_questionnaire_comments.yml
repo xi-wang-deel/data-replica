@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: legalpad_product_questionnaire_comments
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: 
+
+      This model is for storing transformed comment data from the Legalpad product.
+
+    columns:
+      - name: comment_id
+        description: |
+          {{ doc("comment_id_lp") }}
+        tests:
+          - unique
+          - not_null

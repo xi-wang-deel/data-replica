@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__tags
+    description: |
+      Data Owner: Analytics Engineering Team
+
+
+      This model is the staging layer for wiki Tags details.
+
+    columns:
+      - name: tag_id
+        description: |
+          {{ doc("stg_deel_wiki__tags__tag_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: category_id
+        description: |
+          {{ doc("stg_deel_wiki__tags__category_id") }}     
+
+      - name: tag
+        description: |
+          {{ doc("stg_deel_wiki__tags__tag") }}
+
+      - name: tag_title
+        description: |
+          {{ doc("stg_deel_wiki__tags__tag_title") }}
+
+      - name: is_enabled_in_feedbacks
+        description: |
+          {{ doc("stg_deel_wiki__tags__is_enabled_in_feedbacks") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_wiki__tags__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_wiki__tags__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_wiki__tags___fivetran_synced") }}
+
+

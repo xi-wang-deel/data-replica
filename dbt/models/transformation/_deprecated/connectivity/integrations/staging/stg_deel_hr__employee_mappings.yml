@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_deel_hr__employee_mappings
+    description: |
+      Data Owner: Connectivity Data Team
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: TBD
+
+      DEPRECATED, DO NOT USE!

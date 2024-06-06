@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: eor_organization_product_signals
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+            
+      Model Description: This model aggregates the eor_product_signals by organization. Each run we aggregate by organization and then append a new set of results to the table.
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null

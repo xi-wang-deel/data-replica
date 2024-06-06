@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__jira_links
+    description: |
+      Table to join ZD tickets with escalated JIRA issues
+      Table links many-to-many ZD tickets & JIRA Issues and therefore has no primary key.
+    columns:
+      - name: ticket_id
+        description: ZD ticket unique identifier
+
+      - name: jira_issue_id
+        description: JIRA issue unique identifier
+
+      - name: jira_issue_key
+        description: JIRA issue Key
+
+      - name: jira_link_created_at
+        description: Timestamp with jira issue creation
+
+      - name: jira_link_updated_at
+        description: Timestamp with jira issue last update

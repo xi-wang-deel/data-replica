@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: deel_mobility_quote_line_items
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing the flexible quote line item information from the Mobility product database.
+
+    columns:
+      - name: quote_item_id
+        description: |
+          {{ doc("deel_mobility_quote_item__quote_item_id") }}
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null
+
+      - name: quote_id
+        description: |
+          {{ doc("deel_mobility_quote__quote_id") }}
+        tests:
+          - not_null

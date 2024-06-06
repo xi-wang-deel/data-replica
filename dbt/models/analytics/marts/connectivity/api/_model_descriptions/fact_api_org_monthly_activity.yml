@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fact_api_org_monthly_activity
+    description: '{{ doc("fact_api_org_monthly_activity") }}'
+
+    columns:
+      - name: pk
+        description: '{{ doc("common_fields__pk") }}'
+        tests:
+          - unique
+          - not_null
+
+      - name: activity_month
+        description: '{{ doc("common_fields__activity_month") }}'
+
+      - name: organization_id
+        description: '{{ doc("deel_public_organization__id") }}'
+
+      - name: request_type
+        description: '{{ doc("fact_api_org_daily_activity__request_type") }}'
+
+      - name: has_active_api_usage
+        description: '{{ doc("fact_connectivity_org_monthly_activity__has_active_api_usage") }}'
+
+      - name: is_org_actively_using_api
+        description: '{{ doc("fact_api_org_monthly_activity__is_org_actively_using_api") }}'
+
+      - name: is_org_subscribed_to_webhook
+        description: '{{ doc("fact_api_org_monthly_activity__is_org_subscribed_to_webhook") }}'
+
+      - name: is_org_monthly_using_gp_endpoint
+        description: '{{ doc("fact_api_org_monthly_activity__is_org_monthly_using_gp_endpoint") }}'
+
+      - name: first_active_month
+        description: '{{ doc("common_fields__first_active_month") }}'
+
+      - name: last_active_month
+        description: '{{ doc("common_fields__last_active_month") }}'

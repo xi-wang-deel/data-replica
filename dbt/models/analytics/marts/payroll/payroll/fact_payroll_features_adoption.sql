@@ -27,6 +27,15 @@ active_gp_entities as (
     group by 1
 ),
 
+active_eor_entities as (
+    select
+        date,
+        count(distinct payroll_legal_entity_id) as count_active_eor_entities
+    from {{ ref('fact_payroll_entities_activity') }}
+    where experience_type = 'EOR'
+    group by 1
+),
+
 /* CTEs with features data */
 
 /* Payroll report item templates feature */
@@ -56,10 +65,311 @@ adoption_feature_template as (
         gpe.count_active_gp_entities as adoption_rate_denominator,
         'Payroll report item template' as feature_name,
         'GP active entity adoption rate' as adoption_metric_name,
-        'client' as feature_users
+        'client' as feature_users,
+        'GTM-19034' as gtm_epic,
+        'GTM-21548' as gtm_data_task
     from cum_feature_template as cft
         left join active_gp_entities as gpe
             on cft.date = gpe.date
+),
+
+
+
+/* G2N Item Variances Features */
+variances as (
+    select *
+    from {{ ref('fact_g2n_report_item_variances') }}
+),
+
+
+variances_explained as (
+    select
+        c.payroll_legal_entity_id,
+        min(v.variance_explanation_created_at::date) as first_variance_explained_date
+    from variances as v
+        left join {{ ref('fact_payroll_cycles') }} as c
+            on v.payroll_event_id = c.payroll_event_id
+    group by 1
+),
+
+agg_ve as (
+    select
+        first_variance_explained_date,
+        count(distinct payroll_legal_entity_id) as count_entities_adopted_variance_explained
+    from variances_explained
+    group by 1
+),
+
+cum_variances_explained as (
+    select
+        dim_date.date,
+        sum(agg_ve.count_entities_adopted_variance_explained) over (order by dim_date.date) as cum_entities_adopted_variance_explained
+    from dim_date
+        left join agg_ve
+            on dim_date.date = agg_ve.first_variance_explained_date
+),
+
+auto_explained as (
+    select
+        variance_explanation_created_at::date as date_explained,
+        count(distinct g2n_report_item_variance_id) as count_variance_explained,
+        count(distinct case when is_automated_explanation = true then g2n_report_item_variance_id end) as count_variance_suggested
+    from variances
+    where variance_explanation_created_at is not null
+    group by 1
+),
+
+cum_auto_explained as (
+    select
+        dim_date.date,
+        sum(ae.count_variance_explained) over (order by dim_date.date) as cum_variances_explained,
+        sum(ae.count_variance_suggested) over (order by dim_date.date) as cum_variances_suggested
+    from dim_date
+        left join auto_explained as ae
+            on dim_date.date = ae.date_explained
+),
+
+adoption_variance_explained as (
+    select
+        cve.date,
+        round(cve.cum_entities_adopted_variance_explained / ee.count_active_eor_entities, 4) as adoption_rate,
+        cve.cum_entities_adopted_variance_explained as adoption_rate_numerator,
+        ee.count_active_eor_entities as adoption_rate_denominator,
+        'EOR G2N Variances Explanation' as feature_name,
+        'EOR Entities Adopted Variances Explanation' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-36583' as gtm_epic,
+        'GTM-36587' as gtm_data_task
+    from cum_variances_explained as cve
+        left join active_eor_entities as ee
+            on cve.date = ee.date
+),
+
+adoption_auto_explanation as (
+    select
+        date,
+        round(cum_variances_suggested / cum_variances_explained, 4) as adoption_rate,
+        cum_variances_suggested as adoption_rate_numerator,
+        cum_variances_explained as adoption_rate_denominator,
+        'EOR G2N Variances Explanation' as feature_name,
+        'Automated Variances Explanation Adoption' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-38276' as gtm_epic,
+        'GTM-38304' as gtm_data_task
+    from cum_auto_explained
+),
+
+/* EOR Payroll Calendar*/
+
+eor_calendar as (
+    select
+        pe.payroll_legal_entity_id,
+        min(pc.created_at::date) as first_calendar_created_at
+    from {{ ref('int_payroll_events') }} as pe
+        left join {{ ref('stg_deel_employment__payroll_calendar') }} as pc
+            on pe.payroll_calendar_id = pc.payroll_calendar_id
+    where pe.experience_type = 'EOR'
+    group by 1
+),
+
+agg_eor_calendar as (
+    select
+        first_calendar_created_at,
+        count(distinct payroll_legal_entity_id) as count_entities_adopted_eor_calendar
+    from eor_calendar
+    group by 1
+),
+
+cum_eor_calendar as (
+    select
+        dim_date.date,
+        sum(agg_eor_calendar.count_entities_adopted_eor_calendar) over (order by dim_date.date) as cum_entities_adopted_eor_calendar
+    from dim_date
+        left join agg_eor_calendar
+            on dim_date.date = agg_eor_calendar.first_calendar_created_at
+),
+
+adoption_eor_calendar as (
+    select
+        cec.date,
+        round(cec.cum_entities_adopted_eor_calendar / ee.count_active_eor_entities, 4) as adoption_rate,
+        cec.cum_entities_adopted_eor_calendar as adoption_rate_numerator,
+        ee.count_active_eor_entities as adoption_rate_denominator,
+        'EOR Payroll Calendar' as feature_name,
+        'EOR Payroll Calendar Adoption' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-31218' as gtm_epic,
+        'GTM-38533' as gtm_data_task
+    from cum_eor_calendar as cec
+        left join active_eor_entities as ee
+            on cec.date = ee.date
+),
+
+/* Funding Request based on Liabilities Report */
+
+funding_request as (
+    select
+        les.legal_entity_id,
+        max(les.created_at::date) as created_date
+    from {{ ref('stg_deel_public__legal_entity_settings') }} as les
+        left join {{ ref('dim_gp_entities') }} as gpe
+            on les.legal_entity_id = gpe.payroll_legal_entity_id
+    where
+        1 = 1
+        and les.key = 'IS_THIRD_PARTY_FUNDING_ENABLED'
+        and gpe.is_deactivated_entity = false
+        and gpe.first_regular_payroll_cycle_generated_at < current_date()
+    group by 1
+),
+
+sum_funding_request as (
+    select
+        created_date,
+        count(distinct legal_entity_id) as count_entities
+    from funding_request
+    group by 1
+),
+
+cum_sum_funding_request as (
+    select distinct
+        dim_date.date,
+        sum_funding_request.count_entities,
+        sum(sum_funding_request.count_entities) over (order by dim_date.date) as cum_sum
+    from dim_date
+        left join sum_funding_request on dim_date.date = sum_funding_request.created_date
+),
+
+adoption_funding_request as (
+    select
+        cs.date,
+        round(cs.cum_sum / ae.count_active_gp_entities, 4) as adoption_rate,
+        cs.cum_sum as adoption_rate_numerator,
+        ae.count_active_gp_entities as adoption_rate_denominator,
+        'Funding Request based on Liabilities Report' as feature_name,
+        'GP active entity adoption rate' as adoption_metric_name,
+        'client' as feature_users,
+        'GTM-20072' as gtm_epic,
+        'GTM-20077' as gtm_data_task
+    from cum_sum_funding_request as cs left join active_gp_entities as ae on cs.date = ae.date
+),
+
+/* Reducing Manual Payout Packages Features */
+manual_pp as (
+    select
+        created_at::date as payout_package_created_date,
+        count(distinct case when creation_reasons is not null then payout_package_id end) as count_manual_payout_packages,
+        count(distinct case when has_been_updated = true then payout_package_id end) as count_updated_payout_packages,
+        count(distinct payout_package_id) as count_total_payout_packages
+    from {{ ref('stg_deel_employment__payout_packages') }}
+    group by 1
+),
+
+cum_manual_pp as (
+    select
+        dim_date.date,
+        sum(manual_pp.count_manual_payout_packages) over (order by dim_date.date) as cum_manual_payout_packages,
+        sum(manual_pp.count_updated_payout_packages) over (order by dim_date.date) as cum_updated_payout_packages,
+        sum(manual_pp.count_total_payout_packages) over (order by dim_date.date) as cum_total_payout_packages
+    from dim_date
+        left join manual_pp
+            on dim_date.date = manual_pp.payout_package_created_date
+),
+
+adoption_manual_payout_package as (
+    select
+        date,
+        round(cum_manual_payout_packages / cum_total_payout_packages, 4) as adoption_rate,
+        cum_manual_payout_packages as adoption_rate_numerator,
+        cum_total_payout_packages as adoption_rate_denominator,
+        'Reducing Manual Payout Packages' as feature_name,
+        'Manual Payout Packages Rate' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-40006' as gtm_epic,
+        'GTM-40006' as gtm_data_task
+    from cum_manual_pp
+),
+
+adoption_updated_payout_package as (
+    select
+        date,
+        round(cum_updated_payout_packages / cum_total_payout_packages, 4) as adoption_rate,
+        cum_updated_payout_packages as adoption_rate_numerator,
+        cum_total_payout_packages as adoption_rate_denominator,
+        'Reducing Manual Payout Packages' as feature_name,
+        'Updated Payout Packages Rate' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-39838' as gtm_epic,
+        'GTM-39838' as gtm_data_task
+    from cum_manual_pp
+),
+
+/* Data Updates Configuration Adoption */
+
+active_prm as (
+    (
+        select
+            d.date,
+            count(distinct e.deel_work_email) as count_prms -- assumption deel_work_email unique per deeler
+        from dim_date as d
+            inner join {{ ref('dim_prm_cfm_countries') }} as e
+                on
+                    d.date between e.employee_start_date and coalesce(e.employee_end_date, current_date())
+        group by all
+    )
+),
+
+
+report_created as (
+    select
+        r.*,
+        p.name,
+        replace(lower(p.email), '+prm', '') as created_by_email,
+        ide.job_title as completed_by_title,
+        ide.department,
+        coalesce(prm.deel_work_email is not null, false) as is_prm
+
+    from {{ ref('stg_deel_public__ready_reports_templates') }} as r
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on r.created_by_user_id = p.user_id
+        left join {{ ref('int_deel_employees') }} as ide
+            on p.profile_id = ide.deel_profile_id
+        left join {{ ref('dim_prm_cfm_countries') }} as prm
+            on
+                replace(lower(p.email), '+prm', '') = prm.deel_work_email
+                and prm.manager_type ilike 'prm%'
+),
+
+
+prm_adopted_data_change_report as (
+    select
+        created_at::date as report_template_created_at,
+        count(distinct case when is_prm = true then created_by_user_id end) as count_prm_adopted
+    from report_created
+    group by 1
+),
+
+cum_data_change_report as (
+    select
+        dim_date.date,
+        sum(pr.count_prm_adopted) over (order by dim_date.date) as cum_prm_adopted_data_change_report
+    from dim_date
+        left join prm_adopted_data_change_report as pr
+            on dim_date.date = pr.report_template_created_at
+),
+
+adoption_data_change_report as (
+    select
+        cr.date,
+        round(cr.cum_prm_adopted_data_change_report / p.count_prms, 4) as adoption_rate,
+        cr.cum_prm_adopted_data_change_report as adoption_rate_numerator,
+        p.count_prms as adoption_rate_denominator,
+        'Data Updates Configuration' as feature_name,
+        'PRMs Adopted Data Updates Configuration' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-28577' as gtm_epic,
+        'GTM-28577' as gtm_data_task
+    from cum_data_change_report as cr
+        left join active_prm as p on cr.date = p.date
 ),
 
 /* UNION ALL FEATURES
@@ -72,22 +382,48 @@ adoption_feature_template as (
         - adoption_rate_denominator
         - feature_name
         - adoption_metric_name
+        - feature_users
+        - gtm_epic
+        - gtm_data_task
 */
 
 union_all_features as (
     select *
     from adoption_feature_template
+    union all
+    select *
+    from adoption_variance_explained
+    union all
+    select *
+    from adoption_auto_explanation
+    union all
+    select *
+    from adoption_eor_calendar
+    union all
+    select *
+    from adoption_funding_request
+    union all
+    select *
+    from adoption_manual_payout_package
+    union all
+    select *
+    from adoption_updated_payout_package
+    union all
+    select *
+    from adoption_data_change_report
 ),
 
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['date', 'feature_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['date', 'gtm_epic', 'adoption_metric_name']) }} as unique_key,
 
         -- Strings
         feature_name,
         adoption_metric_name,
         feature_users,
+        gtm_epic,
+        gtm_data_task,
 
         -- Numerics
         coalesce(adoption_rate, 0.0000) as adoption_rate,

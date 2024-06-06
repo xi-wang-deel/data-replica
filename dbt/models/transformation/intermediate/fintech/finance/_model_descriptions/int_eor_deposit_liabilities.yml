@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: int_eor_deposit_liabilities
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: Otavio Bonder, EOR Active Contracts & Terminations
+
+      Captures both deposits and refunds for EOR
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_eor_deposit_liabilities__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_eor_deposit_liabilities__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_eor_deposit_liabilities__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_eor_deposit_liabilities__contract_oid") }}
+
+      - name: invoice_amount
+        description: |
+          {{ doc("int_eor_deposit_liabilities__invoice_amount") }}
+
+      - name: deposit_currency
+        description: |
+          {{ doc("int_eor_deposit_liabilities__deposit_currency") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("int_eor_deposit_liabilities__transaction_type") }}
+
+      - name: type
+        description: |
+          {{ doc("int_eor_deposit_liabilities__type") }}
+
+      - name: transacted_date
+        description: |
+          {{ doc("int_eor_deposit_liabilities__transacted_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_name") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_name") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_currency") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+
+      - name: is_contract_refunded_off_platform
+        description: |
+          {{ doc("int_eor_deposit_liabilities__is_contract_refunded_off_platform") }}
+
+      - name: is_money_received_at_missing
+        description: |
+          {{ doc("int_eor_deposit_liabilities__is_money_received_at_missing") }}
+
+      - name: deposit_type
+        description: |
+          {{ doc("int_eor_deposit_liabilities__deposit_type") }}

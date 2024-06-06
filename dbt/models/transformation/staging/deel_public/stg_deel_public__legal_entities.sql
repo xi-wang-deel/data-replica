@@ -16,6 +16,7 @@ with final as (
         le.vatcountry as legal_entity_country,
         le.creatorid as creator_profile_id,
         le.individualprofileid as individual_profile_id,
+        le.public_id,
 
         le.name,
         le.entitytype as entity_type,
@@ -26,12 +27,12 @@ with final as (
         replace(le.address['country'], '"', '') as country_code,
         coalesce(
             replace(
-                coalesce(le.address['province'], le.address['state']),
+                coalesce(le.address['province']::text, le.address['state']::text),
                 '"',
                 ''
             ),
             replace(
-                coalesce(le.postaladdress['province'], le.postaladdress['state']),
+                coalesce(le.postaladdress['province']::text, le.postaladdress['state']::text),
                 '"',
                 ''
             )

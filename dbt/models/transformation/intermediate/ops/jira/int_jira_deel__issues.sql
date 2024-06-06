@@ -271,6 +271,7 @@ int_jira_changelogs_fields as (--retrieve all int_jira_changelogs fields
             as last_reopening,
         sum(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name ilike 'reopened', 1, null)) as times_reopened,
         min(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name = 'Enquiry', true, null)) as was_ever_on_3rd_party_enquiry_status,
+        min(iff(ijc_fields.field_name = 'Status' and ijc_fields.field_value_name = 'On the roadmap', true, null)) as was_ever_on_the_roadmap_status,
         min(iff(ijc_fields.field_name = 'Release date GTM', ijc_fields.field_value_name, null))::date as first_release_date,
         sum(iff(ijc_fields.field_name = 'Due date' and ijc_fields.field_value_name is not null, 1, null)) as pf_times_duedate_updated,
 
@@ -456,7 +457,7 @@ final as ( -- final to combine all CTEs
         iff(datediff('day', ilspr.created_at, current_date()) > 30, ' 30 days +', to_char(ilspr.created_at, 'yyyy-mm-dd')) as created_date_category,
         iff(ilspr.resolved_at is null, timestampdiff(day, ilspr.created_at, current_date()), null) as days_open,
         datediff('hours', ilspr.created_at, ilspr.resolved_at) as hours_to_resolution,
-        datediff('day', ilspr.created_at, ilspr.resolved_at) as days_to_resolution,
+        datediff('day', ilspr.created_at, ilspr.resolved_at) as days_to_resolution,--to be deleted
 
         ---OSHD_subcategory & SOP fields
         aifhf.oshd_level,
@@ -605,6 +606,7 @@ final as ( -- final to combine all CTEs
         aifhf.pf_jira_zd_link,
         aifhf.pf_growth_opp,
         ijc_fields.pf_due_date,
+        iff(ijc_fields.was_ever_on_the_roadmap_status = true and ijc_fields.pf_due_date::date < current_date(), true, null) as is_pf_accepted,
         aifhf.pf_timestamp,
         aifhf.pf_reporter_team,
         coalesce(aifhf.pf_product_team, aifhf.gtm_product_team) as pf_product_team,
@@ -668,6 +670,15 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_simplesat_survey_id,
         aifhf.opsf_has_deel_credits_applied,
         aifhf.opsf_deel_credits_amount,
+        aifhf.is_case_remediated,
+        aifhf.if_not_remediated_explanation,
+        iff(aifhf.is_cs_preventable = 'Yes', true, null) as is_cs_preventable,
+        aifhf.client_sentiment,
+        aifhf.steps_taken_to_mitigate,
+        iff(aifhf.was_successful_upsell_or_cross_sell = 'Yes', true, null) as was_successful_upsell_or_cross_sell,
+        aifhf.what_did_we_cross_sell,
+        aifhf.reason_for_unsuccessful_upsell_or_cross_sell,
+        try_to_number(aifhf.cross_sell_arr_added) as cross_sell_arr_added,
         --ops_feedback_project --NPS
         aifhf.opsf_nps_issue_type,
         coalesce(aifhf.opsf_nps_score, aifhf.opsf_nps_rating) as opsf_nps_score,

@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: fact_screenings
+    description: |
+      Owner: Penko Atanaschev
+      KYC for entities. Can be individual or company.
+      Types of verifications :
+        Veriff - third party verification
+        sanctionsIO - another third party verification. It is used to check if a person has any sanctions
+        Custom verification - verification that is made by deel CS, and trigger only if there is issues with Veriff
+        UserBlock is a "fake" screening. We use it to override all screenings and reject (block) the user
+        Auto - for EORs
+    columns:
+      - name: screening_id
+        description: "Primary key - unique id of the screening CDD2"
+        tests:
+          - unique
+          - not_null
+
+      - name: updated_by_user_id
+        description: "ID of the user which made an update (if any)"
+
+      - name: entity_id
+        description: "ID of the related entity"
+
+      - name: entity_type
+        description: "Type of the entity - current values are Profile, Withdrawal, ShareholderBeneficialOwner, Shareholder"
+
+      - name: status
+        description: "Status of the screening"
+
+      - name: type
+        description: "Type of the screening"
+
+      - name: response
+        description: "The response from the third party verification"
+
+      - name: first_name
+        description: "First name "
+
+      - name: last_name
+        description: "Last name"
+
+      - name: is_manual_update
+        description: "True/False is it a manual update or not"
+
+      - name: screening_at
+        description: "Timestamp of the screening"
+
+      - name: expired_at
+        description: "Timestamp of expiration of the screening"
+
+      - name: created_at
+        description: "Timestamp of the creation of the screening"
+
+      - name: updated_at
+        description: "Timestamp of the update of the screening"
+
+      - name: screening_date_category
+        description: "Column for back-office cleanliness dashboard"

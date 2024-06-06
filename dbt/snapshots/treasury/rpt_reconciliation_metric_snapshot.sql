@@ -11,24 +11,31 @@
 
 with base_reconiliation as (
     select
-        count(distinct iff(reconciliations.is_reconciled = true, reconciliations.reconciliation_id, 0)) as count_reconciliations_reconciled,
+        count(distinct iff(reconciliations.is_reconciled = true, all_transactions.financial_transaction_id, 0)) as count_reconciliations_reconciled,
         count(distinct reconciliations.reconciliation_id) as count_reconciliations,
-        count_reconciliations_reconciled / count_reconciliations as perc_reconciled
+        count(distinct all_transactions.financial_transaction_id) as count_transactions,
+        count_reconciliations_reconciled / count_transactions as perc_reconciled
     from {{ ref('fact_treasury_transactions') }} as all_transactions
         left join {{ ref('fact_treasury_reconciliations') }} as reconciliations
             on all_transactions.reconciliation_id = reconciliations.reconciliation_id
+        left join {{ ref('dim_treasury_account') }} as treasury_account
+            on all_transactions.financial_account_id = treasury_account.financial_account_id
     where
         all_transactions.created_at  >= dateadd('day', -90, current_date())
         and all_transactions.created_at  < dateadd('day', 76, dateadd('day', -90, current_date()))
+        and coalesce(treasury_account.is_subledger_account, false) = false
 ),
 
 base_false_positives as (
     select
-        count(distinct rpt_false_positive_reconciliations.id) as count_transactions_false_positive
-    from {{ ref('rpt_false_positive_reconciliations') }}
+        count(distinct reconciliations.id) as count_transactions_false_positive
+    from {{ ref('rpt_false_positive_reconciliations') }} as reconciliations
+        left join {{ ref('dim_treasury_account') }} as treasury_account
+            on reconciliations.financial_account_id = treasury_account.financial_account_id
     where
-        rpt_false_positive_reconciliations.created_at >= dateadd('day', -90, current_date())
-        and rpt_false_positive_reconciliations.created_at < dateadd('day', 76, dateadd('day', -90, current_date()))
+        reconciliations.created_at >= dateadd('day', -90, current_date())
+        and reconciliations.created_at < dateadd('day', 76, dateadd('day', -90, current_date()))
+        and coalesce(treasury_account.is_subledger_account, false) = false
 ),
 
 base_balance_diff as (
@@ -61,11 +68,13 @@ base_balance_diff as (
             true,
             false
           )
+
+        and coalesce(treasury_account.is_subledger_account, false) = false
 )
 
 select
     perc_reconciled as reconciliation_percentage,
-    (1 - count_transactions_false_positive / count_reconciliations_reconciled) as false_positive_percentage,
+    (1 - count_transactions_false_positive / count_transactions) as false_positive_percentage,
     balance_percentage,
     round(perc_reconciled * false_positive_percentage * balance_percentage, 4) as north_star,
     current_date as date

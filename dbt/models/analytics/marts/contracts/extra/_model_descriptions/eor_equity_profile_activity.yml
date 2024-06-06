@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: eor_equity_profile_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Activity model for profiles that are enabled for eor equity service.
+
+    columns:
+      - name: unique_key
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_nda_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
+
+      - name: equity_enabled_profile_id
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__equity_enabled_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__organization_id") }}
+
+      - name: enabled_as_type
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_as_type") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__is_enabled") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("eor_equity_profile_activity__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("eor_equity_profile_activity__deactivated_at") }}

@@ -58,6 +58,8 @@ csm_scoring as (
         iff(product_hub.count_active_hris_integrations > 0, 1, 0) as points_integration_hris,
         iff(product_hub.is_deel_engage_enabled = true, 1, 0) as points_integration_deel_engage,
         iff(product_hub.count_active_sso_integrations > 0, 1, 0) as points_integration_sso,
+        iff(product_hub.count_active_equity_integrations > 0, 1, 0) as points_integration_equity,
+        iff(product_hub.count_active_time_tracking_integrations > 0, 1, 0) as points_integration_time_tracking,
         iff(product_hub.is_api_integration_adopted = true, 1, 0) as points_integration_api,
 
         --TOTAL POINTS
@@ -100,6 +102,8 @@ csm_scoring as (
         + points_integration_hris
         + points_integration_deel_engage
         + points_integration_sso
+        + points_integration_equity
+        + points_integration_time_tracking
         + points_integration_api as integration_points,
 
         feature_points + product_points + integration_points + engagement_points as total_points,

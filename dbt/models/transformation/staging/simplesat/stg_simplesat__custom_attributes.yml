@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_simplesat__custom_attributes
+    description: |
+      Data Owner: Javier Gamboa
+
+      Model Description: Table with OPS Customer Attributes in survey.
+
+    columns:
+      - name: session_id
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__session_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__contractor_profile_id") }}
+
+      - name: customer_id
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__customer_id") }}
+
+      - name: employee_profile_id
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__employee_profile_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__external_id") }}
+
+      - name: worker_profile_id
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__worker_profile_id") }}
+
+      - name: admin_payslip_link
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__admin_payslip_link") }}
+
+      - name: company
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__company") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__country") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__email") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__name") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__profile_type") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__tags") }}
+
+      - name: actual_start_date
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__actual_start_date") }}
+
+      - name: max_updated_date
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__max_updated_date") }}

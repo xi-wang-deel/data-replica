@@ -12,5 +12,11 @@ sources:
       - name: peo_employee_terminations
       - name: peo_agreements
       - name: peo_file_submissions
+      - name: peo_files
+      - name: peo_general_employer_questionnaires
+      - name: peo_ghq_files
       - name: peo_organization_applications
+      - name: peo_prospects
+      - name: peo_risk_underwritings
+      - name: peo_user_events
       - name: prism_resource_requests

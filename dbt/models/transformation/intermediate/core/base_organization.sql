@@ -1,0 +1,660 @@
+-- base_organization
+
+{{ config(
+    materialized = 'table',
+    schema = 'base',
+    tags = ['hourly'],
+) }}
+
+--------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
+with first_date_for_organization_profiles_input as ( -- noqa: PRS
+    select
+        base_team.organization_id,
+        min(public_profile.created_at) as first_profile_date
+    from
+        {{ ref('base_team') }} as base_team
+        inner join {{ ref('stg_deel_public__team_profiles') }} as team_profiles
+            on base_team.team_id = team_profiles.team_id
+        inner join {{ ref('stg_deel_public__profile') }} as public_profile
+            on team_profiles.profile_id = public_profile.profile_id
+    where
+        public_profile.created_at is not null
+    group by 1
+),
+
+first_date_for_organization_contracts_input as (
+    select
+        coalesce(bt.organization_id, eo.organization_id) as organization_id,
+        min(c.created_at) as first_contract_date
+    from
+        {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('base_team') }} as bt
+            on c.team_id = bt.team_id
+        left join {{ ref('int_eor_contract_org_referential') }} as eo
+            on c.contract_id = eo.employee_contract_id
+        left join {{ ref('base_eor_contracts') }} as eor_c
+            on c.contract_id = eor_c.contract_id
+    where
+        c.created_at is not null
+    group by 1
+),
+
+first_date_for_organization_invoices_input as (
+    select
+        base_team.organization_id,
+        min(base_invoices.created_at) as first_invoice_date
+    from
+        {{ ref('base_team') }} as base_team
+        inner join {{ ref('base_invoices') }} as base_invoices
+            on base_team.team_id = base_invoices.team_id
+    where
+        base_invoices.created_at is not null
+    group by 1
+),
+
+first_date_for_organization as (
+    select
+        base_team.organization_id,
+        min(
+            least(
+                coalesce(base_team.created_at, '2999-12-31'),
+                coalesce(first_date_for_organization_profiles_input.first_profile_date, '2999-12-31'),
+                coalesce(first_date_for_organization_contracts_input.first_contract_date, '2999-12-31'),
+                coalesce(first_date_for_organization_invoices_input.first_invoice_date, '2999-12-31')
+            )
+        ) as first_org_date
+    from
+        {{ ref('base_team') }} as base_team
+        left join first_date_for_organization_profiles_input as first_date_for_organization_profiles_input
+            on base_team.organization_id = first_date_for_organization_profiles_input.organization_id
+        left join first_date_for_organization_contracts_input as first_date_for_organization_contracts_input
+            on base_team.organization_id = first_date_for_organization_contracts_input.organization_id
+        left join first_date_for_organization_invoices_input as first_date_for_organization_invoices_input
+            on base_team.organization_id = first_date_for_organization_invoices_input.organization_id
+    group by 1
+    having first_org_date is not null
+    order by 1 desc
+),
+
+org_admins as (
+    select
+        organization_id,
+        listagg(distinct email, ', ') as organization_admin_emails
+    from {{ ref('dim_organization_profiles') }}
+    where role = 'ORGANIZATION_ADMIN'
+    group by 1
+),
+
+org_team_managers as (
+    select
+        organization_id,
+        listagg(distinct email, ', ') as team_manager_emails
+    from {{ ref('dim_team_profiles') }}
+    group by 1
+),
+
+active_organization_payment_terms as (
+    select
+        organization_id,
+        organization_payment_terms_id,
+        netx_description,
+        netx_type,
+        netx_status,
+        netx_days_until_payment_due
+    from {{ ref('stg_deel_public__organization_payment_terms') }}
+    where netx_status = 'ACTIVE'
+),
+
+legal_entities_per_org as (
+    select
+        organization_id,
+        count(distinct legal_entity_id) as count_entities
+    from {{ ref('stg_deel_public__legal_entities') }}
+    group by 1
+),
+
+legal_entities_active_contracts as (
+    select
+        teams.legal_entity_id, --this is pointing at source, should be base_team
+        count(distinct contract_activity.contract_oid) as active_contracts
+    from
+        {{ ref('int_all_contracts_activation_dates') }} as contract_activity
+        left join {{ ref('stg_deel_public__contract') }} as contracts
+            on contract_activity.contract_oid = contracts.contract_oid
+        inner join {{ ref('stg_deel_public__teams') }} as teams
+            on contracts.team_id = teams.team_id
+    where
+        contracts.team_id is not null
+        and contract_activity.is_active_now = true
+    group by 1
+    order by 2 desc
+),
+
+organization_country_from_legal_entity_temp1 as (
+    select
+        le.organization_id,
+        le.country_code,
+        le.province,
+        le.city,
+        count(*) as cnt,
+        coalesce(sum(leac.active_contracts), 0) as active_contracts
+    from {{ ref('stg_deel_public__legal_entities') }} as le
+        left join legal_entities_active_contracts as leac
+            on le.legal_entity_id = leac.legal_entity_id
+    where le.country_code is not null
+    group by 1, 2, 3, 4
+),
+
+organization_country_from_legal_entity_temp2 as (
+    select *
+    from
+        organization_country_from_legal_entity_temp1
+    qualify
+        rank() over (
+            partition by
+                organization_id
+            order by active_contracts desc, country_code asc
+        ) = 1
+),
+
+organization_country_from_legal_entity as (
+    select
+        organization_id,
+        country_code,
+        province,
+        city
+    from
+        organization_country_from_legal_entity_temp2
+    qualify
+        row_number() over (
+            partition by organization_id order by cnt desc, country_code asc
+        ) = 1
+),
+
+vitally_accounts as (
+    select
+        vda.organization_id,
+        vda.is_organization_churned_vitally,
+        vda.poc_profile_id,
+        dpp.first_name as poc_first_name,
+        dpp.last_name as poc_last_name,
+        dpp.email as poc_email,
+        dpp.phone_number as poc_phone_number
+    from
+        {{ ref('stg_vitally_deel__accounts') }} as vda
+        left join {{ ref('stg_deel_public__profile') }} as dpp
+            on
+                vda.poc_profile_id = dpp.profile_id
+),
+
+first_revenue_per_org as (
+    select
+        organization_id,
+        min(revenue_date) as min_revenue_date
+    from {{ ref('fact_revenues_base') }}
+    group by 1
+),
+
+churn_input as (
+    select
+        revenues.organization_id,
+        max(revenues.revenue_date) as last_saas_revenue_date
+    from
+        {{ ref('fact_revenues_base') }} as revenues
+        inner join {{ ref('stg_deel_revenue__revenue_streams') }} as r_stream
+            on
+                revenues.revenue_stream_id = r_stream.revenue_stream_id
+    where
+        r_stream.is_saas = true
+        and (revenues.contract_id is not null or r_stream.revenue_category = 'Deel Engage')  -- Deel Engage (soon to be renamed Deel Plugins) don't have contract_id associated to it
+    group by 1
+),
+
+last_churn_month as (
+    select
+        organization_id,
+        max(analysed_month) as max_churn_month
+    from {{ ref('int_churn_and_retention') }}
+    where
+        analysed_month < date_trunc(month, current_date())
+        and organization_activity_type = 'churn'
+    group by 1
+),
+
+org_churn_prediction as (
+    select
+        organization_id,
+        churn_predicted_probability,
+        churn_predicted_at
+    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+    where
+        analysed_month = date_trunc(month, current_date()) - interval '1 month'
+),
+
+ticket_sentiment_indicator as (
+    select
+        organization_id,
+        avg(ai_sentiment) as average_ticket_sentiment
+    from {{ ref('zd_tickets_org_mapping') }}
+    where created_at >= current_date() - interval '3 months'
+    group by 1
+),
+
+api_usage as (
+    select distinct organization_id
+    from {{ ref('int_datadog_external_api_logs') }}
+),
+
+tier_four_release_tag as (
+    select distinct entity_tags.organization_id
+    from
+        {{ ref('stg_deel_public__entity_tags') }} as entity_tags
+        inner join {{ ref('stg_deel_public__tags') }} as public_tags
+            on entity_tags.tag_id = public_tags.id
+    where
+        public_tags.name = 'Deel HR onboarding - 10% release'
+),
+
+auto_billing_enabled as (
+    select distinct organization_id
+    from {{ ref('stg_deel_public__auto_billing_configurations') }}
+),
+
+first_and_last_paid_invoice_per_org as (
+    select
+        dt.organization_id,
+        min(
+            iff(
+                ins.is_paid = true and ins.type in (
+                    'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'
+                ),
+                ins.paid_at,
+                null
+            )
+        )::date
+            as first_deposit_date,
+        min(
+            iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null)
+        )::date as first_payment_date,
+        max(
+            iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null)
+        )::date as last_payment_date,
+        min(
+            iff(ins.is_paid = true and ins.type = 'PREPAID_BILLING_FUNDING_STATEMENT', ins.paid_at, null)
+        )::date as first_prepaid_invoice_payment_date,
+        max(
+            iff(ins.is_paid = true and ins.type = 'PREPAID_BILLING_FUNDING_STATEMENT', ins.paid_at, null)
+        )::date as last_prepaid_invoice_payment_date,
+        max(
+            iff(ins.is_paid = true and ins.type in ('PAYMENT', 'EOR_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'SHIELD_DEPOSIT'), ins.paid_at, null)
+        )::date as last_payment_date_including_deposits,
+        min(ins.first_due_date) as first_due_date
+    from {{ ref('base_invoices') }} as ins
+        inner join {{ ref('stg_deel_public__teams') }} as dt
+            on ins.team_id = dt.team_id
+    group by 1
+),
+
+ea_redlining_enabled_date as (
+    select
+        organization_id,
+        min(updated_at) as ea_redlining_enabled_date
+    from
+        {{ ref('organizations_snapshot') }}
+    where is_ea_redlining_allowed = true
+    group by 1
+),
+
+msa_first_client_signature_date as (
+    select
+        dim_team.organization_id,
+        min(a.client_signed_at) as msa_client_first_signature_timestamp
+    from {{ ref('stg_deel_public_eor__eor_addons') }} as a
+        left join {{ ref('dim_team') }}
+            on a.client_team_id = dim_team.team_id
+    where
+        a.addon_type = 'MSA'
+        and a.client_signed_at is not null
+        and a.deel_signed_at is not null
+    group by 1
+),
+
+equity_by_org as (
+    select
+        organization_id,
+        count(distinct equity_id) as count_equities,
+        count(distinct hris_profile_id) as count_profiles_w_equity,
+        coalesce(count(distinct equity_id) > 1, false) as has_equity,
+        min(created_at) as first_equity_at
+    from {{ ref('int_equities') }}
+    group by 1
+),
+
+trading_companies as (
+    select distinct organization_id
+    from {{ ref('stg_deel_public__entity_tags') }}
+    where
+        tag_id = 799 --tag responsible to flag trading companies
+        and organization_id is not null
+),
+
+org_custom_documents as (
+    select
+        organization_id,
+        count(distinct worker_document_requirement_id) as num_custom_documents
+    from
+        {{ ref('int_worker_document_requirements_templates') }}
+    group by
+        1
+),
+
+client_payment_settings as (
+    select
+        organization_uuid,
+        late_payment_fee
+    from {{ ref('stg_deel_client_payments__client_payment_settings') }}
+),
+
+products_of_interest as (
+    select
+        organization_id,
+        iff(count(case when product_name = 'EMPLOYER_OF_RECORD' then product_name end) = 1, true, false) as has_eor_interest,
+        iff(count(case when product_name = 'CONTRACTOR_MANAGEMENT' then product_name end) = 1, true, false) as has_ic_interest,
+        iff(count(case when product_name = 'DEEL_HR' then product_name end) = 1, true, false) as has_deel_hr_interest,
+        iff(count(case when product_name = 'GLOBAL_PAYROLL' then product_name end) = 1, true, false) as has_gp_interest,
+        iff(count(case when product_name = 'DEEL_ENGAGE' then product_name end) = 1, true, false) as has_engage_interest
+    from {{ ref('stg_deel_public__organization_products_of_interests') }}
+    group by
+        1
+),
+
+insights_org_min_timestamp as (
+    select
+        organization_id,
+        min(created_at) as initial_chat_timestamp
+    from {{ ref( 'stg_deel_wiki__conversations' ) }}
+    group by 1
+),
+
+daily_digest_active as (
+    select
+        organiz.organization_id,
+        coalesce(settings.is_active, iff(right(organiz.organization_id, 2) < 50, true, false)) as is_daily_digest_active
+    from
+        {{ ref('stg_deel_public__organizations') }} as organiz
+        left join {{ ref('stg_deel_public__daily_digest_email_settings') }} as settings
+            on organiz.organization_id = settings.organization_id
+),
+
+engage_active_apps as (
+    select
+        organization_id,
+        listagg(distinct app_name, ', ') as engage_apps_active_list
+    from {{ ref('int_deel_engage_plugin_connections') }}
+    where is_active = true
+    group by 1
+),
+
+final as (
+    select
+        -- IDs
+        org.organization_id,
+        org.creator_profile_id,
+        aopt.organization_payment_terms_id,
+        va.poc_profile_id,
+        salesforce_accounts.account_id,
+        salesforce_accounts.owner_id,
+        salesforce_accounts.csm_id,
+        salesforce_accounts.sf_onboarding_manager_id, -- OBM field CS
+        salesforce_accounts.sf_main_poc_id,
+
+        -- Strings
+        org.name,
+        org.extracted_legal_company_name as legal_company_name,
+        replace(
+            replace(
+                coalesce(org.extracted_legal_company_name, org.name), ',', ''
+            ),
+            '.',
+            ''
+        ) as legal_company_name_clean,
+        org.extracted_domain as domain,
+        org.type,
+        org_admins.organization_admin_emails,
+        org_team_managers.team_manager_emails,
+        coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
+        coalesce(ocfle.province, 'Unknown') as legal_entity_province,
+        coalesce(ocfle.city, 'Unknown') as legal_entity_city,
+        org.financial_poc_full_name,
+        org.financial_poc_email,
+        va.poc_first_name,
+        va.poc_last_name,
+        va.poc_email,
+        va.poc_phone_number,
+        aopt.netx_description,
+        aopt.netx_type,
+        aopt.netx_status,
+        salesforce_accounts.account_name,
+        salesforce_accounts.account_type,
+        salesforce_accounts.website,
+        salesforce_accounts.billing_country_code,
+        salesforce_accounts.source,
+        salesforce_accounts.company_segment,
+        coalesce(salesforce_accounts.company_size_segment, 'No SF Data') as company_size_segment,
+        salesforce_accounts.account_csm_segment, -- this is a segmenting specific to cs team
+        salesforce_accounts.industry as industry,
+        salesforce_accounts.account_owner,
+        salesforce_accounts.account_owner_email,
+        salesforce_accounts.sf_onboarding_manager_name,
+        salesforce_accounts.csm,
+        salesforce_accounts.csm_email,
+        salesforce_accounts.alliance_account_name,
+        salesforce_accounts.alliance_manager,
+        aopt.netx_days_until_payment_due,
+        salesforce_accounts.partner_ref_code,
+        salesforce_accounts.credit_control_email,
+        salesforce_accounts.cs_customer_tier,
+        salesforce_accounts.main_poc_territory,
+        salesforce_accounts.sf_onboarding_status,
+        salesforce_accounts.sf_stage,
+        salesforce_accounts.csm_journey,
+        org.eor_early_invoice_currency,
+        eaa.engage_apps_active_list,
+        org.screening_status,
+
+        -- Numbers
+        lepo.count_entities,
+        tsi.average_ticket_sentiment,
+        ocp.churn_predicted_probability,
+        equity.count_equities,
+        equity.count_profiles_w_equity,
+        salesforce_accounts.account_initial_mrr,
+        org_custom_documents.num_custom_documents,
+        org.count_eor_overdue_invoices,
+        org.total_eor_overdue_invoices_amount,
+        cps.late_payment_fee as payment_settings_late_payment_fee,
+        salesforce_accounts.total_workforce,
+        salesforce_accounts.total_workforce_nam,
+        salesforce_accounts.total_workforce_latam,
+        salesforce_accounts.total_workforce_emea,
+        salesforce_accounts.total_workforce_apac,
+        org.credit_score_probability,
+        org.credit_score,
+
+        -- Booleans
+        org.has_early_invoice_processing,
+        org.is_ea_redlining_allowed,
+        org.is_ea_review_allowed,
+        org.ea_review_default_value,
+        org.is_eor_amendments_v2_enabled,
+        org.deel_hr_enabled,
+        org.has_api_enabled,
+        org.engage_billing_status,
+        org.deel_hr_access_status_changed_at,
+        org.is_offboarding_fee_waived,
+        org.has_insights_enabled,
+        abe.organization_id is not null as is_auto_billing_enabled,
+        case
+            when ci.last_saas_revenue_date is null then null
+            when
+                date_trunc(
+                    'month', ci.last_saas_revenue_date
+                ) < date_trunc(
+                    'month', current_timestamp() - interval '2 months'
+                ) then true
+            else false
+        end as is_churn,
+        va.is_organization_churned_vitally,
+        apiu.organization_id is not null as is_using_api,
+        iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
+        coalesce(tc.organization_id is not null, false) as is_trading_company,
+        dd_settings.is_daily_digest_active,
+        -- Booleans - Product Activation Pane on Org
+        pa.is_deel_hr_enabled,
+        pa.is_global_payroll_enabled,
+        pa.is_deel_engage_enabled,
+        pa.is_deel_peo_enabled,
+        pa.is_deel_shield_enabled,
+        equity.has_equity,
+        org.is_eor_early_invoice_enabled,
+        org.is_hris_gender_field_enabled,
+        org.is_hris_ethnicity_field_enabled,
+
+        -- Booleans - Product Interest
+        coalesce(point.organization_id is not null, false) as has_product_interest,
+        coalesce(point.has_eor_interest, false) as has_eor_interest,
+        coalesce(point.has_ic_interest, false) as has_ic_interest,
+        coalesce(point.has_deel_hr_interest, false) as has_deel_hr_interest,
+        coalesce(point.has_gp_interest, false) as has_gp_interest,
+        coalesce(point.has_engage_interest, false) as has_engage_interest,
+
+        -- Booleans - Credit Control
+
+        coalesce(org.is_contractor_payout_blocked, false) as is_contractor_payout_blocked,
+        coalesce(org.is_deposit_refund_blocked, false) as is_deposit_refund_blocked,
+        coalesce(org.credit_score_prediction, false) as credit_score_prediction,
+
+        -- Dates
+        iff(
+            falpipo.first_deposit_date is null
+            or falpipo.first_payment_date is null,
+            coalesce(falpipo.first_deposit_date, falpipo.first_payment_date),
+            least(falpipo.first_deposit_date, falpipo.first_payment_date)
+        ) as first_payment_date_including_deposits,
+        falpipo.last_payment_date_including_deposits,
+        falpipo.first_deposit_date,
+        falpipo.first_payment_date,
+        falpipo.last_payment_date,
+        falpipo.first_prepaid_invoice_payment_date,
+        falpipo.last_prepaid_invoice_payment_date,
+        ci.last_saas_revenue_date,
+        lcm.max_churn_month,
+        frpo.min_revenue_date,
+
+        -- Timestamps
+        ocp.churn_predicted_at,
+        falpipo.first_due_date,
+        org.max_eor_overdue_invoice_due_at,
+        org.min_eor_overdue_invoice_due_at,
+        org.insights_enabled_at,
+        ered.ea_redlining_enabled_date,
+        mfcsd.msa_client_first_signature_timestamp,
+        salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,
+        org.eor_early_invoice_enabled_at,
+        coalesce(first_date_for_organization.first_org_date, org.created_at) as created_at,
+
+        -- Timestamps - Product Activation
+        pa.deel_hr_last_enabled_at,
+        pa.global_payroll_last_enabled_at,
+        pa.deel_engage_last_enabled_at,
+        pa.deel_peo_last_enabled_at,
+        pa.deel_shield_last_enabled_at,
+        equity.first_equity_at,
+        case
+            when
+                org.has_insights_enabled
+                and org.insights_enabled_at is null                     --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
+                and iomt.initial_chat_timestamp is not null              --we believe the first deel ai chat date would be a good estimate of the insight enable timestamp
+                then iomt.initial_chat_timestamp
+
+            when
+                org.has_insights_enabled
+                and org.insights_enabled_at is null                     --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
+                and iomt.initial_chat_timestamp is null                  --if no first initial chat
+                and created_at >= '2023-02-28'::timestamp     --default to org creation date if its after insights initial timestamp
+                then created_at
+
+            when
+                org.has_insights_enabled
+                and org.insights_enabled_at is null                     --insights_enabled_at is always null before 2024 Feb; insights enabled before this date will still have null values in this column
+                and iomt.initial_chat_timestamp is null                  --if no first initial chat
+                and created_at < '2023-02-28'::timestamp      --default to insights initial timestamp if its before insights initial timestamp
+                then '2023-02-28'::timestamp
+
+            else
+                org.insights_enabled_at
+
+        end as default_insights_enabled_at
+
+    from
+        {{ ref('stg_deel_public__organizations') }} as org
+        left join {{ ref('int_organization_salesforce') }} as salesforce_accounts
+            on org.organization_id = salesforce_accounts.organization_id
+        left join first_date_for_organization
+            on org.organization_id = first_date_for_organization.organization_id
+        left join first_and_last_paid_invoice_per_org as falpipo
+            on org.organization_id = falpipo.organization_id
+        left join ea_redlining_enabled_date as ered
+            on org.organization_id = ered.organization_id
+        left join org_admins
+            on org.organization_id = org_admins.organization_id
+        left join org_team_managers
+            on org.organization_id = org_team_managers.organization_id
+        left join active_organization_payment_terms as aopt
+            on org.organization_id = aopt.organization_id
+        left join legal_entities_per_org as lepo
+            on org.organization_id = lepo.organization_id
+        left join msa_first_client_signature_date as mfcsd
+            on org.organization_id = mfcsd.organization_id
+        left join auto_billing_enabled as abe
+            on org.organization_id = abe.organization_id
+        left join organization_country_from_legal_entity as ocfle
+            on org.organization_id = ocfle.organization_id
+        left join vitally_accounts as va
+            on org.organization_id = va.organization_id
+        left join org_churn_prediction as ocp
+            on org.organization_id = ocp.organization_id
+        left join ticket_sentiment_indicator as tsi
+            on org.organization_id = tsi.organization_id
+        left join churn_input as ci
+            on org.organization_id = ci.organization_id
+        left join api_usage as apiu
+            on org.organization_id = apiu.organization_id
+        left join tier_four_release_tag as tfrt
+            on org.organization_id = tfrt.organization_id
+        left join last_churn_month as lcm
+            on org.organization_id = lcm.organization_id
+        left join {{ ref('int_product_activations') }} as pa
+            on org.organization_id = pa.organization_id
+        left join equity_by_org as equity
+            on org.organization_id = equity.organization_id
+        left join trading_companies as tc
+            on org.organization_id = tc.organization_id
+        left join org_custom_documents
+            on org.organization_id = org_custom_documents.organization_id
+        left join client_payment_settings as cps
+            on org.organization_uuid = cps.organization_uuid
+        left join products_of_interest as point
+            on org.organization_id = point.organization_id
+        left join insights_org_min_timestamp as iomt
+            on org.organization_id = iomt.organization_id
+        left join daily_digest_active as dd_settings
+            on org.organization_id = dd_settings.organization_id
+        left join engage_active_apps as eaa
+            on org.organization_id = eaa.organization_id
+        left join first_revenue_per_org as frpo
+            on org.organization_id = frpo.organization_id
+)
+
+select *
+from final

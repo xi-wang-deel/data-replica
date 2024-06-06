@@ -791,6 +791,14 @@ view: +fact_jira_issues {
     description: "The tickets stakeholder category - only relates to GTM project."
   }
 
+  dimension: was_nps_customer_contacted {
+  label: "Was NPS Customer Contacted?"
+  group_label: "OPS Feedback - NPS"
+  type: yesno
+  sql: iff( COALESCE(${opsf_nps_first_call_result}, ${opsf_nps_first_email_result}, ${opsf_nps_second_call_result}) IS NOT NULL, true, false);;
+  description: "Flags if NPS survey responder was reached out by team"
+  }
+
 #}
 
 #######################
@@ -1525,6 +1533,183 @@ measure: count_cs_dev_tickets {
     description: "% of Issues with no Broken Processes"
   }
 
+  measure: count_opsxqa_completed_on_time_yes {
+    label: "Count Completed on Time"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: {
+      field: opsxqa_completed_on_time
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*, opsxqa_completed_on_time]
+    description: "Total Issues Completed on Time"
+  }
+
+  measure: perc_opsxqa_completed_on_time_yes {
+    label: "% Completed on Time"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_completed_on_time_yes}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*, opsxqa_completed_on_time]
+    description: "% of Issues Completed on Time"
+  }
+
+  measure: count_opsxqa_activity_link_yes {
+    label: "Count Correct Activity Link"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: {
+      field: opsxqa_activity_link
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*, opsxqa_activity_link]
+    description: "Total Issues with Correct Activity Link"
+  }
+
+  measure: perc_opsxqa_activity_link_yes {
+    label: "% Correct Activity Link"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_activity_link_yes}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*, opsxqa_activity_link]
+    description: "% of Issues with Correct Activity Link"
+  }
+
+  measure: count_opsxqa_activity_on_time_yes {
+    label: "Count Correct Activity on Time"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: {
+      field: opsxqa_activity_on_time
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*, opsxqa_activity_on_time]
+    description: "Total Issues with Activity on Time"
+  }
+
+  measure: perc_opsxqa_activity_on_time_yes {
+    label: "% Activity on Time"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_activity_on_time_yes}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*, opsxqa_activity_on_time]
+    description: "% of Issues with  Activity on Time"
+  }
+
+  measure: count_opsxqa_activity_logged_yes {
+    label: "Count Correct Activity Logged"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: {
+      field: opsxqa_activity_logged
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*, opsxqa_activity_logged]
+    description: "Total Issues with Activity Logged"
+  }
+
+  measure: perc_opsxqa_activity_logged_yes {
+    label: "% Activity Looged"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_activity_logged_yes}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*, opsxqa_activity_logged]
+    description: "% of Issues with  Activity Logged"
+  }
+
+  measure: count_opsxqa_obm_deck_filled_yes {
+    label: "Count OBM Deck Filled"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: {
+      field: opsxqa_obm_deck_filled
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*, opsxqa_obm_deck_filled]
+    description: "Total Issues with OBM deck filled"
+  }
+
+  measure: perc_opsxqa_obm_deck_filled_yes {
+    label: "% OBM Deck Filled"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_obm_deck_filled_yes}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*, opsxqa_obm_deck_filled]
+    description: "% of Issues with  OBM deck filled"
+  }
+
+  measure: count_opsxqa_gp_pitched_yes {
+    label: "Count GP Pitched"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: {
+      field: opsxqa_gp_pitched
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*, opsxqa_gp_pitched]
+    description: "Total Issues with GP Pitched"
+  }
+
+  measure: perc_opsxqa_gp_pitched_yes {
+    label: "% GP Pitched"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_gp_pitched_yes}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*, opsxqa_gp_pitched]
+    description: "% of Issues with  GP Pitched"
+  }
+
+  measure: count_opsxqa_go_live_date_admin_date_yes {
+    label: "Count Correct Go Live date + Admin date"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: {
+      field: opsxqa_go_live_date_admin_date
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*, opsxqa_go_live_date_admin_date]
+    description: "Total Issues with Correct Go Live date + Admin date"
+  }
+
+  measure: perc_opsxqa_go_live_date_admin_date_yes {
+    label: "% Correct Go Live date + Admin date"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_go_live_date_admin_date_yes}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*, opsxqa_go_live_date_admin_date]
+    description: "% of Issues with  Correct Go Live date + Admin date"
+  }
+
+  measure: count_opsxqa_date_pushed_activity_logged_yes {
+    label: "Count Correct Activity Logged if Date pushed"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: {
+      field: opsxqa_date_pushed_activity_logged
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*, opsxqa_date_pushed_activity_logged]
+    description: "Total Issues with Correct Activity Logged if Date pushed"
+  }
+
+  measure: perc_opsxqa_date_pushed_activity_logged_yes {
+    label: "% Correct Activity Logged if Date pushed"
+    group_label: "OPS Feedback - OpsX QA"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_opsxqa_date_pushed_activity_logged_yes}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*, opsxqa_date_pushed_activity_logged]
+    description: "% of Issues with  Correct Activity Logged if Date pushed"
+  }
+
+
 
 
 
@@ -2063,7 +2248,7 @@ measure: count_cs_dev_tickets {
       label: "Median days from Created to Compliance Release"
       group_label: "Time from Created to Compliance Release"
       value_format: "0.0"
-      sql: median(iff(${days_time_from_created_to_compliance_release_date} < 0, 0, ${days_time_from_created_to_compliance_release_date})) ;;
+      sql: median(${days_time_from_created_to_compliance_release_date}) ;;
       drill_fields: [issue_detail*]
       description: "Median days elapsed between the ticket was created and the indicated Compliance Release Date. If the Compliance Release Date is previous to the Create Date, the time is considered as 0 days"
     }
@@ -2453,7 +2638,7 @@ measure: count_cs_dev_tickets {
     label: "Product Feedback - Initial Product Review SLA NOT breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_not_breached} / ${count};;
     drill_fields: [issue_detail*]
-    description: "Ratio between the Initial Product Review SLA tickets which were not breached and total ticket"
+    description: "Ratio between the Initial Product Review SLA tickets which were not breached and total tickets"
   }
 
   measure: product_feedback_initial_product_review_sla_breached_ratio{
@@ -2463,7 +2648,47 @@ measure: count_cs_dev_tickets {
     label: "Product Feedback - Initial Product Review SLA breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_breached} / ${count};;
     drill_fields: [issue_detail*]
-    description: "Ratio between the breached Initial Product Review SLA tickets and total ticket"
+    description: "Ratio between the breached Initial Product Review SLA tickets and total tickets"
+  }
+
+  measure: count_product_feedback_requestor_response_time_not_breached{
+    type: count_distinct
+    group_label: "Product Feedback"
+    label: "Product Feedback - PF reqestor response time - SLA NOT breached"
+    sql: CASE WHEN ${jira_slas.sla_name} = 'PF reqestor response time' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
+    filters: [jira_slas.sla_name: "PF reqestor response time", jira_slas.is_sla_breached: "No"]
+    drill_fields: [issue_detail*]
+    description: "Count the distinct Product feedback tickets for which the PF reqestor response time was NOT breached"
+  }
+
+  measure: product_feedback_requestor_response_time_not_breached_ratio{
+    type: number
+    value_format: "0.0%"
+    group_label: "Product Feedback"
+    label: "Product Feedback - PF reqestor response time - Ratio %"
+    sql: ${count_product_feedback_requestor_response_time_not_breached} / ${count};;
+    drill_fields: [issue_detail*]
+    description: "Ratio between the PF reqestor response time SLA tickets which were not breached and total tickets"
+  }
+
+  measure: count_closing_feedback_loop_with_client_not_breached{
+    type: count_distinct
+    group_label: "Product Feedback"
+    label: "Product Feedback - Closing feedback loop with client - SLA NOT breached"
+    sql: CASE WHEN ${jira_slas.sla_name} = 'Closing feedback loop with client' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
+    filters: [jira_slas.sla_name: "Closing feedback loop with client", jira_slas.is_sla_breached: "No"]
+    drill_fields: [issue_detail*]
+    description: "Count the distinct Product feedback tickets for which the PF reqestor response time was NOT breached"
+  }
+
+  measure: count_closing_feedback_loop_with_client_not_breached_ratio{
+    type: number
+    value_format: "0.0%"
+    group_label: "Product Feedback"
+    label: "Product Feedback - Closing feedback loop with client - Ratio %"
+    sql: ${count_closing_feedback_loop_with_client_not_breached} / ${count};;
+    drill_fields: [issue_detail*]
+    description: "Ratio between the Closing feedback loop with client SLA tickets which were not breached and total tickets"
   }
 
   measure: count_status_completed_customer_informed {
@@ -2490,12 +2715,30 @@ measure: count_cs_dev_tickets {
     description: "Total Issues with status = 'Declined'"
   }
 
+  measure: count_status_on_the_roadmap {
+    group_label: "Product Feedback"
+    type: count_distinct
+    sql: case when ${status_name} = 'On the roadmap' and ${pf_due_date_date} <= current_date() then ${id} end ;;
+    filters: [status_name: "On the roadmap"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with status = 'On the roadmap' and Due Date no later than today"
+  }
+
+  measure: count_pf_accepted {
+    group_label: "Product Feedback"
+    label: "Count PF Accepted"
+    type: count
+    filters: [is_pf_accepted: "Yes"]
+    drill_fields: [issue_detail*]
+    description: "All tickets ever on 'On the roadmap' Status with PF Due Date not later than today."
+  }
+
   measure: pct_pf_completion_rate {
     group_label: "Product Feedback"
     label: "% PF Completion Rate"
     value_format: "0.00\%"
     type: number
-    sql: 1.00 * (${count_status_completed_customer_informed} + ${count_status_completed_item_delivered})/nullif(${count} - ${count_status_declined}, 0) * 100 ;;
+    sql: 1.00 * (${count_status_completed_customer_informed} + ${count_status_completed_item_delivered})/nullif(${count_status_on_the_roadmap}+${count_status_completed_customer_informed} + ${count_status_completed_item_delivered}, 0) * 100 ;;
     drill_fields: [issue_detail*]
     description: "Percentage of tickets considered completed for Product Feedback Project"
   }

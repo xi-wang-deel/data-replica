@@ -142,6 +142,7 @@ cython_debug/
 
 # Mac files
 .DS_Store
+/scripts/.DS_Store
 
 # Data files
 scripts/salary_data/enhancement/datasets/glassdoor/*

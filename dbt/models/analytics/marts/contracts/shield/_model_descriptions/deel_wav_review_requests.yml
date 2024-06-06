@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: deel_wav_review_requests
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N      
+
+      DEV Owner: Hansel Mendoza, Shield Team
+
+      This final model is for tracking wav request reviews for contracts.
+
+    columns:
+      - name: wav_review_request_id
+        description: |
+          {{ doc("deel_public_wav_review_requests__wav_review_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_wav_review_requests__contract_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("deel_public_wav_review_requests__uploader_id") }}
+
+      - name: reviewer_id
+        description: |
+          {{ doc("deel_public_wav_review_requests__reviewer_id") }}
+
+      - name: content_type
+        description: |
+          {{ doc("deel_public_wav_review_requests__content_type") }}
+
+      - name: original_filename
+        description: |
+          {{ doc("deel_public_wav_review_requests__original_filename") }}
+
+      - name: comment
+        description: |
+          {{ doc("deel_public_wav_review_requests__comment") }}
+
+      - name: uploader_type
+        description: |
+          {{ doc("deel_public_wav_review_requests__uploader_type") }}
+
+      - name: review_result
+        description: |
+          {{ doc("deel_public_wav_review_requests__review_result") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_wav_review_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_wav_review_requests__updated_at") }}

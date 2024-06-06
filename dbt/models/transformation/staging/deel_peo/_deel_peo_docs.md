@@ -180,6 +180,10 @@ Previous address of contract
 Timestamp when address was updated to its current value
 {% enddocs %}
 
+{% docs deel_peo_contracts__prism_active_date %}
+Date when the employee was synced with prism
+{% enddocs %}
+
 #stg_deel_peo__peo_clients
 
 {% docs deel_peo_clients__id %}
@@ -581,4 +585,283 @@ Resource that request from prism
 
 {% docs stg_deel_peo__prism_resource_requests__status %}
 The status for the request
+{% enddocs %}
+
+# stg_deel_peo__peo_files
+{% docs stg_deel_peo__peo_files__peo_file_id %}
+Table row identification value
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_files__public_id %}
+record public unique id
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_files__deel_profile_id %}
+Deel backend profile id to which this row will be related
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_files__persisted_path_pattern %}
+Path pattern to use to store/retrieve the file on the S3 service
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_files__created_at %}
+Date of the record creation
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_files__updated_at %}
+Date of the record last update
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_files__filenames %}
+Filenames to use - structure: Array<{ uid?: String, filename: String }>
+{% enddocs %}
+
+# stg_deel_peo__peo_general_employer_questionnaires
+{% docs stg_deel_peo__peo_general_employer_questionnaires__peo_general_employer_questionnaires_id %}
+Table row identification value
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__public_id %}
+record public unique id
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__external_entity_id %}
+External legal entity id to have the relation between the public table legal entity
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__signature_id %}
+Foreign key Signature id to which this row will be related
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__benefit_submission_file_id %}
+The file id of the benefits submission file
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__job_title %}
+Job title
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__census_entry %}
+Indicate if  census entry is manual or via file
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__had_some_health_serious_last_5_years %}
+Had some heath serious in last 5 years
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__have_anyone_passing_some_health_plan_care %}
+Have anyone passing for some health plan care
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__have_anyone_some_advised_medical_care %}
+Have anyone some advised medical care
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__have_anyone_pregnant %}
+Have anyone pregnant
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__have_over_100_lives_benefit %}
+Have over 100 lives in benefit
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__created_at %}
+Date of the record creation
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__updated_at %}
+Date of the record last update
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_general_employer_questionnaires__illness %}
+Illness: Array<string>
+{% enddocs %}
+
+# stg_deel_peo__peo_ghq_files
+{% docs stg_deel_peo__peo_ghq_files__peo_ghq_file_id %}
+Table row identification value
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_ghq_files__public_id %}
+record public unique id
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_ghq_files__general_employer_questionnaire_id %}
+Foreign key General Employer Questionnaire id to which this row will be related
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_ghq_files__peo_file_id %}
+Foreign key Peo File id to which this row will be related
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_ghq_files__created_at %}
+Date of the record creation
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_ghq_files__updated_at %}
+Date of the record last update
+{% enddocs %}
+
+# stg_deel_peo__peo_prospects
+{% docs stg_deel_peo__peo_prospects__peo_prospect_id %}
+Table row identification value
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_prospects__public_id %}
+record public unique id
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_prospects__deel_profile_id %}
+Deel backend profile id to which this row will be related
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_prospects__organization_id %}
+Prospect organization id
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_prospects__organization_name %}
+Prospect organization name
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_prospects__contact_name %}
+Prospect contact name
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_prospects__contact_email %}
+Prospect contact email
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_prospects__owned_by_peo_specialist %}
+Flag to indicate if the PEO specialist have ownership of the prospect onboarding
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_prospects__created_at %}
+Date of the record creation
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_prospects__updated_at %}
+Date of the record last update
+{% enddocs %}
+
+# stg_deel_peo__peo_risk_underwritings
+{% docs stg_deel_peo__peo_risk_underwritings__peo_risk_underwriting_id %}
+Table row identification value
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__public_id %}
+Unique public identifier for the record
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__external_entity_id %}
+Deel's Legal Entity public id that this risk underwritting belongs
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__signature_id %}
+Foreign key Signature to which this row will be related
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__submission_file_id %}
+File id of the risk underwriting submission, containing all filled data in a pdf format
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__company_details %}
+detailed narrative of company and/or employee operations
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__payroll_provider %}
+current company payroll provider
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__employee_equipments_details %}
+details of the equipments that employee use
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__crunchbase_link %}
+crunchbase link
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__pay_frequency %}
+pay frequency
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__in_business_since %}
+In business Since
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__naics_code %}
+NAICs Code
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__has_other_entity_use_this_ein %}
+Any other entities use this EIN?
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__handle_diverse_equipments %}
+Do your employees handle diverse products, prototypes, machinery, and tools?
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__has_exclusion_from_work_compensation_coverage %}
+Any owners previously excluded from Worker Compensation coverage?
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__created_at %}
+Date of the record creation
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__updated_at %}
+Date of the record last update
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__operation_start_time %}
+operation start time
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_risk_underwritings__operation_end_time %}
+operation end time
+{% enddocs %}
+
+# stg_deel_peo__peo_user_events
+
+{% docs stg_deel_peo__peo_user_events__deel_contract_id %}
+The related contract id in which originated the changes for this event if applicable
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_user_events__deel_profile_id %}
+Deel backend profile id to which this row will be related
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_user_events__peo_user_event_id %}
+Unique identifier of the PEO User Event
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_user_events__public_id %}	
+Record public unique id
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_user_events__resource_id %}
+The resource id related to the event if applicable
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_user_events__description %}
+Description of the event
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_user_events__event_type %}
+The type of the event
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_user_events__user_type %}
+The user type that triggered the event
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_user_events__created_at %}
+Date of the record creation
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_user_events__event_date %}
+Date of the record last update
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_user_events__updated_at %}
+Date when the event happened
 {% enddocs %}

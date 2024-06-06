@@ -11,12 +11,11 @@
 
 with gp_employments as (
     select
-        c.contract_id,
         c.created_at as contract_created_at,
         u.created_at as user_created_at,
         gp.*
     from
-        {{ ref('int_gp_employments_enriched') }} as gp
+        {{ ref('int_deel_employment_enriched') }} as gp
         left join {{ ref('stg_deel_public__contract') }} as c
             on gp.contract_oid = c.contract_oid
         left join {{ ref('stg_deel_public__profile') }} as p
@@ -25,6 +24,7 @@ with gp_employments as (
                 and p.profile_type = 'direct_employee'
         left join {{ ref('stg_deel_public__users') }} as u
             on p.user_id = u.user_id
+    where gp.contract_type_main = 'gp'
 ),
 
 gp_employees_via_integration as (

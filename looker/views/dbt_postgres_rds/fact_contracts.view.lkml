@@ -103,14 +103,14 @@ view: fact_contracts {
     dimension: has_work_visa {
       group_label: "EOR specific"
       type: yesno
-      sql: ${TABLE}."HAS_WORK_VISA" ;;
+      sql: ${TABLE}."EOR_HAS_WORK_VISA" ;;
       description: "Boolean flag to identify if worker has work visa from contract object"
     }
 
     dimension: has_misclassification_signal {
       type: yesno
       description: "Boolean returns true if hris profile has a misclassification_assessment"
-      sql: ${TABLE}."HAS_MISCLASSIFICATION_SIGNAL" ;;
+      sql: ${TABLE}."IC_HAS_MISCLASSIFICATION_SIGNAL" ;;
     }
 
 
@@ -142,13 +142,6 @@ view: fact_contracts {
       description: "Related id to organization table"
     }
 
-    dimension: account_owner_id {
-      group_label: "Salesforce"
-      type: number
-      hidden: yes
-      sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
-      description: "User ID of the account owner, mapping to Salesforce Users"
-    }
 
     dimension: template_id {
       group_label: "Contract Info"
@@ -221,7 +214,7 @@ view: fact_contracts {
         day_of_week
       ]
       description: "Timestamp for the latest misclassification singal"
-      sql: CAST(${TABLE}."LATEST_MISCLASSIFICATION_ASSESSMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+      sql: CAST(${TABLE}."IC_LATEST_MISCLASSIFICATION_ASSESSMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
     }
 
     dimension: people_list_status {
@@ -294,14 +287,6 @@ view: fact_contracts {
       5. PEO"
     }
 
-    dimension: po_number {
-      group_label: "Contract Info"
-      label: "Purchase Order (PO)"
-      description: "Purchase Order attached to the contract"
-      type: string
-      sql: ${TABLE}."CONTRACT_PO_NUMBER" ;;
-    }
-
     dimension: contract_label {
       group_label: "Contract Info"
       type: string
@@ -368,7 +353,7 @@ view: fact_contracts {
         hour_of_day,
         day_of_week
       ]
-      sql: CAST(${TABLE}."CONTRACTOR_SIGNED_AT" AS TIMESTAMP_NTZ) ;;
+      sql: CAST(${TABLE}."WORKER_SIGNED_AT" AS TIMESTAMP_NTZ) ;;
       description: "Contractor signature date"
     }
 
@@ -462,7 +447,7 @@ view: fact_contracts {
     dimension: withholding_tax_percentage {
       group_label: "Contract Info"
       type: number
-      sql: ${TABLE}."WITHHOLDING_TAX_PERCENTAGE" ;;
+      sql: ${TABLE}."IC_WITHHOLDING_TAX_PERCENTAGE" ;;
       description: "Withholding tax rate for the contract"
     }
 
@@ -554,20 +539,13 @@ view: fact_contracts {
       description: "Flag to identify who is allowed to submit work"
     }
 
-    dimension: approves {
-      group_label: "Contract Info"
-      type: number
-      sql: ${TABLE}."APPROVES" ;;
-      description: "Number of approves required"
-    }
-
     dimension: invited_contractor_email {
       group_label: "Contract Info"
       type: string
       sql:
         case
-          when ${organization_id} = '3536' then sha2(${TABLE}."INVITED_CONTRACTOR_EMAIL", 224)
-          else ${TABLE}."INVITED_CONTRACTOR_EMAIL"
+          when ${organization_id} = '3536' then sha2(${TABLE}."INVITED_WORKER_EMAIL", 224)
+          else ${TABLE}."INVITED_WORKER_EMAIL"
         end
        ;;
       description: "Contractor email when sending invitation"
@@ -596,8 +574,8 @@ view: fact_contracts {
       type: string
       sql:
         case
-          when ${organization_id} = '3536' then sha2(${TABLE}."INVITED_EMPLOYEE_OR_CONTRACTOR_EMAIL", 224)
-          else ${TABLE}."INVITED_EMPLOYEE_OR_CONTRACTOR_EMAIL"
+          when ${organization_id} = '3536' then sha2(${TABLE}."INVITED_WORKER_EMAIL", 224)
+          else ${TABLE}."INVITED_WORKER_EMAIL"
         end
        ;;
       description: "Contractor email when sending invitation"
@@ -617,15 +595,15 @@ view: fact_contracts {
 
     dimension: is_contractor_invited {
       group_label: "Contract Info"
-      type: number
-      sql: ${TABLE}."IS_CONTRACTOR_INVITED" ;;
+      type: yesno
+      sql: ${TABLE}."IS_WORKER_INVITED" ;;
       description: "Boolean flag to identify if contractor invitation has been sent"
     }
 
     dimension: is_paid_outside_of_deel {
       group_label: "Contract Info"
       type: yesno
-      sql: ${TABLE}."IS_PAID_OUTSIDE_OF_DEEL" ;;
+      sql: ${TABLE}."IC_IS_PAID_OUTSIDE_OF_DEEL" ;;
       description: "Boolean flag to indicate that contractor is paid through external payment provider"
     }
 
@@ -646,7 +624,7 @@ view: fact_contracts {
     dimension: special_clause {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."SPECIAL_CLAUSE" ;;
+      sql: ${TABLE}."IC_SPECIAL_CLAUSE" ;;
       description: "Special Clauses description"
     }
 
@@ -667,22 +645,15 @@ view: fact_contracts {
     dimension: attachment {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."ATTACHMENT" ;;
+      sql: ${TABLE}."IC_ATTACHMENT" ;;
       description: "Contract attachments"
     }
 
     dimension_group: additional_information_reviewed_at {
       group_label: "Contract Info"
       type: time
-      sql: ${TABLE}."ADDITIONAL_INFORMATION_REVIEWED_AT" ;;
+      sql: ${TABLE}."EOR_EMPLOYEE_ADDITIONAL_INFORMATION_REVIEWED_AT" ;;
       description: "Date when additional information was reviewed"
-    }
-
-    dimension_group: signed_completion_date {
-      group_label: "Contract Info"
-      type: time
-      sql: ${TABLE}."SIGNED_COMPLETION_DATE" ;;
-      description: "Contract completion date, signed"
     }
 
     dimension: contractor_signature {
@@ -690,8 +661,8 @@ view: fact_contracts {
       type: string
       sql:
         case
-          when ${organization_id} = '3536' then sha2(${TABLE}."CONTRACTOR_SIGNATURE", 224)
-          else ${TABLE}."CONTRACTOR_SIGNATURE"
+          when ${organization_id} = '3536' then sha2(${TABLE}."WORKER_SIGNATURE", 224)
+          else ${TABLE}."WORKER_SIGNATURE"
         end
        ;;
       description: "Contractor signature"
@@ -700,14 +671,14 @@ view: fact_contracts {
     dimension: is_main_income {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."IS_MAIN_INCOME" ;;
+      sql: ${TABLE}."IC_IS_MAIN_INCOME" ;;
       description: "Boolean flag to identify if contract is main income of contractor."
     }
 
     dimension: country_specific_check_items_done {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."COUNTRY_SPECIFIC_CHECK_ITEMS_DONE" ;;
+      sql: ${TABLE}."EOR_COUNTRY_SPECIFIC_CHECK_ITEMS_DONE" ;;
       description: "Boolean flag to identify if contract has completed country specific items"
     }
 
@@ -748,15 +719,15 @@ view: fact_contracts {
     dimension: days_to_start {
       group_label: "Contract Info"
       type: number
-      sql: ${TABLE}."DAYS_TO_START" ;;
-      description: "Days until contract start date"
+      sql: ${TABLE}."DAYS_TO_EFFECTIVE" ;;
+      description: "Days until contract effective date"
     }
 
     dimension: days_to_start_bucket {
       group_label: "Contract Info"
       type: string
-      sql: ${TABLE}."DAYS_TO_START_BUCKET" ;;
-      description: "Distribution bucket for days until contract start date"
+      sql: ${TABLE}."DAYS_TO_EFFECTIVE_BUCKET" ;;
+      description: "Distribution bucket for days until contract effective date"
     }
 
     dimension_group: first_payment {
@@ -861,20 +832,6 @@ view: fact_contracts {
       description: "Worker national ID number"
     }
 
-    dimension: has_start_date_on_creation {
-      group_label: "Contract Info"
-      type: yesno
-      sql: ${TABLE}."HAS_START_DATE_ON_CREATION" ;;
-      description: "Boolean flag to identify if the contract had any start date during contract creation"
-    }
-
-    dimension: has_end_date_on_creation {
-      group_label: "Contract Info"
-      type: yesno
-      sql: ${TABLE}."HAS_END_DATE_ON_CREATION" ;;
-      description: "Boolean flag to identify if the contract had any end date during contract creation"
-    }
-
     dimension: has_pending_work_statement {
       group_label: "Payments / Salary"
       type: yesno
@@ -885,14 +842,14 @@ view: fact_contracts {
     dimension: is_w9_tax_form_required {
       group_label: "Contract Info"
       type: yesno
-      sql: ${TABLE}."IS_W9_TAX_FORM_REQUIRED" ;;
+      sql: ${TABLE}."IC_IS_W9_TAX_FORM_REQUIRED" ;;
       description: "Boolean flag to identify if w9 tax form is required"
     }
 
     dimension: has_w9_tax_form_uploaded {
       group_label: "Contract Info"
       type: yesno
-      sql: ${TABLE}."HAS_W9_TAX_FORM_UPLOADED" ;;
+      sql: ${TABLE}."IC_HAS_W9_TAX_FORM_UPLOADED" ;;
       description: "Boolean flag to identify if w9 tax form is uploaded"
     }
 
@@ -1000,7 +957,7 @@ view: fact_contracts {
     group_label: "Salesforce"
     type: string
     sql: ${TABLE}.account_csm_segment ;;
-    description: "Classification of the account for CS purposes          "
+    description: "Classification of the account for CS purposes"
   }
 
   dimension: account_id {
@@ -1021,13 +978,6 @@ view: fact_contracts {
     group_label: "Salesforce"
     type: string
     sql: ${TABLE}.account_owner_manager_name ;;
-    description: "The user's name "
-  }
-
-  dimension: account_owner_name {
-    group_label: "Salesforce"
-    type: string
-    sql: ${TABLE}.account_owner_name ;;
     description: "The user's name"
   }
 
@@ -1384,19 +1334,6 @@ view: fact_contracts {
     description: "Tier value captured in the sfdc.CS_Customer_Tier__c field"
   }
 
-  dimension: csm_name {
-    group_label: "Salesforce"
-    type: string
-    sql: ${TABLE}.csm_name ;;
-    description: "CSM name."
-  }
-
-  dimension: csm_email {
-    group_label: "Salesforce"
-    type: string
-    sql: ${TABLE}.csm_email ;;
-    description: "CSM email pulled from the SF_CSM_EMAIL in Salesforce"
-  }
 
   dimension_group: deel_hr_access_status_changed_at {
     group_label: "Organization"
@@ -1424,7 +1361,7 @@ view: fact_contracts {
 
 #  dimension: first_payment_date {
 #    type: date
-#    sql: ${TABLE}.first_payment_date ;;
+#    sql: ${TABLE}.org_first_payment_date ;;
 #    description: "Date of the first paid invoice per organization (only consider type PAYMENT)          "
 #  }
 
@@ -1438,7 +1375,7 @@ view: fact_contracts {
   dimension: is_contract_terminated {
     group_label: "Contract Terminations"
     type: yesno
-    sql: ${TABLE}.is_contract_terminated ;;
+    sql: ${TABLE}.has_termination_details ;;
     description: "Boolean showing whether the contract is terminated or not"
   }
 
@@ -1763,7 +1700,7 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.hris_termination_effective_from ;;
+    sql: ${TABLE}.termination_end_date ;;
     description: "termination date"
   }
 
@@ -1779,7 +1716,7 @@ view: fact_contracts {
       quarter,
       year
     ]
-    sql: ${TABLE}.hris_termination_desired_end_date ;;
+    sql: ${TABLE}.termination_desired_end_date ;;
     description: "desired end date"
   }
 
@@ -1911,24 +1848,193 @@ view: fact_contracts {
   }
 
   dimension: avg_monthly_revenue {
-    type: string
+    type: number
     group_label: "Revenue"
     sql: ${TABLE}.avg_monthly_revenue ;;
     description: "Avg monthly revenue generated by the contract"
   }
 
   dimension: total_revenue {
-    type: string
+    type: number
     group_label: "Revenue"
     sql: ${TABLE}.total_revenue ;;
     description: "Total revenue generated by the contract"
   }
 
   dimension: unique_months_generating_revenue {
-    type: string
+    type: number
     group_label: "Revenue"
     sql: ${TABLE}.unique_months_generating_revenue ;;
     description: "Distinct number of months where there is a revenue figure against the contract"
+  }
+
+  dimension: is_abandoned_ic_contract {
+    type: yesno
+    group_label: "Contract Info"
+    sql: ${TABLE}.is_abandoned_ic_contract ;;
+    description: "Returns true if it has been more than 4 months since last invoice submission for that ic contract."
+  }
+
+  dimension: account_owner_manager_id {
+    type: string
+    sql: ${TABLE}.account_owner_manager_id ;;
+    description: "ID of the user's manager"
+  }
+
+  dimension: account_owner_id {
+    group_label: "Salesforce"
+    type: number
+    hidden: yes
+    sql: ${TABLE}."ACCOUNT_OWNER_ID" ;;
+    description: "User ID of the account owner, mapping to Salesforce Users"
+  }
+
+  dimension: account_owner_name {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.account_owner_name ;;
+    description: "The user's name"
+  }
+
+  dimension: is_account_owner_active {
+    group_label: "Salesforce"
+    type: yesno
+    sql: ${TABLE}.is_account_owner_active ;;
+    description: "True if the user is currently employed at Deel (for analysis of old cohorts we include past employees as well in our datasets)"
+  }
+
+  dimension: account_owner_products {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.account_owner_products ;;
+    description: "List of Products the user is supporting"
+  }
+
+  dimension: cdd1_date_of_screening {
+    group_label: "cdd screenings"
+    type: date
+    sql: ${TABLE}.cdd1_date_of_screening ;;
+    description: "Date of the screening if organization has at least 1 screening"
+  }
+
+  dimension_group: cdd1_created_at {
+    group_label: "cdd screenings"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cdd1_created_at ;;
+    description: "Timestamp of creation of the cdd1 screening"
+  }
+
+  dimension_group: cdd1_updated_at {
+    group_label: "cdd screenings"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cdd1_updated_at ;;
+    description: "Timestamp of update of the cdd1 screening"
+  }
+
+  dimension: cdd1_status {
+    group_label: "cdd screenings"
+    type: string
+    sql: ${TABLE}.cdd1_status ;;
+    description: "Status of the last cdd1 screening"
+  }
+
+  dimension: cdd2_status {
+    group_label: "cdd screenings"
+    type: string
+    sql: ${TABLE}.cdd2_status ;;
+    description: "Status of the cdd2 screening"
+  }
+
+  dimension_group: cdd2_created_at {
+    group_label: "cdd screenings"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cdd2_created_at ;;
+    description: "Timestamp of creation of the  cdd2 screening"
+  }
+
+  dimension_group: cdd2_updated_at {
+    group_label: "cdd screenings"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cdd2_updated_at ;;
+    description: "Timestamp of update of the cdd2 screening"
+  }
+
+  dimension: csm_name {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_name ;;
+    description: "CSM name."
+  }
+
+  dimension: csm_email {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_email ;;
+    description: "CSM email pulled from the SF_CSM_EMAIL in Salesforce"
+  }
+
+  dimension: csm_manager_name {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_manager_name ;;
+    description: "Csm's manager name"
+  }
+
+  dimension: csm_segment {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_segment ;;
+    description: "Csm segment"
+  }
+
+  dimension: csm_title {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_title ;;
+    description: "Csm title"
+  }
+
+  dimension: csm_sub_department {
+    group_label: "Salesforce"
+    type: string
+    sql: ${TABLE}.csm_sub_department ;;
+    description: "Csm sub department"
   }
 
 
@@ -2001,7 +2107,7 @@ view: fact_contracts {
         date,
         time,
       ]
-      sql: convert_timezone(${timezone}, ${TABLE}."CONTRACTOR_SIGNED_AT") ;;
+      sql: convert_timezone(${timezone}, ${TABLE}."WORKER_SIGNED_AT") ;;
     }
 
     dimension_group: client_signed_timezone {
@@ -2136,7 +2242,7 @@ view: fact_contracts {
       description: "Total amount paid to the contractor for the submitted work in the last complete month (USD)"
       type: number
       value_format: "0.00"
-      sql: ${TABLE}."IC_PAID_WORK_LAST_COMPLETE_MONTH" ;;
+      sql: ${TABLE}."PAID_WORK_LAST_COMPLETE_MONTH_AMOUNT_USD" ;;
     }
 
     dimension: annualized_ic_earnings {
@@ -2275,6 +2381,7 @@ view: fact_contracts {
           {% endif %} ;;
     }
 
+
     ###############
     # MEASURES
     ###############
@@ -2283,14 +2390,6 @@ view: fact_contracts {
       type: count
       group_label: "Contract Info measures"
       drill_fields: [detail*]
-    }
-
-    measure: count_po_number {
-      label: "Count contracts with PO number"
-      group_label: "Contract Info measures"
-      description: "Count of contracts with a PO number attached to them"
-      type: count
-      filters: [po_number: "-NULL"]
     }
 
     measure: count_contracts_w_visa {

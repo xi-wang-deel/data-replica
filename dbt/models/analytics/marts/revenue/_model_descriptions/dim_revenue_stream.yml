@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_revenue_stream
+    description: |
+      Owner: Piotr Rosiak
+
+      Dictionary of all possible revenue streams and their category.
+    columns:
+      - name: revenue_stream_id
+        description: '{{ doc("revenue_stream_id") }}'
+        tests:
+          - unique
+          - not_null
+
+      - name: revenue_stream
+        description: '{{ doc("revenue_stream") }}'
+
+      - name: revenue_category
+        description: '{{ doc("revenue_category") }}'
+
+      - name: bod_revenue_category
+        description: '{{ doc("bod_revenue_category") }}'
+
+      - name: revenue_type
+        description: '{{ doc("revenue_type") }}'
+
+      - name: active
+        description: "Flag if a given revenue stream is still active and generating revenue"
+
+      - name: is_mrr
+        description: "Flag if a given revenue stream should be recognised as recurring"
+
+      - name: is_arr
+        description: "Flag if a given revenue stream should be recognised as recurring annually"
+
+      - name: valid_from
+        description: "Date from when a given revenue stream is valid"
+
+      - name: valid_to
+        description: "Last moment of generating that revenue stream"

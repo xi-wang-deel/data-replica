@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: deel_mobility_visa_types
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model captures the different visa types that deel offers, and the requirements of those types
+
+    columns:
+      - name: id
+        tests:
+          - unique
+          - not_null
+
+      - name: requirement_id
+        description: |
+          {{ doc("requirement_id") }}
+
+      - name: country
+        description: |
+          {{ doc("country") }}
+
+      - name: deel_region
+        description: |
+          {{ doc("int_country__deel_region") }}
+
+      - name: name
+        description: |
+          {{ doc("name") }}
+
+      - name: fee_currency
+        description: |
+          {{ doc("fee_currency") }}
+
+      - name: fee
+        description: |
+          {{ doc("fee") }}
+
+      - name: support_type
+        description: |
+          {{ doc("support_type") }}
+
+      - name: visa_requirements
+        description: |
+          {{ doc("visa_requirements") }}
+
+      - name: salary_currency
+        description: |
+          {{ doc("number_months") }}
+
+      - name: salary_minimum
+        description: |
+          {{ doc("salary_minimum") }}
+
+      - name: minimum_timeline
+        description: |
+          {{ doc("minimum_timeline") }}
+
+      - name: maximum_timeline
+        description: |
+          {{ doc("maximum_timeline") }}
+
+      - name: is_sponsored_by_deel
+        description: |
+          {{ doc("is_sponsored_by_deel") }}
+
+      - name: created_at
+        description: |
+          {{ doc("created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("updated_at") }}
+
+      - name: salary_required
+        description: |
+          {{ doc("salary_required") }}
+
+      - name: age_required
+        description: |
+          {{ doc("age_required") }}
+
+      - name: experience_required
+        description: |
+          {{ doc("experience_required") }}
+
+      - name: employment_duration_required
+        description: |
+          {{ doc("employment_duration_required") }}
+
+      - name: salary_currency_required
+        description: |
+          {{ doc("salary_currency_required") }}
+
+      - name: education_level_required
+        description: |
+          {{ doc("education_level_required") }}

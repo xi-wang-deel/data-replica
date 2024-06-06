@@ -1,0 +1,172 @@
+version: 2
+
+models:
+  - name: eor_overlapping_contracts
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: None
+
+      Shows pairs of contracts belonging to the same employee that have historically been active at the same time.
+      Also includes pairs of contracts where one contract is onboarding while the other is active, or has an SOW accepted.
+
+    columns:
+      - name: employee_profile_id
+        description: |
+          {{ doc("eor_overlapping_contracts__employee_profile_id") }}
+
+      - name: first_contract_id
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_id") }}
+
+      - name: first_contract_oid
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_oid") }}
+
+      - name: second_contract_id
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_id") }}
+
+      - name: second_contract_oid
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_oid") }}
+
+      - name: first_contract_country
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_country") }}
+
+      - name: second_contract_country
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_country") }}
+
+      - name: first_contract_hrx_owners
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_hrx_owners") }}
+
+      - name: second_contract_hrx_owners
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_hrx_owners") }}
+
+      - name: all_hrx_owners
+        description: |
+          {{ doc("eor_overlapping_contracts__all_hrx_owners") }}
+
+      - name: days_to_resolution
+        description: |
+          {{ doc("eor_overlapping_contracts__days_to_resolution") }}
+
+      - name: days_to_resolution_via_termination
+        description: |
+          {{ doc("eor_overlapping_contracts__days_to_resolution_via_termination") }}
+
+      - name: first_contract_resolution_status
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_resolution_status") }}
+
+      - name: is_resolved
+        description: |
+          {{ doc("eor_overlapping_contracts__is_resolved") }}
+
+      - name: is_termination_in_progress_or_completed
+        description: |
+          {{ doc("eor_overlapping_contracts__is_termination_in_progress_or_completed") }}
+
+      - name: is_true_overlap
+        description: |
+          {{ doc("eor_overlapping_contracts__is_true_overlap") }}
+
+      - name: second_contract_resolution_status
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_resolution_status") }}
+
+      - name: first_contract_end_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_end_at") }}
+
+      - name: first_contract_in_progress_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_in_progress_at") }}
+
+      - name: first_contract_out_of_progress_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_out_of_progress_at") }}
+
+      - name: first_contract_start_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_start_at") }}
+
+      - name: first_contract_termination_requested_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_termination_requested_at") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("eor_overlapping_contracts__resolved_at") }}
+
+      - name: second_contract_end_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_end_at") }}
+
+      - name: second_contract_in_progress_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_in_progress_at") }}
+
+      - name: second_contract_out_of_progress_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_out_of_progress_at") }}
+
+      - name: second_contract_start_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_start_at") }}
+
+      - name: second_contract_termination_requested_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_termination_requested_at") }}
+
+      - name: soonest_contract_end_at
+        description: |
+          {{ doc("eor_overlapping_contracts__soonest_contract_end_at") }}
+
+      - name: soonest_termination_requested_at
+        description: |
+          {{ doc("eor_overlapping_contracts__soonest_termination_requested_at") }}
+
+      - name: first_contract_current_status
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_current_status") }}
+
+      - name: second_contract_current_status
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_current_status") }}
+
+      - name: is_proactive_alert
+        description: |
+          {{ doc("eor_overlapping_contracts__is_proactive_alert") }}
+
+      - name: is_risk_alert
+        description: |
+          {{ doc("eor_overlapping_contracts__is_risk_alert") }}
+
+      - name: first_contract_onboarding_start_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_onboarding_start_at") }}
+
+      - name: second_contract_onboarding_start_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_onboarding_start_at") }}
+
+      - name: first_contract_sow_signed_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_sow_signed_at") }}
+
+      - name: second_contract_sow_signed_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_sow_signed_at") }}
+
+      - name: first_contract_countersigned_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_countersigned_at") }}
+
+      - name: second_contract_countersigned_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_countersigned_at") }}

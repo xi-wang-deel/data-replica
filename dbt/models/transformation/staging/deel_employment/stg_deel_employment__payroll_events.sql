@@ -23,6 +23,7 @@ with final as (
         state,
         action_state,
         type as payroll_event_type,
+        payment_method as payroll_payment_method,
 
         -- Numerics
         current_version as payroll_current_version,
@@ -38,8 +39,7 @@ with final as (
         -- Timestamps
         "LOCK" as cycle_lock_at,
         created_at,
-        updated_at,
-        _fivetran_synced
+        updated_at
 
         -- Semi-structured data
 

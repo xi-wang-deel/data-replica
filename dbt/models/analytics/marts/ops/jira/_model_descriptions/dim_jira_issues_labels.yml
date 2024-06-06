@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: dim_jira_issues_labels
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      DEV Owner: N/A
+
+      Model Description: The "Dim Jira Issues labels" table is like a neat list that keeps track of labels assigned to different tasks or issues in Jira. Imagine it as a table where each row represents a specific label attached to a Jira issue. This helps you see, at a glance, how many times a particular label has been used across all your tasks. In simpler terms, it's a way to organize and count labels to understand which issues or tasks are associated with certain keywords or themes. This makes it easy to measure the performance or progress of specific topics or tasks by looking at the number of times their corresponding labels appear in the table. It's like a quick summary to see what's going on with different aspects of your Jira issues. Labels in Jira are tags or keywords that you can add to issues to show whether they possess certain characteristics.
+
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("jira_deel_issue__id") }}
+        tests:
+          - not_null
+
+      - name: label_value
+        description: |
+          {{ doc("dim_jira_issue_labels__label_value") }}

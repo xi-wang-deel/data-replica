@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: payment_requests_joined
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-In
+
+      This model joins payment requests and bts payment requests.
+
+    columns:
+      - name: request_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__external_id") }}
+
+      - name: bts_request_id
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_request_id") }}
+
+      - name: uuid
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__uuid") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__employment_country") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__product") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__status") }}
+
+      - name: bts_currency
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_currency") }}
+
+      - name: bts_purpose
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_purpose") }}
+
+      - name: bts_status
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_status") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__amount") }}
+
+      - name: bts_amount
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_amount") }}
+
+      - name: request_created_at
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_created_at") }}
+
+      - name: request_updated_at
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__request_updated_at") }}
+
+      - name: bts_request_created_at
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_request_created_at") }}
+
+      - name: bts_request_updated_at
+        description: |
+          {{ doc("stg_deel_bts__payment_requests__bts_request_updated_at") }}

@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: airflow_runs_daily
+    description: |
+      Data Owner: Analytics Engineering Team
+              
+      Model Description: This model aggregates our airflow run data to show counts by DAG by day. For each day we will provide the summary report for DAG runs and their performance.
+    columns:
+      - name: unique_key
+        description: ""
+        test:
+          - unique
+          - not_null

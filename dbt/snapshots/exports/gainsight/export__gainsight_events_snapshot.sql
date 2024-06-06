@@ -98,7 +98,7 @@
             eor.start_date,
             eor.quote_requested_at,
             eor.quote_responded_at,
-            fc.contractor_signed_at,
+            fc.worker_signed_at as contractor_signed_at,
             eor.first_deposit_paid_at
         from
             {{ ref('fact_eor_contracts') }} as eor
@@ -118,8 +118,8 @@
             fc.contract_oid,
             fc.contract_type,
             eor.employment_country,
-            datediff('days', eor.start_date, fc.contractor_signed_at) as days_to_start,
-            fc.contractor_signed_at
+            datediff('days', eor.start_date, fc.worker_signed_at) as days_to_start,
+            fc.worker_signed_at as contractor_signed_at
         from
             {{ ref('fact_eor_contracts') }} as eor
             inner join {{ ref('int_contracts') }} as fc
@@ -229,6 +229,41 @@
             and integration_deleted_at is null
 
     ),
+
+    gp_document_download as (
+        select
+            organization_id,
+            profile_id,
+            (profile_id || replace(event_at::date,'-'))::int as tech_id,
+            event_at::date as event_date,
+            count(*) as num_of_downloads,
+            max(event_at::timestamp_tz) as timestamp
+        from {{ ref('int_amplitude_events') }}
+        where 
+            lower(event_type) in ('gp payment - download', 'gp reports - download', 'gp payroll - download report')
+            and is_deel_internal = false
+            and event_at::date < current_date -- look into complete days
+        group by all
+
+    ),
+
+    gp_pending_deactivation as (
+        select
+            organization_id,
+            (organization_id || replace(gp_hard_churn_date,'-'))::int as tech_id,
+            gp_hard_churn_date,
+            payroll_legal_entity_id,
+            legal_entity_name,
+            is_gp_hard_churn,
+            is_payroll_entity_setting_active
+        from {{ ref('dim_gp_entities') }}
+        where
+            is_gp_hard_churn = true -- GP entity that hasn't approved their payroll for two consecutive months or is deactivated
+            and is_payroll_entity_setting_active = true -- GP entity not deactivated
+            and organization_id not in (64628, 66092, 61108)
+            and has_embedded_payroll_enabled = false
+            and is_soft_gp_enabled = false
+    ),
     -----------------------
     -----------------------
 
@@ -241,6 +276,7 @@
             it.organization_id,
             it.profile_id,
             it.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Date Requested', it.created_at::date,
@@ -263,6 +299,7 @@
             it.organization_id,
             it.profile_id,
             it.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Date Requested', it.created_at::date,
@@ -285,6 +322,7 @@
             it.organization_id,
             it.profile_id,
             it.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Date Requested', it.created_at::date,
@@ -307,6 +345,7 @@
             it.organization_id,
             it.profile_id,
             it.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Date Requested', it.created_at::date,
@@ -329,6 +368,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -350,6 +390,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -371,6 +412,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -391,6 +433,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -411,6 +454,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -431,6 +475,7 @@
             ea.organization_id,
             ea.client_profile_id as profile_id,
             ea.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
             object_construct(
                 'Document Type', ea.document_type,
@@ -452,6 +497,7 @@
             ea.organization_id,
             ea.client_profile_id as profile_id,
             ea.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
             object_construct(
                 'Document Type', ea.document_type,
@@ -473,6 +519,7 @@
             ea.organization_id,
             ea.client_profile_id as profile_id,
             ea.tech_id,
+            NULL as events_count,
             'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
             object_construct(
                 'Document Type', ea.document_type,
@@ -495,6 +542,7 @@
             eq.organization_id,
             eq.client_profile_id as profile_id,
             eq.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
             object_construct(
                 'EOR Quote Requested', eq.quote_requested_at,
@@ -518,6 +566,7 @@
             eq.organization_id,
             eq.client_profile_id as profile_id,
             eq.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Client Profile ID', eq.client_profile_id,
@@ -538,6 +587,7 @@
             eq.organization_id,
             eq.client_profile_id as profile_id,
             eq.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Client Profile ID', eq.client_profile_id,
@@ -560,6 +610,7 @@
             eq.organization_id,
             eq.client_profile_id as profile_id,
             eq.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Client Profile ID', eq.client_profile_id,
@@ -583,6 +634,7 @@
             es.organization_id,
             es.client_profile_id as profile_id,
             es.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || es.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Employee Profile ID', es.profile_id,
@@ -603,6 +655,7 @@
             eag.organization_id,
             eag.client_profile_id as profile_id,
             eag.tech_id,
+            null as events_count,
             'https://admin.deel.network/contracts/' || eag.contract_oid || '/profile' as admin_link,
             object_construct(
                 'Employee Profile ID', eag.profile_id,
@@ -624,6 +677,7 @@
             ocr.organization_id,
             null as profile_id,
             ocr.tech_id,
+            null as events_count,
             'https://admin.deel.network/organizations/' || ocr.organization_id || '/overview' as admin_link,
             object_construct(
                 'Returning Month', ocr.analysed_month,
@@ -639,6 +693,7 @@
             organization_id,
             profile_id,
             tech_id,
+            null as events_count,
             'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
             object_construct(
                 'Integration Name', integration_name,
@@ -655,6 +710,7 @@
             organization_id,
             profile_id,
             tech_id,
+            null as events_count,
             'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
             object_construct(
                 'Integration Type', integration_type,
@@ -671,6 +727,7 @@
             organization_id,
             profile_id,
             tech_id,
+            null as events_count,
             'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
             object_construct(
                 'Integration Name', integration_name,
@@ -678,6 +735,40 @@
                 'Integration Creation Timestamp', integration_created_at
             ) as meta_data
         from sso_integration_pending
+
+        union all
+
+        select
+            'GP Entity Document Download' as event,
+            timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            num_of_downloads as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
+            object_construct(
+                'Event Date', event_date
+            ) as meta_data
+        from gp_document_download
+
+        union all
+
+        select
+            'GP Pending Deactivation' as event,
+            current_timestamp as timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
+            object_construct(
+                'Payroll Legal Entity Id', payroll_legal_entity_id,
+                'Legal Entity Name', legal_entity_name,
+                'Is GP Hard Churn', is_gp_hard_churn,
+                'Is Payroll Entity Setting Active', is_payroll_entity_setting_active,
+                'GP Hard Churn Date', gp_hard_churn_date
+            ) as meta_data
+        from gp_pending_deactivation
 
     )
 
@@ -689,6 +780,7 @@
         profile_id,
         tech_id,
         admin_link,
+        events_count,
         meta_data
     from final
 

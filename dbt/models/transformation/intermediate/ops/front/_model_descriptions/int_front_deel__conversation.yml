@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: int_front_deel__conversation
+    description: |
+      Data Owner: Javier Gamboa
+
+      OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
+
+      A conversation is a unique thread of messages. It can appear in one or more inboxes (eg: if you receive an email on contact@ where support@ is CC'd).Even if a conversation's messages has multiple recipients, the conversation resource will always have only one. The main recipient of a conversation can change over the time depending on each message received. It will generally be the sender of the last incoming message.
+      Front documentation link: https://dev.frontapp.com/reference/conversations
+
+    columns:
+      - name: conversation_id
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_id") }}
+        tests:
+          - not_null
+
+      - name: teammate_id
+        description: |
+          {{ doc("stg_front_deel_teammate__teammate_id") }}
+
+      - name: conversation_recipient
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_recipient") }}
+
+      - name: conversation_subject
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_subject") }}
+
+      - name: conversation_subject_type
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_subject_type") }}
+
+      - name: conversation_status
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_status") }}
+
+      - name: conversation_created_at
+        description: |
+          {{ doc("stg_front_deel_conversation__conversation_created_at") }}
+
+      - name: conversation_inbox_names
+        description: |
+          {{ doc("int_front_deel_conversation__conversation_inbox_names") }}
+
+      - name: conversation_inbox_sender_accounts
+        description: |
+          {{ doc("int_front_deel_conversation__conversation_inbox_sender_accounts") }}
+
+      - name: conversation_tag_names
+        description: |
+          {{ doc("int_front_deel_conversation__conversation_tag_names") }}
+
+      - name: inbox_type
+        description: |
+          {{ doc("stg_front_deel_inbox__inbox_type") }}

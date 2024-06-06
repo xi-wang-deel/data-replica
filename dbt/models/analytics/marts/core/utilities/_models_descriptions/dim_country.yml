@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: dim_country
+    description: |
+      Data Owner: Analytics Engineering Team
+      Slack Channel ID: C0514AZSN9Z
+
+      Mart table that reads from the countries.csv seed file with each country and corresponding information
+
+    columns:
+      - name: alpha_2
+        description: |
+          {{ doc("int_country__alpha_2") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: alpha_3
+        description: |
+          {{ doc("int_country__alpha_3") }}
+
+      - name: name
+        description: |
+          {{ doc("int_country__name") }}
+
+      - name: official_name
+        description: |
+          {{ doc("int_country__official_name") }}
+
+      - name: deel_region
+        description: |
+          {{ doc("int_country__deel_region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_country__sub_region") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_country__currency") }}
+
+      - name: currency_code
+        description: |
+          {{ doc("int_country__currency_code") }}
+
+      - name: is_european_union
+        description: |
+          {{ doc("int_country__is_european_union") }}
+
+      - name: region_tier
+        description: |
+          {{ doc("int_country__region_tier") }}

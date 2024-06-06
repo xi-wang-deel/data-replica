@@ -352,6 +352,7 @@ final as (
 
         -- EOR flags
         eors.is_internal,
+        eors.eor_name,
         eors.eor_type,
         case
             when eors.eor_type = 'deel' then 0
@@ -533,6 +534,7 @@ final as (
             else coalesce(ted.end_date, c.completed_at)
         end as salary_end_date,
         coalesce(ted.end_date, es.end_date) as contract_anticipated_or_realized_end_date,
+        c.data['invitationSentDate']::datetime as invitation_sent_at,
 
         -- SOW Data
         es.effective_date as sow_effective_date,
@@ -887,6 +889,7 @@ select
     status,
     currency,
     timezone,
+    eor_name,
     eor_type,
     eor_type_order,
     contract_admin_dash_link,

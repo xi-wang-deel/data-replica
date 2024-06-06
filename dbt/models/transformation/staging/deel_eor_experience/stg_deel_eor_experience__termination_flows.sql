@@ -21,6 +21,7 @@ with final as (
         old_termination_id,
         xstate_template_id,
         resignation_template_id,
+        trim(request_data['terminationImpactId'])::numeric as termination_impact_id,
 
         --strings
         prm_status,

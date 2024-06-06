@@ -11,7 +11,7 @@
 with date_base as ( -- import month values for date spine
     select distinct date_trunc(month, date) as date
     from {{ ref('dim_date') }}
-    where date between '2018-11-14' and current_date()
+    where date <= current_date()
 ),
 
 plugin_connections as ( -- getting plugin connection data, and filtering out inactive plugins
@@ -27,14 +27,15 @@ plugin_connections as ( -- getting plugin connection data, and filtering out ina
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['date_base.date', 'connections.organization_id']) }} as unique_key,
-        'benefits' as business_unit,
+        'hris_people_software' as business_unit,
+        'eng' as primary_product_code,
         date_base.date,
         coalesce(connections.organization_id::text, 'no_organization_attributed') as organization_id,
         count(distinct connections.plugin_installation_id) as engage_plugins_active
     from date_base
-        left join plugin_connections as connections
+        inner join plugin_connections as connections
             on date_base.date between connections.created_at and coalesce(connections.plugin_end_date, current_date)
-    {{ dbt_utils.group_by(4) }} --noqa
+    {{ dbt_utils.group_by(5) }} --noqa
 )
 
 select *

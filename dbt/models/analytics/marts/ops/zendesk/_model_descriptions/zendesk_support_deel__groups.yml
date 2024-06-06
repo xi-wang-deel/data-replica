@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__groups
+    description: "Group details from zendesk support"
+    columns:
+      - name: group_id
+        description: PK
+        tests:
+          - unique
+          - not_null
+      - name: name
+        description: Shows the group name
+      - name: updated_at
+        description: timestamp for last group update
+      - name: created_at
+        description: timestamp for group creation
+      - name: url
+        description: detail

@@ -70,6 +70,7 @@ final as (
         count_gp_entities_submission_milestone_overdue,
         count_gp_entities_approval_milestone_overdue,
         count_gp_entities_payment_receipt_milestone_overdue,
+        golden_deel_total_points,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,

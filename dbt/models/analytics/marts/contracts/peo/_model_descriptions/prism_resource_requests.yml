@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: prism_resource_requests
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+
+        Model Description: Table to store PEO prism resource requests. Each row represents a request for a resource (Position, Work Location) by a client.
+
+    columns:
+
+      - name: prism_resource_request_id
+        description: |
+          {{ doc("stg_deel_peo__prism_resource_requests__prism_resource_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: external_entity_id
+        description: |
+          {{ doc("stg_deel_peo__prism_resource_requests__external_entity_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_peo__prism_resource_requests__public_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_prism_resource_requests__contract_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_peo__prism_resource_requests__description") }}
+
+      - name: resource
+        description: |
+          {{ doc("stg_deel_peo__prism_resource_requests__resource") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_peo__prism_resource_requests__status") }}

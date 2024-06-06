@@ -1,0 +1,382 @@
+version: 2
+
+models:
+  - name: eor_termination_flows
+    description: |
+      Data Owner (Ops): Maciej Szturo
+
+      Data Owner (Product): Charlie Verrell
+
+      DEV Owner: EOR
+
+      This model is for surfacing the eor temrination data in analytics. This source is used to power the Looker analytics.
+
+    columns:
+      - name: termination_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_termination_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: requester_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_requester_id") }}
+
+      - name: ex_assignee_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_ex_assignee_id") }}
+
+      - name: desired_end_date
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_desired_end_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_end_date") }}
+
+      - name: final_invoice_type
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_final_invoice_type") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_cancelled_at") }}
+
+      - name: cancelled_by
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_cancelled_by") }}
+
+      - name: flows_prm_status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_prm_status") }}
+
+      - name: machine_instance
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_machine_instance") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_eor_contract_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_eor_contracts__contract_id") }}
+
+      - name: old_termination_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_old_termination_id") }}
+
+      - name: xstate_template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_xstate_template_id") }}
+
+      - name: resignation_template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_resignation_template_id") }}
+
+      - name: severance_state
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_severance_state") }}
+
+      - name: severance_amount
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_severance_amount") }}
+
+      - name: pto_state
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_pto_state") }}
+
+      - name: pto_amount
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_pto_amount") }}
+
+      - name: fee_state
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_legal_fee_state") }}
+
+      - name: fee_amount
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_legal_fee_amount") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_status") }}
+
+      - name: triggered_by
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_triggered_by") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_is_sensitive") }}
+
+      - name: is_addressable
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_is_addressable") }}
+
+      - name: request_step__time_off_used_in_days
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__time_off_used_in_days") }}
+
+      - name: ex_review_step__is_csm_input_required
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_ex_review_step__is_csm_input_required") }}
+
+      - name: ex_review_step__is_legal_input_required
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_ex_review_step__is_legal_input_required") }}
+
+      - name: documents_step__is_employee_informed
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_documents_step__is_employee_informed") }}
+
+      - name: request_step__time_off_used_in_days_by_year
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__time_off_used_in_days_by_year") }}
+
+      - name: csm_review_step__status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_csm_review_step__status") }}
+
+      - name: legal_review_step__status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_legal_review_step__status") }}
+
+      - name: deposit_refund_step__status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_deposit_refund_step__status") }}
+
+      - name: end_details_step__status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_end_details_step__status") }}
+
+      - name: documents_step__status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_documents_step__status") }}
+
+      - name: legal_review_step__severance_type
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_legal_review_step__severance_type") }}
+
+      - name: is_migrated
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_is_migrated") }}
+
+      - name: offboarding_payments_step__is_severance_confirmed
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_offboarding_payments_step__is_severance_confirmed") }}
+
+      - name: client_documents_sent_offline
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows__client_documents_sent_offline") }}
+
+      - name: employee_documents_sent_offline
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows__employee_documents_sent_offline") }}
+
+      - name: request_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__confirmed_at") }}
+
+      - name: ex_review_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_ex_review_step__confirmed_at") }}
+
+      - name: csm_review_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_csm_review_step__confirmed_at") }}
+
+      - name: legal_review_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_legal_review_step__confirmed_at") }}
+
+      - name: resignation_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_resignation_step__confirmed_at") }}
+
+      - name: end_details_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_end_details_step__confirmed_at") }}
+
+      - name: offboarding_payments_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_offboarding_payments_step__confirmed_at") }}
+
+      - name: documents_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_documents_step__confirmed_at") }}
+
+      - name: unenrollment_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_unenrollment_step__confirmed_at") }}
+
+      - name: off_cycle_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_off_cycle_step__confirmed_at") }}
+
+      - name: fee_and_adjustments_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_fee_and_adjustments_step__confirmed_at") }}
+
+      - name: deposit_refund_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_deposit_refund_step__confirmed_at") }}
+
+      - name: deposit_refund_step__sent_at
+        description: |
+          {{ doc("eor_termination_flows__deposit_refund_step__sent_at") }}
+
+      - name: request_step__reason
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason") }}
+
+      - name: request_step__additional_reason
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__additional_reason") }}
+
+      - name: request_step__reason_detail
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason_detail") }}
+
+      - name: request_step__severance_type
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__severance_type") }}
+
+      - name: request_step__severance_amount
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__severance_amount") }}
+
+      - name: ex_assignee_email
+        description: |
+          Email of EX assignee
+
+      - name: current_statuses_array
+        description: |
+          Array containing current statuses for termination record. Data derived from termination_flow_status table.
+
+      - name: active_termination_step
+        description: |
+          Steps in the termination process are consecutive, so only one at the time is active. This dimensions indicates which step is currently ongoing.
+
+          List of all steps:
+          - Cancelled
+          - Cancelled
+          - Request step
+          - EX review step
+          - CSM review step
+          - Legal review step
+          - Resignation step
+          - End details step
+          - Offboarding payments step
+          - Documents step
+          - Unenrollment step
+          - Off cycle step
+          - Fee and adjustments step
+          - Deposit refund step
+
+      - name: hrx_actionable_step
+        description: |
+          Dimension indicates what's the current actionable step by HRX team. If termination is not currently actionable by HRX team, value would be null.
+
+          List of all HRX actionable steps:
+          - AWAITING_EX_REVIEW
+          - AWAITING_EMPLOYEE_SIGNATURE
+          - CONFIRMED_EMPLOYEE_SIGNED
+          - AWAITING_CLIENT_EMPLOYEE_NOTIFICATION
+          - AWAITING_TERMINATION_DOCS_CONFIRMATION
+          - AWAITING_OFFBOARDING_PAYMENTS_CONFIRMATION
+          - AWAITING_END_DETAILS_CONFIRMATION
+          - AWAITING_UNENROLLMENT_CONFIRMATION
+
+      - name: last_confirmed_step
+        description: |
+          Dimension indicates what's the latest completed termination step.
+
+          List of all steps:
+          - Cancelled
+          - Cancelled
+          - Request step
+          - EX review step
+          - CSM review step
+          - Legal review step
+          - Resignation step
+          - End details step
+          - Offboarding payments step
+          - Documents step
+          - Unenrollment step
+          - Off cycle step
+          - Fee and adjustments step
+          - Deposit refund step
+
+      - name: last_step_confirmed_at
+        description: |
+          Dimension indicates what's the confirmed at timestamp of the latest completed termination step.
+
+      - name: request_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Request) and previous step.
+
+      - name: ex_review_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (EX Review) and previous step.
+
+      - name: csm_review_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (CSM Review) and previous step.
+
+      - name: legal_review_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Legal Review) and previous step.
+
+      - name: resignation_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Resignation) and previous step.
+
+      - name: end_details_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (End Details) and previous step.
+
+      - name: offboarding_payments_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Offboarding Payments) and previous step.
+
+      - name: documents_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Documents) and previous step.
+
+      - name: unenrollment_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Unenrollment) and previous step.
+
+      - name: offcycle_invoice_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Offcycle) and previous step.
+
+      - name: fee_and_adjustments_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Fee and adjustments) and previous step.
+
+      - name: deposit_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Deposit) and previous step.
+
+      - name: hours_from_request_to_unenrollment_confirmed
+        description: |
+          Duration to complete step in hours, calculated as the time from termination created date to unenrollment step confirmed at.
+
+      - name: employee_experience_processing_time_hours
+        description: |
+          Processing time in hours by HRX team. It includes steps: EX review, end details, offboarding payments, doucuments, unenrollment.
+
+      - name: employee_experience_processing_time_business_hours
+        description: |
+          Processing time in business hours by HRX team (excluding weekends). It includes steps: EX review, end details, offboarding payments, doucuments, unenrollment.
+
+      - name: active_step_documents_duration_business_days
+        description: |
+          Processing time in business days (excluding weekends) of Documents step, only when currently active. When completed then null.

@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: fact_last_treasury_balance_per_day
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Table to see the historical balance per account on every calendar day. Table links many-to-many days and balances and therefore has no primary key.
+
+    columns:
+      - name: date
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__date") }}
+        tests:
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__created_at") }}
+        tests:
+          - not_null
+
+      - name: balance_id
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__balance_id") }}
+        tests:
+          - not_null
+
+      - name: creator_type
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__creator_type") }}
+        tests:
+          - accepted_values:
+              values: ["Admin", "System"]
+
+      - name: financial_account_key
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__financial_account_key") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__financial_account_id") }}
+
+      - name: balance
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__balance") }}
+        tests:
+          - not_null
+
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__provider") }}
+
+      - name: name
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__name") }}
+
+      - name: currency
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__currency") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: usd_balance
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__usd_balance") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__fx_rate") }}
+
+      - name: balance_monthly_phase
+        description: |
+          {{ doc("treasury_fact_last_treasury_balance_per_day__balance_monthly_phase") }}
+        tests:
+          - accepted_values:
+              values: ["First", "Last", "null"]

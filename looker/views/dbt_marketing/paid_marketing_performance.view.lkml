@@ -51,8 +51,8 @@ view: paid_marketing_performance {
   dimension: utm_product_combo {
     label: "UTM Product Combo"
     type: string
-    description: "UTM campaign name and UTM ad/content name product combo. It uses product info from ad/content name if possible. If not, it uses product info from campaign name. Else general"
-    sql: case when ${utm_ad_product_category} != 'general' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
+    description: "UTM campaign name and UTM ad/content name product combo. It uses product info from ad/content name if possible. If not, it uses product info from campaign name. Else 'General / Other'"
+    sql: case when ${utm_ad_product_category} != 'General / Other' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
   }
 
 #marketing_contents{
@@ -107,15 +107,15 @@ view: paid_marketing_performance {
   dimension: utm_ad_product_category {
     view_label: "Marketing Contents"
     label: "Ad/Content Name: Product"
+    description: "Product category extracted from the ad-name (utm_content)."
     type: string
-    sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'mobility'
-          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'ic'
-            when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'eor'
-              when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'hris'
-                when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'peo / usp'
-              when lower(replace(${utm_content},'_','-')) like any ('%compliance%','%legal%','%-lc-%','%lc-rtgall%') then 'compliance'
-            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'gp'
-          else 'general' end;;
+    sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'MOB'
+          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'IC / SHD'
+            when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'EOR'
+              when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'DHR'
+                when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'PEO / USP'
+            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'GP'
+          else 'General / Other' end;;
   }
 #}
 
@@ -739,6 +739,40 @@ view: paid_marketing_performance {
   }
 #}
 
+#qm{
+  measure: num_qualified_meetings {
+    hidden: yes
+    description: "Count of Qualified Meetings"
+    type: sum
+    sql: ${TABLE}."NUM_QUALIFIED_MEETING" ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_qualified_meetings_mtd {
+    hidden: yes
+    description: "Count of Qualified Meetings - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_QUALIFIED_MEETING" ;;
+    filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
+  }
+
+  measure: d_num_qualified_meetings {
+    label: "# QM"
+    type: number
+    group_label: "Conversions"
+    description: "Dynamic count of qualified meetings. This measure is updated by Metric Aggregation Level parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_qualified_meetings_mtd}
+      {% else %}
+        ${num_qualified_meetings}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+#}
+
 #sqo{
   measure: num_sales_qualified {
     hidden: yes
@@ -1183,6 +1217,22 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_sales_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: mql_to_qm {
+    label: "% MQL to QM"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_qualified_meetings} / nullif(${d_num_sales_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: qm_to_sqo {
+    label: "% QM to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_qualified_meetings}, 0) ;;
     value_format_name: percent_2
   }
 

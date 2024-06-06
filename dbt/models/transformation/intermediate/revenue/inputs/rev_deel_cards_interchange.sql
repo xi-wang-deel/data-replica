@@ -107,7 +107,7 @@ base as (
 
 /* Map to team_id */
 -- Card transactions map to the team_ids, but as a card has multiple transactions
--- those transactions may belong to different team. 
+-- those transactions may belong to different team.
 -- This menas that a card_id can have multiple teams.
 -- To account for it, the fee "amount" evenly distributed among those teams.
 

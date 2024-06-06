@@ -9,20 +9,25 @@
 
 select
     -- IDs
+    primary_key,
     invoice_summary_report_id,
     organization_id,
     team_ids,
 
     -- Strings
-    file_name,
     report_timezone,
 
     -- Numerics
     row_limit,
     num_results,
     num_rows,
-    query_offset,
-    num_invoices,
+    num_db_invoices,
+    num_report_invoices,
+    db_invoice_amount_total,
+    report_invoice_amount_total,
+    is_total_amount_equal,
+    is_amount_of_matched_equal,
+    num_report_parts,
 
     -- Booleans
     is_all_results_lt_eq_limit,
@@ -53,5 +58,7 @@ select
     input_invoice_statuses,
     input_contract_oids,
     input_contract_ids,
-    platform_invoice_ids
+    file_names,
+    invoices_exist_only_in_db,
+    invoices_exist_only_in_report
 from {{ ref('int_invoice_summary_reports') }}

@@ -1,0 +1,112 @@
+version: 2
+
+models:
+  - name: gainsight_call_to_action
+    description: |
+      Data Owner: CS Analytics Engineering      
+
+      This model contains the production ready data for Gainsight CTAs.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: cta_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__cta_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: sf_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_users__user_id") }}
+
+      - name: success_plan_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__success_plan_id") }}
+
+      - name: cta_reason
+        description: |
+          {{ doc("gainsight_call_to_action__cta_reason") }}
+
+      - name: cta_type
+        description: |
+          {{ doc("gainsight_call_to_action__cta_type") }}
+
+      - name: cta_priority
+        description: |
+          {{ doc("gainsight_call_to_action__cta_priority") }}
+
+      - name: cta_status
+        description: |
+          {{ doc("gainsight_call_to_action__cta_status") }}
+
+      - name: cta_url
+        description: |
+          {{ doc("gainsight_call_to_action__cta_gsid_url") }}
+
+      - name: age
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__age") }}
+
+      - name: comments
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__comments") }}
+
+      - name: cta_name
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__cta_name") }}
+
+      - name: is_closed
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__is_closed") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__is_overdue") }}
+
+      - name: is_open
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__is_open") }}
+
+      - name: is_due
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__is_due") }}
+
+      - name: is_created
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__is_created") }}
+
+      - name: over_due_type
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__over_due_type") }}
+
+      - name: closed_date
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__closed_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__created_date") }}
+
+      - name: days_past_due_date
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__days_past_due_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__due_date") }}
+
+      - name: original_due_date
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__original_due_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__updated_at") }}

@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__tickets_status_duration
+    description: "Tickets Status Duration table"
+    columns:
+      - name: ticket_id
+        description: PK
+        tests:
+          - unique
+          - not_null
+      - name: closed_status_duration_hours
+        description: Calculates how many hours the ticket was in "closed" status
+      - name: solved_status_duration_hours
+        description: Calculates how many hours the ticket was in "solved" status
+      - name: hold_status_duration_hours
+        description: Calculates how many hours the ticket was in "hold" status
+      - name: open_status_duration_hours
+        description: Calculates how many hours the ticket was in "open" status
+      - name: pending_status_duration_hours
+        description: Calculates how many hours the ticket was in "pending" status
+      - name: new_status_duration_hours
+        description: Calculates how many hours the ticket was in "new" status
+      - name: ex_closed_status_duration_hours
+        description: Calculates how many hours the ticket was in "closed" status for EX team
+      - name: ex_solved_status_duration_hours
+        description: Calculates how many hours the ticket was in "solved" status for EX team
+      - name: ex_hold_status_duration_hours
+        description: Calculates how many hours the ticket was in "hold" status for EX team
+      - name: ex_open_status_duration_hours
+        description: Calculates how many hours the ticket was in "open" status for EX team
+      - name: ex_pending_status_duration_hours
+        description: Calculates how many hours the ticket was in "pending" status for EX team
+      - name: ex_new_status_duration_hours
+        description: Calculates how many hours the ticket was in "new" status for EX team

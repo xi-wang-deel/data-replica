@@ -16,15 +16,23 @@ with final as (
         initiated_by_profile_id,
         contract_id,
         termination_letter_id,
+        termination_impact_id,
+        custom_termination_reason_id,
 
         -- Strings
         initiated_by_side,
         description,
+        eligible_for_rehire_reason,
+        application_type,
+        payment_strategy,
+
         -- Numerics
 
         -- Booleans
+        coalesce(eligible_for_rehire = 'YES', false) as is_eligible_for_rehire,
 
         -- Dates
+        completion_date,
 
         -- Timestamps
         created_at,

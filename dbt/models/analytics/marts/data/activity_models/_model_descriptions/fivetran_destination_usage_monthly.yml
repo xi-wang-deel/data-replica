@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: fivetran_destination_usage_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model will output usage metrics per month for our Fivetran connection. 
+      The granularity for this table is Fivetran destinations and month.
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

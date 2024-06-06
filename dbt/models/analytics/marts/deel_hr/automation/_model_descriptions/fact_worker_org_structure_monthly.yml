@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: fact_worker_org_structure_monthly
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table is used to understand the org structure of workers
+
+    columns:
+      - name: month
+        description: "Month of the data"
+        tests:
+          - unique
+          - not_null

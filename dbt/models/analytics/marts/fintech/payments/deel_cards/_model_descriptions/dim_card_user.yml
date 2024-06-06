@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: dim_card_user
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel Cards
+
+      Deel Card users
+
+    columns:
+      - name: card_user_id
+        description: |
+          {{ doc("stg_deel_cards__users__card_user_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contractor_id
+        description: |
+          {{ doc("stg_deel_cards__users__contractor_id") }}
+
+      - name: service_id
+        description: |
+          {{ doc("stg_deel_cards__users__service_id") }}
+
+      - name: billing_address_id
+        description: |
+          {{ doc("stg_deel_cards__users__billing_address_id") }}
+
+      - name: delivery_address_id
+        description: |
+          {{ doc("stg_deel_cards__users__delivery_address_id") }}
+
+      - name: customer_hash_id
+        description: |
+          {{ doc("stg_deel_cards__users__customer_hash_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_cards__users__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_cards__users__last_name") }}
+
+      - name: nationality
+        description: |
+          {{ doc("stg_deel_cards__users__nationality") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_cards__users__email") }}
+
+      - name: mobile
+        description: |
+          {{ doc("stg_deel_cards__users__mobile") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_cards__users__country_code") }}
+
+      - name: compliance_status
+        description: |
+          {{ doc("stg_deel_cards__users__compliance_status") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_cards__users__is_active") }}
+
+      - name: is_verified
+        description: |
+          {{ doc("stg_deel_cards__users__is_verified") }}
+
+      - name: date_of_birth
+        description: |
+          {{ doc("stg_deel_cards__users__date_of_birth") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cards__users__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cards__users__updated_at") }}

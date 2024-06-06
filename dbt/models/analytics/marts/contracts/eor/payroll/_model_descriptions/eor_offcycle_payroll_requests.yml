@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: eor_offcycle_payroll_requests
+    description: |
+      Data Owner: Yujun Liu, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+  
+      DEV Owner: Core Payroll
+  
+      TBD
+
+    columns:
+      - name: unique_key
+        description: "Unique key for each row, unique for each combination of one off payment id and payment request id"
+        tests:
+          - unique
+          - not_null

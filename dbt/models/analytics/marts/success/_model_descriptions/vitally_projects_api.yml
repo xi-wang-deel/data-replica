@@ -1,0 +1,141 @@
+version: 2
+
+models:
+  - name: vitally_projects_api
+    description: |
+      Data Owner: CS Analytics Engineering      
+
+      DEV Owner: N/A
+
+      This model is for presenting the vitally project data in the analytics database.
+
+    columns:
+      - name: project_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
+
+      - name: project_owner_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__owner_id") }}
+
+      - name: project_entity_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_entity_id") }}
+
+      - name: project_org_country_key
+        description: |
+          {{ doc("vitally_projects_api__project_org_country_key") }}
+
+      - name: project_category_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_category_id") }}
+
+      - name: project_status_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_status_id") }}
+
+      - name: project_vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_projects__vitally_link") }}
+
+      - name: project_owner_email
+        description: |
+          {{ doc("stg_vitally_deel_admins__email") }}
+
+      - name: project_name
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_name") }}
+
+      - name: project_status_name
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_status") }}
+
+      - name: project_category_name
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_category") }}
+
+      - name: project_country_name
+        description: |
+          {{ doc("stg_vitally_deel_projects__country") }}
+
+      - name: project_country_code
+        description: "Two digit code representing the country name of a given project."
+
+      - name: project_duration_in_days
+        description: |
+          {{ doc("stg_vitally_deel_projects__duration_in_days") }}
+
+      - name: project_days_to_go_live
+        description: |
+          {{ doc("vitally_projects_api__project_days_to_go_live") }}
+
+      - name: project_days_to_onboard
+        description: |
+          {{ doc("vitally_projects_api__project_days_to_onboard") }}
+
+      - name: project_months_since_pgl
+        description: |
+          {{ doc("vitally_projects_api__project_months_since_pgl") }}
+
+      - name: project_employees_onboarded
+        description: |
+          {{ doc("stg_vitally_deel_projects__employees_onboarded") }}
+
+      - name: project_target_start_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__target_start_date") }}
+
+      - name: project_actual_start_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__actual_start_date") }}
+
+      - name: project_actual_completion_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__actual_completion_date") }}
+
+      - name: project_target_completion_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__target_completion_date") }}
+
+      - name: project_planned_go_live_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__planned_go_live_date") }}
+
+      - name: project_actual_go_live_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__actual_go_live_date") }}
+
+      - name: is_project_planned_go_live_set
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_planned_go_live_set") }}
+
+      - name: is_project_completed
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_completed") }}
+
+      - name: is_project_actual_go_live_set
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_actual_go_live_set") }}
+
+      - name: is_project_actual_go_live_by_planned_go_live
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_actual_go_live_by_planned_go_live") }}
+
+      - name: is_project_abandoned
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_abandoned") }}
+
+      - name: is_project_active
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_active") }}
+
+      - name: project_created_at
+        description: |
+          {{ doc("stg_vitally_deel_projects__created_at") }}

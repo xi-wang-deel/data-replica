@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: int_compliance_documents
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering
+      Slack Channel ID: C053J8H89K2
+
+      Dev Owner: N/A
+
+      This table joins all contractor and contract document tables with the contract requirements table.
+
+    columns:
+      - name: file_id
+        description: |
+          {{ doc("int_compliance_documents__file_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: requirement_id
+        description: |
+          {{ doc("int_compliance_documents__requirement_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("int_compliance_documents__contractor_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_compliance_documents__contract_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_compliance_documents__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_compliance_documents__contract_type_main") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("int_compliance_documents__contract_type_group") }}
+
+      - name: file_created_at
+        description: |
+          {{ doc("int_compliance_documents__file_created_at") }}
+
+      - name: title
+        description: |
+          {{ doc("int_compliance_documents__title") }}
+
+      - name: is_optional
+        description: |
+          {{ doc("int_compliance_documents__is_optional") }}
+
+      - name: deel_fillable
+        description: |
+          {{ doc("int_compliance_documents__deel_fillable") }}
+
+      - name: deel_fillable_test_mode_enabled
+        description: |
+          {{ doc("int_compliance_documents__deel_fillable_test_mode_enabled") }}
+
+      - name: can_submit_on_platform
+        description: |
+          {{ doc("int_compliance_documents__can_submit_on_platform") }}
+
+      - name: is_submitted_on_platform
+        description: |
+          {{ doc("int_compliance_documents__is_submitted_on_platform") }}
+
+      - name: state
+        description: |
+          {{ doc("int_compliance_documents__state") }}
+
+      - name: country
+        description: |
+          {{ doc("int_compliance_documents__country") }}
+
+      - name: first_rejection_reason
+        description: |
+          {{ doc("int_compliance_documents__first_rejection_reason") }}
+
+      - name: first_rejection_reason_message
+        description: |
+          {{ doc("int_compliance_documents__first_rejection_reason_message") }}
+
+      - name: type
+        description: |
+          {{ doc("int_compliance_documents__type") }}

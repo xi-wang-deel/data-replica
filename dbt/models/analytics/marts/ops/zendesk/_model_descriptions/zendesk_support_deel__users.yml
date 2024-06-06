@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__users
+    description: "Users details from zendesk support"
+    columns:
+      - name: user_id
+        description: Primary Key
+        tests:
+          - unique
+          - not_null

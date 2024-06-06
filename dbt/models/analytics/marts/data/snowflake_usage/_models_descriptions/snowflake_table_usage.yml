@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: snowflake_table_usage
+    description: |
+      Data Owner: Analytics Engineering Team
+      Slack Channel ID: C0514AZSN9Z
+
+      Mart table containing Snowflake query history at granularity of table, user, and day.
+      Data available from 2023-11-22 onwards as this is when Looker query history is available. 
+      Further history without Looker data available upon request.
+      Do not configure a unique_key, in order to keep incremental strategy to append only. The key is dbt tested instead.
+
+    columns:
+      - name: unique_key
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
+
+      - name: query_id
+        description: |
+          {{ doc("snowflake_column_usage__query_id") }}
+
+      - name: user_name
+        description: |
+          {{ doc("snowflake_column_usage__user_name") }}
+
+      - name: user_name_raw
+        description: |
+          {{ doc("snowflake_column_usage__user_name_raw") }}
+
+      - name: user_email
+        description: |
+          {{ doc("snowflake_column_usage__user_email") }}
+
+      - name: query_start_time
+        description: |
+          {{ doc("snowflake_column_usage__query_start_time") }}
+
+      - name: reference
+        description: |
+          {{ doc("snowflake_column_usage__reference") }}
+
+      - name: db
+        description: |
+          {{ doc("snowflake_column_usage__db") }}
+
+      - name: table_schema
+        description: |
+          {{ doc("snowflake_column_usage__table_schema") }}
+
+      - name: table_name
+        description: |
+          {{ doc("snowflake_column_usage__table_name") }}
+
+      - name: column_name
+        description: |
+          {{ doc("snowflake_column_usage__column_name") }}
+
+      - name: is_looker_query
+        description: |
+          {{ doc("snowflake_column_usage__is_looker_query") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("snowflake_table_usage__is_sensitive") }}

@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_zavvy__companies
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This model is for staging the data from the zavvy_public.companies source
+
+    columns:
+      - name: company_id
+        description: |
+          {{ doc("stg_zavvy__companies__company_id") }}
+
+      - name: deel_organization_id
+        description: |
+          {{ doc("stg_zavvy__companies__deel_organization_id") }}
+
+      - name: auto_generated_default_tz_name
+        description: |
+          {{ doc("stg_zavvy__companies__auto_generated_default_tz_name") }}
+
+      - name: company_name
+        description: |
+          {{ doc("stg_zavvy__companies__company_name") }}
+
+      - name: deel_environment_slug
+        description: |
+          {{ doc("stg_zavvy__companies__deel_environment_slug") }}
+
+      - name: default_timezone_name
+        description: |
+          {{ doc("stg_zavvy__companies__default_timezone_name") }}
+
+      - name: preferred_locale
+        description: |
+          {{ doc("stg_zavvy__companies__preferred_locale") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_zavvy__companies__created_at") }}
+
+      - name: switch_to_company_users_by_company_index_at
+        description: |
+          {{ doc("stg_zavvy__companies__switch_to_company_users_by_company_index_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_zavvy__companies__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_zavvy__companies___fivetran_synced") }}

@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: saas_driver_tree
+    description: |
+      Owner: Piotr Rosiak
+
+      Dashboard: https://deel.cloud.looker.com/dashboards/498?Analysed+Month=2022-06
+
+      Description: SaaS is one of the most important revenue streams. Every month we get a lot of questions like:
+        - why saas revenue changed?
+        - why saas revenue is not aligned with contractors growth?
+      The goal of this dataset is to answer all these questions.
+      It works like a value driver tree, so takes the overal monthly change and then split into 3 levels (megative impact, positive impact, no change).
+    columns:
+      - name: mth_to_analyse
+        description: "Month selected for analysis - driver tree will compare values for that month VS previous month"
+
+      - name: level_1
+        description: |
+          3 possible values:
+          - 1) Negative
+          - 2) Positive
+          - 3) The same
+        tests:
+          - accepted_values:
+              values: ["1) Negative", "2) Positive", "3) The same"]
+
+      - name: level_2
+        description: |
+          Details of negative and positive changes. Can be for example:
+          - 1.1) No payment
+          - 1.2) Pricing down
+          - 2.1) New contracts
+          - 2.2) Pricing up
+          - 3) The same
+
+      - name: level_3
+        description: |
+          Further split of level 2 category: 1.1) No payment into the following buckets:
+          - 1.1.1) Contract ended
+          - 1.1.2) Contractor resigned
+          - 1.1.3) Client terminated a contract
+          - 1.1.4) No work submitted
+          - 1.1.5) Contract ended before start
+          - 1.1.6) Unknown
+
+      - name: count_number_of_contracts
+        description: "Number of contracts in a given bucket"
+
+      - name: prev_revenue
+        description: "Average revenue for a given bucket from the previous month - helps to understand all the pricing changes"
+
+      - name: revenue
+        description: "Average revenue for a given bucket in the current month"
+
+      - name: revenue_impact
+        description: "Total impact of a given bucket. Calculated as: (avg_revenue - avg_previous_revenue) * count_number_of_contracts)"
