@@ -39,8 +39,7 @@ view: attribution {
       group_label: "UTM Parameters"
       description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
       type: yesno
-      #sql: left(${utm_medium}, 4) = 'int-';;
-      sql:  ${utm_source_pl_group} = 'international';;
+      sql: left(${utm_medium}, 4) = 'int-';;
     }
 
     dimension: is_content_cost_reported_paid_medium_source {
