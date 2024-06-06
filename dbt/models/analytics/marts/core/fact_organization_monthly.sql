@@ -182,6 +182,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         rc.contracts_revenue_contributing,
 
         -- revenues, MRR, & ARR
+        rc.saas_revenue_usd,
         rc.revenue_usd,
         rc.mrr_usd,
         rc.arr_usd,

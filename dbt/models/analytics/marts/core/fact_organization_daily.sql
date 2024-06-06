@@ -181,6 +181,7 @@ final as ( -- join all activity tables to the data spine
         round(gmv.gmv_open_amount_usd, 2) as gmv_open_amount_usd,
 
         -- revenues, MRR, & ARR
+        rod.saas_revenue_usd,
         rod.revenue_usd,
         rod.mrr_usd,
         rod.arr_usd,
