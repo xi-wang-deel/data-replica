@@ -296,6 +296,43 @@ core_specialist_double_credit as ( -- Duplicates the records for the Speciliast 
     where product in ('GP', 'US_PAYROLL', 'PEO', 'ENGAGE')
 ),
 
+crediting_buckets as ( -- Defines the Crediting buckets for each organization
+    select
+        organization_id,
+        first_payment_or_deposit::date as bucket_start,
+        coalesce(
+            dateadd('day', -1, lag(first_payment_or_deposit::date) over (partition by organization_id order by paid_month desc)),
+            current_date
+        ) as bucket_end
+    from (
+        select
+            organization_id,
+            paid_month,
+            first_payment_or_deposit,
+            datediff(
+                'day',
+                lag(last_payment_or_deposit) over (partition by organization_id order by paid_month),
+                first_payment_or_deposit
+            ) as days_since_last_payment_or_deposit
+        from (
+            select
+                organization_id,
+                date_trunc('month', paid_at::date) as paid_month,
+                min(paid_at) as first_payment_or_deposit,
+                max(paid_at) as last_payment_or_deposit
+            from fact_invoices
+            where
+                type in ('PAYMENT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+                and paid_at is not null
+                and status != 'failed'
+            group by 1, 2
+        )
+        qualify
+            days_since_last_payment_or_deposit >= 180
+            or days_since_last_payment_or_deposit is null
+    )
+),
+
 original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owner assignment -- Ignores exceptions
     select
         row_number() over (order by dc.contract_created_at, dc.prepaid_billing_client_contract_id, dc.product, dc.crediting_owner_type) as id,
@@ -322,7 +359,8 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
         dc.product,
         dc.amount_source,
 
-        iff(dc.crediting_owner_type = 'CORE', do.first_payment_date_including_deposits, null) as crediting_window_start,
+        -- iff(dc.crediting_owner_type = 'CORE', do.first_payment_date_including_deposits, null) as crediting_window_start,
+        iff(dc.crediting_owner_type = 'CORE', cb.bucket_start, null) as crediting_window_start,
         case
             when dc.crediting_owner_type = 'SPECIALIST'
                 then null
@@ -387,6 +425,11 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
                 and od.partition_date = dc.first_payment_at::date
         left join salesforce_users as ua
             on ua.user_id = original_credited_owner_id
+        left join crediting_buckets as cb
+            on
+                dc.organization_id = cb.organization_id
+                and dc.first_payment_at::date >= cb.bucket_start
+                and dc.first_payment_at::date <= cb.bucket_end
 ),
 
 greatest_exception as ( -- Support CTE to deduplicate exception requests in case more than 1 for each org
