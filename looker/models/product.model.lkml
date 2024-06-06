@@ -99,6 +99,19 @@ explore: fact_webhook_subscriptions_daily {
   }
 }
 
+explore: webhooks  {
+  label: "Webhooks"
+  group_label: "Connectivity - API"
+  from: dim_webhooks
+  join: organization {
+    from: dim_organization
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${webhooks.organization_id}
+      and ${webhooks.is_webhook_enabled} ;;
+  }
+}
+
 explore: fact_api_requests {
   label: "API Activity"
   group_label: "Connectivity - API"
@@ -131,29 +144,6 @@ explore: fact_api_gmv {
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_api_gmv.organization_id};;
-  }
-}
-
-explore: data_access_tokens_compliance  {
-  label: "OAuth Usage"
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${data_access_tokens_compliance.organization_id} = ${dim_organization.organization_id} ;;
-  }
-
-  join: data_clients_compliance {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${data_access_tokens_compliance.client_id} = ${data_clients_compliance.client_id};;
-  }
-
-  join: webhooks {
-    type: left_outer
-    from: dim_webhooks
-    relationship: one_to_many
-    sql_on: ${dim_organization.organization_id} = ${webhooks.organization_id}
-        and ${webhooks.is_webhook_enabled} ;;
   }
 }
 
@@ -1280,6 +1270,7 @@ explore: contract_doc {
 explore: fact_deel_ai_users_activity {
     from: fact_deel_ai_users_activity
     label: "Deel AI Users Activity"
+    group_label: "Connectivity - Deel AI"
     view_label: "Deel AI Users Activity"
     always_filter: {filters:[user_category: "client"]}
 
@@ -1292,6 +1283,7 @@ explore: fact_deel_ai_users_activity {
 
 explore: fact_deel_ai_conversations {
   label: "Deel AI conversations"
+  group_label: "Connectivity - Deel AI"
   view_label: "Deel AI conversations"
   description: "This view shows all deel ai conversations of all user types. Use to analyse cost per query, feedback score, etc. We are not surfacing user info due to the potential in leaking deel internal conversations"
 
