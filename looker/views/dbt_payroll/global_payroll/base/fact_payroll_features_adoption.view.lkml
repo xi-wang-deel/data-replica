@@ -125,21 +125,21 @@ view: fact_payroll_features_adoption {
 #{
 
   measure: adoption_rate {
-    type: number
+    type: sum
     value_format: "0.0%"
-    sql: case when sum(${adoption_rate_denominator}) = 0 then 0 else sum(${adoption_rate_numerator}) / sum(${adoption_rate_denominator}) end ;;
+    sql: ${TABLE}."ADOPTION_RATE" ;;
   }
 
   measure: ar_numerator {
-    type: number
+    type: sum
     label: "Adoption Rate Numerator"
-    sql: sum(${TABLE}."ADOPTION_RATE_NUMERATOR") ;;
+    sql: ${TABLE}."ADOPTION_RATE_NUMERATOR" ;;
   }
 
   measure: ar_denominator {
-    type: number
+    type: sum
     label: "Adoption Rate Denominator"
-    sql: sum(${TABLE}."ADOPTION_RATE_DENOMINATOR") ;;
+    sql: ${TABLE}."ADOPTION_RATE_DENOMINATOR" ;;
   }
 
 #}
