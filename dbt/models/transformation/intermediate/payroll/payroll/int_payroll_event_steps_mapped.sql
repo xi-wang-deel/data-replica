@@ -79,7 +79,7 @@ payroll_mark_completed as (
         min(created_at) as first_payroll_mark_completed_at,
         max(created_at) as last_payroll_mark_completed_at
     from payroll_event_steps
-    where action in ('MARK_COMPLETED', 'COMPLETE_REPORT')
+    where action in ('MARK_COMPLETED')
     group by 1
 ),
 
