@@ -40,6 +40,10 @@ view: deel_mobility_cases {
     type: string
     sql: ${TABLE}.case_id ;;
     primary_key: yes
+    link: {
+      label: "Internal Website Link"
+      url: "https://admin.deel.network/mobility/case-management/cases/{{ value }}"
+    }
     description: "Unique ID for the record"
   }
 
