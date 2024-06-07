@@ -23,7 +23,7 @@ upsell_referrals as (
         pr.profile_id as details,
         sf.sf_account_id,
         a.slide_name as referral_name,
-        a.upsell_product as product,
+        coalesce(a.upsell_product, 'Core') as product,
         'Upsell' as referral_type,
         a.event_at,
         current_timestamp as updated_at
