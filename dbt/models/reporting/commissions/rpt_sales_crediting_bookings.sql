@@ -365,7 +365,7 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
             when dc.crediting_owner_type = 'SPECIALIST'
                 then null
             when ua.segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB')
-                then dateadd(day, 365, crediting_window_start)
+                then dateadd(day, 180, crediting_window_start)
             when ua.segment in ('MM', 'MM;SMB')
                 then dateadd(day, 120, crediting_window_start)
             when
