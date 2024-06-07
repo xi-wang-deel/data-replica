@@ -93,12 +93,11 @@ aggregated as ( -- Rollup subtotals on the final grain dims to get number of sal
             on
                 udr.user_id = ua.activity_owner_id
                 and udr.headcount_month = ua.activity_month
-    group by rollup (1, 2, 3, 4)
+    group by cube (1, 2, 3, 4)
 ),
 
-final as ( -- Fill out nulls for rollup rows
+coalesced_rollups as ( -- Fill out nulls for rollup rows
     select
-        {{ dbt_utils.generate_surrogate_key(['headcount_month', 'region', 'sub_region', 'segment']) }} as unique_key,
         headcount_month,
         coalesce(region, 'all_regions') as region,
         coalesce(sub_region, 'all_sub_regions') as sub_region,
@@ -112,6 +111,14 @@ final as ( -- Fill out nulls for rollup rows
         gwc_ramped,
         sdr_ramped
     from aggregated
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['headcount_month', 'region', 'sub_region', 'segment', 'business_unit',
+            'primary_product_code']) }} as unique_key,
+        *
+    from coalesced_rollups
 )
 
 select * from final

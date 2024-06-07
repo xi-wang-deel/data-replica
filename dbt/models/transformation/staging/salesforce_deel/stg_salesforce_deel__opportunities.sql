@@ -59,6 +59,21 @@ with final as (
         what_are_their_main_challenges_c as main_challenge,
         qualifying_source_type_c as qualifying_source_type,
         qualifying_source_category_c as qualifying_source_category,
+        case
+            when qualifying_source_category_c in ('Inbound Marketing Direct', 'Inbound Product')
+                then 'Marketing'
+            when qualifying_source_category_c = 'Outbound AE'
+                then 'AE'
+            when
+                qualifying_source_category_c in (
+                    'Outbound SDR', 'Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo',
+                    'Inbound Partner Influenced'
+                )
+                then 'SDR'
+            when qualifying_source_category_c = 'Inbound Partner'
+                then 'Partner'
+            else 'Other'
+        end as qualifying_horseman,
         stage_of_opportunity_loss_c as loss_stage,
         missing_product_features_c as missing_product_features,
         missing_product_features_detail_c as missing_product_features_detail,

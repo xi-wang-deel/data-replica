@@ -9,7 +9,23 @@
   )
 }}
 
-with base_contracts as (
+with
+
+peo_clients as (
+
+    select
+        id,
+        client_name,
+        activated_at,
+        deactivated_at,
+        is_active,
+        deel_entity_id
+    from {{ ref('stg_deel_peo__peo_clients') }}
+    qualify row_number() over (partition by deel_entity_id order by updated_at desc) = 1
+
+),
+
+base_contracts as (
     select
         peo_contracts.id as peo_contract_id,
         peo_contracts.deel_contract_id,
@@ -83,7 +99,7 @@ with base_contracts as (
             on contract.contractor_profile_id = emp_profile.profile_id
         left join {{ ref('base_team') }} as b_team
             on contract.team_id = b_team.team_id
-        left join {{ ref('stg_deel_peo__peo_clients') }} as peo_clients
+        left join peo_clients
             on peo_clients.deel_entity_id = contract.client_legal_entity_id
 ),
 

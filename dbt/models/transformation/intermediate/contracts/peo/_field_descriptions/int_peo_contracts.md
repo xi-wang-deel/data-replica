@@ -145,3 +145,49 @@ Timestamp when the organization's first PEO contracted was created
 {% docs int_prism_resource_requests__contract_id %}
 Array containing contract ID's that applied for the resource
 {% enddocs %}
+
+# int_peo_user_events_pivoted
+
+{% docs int_peo_user_events_pivoted__unique_key %}
+Unique key for pivoted PEO user events, consisting of contract_id + resource_id.
+{% enddocs %}
+
+{% docs int_peo_user_events_pivoted__position_approved_timestamp %}
+Timestamp when position was approved
+{% enddocs %}
+
+{% docs int_peo_user_events_pivoted__position_requested_timestamp %}
+Timestamp when position was requested
+{% enddocs %}
+
+{% docs int_peo_user_events_pivoted__work_location_approved_timestamp %}
+Timestamp when work location was approved
+{% enddocs %}
+
+{% docs int_peo_user_events_pivoted__work_location_requested_timestamp %}
+Timestamp when work location was requested
+{% enddocs %}
+
+{% docs int_peo_user_events_pivoted__ru_started_timestamp %}
+Timestamp when RU (Risk Underwriting Questionnaire) was started
+{% enddocs %}
+
+{% docs int_peo_user_events_pivoted__ru_submitted_timestamp %}
+Timestamp when RU (Risk Underwriting Questionnaire) was submitted
+{% enddocs %}
+
+{% docs int_peo_user_events_pivoted__ghq_started_timestamp %}
+Timestamp when GHQ (Group Health Questionnaire) was started
+{% enddocs %}
+
+{% docs int_peo_user_events_pivoted__ghq_submitted_timestamp %}
+Timestamp when GHQ (Group Health Questionnaire) was submitted
+{% enddocs %}
+
+{% docs int_peo_user_events_pivoted__services_selected_timestamp %}
+Timestamp when services were selected
+{% enddocs %}
+
+{% docs int_peo_user_events_pivoted__entity_created_timestamp %}
+Timestamp when entity was created
+{% enddocs %}

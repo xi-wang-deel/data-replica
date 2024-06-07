@@ -176,7 +176,70 @@
             organization_id,
             total_points as golden_deel_total_points
         from {{ ref('int_golden_deel') }}
+    ),
 
+    nps_last_30_days as (
+        select
+            organization_id,
+            (count_if(lower(answer_label) = 'promoter')/count(*) - count_if(lower(answer_label) = 'detractor')/count(*))*100 as nps_score_last30d
+        from {{ ref('simplesat_hrx_nps_surveys') }}
+        where created::date >= current_date - interval '29 days'
+        group by 1
+    ),
+
+    csat_typeform as (
+        select 
+            organization_id,
+            lower(question_category) as question_category,
+            {{ calculate_csat_score('answer_value_numeric') }} as csat_score
+
+        from {{ ref('csat_typeform') }}
+        where 
+            submitted_at::date >= current_date - interval '29 days'
+            and lower(question_category) in ('csm rating', 'obm rating')
+        group by 1,2
+    ), 
+    
+    csat_obm_csm as(
+
+        select 
+            *
+        from csat_typeform
+        pivot(sum(csat_score) for question_category in ('csm rating', 'obm rating'))
+        as p (organization_id, csat_csm_score_last30d, csat_obm_score_last30d)
+    ),
+
+    csat_support as (
+        select
+            ticket_linked_organization_id as organization_id,
+            l1_csat_score,
+            l2_csat_score,
+            l1_csat_inserted_at,
+            l2_csat_inserted_at
+        from {{ ref('zendesk_support_deel__satisfaction_rating') }}
+        where ticket_linked_organization_id is not null
+    ),
+
+    csat_l1_support as (
+
+        select
+            organization_id,
+            {{ calculate_csat_score('l1_csat_score') }} as csat_l1_support_score_last30d
+        from csat_support
+        where l1_csat_score is not null
+        and l1_csat_inserted_at::date >= current_date() - interval '29 days'
+        group by 1
+    ), 
+    
+    csat_l2_support as (
+
+        select
+            organization_id,
+            {{ calculate_csat_score('l2_csat_score') }} as csat_l2_support_score_last30d
+        from csat_support
+        where l2_csat_score is not null
+        and l2_csat_inserted_at::date >= current_date() - interval '29 days'
+        group by 1
     ),
     -----------------------
     -----------------------
@@ -210,6 +273,11 @@
             o.count_gp_entities_approval_milestone_overdue,
             o.count_gp_entities_payment_receipt_milestone_overdue,
             gd.golden_deel_total_points,
+            nps.nps_score_last30d,
+            csat_oc.csat_obm_score_last30d,
+            csat_oc.csat_csm_score_last30d,
+            l1.csat_l1_support_score_last30d,
+            l2.csat_l2_support_score_last30d,
 
             -- Contracts
             o.count_total_contracts_active as count_contracts_active_total,
@@ -307,6 +375,14 @@
                 on o.organization_id = nws.organization_id
             left join golden_deel_points as gd
                 on o.organization_id = gd.organization_id
+            left join nps_last_30_days as nps
+                on o.organization_id = nps.organization_id
+            left join csat_obm_csm as csat_oc
+                on o.organization_id = csat_oc.organization_id
+            left join csat_l1_support as l1
+                on o.organization_id = l1.organization_id
+            left join csat_l2_support as l2
+                on o.organization_id = l2.organization_id
     )
 
     select *

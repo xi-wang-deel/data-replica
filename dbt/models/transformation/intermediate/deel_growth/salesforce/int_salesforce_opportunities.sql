@@ -131,6 +131,7 @@ final as (
         opportunities.main_challenge,
         opportunities.qualifying_source_type,
         opportunities.qualifying_source_category,
+        opportunities.qualifying_horseman,
         opportunities.loss_stage,
         opportunities.missing_product_features,
         opportunities.missing_product_features_detail,
