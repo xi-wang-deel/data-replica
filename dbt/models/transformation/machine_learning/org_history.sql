@@ -54,6 +54,29 @@ org_monthly_analysis as (
     group by 1, 2, 3, 4
 ),
 
+contracts_activity as (
+    select
+        contract_oid,
+        organization_id,
+        date_trunc('month', date) as analysed_month,
+        boolor_agg(is_contract_payable_current_month) as is_payable
+    from {{ ref('fact_contracts_activity') }}
+    group by 1, 2, 3
+),
+
+contracts_payable as (
+    select
+        contract_oid,
+        organization_id,
+        analysed_month,
+        coalesce(is_payable, false) as is_payable,
+        coalesce(
+            lag(is_payable, 1) over (partition by contract_oid order by analysed_month),
+            false
+        ) as is_payable_last_month
+    from contracts_activity
+),
+
 contracts as (
     -- Filter and lighter preprocess contracts as frequently used
     select
@@ -64,12 +87,9 @@ contracts as (
         c.contract_type_main,
         c.contract_type_group,
         c.created_at,
-        date(cad.activated_at) as activated_at,
-        coalesce(date(cad.deactivated_at), current_date()) as deactivated_at
-    from
-        {{ ref('int_contracts') }} as c
-        left join {{ ref('int_all_contracts_activation_dates') }} as cad
-            on c.contract_oid = cad.contract_oid
+        c.activated_at::date as activation_date,
+        c.deactivated_at::date as deactivation_date
+    from {{ ref('dim_contracts') }} as c
     where c.contract_id > 0
 ),
 
@@ -288,6 +308,14 @@ active_contracts_metrics as (
         oma.organization_id,
         oma.analysed_month,
         count(*) as total_contracts,
+        avg(datediff('day', oma.analysed_month, c.deactivation_date)) as avg_contract_days_to_deactivation,
+        max(datediff('day', oma.analysed_month, c.deactivation_date)) as max_contract_days_to_deactivation,
+        max(datediff('month', oma.analysed_month, c.activation_date)) as months_since_first_active_contract_activated,
+        min(datediff('month', oma.analysed_month, c.activation_date)) as months_since_last_active_contract_activated,
+        sum(iff(p.is_payable, 1, 0)) as active_payable_contracts,
+        sum(iff(p.is_payable, 0, 1)) as active_non_payable_contracts,
+        sum(iff(p.is_payable_last_month, 1, 0)) as active_payable_last_month_contracts,
+        sum(iff(p.is_payable_last_month, 0, 1)) as active_non_payable_last_month_contracts,
         sum(iff(c.contract_type_main = 'ic', 1, 0)) as active_ic_contracts,
         sum(iff(c.contract_type_main = 'eor', 1, 0)) as active_eor_contracts,
         sum(iff(c.contract_type_main = 'gp', 1, 0)) as active_gp_contracts,
@@ -304,7 +332,11 @@ active_contracts_metrics as (
         left join contracts as c
             on
                 oma.organization_id = c.organization_id
-                and oma.analysed_month between c.activated_at and c.deactivated_at
+                and oma.analysed_month between c.activation_date and coalesce(c.deactivation_date, current_date())
+        left join contracts_payable as p
+            on
+                oma.organization_id = p.organization_id
+                and oma.analysed_month = p.analysed_month
     where c.created_at < oma.analysed_month
     group by 1, 2
 ),
@@ -875,11 +907,12 @@ final as (
         coalesce(org.name, '') as org_name,
         coalesce(org.domain, '') as org_domain,
         coalesce(org.type, '') as org_type,
-        coalesce(sfacc.company_size_segment, '') as org_size_segment,
-        coalesce(sfacc.industry, '') as org_industry,
-        coalesce(sfacc.billing_country_code, '') as billing_country_code,
-        coalesce(sfacc.specialities, '') as org_specialties,
-        iff(sfacc.account_id is null, 0, 1) as has_sf_data,
+        coalesce(org.company_size_segment, '') as org_size_segment,
+        coalesce(org.industry, '') as org_industry,
+        coalesce(org.billing_country_code, '') as billing_country_code,
+        coalesce(datediff('month', org.first_payment_date, oma.analysed_month), 0) as months_since_first_payment,
+        coalesce(datediff('month', org.created_date, oma.analysed_month), 0) as months_since_creation,
+        1 as has_sf_data,
         coalesce(le.country_code, '') as country_code,
         coalesce(le.total_entities, 0) as total_entities,
         coalesce(le.total_company_entities, 0) as total_company_entities,
@@ -912,6 +945,14 @@ final as (
         coalesce(revm.total_saas_rev_usd_12_months, 0) as total_saas_rev_usd_12_months,
         -- Active contracts
         coalesce(acm.total_contracts, 0) as total_contracts,
+        coalesce(acm.avg_contract_days_to_deactivation, 30) as avg_contract_days_to_deactivation,
+        coalesce(acm.max_contract_days_to_deactivation, 30) as max_contract_days_to_deactivation,
+        coalesce(acm.months_since_first_active_contract_activated, 0) as months_since_first_active_contract_activated,
+        coalesce(acm.months_since_last_active_contract_activated, 0) as months_since_last_active_contract_activated,
+        coalesce(acm.active_payable_contracts, 0) as active_payable_contracts,
+        coalesce(acm.active_non_payable_contracts, 0) as active_non_payable_contracts,
+        coalesce(acm.active_payable_last_month_contracts, 0) as active_payable_last_month_contracts,
+        coalesce(acm.active_non_payable_last_month_contracts, 0) as active_non_payable_last_month_contracts,
         coalesce(acm.active_ic_contracts, 0) as active_ic_contracts,
         coalesce(acm.active_eor_contracts, 0) as active_eor_contracts,
         coalesce(acm.active_gp_contracts, 0) as active_gp_contracts,
@@ -1055,8 +1096,6 @@ final as (
                 and oma_prev.analysed_month = oma.analysed_month - interval '1 month'
         left join {{ ref('dim_organization') }} as org
             on oma.organization_id = org.organization_id
-        left join {{ ref('active_salesforce_accounts') }} as sfacc
-            on org.account_id = sfacc.account_id
         left join legal_entities as le
             on
                 oma.organization_id = le.organization_id
