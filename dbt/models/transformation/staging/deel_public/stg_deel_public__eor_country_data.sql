@@ -48,6 +48,10 @@ with final as (
         is_foreign_currency_allowed,
         foreign_currency_management_fee_usd,
         is_foreign_currency_management_fee_required,
+        case
+            when incentive_plan = 'ALLOWED' then true
+            when incentive_plan = 'NOT_ALLOWED' then false
+        end as is_incentive_plan_allowed,
         created_at,
         updated_at,
         deleted_at,

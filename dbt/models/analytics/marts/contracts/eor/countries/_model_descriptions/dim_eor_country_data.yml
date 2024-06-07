@@ -75,3 +75,7 @@ models:
 
       - name: updated_at
         description: "Timestamp of last record update."
+
+      - name: is_incentive_plan_allowed
+        description: |
+          {{ doc("stg_deel_public__eor_country_data__is_incentive_plan_allowed") }}

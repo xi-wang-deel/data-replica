@@ -36,3 +36,7 @@ models:
       - name: is_ea_wet_ink_signature_required
         description: |
           {{ doc("stg_deel_public__eor_country_data__is_ea_wet_ink_signature_required") }}
+
+      - name: is_incentive_plan_allowed
+        description: |
+          {{ doc("stg_deel_public__eor_country_data__is_incentive_plan_allowed") }}
