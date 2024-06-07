@@ -3,15 +3,80 @@ version: 2
 models:
   - name: int_payroll_event_steps_mapped
     description: |
-      Data Owner: Joao Ducatti, Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll
       Slack Channel ID: C05BGTUMZ9Q
+      Dev Owner: None
 
-      DEV Owner: GP
-
-      This model is for storing transformed payroll event steps data that's on payroll event level and dimensionalizes steps mapped to payroll calendar.
+      Intermediate model aggregating main first and last payroll events steps per payroll cycle
 
     columns:
       - name: payroll_event_id
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__payroll_event_id") }}
         tests:
           - not_null
           - unique
+
+      - name: first_payroll_approved_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__first_payroll_approved_at") }}
+
+      - name: first_payroll_mark_completed_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__first_payroll_mark_completed_at") }}
+
+      - name: first_payroll_mark_paid_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__first_payroll_mark_paid_at") }}
+
+      - name: first_payroll_prm_uploaded_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__first_payroll_prm_uploaded_at") }}
+
+      - name: first_payroll_published_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__first_payroll_published_at") }}
+
+      - name: first_payroll_rejected_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__first_payroll_rejected_at") }}
+
+      - name: first_payroll_reverted_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__first_payroll_reverted_at") }}
+
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__first_payroll_submitted_at") }}
+
+      - name: last_payroll_approved_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__last_payroll_approved_at") }}
+
+      - name: last_payroll_mark_completed_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__last_payroll_mark_completed_at") }}
+
+      - name: last_payroll_mark_paid_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__last_payroll_mark_paid_at") }}
+
+      - name: last_payroll_prm_uploaded_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__last_payroll_prm_uploaded_at") }}
+
+      - name: last_payroll_published_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__last_payroll_published_at") }}
+
+      - name: last_payroll_rejected_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__last_payroll_rejected_at") }}
+
+      - name: last_payroll_reverted_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__last_payroll_reverted_at") }}
+
+      - name: last_payroll_submitted_at
+        description: |
+          {{ doc("int_payroll_event_steps_mapped__last_payroll_submitted_at") }}

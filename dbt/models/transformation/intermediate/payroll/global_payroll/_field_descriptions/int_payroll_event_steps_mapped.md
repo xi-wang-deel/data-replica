@@ -1,35 +1,73 @@
-
-
 # int_payroll_event_steps_mapped
 
-{% docs int_payroll_event_first_payroll_submitted_at %}
-First date the client submitted the payroll report
+{% docs int_payroll_event_steps_mapped__payroll_event_id %}
+Primary key. Reference to payroll cycle
 {% enddocs %}
 
-{% docs int_payroll_event_last_payroll_submitted_at %}
-Last date the client submitted the payroll report
+{% docs int_payroll_event_steps_mapped__first_payroll_approved_at %}
+First date on which the payroll documents were approved by the client
 {% enddocs %}
 
-{% docs int_payroll_event_first_payroll_prm_uploaded_at %}
-First date the PRM uploaded G2N and Payslips files. For offcyles and parallel events the payslips file is not mandatory
+{% docs int_payroll_event_steps_mapped__last_payroll_approved_at %}
+Last date on which the payroll documents were approved by the client
 {% enddocs %}
 
-{% docs int_payroll_event_last_payroll_prm_uploaded_at %}
-Last date the PRM uploaded G2N and Payslips files. For offcyles and parallel events the payslips file is not mandatory
+{% docs int_payroll_event_steps_mapped__first_payroll_mark_completed_at %}
+First date on which the payroll cycle has been marked as completed. 
+MARK COMPLETED action is an “automatic” action taken by the system and occurs when the system confirms that payslips have been published and payments to employees have been made (the client has marked paid or, if paying with deel, the client has funded Deel).
+It can be reverted
 {% enddocs %}
 
-{% docs int_payroll_event_first_payroll_published_at %}
-First date the PRM published the payroll package on GP Cycle View
+{% docs int_payroll_event_steps_mapped__last_payroll_mark_completed_at %}
+Last date on which the payroll cycle has been marked as completed. 
+MARK COMPLETED action is an “automatic” action taken by the system and occurs when the system confirms that payslips have been published and payments to employees have been made (the client has marked paid or, if paying with deel, the client has funded Deel).
+It can be reverted
 {% enddocs %}
 
-{% docs int_payroll_event_last_payroll_published_at %}
-Last date the PRM  published the payroll package on GP Cycle View
+{% docs int_payroll_event_steps_mapped__first_payroll_mark_paid_at %}
+First date on which the payroll cycle has been marked as paid by the client when client pays the employees
 {% enddocs %}
 
-{% docs int_payroll_event_first_payroll_approved_at %}
-First date the client approved the payroll event
+{% docs int_payroll_event_steps_mapped__last_payroll_mark_paid_at %}
+Last date on which the payroll cycle has been marked as paid by the client when client pays the employees
 {% enddocs %}
 
-{% docs int_payroll_event_last_payroll_approved_at %}
-Last date the client approved the payroll event
+{% docs int_payroll_event_steps_mapped__first_payroll_prm_uploaded_at %}
+First date on which the payroll documents has been uploaded by PRM for client approval
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__last_payroll_prm_uploaded_at %}
+Last date on which the payroll documents has been uploaded by PRM for client approval
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__first_payroll_published_at %}
+First date on which the payroll documents has been published by PRM for client approval
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__last_payroll_published_at %}
+Last date on which the payroll documents has been published by PRM for client approval
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__first_payroll_reverted_at %}
+First reverted action in the payroll cycle. Any step can be reverted, including after the cycle is marked as complete
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__last_payroll_reverted_at %}
+Last reverted action in the payroll cycle. Any step can be reverted, including after the cycle is marked as complete
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__first_payroll_submitted_at %}
+First date on which the payroll report was submitted
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__last_payroll_submitted_at %}
+Last date on which the payroll report was submitted
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__last_payroll_rejected_at %}
+Last document rejection in the payroll cycle
+{% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__first_payroll_rejected_at %}
+First document rejection in the payroll cycle
 {% enddocs %}
