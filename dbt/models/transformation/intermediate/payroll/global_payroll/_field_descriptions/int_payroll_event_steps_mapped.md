@@ -5,11 +5,15 @@ Primary key. Reference to payroll cycle
 {% enddocs %}
 
 {% docs int_payroll_event_steps_mapped__first_payroll_approved_at %}
-First date on which the payroll documents were approved by the client
+First date on which the payroll documents were approved by the client.
+After April-2024, the action to approve the documents is CLIENT_APPROVE.
+Before April-2024, the action were SELF_PAYMENT and DEEL_PAYMENT
 {% enddocs %}
 
 {% docs int_payroll_event_steps_mapped__last_payroll_approved_at %}
-Last date on which the payroll documents were approved by the client
+Last date on which the payroll documents were approved by the client.
+After April-2024, the action to approve the documents is CLIENT_APPROVE.
+Before April-2024, the action were SELF_PAYMENT and DEEL_PAYMENT
 {% enddocs %}
 
 {% docs int_payroll_event_steps_mapped__first_payroll_mark_completed_at %}
@@ -41,11 +45,15 @@ Last date on which the payroll documents has been uploaded by PRM for client app
 {% enddocs %}
 
 {% docs int_payroll_event_steps_mapped__first_payroll_published_at %}
-First date on which the payroll documents has been published by PRM for client approval
+First date on which the payroll documents has been published by PRM for client approval.
+From April-2024, the actions to publish are PUBLISH_TO_CLIENT and PUBLISH_SKIP_APPROVAL_DEEL_PAYMENT, the last one only for embedded cycles. 
+Before April-2024, the actions were APPROVE for all cycle types
 {% enddocs %}
 
 {% docs int_payroll_event_steps_mapped__last_payroll_published_at %}
-Last date on which the payroll documents has been published by PRM for client approval
+Last date on which the payroll documents has been published by PRM for client approval.
+From April-2024, the actions to publish are PUBLISH_TO_CLIENT and PUBLISH_SKIP_APPROVAL_DEEL_PAYMENT, the last one only for embedded cycles. 
+Before April-2024, the actions were APPROVE for all cycle types
 {% enddocs %}
 
 {% docs int_payroll_event_steps_mapped__first_payroll_reverted_at %}
