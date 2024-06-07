@@ -93,7 +93,7 @@ aggregated as ( -- Rollup subtotals on the final grain dims to get number of sal
             on
                 udr.user_id = ua.activity_owner_id
                 and udr.headcount_month = ua.activity_month
-    group by rollup (1, 2, 3, 4)
+    group by cube (1, 2, 3, 4)
 ),
 
 final as ( -- Fill out nulls for rollup rows
