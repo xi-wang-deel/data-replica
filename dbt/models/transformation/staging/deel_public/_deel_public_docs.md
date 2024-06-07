@@ -1859,6 +1859,9 @@ Whether foreign currency fee is required
 Whether a wet ink signature is required on contracts in the country
 {% enddocs %}
 
+{% docs stg_deel_public__eor_country_data__is_incentive_plan_allowed %}
+Flag indicating whether or not incentive plan is allowed
+{% enddocs %}
 
 # stg_deel_public__employement_cost_countries
 

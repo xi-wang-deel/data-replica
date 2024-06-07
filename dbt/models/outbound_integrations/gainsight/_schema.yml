@@ -173,6 +173,26 @@ models:
         description: |
           {{ doc("int_golden_deel__total_points") }}
 
+      - name: nps_score_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__nps_score_last30d") }}
+
+      - name: csat_obm_score_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__csat_obm_score_last30d") }}
+
+      - name: csat_csm_score_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__csat_csm_score_last30d") }}
+
+      - name: csat_l1_support_score_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__csat_l1_support_score_last30d") }}
+
+      - name: csat_l2_support_score_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__csat_l2_support_score_last30d") }}
+
       - name: count_contracts_active_total
         description: |
           {{ doc("dim_organization__count_total_contracts_active") }}

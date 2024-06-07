@@ -1,25 +1,25 @@
--- data_access_tokens_compliance.sql
+-- data_clients_compliance.sql
 
 {{
   config(
     materialized = 'table',
-    unique_key = 'access_token_id',
+    unique_key = 'client_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 
 with final as (
     select
         -- IDs
-        access_token_id,
-        organization_id,
-        user_id,
-        profile_id,
         client_id,
+        organization_id,
+        consumer_id,
 
         -- Strings
+        name,
         status,
 
         -- Numerics
@@ -33,7 +33,7 @@ with final as (
         updated_at
 
         -- Semi-structured data
-    from {{ ref('stg_deel_oauth2__data_access_tokens_compliance') }}
+    from {{ ref('stg_deel_oauth2__data_clients_compliance') }}
 )
 
 select *

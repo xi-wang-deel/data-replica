@@ -60,6 +60,7 @@ with final as (
         is_fx_currency_allowed,
         is_ea_wet_ink_signature_required,
         same_month_payment,
+        is_incentive_plan_allowed,
 
         -- Timestamps
         created_at,
