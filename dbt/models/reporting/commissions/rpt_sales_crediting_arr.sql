@@ -746,6 +746,7 @@ crediting_buckets as ( -- Defines the Crediting buckets for each organization
                 type in ('PAYMENT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
                 and paid_at is not null
                 and status != 'failed'
+                and is_parent_invoice = false
             group by 1, 2
         )
         qualify
