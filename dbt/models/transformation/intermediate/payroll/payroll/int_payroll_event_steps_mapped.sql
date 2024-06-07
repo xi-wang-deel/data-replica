@@ -12,8 +12,8 @@
 with payroll_event_steps as (
     select pes.*
     from {{ ref('stg_deel_employment__payroll_event_steps') }} as pes
-        left join {{ ref('int_payroll_events') }} as pe
-            on pes.payroll_event_id = pe. payroll_event_id
+        left join {{ ref('int_payroll_events') }}
+            on pes.payroll_event_id = pe.payroll_event_id
     where experience_type in ('GP', 'PEO')
 ),
 
