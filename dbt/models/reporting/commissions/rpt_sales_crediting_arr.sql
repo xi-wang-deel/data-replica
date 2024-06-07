@@ -770,7 +770,7 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
         coalesce(cb.bucket_start, u.credit_at::date) as crediting_window_start,
         case
             when s.segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB')
-                then dateadd(day, 365, crediting_window_start)
+                then dateadd(day, 180, crediting_window_start)
             when s.segment in ('MM', 'MM;SMB')
                 then dateadd(day, 120, crediting_window_start)
             when
