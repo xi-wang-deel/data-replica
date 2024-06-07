@@ -7,7 +7,7 @@ models:
       Slack Channel ID: C05BGTUMZ9Q
       Dev Owner: None
 
-      Intermediate model aggregating main first and last payroll events steps per payroll cycle
+      Intermediate model aggregating main first and last payroll events steps per GP and PEO payroll cycle
 
     columns:
       - name: payroll_event_id
