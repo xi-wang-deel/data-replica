@@ -10,7 +10,7 @@
 }}
 
 with payment_transaction as (
-    select
+    select distinct
         invoice_id,
         payments_transaction_id as payment_transaction_id
     from
