@@ -314,6 +314,13 @@ view: fact_contracts {
       description: "Date of (estimated) contract completion"
     }
 
+    dimension_group: termination_end_date {
+      group_label: "Contract Info"
+      type: time
+      sql: ${TABLE}."TERMINATION_END_DATE" ;;
+      description: "Actual end date associated with the termination object for the contract"
+    }
+
     dimension_group: effective_date {
       group_label: "Contract Info"
       type: time

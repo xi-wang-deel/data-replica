@@ -491,7 +491,10 @@ final as (
         et.start_date,
         coalesce(ct.termination_end_date, et.actual_end_date, contracts.completed_at) as actual_end_date,
         coalesce(et.expected_end_date, contracts.completion_date) as expected_end_date,
-        coalesce(actual_end_date, expected_end_date) as end_date,
+        coalesce(
+            ct.termination_end_date, et.actual_end_date, contracts.completed_at, -- Logic for actual_end_date
+            et.expected_end_date, contracts.completion_date) -- Logic for expected_end_date
+            as end_date,
         et.employment_term_effective_date,
         eor_pay_dates.eor_expected_pay_date,
         contract_payments.paid_work_last_complete_month_amount_usd,
