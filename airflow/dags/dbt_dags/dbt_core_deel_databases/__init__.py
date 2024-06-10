@@ -80,7 +80,7 @@ dag = DAG(
 )
 
 start_task = DummyOperator(task_id='start_task', dag=dag)
-end_task = DummyOperator(task_id='end_task', dag=dag)
+end_task = DummyOperator(task_id='end_task', dag=dag, trigger_rule="one_success")
 
 download_manifest = PythonOperator(
     dag=dag,
