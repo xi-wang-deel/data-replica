@@ -39,10 +39,13 @@ business_unit_zendesk_mapping as (
     from {{ ref('business_unit_zendesk_mapping') }}
 ),
 
-tickets_tags as (
-    select *
+tickets_tags as ( --CTE to filter out the tags used to identify the custom channels
+    select
+        ticket_id,
+        listagg(tag, ', ') within group (order by tag) as tag
     from {{ ref('stg_zendesk_support_deel__tickets_tag') }}
-    where tag in ('phone_support_ticket', 'scheduled_call', 'client_node_slack_ticket')
+    where tag in ('phone_support_ticket', 'scheduled_call', 'client_node_slack_ticket', 'instant_calcom_call', 'client_pod_2_incoming_call', 'client_pod_1_incoming_call')
+    group by ticket_id
 ),
 
 brands as (
