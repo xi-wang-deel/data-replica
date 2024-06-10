@@ -149,6 +149,22 @@ for idx, alert in enumerate(alert_configs):
                 results = list(query_results[0].values())[0]
                 send_slack_message_api(message=results, channel=channel, context=context)
 
+            elif alert_type == "send_query_results_loop":
+                import pandas as pd
+                file_name = f"{file_name}.csv"
+                results = pd.DataFrame(query_results)
+                if not results.empty:
+                    tagged_users_column = tagged_users.upper()
+                    users = results[tagged_users_column].unique().tolist()
+                    for user in users:
+                        user_results = results[results[tagged_users_column] == user]
+                        user_results = user_results.drop(tagged_users_column, axis=1)
+                        user_comment = f"<@{user}> \n" + comment
+
+                        user_results.to_csv(file_name, index=False)
+                        send_slack_file(
+                            file_path=file_name, comment=user_comment, connections=channel
+                        )
             else:
                 raise ValueError("Slack alert type unknown")
 
