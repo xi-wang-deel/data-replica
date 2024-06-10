@@ -180,3 +180,8 @@ models:
       - name: hris_termination_client_confirmed_at
         description: |
           {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
+
+      - name: termination_updated_at
+        description: |
+          {{ doc("int_contract_terminations__termination_updated_at") }}
+

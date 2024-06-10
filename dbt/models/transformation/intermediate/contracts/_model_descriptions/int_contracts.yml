@@ -163,7 +163,7 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__description") }}
 
-      - name: special_clause
+      - name: ic_special_clause
         description: |
           {{ doc("stg_deel_public__contract__special_clause") }}
 
@@ -171,7 +171,7 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__pdf") }}
 
-      - name: attachment
+      - name: ic_attachment
         description: |
           {{ doc("stg_deel_public__contract__attachment") }}
 
@@ -231,11 +231,7 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__client_signature") }}
 
-      - name: contractor_signature
-        description: |
-          {{ doc("stg_deel_public__contract__contractor_signature") }}
-
-      - name: days_to_start_bucket
+      - name: days_to_effective_bucket
         description: |
           {{ doc("stg_deel_public__contract__days_to_start_bucket") }}
 
@@ -271,7 +267,7 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__termination_notice_days") }}
 
-      - name: withholding_tax_percentage
+      - name: ic_withholding_tax_percentage
         description: |
           {{ doc("stg_deel_public__contract__withholding_tax_percentage") }}
 
@@ -283,11 +279,11 @@ models:
         description: |
           {{ doc("int_all_contracts_activation_dates__is_active_now") }}
 
-      - name: is_main_income
+      - name: ic_is_main_income
         description: |
           {{ doc("stg_deel_public__contract__is_main_income") }}
 
-      - name: is_contractor_invited
+      - name: is_worker_invited
         description: |
           {{ doc("stg_deel_public__contract__is_contractor_invited") }}
 
@@ -307,7 +303,7 @@ models:
         description: |
           {{ doc("int_contracts__is_latest_contract_for_worker") }}
 
-      - name: has_work_visa
+      - name: eor_has_work_visa
         description: |
           {{ doc("int_contracts__has_work_visa") }}
 
@@ -339,19 +335,19 @@ models:
         description: |
           {{ doc("int_contracts__is_salary_insight_match") }}
 
-      - name: is_w9_tax_form_required
+      - name: ic_is_w9_tax_form_required
         description: |
           {{ doc("int_contracts__is_w9_tax_form_required") }}
 
-      - name: has_w9_tax_form_uploaded
+      - name: ic_has_w9_tax_form_uploaded
         description: |
           {{ doc("int_contracts__has_w9_tax_form_uploaded") }}
 
-      - name: has_misclassification_signal
+      - name: ic_has_misclassification_signal
         description: |
           {{ doc("int_contracts__has_misclassification_signal") }}
 
-      - name: country_specific_check_items_done
+      - name: eor_country_specific_check_items_done
         description: |
           {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
 
@@ -411,7 +407,7 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__client_signed_at") }}
 
-      - name: additional_information_reviewed_at
+      - name: eor_employee_additional_information_reviewed_at
         description: |
           {{ doc("stg_deel_public__contract__additional_information_reviewed_at") }}
 
@@ -555,7 +551,7 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__created_at") }}
 
-      - name: contractor_last_login
+      - name: worker_last_login_at
         description: |
           {{ doc("stg_deel_public__profile__last_login") }}
 
@@ -755,7 +751,7 @@ models:
         description: |
           {{ doc("int_contracts__has_provided_equipment_active") }}
 
-      - name: is_paid_outside_of_deel
+      - name: ic_is_paid_outside_of_deel
         description: |
           {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
 
@@ -991,3 +987,110 @@ models:
         description: |
           {{ doc("int_client_profile_to_contract_mapping__profile__legal_client_profile_id") }}
 
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public_eor_contracts__eor_contract_id") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}  
+
+      - name: may_have_equity
+        description: |
+          {{ doc("stg_deel_public__contract__may_have_equity") }}
+
+      - name: has_required_docs
+        description: |
+          {{ doc("stg_deel_public__contract__has_required_docs") }}   
+
+      - name: paid_work_last_complete_month_amount_usd
+        description: |
+          {{ doc("int_contract_payment_aggregates__paid_work_last_complete_month_amount_usd") }}
+
+      - name: first_payment_date
+        description: |
+          {{ doc("base_organization__first_payment_date") }}           
+
+      - name: termination_updated_at
+        description: |
+          {{ doc("int_contract_terminations__termination_updated_at") }} 
+
+      - name: unique_months_generating_revenue
+        description: |
+          {{ doc("int_contracts__unique_months_generating_revenue") }}
+
+      - name: avg_monthly_revenue
+        description: |
+          {{ doc("int_contracts__avg_monthly_revenue") }}
+
+      - name: total_revenue
+        description: |
+          {{ doc("int_contracts__total_revenue") }}
+
+      - name: first_revenue_date
+        description: |
+          {{ doc("int_contracts__first_revenue_date") }}
+
+      - name: worker_signature
+        description: |
+          {{ doc("int_contracts__worker_signature") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("int_contracts__employment_country") }}
+
+      - name: has_termination_details
+        description: |
+          {{ doc("int_contracts__has_termination_details") }}
+
+      - name: job_title_group
+        description: |
+          {{ doc("fact_contracts_activity__job_title_group") }}
+
+      - name: is_contract_payable_current_month
+        description: |
+          {{ doc("dim_contracts__is_contract_payable_current_month") }}
+
+      - name: eor_probation_period
+        description: |
+          {{ doc("dim_eor_contracts__probation_period") }}
+
+      - name: is_activated_before_reactivation
+        description: |
+          {{ doc("int_contract_movements__is_activated_before_reactivation") }}
+
+      - name: avg_monthly_revenue_next
+        description: |
+          {{ doc("int_contract_movements__avg_monthly_revenue_next") }}
+
+      - name: contract_id_next
+        description: |
+          {{ doc("int_contract_movements__contract_id_next") }}
+
+      - name: contract_type_group_next
+        description: |
+          {{ doc("int_contract_movements__contract_type_group_next") }}
+
+      - name: contract_type_main_next
+        description: |
+          {{ doc("int_contract_movements__contract_type_main_next") }}
+
+      - name: days_to_reactivate
+        description: |
+          {{ doc("int_contract_movements__days_to_reactivate") }}
+
+      - name: activated_at_next
+        description: |
+          {{ doc("int_contract_movements__deactivated_at_next") }}
+
+      - name: deactivated_at_next
+        description: |
+          {{ doc("int_contract_movements__deactivated_at_next") }}
+
+      - name: reactivation_is_within_abs90_days
+        description: |
+          {{ doc("int_contract_movements__reactivation_is_within_abs90_days") }}
+
+      - name: total_revenue_diff
+        description: |
+          {{ doc("int_contract_movements__total_revenue_diff") }}
