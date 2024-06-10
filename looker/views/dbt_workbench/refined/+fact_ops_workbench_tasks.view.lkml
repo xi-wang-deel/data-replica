@@ -173,6 +173,15 @@ view: +fact_ops_workbench_tasks {
     description: "The share of tasks that breached SLA"
     value_format_name: percent_1
   }
+
+  measure: avg_time_to_complete_after_breached_sla_hours {
+    type: average
+    sql: datediff(hour, ${due_raw}, ${completed_raw});;
+    drill_fields: [drill_details*]
+    description: "Hours between when the task breached SLA and completed afterwards"
+    filters: [is_breached_sla: "yes"]
+    value_format_name: decimal_0
+  }
 #}
 
 #########################################

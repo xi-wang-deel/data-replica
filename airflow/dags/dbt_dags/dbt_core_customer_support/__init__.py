@@ -4,6 +4,7 @@ from airflow import DAG
 import logging
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
+from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from fivetran_provider_async.operators import FivetranOperator
@@ -16,7 +17,7 @@ from deel_custom_packages.utils.slack_utils import (
     send_task_failure_alert,
     send_dbt_failure_alert,
 )
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
 from deel_custom_packages.utils.snowflake_utils import (
     check_table_duplicates,
     remove_table_duplicates,
@@ -61,6 +62,16 @@ dag = DAG(
     max_active_runs=1,
     dagrun_timeout=timedelta(minutes=60),
     catchup=False,
+)
+
+start_task = DummyOperator(task_id='start_task', dag=dag)
+end_task = DummyOperator(task_id='end_task', dag=dag, trigger_rule="one_success")
+
+download_manifest = PythonOperator(
+    dag=dag,
+    task_id="download_manifest",
+    provide_context=True,
+    python_callable=download_latest_manifest,
 )
 
 zd_audit_group = TaskGroup(group_id="zd_audits", dag=dag)
@@ -277,11 +288,11 @@ zd_logs_drop_delta = PythonOperator(
         "table_name": "zd_ticket_audit_logs_delta",
     },
 )
-stage_zendesk >> dbt_build
-zd_audits >> stage_audits >> remove_duplicates >> dbt_build
-zd_jira_links >> stage_links >> remove_duplicates >> dbt_build
-zd_metric_events >> stage_metric_events >> remove_duplicates >> dbt_build_metrics
-call_playvox >> stage_playvox >> remove_duplicates >> dbt_build
+start_task >> download_manifest >> stage_zendesk >> dbt_build >> end_task
+start_task >> download_manifest >> zd_audits >> stage_audits >> remove_duplicates >> dbt_build >> end_task
+start_task >> download_manifest >> zd_jira_links >> stage_links >> remove_duplicates >> dbt_build >> end_task
+start_task >> download_manifest >> zd_metric_events >> stage_metric_events >> remove_duplicates >> dbt_build_metrics
+start_task >> download_manifest >> call_playvox >> stage_playvox >> remove_duplicates >> dbt_build >> end_task
 (
     [zd_logs_get_data, zd_logs_create_delta]
     >> zd_logs_load_delta

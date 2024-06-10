@@ -48,3 +48,7 @@ Actual end date associated with the termination object for the contract
 {% docs int_contract_terminations__termination_desired_end_date %}
 Desired termination date set upon initiation of termination
 {% enddocs %}
+
+{% docs int_contract_terminations__termination_updated_at %}
+When termination flow was updated
+{% enddocs %}

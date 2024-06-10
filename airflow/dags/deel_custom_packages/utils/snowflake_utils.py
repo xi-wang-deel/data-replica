@@ -11,6 +11,7 @@ from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 from snowflake.connector.pandas_tools import write_pandas
 from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.airflow_utils import is_prod
 from typing import List, Tuple
 
 
@@ -512,7 +513,9 @@ def execute_query(
                         rows = results.fetchall()
                         # Get column names from the cursor description
                         column_names = [desc[0] for desc in results.description]
-                        result_list.append([dict(zip(column_names, row)) for row in rows])
+                        result_list.append(
+                            [dict(zip(column_names, row)) for row in rows]
+                        )
                     logging.info(f"executed query {idx+1}/{len(query)} successfully")
                 return result_list
             else:
@@ -700,3 +703,83 @@ def remove_file_from_stage(filepath):
     res = execute_query(sql, returns_results=True)
     logging.info(f"File {filepath} removed from Stage! {res}")
     execute_query(sql)
+
+
+class SnowflakeLoader:
+    def __init__(
+        self,
+        filepath: str,
+        full_table_name: str,
+        file_format: str,
+        stage: str = "@~",
+        is_delta_load: str = False,
+        add_audit_cols: bool = False,  # If set to true will add the col inserted_at to the table.
+    ) -> None:
+        if len(full_table_name.split(".")) != 3:
+            raise AssertionError(
+                "Wrong table_name format. Use a fully qualified table name: <db>.<schema>.<table>"
+            )
+        self.filepath = filepath
+        self.full_table_name = full_table_name
+        self.file_format = file_format
+        self.stage = stage
+        self.is_delta_load = is_delta_load
+        self.add_audit_cols = add_audit_cols
+        table_name_split = full_table_name.split(".")
+        self.db = table_name_split[0]
+        self.schema = table_name_split[1]
+        self.table_name = table_name_split[2]
+        self.role = "LOADER" if is_prod() else "DEVELOPER"
+        self.warehouse = "LOADING" if is_prod() else "DEV"
+
+    def load_stage(self):
+        return put_file(self.filepath, self.stage)
+
+    def create_table(self, stage_file_path):
+        table_name = self.table_name
+        if self.is_delta_load:
+            table_name += "_delta"
+        create_table(
+            db=self.db,
+            schema=self.schema,
+            table_name=table_name,
+            file_location=stage_file_path,
+            file_type=self.file_format,
+            drop_first=True,
+            role=self.role,
+            warehouse=self.warehouse,
+        )
+        if self.add_audit_cols:
+            logging.info("Adding Audit column inserted_at")
+            sql = [
+                f"use {self.db}.{self.schema}",
+                f"alter table {self.full_table_name} add inserted_at timestamp_ntz",
+            ]
+            execute_query(sql, role=self.role, warehouse=self.warehouse)
+
+    def load_table(self, stage_file_path: str):
+        file_format = FILE_TYPE_MAP[self.file_format]
+        audit = ""
+        if self.add_audit_cols:
+            audit = """INCLUDE_METADATA = (
+                inserted_at = METADATA$START_SCAN_TIME)"""
+        logging.info(
+            f"Loading data from {stage_file_path} into table {self.full_table_name}"
+        )
+        sql = [
+            f"""use {self.db}.{self.schema};""",
+            f"""
+                copy into {self.full_table_name}
+                from {stage_file_path}
+                FILE_FORMAT = (FORMAT_NAME = '{file_format}')
+                MATCH_BY_COLUMN_NAME='CASE_INSENSITIVE'
+                PURGE = TRUE
+                {audit};
+            """,
+        ]
+        execute_query(sql, role=self.role, warehouse=self.warehouse)
+
+    def load(self):
+        stage_file_path = self.load_stage()
+        self.create_table(stage_file_path)
+        self.load_table(stage_file_path=stage_file_path)

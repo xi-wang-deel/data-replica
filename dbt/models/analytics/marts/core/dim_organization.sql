@@ -81,30 +81,6 @@ contracts_input as (
         count_if(fact_contracts.contract_type = 'eor') as total_eor_contracts_ever,
         count_if(fact_contracts.eor_has_work_visa = true) as total_contracts_ever_w_work_visa,
         count_if(fact_contracts.has_background_check = true) as total_contracts_ever_w_bgc,
-        min(case
-            when
-            --If a contract is EOR with the deposit paid and also first payment, get the minimum date between them
-                fact_contracts.contract_type = 'eor'
-                and fact_eor_contracts.first_deposit_paid_at is not null
-                and fact_contracts.first_payment_at is not null
-                then least(fact_contracts.first_payment_at, fact_eor_contracts.first_deposit_paid_at)
-            when
-            --If any of those payments above is not made, consider the deposit paid or the sow effective date
-                fact_contracts.contract_type = 'eor'
-                and (fact_eor_contracts.first_deposit_paid_at is not null or fact_contracts.first_payment_at is not null)
-                then coalesce(fact_eor_contracts.first_deposit_paid_at, fact_eor_contracts.sow_effective_date)
-            when
-            --If both first payment and deposit are not paid but the contract is signed, consider the sow effective date
-                fact_contracts.contract_type = 'eor'
-                and fact_eor_contracts.first_deposit_paid_at is null
-                and fact_contracts.first_payment_at is null
-                and fact_contracts.worker_signed_at is not null
-                and fact_contracts.client_signed_at is not null
-                then fact_eor_contracts.sow_effective_date
-            when fact_contracts.contract_type != 'eor' then fact_contracts.first_payment_at
-            --If a contract is not EOR, just consider the first payment of a contract.
-            --The minimum date will be the credit window start for a given company
-        end)::date as crediting_window_start_date,
         min(fact_contracts.first_revenue_date) as first_revenue_date,
         count(*) as total_contracts_ever
     from
@@ -467,7 +443,7 @@ final as (
         base_organization.last_payment_date,
         base_organization.first_prepaid_invoice_payment_date,
         base_organization.last_prepaid_invoice_payment_date,
-        contracts_input.crediting_window_start_date,
+        base_organization.crediting_window_start_date,
         contracts_input.first_revenue_date,
         org_ic_discount_end_dates.max_discount_ic_end_at,
         connected_integrations.min_integration_date,

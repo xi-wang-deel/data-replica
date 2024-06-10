@@ -79,7 +79,12 @@ with api_logs as (
         iff(raw_endpoint in ('/rest/v1/contracts', '/rest/v2/contracts') and is_success = true and method = 'post', true, null)
             as is_contract_created,
         iff(contains(raw_endpoint, 'terminations') and is_success = true and method = 'post', true, null) as is_contract_terminated,
-        iff(contains(raw_endpoint, 'employment_cost') and is_success = true and method = 'post', true, null) as is_employee_cost_calculator
+        iff(contains(raw_endpoint, 'employment_cost') and is_success = true and method = 'post', true, null) as is_employee_cost_calculator,
+        iff((
+            (contains(raw_endpoint, 'adjustments') and contract_oid_filled is not null and api_resource = 'contracts') /* adjustments to contracts */
+            or raw_endpoint = '/rest/v2/adjustments'  /* other adjustments */
+        )
+        and is_success = true, true, false) as is_adjustment
 
     from {{ ref('stg_api__raw_datadog_logs') }}
     where try_to_number(organization_id) is not null
@@ -118,6 +123,7 @@ final as (
         is_contract_created,
         is_contract_terminated,
         is_employee_cost_calculator,
+        is_adjustment,
 
         -- Timestamps
         requested_at,

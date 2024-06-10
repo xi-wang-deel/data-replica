@@ -27,3 +27,7 @@ Flag whether a contract is terminated via Deel API.
 Flag whether the employee cost calculator is used via Deel API.  
 This feature helps clients figure out the total cost of hiring someone, including their salary, benefits, and other employer expenses. For more info [here](https://developer.deel.com/docs/employee-cost-calculator).
 {% enddocs %}
+
+{% docs int_datadog_external_api_logs__is_adjustment %}
+Flag whether Adjustments API is called. Adjustments can be additions or deductions like bonuses, expenses, or custom adjustments specific to an organization. For more info [here](https://developer.deel.com/docs/getting-started-adjustments-api).
+{% enddocs %}

@@ -69,6 +69,7 @@ select
     start_date,
     late_start_date,
     effective_date,
+    effective_timezone,
     end_date,
 
     -- Timestamps

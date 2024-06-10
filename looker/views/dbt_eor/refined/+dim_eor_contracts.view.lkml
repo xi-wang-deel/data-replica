@@ -512,6 +512,14 @@ view: +dim_eor_contracts {
       then true else false end ;;
   }
 
+  dimension: is_vip {
+    type: yesno
+    group_label: "EOR"
+    description: "Boolean field to determine if contract belongs to VIP."
+    sql:  case when ARRAY_CONTAINS('vip eor'::VARIANT,${current_tags}) = true
+      then true else false end ;;
+  }
+
 #}
 
 #################

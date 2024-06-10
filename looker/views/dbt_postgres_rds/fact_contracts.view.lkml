@@ -314,6 +314,13 @@ view: fact_contracts {
       description: "Date of (estimated) contract completion"
     }
 
+    dimension_group: termination_end_date {
+      group_label: "Contract Info"
+      type: time
+      sql: ${TABLE}."TERMINATION_END_DATE" ;;
+      description: "Actual end date associated with the termination object for the contract"
+    }
+
     dimension_group: effective_date {
       group_label: "Contract Info"
       type: time
@@ -1868,6 +1875,51 @@ view: fact_contracts {
     description: "Distinct number of months where there is a revenue figure against the contract"
   }
 
+  dimension: eor_employee_contract_id {
+    type: number
+    sql: ${TABLE}.eor_employee_contract_id ;;
+    description: "Contract ID of EOR Employee contract. Can be joined to public.contract where contract_type = 'employee'"
+  }
+
+  dimension: eor_employee_contract_oid {
+    type: string
+    sql: ${TABLE}.eor_employee_contract_oid ;;
+    description: "Contract OID of EOR Employee contract."
+  }
+
+  dimension: eor_employee_contract_admin_dash_link {
+    type: string
+    sql: ${TABLE}.eor_employee_contract_admin_dash_link ;;
+    description: "Link to admin platform for EOR Employee contract."
+  }
+
+  dimension: eor_signature_on_sow {
+    type: string
+    sql: ${TABLE}.eor_signature_on_sow ;;
+    description: "Signature of EOR (usually Deel) on Statement of Work (SOW)"
+  }
+
+  dimension: eor_signature_on_ea {
+    type: string
+    sql: ${TABLE}.eor_signature_on_ea ;;
+    description: "Signature of EOR (usually Deel) on Employment Agreement (EA)"
+  }
+
+  dimension_group: eor_signed_sow_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.eor_signed_sow_at ;;
+    description: "Timestamp when EOR (usually Deel) signed Statement of Work (SOW)"
+  }
+
   dimension: is_abandoned_ic_contract {
     type: yesno
     group_label: "Contract Info"
@@ -1947,6 +1999,132 @@ view: fact_contracts {
     ]
     sql: ${TABLE}.cdd1_updated_at ;;
     description: "Timestamp of update of the cdd1 screening"
+  }
+
+  dimension_group: eor_signed_ea_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.eor_signed_ea_at ;;
+    description: "Timestamp when EOR (usually Deel) signed Employment Agreement (EA)"
+  }
+
+  dimension: time_to_countersign_eor_ea {
+    type: number
+    sql: ${TABLE}.time_to_countersign_eor_ea ;;
+    description: "Time for EOR (usually Deel) to countersign Employment Agreement (EA)"
+  }
+
+  dimension: msa_unique_key {
+    type: string
+    sql: ${TABLE}.msa_unique_key ;;
+    description: "Unique key consisting of the Contract ID and its corresponding MSA (Master Service Agreement)"
+  }
+
+  dimension: msa_contract_id {
+    type: number
+    sql: ${TABLE}.msa_contract_id ;;
+    description: "ID of the MSA contract. Can be joined to stg_deel_public__contract. Not available for EOR MSA's."
+  }
+
+  dimension: msa_document_id {
+    type: string
+    sql: ${TABLE}.msa_document_id ;;
+    description: "Document ID of the MSA contract. Can be joined to stg_deel_public__supporting_legal_documents. Only available for IC (Shield) and EOR MSA's."
+  }
+
+  dimension: msa_type {
+    type: string
+    sql: ${TABLE}.msa_type ;;
+    description: "Type of MSA (shield_msa, eor_msa, gp_client_agreement, or peo_csa)"
+  }
+
+  dimension: msa_admin_dash_link {
+    type: string
+    sql: ${TABLE}.msa_admin_dash_link ;;
+    description: "URL of MSA contract on Admin."
+  }
+
+  dimension_group: msa_effective_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.msa_effective_date ;;
+    description: "Timestamp when the latest MSA is effective from."
+  }
+
+  dimension_group: msa_deel_signed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.msa_deel_signed_at ;;
+    description: "Timestamp when MSA was signed by Deel."
+  }
+
+  dimension_group: msa_client_signed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.msa_client_signed_at ;;
+    description: "Timestamp when the MSA was signed by client."
+  }
+
+  dimension_group: msa_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.msa_created_at ;;
+    description: "Timestamp when MSA was created"
+  }
+
+  dimension_group: msa_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.msa_updated_at ;;
+    description: "Timestamp when MSA was last updated"
   }
 
   dimension: cdd1_status {
@@ -2036,8 +2214,6 @@ view: fact_contracts {
     sql: ${TABLE}.csm_sub_department ;;
     description: "Csm sub department"
   }
-
-
 
     ################
     # SETS

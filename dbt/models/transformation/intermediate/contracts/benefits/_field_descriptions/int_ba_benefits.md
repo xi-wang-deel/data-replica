@@ -228,6 +228,10 @@
 "Flag (T/F) - indicates if an employee benefits is currently active or was active in the last 3 months."
 {% enddocs %}
 
+{% docs int_ba_benefits__is_insurer_list %}
+"Flag (T/F) - indicates if an employee benefits is currently active."
+{% enddocs %}
+
 {% docs int_ba_benefits__provider_country %}
 "Country of the provider selected by client."
 {% enddocs %}

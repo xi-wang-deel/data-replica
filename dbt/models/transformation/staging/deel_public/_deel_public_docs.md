@@ -4818,6 +4818,18 @@ Whether is obsolete
 Whether to exclude for global payroll
 {% enddocs %}
 
+{% docs deel_public_contract_requirements__long_description %}
+Long description of contract requirement
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__created_at %}
+When the contract requirement was created
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__updated_at %}
+When the contract requirement was last updated
+{% enddocs %}
+
 # stg_deel_public__draft_contracts
 
 {% docs deel_public_draft_contracts__draft_contract_id %}
