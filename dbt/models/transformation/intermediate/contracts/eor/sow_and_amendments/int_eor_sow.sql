@@ -67,6 +67,7 @@ select
     sow.start_date,
     sow.late_start_date,
     sow.effective_date,
+    convert_timezone(c.timezone, sow.effective_date) as effective_timezone,
     sow.end_date,
 
     -- Timestamps
