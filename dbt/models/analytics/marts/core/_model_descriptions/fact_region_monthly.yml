@@ -1,0 +1,170 @@
+version: 2
+
+models:
+  - name: fact_region_monthly
+    description: |
+      Data Owner: Analytics Engineering
+      
+      Fact table for Deel Business metrics on month + region + segment + business unit/primary product level
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_region_spine_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_organization_spine_monthly__date") }}
+
+      - name: region
+        description: |
+          {{ doc("int_country__deel_region") }}  
+
+      - name: sub_region
+        description: |
+          {{ doc("int_country__sub_region") }}  
+
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}  
+
+      - name: business_unit
+        description: ""
+
+      - name: primary_product_code
+        description: ""
+
+      - name: accounts_marketing_qualified
+        description: |
+          {{ doc("int_accounts_monthly__accounts_marketing_qualified") }}
+
+      - name: accounts_sales_ready
+        description: |
+          {{ doc("int_accounts_monthly__accounts_sales_ready") }}
+
+      - name: accounts_sales_working
+        description: |
+          {{ doc("int_accounts_monthly__accounts_sales_working") }}
+
+      - name: opportunities_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_new_business_sales_qualified") }}   
+
+      - name: opportunities_new_business_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_new_business_sales_qualified") }}   
+
+      - name: opportunities_upsell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_upsell_sales_qualified") }}   
+
+      - name: opportunities_marketing_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_marketing_sales_qualified") }} 
+
+      - name: opportunities_ae_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_ae_sales_qualified") }} 
+
+      - name: opportunities_sdr_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_sdr_sales_qualified") }} 
+
+      - name: opportunities_ae_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_partner_sales_qualified") }} 
+
+      - name: opportunities_cross_sell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_cross_sell_sales_qualified") }}   
+
+      - name: mrr_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_sales_qualified") }}   
+
+      - name: mrr_new_business_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_new_business_sales_qualified") }}   
+
+      - name: mrr_upsell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_upsell_sales_qualified") }}   
+
+      - name: mrr_cross_sell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_cross_sell_sales_qualified") }}   
+
+      - name: opportunities_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_new_business_closed_won") }}   
+
+      - name: opportunities_new_business_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_new_business_closed_won") }}   
+
+      - name: opportunities_upsell_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_upsell_closed_won") }}   
+
+      - name: opportunities_marketing_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_marketing_closed_won") }} 
+
+      - name: opportunities_ae_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_ae_closed_won") }} 
+
+      - name: opportunities_sdr_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_sdr_closed_won") }} 
+
+      - name: opportunities_ae_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_partner_closed_won") }} 
+
+      - name: opportunities_cross_sell_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_cross_sell_closed_won") }}   
+
+      - name: mrr_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__mrr_closed_won") }}   
+
+      - name: mrr_new_business_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__mrr_new_business_closed_won") }}   
+
+      - name: mrr_upsell_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__mrr_upsell_closed_won") }}   
+
+      - name: mrr_cross_sell_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__mrr_cross_sell_closed_won") }}   
+
+      - name: contracts_active
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_active") }}
+
+      - name: contracts_new
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_new") }}
+
+      - name: contracts_revenue_contributing
+        description: |
+          {{ doc("int_organization_revenue_monthly__contracts_revenue_contributing") }}
+
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__saas_revenue_usd") }}
+
+      - name: active_organizations
+        description: |
+          {{ doc("fact_region_monthly__active_organizations") }}
+
+      - name: rev_contributing_organizations
+        description: |
+          {{ doc("fact_region_monthly__rev_contributing_organizations") }}

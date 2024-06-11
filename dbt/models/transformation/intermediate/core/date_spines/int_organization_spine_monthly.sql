@@ -49,7 +49,10 @@ final as (
         date_trunc(month, date) as date,
         organization_id,
         business_unit,
-        primary_product_code
+        primary_product_code,
+        region,
+        sub_region,
+        segment
     from organization_spine_daily
     group by all
 )

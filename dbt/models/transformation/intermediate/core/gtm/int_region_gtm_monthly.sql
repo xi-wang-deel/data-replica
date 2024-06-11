@@ -1,4 +1,4 @@
---int_region_gtm_monthly.sql
+-- int_region_gtm_monthly.sql
 
 {{ config(
     materialized = 'table',
@@ -43,7 +43,9 @@ source_ranges_unioned as ( -- union all sources with min and max date -- get sta
         max(activity_month) as end_date
     from accounts_monthly
     group by all
+
     union
+
     select
         region,
         sub_region,
@@ -55,7 +57,9 @@ source_ranges_unioned as ( -- union all sources with min and max date -- get sta
         max(closed_won_month) as end_date
     from opportunities_closed_won
     group by all
+
     union
+
     select
         region,
         sub_region,
@@ -67,7 +71,9 @@ source_ranges_unioned as ( -- union all sources with min and max date -- get sta
         max(sales_qualified_month) as end_date
     from opportunities_sales_qualified
     group by all
+
     union
+
     select
         region,
         sub_region,
@@ -114,12 +120,12 @@ date_spine as ( -- create spine using start and end dates for each account + pro
 final as (
     select
         ds.unique_key,
-        ds.date as activity_month,
-        ds.business_unit,
-        ds.primary_product_code,
+        ds.date,
         ds.region,
         ds.sub_region,
         ds.segment,
+        ds.business_unit,
+        ds.primary_product_code,
         am.accounts_marketing_qualified,
         am.accounts_sales_ready,
         am.accounts_sales_working,

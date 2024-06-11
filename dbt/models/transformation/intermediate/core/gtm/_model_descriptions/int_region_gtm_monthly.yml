@@ -17,9 +17,9 @@ models:
           - unique
           - not_null
 
-      - name: activity_month
+      - name: date
         description: |
-          {{ doc("int_region_gtm_monthly__activity_month") }}
+          {{ doc("int_region_gtm_monthly__date") }}
 
       - name: deel_region
         description: |

@@ -1,4 +1,4 @@
-{% docs int_region_gtm_monthly__activity_month %}
+{% docs int_region_gtm_monthly__date %}
 Month the GTM activity happened
 {% enddocs %}
 

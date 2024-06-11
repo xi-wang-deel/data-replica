@@ -145,6 +145,9 @@ final as ( -- join all activity tables to the data spine
         coalesce(aood.owner_id, fao.owner_id, 'no_owner_found') as account_owner_id,
         dos.business_unit,
         dos.primary_product_code,
+        dos.region,
+        dos.sub_region,
+        dos.segment,
 
         -- contracts
         caod.contracts_active,

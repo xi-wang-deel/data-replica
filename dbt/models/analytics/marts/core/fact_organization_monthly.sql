@@ -94,6 +94,9 @@ organization_monthly_agg as (
         odc.organization_id,
         odc.business_unit,
         odc.primary_product_code,
+        odc.region,
+        odc.sub_region,
+        odc.segment,
 
         -- count zd tickets
         sum(odc.zd_tickets_created) as zd_tickets_created,
@@ -129,7 +132,7 @@ organization_monthly_agg as (
         + count(distinct case when odc.count_workflows_used > 0 then 'count_workflows_used' end) as sum_features_used
 
     from organization_daily_stats as odc
-    group by 1, 2, 3, 4
+    group by 1, 2, 3, 4, 5, 6, 7
 ),
 
 final as ( -- join all aggregations together and use date spine to represent all days for organization
@@ -140,6 +143,9 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.organization_id,
         acods.business_unit,
         acods.primary_product_code,
+        acods.region,
+        acods.sub_region,
+        acods.segment,
 
         -- contracts
         ocm.contracts_active,

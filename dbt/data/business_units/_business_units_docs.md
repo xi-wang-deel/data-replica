@@ -16,6 +16,10 @@ This field is under TESTING - Field to categorize data by different business cat
 This field is under TESTING - Field to categorize data by different business categories within Deel. This field is utilizing the revenue_stream_id to map to business categories.
 {% enddocs %}
 
+{% docs business_unit_revenue_mapping__primary_product_code %}
+This field is under TESTING - Field to categorize data by different primary products owned by BU's within Deel. This field is utilizing the revenue_stream_id and business_unit to map to primary product codes.
+{% enddocs %}
+
 ## business_unit_zendesk_mapping
 
 {% docs business_unit_zendesk_mapping__business_unit %}

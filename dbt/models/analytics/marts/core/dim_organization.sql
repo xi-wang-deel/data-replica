@@ -3,6 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'postgres_rds',
     tags = ['postgres_rds_dimensions', 'hourly', 'transform'],
 ) }}
