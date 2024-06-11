@@ -56,6 +56,7 @@ view: prism_resource_requests {
 
   dimension: contract_id {
     type: string
+    hidden: yes
     sql: ${TABLE}.contract_id ;;
     description: "Array containing contract ID's that applied for the resource"
   }

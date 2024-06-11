@@ -82,7 +82,6 @@ explore: peo_contracts {
     from: fact_peo_user_events_pivoted
     view_label: "PEO Contract events"
     fields: [
-      deel_contract_id,
       resource_id,
       prism_resource_request_id,
       position_requested_timestamp_date,
@@ -99,7 +98,6 @@ explore: peo_contracts {
     from: fact_peo_user_events_pivoted
     view_label: "PEO Client events"
     fields: [
-      deel_contract_id,
       resource_id,
       prism_resource_request_id,
       ru_started_timestamp_date,
