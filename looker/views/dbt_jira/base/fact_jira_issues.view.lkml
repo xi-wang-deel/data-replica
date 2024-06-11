@@ -3067,7 +3067,7 @@ dimension_group: sla_start_timer{
 
   dimension: rr_department {
     type: string
-    label: "Department (RR)"
+    label: "N1 Department"
     group_label: "Risk Reporting"
     sql: ${TABLE}.rr_department ;;
     description: "Risk Reporting Project Department (customfield_10125)"
@@ -3245,7 +3245,7 @@ dimension_group: sla_start_timer{
 
   dimension: rr_team {
     type: string
-    label: "Risk Team"
+    label: "N2 Team"
     group_label: "Risk Reporting"
     sql: ${TABLE}.rr_team ;;
     description: "Risk Reporting Project Risk Team (customfield_12655)"
@@ -3641,7 +3641,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_business_unit {
     type: string
     label: "Business Unit/Functional Team"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_business_unit ;;
     description: "POST Project: Business Unit  -
                   Source: JIRA customfield_12814 -
@@ -3651,7 +3651,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_churn_risk_score {
     type: string
     label: "Churn Risk Score"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_churn_risk_score ;;
     description: "POST Project: Churn Risk Score  -
                   Source: JIRA customfield_12817 -
@@ -3661,7 +3661,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_type_of_issue {
     type: string
     label: "Type of Issue"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_type_of_issue ;;
     description: "POST Project: Type of Issue  -
                   Source: JIRA customfield_12890 -
@@ -3671,7 +3671,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_issue_manager {
     type: string
     label: "Issue Manager"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_issue_manager ;;
     description: "POST Project: Issue Manager  -
                   Source: JIRA customfield_12918 -
@@ -3681,7 +3681,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_issue_owner {
     type: string
     label: "Issue Owner"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_issue_owner ;;
     description: "POST Project: Issue Owner  -
                   Source: JIRA customfield_12917 -
@@ -3691,7 +3691,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_program {
     type: string
     label: "Program"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_program ;;
     description: "POST Project: Program  -
                   Source: JIRA customfield_12921 -
@@ -3701,7 +3701,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_client_name {
     type: string
     label: "Client Name"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_client_name ;;
     description: "POST Project: Client Name  -
     Source: JIRA customfield_10577 -
@@ -3711,7 +3711,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_customer_email {
     type: string
     label: "Customer Email"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_customer_email ;;
     description: "POST Project: Customer Email  -
     Source: JIRA customfield_12993 -
@@ -3721,7 +3721,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_client_segment {
     type: string
     label: "Client Segment"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_client_segment ;;
     description: "POST Project: Client Segment  -
     Source: JIRA customfield_13699 -
@@ -3731,7 +3731,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_issue_category {
     type: string
     label: "Issue Category"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_issue_category ;;
     description: "POST Project: Issue Category  -
     Source: JIRA customfield_13167 -
@@ -3741,7 +3741,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_arr {
     type: number
     label: "ARR"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_arr ;;
     description: "POST Project: ARR  -
     Source: JIRA customfield_12196 -
@@ -3751,7 +3751,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_org_id {
     type: number
     label: "Org ID"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_org_id ;;
     description: "POST Project: Org ID  -
     Source: JIRA customfield_12837 -
@@ -3761,7 +3761,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_admin_org_link {
     type: number
     label: "Admin Organization Link"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_admin_org_link ;;
     description: "POST Project: Admin Organization Link  -
     Source: JIRA customfield_12869 -
@@ -3771,7 +3771,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_account_owner_manager {
     type: string
     label: "Account Owner/Manager"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_account_owner_manager ;;
     description: "POST Project: Account Owner/Manager  -
     Source: JIRA customfield_13706 -
@@ -3781,7 +3781,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_vitally_note_link {
     type: string
     label: "Vitally Note Link"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_vitally_note_link ;;
     description: "POST Project: Vitally Note Link  -
     Source: JIRA customfield_13708 -
@@ -3791,7 +3791,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_escalation_outcome {
     type: string
     label: "Escalation Outcome"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_escalation_outcome ;;
     description: "POST Project: Escalation Outcome  -
     Source: JIRA customfield_13753 -
@@ -3801,7 +3801,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_employee_full_name {
     type: string
     label: "Employee Full Name"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_employee_full_name ;;
     description: "POST Project: Employee Full Name  -
     Source: JIRA customfield_10513 -
@@ -3811,7 +3811,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_driver {
     type: string
     label: "Driver"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_driver ;;
     description: "POST Project: Driver  -
     Source: JIRA customfield_14167 -
@@ -3821,7 +3821,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_has_deel_credits_applied {
     type: yesno
     label: "Has Deel Credits Applied?"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_has_deel_credits_applied = 'Yes';;
     description: "POST Project: Has Deel Credits Applied?  -
     Source: JIRA customfield_14540 -
@@ -3831,7 +3831,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_deel_credits_amount {
     type: number
     label: "Deel Credits Amount in $"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_deel_credits_amount ;;
     description: "POST Project: Deel Credits Amount in $  -
     Source: JIRA customfield_14541 -
@@ -3841,7 +3841,7 @@ dimension_group: sla_start_timer{
   dimension: is_case_remediated {
     type: string
     label: "R&C case remediated?"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.is_case_remediated ;;
     description: "POST OPS Feedback Project: R&C case remediated?-
       label: R&C case remediated? -
@@ -3852,7 +3852,7 @@ dimension_group: sla_start_timer{
   dimension: if_not_remediated_explanation {
     type: string
     label: "If not remediated, please explain why"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.if_not_remediated_explanation ;;
     description: "POST OPS Feedback Project: If not remediated, please explain why -
     label: If not remediated, please explain why -
@@ -3863,7 +3863,7 @@ dimension_group: sla_start_timer{
   dimension: is_cs_preventable {
     type: yesno
     label: "Is CS Preventable?"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.is_cs_preventable;;
     description: "POST OPS Feedback Project: Is CS Preventable? -
     label: Is CS Preventable? -
@@ -3874,7 +3874,7 @@ dimension_group: sla_start_timer{
   dimension: client_sentiment {
     type: string
     label: "Client Sentiment"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.client_sentiment;;
     description: "POST OPS Feedback Project: Client Sentiment -
     label: Client Sentiment -
@@ -3885,7 +3885,7 @@ dimension_group: sla_start_timer{
   dimension: steps_taken_to_mitigate {
     type: string
     label: "Steps taken to Mitigate"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.steps_taken_to_mitigate;;
     description: "POST OPS Feedback Project: Steps taken to Mitigate -
     label: Steps taken to Mitigate -
@@ -3896,7 +3896,7 @@ dimension_group: sla_start_timer{
   dimension: was_successful_upsell_or_cross_sell {
     type: yesno
     label: "Successful upsell/cross-sell?"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.was_successful_upsell_or_cross_sell;;
     description: "POST OPS Feedback Project: Successful upsell/cross-sell? -
     label: Successful upsell/cross-sell? -
@@ -3907,7 +3907,7 @@ dimension_group: sla_start_timer{
   dimension: what_did_we_cross_sell {
     type: string
     label: "What did we cross-sell?"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.what_did_we_cross_sell;;
     description: "POST OPS Feedback Project: What did we cross-sell? -
     label: What did we cross-sell? -
@@ -3918,7 +3918,7 @@ dimension_group: sla_start_timer{
   dimension: reason_for_unsuccessful_upsell_or_cross_sell {
     type: string
     label: "Reason for unsuccessful upsell/cross-sell?"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.reason_for_unsuccessful_upsell_or_cross_sell;;
     description: "POST OPS Feedback Project: Reason for unsuccessful upsell/cross-sell? -
     label: Reason for unsuccessful upsell/cross-sell? -
@@ -3929,7 +3929,7 @@ dimension_group: sla_start_timer{
   dimension: cross_sell_arr_added {
     type: number
     label: "Cross-sell ARR added"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.cross_sell_arr_added;;
     description: "POST OPS Feedback Project: Cross-sell ARR added -
     label: Cross-sell ARR added -
@@ -3940,7 +3940,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_case_summary {
     type: string
     label: "Case Summary"
-    group_label: "OPS Feedback"
+    group_label: "Issue Log"
     sql: ${TABLE}.opsf_case_summary ;;
     description: "POST OPS Feedback Project: Case Summary -
     label: Case Summary -
@@ -3951,7 +3951,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_simplesat_id {
     type: string
     label: "Simplesat ID"
-    group_label: "OPS Feedback - NPS"
+    group_label: "Issue Log - NPS"
     sql: ${TABLE}.opsf_simplesat_id ;;
     description: "POST Project: Simplesat ID  -
                   Source: JIRA customfield_12944 -
@@ -3961,7 +3961,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_nps_issue_type {
     type: string
     label: "NPS Issue Type"
-    group_label: "OPS Feedback - NPS"
+    group_label: "Issue Log - NPS"
     sql: ${TABLE}.opsf_nps_issue_type ;;
     description: "POST Project: NPS Issue Type  -
                   Source: JIRA customfield_12942 -
@@ -3971,7 +3971,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_nps_score {
     type: string
     label: "NPS Score"
-    group_label: "OPS Feedback - NPS"
+    group_label: "Issue Log - NPS"
     sql: ${TABLE}.opsf_nps_score ;;
     description: "POST Project: NPS Score  -
                   Source: JIRA customfield_12943 -
@@ -3982,7 +3982,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_nps_status {
     type: string
     label: "NPS Status"
-    group_label: "OPS Feedback - NPS"
+    group_label: "Issue Log - NPS"
     sql: ${TABLE}.opsf_nps_status ;;
     description: "POST Project: NPS Status  -
                   Source: JIRA customfield_12948 -
@@ -3992,7 +3992,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_nps_user_comment {
     type: string
     label: "NPS User Comment"
-    group_label: "OPS Feedback - NPS"
+    group_label: "Issue Log - NPS"
     sql: ${TABLE}.opsf_nps_user_comment ;;
     description: "POST Project: NPS User Comment  -
                   Source: JIRA customfield_12945 -
@@ -4002,7 +4002,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_nps_user_turned_promoter {
     type: string
     label: "NPS User Turned Promoter?"
-    group_label: "OPS Feedback - NPS"
+    group_label: "Issue Log - NPS"
     sql: ${TABLE}.opsf_nps_user_turned_promoter ;;
     description: "POST OPS Feedback Project: NPS User Turned Promoter -
                   label: NPS User Turned Promoter -
@@ -4013,7 +4013,7 @@ dimension_group: sla_start_timer{
   dimension: is_opsf_nps_ai_response_related_to_phone_support {
     type: yesno
     label: "NPS Related to Phone Support?"
-    group_label: "OPS Feedback - NPS"
+    group_label: "Issue Log - NPS"
     sql: ${TABLE}.is_opsf_nps_ai_response_related_to_phone_support = 'Y' ;;
     description: "POST OPS Feedback Project: NPS Is Related to Phone Support? -
                   label: NPS Is Related to Phone Support? -
@@ -4024,7 +4024,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_nps_first_call_result {
     type: string
     label: "NPS 1st Call Result"
-    group_label: "OPS Feedback - NPS"
+    group_label: "Issue Log - NPS"
     sql: ${TABLE}.opsf_nps_first_call_result ;;
     description: "POST OPS Feedback Project: NPS 1st Call Result -
                   label: NPS 1st Call Result -
@@ -4035,7 +4035,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_nps_first_email_result {
     type: string
     label: "NPS 1st Email Result"
-    group_label: "OPS Feedback - NPS"
+    group_label: "Issue Log - NPS"
     sql: ${TABLE}.opsf_nps_first_email_result ;;
     description: "POST OPS Feedback Project: NPS 1st Email Result -
                   label: NPS 1st Email Result -
@@ -4046,7 +4046,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_nps_second_call_result {
     type: string
     label: "NPS 2nd Call Result"
-    group_label: "OPS Feedback - NPS"
+    group_label: "Issue Log - NPS"
     sql: ${TABLE}.opsf_nps_second_call_result ;;
     description: "POST OPS Feedback Project: NPS 2nd Call Result -
                   label: NPS 2nd Call Result -
@@ -4057,7 +4057,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_support_fast_lane_type {
     type: string
     label: "Fast Lane Type"
-    group_label: "OPS Feedback - Support Fast Lane"
+    group_label: "Issue Log - Support Fast Lane"
     sql: ${TABLE}.opsf_support_fast_lane_type ;;
     description: "POST OPS Feedback Project: Support Fast Lane Type -
     label: Support Fast Lane Type -
@@ -4068,7 +4068,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_support_fast_lane_reason {
     type: string
     label: "Fast Lane Reason"
-    group_label: "OPS Feedback - Support Fast Lane"
+    group_label: "Issue Log - Support Fast Lane"
     sql: ${TABLE}.opsf_support_fast_lane_reason ;;
     description: "POST OPS Feedback Project: Support Fast Lane Reason -
     label: Support Fast Lane Reason -
@@ -4079,7 +4079,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_support_fast_lane_request_type {
     type: string
     label: "Fast Lane Request Type"
-    group_label: "OPS Feedback - Support Fast Lane"
+    group_label: "Issue Log - Support Fast Lane"
     sql: ${TABLE}.opsf_support_fast_lane_request_type ;;
     description: "POST OPS Feedback Project: Support Fast Lane Request Type -
     label: Support Fast Lane Request Type -
@@ -4090,7 +4090,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_support_fast_lane_link {
     type: string
     label: "Fast Lane Link"
-    group_label: "OPS Feedback - Support Fast Lane"
+    group_label: "Issue Log - Support Fast Lane"
     sql: ${TABLE}.opsf_support_fast_lane_link ;;
     description: "POST OPS Feedback Project: Support Fast Lane Link -
     label: Support Fast Lane Link -
@@ -4101,7 +4101,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_support_fast_lane_customer_email {
     type: string
     label: "Fast Lane Customer Email"
-    group_label: "OPS Feedback - Support Fast Lane"
+    group_label: "Issue Log - Support Fast Lane"
     sql: ${TABLE}.opsf_support_fast_lane_customer_email ;;
     description: "POST OPS Feedback Project: Support Fast Lane Customer Email -
     label: Support Fast Lane Customer Email -
@@ -4112,7 +4112,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_support_fast_lane_awaiting_action_from {
     type: string
     label: "Fast Lane Awaiting Action From:"
-    group_label: "OPS Feedback - Support Fast Lane"
+    group_label: "Issue Log - Support Fast Lane"
     sql: ${TABLE}.opsf_support_fast_lane_awaiting_action_from ;;
     description: "POST OPS Feedback Project: Support Fast Lane Awaiting Action From -
     label: Support Fast Lane Customer Email -
@@ -4123,7 +4123,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_support_fast_lane_decline_reason {
     type: string
     label: "Fast Lane Decline Reason"
-    group_label: "OPS Feedback - Support Fast Lane"
+    group_label: "Issue Log - Support Fast Lane"
     sql: ${TABLE}.opsf_support_fast_lane_decline_reason ;;
     description: "POST OPS Feedback Project: Support Fast Lane Decline Reason -
     label: Support Fast Lane Decline Reason -
@@ -4134,7 +4134,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_support_fast_lane_what_went_wrong {
     type: string
     label: "Fast Lane What went Wrong?"
-    group_label: "OPS Feedback - Support Fast Lane"
+    group_label: "Issue Log - Support Fast Lane"
     sql: ${TABLE}.opsf_support_fast_lane_what_went_wrong ;;
     description: "POST OPS Feedback Project: Support Fast Lane What Went Wrong? -
     label: Support Fast Lane What went wrong? -
@@ -4145,7 +4145,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_support_fast_lane_rc_contributor {
     type: string
     label: "Fast Lane R&C Contributor"
-    group_label: "OPS Feedback - Support Fast Lane"
+    group_label: "Issue Log - Support Fast Lane"
     sql: ${TABLE}.opsf_support_fast_lane_rc_contributor ;;
     description: "POST OPS Feedback Project: Support Fast Lane R&C Contributor -
     label: Support Fast Lane R&C Contributor -
@@ -4156,7 +4156,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_gtm_fast_lane_customer_type {
     type: string
     label: "Fast Lane Customer Type"
-    group_label: "OPS Feedback - GTM Fast Lane"
+    group_label: "Issue Log - GTM Fast Lane"
     sql: ${TABLE}.opsf_gtm_fast_lane_customer_type ;;
     description: "POST OPS Feedback Project: GTM Fast Lane Customer Type -
     label: GTM Fast Lane Customer Type -
@@ -4167,7 +4167,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_gtm_fast_lane_question_topic {
     type: string
     label: "Fast Lane Question Topic"
-    group_label: "OPS Feedback - GTM Fast Lane"
+    group_label: "Issue Log - GTM Fast Lane"
     sql: ${TABLE}.opsf_gtm_fast_lane_question_topic ;;
     description: "POST OPS Feedback Project: GTM Fast Lane Question Topic -
     label: GTM Fast Lane Question Topic -
@@ -4178,7 +4178,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_gtm_fast_lane_salesforce_stage {
     type: string
     label: "Fast Lane Salesforce Stage"
-    group_label: "OPS Feedback - GTM Fast Lane"
+    group_label: "Issue Log - GTM Fast Lane"
     sql: ${TABLE}.opsf_gtm_fast_lane_salesforce_stage ;;
     description: "POST OPS Feedback Project: GTM Fast Lane Salesforce Stage -
     label: GTM Fast Lane Salesforce Stage -
@@ -4186,10 +4186,32 @@ dimension_group: sla_start_timer{
     Business Owner: Jaafar Al Tell."
   }
 
+  dimension: is_question_raised_in_accordance_to_gtm_fast_lane_criteria {
+    type: string
+    label: "Question raised in accordance with GTM fast lane criteria?"
+    group_label: "Issue Log - GTM Fast Lane"
+    sql: ${TABLE}.is_question_raised_in_accordance_to_gtm_fast_lane_criteria ;;
+    description: "POST Project:  -
+    label: Did the requestor raise a question in accordance with the GTM fast lane criteria?
+    Source: JIRA customfield_14946 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: is_answer_to_the_request_available_in_open_deel {
+    type: string
+    label: "Answer found in Open Deel?"
+    group_label: "Issue Log - GTM Fast Lane"
+    sql: ${TABLE}.is_answer_to_the_request_available_in_open_deel ;;
+    description: "POST Project:  -
+    label: Could the answer to the request be found within Open Deel? If yes, please add the link.
+    Source: JIRA customfield_14947 -
+    Business Owner: marina.lima@deel.com"
+  }
+
   dimension: opsf_company_trust_status_category {
     type: string
     label: "Company Trust JIRA Status Category"
-    group_label: "OPS Feedback - Company Trust"
+    group_label: "Issue Log - Company Trust"
     sql: ${TABLE}.opsf_company_trust_status_category ;;
     description: "POST OPS Feedback Project: Company Trust JIRA Status Category -
     label: Company Trust JIRA Status Category -
@@ -4200,7 +4222,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_company_trust_customer_joined_date {
     type: date
     label: "Company Trust Customer Joined Date"
-    group_label: "OPS Feedback - Company Trust"
+    group_label: "Issue Log - Company Trust"
     sql: ${TABLE}.opsf_company_trust_customer_joined_date ;;
     description: "POST OPS Feedback Project: Company Trust Customer Joined Date -
     label: Company Trust Customer Joined Date -
@@ -4211,7 +4233,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_company_trust_customer_escalation_topic {
     type: string
     label: "Company Trust Escalation Topic"
-    group_label: "OPS Feedback - Company Trust"
+    group_label: "Issue Log - Company Trust"
     sql: ${TABLE}.opsf_company_trust_escalation_topic ;;
     description: "POST OPS Feedback Project: Company Trust Escalation Topic -
     label: Company Trust Escalation Topic -
@@ -4222,7 +4244,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_company_trust_severity {
     type: string
     label: "Company Trust Severity"
-    group_label: "OPS Feedback - Company Trust"
+    group_label: "Issue Log - Company Trust"
     sql: ${TABLE}.opsf_company_trust_severity ;;
     description: "POST OPS Feedback Project: Company Trust Severity -
     label: Company Trust Severity -
@@ -4233,7 +4255,7 @@ dimension_group: sla_start_timer{
   dimension: opsf_company_trust_rating {
     type: string
     label: "Company Trust Rating"
-    group_label: "OPS Feedback - Company Trust"
+    group_label: "Issue Log - Company Trust"
     sql: ${TABLE}.opsf_company_trust_rating ;;
     description: "POST OPS Feedback Project: Company Trust Rating -
     label: Company Trust Rating -
@@ -4244,7 +4266,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_clear_explanation {
     type: string
     label: "Clear Explanation"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_clear_explanation ;;
     description: "POST OPS Feedback Project: OpsX QA - Clear Explanation -
     label: OpsX QA - Clear Explanation -
@@ -4255,7 +4277,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_expectations {
     type: string
     label: "Expectations"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_expectations ;;
     description: "POST OPS Feedback Project: OpsX QA - Expectations -
     label: OpsX QA - Expectations -
@@ -4266,7 +4288,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_empathy {
     type: string
     label: "Empathy"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_empathy ;;
     description: "POST OPS Feedback Project: OpsX QA - Empathy -
     label: OpsX QA - Empathy -
@@ -4277,7 +4299,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_tone_of_voice {
     type: string
     label: "Tone of Voice"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_tone_of_voice ;;
     description: "POST OPS Feedback Project: OpsX QA - Tone of Voice -
     label: OpsX QA - Tone of Voice -
@@ -4288,7 +4310,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_record_keeping {
     type: string
     label: "Record Keeping"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_record_keeping ;;
     description: "POST OPS Feedback Project: OpsX QA - Record Keeping -
     label: OpsX QA - Record Keeping -
@@ -4299,7 +4321,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_broken_process {
     type: string
     label: "Broken Process"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_broken_process ;;
     description: "POST OPS Feedback Project: OpsX QA - Broken Process -
     label: OpsX QA - Broken Process -
@@ -4310,7 +4332,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_severity_impact {
     type: number
     label: "Severity / Impact"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_severity_impact ;;
     description: "POST OPS Feedback Project: OpsX QA - Severity / Impact -
     label: OpsX QA - Severity / Impact -
@@ -4321,7 +4343,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_remedial_action_required {
     type: string
     label: "Remedial Action"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_remedial_action_required ;;
     description: "POST OPS Feedback Project: OpsX QA - Remedial Action -
     label: OpsX QA - Remedial Action -
@@ -4332,7 +4354,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_employee_profile {
     type: string
     label: "Employee Profile"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_employee_profile ;;
     description: "POST OPS Feedback Project: OpsX QA - Employee Profile -
     label: OpsX QA - Employee Profile -
@@ -4343,7 +4365,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_completed_on_time {
     type: string
     label: "Completed on time"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_completed_on_time ;;
     description: "POST OPS Feedback Project: OpsX QA - Completed on time -
     label: OpsX QA - Completed on time -
@@ -4354,7 +4376,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_activity_link {
     type: string
     label: "Activity link"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_activity_link ;;
     description: "POST OPS Feedback Project: OpsX QA - Activity link -
     label: OpsX QA - Activity link -
@@ -4365,7 +4387,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_activity_on_time {
     type: string
     label: "Activity on time"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_activity_on_time ;;
     description: "POST OPS Feedback Project: OpsX QA - Activity on time -
     label: OpsX QA - Activity on time -
@@ -4376,7 +4398,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_activity_logged {
     type: string
     label: "Activity logged"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_activity_logged ;;
     description: "POST OPS Feedback Project: OpsX QA - Activity logged -
     label: OpsX QA - Activity logged -
@@ -4387,7 +4409,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_gp_pitched {
     type: string
     label: "GP pitched"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_gp_pitched ;;
     description: "POST OPS Feedback Project: OpsX QA - GP pitched -
     label: OpsX QA - GP pitched -
@@ -4398,7 +4420,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_obm_deck_filled {
     type: string
     label: "OBM deck filled"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_obm_deck_filled ;;
     description: "POST OPS Feedback Project: OpsX QA - OBM deck filled -
     label: OpsX QA - OBM deck filled -
@@ -4409,7 +4431,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_go_live_date_admin_date {
     type: string
     label: "Go-live date + admin date"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_go_live_date_admin_date ;;
     description: "POST OPS Feedback Project: OpsX QA - Go-live date + admin date -
     label: OpsX QA - Go-live date + admin date -
@@ -4420,7 +4442,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_date_pushed_activity_logged {
     type: string
     label: "Date pushed activity logged"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_date_pushed_activity_logged ;;
     description: "POST OPS Feedback Project: OpsX QA - Date pushed activity logged -
     label: OpsX QA - Date pushed activity logged -
@@ -4431,7 +4453,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_submission_type {
     type: string
     label: "Submission Type"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_submission_type ;;
     description: "POST OPS Feedback Project: OpsX QA - Submission Type -
     label: OpsX QA - Submission Type -
@@ -4442,7 +4464,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_free_form_question {
     type: string
     label: "Free Form Question"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_free_form_question ;;
     description: "POST OPS Feedback Project: OpsX QA - Free Form Question -
     label: OpsX QA - Free Form Question -
@@ -4453,7 +4475,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_score {
     type: number
     label: "Score"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_score ;;
     value_format_name: percent_1
     description: "POST OPS Feedback Project: OpsX QA - Score -
@@ -4465,7 +4487,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_client_id {
     type: number
     label: "Client ID"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_score ;;
     description: "POST OPS Feedback Project: OpsX QA - Client ID -
     label: OpsX QA - Client ID -
@@ -4476,7 +4498,7 @@ dimension_group: sla_start_timer{
   dimension: opsxqa_employee_id {
     type: number
     label: "Employee ID"
-    group_label: "OPS Feedback - OpsX QA"
+    group_label: "Issue Log - OpsX QA"
     sql: ${TABLE}.opsxqa_score ;;
     description: "POST OPS Feedback Project: OpsX QA - Employee ID -
     label: OpsX QA - Employee ID -
