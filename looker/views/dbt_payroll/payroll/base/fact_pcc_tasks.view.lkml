@@ -48,6 +48,18 @@ view: fact_pcc_tasks {
     description: "Payroll event id"
   }
 
+  dimension: legal_entity_id {
+    type: string
+    sql: ${TABLE}.legal_entity_id ;;
+    description: "Legal entity id"
+  }
+
+  dimension: legal_entity_name {
+    type: string
+    sql: ${TABLE}.legal_entity_name ;;
+    description: "Legal entity name"
+  }
+
   dimension_group: cycle_start {
     type: time
     timeframes: [
@@ -76,12 +88,6 @@ view: fact_pcc_tasks {
     description: "Payroll cycle end date"
   }
 
-  dimension: phase_done {
-    type: yesno
-    sql: ${TABLE}.phase_done ;;
-    description: "Boolean field indicates whether the phase is completed"
-  }
-
   dimension: is_prm {
     type: yesno
     sql: ${TABLE}.is_prm ;;
@@ -100,31 +106,11 @@ view: fact_pcc_tasks {
     description: "Boolean field indicates whether the task was completed after due date"
   }
 
-  dimension_group: phase_started {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.phase_started ;;
-    description: "Phase started timestamp"
-  }
 
   dimension: task_template_id {
     type: number
     sql: ${TABLE}.task_template_id ;;
     description: "Template id for task"
-  }
-
-  dimension: phase_order {
-    type: number
-    sql: ${TABLE}.phase_order ;;
-    description: "Order of the phase"
   }
 
   dimension: phase_name {
@@ -151,12 +137,6 @@ view: fact_pcc_tasks {
     description: "Name of the task"
   }
 
-  dimension: task_label {
-    type: string
-    sql: ${TABLE}.task_label ;;
-    description: "Label of the task"
-  }
-
   dimension: task_type {
     type: string
     sql: case
@@ -164,7 +144,7 @@ view: fact_pcc_tasks {
           when ${task_template_id} in (305, 306,  307, 316, 317,  318,  319,  320,  321,  322, 324, 325,  326,  327,  328,  329,  330,  331, 334, 335, 336) then 'Manual'
           when ${task_template_id} in (13, 14, 26, 27, 28, 35) then 'System'
           when ${task_template_id} in (5, 29) then 'Client Action'
-          else ${task_label}
+          else null
           end;;
     description: "Type of the task"
   }
@@ -196,7 +176,7 @@ view: fact_pcc_tasks {
     description: "Task due date"
   }
 
-  dimension_group: task_started_at {
+  dimension_group: task_updated_at {
     type: time
     timeframes: [
       raw,
@@ -207,7 +187,7 @@ view: fact_pcc_tasks {
       quarter,
       year
     ]
-    sql: ${TABLE}.task_started_at ;;
+    sql: ${TABLE}.task_updated_at ;;
     description: "Timestamp the task was started at"
   }
 
@@ -224,12 +204,6 @@ view: fact_pcc_tasks {
     ]
     sql: ${TABLE}.task_completed_at ;;
     description: "Timestamp the task was completed at"
-  }
-
-  dimension: assigned_to {
-    type: number
-    sql: ${TABLE}.assigned_to ;;
-    description: "User id of the Deel employee that task was assigned to"
   }
 
   dimension: completed_by {
