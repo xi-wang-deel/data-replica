@@ -1892,6 +1892,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__manual_long_process_category") }}
 
+      - name: is_question_raised_in_accordance_to_gtm_fast_lane_criteria
+        description: |
+          {{ doc("int_jira_deel_issues__is_question_raised_in_accordance_to_gtm_fast_lane_criteria") }}
+
+      - name: is_answer_to_the_request_available_in_open_deel
+        description: |
+          {{ doc("int_jira_deel_issues__is_answer_to_the_request_available_in_open_deel") }}
+
       - name: long_process_category
         description: |
           {{ doc("int_jira_deel_issues__long_process_category") }}

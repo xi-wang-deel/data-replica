@@ -904,6 +904,10 @@ final as ( -- final to combine all CTEs
         aifhf.oshd_zendesk_root_cause,
         aifhf.cohd_region,
 
+        -- deel_ops_issue_log_project
+        aifhf.is_question_raised_in_accordance_to_gtm_fast_lane_criteria,
+        aifhf.is_answer_to_the_request_available_in_open_deel,
+
         -----data_team_project
         aifhf.data_action_taken,
         aifhf.data_stakeholder_team,

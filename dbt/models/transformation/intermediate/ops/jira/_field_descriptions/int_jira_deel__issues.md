@@ -2659,6 +2659,20 @@ Source: JIRA  -customfield_13734-
 Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__is_question_raised_in_accordance_to_gtm_fast_lane_criteria %}
+POST Project:  -
+label: Did the requestor raise a question in accordance with the GTM fast lane criteria?
+Source: JIRA customfield_14946 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__is_answer_to_the_request_available_in_open_deel %}
+POST Project:  -
+label: Could the answer to the request be found within Open Deel? If yes, please add the link.
+Source: JIRA customfield_14947 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__first_assigned_at %}
 Service Desk: First event where field_id = 'Assignee' -
 Source: JIRA  -assignee field first update from issue_field_history_fields - 

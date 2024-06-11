@@ -1388,6 +1388,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__cohd_region") }}
 
+      - name: is_question_raised_in_accordance_to_gtm_fast_lane_criteria
+        description: |
+          {{ doc("int_jira_deel_issues__is_question_raised_in_accordance_to_gtm_fast_lane_criteria") }}
+
+      - name: is_answer_to_the_request_available_in_open_deel
+        description: |
+          {{ doc("int_jira_deel_issues__is_answer_to_the_request_available_in_open_deel") }}
+
       - name: psd_quality_label_reason
         description: |
           {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}

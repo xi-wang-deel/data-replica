@@ -475,6 +475,8 @@ final as (
         issues.data_action_taken,
         issues.data_stakeholder_team,
         issues.manual_long_process_category,
+        issues.is_question_raised_in_accordance_to_gtm_fast_lane_criteria,
+        issues.is_answer_to_the_request_available_in_open_deel,
         assig_org.department as assignee_department,
         assig_org.manager_deel_work_email as assignee_direct_manager_email,
         assig_org.manager_name as assignee_direct_manager_name,
