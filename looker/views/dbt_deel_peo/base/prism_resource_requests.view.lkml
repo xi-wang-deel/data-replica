@@ -82,13 +82,10 @@ view: prism_resource_requests {
   dimension_group: created_at {
     type: time
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
-      quarter,
-      year
+      quarter
     ]
     sql: ${TABLE}.created_at ;;
     description: ""
@@ -97,13 +94,10 @@ view: prism_resource_requests {
   dimension_group: updated_at {
     type: time
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
-      quarter,
-      year
+      quarter
     ]
     sql: ${TABLE}.updated_at ;;
     description: ""

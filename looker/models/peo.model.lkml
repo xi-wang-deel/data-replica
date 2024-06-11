@@ -34,7 +34,7 @@ explore: peo_contracts {
     from: dim_profile
     fields: []
     type: left_outer
-    relationship: one_to_many
+    relationship: many_to_many
     sql_on: ${peo_contracts.organization_id} = ${dim_profile.last_organization_id} ;;
   }
 
@@ -91,7 +91,7 @@ explore: peo_contracts {
     ]
     type: left_outer
     relationship: one_to_many
-    sql_on: ${peo_contract_events.deel_profile_id} = ${peo_contract_events.deel_profile_id} ;;
+    sql_on: ${peo_contract_events.deel_profile_id} = ${peo_contracts.peo_employee_profile_id} ;;
   }
 
   join: peo_client_events {

@@ -71,13 +71,7 @@ view: fact_peo_user_events_pivoted {
   dimension_group: position_requested_timestamp {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.position_requested_timestamp ;;
     description: "Timestamp when position was requested"
@@ -86,13 +80,7 @@ view: fact_peo_user_events_pivoted {
   dimension_group: position_approved_timestamp {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.position_approved_timestamp ;;
     description: "Timestamp when position was approved"
@@ -101,13 +89,7 @@ view: fact_peo_user_events_pivoted {
   dimension_group: work_location_requested_timestamp {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.work_location_requested_timestamp ;;
     description: "Timestamp when work location was requested"
@@ -116,13 +98,7 @@ view: fact_peo_user_events_pivoted {
   dimension_group: work_location_approved_timestamp {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.work_location_approved_timestamp ;;
     description: "Timestamp when position was approved"
@@ -131,13 +107,7 @@ view: fact_peo_user_events_pivoted {
   dimension_group: ru_started_timestamp {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.ru_started_timestamp ;;
     description: "Timestamp when RU (Risk Underwriting Questionnaire) was started"
@@ -146,13 +116,7 @@ view: fact_peo_user_events_pivoted {
   dimension_group: ru_submitted_timestamp {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.ru_submitted_timestamp ;;
     description: "Timestamp when RU (Risk Underwriting Questionnaire) was submitted"
@@ -161,13 +125,7 @@ view: fact_peo_user_events_pivoted {
   dimension_group: ghq_started_timestamp {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.ghq_started_timestamp ;;
     description: "Timestamp when GHQ (Group Health Questionnaire) was started"
@@ -176,13 +134,7 @@ view: fact_peo_user_events_pivoted {
   dimension_group: ghq_submitted_timestamp {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.ghq_submitted_timestamp ;;
     description: "Timestamp when GHQ (Group Health Questionnaire) was submitted"
@@ -191,13 +143,7 @@ view: fact_peo_user_events_pivoted {
   dimension_group: services_selected_timestamp {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.services_selected_timestamp ;;
     description: "Timestamp when services were selected"
@@ -206,13 +152,7 @@ view: fact_peo_user_events_pivoted {
   dimension_group: entity_created_timestamp {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.entity_created_timestamp ;;
     description: "Timestamp when entity was created"
