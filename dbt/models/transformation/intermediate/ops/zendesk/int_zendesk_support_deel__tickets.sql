@@ -192,7 +192,7 @@ select
     case
         when t.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
         when t.via_channel in ('email', 'api', 'web', 'system') and tg.is_tagged_escalated_to_phone_support is null then 'email'
-        when t.via_channel = 'api' and tg.is_tagged_escalated_to_phone_support = 1 then 'voice'
+        when t.via_channel in ('api', 'web') and tg.is_tagged_escalated_to_phone_support = 1 then 'voice'
         else t.via_channel
     end as via_channel,
     case
@@ -204,7 +204,7 @@ select
         when via_channel = 'voice' then 'voice'
         when via_channel in ('sms', 'mobile') then 'mobile'
         when via_channel in ('side_conversation', 'sample_ticket') then 'internal'
-        else via_channel
+        else t.via_channel_category
     end as via_channel_category,
     t.via_source_from_id,
     t.via_source_from_title,
