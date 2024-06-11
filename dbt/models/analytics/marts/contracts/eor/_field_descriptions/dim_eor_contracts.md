@@ -1926,6 +1926,10 @@ Total recurring monthly allowance received in contract currency.
 Total non-recurring (one-off) allowance ever received in contract currency.
 {% enddocs %}
 
+{% docs dim_eor_contracts__allowance_descriptions %}
+Comma-separated descriptions of all fixed allowances of the contract
+{% enddocs %}
+
 {% docs dim_eor_contracts__is_probable_fake_quote %}
 Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate.
 {% enddocs %}

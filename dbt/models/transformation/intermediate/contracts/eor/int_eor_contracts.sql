@@ -327,7 +327,8 @@ monthly_allowances as (
     select
         eor_sow_id,
         sum(case when is_recurring then value end) as total_monthly_allowance,
-        sum(case when not is_recurring then value end) as total_non_recurring_allowance
+        sum(case when not is_recurring then value end) as total_non_recurring_allowance,
+        listagg(distinct description, ', ') as allowance_descriptions
     from {{ ref('stg_deel_eor_experience__fixed_adjustments') }}
     group by 1
 
@@ -761,6 +762,7 @@ final as (
         -- Fixed Allowance Fields
         ma.total_monthly_allowance,
         ma.total_non_recurring_allowance,
+        ma.allowance_descriptions,
 
         -- Boolean: Is the EOR Contract probably a fake/test quote?
         coalesce(not is_fully_countersigned and (fake.is_probable_fake_contract or fake.is_manually_reviewed_fake_contract), false)
@@ -943,6 +945,7 @@ select
     severance_accrual_status,
     hiring_objective,
     hiring_objective_details,
+    allowance_descriptions,
 
     -- Numerics
     first_month_employer_cost,

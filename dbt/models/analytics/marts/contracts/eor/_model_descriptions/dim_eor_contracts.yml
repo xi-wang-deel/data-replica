@@ -2067,6 +2067,10 @@ models:
         description: |
           {{ doc("dim_eor_contracts__total_non_recurring_allowance") }}
 
+      - name: allowance_descriptions
+        description: |
+          {{ doc("dim_eor_contracts__allowance_descriptions") }}
+
       - name: has_background_check
         description: |
           {{ doc("int_contracts__has_background_check") }}
