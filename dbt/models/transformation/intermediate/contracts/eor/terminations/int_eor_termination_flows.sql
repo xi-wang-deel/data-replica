@@ -156,6 +156,7 @@ base_termination_flows as (
         termination_flows.is_employee_staying_with_deel,
         termination_flows.client_documents_sent_offline,
         termination_flows.employee_documents_sent_offline,
+        termination_flows.is_deel_pto_confirmed,
 
         --dates
         termination_flows.desired_end_date,
@@ -822,6 +823,7 @@ final as (
         and employee_experience_processing_time_business_hours > 48 as is_resignation_ex_duration_excluding_weekends_sla_breached,
         base_termination_flows.client_documents_sent_offline,
         base_termination_flows.employee_documents_sent_offline,
+        base_termination_flows.is_deel_pto_confirmed,
 
         --dates
         base_termination_flows.desired_end_date,

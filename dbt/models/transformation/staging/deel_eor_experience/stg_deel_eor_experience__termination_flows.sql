@@ -79,6 +79,7 @@ with final as (
 
         --booleans
         is_sensitive,
+        request_data['usedTimeOff']['isDeelPtoConfirmed']::boolean as is_deel_pto_confirmed,
 
         -- For is_employee_staying_with_deel, NULL means the employee did not check any option upon offboarding.
         -- In this case, we assume the worst-case scenario that the employee is leaving Deel.

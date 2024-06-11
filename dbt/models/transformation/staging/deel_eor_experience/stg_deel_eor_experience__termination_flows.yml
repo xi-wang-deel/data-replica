@@ -294,3 +294,7 @@ models:
       - name: request_step__severance_amount
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__severance_amount") }}
+
+      - name: is_deel_pto_confirmed
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_is_deel_pto_confirmed") }}

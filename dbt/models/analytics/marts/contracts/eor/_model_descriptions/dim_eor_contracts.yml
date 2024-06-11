@@ -2106,3 +2106,7 @@ models:
       - name: all_tags
         description: |
           {{ doc("dim_eor_contracts__all_tags") }}
+
+      - name: is_deel_pto_confirmed
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_is_deel_pto_confirmed") }}
