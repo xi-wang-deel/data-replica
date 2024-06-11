@@ -31,6 +31,7 @@ select
     prospects.lead_id,
     prospects.hubspot_id,
     opportunities.opportunity_id,
+    prospects.account_id,
     prospects.heap_id,
     prospects.amplitude_device_id,
     prospects.amplitude_session_id,
