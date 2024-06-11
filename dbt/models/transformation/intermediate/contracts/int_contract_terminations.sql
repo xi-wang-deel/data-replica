@@ -1,4 +1,4 @@
---int_contract_terminations.sql
+-- int_contract_terminations.sql
 
 {{
   config(
@@ -22,6 +22,7 @@ ic_eor_and_peo as (
     select
         t.contract_termination_id as termination_id,
         t.termination_reason_id,
+        t.termination_impact_id,
         t.contract_id,
         'ic' as contract_type_main,
         t.termination_reason,
@@ -30,7 +31,8 @@ ic_eor_and_peo as (
         t.is_addressable as is_termination_addressable,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
-        coalesce(c.completed_at, c.completion_date)::date as termination_end_date,
+        c.completed_at::date as termination_end_date,
+        c.completion_date::date as termination_desired_end_date,
         t.initiated_by_profile_id as ic_termination_initiated_by_profile_id,
         t.termination_letter_id as ic_termination_letter_id,
         t.termination_letter_file_id as ic_termination_letter_file_id,
@@ -53,6 +55,7 @@ ic_eor_and_peo as (
     select
         termination_id,
         null as termination_reason_id,
+        termination_impact_id,
         contract_id,
         'eor' as contract_type_main,
         initcap(replace(request_step__reason, '_', ' ')) as termination_reason,
@@ -62,6 +65,7 @@ ic_eor_and_peo as (
         created_at as termination_created_at,
         updated_at as termination_updated_at,
         end_date::date as termination_end_date,
+        desired_end_date::date as termination_desired_end_date,
 
         null as ic_termination_initiated_by_profile_id,
         null as ic_termination_letter_id,
@@ -84,7 +88,8 @@ ic_eor_and_peo as (
     select
         t.peo_employee_termination_id as termination_id,
         null as termination_reason_id,
-        c.deel_contract_id as contract_id,
+        t.termination_impact_id,
+        peo.deel_contract_id as contract_id,
         'peo' as contract_type_main,
         t.reason as termination_reason,
         t.type as termination_type,
@@ -92,7 +97,8 @@ ic_eor_and_peo as (
         null as is_termination_addressable,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
-        t.desired_contract_end_date as termination_end_date,
+        c.completed_at::date as termination_end_date,
+        t.desired_contract_end_date::date as termination_desired_end_date,
 
         null as ic_termination_initiated_by_profile_id,
         null as ic_termination_letter_id,
@@ -108,8 +114,10 @@ ic_eor_and_peo as (
         null as ic_termination_letter_created_at
 
     from {{ ref('stg_deel_peo__peo_employee_terminations') }} as t
-        inner join {{ ref('stg_deel_peo__peo_contracts') }} as c
-            on t.peo_contract_id = c.id
+        inner join {{ ref('stg_deel_peo__peo_contracts') }} as peo
+            on t.peo_contract_id = peo.id
+        left join contracts as c
+            on peo.deel_contract_id = c.contract_id
 
 ),
 
@@ -139,13 +147,15 @@ all_contracts as (
         -- Fields to Coalesce
         coalesce(iep.termination_id, hris.termination_id) as termination_id,
         coalesce(iep.termination_reason_id, hris.termination_reason_id) as termination_reason_id,
+        coalesce(iep.termination_impact_id, hris.termination_impact_id) as termination_impact_id,
         coalesce(iep.contract_id, hris.contract_id) as contract_id,
         coalesce(iep.contract_type_main, hris.contract_type_main) as contract_type_main,
         coalesce(iep.termination_reason, hris.termination_reason) as termination_reason,
         coalesce(iep.termination_type, hris.type) as termination_type,
         coalesce(iep.termination_created_at, hris.created_at) as termination_created_at,
         coalesce(iep.termination_updated_at, hris.updated_at) as termination_updated_at,
-        coalesce(iep.termination_end_date, hris.last_date_of_work) as termination_end_date,
+        coalesce(iep.termination_end_date, hris.effective_from, hris.end_date) as termination_end_date,
+        coalesce(iep.termination_desired_end_date, hris.desired_end_date) as termination_desired_end_date,
 
         -- IC/EOR/PEO Specific Fields
         iep.termination_description,
@@ -165,10 +175,7 @@ all_contracts as (
 
         -- HRIS Termination-specific Fields
         hris.last_date_of_work as hris_termination_last_date_of_work,
-        hris.termination_id as hris_termination_id,
         hris.status as hris_termination_status,
-        hris.effective_from as hris_termination_effective_from,
-        hris.desired_end_date as hris_termination_desired_end_date,
         hris.client_confirmed_at as hris_termination_client_confirmed_at,
         hris.profile_id as hris_termination_profile_id,
         hris.responsibility_assignee as hris_termination_responsibility_assignee,
@@ -209,8 +216,8 @@ final as (
 
         -- ID's
         ac.contract_id,
-        ac.hris_termination_id,
         ac.termination_reason_id,
+        ac.termination_impact_id,
         t.organization_id,
         ac.ic_termination_initiated_by_profile_id,
         ac.ic_termination_letter_id,
@@ -223,6 +230,7 @@ final as (
         -- Strings
         ac.contract_type_main,
         ac.termination_reason,
+        term_impact.termination_impact,
         ac.termination_type,
         ac.termination_description,
         ac.ic_termination_frequency,
@@ -256,8 +264,8 @@ final as (
 
         -- Dates
         ac.termination_end_date,
+        ac.termination_desired_end_date,
         ac.hris_termination_last_date_of_work,
-        ac.hris_termination_desired_end_date,
 
         -- Timestamps
         ac.termination_created_at,
@@ -266,7 +274,6 @@ final as (
         ac.ic_termination_letter_worker_signed_at,
         ac.ic_termination_letter_signed_at,
         ac.ic_termination_letter_created_at,
-        ac.hris_termination_effective_from,
         ac.hris_termination_client_confirmed_at,
         ac.hris_termination_prm_confirmed_at
 
@@ -275,6 +282,8 @@ final as (
             on ac.contract_id = c.contract_id
         left join {{ ref('stg_deel_public__teams') }} as t
             on c.team_id = t.team_id
+        left join {{ ref('stg_deel_public__termination_impacts') }} as term_impact
+            on ac.termination_impact_id = term_impact.termination_impact_id
 )
 
 select *

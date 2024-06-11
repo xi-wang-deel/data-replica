@@ -13,7 +13,7 @@ with final as (
         -- IDs
         id as treasury_legal_entity_id,
         ownedby as owner_user_id,
-        platformlegalentityid as legal_entity_id,
+        platform_legal_entity_id as legal_entity_id,
         vatid as vat_id,
         -- Strings
         address,
@@ -35,8 +35,9 @@ with final as (
         _fivetran_synced
         -- semi-structured data
     from {{ source('deel_treasury', 'deel_legal_entities') }}
-    where not _fivetran_deleted
-    and deletedat is null
+    where
+        not _fivetran_deleted
+        and deletedat is null
 )
 
 select *

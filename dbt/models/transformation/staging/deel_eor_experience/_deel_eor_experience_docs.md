@@ -458,6 +458,9 @@ Severance type on request step
 Severance amount on request step
 {% enddocs %}
 
+{% docs stg_deel_eor_experience__termination_flows_is_deel_pto_confirmed %}
+Boolean field to mark whether the client validated the PTO amount during the termination process
+{% enddocs %}
 
 {% docs stg_deel_eor_experience__termination_statuses_status_id %}
 primary key Id of the status

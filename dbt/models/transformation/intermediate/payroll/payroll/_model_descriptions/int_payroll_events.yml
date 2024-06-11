@@ -7,7 +7,7 @@ models:
       Slack Channel ID: C05BGTUMZ9Q
       Dev Owner: None
 
-      Intermediate model for payroll events and payroll settings data joined. Model granularity is payroll_event_id
+      Intermediate model for payroll events and payroll settings data joined. Model granularity is payroll_event_id.
 
     columns:
       - name: payroll_event_id
@@ -28,6 +28,10 @@ models:
       - name: icp_id
         description: |
           {{ doc("int_payroll_events__icp_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_payroll_events__organization_id") }}
 
       - name: payroll_calendar_id
         description: |
@@ -84,6 +88,18 @@ models:
       - name: payroll_event_type
         description: |
           {{ doc("int_payroll_events__payroll_event_type") }}
+
+      - name: payroll_legal_country_code
+        description: |
+          {{ doc("int_payroll_events__payroll_legal_country_code") }}
+
+      - name: payroll_legal_entity_name
+        description: |
+          {{ doc("int_payroll_events__payroll_legal_entity_name") }}
+
+      - name: payroll_payment_method
+        description: |
+          {{ doc("int_payroll_events__payroll_payment_method") }}
 
       - name: state
         description: |

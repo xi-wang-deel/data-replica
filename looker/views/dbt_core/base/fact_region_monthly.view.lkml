@@ -1,0 +1,299 @@
+view: fact_region_monthly {
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_core.fact_region_monthly
+   -- if prod -- analytics.dbt_core.fact_region_monthly
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'ELIJAH_EVANS' ;;
+## Created date:06/11/24;;
+## Updated date:06/11/24;;
+## Description:;;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+  dimension_group: reporting {
+    type: time
+    timeframes: [month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."DATE" ;;
+  }
+
+  dimension: primary_product_code {
+    type: string
+    sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
+  }
+
+  dimension: region {
+    type: string
+    sql: ${TABLE}."REGION" ;;
+    description: "Region the country is in, as defined by the RevOps team  "
+  }
+
+  dimension: segment {
+    type: string
+    sql: ${TABLE}."SEGMENT" ;;
+    description: "CS Client Segmentation of an account, based on a mix of metrics like customer size and revenue contribution"
+  }
+
+  dimension: sub_region {
+    type: string
+    sql: ${TABLE}."SUB_REGION" ;;
+    description: "Sub-region the country is in, as defined by the RevOps team  "
+  }
+
+  dimension: unique_key {
+    hidden: yes
+    type: string
+    sql: ${TABLE}."UNIQUE_KEY" ;;
+  }
+
+  dimension: business_unit {
+    type: string
+    sql: ${TABLE}."BUSINESS_UNIT" ;;
+  }
+
+  ##################
+  #----MEASURES----#
+  ##################
+
+  measure: accounts_marketing_qualified {
+    type: sum
+    sql: ${TABLE}."ACCOUNTS_MARKETING_QUALIFIED" ;;
+    description: "Number of Marketing Qualified accounts, who have shown interest in Deel by interacting with our advertising program"
+  }
+  measure: accounts_sales_ready {
+    type: sum
+    sql: ${TABLE}."ACCOUNTS_SALES_READY" ;;
+    description: "Number of accounts deemed ready for our Sales team to start working"
+  }
+  measure: accounts_sales_working {
+    type: sum
+    sql: ${TABLE}."ACCOUNTS_SALES_WORKING" ;;
+    description: "Number of accounts our Sales team has begun working on"
+  }
+  measure: active_organizations {
+    type: sum
+    sql: ${TABLE}."ACTIVE_ORGANIZATIONS" ;;
+    description: "Count of distinct organizations in a given month with either revenue above 0 or contracts active above 0"
+  }
+  measure: ae_active {
+    type: sum
+    sql: ${TABLE}."AE_ACTIVE" ;;
+  }
+  measure: ae_ramped {
+    type: sum
+    sql: ${TABLE}."AE_RAMPED" ;;
+  }
+
+  measure: contracts_active {
+    type: sum
+    sql: ${TABLE}."CONTRACTS_ACTIVE" ;;
+    description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
+  }
+  measure: contracts_new {
+    type: sum
+    sql: ${TABLE}."CONTRACTS_NEW" ;;
+    description: "Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+  }
+  measure: contracts_revenue_contributing {
+    type: sum
+    sql: ${TABLE}."CONTRACTS_REVENUE_CONTRIBUTING" ;;
+    description: "Number of contracts that have revenue attributed in given time period. This accounts for revenue from ALL streams."
+  }
+
+  measure: gwc_active {
+    type: sum
+    sql: ${TABLE}."GWC_ACTIVE" ;;
+  }
+  measure: gwc_ramped {
+    type: sum
+    sql: ${TABLE}."GWC_RAMPED" ;;
+  }
+  measure: mrr_closed_won {
+    type: sum
+    sql: ${TABLE}."MRR_CLOSED_WON" ;;
+    description: "ARR for opportunities that have been Closed Won   "
+    value_format_name: usd_0
+  }
+  measure: mrr_cross_sell_closed_won {
+    type: sum
+    sql: ${TABLE}."MRR_CROSS_SELL_CLOSED_WON" ;;
+    description: "ARR for Cross-sell opportunities that have been Closed Won by our sales team. Cross-sell in this context refers to
+    a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
+    value_format_name: usd_0
+  }
+  measure: mrr_cross_sell_sales_qualified {
+    type: sum
+    sql: ${TABLE}."MRR_CROSS_SELL_SALES_QUALIFIED" ;;
+    description: "ARR for Cross-sell opportunities that have been Sales Qualified by our sales team. Cross-sell in this context refers to
+    a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
+    value_format_name: usd_0
+
+  }
+  measure: mrr_new_business_closed_won {
+    type: sum
+    sql: ${TABLE}."MRR_NEW_BUSINESS_CLOSED_WON" ;;
+    value_format_name: usd_0
+  }
+  measure: mrr_new_business_sales_qualified {
+    type: sum
+    sql: ${TABLE}."MRR_NEW_BUSINESS_SALES_QUALIFIED" ;;
+    description: "MRR for New Business opportunities that have been Sales Qualified by our sales team. New Business is based on the opportunity
+    type in Salesforce   "
+    value_format_name: usd_0
+
+  }
+  measure: mrr_sales_qualified {
+    type: sum
+    sql: ${TABLE}."MRR_SALES_QUALIFIED" ;;
+    description: "MRR for opportunities that have been Sales Qualified by our sales team   "
+    value_format_name: usd_0
+  }
+  measure: mrr_upsell_closed_won {
+    type: sum
+    sql: ${TABLE}."MRR_UPSELL_CLOSED_WON" ;;
+    description: "ARR for Upsell opportunities that have been Closed Won by our sales team. Upsell in this context means that the account
+    has had a previous Closed Won opportunity for the same primary product   "
+    value_format_name: usd_0
+  }
+  measure: mrr_upsell_sales_qualified {
+    type: sum
+    sql: ${TABLE}."MRR_UPSELL_SALES_QUALIFIED" ;;
+    description: "ARR for Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
+    has had a previous Closed Won opportunity for the same primary product   "
+    value_format_name: usd_0
+
+  }
+  measure: opportunities_ae_closed_won {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_AE_CLOSED_WON" ;;
+    description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
+  }
+  measure: opportunities_ae_sales_qualified {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_AE_SALES_QUALIFIED" ;;
+    description: "Number of New Business opportunities sales qualified by our Partner horseman lead sources "
+  }
+  measure: opportunities_closed_won {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_CLOSED_WON" ;;
+  }
+  measure: opportunities_cross_sell_closed_won {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_CROSS_SELL_CLOSED_WON" ;;
+  }
+  measure: opportunities_cross_sell_sales_qualified {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_CROSS_SELL_SALES_QUALIFIED" ;;
+    description: "Number of Cross-sell opportunities that have been Sales Qualified by our sales team. Cross-sell in this context refers to
+    a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
+
+  }
+  measure: opportunities_marketing_closed_won {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_MARKETING_CLOSED_WON" ;;
+    description: "Number of Closed Won New Business opportunities qualified by our Marketing horseman lead sources "
+  }
+  measure: opportunities_marketing_sales_qualified {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_MARKETING_SALES_QUALIFIED" ;;
+    description: "Number of New Business opportunities sales qualified by our Marketing horseman lead sources "
+  }
+  measure: opportunities_new_business_closed_won {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_CLOSED_WON" ;;
+    description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
+  }
+  measure: opportunities_new_business_sales_qualified {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_SALES_QUALIFIED" ;;
+    description: "Number of New Business opportunities that have been Sales Qualified by our sales team. New Business is based on the opportunity
+    type in Salesforce   "
+
+  }
+  measure: opportunities_partner_closed_won {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_PARTNER_CLOSED_WON" ;;
+    description: "Number of Closed Won New Business opportunities qualified by our Partner horseman lead sources "
+  }
+  measure: opportunities_partner_sales_qualified {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_PARTNER_SALES_QUALIFIED" ;;
+  }
+  measure: opportunities_sales_qualified {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_SALES_QUALIFIED" ;;
+    description: "Number of New Business opportunities that have been Sales Qualified by our sales team. New Business is based on the opportunity
+    type in Salesforce   "
+
+  }
+  measure: opportunities_sdr_closed_won {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_SDR_CLOSED_WON" ;;
+    description: "Number of Closed Won New Business opportunities qualified by our SDR horseman lead sources "
+  }
+  measure: opportunities_sdr_sales_qualified {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_SDR_SALES_QUALIFIED" ;;
+    description: "Number of New Business opportunities sales qualified by our SDR horseman lead sources "
+  }
+  measure: opportunities_upsell_closed_won {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_UPSELL_CLOSED_WON" ;;
+    description: "Number of Upsell opportunities that have been Closed Won. Upsell in this context means that the account has had a previous
+    Closed Won opportunity for the same primary product   "
+
+  }
+  measure: opportunities_upsell_sales_qualified {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_UPSELL_SALES_QUALIFIED" ;;
+    description: "Number of Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
+    has had a previous Closed Won opportunity for the same primary product   "
+
+  }
+
+  measure: rev_contributing_organizations {
+    type: sum
+    sql: ${TABLE}."REV_CONTRIBUTING_ORGANIZATIONS" ;;
+    description: "Count of distinct organizations in a given month with at least one contract contributing revenue"
+  }
+  measure: saas_revenue_usd {
+    type: sum
+    sql: ${TABLE}."SAAS_REVENUE_USD" ;;
+    description: "Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE."
+  }
+  measure: sdr_active {
+    type: sum
+    sql: ${TABLE}."SDR_ACTIVE" ;;
+  }
+  measure: sdr_ramped {
+    type: sum
+    sql: ${TABLE}."SDR_RAMPED" ;;
+  }
+
+
+}

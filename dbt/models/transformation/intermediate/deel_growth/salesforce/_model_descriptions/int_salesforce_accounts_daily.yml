@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: int_salesforce_accounts_daily
+    description: |
+      Data Owner: Petter Premberg
+
+      This model picks out columns needed from the full daily Salesforce Account snapshot on staging, and adds the 
+      first owner, necessary for some use cases
+
+    columns:
+      - name: account_date_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_date_id") }}
+        tests:
+          - unique
+          - not_null
+      - name: partition_date
+        description: |
+          {{ doc("int_partition_date") }}
+      - name: account_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_id") }}
+      - name: account_owner_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
+      - name: account_onboarding_manager_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_onboarding_manager_id") }}
+      - name: organization_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__organization_id") }}
+      - name: stage
+        description: |
+          {{ doc("int_salesforce_accounts_daily__stage") }}
+      - name: first_account_owner_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__first_account_owner_id") }}

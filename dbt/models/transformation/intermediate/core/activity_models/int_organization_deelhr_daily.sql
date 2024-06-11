@@ -358,6 +358,7 @@ final as (
         cross_join.date,
         cross_join.organization_id::varchar as organization_id,
         'hris_people_software' as business_unit,
+        'dhr' as primary_product_code,
 
         -- auto enabled
         tfour_release.is_deel_hr_auto_enabled as is_deel_hr_auto_enabled,

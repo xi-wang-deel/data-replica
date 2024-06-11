@@ -1859,6 +1859,9 @@ Whether foreign currency fee is required
 Whether a wet ink signature is required on contracts in the country
 {% enddocs %}
 
+{% docs stg_deel_public__eor_country_data__is_incentive_plan_allowed %}
+Flag indicating whether or not incentive plan is allowed
+{% enddocs %}
 
 # stg_deel_public__employement_cost_countries
 
@@ -3191,6 +3194,10 @@ The frequency with which the prepaid billing statement is issued
 
 {% docs stg_deel_public__sync_reference %}
 The Salesforce synchronization reference key to match each contract with its opportunity
+{% enddocs %}
+
+{% docs stg_deel_public__creation_method %}
+Can get two values AUTOMATICALLY and MANUALLY
 {% enddocs %}
 
 
@@ -4809,6 +4816,18 @@ Whether is obsolete
 
 {% docs deel_public_contract_requirements__exclude_for_global_payroll %}
 Whether to exclude for global payroll
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__long_description %}
+Long description of contract requirement
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__created_at %}
+When the contract requirement was created
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__updated_at %}
+When the contract requirement was last updated
 {% enddocs %}
 
 # stg_deel_public__draft_contracts
@@ -7060,6 +7079,10 @@ Foreign key. References public.invoice.id
 Foreign key. References public.transaction.id
 {% enddocs %}
 
+{% docs stg_deel_public__invoice_payments_transactions__amount %}
+transaction amount
+{% enddocs %}
+
 {% docs stg_deel_public__invoice_payments_transactions___fivetran_deleted %}
 Whether or not the record has been (hard) deleted via Fivetran
 {% enddocs %}
@@ -9006,3 +9029,206 @@ Raw JSON field that lists the rejection reasons linked to the document validatio
 {% docs stg_deel_public__compliance_docs_validation_logs__verification_response %}
 Raw variant field that contains all details of the validation
 {% enddocs %}
+
+# stg_deel_public__hris_teams
+
+{% docs stg_deel_public__hris_teams__external_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__hris_org_structure_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__hris_team_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__parent_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__hris_team_name %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__created_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams__updated_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_teams___fivetran_synced %}
+""
+{% enddocs %}
+
+# stg_deel_public__hris_positions
+
+{% docs stg_deel_public__hris_positions__hris_position_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__hris_profile_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__hris_team_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__role_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__is_supportive %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__created_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions__updated_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_positions___fivetran_synced %}
+""
+{% enddocs %}
+
+# stg_deel_public__hris_org_structures
+
+{% docs stg_deel_public__hris_org_structures__external_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__hris_org_structure_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__organization_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__are_roles_enabled %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__is_multiselect %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__org_structure_name %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__org_structure_type %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__created_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures__updated_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__hris_org_structures___fivetran_synced %}
+""
+{% enddocs %}
+
+# stg_deel_public__termination_impacts
+
+{% docs stg_deel_public__termination_impacts__termination_impact_id %}
+Primary Key for table
+{% enddocs %}
+
+{% docs stg_deel_public__termination_impacts__public_id %}
+Public ID for exposure to clients
+{% enddocs %}
+
+{% docs stg_deel_public__termination_impacts__organization_id %}
+FK to Organization table
+{% enddocs %}
+
+{% docs stg_deel_public__termination_impacts__termination_impact %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__termination_impacts__status %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__termination_impacts__created_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__termination_impacts__updated_at %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__termination_impacts__hiring_types %}
+""
+{% enddocs %}
+
+# stg_deel_public__ready_reports_templates
+
+{% docs stg_deel_public__ready_reports_templates__created_by_user_id %}
+The user id of the prm who created the template
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__ready_report_template_id %}
+Primary key of the table
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__content %}
+Content
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__country_code %}
+Country code of the report
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__functions %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__is_completed %}
+Boolean indidates whether the report template is completed
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__is_eor %}
+Boolean indidates whether the report template is for eor
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__is_gp %}
+Boolean indidates whether the report template is for gp
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__raw_data_content %}
+Raw data content
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__raw_data_file_key %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__report_template_name %}
+Report template name
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__report_type %}
+Report type
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__created_at %}
+Report created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__ready_reports_templates__updated_at %}
+Report updated at timestamp
+{% enddocs %}
+

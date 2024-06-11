@@ -587,17 +587,19 @@ final as (
         -- Contract Type for Invoice
         cs.contract_type_main,
         case
-            when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'contractors'
-            when cs.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp & us payroll'
-            when cs.contract_type in ('peo') then 'peo'
+            when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then cs.contract_type
+            when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then cs.contract_type
+            when cs.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
+            when cs.contract_type in ('peo') then cs.contract_type
             else 'others'
         end as invoice_contract_type,
         case
-            when cs_internal.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when cs_internal.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'contractors'
-            when cs_internal.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp & us payroll'
-            when cs_internal.contract_type in ('peo') then 'peo'
+            when cs_internal.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then cs_internal.contract_type
+            when
+                cs_internal.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
+                then cs_internal.contract_type
+            when cs_internal.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
+            when cs_internal.contract_type in ('peo') then cs.contract_type
             else 'others'
         end as internal_invoice_contract_type,
         case

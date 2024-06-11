@@ -1,0 +1,67 @@
+-- int_employment_terms_scd.sql
+
+{{
+ config(
+   materialized = 'table',
+   unique_key = 'unique_key',
+   schema = 'contracts',
+   tags = ['hourly']
+ )
+}}
+
+with employment_term_base as (
+    select
+        contract_id,
+        contract_oid,
+        organization_id,
+        job_title,
+        is_active_employment_term,
+        compensation_rate,
+        compensation_rate_usd,
+        annualized_compensation_estimated,
+        annualized_compensation_estimated_usd,
+        min(employment_term_effective_date) as effective_from
+    from {{ ref('int_employment_terms') }}
+    where
+        job_title is not null
+        and employment_term_effective_date <= current_date
+    group by all
+    qualify row_number() over (partition by contract_id, effective_from order by is_active_employment_term desc) = 1
+),
+
+active_effective_from as (
+    select
+        contract_id,
+        max(effective_from) as max_effective_from
+    from employment_term_base
+    where is_active_employment_term = true
+    group by all
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['base.contract_id', 'base.effective_from']) }} as unique_key,
+        base.contract_id,
+        base.contract_oid,
+        base.organization_id,
+        base.job_title,
+        base.is_active_employment_term,
+        base.compensation_rate,
+        base.compensation_rate_usd,
+        base.annualized_compensation_estimated,
+        base.annualized_compensation_estimated_usd,
+        base.effective_from,
+        case
+            when base.is_active_employment_term then current_date
+            else
+                coalesce(lag(base.effective_from) over (partition by base.contract_id order by base.effective_from desc), current_date)
+                - interval '1 day'
+        end as effective_to
+    from employment_term_base as base
+        left join active_effective_from as aef
+            on base.contract_id = aef.contract_id
+    where base.effective_from <= aef.max_effective_from
+)
+
+select *
+from final

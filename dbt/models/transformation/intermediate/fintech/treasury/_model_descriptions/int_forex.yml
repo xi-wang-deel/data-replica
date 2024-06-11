@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_forex
+    description: |
+      Data Owner: Bilal Muhammad
+
+      Calculates daily average currency exchange rates based on timestamp-level records.
+
+    columns:
+      - name: forex_id
+        description: "Primary Key created from the date and currencies (both to and from)."
+        tests:
+          - unique
+          - not_null
+
+      - name: conversion_date
+        description: |
+          {{ doc("api_forex__effective_at") }}
+        tests:
+          - warn_if_date_has_gaps:
+              partitioning_columns: ["to_currency"]
+              date_granularity: "day"
+              warn_if: ">5"
+
+      - name: from_currency
+        description: |
+          {{ doc("api_forex__from_currency") }}
+
+      - name: to_currency
+        description: |
+          {{ doc("api_forex__to_currency") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("api_forex__rate") }}

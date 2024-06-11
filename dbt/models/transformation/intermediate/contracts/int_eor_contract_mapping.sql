@@ -47,7 +47,7 @@ with final as (
         c.invited_client_email,
         emp_c.note,
         c.who_reports,
-        c.invited_contractor_email,
+        coalesce(emp_c.invited_contractor_email, c.invited_contractor_email) as invited_contractor_email,
         c.description,
         c.special_clause,
         c.client_signature,

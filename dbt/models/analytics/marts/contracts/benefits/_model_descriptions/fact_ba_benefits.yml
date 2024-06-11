@@ -238,6 +238,10 @@ models:
         description: |
           {{ doc("int_ba_benefits__is_insurer_list_3_months") }}
 
+      - name: is_insurer_list
+        description: |
+          {{ doc("int_ba_benefits__is_insurer_list") }}
+
       - name: provider_country
         description: |
           {{ doc("int_ba_benefits__provider_country") }}

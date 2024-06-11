@@ -1,0 +1,261 @@
+version: 2
+
+models:
+  - name: int_deel_advances
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      DEV Owner: Deel Advance
+
+      This table stores Deel Advances transactional data decorated with supplementary information from other models.
+
+      In the source advances platform data a profile/contractor can have at most 1 "new" advance. 
+      Whenever a profile calculates a new "new" advance, the "new" record is upserted 
+      with a new primary key id. Fivetran detects this is a row deletion for the old 
+      "new" record and so we get ingest data into the data warehouse for all old "new"
+      advances and they are marked as _fivetran_deleted = true.
+
+      In this model, we include all advances with status != new and are not deleted via Fivetran,
+      in addition to all advances with status = new (that are or are not deleted via Fivetran).
+
+      We keep "deleted" advances with status = new to track awareness of contractors calculating advances.
+
+    columns:
+      - name: advance_id
+        description: |
+          {{ doc("stg_deel_public__advances__advance_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: root_advance_id
+        description: |
+          {{ doc("stg_deel_public_advances__root_advance_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__advances__contract_id") }}
+
+      - name: contractor_id
+        description: |
+          {{ doc("stg_deel_public__advances__profile_id") }}
+
+      - name: automation_rule_id
+        description: |
+          {{ doc("stg_deel_public__advances__automation_rule_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__advances__status") }}
+
+      - name: approval_required_reason
+        description: |
+          {{ doc("stg_deel_public__advances__approval_required_reason") }}
+
+      - name: limit_version
+        description: |
+          {{ doc("stg_deel_public__advances__limit_version") }}
+
+      - name: tos_version
+        description: |
+          {{ doc("stg_deel_public__advances__tos_version") }}
+
+      - name: approval_type
+        description: |
+          {{ doc("int_deel_advances__approval_type") }}
+
+      - name: advance_amount_bucket
+        description: |
+          {{ doc("stg_deel_public__advances__advance_amount_bucket") }}
+
+      - name: origin
+        description: |
+          {{ doc("stg_deel_public__advances__origin") }}
+
+      - name: out_of_limit_bucket
+        description: |
+          {{ doc("int_deel_advances__out_of_limit_bucket") }}
+
+      - name: created_date_category
+        description: |
+          {{ doc("int_deel_advances__created_date_category") }}
+
+      - name: custom_status
+        description: |
+          {{ doc("int_deel_advances__custom_status") }}
+
+      - name: exchange_currency
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_currency") }}
+
+      - name: advance_amount
+        description: |
+          {{ doc("stg_deel_public__advances__advance_amount") }}
+
+      - name: discount_amount
+        description: |
+          {{ doc("stg_deel_public__advances__discount_amount") }}
+
+      - name: discount_rate
+        description: |
+          {{ doc("stg_deel_public__advances__discount_rate") }}
+
+      - name: purchased_amount
+        description: |
+          {{ doc("stg_deel_public__advances__purchased_amount") }}
+
+      - name: limit_amount
+        description: |
+          {{ doc("stg_deel_public__advances__limit_amount") }}
+
+      - name: out_of_limit_pct
+        description: |
+          {{ doc("int_deel_advances__out_of_limit_pct") }}
+
+      - name: days_until_due
+        description: |
+          {{ doc("int_deel_advances__days_until_due") }}
+
+      - name: approved_advance_index
+        description: |
+          {{ doc("int_deel_advances__approved_advance_index") }}
+
+      - name: paid_advance_index
+        description: |
+          {{ doc("int_deel_advances__paid_advance_index") }}
+
+      - name: days_to_repay_against_due_date
+        description: |
+          {{ doc("int_deel_advances__days_to_repay_against_due_date") }}
+
+      - name: days_to_repay_against_withdrawn_date
+        description: |
+          {{ doc("int_deel_advances__days_to_repay_against_withdrawn_date") }}
+
+      - name: repayment_amount
+        description: |
+          {{ doc("int_deel_advances__repayment_amount") }}
+
+      - name: repayments_count
+        description: |
+          {{ doc("int_deel_advances__repayments_count") }}
+
+      - name: external_repayment_amount
+        description: |
+          {{ doc("int_deel_advances__external_repayment_amount") }}
+
+      - name: external_repayments_count
+        description: |
+          {{ doc("int_deel_advances__external_repayments_count") }}
+
+      - name: internal_repayment_amount
+        description: |
+          {{ doc("int_deel_advances__internal_repayment_amount") }}
+
+      - name: internal_repayments_count
+        description: |
+          {{ doc("int_deel_advances__internal_repayments_count") }}
+
+      - name: fx_revenue_usd
+        description: |
+          {{ doc("int_deel_advances__fx_revenue_usd") }}
+
+      - name: exchange_amount
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_amount") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_deel_public__advances__exchange_rate") }}
+
+      - name: is_overdue_for_over_2_days
+        description: |
+          {{ doc("int_deel_advances__is_overdue_for_over_2_days") }}
+
+      - name: has_been_overdue
+        description: |
+          {{ doc("int_deel_advances__has_been_overdue") }}
+
+      - name: has_been_paid
+        description: |
+          {{ doc("int_deel_advances__has_been_paid") }}
+
+      - name: is_paid_within_grace_period
+        description: |
+          {{ doc("int_deel_advances__is_paid_within_grace_period") }}
+
+      - name: is_within_grace_period
+        description: |
+          {{ doc("int_deel_advances__is_within_grace_period") }}
+
+      - name: is_new_advance_user
+        description: |
+          {{ doc("int_deel_advances__is_new_advance_user") }}
+
+      - name: is_new_paying_advance_user
+        description: |
+          {{ doc("int_deel_advances__is_new_paying_advance_user") }}
+
+      - name: is_first_advance_touch
+        description: |
+          {{ doc("int_deel_advances__is_first_advance_touch") }}
+
+      - name: is_repaid_with_failed_invoice
+        description: |
+          {{ doc("int_deel_advances__is_repaid_with_failed_invoice") }}
+
+      - name: settled_or_current_date
+        description: |
+          {{ doc("int_deel_advances__settled_or_current_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__advances__created_at") }}
+
+      - name: pending_at
+        description: |
+          {{ doc("stg_deel_public__advances__pending_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__advances__updated_at") }}
+
+      - name: agreed_at
+        description: |
+          {{ doc("stg_deel_public__advances__agreed_at") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_public__advances__approved_at") }}
+
+      - name: settled_at
+        description: |
+          {{ doc("stg_deel_public__advances__settled_at") }}
+
+      - name: declined_at
+        description: |
+          {{ doc("stg_deel_public__advances__declined_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_public__advances__due_date") }}
+
+      - name: first_overdue_at
+        description: |
+          {{ doc("int_deel_advances__first_overdue_at") }}
+
+      - name: first_settled_at
+        description: |
+          {{ doc("int_deel_advances__first_settled_at") }}
+
+      - name: withdrawn_at
+        description: |
+          {{ doc("int_deel_advances__withdrawn_at") }}
+
+      - name: failed_transaction_ids
+        description: |
+          {{ doc("int_deel_advances_repaid_by_failed_invoices__failed_transaction_ids") }}
+
+      - name: failed_invoice_ids
+        description: |
+          {{ doc("int_deel_advances_repaid_by_failed_invoices__failed_invoice_ids") }}

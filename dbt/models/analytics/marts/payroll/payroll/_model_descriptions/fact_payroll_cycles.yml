@@ -345,4 +345,36 @@ models:
 
       - name: first_g2n_variance_explained_at
         description: |
-          {{ doc("fact_payroll_cycles__first_g2n_variance_explained_at") }}          
+          {{ doc("fact_payroll_cycles__first_g2n_variance_explained_at") }}
+
+      - name: first_payroll_mark_paid_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_mark_paid_at") }} 
+
+      - name: last_payroll_mark_paid_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_mark_paid_at") }} 
+
+      - name: first_payroll_mark_completed_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_mark_completed_at") }} 
+
+      - name: last_payroll_mark_completed_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_mark_completed_at") }} 
+
+      - name: first_payroll_reverted_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_reverted_at") }} 
+
+      - name: last_payroll_reverted_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_reverted_at") }} 
+
+      - name: first_payroll_rejected_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_payroll_rejected_at") }} 
+
+      - name: last_payroll_rejected_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_payroll_rejected_at") }} 

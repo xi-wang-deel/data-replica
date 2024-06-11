@@ -1267,6 +1267,20 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension_group: contract_effective_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.contract_effective_date ;;
+    description: "Date when contract becomes effective (start date)"
+  }
+
   dimension_group: employee_sign_ea_at {
     type: time
     timeframes: [

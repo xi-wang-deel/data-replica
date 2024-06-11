@@ -126,6 +126,7 @@ sources:
       - name: teams
       - name: teamprofiles
       - name: termination_reasons
+      - name: termination_impacts
       - name: transaction
       - name: users
       - name: withdrawal
@@ -295,6 +296,10 @@ sources:
       - name: async_tasks
       - name: legal_entity_document_unsolicited_submissions
       - name: sale_exception_requests
+      - name: hris_org_structures
+      - name: hris_positions
+      - name: hris_teams
+      - name: ready_reports_templates
 
 
 

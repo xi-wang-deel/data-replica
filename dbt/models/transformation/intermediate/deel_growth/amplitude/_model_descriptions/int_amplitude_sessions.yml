@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_amplitude_sessions
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores session data from Amplitude. Note: we don't currently have a valid session identifier; we use 
+      what Amplitude calls session_id but that's not actually unique; it's just a timestamp. TODO: Fix session
+      settings in Amplitude, or find other property to use for UTM Mapping.
+
+    columns:
+      - name: session_id
+        description: |
+          {{ doc("stg_amplitude_events__session_id") }}
+      - name: utm_source
+        description: |
+          {{ doc("stg_amplitude_events__utm_source") }}
+      - name: utm_medium
+        description: |
+          {{ doc("stg_amplitude_events__utm_medium") }}
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_amplitude_events__utm_campaign") }}
+      - name: utm_content
+        description: |
+          {{ doc("stg_amplitude_events__utm_content") }}
+      - name: utm_term
+        description: |
+          {{ doc("stg_amplitude_events__utm_term") }}
+      - name: session_date
+        description: |
+          {{ doc("int_amplitude_sessions__session_date") }}
+      - name: session_started_at
+        description: |
+          {{ doc("int_amplitude_sessions__session_started_at") }}
+      - name: session_completed_at
+        description: |
+          {{ doc("int_amplitude_sessions__session_completed_at") }}

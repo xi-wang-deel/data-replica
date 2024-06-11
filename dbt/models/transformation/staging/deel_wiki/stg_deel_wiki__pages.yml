@@ -1,0 +1,119 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__pages
+    description: |
+      Data Owner: Analytics Engineering Team
+
+
+      This model is the staging layer for wiki page details.
+
+    columns:
+      - name: page_author_id
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_author_id") }}
+
+      - name: page_creator_id
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_creator_id") }}
+
+      - name: page_deleted_by_user_id
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_deleted_by_user_id") }}
+
+      - name: page_id
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: page_owner_group_id
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_owner_group_id") }}
+
+      - name: page_owner_id
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_owner_id") }}
+
+      - name: is_page_private
+        description: |
+          {{ doc("stg_deel_wiki__pages__is_page_private") }}
+
+      - name: is_page_published
+        description: |
+          {{ doc("stg_deel_wiki__pages__is_page_published") }}
+
+      - name: is_page_deleted
+        description: |
+          {{ doc("stg_deel_wiki__pages__is_page_deleted") }}
+
+      - name: is_page_scraping_prevented
+        description: |
+          {{ doc("stg_deel_wiki__pages__is_page_scraping_prevented") }}
+
+      - name: page_content
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_content") }}
+
+      - name: page_content_type
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_content_type") }}
+
+      - name: page_description
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_description") }}
+
+      - name: page_editor_key
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_editor_key") }}
+
+      - name: page_hash
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_hash") }}
+
+      - name: page_html_render
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_html_render") }}
+
+      - name: page_locale_code
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_locale_code") }}
+
+      - name: page_path
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_path") }}
+
+      - name: page_title
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_title") }}
+
+      - name: total_page_views
+        description: |
+          {{ doc("stg_deel_wiki__pages__total_page_views") }}
+
+      - name: page_deleted_at
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_deleted_at") }}
+
+      - name: page_publish_end_date
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_publish_end_date") }}
+
+      - name: page_publish_start_date
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_publish_start_date") }}
+
+      - name: page_created_at
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_created_at") }}
+
+      - name: page_updated_at
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_wiki__pages___fivetran_synced") }}
+
+

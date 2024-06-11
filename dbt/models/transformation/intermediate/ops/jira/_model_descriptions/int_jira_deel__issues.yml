@@ -904,6 +904,42 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__opsf_deel_credits_amount") }}
 
+      - name: is_case_remediated
+        description: |
+          {{ doc("int_jira_deel_issues__is_case_remediated") }}
+
+      - name: if_not_remediated_explanation
+        description: |
+          {{ doc("int_jira_deel_issues__if_not_remediated_explanation") }}
+
+      - name: is_cs_preventable
+        description: |
+          {{ doc("int_jira_deel_issues__is_cs_preventable") }}
+
+      - name: client_sentiment
+        description: |
+          {{ doc("int_jira_deel_issues__client_sentiment") }}
+
+      - name: steps_taken_to_mitigate
+        description: |
+          {{ doc("int_jira_deel_issues__steps_taken_to_mitigate") }}
+
+      - name: was_successful_upsell_or_cross_sell
+        description: |
+          {{ doc("int_jira_deel_issues__was_successful_upsell_or_cross_sell") }}
+
+      - name: what_did_we_cross_sell
+        description: |
+          {{ doc("int_jira_deel_issues__what_did_we_cross_sell") }}
+
+      - name: reason_for_unsuccessful_upsell_or_cross_sell
+        description: |
+          {{ doc("int_jira_deel_issues__reason_for_unsuccessful_upsell_or_cross_sell") }}
+
+      - name: cross_sell_arr_added
+        description: |
+          {{ doc("int_jira_deel_issues__cross_sell_arr_added") }}
+
       - name: opsf_nps_issue_type
         description: |
           {{doc("int_jira_deel_issues__opsf_nps_issue_type") }}

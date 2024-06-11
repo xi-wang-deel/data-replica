@@ -70,6 +70,12 @@ final as (
         count_gp_entities_submission_milestone_overdue,
         count_gp_entities_approval_milestone_overdue,
         count_gp_entities_payment_receipt_milestone_overdue,
+        golden_deel_total_points,
+        nps_score_last30d,
+        csat_obm_score_last30d,
+        csat_csm_score_last30d,
+        csat_l1_support_score_last30d,
+        csat_l2_support_score_last30d,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,

@@ -1,7 +1,7 @@
 from airflow.decorators import dag, task
 from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
 from deel_custom_packages.utils.slack_utils import (
     slack_alert,
     send_dbt_failure_alert,
@@ -65,6 +65,13 @@ for dbt_run in dbt_configs:
             """
             logging.info("starting DAG run...")
 
+        @task
+        def download_manifest():
+            """
+            Download manifest
+            """
+            download_latest_manifest()
+
         @task.branch(task_id="check_fivetran_connector")
         def check_fivetran_connector(connector_id: str = None):
             logging.info(f"the connector ID is: {connector_id}")
@@ -112,6 +119,7 @@ for dbt_run in dbt_configs:
             logging.info("DAG run successfully.")
 
         t_start_task = start_task()
+        t_download_manifest = download_manifest()
         t_check_fivetran_connector = check_fivetran_connector(connector_id=connector_id)
         t_skip_fivetran_refresh = skip_fivetran_refresh()
         t_run_dbt_models = run_dbt_models(dbt_models_tags)
@@ -119,6 +127,7 @@ for dbt_run in dbt_configs:
 
         (
             t_start_task
+            >> t_download_manifest
             >> t_check_fivetran_connector
             >> [t_fivetran_refresh, t_skip_fivetran_refresh]
             >> t_run_dbt_models

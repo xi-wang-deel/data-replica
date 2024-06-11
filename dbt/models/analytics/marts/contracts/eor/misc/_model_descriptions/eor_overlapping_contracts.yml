@@ -8,6 +8,7 @@ models:
       Dev Owner: None
 
       Shows pairs of contracts belonging to the same employee that have historically been active at the same time.
+      Also includes pairs of contracts where one contract is onboarding while the other is active, or has an SOW accepted.
 
     columns:
       - name: employee_profile_id
@@ -129,3 +130,43 @@ models:
       - name: soonest_termination_requested_at
         description: |
           {{ doc("eor_overlapping_contracts__soonest_termination_requested_at") }}
+
+      - name: first_contract_current_status
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_current_status") }}
+
+      - name: second_contract_current_status
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_current_status") }}
+
+      - name: is_proactive_alert
+        description: |
+          {{ doc("eor_overlapping_contracts__is_proactive_alert") }}
+
+      - name: is_risk_alert
+        description: |
+          {{ doc("eor_overlapping_contracts__is_risk_alert") }}
+
+      - name: first_contract_onboarding_start_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_onboarding_start_at") }}
+
+      - name: second_contract_onboarding_start_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_onboarding_start_at") }}
+
+      - name: first_contract_sow_signed_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_sow_signed_at") }}
+
+      - name: second_contract_sow_signed_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_sow_signed_at") }}
+
+      - name: first_contract_countersigned_at
+        description: |
+          {{ doc("eor_overlapping_contracts__first_contract_countersigned_at") }}
+
+      - name: second_contract_countersigned_at
+        description: |
+          {{ doc("eor_overlapping_contracts__second_contract_countersigned_at") }}

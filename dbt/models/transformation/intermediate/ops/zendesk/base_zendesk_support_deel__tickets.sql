@@ -34,10 +34,18 @@ with tickets as (
     from {{ ref('stg_zendesk_support_deel__tickets') }}
 ),
 
-tickets_tags as (
+business_unit_zendesk_mapping as (
     select *
+    from {{ ref('business_unit_zendesk_mapping') }}
+),
+
+tickets_tags as ( --CTE to filter out the tags used to identify the custom channels
+    select
+        ticket_id,
+        listagg(tag, ', ') within group (order by tag) as tag
     from {{ ref('stg_zendesk_support_deel__tickets_tag') }}
-    where tag in ('phone_support_ticket', 'scheduled_call', 'client_node_slack_ticket')
+    where tag in ('phone_support_ticket', 'scheduled_call', 'client_node_slack_ticket', 'instant_calcom_call', 'client_pod_2_incoming_call', 'client_pod_1_incoming_call')
+    group by ticket_id
 ),
 
 brands as (
@@ -195,6 +203,8 @@ final as (
         tickets.csat_additional_feedback,
         tickets.custom_domain,
         tickets.custom_product_team,
+        coalesce(buzm.business_unit, 'no_business_unit_attributed') as business_unit, -- used for core modeling
+        coalesce(buzm.primary_product_code, 'no_primary_product_attributed') as primary_product_code, -- used for core modeling
         tickets.internal_help_reason,
         tickets.why_sla_missed,
         tickets.how_easy_difficult_was_this_to_handle,
@@ -228,6 +238,8 @@ final as (
         tickets.vensure_issue_urgency,
         tickets.manual_long_process_category,
         tickets.reason_for_fast_lane,
+        tickets.proactive_call_rejection_reason,
+        tickets.proactive_call_rejection_reason_other,
 
         sft.sf_tier,
         sfz.sf_team_size,
@@ -284,8 +296,11 @@ final as (
             on tickets.ticket_id = all_tags.ticket_id
         left join ticket_form
             on tickets.ticket_form_id = ticket_form.form_id
+        left join business_unit_zendesk_mapping as buzm
+            on tickets.custom_product_team = buzm.custom_product_team
     -- removes duplicates due to sunshine error --noqa
     where contains(all_tags.all_tags_aggregated, 'sunshine_error1201') = false --noqa
+        and tickets.status != 'deleted'
 
 )
 

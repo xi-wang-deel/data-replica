@@ -161,6 +161,7 @@ with DAG(
 
     def send_files(**provider) -> None:
         provider_name = provider["name"]
+        provider_manual_filename = provider.get("manual_filename")
         provider_method = provider.get("method").upper()
 
         filename = (
@@ -170,13 +171,27 @@ with DAG(
             + ".csv"
         )
         file_paths = [create_file(provider, filename, "full")]
-        # Also send delta file if method is email
+
+        # The email providers should also allow for sending a custom filename.
         if provider.get("method") == "email":
-            file_paths.append(
-                create_file(
-                    provider, filename.replace(".csv", "_changelog.csv"), "delta"
+            if not provider_manual_filename:
+                filename_changelog = filename.replace(".csv", "_changelog.csv")
+            else:
+                filename = (
+                    provider_manual_filename
+                    + "_"
+                    + datetime.utcnow().strftime("%Y%m%d")
+                    + ".csv"
                 )
-            )
+                filename_changelog = (
+                    provider_manual_filename
+                    + "_changelog_"
+                    + datetime.utcnow().strftime("%Y%m%d")
+                    + ".csv"
+                )
+            file_paths = [create_file(provider, filename, "full")]
+            # Also send delta file if method is email
+            file_paths.append(create_file(provider, filename_changelog, "delta"))
 
         file_paths = [f for f in file_paths if f is not None]
         if not file_paths:

@@ -272,6 +272,10 @@ Global Ledger report ID
 Global Ledger Log ID
 {% enddocs %}
 
+{% docs stg_deel_employment__payroll_events___payroll_payment_method %}
+The entity responsible for paying the payroll, DEEL or the client themselves (SELF)
+{% enddocs %}
+
 # stg_deel_employment__payout_request_changelogs
 
 {% docs stg_deel_employment__payout_request_changelogs__payout_request_changelogs_id %}
@@ -437,6 +441,22 @@ Payout package payment due date
 
 {% docs stg_deel_employment__payout_packages__updated_at %}
 When payout package is updated lastly
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__creation_reasons %}
+The reasons why the manual payout package was created
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__creation_reasons_description %}
+The description of reasons why the manual payout package was created
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__is_automated_flow %}
+Boolean indicates whether the payout package was created using automated flow
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_packages__has_been_updated %}
+Boolean indicates whether the payout package was modified after submission
 {% enddocs %}
 
 # stg_deel_employment__payroll_event_versions

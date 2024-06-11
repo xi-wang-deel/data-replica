@@ -24,3 +24,7 @@ Customer Custom Profile Type : Client or Worker
 {% docs simplesat_hrx_nps_surveys__organization_name %}
 Customer Organization Name
 {% enddocs %}
+
+{% docs simplesat_hrx_nps_surveys__was_nps_customer_contacted %}
+Custom field created to flag cases where customer was reached out in JIRA ticket through phone or email to revert their NPS score.
+{% enddocs %}

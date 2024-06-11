@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_user_events
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table to store PEO user events for analytics and tracking purposes.
+
+    columns:
+      - name: peo_user_event_id
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__peo_user_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: deel_contract_id
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__deel_contract_id") }}
+
+      - name: deel_profile_id
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__deel_profile_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__public_id") }}
+
+      - name: resource_id
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__resource_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__description") }}
+
+      - name: event_type
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__event_type") }}
+
+      - name: user_type
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__user_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__created_at") }}
+
+      - name: event_date
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__event_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__updated_at") }}

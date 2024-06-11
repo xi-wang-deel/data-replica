@@ -18,4 +18,5 @@ sources:
       - name: peo_organization_applications
       - name: peo_prospects
       - name: peo_risk_underwritings
+      - name: peo_user_events
       - name: prism_resource_requests

@@ -233,6 +233,9 @@ select
     t.csat_answer2,
     t.csat_additional_feedback,
     t.custom_domain, --will update name later
+    t.custom_product_team, --will update name later
+    t.business_unit, -- used for core modeling
+    t.primary_product_code, -- used for core modeling
     t.core_ops_program,
     t.internal_help_reason,
     t.why_sla_missed,
@@ -257,6 +260,8 @@ select
     t.ai_sentiment,
     t.ai_sentiment_reasoning,
     t.reason_for_fast_lane,
+    t.proactive_call_rejection_reason,
+    t.proactive_call_rejection_reason_other,
     t.ai_sentiment_comment_count,
     t.ai_summary,
     t.vensure_issue_reporter_name_and_department,

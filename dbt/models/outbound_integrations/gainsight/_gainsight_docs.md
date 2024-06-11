@@ -99,6 +99,26 @@ String value that represents if an organization has churned
   * NULL - Organization has never generated SaaS revenue
 {% enddocs %}
 
+{% docs export_gainsight_organizations__nps_score_last30d %}
+NPS score calculated from the ratings received in the last 30 days per organization. The formula is: NPS = % Promoters - % Detractors
+{% enddocs %}
+
+{% docs export_gainsight_organizations__csat_obm_score_last30d %}
+CSAT score for OBM calculated from the ratings received in the last 30 days per organization. The formula is: The number of customers who are “very satisfied” (5) or “satisfied” (4) divided by the total number of responses.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__csat_csm_score_last30d %}
+CSAT score for CSM calculated from the ratings received in the last 30 days per organization. The formula is: The number of customers who are “very satisfied” (5) or “satisfied” (4) divided by the total number of responses.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__csat_l1_support_score_last30d %}
+CSAT score for Level 1 Support calculated from the ratings received in the last 30 days per organization. The formula is: The number of customers who are “very satisfied” (5) or “satisfied” (4) divided by the total number of responses.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__csat_l2_support_score_last30d %}
+CSAT score for Level 2 Support calculated from the ratings received in the last 30 days per organization. The formula is: The number of customers who are “very satisfied” (5) or “satisfied” (4) divided by the total number of responses.
+{% enddocs %}
+
 {% docs export_gainsight_organizations__count_contracts_active_created_last6m %}
 Total number of active contracts created and started in the past 6 completed months per org
 {% enddocs %}

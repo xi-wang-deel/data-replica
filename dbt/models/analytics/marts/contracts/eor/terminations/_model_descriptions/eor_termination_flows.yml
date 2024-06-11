@@ -380,3 +380,7 @@ models:
       - name: active_step_documents_duration_business_days
         description: |
           Processing time in business days (excluding weekends) of Documents step, only when currently active. When completed then null.
+
+      - name: is_deel_pto_confirmed
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_is_deel_pto_confirmed") }}

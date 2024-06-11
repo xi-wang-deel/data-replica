@@ -2,8 +2,10 @@ import os
 import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
+from airflow.operators.dummy import DummyOperator
+from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
 
@@ -26,6 +28,17 @@ dag = DAG(
     catchup=False,
     max_active_runs=1,
 )
+
+start_task = DummyOperator(task_id='start_task', dag=dag)
+end_task = DummyOperator(task_id='end_task', dag=dag)
+
+download_manifest = PythonOperator(
+    dag=dag,
+    task_id="download_manifest",
+    provide_context=True,
+    python_callable=download_latest_manifest,
+)
+
 
 dbt_build_weekly = BashOperator(
     dag=dag,
@@ -63,3 +76,6 @@ dbt_full_refresh_weekly = BashOperator(
     bash_command="dbt --use-experimental-parser build --full-refresh -s tag:weekly_full_refresh",
     on_failure_callback=send_dbt_failure_alert,
 )
+
+start_task >> download_manifest >> [dbt_build_weekly, dbt_full_refresh_weekly] >> end_task
+start_task >> [project_evaluator_weekly, interest_rates] >> end_task

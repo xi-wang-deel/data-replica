@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: int_salesforce_prospects_attribution
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores marketing touch-points on prospect level. A touch-point in our case is either interaction
+      with an add, generating a website session, or a form fill on our website. We collect all touch-points up until
+      the prospect reaches the Marketing Qualified stage, and apply a few different possible attribution multipliers
+      based on number of touch-points and order for each prospect.
+
+    columns:
+      - name: touchpoint_id
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
+
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__lead_id") }}
+
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_source") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_medium") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
+
+      - name: touchpoint_source
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
+
+      - name: prospect_multiplier
+        description: |
+          {{ doc("deel_marketing_int_attribution__prospect_multiplier") }}
+
+      - name: marketing_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__marketing_qualified") }}
+
+      - name: demo_booked
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__demo_booked") }}
+
+      - name: sales_working
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
+
+      - name: downloads
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__downloads") }}
+
+      - name: prospect_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_created_at") }} if not null, otherwise
+          {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
+
+      - name: marketing_qualified_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__marketing_qualified_at") }}
+
+      - name: touched_at
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__created_at") }}

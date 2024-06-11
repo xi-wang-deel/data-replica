@@ -144,7 +144,7 @@ client_contracts as (
         'client' as profile_type,
         fc.effective_date,
         fc.client_signed_at,
-        fc.contractor_signed_at,
+        fc.worker_signed_at as contractor_signed_at,
         fc.created_at as contract_created_at,
         fc.updated_at,
         fc.status

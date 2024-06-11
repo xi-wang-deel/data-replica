@@ -1113,6 +1113,10 @@ When this record last got updated
 The organization of the requester. You can only specify the ID of an organization associated with the requester.
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__admin_org_id %} 
+Customfield that gets from ADMIN the requesters' organization ID.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__priority %} 
 The urgency with which the ticket should be addressed. Allowed values are "urgent", "high", "normal", or "low".
 {% enddocs %}
@@ -1433,6 +1437,14 @@ AI summary of the overall ticket.
 
 {% docs zendesk_support_deel_tickets__reason_for_fast_lane%} 
 Custom Reason to request Support Fast Lane help
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__proactive_call_rejection_reason%} 
+Custom Field to explain the reason for rejecting the proactive call
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__proactive_call_rejection_reason_other%} 
+Custom Field to explain the reason for rejecting the proactive call when choosing "Other"
 {% enddocs %}
 
 {% docs zendesk_support_deel_tickets__ai_sentiment_comment_count%} 

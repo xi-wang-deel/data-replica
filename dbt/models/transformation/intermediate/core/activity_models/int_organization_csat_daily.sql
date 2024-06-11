@@ -14,6 +14,7 @@ with ratings as ( -- import rating records and count by profile_id and day
         csat.profile_id,
         csat.created_at::date as date,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         count(distinct csat.review_id) as reviews,
         count_if(csat.rating = 'good') as good_reviews,
         count_if(csat.rating = 'bad') as bad_reviews,
@@ -36,17 +37,18 @@ with ratings as ( -- import rating records and count by profile_id and day
 
 final as ( -- aggregate by day and organization
     select
-        {{ dbt_utils.generate_surrogate_key(['date' , 'organization_id', 'business_unit']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['date' , 'organization_id', 'business_unit', 'primary_product_code']) }} as unique_key,
         date,
         organization_id,
         business_unit,
+        primary_product_code,
         sum(reviews) as reviews_submitted,
         sum(good_reviews) as good_reviews_submitted,
         sum(bad_reviews) as bad_reviews_submitted,
         sum(neutral_reviews) as neutral_reviews_submitted,
         object_agg(uuid_string(), rating_details) as daily_rating_details
     from ratings
-    group by 1, 2, 3, 4
+    group by all
 )
 
 select *

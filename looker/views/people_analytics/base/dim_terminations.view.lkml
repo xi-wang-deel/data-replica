@@ -2,7 +2,7 @@ view: dim_terminations {
   sql_table_name: "DBT_EMPLOYEES"."DIM_TERMINATIONS" ;;
 
   dimension: contract_id {
-    type: number
+    type: string
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
   dimension: contract_type_main {
@@ -32,6 +32,10 @@ view: dim_terminations {
   dimension: termination_reason {
     type: string
     sql: ${TABLE}."TERMINATION_REASON" ;;
+  }
+  dimension: termination_impact {
+    type: string
+    sql: ${TABLE}."TERMINATION_IMPACT" ;;
   }
   dimension_group: termination_updated {
     type: time

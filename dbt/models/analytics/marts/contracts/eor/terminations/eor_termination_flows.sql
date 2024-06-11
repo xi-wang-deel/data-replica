@@ -105,6 +105,7 @@ with final as (
         is_resignation_ex_duration_excluding_weekends_sla_breached,
         client_documents_sent_offline,
         employee_documents_sent_offline,
+        is_deel_pto_confirmed,
 
         --dates
         desired_end_date,

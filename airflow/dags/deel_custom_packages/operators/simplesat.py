@@ -1,7 +1,7 @@
 from airflow import AirflowException
 from airflow.models import SkipMixin, Variable
 from airflow.models.baseoperator import BaseOperator
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
 from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
@@ -11,7 +11,7 @@ import os
 
 
 class SimplesatApiOperator(BaseOperator, SkipMixin):
-    def __init__(self, dataset: str = None, backfill: bool = False, **kwargs):
+    def __init__(self, dataset: str = None, start_date: str = None, end_date: str = None, **kwargs):
         super().__init__(**kwargs)
         self.SIMPLESAT_TOKEN = aws_secret("SIMPLESAT_TOKEN")
         self.base_url = "https://api.simplesat.io/api/"
@@ -20,7 +20,8 @@ class SimplesatApiOperator(BaseOperator, SkipMixin):
             'Content-Type': 'application/json'
         }
         self.table_name = dataset
-        self.backfill = backfill
+        self.start_date = start_date
+        self.end_date = end_date
 
     def execute(self, context):
         if self.table_name == "simplesat_api_data":
@@ -39,7 +40,7 @@ class SimplesatApiOperator(BaseOperator, SkipMixin):
             return sql_command
         elif self.table_name == "simplesat_responses":
             url = self.base_url + "v1/responses/search"
-            return self.get_data_v1(url=url, backfill=self.backfill, context=context)
+            return self.get_data_v1(url=url, context=context)
 
     def flatten_data(self, y):
         out = {}
@@ -125,35 +126,20 @@ class SimplesatApiOperator(BaseOperator, SkipMixin):
 
             return {"headers": column_list, "rows": final_rsl}
 
-    def get_data_v1(self, url: str = None, backfill: bool = False, context: dict = None):
+    def get_data_v1(self, url: str = None, context: dict = None):
         """
         This function gets data from simplesat v1 API.
         The design of the API is a bit unusual, we are making POST requests with the start_date and end_date as the
         json data. The pagination has both page number but no total number of pages. Instead, we get a link to the next
         page, which informs us to increment the page number if it exists.
         """
-        last_ds = datetime.strptime(context['ds'], "%Y-%m-%d").date()
-        current_ds = last_ds + timedelta(days=1)
-        from_ds = last_ds
-        to_ds = current_ds
-
-        if backfill:
-            logging.info("Backfilling data, running monthly batches")
-            last_month_start_ds = last_ds.replace(day=1)
-            current_month_start_ds = (last_month_start_ds + timedelta(days=32)).replace(day=1)
-            from_ds = last_month_start_ds
-            to_ds = current_month_start_ds
-
-        def convert_date_to_ts(date_obj):
-            custom_format = "%Y-%m-%dT%H:%M:%S%z"
-            formatted_datetime = date_obj.strftime(custom_format)
-            formatted_datetime = formatted_datetime.replace('T00:00:00', 'T00:00:00Z')
-
-            return formatted_datetime
+        # API requires a timestamp in this format
+        from_ts = self.start_date + "T00:00:00Z"
+        to_ts = self.end_date + "T00:00:00Z"
 
         payload = json.dumps({
-            "start_date": convert_date_to_ts(from_ds),
-            "end_date": convert_date_to_ts(to_ds)
+            "start_date": from_ts,
+            "end_date": to_ts
         })
         params = {"page": 1}
 

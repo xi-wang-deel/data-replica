@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    tags = ['seed']
+    tags = ['daily']
 ) }}
 
 with final as (
@@ -12,7 +12,7 @@ with final as (
         alpha_3,
         name,
         webflow_name,
-        numeric as country_id,
+        country_id,
         official_name,
         common_name,
         deel_region,
@@ -20,12 +20,12 @@ with final as (
         deel_supported,
         currency,
         currency_code,
-        currency_number as currency_id,
+        currency_id,
         rating,
         zendesk_employee_country,
         is_european_union,
         region_tier
-    from {{ ref('countries') }}
+    from {{ ref('int_country') }}
 )
 
 select *

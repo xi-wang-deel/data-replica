@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("deel_public_contract_requirements__description") }}
 
+      - name: long_description
+        description: |
+          {{ doc("deel_public_contract_requirements__long_description") }}
+
       - name: type
         description: |
           {{ doc("deel_public_contract_requirements__type") }}
@@ -86,3 +90,11 @@ models:
       - name: exclude_for_global_payroll
         description: |
           {{ doc("deel_public_contract_requirements__exclude_for_global_payroll") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_requirements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contract_requirements__updated_at") }}

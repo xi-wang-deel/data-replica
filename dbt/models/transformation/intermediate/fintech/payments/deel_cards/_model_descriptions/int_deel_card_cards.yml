@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: int_deel_card_cards
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel Cards
+
+      This table represents prod Deel Cards cards (i.e. that have valid prod users attached to them).
+
+    columns:
+      - name: card_id
+        description: |
+          {{ doc("stg_deel_cards__cards__card_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: card_user_id
+        description: |
+          {{ doc("stg_deel_cards__cards__card_user_id") }}
+
+      - name: external_card_id
+        description: |
+          {{ doc("stg_deel_cards__cards__external_card_id") }}
+
+      - name: logo_id
+        description: |
+          {{ doc("stg_deel_cards__cards__logo_id") }}
+
+      - name: delivery_address_id
+        description: |
+          {{ doc("stg_deel_cards__cards__delivery_address_id") }}
+
+      - name: issuer
+        description: |
+          {{ doc("stg_deel_cards__cards__issuer") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_cards__cards__name") }}
+
+      - name: pin
+        description: |
+          {{ doc("stg_deel_cards__cards__pin") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_cards__cards__type") }}
+
+      - name: last_4
+        description: |
+          {{ doc("stg_deel_cards__cards__last_4") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_cards__cards__is_active") }}
+
+      - name: is_blocked
+        description: |
+          {{ doc("stg_deel_cards__cards__is_blocked") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_cards__cards___fivetran_deleted") }}
+
+      - name: expiration_date
+        description: |
+          {{ doc("stg_deel_cards__cards__expiration_date") }}
+
+      - name: termination_date
+        description: |
+          {{ doc("stg_deel_cards__cards__termination_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cards__cards__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cards__cards__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_cards__cards__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_cards__cards___fivetran_synced") }}
+
+      - name: card_issuer
+        description: |
+          {{ doc("stg_deel_cards__cards__card_issuer") }}  

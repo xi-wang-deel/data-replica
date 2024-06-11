@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: int_ic_contract_terminations
+    description: |
+      Data Owner: 
+
+      DEV Owner: 
+
+      This model is for storing transformed contract termination data.
+
+    columns:
+      - name: contract_termination_id
+        description: |
+          {{ doc("int_ic_contract_terminations__contract_termination_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_ic_contract_terminations__contract_id") }}
+
+      - name: initiated_by_profile_id
+        description: |
+          {{ doc("int_ic_contract_terminations__initiated_by_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_ic_contract_terminations__organization_id") }}
+
+      - name: termination_letter_file_id
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_file_id") }}
+
+      - name: termination_letter_id
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_id") }}
+
+      - name: termination_reason_id
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_reason_id") }}
+
+      - name: cancel_signature_reason
+        description: |
+          {{ doc("int_ic_contract_terminations__cancel_signature_reason") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_ic_contract_terminations__contract_type") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("int_ic_contract_terminations__contract_type_group") }}
+
+      - name: description
+        description: |
+          {{ doc("int_ic_contract_terminations__description") }}
+
+      - name: frequency
+        description: |
+          {{ doc("int_ic_contract_terminations__frequency") }}
+
+      - name: initiated_by_side
+        description: |
+          {{ doc("int_ic_contract_terminations__initiated_by_side") }}
+
+      - name: is_addressable
+        description: |
+          {{ doc("int_ic_contract_terminations__is_addressable") }}
+
+      - name: is_termination_letter_signed
+        description: |
+          {{ doc("int_ic_contract_terminations__is_termination_letter_signed") }}
+
+      - name: signature_requirement_type
+        description: |
+          {{ doc("int_ic_contract_terminations__signature_requirement_type") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_reason") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_ic_contract_terminations__created_at") }}
+
+      - name: termination_letter_client_signed_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_client_signed_at") }}
+
+      - name: termination_letter_created_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_created_at") }}
+
+      - name: termination_letter_signed_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_signed_at") }}
+
+      - name: termination_letter_worker_signed_at
+        description: |
+          {{ doc("int_ic_contract_terminations__termination_letter_worker_signed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_ic_contract_terminations__updated_at") }}

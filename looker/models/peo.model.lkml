@@ -13,7 +13,8 @@ include: "../views/dbt_deel_peo/base/peo_benefit_groups.view.lkml"
 include: "../views/dbt_deel_peo/base/peo_organization_applications.view.lkml"
 include: "../views/dbt_deel_peo/base/prism_resource_requests.view.lkml"
 include: "../views/dbt_deel_peo/base/fact_peo_user_events_pivoted.view.lkml"
-
+include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
+include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -110,5 +111,21 @@ explore: peo_contracts {
     type: left_outer
     relationship: one_to_many
     sql_on: ${peo_client_events.deel_profile_id} = ${dim_profile.profile_id} ;;
+  }
+  
+  join: salesforce_accounts {
+    from: salesforce_accounts
+    fields: []
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.organization_id} = ${peo_contracts.organization_id} ;;
+  }
+
+  join: salesforce_opportunities {
+    from: salesforce_opportunities
+    fields: []
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
   }
 }

@@ -30,6 +30,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice_payments_transactions__payments_transaction_id") }}
 
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__amount") }}
+
       - name: _fivetran_deleted
         description: |
           {{ doc("stg_deel_public__invoice_payments_transactions___fivetran_deleted") }}
