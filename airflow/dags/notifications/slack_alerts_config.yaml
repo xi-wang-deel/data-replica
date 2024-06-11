@@ -274,8 +274,8 @@
 - name: cs_eor_unescalated_termination
   owner: Monika Pavlova
   type: send_query_results_loop
-  schedule_interval: '0 9,14 * * *'
-  channel: C05F0U6NLJ3
+  schedule_interval: '0 13 * * *'
+  channel: C06GFRKDJ2H
   message: |
     Your client, listed below, triggered an addressable EOR off-boarding.
 
