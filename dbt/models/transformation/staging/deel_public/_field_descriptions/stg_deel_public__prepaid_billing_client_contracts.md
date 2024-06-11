@@ -1,0 +1,69 @@
+# stg_deel_public__prepaid_billing_client_contracts
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__prepaid_billing_client_contract_id %}
+Primary Key for the table
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__organization_id %}
+Reference to the organization that owns the contract
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__invoice_id %}
+Reference to the invoice created to charge the client
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__contract_pdf_url %}
+URL to the place where pdf contract signed by client is saved
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__currency %}
+Currency on which the client have to paid the prepaid amount
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__status %}
+At the creation of the contract it will be active, when the end date is reached it will be completed, if the contract is cancelled at any moment before completion it will be cancelled
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__prepaid_amount_total %}
+How much the client agreed to pay for the whole contract, it will be forecasted by sales depending on products usage
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__amount_granted %}
+The total amount granted to the client, the client will receive this amount plus the prepaid as credit for fees
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__start_date %}
+The contract is going to have this date as start date. At this date the invoice must be created. It could be the same or after the creation date
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__end_date %}
+Contracts have a duration length, the end date is calculated from the start date
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__created_at %}
+Timestamp when the agreement record was created
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__canceled_at %}
+Timestamp when the agreement was canceled
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__updated_at %}
+Timestamp when the agreement record was last updated
+{% enddocs %}
+
+{% docs stg_deel_public__client_billing_entity_id %}
+Client legal entity id used for billing
+{% enddocs %}
+
+{% docs stg_deel_public__billing_frequency %}
+The frequency with which the prepaid billing statement is issued
+{% enddocs %}
+
+{% docs stg_deel_public__sync_reference %}
+The Salesforce synchronization reference key to match each contract with its opportunity
+{% enddocs %}
+
+{% docs stg_deel_public__creation_method %}
+Can get two values AUTOMATICALLY and MANUALLY
+{% enddocs %}

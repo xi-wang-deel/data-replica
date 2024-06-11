@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__vendors
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech
+        Slack Channel ID: C05BE04PLTF
+
+        DEV Owner: |
+
+        Table which stores all Deel adjustments related to vendors
+
+    columns:
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_adjustments__vendors__id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_adjustments__vendors__name") }}

@@ -1,0 +1,81 @@
+# stg_deel_adjustments__adjustments
+
+{% docs stg_deel_adjustments__adjustments__adjuster_profile_id %}
+reference to adjuster profile.
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__adjustment_category_id %}
+reference to adjustment category
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__contract_oid %}
+""
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__id %}
+Sequential primary key for the table.
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__integration_id %}
+Reference to adjustment integration
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__legacy_adjustment_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__recurring_adjustment_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__adjuster_type %}
+""
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__amount %}
+Adjustment amount
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__contract_type %}
+Adjustment contract_type
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__cycle_reference %}
+""
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__date_of_adjustment %}
+"Date provided by user for when the adjustment happened"
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__description %}
+Description of adjustment
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__integration_name %}
+""
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__original_currency %}
+""
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__status %}
+Status
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__title %}
+""
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__vendor_name %}
+""
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__created_at %}
+Timestamp of when the record was created.
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__updated_at %}
+Timestamp of when the record was updated.
+{% enddocs %}

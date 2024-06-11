@@ -1,0 +1,145 @@
+## stg_deel_public__organizations
+
+{% docs deel_public_organization__id %}
+The id of each organization in the Deel platform
+{% enddocs %}
+
+{% docs deel_public_organization__creatorid %}
+{% enddocs %}
+
+{% docs deel_public_organization__organization_uuid %}
+The UUID of each organization in the Deel platform.
+{% enddocs %}
+
+{% docs deel_public_organization__name %}
+The name of the organization when registering on Deel platform
+{% enddocs %}
+
+{% docs deel_public_organization__extractedlegalcompanyname %}
+The legal name of the organization. Most of the time in includes LLC. or Ltd in addition to the Name column.
+{% enddocs %}
+
+{% docs deel_public_organization__extracteddomain %}
+Organization domain in Deel platform
+{% enddocs %}
+
+{% docs deel_public_organization__type %}
+Type of the organization. Currently we have individual, company or null
+{% enddocs %}
+
+{% docs deel_public_organization__extractedname %}
+extracted name
+{% enddocs %}
+
+{% docs deel_public_organization__financial_poc_full_name %}
+Financial point of contact full name
+{% enddocs %}
+
+{% docs deel_public_organization__financial_poc_email %}
+Financial point of contact email
+{% enddocs %}
+
+{% docs deel_public_organization__eor_early_invoice_currency %}
+Currency of EOR early invoices
+{% enddocs %}
+
+{% docs deel_public_organization__eor_deposit_months %}
+EOR Deposit set up in months
+{% enddocs %}
+
+{% docs deel_public_organization__canskipdeposit %}
+{% enddocs %}
+
+{% docs deel_public_organization__earlyinvoiceprocessing %}
+True/False flag representing if an organization has early invoice processing feature enabled
+{% enddocs %}
+
+{% docs deel_public_organization__ea_review_allowed %}
+Is organization allowed to request review for employee agreement
+{% enddocs %}
+
+{% docs deel_public_organization__ea_review_default %}
+When organization is allowed to request review for employee agreement - default state (can be changed at contract level)
+{% enddocs %}
+
+{% docs deel_public_organization__ea_redlining_allowed %}
+Is organization allowed to request redline changes for EAs
+{% enddocs %}
+
+{% docs deel_public_organization__hris_enabled %}
+If the organization has Deel HR active or not.
+{% enddocs %}
+
+{% docs deel_public_organization__hris_access_status_changed_at %}
+When the organization most recently gained or lost access to HRIS features. Related to hrisEnabled field.
+{% enddocs %}
+
+{% docs deel_public_organization__offboarding_fee_waived %}
+True/False - organization has offboarding fee waived
+{% enddocs %}
+
+{% docs deel_public_organization__has_insights_enabled %}
+Determines whether this organization have enabled access to insights (deel IQ)
+{% enddocs %}
+
+{% docs deel_public_organization__is_eor_early_invoice_enabled %}
+Whether the organization has early invoices enabled for its EOR employees
+{% enddocs %}
+
+{% docs deel_public_organization__is_early_invoice_in_contract_currency %}
+Organization-level flag. If true, early invoices will be created in contract currency
+{% enddocs %}
+
+{% docs deel_public_organization__count_eor_overdue_invoices %}
+Total number of overdue invoices for EOR contracts
+{% enddocs %}
+
+{% docs deel_public_organization__total_eor_overdue_invoices_amount %}
+Total overdue amount in USD for EOR contracts
+{% enddocs %}
+
+{% docs deel_public_organization__max_eor_overdue_invoice_due_at %}
+Most recent due_date across current overdue invoices for EOR contacts
+{% enddocs %}
+
+{% docs deel_public_organization__min_eor_overdue_invoice_due_at %}
+Earliest due_date across current overdue invoices for EOR contacts
+{% enddocs %}
+
+{% docs deel_public_organization__eor_early_invoice_enabled_at %}
+Time when EOR Early Invoices were enabled for the organization
+{% enddocs %}
+
+{% docs deel_public_organization__insights_enabled_at %}
+Time when organization has enabled insights // this is null if insights were enabled before 2024 Feb 28
+{% enddocs %}
+
+{% docs deel_public_organization__createdat %}
+{% enddocs %}
+
+{% docs deel_public_organization__updatedat %}
+{% enddocs %}
+
+{% docs deel_public_organization__is_contractor_payout_blocked %}
+Indicates if contractor payouts are blocked
+{% enddocs %}
+
+{% docs deel_public_organization__is_deposit_refund_blocked %}
+Indicates if deposit refunds are blocked
+{% enddocs %}
+
+{% docs deel_public_organization__credit_score_prediction %}
+Prediction whether an organization will not pay the invoice in the next 3 months. Is visible only for deel admins
+{% enddocs %}
+
+{% docs deel_public_organization__credit_score_probability %}
+Prediction whether an organization will not pay the invoice in the next 3 months. Value between 0 and 1. Is visible only for deel admins
+{% enddocs %}
+
+{% docs deel_public_organization__credit_score %}
+The credit score that deel admins assign for the given organization. Is visible only for deel admins
+{% enddocs %}
+
+{% docs deel_public_organization__screening_status %}
+Indicates the screening result of the organization
+{% enddocs %}
