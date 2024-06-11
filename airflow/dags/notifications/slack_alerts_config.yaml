@@ -273,7 +273,7 @@
 
 - name: cs_eor_unescalated_termination
   owner: Monika Pavlova
-  type: send_query_results
+  type: send_query_results_loop
   schedule_interval: '0 9,14 * * *'
   channel: C05F0U6NLJ3
   message: |
