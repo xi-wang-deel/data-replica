@@ -254,9 +254,14 @@ view: fact_ba_benefits {
     sql: ${TABLE}."IS_HSA_COMPATIBLE" ;;
   }
   dimension: is_insurer_list_3_months {
-    type: string
+    type: yesno
     sql: ${TABLE}.is_insurer_list_3_months ;;
     description: "Flag (T/F) - indicates if an employee benefits is currently active or was active in the last 3 months."
+  }
+  dimension: is_insurer_list {
+    type: yesno
+    sql: ${TABLE}.is_insurer_list ;;
+    description: "Flag (T/F) - indicates if an employee benefits is currently active."
   }
   dimension: provider_country {
     type: string

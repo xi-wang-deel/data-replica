@@ -356,6 +356,12 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: holidays_per_ea {
+    type: number
+    sql: ${TABLE}.holidays_per_ea ;;
+    description: "Holiday days on the contract."
+  }
+
   dimension: probation_period_type {
     type: string
     sql: ${TABLE}.probation_period_type ;;
@@ -4507,10 +4513,10 @@ view: dim_eor_contracts {
     group_label: "EOR"
     sql: ${TABLE}."onboarding_has_ea_client_review" ;;
   }
-    dimension: onboarding_has_amendment_pre_ea {
-      type: yesno
-      group_label: "EOR"
-      sql: ${TABLE}."onboarding_has_amendment_pre_ea" ;;
+  dimension: onboarding_has_amendment_pre_ea {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."onboarding_has_amendment_pre_ea" ;;
   }
   dimension: onboarding_has_no_obstacles {
     type: yesno
