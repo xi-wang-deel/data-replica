@@ -139,15 +139,16 @@ jobs:
           uv pip install -r orchestration/adhoc_sql/requirements.txt
           python3 orchestration/adhoc_sql/run_sql.py adhoc-tests
 
+      - name: get commit message
+        run: |
+          echo "commit_message=$(git log -1 --no-merges --pretty=format:%s)" >> $GITHUB_ENV
+
       - name: python lint
+        if: ${{ !contains(env.commit_message, 'no-lint') }}
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
         run: |
           bash orchestration/python_lint/python_lint.sh
-
-      - name: get commit message
-        run: |
-          echo "commit_message=$(git log -1 --no-merges --pretty=format:%s)" >> $GITHUB_ENV
 
       - name: sql lint
         if: ${{ !contains(env.commit_message, 'no-lint') }}
