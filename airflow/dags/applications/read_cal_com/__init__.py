@@ -1,6 +1,6 @@
 from datetime import datetime
 from airflow.decorators import dag, task
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.airflow_utils import is_prod, log
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import SnowflakeLoader
@@ -14,7 +14,7 @@ CONFIG = {"bookings": "RAW.API.CAL_BOOKINGS"}
     dag_id=get_current_folder_name(),
     schedule="37 0 * * *",
     start_date=datetime(2024, 6, 7),
-    on_failure_callback=slack_alert,
+    on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
 )
 def main():
