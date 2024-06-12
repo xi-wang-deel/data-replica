@@ -9,7 +9,7 @@ from airflow.models.baseoperator import chain
 from airflow.utils.dates import days_ago
 from airflow.utils.task_group import TaskGroup
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 
 
 OWNER = "Bilal"
@@ -23,7 +23,7 @@ default_args = {
     "depends_on_past": False,
     "catchup": False,
     "execution_timeout": timedelta(minutes=120),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "doc_md": "README.md",
 }
 

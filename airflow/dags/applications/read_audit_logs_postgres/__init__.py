@@ -8,12 +8,12 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, aws_secret
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 
 
 default_args = {
     "start_date": datetime(2022, 6, 13),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 

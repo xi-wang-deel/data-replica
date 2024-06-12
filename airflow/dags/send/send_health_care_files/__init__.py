@@ -14,7 +14,7 @@ from airflow.operators.bash import BashOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from airflow.utils.email import send_email
 
-from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
@@ -27,7 +27,7 @@ from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 default_args = {
     "start_date": datetime(2022, 6, 1),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 with DAG(
@@ -315,7 +315,7 @@ with DAG(
         dag=dag,
         task_id="dbt_build",
         bash_command=f"dbt --use-experimental-parser build -s tag:health_care {DBT_CONFIG}",
-        on_failure_callback=send_dbt_failure_alert,
+        on_failure_callback=slack.send_dbt_failure_alert,
     )
 
     master = BranchPythonOperator(task_id="date_lookup", python_callable=date_lookup)

@@ -7,7 +7,7 @@ from typing import List, Tuple, Iterable, Union, Optional
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 
-from deel_custom_packages.utils.slack_utils import send_slack_file, send_slack
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 
@@ -24,7 +24,7 @@ class SQLTestOperator(BaseOperator):
         test_folders: Union[str, List[str]],
         message_type: str = "sql",
         msg_header: Optional[str] = "",
-        slack_conn: str = "slack_conn",
+        slack_channel: str = None,
         filename: str = None,
         **kwargs,
     ) -> None:
@@ -66,7 +66,7 @@ class SQLTestOperator(BaseOperator):
         self.file_date = datetime.utcnow().strftime("%Y%m%d")
         self.message_type = message_type.lower()
         self.msg_header = msg_header
-        self.slack_conn = slack_conn
+        self.slack_channel = slack_channel
         self.output_filename = (
             str(filename) if str(filename).endswith(".csv") else f"{filename}.csv"
         )
@@ -107,8 +107,8 @@ class SQLTestOperator(BaseOperator):
                         timestamp=self.timestamp,
                         row_count=len(rows),
                     )
-                    send_slack_file(
-                        file_path, comment=comment, connections=self.slack_conn
+                    slack.send_file(
+                        file_path=file_path, message=comment, channel=self.slack_channel
                     )
 
         except Exception as e:
@@ -133,7 +133,7 @@ class SQLTestOperator(BaseOperator):
             "s\n" if len(rows) > 1 else "\n"
         )
         # msg += f'```{sql}```'
-        return send_slack(msg, context, self.slack_conn)
+        return slack.send_message(message=msg, context=context, channel=self.slack_channel)
 
     def _text_msg(self, filename: str, header: list, rows: List[tuple], context: dict):
         msg = (
@@ -157,7 +157,7 @@ class SQLTestOperator(BaseOperator):
             msg += f"{i+1}, {row}" + "\n"
         msg += "```"
 
-        return send_slack(msg, context, self.slack_conn)
+        return slack.send_message(message=msg, context=context, channel=self.slack_channel)
 
     def _block_msg(self, msg: str, header: list, rows: List[tuple], context: dict):
 
@@ -176,7 +176,7 @@ class SQLTestOperator(BaseOperator):
 
             blocks.append({"type": "section", "fields": fields})
 
-        return send_slack(msg, context, self.slack_conn, {"blocks": blocks})
+        return slack.send_message(message=msg, context=context, channel=self.slack_channel, kwargs={"blocks": blocks})
 
     def _run_sql(self, sql: str, conn) -> Tuple[list, List[list]]:
         cur = conn.cursor()

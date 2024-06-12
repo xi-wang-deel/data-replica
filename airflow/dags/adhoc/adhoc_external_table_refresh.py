@@ -1,6 +1,6 @@
 import os
 from datetime import datetime
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import execute_query
 from deel_custom_packages.utils.airflow_utils import log, is_prod
 from airflow.decorators import dag, task
@@ -22,7 +22,7 @@ Parameters: table name.
     dag_id="adhoc_external_table_refresh",
     schedule=None,
     start_date=datetime(2024, 5, 29),
-    on_failure_callback=slack_alert,
+    on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
     catchup=False,
     params={"table_name": ""},
