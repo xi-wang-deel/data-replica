@@ -1269,3 +1269,23 @@ explore: derived_g2n_report_item_variances {
   view_label: "» Employees with Variances"
   description: "This explore stores aggregated variances metrics by contract by month"
   }
+
+explore: rpt_eor_payroll_cycle_quality {
+  label: "EOR Cycle Quality Framework"
+  view_label: "» EOR Cycle Quality Framework"
+  description: "V0 framework to assess the quality of EOR cycles and provide insights into why a cycle was bad | neutral | perfect."
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${rpt_eor_payroll_cycle_quality.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_eor_payroll_cycle_quality.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
