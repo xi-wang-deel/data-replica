@@ -170,3 +170,6 @@ models:
       - name: lead_source_category
         description: |
           {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}
+
+      - name: is_demandbase_abm_account
+        description: Boolean (true/false) field, indicating whether an account is being targeted through account based marketing (Demandbase)

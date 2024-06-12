@@ -26,6 +26,11 @@ opportunities as (
     from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
+demandbase_abm_account as (
+    select distinct account_id from {{ ref('demandbase_abm_account_ids') }}
+),
+/*Deadline to remove this temporary solution in 4 weeks (12.07.2024). This data should become available directly in Salesforce or by Demandbase data imports.*/
+
 contact_opportunity as (
     select
         contact_roles.contact_id,
@@ -91,6 +96,7 @@ lead_contact as (
         -- Booleans
         contact_opportunity.is_won,
         contacts.is_no_show,
+        iff(demandbase_abm_account.account_id is null, false, true) as is_demandbase_abm_account,
 
         -- Dates
         coalesce(contacts.last_activity_date, leads.last_activity_date) as last_activity_date,
@@ -119,6 +125,9 @@ lead_contact as (
 
         left join contact_opportunity
             on contacts.contact_id = contact_opportunity.contact_id
+
+        left join demandbase_abm_account
+            on contacts.account_id = demandbase_abm_account.account_id
 ),
 
 final as (
