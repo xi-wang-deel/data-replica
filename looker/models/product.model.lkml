@@ -14,6 +14,7 @@ include: "../views/dbt_product/deel_ai/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
+include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/base/*.view.lkml"
@@ -155,9 +156,25 @@ explore: fact_connectivity_org_monthly_activity {
   from: fact_connectivity_org_monthly_activity
   join: organization {
     from: dim_organization
+    view_label: "Connectivity Organization Info"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_connectivity_org_monthly_activity.organization_id} = ${organization.id};;
+  }
+  join: churn_and_retention {
+    from: churn_and_retention
+    view_label: "Monthly Churn Metrics (Join with 2 month lag)"
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${churn_and_retention.organization_id} = ${fact_connectivity_org_monthly_activity.organization_id}
+          AND ${churn_and_retention.analysed_month_raw} =  dateadd(month,2, ${fact_connectivity_org_monthly_activity.activity_month_raw}) --connectivity activity has to be before analysed month
+          ;;
+  }
+
+  join: dim_organization {
+    view_label: "Churn and Retention Organization Info"
+    relationship: many_to_one
+    sql_on: ${churn_and_retention.organization_id} = ${dim_organization.organization_id} ;;
   }
 
 }
@@ -1298,6 +1315,11 @@ explore: fact_deel_ai_conversations {
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+
+named_value_format: currency_value_format_2dec {
+  value_format: "$0"
+  # strict_value_format: yes
 }
 
 named_value_format: duration_minutes {
