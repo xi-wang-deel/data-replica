@@ -659,10 +659,16 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: total_monthly_allowance {
+  dimension: total_fixed_allowance {
     type: number
     sql: ${TABLE}.total_monthly_allowance ;;
-    description: "Total recurring monthly allowance received in contract currency."
+    description: "Total recurring fixed (monthly) allowance received in contract currency."
+  }
+
+  dimension: fixed_allowance_descriptions {
+    type: string
+    sql: ${TABLE}.allowance_descriptions ;;
+    description: "Comma-separated descriptions of all fixed (monthly) allowances of the contract"
   }
 
   dimension: total_non_recurring_allowance {
