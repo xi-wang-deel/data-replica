@@ -176,3 +176,7 @@ models:
       - name: termination_desired_end_date
         description: |
           {{ doc("int_contract_terminations__termination_desired_end_date") }}
+
+      - name: is_termination_executed
+        description: |
+          {{ doc("int_contract_terminations__is_termination_executed") }}

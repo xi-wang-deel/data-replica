@@ -603,6 +603,7 @@ final as (
         ct.termination_description,
         ct.hris_termination_status,
         ct.contract_id is not null as has_termination_details, -- Make sure documentation reflects definition (vs. is_contract_terminated)
+        ct.is_termination_executed,
         ct.is_termination_addressable,
         ct.termination_end_date,
         ct.termination_desired_end_date,

@@ -28,6 +28,7 @@ ic_eor_and_peo as (
         t.termination_reason,
         t.termination_type,
         t.description as termination_description,
+        c.status in ('completed', 'cancelled', 'user_cancelled') and c.completed_at is not null as is_termination_executed,
         t.is_addressable as is_termination_addressable,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
@@ -53,19 +54,21 @@ ic_eor_and_peo as (
     union all
 
     select
-        termination_id,
+        t.termination_id,
         null as termination_reason_id,
-        termination_impact_id,
-        contract_id,
+        t.termination_impact_id,
+        t.contract_id,
         'eor' as contract_type_main,
-        initcap(replace(request_step__reason, '_', ' ')) as termination_reason,
-        type as termination_type,
-        request_step__reason_detail as termination_description,
-        is_addressable as is_termination_addressable,
-        created_at as termination_created_at,
-        updated_at as termination_updated_at,
-        end_date::date as termination_end_date,
-        desired_end_date::date as termination_desired_end_date,
+        initcap(replace(t.request_step__reason, '_', ' ')) as termination_reason,
+        t.type as termination_type,
+        t.request_step__reason_detail as termination_description,
+        c.status in ('completed', 'cancelled', 'user_cancelled')
+        and (t.status = 'COMPLETED' or c.completed_at is not null) as is_termination_executed,
+        t.is_addressable as is_termination_addressable,
+        t.created_at as termination_created_at,
+        t.updated_at as termination_updated_at,
+        t.end_date::date as termination_end_date,
+        t.desired_end_date::date as termination_desired_end_date,
 
         null as ic_termination_initiated_by_profile_id,
         null as ic_termination_letter_id,
@@ -80,8 +83,12 @@ ic_eor_and_peo as (
         null as ic_termination_letter_signed_at,
         null as ic_termination_letter_created_at
 
-    from {{ ref('int_eor_termination_flows') }}
-    where status != 'CANCELLED'
+    from {{ ref('int_eor_termination_flows') }} as t
+        inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
+            on t.eor_contract_id = ec.eor_contract_id
+        inner join contracts as c
+            on ec.contract_id = c.contract_id
+    where t.status != 'CANCELLED'
 
     union all
 
@@ -94,6 +101,7 @@ ic_eor_and_peo as (
         t.reason as termination_reason,
         t.type as termination_type,
         null as termination_description,
+        t.status = 'EXECUTED' as is_termination_executed,
         null as is_termination_addressable,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
@@ -125,6 +133,7 @@ hris_generic as (
 
     select
         t.*,
+        t.status = 'EXECUTED' as is_termination_executed,
         c.contract_type_main,
         -- Assign numeric values to each status for the purpose of ordering
         case
@@ -156,6 +165,7 @@ all_contracts as (
         coalesce(iep.termination_updated_at, hris.updated_at) as termination_updated_at,
         coalesce(iep.termination_end_date, hris.effective_from, hris.end_date) as termination_end_date,
         coalesce(iep.termination_desired_end_date, hris.desired_end_date) as termination_desired_end_date,
+        coalesce(iep.is_termination_executed, hris.is_termination_executed, false) as is_termination_executed,
 
         -- IC/EOR/PEO Specific Fields
         iep.termination_description,
@@ -253,6 +263,7 @@ final as (
         ac.hris_termination_minutes_to_submit_termination_request,
 
         -- Booleans
+        ac.is_termination_executed,
         ac.is_termination_addressable,
         ac.ic_is_termination_letter_signed,
         ac.hris_termination_is_voluntary,

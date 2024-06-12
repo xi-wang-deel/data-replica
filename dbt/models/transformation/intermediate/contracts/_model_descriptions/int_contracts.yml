@@ -1094,3 +1094,7 @@ models:
       - name: total_revenue_diff
         description: |
           {{ doc("int_contract_movements__total_revenue_diff") }}
+
+      - name: is_termination_executed
+        description: |
+          {{ doc("int_contract_terminations__is_termination_executed") }}

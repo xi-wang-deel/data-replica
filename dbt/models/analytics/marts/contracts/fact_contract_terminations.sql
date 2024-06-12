@@ -53,6 +53,7 @@ with final as (
         hris_termination_minutes_to_submit_termination_request,
 
         -- Booleans
+        is_termination_executed,
         is_termination_addressable,
         ic_is_termination_letter_signed,
         hris_termination_is_voluntary,

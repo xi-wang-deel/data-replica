@@ -185,3 +185,7 @@ models:
         description: |
           {{ doc("int_contract_terminations__termination_updated_at") }}
 
+      - name: is_termination_executed
+        description: |
+          {{ doc("int_contract_terminations__is_termination_executed") }}
+

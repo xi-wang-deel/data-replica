@@ -52,3 +52,7 @@ Desired termination date set upon initiation of termination
 {% docs int_contract_terminations__termination_updated_at %}
 When termination flow was updated
 {% enddocs %}
+
+{% docs int_contract_terminations__is_termination_executed %}
+Flag indicating if termination has been executed
+{% enddocs %}
