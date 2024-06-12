@@ -11,7 +11,7 @@ from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 from snowflake.connector.pandas_tools import write_pandas
 from deel_custom_packages.utils.aws_utils import aws_secret
-from deel_custom_packages.utils.airflow_utils import is_prod
+from deel_custom_packages.utils.airflow_utils import is_prod, log
 from typing import List, Tuple
 
 
@@ -188,7 +188,7 @@ def check_snapshot_duplicates() -> object:
     and check for duplicates.
     """
     # to avoid SF connector to pollute the log unnecessary info
-    logging.info("Checking for snapshot duplicates")
+    log.info("Checking for snapshot duplicates")
     manifest = get_snapshot_tables_from_manifest()
     con = snowflake_connection()
     dup_query = """
@@ -201,8 +201,8 @@ def check_snapshot_duplicates() -> object:
     """
     delete_dups = []
     cnt = 0
-    logging.info(f"NUMBER OF SNAPSHOT TABLES: {str(len(manifest.keys()))}")
-    logging.getLogger("snowflake.connector").setLevel(logging.WARNING)
+    log.info(f"NUMBER OF SNAPSHOT TABLES: {str(len(manifest.keys()))}")
+    # logging.getLogger("snowflake.connector").setLevel(logging.WARNING)
 
     for table, info in manifest.items():
         schema = info["schema"]
@@ -222,12 +222,12 @@ def check_snapshot_duplicates() -> object:
                 delete_dups.append(sql)
 
         except snowflake.connector.errors.ProgrammingError as e:
-            logging.error("ERROR!!")
-            logging.error(e.msg)
+            log.error("ERROR!!")
+            log.error(e.msg)
             continue
     con.close()
 
-    logging.info(f"Processed {str(cnt)} Snapshot tables.")
+    log.info(f"Processed {str(cnt)} Snapshot tables.")
     if delete_dups:
         return f"use schema {target_db}.public;" + "\n".join(delete_dups)
 

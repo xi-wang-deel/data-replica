@@ -3,6 +3,7 @@ from airflow.models import DagRun, Variable
 from airflow.utils.state import DagRunState
 from airflow.models.taskinstance import TaskInstance
 from airflow.providers.slack.operators.slack import SlackAPIPostOperator
+from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.aws_utils import aws_secret
 from deel_custom_packages.utils.dbt_utils import parse_dbt_run_log
 from deel_custom_packages.utils.snowflake_utils import (
@@ -14,7 +15,6 @@ from textwrap import fill
 import os
 import uuid
 import requests
-import logging
 
 
 class SlackMessages:
@@ -88,7 +88,7 @@ class SlackMessages:
         high_threshold = last_fail - timedelta(hours=threshold - 0.20)
         low_threshold = last_fail - timedelta(hours=threshold + 0.20)
 
-        logging.info(
+        log.info(
             f"""Checking if the error should be escalated.
             Threshold Hours: {threshold}
             Low Threshold: {low_threshold}
@@ -98,7 +98,7 @@ class SlackMessages:
         )
 
         if low_threshold <= last_success <= high_threshold:
-            logging.info("******* Sending escalation message *******")
+            log.info("******* Sending escalation message *******")
             return True
 
         return False
@@ -199,7 +199,7 @@ class SlackMessages:
             "content": content,
             "filetype": extension,
         }
-        logging.info(
+        log.info(
             f'Sending "{filename_extension}" file to slack channel id {channel}'
         )
 
@@ -276,7 +276,7 @@ class SlackMessages:
                 data_copy = data.copy()
                 write_dbt_build_log_parser_snowflake(data_copy, context)
             except Exception as err:
-                logging.error(f"Write to Snowflake failed. See {err}")
+                log.error(f"Write to Snowflake failed. See {err}")
                 data_copy = data_copy.apply(self.wrap_pandas_text)
                 self.send_message(
                     message=msg.format(
@@ -289,7 +289,7 @@ class SlackMessages:
             try:
                 self.dbt_error(data, context)
             except Exception as err:
-                logging.error(f"Send Slack about DBT error failed. See {err}")
+                log.error(f"Send Slack about DBT error failed. See {err}")
                 data = data.apply(self.wrap_pandas_text)
                 self.send_message(
                     message=msg.format(

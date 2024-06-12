@@ -1,5 +1,4 @@
 import json
-import logging
 import os
 from collections import namedtuple
 from collections.abc import Iterable
@@ -213,10 +212,10 @@ def upload_dbt_log_to_s3(dbt_log_path: str):
         s3 = S3Interface()
         s3.write(file_path=dbt_log_path + "/dbt.log", key_folder="/staging/dbt_logs")
 
-        return logging.info("dbt.log file successfully written to S3")
+        return log.info("dbt.log file successfully written to S3")
 
     except Exception as e:
-        logging.error(f"Error writing dbt.log to S3: {str(e)}")
+        log.error(f"Error writing dbt.log to S3: {str(e)}")
         return False
 
 
