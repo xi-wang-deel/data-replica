@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__ops_teams
+    description: |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        Dev Owner: None
+        
+        Model description: Ops teams data can be linked across workbench data  
+
+    columns:
+      - name: ops_team_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_team_users__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: team_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_teams__name") }}
+
+      - name: ongoing_task_capacity
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_teams__ongoing_task_capacity") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_teams__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_teams__updated_at") }}
