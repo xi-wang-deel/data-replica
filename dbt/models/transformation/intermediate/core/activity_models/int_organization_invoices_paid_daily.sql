@@ -8,15 +8,7 @@
   )
 }}
 
-with date_base as ( -- import date values for date spine
-    select
-        date,
-        is_month_last_day_or_now
-    from {{ ref('dim_date') }}
-    where date <= current_date()
-),
-
-invoices as ( -- import invoice data
+with invoices as ( -- import invoice data
     select *
     from {{ ref('base_invoices') }}
 ),
@@ -43,19 +35,15 @@ invoice_metrics as ( -- define KPIs for invoices paid
 
 final as ( -- combine invoice KPIs and date spine
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date' , 'im.organization_id', 'im.business_unit', 'im.primary_product_code']) }} as unique_key,
-        d.date,
-        d.is_month_last_day_or_now,
-        im.organization_id,
-        im.business_unit,
-        im.primary_product_code,
-        im.invoices_paid,
-        im.amount_usd_paid
-    from
-        date_base as d
-        inner join invoice_metrics as im
-            on d.date = im.date
-            -- joining on paid date so we have a record per day where organization has a payment executed
+        {{ dbt_utils.generate_surrogate_key(['date' , 'organization_id', 'business_unit', 'primary_product_code']) }}
+            as unique_key,
+        date,
+        organization_id,
+        business_unit,
+        primary_product_code,
+        invoices_paid,
+        amount_usd_paid
+    from invoice_metrics
 )
 
 select *

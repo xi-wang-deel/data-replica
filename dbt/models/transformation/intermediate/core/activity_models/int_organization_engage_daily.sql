@@ -11,7 +11,8 @@
 with date_base as ( -- import date values for date spine
     select
         date,
-        is_month_last_day_or_now
+        'hris_people_software' as business_unit,
+        'eng' as primary_product_code
     from {{ ref('dim_date') }}
     where date <= current_date()
 ),
@@ -26,19 +27,25 @@ plugin_connections as ( -- getting plugin connection data, and filtering out ina
     where created_at is not null and status = 'active'
 ),
 
-final as (
+joined as (
     select
-        {{ dbt_utils.generate_surrogate_key(['date_base.date', 'connections.organization_id']) }} as unique_key,
-        'hris_people_software' as business_unit,
-        'eng' as primary_product_code,
         date_base.date,
-        date_base.is_month_last_day_or_now,
+        date_base.business_unit,
+        date_base.primary_product_code,
         coalesce(connections.organization_id::text, 'no_organization_attributed') as organization_id,
         count(distinct connections.plugin_installation_id) as engage_plugins_active
     from date_base
         inner join plugin_connections as connections
             on date_base.date between connections.created_at and coalesce(connections.plugin_end_date, current_date)
-    {{ dbt_utils.group_by(6) }} --noqa
+    {{ dbt_utils.group_by(4) }} --noqa
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'business_unit', 'primary_product_code']) }}
+            as unique_key,
+        *
+    from joined
 )
 
 select *

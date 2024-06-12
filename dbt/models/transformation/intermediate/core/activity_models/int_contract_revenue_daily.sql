@@ -10,7 +10,7 @@
 
 with revenues as ( -- get all revenues records
     select
-        frb.*,
+        frb.* exclude organization_id,
         rs.is_saas,
         case
             when frb.business_unit = 'Payroll' then 'payroll'
@@ -21,7 +21,8 @@ with revenues as ( -- get all revenues records
             when frb.business_unit = 'EOR' then 'eor'
             when frb.business_unit = 'Contractor' then 'contractor'
             else 'no_business_unit_attributed'
-        end as business_unit_custom
+        end as business_unit_custom,
+        frb.organization_id::text as organization_id
     from {{ ref('fact_revenues_base') }} as frb
         left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on frb.revenue_stream_id = rs.revenue_stream_id

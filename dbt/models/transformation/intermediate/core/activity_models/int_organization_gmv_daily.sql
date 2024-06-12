@@ -8,15 +8,7 @@
   )
 }}
 
-with date_base as ( -- import date values for date spine
-    select
-        date,
-        is_month_last_day_or_now
-    from {{ ref('dim_date') }}
-    where date <= current_date()
-),
-
-invoices as ( -- import invoices for gmv calcs
+with invoices as ( -- import invoices for gmv calcs
     select *
     from {{ ref('base_invoices') }}
     where
@@ -48,26 +40,22 @@ invoice_gmv_metrics as ( -- define KPIs for gmv metrics
     group by all
 ),
 
-final as ( -- combine gmv KPIs and date spine
+final as ( -- create unique key
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date' , 'igm.organization_id', 'igm.business_unit']) }} as unique_key,
-        d.date,
-        d.is_month_last_day_or_now,
-        igm.organization_id,
-        igm.business_unit,
-        igm.primary_product_code,
-        igm.count_invoices,
-        igm.count_invoices_paid,
-        igm.gmv_amount_usd,
-        igm.gmv_paid_amount_usd,
-        igm.gmv_processing_amount_usd,
-        igm.gmv_pending_amount_usd,
-        igm.gmv_open_amount_usd
-    from
-        date_base as d
-        inner join invoice_gmv_metrics as igm
-            on d.date = igm.date
-            -- joining on issued date so we have a record per day where organization has gmv recorded
+        {{ dbt_utils.generate_surrogate_key(['date' , 'organization_id', 'business_unit', 'primary_product_code']) }}
+            as unique_key,
+        date,
+        organization_id,
+        business_unit,
+        primary_product_code,
+        count_invoices,
+        count_invoices_paid,
+        gmv_amount_usd,
+        gmv_paid_amount_usd,
+        gmv_processing_amount_usd,
+        gmv_pending_amount_usd,
+        gmv_open_amount_usd
+    from invoice_gmv_metrics
 )
 
 select *

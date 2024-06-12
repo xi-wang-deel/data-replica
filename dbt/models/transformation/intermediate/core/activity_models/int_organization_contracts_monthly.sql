@@ -16,12 +16,16 @@ with date_base as ( -- import month values for date spine
 
 -- Importing CTEs for different activity models
 active_contracts as (
-    select *
+    select
+        * exclude organization_id,
+        organization_id::numeric::text as organization_id
     from {{ ref('int_all_contracts_activity') }}
 ),
 
 active_contract_addons as (
-    select *
+    select
+        * exclude organization_id,
+        organization_id::numeric::text as organization_id
     from {{ ref('int_contract_addon_daily') }}
 ),
 
@@ -73,28 +77,32 @@ active_org_date_spine as ( -- create spine using start and end dates for each or
 
 org_active_contracts_monthly as ( -- aggregate and define KPIs for organization active contracts
     select
-        date_trunc(month, ac.date) as date,
-        coalesce(ac.organization_id::int::text, 'no_organization_attributed') as organization_id,
-        ac.business_unit,
-        ac.primary_product_code,
-        count(distinct iff(ac.is_active = true, ac.contract_id, null)) as contracts_active,
-        count(distinct iff(ac.is_active = true and ac.is_new = true, ac.contract_id, null)) as contracts_new,
-        count(distinct iff(ac.is_terminated = true, ac.contract_id, null)) as terminations_executed,
-        count(distinct iff(ac.is_termination_addressable = true, ac.contract_id, null)) as terminations_addressable_executed
-    from active_contracts as ac
-    group by 1, 2, 3, 4
+        date_trunc(month, date) as date_c,
+        coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id_c,
+        business_unit,
+        primary_product_code,
+        {{ dbt_utils.generate_surrogate_key(['date_c', 'organization_id_c', 'business_unit', 'primary_product_code']) }}
+            as unique_key,
+        count(distinct iff(is_active = true, contract_id, null)) as contracts_active,
+        count(distinct iff(is_active = true and is_new = true, contract_id, null)) as contracts_new,
+        count(distinct iff(is_terminated = true, contract_id, null)) as terminations_executed,
+        count(distinct iff(is_termination_addressable = true, contract_id, null)) as terminations_addressable_executed
+    from active_contracts
+    group by 1, 2, 3, 4, 5
 ),
 
 org_active_contract_addons_monthly as ( -- aggregate and define KPIs for organization contract add-ons
     select
-        date_trunc(month, aca.date) as date,
-        coalesce(aca.organization_id::int::text, 'no_organization_attributed') as organization_id,
-        aca.business_unit,
-        aca.primary_product_code,
-        count(distinct aca.product_id) as addons_active -- does this work for shield?
-    from active_contract_addons as aca
-    where aca.product_type is not null
-    group by 1, 2, 3, 4
+        date_trunc(month, date) as date_c,
+        coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id_c,
+        business_unit,
+        primary_product_code,
+        {{ dbt_utils.generate_surrogate_key(['date_c', 'organization_id_c', 'business_unit', 'primary_product_code']) }}
+            as unique_key,
+        count(distinct product_id) as addons_active -- does this work for shield?
+    from active_contract_addons
+    where product_type is not null
+    group by 1, 2, 3, 4, 5
 ),
 
 final as ( -- join all aggregations together and use date spine to represent all days for organization
@@ -112,17 +120,9 @@ final as ( -- join all aggregations together and use date spine to represent all
     from
         active_org_date_spine as acods
         left join org_active_contracts_monthly as oacm
-            on
-                acods.date::date = oacm.date::date
-                and acods.organization_id = oacm.organization_id
-                and acods.business_unit = oacm.business_unit
-                and acods.primary_product_code = oacm.primary_product_code
+            on acods.unique_key = oacm.unique_key
         left join org_active_contract_addons_monthly as oacam
-            on
-                acods.date::date = oacam.date::date
-                and acods.organization_id = oacam.organization_id
-                and acods.business_unit = oacam.business_unit
-                and acods.primary_product_code = oacam.primary_product_code
+            on acods.unique_key = oacam.unique_key
 )
 
 select *

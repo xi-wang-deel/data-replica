@@ -45,7 +45,6 @@ with organization_spine_daily as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['date_trunc(month, date)', 'organization_id', 'business_unit', 'primary_product_code']) }} as unique_key,
         date_trunc(month, date) as date,
         organization_id,
         business_unit,
@@ -57,5 +56,10 @@ final as (
     group by all
 )
 
-select *
+select
+    {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'business_unit', 'primary_product_code']) }}
+        as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['date', 'organization_id']) }}
+        as organization_month_key,
+    *
 from final
