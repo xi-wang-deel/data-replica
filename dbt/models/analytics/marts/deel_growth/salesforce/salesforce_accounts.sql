@@ -27,6 +27,11 @@ partnership_managers as (
     select * from {{ ref('int_partnership_managers') }}
 ),
 
+demandbase_abm_account as (
+    select distinct account_id from {{ ref('demandbase_abm_account_ids') }}
+),
+/*Deadline to remove this temporary solution in 4 weeks (12.07.2024). This data should become available directly in Salesforce or by Demandbase data imports.*/
+
 account_contacts as (
     select
         account_id,
@@ -106,6 +111,7 @@ final as (
 
         -- Booleans
         accounts.is_reseller,
+        iff(demandbase_abm_account.account_id is null, false, true) as is_demandbase_abm_account,
 
         -- Timestamps
         accounts.account_created_at,
@@ -123,6 +129,8 @@ final as (
             on accounts.account_id = account_contacts.account_id
         left join account_opportunities
             on accounts.account_id = account_opportunities.account_id
+        left join demandbase_abm_account
+            on accounts.account_id = demandbase_abm_account.account_id
 )
 
 select * from final
