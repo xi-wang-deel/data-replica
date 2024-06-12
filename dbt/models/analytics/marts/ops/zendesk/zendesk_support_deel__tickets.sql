@@ -160,6 +160,7 @@ first_ever_assignee as (
     select
         eh.ticket_id,
         u.name as first_assignee_name,
+        u.user_id as first_assignee_id,
         u.support_team_lead as first_assignee_support_team_lead,
         u.pod_affiliation as first_assignee_pod_affiliation,
         u.user_age as first_assignee_age,
@@ -220,6 +221,7 @@ select
     t.problem_id,
     t.requester_id,
     t.submitter_id,
+    first_assignee.first_assignee_id,
     t.ticket_form_id,
     t.via_source_from_id,
     t.sunshine_user_id,

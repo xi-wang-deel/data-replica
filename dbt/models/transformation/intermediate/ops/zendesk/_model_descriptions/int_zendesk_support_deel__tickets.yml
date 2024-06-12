@@ -22,3 +22,8 @@ models:
       - name: business_unit
         description: |
           {{ doc("business_unit_zendesk_mapping__business_unit") }}
+          
+      - name: ticket_linked_organization_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__ticket_linked_organization_id") }}
+
