@@ -2,8 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'core',
-    tags = ['daily']
+    schema = 'core'
 ) }}
 
 with users_daily as (

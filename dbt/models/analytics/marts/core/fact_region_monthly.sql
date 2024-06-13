@@ -6,8 +6,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'core',
-    unique_key = 'unique_key',
-    tags = ['daily', 'core']
+    unique_key = 'unique_key'
   )
 }}
 
