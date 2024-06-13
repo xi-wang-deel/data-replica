@@ -419,7 +419,7 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${gmv_usd} ;;
     drill_fields: [detail*]
     value_format_name: currency_value_format
-    group_label: "Revenue Metrics"
+    group_label: "GMV Metrics"
     description: "Sum gmv in usd"
   }
 
@@ -429,7 +429,7 @@ view: +fact_connectivity_org_monthly_activity {
     drill_fields: [detail*]
     value_format_name: currency_value_format
     filters: [has_active_connectivity_usage: "yes"]
-    group_label: "Revenue Metrics"
+    group_label: "GMV Metrics"
     description: "Sum gmv in usd for organization which has connectivity usage"
   }
 
@@ -439,7 +439,7 @@ view: +fact_connectivity_org_monthly_activity {
     drill_fields: [detail*]
     value_format_name: currency_value_format
     filters: [has_active_deel_integration: "yes"]
-    group_label: "Revenue Metrics"
+    group_label: "GMV Metrics"
     description: "Sum gmv in usd for organization which has active integrations usage"
   }
 
@@ -449,7 +449,7 @@ view: +fact_connectivity_org_monthly_activity {
     drill_fields: [detail*]
     value_format_name: currency_value_format
     filters: [has_active_partner_integration: "yes"]
-    group_label: "Revenue Metrics"
+    group_label: "GMV Metrics"
     description: "Sum gmv in usd for organization which has active partner integrations usage"
   }
 
@@ -458,7 +458,7 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${api_gmv_usd} ;;
     drill_fields: [detail*]
     value_format_name: currency_value_format
-    group_label: "Revenue Metrics"
+    group_label: "GMV Metrics"
     description: "Sum gmv handled by api in usd"
   }
 
@@ -467,7 +467,7 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${total_api_gmv_usd}/NULLIF(${total_gmv_usd},0) ;;
     value_format_name: percent_1
     drill_fields: [detail*]
-    group_label: "Revenue Metrics"
+    group_label: "GMV Metrics"
     description: "Percentage gmv is handled by api"
   }
 
@@ -476,7 +476,7 @@ view: +fact_connectivity_org_monthly_activity {
     sql: ${deel_built_integrations_gmv_usd}/NULLIF(${total_gmv_usd},0) ;;
     value_format_name: percent_1
     drill_fields: [detail*]
-    group_label: "Revenue Metrics"
+    group_label: "GMV Metrics"
     description: "Percentage gmv is from org that has deel built integrations"
   }
 
