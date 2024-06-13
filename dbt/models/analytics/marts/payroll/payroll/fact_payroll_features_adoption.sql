@@ -63,8 +63,8 @@ adoption_feature_template as (
         round(cft.cum_gp_entities_template_created / gpe.count_active_gp_entities, 4) as adoption_rate,
         cft.cum_gp_entities_template_created as adoption_rate_numerator,
         gpe.count_active_gp_entities as adoption_rate_denominator,
-        'Payroll report item template' as feature_name,
-        'GP active entity adoption rate' as adoption_metric_name,
+        'Payroll Report Item Template' as feature_name,
+        'GP Active Entity Adoption Rate' as adoption_metric_name,
         'client' as feature_users,
         'GTM-19034' as gtm_epic,
         'GTM-21548' as gtm_data_task
@@ -245,8 +245,8 @@ adoption_funding_request as (
         round(cs.cum_sum / ae.count_active_gp_entities, 4) as adoption_rate,
         cs.cum_sum as adoption_rate_numerator,
         ae.count_active_gp_entities as adoption_rate_denominator,
-        'Funding Request based on Liabilities Report' as feature_name,
-        'GP active entity adoption rate' as adoption_metric_name,
+        'Funding Request Based on Liabilities Report' as feature_name,
+        'GP Active Entity Adoption Rate' as adoption_metric_name,
         'client' as feature_users,
         'GTM-20072' as gtm_epic,
         'GTM-20077' as gtm_data_task
@@ -442,6 +442,72 @@ cycles_no_eor_balancing_flag as (
             on d.date = c.cycle_start_month
 ),
 
+/* Improve GP Reports - CSAT */
+
+org as (
+    select
+        global_payroll_last_enabled_at::date as date,
+        count(distinct organization_id) as count_org
+
+    from {{ ref('dim_organization') }}
+    where is_global_payroll_enabled = true
+    group by 1
+),
+
+cum_org as (
+    select
+        dim_date.date,
+        sum(org.count_org) over (order by dim_date.date) as cum_gp_orgs
+    from dim_date
+        left join org
+            on dim_date.date = org.date
+),
+
+csat as (
+    select
+        p.last_organization_id as organization_id,
+        min(c.created_at::date) as first_csat_date
+
+    from {{ ref('fact_csat_ratings') }} as c
+        left join
+            {{ ref('dim_profile') }} as p
+            on c.profile_id = p.profile_id
+    where c.team_name = 'global_payroll'
+    group by 1
+),
+
+agg_csat as (
+    select
+        first_csat_date,
+        count(distinct organization_id) as count_org_csat
+    from csat
+    group by 1
+),
+
+cum_csat as (
+    select distinct
+        dim_date.date,
+        sum(agg_csat.count_org_csat) over (order by dim_date.date) as cum_org_csat
+    from dim_date
+        left join agg_csat on dim_date.date = agg_csat.first_csat_date
+),
+
+
+adoption_orgin_submitted_csat as (
+    select
+        c.date,
+        round(c.cum_org_csat / o.cum_gp_orgs, 4) as adoption_rate,
+        c.cum_org_csat as adoption_rate_numerator,
+        o.cum_gp_orgs as adoption_rate_denominator,
+        'Improve GP Reports Measurements - CSAT' as feature_name,
+        'GP Organizations Submitted CSAT Reviews Rate' as adoption_metric_name,
+        'client' as feature_users,
+        'GTM-28700' as gtm_epic,
+        'GTM-28700' as gtm_data_task
+    from cum_csat as c
+        left join cum_org as o
+            on c.date = o.date
+),
 
 /* UNION ALL FEATURES
     Right now, table only have one feature.
@@ -488,6 +554,9 @@ union_all_features as (
     union all
     select *
     from cycles_no_eor_balancing_flag
+    union all
+    select *
+    from adoption_orgin_submitted_csat
 ),
 
 final as (
