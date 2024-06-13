@@ -234,8 +234,8 @@ org_churn_prediction as (
 ticket_sentiment_indicator as (
     select
         organization_id,
-        avg(ticket_sentiment) as average_ticket_sentiment
-    from {{ ref('int_zd_sentiment') }}
+        avg(ai_sentiment) as average_ticket_sentiment
+    from {{ ref('zd_tickets_org_mapping') }}
     where created_at >= current_date() - interval '3 months'
     group by 1
 ),
@@ -393,6 +393,41 @@ engage_active_apps as (
     from {{ ref('int_deel_engage_plugin_connections') }}
     where is_active = true
     group by 1
+),
+
+org_payments as ( --This CTE will group by month the first and last payment made for a given org. The lag will show the last payment of the previous month
+    select
+        organization_id,
+        date_trunc('month', paid_at::date) as paid_month,
+        min(paid_at) as first_payment_or_deposit,
+        max(paid_at) as last_payment_or_deposit,
+        lag(last_payment_or_deposit) over (partition by organization_id order by paid_month) as lag_payment_or_deposit
+    from {{ ref('base_invoices') }}
+    where
+        type in ('PAYMENT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+        and paid_at is not null
+        and status != 'failed'
+        and is_parent_invoice = false
+    group by 1, 2
+),
+
+org_credit_window as (--Here we'll define how many days since last payment/deposit, we'll use as a credit window start date the first payment
+    --of a given org or the first payment when a org returns to pay after 180 days since the last payment
+    select
+        organization_id,
+        first_payment_or_deposit,
+        datediff(
+            'day',
+            lag_payment_or_deposit,
+            first_payment_or_deposit
+        ) as days_since_last_payment_or_deposit
+
+    from org_payments
+    having
+        days_since_last_payment_or_deposit >= 180
+        or days_since_last_payment_or_deposit is null -- it will be null if a company never got a period of 180 days without payment
+    --Some companies has more than one window with 180 days without any payment. For cases like this, we are adding this qualify to bring the most recent one
+    qualify row_number() over (partition by organization_id order by first_payment_or_deposit desc) = 1
 ),
 
 final as (
@@ -562,6 +597,7 @@ final as (
         salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,
         org.eor_early_invoice_enabled_at,
         coalesce(first_date_for_organization.first_org_date, org.created_at) as created_at,
+        ow.first_payment_or_deposit as crediting_window_start_date,
 
         -- Timestamps - Product Activation
         pa.deel_hr_last_enabled_at,
@@ -654,6 +690,8 @@ final as (
             on org.organization_id = eaa.organization_id
         left join first_revenue_per_org as frpo
             on org.organization_id = frpo.organization_id
+        left join org_credit_window as ow
+            on org.organization_id = ow.organization_id
 )
 
 select *

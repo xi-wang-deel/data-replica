@@ -6,22 +6,36 @@
     tags = ['zendesk_support']
 ) }}
 
-with final as (
+with slas as (
+    select *
+    from {{ ref('base_zendesk_support_deel__slas') }}
+),
+
+assignees as (
+    select *
+    from {{ ref('base_zendesk_support_deel__tickets_field_history') }}
+    where field_name = 'assignee_id'
+),
+
+final as (
 
     select
 
     -- IDs
-        ticket_id,
-        instance_id,
+        slas.ticket_id,
+        slas.instance_id,
+        breach_assignee.field_value_raw::string as sla_breach_assignee_id,
+
 
         -- Strings
-        metric,
-        sla_name,
+        slas.metric,
+        slas.sla_name,
+        breach_assignee.field_value as sla_breach_assignee_name,
 
         -- Numerics
-        sla_target_in_minutes,
-        calendar_minutes_used_to_fullfill_sla,
-        business_minutes_used_to_fulfill_sla,
+        slas.sla_target_in_minutes,
+        slas.calendar_minutes_used_to_fullfill_sla,
+        slas.business_minutes_used_to_fulfill_sla,
 
         -- Booleans
 
@@ -30,16 +44,26 @@ with final as (
 
 
         -- Timestamps
-        sla_applied_at,
-        sla_fullfilled_at,
-        sla_breached_at,
-        last_status_update_at
+        slas.sla_applied_at,
+        slas.sla_fullfilled_at,
+        slas.sla_breached_at,
+        slas.last_status_update_at
 
     -- Semi-structured data
 
 
     from
-        {{ ref('base_zendesk_support_deel__slas') }}
+        slas
+
+        left join assignees as breach_assignee
+            on
+                slas.ticket_id = breach_assignee.ticket_id
+                and slas.sla_breached_at >= breach_assignee.field_updated_at
+
+    -- qualify clause to get the latest assignee just before the sla breach time
+    -- without this clause, we'd have multiple rows where the assignee changes between breaches
+    qualify
+        row_number() over (partition by slas.ticket_id, slas.sla_breached_at order by breach_assignee.field_updated_at desc) = 1
 )
 
 select *

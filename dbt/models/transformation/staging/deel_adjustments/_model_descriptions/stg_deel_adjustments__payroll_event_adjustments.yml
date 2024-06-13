@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__payroll_event_adjustments
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech
+        Slack Channel ID: C05BE04PLTF
+
+        DEV Owner: |
+
+        Table which stores all Deel adjustments related to payroll event adjustments
+
+    columns:
+      - name: adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_event_adjustments__adjustment_id") }}
+
+      - name: payroll_event_adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_event_adjustments__id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_event_adjustments__payroll_event_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_event_adjustments__created_at") }}

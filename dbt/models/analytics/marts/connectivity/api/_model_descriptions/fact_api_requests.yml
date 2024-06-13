@@ -94,6 +94,10 @@ models:
         description: |
           {{ doc("int_datadog_external_api_logs__is_employee_cost_calculator") }}
 
+      - name: is_adjustment
+        description: |
+          {{ doc("int_datadog_external_api_logs__is_adjustment") }}
+
       - name: requested_at
         description: |
           {{ doc("stg_api__raw_datadog_logs__requested_at") }}

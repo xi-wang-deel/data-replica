@@ -20,7 +20,7 @@ payslip_calendar as (
         payslips.published_at,
         pc.payslips_published_date as expected_payslips_published_date
     from payslips
-        left join {{ ref('stg_deel_employment__payroll_events') }} as pe
+        left join {{ ref('int_payroll_events') }} as pe
             on payslips.payroll_event_external_id = pe.payroll_event_id
         left join {{ ref('stg_deel_employment__payroll_calendar') }} as pc
             on pe.payroll_calendar_id = pc.payroll_calendar_id

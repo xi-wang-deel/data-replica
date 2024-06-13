@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_org_structures
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Staging model for deel_public.hris_org_structures source
+
+    columns:
+      - name: hris_org_structure_id
+        description: |
+          {{ doc("stg_deel_public__hris_org_structures__hris_org_structure_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_public__hris_org_structures__external_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__hris_org_structures__organization_id") }}
+
+      - name: are_roles_enabled
+        description: |
+          {{ doc("stg_deel_public__hris_org_structures__are_roles_enabled") }}
+
+      - name: is_multiselect
+        description: |
+          {{ doc("stg_deel_public__hris_org_structures__is_multiselect") }}
+
+      - name: org_structure_name
+        description: |
+          {{ doc("stg_deel_public__hris_org_structures__org_structure_name") }}
+
+      - name: org_structure_type
+        description: |
+          {{ doc("stg_deel_public__hris_org_structures__org_structure_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_org_structures__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__hris_org_structures__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__hris_org_structures___fivetran_synced") }}

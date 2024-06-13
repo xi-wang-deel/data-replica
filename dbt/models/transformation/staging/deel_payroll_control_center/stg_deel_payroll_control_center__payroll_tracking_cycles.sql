@@ -15,21 +15,23 @@ with final as (
         cycle_id,
         payroll_settings_id,
         payroll_calendar_id,
+        icp_id,
 
         -- Strings
         legal_entity_name,
         legal_entity_country,
         experience_type,
         cycle_type,
+        cycle_state,
         payment_method,
-        cycle_current_version,
         cycle_category,
-        cyclecurrentversion, -- 2 fields named this, which is right?
+        cyclecurrentversion as cycle_current_version,
 
         -- Numerics
         -- Booleans
         is_new,
         is_done,
+        is_live_for_event,
 
         -- Dates
         cycle_start,

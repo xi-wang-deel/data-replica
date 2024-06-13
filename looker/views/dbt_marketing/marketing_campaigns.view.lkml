@@ -109,16 +109,16 @@ view: marketing_campaigns {
 
   dimension: campaign_name_product {
     label: "Campaign Name: Product"
+    description: "Product category extracted from the campaign-name."
     hidden: no
     type: string
-    sql: case when lower(replace(${campaign_name},'_','-')) like any ('%gmobil%','%mobility%') then 'mobility'
-          when lower(replace(${campaign_name},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'ic'
-            when lower(replace(${campaign_name},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'eor'
-              when lower(replace(${campaign_name},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'hris'
-                when lower(replace(${campaign_name},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'peo / usp'
-              when lower(replace(${campaign_name},'_','-')) like any ('%compliance%','%legal%','%-lc-%','%lc-rtgall%') then 'compliance'
-            when lower(replace(${campaign_name},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'gp'
-          else 'general' end;;
+    sql: case when lower(replace(${campaign_name},'_','-')) like any ('%gmobil%','%mobility%') then 'MOB'
+          when lower(replace(${campaign_name},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'IC / SHD'
+            when lower(replace(${campaign_name},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'EOR'
+              when lower(replace(${campaign_name},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'DHR'
+                when lower(replace(${campaign_name},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'PEO / USP'
+            when lower(replace(${campaign_name},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'GP'
+          else 'General / Other' end;;
   }
 
   dimension_group: campaign_created {

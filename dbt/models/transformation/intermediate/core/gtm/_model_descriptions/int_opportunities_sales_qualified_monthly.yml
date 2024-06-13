@@ -1,0 +1,91 @@
+version: 2
+
+models:
+    - name: int_opportunities_sales_qualified_monthly
+      description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+
+        Slack Channel ID: C04SEHYPA85
+
+        Intermediate table for opportunity metrics by sales qualified month
+
+      columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_region_gtm_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: sales_qualified_month
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__sales_qualified_month") }}
+
+      - name: deel_region
+        description: |
+          {{ doc("int_country__deel_region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_country__sub_region") }}
+
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}   
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+
+      - name: opportunities_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_new_business_sales_qualified") }}   
+
+      - name: opportunities_new_business_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_new_business_sales_qualified") }}   
+
+      - name: opportunities_upsell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_upsell_sales_qualified") }}   
+
+      - name: opportunities_marketing_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_marketing_sales_qualified") }} 
+
+      - name: opportunities_ae_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_ae_sales_qualified") }} 
+
+      - name: opportunities_sdr_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_sdr_sales_qualified") }} 
+
+      - name: opportunities_ae_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_partner_sales_qualified") }} 
+
+      - name: opportunities_cross_sell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_cross_sell_sales_qualified") }}   
+
+      - name: mrr_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_sales_qualified") }}   
+
+      - name: mrr_new_business_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_new_business_sales_qualified") }}   
+
+      - name: mrr_upsell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_upsell_sales_qualified") }}   
+
+      - name: mrr_cross_sell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_cross_sell_sales_qualified") }}   

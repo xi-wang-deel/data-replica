@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_public__invoice_payments_transactions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      Staging file for the deel_public.invoice_payments_transactions source.
+      This table maps invoices to payments transactions.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__invoice_id") }}
+        tests:
+          - not_null
+
+      - name: payments_transaction_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__payments_transaction_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__amount") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions___fivetran_deleted") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions___fivetran_synced") }}

@@ -6,7 +6,7 @@ import looker_sdk
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
@@ -149,7 +149,7 @@ default_args = {
     "start_date": datetime.datetime(2021, 11, 3),
     "email": ["anthony@letsdeel.com"],
     "email_on_failure": False,
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 dag = DAG(

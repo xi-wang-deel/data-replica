@@ -97,6 +97,7 @@ final as (
         prospect_id,
         lead_id,
         contact_id,
+        account_id,
         hubspot_id,
         heap_id,
         amplitude_device_id,

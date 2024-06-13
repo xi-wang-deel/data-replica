@@ -4,7 +4,7 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from deel_custom_packages.operators.fivetran_connectors import FivetranApiOperator
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 
 
 def insert_snowflake(**context):
@@ -25,7 +25,7 @@ default_args = {
     "start_date": datetime.datetime(2023, 8, 14),
     "email": ["leonardo.henriques@deel.com"],
     "email_on_failure": False,
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 dag = DAG(

@@ -346,3 +346,7 @@ models:
       - name: account_owner_user_name
         description: |
           {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: is_abandoned_ic_contract
+        description: |
+          {{ doc("int_all_contracts_activity__is_abandoned_ic_contract") }}

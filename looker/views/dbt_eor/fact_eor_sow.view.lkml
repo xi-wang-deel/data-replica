@@ -71,6 +71,21 @@ view: fact_eor_sow {
     sql: CAST(${TABLE}."EFFECTIVE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: effective_timezone {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.effective_timezone ;;
+    description: "Effective date of the SOW, converted into the local timezone of the contract"
+  }
+
   dimension: employee_address {
     type: string
     sql: ${TABLE}."EMPLOYEE_ADDRESS" ;;

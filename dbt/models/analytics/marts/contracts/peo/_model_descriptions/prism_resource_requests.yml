@@ -26,6 +26,10 @@ models:
         description: |
           {{ doc("stg_deel_peo__prism_resource_requests__public_id") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("int_prism_resource_requests__contract_id") }}
+
       - name: description
         description: |
           {{ doc("stg_deel_peo__prism_resource_requests__description") }}

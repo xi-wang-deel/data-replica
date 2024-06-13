@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__ops_roles
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: None
+      
+      Model description: Links roles for team users and ops roles permissions together
+
+    columns:
+      - name: ops_role_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_roles__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: ops_role_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_roles__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_roles__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_roles__updated_at") }}

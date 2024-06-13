@@ -20,6 +20,27 @@ with snap_sample as (
 
 ),
 
+key_timestamps as (
+
+    select
+        ec.contract_oid,
+        ec.status,
+        ec.client_sign_sow_at,
+        ec.deel_countersign_ea_at,
+        ec.deel_sign_sow_at,
+        coalesce(least(min(case
+            when ol.previous_status like '%Onboarding%' then ol.previous_status_timestamp
+            when ol.next_status like '%Onboarding%' then ol.next_status_timestamp
+        end), ec.deel_sign_sow_at), ec.deel_sign_sow_at) as onboarding_start_at
+    from {{ ref('int_eor_contracts') }} as ec
+        left join {{ ref('stg_deel_public__eor_employee_onboarding_flows') }} as o
+            on ec.eor_contract_id = o.eor_contract_id
+        left join {{ ref('base_eor_employee_onboarding_logs') }} as ol
+            on o.onboarding_id = ol.onboarding_flow_id
+    group by all
+
+),
+
 -- Obtain each contract's first and last snapshot timestamps while in-progress
 first_in_progress as (
 
@@ -41,11 +62,7 @@ first_out_of_progress as (
         min(snap.dbt_updated_at) as min_out_of_progress,
         min_by(snap.status, snap.dbt_updated_at) as out_status
     from snap_sample as snap
-        left join first_in_progress as fip
-            on snap.contract_oid = fip.contract_oid
-    where
-        snap.dbt_updated_at >= fip.max_in_progress
-        and snap.status != 'in_progress'
+    where snap.status in ('completed', 'cancelled', 'user_cancelled')
     group by 1
 
 ),
@@ -69,8 +86,7 @@ windows as (
         left join {{ ref('int_eor_contracts') }} as c
             on snap.contract_oid = c.contract_oid
     where
-        snap.dbt_updated_at >= fip.min_in_progress
-        and c.employee_profile_id is not null
+        c.employee_profile_id is not null
 ),
 
 final as (
@@ -82,6 +98,8 @@ final as (
         teams.hrx_country_owners as first_contract_hrx_owners,
         w.second_contract_id,
         w.second_contract_oid,
+        kt.status as first_contract_current_status,
+        second_kt.status as second_contract_current_status,
         w.second_country as second_contract_country,
         second_teams.hrx_country_owners as second_contract_hrx_owners,
         array_to_string(array_distinct(array_cat(split(first_contract_hrx_owners, ', '), split(second_contract_hrx_owners, ', '))), ', ')
@@ -101,6 +119,12 @@ final as (
         c.contract_anticipated_or_realized_end_date as first_contract_end_at,
         second_c.termination_requested_at as second_contract_termination_requested_at,
         second_c.contract_anticipated_or_realized_end_date as second_contract_end_at,
+        kt.onboarding_start_at as first_contract_onboarding_start_at,
+        second_kt.onboarding_start_at as second_contract_onboarding_start_at,
+        kt.client_sign_sow_at as first_contract_sow_signed_at,
+        second_kt.client_sign_sow_at as second_contract_sow_signed_at,
+        kt.deel_countersign_ea_at as first_contract_countersigned_at,
+        second_kt.deel_countersign_ea_at as second_contract_countersigned_at,
         first_contract_resolution_status is not null or second_contract_resolution_status is not null as is_resolved,
         iff(
             is_resolved,
@@ -113,7 +137,22 @@ final as (
         soonest_termination_requested_at is not null as is_termination_in_progress_or_completed,
         array_max([first_contract_start_at, second_contract_start_at])::timestamp
         < array_min([soonest_contract_end_at, first_contract_out_of_progress_at, second_contract_out_of_progress_at, '2100-01-01'])::timestamp
-            as is_true_overlap
+            as is_true_overlap,
+        (w.dbt_updated_at > kt.onboarding_start_at and w.second_dbt_updated_at > second_kt.client_sign_sow_at)
+        or (w.second_dbt_updated_at > second_kt.onboarding_start_at and w.dbt_updated_at > kt.client_sign_sow_at)
+            as is_proactive_alert,
+        case
+            when first_contract_start_at <= second_contract_start_at
+                then datediff('day', coalesce(first_contract_end_at, current_date()), second_contract_start_at)
+            else datediff('day', coalesce(second_contract_end_at, current_date()), first_contract_start_at)
+        end as days_between_contracts,
+        (
+            w.dbt_updated_at > kt.deel_countersign_ea_at
+            and w.second_dbt_updated_at > second_kt.deel_countersign_ea_at
+            and days_between_contracts <= 90
+        ) as is_risk_alert,
+        w.dbt_updated_at as first_dbt_updated_at,
+        w.second_dbt_updated_at
     from windows as w
         left join {{ ref('int_eor_contracts') }} as c
             on w.contract_oid = c.contract_oid
@@ -123,14 +162,23 @@ final as (
             on w.contract_oid = fop.contract_oid
         left join first_out_of_progress as second_fop
             on w.second_contract_oid = second_fop.contract_oid
+        left join key_timestamps as kt
+            on w.contract_oid = kt.contract_oid
+        left join key_timestamps as second_kt
+            on w.second_contract_oid = second_kt.contract_oid
         left join {{ ref('stg_google_sheets_deel__master_country_teams') }} as teams
             on w.country = teams.country_code
         left join {{ ref('stg_google_sheets_deel__master_country_teams') }} as second_teams
             on w.second_country = second_teams.country_code
     where
-        w.status = 'in_progress'
-        and w.second_status = 'in_progress'
+        (
+            (w.status = 'in_progress' and w.second_status = 'in_progress')
+            or is_proactive_alert
+            or is_risk_alert
+        )
         and w.contract_oid != w.second_contract_oid
+        and w.status not in ('completed', 'cancelled', 'user_cancelled', 'rejected')
+        and w.second_status not in ('completed', 'cancelled', 'user_cancelled', 'rejected')
     qualify row_number() over (partition by array_sort(array_construct(w.contract_oid, w.second_contract_oid)) order by w.dbt_updated_at) = 1
 )
 
@@ -143,6 +191,8 @@ select
     second_contract_oid,
 
     -- Strings
+    first_contract_current_status,
+    second_contract_current_status,
     first_contract_country,
     second_contract_country,
     first_contract_hrx_owners,
@@ -154,14 +204,26 @@ select
     -- Numerics
     days_to_resolution_via_termination,
     days_to_resolution,
+    days_between_contracts,
 
     -- Booleans
     is_resolved,
     is_termination_in_progress_or_completed,
     is_true_overlap,
+    is_proactive_alert,
+    is_risk_alert,
 
     --Timestamps
+    greatest(first_dbt_updated_at, second_dbt_updated_at) as alert_at,
+    first_dbt_updated_at,
+    second_dbt_updated_at,
     resolved_at,
+    first_contract_onboarding_start_at,
+    second_contract_onboarding_start_at,
+    first_contract_sow_signed_at,
+    second_contract_sow_signed_at,
+    first_contract_countersigned_at,
+    second_contract_countersigned_at,
     first_contract_in_progress_at,
     second_contract_in_progress_at,
     first_contract_start_at,

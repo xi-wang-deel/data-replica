@@ -152,7 +152,7 @@ explore: contracts_activity {
   }
   join: dim_eor_contracts {
     from: dim_eor_contracts
-    fields: [contract_id, actual_start_date, sum_revenue_usd, employment_country, employee_legal_name, employee_email]
+    fields: [contract_id, actual_start_date, sum_revenue_usd, employment_country, employee_legal_name, employee_email, eor_contract_id]
     type: left_outer
     relationship: many_to_one
     sql_on: ${contracts_activity.contract_id} = ${dim_eor_contracts.contract_id} ;;
@@ -194,28 +194,12 @@ explore: fact_contracts {
     relationship: many_to_one
     sql_on: ${organization.id} = ${fact_contracts.organization_id} ;;
   }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_contracts.account_owner_id} = ${account_owner.user_id} ;;
-  }
-
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
-
   join: client {
     from:  dim_profile
     type: left_outer
     relationship: many_to_one
     sql_on: ${client.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
-
   join: worker {
     view_label: "Worker Profile"
     from:  dim_profile
@@ -223,7 +207,6 @@ explore: fact_contracts {
     relationship: many_to_one
     sql_on: ${worker.profile_id} = ${fact_contracts.worker_profile_id} ;;
   }
-
   join: client_profile {
     from:  dim_profile
     type: left_outer
@@ -231,27 +214,11 @@ explore: fact_contracts {
     relationship: many_to_one
     sql_on: ${client_profile.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
-
   join: client_activity {
     from: client_activity
     relationship: many_to_one
     sql_on: ${client_activity.client_id} = ${client.profile_id} ;;
   }
-
-  join: fact_cdd1_screenings {
-    from: fact_cdd1_screenings
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_cdd1_screenings.profile_id} = ${fact_contracts.client_profile_id} ;;
-  }
-
-  join: fact_cdd2_screenings {
-    from: fact_cdd2_screenings
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_cdd2_screenings.profile_id} = ${fact_contracts.client_profile_id} ;;
-  }
-
   join: contract_hourly_report {
     from: fact_hourly_report
     type: left_outer
@@ -275,18 +242,6 @@ explore: fact_contracts {
     relationship: many_to_one
     sql_on: ${fact_contracts.organization_id} =  ${fact_saas_fees.organization_id}
             or ${fact_contracts.team_id} =  ${fact_saas_fees.team_id};;
-  }
-  join: dim_team {
-    from: dim_team
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_contracts.team_id} = ${dim_team.team_id} ;;
-  }
-  join: team_organizations {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_team.organization_id} = ${team_organizations.organization_id} ;;
   }
   join: deposits {
     from: deposits
@@ -1741,9 +1696,16 @@ explore: auto_billing_configurations {
   description: "Organization can have several configurations per include_contract_types and include_legal_entities. Measures from dim_organization will be duplicated for organizations with multiple configurations."
   join: organization {
     from: dim_organization
-    type: inner
+    type: left_outer
     relationship: many_to_one
     sql_on: ${auto_billing_configurations.organization_id} = ${organization.id} ;;
+  }
+  join: fact_admin_tags {
+    view_label: "Admin Tags"
+    from: fact_admin_tags
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${auto_billing_configurations.organization_id} = ${fact_admin_tags.organization_id} ;;
   }
 }
 

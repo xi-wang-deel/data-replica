@@ -2,7 +2,7 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from looker_api.looker_users.looker_api_users_utils import (
     execute_all_users_pipeline,
     run_user_attributes_update,
@@ -13,7 +13,7 @@ default_args = {
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime.datetime(2023, 9, 13),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": datetime.timedelta(minutes=5),
 }

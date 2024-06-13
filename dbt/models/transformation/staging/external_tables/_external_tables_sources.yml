@@ -5,3 +5,4 @@ sources:
     database: RAW
     tables:
       - name: invoice_summary_reports
+      - name: ext_manual_margins_fintech

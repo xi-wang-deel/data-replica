@@ -63,3 +63,7 @@ models:
       - name: api_gmv_usd
         description: |
           {{ doc("fact_api_gmv__gmv_amount_usd") }}
+
+      - name: gp_integration_gmv_usd
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__gp_integration_gmv_usd") }}

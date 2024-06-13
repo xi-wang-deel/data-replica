@@ -253,6 +253,15 @@ view: simplesat_hrx_nps_surveys {
     Business Owner: jakub.lupa@deel.com."
   }
 
+  dimension: was_nps_customer_contacted {
+    type: yesno
+    label: "Was NPS Customer Contacted?"
+    group_label: "OPS Feedback - NPS"
+    sql: ${TABLE}.was_nps_customer_contacted;;
+    description: "Flags if NPS survey responder was reached out by team by call or email.
+    Business Owner: jakub.lupa@deel.com."
+  }
+
   dimension_group: created {
     type: time
     timeframes: [

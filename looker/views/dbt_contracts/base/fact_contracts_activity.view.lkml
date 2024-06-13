@@ -730,6 +730,13 @@ view: fact_contracts_activity {
       description: "Contract's next payment due date"
     }
 
+  dimension: is_abandoned_ic_contract {
+    type: yesno
+    group_label: "Contract fields"
+    sql: ${TABLE}.is_abandoned_ic_contract ;;
+    description: "Returns true if it has been more than 4 months since last invoice submission for that ic contract for the given date"
+  }
+
 
 
 #}

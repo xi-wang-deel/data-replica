@@ -1,0 +1,198 @@
+
+# stg_salesforce_deel__accounts
+
+{% docs stg_salesforce_deel_accounts__account_id %}
+Identifier for an account in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__organization_id %}
+ID of an organization; a higher level entity above Salesforce account
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_owner_id %}
+User ID of the account owner, mapping to Salesforce Users
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__sdr_owner_id %}
+SDR owner for the account
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_onboarding_manager_id %}
+User ID of the account's onboarding manager, mapping to Salesforce Users
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_alliance_manager_id %}
+User ID of the account's alliance manager, mapping to Salesforce Users
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_main_poc_contact_id %}
+Contact ID of the main point of contact on the customer side
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__csm_id %}
+User ID of the CSM responsible for the account
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__record_type_id %}
+Identifier of a record type
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_account_id %}
+Account ID for the Partnership account for a given Salesforce account
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_name %}
+Name of an account in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_website %}
+The company's website
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_type %}
+Categorization of account, eg:
+- Prospect
+- Customer
+- Partner
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_channel %}
+Channel associated with the partner account
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_billing_country_name %}
+The name of the account's billing country
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_type %}
+The type of partner associated with the account:
+- Perk
+- Reseller
+- Referral
+- P3 Program Referral
+- Revenue Share
+- Affiliate
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_priority %}
+Priority of partner associated with the account, 1-3 or null
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_ref_code %}
+Reference code set up for a partner account. Meant to be unique for each account, but set up manually and some have 
+been reused a lot
+{% enddocs %}
+
+{% docs base_salesforce_deel_accounts__billing_country_code %}
+Country code of the account billing country
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_source %}
+Lead source, the source from which we acquired this account based on contact/lead in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_company_size %}
+Employee count of the company, as registered on account level in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__cs_customer_tier %}
+Tier of the account set by Customer Success in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_industry %}
+The industry the account's company is in
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_csm_segment %}
+CS Client Segmentation of an account, based on a mix of metrics like customer size and revenue contribution
+
+[Documentation Link](https://docs.google.com/document/d/1IZM-KdvNQ5WAGhFrg5xirB8bMD7SW3SeJZ70tKwoXXE/edit#heading=h.suzd1yj36vjt)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_csm_journey %}
+The account's csm journey which is a filter between Escalations Only / CSM Owned accounts
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_company_size_segment %}
+SMB / MM / ENT; mapped from account company size (SMB - 1-200 ; MM - 201-2000 ; ENT - 2001+)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_initial_mrr %}
+The initial MRR agreed for the account when they became a customer of Deel
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__is_reseller %}
+True if the account represents a re-seller
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__is_high_potential_account %}
+A High Potential Account is an account that has been identified as having significant potential for growth and is therefore given special attention during onboarding and CS processes
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__pre_qualification_completion_score %}
+% of pre-qual fields filled out
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__created_at %}
+Time when the account was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__bda_account_status %}
+The date when the BDA status was changed 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__bda_account_status_date %}
+BDA Status defining if the account is qualified or disqualified
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__owned_entities %}
+List of countries where the client is active
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_latest_round_date %}
+Latest funding round date according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_url %}
+URL according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_rank %}
+Rank according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_categories %}
+Crunchbase Category
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_acquired_by %}
+Who the client was acquired by according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_country %}
+Country according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_latest_round_funding_type_series %}
+Latest funding series type according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_number_of_acquisitions %}
+Number of acquisitions according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_all_investors %}
+All investors according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_latest_round_money_raised_in_usd %}
+Money raised in last round according to Crunchbase
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__total_workforce %}
+Number of employees in total for the company
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__total_workforce_region %}
+Number of employees in total for the company in the given region (NAM, EMEA, LATAM, APAC)
+{% enddocs %}

@@ -2,7 +2,7 @@ import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
+from deel_custom_packages.utils.slack_utils import slack
 
 
 default_args = {
@@ -11,7 +11,7 @@ default_args = {
     "start_date": datetime.datetime(2024, 1, 16),
     "email": ["trevor.pahigian@deel.com"],
     "email_on_failure": False,
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 dag = DAG(
@@ -27,5 +27,5 @@ dbt_build_zavyy = BashOperator(
     dag=dag,
     task_id="dbt_build_zavyy",
     bash_command="dbt --use-experimental-parser build -s tag:zavyy",
-    on_failure_callback=send_dbt_failure_alert,
+    on_failure_callback=slack.send_dbt_failure_alert,
 )

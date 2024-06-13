@@ -18,10 +18,6 @@ Cycle start date
 Template id for task
 {% enddocs %}
 
-{% docs fact_pcc_tasks__assigned_to %}
-User id of the Deel employee that task was assigned to
-{% enddocs %}
-
 {% docs fact_pcc_tasks__completed_by %}
 User id of the Deel employee that completed the task
 {% enddocs %}
@@ -42,20 +38,8 @@ Department of the Deel employee who completed the task
 Group name of the task
 {% enddocs %}
 
-{% docs fact_pcc_tasks__phase_done %}
-Boolean field indicates whether the phase is completed
-{% enddocs %}
-
 {% docs fact_pcc_tasks__phase_name %}
 Name of the task's phase
-{% enddocs %}
-
-{% docs fact_pcc_tasks__phase_order %}
-Order of the phase
-{% enddocs %}
-
-{% docs fact_pcc_tasks__phase_started %}
-Phase started timestamp
 {% enddocs %}
 
 {% docs fact_pcc_tasks__task_name %}
@@ -82,8 +66,8 @@ Timestamp the task was completed at
 Due date of the task
 {% enddocs %}
 
-{% docs fact_pcc_tasks__task_started_at %}
-Timestamp the task was started at
+{% docs fact_pcc_tasks__task_updated_at %}
+Timestamp the task was updated at
 {% enddocs %}
 
 {% docs fact_pcc_tasks__action_source %}
@@ -96,4 +80,16 @@ Email of the user who completed the task
 
 {% docs fact_pcc_tasks__is_prm_active_now %}
 Boolean indicates whether the prm is current active at Deel
+{% enddocs %}
+
+{% docs fact_pcc_tasks__is_prm %}
+Boolean indicates whether the it is a PRM who completed the task
+{% enddocs %}
+
+{% docs fact_pcc_tasks__legal_entity_id %}
+Legal entity ID of the task
+{% enddocs %}
+
+{% docs fact_pcc_tasks__legal_entity_name %}
+Legal entity name of the task
 {% enddocs %}

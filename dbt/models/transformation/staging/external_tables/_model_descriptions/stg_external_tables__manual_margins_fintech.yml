@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_external_tables__manual_margins_fintech
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Table description: Manually ingested cost and revenue data for fintech monthly margin models
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__transaction_id") }}
+
+      - name: amount_lc
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__amount_lc") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__amount_usd") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__currency") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__description") }}
+
+      - name: is_updated
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__is_updated") }}
+
+      - name: month
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__month") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__provider") }}
+
+      - name: sub_type
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__sub_type") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__transaction_type") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__type") }}
+
+      - name: updated_date
+        description: |
+          {{ doc("stg_external_tables__manual_margins_fintech__updated_date") }}
+

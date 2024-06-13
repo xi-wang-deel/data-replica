@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__category_groups
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech
+        Slack Channel ID: C05BE04PLTF
+
+        DEV Owner: |
+
+        Table which stores all Deel adjustments related to category group of expense
+
+    columns:
+      - name: category_group_id
+        description: |
+          {{ doc("stg_deel_adjustments__category_groups__id") }}
+
+      - name: category_group_label
+        description: |
+          {{ doc("stg_deel_adjustments__category_groups__label") }}

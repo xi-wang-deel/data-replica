@@ -41,3 +41,6 @@ explore: fincrime_transaction_monitoring_withdrawals {}
 explore: adverse_media_articles {}
 
 explore: client_scoring {}
+
+# Transaction Monitoring review dash
+explore: workbench_transaction_monitoring_rules_hit {}

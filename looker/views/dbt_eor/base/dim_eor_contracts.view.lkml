@@ -356,6 +356,12 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension: holidays_per_ea {
+    type: number
+    sql: ${TABLE}.holidays_per_ea ;;
+    description: "Holiday days on the contract."
+  }
+
   dimension: probation_period_type {
     type: string
     sql: ${TABLE}.probation_period_type ;;
@@ -653,10 +659,16 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: total_monthly_allowance {
+  dimension: total_fixed_allowance {
     type: number
     sql: ${TABLE}.total_monthly_allowance ;;
-    description: "Total recurring monthly allowance received in contract currency."
+    description: "Total recurring fixed (monthly) allowance received in contract currency."
+  }
+
+  dimension: fixed_allowance_descriptions {
+    type: string
+    sql: ${TABLE}.allowance_descriptions ;;
+    description: "Comma-separated descriptions of all fixed (monthly) allowances of the contract"
   }
 
   dimension: total_non_recurring_allowance {
@@ -1265,6 +1277,20 @@ view: dim_eor_contracts {
     ]
     sql: ${TABLE}.client_sign_sow_at ;;
     description: ""
+  }
+
+  dimension_group: contract_effective_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.contract_effective_date ;;
+    description: "Date when contract becomes effective (start date)"
   }
 
   dimension_group: employee_sign_ea_at {
@@ -4493,10 +4519,10 @@ view: dim_eor_contracts {
     group_label: "EOR"
     sql: ${TABLE}."onboarding_has_ea_client_review" ;;
   }
-    dimension: onboarding_has_amendment_pre_ea {
-      type: yesno
-      group_label: "EOR"
-      sql: ${TABLE}."onboarding_has_amendment_pre_ea" ;;
+  dimension: onboarding_has_amendment_pre_ea {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."onboarding_has_amendment_pre_ea" ;;
   }
   dimension: onboarding_has_no_obstacles {
     type: yesno

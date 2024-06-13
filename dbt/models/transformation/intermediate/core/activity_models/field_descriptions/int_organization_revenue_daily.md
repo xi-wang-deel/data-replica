@@ -12,6 +12,10 @@ TBD
 TBD
 {% enddocs %}
 
+{% docs int_organization_revenue_daily__saas_revenue_usd %}
+Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE.
+{% enddocs %}
+
 {% docs int_organization_revenue_daily__revenue_usd %}
 Total amount of revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams.
 {% enddocs %}

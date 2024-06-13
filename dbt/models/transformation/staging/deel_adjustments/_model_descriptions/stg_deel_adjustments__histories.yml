@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__histories
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech
+        Slack Channel ID: C05BE04PLTF
+
+        DEV Owner: |
+
+        Table which stores all Deel adjustments related to history of expense
+
+    columns:
+      - name: adjustment_category_id
+        description: |
+          {{ doc("stg_deel_adjustments__histories__adjustment_category_id") }}
+
+      - name: adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__histories__adjustment_id") }}
+
+      - name: editor_profile_id
+        description: |
+          {{ doc("stg_deel_adjustments__histories__editor_profile_id") }}
+
+      - name: adjustment_history_id
+        description: |
+          {{ doc("stg_deel_adjustments__histories__id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_adjustments__histories__amount") }}
+
+      - name: date_of_adjustment
+        description: |
+          {{ doc("stg_deel_adjustments__histories__date_of_adjustment") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_adjustments__histories__description") }}
+
+      - name: original_currency
+        description: |
+          {{ doc("stg_deel_adjustments__histories__original_currency") }}
+
+      - name: original_currency_amount
+        description: |
+          {{ doc("stg_deel_adjustments__histories__original_currency_amount") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_adjustments__histories__status") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_adjustments__histories__title") }}
+
+      - name: vendor_name
+        description: |
+          {{ doc("stg_deel_adjustments__histories__vendor_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__histories__created_at") }}

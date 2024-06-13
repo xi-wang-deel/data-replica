@@ -11,43 +11,43 @@ models:
     columns:
       - name: alpha_2
         description: |
-          {{ doc("dim_country__alpha_2") }}
+          {{ doc("int_country__alpha_2") }}
         tests:
           - unique
           - not_null
 
       - name: alpha_3
         description: |
-          {{ doc("dim_country__alpha_3") }}
+          {{ doc("int_country__alpha_3") }}
 
       - name: name
         description: |
-          {{ doc("dim_country__name") }}
+          {{ doc("int_country__name") }}
 
       - name: official_name
         description: |
-          {{ doc("dim_country__official_name") }}
+          {{ doc("int_country__official_name") }}
 
       - name: deel_region
         description: |
-          {{ doc("dim_country__deel_region") }}
+          {{ doc("int_country__deel_region") }}
 
       - name: sub_region
         description: |
-          {{ doc("dim_country__sub_region") }}
+          {{ doc("int_country__sub_region") }}
 
       - name: currency
         description: |
-          {{ doc("dim_country__currency") }}
+          {{ doc("int_country__currency") }}
 
       - name: currency_code
         description: |
-          {{ doc("dim_country__currency_code") }}
+          {{ doc("int_country__currency_code") }}
 
       - name: is_european_union
         description: |
-          {{ doc("dim_country__is_european_union") }}
+          {{ doc("int_country__is_european_union") }}
 
       - name: region_tier
         description: |
-          {{ doc("dim_country__region_tier") }}
+          {{ doc("int_country__region_tier") }}

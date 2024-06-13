@@ -94,6 +94,21 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."PRODUCT_NAME" ;;
   }
 
+  dimension: primary_product_code {
+    type: string
+    sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
+  }
+
+  dimension: business_unit {
+    type: string
+    sql: ${TABLE}."BUSINESS_UNIT" ;;
+  }
+
+  dimension: product_opportunity_type {
+    type: string
+    sql: ${TABLE}."PRODUCT_OPPORTUNITY_TYPE" ;;
+  }
+
   dimension: quantity {
     description: "Dimension for Line Item Quantity"
     hidden: yes
@@ -202,6 +217,26 @@ view: salesforce_opportunity_line_items {
     type: count_distinct
     sql: ${opportunity_id} ;;
     description: "Count of total opportunities"
+    drill_fields: [salesforce_opportunities.opportunity_name, salesforce_opportunities.opportunity_created_date, salesforce_opportunities.first_demo_date, salesforce_opportunities.sales_qualified_date, salesforce_opportunities.opportunity_close_date, salesforce_opportunities.stage_name, total_unit_price]
+  }
+
+  measure: num_sqo {
+    label: "# SQO"
+    type: count_distinct
+    sql: ${opportunity_id} ;;
+    filters: [salesforce_opportunities.sales_qualified_date: "-NULL"
+    ]
+    description: "Count of sales qualified opportunities"
+    drill_fields: [salesforce_opportunities.opportunity_name, salesforce_opportunities.opportunity_created_date, salesforce_opportunities.first_demo_date, salesforce_opportunities.sales_qualified_date, salesforce_opportunities.opportunity_close_date, salesforce_opportunities.stage_name, total_unit_price]
+  }
+
+  measure: num_qm {
+    label: "# QM"
+    type: count_distinct
+    sql: ${opportunity_id} ;;
+    filters: [salesforce_opportunities.qualified_meeting_date: "-NULL"
+    ]
+    description: "Count of qualified meeting opportunities"
     drill_fields: [salesforce_opportunities.opportunity_name, salesforce_opportunities.opportunity_created_date, salesforce_opportunities.first_demo_date, salesforce_opportunities.sales_qualified_date, salesforce_opportunities.opportunity_close_date, salesforce_opportunities.stage_name, total_unit_price]
   }
 

@@ -24,6 +24,8 @@ with final as (
         currency::text as currency,
         payout_type::text as payout_type,
         status,
+        creation_reasons::text as creation_reasons,
+        creation_reasons_description::text as creation_reasons_description,
 
         -- Numerics
         number_of_payout_requests::int as number_of_payout_requests,
@@ -32,6 +34,8 @@ with final as (
         -- Booleans
         is_completed::boolean as is_completed,
         (name ilike '%OCP%')::boolean as is_ocp,
+        has_been_updated::boolean as has_been_updated,
+        automated_flow::boolean as is_automated_flow,
 
         -- Dates
         due_date::date as due_date,

@@ -14,6 +14,7 @@ include: "../views/dbt_product/deel_ai/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
+include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/base/*.view.lkml"
@@ -51,46 +52,9 @@ explore: shield_msas {
   from: shield_msas
 }
 
-explore: fact_external_api_logs {
-  hidden: yes
-  label: "API Usage"
-  join: fact_organization_activity {
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${fact_external_api_logs.requested_month} = ${fact_organization_activity.activity_month}
-      and ${fact_external_api_logs.organization_id} = ${fact_organization_activity.organization_id};;
-  }
-
-  join: dim_organization {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_external_api_logs.organization_id} = ${dim_organization.organization_id} ;;
-  }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_organization.owner_id} = ${account_owner.user_id} ;;
-  }
-
-  join: fact_contracts {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_external_api_logs.resource_id} = ${fact_contracts.contract_oid}
-        and ${fact_external_api_logs.resource} = 'contracts';;
-  }
-
-  join: fact_hourly_report {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_external_api_logs.resource_id} = ${fact_hourly_report.hourly_report_id}
-      and ${fact_external_api_logs.resource} = 'timesheets';;
-  }
-}
-
 explore: fact_api_org_monthly_activity {
   label: "API Organization Monthly Activity"
+  group_label: "Connectivity - API"
   view_label: "» Fact API Org Monthly Activity"
   description: "This table returns active months organizations using API. One row per organization_id per month. Active implies that organization is actively using Deel API or has a webhook subscription in a given month."
   join: dim_organization {
@@ -104,6 +68,7 @@ explore: fact_api_org_monthly_activity {
 
 explore: fact_api_org_daily_activity {
   label: "API Organization Daily Activity"
+  group_label: "Connectivity - API"
   view_label: "» Fact API Org Daily Activity"
   description: "This table returns active days organizations using API. One row per resource per organization_id per day. It shows the successful API requests made for the organization per resource "
   join: dim_organization {
@@ -115,6 +80,7 @@ explore: fact_api_org_daily_activity {
 
 explore: fact_webhook_events {
   label: "Webhook Activity"
+  group_label: "Connectivity - API"
   view_label: "» Fact Webhook Events"
   description: "This model returns webhook events, one row per event. Every webhook subscription by the client results in Deel sending events to the url in webhook subscription."
 
@@ -122,6 +88,7 @@ explore: fact_webhook_events {
 
 explore: fact_webhook_subscriptions_daily {
   label: "Webhook subscriptions daily"
+  group_label: "Connectivity - API"
   view_label: "» Webhook subscriptions daily"
   description: "This model returns active webhook subscriptions for each day, with one row per day per webhook."
 
@@ -133,8 +100,22 @@ explore: fact_webhook_subscriptions_daily {
   }
 }
 
+explore: webhooks  {
+  label: "Webhooks"
+  group_label: "Connectivity - API"
+  from: dim_webhooks
+  join: organization {
+    from: dim_organization
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${webhooks.organization_id}
+      and ${webhooks.is_webhook_enabled} ;;
+  }
+}
+
 explore: fact_api_requests {
   label: "API Activity"
+  group_label: "Connectivity - API"
   view_label: "» Fact API Requests"
   description: "This model returns API requests (calls) to Deel API, one row per request."
 
@@ -155,6 +136,7 @@ explore: fact_api_requests {
 
 explore: fact_api_gmv {
   label: "GMV of Deel API"
+  group_label: "Connectivity - API"
   view_label: "» Fact API GMV"
   description: "This model returns GMV of transactions handled by Deel API. It includes various transactions like the amount of off-cycle payments, invoice adjustments, task payments or contract adjustments etc."
 
@@ -166,174 +148,33 @@ explore: fact_api_gmv {
   }
 }
 
-explore: data_access_tokens_compliance  {
-  label: "OAuth Usage"
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${data_access_tokens_compliance.organization_id} = ${dim_organization.organization_id} ;;
-  }
-
-  join: data_clients_compliance {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${data_access_tokens_compliance.client_id} = ${data_clients_compliance.client_id};;
-  }
-
-  join: webhooks {
-    type: left_outer
-    from: dim_webhooks
-    relationship: one_to_many
-    sql_on: ${dim_organization.organization_id} = ${webhooks.organization_id}
-        and ${webhooks.is_webhook_enabled} ;;
-  }
-}
-
-explore: fact_organization_activity {
-  hidden: yes
-  label: "Integrations Contracts"
-
-  join: fact_integrations_org_activity {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_organization_activity.activity_month} = ${fact_integrations_org_activity.activity_month_month}
-      and ${fact_organization_activity.organization_id} = ${fact_integrations_org_activity.organization_id} ;;
-  }
-
-  join: fact_external_api_org_activity {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_organization_activity.activity_month} = ${fact_external_api_org_activity.activity_month_month}
-        and ${fact_organization_activity.organization_id} = ${fact_external_api_org_activity.organization_id} ;;
-  }
-
-  join: fact_connectivity_org_activity {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_organization_activity.activity_month} = ${fact_connectivity_org_activity.activity_month_month}
-      and ${fact_organization_activity.organization_id} = ${fact_connectivity_org_activity.organization_id} ;;
-  }
-
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_organization_activity.organization_id};;
-  }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-}
-
-explore: fact_invoices {
-  hidden: yes
-  label: "Integrations GMV"
-  sql_always_where: ${is_parent_invoice} = true and ${status} = 'paid' and ${type} not in ('REFUND_STATEMENT', 'CREDIT_NOTE') ;;
-
-  join: fact_external_api_org_activity {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_invoices.organization_id} = ${fact_external_api_org_activity.organization_id}
-      and ${fact_invoices.paid_month} = ${fact_external_api_org_activity.activity_month_month};;
-  }
-
-  join: fact_integrations_org_activity {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_integrations_org_activity.organization_id} = ${fact_invoices.organization_id}
-      and ${fact_integrations_org_activity.activity_month_month} = ${fact_invoices.paid_month} ;;
-  }
-
-  join: fact_connectivity_org_activity {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_connectivity_org_activity.organization_id} = ${fact_invoices.organization_id}
-      and ${fact_connectivity_org_activity.activity_month_month} = ${fact_invoices.paid_month} ;;
-  }
-
-  join: team {
-    from: dim_team
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
-  }
-
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_invoices.organization_id};;
-  }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-}
-
-
-explore: revenues {
-  hidden: yes
-  label: "Integrations Revenue"
-  join: revenue_stream {
-    from: dim_revenue_stream
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
-  }
-
-  join: fact_integrations_org_activity {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_integrations_org_activity.organization_id} = ${revenues.organization_id}
-      and ${fact_integrations_org_activity.activity_month_month} = ${revenues.revenue_month} ;;
-  }
-
-  join: fact_external_api_org_activity {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_external_api_org_activity.organization_id} = ${revenues.organization_id}
-      and ${fact_external_api_org_activity.activity_month_month} = ${revenues.revenue_month} ;;
-  }
-
-  join: fact_connectivity_org_activity {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${revenues.revenue_month} = ${fact_connectivity_org_activity.activity_month_month}
-      and ${revenues.organization_id} = ${fact_connectivity_org_activity.organization_id} ;;
-  }
-
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${revenues.organization_id};;
-  }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-}
-
 explore: fact_connectivity_org_monthly_activity {
   label: "Connectivity Org Monthly Activity"
+  group_label: "Connectivity"
   description: "This table returns active months of organizations using Connectivity products with one row per organization_id per month.
   One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row."
   from: fact_connectivity_org_monthly_activity
   join: organization {
     from: dim_organization
+    view_label: "Connectivity Organization Info"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_connectivity_org_monthly_activity.organization_id} = ${organization.id};;
+  }
+  join: churn_and_retention {
+    from: churn_and_retention
+    view_label: "Monthly Churn Metrics (Join with 2 month lag)"
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${churn_and_retention.organization_id} = ${fact_connectivity_org_monthly_activity.organization_id}
+          AND ${churn_and_retention.analysed_month_raw} =  dateadd(month,2, ${fact_connectivity_org_monthly_activity.activity_month_raw}) --connectivity activity has to be before analysed month
+          ;;
+  }
+
+  join: dim_organization {
+    view_label: "Churn and Retention Organization Info"
+    relationship: many_to_one
+    sql_on: ${churn_and_retention.organization_id} = ${dim_organization.organization_id} ;;
   }
 
 }
@@ -341,7 +182,7 @@ explore: fact_connectivity_org_monthly_activity {
 explore: fact_integrations {
   view_label: "» fact integrations"
   description: "This table returns integrations including both Deel-built and partner-built with one row per integration."
-
+  group_label: "Connectivity - Integrations"
   from: fact_integrations
   join: organization {
     from: dim_organization
@@ -353,8 +194,8 @@ explore: fact_integrations {
 
 explore: fact_integration_syncs {
   view_label: "» Integration sync attempts"
+  group_label: "Connectivity - Integrations"
   description: "This table returns sync attempts of Accounting and HRIS integrations. One row per sync attempt."
-
   from: fact_integration_syncs
   join: organization {
     from: dim_organization
@@ -366,6 +207,7 @@ explore: fact_integration_syncs {
 
 explore: fact_gp_integration_syncs {
   view_label: "» GP Integration sync attempts"
+  group_label: "Connectivity - Integrations"
   description: "This table returns GP integration sync events per day per external employee.
 It is designed to find GP sync errors of employees to report on outstanding (unresolved) errors over time."
 
@@ -380,8 +222,8 @@ It is designed to find GP sync errors of employees to report on outstanding (unr
 
 explore: fact_eod_gp_integration_errors_daily {
   view_label: "» Daily GP integration errors Eod"
+  group_label: "Connectivity - Integrations"
   description: "This table returns the accumulative GP integration sync errors per day."
-
   from: dim_date
   always_filter: {
     filters:[date_time_month : "after 2023-07-01",
@@ -411,6 +253,7 @@ explore: fact_eod_gp_integration_errors_daily {
 
 explore: fact_integration_monthly_activity {
   label: "Integration Monthly Activity"
+  group_label: "Connectivity - Integrations"
   description: "This table returns active months of integrations, with one row per integration per month.
 For integrations syncing data, activity means a successful sync in a month. For integrations not syncing data, activity indicates the integration remains active (not deleted).
 Active months span from when the integration was first activated until it is deleted or the current month."
@@ -426,6 +269,7 @@ Active months span from when the integration was first activated until it is del
 
 explore: fact_org_integration_lifecycle_events {
   label: "Organization Integration Lifecycle"
+  group_label: "Connectivity - Integrations"
   description: "This table returns organization lifecycle events on Deel-built integrations, with one row per organization per month. It classifies each month as one of `new`, `reactivation`, `retention`, `churn`, or `inactive`."
 
   from: fact_org_integration_lifecycle_events
@@ -1443,6 +1287,7 @@ explore: contract_doc {
 explore: fact_deel_ai_users_activity {
     from: fact_deel_ai_users_activity
     label: "Deel AI Users Activity"
+    group_label: "Connectivity - Deel AI"
     view_label: "Deel AI Users Activity"
     always_filter: {filters:[user_category: "client"]}
 
@@ -1455,6 +1300,7 @@ explore: fact_deel_ai_users_activity {
 
 explore: fact_deel_ai_conversations {
   label: "Deel AI conversations"
+  group_label: "Connectivity - Deel AI"
   view_label: "Deel AI conversations"
   description: "This view shows all deel ai conversations of all user types. Use to analyse cost per query, feedback score, etc. We are not surfacing user info due to the potential in leaking deel internal conversations"
 
@@ -1469,6 +1315,11 @@ explore: fact_deel_ai_conversations {
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+
+named_value_format: currency_value_format_2dec {
+  value_format: "$0"
+  # strict_value_format: yes
 }
 
 named_value_format: duration_minutes {

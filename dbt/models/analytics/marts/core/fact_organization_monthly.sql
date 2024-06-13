@@ -60,15 +60,18 @@ org_rev_monthly as ( -- import organization revenue metrics on monthly granulari
 
 org_contracts_payable_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
     select
-        issued_month::date as date,
-        organization_id::text as organization_id,
-        business_unit::text as business_unit,
+        issued_month::date as date_c,
+        organization_id::text as organization_id_c,
+        business_unit::text as business_unit_c,
+        primary_product_code::text as primary_product_code_c,
+        {{ dbt_utils.generate_surrogate_key(['date_c', 'organization_id_c', 'business_unit_c', 'primary_product_code_C']) }}
+            as unique_key,
         count(distinct contract_id) as contracts_payable
     from {{ ref('int_contract_payable_monthly') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where date_c >= '{{ max_date }}' -- noqa
     {% endif %}
-    group by 1, 2, 3
+    group by 1, 2, 3, 4, 5
 ),
 
 organization_engage_monthly as (
@@ -89,9 +92,12 @@ organization_contracts_monthly as (
 
 organization_monthly_agg as (
     select
-        date_trunc(month, odc.date) as date,
+        date_trunc(month, odc.date) as date_c,
         odc.organization_id,
         odc.business_unit,
+        odc.primary_product_code,
+        {{ dbt_utils.generate_surrogate_key(['date_c', 'odc.organization_id', 'odc.business_unit', 'odc.primary_product_code']) }}
+            as unique_key,
 
         -- count zd tickets
         sum(odc.zd_tickets_created) as zd_tickets_created,
@@ -127,16 +133,20 @@ organization_monthly_agg as (
         + count(distinct case when odc.count_workflows_used > 0 then 'count_workflows_used' end) as sum_features_used
 
     from organization_daily_stats as odc
-    group by 1, 2, 3
+    group by 1, 2, 3, 4
 ),
 
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
-        {{ dbt_utils.generate_surrogate_key(['acods.date', 'acods.organization_id', 'acods.business_unit']) }} as unique_key,
-        {{ dbt_utils.generate_surrogate_key(['acods.date', 'acods.organization_id']) }} as organization_month_key,
+        acods.unique_key,
+        acods.organization_month_key,
         acods.date,
         acods.organization_id,
         acods.business_unit,
+        acods.primary_product_code,
+        acods.region,
+        acods.sub_region,
+        acods.segment,
 
         -- contracts
         ocm.contracts_active,
@@ -179,6 +189,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         rc.contracts_revenue_contributing,
 
         -- revenues, MRR, & ARR
+        rc.saas_revenue_usd,
         rc.revenue_usd,
         rc.mrr_usd,
         rc.arr_usd,
@@ -192,30 +203,15 @@ final as ( -- join all aggregations together and use date spine to represent all
     from
         active_org_date_spine as acods
         left join organization_monthly_agg as oacd
-            on
-                acods.date = oacd.date
-                and acods.organization_id = oacd.organization_id
-                and acods.business_unit = oacd.business_unit
+            on acods.unique_key = oacd.unique_key
         left join org_rev_monthly as rc
-            on
-                acods.date = rc.date
-                and acods.organization_id = rc.organization_id
-                and acods.business_unit = rc.business_unit
+            on acods.unique_key = rc.unique_key
         left join org_contracts_payable_monthly as ocpm
-            on
-                acods.date = ocpm.date
-                and acods.organization_id = ocpm.organization_id
-                and acods.business_unit = ocpm.business_unit
+            on acods.unique_key = ocpm.unique_key
         left join organization_engage_monthly as oem
-            on
-                acods.date = oem.date
-                and acods.organization_id = oem.organization_id
-                and acods.business_unit = oem.business_unit
+            on acods.unique_key = oem.unique_key
         left join organization_contracts_monthly as ocm
-            on
-                acods.date = ocm.date
-                and acods.organization_id = ocm.organization_id
-                and acods.business_unit = ocm.business_unit
+            on acods.unique_key = ocm.unique_key
 )
 
 select *

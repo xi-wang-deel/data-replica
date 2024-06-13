@@ -2,14 +2,14 @@ import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
 
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 
 
 default_args = {
     "owner": "Anthony",
     "depends_on_past": False,
     "start_date": datetime.datetime(2021, 9, 9),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "params": {"bash_command": "dbt --use-experimental-parser --no-write-json build --select model_name"},
 }
 

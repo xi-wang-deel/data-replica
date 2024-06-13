@@ -18,6 +18,7 @@ include: "../views/reporting/*.view.lkml"
 include: "../views/dbt_zendesk/base/agent_handling_time.view.lkml"
 include: "../views/dbt_zendesk/refined/+agent_handling_time.view.lkml"
 include: "../views/dbt_product/base/*.view.lkml"
+include: "../views/dbt_jira/base/fact_jira_issues.view.lkml"
 
 
 
@@ -614,6 +615,13 @@ explore: dim_gp_entities {
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_organization_document_status.legal_entity_id} ;;
   }
 
+  join: dim_organization_all_document_status {
+    view_label: "Entity All Documents Status"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_organization_all_document_status.legal_entity_id} ;;
+  }
+
 }
 
 explore: fact_gp_employments_activity {
@@ -831,6 +839,23 @@ explore: fact_payroll_cycles {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
+  join:  rpt_payroll_cycle_quality_framework {
+    view_label: "Payroll Quality"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${rpt_payroll_cycle_quality_framework.payroll_event_id}  ;;
+    fields: [
+      rpt_payroll_cycle_quality_framework.cycle_quality,
+      rpt_payroll_cycle_quality_framework.key_driver,
+      rpt_payroll_cycle_quality_framework.was_cycle_ontime,
+      rpt_payroll_cycle_quality_framework.was_cycle_accurate,
+      rpt_payroll_cycle_quality_framework.has_customer_contact,
+      rpt_payroll_cycle_quality_framework.was_payment_ontime,
+      rpt_payroll_cycle_quality_framework.count_payroll_cycles,
+      rpt_payroll_cycle_quality_framework.count_perfect_cycles
+    ]
   }
 
 }
@@ -1204,6 +1229,19 @@ explore: fact_payroll_features_adoption {
   label: "Payroll Features Adoption"
   view_label: "» Payroll Features Adoption"
   description: "This explore stores calculated adoption rate for the payroll features"
+
+  join: fact_jira_issues {
+    view_label: "Issues - Epic Info"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_features_adoption.gtm_epic_code} = ${fact_jira_issues.issue_key} ;;
+    fields: [fact_jira_issues.assignee, fact_jira_issues.gtm_product_vertical,
+      fact_jira_issues.release_product_area, fact_jira_issues.gtm_product_director,
+      fact_jira_issues.gtm_product_ops_manager,fact_jira_issues.gtm_success_metric,
+      fact_jira_issues.gtm_release_friendly_name, fact_jira_issues.release_tier,
+      fact_jira_issues.release_date, fact_jira_issues.issue_summary,
+      fact_jira_issues.status_name]
+  }
 }
 
 explore: fact_payroll_implement_quality_score {
@@ -1231,3 +1269,23 @@ explore: derived_g2n_report_item_variances {
   view_label: "» Employees with Variances"
   description: "This explore stores aggregated variances metrics by contract by month"
   }
+
+explore: rpt_eor_payroll_cycle_quality {
+  label: "EOR Cycle Quality Framework"
+  view_label: "» EOR Cycle Quality Framework"
+  description: "V0 framework to assess the quality of EOR cycles and provide insights into why a cycle was bad | neutral | perfect."
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${rpt_eor_payroll_cycle_quality.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_eor_payroll_cycle_quality.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}

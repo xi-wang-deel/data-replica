@@ -9,16 +9,20 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.operators.sql_test import SQLTestOperator
 from deel_custom_packages.utils.dbt_utils import get_manifest
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.aws_utils import aws_secret
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import (
+    snowflake_connection,
+    execute_query,
+)
 from deel_custom_packages.utils.airflow_utils import make_request
 
+EXTERNAL_TABLES = ["EXT_INVOICE_SUMMARY_REPORTS", "ext_manual_margins_fintech"]
 
 DBS = Variable.get("snowflake_dev_dbs")
 DB_EXCEPTIONS = Variable.get("snowflake_drop_db_exceptions", "")
 default_args = {
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "start_date": datetime.datetime(2021, 9, 22),
 }
 
@@ -30,6 +34,13 @@ dag = DAG(
     description="Drop old Snowflake objects",
     catchup=False,
 )
+
+
+def refresh_external_tables(table_name):
+
+    full_table_name = f"RAW.EXTERNAL_TABLES.{table_name}"
+    sql = f"alter external table {full_table_name} refresh;"
+    execute_query(sql, role="LOADER", warehouse="LOADING")
 
 
 def dbt_models() -> set:
@@ -254,6 +265,13 @@ for db in DBS.split(","):
         sql=sql.format(db=db, prefix="dev_", role=role),
     )
 
+refresh_ext_tables = PythonOperator.partial(
+    dag=dag,
+    task_id="refresh_external_tables",
+    python_callable=refresh_external_tables,
+).expand(op_args=[[table] for table in EXTERNAL_TABLES])  # The input has to be a list of lists.
+
+refresh_ext_tables
 SQLTestOperator(dag=dag, task_id="data_quality_tests", test_folders="daily")
 
 # SQLTestOperator(

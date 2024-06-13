@@ -10,7 +10,7 @@ with contract_flags as (
     select
         contract_oid,
         has_benefits,
-        has_work_visa,
+        eor_has_work_visa as has_work_visa,
         has_mobility_management_fee_subscription,
         is_premium
     from {{ ref('int_contracts') }}
@@ -127,7 +127,7 @@ active_shield_msas as (
     from
         {{ ref('dim_date') }} as d
         left join {{ ref('int_contracts') }} as c
-            on d.date between greatest(c.client_signed_at, c.contractor_signed_at) and coalesce(date(c.expected_end_date), current_date())
+            on d.date between greatest(c.client_signed_at, c.worker_signed_at) and coalesce(date(c.expected_end_date), current_date())
     where
         d.date <= current_date()
     group by 1, 2, 3

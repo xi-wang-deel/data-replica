@@ -1,6 +1,8 @@
 include: "/looker/views/dbt_eor/base/dim_eor_contracts.view.lkml"
 include: "/looker/views/dbt_eor/fact_ba_benefits.view.lkml"
 include: "/looker/views/dbt_eor/i9_sections_2.view.lkml"
+include: "/looker/views/dbt_eor/fact_eor_sow.view.lkml"
+
 
 view: +dim_eor_contracts {
 
@@ -15,6 +17,26 @@ view: +dim_eor_contracts {
 ## Created date:25/01/24;;
 ## Updated date:25/01/24;;
 ## Description: This table extends dim_eor_contracts to add custom dimensions, measures, parameters and sets. ;;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: pure_set {
+    fields: [
+      contract_id,
+      contract_oid,
+      employee_legal_name,
+      employment_country,
+      employee_nationality,
+      actual_start_date,
+      contract_end_date
+    ]
+  }
 
 #}
 
@@ -97,7 +119,7 @@ view: +dim_eor_contracts {
       employee_legal_name,
       employment_country,
       organization.company_name,
-      contract.status,
+      status,
       actual_start_date,
       end_date
     ]
@@ -110,7 +132,7 @@ view: +dim_eor_contracts {
       employee_legal_name,
       employment_country,
       organization.company_name,
-      contract.status,
+      status,
       created_at_time,
       contract.client_signed_time,
       employee_contract.additional_information_reviewed_at_time,
@@ -217,53 +239,15 @@ view: +dim_eor_contracts {
     hidden: yes
   }
 
-  dimension_group: sow_effective_timezone {
-    type: time
-    timeframes: [
-      time,
-      date,
-    ]
-    sql: convert_timezone(${contract.timezone}, ${eor_sow.effective_raw}) ;;
-    group_label: "Timezones"
-  }
-
-  dimension_group: time_off_start_timezone {
-    type: time
-    timeframes: [
-      date,
-      time,
-      raw,
-    ]
-    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, ${time_off_requests.start_date_raw})) ;;
-    group_label: "Timezones"
-  }
-
-  dimension_group: time_off_end_timezone {
-    type: time
-    timeframes: [
-      date,
-      time,
-      raw,
-    ]
-    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, ${time_off_requests.end_date_raw})) ;;
-    group_label: "Timezones"
-  }
-
-  dimension_group: time_off_start_end_timezone {
-    type: time
-    timeframes: [
-      date,
-      time,
-    ]
-    sql: coalesce(${time_off_start_timezone_raw}, ${time_off_end_timezone_raw}) ;;
-    group_label: "Timezones"
-  }
-
-  #dimension: insurer_contract_status {
-   # type: string
-    #group_label: "EOR Insurer fields"
-    #sql: ${fact_ba_benefits.provider_custom_status} ;;
-  #}
+  # dimension_group: sow_effective_timezone {
+  #   type: time
+  #   timeframes: [
+  #     time,
+  #     date,
+  #   ]
+  #   sql: convert_timezone(${contract.timezone}, ${eor_sow.effective_raw}) ;;
+  #   group_label: "Timezones"
+  # }
 
   dimension: dynamic_timeframe_quote_requested {
     type: string
@@ -285,24 +269,6 @@ view: +dim_eor_contracts {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN ${actual_start_month}
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${actual_start_quarter}
     END ;;
-  }
-
-  dimension: hours_from_sent_to_sign_by_client {
-    type:  string
-    sql:  case
-            when ${sent_to_client_at_time} is not null
-            and ${contract.client_signed_time} is not null
-            and datediff(second, ${sent_to_client_at_time}, ${contract.client_signed_time}) <= 0 then 'Diff <= 0'
-            when ${sent_to_client_at_time} is not null
-            and ${contract.client_signed_time} is not null
-            and datediff(second, ${sent_to_client_at_time}, ${contract.client_signed_time}) > 0 then 'Diff > 0'
-            else 'no data'
-            end ;;
-  }
-
-  dimension: hours_from_sent_to_sign_by_employee {
-    type:  string
-    sql:  case when datediff(hour, ${sent_to_employee_at_time}, ${contract.contractor_signed_time})  <= 0 then 'Diff <= 0' else 'Diff > 0' end ;;
   }
 
   dimension: proof_of_work_expiration_category {
@@ -374,15 +340,6 @@ view: +dim_eor_contracts {
     sql: ${TABLE}.is_i9_section_2_approved ;;
   }
 
-  dimension: i9_deadline {
-    group_label: "I9 dimensions - US only"
-    type: date
-    sql: case
-            when ${employment_country}= 'US' and ${is_new_i9_process} = 'no' and (${i9_sections_2.status} != 'approved' or ${i9_sections_2.status} is null) then '2023-08-31'::date
-            when ${employment_country}= 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2.status} != 'approved' or ${i9_sections_2.status} is null) then dateadd('day', 3, ${actual_start_date}::date)
-         end;;
-  }
-
   dimension: residential_country {
     type: string
     group_label: "EOR Insurer fields"
@@ -395,35 +352,6 @@ view: +dim_eor_contracts {
     group_label: "EOR Insurer fields"
     sql: ${employment_state_name} ;;
   }
-
-  dimension: hire_date {
-    type:  string
-    group_label: "EOR Insurer fields"
-    sql: coalesce(${actual_start_date}, ${contract.effective_date_date}) ;;
-  }
-
-  dimension: is_insurer_list_3_months {
-    type: yesno
-    group_label: "EOR Insurer fields"
-    sql:  (
-          ${fact_ba_benefits.end_at_date} >= current_date() - interval '3 month'
-          or ${contract.status} in ('in_progress', 'processing_payment')
-          or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
-            and ${contract_end_date} >= current_date() - interval '3 month')
-          )
-          and ${contract.client_signed_raw} is not null
-          and ${contract.contractor_signed_raw} is not null
-          and ${employee_contract.client_signed_raw} is not null
-          and ${employee_contract.contractor_signed_raw} is not null
-      ;;
-  }
-
-  dimension: confirmed_end_date_dd_mm_yyyy {
-    group_label: "dd-mm-yyyy"
-    type: string
-    sql: concat(split_part(${fact_ba_benefits.end_at_date}, '-', 3), '-', split_part(${fact_ba_benefits.end_at_date}, '-', 2), '-', split_part(${fact_ba_benefits.end_at_date}, '-', 1));;
-  }
-
 
   dimension: start_end_updated_date_dd_mm_yyyy {
     group_label: "dd-mm-yyyy"
@@ -443,41 +371,41 @@ view: +dim_eor_contracts {
     sql: 'Yes' ;;
   }
 
-  dimension: is_insurer_list {
-    type: yesno
-    group_label: "EOR Insurer fields"
-    sql:  (
-          ${fact_ba_benefits.end_at_date} >= current_date()
-          or ${contract.status} in ('in_progress', 'processing_payment')
-          or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
-            and ${contract_end_date} >= current_date())
-          )
-          and ${contract.client_signed_raw} is not null
-          and ${contract.contractor_signed_raw} is not null
-          and ${employee_contract.client_signed_raw} is not null
-          and ${employee_contract.contractor_signed_raw} is not null
-      ;;
-  }
+  # dimension: is_insurer_list {
+  #   type: yesno
+  #   group_label: "EOR Insurer fields"
+  #   sql:  (
+  #         ${fact_ba_benefits.end_at_date} >= current_date()
+  #         or ${contract.status} in ('in_progress', 'processing_payment')
+  #         or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
+  #           and ${contract_end_date} >= current_date())
+  #         )
+  #         and ${contract.client_signed_raw} is not null
+  #         and ${contract.contractor_signed_raw} is not null
+  #         and ${employee_contract.client_signed_raw} is not null
+  #         and ${employee_contract.contractor_signed_raw} is not null
+  #     ;;
+  # }
 
-  dimension: payroll_lock_date_filter{
-    type: yesno
-    group_label: "Payroll report filters"
-    sql: case
-          when ${eor_payroll_cycle_type} = 'MONTHLY'
-            and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %}) + interval '13 day'
-            and date_trunc('month', {% parameter date_selector %}) + interval '17 day' then 'true'
-          when ${eor_payroll_cycle_type} != 'MONTHLY'
-            and day({% parameter date_selector %}) > 14
-            and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %}) + interval '13 day'
-            and date_trunc('month', {% parameter date_selector %}) + interval '17 day' then 'true'
-          when ${eor_payroll_cycle_type} != 'MONTHLY'
-            and day({% parameter date_selector %}) <= 14
-            and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %})
-            and date_trunc('month', {% parameter date_selector %}) + interval '3 day' then 'true'
-          else 'false'
-        end
-        ;;
-  }
+  # dimension: payroll_lock_date_filter{
+  #   type: yesno
+  #   group_label: "Payroll report filters"
+  #   sql: case
+  #         when ${eor_payroll_cycle_type} = 'MONTHLY'
+  #           and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %}) + interval '13 day'
+  #           and date_trunc('month', {% parameter date_selector %}) + interval '17 day' then 'true'
+  #         when ${eor_payroll_cycle_type} != 'MONTHLY'
+  #           and day({% parameter date_selector %}) > 14
+  #           and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %}) + interval '13 day'
+  #           and date_trunc('month', {% parameter date_selector %}) + interval '17 day' then 'true'
+  #         when ${eor_payroll_cycle_type} != 'MONTHLY'
+  #           and day({% parameter date_selector %}) <= 14
+  #           and ${payrolls.lock_time} between date_trunc('month', {% parameter date_selector %})
+  #           and date_trunc('month', {% parameter date_selector %}) + interval '3 day' then 'true'
+  #         else 'false'
+  #       end
+  #       ;;
+  # }
 
   dimension: bimonthly_before_10th {
     type: yesno
@@ -498,13 +426,6 @@ view: +dim_eor_contracts {
             else 'false'
           end
       ;;
-  }
-
-  dimension: is_during_onboarding {
-    type: yesno
-    sql: case
-            when ${is_fully_countersigned} = false AND ${contract.status} not in ('cancelled','completed','user_cancelled', 'in_progress', 'processing_payment','rejected') then true else false
-         end ;;
   }
 
   dimension: days_between_requested_termination_and_contract_end_date {
@@ -553,35 +474,20 @@ view: +dim_eor_contracts {
       then true else false  end;;
   }
 
-  dimension_group: eor_mid_month {
-    type: time
-    timeframes: [
-      time,
-      date,
-    ]
-    label: "Mid-month date"
-    group_label: "Payroll report filters"
-    sql: case
-          when ${employment_country} in ('US', 'CA', 'MX', 'RU', 'PR', 'BY', 'UA')
-            then to_timestamp_ntz(convert_timezone(${contract.timezone}, coalesce(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})))
-          else null
-        end;;
-  }
-
-  dimension: created_approved_in_payroll {
-    type: yesno
-    group_label: "Payroll report filters"
-    sql:  case
-            when ${eor_payroll_cycle_type} = 'BIMONTHLY' and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
-              and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '15 day') then 'true'
-            when ${eor_payroll_cycle_type} != 'BIMONTHLY' and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
-              and convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '1 month') then 'true'
-            when convert_timezone(${contract.timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
-              and ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id} then 'true'
-            else 'false'
-          end
-    ;;
-  }
+  # dimension: created_approved_in_payroll {
+  #   type: yesno
+  #   group_label: "Payroll report filters"
+  #   sql:  case
+  #           when ${eor_payroll_cycle_type} = 'BIMONTHLY' and convert_timezone(${timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
+  #             and convert_timezone(${timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '15 day') then 'true'
+  #           when ${eor_payroll_cycle_type} != 'BIMONTHLY' and convert_timezone(${timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
+  #             and convert_timezone(${timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) > (${payrolls.lock_raw} - INTERVAL '1 month') then 'true'
+  #           when convert_timezone(${timezone}, 'UTC', COALESCE(${contract_hourly_report.reviewed_raw}, ${contract_hourly_report.created_raw})) <= ${payrolls.lock_raw}
+  #             and ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id} then 'true'
+  #           else 'false'
+  #         end
+  #   ;;
+  # }
 
   dimension_group: duration_from_start_to_end_date_or_now {
     group_label: "Tenure"
@@ -603,6 +509,14 @@ view: +dim_eor_contracts {
     group_label: "EOR"
     description: "Boolean field to determine if quote was resubmitted."
     sql:  case when ${resubmitted_at_date} is not null
+      then true else false end ;;
+  }
+
+  dimension: is_vip {
+    type: yesno
+    group_label: "EOR"
+    description: "Boolean field to determine if contract belongs to VIP."
+    sql:  case when ARRAY_CONTAINS('vip eor'::VARIANT,${current_tags}) = true
       then true else false end ;;
   }
 
@@ -1386,8 +1300,8 @@ view: +dim_eor_contracts {
     type: median
     label: "p50 (median)"
     group_label: "Time from quote requested to deposit created [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
     drill_fields: [detail*]
   }
@@ -1396,8 +1310,8 @@ view: +dim_eor_contracts {
     type: average
     label: "AVG"
     group_label: "Time from quote requested to deposit created [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
     drill_fields: [detail*]
   }
@@ -1407,8 +1321,8 @@ view: +dim_eor_contracts {
     percentile: 10
     label: "p10"
     group_label: "Time from quote requested to deposit created [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
     drill_fields: [detail*]
   }
@@ -1418,8 +1332,8 @@ view: +dim_eor_contracts {
     percentile: 25
     label: "p25"
     group_label: "Time from quote requested to deposit created [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
     drill_fields: [detail*]
   }
@@ -1429,8 +1343,8 @@ view: +dim_eor_contracts {
     percentile: 75
     label: "p75"
     group_label: "Time from quote requested to deposit created [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
     drill_fields: [detail*]
   }
@@ -1440,8 +1354,8 @@ view: +dim_eor_contracts {
     percentile: 90
     label: "p90"
     group_label: "Time from quote requested to deposit created [hours]"
-    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time}) >= 0 then
-                   datediff(hour, coalesce(${quote_requested_at_time},${contract.created_at_time}), ${first_deposit_created_at_time})
+    sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
+                   datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
     drill_fields: [detail*]
   }
@@ -1450,10 +1364,10 @@ view: +dim_eor_contracts {
     type: count_distinct
     sql: ${employee_email};;
     drill_fields: [
-      contract.contract_id,
+      contract_id,
       contract.admin_dash_link,
       contract.contractor_profile_id,
-      contract.status,
+      status,
       employee_legal_name,
       employee_address,
       contractor.birth_date,
@@ -1470,10 +1384,10 @@ view: +dim_eor_contracts {
     }
     sql: ${contract_id};;
     drill_fields: [
-      contract.contract_id,
+      contract_id,
       contract.admin_dash_link,
       contract.contractor_profile_id,
-      contract.status,
+      status,
       employee_legal_name,
       employee_address,
       contractor.birth_date,
@@ -1496,10 +1410,10 @@ view: +dim_eor_contracts {
     }
     sql: ${contract_id};;
     drill_fields: [
-      contract.contract_id,
+      contract_id,
       contract.admin_dash_link,
       contract.contractor_profile_id,
-      contract.status,
+      status,
       employee_legal_name,
       employee_address,
       contractor.birth_date,
@@ -1517,7 +1431,7 @@ view: +dim_eor_contracts {
   measure: count_signed_by_client_mtd {
     type: sum
     sql: CASE WHEN
-          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${contract.client_signed_raw})
+          iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${client_sign_sow_at_raw})
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
     group_label: "EX - Month to date measures"
@@ -1603,7 +1517,7 @@ view: +dim_eor_contracts {
 
   measure: count_signed_by_client {
     type: sum
-    sql: case when ${contract.client_signed_raw} is not null then 1 end;;
+    sql: case when ${client_sign_sow_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
     label: "2) Count signed by client"
     group_label: "EX - Funnel measures"
@@ -1668,7 +1582,7 @@ view: +dim_eor_contracts {
   measure: count_during_onboarding {
     type: sum
     sql: case
-        when ${is_fully_countersigned} = false AND ${contract.status} not in ('cancelled','completed','user_cancelled', 'in_progress', 'processing_payment','rejected') then 1
+        when ${is_fully_countersigned} = false AND ${status} not in ('cancelled','completed','user_cancelled', 'in_progress', 'processing_payment','rejected') then 1
       end;;
     drill_fields: [detail_funnel*]
     label: "0) Count during onboarding"
@@ -1677,7 +1591,7 @@ view: +dim_eor_contracts {
 
   measure: count_contract_active {
     type: sum
-    sql: case when ${contract.is_active_now} = true then 1 end;;
+    sql: case when ${is_active_now} = true then 1 end;;
     drill_fields: [detail_funnel*]
     label: "10) Count contract active"
     group_label: "EX - Funnel measures"

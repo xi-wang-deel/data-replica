@@ -4,10 +4,7 @@ from airflow.decorators import dag
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from deel_custom_packages.operators.jira import JiraApiOperator
-from deel_custom_packages.utils.slack_utils import (
-    slack_alert,
-    send_task_failure_alert,
-)
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import (
     create_table,
     drop_table,
@@ -19,7 +16,7 @@ default_args = {
     "owner": "Martin",
     "depends_on_past": False,
     "start_date": datetime(2024, 1, 1),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
 }
@@ -65,7 +62,7 @@ for config in configs:
             dataset=config["dataset"],
             is_paginated=config["is_paginated"],
             execution_timeout=timedelta(minutes=60),
-            on_failure_callback=send_task_failure_alert,
+            on_failure_callback=slack.send_task_failure_alert,
         )
 
         t_create_table = PythonOperator(

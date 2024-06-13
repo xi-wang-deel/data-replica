@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__daily_activity
+    description: |
+      Data Owner: Javier Gamboa, CX Data Team
+      
+      TBD 
+
+    columns:
+      - name: key
+        description: 'Unique key, surrogate key from date and ticket_id'
+        tests:
+          - not_null
+          - unique
+
+      - name: ticket_linked_organization_id
+        description: 'TBD'
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_zendesk_mapping__business_unit") }}
+
+      - name: custom_product_team
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_product_team") }}
+
+      - name: is_first_escalated
+        description: |
+          {{ doc("int_zendesk_support_deel__daily_activity__is_first_escalated") }}

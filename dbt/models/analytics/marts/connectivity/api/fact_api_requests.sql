@@ -40,6 +40,7 @@ with final as (
         is_contract_created,
         is_contract_terminated,
         is_employee_cost_calculator,
+        is_adjustment,
 
         requested_at,
         response_at,

@@ -1,13 +1,8 @@
 from airflow.decorators import dag, task
 from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
-from deel_custom_packages.utils.slack_utils import (
-    slack_alert,
-    send_dbt_failure_alert,
-    slack_miss_sla,
-    send_task_failure_alert
-)
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
+from deel_custom_packages.utils.slack_utils import slack
 from fivetran_provider_async.operators import FivetranOperator
 import logging
 import os
@@ -37,13 +32,13 @@ for dbt_run in dbt_configs:
     # create optional args
     sla_miss_callback = dbt_run.get("sla_miss_callback")
     connector_id = dbt_run.get("connector_id")
-    sla_miss_callback = slack_miss_sla if sla_miss_callback else None
+    sla_miss_callback = slack.send_miss_sla if sla_miss_callback else None
     default_args = {
         "owner": owner,
         "depends_on_past": False,
         "start_date": datetime(2024, 1, 1),
         "retries": 1,
-        "on_failure_callback": slack_alert,
+        "on_failure_callback": slack.send_dag_failure_alert,
         "retry_delay": timedelta(minutes=1),
     }
 
@@ -65,6 +60,13 @@ for dbt_run in dbt_configs:
             """
             logging.info("starting DAG run...")
 
+        @task
+        def download_manifest():
+            """
+            Download manifest
+            """
+            download_latest_manifest()
+
         @task.branch(task_id="check_fivetran_connector")
         def check_fivetran_connector(connector_id: str = None):
             logging.info(f"the connector ID is: {connector_id}")
@@ -84,11 +86,11 @@ for dbt_run in dbt_configs:
             task_id="fivetran_refresh",
             fivetran_conn_id="fivetran_conn",
             connector_id=connector_id,
-            on_failure_callback=send_task_failure_alert,
+            on_failure_callback=slack.send_task_failure_alert,
             deferrable=False,
         )
 
-        @task(on_failure_callback=send_dbt_failure_alert, trigger_rule="one_success")
+        @task(on_failure_callback=slack.send_dbt_failure_alert, trigger_rule="one_success")
         def run_dbt_models(dbt_models_tags: str = None):
             """
             Executed a dbt command
@@ -112,6 +114,7 @@ for dbt_run in dbt_configs:
             logging.info("DAG run successfully.")
 
         t_start_task = start_task()
+        t_download_manifest = download_manifest()
         t_check_fivetran_connector = check_fivetran_connector(connector_id=connector_id)
         t_skip_fivetran_refresh = skip_fivetran_refresh()
         t_run_dbt_models = run_dbt_models(dbt_models_tags)
@@ -119,6 +122,7 @@ for dbt_run in dbt_configs:
 
         (
             t_start_task
+            >> t_download_manifest
             >> t_check_fivetran_connector
             >> [t_fivetran_refresh, t_skip_fivetran_refresh]
             >> t_run_dbt_models

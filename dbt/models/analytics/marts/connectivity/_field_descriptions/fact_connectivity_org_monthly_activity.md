@@ -43,3 +43,7 @@ Flag whether the organization has active usage of a Connectivity product.
 {% docs fact_connectivity_org_monthly_activity__gmv_usd %}
 Total amount of GMV associated with paid and processing invoices.
 {% enddocs %}
+
+{% docs fact_connectivity_org_monthly_activity__gp_integration_gmv_usd %}
+Total amount of GMV from the organizations activated a GP integration.
+{% enddocs %}

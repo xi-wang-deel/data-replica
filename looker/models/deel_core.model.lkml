@@ -10,6 +10,11 @@ include: "../views/dbt_core/base/*.view.lkml"
 include: "../views/dbt_core/refined/*.view.lkml"
 include: "../views/dbt_admin/*/*.view.lkml"
 
+access_grant: can_view_region_model {
+  user_attribute: team
+  allowed_values: [ "Data" ]
+}
+
 ## DO NOT ADD ADDITIONAL EXPLORES W/O APPROVAL
 
 ## CODEOWNERS = Trevor Pahigian, Petter Premberg, Elijah Evans
@@ -72,6 +77,23 @@ explore: fact_organization_monthly {
   join: parameters {}
 }
 
+explore: fact_region_monthly {
+  label: "Metrics Cube - Dimensions -> Month / Region / SubRegion / Segment / BU / Product"
+  description: "This is an experimental explore. It is a metrics cube with pre-calculated metrics at each different permutation of the five dimensions. The metrics are GTM and Revenue focused."
+  required_access_grants: [can_view_region_model]
+}
+
+explore: fact_region_segment_product_monthly {
+  description: "This is an experimental explore on Month / Region / SubRegion / Segment / BU / Product. The metrics are GTM and Revenue focused."
+  required_access_grants: [can_view_region_model]
+  join: fact_region_segment_monthly {
+    relationship: many_to_one
+    sql_on: ${fact_region_segment_product_monthly.reporting_month} = ${fact_region_segment_monthly.reporting_month}
+      and ${fact_region_segment_product_monthly.region} = ${fact_region_segment_monthly.region}
+      and ${fact_region_segment_product_monthly.sub_region} = ${fact_region_segment_monthly.sub_region}
+      and ${fact_region_segment_product_monthly.segment} = ${fact_region_segment_monthly.segment};;
+  }
+}
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"

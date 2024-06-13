@@ -277,14 +277,10 @@ view: +dim_eor_contracts {
     drill_fields: [detail*]
   }
 
-  measure: holidays_per_ea {
+  measure: holidays_per_ea_max {
     group_label: "Termination details"
     type: max
-    sql:
-    case
-        when ${eor_sow.holidays} is not null and ${eor_sow.is_last_amendment} = 'Yes' then ${eor_sow.holidays}
-        when ${eor_sow.holidays} is null then ${eor_country_data.min_holiday}
-    end;;
+    sql: ${holidays_per_ea};;
   }
 
   measure: avg_days_from_termination_requested_to_documents_confirmed {

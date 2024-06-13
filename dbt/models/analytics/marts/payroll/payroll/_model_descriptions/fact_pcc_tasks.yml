@@ -25,21 +25,21 @@ models:
         description: |
           {{ doc("fact_pcc_tasks__task_template_id") }}
 
-      - name: assigned_to
+      - name: action_source
         description: |
-          {{ doc("fact_pcc_tasks__assigned_to") }}
+          {{ doc("fact_pcc_tasks__action_source") }}
 
       - name: completed_by
         description: |
           {{ doc("fact_pcc_tasks__completed_by") }}
 
-      - name: completed_by_name
-        description: |
-          {{ doc("fact_pcc_tasks__completed_by_name") }}
-
       - name: completed_by_email
         description: |
           {{ doc("fact_pcc_tasks__completed_by_email") }}
+
+      - name: completed_by_name
+        description: |
+          {{ doc("fact_pcc_tasks__completed_by_name") }}
 
       - name: completed_by_title
         description: |
@@ -61,29 +61,21 @@ models:
         description: |
           {{ doc("fact_pcc_tasks__group_name") }}
 
-      - name: phase_done
+      - name: is_prm
         description: |
-          {{ doc("fact_pcc_tasks__phase_done") }}
+          {{ doc("fact_pcc_tasks__is_prm") }}
+
+      - name: is_prm_active_now
+        description: |
+          {{ doc("fact_pcc_tasks__is_prm_active_now") }}
 
       - name: phase_name
         description: |
           {{ doc("fact_pcc_tasks__phase_name") }}
 
-      - name: phase_order
-        description: |
-          {{ doc("fact_pcc_tasks__phase_order") }}
-
-      - name: phase_started
-        description: |
-          {{ doc("fact_pcc_tasks__phase_started") }}
-
       - name: task_name
         description: |
           {{ doc("fact_pcc_tasks__task_name") }}
-
-      - name: task_order
-        description: |
-          {{ doc("fact_pcc_tasks__task_order") }}
 
       - name: task_state
         description: |
@@ -93,10 +85,6 @@ models:
         description: |
           {{ doc("fact_pcc_tasks__task_completed_at") }}
 
-      - name: action_source
-        description: |
-          {{ doc("fact_pcc_tasks__action_source") }}
-
       - name: task_created_at
         description: |
           {{ doc("fact_pcc_tasks__task_created_at") }}
@@ -105,10 +93,14 @@ models:
         description: |
           {{ doc("fact_pcc_tasks__task_due_at") }}
 
-      - name: task_started_at
+      - name: task_updated_at
         description: |
-          {{ doc("fact_pcc_tasks__task_started_at") }}
+          {{ doc("fact_pcc_tasks__task_updated_at") }}
 
-      - name: is_prm_active_now
+      - name: legal_entity_id
         description: |
-          {{ doc("fact_pcc_tasks__is_prm_active_now") }}
+          {{ doc("fact_pcc_tasks__legal_entity_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("fact_pcc_tasks__legal_entity_name") }}

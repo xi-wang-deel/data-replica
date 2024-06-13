@@ -1,0 +1,166 @@
+version: 2
+
+models:
+  - name: rpt_eor_payroll_cycle_quality
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table stores payroll cycle quality metrics on cycle granular for EOR cycles only.
+
+    columns:
+      - name: payroll_event_id
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__payroll_event_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__payroll_legal_entity_id") }}
+
+      - name: count_contracts_payroll_package
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_contracts_payroll_package") }}
+
+      - name: count_corrected_payroll_packages
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_corrected_payroll_packages") }}
+
+      - name: count_corrected_payslip_packages
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_corrected_payslip_packages") }}
+
+      - name: count_g2n_version
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_g2n_version") }}
+
+      - name: count_payment_completed_ontime
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_payment_completed_ontime") }}
+
+      - name: count_payment_created_ontime
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_payment_created_ontime") }}
+
+      - name: count_payslip_packages
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_payslip_packages") }}
+
+      - name: count_payslips
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_payslips") }}
+
+      - name: count_payslips_deleted
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_payslips_deleted") }}
+
+      - name: count_payslips_deleted_after_publishing
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_payslips_deleted_after_publishing") }}
+
+      - name: count_payslips_published
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_payslips_published") }}
+
+      - name: count_payslips_published_on_time
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_payslips_published_on_time") }}
+
+      - name: count_qa_flag
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_qa_flag") }}
+
+      - name: country_code
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__country_code") }}
+
+      - name: cycle_order
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__cycle_order") }}
+
+      - name: cycle_quality
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__cycle_quality") }}
+
+      - name: entity_tenure_days
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__entity_tenure_days") }}
+
+      - name: error_pcc_messages_per_cycle
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__error_pcc_messages_per_cycle") }}
+
+      - name: g2n_total_employees
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__g2n_total_employees") }}
+
+      - name: has_corrected_payroll_packages
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__has_corrected_payroll_packages") }}
+
+      - name: has_qa_flags
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__has_qa_flags") }}
+
+      - name: has_single_g2n_upload
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__has_single_g2n_upload") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__legal_entity_name") }}
+
+      - name: net_salaries
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__net_salaries") }}
+
+      - name: payment_ontime_rate
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__payment_ontime_rate") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__payroll_cycle_reference") }}
+
+      - name: payslips_publish_ontime_rate
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__payslips_publish_ontime_rate") }}
+
+      - name: payslips_publish_rate
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__payslips_publish_rate") }}
+
+      - name: total_payroll_packages
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__total_payroll_packages") }}
+
+      - name: was_payment_ontime
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__was_payment_ontime") }}
+
+      - name: was_payslip_ontime
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__was_payslip_ontime") }}
+
+      - name: was_payslips_reuploaded
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__was_payslips_reuploaded") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__cycle_start_date") }}
+
+      - name: expected_pay_date
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__expected_pay_date") }}
+
+      - name: first_payroll_submitted_at
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__first_payroll_submitted_at") }}
