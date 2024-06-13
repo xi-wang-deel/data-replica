@@ -3,8 +3,8 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'postgres_rds',
+    snowflake_warehouse = 'TRANSFORMING_S',
     tags = ['postgres_rds_dimensions', 'hourly', 'transform'],
 ) }}
 
@@ -236,7 +236,6 @@ final as (
         base_organization.csm_id,
         base_organization.sf_onboarding_manager_id, -- OBM field CS
         base_organization.sf_main_poc_id,
-        base_organization.poc_profile_id,
         base_organization.organization_payment_terms_id,
 
         -- Strings
@@ -272,6 +271,7 @@ final as (
         base_organization.poc_last_name,
         base_organization.poc_email,
         base_organization.poc_phone_number,
+        base_organization.poc_profile_id,
         base_organization.credit_control_email,
         base_organization.cs_customer_tier,
         base_organization.main_poc_territory,

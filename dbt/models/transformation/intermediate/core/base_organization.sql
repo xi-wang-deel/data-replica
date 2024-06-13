@@ -105,6 +105,13 @@ active_organization_payment_terms as (
     where netx_status = 'ACTIVE'
 ),
 
+vitally as (
+    select
+        organization_id,
+        is_organization_churned_vitally
+    from {{ ref('stg_vitally_deel__accounts') }}
+),
+
 legal_entities_per_org as (
     select
         organization_id,
@@ -171,20 +178,51 @@ organization_country_from_legal_entity as (
         ) = 1
 ),
 
-vitally_accounts as (
+poc_assigned as ( -- officially set POCs
     select
-        vda.organization_id,
-        vda.is_organization_churned_vitally,
-        vda.poc_profile_id,
-        dpp.first_name as poc_first_name,
-        dpp.last_name as poc_last_name,
-        dpp.email as poc_email,
-        dpp.phone_number as poc_phone_number
-    from
-        {{ ref('stg_vitally_deel__accounts') }} as vda
-        left join {{ ref('stg_deel_public__profile') }} as dpp
+        pocs.organization_id,
+        profile.first_name as poc_first_name,
+        profile.last_name as poc_last_name,
+        profile.email as poc_email,
+        profile.phone_number as poc_phone_number,
+        profile.profile_id as poc_profile_id
+    from {{ ref('stg_deel_public__organization_main_pocs') }} as pocs
+        inner join {{ ref('stg_deel_public__profile') }} as profile
+            on pocs.profile_id = profile.profile_id
+    -- for organizations that have multiple PoCs, we only want the first one
+    qualify row_number() over (partition by organization_id order by pocs.profile_id asc) = 1 -- noqa
+),
+
+poc_default as ( -- if no POC is assigned, use the organization admin
+    select
+        org_profiles.organization_id as organization_id,
+        profile.first_name as poc_first_name,
+        profile.last_name as poc_last_name,
+        profile.email as poc_email,
+        profile.phone_number as poc_phone_number,
+        profile.profile_id as poc_profile_id
+    from {{ ref('stg_deel_public__organization_profiles') }} as org_profiles
+        inner join {{ ref('stg_deel_public__profile') }} as profile
             on
-                vda.poc_profile_id = dpp.profile_id
+                profile.profile_id = org_profiles.profile_id
+                and profile.archived_at is null
+    -- only consider organization admins
+    where org_profiles.role_id = -2
+    -- for organizations that have multiple admins, we only want the first one
+    qualify row_number() over (partition by org_profiles.organization_id order by org_profiles.profile_id asc) = 1 -- noqa
+),
+
+poc_aggregated as ( -- combine the assigned and default POCs, preferring the assigned ones
+    select
+        poc_default.organization_id as organization_id,
+        coalesce(poc_assigned.poc_email, poc_default.poc_email) as poc_email,
+        coalesce(poc_assigned.poc_last_name, poc_default.poc_last_name) as poc_first_name,
+        coalesce(poc_assigned.poc_first_name, poc_default.poc_first_name) as poc_last_name,
+        coalesce(poc_assigned.poc_phone_number, poc_default.poc_phone_number) as poc_phone_number,
+        coalesce(poc_assigned.poc_profile_id, poc_default.poc_profile_id) as poc_profile_id
+    from poc_default
+        left join poc_assigned
+            on poc_default.organization_id = poc_assigned.organization_id
 ),
 
 first_revenue_per_org as (
@@ -436,7 +474,6 @@ final as (
         org.organization_id,
         org.creator_profile_id,
         aopt.organization_payment_terms_id,
-        va.poc_profile_id,
         salesforce_accounts.account_id,
         salesforce_accounts.owner_id,
         salesforce_accounts.csm_id,
@@ -462,10 +499,11 @@ final as (
         coalesce(ocfle.city, 'Unknown') as legal_entity_city,
         org.financial_poc_full_name,
         org.financial_poc_email,
-        va.poc_first_name,
-        va.poc_last_name,
-        va.poc_email,
-        va.poc_phone_number,
+        poc.poc_first_name,
+        poc.poc_last_name,
+        poc.poc_email,
+        poc.poc_phone_number,
+        poc.poc_profile_id,
         aopt.netx_description,
         aopt.netx_type,
         aopt.netx_status,
@@ -517,6 +555,7 @@ final as (
         org.credit_score,
 
         -- Booleans
+        vitally.is_organization_churned_vitally,
         org.has_early_invoice_processing,
         org.is_ea_redlining_allowed,
         org.is_ea_review_allowed,
@@ -539,7 +578,6 @@ final as (
                 ) then true
             else false
         end as is_churn,
-        va.is_organization_churned_vitally,
         apiu.organization_id is not null as is_using_api,
         iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
         coalesce(tc.organization_id is not null, false) as is_trading_company,
@@ -656,8 +694,8 @@ final as (
             on org.organization_id = abe.organization_id
         left join organization_country_from_legal_entity as ocfle
             on org.organization_id = ocfle.organization_id
-        left join vitally_accounts as va
-            on org.organization_id = va.organization_id
+        left join poc_aggregated as poc
+            on org.organization_id = poc.organization_id
         left join org_churn_prediction as ocp
             on org.organization_id = ocp.organization_id
         left join ticket_sentiment_indicator as tsi
@@ -692,6 +730,8 @@ final as (
             on org.organization_id = frpo.organization_id
         left join org_credit_window as ow
             on org.organization_id = ow.organization_id
+        left join vitally
+            on org.organization_id = vitally.organization_id
 )
 
 select *
