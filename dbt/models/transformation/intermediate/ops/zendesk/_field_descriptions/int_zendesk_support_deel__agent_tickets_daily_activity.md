@@ -83,3 +83,15 @@ Boolean to indicate the date that the ticket was solved for the last time and by
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__was_first_solved_by_agent %}
 Boolean to indicate the date that the ticket was first solved and by which agent.
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__public_comment_count_by_agent %}
+Number of public comments made by the agent on each day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__internal_comment_count_by_agent %}
+Number of internal comments made by the agent on each day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__is_first_escalated_by_agent %}
+Boolean to indicate the date that the ticket was first escalated and by which agent (the assignee at the time of escalation)
+{% enddocs %}
