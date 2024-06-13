@@ -1,7 +1,6 @@
 import os
 import json
 import datetime
-import logging
 import gzip as gz
 import shutil
 
@@ -191,9 +190,9 @@ def log_output(output, log_level="info"):
     """
     for log_line in output.split("\n"):
         if log_level == "info":
-            logging.info(log_line)
+            log.info(log_line)
         elif log_level == "warning":
-            logging.warning(log_line)
+            log.warning(log_line)
 
 
 def download_file_from_s3(s3_path: str, local_path: str, file_name: str):
