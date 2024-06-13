@@ -1098,3 +1098,7 @@ models:
       - name: is_termination_executed
         description: |
           {{ doc("int_contract_terminations__is_termination_executed") }}
+
+      - name: time_from_client_entity_to_contract_creation_days
+        description: |
+          {{ doc("int_contracts__time_from_client_entity_to_contract_creation_days") }}
