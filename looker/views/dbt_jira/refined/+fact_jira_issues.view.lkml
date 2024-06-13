@@ -2718,7 +2718,7 @@ measure: count_cs_dev_tickets {
   measure: count_status_on_the_roadmap {
     group_label: "Product Feedback"
     type: count_distinct
-    sql: case when ${status_name} = 'On the roadmap' and ${pf_due_date_date} <= current_date() then ${id} end ;;
+    sql: case when ${status_name} = 'On the roadmap' and ${due_date_date} <= current_date() then ${id} end ;;
     filters: [status_name: "On the roadmap"]
     drill_fields: [issue_detail*]
     description: "Total Issues with status = 'On the roadmap' and Due Date no later than today"
