@@ -87,13 +87,6 @@ view: fact_gp_integration_metrics {
 ##################
 
 #{
-
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
-  }
-
 #}
 
 }
