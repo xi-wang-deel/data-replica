@@ -77,7 +77,7 @@ view: +fact_gp_integration_metrics {
 
   measure: perc_gp_integration_revenue {
     type: number
-    description: "% of total gp related gmv in an organizational level are faciliated by integrations"
+    description: "% of total GP GMV from the organizations that activated a GP integration"
     sql: ${revenue_usd}/${total_gp_integration_revenue} ;;
     value_format_name: percent_1
   }
