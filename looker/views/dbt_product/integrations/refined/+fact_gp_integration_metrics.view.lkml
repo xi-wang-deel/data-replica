@@ -97,7 +97,7 @@ view: +fact_gp_integration_metrics {
 
   measure: gp_integration_revenue_per_org {
     type: number
-    description: "gp related revenue streams if org is using integrations to sync gp resource per organization"
+    description: "GP revenue per organization from the organizations that activated a GP integration"
     sql: ${total_gp_integration_revenue}/${count_organization} ;;
     value_format_name: percent_1
   }
