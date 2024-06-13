@@ -40,7 +40,7 @@ view: +fact_gp_integration_metrics {
 
   measure: total_gp_revenue {
     type: sum
-    description: "total gp related revenue streams in an organizational level"
+    description: "total revenue associated with GP"
     sql: ${revenue_usd} ;;
     value_format_name: currency_value_format
   }
