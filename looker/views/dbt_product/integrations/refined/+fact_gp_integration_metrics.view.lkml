@@ -90,7 +90,7 @@ view: +fact_gp_integration_metrics {
 
   measure: gp_integration_gmv_per_org {
     type: number
-    description: "gp related gmv if org is using integrations to sync gp resource per organization"
+    description: "GP GMV per organization from the organizations that activated a GP integration"
     sql: ${total_gp_integration_gmv}/${count_organization} ;;
     value_format_name: percent_1
   }
