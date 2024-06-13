@@ -2114,3 +2114,39 @@ models:
       - name: is_deel_pto_confirmed
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_is_deel_pto_confirmed") }}
+
+      - name: step_additional_details_completed_at
+        description: |
+          {{ doc("dim_eor_contracts__step_additional_details_completed_at") }}
+
+      - name: step_bank_details_completed_at
+        description: |
+          {{ doc("dim_eor_contracts__step_bank_details_completed_at") }}
+
+      - name: step_compliance_docs_completed_at
+        description: |
+          {{ doc("dim_eor_contracts__step_compliance_docs_completed_at") }}
+
+      - name: step_deposit_completed_at
+        description: |
+          {{ doc("dim_eor_contracts__step_deposit_completed_at") }}
+
+      - name: step_sexual_harassment_training_completed_at
+        description: |
+          {{ doc("dim_eor_contracts__step_sexual_harassment_training_completed_at") }}
+
+      - name: step_sign_contract_completed_at
+        description: |
+          {{ doc("dim_eor_contracts__step_sign_contract_completed_at") }}
+
+      - name: step_sign_up_completed_at
+        description: |
+          {{ doc("dim_eor_contracts__step_sign_up_completed_at") }}
+
+      - name: step_signing_bonus_completed_at
+        description: |
+          {{ doc("dim_eor_contracts__step_signing_bonus_completed_at") }}
+
+      - name: step_verify_your_identity_completed_at
+        description: |
+          {{ doc("dim_eor_contracts__step_verify_your_identity_completed_at") }}
