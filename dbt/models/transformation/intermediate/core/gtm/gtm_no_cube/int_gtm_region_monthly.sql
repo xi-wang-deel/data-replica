@@ -6,6 +6,10 @@
     tags = ['daily']
 ) }}
 
+{% set opportunity_types = ['new_business', 'upsell', 'cross_sell'] %}
+
+{% set horsemen = ['marketing', 'ae', 'sdr', 'partner'] %}
+
 with date_base as ( -- import month values for date spine
     select distinct date_trunc(month, date) as date
     from {{ ref('dim_date') }}
@@ -17,8 +21,8 @@ accounts_monthly as (
     select * from {{ ref('int_accounts_region_monthly') }}
 ),
 
-opportunities_closed_won as (
-    select * from {{ ref('int_opportunities_closed_won_region_monthly') }}
+opportunities_closed as (
+    select * from {{ ref('int_opportunities_closed_region_monthly') }}
 ),
 
 opportunities_sales_qualified as (
@@ -27,64 +31,57 @@ opportunities_sales_qualified as (
 
 -- TODO: Add remaining int model imports
 
-source_ranges_unioned as ( -- union all sources with min and max date -- get start and end date per account - used in date spine
+ranges_unioned as (
     select
         region,
         sub_region,
         segment,
-        unique_key,
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
     from accounts_monthly
     group by all
-
-    union
-
+    union all
     select
         region,
         sub_region,
         segment,
-        unique_key,
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
-    from opportunities_closed_won
+    from opportunities_closed
     group by all
-    union
+    union all
     select
         region,
         sub_region,
         segment,
-        unique_key,
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
     from opportunities_sales_qualified
     group by all
-    -- TODO: Repeat structure with other int GTM models
 ),
 
-source_ranges as ( -- get start and end date per grain combo - used in date spine
+ranges as (
     select
         region,
         sub_region,
         segment,
-        unique_key,
         min(start_date) as start_date,
         max(end_date) as end_date
-    from source_ranges_unioned
+    from ranges_unioned
     group by all
 ),
 
-date_spine as ( -- create spine using start and end dates for each account + product
+date_spine as (
     select
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'r.region', 'r.sub_region', 'r.segment']) }} as unique_key,
         d.date,
-        sr.region,
-        sr.sub_region,
-        sr.segment,
-        sr.unique_key
+        r.region,
+        r.sub_region,
+        r.segment
     from
         date_base as d
-        inner join source_ranges as sr
-            on d.date::date between sr.start_date::date and sr.end_date::date
+        inner join ranges as r
+            on d.date::date between r.start_date::date and r.end_date::date
 ),
 
 final as (
@@ -98,39 +95,39 @@ final as (
         am.accounts_sales_ready,
         am.accounts_sales_working,
         osq.opportunities_sales_qualified,
-        osq.opportunities_new_business_sales_qualified,
-        osq.opportunities_upsell_sales_qualified,
-        osq.opportunities_cross_sell_sales_qualified,
-        osq.opportunities_marketing_sales_qualified,
-        osq.opportunities_ae_sales_qualified,
-        osq.opportunities_sdr_sales_qualified,
-        osq.opportunities_partner_sales_qualified,
-        osq.mrr_sales_qualified,
-        osq.mrr_new_business_sales_qualified,
-        osq.mrr_upsell_sales_qualified,
-        osq.mrr_cross_sell_sales_qualified,
-        ocw.opportunities_closed_won,
-        ocw.opportunities_new_business_closed_won,
-        ocw.opportunities_upsell_closed_won,
-        ocw.opportunities_cross_sell_closed_won,
-        ocw.opportunities_marketing_closed_won,
-        ocw.opportunities_ae_closed_won,
-        ocw.opportunities_sdr_closed_won,
-        ocw.opportunities_partner_closed_won,
-        ocw.mrr_closed_won,
-        ocw.mrr_new_business_closed_won,
-        ocw.mrr_upsell_closed_won,
-        ocw.mrr_cross_sell_closed_won
-    -- TODO: Add remaining metrics from other GTM areas
+        oc.opportunities_closed,
+        oc.opportunities_closed_won,
+        {% for opportunity_type in opportunity_types %}
+            osq.opportunities_{{ opportunity_type }}_sales_qualified,
+            oc.opportunities_{{ opportunity_type }}_closed,
+            oc.opportunities_{{ opportunity_type }}_closed_won,
+        {% endfor %}
+        {% for horseman in horsemen %}
+            osq.opportunities_{{ horseman }}_sales_qualified,
+            oc.opportunities_{{ horseman }}_closed,
+            oc.opportunities_{{ horseman }}_closed_won,
+        {% endfor %}
+        {% for opportunity_type in opportunity_types %}
+            {% for horseman in horsemen %}
+                osq.opportunities_{{ opportunity_type }}_{{ horseman }}_sales_qualified,
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed,
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won
+                {% if not loop.last %}
+                    ,
+                {% endif %}
+            {% endfor %}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
     from
         date_spine as ds
-        -- TODO: Change joins to use unique keys
-        left join opportunities_sales_qualified as osq
-            on ds.unique_key = osq.unique_key
-        left join opportunities_closed_won as ocw
-            on ds.unique_key = ocw.unique_key
         left join accounts_monthly as am
             on ds.unique_key = am.unique_key
+        left join opportunities_sales_qualified as osq
+            on ds.unique_key = osq.unique_key
+        left join opportunities_closed as oc
+            on ds.unique_key = oc.unique_key
 -- TODO: Join in remaining other int GTM models
 )
 
