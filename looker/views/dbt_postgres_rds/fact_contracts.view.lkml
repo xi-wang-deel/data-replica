@@ -1938,6 +1938,13 @@ view: fact_contracts {
     description: "Returns true if it has been more than 4 months since last invoice submission for that ic contract."
   }
 
+  dimension: time_from_client_entity_to_contract_creation_days {
+    type: number
+    group_label: "Contract Info"
+    description: "Days between the creation of the client's legal entity and the creation of the contract."
+    sql: ${TABLE}."TIME_FROM_CLIENT_ENTITY_TO_CONTRACT_CREATION_DAYS" ;;
+  }
+
 
 
     ################
