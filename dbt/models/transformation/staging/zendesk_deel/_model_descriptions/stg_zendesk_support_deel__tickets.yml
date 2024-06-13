@@ -369,6 +369,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__vensure_issue_urgency") }}
 
+      - name: credit_control_reason
+        description: |
+          {{ doc("zendesk_support_deel_tickets__credit_control_reason") }}
+
       - name: admin_org_id
         description: |
           {{ doc("zendesk_support_deel_tickets__admin_org_id") }}

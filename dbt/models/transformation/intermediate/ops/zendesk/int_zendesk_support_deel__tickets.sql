@@ -289,6 +289,7 @@ final as (
         t.vensure_escalation_topic,
         t.vensure_issue_urgency,
         t.manual_long_process_category,
+        t.credit_control_reason,
 
         active_features.deel_advance_decision,
         active_features.poa_decision,

@@ -27,3 +27,7 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__tickets__ticket_linked_organization_id") }}
 
+      - name: credit_control_reason
+        description: |
+          {{ doc("zendesk_support_deel_tickets__credit_control_reason") }}
+
