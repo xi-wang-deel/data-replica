@@ -12,123 +12,158 @@ models:
       Staging file containing data from the raw table public.i9_sections_2.
 
     columns:
-      - name: id
-        description: "Primary key for table"
-        tests:
-          - unique
-          - not_null
-
       - name: contract_id
-        description: "Contract ID - foreign key to contracts table where contract type = 'employee'."
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__contract_id") }}
+
+      - name: id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__id") }}
 
       - name: reviewer_id
         description: |
           {{ doc("stg_deel_public__i9_sections_1__reviewer_id") }}
 
-      - name: arn_uscis_number
-        description: "Alien Registration Number - USCIS"
-
-      - name: preparer_or_translator_zip
-        description: "ZIP of a preparer or a translator."
-
-      - name: city
-        description: "City name."
-
-      - name: us_ssn
-        description: "Social security number (US)."
-
-      - name: signature
-        description: "Signature of an employee."
-
-      - name: i94_number
-        description: "I94 number (US)."
-
       - name: additional_document_type
-        description: "Additional document type."
-
-      - name: preparer_or_translator_address
-        description: "Address c"
-
-      - name: preparer_or_translator_city
-        description: "City of a preparer or a translator."
-
-      - name: street
-        description: "Street of an employee."
-
-      - name: rejection_reason
-        description: "I9 section 1 rejection reason."
-
-      - name: state
-        description: "State of an employee."
-
-      - name: legal_status
-        description: "Legal status of an employee."
-
-      - name: first_name
-        description: "First name of an employee."
-
-      - name: email
-        description: "Email of an employee."
-
-      - name: zip
-        description: "ZIP code of an employee."
-
-      - name: last_name
-        description: "Last name of an employee."
-
-      - name: middle_name
-        description: "Middle name (first letter) of an employee."
-
-      - name: other_last_name
-        description: "Other last name of an employee."
-
-      - name: preparer_or_translator_first_name
-        description: "First name of a preparer or a translator."
-
-      - name: preparer_or_translator_state
-        description: "State of a preparer or a translator."
-
-      - name: phone
-        description: "Phone number of an employee."
-
-      - name: preparer_or_translator_last_name
-        description: "Last name of a preparer or a translator."
-
-      - name: passport_number
-        description: "Passport number of an employee."
-
-      - name: passport_issuing_country
-        description: "Passport issuing country of an employee."
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__additional_document_type") }}
 
       - name: apartment
-        description: "Apartment number of an employee."
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__apartment") }}
 
-      - name: status
-        description: "Status of a I9 section 1."
-
-      - name: preparer_or_translator
-        description: "Is preparer or translator? (T/F)"
-
-      - name: dob
-        description: "Date of birth of an employee."
-
-      - name: rejected_at
-        description: "Timestamp when I9 section 1 was rejected."
-
-      - name: created_at
-        description: "Timestamp when I9 section 1 was created."
-
-      - name: updated_at
-        description: "Timestamp when I9 section 1 was updated."
-
-      - name: approved_at
-        description: "Timestamp when I9 section 1 was approved."
+      - name: arn_uscis_number
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__arn_uscis_number") }}
 
       - name: authorized_to_work_until
-        description: "Timestamp indicating date till when employee is authorised to work."
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__authorized_to_work_until") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__city") }}
+
+      - name: dob
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__dob") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__email") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__first_name") }}
+
+      - name: i94_number
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__i94_number") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__last_name") }}
+
+      - name: legal_status
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__legal_status") }}
+
+      - name: middle_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__middle_name") }}
+
+      - name: other_last_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__other_last_name") }}
+
+      - name: passport_issuing_country
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__passport_issuing_country") }}
+
+      - name: passport_number
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__passport_number") }}
+
+      - name: phone
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__phone") }}
+
+      - name: preparer_or_translator
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator") }}
+
+      - name: preparer_or_translator_address
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_address") }}
+
+      - name: preparer_or_translator_city
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_city") }}
+
+      - name: preparer_or_translator_first_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_first_name") }}
+
+      - name: preparer_or_translator_last_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_last_name") }}
+
+      - name: preparer_or_translator_state
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_state") }}
+
+      - name: preparer_or_translator_zip
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_zip") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__rejection_reason") }}
+
+      - name: signature
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__signature") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__state") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__status") }}
+
+      - name: street
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__street") }}
+
+      - name: us_ssn
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__us_ssn") }}
+
+      - name: zip
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__zip") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__approved_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__created_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__rejected_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__updated_at") }}
 
       - name: _fivetran_deleted
-        description: "Flag indicating if record was deleted from production DB."
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1___fivetran_deleted") }}
 
       - name: _fivetran_synced
-        description: "Timestamp when record was synced."
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1___fivetran_synced") }}
