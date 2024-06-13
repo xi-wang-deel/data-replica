@@ -68,6 +68,8 @@ comments_aggregated as (
         max(case when is_customer_support = true and is_public = true then created end) as last_customer_support_comment_created_at,
         min(case when is_public = true then created end) as first_comment_created_at,
         count(case when is_public = true then created end) as number_of_comments,
+        count(case when is_public = true and role = 'agent' then ticket_id end) as number_of_agent_comments,
+        count(case when is_public = true and role = 'end-user' then ticket_id end) as number_of_end_user_comments,
         count(case when body ilike any ('%employee%', '%experience%') and is_public = true then 1 end) as number_of_ex_comments,
         listagg(iff(role = 'agent', body, null), ' | ') within group (order by created) as agent_comments_list,
         listagg(iff(role = 'end-user', body, null), ' | ') within group (order by created) as end_user_comments_list
@@ -160,6 +162,7 @@ first_ever_assignee as (
     select
         eh.ticket_id,
         u.name as first_assignee_name,
+        u.user_id as first_assignee_id,
         u.support_team_lead as first_assignee_support_team_lead,
         u.pod_affiliation as first_assignee_pod_affiliation,
         u.user_age as first_assignee_age,
@@ -220,6 +223,7 @@ select
     t.problem_id,
     t.requester_id,
     t.submitter_id,
+    first_assignee.first_assignee_id,
     t.ticket_form_id,
     t.via_source_from_id,
     t.sunshine_user_id,
@@ -312,6 +316,7 @@ select
     t.vensure_escalation_topic,
     t.vensure_issue_urgency,
     t.manual_long_process_category,
+    t.credit_control_reason,
 
     feedback_agent.name as agent_filling_ticket_name,
     feedback_agent.support_team_lead as agent_filling_ticket_team,
@@ -402,6 +407,8 @@ select
     tsd.hold_status_duration_hours,
     reopens.times_reopened,
     comments_aggregated.number_of_comments,
+    comments_aggregated.number_of_agent_comments,
+    comments_aggregated.number_of_end_user_comments,
     comments_aggregated.number_of_ex_comments,
     t.times_l2_escalated,
     ame.count_agent_work_time,

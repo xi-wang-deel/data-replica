@@ -2,8 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'core',
-    tags = ['daily']
+    schema = 'core'
 ) }}
 
 with date_base as ( -- import month values for date spine

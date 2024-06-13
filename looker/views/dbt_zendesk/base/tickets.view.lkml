@@ -1216,6 +1216,12 @@ view: tickets{
     description: "Destination Country* used mainly by mobility team"
   }
 
+  dimension: credit_control_reason {
+    type: string
+    sql: ${TABLE}.credit_control_reason;;
+    description: "Custom field to identify the reason for credit control"
+  }
+
   dimension_group: last_agent_comment_created_at {
     type: time
     datatype: timestamp
@@ -1298,6 +1304,18 @@ view: tickets{
     type: number
     sql: ${TABLE}.number_of_comments;;
     description: "Total number of public comments in ticket"
+  }
+
+  dimension: number_of_agent_comments {
+    type: number
+    sql: ${TABLE}.number_of_agent_comments;;
+    description: "Total number of public comments in ticket made by an agent"
+  }
+
+  dimension: number_of_end_user_comments {
+    type: number
+    sql: ${TABLE}.number_of_end_user_comments;;
+    description: "Total number of public comments in ticket made by an end user"
   }
 
   dimension: number_of_ex_comments {

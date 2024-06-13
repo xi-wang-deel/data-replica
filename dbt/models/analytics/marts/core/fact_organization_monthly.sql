@@ -69,7 +69,7 @@ org_contracts_payable_monthly as ( -- import organization revenue metrics on mon
         count(distinct contract_id) as contracts_payable
     from {{ ref('int_contract_payable_monthly') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where date_c >= '{{ max_date }}' -- noqa
     {% endif %}
     group by 1, 2, 3, 4, 5
 ),
@@ -96,9 +96,6 @@ organization_monthly_agg as (
         odc.organization_id,
         odc.business_unit,
         odc.primary_product_code,
-        odc.region,
-        odc.sub_region,
-        odc.segment,
         {{ dbt_utils.generate_surrogate_key(['date_c', 'odc.organization_id', 'odc.business_unit', 'odc.primary_product_code']) }}
             as unique_key,
 
@@ -136,7 +133,7 @@ organization_monthly_agg as (
         + count(distinct case when odc.count_workflows_used > 0 then 'count_workflows_used' end) as sum_features_used
 
     from organization_daily_stats as odc
-    group by 1, 2, 3, 4, 5, 6, 7
+    group by 1, 2, 3, 4
 ),
 
 final as ( -- join all aggregations together and use date spine to represent all days for organization

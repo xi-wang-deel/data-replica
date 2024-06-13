@@ -1,5 +1,4 @@
 import json
-import logging
 import os
 from collections import namedtuple
 from collections.abc import Iterable
@@ -12,6 +11,7 @@ from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
 from airflow.models.taskmixin import TaskMixin
 from airflow.models.baseoperator import BaseOperator
+from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.dbt_log_parser import DBTLogParser
 from deel_custom_packages.utils.aws_utils import S3Interface, download_file_from_s3
 
@@ -212,31 +212,31 @@ def upload_dbt_log_to_s3(dbt_log_path: str):
         s3 = S3Interface()
         s3.write(file_path=dbt_log_path + "/dbt.log", key_folder="/staging/dbt_logs")
 
-        return logging.info("dbt.log file successfully written to S3")
+        return log.info("dbt.log file successfully written to S3")
 
     except Exception as e:
-        logging.error(f"Error writing dbt.log to S3: {str(e)}")
+        log.error(f"Error writing dbt.log to S3: {str(e)}")
         return False
 
 
 def get_manifest_generated_timestamp(manifest_path):
 
     if os.path.exists(manifest_path):
-        logging.info("manifest exists, opening the file...")
+        log.info("manifest exists, opening the file...")
         try:
             with open(manifest_path, 'r') as file:
                 manifest = json.load(file)
         except json.JSONDecodeError as e:
-            logging.info(f"Error decoding JSON: {e}")
+            log.info(f"Error decoding JSON: {e}")
             return None
         except Exception as e:
-            logging.info(f"An error occurred: {e}")
+            log.info(f"An error occurred: {e}")
             return None
 
-        logging.info(f"The {manifest_path} file was generated at: {manifest.get('metadata', {}).get('generated_at')}")
+        log.info(f"The {manifest_path} file was generated at: {manifest.get('metadata', {}).get('generated_at')}")
 
     else:
-        logging.info(f"manifest.json was not found in {manifest_path}")
+        log.info(f"manifest.json was not found in {manifest_path}")
 
 
 def download_latest_manifest():
@@ -249,6 +249,6 @@ def download_latest_manifest():
     file_name = "manifest.json"
     local_file = local_path + file_name
     get_manifest_generated_timestamp(local_file)
-    logging.info(f"downloading {file_name} from {s3_path} to {local_path}")
+    log.info(f"downloading {file_name} from {s3_path} to {local_path}")
     download_file_from_s3(s3_path=s3_path, local_path=local_path, file_name=file_name)
     get_manifest_generated_timestamp(local_file)

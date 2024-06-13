@@ -442,3 +442,7 @@ Country of where the employment of the contract
 {% docs int_contracts__has_termination_details %}
 Flag indicating if the contract has had a termination initiated
 {% enddocs %}
+
+{% docs int_contracts__time_from_client_entity_to_contract_creation_days %}
+Days between the creation of the client's legal entity and the creation of the contract
+{% enddocs %}

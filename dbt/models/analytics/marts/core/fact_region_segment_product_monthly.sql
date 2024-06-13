@@ -1,4 +1,4 @@
--- fact_region_monthly
+-- fact_region_segment_product_monthly
 
 {{
   config(

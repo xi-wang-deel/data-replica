@@ -36,10 +36,14 @@
 with organization_spine_daily as (
     select *
     from {{ ref('int_organization_spine_daily') }}
+    where
+    /* utilize date filter to only ingest the latest dimensions per month / or current date */
+        (is_month_last_day_or_now = true
+            or date = current_date - interval '1 day')
 
     {% if is_incremental() %} -- noqa
     /* utilize incremental flag for the date import, this way we ingest only data for the current month to perform transformations and insert */
-      where date >= '{{ max_date }}' --noqa
+        and date >= '{{ max_date }}' --noqa
     {% endif %}
 ),
 

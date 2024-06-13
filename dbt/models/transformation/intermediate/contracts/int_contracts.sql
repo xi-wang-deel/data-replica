@@ -445,6 +445,7 @@ final as (
             when coalesce(base_team.organization_id, employee_org.organization_id) = '3536' then null
             else et.annualized_compensation_estimated_usd
         end as annualized_compensation_estimated_usd,
+        datediff('day', le.created_at, contracts.created_at) as time_from_client_entity_to_contract_creation_days,
 
         -- Booleans
         iff(contracts.contract_type_main = 'ic', contracts.is_main_income, null) as ic_is_main_income,
@@ -729,6 +730,8 @@ final as (
             on contracts.contract_id = shield_contracts.contract_id
         left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
             on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on contracts.client_legal_entity_id = le.legal_entity_id
 
         -- Joins on CTE's
         left join tags

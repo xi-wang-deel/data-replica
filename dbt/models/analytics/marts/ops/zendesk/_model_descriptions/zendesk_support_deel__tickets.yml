@@ -247,7 +247,20 @@ models:
       - name: agent_comments_list
         description: |
           {{ doc("zendesk_support_deel__tickets__agent_comments_list") }}
+
       - name: end_user_comments_list
         description: |
           {{ doc("zendesk_support_deel__tickets__end_user_comments_list") }}
+
+      - name: credit_control_reason
+        description: |
+          {{ doc("zendesk_support_deel_tickets__credit_control_reason") }}
+
+      - name: number_of_end_user_comments
+        description: |
+          {{ doc("zendesk_support_deel__tickets__number_of_agent_comments") }}
+
+      - name: number_of_agent_comments
+        description: |
+          {{ doc("zendesk_support_deel__tickets__number_of_agent_comments") }}
       

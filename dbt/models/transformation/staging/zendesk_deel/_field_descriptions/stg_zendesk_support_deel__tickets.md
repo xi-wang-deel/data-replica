@@ -367,42 +367,46 @@ Agent input if screenshare was used with customer
 Destination country for mobility team
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_sentiment%} 
+{% docs zendesk_support_deel_tickets__ai_sentiment %} 
 AI assigns a sentiment to the customer messages in the conversation
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_sentiment_reasoning%} 
+{% docs zendesk_support_deel_tickets__ai_sentiment_reasoning %} 
 AI assigns a reason for the sentiment it assigned to the customer messages in the conversation
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_summary%} 
+{% docs zendesk_support_deel_tickets__ai_summary %} 
 AI summary of the overall ticket.
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__reason_for_fast_lane%} 
+{% docs zendesk_support_deel_tickets__reason_for_fast_lane %} 
 Custom Reason to request Support Fast Lane help
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__proactive_call_rejection_reason%} 
+{% docs zendesk_support_deel_tickets__proactive_call_rejection_reason %} 
 Custom Field to explain the reason for rejecting the proactive call
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__proactive_call_rejection_reason_other%} 
+{% docs zendesk_support_deel_tickets__proactive_call_rejection_reason_other %} 
 Custom Field to explain the reason for rejecting the proactive call when choosing "Other"
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__ai_sentiment_comment_count%} 
+{% docs zendesk_support_deel_tickets__ai_sentiment_comment_count %} 
 Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. 
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__vensure_issue_reporter_name_and_department%} 
+{% docs zendesk_support_deel_tickets__vensure_issue_reporter_name_and_department %} 
 Vensure Form Customfield to identify Reporter & Department
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__vensure_escalation_topic%} 
+{% docs zendesk_support_deel_tickets__vensure_escalation_topic %} 
 Vensure Form Customfield to identify escalation topic
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__vensure_issue_urgency%} 
+{% docs zendesk_support_deel_tickets__vensure_issue_urgency %} 
 Vensure Form Customfield to identify issue urgency
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__credit_control_reason %} 
+Custom field to identify the reason for credit control
 {% enddocs %}

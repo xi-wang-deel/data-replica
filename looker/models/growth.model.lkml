@@ -315,7 +315,7 @@ explore: salesforce_opportunities {
     sql_on: ${horseman_subregion_sqo_targets.region} = ${opportunity_owner_current.region}
             and ${horseman_subregion_sqo_targets.subregion} = ${opportunity_owner_current.sub_region}
             and ${horseman_subregion_sqo_targets.horseman} = ${salesforce_opportunities.qualifying_source_category}
-            and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.sales_qualified_month}
+            and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.qualified_meeting_month}
             and ${horseman_subregion_sqo_targets.segment} = ${opportunity_owner_current.segment} ;;
   }
 }
@@ -399,7 +399,7 @@ explore: salesforce_opportunity_line_items {
     sql_on: ${horseman_subregion_sqo_targets_product.region} = ${opportunity_owner_current.region}
             and ${horseman_subregion_sqo_targets_product.subregion} = ${opportunity_owner_current.sub_region}
             and ${horseman_subregion_sqo_targets_product.horseman} = ${salesforce_opportunities.qualifying_source_category}
-            and ${horseman_subregion_sqo_targets_product.target_month} = ${salesforce_opportunities.sales_qualified_month}
+            and ${horseman_subregion_sqo_targets_product.target_month} = ${salesforce_opportunities.qualified_meeting_month}
             and ${horseman_subregion_sqo_targets_product.segment} = ${opportunity_owner_current.segment}
             and ${horseman_subregion_sqo_targets_product.product} = upper(${salesforce_opportunity_line_items.primary_product_code}) ;;
   }

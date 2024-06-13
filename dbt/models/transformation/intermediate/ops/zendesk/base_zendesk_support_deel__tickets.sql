@@ -240,6 +240,7 @@ final as (
         tickets.reason_for_fast_lane,
         tickets.proactive_call_rejection_reason,
         tickets.proactive_call_rejection_reason_other,
+        tickets.credit_control_reason,
 
         sft.sf_tier,
         sfz.sf_team_size,

@@ -248,6 +248,7 @@ with final as (
         contracts.org_country_sub_region,
         contracts.org_first_payment_date,
         contracts.deel_hr_access_status_changed_at,
+        contracts.time_from_client_entity_to_contract_creation_days,
 
         -- Salesforce fields
         contracts.account_id,

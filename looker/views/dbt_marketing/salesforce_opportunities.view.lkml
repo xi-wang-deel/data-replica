@@ -112,6 +112,7 @@ view: salesforce_opportunities {
 
   dimension_group: qualified_meeting {
     view_label: "Pipeline Timing"
+    description: "Qualified meeting date, it is filled with sqo date if opp is sqo but missing qualified meeting date"
     type: time
     timeframes: [
       date,
@@ -121,22 +122,7 @@ view: salesforce_opportunities {
       quarter,
       year
     ]
-    sql: ${TABLE}."QUALIFIED_MEETING_DATE" ;;
-  }
-
-  dimension_group: sales_qualified_or_qualified_meeting {
-    view_label: "Pipeline Timing"
-    label: "Sales Qualified or Qualified Meeting"
-    type: time
-    timeframes: [
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: COALESCE(${TABLE}."SALES_QUALIFIED_DATE", ${TABLE}."QUALIFIED_MEETING_DATE") ;;
+    sql: COALESCE(${TABLE}."QUALIFIED_MEETING_DATE", ${TABLE}."SALES_QUALIFIED_DATE") ;;
   }
 
   dimension_group: min_pre_qualification {
@@ -653,7 +639,7 @@ view: salesforce_opportunities {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."SALES_QUALIFIED_DATE" )  ;;
   }
 
-  dimension: mtd_sales_qualified_or_qualified_meeting_flag  {
+  dimension: mtd_qualified_meeting_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', COALESCE(${TABLE}."SALES_QUALIFIED_DATE", ${TABLE}."QUALIFIED_MEETING_DATE") )  ;;
@@ -784,17 +770,6 @@ view: salesforce_opportunities {
       ]
   }
 
-  measure: num_qualified_meeting_opportunities {
-    type: count
-    label: "# Qualified Meetings"
-    description: "Count of qualified meeting opportunities"
-    group_label: "Counts"
-    drill_fields: [drill_set*]
-    filters: [
-      qualified_meeting_date: "-NULL"
-    ]
-  }
-
   measure: num_sales_qualified_opportunities_mtd {
     type: count
     label: "# SQO MtD"
@@ -807,26 +782,26 @@ view: salesforce_opportunities {
     ]
   }
 
-  measure: num_sqo_or_qm_opportunities {
+  measure: num_qualified_meeting_opportunities {
     type: count
-    label: "# SQO or QM"
-    description: "Count of sales qualified or qualified meeting opportunities"
+    label: "# QM"
+    description: "Count of qualified meeting opportunities"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [
-      sales_qualified_or_qualified_meeting_date: "-NULL"
+      qualified_meeting_date: "-NULL"
     ]
   }
 
-  measure: num_sqo_or_qm_opportunities_mtd {
+  measure: num_qualified_meeting_opportunities_mtd {
     type: count
-    label: "# SQO or QM MtD"
-    description: "Count of sales qualified or qualified meeting opportunities, month to date"
+    label: "# QM MtD"
+    description: "Count of qualified meeting opportunities, month to date"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [
-      sales_qualified_or_qualified_meeting_date: "-NULL",
-      mtd_sales_qualified_or_qualified_meeting_flag: "Yes"
+      qualified_meeting_date: "-NULL",
+      mtd_qualified_meeting_flag: "Yes"
     ]
   }
 

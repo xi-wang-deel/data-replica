@@ -841,6 +841,23 @@ explore: fact_payroll_cycles {
     sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
+  join:  rpt_payroll_cycle_quality_framework {
+    view_label: "Payroll Quality"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${rpt_payroll_cycle_quality_framework.payroll_event_id}  ;;
+    fields: [
+      rpt_payroll_cycle_quality_framework.cycle_quality,
+      rpt_payroll_cycle_quality_framework.key_driver,
+      rpt_payroll_cycle_quality_framework.was_cycle_ontime,
+      rpt_payroll_cycle_quality_framework.was_cycle_accurate,
+      rpt_payroll_cycle_quality_framework.has_customer_contact,
+      rpt_payroll_cycle_quality_framework.was_payment_ontime,
+      rpt_payroll_cycle_quality_framework.count_payroll_cycles,
+      rpt_payroll_cycle_quality_framework.count_perfect_cycles
+    ]
+  }
+
 }
 
 explore: dim_gp_countries {
@@ -1252,3 +1269,23 @@ explore: derived_g2n_report_item_variances {
   view_label: "» Employees with Variances"
   description: "This explore stores aggregated variances metrics by contract by month"
   }
+
+explore: rpt_eor_payroll_cycle_quality {
+  label: "EOR Cycle Quality Framework"
+  view_label: "» EOR Cycle Quality Framework"
+  description: "V0 framework to assess the quality of EOR cycles and provide insights into why a cycle was bad | neutral | perfect."
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${rpt_eor_payroll_cycle_quality.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_eor_payroll_cycle_quality.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}

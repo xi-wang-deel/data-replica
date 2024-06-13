@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fact_gp_integration_metrics
+    description: '{{ doc("fact_gp_integration_metrics") }}'
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: activity_month
+        description: |
+          {{ doc("common_fields__activity_month") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("fact_gp_integration_metrics__revenue_usd") }}
+
+      - name: gmv_usd
+        description: |
+          {{ doc("fact_gp_integration_metrics__gmv_usd") }}
+
+      - name: integration_names
+        description: |
+          {{ doc("fact_gp_integration_metrics__integration_names") }}
+      
+      - name: has_gp_integration_activated
+        description: |
+          {{ doc("fact_gp_integration_metrics__has_gp_integration_activated") }}

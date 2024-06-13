@@ -137,6 +137,7 @@ with final as (
         nullif(tic.custom_proactive_call_rejection_reason, '') as proactive_call_rejection_reason,
         nullif(tic.custom_proactive_call_rejection_reason_other_, '') as proactive_call_rejection_reason_other,
         iff(tic.custom_is_this_a_long_process_ = false, null, tic.custom_long_process) as manual_long_process_category,
+        tic.custom_credit_control_reason as credit_control_reason,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,
