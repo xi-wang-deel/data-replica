@@ -10,9 +10,10 @@
 with final as (
     select
         id as keyword_id,
-        max(name) as keyword
+        name as keyword,
+		modified_time,
+		rank() over (partition by id order by modified_time desc) as rank_descending
     from {{ source('bing_ads', 'keyword_history') }}
-    group by 1
 )
 
 select * from final
