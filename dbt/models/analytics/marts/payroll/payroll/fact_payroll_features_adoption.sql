@@ -376,23 +376,11 @@ adoption_data_change_report as (
 
 active_cycles as (
     select
-        cycle_start_date,
+        last_day(cycle_start_date, month) as cycle_start_month,
         count(distinct case when experience_type = 'GP' then payroll_event_id end) as count_gp_cycles,
         count(distinct case when experience_type = 'EOR' then payroll_event_id end) as count_eor_cycles
     from {{ ref('fact_payroll_cycles') }}
     group by 1
-),
-
-cum_cycles as (
-    select
-        dim_date.date,
-        sum(active_cycles.count_gp_cycles) over (order by dim_date.date) as cum_gp_cycles,
-        sum(active_cycles.count_eor_cycles) over (order by dim_date.date) as cum_eor_cycles
-
-    from dim_date
-        left join active_cycles
-            on dim_date.date = active_cycles.cycle_start_date
-
 ),
 
 flag_triggered as (
@@ -407,7 +395,7 @@ flag_triggered as (
 
 agg_flag_cycles as (
     select
-        c.cycle_start_date,
+        last_day(c.cycle_start_date, 'month') as cycle_start_month,
         count(distinct case when c.experience_type = 'GP' and t.gp_flag_date is null then c.payroll_event_id end) as count_cycles_no_gp_flag,
         count(distinct case when c.experience_type = 'EOR' and t.eor_flag_date is null then c.payroll_event_id end) as count_cycles_no_eor_flag
 
@@ -418,46 +406,41 @@ agg_flag_cycles as (
     group by 1
 ),
 
-cum_flag_cycles as (
-    select
-        dim_date.date,
-        sum(agg_flag_cycles.count_cycles_no_gp_flag) over (order by dim_date.date) as cum_cycles_no_gp_flag,
-        sum(agg_flag_cycles.count_cycles_no_eor_flag) over (order by dim_date.date) as cum_cycles_no_eor_flag
-    from dim_date
-        left join agg_flag_cycles
-            on dim_date.date = agg_flag_cycles.cycle_start_date
-),
-
 cycles_no_gp_balancing_flag as (
     select
-        fc.date,
-        round(fc.cum_cycles_no_gp_flag / c.cum_gp_cycles, 4) as adoption_rate,
-        fc.cum_cycles_no_gp_flag as adoption_rate_numerator,
-        c.cum_gp_cycles as adoption_rate_denominator,
+        d.date,
+        round(f.count_cycles_no_gp_flag / c.count_gp_cycles, 4) as adoption_rate,
+        f.count_cycles_no_gp_flag as adoption_rate_numerator,
+        c.count_gp_cycles as adoption_rate_denominator,
         'GP Balancing Flag' as feature_name,
-        'Cumulative GP Cycles w/o Balancing Flag' as adoption_metric_name,
+        'Monthly GP Cycles w/o Balancing Flag' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-37204' as gtm_epic,
         'GTM-37204' as gtm_data_task
-    from cum_flag_cycles as fc
-        left join cum_cycles as c on fc.date = c.date
+    from dim_date as d
+        left join agg_flag_cycles as f
+            on d.date = f.cycle_start_month
+        left join active_cycles as c
+            on d.date = c.cycle_start_month
 ),
 
 cycles_no_eor_balancing_flag as (
     select
-        fc.date,
-        round(fc.cum_cycles_no_eor_flag / nullif(c.cum_eor_cycles, 0), 4) as adoption_rate,
-        fc.cum_cycles_no_eor_flag as adoption_rate_numerator,
-        c.cum_eor_cycles as adoption_rate_denominator,
+        d.date,
+        round(f.count_cycles_no_eor_flag / nullif(c.count_eor_cycles, 0), 4) as adoption_rate,
+        f.count_cycles_no_eor_flag as adoption_rate_numerator,
+        c.count_eor_cycles as adoption_rate_denominator,
         'EOR Balancing Flag' as feature_name,
-        'Cumulative EOR Cycles w/o Balancing Flag' as adoption_metric_name,
+        'Monthly EOR Cycles w/o Balancing Flag' as adoption_metric_name,
         'prm' as feature_users,
-        'GTM-42388' as gtm_epic,
+        'GTM-40960' as gtm_epic,
         'GTM-42388' as gtm_data_task
-    from cum_flag_cycles as fc
-        left join cum_cycles as c on fc.date = c.date
+    from dim_date as d
+        left join agg_flag_cycles as f
+            on d.date = f.cycle_start_month
+        left join active_cycles as c
+            on d.date = c.cycle_start_month
 ),
-
 
 
 /* UNION ALL FEATURES
