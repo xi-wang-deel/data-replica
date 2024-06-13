@@ -47,7 +47,7 @@ view: +fact_gp_integration_metrics {
 
   measure: total_gp_integration_revenue {
     type: sum
-    description: "total gp related revenue streams in an organizational level if org is using integrations to sync gp resource"
+    description: "total GP revenue from an organization that activated a GP integration"
     filters: [has_gp_integration_activated: "yes"]
     sql: ${revenue_usd} ;;
     value_format_name: currency_value_format
