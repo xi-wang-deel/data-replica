@@ -88,6 +88,20 @@ view: +fact_gp_integration_metrics {
     sql: ${organization_id} ;;
   }
 
+  measure: gp_integration_gmv_per_org {
+    type: number
+    description: "gp related gmv if org is using integrations to sync gp resource per organization"
+    sql: ${total_gp_integration_gmv}/${count_organization} ;;
+    value_format_name: percent_1
+  }
+
+  measure: gp_integration_revenue_per_org {
+    type: number
+    description: "gp related revenue streams if org is using integrations to sync gp resource per organization"
+    sql: ${total_gp_integration_revenue}/${count_organization} ;;
+    value_format_name: percent_1
+  }
+
 
 #}
 
