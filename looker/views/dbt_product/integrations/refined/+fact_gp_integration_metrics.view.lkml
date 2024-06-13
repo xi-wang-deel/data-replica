@@ -56,13 +56,13 @@ view: +fact_gp_integration_metrics {
   measure: perc_gp_integration_revenue {
     type: number
     description: "% of total GP related revenue from the organizations that activated a GP integration"
-    sql: ${revenue_usd}/${total_gp_integration_revenue} ;;
+    sql: iff(${total_gp_integration_revenue}>0,${revenue_usd}/${total_gp_integration_revenue},NULL) ;;
     value_format_name: percent_1
   }
 
   measure: total_gp_gmv {
     type: sum
-    description: "total gp related gmv in an organizational level"
+    description: "total gp related gmv of the month for the organization"
     sql: ${gmv_usd} ;;
     value_format_name: currency_value_format
   }
@@ -75,10 +75,10 @@ view: +fact_gp_integration_metrics {
     value_format_name: currency_value_format
   }
 
-  measure: perc_gp_integration_revenue {
+  measure: perc_gp_integration_gmv {
     type: number
     description: "% of total GP GMV from the organizations that activated a GP integration"
-    sql: ${revenue_usd}/${total_gp_integration_revenue} ;;
+    sql: iff(${total_gp_gmv}>0, ${total_gp_integration_gmv}/${total_gp_gmv},NULL) ;;
     value_format_name: percent_1
   }
 
@@ -91,14 +91,14 @@ view: +fact_gp_integration_metrics {
   measure: gp_integration_gmv_per_org {
     type: number
     description: "GP GMV per organization from the organizations that activated a GP integration"
-    sql: ${total_gp_integration_gmv}/${count_organization} ;;
+    sql: iff(${count_organization}>0,${total_gp_integration_gmv}/${count_organization},NULL) ;;
     value_format_name: percent_1
   }
 
   measure: gp_integration_revenue_per_org {
     type: number
     description: "GP revenue per organization from the organizations that activated a GP integration"
-    sql: ${total_gp_integration_revenue}/${count_organization} ;;
+    sql: iff(${count_organization}>0,${total_gp_integration_revenue}/${count_organization},NULL) ;;
     value_format_name: percent_1
   }
 
