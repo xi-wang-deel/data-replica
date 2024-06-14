@@ -34,7 +34,7 @@ bing_paid_keyword_data as (
     from bing_daily_performance as bdp
         left join bing_keyword_history as bkh
             on
-                bkh.keyword_id = bdp.keyword_id
+                bdp.keyword_id = bkh.keyword_id
                 and bkh.rank_descending = 1
     {{ dbt_utils.group_by(n=5) }}
 ),
@@ -76,8 +76,8 @@ final as (
         kdc.cost,
         kdc.num_impressions,
         kdc.num_clicks
-    from keyword_data_complete kdc
-        left join keyword_product_category_mapping kpcm
+    from keyword_data_complete as kdc
+        left join keyword_product_category_mapping as kpcm
             on kdc.keyword = kpcm.keyword
 )
 
