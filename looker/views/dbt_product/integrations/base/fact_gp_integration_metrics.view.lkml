@@ -49,8 +49,16 @@ view: fact_gp_integration_metrics {
     description: "The id of each organization in the Deel platform"
   }
 
-  dimension: activity_month {
-    type: date
+  dimension_group: activity_month {
+    type: time
+    timeframes: [
+        raw,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
     sql: ${TABLE}.activity_month ;;
     description: "The month of activity."
   }
