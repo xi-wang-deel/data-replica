@@ -49,7 +49,7 @@ view: fact_gp_integration_metrics {
     description: "The id of each organization in the Deel platform"
   }
 
-  dimension_group: activity_month {
+  dimension_group: activity {
     type: time
     timeframes: [
         raw,
