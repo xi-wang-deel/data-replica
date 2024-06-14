@@ -272,4 +272,214 @@ view: contract_personal_information {
     sql: ${TABLE}.bank_info_updated_at ;;
   }
 
+  dimension: employee_personal_id {
+    type: string
+    sql: ${TABLE}.employee_personal_id ;;
+    description: "Personal identification number of the employee"
+  }
+
+  dimension: employee_email {
+    type: string
+    sql: ${TABLE}.employee_email ;;
+    description: "Email of the employee"
+  }
+
+  dimension: employee_address {
+    type: string
+    sql: ${TABLE}.employee_address ;;
+    description: "Address of the employee"
+  }
+
+  dimension: sow_eor_employee_signature {
+    type: string
+    sql: ${TABLE}.sow_eor_employee_signature ;;
+    description: "EOR employee signature on the SOW"
+  }
+
+  dimension: sow_client_signature {
+    type: string
+    sql: ${TABLE}.sow_client_signature ;;
+    description: "Client signature on the SOW"
+  }
+
+  dimension: sow_actioner_email {
+    type: string
+    sql: ${TABLE}.sow_actioner_email ;;
+    description: "Email address of the actioner on the SOW"
+  }
+
+  dimension: sow_eor_client_signature {
+    type: string
+    sql: ${TABLE}.sow_eor_client_signature ;;
+    description: "EOR client signature on the SOW"
+  }
+
+  dimension: sow_requester_name {
+    type: string
+    sql: ${TABLE}.sow_requester_name ;;
+    description: "Name of the requester on the SOW"
+  }
+
+  dimension: sow_requester_email {
+    type: string
+    sql: ${TABLE}.sow_requester_email ;;
+    description: "Email address of the requester on the SOW"
+  }
+
+  dimension: i9_sections_1_apartment {
+    type: string
+    sql: ${TABLE}.i9_sections_1_apartment ;;
+    description: "Apartment number of an employee."
+  }
+
+  dimension: i9_sections_1_dob {
+    type: date
+    sql: ${TABLE}.i9_sections_1_dob ;;
+    description: "Date of birth of an employee."
+  }
+
+  dimension: i9_sections_1_street {
+    type: string
+    sql: ${TABLE}.i9_sections_1_street ;;
+    description: "Street of an employee."
+  }
+
+  dimension: i9_sections_1_preparer_or_translator_last_name {
+    type: string
+    sql: ${TABLE}.i9_sections_1_preparer_or_translator_last_name ;;
+    description: "Last name of a preparer or a translator."
+  }
+
+  dimension: i9_sections_1_preparer_or_translator_first_name {
+    type: string
+    sql: ${TABLE}.i9_sections_1_preparer_or_translator_first_name ;;
+    description: "First name of a preparer or a translator."
+  }
+
+  dimension: i9_sections_1_passport_number {
+    type: string
+    sql: ${TABLE}.i9_sections_1_passport_number ;;
+    description: "Passport number of an employee."
+  }
+
+  dimension: i9_sections_1_middle_name {
+    type: string
+    sql: ${TABLE}.i9_sections_1_middle_name ;;
+    description: "Middle name (first letter) of an employee."
+  }
+
+  dimension: i9_sections_1_first_name {
+    type: string
+    sql: ${TABLE}.i9_sections_1_first_name ;;
+    description: "First name of an employee."
+  }
+
+  dimension: i9_sections_1_last_name {
+    type: string
+    sql: ${TABLE}.i9_sections_1_last_name ;;
+    description: "Last name of an employee."
+  }
+
+  dimension: i9_sections_1_other_last_name {
+    type: string
+    sql: ${TABLE}.i9_sections_1_other_last_name ;;
+    description: "Other last name of an employee."
+  }
+
+  dimension: i9_sections_1_email {
+    type: string
+    sql: ${TABLE}.i9_sections_1_email ;;
+    description: "Email of an employee."
+  }
+
+  dimension: i9_sections_1_signature {
+    type: string
+    sql: ${TABLE}.i9_sections_1_signature ;;
+    description: "Signature of an employee."
+  }
+
+  dimension: i9_sections_1_preparer_or_translator_address {
+    type: string
+    sql: ${TABLE}.i9_sections_1_preparer_or_translator_address ;;
+    description: "Address c"
+  }
+
+  dimension: i9_sections_1_arn_uscis_number {
+    type: string
+    sql: ${TABLE}.i9_sections_1_arn_uscis_number ;;
+    description: "Alien Registration Number - USCIS"
+  }
+
+  dimension: i9_sections_1_us_ssn {
+    type: string
+    sql: ${TABLE}.i9_sections_1_us_ssn ;;
+    description: "Social security number (US)."
+  }
+
+  dimension: i9_sections_1_phone {
+    type: string
+    sql: ${TABLE}.i9_sections_1_phone ;;
+    description: "Phone number of an employee."
+  }
+
+  dimension: i9_sections_1_i94_number {
+    type: string
+    sql: ${TABLE}.i9_sections_1_i94_number ;;
+    description: "I94 number (US)."
+  }
+
+  dimension: i9_sections_1_preparer_or_translator_zip {
+    type: string
+    sql: ${TABLE}.i9_sections_1_preparer_or_translator_zip ;;
+    description: "ZIP of a preparer or a translator."
+  }
+
+  dimension: i9_sections_2_representative_first_name {
+    type: string
+    sql: ${TABLE}.i9_sections_2_representative_first_name ;;
+    description: "First name of representative on I9 section 2"
+  }
+
+  dimension: i9_sections_2_representative_last_name {
+    type: string
+    sql: ${TABLE}.i9_sections_2_representative_last_name ;;
+    description: "Last name of representative on I9 section 2"
+  }
+
+  dimension: i9_sections_2_employee_first_name {
+    type: string
+    sql: ${TABLE}.i9_sections_2_employee_first_name ;;
+    description: "First name of employee linked to I9 section 2"
+  }
+
+  dimension: i9_sections_2_employee_middle_name {
+    type: string
+    sql: ${TABLE}.i9_sections_2_employee_middle_name ;;
+    description: "Middle name of employee linked to I9 section 2"
+  }
+
+  dimension: i9_sections_2_employee_last_name {
+    type: string
+    sql: ${TABLE}.i9_sections_2_employee_last_name ;;
+    description: "Last name of employee linked to I9 section 2"
+  }
+
+  dimension: i9_sections_2_representative_zip {
+    type: string
+    sql: ${TABLE}.i9_sections_2_representative_zip ;;
+    description: "ZIP code of representative on I9 section 2"
+  }
+
+  dimension: onboarding_invited_employee_email {
+    type: string
+    sql: ${TABLE}.onboarding_invited_employee_email ;;
+    description: "Employee email when invited"
+  }
+
+  dimension: onboarding_cancellation_actioner_email {
+    type: string
+    sql: ${TABLE}.onboarding_cancellation_actioner_email ;;
+    description: "Actioner email of onboarding cancellation"
+  }
+
 }
