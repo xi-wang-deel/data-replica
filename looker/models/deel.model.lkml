@@ -1758,6 +1758,10 @@ explore: ba_benefit_enrollment_history {
   }
 }
 
+explore: contract_requirements {
+  label: "Contract Requirements"
+  view_label: "» Contract Requirements"
+}
 
 explore: hris_and_gp_contract_amendments {
   view_label: "» HRIS and GP Contract Amendments"
