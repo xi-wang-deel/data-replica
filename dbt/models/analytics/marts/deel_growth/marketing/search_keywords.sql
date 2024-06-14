@@ -33,7 +33,8 @@ bing_costs as (
     from
         {{ ref('stg_paid_platforms__bing_keyword_performance_daily_report') }} as daily
         left join {{ ref('stg_paid_platforms__bing_keyword_history') }} as history
-            on daily.keyword_id = history.keyword_id
+            on
+                daily.keyword_id = history.keyword_id
                 and history.rank_descending = 1
     group by 1, 2
 ),
