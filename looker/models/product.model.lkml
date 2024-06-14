@@ -282,6 +282,21 @@ explore: fact_org_integration_lifecycle_events {
 
 }
 
+explore: fact_gp_integration_metrics {
+  label: "GP Integration Metrics"
+  group_label: "Connectivity - Integrations"
+  description: "This table returns monthly GP integration revenue and GMV metrics for each organization.Note that this model includes only organizations with an active contract during the month and their associated revenue, hence, it doesn't include the entire revenue of GP."
+
+  from: fact_gp_integration_metrics
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_gp_integration_metrics.organization_id};;
+  }
+
+}
+
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
   join: dim_profile {

@@ -122,6 +122,12 @@ view: fact_connectivity_org_monthly_activity {
     sql: ${TABLE}.api_gmv_usd ;;
     description: "The total transaction value handled by Deel API in USD."
   }
+
+  dimension: gp_integration_gmv_usd {
+    type: number
+    sql: ${TABLE}.gp_integration_gmv_usd ;;
+    description: "Total amount of GMV from the organizations activated a GP integration."
+  }
 #}
 
 ##################
