@@ -8,7 +8,7 @@ import subprocess
 import random
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
-from airflow.models import Variable
+# from airflow.models import Variable
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
@@ -18,12 +18,14 @@ log = logging.getLogger(__name__)
 
 def is_prod() -> bool:
     """
-    Check if the environment variable 'is_prod' is set to 'true'.
+    Check if the environment variable 'IS_PROD_AIRFLOW' is set to 'true' from
+    the Airflow plugin.
 
     Returns:
         bool: True if 'is_prod' is set to 'true', False otherwise.
     """
-    return Variable.get("is_prod", "false") == "true"
+    return os.getenv("IS_PROD_AIRFLOW", "false") == "true"
+    # return Variable.get("is_prod", "false") == "true"
 
 
 def make_request(
@@ -33,7 +35,7 @@ def make_request(
     req_timeout=60,
     request_type: str = "GET",
     data: str = None,
-    **kwargs
+    **kwargs,
 ) -> requests.models.Response:
     """Helper function for HTTP requests"""
     session = requests.Session()

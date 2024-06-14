@@ -10,6 +10,7 @@ from airflow.utils.dates import days_ago
 from airflow.utils.task_group import TaskGroup
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 OWNER = "Bilal"
@@ -33,7 +34,7 @@ with DAG(
     default_args=default_args,
     max_active_runs=1,
     catchup=False,
-    schedule_interval="@daily",
+    schedule_interval="@daily" if is_prod() else None,
     concurrency=2,
 ) as dag:
     create_schema = SnowflakeOperator(
