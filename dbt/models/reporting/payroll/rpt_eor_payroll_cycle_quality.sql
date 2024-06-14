@@ -192,15 +192,16 @@ final as (
         *,
         case
             when expected_pay_date is null then 'missing_calendar'
+            when was_payment_ontime = false then 'bad'
             when
                 was_payslip_ontime = true
                 and was_payslips_reuploaded = false
+                and was_payment_ontime = true
                 --    and has_single_g2n_upload = true
                 -- and has_qa_flags = false -- they all have qa flag
                 -- and has_corrected_payroll_packages = false
                 --    and was_payment_ontime = true
                 then 'perfect'
-            when was_payment_ontime = false then 'bad'
             else 'good'
         end as cycle_quality
     from payroll_cycles
