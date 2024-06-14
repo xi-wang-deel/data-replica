@@ -14,7 +14,7 @@ load_dotenv()
 
 
 def aws_secret(secret_id: str) -> str:
-    """Returns a secret string from AWS"""
+    """Please use `Secrets.get_secret()` method from this file instead"""
     if Variable.get("is_prod", "false") != "true":
         return os.getenv(secret_id)
 
@@ -34,6 +34,84 @@ def aws_secret(secret_id: str) -> str:
 
     secrets = json.loads(secret_response["SecretString"])
     return secrets[secret_id]
+
+
+class Secrets:
+    """
+    Operations on AWS secrets
+    """
+    secret_name = "data/prod/doppler"
+
+    @classmethod
+    def get_secret_name(cls) -> str:
+        """
+        get the secrets name
+        """
+        return cls.secret_name
+
+    @classmethod
+    def set_secret_name(cls, secret_name: str):
+        """
+        set the secrets name to work with
+        """
+        cls.secret_name = secret_name
+
+    @staticmethod
+    def create_client():
+        """
+        creates am AWS secret manager client
+        """
+        hook = None
+        client = None
+        if Variable.get("is_old_airflow", "false") != "true":
+            hook = AwsBaseHook(client_type="secretsmanager", region_name="eu-west-1")
+            client = hook.get_client_type()
+        else:
+            hook = AwsBaseHook(client_type="secretsmanager")
+            client = hook.get_client_type("secretsmanager", region_name="eu-west-1")
+
+        return client
+
+    @staticmethod
+    def __get_all_secrets() -> dict:
+        """
+        Gets all secrets stored in our AWS secret manager
+        """
+        client = Secrets.create_client()
+        secret_response = client.get_secret_value(SecretId=Secrets.get_secret_name())
+
+        if "SecretString" not in secret_response:
+            raise Exception(f"Oops.. SecretString not found!\nResponse: {secret_response}")
+
+        secrets = json.loads(secret_response["SecretString"])
+        return secrets
+
+    @staticmethod
+    def get_secret(secret_id: str) -> str:
+        """
+        Gets the secret value using the secret ID/key
+        """
+        if Variable.get("is_prod", "false") != "true":
+            return os.getenv(secret_id)
+        secrets = Secrets.__get_all_secrets()
+        secret = secrets[secret_id]
+
+        return secret
+
+    @staticmethod
+    def create_or_update_secret(secret_id: str, new_value):
+        """
+        creates a new secret with the secret_id as they key and new_value. If key already exists overwrites with the
+        new value. Returns the new value for the secret.
+        """
+        client = Secrets.create_client()
+        secrets = Secrets.__get_all_secrets()
+        secrets[secret_id] = new_value
+        client.update_secret(
+            SecretId=Secrets.get_secret_name(),
+            SecretString=json.dumps(secrets)
+        )
+        return Secrets.get_secret(secret_id=secret_id)
 
 
 class S3Interface(S3Hook):
