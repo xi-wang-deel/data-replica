@@ -4683,11 +4683,126 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}."INVITATION_SENT_AT" ;;
+  }
+
+  dimension_group: step_additional_details_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_additional_details was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_ADDITIONAL_DETAILS_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_bank_details_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_bank_details was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_BANK_DETAILS_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_compliance_docs_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_compliance_docs was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_COMPLIANCE_DOCS_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_deposit_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_deposit was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_DEPOSIT_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_sexual_harassment_training_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_sexual_harassment was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_SEXUAL_HARASSMENT_TRAINING_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_sign_contract_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_sign_contract was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_SIGN_CONTRACT_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_sign_up_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_sign_up was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_SIGN_UP_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_signing_bonus_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_signing_bonus was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_SIGNING_BONUS_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_verify_your_identity_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_verify_your_identity was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_VERIFY_YOUR_IDENTITY_COMPLETED_AT" ;;
   }
 
 #}
