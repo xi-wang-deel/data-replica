@@ -10,7 +10,12 @@ with bing_daily_performance as (
 ),
 
 bing_keyword_history as (
-    select * from {{ ref('stg_paid_platforms__bing_keyword_history') }}
+    select
+        id as keyword_id,
+        name as keyword,
+        modified_time,
+        rank() over (partition by keyword_id order by modified_time desc) as rank_descending
+    from {{ ref('stg_paid_platforms__bing_keyword_history') }}
 ),
 
 google_keyword_data as (
@@ -27,7 +32,7 @@ bing_paid_keyword_data as (
         'paid-search' as utm_medium,
         'bing' as utm_source,
         bdp.campaign_id,
-        bing_keyword_history.keyword,
+        bkh.keyword,
         sum(bdp.cost) as cost,
         sum(bdp.num_impressions) as num_impressions,
         sum(bdp.num_clicks) as num_clicks

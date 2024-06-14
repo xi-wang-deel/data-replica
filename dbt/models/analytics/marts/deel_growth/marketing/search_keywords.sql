@@ -5,37 +5,62 @@
     tags = ["daily"]
 ) }}
 
-with base as (
+with google_keyword_page_report as (
+    select * from {{ source('google_search_console', 'keyword_page_report') }}
+),
+
+dim_country as (
+    select * from {{ ref('dim_country') }}
+),
+
+bing_daily_performance as (
+    select * from {{ ref('stg_paid_platforms__bing_keyword_performance_daily_report') }}
+),
+
+bing_keyword_history as (
     select
-        search_console.date,
-        country.name as country,
-        lower(search_console.device) as device,
-        search_console.position,
-        search_console.keyword,
-        case when search_console.keyword ilike '%deel%' then 'deel' else 'other' end as keyword_group,
-        split_part(search_console.page, 'deel.com/', 2) as page,
-        sum(search_console.impressions) as impressions,
-        sum(search_console.clicks) as clicks,
+        id as keyword_id,
+        name as keyword,
+        modified_time,
+        rank() over (partition by keyword_id order by modified_time desc) as rank_descending
+    from {{ ref('stg_paid_platforms__bing_keyword_history') }}
+),
+
+google_keyword_view as (
+    select * from {{ ref('stg_paid_platforms__google_keyword_view') }}
+),
+
+base as (
+    select
+        gkpr.date,
+        c.name as country,
+        lower(gkpr.device) as device,
+        gkpr.position,
+        gkpr.keyword,
+        case when gkpr.keyword ilike '%deel%' then 'deel' else 'other' end as keyword_group,
+        split_part(gkpr.page, 'deel.com/', 2) as page,
+        sum(gkpr.impressions) as impressions,
+        sum(gkpr.clicks) as clicks,
         null as google_cost,
         null as bing_cost
     from
-        {{ source('google_search_console', 'keyword_page_report') }} as search_console
-        left join {{ ref('dim_country') }} as country
-            on search_console.country = lower(country.alpha_3)
+        google_keyword_page_report as gkpr
+        left join dim_country as c
+            on gkpr.country = lower(c.alpha_3)
     {{ dbt_utils.group_by(7) }}
 ),
 
 bing_costs as (
     select
-        daily.traffic_date,
-        history.keyword,
-        sum(daily.cost) as cost
+        bdp.traffic_date,
+        bkh.keyword,
+        sum(bdp.cost) as cost
     from
-        {{ ref('stg_paid_platforms__bing_keyword_performance_daily_report') }} as daily
-        left join {{ ref('stg_paid_platforms__bing_keyword_history') }} as history
+        bing_daily_performance as bdp
+        left join bing_keyword_history as bkh
             on
-                daily.keyword_id = history.keyword_id
-                and history.rank_descending = 1
+                bdp.keyword_id = bkh.keyword_id
+                and bkh.rank_descending = 1
     group by 1, 2
 ),
 
@@ -44,7 +69,7 @@ google_costs as (
         traffic_date,
         keyword,
         sum(cost) as cost
-    from {{ ref('stg_paid_platforms__google_keyword_view') }}
+    from google_keyword_view
     group by 1, 2
 ),
 
