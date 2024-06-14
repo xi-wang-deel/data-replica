@@ -6,14 +6,14 @@
     tags = ['daily']
 ) }}
 
-with date_base as ( -- import month values for date spine
-    select distinct date_trunc(month, date) as date
-    from {{ ref('dim_date') }}
-    where date <= current_date()
-),
+{% set opportunity_types = [('New Business', 'new_business'), ('Upsell', 'upsell'),
+    ('Cross-Sell', 'cross_sell')] %}
+
+{% set horsemen = ['Marketing', 'AE', 'SDR', 'Partner'] %}
 
 -- Import GTM int/stg tables
-accounts as (
+
+with accounts as (
     select * from {{ ref('base_salesforce_deel__accounts') }}
 ),
 
@@ -41,55 +41,78 @@ accounts_enhanced as ( -- Pick out country + segment for accounts so dim country
             on a.account_owner_id = su.user_id
 ),
 
-line_items_sq as ( -- Extract sales qualified opportunity metrics, by SQO date
+final as ( -- Extract opportunity metrics by sales qualified date
     select
-        {{ dbt_utils.generate_surrogate_key(['ae.region', 'ae.sub_region', 'ae.segment', 'li.business_unit',
-            'li.primary_product_code']) }} as no_date_key,
-        date_trunc('month', o.sales_qualified_date) as sales_qualified_month,
+        date_trunc('month', o.sales_qualified_date) as reporting_month,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'ae.region', 'ae.sub_region', 'ae.segment',
+            'li.business_unit', 'li.primary_product_code']) }} as unique_key,
         ae.region,
         ae.sub_region,
         ae.segment,
         li.business_unit,
         li.primary_product_code,
         count(distinct li.opportunity_id) as opportunities_sales_qualified,
-        count(
-            distinct case when li.product_opportunity_type = 'New Business' then li.opportunity_id
-            end
-        ) as opportunities_new_business_sales_qualified,
-        count(
-            distinct case when li.product_opportunity_type = 'Upsell' then li.opportunity_id
-            end
-        ) as opportunities_upsell_sales_qualified,
-        count(
-            distinct case when li.product_opportunity_type = 'Cross-Sell' then li.opportunity_id
-            end
-        ) as opportunities_cross_sell_sales_qualified,
+        sum(li.expected_mrr) as expected_mrr_sales_qualified,
 
-        count(
-            distinct case when o.qualifying_horseman = 'Marketing' then li.opportunity_id
-            end
-        ) as opportunities_marketing_sales_qualified,
-        count(
-            distinct case when o.qualifying_horseman = 'AE' then li.opportunity_id
-            end
-        ) as opportunities_ae_sales_qualified,
-        count(
-            distinct case when o.qualifying_horseman = 'SDR' then li.opportunity_id
-            end
-        ) as opportunities_sdr_sales_qualified,
-        count(
-            distinct case when o.qualifying_horseman = 'Partner' then li.opportunity_id
-            end
-        ) as opportunities_partner_sales_qualified,
+        -- Loop through opportunity types and set # opps/ expected MRR values, e.g. opportunities_new_business_sales_qualified
+        {% for opportunity_type in opportunity_types %}
+            count(
+                distinct
+                case
+                    when li.product_opportunity_type = '{{ opportunity_type.0 }}'
+                        then li.opportunity_id
+                end
+            ) as opportunities_{{ opportunity_type.1 }}_sales_qualified,
+            sum(
+                case
+                    when li.product_opportunity_type = '{{ opportunity_type.0 }}'
+                        then li.expected_mrr
+                end
+            ) as expected_mrr_{{ opportunity_type.1 }}_sales_qualified,
+        {% endfor %}
 
-        sum(li.expected_mrr) as mrr_sales_qualified,
-        sum(case when li.product_opportunity_type = 'New Business' then li.expected_mrr end) as mrr_new_business_sales_qualified,
-        sum(case when li.product_opportunity_type = 'Upsell' then li.expected_mrr end) as mrr_upsell_sales_qualified,
-        sum(case when li.product_opportunity_type = 'Cross-Sell' then li.expected_mrr end) as mrr_cross_sell_sales_qualified,
-        sum(case when o.qualifying_horseman = 'Marketing' then li.expected_mrr end) as mrr_marketing_sales_qualified,
-        sum(case when o.qualifying_horseman = 'AE' then li.expected_mrr end) as mrr_ae_sales_qualified,
-        sum(case when o.qualifying_horseman = 'SDR' then li.expected_mrr end) as mrr_sdr_sales_qualified,
-        sum(case when o.qualifying_horseman = 'Partner' then li.expected_mrr end) as mrr_partner_sales_qualified
+        -- Loop through horsemen and set # opps/ expected MRR values, e.g. opportunities_marketing_sales_qualified
+        {% for horseman in horsemen %}
+            count(
+                distinct
+                case
+                    when o.qualifying_horseman = '{{ horseman }}'
+                        then li.opportunity_id
+                end
+            ) as opportunities_{{ horseman|lower }}_sales_qualified,
+            sum(case when li.product_opportunity_type = '{{ horseman }}' then li.expected_mrr end
+            ) as expected_mrr_{{ horseman|lower }}_sales_qualified,
+        {% endfor %}
+
+        -- Loop through opportunity_type / horsemen and set # opps/ expected MRR values, e.g. opportunities_upsell_marketing_sales_qualified
+        {% for opportunity_type in opportunity_types %}
+            {% for horseman in horsemen %}
+                count(
+                    distinct
+                    case
+                        when
+                            li.product_opportunity_type = '{{ opportunity_type.0 }}'
+                            and o.qualifying_horseman = '{{ horseman }}'
+                            then li.opportunity_id
+                    end
+                ) as opportunities_{{ opportunity_type.1 }}_{{ horseman|lower }}_sales_qualified,
+                sum(
+                    case
+                        when
+                            li.product_opportunity_type = '{{ opportunity_type.0 }}'
+                            and o.qualifying_horseman = '{{ horseman }}'
+                            then li.expected_mrr
+                    end
+                ) as expected_mrr_{{ opportunity_type.1 }}_{{ horseman|lower }}_sales_qualified
+                {% if not loop.last %}
+                    ,
+                {% endif %}
+            {% endfor %}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
+
     from
         line_items as li
         inner join opportunities as o
@@ -98,68 +121,6 @@ line_items_sq as ( -- Extract sales qualified opportunity metrics, by SQO date
             on o.account_id = ae.account_id
     where o.sales_qualified_date is not null and o.account_id is not null
     group by all
-),
-
-account_conversion_ranges as ( -- get start and end date per account - used in date spine. Note: we have to add an extra union
-    -- to include rollup rows in the final query
-    select
-        region,
-        sub_region,
-        segment,
-        business_unit,
-        primary_product_code,
-        no_date_key,
-        min(sales_qualified_month) as start_date,
-        max(sales_qualified_month) as end_date
-    from line_items_sq
-    group by all
-),
-
-account_conversion_date_spine as ( -- create spine using start and end dates for each account + product
-    select
-        d.date,
-        acr.region,
-        acr.sub_region,
-        acr.segment,
-        acr.business_unit,
-        acr.primary_product_code,
-        acr.no_date_key
-    from
-        date_base as d
-        inner join account_conversion_ranges as acr
-            on d.date::date between acr.start_date::date and acr.end_date::date
-),
-
-
-final as ( -- Combine MQA and SQO metrics, and add on region + sub_region + segment based on account. Add default values for all dimension
-    select
-        {{ dbt_utils.generate_surrogate_key(['acds.date', 'acds.region', 'acds.sub_region',
-            'acds.segment', 'acds.business_unit', 'acds.primary_product_code']) }} as unique_key,
-        acds.date as reporting_month,
-        acds.region,
-        acds.sub_region,
-        acds.segment,
-        acds.business_unit,
-        acds.primary_product_code,
-        lisq.opportunities_sales_qualified,
-        lisq.opportunities_new_business_sales_qualified,
-        lisq.opportunities_upsell_sales_qualified,
-        lisq.opportunities_cross_sell_sales_qualified,
-        lisq.opportunities_marketing_sales_qualified,
-        lisq.opportunities_ae_sales_qualified,
-        lisq.opportunities_sdr_sales_qualified,
-        lisq.opportunities_partner_sales_qualified,
-        lisq.mrr_sales_qualified,
-        lisq.mrr_new_business_sales_qualified,
-        lisq.mrr_upsell_sales_qualified,
-        lisq.mrr_cross_sell_sales_qualified
-    from
-        account_conversion_date_spine as acds
-        left join line_items_sq as lisq
-            on
-                acds.no_date_key = lisq.no_date_key
-                and acds.date = lisq.sales_qualified_month
 )
 
-select *
-from final
+select * from final

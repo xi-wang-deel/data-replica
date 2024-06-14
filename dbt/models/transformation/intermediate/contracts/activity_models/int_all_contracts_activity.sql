@@ -36,16 +36,16 @@ employment_terms as (
 
 contract_activation_details as (
     select
-        ad.contract_oid,
-        ad.contract_id,
+        c.contract_oid,
+        c.contract_id,
         c.client_profile_id,
         c.client_legal_entity_id,
         c.worker_profile_id as contractor_profile_id,
         c.organization_id,
         c.business_unit,
         c.primary_product_code,
-        ad.contract_type_main,
-        ad.contract_type_group,
+        c.contract_type_main,
+        c.contract_type_group,
         c.is_shielded,
         c.is_termination_addressable,
         c.is_usp_embedded_contract,
@@ -59,13 +59,14 @@ contract_activation_details as (
         c.end_date,
         date(least_ignore_nulls(c.created_at, ad.activated_at)) as custom_start_date,
         date(greatest_ignore_nulls(c.termination_end_date, coalesce(ad.deactivated_at, current_date()))) as custom_end_date
-    from {{ ref('int_all_contracts_activation_dates') }} as ad
-        left join {{ ref('int_contracts') }} as c
-            on ad.contract_oid = c.contract_oid
+    from {{ ref('int_contracts') }} as c
+        left join {{ ref('int_all_contracts_activation_dates') }} as ad
+            on c.contract_oid = ad.contract_oid
         left join {{ ref('base_eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
         left join {{ ref('stg_deel_public_eor__eors') }} as eor
             on ec.eor_id = eor.eor_id
+    where c.contract_type_main is not null
 ),
 
 final as (

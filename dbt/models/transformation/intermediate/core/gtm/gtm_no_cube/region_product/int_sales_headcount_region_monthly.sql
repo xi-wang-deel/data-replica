@@ -1,10 +1,15 @@
---int_sales_headcount_monthly.sql
+--int_sales_headcount_monthly
 
 {{ config(
     materialized = 'table',
     schema = 'core',
     tags = ['daily']
 ) }}
+
+{% set opportunity_types = [('New Business', 'new_business'), ('Upsell', 'upsell'),
+    ('Cross-Sell', 'cross_sell')] %}
+
+{% set horsemen = ['Marketing', 'AE', 'SDR', 'Partner'] %}
 
 with users_daily as (
     select *

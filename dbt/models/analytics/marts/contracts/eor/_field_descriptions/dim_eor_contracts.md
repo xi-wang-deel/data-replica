@@ -1965,3 +1965,39 @@ Tags existing at the contract's organization-level
 {% docs dim_eor_contracts__all_tags %}
 All tags existing at either contract-level, profile-level, or organization-level
 {% enddocs %}
+
+{% docs dim_eor_contracts__step_additional_details_completed_at %}
+Timestamp when step_additional_details was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_bank_details_completed_at %}
+Timestamp when step_bank_details was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_compliance_docs_completed_at %}
+Timestamp when step_compliance_docs was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_deposit_completed_at %}
+Timestamp when step_deposit was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_sexual_harassment_training_completed_at %}
+Timestamp when step_sexual_harassment was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_sign_contract_completed_at %}
+Timestamp when step_sign_contract was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_sign_up_completed_at %}
+Timestamp when step_sign_up was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_signing_bonus_completed_at %}
+Timestamp when step_signing_bonus was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_verify_your_identity_completed_at %}
+Timestamp when step_verify_your_identity was completed.
+{% enddocs %}

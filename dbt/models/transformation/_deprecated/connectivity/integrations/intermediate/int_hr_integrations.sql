@@ -5,7 +5,8 @@
     materialized = 'table',
     unique_key = 'integration_id',
     schema = 'product',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 

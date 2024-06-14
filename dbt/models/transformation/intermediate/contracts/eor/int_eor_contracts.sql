@@ -149,18 +149,38 @@ contract_action_events as (
 
 pivoted_onboarding_steps as (
     select
-        eor_contract_id,
-        max(case when name = 'additional_details' then status end) as step_additional_details,
-        max(case when name = 'bank_details' then status end) as step_bank_details,
-        max(case when name = 'compliance_docs' then status end) as step_compliance_docs,
-        max(case when name = 'deposit' then status end) as step_deposit,
-        max(case when name = 'sexual_harassment_training' then status end) as step_sexual_harassment_training,
-        max(case when name = 'sign_contract' then status end) as step_sign_contract,
-        max(case when name = 'sign_up' then status end) as step_sign_up,
-        min(case when name = 'sign_up' and status = 'done' then created_at end) as step_signup_at,
-        max(case when name = 'signing_bonus' then status end) as step_signing_bonus,
-        max(case when name = 'verify_your_identity' then status end) as step_verify_your_identity
-    from {{ ref('stg_deel_public__employee_onboarding_steps') }}
+        eos.eor_contract_id,
+        max(case when eos.name = 'additional_details' then eos.status end) as step_additional_details,
+        max(case when eos.name = 'additional_details' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
+            as step_additional_details_completed_at,
+        max(case when eos.name = 'bank_details' then eos.status end) as step_bank_details,
+        max(case when eos.name = 'bank_details' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
+            as step_bank_details_completed_at,
+        max(case when eos.name = 'compliance_docs' then eos.status end) as step_compliance_docs,
+        max(case when eos.name = 'compliance_docs' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
+            as step_compliance_docs_completed_at,
+        max(case when eos.name = 'deposit' then eos.status end) as step_deposit,
+        max(case when eos.name = 'deposit' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end) as step_deposit_completed_at,
+        max(case when eos.name = 'sexual_harassment_training' then eos.status end) as step_sexual_harassment_training,
+        max(case when eos.name = 'sexual_harassment_training' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
+            as step_sexual_harassment_training_completed_at,
+        max(case when eos.name = 'sign_contract' then eos.status end) as step_sign_contract,
+        max(case when eos.name = 'sign_contract' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
+            as step_sign_contract_completed_at,
+        max(case when eos.name = 'sign_up' then eos.status end) as step_sign_up,
+        min(case when eos.name = 'sign_up' and eos.status = 'done' then eos.created_at end) as step_signup_at,
+        max(case when eos.name = 'sign_up' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end) as step_sign_up_completed_at,
+        max(case when eos.name = 'signing_bonus' then eos.status end) as step_signing_bonus,
+        max(case when eos.name = 'signing_bonus' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
+            as step_signing_bonus_completed_at,
+        max(case when eos.name = 'verify_your_identity' then eos.status end) as step_verify_your_identity,
+        max(case when eos.name = 'verify_your_identity' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
+            as step_verify_your_identity_completed_at
+    from {{ ref('stg_deel_public__employee_onboarding_steps') }} as eos
+        left join {{ ref('stg_deel_public__employee_onboarding_steps_statuses') }} as st
+            on
+                eos.employee_onboarding_step_id = st.employee_onboarding_step_id
+                and st.status = 'done'
     group by 1
 ),
 
@@ -610,6 +630,16 @@ final as (
         pos.step_signing_bonus,
         pos.step_verify_your_identity,
 
+        pos.step_additional_details_completed_at,
+        pos.step_bank_details_completed_at,
+        pos.step_compliance_docs_completed_at,
+        pos.step_deposit_completed_at,
+        pos.step_sexual_harassment_training_completed_at,
+        pos.step_sign_contract_completed_at,
+        pos.step_sign_up_completed_at,
+        pos.step_signing_bonus_completed_at,
+        pos.step_verify_your_identity_completed_at,
+
         -- Adjustment Requests
         iff(eoradj.adjustments_needing_approval > 0, true, false) as has_adjs_to_approve,
         iff(eoradj.has_fixed_adjustment_from_quote_flow > 0, true, false) as has_fixed_adjustment_from_quote_flow,
@@ -941,6 +971,15 @@ select
     step_sign_up,
     step_signing_bonus,
     step_verify_your_identity,
+    step_additional_details_completed_at,
+    step_bank_details_completed_at,
+    step_compliance_docs_completed_at,
+    step_deposit_completed_at,
+    step_sexual_harassment_training_completed_at,
+    step_sign_contract_completed_at,
+    step_sign_up_completed_at,
+    step_signing_bonus_completed_at,
+    step_verify_your_identity_completed_at,
     proof_of_work_status,
     severance_accrual_status,
     hiring_objective,

@@ -62,11 +62,11 @@ test_contract_add_on_base as (
 
 integrations_activity as (
     select
-        date_trunc('month', date) as activity_month,
+        date_trunc('month', activity_month) as activity_month,
         organization_id,
-        listagg(distinct type, ', ') as org_integration_types
-    from {{ ref('int_integrations_activity') }}
-    where is_month_last_day_or_now = true
+        listagg(distinct integration_name, ', ') as org_integration_types
+    from {{ ref('fact_integration_monthly_activity') }}
+    where is_active = true
     group by 1, 2
 ),
 
