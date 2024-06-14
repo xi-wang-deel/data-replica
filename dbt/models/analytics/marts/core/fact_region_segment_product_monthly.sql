@@ -77,17 +77,17 @@ final as (
         gtm.opportunities_sdr_sales_qualified,
         gtm.opportunities_partner_sales_qualified,
         gtm.opportunities_new_business_marketing_sales_qualified,
-        gtm.opportunities_upsell_marketing_sales_qualified,
-        gtm.opportunities_cross_sell_marketing_sales_qualified,
+        gtm.opportunities_upsell_marketing_sales_qualified + gtm.opportunities_cross_sell_marketing_sales_qualified
+            as opportunities_existing_business_marketing_sales_qualified,
         gtm.opportunities_new_business_ae_sales_qualified,
-        gtm.opportunities_upsell_ae_sales_qualified,
-        gtm.opportunities_cross_sell_ae_sales_qualified,
+        gtm.opportunities_upsell_ae_sales_qualified + gtm.opportunities_cross_sell_ae_sales_qualified
+            as opportunities_existing_business_ae_sales_qualified,
         gtm.opportunities_new_business_sdr_sales_qualified,
-        gtm.opportunities_upsell_sdr_sales_qualified,
-        gtm.opportunities_cross_sell_sdr_sales_qualified,
+        gtm.opportunities_upsell_sdr_sales_qualified + gtm.opportunities_cross_sell_sdr_sales_qualified
+            as opportunities_existing_business_sdr_sales_qualified,
         gtm.opportunities_new_business_partner_sales_qualified,
-        gtm.opportunities_upsell_partner_sales_qualified,
-        gtm.opportunities_cross_sell_partner_sales_qualified,
+        gtm.opportunities_upsell_partner_sales_qualified + gtm.opportunities_cross_sell_partner_sales_qualified
+            as opportunities_existing_business_partner_sales_qualified,
 
         -- Expected MRR Sales Qualified
         gtm.expected_mrr_sales_qualified,
@@ -99,39 +99,23 @@ final as (
         gtm.expected_mrr_sdr_sales_qualified,
         gtm.expected_mrr_partner_sales_qualified,
         gtm.expected_mrr_new_business_marketing_sales_qualified,
-        gtm.expected_mrr_upsell_marketing_sales_qualified,
-        gtm.expected_mrr_cross_sell_marketing_sales_qualified,
+        gtm.expected_mrr_upsell_marketing_sales_qualified + gtm.expected_mrr_cross_sell_marketing_sales_qualified
+            as expected_mrr_existing_business_marketing_sales_qualified,
         gtm.expected_mrr_new_business_ae_sales_qualified,
-        gtm.expected_mrr_upsell_ae_sales_qualified,
-        gtm.expected_mrr_cross_sell_ae_sales_qualified,
+        gtm.expected_mrr_upsell_ae_sales_qualified + gtm.expected_mrr_cross_sell_ae_sales_qualified
+            as expected_mrr_existing_business_ae_sales_qualified,
         gtm.expected_mrr_new_business_sdr_sales_qualified,
-        gtm.expected_mrr_upsell_sdr_sales_qualified,
-        gtm.expected_mrr_cross_sell_sdr_sales_qualified,
+        gtm.expected_mrr_upsell_sdr_sales_qualified + gtm.expected_mrr_cross_sell_sdr_sales_qualified
+            as expected_mrr_existing_business_sdr_sales_qualified,
         gtm.expected_mrr_new_business_partner_sales_qualified,
-        gtm.expected_mrr_upsell_partner_sales_qualified,
-        gtm.expected_mrr_cross_sell_partner_sales_qualified,
+        gtm.expected_mrr_upsell_partner_sales_qualified + gtm.expected_mrr_cross_sell_partner_sales_qualified
+            as expected_mrr_existing_business_partner_sales_qualified,
 
         -- Opportunities Closed
         gtm.opportunities_closed,
         gtm.opportunities_new_business_closed,
         gtm.opportunities_upsell_closed,
         gtm.opportunities_cross_sell_closed,
-        gtm.opportunities_marketing_closed,
-        gtm.opportunities_ae_closed,
-        gtm.opportunities_sdr_closed,
-        gtm.opportunities_partner_closed,
-        gtm.opportunities_new_business_marketing_closed,
-        gtm.opportunities_upsell_marketing_closed,
-        gtm.opportunities_cross_sell_marketing_closed,
-        gtm.opportunities_new_business_ae_closed,
-        gtm.opportunities_upsell_ae_closed,
-        gtm.opportunities_cross_sell_ae_closed,
-        gtm.opportunities_new_business_sdr_closed,
-        gtm.opportunities_upsell_sdr_closed,
-        gtm.opportunities_cross_sell_sdr_closed,
-        gtm.opportunities_new_business_partner_closed,
-        gtm.opportunities_upsell_partner_closed,
-        gtm.opportunities_cross_sell_partner_closed,
 
         -- Opportunities Closed Won
         gtm.opportunities_closed_won,
@@ -143,17 +127,17 @@ final as (
         gtm.opportunities_sdr_closed_won,
         gtm.opportunities_partner_closed_won,
         gtm.opportunities_new_business_marketing_closed_won,
-        gtm.opportunities_upsell_marketing_closed_won,
-        gtm.opportunities_cross_sell_marketing_closed_won,
+        gtm.opportunities_upsell_marketing_closed_won + gtm.opportunities_cross_sell_marketing_closed_won
+            as opportunities_existing_business_marketing_closed_won,
         gtm.opportunities_new_business_ae_closed_won,
-        gtm.opportunities_upsell_ae_closed_won,
-        gtm.opportunities_cross_sell_ae_closed_won,
+        gtm.opportunities_upsell_ae_closed_won + gtm.opportunities_cross_sell_ae_closed_won
+            as opportunities_existing_business_ae_closed_won,
         gtm.opportunities_new_business_sdr_closed_won,
-        gtm.opportunities_upsell_sdr_closed_won,
-        gtm.opportunities_cross_sell_sdr_closed_won,
+        gtm.opportunities_upsell_sdr_closed_won + gtm.opportunities_cross_sell_sdr_closed_won
+            as opportunities_existing_business_sdr_closed_won,
         gtm.opportunities_new_business_partner_closed_won,
-        gtm.opportunities_upsell_partner_closed_won,
-        gtm.opportunities_cross_sell_partner_closed_won,
+        gtm.opportunities_upsell_partner_closed_won + gtm.opportunities_cross_sell_partner_closed_won
+            as opportunities_existing_business_partner_closed_won,
 
         -- Expected MRR Closed Won
         gtm.expected_mrr_closed_won,
@@ -163,19 +147,18 @@ final as (
         gtm.expected_mrr_marketing_closed_won,
         gtm.expected_mrr_ae_closed_won,
         gtm.expected_mrr_sdr_closed_won,
-        gtm.expected_mrr_partner_closed_won,
         gtm.expected_mrr_new_business_marketing_closed_won,
-        gtm.expected_mrr_upsell_marketing_closed_won,
-        gtm.expected_mrr_cross_sell_marketing_closed_won,
+        gtm.expected_mrr_upsell_marketing_closed_won + gtm.expected_mrr_cross_sell_marketing_closed_won
+            as expected_mrr_existing_business_marketing_closed_won,
         gtm.expected_mrr_new_business_ae_closed_won,
-        gtm.expected_mrr_upsell_ae_closed_won,
-        gtm.expected_mrr_cross_sell_ae_closed_won,
+        gtm.expected_mrr_upsell_ae_closed_won + gtm.expected_mrr_cross_sell_ae_closed_won
+            as expected_mrr_existing_business_ae_closed_won,
         gtm.expected_mrr_new_business_sdr_closed_won,
-        gtm.expected_mrr_upsell_sdr_closed_won,
-        gtm.expected_mrr_cross_sell_sdr_closed_won,
+        gtm.expected_mrr_upsell_sdr_closed_won + gtm.expected_mrr_cross_sell_sdr_closed_won
+            as expected_mrr_existing_business_sdr_closed_won,
         gtm.expected_mrr_new_business_partner_closed_won,
-        gtm.expected_mrr_upsell_partner_closed_won,
-        gtm.expected_mrr_cross_sell_partner_closed_won,
+        gtm.expected_mrr_upsell_partner_closed_won + gtm.expected_mrr_cross_sell_partner_closed_won
+            as expected_mrr_existing_business_partner_closed_won,
 
         gtm.ae_active,
         gtm.gwc_active,
