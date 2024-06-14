@@ -342,7 +342,12 @@ explore: payroll_qa_flags {
     sql_on: ${dim_organization.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
-
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_qa_flags.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id}  ;;
+  }
 
   # # default to having internal deel eors excluded.
   # always_filter: {
