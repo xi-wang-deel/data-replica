@@ -111,6 +111,7 @@ view: dim_eor_contracts {
 
   dimension: employee_personal_id {
     type: string
+    hidden: yes
     sql: ${TABLE}.employee_personal_id ;;
     description: ""
   }
@@ -295,6 +296,7 @@ view: dim_eor_contracts {
 
   dimension: employee_email {
     type: string
+    hidden: yes
     sql:
       case
          when ${organization_id} = '3536' then sha2(${TABLE}.employee_email, 224)
@@ -306,6 +308,7 @@ view: dim_eor_contracts {
 
   dimension: employee_address {
     type: string
+    hidden: yes
     sql:
       case
          when ${organization_id} = '3536' then sha2(${TABLE}.employee_address, 224)
@@ -1655,12 +1658,14 @@ view: dim_eor_contracts {
 
   dimension: sow_eor_client_signature {
     type: string
+    hidden: yes
     sql: ${TABLE}.sow_eor_client_signature ;;
     description: ""
   }
 
   dimension: sow_eor_employee_signature {
     type: string
+    hidden: yes
     sql:
       case
         when ${organization_id} = '3536' then sha2(${TABLE}.sow_eor_employee_signature, 224)
@@ -1681,6 +1686,7 @@ view: dim_eor_contracts {
 
   dimension: sow_client_signature {
     type: string
+    hidden: yes
     sql: ${TABLE}.sow_client_signature ;;
     description: ""
   }
@@ -1699,18 +1705,21 @@ view: dim_eor_contracts {
 
   dimension: sow_actioner_email {
     type: string
+    hidden: yes
     sql: ${TABLE}.sow_actioner_email ;;
     description: ""
   }
 
   dimension: sow_requester_name {
     type: string
+    hidden: yes
     sql: ${TABLE}.sow_requester_name ;;
     description: ""
   }
 
   dimension: sow_requester_email {
     type: string
+    hidden: yes
     sql: ${TABLE}.sow_requester_email ;;
     description: ""
   }
@@ -2799,6 +2808,7 @@ view: dim_eor_contracts {
 
   dimension: onboarding_cancellation_actioner_email {
     type: string
+    hidden: yes
     sql: ${TABLE}.onboarding_cancellation_actioner_email ;;
     description: ""
   }
@@ -2823,6 +2833,7 @@ view: dim_eor_contracts {
 
   dimension: onboarding_invited_employee_email {
     type: string
+    hidden: yes
     sql: ${TABLE}.onboarding_invited_employee_email ;;
     description: ""
   }
