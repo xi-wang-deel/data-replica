@@ -2,14 +2,41 @@ import os
 import uuid
 import json
 import asyncio
+import time
 import aiohttp
-import logging
 from urllib.parse import urljoin
+import aiohttp.client_exceptions
 from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.airflow_utils import log
 from typing import List, Dict, Any
+
 
 API_KEY = aws_secret("CAL_COM_API_KEY")
 BASE_URL = "https://api.cal.com/v1/"
+
+
+def async_retry(retries=3, delay=3):
+    """Decorator for retrying async API calls"""
+
+    def decorator(func):
+
+        async def wrapper(*args, **kwargs):
+            attempts = 0
+            error = ""
+            while attempts < retries:
+                try:
+                    return await func(*args, **kwargs)
+                except aiohttp.client_exceptions.ClientResponseError as e:
+                    log.info(f"Retry Attempt {attempts + 1} FAILED!")
+                    log.error(f"STATUS: {e.status}, MESSAGE: {e.message}")
+                    error = e
+                    time.sleep(delay)
+                    attempts += 1
+            raise aiohttp.client_exceptions.ClientError(error.message)
+
+        return wrapper
+
+    return decorator
 
 
 class CalComAPI:
@@ -45,6 +72,15 @@ class CalComAPI:
         self.tasks = tasks
         self.local_file_path = local_file_path
 
+    @staticmethod
+    def append_page_to_response(response_json, page):
+        return [
+            {**row, "page": page}
+            for row in response_json.get("bookings")
+            if response_json.get("bookings")
+        ]
+
+    @async_retry(retries=3)
     async def fetch_page(
         self, session: aiohttp.ClientSession, page: int
     ) -> List[Dict[str, Any]]:
@@ -58,20 +94,15 @@ class CalComAPI:
         Returns:
             List[Dict[str, Any]]: A list of booking records for the specified page.
         """
-        logging.info(f"fetching page: {page}")
+        log.info(f"fetching page: {page}")
         params = {"apiKey": API_KEY, "take": self.take, "page": page}
         async with session.get(
-            self.url,
-            params=params,
+            self.url, params=params, raise_for_status=True
         ) as response:
             response.raise_for_status()
             res_json = await response.json()
-            res_json = [
-                {**row, "page": page}
-                for row in res_json.get("bookings")
-                if res_json.get("bookings")
-            ]
-            logging.info(f"Page {page} fetched: {len(res_json)}")
+            res_json = self.append_page_to_response(res_json, page)
+            log.info(f"Page {page} fetched: {len(res_json)} records.")
             return res_json
 
     async def fetch_all_data(self) -> List[Dict[str, Any]]:
@@ -115,7 +146,7 @@ class CalComAPI:
         filepath = os.path.join(self.local_file_path, file_name)
         with open(filepath, "w") as f:
             json.dump(data, f)
-        logging.info(f"File written to: {self.local_file_path}")
+        log.info(f"File written to: {self.local_file_path}")
         return filepath
 
     def extract(self) -> str:
@@ -125,8 +156,12 @@ class CalComAPI:
         Returns:
             str: The file path where the data was saved.
         """
-        logging.info("Extracting Data....")
+        log.info("Extracting Data....")
         data = asyncio.run(self.fetch_all_data())
         file_path = self.write_to_file(data)
-        logging.info(f"Fetched {len(data)} records.")
+        log.info(f"Fetched {len(data)} records.")
         return file_path
+
+
+if __name__ == "__main__":
+    cal = CalComAPI(tasks=5).extract()
