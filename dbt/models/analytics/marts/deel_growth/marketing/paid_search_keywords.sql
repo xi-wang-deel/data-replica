@@ -17,7 +17,8 @@ with bing_paid_keyword_data as (
         sum(bing_daily_keyword_performance.num_clicks) as num_clicks
     from {{ ref('stg_paid_platforms__bing_keyword_performance_daily_report') }} as bing_daily_keyword_performance
         left join {{ ref('stg_paid_platforms__bing_keyword_history') }} as bing_keyword_history
-            on bing_keyword_history.keyword_id = bing_keyword_history.keyword_id
+
+                on bing_keyword_history.keyword_id = bing_keyword_history.keyword_id
                 and bing_keyword_history.rank_descending = 1
     {{ dbt_utils.group_by(n=5) }}
 ),
@@ -33,7 +34,7 @@ google_paid_keyword_data as (
         sum(num_impressions) as num_impressions,
         sum(num_clicks) as num_clicks
     from {{ ref('stg_paid_platforms__google_keyword_view') }}
-        {{ dbt_utils.group_by(n=5) }}
+    {{ dbt_utils.group_by(n=5) }}
 ),
 
 keyword_data_complete as (
