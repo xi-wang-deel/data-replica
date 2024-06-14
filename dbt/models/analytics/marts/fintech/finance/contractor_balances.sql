@@ -70,9 +70,7 @@ transaction_history_with_cumulative_sums as (
         sum(
             amount_local_currency) over
         (partition by profile_id, transaction_currency order by created_at) as cumulative_sum_amount_local_currency,
-        sum(
-            amount_usd) over
-        (partition by profile_id, transaction_currency order by created_at) as cumulative_sum_amount_usd,
+        cumulative_sum_amount_local_currency * amount_usd / amount_local_currency as cumulative_sum_amount_usd,
 
         created_at
     from transaction_history

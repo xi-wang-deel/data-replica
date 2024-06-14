@@ -14,7 +14,9 @@ with
 base_balances as (
     select
         profile_id,
+        transaction_currency,
         cumulative_sum_amount_usd,
+        cumulative_sum_amount_local_currency,
         created_at,
         date_trunc('day', created_at) as created_date,
         is_eod_balance
@@ -26,6 +28,7 @@ base_balances as (
 base_profiles_min_max as (
     select
         profile_id,
+        transaction_currency,
         min(created_at) as min_date,
         max(created_at) as max_date
 
@@ -36,6 +39,7 @@ base_profiles_min_max as (
 base_profiles as (
     select
         base_profiles.profile_id,
+        base_profiles.transaction_currency,
         base_profiles.min_date as min_date,
         iff(base_balances.cumulative_sum_amount_usd = 0, base_profiles.max_date, current_date()) as max_date
 
@@ -43,6 +47,7 @@ base_profiles as (
         left join base_balances as base_balances
             on
                 base_profiles.profile_id = base_balances.profile_id
+                and base_profiles.transaction_currency = base_balances.transaction_currency
                 and base_profiles.max_date = base_balances.created_at
                 and base_balances.is_eod_balance = true
 ),
@@ -51,6 +56,7 @@ base_dates_profiles as (
     select
         dim_date.date,
         base_profiles.profile_id,
+        base_profiles.transaction_currency,
         base_profiles.min_date
 
     from {{ ref('dim_date') }} as dim_date
@@ -66,9 +72,18 @@ balances_eod_fix as (
         dd.date,
         last_day(dd.date) = dd.date as is_last_day_month,
         dd.profile_id,
+        dd.transaction_currency,
         base.cumulative_sum_amount_usd,
-        lag(base.cumulative_sum_amount_usd) ignore nulls over (partition by dd.profile_id order by dd.date asc) as lead_balance_eod_usd,
+        lag(base.cumulative_sum_amount_usd) ignore nulls
+            over (partition by dd.profile_id, dd.transaction_currency order by dd.date asc)
+            as lead_balance_eod_usd,
         coalesce(base.cumulative_sum_amount_usd, lead_balance_eod_usd) as balance_eod_usd,
+
+        base.cumulative_sum_amount_local_currency,
+        lag(base.cumulative_sum_amount_local_currency) ignore nulls
+            over (partition by dd.profile_id, dd.transaction_currency order by dd.date asc)
+            as lead_balance_eod_lc,
+        coalesce(base.cumulative_sum_amount_local_currency, lead_balance_eod_lc) as balance_eod_lc,
         dd.min_date
 
     from base_dates_profiles as dd
@@ -76,6 +91,7 @@ balances_eod_fix as (
             on
                 dd.date = base.created_date
                 and dd.profile_id = base.profile_id
+                and dd.transaction_currency = base.transaction_currency
                 and base.is_eod_balance = true
     qualify balance_eod_usd is not null
 ),
@@ -83,18 +99,20 @@ balances_eod_fix as (
 balances_eod_count_positive_days as (
     select
         profile_id,
+        transaction_currency,
         balance_eod_usd,
+        balance_eod_lc,
         date as balance_date,
         min_date,
-        lead(balance_eod_usd) over (partition by profile_id order by balance_date asc) as lead_balance,
-        lag(balance_eod_usd) over (partition by profile_id order by balance_date asc) as lag_balance,
 
+        lead(balance_eod_lc) over (partition by profile_id, transaction_currency order by balance_date asc) as lead_balance_lc,
+        lag(balance_eod_lc) over (partition by profile_id, transaction_currency order by balance_date asc) as lag_balance_lc,
         /*
         lag_balance <= 0 will capture if this is the first date the contractor had a positive balance
         */
         min_date::date = balance_date as is_initial_balance_date,
-        iff((lag_balance <= 0 or is_initial_balance_date) and balance_eod_usd > 0, balance_date, null) as positive_after_zero_date,
-        iff((lag_balance >= 0 or is_initial_balance_date) and balance_eod_usd < 0, balance_date, null) as negative_after_zero_date
+        iff((lag_balance_lc <= 0 or is_initial_balance_date) and balance_eod_lc > 0, balance_date, null) as positive_after_zero_date_lc,
+        iff((lag_balance_lc >= 0 or is_initial_balance_date) and balance_eod_lc < 0, balance_date, null) as negative_after_zero_date_lc
 
     from balances_eod_fix
 ),
@@ -112,6 +130,8 @@ base_final as (
         bc.balance_date,
         bc.profile_id,
         bc.balance_eod_usd,
+        bc.balance_eod_lc,
+        bc.transaction_currency,
         bw.last_initial_withdrawal_currency,
         {{ generate_admin_link('user', 'bc.profile_id') }} as admin_link_to_profile,
         last_day(bc.balance_date) = bc.balance_date as is_last_day_month,
@@ -119,18 +139,22 @@ base_final as (
         /*
         this will get the last date the contractor had a positive/negative balance
         */
-        lag(bc.positive_after_zero_date) ignore nulls over (partition by bc.profile_id order by bc.balance_date asc) as positive_after_zero_date_row,
-        lag(bc.negative_after_zero_date) ignore nulls over (partition by bc.profile_id order by bc.balance_date asc) as negative_after_zero_date_row,
+        lag(bc.positive_after_zero_date_lc) ignore nulls
+            over (partition by bc.profile_id, bc.transaction_currency order by bc.balance_date asc)
+            as positive_after_zero_date_row_lc,
+        lag(bc.negative_after_zero_date_lc) ignore nulls
+            over (partition by bc.profile_id, bc.transaction_currency order by bc.balance_date asc)
+            as negative_after_zero_date_row_lc,
 
         /*
         If the balance is still different than zero, it will get the date it started.
         for the first day the balance is different than zero the after_zero_date_row will show the last diff than zero date balance. For the first date, that's why this transformation is necessary, to get the first date the balance is different than zero
         */
-        iff(bc.balance_eod_usd > 0, coalesce(bc.positive_after_zero_date, positive_after_zero_date_row), null) as positive_zero_date,
-        iff(bc.balance_eod_usd < 0, coalesce(bc.negative_after_zero_date, negative_after_zero_date_row), null) as negative_zero_date,
+        iff(bc.balance_eod_lc > 0, coalesce(bc.positive_after_zero_date_lc, positive_after_zero_date_row_lc), null) as positive_zero_date_lc,
+        iff(bc.balance_eod_lc < 0, coalesce(bc.negative_after_zero_date_lc, negative_after_zero_date_row_lc), null) as negative_zero_date_lc,
 
-        datediff(day, positive_zero_date, bc.balance_date) + 1 as count_positives_balance_days,
-        datediff(day, negative_zero_date, bc.balance_date) + 1 as count_negative_balance_days,
+        datediff(day, positive_zero_date_lc, bc.balance_date) + 1 as count_positives_balance_days,
+        datediff(day, negative_zero_date_lc, bc.balance_date) + 1 as count_negative_balance_days,
         case
             when count_negative_balance_days >= 30 then 'negative 30+ days'
             when count_negative_balance_days > 0 then 'negative 0-29 days'
@@ -150,16 +174,17 @@ base_final as (
 
 select
     -- IDs
-    {{ dbt_utils.generate_surrogate_key(['profile_id' , 'balance_date']) }} as contractor_balances_daily_id,
+    {{ dbt_utils.generate_surrogate_key(['profile_id' , 'balance_date', 'transaction_currency']) }} as contractor_balances_daily_id,
 
     -- Strings
     profile_id,
     admin_link_to_profile,
     count_balance_days_type,
-    last_initial_withdrawal_currency,
+    transaction_currency as currency,
 
     -- Numerics
     balance_eod_usd,
+    balance_eod_lc,
     count_positives_balance_days,
     count_negative_balance_days,
 
