@@ -43,7 +43,7 @@ class Secrets:
     secret_name = "data/prod/doppler"
 
     @classmethod
-    def get_secret_name(cls) -> str:
+    def _get_secret_name(cls) -> str:
         """
         get the secrets name
         """
@@ -57,7 +57,7 @@ class Secrets:
         cls.secret_name = secret_name
 
     @staticmethod
-    def create_client():
+    def _create_client():
         """
         creates am AWS secret manager client
         """
@@ -77,8 +77,8 @@ class Secrets:
         """
         Gets all secrets stored in our AWS secret manager
         """
-        client = Secrets.create_client()
-        secret_response = client.get_secret_value(SecretId=Secrets.get_secret_name())
+        client = Secrets._create_client()
+        secret_response = client.get_secret_value(SecretId=Secrets._get_secret_name())
 
         if "SecretString" not in secret_response:
             raise Exception(f"Oops.. SecretString not found!\nResponse: {secret_response}")
@@ -104,11 +104,11 @@ class Secrets:
         creates a new secret with the secret_id as they key and new_value. If key already exists overwrites with the
         new value. Returns the new value for the secret.
         """
-        client = Secrets.create_client()
+        client = Secrets._create_client()
         secrets = Secrets.__get_all_secrets()
-        secrets[secret_id] = new_value
+        secrets[secret_id] = json.dumps(new_value)
         client.update_secret(
-            SecretId=Secrets.get_secret_name(),
+            SecretId=Secrets._get_secret_name(),
             SecretString=json.dumps(secrets)
         )
         return Secrets.get_secret(secret_id=secret_id)
