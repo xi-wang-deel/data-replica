@@ -8,7 +8,11 @@
 }}
 
 with final as (
-    select * from {{ source('bing_ads', 'keyword_history') }}
+    select
+        id,
+        name,
+        modified_time
+    from {{ source('bing_ads', 'keyword_history') }}
 )
 
 select * from final

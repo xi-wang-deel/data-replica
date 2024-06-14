@@ -66,11 +66,7 @@ keyword_data_complete as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key([
-              'kdc.traffic_date'
-            , 'kdc.utm_source'
-            , 'kdc.campaign_id'
-            , 'kdc.keyword']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['kdc.traffic_date','kdc.utm_source','kdc.campaign_id','kdc.keyword']) }} as pk,
         kdc.traffic_date,
         kdc.utm_medium,
         kdc.utm_source,
