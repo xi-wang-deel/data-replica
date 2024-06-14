@@ -302,6 +302,7 @@ sources:
       - name: hris_teams
       - name: organization_main_pocs
       - name: ready_reports_templates
+      - name: hris_assignments
 
 
 
