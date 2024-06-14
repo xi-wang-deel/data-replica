@@ -58,22 +58,6 @@ org_rev_monthly as ( -- import organization revenue metrics on monthly granulari
     {% endif %}
 ),
 
-org_contracts_payable_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
-    select
-        issued_month::date as date_c,
-        organization_id::text as organization_id_c,
-        business_unit::text as business_unit_c,
-        primary_product_code::text as primary_product_code_c,
-        {{ dbt_utils.generate_surrogate_key(['date_c', 'organization_id_c', 'business_unit_c', 'primary_product_code_C']) }}
-            as unique_key,
-        count(distinct contract_id) as contracts_payable
-    from {{ ref('int_contract_payable_monthly') }}
-    {% if is_incremental() %}
-      where date_c >= '{{ max_date }}' -- noqa
-    {% endif %}
-    group by 1, 2, 3, 4, 5
-),
-
 organization_engage_monthly as (
     select *
     from {{ ref('int_organization_engage_monthly') }}
@@ -103,14 +87,14 @@ organization_monthly_agg as (
         sum(odc.zd_tickets_created) as zd_tickets_created,
 
         -- csat ratings
-        sum(odc.reviews_submitted) as reviews_submitted,
-        sum(odc.good_reviews_submitted) as good_reviews_submitted,
-        sum(odc.bad_reviews_submitted) as bad_reviews_submitted,
-        sum(odc.neutral_reviews_submitted) as neutral_reviews_submitted,
+        sum(odc.csat_reviews_submitted) as csat_reviews_submitted,
+        sum(odc.csat_reviews_submitted_good) as csat_reviews_submitted_good,
+        sum(odc.csat_reviews_submitted_bad) as csat_reviews_submitted_bad,
+        sum(odc.csat_reviews_submitted_neutral) as csat_reviews_submitted_neutral,
 
         -- invoices
         sum(odc.invoices_paid) as invoices_paid,
-        sum(odc.amount_usd_paid) as amount_usd_paid,
+        sum(odc.invoice_paid_amount_usd) as invoice_paid_amount_usd,
 
         -- gmv
         sum(odc.gmv_amount_usd) as gmv_amount_usd,
@@ -149,34 +133,31 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.segment,
 
         -- contracts
-        ocm.contracts_active,
-        ocm.contracts_new,
+        ocm.contracts_active_monthly,
+        ocm.contracts_new_monthly,
 
         -- terminations
         ocm.terminations_executed,
         ocm.terminations_addressable_executed,
 
-        -- contract addons
-        ocm.addons_active,
-
         -- engage plugins active
-        oem.engage_plugins_active,
+        oem.engage_plugins_active_monthly,
 
         -- count zd tickets
         oacd.zd_tickets_created,
 
         -- csat ratings
-        oacd.reviews_submitted,
-        oacd.good_reviews_submitted,
-        oacd.bad_reviews_submitted,
-        oacd.neutral_reviews_submitted,
+        oacd.csat_reviews_submitted,
+        oacd.csat_reviews_submitted_good,
+        oacd.csat_reviews_submitted_bad,
+        oacd.csat_reviews_submitted_neutral,
 
         -- contracts payable
-        ocpm.contracts_payable,
+        ocm.contracts_payable_monthly,
 
         -- invoices
         oacd.invoices_paid,
-        round(oacd.amount_usd_paid, 2) as amount_usd_paid,
+        round(oacd.invoice_paid_amount_usd, 2) as invoice_paid_amount_usd,
 
         -- gmv
         round(oacd.gmv_amount_usd, 2) as gmv_amount_usd,
@@ -198,7 +179,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         oacd.sum_features_used,
 
         rc.contracts_revenue_contributing > 0 as is_organization_revenue_contributing,
-        rc.revenue_usd > 0 or ocm.contracts_active > 0 as is_organization_active
+        rc.revenue_usd > 0 or ocm.contracts_active_monthly > 0 as is_organization_active_monthly
 
     from
         active_org_date_spine as acods
@@ -206,8 +187,6 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = oacd.unique_key
         left join org_rev_monthly as rc
             on acods.unique_key = rc.unique_key
-        left join org_contracts_payable_monthly as ocpm
-            on acods.unique_key = ocpm.unique_key
         left join organization_engage_monthly as oem
             on acods.unique_key = oem.unique_key
         left join organization_contracts_monthly as ocm

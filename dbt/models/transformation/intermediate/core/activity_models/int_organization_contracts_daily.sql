@@ -87,8 +87,8 @@ org_active_contracts_daily as ( -- aggregate and define KPIs for organization ac
         organization_id,
         business_unit,
         primary_product_code,
-        count(distinct iff(is_active = true, contract_id, null)) as contracts_active,
-        count(distinct iff(is_active = true and is_new = true, contract_id, null)) as contracts_new,
+        count(distinct iff(is_active = true, contract_id, null)) as contracts_active_daily,
+        count(distinct iff(is_active = true and is_new = true, contract_id, null)) as contracts_new_daily,
         count(distinct iff(is_terminated = true, contract_id, null)) as terminations_executed,
         count(distinct iff(is_termination_addressable = true, contract_id, null)) as terminations_addressable_executed
     from active_contracts
@@ -103,7 +103,7 @@ org_active_contract_addons_daily as ( -- aggregate and define KPIs for organizat
         organization_id,
         business_unit,
         primary_product_code,
-        count(distinct product_id) as addons_active -- does this work for shield?
+        count(distinct product_id) as contract_addons_active_daily -- does this work for shield?
     from active_contract_addons
     where product_type is not null
     group by 1, 2, 3, 4, 5
@@ -117,9 +117,9 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.is_month_last_day_or_now,
         acods.business_unit,
         acods.primary_product_code,
-        oacd.contracts_active,
-        oacd.contracts_new,
-        oacad.addons_active,
+        oacd.contracts_active_daily,
+        oacd.contracts_new_daily,
+        oacad.contract_addons_active_daily,
         oacd.terminations_executed,
         oacd.terminations_addressable_executed
     from

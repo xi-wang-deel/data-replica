@@ -27,6 +27,26 @@ models:
         description: |
           {{ doc("deel_public_organization__id") }}  
 
+      - name: organization_month_key
+        description: |
+          {{ doc("int_organization_spine_monthly__organization_month_key") }}  
+
       - name: business_unit
         description: |
-          {{ doc("business_unit_revenue_mapping__business_unit") }}
+          {{ doc("business_units__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_units__primary_product_code") }}
+
+      - name: segment
+        description: |
+          {{ doc("int_orgranization_spine_monthly__segment") }}
+
+      - name: region
+        description: |
+          {{ doc("int_orgranization_spine_monthly__region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_orgranization_spine_monthly__sub_region") }}

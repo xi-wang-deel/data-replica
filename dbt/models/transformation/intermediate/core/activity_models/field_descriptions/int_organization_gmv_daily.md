@@ -5,19 +5,19 @@ Unique id for a record. A surrogate key created from date, organization, and bus
 {% enddocs %}
 
 {% docs int_organization_gmv_daily__date %}
-TBD
+Day that the organization's GMV activity occurred, for GMV we report activity by the invoice issued_at value
 {% enddocs %}
 
 {% docs int_organization_gmv_daily__organization_id %}
-TBD
+Deel organization identifier, sourced from the teams object joining to invoice
 {% enddocs %}
 
 {% docs int_organization_gmv_daily__count_invoices %}
-TBD
+Number of invoices issued in a given day to an organization 
 {% enddocs %}
 
 {% docs int_organization_gmv_daily__count_invoices_paid %}
-TBD
+Number of paid invoices that were issued in a given day to an organization
 {% enddocs %}
 
 {% docs int_organization_gmv_daily__gmv_amount_usd %}

@@ -20,7 +20,10 @@ models:
           - not_null
 
       - name: business_unit
-        description: 'benefits'
+        description: 'This field is under TESTING - hardcoded to hris_people_software'
+
+      - name: primary_product_code
+        description: 'This field is under TESTING - hardcoded to eng'
 
       - name: date
         description: |
@@ -30,6 +33,6 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__organization_id") }}
 
-      - name: engage_plugins_active
+      - name: engage_plugins_active_monthly
         description: |
-          {{ doc("int_organization_engage_monthly__engage_plugins_active") }}
+          {{ doc("int_organization_engage_monthly__engage_plugins_active_monthly") }}

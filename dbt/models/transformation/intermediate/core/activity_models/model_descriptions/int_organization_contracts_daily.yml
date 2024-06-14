@@ -35,17 +35,21 @@ models:
         description: |
           {{ doc("business_unit_contract_mapping__business_unit") }}
 
-      - name: contracts_active
+      - name: primary_product_code
         description: |
-          {{ doc("int_organization_contracts_daily__contracts_active") }}
+          {{ doc("business_unit_contract_mapping__primary_product_code") }}                    
 
-      - name: contracts_new
+      - name: contracts_active_daily
         description: |
-          {{ doc("int_organization_contracts_daily__contracts_new") }}
+          {{ doc("int_organization_contracts_daily__contracts_active_daily") }}
 
-      - name: addons_active
+      - name: contracts_new_daily
         description: |
-          {{ doc("int_organization_contracts_daily__addons_active") }}
+          {{ doc("int_organization_contracts_daily__contracts_new_daily") }}
+
+      - name: contract_addons_active_daily
+        description: |
+          {{ doc("int_organization_contracts_daily__contract_addons_active_daily") }}
 
       - name: terminations_executed
         description: |

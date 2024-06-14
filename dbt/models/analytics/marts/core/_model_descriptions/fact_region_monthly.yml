@@ -145,13 +145,13 @@ models:
         description: |
           {{ doc("int_opportunities_closed_won_monthly__mrr_cross_sell_closed_won") }}   
 
-      - name: contracts_active
+      - name: contracts_active_monthly
         description: |
-          {{ doc("int_organization_contracts_monthly__contracts_active") }}
+          {{ doc("int_organization_contracts_monthly__contracts_active_monthly") }}
 
-      - name: contracts_new
+      - name: contracts_new_monthly
         description: |
-          {{ doc("int_organization_contracts_monthly__contracts_new") }}
+          {{ doc("int_organization_contracts_monthly__contracts_new_monthly") }}
 
       - name: contracts_revenue_contributing
         description: |

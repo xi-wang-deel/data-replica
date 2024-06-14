@@ -14,7 +14,7 @@ with active_orgs_monthly as (
         date as activity_month
     from {{ ref('int_organization_contracts_monthly') }}
     where
-        contracts_active > 0
+        contracts_active_monthly > 0
         and (organization_id is not null and organization_id != 'no_organization_attributed')
 
 ),

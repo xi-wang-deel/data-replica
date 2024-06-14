@@ -33,7 +33,7 @@ joined as (
         date_base.business_unit,
         date_base.primary_product_code,
         coalesce(connections.organization_id::text, 'no_organization_attributed') as organization_id,
-        count(distinct connections.plugin_installation_id) as engage_plugins_active
+        count(distinct connections.plugin_installation_id) as engage_plugins_active_daily
     from date_base
         inner join plugin_connections as connections
             on date_base.date between connections.created_at and coalesce(connections.plugin_end_date, current_date)

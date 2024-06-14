@@ -32,12 +32,17 @@ models:
           {{ doc("int_organization_invoices_paid_daily__organization_id") }}
 
       - name: business_unit
-        description: 'n/a'
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_contract_mapping__primary_product_code") }}
 
       - name: invoices_paid
         description: |
           {{ doc("int_organization_invoices_paid_daily__invoices_paid") }}
 
-      - name: amount_usd_paid
+      - name: invoice_paid_amount_usd
         description: |
-          {{ doc("int_organization_invoices_paid_daily__amount_usd_paid") }}
+          {{ doc("int_organization_invoices_paid_daily__invoice_paid_amount_usd") }}

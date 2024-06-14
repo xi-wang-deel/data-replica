@@ -151,31 +151,28 @@ final as ( -- join all activity tables to the data spine
         dos.segment,
 
         -- contracts
-        caod.contracts_active,
-        caod.contracts_new,
+        caod.contracts_active_daily,
+        caod.contracts_new_daily,
 
         -- terminations
         caod.terminations_executed,
         caod.terminations_addressable_executed,
 
-        -- contract addons
-        caod.addons_active,
-
         -- engage plugins active
-        ep.engage_plugins_active,
+        ep.engage_plugins_active_daily,
 
         -- zd tickets
         zd_tickets.zd_tickets_created,
 
         -- csat ratings
-        csat.reviews_submitted,
-        csat.good_reviews_submitted,
-        csat.bad_reviews_submitted,
-        csat.neutral_reviews_submitted,
+        csat.csat_reviews_submitted,
+        csat.csat_reviews_submitted_good,
+        csat.csat_reviews_submitted_bad,
+        csat.csat_reviews_submitted_neutral,
 
         -- invoices
         ipod.invoices_paid,
-        round(ipod.amount_usd_paid, 2) as amount_usd_paid,
+        round(ipod.invoice_paid_amount_usd, 2) as invoice_paid_amount_usd,
 
         -- gmv
         round(gmv.gmv_amount_usd, 2) as gmv_amount_usd,
@@ -191,7 +188,7 @@ final as ( -- join all activity tables to the data spine
         rod.arr_usd,
 
         -- boolean check
-        rod.revenue_usd > 0 or caod.contracts_active > 0 as is_organization_active,
+        rod.revenue_usd > 0 or caod.contracts_active_daily > 0 as is_organization_active_daily,
 
         -- deel hr
         deel_hr.count_custom_data_reports,

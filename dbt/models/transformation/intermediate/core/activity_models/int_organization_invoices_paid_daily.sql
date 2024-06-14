@@ -20,7 +20,7 @@ invoice_metrics as ( -- define KPIs for invoices paid
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         count(*) as invoices_paid,
-        round(sum(i.amount_usd), 2) as amount_usd_paid
+        round(sum(i.amount_usd), 2) as invoice_paid_amount_usd
     from
         invoices as i
         left join {{ ref('stg_deel_public__teams') }} as te
@@ -42,7 +42,7 @@ final as ( -- combine invoice KPIs and date spine
         business_unit,
         primary_product_code,
         invoices_paid,
-        amount_usd_paid
+        invoice_paid_amount_usd
     from invoice_metrics
 )
 
