@@ -2,6 +2,21 @@ include: "/looker/views/dbt_core/base/fact_organization_daily.view.lkml"
 
 view: +fact_organization_daily {
 
+
+##################
+#----Custom Dimension----#
+##################
+
+#{
+
+  dimension: is_month_last_day_or_now_enahnced {
+    hidden: yes
+    type: yesno
+    sql: case when ${is_month_last_day_or_now} = 1 or ${date_date} = current_date - interval '1 day' then true else false end ;;
+  }
+
+#}
+
 ##################
 #----CORE MEASURES----#
 ##################
@@ -26,78 +41,105 @@ view: +fact_organization_daily {
     group_label: "Organization Measures"
     description: "Unique number of organizations that are active in a specified period. Active is defined as having revenue or contracts active > 0."
     type: count_distinct
-    filters: [is_organization_active: "yes"]
+    filters: [is_organization_active_daily: "yes"]
     sql: ${organization_id} ;;
   }
 
-  measure: count_contracts_active {
+  measure: count_contracts_active_daily {
     group_label: "Contract Measures"
-    description: "Count of contracts active for an organization"
+    description: "Distinct count of contracts active for an organization in a given day. This is captured across all contract types and based on a contracts activation and deactivation dates."
     type: sum
-    sql: ${TABLE}.contracts_active ;;
-    drill_fields: [detail*, count_contracts_active]
+    sql: ${TABLE}.contracts_active_daily ;;
+    drill_fields: [detail*, count_contracts_active_daily]
   }
 
-  measure: count_engage_plugins_active {
+  measure: count_contracts_active_eom {
+    group_label: "Contract Measures"
+    description: "Distinct count of contracts active for an organization on the last day of a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
+    type: sum
+    filters: [is_month_last_day_or_now_enahnced: "yes"]
+    sql: ${TABLE}.contracts_active_daily ;;
+    drill_fields: [detail*, count_contracts_active_eom]
+  }
+
+  measure: count_contracts_new_daily {
+    group_label: "Contract Measures"
+    description: "Distinct count of new contracts for an organization in a given day. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+    type: sum
+    sql: ${TABLE}.contracts_new_daily ;;
+    drill_fields: [detail*, count_contracts_new_daily]
+  }
+
+  measure: count_contracts_new_eom {
+    group_label: "Contract Measures"
+    description: "Distinct count of new contracts for an organization in a given day. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+    type: sum
+    filters: [is_month_last_day_or_now_enahnced: "yes"]
+    sql: ${TABLE}.contracts_new_daily ;;
+    drill_fields: [detail*, count_contracts_new_eom]
+  }
+
+  measure: count_engage_plugins_active_daily {
     group_label: "Product Usage Measures"
-    description: "Count of Deel Engage Plugins active"
+    description: "Distinct count of engage plugins with a status = active on a given day"
     type: sum
-    sql: ${TABLE}.engage_plugins_active ;;
+    sql: ${TABLE}.engage_plugins_active_daily ;;
   }
 
-  measure: count_addons_active {
-    group_label: "Contract Measures"
-    description: "Count of contracts with an active Add-on for an organization"
+  measure: count_engage_plugins_active_eom {
+    group_label: "Product Usage Measures"
+    description: "Distinct count of engage plugins with a status = active on a given day"
     type: sum
-    sql: ${TABLE}.addons_active ;;
+    filters: [is_month_last_day_or_now_enahnced: "yes"]
+    sql: ${TABLE}.engage_plugins_active_daily ;;
   }
 
-  measure: count_reviews_submitted {
+  measure: count_csat_reviews_submitted {
     group_label: "Engagement Measures"
-    description: "Count of CSAT reviews recorded for an organization"
+    description: "Count of CSAT reviews recorded for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
-    sql: ${TABLE}.reviews_submitted ;;
-    drill_fields: [detail*, count_reviews_submitted, count_good_reviews_submitted, count_bad_reviews_submitted, count_neutral_reviews_submitted]
+    sql: ${TABLE}.csat_reviews_submitted ;;
+    drill_fields: [detail*, count_csat_reviews_submitted, count_csat_reviews_submitted_good, count_csat_reviews_submitted_bad, count_csat_reviews_submitted_neutral]
   }
 
-  measure: count_good_reviews_submitted {
+  measure: count_csat_reviews_submitted_good {
     group_label: "Engagement Measures"
-    description: "Count of Good CSAT reviews recorded for an organization"
+    description: "Count of CSAT reviews recorded with a `good` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
-    sql: ${TABLE}.good_reviews_submitted ;;
+    sql: ${TABLE}.csat_reviews_submitted_good ;;
   }
 
-  measure: count_bad_reviews_submitted {
+  measure: count_csat_reviews_submitted_bad {
     group_label: "Engagement Measures"
-    description: "Count of Bad CSAT reviews recorded for an organization"
+    description: "Count of CSAT reviews recorded with a `bad` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
-    sql: ${TABLE}.bad_reviews_submitted ;;
+    sql: ${TABLE}.csat_reviews_submitted_bad ;;
   }
 
-  measure: count_neutral_reviews_submitted {
+  measure: count_csat_reviews_submitted_neutral {
     group_label: "Engagement Measures"
-    description: "Count of Nuetral CSAT reviews recorded for an organization"
+    description: "Count of CSAT reviews recorded with a `neutral` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
-    sql: ${TABLE}.neutral_reviews_submitted ;;
+    sql: ${TABLE}.csat_reviews_submitted_neutral ;;
   }
 
   measure: count_terminations_executed {
     group_label: "Contract Measures"
-    description: "Count of contract terminations (completed) for an organization. This included both IC and EOR terminations."
+    description: "Count of terminations executed by an organization in given time period. This is captured across all contacts types."
     type: sum
     sql: ${TABLE}.terminations_executed ;;
   }
 
   measure: count_terminations_addressable_executed {
     group_label: "Contract Measures"
-    description: "Count of terminations completed, and having a value of TRUE for is_addressable"
+    description: "Count of addressable terminations executed by an organization in given time period. This is captured across all contract types. Addressable logic is defined per contract type."
     type: sum
     sql: ${TABLE}.terminations_addressable_executed ;;
   }
 
   measure: count_zd_tickets_created {
     group_label: "Engagement Measures"
-    description: "Count of Zendesk tickets created for an organization"
+    description: "Count of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
     type: sum
     sql: ${TABLE}.zd_tickets_created ;;
     drill_fields: [detail*, count_zd_tickets_created]
@@ -105,19 +147,19 @@ view: +fact_organization_daily {
 
   measure: count_invoices_paid {
     group_label: "Payment Measures"
-    description: "Count of invoices paid for an organization"
+    description: "Count of invoices paid for an organization on a given day"
     type: sum
     sql: ${TABLE}.invoices_paid ;;
-    drill_fields: [detail*, count_invoices_paid, sum_amount_usd_paid]
+    drill_fields: [detail*, count_invoices_paid, sum_invoice_paid_amount_usd]
   }
 
-  measure: sum_amount_usd_paid {
+  measure: sum_invoice_paid_amount_usd {
     group_label: "Payment Measures"
-    description: "Sum of the invoice amount paid for an organization (in usd)"
+    description: "Sum of invoice [$] amount paid for an organization on a given day"
     type: sum
     value_format_name: currency_value_format
-    sql: ${TABLE}.amount_usd_paid ;;
-    drill_fields: [detail*, count_invoices_paid, sum_amount_usd_paid]
+    sql: ${TABLE}.invoice_paid_amount_usd ;;
+    drill_fields: [detail*, count_invoices_paid, sum_invoice_paid_amount_usd]
   }
 
   measure: sum_gmv_amount_usd {
@@ -160,9 +202,18 @@ view: +fact_organization_daily {
     sql: ${TABLE}.gmv_open_amount_usd ;;
   }
 
+  measure: sum_saas_revenue_usd {
+    group_label: "Revenue Measures"
+    description: "Sum of total SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE."
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.saas_revenue_usd ;;
+    drill_fields: [detail*, sum_saas_revenue_usd]
+  }
+
   measure: sum_revenue_usd {
     group_label: "Revenue Measures"
-    description: "Sum of total revenue recognized for an organization"
+    description: "Sum of total revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams."
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.revenue_usd ;;
@@ -171,7 +222,9 @@ view: +fact_organization_daily {
 
   measure: sum_mrr_usd {
     group_label: "Revenue Measures"
-    description: "Sum of total MRR recognized for an organization, revenue where is_mrr = true"
+    description: "Sum of total MRR recognized for an organization, revenue where is_mrr = true.
+
+    Monthly Recurring Revenue (MRR) is the money we expect to make from our subscription services each month. It shows our regular income from ongoing subscriptions, excluding one-time fees and variable charges."
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.mrr_usd ;;
@@ -179,7 +232,9 @@ view: +fact_organization_daily {
 
   measure: sum_arr_usd {
     group_label: "Revenue Measures"
-    description: "Sum of total ARR recognized for an organization, revenue where is_arr = true and multiplied by 12"
+    description: "Sum of total ARR recognized for an organization, revenue where is_arr = true and multiplied by 12.
+
+    Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.arr_usd ;;
@@ -368,164 +423,6 @@ view: +fact_organization_daily {
 
 
 ##################
-#----Active Contract Dynamic Behavior ----#
-##################
-#{
-
-  dimension: dynamic_date_field{
-    group_label: "Date Dimensions Dynamic"
-    description: "Date field that can be set to a specified aggregate level via parameter selection."
-    label: "{%
-    if parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Yearly' %}Years{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Monthly' %}Months{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Weekly' %}Weeks{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Daily' %}Days{%
-    else %}Dynamic Date Field{%
-    endif %}"
-    sql:
-    {% if parameters.date_granularity_param._parameter_value == 'Daily' %}
-      ${date_date}
-    {% elsif parameters.date_granularity_param._parameter_value == 'Weekly' %}
-      ${date_week}
-    {% elsif parameters.date_granularity_param._parameter_value == 'Monthly' %}
-      ${date_month}
-    {% elsif parameters.date_granularity_param._parameter_value == 'Quarterly' %}
-      ${date_quarter}
-    {% elsif parameters.date_granularity_param._parameter_value == 'Yearly' %}
-      ${date_year}
-    {% else %}
-      ${date_date}
-    {% endif %} ;;
-  }
-
-  dimension: contracts_active_eow {
-    group_label: "Contract Measures"
-    description: "Number of contracts active for an organization on the last day of a given week, or the current day"
-    type: number
-    hidden: yes
-    sql: iff(${is_week_last_day_or_now} = true, ${contracts_active}, 0) ;;
-  }
-
-  dimension: contracts_active_eom {
-    group_label: "Contract Measures"
-    description: "Number of contracts active for an organization on the last day of a given month, or the current day"
-    type: number
-    hidden: yes
-    sql: iff(${is_month_last_day_or_now} = true, ${contracts_active}, 0) ;;
-  }
-
-  dimension: contracts_active_eoq {
-    group_label: "Contract Measures"
-    description: "Number of contracts active for an organization on the last day of a given quarter, or the current day"
-    type: number
-    hidden: yes
-    sql: iff(${is_quarter_last_day_or_now} = true, ${contracts_active}, 0) ;;
-  }
-
-  dimension: contracts_active_eoy {
-    group_label: "Contract Measures"
-    description: "Number of contracts active for an organization on the last day of a given year, or the current day"
-    type: number
-    hidden: yes
-    sql: iff(${is_year_last_day_or_now} = true, ${contracts_active}, 0) ;;
-  }
-
-  measure: count_contracts_active_dynamic {
-    group_label: "Contract Measures"
-    description: "Dynamic field to select either contracts active by day, end of week (EOW), EOM, EOQ, and EOY"
-    label: "{%
-    if parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Quarterly' %}Count Contracts Active EOQ{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Yearly' %}Count Contracts Active EOY{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Monthly' %}Count Contracts Active EOM{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Weekly' %}Count Contracts Active EOW{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Daily' %}Count Contracts Active{%
-    else %}Count Contracts Active Dynamic{%
-    endif %}"
-    type: sum
-    sql:
-        {% if parameters.date_granularity_param._parameter_value == 'Daily' %}
-          ${contracts_active}
-        {% elsif parameters.date_granularity_param._parameter_value == 'Weekly' %}
-          ${contracts_active_eow}
-        {% elsif parameters.date_granularity_param._parameter_value == 'Monthly' %}
-          ${contracts_active_eom}
-        {% elsif parameters.date_granularity_param._parameter_value == 'Quarterly' %}
-          ${contracts_active_eoq}
-        {% elsif parameters.date_granularity_param._parameter_value == 'Yearly' %}
-          ${contracts_active_eoy}
-        {% else %}
-          ${contracts_active}
-        {% endif %} ;;
-  }
-
-
-
-  dimension: engage_plugins_active_eow {
-    group_label: "Contract Measures"
-    description: "Number of contracts active for an organization on the last day of a given week, or the current day"
-    type: number
-    hidden: yes
-    sql: iff(${is_week_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
-  }
-
-  dimension: engage_plugins_active_eom {
-    group_label: "Contract Measures"
-    description: "Number of contracts active for an organization on the last day of a given month, or the current day"
-    type: number
-    hidden: yes
-    sql: iff(${is_month_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
-  }
-
-  dimension: engage_plugins_active_eoq {
-    group_label: "Contract Measures"
-    description: "Number of contracts active for an organization on the last day of a given quarter, or the current day"
-    type: number
-    hidden: yes
-    sql: iff(${is_quarter_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
-  }
-
-  dimension: engage_plugins_active_eoy {
-    group_label: "Contract Measures"
-    description: "Number of contracts active for an organization on the last day of a given year, or the current day"
-    type: number
-    hidden: yes
-    sql: iff(${is_year_last_day_or_now} = true, ${engage_plugins_active}, 0) ;;
-  }
-
-  measure: count_enage_plugins_active_dynamic {
-    group_label: "Product Usage Measures"
-    description: "Dynamic field to select either engage plugins active by day, end of week (EOW), EOM, EOQ, and EOY"
-    label: "{%
-    if parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Quarterly' %}Count Engage Plugins Active EOQ{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Yearly' %}Count Engage Plugins Active EOY{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Monthly' %}Count Engage Plugins Active EOM{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Weekly' %}Count Engage Plugins Active EOW{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Daily' %}Count Engage Plugins Active{%
-    else %}Count Engage Plugins Active Dynamic{%
-    endif %}"
-    type: sum
-    sql:
-        {% if parameters.date_granularity_param._parameter_value == 'Daily' %}
-          ${engage_plugins_active}
-        {% elsif parameters.date_granularity_param._parameter_value == 'Weekly' %}
-          ${engage_plugins_active_eow}
-        {% elsif parameters.date_granularity_param._parameter_value == 'Monthly' %}
-          ${engage_plugins_active_eom}
-        {% elsif parameters.date_granularity_param._parameter_value == 'Quarterly' %}
-          ${engage_plugins_active_eoq}
-        {% elsif parameters.date_granularity_param._parameter_value == 'Yearly' %}
-          ${engage_plugins_active_eoy}
-        {% else %}
-          ${engage_plugins_active}
-        {% endif %} ;;
-  }
-
-
-#}
-
-
-##################
 #----KPI Parameter ----#
 ##################
 #{
@@ -562,11 +459,11 @@ view: +fact_organization_daily {
       value: "gp_migrations"
     }
     allowed_value: {
-      label: "Contracts Active"
+      label: "Contracts Active EOM"
       value: "contracts_active"
     }
     allowed_value: {
-      label: "Engage Plugins Active"
+      label: "Engage Plugins Active EOM"
       value: "enagge_plugins_active"
     }
   }
@@ -582,8 +479,8 @@ view: +fact_organization_daily {
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'gmv_usd' %}GMV USD{%
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'organizations_active' %}Organizations Active{%
     elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'gp_migrations' %}GP Migrations{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'contracts_active' %}Contracts Active{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'enagge_plugins_active' %}Engage Plugins Active{%
+    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'contracts_active' %}Avg Contracts Active Daily{%
+    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'enagge_plugins_active' %}Avg Engage Plugins Active Daily{%
     else %}KPI Dynamic{%
     endif %}"
     type: number
@@ -593,7 +490,7 @@ view: +fact_organization_daily {
       {% elsif fact_organization_kpi_selector._parameter_value == "revenue_usd" %}
         ${sum_revenue_usd}
       {% elsif fact_organization_kpi_selector._parameter_value == "reviews_submitted" %}
-        ${count_reviews_submitted}
+        ${count_csat_reviews_submitted}
       {% elsif fact_organization_kpi_selector._parameter_value == "arr_usd" %}
         ${sum_arr_usd}
       {% elsif fact_organization_kpi_selector._parameter_value == "gmv_usd" %}
@@ -601,9 +498,9 @@ view: +fact_organization_daily {
       {% elsif fact_organization_kpi_selector._parameter_value == "organizations_active" %}
         ${count_unique_organizations_active}
       {% elsif fact_organization_kpi_selector._parameter_value == "contracts_active" %}
-        ${count_contracts_active_dynamic}
+        ${count_contracts_active_eom}
       {% elsif fact_organization_kpi_selector._parameter_value == "enagge_plugins_active" %}
-        ${count_enage_plugins_active_dynamic}
+        ${count_engage_plugins_active_eom}
       {% else %}
         ${sum_revenue_usd}
       {% endif %} ;;
@@ -615,7 +512,32 @@ view: +fact_organization_daily {
 
 
 
-
+  dimension: dynamic_date_field{
+    group_label: "Date Dimensions Dynamic"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    label: "{%
+    if parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%
+    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Yearly' %}Years{%
+    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Monthly' %}Months{%
+    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Weekly' %}Weeks{%
+    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Daily' %}Days{%
+    else %}Dynamic Date Field{%
+    endif %}"
+    sql:
+    {% if parameters.date_granularity_param._parameter_value == 'Daily' %}
+      ${date_date}
+    {% elsif parameters.date_granularity_param._parameter_value == 'Weekly' %}
+      ${date_week}
+    {% elsif parameters.date_granularity_param._parameter_value == 'Monthly' %}
+      ${date_month}
+    {% elsif parameters.date_granularity_param._parameter_value == 'Quarterly' %}
+      ${date_quarter}
+    {% elsif parameters.date_granularity_param._parameter_value == 'Yearly' %}
+      ${date_year}
+    {% else %}
+      ${date_date}
+    {% endif %} ;;
+  }
 
 ##################
 #----Period over Period Parameter ----#

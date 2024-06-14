@@ -23,9 +23,9 @@ explore: fact_organization_daily {
   label: "Core Deel KPIs (Daily KPIs by Org)"
   description: "This explore contains organization level metrics at the granularity of organization / day. We join to Organization and User level metadata."
   sql_always_where:
-    1=1
-    {% if fact_organization_daily.current_vs_previous_period_advanced._in_query %}and ${fact_organization_daily.current_vs_previous_period_advanced} is not null{% endif %}
-    {% if parameters.apply_to_date_filter_advanced._is_filtered %}and ${fact_organization_daily.is_to_date_advanced}{% endif %}
+  1=1
+  {% if fact_organization_daily.current_vs_previous_period_advanced._in_query %}and ${fact_organization_daily.current_vs_previous_period_advanced} is not null{% endif %}
+  {% if parameters.apply_to_date_filter_advanced._is_filtered %}and ${fact_organization_daily.is_to_date_advanced}{% endif %}
   ;;
   join: dim_organization {
     view_label: "Organization"
