@@ -168,7 +168,7 @@
             integration_name,
             integration_category,
             integration_created_at
-        from {{ ref('stg_deel_accounting__tmp_integrations') }}
+        from {{ ref('stg_deel_accounting__integrations') }}
         where
             integration_status = 'ready'
             and is_auto_sync_enabled = false -- checks that all 3 product types (eor, ic & shield) have flag set to disabled
