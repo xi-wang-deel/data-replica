@@ -75,6 +75,8 @@ final as (
         event_properties['article_name']::varchar as article_name,
         event_properties['organization_id']::varchar as organization_id,
         event_properties['feature']::varchar as feature,
+        -- the cta name property is used to describe different instances (call to actions_ of the same event
+        event_properties['cta_name']::varchar as cta_name,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
         event_properties['upsell_product']::varchar as upsell_product,
         event_properties['campaign_name']::varchar as campaign_name,
@@ -84,7 +86,8 @@ final as (
 
         -- Timestamps
         event_time as event_at,
-        client_event_time as client_event_at
+        client_event_time as client_event_at,
+        *
     from source
 )
 

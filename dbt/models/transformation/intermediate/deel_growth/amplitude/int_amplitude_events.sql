@@ -71,6 +71,7 @@ final as (
         feature,
         upsell_product,
         campaign_name,
+        cta_name,
 
         -- Booleans
         is_deel_internal,

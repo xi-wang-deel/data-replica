@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: rpt_product_recommendation_ab_test
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table that contains data to AB test the efficacy of our product recommendation engine, in terms of click through rate and conversion
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__organization_id") }}
+
+      - name: first_clicked
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__first_clicked") }}
+
+      - name: first_seen
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__first_seen") }}
+
+      - name: has_adopted
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__has_adopted") }}
+
+      - name: has_clicked
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__has_clicked") }}
+
+      - name: has_conversion
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__has_conversion") }}
+
+      - name: last_clicked
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__last_clicked") }}
+
+      - name: last_seen
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__last_seen") }}
+
+      - name: number_clicks
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__number_clicks") }}
+
+      - name: number_views
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__number_views") }}
+
+      - name: product
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__product") }}
+
+      - name: product_adoption_date
+        description: |
+          {{ doc("rpt_product_recommendation_ab_test__product_adoption_date") }}
