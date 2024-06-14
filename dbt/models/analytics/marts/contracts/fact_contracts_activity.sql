@@ -75,7 +75,7 @@ final as (
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
         c.ic_has_misclassification_signal as has_misclassification_signal,
         c.ic_is_paid_outside_of_deel as is_paid_outside_of_deel,
-        c.is_abandoned_ic_contract,
+        aca.is_abandoned_ic_contract,
         coalesce(ec.late_start_date, ec.start_date, c.effective_date) as start_date,
         c.actual_end_date,
         aca.activated_at,
