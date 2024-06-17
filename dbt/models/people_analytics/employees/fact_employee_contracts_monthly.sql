@@ -18,7 +18,9 @@ with terminations as (
 ),
 
 deel_employees as (
-    select distinct contract_oid
+    select distinct
+        contract_oid,
+        hris_profile_id
     from {{ ref('dim_deel_employees_hris') }}
 ),
 
@@ -27,6 +29,7 @@ contracts_monthly as (
         date_trunc(month, iac.date) as month,
         iac.contract_oid,
         iac.contract_id,
+        de.hris_profile_id,
         iac.client_profile_id,
         iac.client_legal_entity_id,
         iac.contractor_profile_id,
@@ -55,7 +58,23 @@ final as (
         *,
         lead(job_title) over (partition by contract_oid order by month desc) as last_month_job_title,
         coalesce(termination_end_date is not null and date_trunc(month, termination_end_date) = month, false) as was_terminated_this_month,
-        coalesce(lead(job_title) over (partition by contract_oid order by month desc) != job_title, false) as was_job_title_changed
+        coalesce(lead(job_title) over (partition by contract_oid order by month desc) != job_title, false) as was_job_title_changed,
+        case
+            when last_day(month) > current_date then false
+            when
+                activated_at <= last_day(month)
+                and coalesce(deactivated_at >= last_day(month), true)
+                then true
+            else false
+        end as was_active_on_last_day_of_month,
+        case
+            when last_day(month, quarter) > current_date then false
+            when
+                activated_at <= last_day(month, quarter)
+                and coalesce(deactivated_at >= last_day(month, quarter), true)
+                then true
+            else false
+        end as was_active_on_last_day_of_quarter
     from contracts_monthly
 )
 
