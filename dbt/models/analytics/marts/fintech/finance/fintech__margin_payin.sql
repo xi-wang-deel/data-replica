@@ -236,7 +236,7 @@ tms_reconciliations_invoices as (
         rec_inv.invoice_id,
         rec_inv.deel_platform_type,
         array_agg(rec_inv.provider) within group (order by rec_inv.direction asc, rec_inv.reconciled_at desc)[0]::string as provider,
-        sum(rec_inv.transaction_usd_amount) as net_tms_cashin,
+        sum(rec_inv.transaction_amount) as net_tms_cashin,
         sum(rec_inv.transaction_usd_amount) as net_tms_cashin_usd,
         sum(iff(rec_inv.direction = 'INCOMING', rec_inv.transaction_usd_amount, 0)) as tms_cashin,
         sum(iff(rec_inv.direction = 'INCOMING', rec_inv.transaction_usd_amount, 0)) as tms_cashin_usd,
@@ -327,7 +327,7 @@ final as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['i.invoice_id','i.client_profile_id','i.organization_id','t.financial_account_id',
-                                    't.reconciliation_id', 't.deel_platform_type']) }} as payin_id,
+                                    't.reconciliation_id', 't.deel_platform_type', 'net_tms_cashin']) }} as payin_id,
         i.invoice_id,
         i.invoice_oid,
         i.client_profile_id,
