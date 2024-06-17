@@ -122,6 +122,12 @@ view: fact_api_requests {
     - `internal`: request having the internal header or internal endpoint"
   }
 
+  dimension: contract_type_main {
+    type: string
+    sql: ${TABLE}.contract_type_main ;;
+    description: "Main contract type e.g. ic, eor, hris etc."
+  }
+
   dimension: status_code_category {
     type: string
     sql: ${TABLE}.status_code_category ;;
