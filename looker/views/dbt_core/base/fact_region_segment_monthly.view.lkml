@@ -104,126 +104,6 @@ view: fact_region_segment_monthly {
     description: "Number of accounts our Sales team has begun working on"
   }
 
-  measure: active_organizations {
-    group_label: "Organizations"
-    type: sum
-    sql: ${TABLE}."ACTIVE_ORGANIZATIONS" ;;
-    description: "Count of distinct organizations in a given month with either revenue above 0 or contracts active above 0"
-  }
-
-  measure: ae_active {
-    group_label: "Headcount"
-    type: sum
-    sql: ${TABLE}."AE_ACTIVE" ;;
-  }
-
-  measure: ae_ramped {
-    group_label: "Headcount"
-    type: sum
-    sql: ${TABLE}."AE_RAMPED" ;;
-  }
-
-  measure: contracts_active {
-    group_label: "Contracts"
-    type: sum
-    sql: ${TABLE}."CONTRACTS_ACTIVE" ;;
-    description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
-  }
-
-  measure: contracts_new {
-    group_label: "Contracts"
-    type: sum
-    sql: ${TABLE}."CONTRACTS_NEW" ;;
-    description: "Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation."
-  }
-
-  measure: contracts_revenue_contributing {
-    group_label: "Contracts"
-    type: sum
-    sql: ${TABLE}."CONTRACTS_REVENUE_CONTRIBUTING" ;;
-    description: "Number of contracts that have revenue attributed in given time period. This accounts for revenue from ALL streams."
-  }
-
-  measure: gwc_active {
-    group_label: "Headcount"
-    type: sum
-    sql: ${TABLE}."GWC_ACTIVE" ;;
-  }
-
-  measure: gwc_ramped {
-    group_label: "Headcount"
-    type: sum
-    sql: ${TABLE}."GWC_RAMPED" ;;
-  }
-
-  measure: mrr_closed_won {
-    group_label: "MRR"
-    type: sum
-    sql: ${TABLE}."MRR_CLOSED_WON" ;;
-    description: "ARR for opportunities that have been Closed Won   "
-    value_format_name: usd_0
-  }
-
-  measure: mrr_cross_sell_closed_won {
-    group_label: "MRR"
-    type: sum
-    sql: ${TABLE}."MRR_CROSS_SELL_CLOSED_WON" ;;
-    description: "ARR for Cross-sell opportunities that have been Closed Won by our sales team. Cross-sell in this context refers to
-    a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
-    value_format_name: usd_0
-  }
-
-  measure: mrr_cross_sell_sales_qualified {
-    group_label: "MRR"
-    type: sum
-    sql: ${TABLE}."MRR_CROSS_SELL_SALES_QUALIFIED" ;;
-    description: "ARR for Cross-sell opportunities that have been Sales Qualified by our sales team. Cross-sell in this context refers to
-    a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
-    value_format_name: usd_0
-  }
-
-  measure: mrr_new_business_closed_won {
-    group_label: "MRR"
-    type: sum
-    sql: ${TABLE}."MRR_NEW_BUSINESS_CLOSED_WON" ;;
-    value_format_name: usd_0
-  }
-
-  measure: mrr_new_business_sales_qualified {
-    group_label: "MRR"
-    type: sum
-    sql: ${TABLE}."MRR_NEW_BUSINESS_SALES_QUALIFIED" ;;
-    description: "MRR for New Business opportunities that have been Sales Qualified by our sales team. New Business is based on the opportunity
-    type in Salesforce   "
-    value_format_name: usd_0
-  }
-
-  measure: mrr_sales_qualified {
-    group_label: "MRR"
-    type: sum
-    sql: ${TABLE}."MRR_SALES_QUALIFIED" ;;
-    description: "MRR for opportunities that have been Sales Qualified by our sales team   "
-    value_format_name: usd_0
-  }
-
-  measure: mrr_upsell_closed_won {
-    group_label: "MRR"
-    type: sum
-    sql: ${TABLE}."MRR_UPSELL_CLOSED_WON" ;;
-    description: "ARR for Upsell opportunities that have been Closed Won by our sales team. Upsell in this context means that the account
-    has had a previous Closed Won opportunity for the same primary product   "
-    value_format_name: usd_0
-  }
-
-  measure: mrr_upsell_sales_qualified {
-    group_label: "MRR"
-    type: sum
-    sql: ${TABLE}."MRR_UPSELL_SALES_QUALIFIED" ;;
-    description: "ARR for Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
-    has had a previous Closed Won opportunity for the same primary product   "
-    value_format_name: usd_0
-  }
-
   measure: opportunities_ae_closed_won {
     type: sum
     sql: ${TABLE}."OPPORTUNITIES_AE_CLOSED_WON" ;;
@@ -239,6 +119,11 @@ view: fact_region_segment_monthly {
   measure: opportunities_closed_won {
     type: sum
     sql: ${TABLE}."OPPORTUNITIES_CLOSED_WON" ;;
+  }
+
+  measure: opportunities_closed {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_CLOSED" ;;
   }
 
   measure: opportunities_cross_sell_closed_won {
@@ -315,6 +200,13 @@ view: fact_region_segment_monthly {
     Closed Won opportunity for the same primary product   "
   }
 
+  measure: opportunities_new_business_closed {
+    group_label: "Opportunities Closed"
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_closed ;;
+    description: ""
+  }
+
   measure: opportunities_upsell_sales_qualified {
     type: sum
     sql: ${TABLE}."OPPORTUNITIES_UPSELL_SALES_QUALIFIED" ;;
@@ -322,31 +214,159 @@ view: fact_region_segment_monthly {
     has had a previous Closed Won opportunity for the same primary product   "
   }
 
-  measure: rev_contributing_organizations {
-    group_label: "Organizations"
+
+  measure: opportunities_upsell_closed {
     type: sum
-    sql: ${TABLE}."REV_CONTRIBUTING_ORGANIZATIONS" ;;
-    description: "Count of distinct organizations in a given month with at least one contract contributing revenue"
+    sql: ${TABLE}.opportunities_upsell_closed ;;
+    description: ""
   }
 
-  measure: saas_revenue_usd {
-    group_label: "Revenue"
+  measure: opportunities_cross_sell_closed {
     type: sum
-    sql: ${TABLE}."SAAS_REVENUE_USD" ;;
-    description: "Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE."
+    sql: ${TABLE}.opportunities_cross_sell_closed ;;
+    description: ""
   }
 
-  measure: sdr_active {
-    group_label: "Headcount"
+  measure: opportunities_marketing_closed {
     type: sum
-    sql: ${TABLE}."SDR_ACTIVE" ;;
+    sql: ${TABLE}.opportunities_marketing_closed ;;
+    description: ""
   }
 
-  measure: sdr_ramped {
-    group_label: "Headcount"
+  measure: opportunities_ae_closed {
     type: sum
-    sql: ${TABLE}."SDR_RAMPED" ;;
+    sql: ${TABLE}.opportunities_ae_closed ;;
+    description: ""
   }
+
+  measure: opportunities_sdr_closed {
+    type: sum
+    sql: ${TABLE}.opportunities_sdr_closed ;;
+    description: ""
+  }
+
+  measure: opportunities_partner_closed {
+    type: sum
+    sql: ${TABLE}.opportunities_partner_closed ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_marketing_sales_qualified {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_marketing_sales_qualified ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_marketing_closed_won {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_marketing_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_ae_sales_qualified {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_ae_sales_qualified ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_ae_closed {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_ae_closed ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_ae_closed_won {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_ae_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_sdr_sales_qualified {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_sdr_sales_qualified ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_sdr_closed {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_sdr_closed ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_sdr_closed_won {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_sdr_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_partner_sales_qualified {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_partner_sales_qualified ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_partner_closed {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_partner_closed ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_partner_closed_won {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_partner_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_existing_business_marketing_sales_qualified {
+    type: sum
+    sql: ${TABLE}.opportunities_existing_business_marketing_sales_qualified ;;
+    description: ""
+  }
+
+
+  measure: opportunities_existing_business_marketing_closed_won {
+    type: sum
+    sql: ${TABLE}.opportunities_existing_business_marketing_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_existing_business_ae_sales_qualified {
+    type: sum
+    sql: ${TABLE}.opportunities_existing_business_ae_sales_qualified ;;
+    description: ""
+  }
+
+  measure: opportunities_existing_business_ae_closed_won {
+    type: sum
+    sql: ${TABLE}.opportunities_existing_business_ae_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_existing_business_sdr_sales_qualified {
+    type: sum
+    sql: ${TABLE}.opportunities_existing_business_sdr_sales_qualified ;;
+    description: ""
+  }
+
+  measure: opportunities_existing_business_sdr_closed_won {
+    type: sum
+    sql: ${TABLE}.opportunities_existing_business_sdr_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_existing_business_partner_sales_qualified {
+    type: sum
+    sql: ${TABLE}.opportunities_existing_business_partner_sales_qualified ;;
+    description: ""
+  }
+
+  measure: opportunities_existing_business_partner_closed_won {
+    type: sum
+    sql: ${TABLE}.opportunities_existing_business_partner_closed_won ;;
+    description: ""
+  }
+
+
 
 
 }
