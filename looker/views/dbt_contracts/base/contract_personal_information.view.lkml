@@ -1,4 +1,10 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: contract_personal_information {
+  required_access_grants: [can_access_pii_data]
   sql_table_name:
     -- if dev -- dev_analytics.dbt_contracts.contract_personal_information
     -- if prod -- analytics.dbt_contracts.contract_personal_information

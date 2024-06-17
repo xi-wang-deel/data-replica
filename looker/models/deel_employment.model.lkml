@@ -15,7 +15,6 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/reporting/*.view.lkml"
 
-
 ################
 #---EXPLORES---#
 ################
