@@ -150,6 +150,7 @@ explore: fact_api_gmv {
 
 explore: fact_connectivity_org_monthly_activity {
   label: "Connectivity Org Monthly Activity"
+  view_label: "» Connectivity Monthly Metrics"
   group_label: "Connectivity"
   description: "This table returns active months of organizations using Connectivity products with one row per organization_id per month.
   One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row."

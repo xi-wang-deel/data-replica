@@ -489,6 +489,15 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Sum gmv of gp integrations in usd"
   }
 
+  measure: total_connectivity_handled_gmv_usd {
+    type: number
+    sql: ${total_gp_integration_gmv_usd} + ${total_api_gmv_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+    group_label: "GMV Metrics"
+    description: "Connectivity GMV in usd - sum of GMV handled by API and the GMV handled by GP integrations"
+  }
+
 #}
 
 #########################################
