@@ -112,7 +112,8 @@ active_contract_stats as (
         count(distinct iff(fc.is_premium = true, aca.contract_oid, null)) as count_total_contracts_active_w_premium,
         count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility,
         count(distinct iff(tt.contract_type = 'EOR' and tt.is_hourly, aca.contract_oid, null))
-            as count_hourly_eor_contracts_active
+            as count_hourly_eor_contracts_active,
+        count(distinct iff(aca.is_usp_embedded_contract = true, aca.contract_oid, null)) as count_usp_contracts_active
     from
         {{ ref('int_all_contracts_activity') }} as aca
         inner join {{ ref('int_contracts') }} as fc
@@ -321,6 +322,7 @@ final as (
         active_contract_stats.count_total_contracts_active_w_premium,
         active_contract_stats.count_eor_contracts_active_with_mobility,
         active_contract_stats.count_hourly_eor_contracts_active,
+        active_contract_stats.count_usp_contracts_active,
 
         -- Contract Stats
         contracts_input.eor_contracts_count,

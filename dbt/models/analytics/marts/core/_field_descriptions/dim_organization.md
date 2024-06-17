@@ -151,6 +151,10 @@ Total number of active contracts, only for HRIS contracts
 Total number of active hourly EOR contracts
 {% enddocs %}
 
+{% docs dim_organization__count_usp_contracts_active %}
+Total number of active contracts, only for USP embedded contracts
+{% enddocs %}
+
 {% docs dim_organization__count_countries_five_eor %}
 Number of employment countries with 5 or more EOR contracts active.
 {% enddocs %}
