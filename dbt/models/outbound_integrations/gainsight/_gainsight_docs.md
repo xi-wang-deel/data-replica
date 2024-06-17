@@ -103,20 +103,48 @@ String value that represents if an organization has churned
 NPS score calculated from the ratings received in the last 30 days per organization. The formula is: NPS = % Promoters - % Detractors
 {% enddocs %}
 
+{% docs export_gainsight_organizations__nps_num_responses_last30d %}
+NPS - number of responses in the last 30 days.
+{% enddocs %}
+
 {% docs export_gainsight_organizations__csat_obm_score_last30d %}
 CSAT score for OBM calculated from the ratings received in the last 30 days per organization. The formula is: The number of customers who are “very satisfied” (5) or “satisfied” (4) divided by the total number of responses.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__csat_obm_num_responses_last30d %}
+CSAT score for OBM - number of responses in the last 30 days.
 {% enddocs %}
 
 {% docs export_gainsight_organizations__csat_csm_score_last30d %}
 CSAT score for CSM calculated from the ratings received in the last 30 days per organization. The formula is: The number of customers who are “very satisfied” (5) or “satisfied” (4) divided by the total number of responses.
 {% enddocs %}
 
+{% docs export_gainsight_organizations__csat_csm_num_responses_last30d %}
+CSAT score for CSM - number of responses in the last 30 days.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__weighted_average_csat_csm_obm_last30d %}
+Weighthed average of CSM and OBM CSAT.
+{% enddocs %}
+
 {% docs export_gainsight_organizations__csat_l1_support_score_last30d %}
 CSAT score for Level 1 Support calculated from the ratings received in the last 30 days per organization. The formula is: The number of customers who are “very satisfied” (5) or “satisfied” (4) divided by the total number of responses.
 {% enddocs %}
 
+{% docs export_gainsight_organizations__csat_l1_support_num_responses_last30d %}
+CSAT score for Level 1 Support - number of responses in the last 30 days.
+{% enddocs %}
+
 {% docs export_gainsight_organizations__csat_l2_support_score_last30d %}
 CSAT score for Level 2 Support calculated from the ratings received in the last 30 days per organization. The formula is: The number of customers who are “very satisfied” (5) or “satisfied” (4) divided by the total number of responses.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__csat_l2_support_num_responses_last30d %}
+CSAT score for Level 2 Support - number of responses in the last 30 days.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__weighted_average_csat_l1_l2_last30d %}
+Weighthed average of Level 1 and Level 2 Support CSAT.
 {% enddocs %}
 
 {% docs export_gainsight_organizations__count_contracts_active_created_last6m %}
