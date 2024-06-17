@@ -80,7 +80,7 @@ final as ( -- Extract opportunity metrics by sales qualified date
                         then li.opportunity_id
                 end
             ) as opportunities_{{ horseman|lower }}_sales_qualified,
-            sum(case when li.product_opportunity_type = '{{ horseman }}' then li.expected_mrr end
+            sum(case when o.qualifying_horseman = '{{ horseman }}' then li.expected_mrr end
             ) as expected_mrr_{{ horseman|lower }}_sales_qualified,
         {% endfor %}
 

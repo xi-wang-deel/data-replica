@@ -32,6 +32,10 @@ sales_headcount as (
     select * from {{ ref('int_sales_headcount_region_monthly') }}
 ),
 
+marketing_cost as (
+    select * from {{ ref('int_marketing_cost_monthly') }}
+),
+
 -- TODO: Add remaining int model imports
 
 ranges_unioned as (
@@ -77,6 +81,17 @@ ranges_unioned as (
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
     from sales_headcount
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from marketing_cost
     group by all
 ),
 
@@ -149,6 +164,7 @@ final as (
                 oc.expected_mrr_{{ opportunity_type }}_{{ horseman }}_closed_won,
             {% endfor %}
         {% endfor %}
+        mc.paid_marketing_cost,
         sh.ae_active,
         sh.gwc_active,
         sh.sdr_active,
@@ -167,6 +183,8 @@ final as (
             on ds.unique_key = oc.unique_key
         left join sales_headcount as sh
             on ds.unique_key = sh.unique_key
+        left join marketing_cost as mc
+            on ds.unique_key = mc.unique_key
 -- TODO: Join in remaining other int GTM models
 )
 

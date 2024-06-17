@@ -55,7 +55,7 @@ google_paid_keyword_data as (
         sum(num_impressions) as num_impressions,
         sum(num_clicks) as num_clicks
     from google_keyword_data
-    {{ dbt_utils.group_by(n=5) }}
+    {{ dbt_utils.group_by(n=5) }} -- noqa
 ),
 
 keyword_data_complete as (
@@ -72,8 +72,8 @@ final as (
         kdc.utm_source,
         kdc.campaign_id,
         kdc.keyword,
-        kpcm.primary_product_code,
-        kpcm.business_unit,
+        iff(kpcm.business_unit = 'other', 'no_business_unit_attributed', kpcm.business_unit) as business_unit,
+        iff(kpcm.primary_product_code = 'other', 'no_primary_product_code_attributed', kpcm.primary_product_code) as primary_product_code,
         kdc.cost,
         kdc.num_impressions,
         kdc.num_clicks

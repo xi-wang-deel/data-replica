@@ -96,7 +96,7 @@ final as ( -- Extract opportunity metrics by closed won date
             ) as opportunities_{{ horseman|lower }}_closed,
             sum(
                 case
-                    when li.product_opportunity_type = '{{ horseman }}' and o.stage_name = 'Closed Won'
+                    when o.qualifying_horseman = '{{ horseman }}' and o.stage_name = 'Closed Won'
                         then li.expected_mrr
                 end
             ) as expected_mrr_{{ horseman|lower }}_closed_won,

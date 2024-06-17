@@ -147,6 +147,7 @@ final as (
         gtm.expected_mrr_marketing_closed_won,
         gtm.expected_mrr_ae_closed_won,
         gtm.expected_mrr_sdr_closed_won,
+        gtm.expected_mrr_partner_closed_won,
         gtm.expected_mrr_new_business_marketing_closed_won,
         gtm.expected_mrr_upsell_marketing_closed_won + gtm.expected_mrr_cross_sell_marketing_closed_won
             as expected_mrr_existing_business_marketing_closed_won,
@@ -160,6 +161,7 @@ final as (
         gtm.expected_mrr_upsell_partner_closed_won + gtm.expected_mrr_cross_sell_partner_closed_won
             as expected_mrr_existing_business_partner_closed_won,
 
+        gtm.paid_marketing_cost,
         gtm.ae_active,
         gtm.gwc_active,
         gtm.sdr_active,

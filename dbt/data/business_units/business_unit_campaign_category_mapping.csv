@@ -1,0 +1,17 @@
+domain_product_name,primary_product_code,business_unit
+ghic,ic,contractor
+gheor,eor,eor
+ghpeo,peo,incubation
+ghshield,shd,contractor
+gmobil,mob,mobility
+gp,gp,payroll
+uspay,usp,payroll
+hr,dhr,hris_people_software
+ic,ic,contractor
+ic-shd,shd,contractor
+eor,eor,eor
+us-peo,peo,incubation
+us-payroll,usp,payroll
+hr-eng,eng,hris_people_software
+immigration,mob,mobility
+immigration-eor,mob,mobility
