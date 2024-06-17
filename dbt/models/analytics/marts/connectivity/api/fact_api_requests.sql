@@ -27,6 +27,7 @@ with final as (
         method,
         api_version,
         request_type,
+        contract_type_main,
         case
             when status_code like '2%' then '2xx'
             when status_code like '4%' then '4xx'
