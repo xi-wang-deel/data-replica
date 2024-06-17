@@ -42,16 +42,16 @@ best hr software,other,other
 hire overseas workers,eor,eor
 hire international employees,eor,eor
 payroll outsourcing services,gp,payroll
-hire freelancers,eor,eor
+hire freelancers,ic,contractor
 independent contractor agreement,ic,contractor
 payroll,gp,payroll
-best international peo,peo,incubation
+best international peo,eor,eor
 employee background checks,other,other
 how to hire in philippines,eor,eor
 independent contractors,ic,contractor
 deel inc,other,other
 deel company,other,other
-hire contractors in us,eor,eor
+hire contractors in us,ic,contractor
 deel international payroll,gp,payroll
 online payroll software,gp,payroll
 hr system,other,other
@@ -103,13 +103,13 @@ how to hire in uk,eor,eor
 best payroll,gp,payroll
 employee visa support,mob,mobility
 employer of record deel,eor,eor
-hire contractors in philippines,eor,eor
+hire contractors in philippines,ic,contractor
 hiring remote employees in other countries,eor,eor
 peo deel,peo,incubation
 global human resources,other,other
 how to hire in mexico,eor,eor
 payroll in ireland,gp,payroll
-hire contractors in canada,eor,eor
+hire contractors in canada,ic,contractor
 hire employees in colombia,eor,eor
 hire employees in sweden,eor,eor
 hire employees in spain,eor,eor
@@ -118,11 +118,11 @@ payroll in uae,gp,payroll
 global hr,other,other
 guide to hire abroad,eor,eor
 contractor software,ic,contractor
-portage salarial,gp,payroll
+portage salarial,eor,eor
 pay international employees,gp,payroll
 hire employees in belgium,eor,eor
 open company in canada,other,other
-hire contractors in india,eor,eor
+hire contractors in india,ic,contractor
 HR platform,other,other
 payroll in switzerland,gp,payroll
 online payroll,gp,payroll
@@ -179,9 +179,9 @@ employee payroll,gp,payroll
 payroll in belgium,gp,payroll
 how to hire in spain,eor,eor
 self service payroll software,gp,payroll
-hire international contractors,eor,eor
+hire international contractors,ic,contractor
 hire employees in denmark,eor,eor
-hire contractors in uk,eor,eor
+hire contractors in uk,ic,contractor
 getdeel,other,other
 paylocity,gp,payroll
 background checks for employers,other,other
@@ -241,7 +241,7 @@ open company in uk,other,other
 hire employees in israel,eor,eor
 employer of record companies,eor,eor
 global hr software,other,other
-contrat de portage salarial,gp,payroll
+contrat de portage salarial,eor,eor
 payroll in italy,gp,payroll
 papaya global,gp,payroll
 payroll for contractors,ic,contractor
@@ -266,7 +266,7 @@ free team management software,dhr,hris_people_software
 contract employee agreement,ic,contractor
 deel payroll for remote teams,gp,payroll
 hr solution,other,other
-software rrhh,dhr,hris_people_software
+software rrhh,other,other
 Employee benefits,peo,incubation
 hiring someone from another country,eor,eor
 hrms,dhr,hris_people_software
@@ -289,11 +289,11 @@ how to hire in poland,eor,eor
 open company in portugal,other,other
 professional employment organizations,peo,incubation
 hr ai tools,other,other
-hire contractors in mexico,eor,eor
-hire contractors,eor,eor
+hire contractors in mexico,ic,contractor
+hire contractors,ic,contractor
 hire abroad,eor,eor
 payroll management system,gp,payroll
-hire independent contractor,eor,eor
+hire independent contractor,ic,contractor
 Software de pagos,gp,payroll
 hire employees in puerto rico,eor,eor
 hr systems for small businesses,other,other
@@ -311,7 +311,7 @@ open company in poland,other,other
 open company in mexico,other,other
 alternative to deel,other,other
 payroll company for small business,gp,payroll
-hiring out of state employees,eor,eor
+hiring out of state employees,peo,incubation
 company surveys,dhr,hris_people_software
 canada pay roll,gp,payroll
 payroll in sweden,gp,payroll
@@ -333,17 +333,17 @@ employer of record canada,eor,eor
 hire employees in turkey,eor,eor
 hire employees in hong kong,eor,eor
 deel vs remote,other,other
-global peo,peo,incubation
+global peo,eor,eor
 how to hire in denmark,eor,eor
 open company in saudi arabia,other,other
-hire contractors in germany,eor,eor
+hire contractors in germany,ic,contractor
 get deel,other,other
 contratar empleados en,eor,eor
 sistema de folha de pagamento,gp,payroll
 cloud payroll,gp,payroll
 contractor payments,ic,contractor
-hr management system,other,other
-organizational chart,other,other
+hr management system,dhr,hris_people_software
+organizational chart,dhr,hris_people_software
 eor peo,eor,eor
 remote contractors,ic,contractor
 payroll in luxembourg,gp,payroll
@@ -358,7 +358,7 @@ how to hire in china,eor,eor
 software de pagos,gp,payroll
 payroll sweden,gp,payroll
 payroll system software,gp,payroll
-hiring a contractor,eor,eor
+hiring a contractor,ic,contractor
 payroll peo,gp,payroll
 open company in ireland,other,other
 hire employees in malta,eor,eor
@@ -367,7 +367,7 @@ open company in netherlands,other,other
 gestión de nóminas,gp,payroll
 peo software,peo,incubation
 manage contractors,ic,contractor
-paylocity peo,gp,payroll
+paylocity peo,peo,incubation
 how to hire in saudi arabia,eor,eor
 hr payroll services,gp,payroll
 how to hire in australia,eor,eor
@@ -414,12 +414,12 @@ best hr software for startups,other,other
 how to hire in ireland,eor,eor
 how to hire in south africa,eor,eor
 payroll uk,gp,payroll
-hire a contractor,eor,eor
-hiring remote contractors,eor,eor
+hire a contractor,ic,contractor
+hiring remote contractors,ic,contractor
 international human resource management,other,other
 hiring employees in philippines,eor,eor
 contractor management software,ic,contractor
-contratação remota,other,other
+contratação remota,eor,eor
 work visa employer,mob,mobility
 international hr management,other,other
 hiring in mexico,eor,eor
@@ -428,7 +428,7 @@ automatic payment processing,gp,payroll
 free hr certification,dhr,hris_people_software
 employer sponsored work visa,mob,mobility
 visa sponsorship,mob,mobility
-contractor hiring,eor,eor
+contractor hiring,ic,contractor
 sponsorship for employment,mob,mobility
 employer of record in mexico,eor,eor
 free hris software,dhr,hris_people_software
@@ -452,7 +452,7 @@ global employment companies,eor,eor
 overseas payroll,gp,payroll
 payroll systems,gp,payroll
 finding contractors,ic,contractor
-rrhh software,dhr,hris_people_software
+rrhh software,other,other
 hiring employees in uk,eor,eor
 hire employees in croatia,eor,eor
 payroll in israel,gp,payroll
@@ -476,7 +476,7 @@ deel fees,other,other
 international payroll services,gp,payroll
 ai recruiting,other,other
 deel france,other,other
-hire contractors in brazil,eor,eor
+hire contractors in brazil,ic,contractor
 remote com alternatives,other,other
 hire employees in greece,eor,eor
 BambooHR,other,other
@@ -515,7 +515,7 @@ hr payroll software,gp,payroll
 deel america,other,other
 usa payroll,usp,payroll
 canada payroll software,gp,payroll
-hire contractors in uae,eor,eor
+hire contractors in uae,ic,contractor
 hire employees in malaysia,eor,eor
 independent contractor taxes,ic,contractor
 how can a company sponsor a work visa,mob,mobility
@@ -528,7 +528,7 @@ job recruiting websites,other,other
 how to hire employees in the philippines,eor,eor
 1099 form independent contractor,ic,contractor
 open company in brazil,other,other
-hire contractors in ireland,eor,eor
+hire contractors in ireland,ic,contractor
 how to sponsor an immigrant,mob,mobility
 Trabajo virtual,other,other
 contractor agreements,ic,contractor
@@ -562,13 +562,13 @@ employer of record in india,eor,eor
 deel price,other,other
 business payroll systems,gp,payroll
 employer of record in philippines,eor,eor
-background checks for new hires,eor,eor
+background checks for new hires,other,other
 hire in europe,eor,eor
 hire employees in morocco,eor,eor
 work visa support,mob,mobility
 how to hire in sweden,eor,eor
 peo employer of record,eor,eor
-payroll in usa,gp,payroll
+payroll in usa,usp,payroll
 Letsdeel Pricing,other,other
 hrms software,dhr,hris_people_software
 peo insurance,peo,incubation
@@ -580,7 +580,7 @@ remote.com payroll,gp,payroll
 deel costs,other,other
 open company in panama,other,other
 employee cost calculator,other,other
-hire contractors in saudi arabia,eor,eor
+hire contractors in saudi arabia,ic,contractor
 hiring overseas workers,eor,eor
 bamboohr,other,other
 payroll in thailand,gp,payroll
@@ -590,19 +590,19 @@ how to hire in vietnam,eor,eor
 netherlands employer payroll taxes,gp,payroll
 contracts,other,other
 how to sponsor visa for employee,mob,mobility
-hire contractors in argentina,eor,eor
+hire contractors in argentina,ic,contractor
 hiring an employee in india,eor,eor
 how can i sponsor h1b visa,mob,mobility
 international hiring guide,eor,eor
 contractor payroll,ic,contractor
 global relocation company,mob,mobility
-hire contractors in spain,eor,eor
+hire contractors in spain,ic,contractor
 alternative to adp payroll,gp,payroll
 paychex hr,gp,payroll
 trabajo en remoto,other,other
 background check software,other,other
 corporate compliance,other,other
-hiring independent contractors,eor,eor
+hiring independent contractors,ic,contractor
 free small business payroll software,gp,payroll
 gusto software company,other,other
 compliance software,other,other
@@ -614,11 +614,11 @@ hire in canada,eor,eor
 open company in china,other,other
 hrm software,other,other
 adp workforce,other,other
-hire contractors in netherlands,eor,eor
+hire contractors in netherlands,ic,contractor
 hiring remote workers in canada,eor,eor
 open a company in uk,other,other
 eor employer of record,eor,eor
-hire contractors in china,eor,eor
+hire contractors in china,ic,contractor
 deel vs rippling,other,other
 hire employees in cyprus,eor,eor
 software nóminas,gp,payroll
@@ -629,7 +629,7 @@ deel singapore,other,other
 payroll tax compliance software,gp,payroll
 logiciel de paie,gp,payroll
 eor service providers,eor,eor
-hire contractors in switzerland,eor,eor
+hire contractors in switzerland,ic,contractor
 human resource management software,other,other
 employee payroll software,gp,payroll
 payroll software ireland,gp,payroll
@@ -638,7 +638,7 @@ payroll in costa rica,gp,payroll
 payroll solutions,gp,payroll
 employer of record in spain,eor,eor
 payroll management software canada,gp,payroll
-hire contractors in georgia,eor,eor
+hire contractors in georgia,ic,contractor
 payroll platform,gp,payroll
 payroll in brazil,gp,payroll
 how to hire in nigeria,eor,eor
@@ -649,7 +649,7 @@ pay a contractor,ic,contractor
 sistema de planillas,gp,payroll
 hiring people in india,eor,eor
 payroll in saudi arabia,gp,payroll
-hire contractors in colombia,eor,eor
+hire contractors in colombia,ic,contractor
 ai and human resource management,other,other
 eor germany,eor,eor
 best payroll solutions,gp,payroll
@@ -659,7 +659,7 @@ payroll in turkey,gp,payroll
 programa de nominas,gp,payroll
 online employee management software,dhr,hris_people_software
 dayforce,other,other
-hiring a freelancer,eor,eor
+hiring a freelancer,ic,contractor
 gestion de la paie,gp,payroll
 payroll in romania,gp,payroll
 payroll processing services,gp,payroll
@@ -678,8 +678,8 @@ deel app,other,other
 company setup in india,other,other
 deel llc,other,other
 employment recruitment,other,other
-hiring international contractors,eor,eor
-contratar a una persona,other,other
+hiring international contractors,ic,contractor
+contratar a una persona,eor,eor
 payroll company switzerland,gp,payroll
 hire in india,eor,eor
 open company in qatar,other,other
@@ -693,7 +693,7 @@ us work visa sponsorship,mob,mobility
 international human resources,other,other
 hiring in colombia,eor,eor
 deel ai,other,other
-human resource information software,other,other
+human resource information software,dhr,hris_people_software
 hire employees in bangladesh,eor,eor
 employer of record europe,eor,eor
 top global payroll providers,gp,payroll
@@ -721,8 +721,8 @@ paying international employees,gp,payroll
 deel global,other,other
 open company in belgium,other,other
 how to register a company in usa,other,other
-hire contractors in france,eor,eor
-hire contractors in australia,eor,eor
+hire contractors in france,ic,contractor
+hire contractors in australia,ic,contractor
 hr software tools,other,other
 velocity global,other,other
 ai for hr,other,other
@@ -751,7 +751,7 @@ employer of record in us,eor,eor
 payroll software india,gp,payroll
 payroll service provider,gp,payroll
 open company in sweden,other,other
-Contratar trabajador extranjero,other,other
+Contratar trabajador extranjero,eor,eor
 open company in denmark,other,other
 deel hr platform,dhr,hris_people_software
 software recursos humanos,other,other
@@ -761,7 +761,7 @@ ai hr software,other,other
 eor employee,eor,eor
 how to hire a canadian for us company,eor,eor
 peo vs eor,eor,eor
-hire contractors in portugal,eor,eor
+hire contractors in portugal,ic,contractor
 remote hr,other,other
 paiement à distance,gp,payroll
 pay stub generator,gp,payroll
@@ -772,7 +772,7 @@ how to hire employees in california,eor,eor
 open company in bulgaria,other,other
 employer sponsorship visa,mob,mobility
 deel contractor pricing,ic,contractor
-hire independent consultants,eor,eor
+hire independent consultants,ic,contractor
 multiplier payroll,gp,payroll
 sistema de información de recursos humanos,other,other
 what you need to sponsor an immigrant,mob,mobility
@@ -812,15 +812,15 @@ ai for human resources,other,other
 open company in lithuania,other,other
 payroll in new zealand,gp,payroll
 externalisation de la paie,gp,payroll
-payroll in georgia,eor,eor
-company culture,other,other
+payroll in georgia,gp,payroll
+company culture,dhr,hris_people_software
 open company in luxembourg,other,other
 payroll app,gp,payroll
 employee benefit platforms,peo,incubation
 chat gpt hr,other,other
 deel for contractors,ic,contractor
 gusto hr,other,other
-hire contractors in ukraine,eor,eor
+hire contractors in ukraine,ic,contractor
 lattice hr,other,other
 payroll in taiwan,gp,payroll
 contract employees,ic,contractor
@@ -833,14 +833,14 @@ como contratar personal,eor,eor
 online hr payroll,gp,payroll
 compensation software,gp,payroll
 deel hire employees,eor,eor
-deel cost per employee,other,other
+deel cost per employee,eor,eor
 hr software for small business,other,other
 human resources certification online,other,other
 gusto payroll,gp,payroll
 hr crm software,other,other
 deel australia,other,other
 professional employee organization,peo,incubation
-hire contractors in poland,eor,eor
+hire contractors in poland,ic,contractor
 hiring employees in australia,eor,eor
 canadian payroll association,gp,payroll
 local payroll companies,gp,payroll
@@ -849,12 +849,12 @@ rippling hris,dhr,hris_people_software
 best talent acquisition software,other,other
 peo health insurance,peo,incubation
 payroll services ireland,gp,payroll
-papaya hr,gp,payroll
+papaya hr,other,other
 hrm software small business,other,other
 how to hire in turkey,eor,eor
 work permit sponsor,mob,mobility
 us company hiring employees in mexico,eor,eor
-software de gestão de rh,dhr,hris_people_software
+software de gestão de rh,other,other
 payroll software small business,gp,payroll
 payroll in pakistan,gp,payroll
 spain employer of record,eor,eor
@@ -883,8 +883,8 @@ hire employees in peru,eor,eor
 logiciel de système de paie,gp,payroll
 simple contractor agreement,ic,contractor
 Deel pricing,other,other
-employee database,other,other
-deel rh,dhr,hris_people_software
+employee database,dhr,hris_people_software
+deel rh,other,other
 hiring employees outside the us,eor,eor
 independent contractor agreement template,ic,contractor
 global hr company,other,other
@@ -892,10 +892,10 @@ abrir empresa en,other,other
 gusto payroll services,gp,payroll
 Personio HR,other,other
 gusto payroll vs onpay payroll,gp,payroll
-employing contractors,eor,eor
+employing contractors,ic,contractor
 payroll philippines,gp,payroll
 payroll company uk,gp,payroll
-hire contractors in sweden,eor,eor
+hire contractors in sweden,ic,contractor
 hiring a canadian employee in the us,eor,eor
 boundless payroll,gp,payroll
 gestión de recursos humanos,other,other
@@ -911,7 +911,7 @@ how to do background checks on employees,other,other
 open company in australia,other,other
 best small business management software,other,other
 background checks for employment,other,other
-peo philippines,peo,incubation
+peo philippines,eor,eor
 hiring cost germany,eor,eor
 safeguard global,other,other
 open company in vietnam,other,other
@@ -969,16 +969,16 @@ deel switzerland,other,other
 best hr payroll software,gp,payroll
 compensation management,gp,payroll
 contractor project management software,ic,contractor
-time tracker software,other,other
+time tracker software,dhr,hris_people_software
 how does a us company sponsor a foreign worker,mob,mobility
-como contratar freelancers,eor,eor
+como contratar freelancers,ic,contractor
 international hr,other,other
-hire contractors in italy,eor,eor
+hire contractors in italy,ic,contractor
 employee satisfaction survey,dhr,hris_people_software
 pay employees in brazil,gp,payroll
 hiring employees in india,eor,eor
 open company in hong kong,other,other
-Contratacion de trabajadores extranjeros,other,other
+Contratacion de trabajadores extranjeros,eor,eor
 employment background check,other,other
 outsourced payroll uk,gp,payroll
 best background check software,other,other
@@ -1016,14 +1016,14 @@ payroll software for businesses,gp,payroll
 go global payroll,gp,payroll
 employment background checks,other,other
 payroll online software,gp,payroll
-hire contractors in belgium,eor,eor
+hire contractors in belgium,ic,contractor
 Como contratar en colombia,eor,eor
 org chart program,dhr,hris_people_software
 ai tools for hiring,eor,eor
 easy payroll for small business,gp,payroll
 hire employees in panama,eor,eor
 hr onboarding software,dhr,hris_people_software
-hiring contract employees,eor,eor
+hiring contract employees,ic,contractor
 hr ai,other,other
 hiring foreign employees,eor,eor
 work sponsorship canada,mob,mobility
@@ -1046,7 +1046,7 @@ wfm tools,dhr,hris_people_software
 hire employees in slovakia,eor,eor
 papaya global payroll,gp,payroll
 background check software for employers,other,other
-hire contractors in pakistan,eor,eor
+hire contractors in pakistan,ic,contractor
 virtual meeting platforms,dhr,hris_people_software
 payroll in malaysia,gp,payroll
 contratar freelancer,ic,contractor
@@ -1065,7 +1065,7 @@ eor spain,eor,eor
 how to hire in ukraine,eor,eor
 employer of record france,eor,eor
 payroll in hungary,gp,payroll
-new hire onboarding,eor,eor
+new hire onboarding,dhr,hris_people_software
 contractor management solution,ic,contractor
 EOR,eor,eor
 corporate relocation guide,mob,mobility
@@ -1074,25 +1074,25 @@ sponsor an immigrant,mob,mobility
 activpayroll payroll,gp,payroll
 free employee time tracking,dhr,hris_people_software
 open company in czech republic,other,other
-contratar desenvolvedor,other,other
-hiring 1099 employees,eor,eor
+contratar desenvolvedor,eor,eor
+hiring 1099 employees,ic,contractor
 hr management platform,other,other
 1099 employee form,ic,contractor
 deel review,other,other
 sponsorship for employment visa status,mob,mobility
 outsource payroll services,gp,payroll
-playroll.com,other,other
+playroll.com,gp,payroll
 payroll in bulgaria,gp,payroll
 remote com,other,other
 open company in pakistan,other,other
 hire employees in tunisia,eor,eor
 human resources outsourcing companies,other,other
-hire contractors in denmark,eor,eor
+hire contractors in denmark,ic,contractor
 pay freelancer,ic,contractor
 empleo extranjero,other,other
 sponsor us visa,mob,mobility
 como contratar a un empleado,eor,eor
-employee salaries,other,other
+employee salaries,gp,payroll
 free hrms,dhr,hris_people_software
 paystub creator,gp,payroll
 employee compensation,gp,payroll
@@ -1103,12 +1103,12 @@ hr management software free,dhr,hris_people_software
 hb1 visa sponsorship,mob,mobility
 hire mexican workers,eor,eor
 deel netherlands,other,other
-workforce automation,other,other
+workforce automation,dhr,hris_people_software
 labor laws,other,other
 employer of record sweden,eor,eor
 best free recruiting software,dhr,hris_people_software
 SAP HR,other,other
-hire a freelancer,eor,eor
+hire a freelancer,ic,contractor
 payroll switzerland,gp,payroll
 employer of record in uae,eor,eor
 entity incorporation us,other,other
@@ -1144,7 +1144,7 @@ deel alternatives,other,other
 payroll online services,gp,payroll
 hr contract management,other,other
 best payroll provider,gp,payroll
-hire contractors in japan,eor,eor
+hire contractors in japan,ic,contractor
 employment screening software,other,other
 paying freelancers abroad,ic,contractor
 hire employees in slovenia,eor,eor
@@ -1169,13 +1169,13 @@ deel mexico,other,other
 employer of record in ireland,eor,eor
 remote com pricing,other,other
 how to hire overseas workers,eor,eor
-hiring contract workers,eor,eor
+hiring contract workers,ic,contractor
 qbo payroll vs gusto,gp,payroll
 humanet,other,other
 compliance tracking software,other,other
 payslip software,gp,payroll
 payroll in serbia,gp,payroll
-hire contractors in south africa,eor,eor
+hire contractors in south africa,ic,contractor
 canada employer of record,eor,eor
 global hr outsourcing companies,other,other
 como contratar um funcionário,eor,eor
@@ -1205,7 +1205,7 @@ time tracking app,dhr,hris_people_software
 1099 employment contract,ic,contractor
 hr tech,other,other
 eor uk,eor,eor
-hire contractors in puerto rico,eor,eor
+hire contractors in puerto rico,ic,contractor
 bamboohr vs,other,other
 hr courses online free,dhr,hris_people_software
 velocity peo,peo,incubation
@@ -1243,17 +1243,17 @@ Contratos internacionales,other,other
 hiring employees in uae,eor,eor
 how to hire in belgium,eor,eor
 peo company,peo,incubation
-hire contractors in norway,eor,eor
+hire contractors in norway,ic,contractor
 Nóminas en,gp,payroll
-contrato independiente de trabajo,other,other
-hiring compliance,eor,eor
+contrato independiente de trabajo,ic,contractor
+hiring compliance,other,other
 hire employees in bahrain,eor,eor
 deel hire international,eor,eor
 onboarding software free,dhr,hris_people_software
 open company in austria,other,other
 make an org chart,dhr,hris_people_software
 sd worx,other,other
-plataforma rrhh,dhr,hris_people_software
+plataforma rrhh,other,other
 employment of record,eor,eor
 payrolling,gp,payroll
 deel remote,other,other
@@ -1267,7 +1267,7 @@ employer of record in france,eor,eor
 peo service provider,peo,incubation
 recursos humanos humanos,other,other
 payroll software services,gp,payroll
-peo in the philippines,peo,incubation
+peo in the philippines,gp,payroll
 employer of record peo,eor,eor
 sponsoring a work visa,mob,mobility
 deel sign up,other,other
@@ -1278,7 +1278,7 @@ sistema gerenciamento financeiro,other,other
 international payment systems,gp,payroll
 ontop,other,other
 open company in serbia,other,other
-peo canada,peo,incubation
+peo canada,eor,eor
 employer sponsorship visa canada,mob,mobility
 small business payroll service,gp,payroll
 open company in greece,other,other
@@ -1308,10 +1308,10 @@ remote payment,gp,payroll
 payment solutions for small business,gp,payroll
 deel demo,other,other
 open company in bahrain,other,other
-hire contractors in qatar,eor,eor
+hire contractors in qatar,ic,contractor
 bamboohr software,other,other
 gdpr in hr,other,other
-hire contractors in israel,eor,eor
+hire contractors in israel,ic,contractor
 contractor tracking software,ic,contractor
 payroll services switzerland,gp,payroll
 independent contractor contract,ic,contractor
@@ -1334,7 +1334,7 @@ deel ireland,other,other
 logiciel rh,dhr,hris_people_software
 human resources platforms,other,other
 relocation stipend,mob,mobility
-hr tracking software,other,other
+hr tracking software,dhr,hris_people_software
 payroll services in india,gp,payroll
 remote workforce,other,other
 register a company in india,other,other
@@ -1349,7 +1349,7 @@ meeting tools,dhr,hris_people_software
 contratar freelancers,ic,contractor
 workplace laws,other,other
 payroll in vietnam,gp,payroll
-contrato freelance,dhr,hris_people_software
+contrato freelance,ic,contractor
 best payroll for startups,gp,payroll
 remote,other,other
 human resource systems,other,other
@@ -1375,12 +1375,12 @@ internationale payroll,gp,payroll
 paycheck payroll,gp,payroll
 small business payroll canada,gp,payroll
 upwork enterprise,other,other
-hire contractors in vietnam,eor,eor
+hire contractors in vietnam,ic,contractor
 independent contractor solutions,ic,contractor
 pay foreign employees,gp,payroll
 payroll for small business uk,gp,payroll
 Deel Software,other,other
-open company in georgia,eor,eor
+open company in georgia,other,other
 hr management tools,other,other
 open company in new zealand,other,other
 hire employees in kosovo,eor,eor
@@ -1407,10 +1407,10 @@ how to hire overseas employees,eor,eor
 hr laws,other,other
 how to hire in new zealand,eor,eor
 international payroll software,gp,payroll
-werknemers in het buitenland,other,other
-hire contractors in costa rica,eor,eor
+werknemers in het buitenland,eor,eor
+hire contractors in costa rica,ic,contractor
 gusto vs onpay,gp,payroll
-hire contractors in bangladesh,eor,eor
+hire contractors in bangladesh,ic,contractor
 ai and hr,other,other
 global payroll software providers,gp,payroll
 compensation and benefits,gp,payroll
@@ -1425,12 +1425,12 @@ deel money transfer,other,other
 oyster peo,peo,incubation
 software para administrar recursos humanos,other,other
 employee benefits software,peo,incubation
-hire contractors in turkey,eor,eor
+hire contractors in turkey,ic,contractor
 payroll in bermuda,gp,payroll
 employee laws,other,other
 pre employment screening services companies,other,other
 us payroll software,usp,payroll
-peo payroll companies,gp,payroll
+peo payroll companies,peo,incubation
 hr service,other,other
 deel employee of record,eor,eor
 software gestion de recursos humanos,other,other
@@ -1448,7 +1448,7 @@ payroll taxes,gp,payroll
 payroll companies for small business,gp,payroll
 canada eor,eor,eor
 human resources services,other,other
-plataforma de rh,dhr,hris_people_software
+plataforma de rh,other,other
 calculadora de folha de pagamento,gp,payroll
 open company in south korea,other,other
 deel brazil,other,other
@@ -1467,11 +1467,11 @@ dayforce hcm,dhr,hris_people_software
 software de reclutamiento de talentos,other,other
 papaya peo,gp,payroll
 payroll providers small business,gp,payroll
-payroll services usa,gp,payroll
+payroll services usa,usp,payroll
 ai for hr solutions,other,other
 hire employees in madagascar,eor,eor
 best payroll software for small business,gp,payroll
-International peo,peo,incubation
+International peo,eor,eor
 contratación en el extranjero,other,other
 contractor compliance,ic,contractor
 compensation,gp,payroll
@@ -1486,20 +1486,20 @@ human resources outsourcing,other,other
 how to hire in qatar,eor,eor
 deel free,dhr,hris_people_software
 talent acquisition certificate program,other,other
-human capital management software,other,other
+human capital management software,dhr,hris_people_software
 SAP,other,other
 paychex peo,gp,payroll
 remote team engagement,dhr,hris_people_software
-software rh,dhr,hris_people_software
+software rh,other,other
 hiring globally,eor,eor
 payroll in barbados,gp,payroll
 Trabalho virtual,other,other
-hire contractors in nigeria,eor,eor
+hire contractors in nigeria,ic,contractor
 best recruitment agencies,other,other
 deel shield pricing,shd,contractor
 how to hire in finland,eor,eor
 freelancer global payments,ic,contractor
-hire contractors in thailand,eor,eor
+hire contractors in thailand,ic,contractor
 plataforma de pagamento,gp,payroll
 rippling cost,other,other
 payroll processing software,gp,payroll
@@ -1513,28 +1513,28 @@ employer of record in italy,eor,eor
 taxes for independent contractors,ic,contractor
 total cost of an employee calculator,other,other
 adp ihcm,dhr,hris_people_software
-organization management,other,other
+organization management,dhr,hris_people_software
 deel israel,other,other
 reclutamiento personal,other,other
-payroll in the usa,gp,payroll
+payroll in the usa,usp,payroll
 human resource management softwares,other,other
 workday hr,other,other
 freelancer global payroll,ic,contractor
 hr saas,other,other
 hr compliance services,other,other
 workday.com,other,other
-contratar trabajadores extranjeros,other,other
+contratar trabajadores extranjeros,eor,eor
 open company in malaysia,other,other
 benefit platforms,peo,incubation
 gusto for payroll,gp,payroll
 best hris and payroll software,gp,payroll
 how to sponsor someone for a work visa,mob,mobility
 hire in colombia,eor,eor
-organizational chart tools,other,other
+organizational chart tools,dhr,hris_people_software
 peo agencies,peo,incubation
 adp.com,other,other
 what does deel do,other,other
-deel talent management,other,other
+deel talent management,dhr,hris_people_software
 payroll colombia,gp,payroll
 how to hire in taiwan,eor,eor
 payroll system for small business,gp,payroll
@@ -1552,14 +1552,14 @@ hire an employee in india,eor,eor
 form a company in india,other,other
 Folha de pagamento,gp,payroll
 hiring in germany without legal entity,eor,eor
-hiring onboarding,eor,eor
+hiring onboarding,dhr,hris_people_software
 what is eor,eor,eor
 france employer of record,eor,eor
 Contrato de trabajo remoto,other,other
 org chart creator,dhr,hris_people_software
 peo hr companies,peo,incubation
 employer of record portugal,eor,eor
-playroll,other,other
+playroll,gp,payroll
 contrato internacional de prestacion de servicios,other,other
 hire employees in ecuador,eor,eor
 contractor onboarding,ic,contractor
@@ -1570,7 +1570,7 @@ contratar freelancers en,ic,contractor
 software payroll,gp,payroll
 lattice hris,dhr,hris_people_software
 hr compliance checklist,other,other
-hire contractors in new zealand,eor,eor
+hire contractors in new zealand,ic,contractor
 top hris systems,dhr,hris_people_software
 hire contractors in kenya,eor,eor
 nmbrs payroll,gp,payroll
@@ -1588,7 +1588,7 @@ remotecom,other,other
 employee on record,other,other
 paying overseas freelancers,ic,contractor
 germany employer of record,eor,eor
-hiring contractors,eor,eor
+hiring contractors,ic,contractor
 remote employer of record,eor,eor
 employer record,other,other
 embauche salarié étranger,other,other
@@ -1609,7 +1609,7 @@ deel com pricing,other,other
 corporate relocation companies,mob,mobility
 calculating staff costs,other,other
 1 on 1 meeting template,dhr,hris_people_software
-hire contractors in finland,eor,eor
+hire contractors in finland,ic,contractor
 sap success factors,other,other
 ai hiring tools,eor,eor
 small business payroll management,gp,payroll
@@ -1633,7 +1633,7 @@ hire employees in cambodia,eor,eor
 active payroll,gp,payroll
 remote dot com,other,other
 global compliance,other,other
-hire contractors in singapore,eor,eor
+hire contractors in singapore,ic,contractor
 free hr management software,dhr,hris_people_software
 independent contractor software,ic,contractor
 best employee engagement software,dhr,hris_people_software
@@ -1683,17 +1683,17 @@ Contract management tools,other,other
 deel engage,dhr,hris_people_software
 gusto vs peo,peo,incubation
 payroll solutions canada,gp,payroll
-hire contractors in czech republic,eor,eor
+hire contractors in czech republic,ic,contractor
 international contractor payments,ic,contractor
 pay 1099 contractors,ic,contractor
 employee time tracking system,dhr,hris_people_software
 open company in rwanda,other,other
 chatgpt for hr,other,other
-hire contractors in luxembourg,eor,eor
+hire contractors in luxembourg,ic,contractor
 payroll in chile,gp,payroll
 how to recruit international employees,other,other
 best employer background check service,other,other
-hire contractors in romania,eor,eor
+hire contractors in romania,ic,contractor
 global hcm solutions,dhr,hris_people_software
 multinational payroll services,gp,payroll
 1099 pay,ic,contractor
@@ -1736,7 +1736,7 @@ sponsor employee visa,mob,mobility
 Software folha de pagamento,gp,payroll
 payroll outsourcing companies,gp,payroll
 eor service,eor,eor
-hire uk contractors,eor,eor
+hire uk contractors,ic,contractor
 estimate employee cost,other,other
 small business hr software,other,other
 salary management,other,other
@@ -1810,12 +1810,12 @@ eor in canada,eor,eor
 staff background checks,other,other
 eor mexico,eor,eor
 hiring employees in dubai,eor,eor
-hire contractors in estonia,eor,eor
+hire contractors in estonia,ic,contractor
 workforce automation solutions,other,other
 payroll in el salvador,gp,payroll
 hire employees in rwanda,eor,eor
 peo hr meaning,peo,incubation
-hire contractors in greece,eor,eor
+hire contractors in greece,ic,contractor
 best canadian payroll software,gp,payroll
 deel venezuela,other,other
 deel co,other,other
@@ -1833,7 +1833,7 @@ register a business in nigeria,other,other
 procedimiento para reclutar personal,other,other
 employer relocation package,mob,mobility
 executive relocation package,mob,mobility
-hire contractors in UK,eor,eor
+hire contractors in UK,ic,contractor
 contratar funcionários em,other,other
 payroll tax,gp,payroll
 engage peo,peo,incubation
@@ -1852,7 +1852,7 @@ remote com monitoring,other,other
 remote peo,peo,incubation
 global employer of record services,eor,eor
 one on one meeting,dhr,hris_people_software
-hire contractors in bulgaria,eor,eor
+hire contractors in bulgaria,ic,contractor
 1099 employee paperwork,ic,contractor
 free hrm,dhr,hris_people_software
 gusto inc,other,other
@@ -1920,7 +1920,7 @@ employee benefit plan management software,peo,incubation
 same day payroll,gp,payroll
 humaans software,other,other
 1099 contractor form,ic,contractor
-hire contractors in taiwan,eor,eor
+hire contractors in taiwan,ic,contractor
 independent contractor rules,ic,contractor
 sponsor visa singapore,mob,mobility
 pay employees in uk,gp,payroll
@@ -1930,7 +1930,7 @@ peo payroll company,gp,payroll
 onboarding tool,dhr,hris_people_software
 employer of record deutschland,eor,eor
 open company in dubai,other,other
-hire contractors in indonesia,eor,eor
+hire contractors in indonesia,ic,contractor
 free employee database software,dhr,hris_people_software
 what is a peo,peo,incubation
 how does deel work,other,other
@@ -1938,7 +1938,7 @@ workday payroll,gp,payroll
 outsourced human resources,other,other
 uk payroll software,gp,payroll
 overseas recruitment,other,other
-hire contractors in bahamas,eor,eor
+hire contractors in bahamas,ic,contractor
 professional employer organization peo,peo,incubation
 payroll in nicaragua,gp,payroll
 peo for,peo,incubation
@@ -1995,7 +1995,7 @@ hris system,dhr,hris_people_software
 empresas que patrocinan visas de trabajo en estados unidos 2022,mob,mobility
 employer on record,other,other
 Processamento de salários,other,other
-hire contractors in el salvador,eor,eor
+hire contractors in el salvador,ic,contractor
 reclutamiento y seleccion de personal,other,other
 open company in peru,other,other
 payroll ireland,gp,payroll
@@ -2019,7 +2019,7 @@ legal benefits for employees,peo,incubation
 managing remotely,other,other
 employer of record in russia,eor,eor
 payroll cyprus,gp,payroll
-hire contractors in lithuania,eor,eor
+hire contractors in lithuania,ic,contractor
 hr management apps,other,other
 KATA,other,other
 all in one hr platform,other,other
@@ -2029,7 +2029,7 @@ ai and hr analytics,other,other
 workforce adp,other,other
 remote meeting platforms,dhr,hris_people_software
 uk company paying overseas employee,gp,payroll
-hire contractors in serbia,eor,eor
+hire contractors in serbia,ic,contractor
 best payroll platform,gp,payroll
 open company in slovakia,other,other
 company compliance,other,other
@@ -2095,7 +2095,7 @@ human resources ai,other,other
 global employee management software,dhr,hris_people_software
 employee back ground checks,other,other
 pagamentos de folha de pagamento,gp,payroll
-hire contractors in ecuador,eor,eor
+hire contractors in ecuador,ic,contractor
 workforce management system,dhr,hris_people_software
 hr services,other,other
 portage salarial deel,gp,payroll
@@ -2153,7 +2153,7 @@ payroll company spain,gp,payroll
 chat gpt for hr,other,other
 empresas que patrocinan visas de trabajo,mob,mobility
 contrato de trabalho freelancer,ic,contractor
-hire contractors in russia,eor,eor
+hire contractors in russia,ic,contractor
 employer of record service companies,eor,eor
 erp rrhh,dhr,hris_people_software
 open company in bermuda,other,other
@@ -2168,7 +2168,7 @@ open company in chile,other,other
 servicio atención cliente deel,other,other
 ontop payroll,gp,payroll
 disciplinary process in hrm,other,other
-hire contractors in malaysia,eor,eor
+hire contractors in malaysia,ic,contractor
 how to hire in puerto rico,eor,eor
 papaya global inc,gp,payroll
 payroll programs for small business,gp,payroll
@@ -2179,12 +2179,12 @@ global mobility platform,mob,mobility
 how to pay foreign contractors,ic,contractor
 payroll processing service,gp,payroll
 create a company in estonia,other,other
-hire contractors in austria,eor,eor
+hire contractors in austria,ic,contractor
 gusto vs. paychex,gp,payroll
 how to hire in norway,eor,eor
 payroll for international contractors,ic,contractor
 how to hire in luxembourg,eor,eor
-hire contractors in bahrain,eor,eor
+hire contractors in bahrain,ic,contractor
 employer of record in switzerland,eor,eor
 payroll in ecuador,gp,payroll
 h1b sponsorship companies,mob,mobility
@@ -2205,7 +2205,7 @@ aplicaciones para recursos humanos,other,other
 peo provider,peo,incubation
 outsourcing hr function,other,other
 global mobility meaning,mob,mobility
-hire contractors in panama,eor,eor
+hire contractors in panama,ic,contractor
 payroll and hr,gp,payroll
 hr timekeeping software,other,other
 papaya global peo,gp,payroll
@@ -2224,7 +2224,7 @@ paylocity com,gp,payroll
 relocation management software,mob,mobility
 talent management system software,other,other
 apps for payroll,gp,payroll
-hire contractors in ghana,eor,eor
+hire contractors in ghana,ic,contractor
 deel crunchbase,other,other
 open company in UAE,other,other
 buscar personal para trabajar,other,other
@@ -2272,7 +2272,7 @@ open company in sri lanka,other,other
 background verification companies,other,other
 employment verification services,other,other
 background check for employers,other,other
-hire contractors in uruguay,eor,eor
+hire contractors in uruguay,ic,contractor
 peo group insurance,peo,incubation
 setting up a company in china,other,other
 payroll in honduras,gp,payroll
@@ -2317,7 +2317,7 @@ best hr compliance software,other,other
 employment check,other,other
 hr eor,eor,eor
 global hr management,other,other
-hire contractors in hong kong,eor,eor
+hire contractors in hong kong,ic,contractor
 canada payroll providers,gp,payroll
 payroll in guatemala,gp,payroll
 reclutamiento laboral,other,other
@@ -2333,12 +2333,12 @@ free recruiting tools,dhr,hris_people_software
 hr compliance for small business,other,other
 sistemas de recursos humanos,other,other
 global employment contracts,eor,eor
-hire contractors in south korea,eor,eor
+hire contractors in south korea,ic,contractor
 payroll apps canada,gp,payroll
 digital payroll services,gp,payroll
 peo payroll meaning,gp,payroll
 org charts,dhr,hris_people_software
-hire contractors in malta,eor,eor
+hire contractors in malta,ic,contractor
 payroll solutions enterprise,gp,payroll
 best workforce management software,dhr,hris_people_software
 human resources ai tools,other,other
@@ -2364,20 +2364,20 @@ online payment solutions for small business,gp,payroll
 payroll london,gp,payroll
 contrato para empleados,other,other
 hr software program,other,other
-hire contractors in morocco,eor,eor
+hire contractors in morocco,ic,contractor
 ats onboarding platform software,dhr,hris_people_software
 open company in slovenia,other,other
-hire contractors in chile,eor,eor
+hire contractors in chile,ic,contractor
 descontos da folha de pagamento,gp,payroll
 organizational chart tool,other,other
 eor meaning,eor,eor
 software de nomina y recursos humanos,gp,payroll
 philippines employer of record,eor,eor
-hire contractors in hungary,eor,eor
+hire contractors in hungary,ic,contractor
 register company in UAE,other,other
 employer of record payroll,eor,eor
 contrato deel,other,other
-hire contractors in mauritius,eor,eor
+hire contractors in mauritius,ic,contractor
 payroll companies uk,gp,payroll
 deel hr system,dhr,hris_people_software
 paying independent contractors through payroll,ic,contractor
@@ -2387,7 +2387,7 @@ nomina españa,gp,payroll
 international payroll processing companies,gp,payroll
 peo hr solution,peo,incubation
 set up company in dubai,other,other
-hire contractors in egypt,eor,eor
+hire contractors in egypt,ic,contractor
 payroll in rwanda,gp,payroll
 eor companies in usa,eor,eor
 hr management systems software,other,other
@@ -2415,7 +2415,7 @@ employee of record companies,eor,eor
 eor hr,eor,eor
 sistemas de folha de pagamento,gp,payroll
 hr solution for small business,other,other
-hire contractors in peru,eor,eor
+hire contractors in peru,ic,contractor
 attendance management app free,dhr,hris_people_software
 payroll company canada,gp,payroll
 payroll for employee,gp,payroll
@@ -2461,7 +2461,7 @@ us company paying foreign employees,gp,payroll
 sponsoring a work visa usa,mob,mobility
 company referrals,dhr,hris_people_software
 software para rrhh,dhr,hris_people_software
-hire contractors in croatia,eor,eor
+hire contractors in croatia,ic,contractor
 ai tool for hr,other,other
 hr analytics and ai,other,other
 deel hiring,eor,eor
@@ -2605,9 +2605,9 @@ hire internationally,eor,eor
 cheap payroll software,gp,payroll
 attendance and timekeeping,dhr,hris_people_software
 shrm cp certification,other,other
-hire contractors in iceland,eor,eor
+hire contractors in iceland,ic,contractor
 hierarchy chart maker,other,other
-hire contractors in tunisia,eor,eor
+hire contractors in tunisia,ic,contractor
 global background checks,other,other
 hr software onboarding,dhr,hris_people_software
 cloud based human resources software,other,other
@@ -2638,7 +2638,7 @@ one on one meeting tool,dhr,hris_people_software
 one on one meetings,dhr,hris_people_software
 remo first,other,other
 payroll calculator florida,gp,payroll
-hire contractors in cyprus,eor,eor
+hire contractors in cyprus,ic,contractor
 lano,other,other
 workday hris,dhr,hris_people_software
 visa mobility,mob,mobility
@@ -2655,7 +2655,7 @@ hiring indian remote workers,eor,eor
 velocity global competitors,other,other
 télétravailleurs,other,other
 contrato por tiempo definido,other,other
-hire contractors in belize,eor,eor
+hire contractors in belize,ic,contractor
 velocityglobal.com,other,other
 employer of record uae,eor,eor
 adp vs. gusto,other,other
@@ -5973,13 +5973,13 @@ best software payroll,gp,payroll
 meilleure paie,gp,payroll
 adp vs ukg,other,other
 hibob vs bamboohr,other,other
-TriNet,other,other
+TriNet,peo,incubation
 employer of record services in india,eor,eor
 contingent workforce solutions,ic,contractor
 linx linx,other,other
 open business in ukraine,other,other
 lestdeel,other,other
-china peo,peo,incubation
+china peo,eor,eor
 workaday,other,other
 employee uk visa support,mob,mobility
 rpo recruiting companies usa,other,other
@@ -5987,25 +5987,25 @@ eor argentina,eor,eor
 rippling demo,other,other
 glassdoor deel,other,other
 how to pay a foreign independent contractor,ic,contractor
-calculer masse salariale,other,other
-payroll services america,gp,payroll
+calculer masse salariale,usp,payroll
+payroll services america,usp,payroll
 global payroll service,gp,payroll
 best practices for onboarding remote employees,dhr,hris_people_software
-payroll state taxes,gp,payroll
+payroll state taxes,usp,payroll
 programas de contabilidad facturacion y nominas,gp,payroll
 employee record system,other,other
-contratar a un extranjero en chile,other,other
+contratar a un extranjero en chile,eor,eor
 setup subsidiary in uk,other,other
 avis deel com,other,other
 bermuda incorporation,other,other
-healthcare staffing software,peo,incubation
+healthcare staffing software,other,other
 gusto tax,other,other
 peo organization definition,peo,incubation
 pay employees in switzerland,gp,payroll
 tendencias en recursos humanos 2024,other,other
 global hr system uk,other,other
 programa para nomina empleados,gp,payroll
-people hr software,peo,incubation
+people hr software,other,other
 contingent staffing software,ic,contractor
 small business online payroll services,gp,payroll
 expat recruiting services,other,other
@@ -6018,7 +6018,7 @@ qucikbooks payroll vs xero gusto payroll,gp,payroll
 deel contracts,other,other
 de paie deel,gp,payroll
 payroll processing philippines,gp,payroll
-global peo service company,peo,incubation
+global peo service company,eor,eor
 pay contractors in poland,ic,contractor
 employee benefits marketplace,peo,incubation
 best alternative to adp payroll,gp,payroll
@@ -6036,8 +6036,8 @@ payroll and hr software,gp,payroll
 gusto vs quickbook payroll,gp,payroll
 singapore payroll software,gp,payroll
 how to hire software developers in india,eor,eor
-contrato de servicios independientes,other,other
-contrato de autônomo,other,other
+contrato de servicios independientes,ic,contractor
+contrato de autônomo,ic,contractor
 pto management software,dhr,hris_people_software
 create deel account,other,other
 deel srbija,other,other
@@ -6052,11 +6052,11 @@ pay employees in pakistan,gp,payroll
 employer of record in kosovo,eor,eor
 hr hris,dhr,hris_people_software
 deel empregador registado eua,other,other
-employ in canada,other,other
+employ in canada,eor,eor
 deel for freelancers,ic,contractor
 deel cyprus,other,other
 buk plataforma,other,other
-global employment screening,eor,eor
+global employment screening,other,other
 bob hr software,other,other
 hr payroll programs,gp,payroll
 global employment organization geo,eor,eor
@@ -6065,7 +6065,7 @@ employer of record cyprus,eor,eor
 prestataire paie,gp,payroll
 peo hr services,peo,incubation
 folha de pagamento online,gp,payroll
-online learning management system,other,other
+online learning management system,dhr,hris_people_software
 deel polska,other,other
 Deel Bulgaria,other,other
 contingent workforce software,ic,contractor
@@ -6080,7 +6080,7 @@ Deel New Zealand,other,other
 minutes of meeting template free,dhr,hris_people_software
 managed payroll services,gp,payroll
 adp totalsource vs rippling,other,other
-organisation professionnelle d'employeurs,other,other
+organisation professionnelle d'employeurs,eor,eor
 enterprise software for finance and hr,other,other
 independent sales contractor agreement,ic,contractor
 mauve group,other,other
@@ -6090,13 +6090,13 @@ deel+,other,other
 software de incorporación de recursos humanos,other,other
 hris software small business,dhr,hris_people_software
 calculadora salario deel,other,other
-gestion des salaires,other,other
+gestion des salaires,gp,payroll
 employé deel,other,other
 software de recursos humanos colombia,other,other
 small business employee benefits cost,peo,incubation
 australia employer of record,eor,eor
 peos online,peo,incubation
-trabajadores en el extranjero,other,other
+trabajadores en el extranjero,eor,eor
 poland hiring foreign workers,eor,eor
 payroll software puerto rico,gp,payroll
 deal empresa,other,other
@@ -6121,19 +6121,19 @@ human resource software applications,other,other
 automate hr processes,other,other
 gestion de la paie rh,gp,payroll
 plateforme remote,other,other
-payroll companies in usa,gp,payroll
+payroll companies in usa,usp,payroll
 software de gestión de recursos humanos,other,other
 deel recursos humanos,other,other
 payroll for small business with 1 employee,gp,payroll
-employee evaluation software,other,other
+employee evaluation software,dhr,hris_people_software
 gusto monthly cost,other,other
 eor belgium,eor,eor
 open company in switzerland online,other,other
-healthcare background check companies,peo,incubation
-software para recursos humanos gratis,other,other
+healthcare background check companies,other,other
+software para recursos humanos gratis,dhr,hris_people_software
 deel en argentina,other,other
-peo germany,peo,incubation
-Vensure,other,other
+peo germany,eor,eor
+Vensure,peo,incubation
 contractor management companies,ic,contractor
 how to hire in guatemala,eor,eor
 zenefits vs. gusto,other,other
@@ -6145,20 +6145,20 @@ crm software monday,other,other
 candidate referral program,dhr,hris_people_software
 human resources in a hospital,other,other
 register my business uk,other,other
-software de remuneraciones,other,other
-fortia rh,dhr,hris_people_software
+software de remuneraciones,gp,payroll
+fortia rh,other,other
 open a company in estonia,other,other
 nóminas internacionales,gp,payroll
 application de paie,gp,payroll
 logiciel de paie professionnel,gp,payroll
 how to set up benefits for employees,peo,incubation
 hr and payroll company,gp,payroll
-terceirização de funcionários,other,other
+terceirização de funcionários,eor,eor
 compare gusto vs xero,other,other
 enterprise payroll provider,gp,payroll
 mondey,other,other
 contratacion remota,other,other
-peo in canada,peo,incubation
+peo in canada,eor,eor
 global mobility definition,mob,mobility
 software monday,other,other
 paychex germany,gp,payroll
@@ -6167,10 +6167,10 @@ peo for arizona,peo,incubation
 plataforma ontop,other,other
 hr banking,other,other
 how to get sweden visa for employee,mob,mobility
-sistema de gestao de rh,dhr,hris_people_software
+sistema de gestao de rh,other,other
 top government contracting companies,ic,contractor
-plantillas de reuniones,other,other
-contrato pj,other,other
+plantillas de reuniones,dhr,hris_people_software
+contrato pj,eor,eor
 colombia employer of record,eor,eor
 como contratar pj,eor,eor
 employer of record in belarus,eor,eor
@@ -6183,7 +6183,7 @@ nómina deel equipos remotos,gp,payroll
 deel deutschland,other,other
 how to create a company in china,other,other
 hr slack app,dhr,hris_people_software
-deel full time employees,other,other
+deel full time employees,eor,eor
 trabajo remoto colombia,other,other
 rexmas,other,other
 Formato de pagamento,gp,payroll
@@ -6195,7 +6195,7 @@ hris software packages,dhr,hris_people_software
 sirh rh,dhr,hris_people_software
 bluemarble global payroll,gp,payroll
 michigan peo,peo,incubation
-hire independent contractors,eor,eor
+hire independent contractors,ic,contractor
 Deel Turkiye,other,other
 ontoop,other,other
 deel bank,other,other
@@ -6204,22 +6204,22 @@ Deel Cyprus,other,other
 papaya global review,gp,payroll
 linx hr,other,other
 ontop company,other,other
-pay employees in us,gp,payroll
-misclassified as independent contractor,ic,contractor
+pay employees in us,usp,payroll
+misclassified as independent contractor,shd,contractor
 hris software systems,dhr,hris_people_software
 hr suite,other,other
 healthcare payroll software,gp,payroll
 hire remote workers,eor,eor
 payroll in antigua and barbuda,gp,payroll
 exemple de paie,gp,payroll
-payroll taxes in the us,gp,payroll
+payroll taxes in the us,usp,payroll
 manage hr latin america,other,other
 payroll chile,gp,payroll
-peo services global,peo,incubation
+peo services global,eor,eor
 how to hire in antigua and barbuda,eor,eor
 how to get france visa for employee,mob,mobility
 software gestão rh,dhr,hris_people_software
-redactor freelance,dhr,hris_people_software
+redactor freelance,ic,contractor
 payroll services denmark,gp,payroll
 peo for tx,peo,incubation
 erp recursos humanos gratis,other,other
@@ -6232,14 +6232,14 @@ human resources information system hris,dhr,hris_people_software
 set up a new company uk,other,other
 onboarding employees,dhr,hris_people_software
 Deel Panama,other,other
-online employee scheduling app,other,other
-outsourcing hr houston,other,other
+online employee scheduling app,dhr,hris_people_software
+outsourcing hr houston,peo,incubation
 Velocity Global,other,other
 deel available countries,other,other
 empregador registrado,other,other
 how to hire in latvia,eor,eor
 transferencia deel,other,other
-org structure template,other,other
+org structure template,dhr,hris_people_software
 peo hr outsourcing,peo,incubation
 how to open a company in brazil,other,other
 directeur de compte deel,other,other
@@ -6250,7 +6250,7 @@ hris strategy,dhr,hris_people_software
 payroll service companies,gp,payroll
 recursos humanos internacionales,other,other
 agencia recursos humanos,other,other
-contract work,other,other
+contract work,ic,contractor
 talentdeskio,other,other
 ai hr companies,other,other
 workday vs gusto,other,other
@@ -6294,7 +6294,7 @@ globalization partners g p,other,other
 setup subsidiary in canada,other,other
 zenefits vs. gusto vs. trinet,other,other
 sistema de nomina electronica,gp,payroll
-pago deel,other,other
+pago deel,gp,payroll
 quickbooks enhanced payroll vs gusto,gp,payroll
 chatgpt and human resources,other,other
 best contract management systems,other,other
@@ -6303,7 +6303,7 @@ deel outsourcing,other,other
 contrato extranjero,other,other
 payroll personeel,gp,payroll
 how to do background check on employee,other,other
-learning management tool,other,other
+learning management tool,dhr,hris_people_software
 workable pricing,other,other
 como funciona a deel,other,other
 programa payroll,gp,payroll
@@ -6312,13 +6312,13 @@ software para gestión de capital humano,other,other
 gusto vs paycom,gp,payroll
 how to get indonesia visa for employee,mob,mobility
 register company in portugal,other,other
-rh deel,dhr,hris_people_software
+rh deel,other,other
 incorporate in mexico,other,other
 setup subsidiary in latvia,other,other
 hr platform for small business,other,other
 employment contract,other,other
 tendencias recursos humanos 2024,other,other
-workplace culture tools,other,other
+workplace culture tools,dhr,hris_people_software
 compensation and benefits software,gp,payroll
 ai in recruitment,other,other
 quickbooks payroll vs xero gusto payroll,gp,payroll
@@ -6333,9 +6333,9 @@ hibob alternatives,other,other
 Hris solutions,dhr,hris_people_software
 gusto vs. paycom,gp,payroll
 us payroll processing,usp,payroll
-florida employer payroll taxes,gp,payroll
+florida employer payroll taxes,usp,payroll
 Go Global,other,other
-corporate culture organizational culture,other,other
+corporate culture organizational culture,dhr,hris_people_software
 employer of record in iceland,eor,eor
 cloudpayroll,gp,payroll
 setup subsidiary in china,other,other
@@ -6347,10 +6347,10 @@ automatización de recursos humanos,other,other
 human resources dashboard,other,other
 appdeel,other,other
 freelancer editor de video,ic,contractor
-brazil labor costs,other,other
+brazil labor costs,eor,eor
 opening a business in poland,other,other
-outsourcing payroll dallas,gp,payroll
-tendencias de rh 2024,dhr,hris_people_software
+outsourcing payroll dallas,usp,payroll
+tendencias de rh 2024,other,other
 calculateur de salaire deel,other,other
 pay roll system,gp,payroll
 best eor companies,eor,eor
@@ -6362,7 +6362,7 @@ deel luxembourg,other,other
 spain company formation,other,other
 contrato de empleados,other,other
 how to hire good employees for small business,eor,eor
-employee experience management platform,other,other
+employee experience management platform,dhr,hris_people_software
 nomina de pago,gp,payroll
 deel payment app,gp,payroll
 employee relocation guide,mob,mobility
@@ -6377,7 +6377,7 @@ Deel Gibraltar,other,other
 small company payroll service,gp,payroll
 open company in honduras,other,other
 gusto vs. xero,other,other
-how to hire overseas contractors,eor,eor
+how to hire overseas contractors,ic,contractor
 payroll service for small business from united kingdom,gp,payroll
 gusto hris,dhr,hris_people_software
 employee performance management software,dhr,hris_people_software
@@ -6389,21 +6389,21 @@ adp run payroll,gp,payroll
 Upwork talent scout,other,other
 people2 0,peo,incubation
 deel advance,other,other
-hire contractors in mauritania,eor,eor
+hire contractors in mauritania,ic,contractor
 crear cuenta en deel,other,other
 kosten deel,other,other
 do your own payroll,gp,payroll
-cultura de la empresa,other,other
+cultura de la empresa,dhr,hris_people_software
 deel trustpilot,other,other
 gusto vs quickbooks full service payroll,gp,payroll
 eor services in serbia,eor,eor
 payroll outsourcing process,gp,payroll
 remote working software,other,other
 workforce management enterprise,dhr,hris_people_software
-how to employ someone uk,other,other
+how to employ someone uk,gp,payroll
 software recursos humanos peru,other,other
 trabalho e tecnologia,other,other
-payroll software companies in usa,gp,payroll
+payroll software companies in usa,usp,payroll
 activ8 payroll,gp,payroll
 au payroll,gp,payroll
 advantages of outsourcing payroll services,gp,payroll
@@ -6414,17 +6414,17 @@ deel Serbia,other,other
 managing remote employees best practices,other,other
 gusto vs xero payroll review,gp,payroll
 omnipresent pricing,other,other
-hr reporting dashboard,other,other
+hr reporting dashboard,dhr,hris_people_software
 workday app,other,other
-roster tracker,other,other
+roster tracker,dhr,hris_people_software
 square payroll vs gusto payroll,gp,payroll
-employ overseas workers,other,other
-rh internationales,dhr,hris_people_software
+employ overseas workers,eor,eor
+rh internationales,other,other
 human resources software pricing,other,other
 compensation management software usa,gp,payroll
 humaans app,other,other
 payfit reporting,gp,payroll
-payroll requirements by state,gp,payroll
+payroll requirements by state,usp,payroll
 folha de pagamento de funcionários,gp,payroll
 background check japan,other,other
 paychex services,gp,payroll
@@ -6441,15 +6441,15 @@ payroll processing solutions,gp,payroll
 payroll for,gp,payroll
 how to hire app developers in india,eor,eor
 deel czech republic,other,other
-hris healthcare,peo,incubation
+hris healthcare,dhr,hris_people_software
 contratar desenvolvedor web,other,other
 ontop colombia,other,other
 deel application,other,other
 payroll software for multiple companies,gp,payroll
 how can hr use ai,other,other
-aplicaciones para rrhh,dhr,hris_people_software
-contrato de freelance mexico,dhr,hris_people_software
-rh para pequenas empresas,dhr,hris_people_software
+aplicaciones para rrhh,other,other
+contrato de freelance mexico,ic,contractor
+rh para pequenas empresas,other,other
 hris human resources information system,dhr,hris_people_software
 avis entreprise deel,other,other
 nativeteams com,other,other
@@ -6458,16 +6458,16 @@ concurrents deel,other,other
 employee onboarding costs,dhr,hris_people_software
 Deel South Africa,other,other
 xzero vs gusto,other,other
-deel freelance,dhr,hris_people_software
+deel freelance,ic,contractor
 pay contractors in thailand,ic,contractor
 justworks vs. gusto,other,other
 international employment contract,other,other
 globalization partners reviews,other,other
 テレワーク,other,other
 carte deel,other,other
-freelance latin america,dhr,hris_people_software
-lmia employers,other,other
-gestion paie rh,gp,payroll
+freelance latin america,ic,contractor
+lmia employers,mob,mobility
+gestion paie rh,other,other
 sistema softland,other,other
 what is deel,other,other
 nomina outsourcing,gp,payroll
@@ -6476,7 +6476,7 @@ Formulario 1099,ic,contractor
 adp platform,other,other
 gusto vs square quickbooks,other,other
 employer of record in bahamas,eor,eor
-hris systems for healthcare,peo,incubation
+hris systems for healthcare,dhr,hris_people_software
 ai human resource management,other,other
 salaire gestion de paie,gp,payroll
 contratar programador freelancer,ic,contractor
@@ -6488,21 +6488,21 @@ Deel Bolivia,other,other
 how to post a job in india,other,other
 assistance deel,other,other
 deel account executive salary,other,other
-hire contractors in antigua and barbuda,eor,eor
-gestión personal recibo de sueldo,other,other
+hire contractors in antigua and barbuda,ic,contractor
+gestión personal recibo de sueldo,gp,payroll
 monday hr system,other,other
 hiring plan,eor,eor
-best global peo hr services,peo,incubation
+best global peo hr services,eor,eor
 abrir empresa gibraltar,other,other
 deel taxes,other,other
 corporate relocation management software,mob,mobility
 Gestão equipes remotas,other,other
-hiring canadian independent contractors,eor,eor
+hiring canadian independent contractors,ic,contractor
 payroll brasil,gp,payroll
 ejecutivo cuentas deel,other,other
 payroll employee portal,gp,payroll
 employer of record in tunisia,eor,eor
-rrhh,dhr,hris_people_software
+rrhh,other,other
 deel financial services,other,other
 outil de travail à distance,other,other
 one on ones,other,other
@@ -6516,10 +6516,10 @@ Pago de nomina,gp,payroll
 deel fee,other,other
 quickbooks online payroll vs gusto,gp,payroll
 quickbooks vs gusto payroll,gp,payroll
-state payroll,gp,payroll
+state payroll,usp,payroll
 solution payroll,gp,payroll
 pto tracking software free,dhr,hris_people_software
-papaya global empregador de registro,gp,payroll
+papaya global empregador de registro,eor,eor
 letsdeal,other,other
 payroll contractors,ic,contractor
 employing foreign workers abroad,eor,eor
@@ -6541,31 +6541,31 @@ humaans hr,other,other
 payroll online business,gp,payroll
 background check vendors for small business,other,other
 peo services small business,peo,incubation
-empresa de contratação de funcionários,other,other
+empresa de contratação de funcionários,eor,eor
 oyster vs remote,other,other
 independent contractors agreement,ic,contractor
-rh gestor,dhr,hris_people_software
-hire contractors in gibraltar,eor,eor
+rh gestor,other,other
+hire contractors in gibraltar,ic,contractor
 payroll services quebec,gp,payroll
 best onboarding software for small business,dhr,hris_people_software
-Qué es pago deel,other,other
+Qué es pago deel,gp,payroll
 criar conta deel,other,other
 sponsor employee for work visa,mob,mobility
-Universal Hires,eor,eor
+Universal Hires,other,other
 paie france,gp,payroll
 oyster startup,other,other
-contract staffing,other,other
+contract staffing,ic,contractor
 trabajo remoto mexico,other,other
 deel qué es,other,other
 eor switzerland,eor,eor
 setup subsidiary in qatar,other,other
-como contratar freelancer,eor,eor
+como contratar freelancer,ic,contractor
 empresas que patrocinan visas h1b,mob,mobility
 Taxas internacionais,other,other
 employer of record monaco,eor,eor
 employee performance management system,dhr,hris_people_software
 global payroll expert,gp,payroll
-logiciel rh deel,dhr,hris_people_software
+logiciel rh deel,other,other
 software de nomina en colombia,gp,payroll
 payrroll,gp,payroll
 hris workday,dhr,hris_people_software
@@ -6575,26 +6575,26 @@ abroad hiring,eor,eor
 eor employer of record service,eor,eor
 employee saudi arabia visa support,mob,mobility
 sistema nominas,gp,payroll
-programa para recursos humanos gratis,other,other
+programa para recursos humanos gratis,dhr,hris_people_software
 bedrijf deel,other,other
 worday,other,other
 Trabajadores extranjeros,other,other
-rh à l'international,dhr,hris_people_software
+rh à l'international,other,other
 remote work management,other,other
 modelos de contratos internacionales,other,other
 deel nederland bv,other,other
 hoeveel kost deel,other,other
 deel country guide,other,other
-People Force,peo,incubation
+People Force,other,other
 work day,other,other
 Deel precios,other,other
 uae payroll software,gp,payroll
 payroll prijs,gp,payroll
 talent mobility,mob,mobility
 ouvrir une entreprise au luxembourg,other,other
-irish umbrella company,other,other
+irish umbrella company,gp,payroll
 how to get canada visa for employee,mob,mobility
-melhores softwares de rh,dhr,hris_people_software
+melhores softwares de rh,other,other
 hr survey tool,dhr,hris_people_software
 paie en tunisie,gp,payroll
 g p globalization partners,other,other
@@ -6606,9 +6606,9 @@ lets deel login,other,other
 payroll companys,gp,payroll
 tarifas deel,other,other
 consultant abroad,other,other
-uae peo,peo,incubation
+uae peo,eor,eor
 employee time off,dhr,hris_people_software
-payroll tax us,gp,payroll
+payroll tax us,usp,payroll
 deel digital nomad visa,mob,mobility
 international expatriate manager,other,other
 eor services in south africa,eor,eor
@@ -6632,7 +6632,7 @@ top 10 software de recursos humanos,other,other
 lms training systems alternative to adp,dhr,hris_people_software
 trabajo remoto puerto rico,other,other
 海外 従業員,other,other
-humanus rh,dhr,hris_people_software
+humanus rh,other,other
 remote teams best practices,other,other
 employee handbooks for small businesses,other,other
 sistema para folha de pagamento,gp,payroll
@@ -6667,7 +6667,7 @@ open company in bhutan,other,other
 international contract law,other,other
 trabajo remoto 2022,other,other
 gusto vs enhanced payroll,gp,payroll
-oyster rh,dhr,hris_people_software
+oyster rh,other,other
 employee pulse survey tool,dhr,hris_people_software
 payroll enterprises,gp,payroll
 interactive org chart software,dhr,hris_people_software
@@ -6679,7 +6679,7 @@ requirements for sponsoring an immigrant,mob,mobility
 success factors hr system,other,other
 revisión tarjeta deel,other,other
 coûts deel,other,other
-outsourcing payroll fl,gp,payroll
+outsourcing payroll fl,usp,payroll
 payroll sri lanka,gp,payroll
 best payroll software for large business,gp,payroll
 payroll systems for large companies,gp,payroll
@@ -6704,7 +6704,7 @@ what is velocity global,other,other
 eor peru,eor,eor
 template for minutes of meeting,dhr,hris_people_software
 deel lets,other,other
-hiring contractors in us,eor,eor
+hiring contractors in us,ic,contractor
 top erp for small business,other,other
 paid time off management software,dhr,hris_people_software
 disciplinary process in human resource management,other,other
@@ -6722,26 +6722,26 @@ monday online,other,other
 compliance handbook,other,other
 managing remote teams,other,other
 netherlands employer of record,eor,eor
-outsourcing payroll jacksonville,gp,payroll
+outsourcing payroll jacksonville,usp,payroll
 small business payroll systems,gp,payroll
 namely vs rippling,other,other
 pago de nomina,gp,payroll
-buk rrhh,dhr,hris_people_software
-hr talent management system,other,other
+buk rrhh,other,other
+hr talent management system,dhr,hris_people_software
 setup company in cyprus,other,other
 como contratar a un extranjero en chile,eor,eor
 sistemas para recursos humanos,other,other
 employer of record in north macedonia,eor,eor
-organizational structure,other,other
+organizational structure,dhr,hris_people_software
 trabajo remoto en colombia,other,other
 global mobility management software,mob,mobility
 employer of record in nicaragua,eor,eor
-hire contractors in monaco,eor,eor
+hire contractors in monaco,ic,contractor
 independent contractor's contract,ic,contractor
 adp payroll service,gp,payroll
 contratar empleados,eor,eor
 employer of record estonia,eor,eor
-healthcare staffing agency software,peo,incubation
+healthcare staffing agency software,other,other
 payroll for startup,gp,payroll
 contrato pessoal,other,other
 best payroll software for healthcare,gp,payroll
@@ -6751,12 +6751,12 @@ best payroll program for small business,gp,payroll
 workday online,other,other
 how to hire employees in singapore,eor,eor
 deel employee benefits,peo,incubation
-rh oyster,dhr,hris_people_software
+rh oyster,other,other
 smart payroll,gp,payroll
-contratacion de extranjeros peru,other,other
+contratacion de extranjeros peru,eor,eor
 how to hire in algeria,eor,eor
 peo professional,peo,incubation
-accord de sous-traitant indépendant,other,other
+accord de sous-traitant indépendant,ic,contractor
 deel agency,other,other
 paie deal,gp,payroll
 gusto vs adp for consulting firm,other,other
@@ -6766,13 +6766,13 @@ safeguard global uk,other,other
 adp vs paychex vs gusto 2019,gp,payroll
 beneficios empleados deel,other,other
 online hr and payroll system,gp,payroll
-new hires onboarding,eor,eor
+new hires onboarding,dhr,hris_people_software
 freelancer programação,ic,contractor
 pay contractors in france,ic,contractor
 contratos de empleados,other,other
 software de nomina que es,gp,payroll
 sg payroll,gp,payroll
-healthcare hr software,peo,incubation
+healthcare hr software,other,other
 can a us company hire a foreign employee,eor,eor
 abrir una empresa en,other,other
 swiss payroll company,gp,payroll
@@ -6784,7 +6784,7 @@ sistema de gestion de nomina,gp,payroll
 software para trabalho remoto,other,other
 empregador contratante,other,other
 setup subsidiary in italy,other,other
-outsourcing payroll michigan,gp,payroll
+outsourcing payroll michigan,usp,payroll
 contract agreements,other,other
 buk pe,other,other
 workbet,other,other
@@ -6830,11 +6830,11 @@ time off bot,dhr,hris_people_software
 plantilla para contratar personal,other,other
 how to get colombia visa for employee,mob,mobility
 llp formation in india,other,other
-tendencias rrhh 2024,dhr,hris_people_software
+tendencias rrhh 2024,other,other
 incorporate in malaysia,other,other
 plataforma velocity global,other,other
 deel withdrawal,other,other
-contratista independiente vs empleado,other,other
+contratista independiente vs empleado,ic,contractor
 contratistas deel,ic,contractor
 employer of record in hong kong,eor,eor
 empresas de terceirização de mão de obra,other,other
@@ -6861,7 +6861,7 @@ folha de pagamento globalization partners,gp,payroll
 payroll system for healthcare,gp,payroll
 workday payroll germany,gp,payroll
 best hr system,other,other
-taking minutes template,other,other
+taking minutes template,dhr,hris_people_software
 how to get mauritius visa for employee,mob,mobility
 software de gestion de talento,other,other
 us company paying foreign contractor,ic,contractor
@@ -6880,7 +6880,7 @@ saas hr software,other,other
 gusto vs namely,other,other
 payroll service vietnam,gp,payroll
 gestion paie salaire,gp,payroll
-hiring contractors in uae,eor,eor
+hiring contractors in uae,ic,contractor
 payroll in mauritania,gp,payroll
 sofware de nomina,gp,payroll
 hr management software companies,other,other
@@ -6907,7 +6907,7 @@ payroll plus switzerland,gp,payroll
 expansion internationale,other,other
 native teams alternatives,other,other
 gusto vs. justworks,other,other
-hr peo payroll solutions,gp,payroll
+hr peo payroll solutions,peo,incubation
 pay contractors in australia,ic,contractor
 deel0,other,other
 use multiplier,other,other
@@ -6951,12 +6951,12 @@ monday com brasil,other,other
 empresa de nóminas,gp,payroll
 Deel Czech Republic,other,other
 Oyster,other,other
-virtual hiring event platform,eor,eor
+virtual hiring event platform,other,other
 eor ukraine,eor,eor
 sponsoring an employee for visa,mob,mobility
 template for employee handbook small business,other,other
-contratação de estrangeiro,other,other
-learning and management system,other,other
+contratação de estrangeiro,eor,eor
+learning and management system,dhr,hris_people_software
 contrato de freelancer como funciona,ic,contractor
 global hr payroll,gp,payroll
 global payroll processing,gp,payroll
@@ -6964,7 +6964,7 @@ deel perks,other,other
 payroll services companies for small businesses,gp,payroll
 hr performance management software,dhr,hris_people_software
 avaliação cartão deel,other,other
-talent management system,other,other
+talent management system,dhr,hris_people_software
 holland payrolling,gp,payroll
 employee netherlands visa support,mob,mobility
 hr enterprise software,other,other
@@ -6983,13 +6983,13 @@ rippling vs okta,other,other
 employee pto tracker,dhr,hris_people_software
 automation of payroll,gp,payroll
 configuration du compte deel,other,other
-learning experience platform,other,other
+learning experience platform,dhr,hris_people_software
 contrato de serviço internacional,other,other
 new zealand payroll,gp,payroll
 recruitment deel,other,other
-outsourcing payroll arizona,gp,payroll
+outsourcing payroll arizona,usp,payroll
 employer supported work visa,mob,mobility
-outsourcing hr tx,other,other
+outsourcing hr tx,peo,incubation
 hiring international,eor,eor
 app hris,dhr,hris_people_software
 deel contractor onboarding,ic,contractor
@@ -7003,11 +7003,11 @@ nomina de recursos humanos,gp,payroll
 deel bv,other,other
 payroll management apps,gp,payroll
 pto request software,dhr,hris_people_software
-formas y medios de pago internacionales,other,other
-Contratação internacional,other,other
+formas y medios de pago internacionales,gp,payroll
+Contratação internacional,eor,eor
 popular payroll systems,gp,payroll
 deel que es,other,other
-employee clock in and out software,other,other
+employee clock in and out software,dhr,hris_people_software
 employee uae visa support,mob,mobility
 payroll service software,gp,payroll
 hrms for employees,dhr,hris_people_software
@@ -7015,8 +7015,8 @@ ireland employer of record,eor,eor
 eor global payroll,eor,eor
 independent contractor agreement form free,ic,contractor
 international contractor in us,ic,contractor
-outsourcing payroll texas,gp,payroll
-remote com benefits,peo,incubation
+outsourcing payroll texas,usp,payroll
+remote com benefits,other,other
 kenya payroll,gp,payroll
 proceso de reclutamiento paso a paso,other,other
 gusto payroll vs paychex review,gp,payroll
@@ -7032,7 +7032,7 @@ hr business solution,other,other
 gestion de nomina del personal,gp,payroll
 payrol service,gp,payroll
 software para gestion de personal,other,other
-misclassification,ic,contractor
+misclassification,shd,contractor
 lets deel app,other,other
 free human resource management software,dhr,hris_people_software
 uk payroll outsourcing,gp,payroll
@@ -7047,7 +7047,7 @@ quickbooks payroll vs gusto vs paychex,gp,payroll
 payroll web,gp,payroll
 deel wallet,other,other
 gestão da folha de pagamento,gp,payroll
-paychex vs rippling,gp,payroll
+paychex vs rippling,other,other
 abrir empresa luxemburgo,other,other
 Bill.com,other,other
 small business pay employees,gp,payroll
@@ -7055,7 +7055,7 @@ sueldos deel,other,other
 sistemas de nomina,gp,payroll
 business compliance,other,other
 employer of record in dominican republic,eor,eor
-employee training systems,other,other
+employee training systems,dhr,hris_people_software
 hr legal,other,other
 sistema de gestion del capital humano,other,other
 légitimité de deel,other,other
@@ -7067,13 +7067,13 @@ business software contractor,ic,contractor
 employer of record services in germany,eor,eor
 setup subsidiary in bahrain,other,other
 plataforma globalization partners,other,other
-people soft,peo,incubation
+people soft,other,other
 hris what is,dhr,hris_people_software
 Gusto payroll,gp,payroll
 hungary employer of record,eor,eor
 employer of record in bolivia,eor,eor
 best peos small companies,peo,incubation
-employee development plan software,other,other
+employee development plan software,dhr,hris_people_software
 payroll companies in delhi,gp,payroll
 global mobility team meaning,mob,mobility
 Omnipresent,other,other
@@ -7083,8 +7083,8 @@ talentdesk.io,other,other
 peo model,peo,incubation
 sap hris,dhr,hris_people_software
 hris saas,dhr,hris_people_software
-海外給与支払い,other,other
-gestion de sueldos,other,other
+海外給与支払い,gp,payroll
+gestion de sueldos,gp,payroll
 dirección deel canadá,other,other
 peo in san antonio,peo,incubation
 transfert deel,other,other
@@ -7093,7 +7093,7 @@ best payroll apps for small business,gp,payroll
 employer of record in honduras,eor,eor
 staff onboarding,dhr,hris_people_software
 success 8,other,other
-peo israel,peo,incubation
+peo israel,eor,eor
 employer of record in slovenia,eor,eor
 fortia gestión,other,other
 international market expansion,other,other
@@ -7120,7 +7120,7 @@ velocity global colombia,other,other
 paie francaise,gp,payroll
 contrato de servicios internacionales,other,other
 deel panama,other,other
-software automatizado de cuentas por pagar méxico,other,other
+software automatizado de cuentas por pagar méxico,gp,payroll
 deel corporation,other,other
 czech republic employer of record,eor,eor
 setup subsidiary in mauritius,other,other
@@ -7133,7 +7133,7 @@ como funciona deel,other,other
 contract management tools software,other,other
 payroll services italy,gp,payroll
 best payroll company,gp,payroll
-autónomos extranjeros,other,other
+autónomos extranjeros,ic,contractor
 adp workforce now demo,other,other
 deel finance,other,other
 hr software europe,other,other
@@ -7149,8 +7149,8 @@ humaaans,other,other
 contactar deel,other,other
 Formulário 1099,ic,contractor
 deel expenses,other,other
-gestion de rrhh software,dhr,hris_people_software
-gusto vs onpay healthcare benefits administration,gp,payroll
+gestion de rrhh software,other,other
+gusto vs onpay healthcare benefits administration,peo,incubation
 deal peo,peo,incubation
 eor mauritius,eor,eor
 best payroll services for small business,gp,payroll
@@ -7158,11 +7158,11 @@ deel com soporte,other,other
 contractor payroll company,ic,contractor
 how to hire in slovakia,eor,eor
 general contractor software,ic,contractor
-personnel flow chart,other,other
+personnel flow chart,dhr,hris_people_software
 payroll sotware,gp,payroll
 plataformas de pagos online,gp,payroll
 deel egypt,other,other
-payroll phoenix,gp,payroll
+payroll phoenix,usp,payroll
 nominas de empleados,gp,payroll
 nomina pago,gp,payroll
 expandir negocios,other,other
@@ -7173,8 +7173,8 @@ contractor compliance management,ic,contractor
 small business sample employment agreement,other,other
 contrato de prestacao de servicos,other,other
 payrolls business plataforma,gp,payroll
-independiente contratista,other,other
-employee vacation time tracker,other,other
+independiente contratista,ic,contractor
+employee vacation time tracker,dhr,hris_people_software
 payout multiplier,gp,payroll
 apoio deel com,other,other
 ceridian dayforce payroll,gp,payroll
@@ -7182,7 +7182,7 @@ best hris systems for midsize companies,dhr,hris_people_software
 deel saudi arabia,other,other
 software gestão de recursos humanos,other,other
 how to hire in ivory coast,eor,eor
-hr employee tracking software,other,other
+hr employee tracking software,dhr,hris_people_software
 free pto tracker,dhr,hris_people_software
 setup subsidiary in japan,other,other
 Como contratar en panama,eor,eor
@@ -7201,14 +7201,14 @@ employee mexico visa support,mob,mobility
 online payroll management system,gp,payroll
 contratação de pessoa jurídica,other,other
 how to hire employees for a small business,eor,eor
-outsourcing hr fl,other,other
+outsourcing hr fl,peo,incubation
 what is deel account,other,other
-global staff solution,other,other
+global staff solution,eor,eor
 talana com,other,other
 software gestao rh,dhr,hris_people_software
 medios comunicación deel,other,other
 umanet,other,other
-vacation tracking app,other,other
+vacation tracking app,dhr,hris_people_software
 conselho administração deel,other,other
 payroll tax compliance,gp,payroll
 payroll in monaco,gp,payroll
@@ -7228,10 +7228,10 @@ calculateur de coût de l'employeur deel,other,other
 deel slovakia,other,other
 hr system workday,other,other
 best performance management tools,dhr,hris_people_software
-hiring & onboarding,eor,eor
-outsourcing hr arizona,other,other
+hiring & onboarding,other,other
+outsourcing hr arizona,peo,incubation
 eor and peo,eor,eor
-outsourcing hr dallas,other,other
+outsourcing hr dallas,peo,incubation
 nomina workbeat,gp,payroll
 pasos a seguir para crear una empresa,other,other
 How to hire foreign workers,eor,eor
@@ -7252,7 +7252,7 @@ small business employee benefits dallas,peo,incubation
 buk.cl ingresar,other,other
 folha de pagamento oyster,gp,payroll
 gestão de recursos humanos software,other,other
-Métodos pago deel,other,other
+Métodos pago deel,gp,payroll
 deel Gibraltar,other,other
 workbeat nómina,gp,payroll
 employee south korea visa support,mob,mobility
@@ -7271,9 +7271,9 @@ program hris,dhr,hris_people_software
 monday gestion de proyectos,other,other
 trabajo remoto uruguay,other,other
 benefícios funcionários deel,other,other
-plataforma senior rh,dhr,hris_people_software
+plataforma senior rh,other,other
 remote hiring canada,eor,eor
-hr outsourcing oklahoma,other,other
+hr outsourcing oklahoma,peo,incubation
 bamboo hr payroll,gp,payroll
 pasos para abrir una empresa,other,other
 procedimiento de contratación de personal,other,other
@@ -7282,12 +7282,12 @@ setting up payroll,gp,payroll
 procesamiento pagos deel,gp,payroll
 payroll processing for small businesses,gp,payroll
 best payroll software in india,gp,payroll
-contratacion de un trabajador,other,other
+contratacion de un trabajador,eor,eor
 sistema de folha de pagamento online,gp,payroll
-global peo solutions,peo,incubation
+global peo solutions,eor,eor
 benefit providers,peo,incubation
 deel opiniones,other,other
-out of state payroll,gp,payroll
+out of state payroll,usp,payroll
 software para la gestión de capital humano,other,other
 enterprise companies research gartners magic quadrant,other,other
 deel applicatie,other,other
@@ -7312,14 +7312,14 @@ hihbob,other,other
 Funcionários estrangeiros,other,other
 hibobo,other,other
 fortia payroll,gp,payroll
-outsourcing payroll san antonio,gp,payroll
+outsourcing payroll san antonio,usp,payroll
 contrato de prestación de servicios independientes,other,other
 prix logiciel paie,gp,payroll
 hris system for small businesses,dhr,hris_people_software
 adp. com,other,other
 paying foreign workers,gp,payroll
 employer of record in gibraltar,eor,eor
-outsourcing payroll anaheim,gp,payroll
+outsourcing payroll anaheim,usp,payroll
 poland employer of record,eor,eor
 work contract,other,other
 salary compensation platform,gp,payroll
@@ -7329,7 +7329,7 @@ gusto vs wells fargo payroll,gp,payroll
 deel peru,other,other
 bamboohr services,other,other
 globalpay,gp,payroll
-video hiring platform,eor,eor
+video hiring platform,other,other
 gusto vs adp reddit,other,other
 bamboohr gdpr,other,other
 Contratistas globales,ic,contractor
@@ -7377,7 +7377,7 @@ multiplier company,other,other
 海外 支払い,other,other
 Nóminas en remoto,gp,payroll
 employer of record in uruguay,eor,eor
-requisitos para contratar um funcionário,other,other
+requisitos para contratar um funcionário,eor,eor
 sucess factors,other,other
 pay employees in thailand,gp,payroll
 deel pays,gp,payroll
@@ -7391,7 +7391,7 @@ international employment background check,other,other
 folha de pagamento velocity global,gp,payroll
 deel omzet,other,other
 contrato para proveedores de servicios,other,other
-rh digital,dhr,hris_people_software
+rh digital,other,other
 o que é a empresa deel,other,other
 valoración deel,other,other
 eor greece,eor,eor
@@ -7405,7 +7405,7 @@ Como contratar na argentina,eor,eor
 gusto vs freshbooks,other,other
 sistemas de folha de pagamento mais usados,gp,payroll
 abrir empresa en panama,other,other
-new york payroll tax,gp,payroll
+new york payroll tax,usp,payroll
 contrato de prestacion de servicios ecuador,other,other
 hris o que é,dhr,hris_people_software
 plateforme freelance paie,gp,payroll
@@ -7414,7 +7414,7 @@ Upwork Talent Scout,other,other
 deel kosten,other,other
 how to create a deel account,other,other
 deel Monaco,other,other
-professional employers organization,other,other
+professional employers organization,peo,incubation
 human resources software for small companies,other,other
 bamboo hris,dhr,hris_people_software
 adp com,other,other
@@ -7426,9 +7426,9 @@ best contract software management,other,other
 rippling vs not rippling fishing sun moon,other,other
 new horizons,other,other
 human resource software for small business,other,other
-deel rrhh españa,dhr,hris_people_software
+deel rrhh españa,other,other
 trustpilot deel,other,other
-software gestão pessoas,other,other
+software gestão pessoas,dhr,hris_people_software
 philippines payroll system,gp,payroll
 processus de paie internationale,gp,payroll
 employer of record rwanda,eor,eor
@@ -7459,17 +7459,17 @@ employee germany visa support,mob,mobility
 deel travail à distance,other,other
 certificado fiscal para contratar 2022,other,other
 empresa de terceirização de folha de pagamento,gp,payroll
-workbeat rh+,dhr,hris_people_software
+workbeat rh+,other,other
 beste payroll bedrijf,gp,payroll
 www workday,other,other
 software de gestão de capital humano,other,other
-employee development software,other,other
-requisitos para contratar personal extranjero en estados unidos,other,other
+employee development software,dhr,hris_people_software
+requisitos para contratar personal extranjero en estados unidos,eor,eor
 nomina de trabajo,gp,payroll
 paycheck payroll service,gp,payroll
-company organizational chart creator,other,other
+company organizational chart creator,dhr,hris_people_software
 automated payroll processing,gp,payroll
-atlas rh,dhr,hris_people_software
+atlas rh,other,other
 marca papaya global,gp,payroll
 employer of record in rwanda,eor,eor
 contratista deel vs empleado,other,other
@@ -7521,9 +7521,9 @@ tarif deel,other,other
 deel hungary,other,other
 reseñas de deel com,other,other
 cargos de tecnologia,other,other
-gestion y retencion del talento humano,other,other
+gestion y retencion del talento humano,dhr,hris_people_software
 gusto for small business,other,other
-compensacion y remuneracion,other,other
+compensacion y remuneracion,gp,payroll
 trabajo remoto en panama,other,other
 eor rwanda,eor,eor
 hris specialist,dhr,hris_people_software
@@ -7535,7 +7535,7 @@ payroll apps,gp,payroll
 bambohr,other,other
 successfactors 8,other,other
 trabajo teletrabajo remoto chile,other,other
-talent management software companies,other,other
+talent management software companies,dhr,hris_people_software
 adp solutions,other,other
 bamboohr demo,other,other
 avantages deel,other,other
@@ -7544,7 +7544,7 @@ management software contractor,ic,contractor
 hr software demo,other,other
 employer of record services meaning,eor,eor
 outsourcing payroll wv,gp,payroll
-metodos de pago internacionales,other,other
+metodos de pago internacionales,gp,payroll
 bamboo hr pricing,other,other
 quickbooks payroll gusto vs,gp,payroll
 softland nómina,gp,payroll
@@ -7553,7 +7553,7 @@ Hr as a service,other,other
 payroll experts,gp,payroll
 pilot vs deel,other,other
 employee engagement survey free,dhr,hris_people_software
-contratação de trabalhador estrangeiro,other,other
+contratação de trabalhador estrangeiro,eor,eor
 avis carte deel,other,other
 lest deel,other,other
 trabajo remoto en latinoamerica,other,other
@@ -7566,18 +7566,18 @@ contratos con extranjeros,other,other
 how much deel cost,other,other
 sucessfactors,other,other
 deelapp,other,other
-sous-traitants indépendants,other,other
+sous-traitants indépendants,ic,contractor
 deeal,other,other
 deel folha de pagamento,gp,payroll
-People 2.0,peo,incubation
+People 2.0,other,other
 how to get brazil visa for employee,mob,mobility
 guia contratação global deel,other,other
 sociétés de paie à l'international,gp,payroll
 payroll services company,gp,payroll
 empleados remotos,other,other
-enterprise learning management,other,other
+enterprise learning management,dhr,hris_people_software
 performance tracking software,dhr,hris_people_software
-learning content management system,other,other
+learning content management system,dhr,hris_people_software
 outsourcing employee benefits florida,peo,incubation
 velocity global brasil,other,other
 get on top,other,other
@@ -7602,12 +7602,12 @@ eor employer record services,eor,eor
 japan payroll,gp,payroll
 most popular payroll companies,gp,payroll
 softwares recursos humanos,other,other
-contratação de um funcionário,other,other
+contratação de um funcionário,eor,eor
 rexmas remuneraciones,other,other
 how to get netherlands visa for employee,mob,mobility
 workday brasil,other,other
 software de rh gratis,dhr,hris_people_software
-software gestao de pessoas,other,other
+software gestao de pessoas,dhr,hris_people_software
 payrol bedrijf,gp,payroll
 independent contractor,ic,contractor
 eor globalization partners,eor,eor
@@ -7615,11 +7615,82 @@ deel alternativas,other,other
 softland hcm,dhr,hris_people_software
 payroll services sweden,gp,payroll
 common hris systems,dhr,hris_people_software
-descargar software de recursos humanos gratis,other,other
-global hr peo service companies,peo,incubation
+descargar software de recursos humanos gratis,dhr,hris_people_software
+global hr peo service companies,eor,eor
 how to get portugal visa for employee,mob,mobility
-outsourcing payroll houston,gp,payroll
+outsourcing payroll houston,usp,payroll
 employee portugal visa support,mob,mobility
-competency matrix software,other,other
+competency matrix software,dhr,hris_people_software
 aplicaciones deel,other,other
 bamboohr pricing model,other,other
+frais d'employeur officiel,other,other
+emploi dba à distance,other,other
+applications deel,other,other
+monday alternatives,other,other
+docteka,other,other
+service de deel,other,other
+payroll paris,gp,payroll
+mondays,other,other
+plataforma oyster hr,other,other
+oyster hr com,other,other
+freelancer contract management,ic,contractor
+erp folha de pagamento,gp,payroll
+foreign workers,other,other
+contrato recursos humanos,other,other
+employeur officiel france,other,other
+wave payroll vs gusto,gp,payroll
+sistemas de informação de recursos humanos,other,other
+clientes deel,other,other
+employer of record bangladesh,eor,eor
+setup subsidiary in antarctica,other,other
+small business employee benefits fl,peo,incubation
+setup subsidiary in turkey,other,other
+deel app download,other,other
+ingresos deel,other,other
+best small business payroll companies,gp,payroll
+contrato de exclusividad laboral,other,other
+Globalization Partners,other,other
+denmark employer of record,eor,eor
+blue card netherlands,other,other
+sap successfactors app,other,other
+national payroll companies,gp,payroll
+succesfactors,other,other
+hibob payroll,gp,payroll
+automated business payroll and hr systems,gp,payroll
+hris software companies,dhr,hris_people_software
+performance assessment software,dhr,hris_people_software
+programa rh,other,other
+starting your own business uk,other,other
+velocity globa,other,other
+malaysia employer of record,eor,eor
+deel co fondateur,other,other
+gusto prices,other,other
+employee colombia visa support,mob,mobility
+deel withdrawal fees,other,other
+deel. hr,other,other
+employer of record poland,eor,eor
+blue marble payroll reviews,gp,payroll
+sistema sirh,dhr,hris_people_software
+outsourcing employee benefits michigan,peo,incubation
+top peo providers,peo,incubation
+cloudpay costa rica,gp,payroll
+setup subsidiary in singapore,other,other
+globalizations partners,other,other
+contratacion personal extranjero,eor,eor
+contractor management tools,ic,contractor
+avaliações deel com,other,other
+cost employer record service,eor,eor
+plataforma para rh,other,other
+es deel fiable,other,other
+reddit gusto vs quickbooks,other,other
+payroll companies small businesses,gp,payroll
+deel embauche,other,other
+pagamento deel,gp,payroll
+independent contractor agreement philippines pdf,ic,contractor
+app referral tracking,dhr,hris_people_software
+employee appraisal software,dhr,hris_people_software
+payrol companies,gp,payroll
+new horizons eor,eor,eor
+la gestion de la paie,gp,payroll
+controle rh,other,other
+plataforma pagamento deel,gp,payroll
