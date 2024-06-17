@@ -94,7 +94,10 @@ select
     opportunities.opportunity_created_at,
     opportunities.qualified_meeting_date,
     opportunities.sales_qualified_date,
-    opportunities.opportunity_close_date
+    opportunities.opportunity_close_date,
+
+    -- Booleans
+    prospects.is_demandbase_abm_account
 
 from
     prospects
