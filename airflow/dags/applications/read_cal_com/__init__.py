@@ -8,6 +8,7 @@ from applications.read_cal_com.utils.cal_com_api import CalComAPI, API_KEY
 
 
 CONFIG = {"bookings": "RAW.API.CAL_BOOKINGS"}
+DB_PREFIX = "DEV_" if not is_prod() else ""
 
 
 @dag(
@@ -21,24 +22,32 @@ def main():
 
     @task
     def extract_bookings_data():
+        """Extracts booking data and stages in snowflake"""
         from airflow.utils.log.secrets_masker import mask_secret
+
         mask_secret(API_KEY)
         cal_api = CalComAPI(tasks=10, endpoint="bookings")
         log.info(
             f"Extracting data from endpoint {cal_api.endpoint} using {cal_api.tasks} threads."
         )
         filepath = cal_api.extract()
-        return filepath
-
-    @task
-    def load_data(filepath):
-
-        DB_PREFIX = ""
-        if not is_prod():
-            DB_PREFIX = "DEV_"
+        #  TODO: Stage data on S3 First once we can make the process incremental.
+        #  For, now stage data straight into Snowflake
         full_table_name = DB_PREFIX + CONFIG["bookings"]
         loader = SnowflakeLoader(filepath, full_table_name, "JSON", add_audit_cols=True)
-        loader.load()
+        stage_filepath = loader.load_stage()
+        return stage_filepath
+
+    @task
+    def load_data(stage_filepath):
+        log.info(f"Loading file into table {stage_filepath}")
+        full_table_name = DB_PREFIX + CONFIG["bookings"]
+        loader = SnowflakeLoader(
+            stage_filepath, full_table_name, "JSON", add_audit_cols=True
+        )
+        # loader.load()
+        loader.create_table(stage_file_path=stage_filepath)
+        loader.load_table(stage_file_path=stage_filepath)
 
     filepath = extract_bookings_data()
     load_data(filepath)
