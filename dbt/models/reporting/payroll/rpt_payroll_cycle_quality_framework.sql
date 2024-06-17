@@ -16,6 +16,58 @@ with payslips_on_time as (
     group by payroll_event_external_id
 ),
 
+payslip_by_emp as (
+    select
+        e.payroll_event_id,
+        e.payroll_legal_entity_id,
+        e.cycle_start_date,
+        e.cycle_end_date,
+        e.contract_oid,
+        e.employment_id,
+        p.expected_payslips_published_date,
+        min(p.created_at) as first_payslip_created_at,
+        max(p.created_at) as last_payslip_created_at,
+        min(p.published_at) as first_payslip_published_at,
+        max(p.published_at) as last_payslip_published_at
+
+
+    from {{ ref('fact_employee_payroll_cycles') }} as e
+        left join {{ ref('fact_payslips') }} as p
+            on
+                e.payroll_event_id = p.payroll_event_external_id
+                and e.contract_oid = p.contract_oid
+    group by
+        e.payroll_event_id,
+        e.payroll_legal_entity_id,
+        e.cycle_start_date,
+        e.cycle_end_date,
+        e.contract_oid,
+        e.employment_id,
+        p.expected_payslips_published_date
+),
+
+agg_payslips as (
+    select
+        payroll_event_id,
+        payroll_legal_entity_id,
+        cycle_start_date,
+        cycle_end_date,
+        count(distinct contract_oid) as total_contracts_in_cycle,
+        count(distinct case when first_payslip_created_at is null then contract_oid end) as contracts_no_payslips_created,
+        count(distinct case when first_payslip_published_at is null then contract_oid end) as contracts_no_payslips_published,
+        count(distinct case when last_payslip_published_at::date > expected_payslips_published_date then contract_oid end)
+            as contracts_late_published_payslip,
+        count(distinct case when last_payslip_created_at::date > expected_payslips_published_date then contract_oid end)
+            as contracts_reissued_ps_after_deadline
+
+    from payslip_by_emp
+    group by
+        payroll_event_id,
+        payroll_legal_entity_id,
+        cycle_start_date,
+        cycle_end_date
+),
+
 payroll_cycles as (
     select
         pc.payroll_event_id,
@@ -185,6 +237,7 @@ corrected_payslip_packages as (
     select
         payroll_event_external_id,
         count(distinct payroll_package_id) as total_payroll_packages,
+        count(distinct case when rejecter_id is not null then payroll_package_id end) as count_rejected_payroll_packages,
         sum(case when is_correction = 'true' then 1 else 0 end) as count_corrected_payroll_packages,
         count(distinct case when package_type in ('payslips', 'GPPayslips') then payroll_package_id end) as count_payslip_packages,
         sum(case when package_type in ('payslips', 'GPPayslips') and is_correction = 'true' then 1 else 0 end) as count_corrected_payslip_packages
@@ -275,6 +328,7 @@ quality as (
         cpp.count_payslip_packages,
         cpp.count_corrected_payslip_packages,
         cpp.total_payroll_packages,
+        cpp.count_rejected_payroll_packages,
         cpp.count_corrected_payroll_packages,
 
         -- Adjustment Metrics
@@ -579,7 +633,13 @@ quality_join as (
         rpt.count_deleted_g2n,
         rpt.count_payslips,
         rpt.count_payslips_published_on_time,
+        ap.contracts_no_payslips_created,
+        ap.contracts_no_payslips_published,
+        ap.total_contracts_in_cycle,
+        ap.contracts_late_published_payslip,
+        ap.contracts_reissued_ps_after_deadline,
         rpt.total_payroll_packages,
+        rpt.count_rejected_payroll_packages,
         rpt.count_corrected_payroll_packages,
         rpt.was_rejected,
         rpt.was_rejected_by_client,
@@ -644,6 +704,8 @@ quality_join as (
             on rpt.payroll_event_id = er.payroll_event_id
         left join qa_flags as qa
             on rpt.payroll_event_id = qa.payroll_event_id
+        left join agg_payslips as ap
+            on rpt.payroll_event_id = ap.payroll_event_id
         left join {{ ref('fact_payroll_cycles') }} as pc
             on rpt.payroll_event_id = pc.payroll_event_id
         left join {{ ref('dim_payroll_entities') }} as e
