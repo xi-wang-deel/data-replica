@@ -1,4 +1,4 @@
--- int_organization_spine_daily.sql
+-- int_organization_spine_daily
 
 {{
   config(
@@ -57,7 +57,7 @@ orgs_with_placeholder as (
         org.created_at,
         org.min_revenue_date,
         date_trunc(month, org.min_revenue_date)::date as min_revenue_month,
-        least(org.created_at, org.min_revenue_date) as start_date
+        least_ignore_nulls(org.created_at, org.min_revenue_date) as start_date
     from {{ ref('base_organization') }} as org
         left join {{ ref('int_country') }} as c
             on org.billing_country_code = c.alpha_2
