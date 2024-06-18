@@ -993,10 +993,6 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}  
 
-      - name: may_have_equity
-        description: |
-          {{ doc("stg_deel_public__contract__may_have_equity") }}
-
       - name: has_required_docs
         description: |
           {{ doc("stg_deel_public__contract__has_required_docs") }}   

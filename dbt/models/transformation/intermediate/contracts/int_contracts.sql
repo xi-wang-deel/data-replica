@@ -361,74 +361,149 @@ embedded_contracts as (
 
 final as (
     select
+        -- Grouping is made according to context except IDs.
+        -- Please follow this grouping when adding fields.
         -- IDs
         contracts.contract_id,
         contracts.contract_oid,
         contracts.eor_contract_id,
         contracts.eor_employee_contract_id,
         contracts.eor_employee_contract_oid,
-        contracts.creator_profile_id,
         contracts.hris_profile_id,
-        coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
+        contracts.creator_profile_id,
+        worker_profiles.profile_id as worker_profile_id,
+        worker_profiles.user_id as worker_user_id,
+        worker_country.numeric as worker_country_id,
+        client_profiles.profile_id as client_profile_id,
+        client_profiles.legal_client_profile_id,
+        client_profiles.user_id as client_user_id,
+        client_country.numeric as client_country_id,
         contracts.client_legal_entity_id,
+        coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
+        org_country.numeric as org_country_id,
         coalesce(contracts.team_id, employee_org.team_id) as team_id,
         contracts.eor_team_id,
         contracts.job_title_id,
         contracts.seniority_id,
         contracts.template_id,
         contracts.custom_template_id,
-        contracts.national_register_number, -- Missing IC and EOR values. Looker usage is always EOR (so it's always null). Also, should we remove this because it's PII?
+        ct.termination_id,
+        ct.termination_reason_id,
+        org.account_id,
+        sf_owner.account_owner_id,
+        msa.msa_unique_key,
+        msa.msa_contract_id,
+        shield_aggreements.msa_contract_id as shield_msa_contract_id,  -- To Do: Deprecate shield_msa_contract_id. Keeping it for now in case it is still used.
+        msa.msa_document_id,
 
-        -- Strings
+        -- Contract Core Info
+        contracts.contract_type,
+        contracts.contract_type_group,
+        contracts.contract_type_main,
+        contracts.status,
+        last_stat_change.last_status_updated_at,
+        activation_dates.is_active_now, -- this includes internal eors as well
         contracts.admin_dash_link,
-        contracts.eor_employee_contract_admin_dash_link,
         contracts.name,
         contracts.job_title_name,
         seniority.seniority_name as seniority_name,
+        seniority.seniority_level,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        contracts.contract_type_main,
-        contracts.contract_type_group,
-        contracts.contract_type,
-        contracts.status,
-        coalesce(et.compensation_currency, contracts.currency) as compensation_currency, ----coalesce for missing contracts in employment_terms
-        et.compensation_scale,
-        coalesce(et.payment_cycle_scale, work_statments.cycle_scale) as payment_cycle_scale, --coalesce for missing contracts in employment_terms
         contracts.state,
         contracts.country,
+        coalesce(et.country, eor_contracts.employment_country) as employment_country,
         contracts.timezone,
         contracts.who_reports,
-        contracts.invited_contractor_email as invited_worker_email,
         contracts.note,
         contracts.description,
-        contracts.special_clause as ic_special_clause,
         contracts.pdf,
-        contracts.attachment as ic_attachment,
-        contracts.contractor_signature as worker_signature,
-        contracts.eor_signature_on_sow,
-        contracts.days_to_start_bucket as days_to_effective_bucket,
-        iff(contracts.contract_type_main in ('ic', 'eor'), contracts.termination_notice_days_group, null) as termination_notice_days_group,
-        hpd.hiring_status as people_list_status,
         tags.current_tags,
+        hpd.hiring_status as people_list_status,
+        ho.hiring_objective,
+        ho.hiring_objective_details,
         i9_sections_1.status as i9_sections_1_status,
         i9_sections_2.status as i9_sections_2_status,
-        contract_payments.new_or_renewal_payment,
-        contract_payments.payment_cycle_status,
+        contracts.national_register_number, -- Missing IC and EOR values. Looker usage is always EOR (so it's always null). Also, should we remove this because it's PII?
+        was_mass_upload.contract_id is not null as was_in_mass_upload,
+        contracts.has_required_docs,
+        lcpw.is_latest_contract_for_worker,
+        iff(contracts.contract_type_main = 'gp' and embedded.payroll_legal_entity_id is not null, embedded.has_embedded_payroll_enabled, false)
+            as is_usp_embedded_contract,
+
+        -- Contract Main Milestones
+        contracts.created_at,
         case
             when datediff('day', contracts.created_at, current_date()) > 30 then ' 30 days +'
             else to_char(contracts.created_at, 'yyyy-mm-dd')
         end as created_date_category,
-        ho.hiring_objective,
-        ho.hiring_objective_details,
-        coalesce(et.country, eor_contracts.employment_country) as employment_country,
-
-        -- Numbers
+        contracts.first_sign,
         contracts.time_to_countersign,
-        contracts.time_to_countersign_eor_ea,
+        activation_dates.activated_at,
+        activation_dates.deactivated_at,
+        et.start_date,
+        contracts.effective_date,
         contracts.days_to_start as days_to_effective,
-        iff(contracts.contract_type_main in ('ic', 'eor'), contracts.termination_notice_days, null) as termination_notice_days,
+        contracts.days_to_start_bucket as days_to_effective_bucket,
+        coalesce(et.expected_end_date, contracts.completion_date) as expected_end_date,
+        coalesce(ct.termination_end_date, et.actual_end_date, contracts.completed_at) as actual_end_date,
+        coalesce(
+            ct.termination_end_date, et.actual_end_date, contracts.completed_at, -- Logic for actual_end_date
+            et.expected_end_date, contracts.completion_date) -- Logic for expected_end_date
+            as end_date,
+        contracts.updated_at,
+
+        -- Contract IC specific info
+        iff(contracts.contract_type_main = 'ic', contracts.is_main_income, null) as ic_is_main_income,
+        contracts.special_clause as ic_special_clause,
+        contracts.attachment as ic_attachment,
         contracts.withholding_tax_percentage as ic_withholding_tax_percentage,
-        seniority.seniority_level,
+        iff(contracts.contract_type_main = 'ic', required_contracts.contract_id is not null, null) as ic_is_w9_tax_form_required,
+        iff(contracts.contract_type_main = 'ic', required_contracts.has_w9_tax_form_uploaded, null) as ic_has_w9_tax_form_uploaded,
+        iff(ms.contract_id is not null, true, false) as ic_has_misclassification_signal,
+        ms.latest_misclassification_signal_created_at as ic_latest_misclassification_signal_created_at,
+        iff(contracts.contract_type_main = 'ic', contracts.is_paid_outside_of_deel, null) as ic_is_paid_outside_of_deel,
+        coalesce(
+            contracts.contract_type_main = 'ic'
+            and current_date > dateadd(month, 4, contract_payments.last_payment_at)
+            and not contract_payments.is_parent_invoice,
+            false
+        ) as is_abandoned_ic_contract,
+
+
+        -- Contract EOR specific info
+        contracts.eor_employee_contract_admin_dash_link,
+        iff(contracts.contract_type in ('eor', 'employee'), contracts.country_specific_check_items_done, null)
+            as eor_country_specific_check_items_done,
+        contracts.eor_signature_on_sow,
+        eor_contracts.has_work_visa as eor_has_work_visa,
+        start_date_buffer.start_date_buffer as eor_start_date_buffer,
+        contracts.time_to_countersign_eor_ea,
+        contracts.eor_signed_sow_at,
+        contracts.eor_signed_ea_at,
+        eor_pay_dates.eor_expected_pay_date,
+        contracts.additional_information_reviewed_at as eor_employee_additional_information_reviewed_at,
+
+
+        -- Contract Addons/Features
+        shield_contracts.contract_id is not null as is_shielded,
+        premium_contracts.contract_id is not null as is_premium,
+        has_background_check.contract_oid is not null as has_background_check,
+        has_benefit_flag.contract_id is not null as has_benefits,
+        coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'nda', true, false)) as has_nda_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'dpa', true, false)) as has_dpa_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'hofy', true, false)) as has_hofy_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'provided_equipment', true, false))
+            as has_provided_equipment_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'travel_insurance', true, false))
+            as has_travel_insurance_active,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'we_work', true, false)) as has_wework_active,
+
+
+        -- Employment Terms
+        coalesce(et.compensation_currency, contracts.currency) as compensation_currency, ----coalesce for missing contracts in employment_terms
+        et.compensation_scale,
         case
             when coalesce(base_team.organization_id, employee_org.organization_id) = '3536' then null
             else et.compensation_rate
@@ -445,108 +520,29 @@ final as (
             when coalesce(base_team.organization_id, employee_org.organization_id) = '3536' then null
             else et.annualized_compensation_estimated_usd
         end as annualized_compensation_estimated_usd,
-        datediff('day', le.created_at, contracts.created_at) as time_from_client_entity_to_contract_creation_days,
+        coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
+        et.employment_term_effective_date,
 
-        -- Booleans
-        iff(contracts.contract_type_main = 'ic', contracts.is_main_income, null) as ic_is_main_income,
-        lcpw.is_latest_contract_for_worker,
-        contracts.may_have_equity,
-        contracts.has_required_docs,
-        iff(contracts.contract_type in ('eor', 'employee'), contracts.country_specific_check_items_done, null)
-            as eor_country_specific_check_items_done,
-        iff(contracts.contract_type_main = 'ic', contracts.is_paid_outside_of_deel, null) as ic_is_paid_outside_of_deel,
-        activation_dates.is_active_now, -- this includes internal eors as well
-        contracts.invited_contractor_email is not null as is_worker_invited,
-        premium_contracts.contract_id is not null as is_premium,
-        eor_contracts.has_work_visa as eor_has_work_visa,
-        coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,
-        has_benefit_flag.contract_id is not null as has_benefits,
-        was_mass_upload.contract_id is not null as was_in_mass_upload,
-        has_background_check.contract_oid is not null as has_background_check,
+        -- Payments and Invoices
+        coalesce(et.payment_cycle_scale, work_statments.cycle_scale) as payment_cycle_scale, --coalesce for missing contracts in employment_terms
+        contract_payments.payment_cycle_status,
+        contract_payments.paid_work_last_complete_month_amount_usd,
         ws_pending.contract_id is not null as has_pending_ws,
         iff(contracts.contract_type_group in ('payg'), payg_work_submitted.contract_id is not null, null) as has_work_submitted_payg,
-        iff(contracts.contract_type_main = 'ic', required_contracts.contract_id is not null, null) as ic_is_w9_tax_form_required,
-        iff(contracts.contract_type_main = 'ic', required_contracts.has_w9_tax_form_uploaded, null) as ic_has_w9_tax_form_uploaded,
-        iff(ms.contract_id is not null, true, false) as ic_has_misclassification_signal,
-        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'nda', true, false)) as has_nda_active,
-        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'dpa', true, false)) as has_dpa_active,
-        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'hofy', true, false)) as has_hofy_active,
-        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'travel_insurance', true, false))
-            as has_travel_insurance_active,
-        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'we_work', true, false)) as has_wework_active,
-        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'provided_equipment', true, false))
-            as has_provided_equipment_active,
-        shield_contracts.contract_id is not null as is_shielded,
-        coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
-        iff(contracts.contract_type_main = 'gp' and embedded.payroll_legal_entity_id is not null, embedded.has_embedded_payroll_enabled, false)
-            as is_usp_embedded_contract,
-        coalesce(
-            contracts.contract_type_main = 'ic'
-            and current_date > dateadd(month, 4, contract_payments.last_payment_at)
-            and not contract_payments.is_parent_invoice,
-            false
-        ) as is_abandoned_ic_contract,
-
-        -- Dates
-        contracts.effective_date,
-        et.start_date,
-        coalesce(ct.termination_end_date, et.actual_end_date, contracts.completed_at) as actual_end_date,
-        coalesce(et.expected_end_date, contracts.completion_date) as expected_end_date,
-        coalesce(
-            ct.termination_end_date, et.actual_end_date, contracts.completed_at, -- Logic for actual_end_date
-            et.expected_end_date, contracts.completion_date) -- Logic for expected_end_date
-            as end_date,
-        et.employment_term_effective_date,
-        eor_pay_dates.eor_expected_pay_date,
-        contract_payments.paid_work_last_complete_month_amount_usd,
-        start_date_buffer.start_date_buffer as eor_start_date_buffer,
-
-        -- Timestamps
-        contracts.first_sign,
-        contracts.contractor_signed_at as worker_signed_at,
-        contracts.additional_information_reviewed_at as eor_employee_additional_information_reviewed_at,
-        contracts.eor_signed_sow_at,
-        contracts.eor_signed_ea_at,
-        contracts.created_at,
-        contracts.updated_at,
-        activation_dates.activated_at,
-        activation_dates.deactivated_at,
+        contract_payments.new_or_renewal_payment,
         contract_payments.first_payment_at,
         contract_payments.last_payment_at,
-        invitation_sent_at.contractor_invited_at as ic_contractor_invited_at,
-        invitation_sent_at.client_invited_at as ic_client_invited_at,
         contract_payments.next_payment_due_at,
-        last_stat_change.last_status_updated_at,
-        ms.latest_misclassification_signal_created_at as ic_latest_misclassification_signal_created_at,
-
-        --Salary insights
+        contract_payments.latest_hourly_report_type,
+        contract_payments.latest_hourly_report_status,
+        contract_payments.latest_hourly_report_reported_at,
         case
             when date(contracts.created_at) < '2021-11-29' then null  -- not in product before this date
             else iff(salary_insights.job_title is not null, true, false)
         end as is_salary_insight_match,
         salary_insights.confidence,
 
-        -- Organizations
-        org_country.numeric as org_country_id,
-        org.name as company_name,
-        org.legal_company_name_clean,
-        org.company_size_segment,
-        org.company_segment,
-        org.industry,
-        org.legal_entity_country_code,
-        org_country.numeric as organization_country,
-        org_country.name as org_country_full_name,
-        org_country.common_name as org_country_common_name,
-        org_country.official_name as org_country_official_name,
-        org_country.deel_region as org_country_deel_region,
-        org_country.sub_region as org_country_sub_region,
-        org.deel_hr_access_status_changed_at,
-        org.first_payment_date as org_first_payment_date,
-
-        -- Worker fields (profile of the worker of all contracts types)
-        worker_profiles.profile_id as worker_profile_id,
-        worker_profiles.user_id as worker_user_id,
-        worker_country.numeric as worker_country_id,
+        -- Worker Fields (Workers of all contract types)
         worker_profiles.worker_profile_type as worker_profile_type,
         worker_profiles.name as worker_name,
         worker_profiles.first_name as worker_first_name,
@@ -566,18 +562,18 @@ final as (
         worker_profiles.domain as worker_domain,
         worker_profiles.job_title as worker_job_title,
         worker_profiles.kyc as worker_kyc,
+        contracts.invited_contractor_email is not null as is_worker_invited,
+        contracts.invited_contractor_email as invited_worker_email,
+        invitation_sent_at.contractor_invited_at as ic_contractor_invited_at,
+        contracts.contractor_signature as worker_signature,
+        contracts.contractor_signed_at as worker_signed_at,
         worker_profiles.created_at as worker_created_at,
         worker_profiles.email_onboarded_at as worker_email_onboarded_at,
         worker_profiles.last_login as worker_last_login_at,
 
         -- Client fields
-        client_profiles.profile_id as client_profile_id,
-        client_profiles.legal_client_profile_id,
-        client_profiles.user_id as client_user_id,
-        client_country.numeric as client_country_id,
         client_profiles.profile_type as client_profile_type,
         client_profiles.name as client_name,
-        client_profiles.job_title as client_job_title,
         client_profiles.email as client_email,
         client_country.alpha_2 as client_country,
         client_country.name as client_country_full_name,
@@ -586,43 +582,38 @@ final as (
         client_profiles.legal_company_name as client_legal_company_name,
         client_profiles.company_country as client_company_country,
         client_profiles.domain as client_domain,
+        client_profiles.job_title as client_job_title,
         client_profiles.kyc as client_kyc,
         contracts.client_signature,
         contracts.eor_signature_on_ea,
         contracts.client_signed_at,
+        invitation_sent_at.client_invited_at as ic_client_invited_at,
         contracts.invited_client_email,
         client_profiles.created_at as client_created_at,
         client_profiles.email_onboarded_at as client_email_onboarded_at,
         client_profiles.last_login as client_last_login_at,
 
-        -- Terminations
-        ct.termination_id,
-        ct.termination_reason_id,
-        ct.termination_reason,
-        ct.ic_termination_initiated_by_side,
-        ct.termination_type,
-        ct.termination_description,
-        ct.hris_termination_status,
-        ct.contract_id is not null as has_termination_details, -- Make sure documentation reflects definition (vs. is_contract_terminated)
-        ct.is_termination_executed,
-        ct.is_termination_addressable,
-        ct.termination_end_date,
-        ct.termination_desired_end_date,
-        ct.termination_created_at,
-        ct.termination_updated_at,
-        ct.ic_termination_letter_created_at,
-        ct.ic_termination_letter_signed_at,
-        ct.ic_termination_letter_client_signed_at,
-        ct.ic_termination_letter_worker_signed_at,
-        ct.hris_termination_last_date_of_work,
-        ct.hris_termination_client_confirmed_at,
+        -- Organization info
+        org.name as company_name,
+        org.legal_company_name_clean,
+        org.company_size_segment,
+        org.company_segment,
+        org.industry,
+        org.legal_entity_country_code,
+        org_country.numeric as organization_country,
+        org_country.name as org_country_full_name,
+        org_country.common_name as org_country_common_name,
+        org_country.official_name as org_country_official_name,
+        org_country.deel_region as org_country_deel_region,
+        org_country.sub_region as org_country_sub_region,
+        org.first_payment_date as org_first_payment_date,
+        org.deel_hr_access_status_changed_at,
+        datediff('day', le.created_at, contracts.created_at) as time_from_client_entity_to_contract_creation_days,
 
-        -- Salesforce
-        org.account_id,
+        -- Salesforce Fields
         org.account_name,
         org.account_csm_segment,
         org.cs_customer_tier,
-        sf_owner.account_owner_id,
         account_owner.name as account_owner_name,
         account_owner.is_currently_active as is_account_owner_active,
         account_owner.products as account_owner_products,
@@ -635,29 +626,29 @@ final as (
         csm_user.title as csm_title,
         csm_user.sub_department as csm_sub_department,
 
-        -- Hourly report
-        contract_payments.latest_hourly_report_type,
-        contract_payments.latest_hourly_report_status,
-        contract_payments.latest_hourly_report_reported_at,
-
-        -- cdd1 screenings
-        cdd1.cdd1_status,
-        cdd1.cdd1_created_at,
-        cdd1.cdd1_updated_at,
-        cdd1.cdd1_screening_number_per_organization,
-        cdd1.cdd1_date_of_screening,
-
-        -- cdd2 screenings
-        cdd2.cdd2_status,
-        cdd2.cdd2_created_at,
-        cdd2.cdd2_updated_at,
+        -- Terminations
+        ct.termination_reason,
+        ct.termination_type,
+        ct.termination_description,
+        ct.hris_termination_status,
+        iff(contracts.contract_type_main in ('ic', 'eor'), contracts.termination_notice_days, null) as termination_notice_days,
+        iff(contracts.contract_type_main in ('ic', 'eor'), contracts.termination_notice_days_group, null) as termination_notice_days_group,
+        ct.contract_id is not null as has_termination_details, -- Make sure documentation reflects definition (vs. is_contract_terminated)
+        ct.is_termination_addressable,
+        ct.is_termination_executed,
+        ct.termination_end_date,
+        ct.termination_desired_end_date,
+        ct.termination_created_at,
+        ct.termination_updated_at,
+        ct.ic_termination_initiated_by_side,
+        ct.ic_termination_letter_created_at,
+        ct.ic_termination_letter_signed_at,
+        ct.ic_termination_letter_client_signed_at,
+        ct.ic_termination_letter_worker_signed_at,
+        ct.hris_termination_last_date_of_work,
+        ct.hris_termination_client_confirmed_at,
 
         -- MSA Data
-        msa.msa_unique_key,
-        msa.msa_contract_id,
-        -- To Do: Deprecate shield_msa_contract_id. Keeping it for now in case it is still used.
-        shield_aggreements.msa_contract_id as shield_msa_contract_id,
-        msa.msa_document_id,
         msa.msa_type,
         msa.msa_admin_dash_link,
         msa.msa_effective_date,
@@ -666,11 +657,22 @@ final as (
         msa.msa_created_at,
         msa.msa_updated_at,
 
-        -- Revenue
+        -- Cdd Screenings
+        cdd1.cdd1_status,
+        cdd1.cdd1_screening_number_per_organization,
+        cdd1.cdd1_date_of_screening,
+        cdd1.cdd1_created_at,
+        cdd1.cdd1_updated_at,
+        cdd2.cdd2_status,
+        cdd2.cdd2_created_at,
+        cdd2.cdd2_updated_at,
+
+        -- Contract Revenue
         cr.unique_months_generating_revenue,
         cr.avg_monthly_revenue,
         cr.total_revenue,
         cr.first_revenue_date
+
 
     from
         -- Main Table
