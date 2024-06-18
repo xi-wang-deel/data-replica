@@ -51,6 +51,10 @@ view: deel_pto_requests {
     type: string
     sql: ${TABLE}."REQUESTOR_PROFILE_ID" ;;
   }
+  dimension: leave_reason {
+    type: string
+    sql: ${TABLE}."LEAVE_REASON" ;;
+  }
   dimension_group: returned_early_on {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
