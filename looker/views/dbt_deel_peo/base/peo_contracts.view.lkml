@@ -1108,7 +1108,7 @@ view: peo_contracts {
     sql: ${TABLE}.previous_address ;;
   }
 
-  dimension_group: address_updated_at {
+  dimension_group: address_updated {
     type: time
     group_label: "Employee details"
     description: "Timestamp when address was updated to its current value"
@@ -1121,7 +1121,7 @@ view: peo_contracts {
     sql: ${TABLE}.address_updated_at ;;
   }
 
-  dimension_group: termination_created_at {
+  dimension_group: termination_created {
     label: ""
     type: time
     timeframes: [
@@ -1137,7 +1137,7 @@ view: peo_contracts {
     sql: ${TABLE}.termination_created_at ;;
   }
 
-  dimension_group: termination_updated_at {
+  dimension_group: termination_updated {
     label: ""
     type: time
     timeframes: [
@@ -1153,7 +1153,7 @@ view: peo_contracts {
     sql: ${TABLE}.termination_updated_at ;;
   }
 
-  dimension_group: status_onboarding_at {
+  dimension_group: status_onboarding {
     type: time
     timeframes: [
       date,
@@ -1165,7 +1165,7 @@ view: peo_contracts {
     sql: ${TABLE}.status_onboarding_at ;;
   }
 
-  dimension_group: status_in_progress_at {
+  dimension_group: status_in_progress {
     type: time
     timeframes: [
       date,
@@ -1177,7 +1177,7 @@ view: peo_contracts {
     sql: ${TABLE}.status_in_progress_at ;;
   }
 
-  dimension_group: status_waiting_for_employee_sign_at {
+  dimension_group: status_waiting_for_employee_sign {
     type: time
     timeframes: [
       date,
@@ -1189,7 +1189,7 @@ view: peo_contracts {
     sql: ${TABLE}.status_waiting_for_employee_sign_at ;;
   }
 
-  dimension_group: status_onboarded_at {
+  dimension_group: status_onboarded {
     type: time
     timeframes: [
       date,
@@ -1201,7 +1201,7 @@ view: peo_contracts {
     sql: ${TABLE}.status_onboarded_at ;;
   }
 
-  dimension_group: status_under_review_at {
+  dimension_group: status_under_review {
     type: time
     timeframes: [
       date,
@@ -1213,7 +1213,7 @@ view: peo_contracts {
     sql: ${TABLE}.status_under_review_at ;;
   }
 
-  dimension_group: status_user_cancelled_at {
+  dimension_group: status_user_cancelled {
     type: time
     timeframes: [
       date,
@@ -1225,7 +1225,7 @@ view: peo_contracts {
     sql: ${TABLE}.status_user_cancelled_at ;;
   }
 
-  dimension_group: status_waiting_for_contractor_sign_at {
+  dimension_group: status_waiting_for_contractor_sign {
     type: time
     timeframes: [
       date,
@@ -1237,7 +1237,7 @@ view: peo_contracts {
     sql: ${TABLE}.status_waiting_for_contractor_sign_at ;;
   }
 
-  dimension_group: status_completed_at {
+  dimension_group: status_completed {
     type: time
     timeframes: [
       date,
