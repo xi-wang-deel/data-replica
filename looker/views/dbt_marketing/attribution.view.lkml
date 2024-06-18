@@ -410,6 +410,13 @@ view: attribution {
       sql: ${opportunity_type} in ('New Business', 'PAYGO - New Business') and ${qualifying_source_category} in ('Inbound Marketing Direct', 'Inbound Marketing Influenced') ;;
     }
 
+    dimension: is_demandbase_abm_account {
+      group_label: "Acccount Details"
+      description: "Boolean (Yes / No) to identify Salesforce Account IDs, which are being targeted by Demandbase."
+      type: yesno
+      sql:  ${TABLE}."IS_DEMANDBASE_ABM_ACCOUNT";;
+    }
+
 #salesforce_campaigns{
     dimension: salesforce_campaign_name {
       view_label: "Salesforce Campaigns"
@@ -529,6 +536,12 @@ view: attribution {
         url: "https://deel.lightning.force.com/lightning/r/Opportunity/{{ value }}/view"
       }
     }
+
+  dimension: account_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
 
     dimension: salesforce_campaign_id {
       group_label: "Salesforce Campaign Details"

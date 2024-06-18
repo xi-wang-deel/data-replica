@@ -14,6 +14,7 @@ with final as (
         og_approver.profile_id as original_approver_profile_id,
         u.engage_email as deel_work_email,
         ot.name as pto_type,
+        r.message as leave_reason,
         ot.is_public_holiday,
         ot.is_pto,
         case

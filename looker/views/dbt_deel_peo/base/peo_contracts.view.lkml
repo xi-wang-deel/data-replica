@@ -1128,7 +1128,7 @@ view: peo_contracts {
     sql: ${TABLE}.previous_address ;;
   }
 
-  dimension_group: address_updated_at {
+  dimension_group: address_updated {
     type: time
     group_label: "Employee details"
     description: "Timestamp when address was updated to its current value"
@@ -1141,7 +1141,7 @@ view: peo_contracts {
     sql: ${TABLE}.address_updated_at ;;
   }
 
-  dimension_group: termination_created_at {
+  dimension_group: termination_created {
     label: ""
     type: time
     timeframes: [
@@ -1157,7 +1157,7 @@ view: peo_contracts {
     sql: ${TABLE}.termination_created_at ;;
   }
 
-  dimension_group: termination_updated_at {
+  dimension_group: termination_updated {
     label: ""
     type: time
     timeframes: [
@@ -1187,6 +1187,100 @@ view: peo_contracts {
     description: "Date when the employee was synced with prism"
     sql: ${TABLE}.prism_active_date ;;
   }
-#}
 
+  dimension_group: status_onboarding {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when Admin status is onboarding"
+    sql: ${TABLE}.status_onboarding_at ;;
+  }
+
+  dimension_group: status_in_progress {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when Admin status is in progress"
+    sql: ${TABLE}.status_in_progress_at ;;
+  }
+
+  dimension_group: status_waiting_for_employee_sign {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when Admin status is waiting for employee sign"
+    sql: ${TABLE}.status_waiting_for_employee_sign_at ;;
+  }
+
+  dimension_group: status_onboarded {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when Admin status is onboarded"
+    sql: ${TABLE}.status_onboarded_at ;;
+  }
+
+  dimension_group: status_under_review {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when Admin status is under review"
+    sql: ${TABLE}.status_under_review_at ;;
+  }
+
+  dimension_group: status_user_cancelled {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when Admin status is cancelled"
+    sql: ${TABLE}.status_user_cancelled_at ;;
+  }
+
+  dimension_group: status_waiting_for_contractor_sign {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when Admin status is waiting for contractor sign"
+    sql: ${TABLE}.status_waiting_for_contractor_sign_at ;;
+  }
+
+  dimension_group: status_completed {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when Admin status is completed"
+    sql: ${TABLE}.status_completed_at ;;
+  }
 }

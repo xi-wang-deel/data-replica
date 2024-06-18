@@ -348,7 +348,7 @@ explore: child_invoices {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${team.organization_id} = ${organization.id} ;;
+    sql_on: ${parent_invoices.organization_id} = ${organization.id} ;;
   }
 
   join: account_owner {
@@ -1277,7 +1277,7 @@ explore: fact_invoices {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${team.organization_id} = ${organization.id} ;;
+    sql_on: ${fact_invoices.organization_id} = ${organization.id} ;;
   }
 
   join: account_owner {
