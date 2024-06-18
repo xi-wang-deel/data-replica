@@ -191,3 +191,43 @@ Timestamp when services were selected
 {% docs int_peo_user_events_pivoted__entity_created_timestamp %}
 Timestamp when entity was created
 {% enddocs %}
+
+{% docs int_peo_contracts__status_onboarding_at %}
+Snapshot timestamp when contract status was first recorded as "onboarding".
+May not be the exact timestamp when status entered this state.
+{% enddocs %}
+
+{% docs int_peo_contracts__status_in_progress_at %}
+Snapshot timestamp when contract status was first recorded as "in_progress".
+May not be the exact timestamp when status entered this state.
+{% enddocs %}
+
+{% docs int_peo_contracts__status_waiting_for_employee_sign_at %}
+Snapshot timestamp when contract status was first recorded as "waiting_for_employee_sign".
+May not be the exact timestamp when status entered this state.
+{% enddocs %}
+
+{% docs int_peo_contracts__status_onboarded_at %}
+Snapshot timestamp when contract status was first recorded as "onboarded".
+May not be the exact timestamp when status entered this state.
+{% enddocs %}
+
+{% docs int_peo_contracts__status_under_review_at %}
+Snapshot timestamp when contract status was first recorded as "under_review".
+May not be the exact timestamp when status entered this state.
+{% enddocs %}
+
+{% docs int_peo_contracts__status_user_cancelled_at %}
+Snapshot timestamp when contract status was first recorded as "user_cancelled".
+May not be the exact timestamp when status entered this state.
+{% enddocs %}
+
+{% docs int_peo_contracts__status_waiting_for_contractor_sign_at %}
+Snapshot timestamp when contract status was first recorded as "waiting_for_contractor_sign".
+May not be the exact timestamp when status entered this state.
+{% enddocs %}
+
+{% docs int_peo_contracts__status_completed_at %}
+Snapshot timestamp when contract status was first recorded as "completed_at".
+May not be the exact timestamp when status entered this state.
+{% enddocs %}

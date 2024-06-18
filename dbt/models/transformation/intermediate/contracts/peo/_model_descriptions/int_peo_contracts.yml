@@ -453,5 +453,37 @@ models:
       - name: prism_active_date
         description: |
           {{ doc("deel_peo_contracts__prism_active_date") }}
+
+      - name: status_onboarding_at
+        description: |
+          {{ doc("int_peo_contracts__status_onboarding_at") }}
+
+      - name: status_in_progress_at
+        description: |
+          {{ doc("int_peo_contracts__status_in_progress_at") }}
+
+      - name: status_waiting_for_employee_sign_at
+        description: |
+          {{ doc("int_peo_contracts__status_waiting_for_employee_sign_at") }}
+
+      - name: status_onboarded_at
+        description: |
+          {{ doc("int_peo_contracts__status_onboarded_at") }}
+
+      - name: status_under_review_at
+        description: |
+          {{ doc("int_peo_contracts__status_under_review_at") }}
+
+      - name: status_user_cancelled_at
+        description: |
+          {{ doc("int_peo_contracts__status_user_cancelled_at") }}
+
+      - name: status_waiting_for_contractor_sign_at
+        description: |
+          {{ doc("int_peo_contracts__status_waiting_for_contractor_sign_at") }}
+
+      - name: status_completed_at
+        description: |
+          {{ doc("int_peo_contracts__status_completed_at") }}
           
       

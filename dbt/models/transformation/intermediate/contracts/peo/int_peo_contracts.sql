@@ -303,6 +303,21 @@ org_first_peo_contract_activity as (
     group by 1
 ),
 
+status_timestamps as (
+    select
+        contract_id,
+        min(case when status = 'onboarding' then status_updated_at end) as status_onboarding_at,
+        min(case when status = 'in_progress' then status_updated_at end) as status_in_progress_at,
+        min(case when status = 'waiting_for_employee_sign' then status_updated_at end) as status_waiting_for_employee_sign_at,
+        min(case when status = 'onboarded' then status_updated_at end) as status_onboarded_at,
+        min(case when status = 'under_review' then status_updated_at end) as status_under_review_at,
+        min(case when status = 'user_cancelled' then status_updated_at end) as status_user_cancelled_at,
+        min(case when status = 'waiting_for_contractor_sign' then status_updated_at end) as status_waiting_for_contractor_sign_at,
+        min(case when status = 'completed' then status_updated_at end) as status_completed_at
+    from {{ ref('int_contract_statuses_history') }}
+    group by 1
+),
+
 final as (
     select
 
@@ -445,7 +460,16 @@ final as (
 
         i9sec2.i9section2_updated_at,
 
-        compliance_documents_agg.timestamp_all_mandatory_compliance_documents_submitted
+        compliance_documents_agg.timestamp_all_mandatory_compliance_documents_submitted,
+
+        st.status_onboarding_at,
+        st.status_in_progress_at,
+        st.status_waiting_for_employee_sign_at,
+        st.status_onboarded_at,
+        st.status_under_review_at,
+        st.status_user_cancelled_at,
+        st.status_waiting_for_contractor_sign_at,
+        st.status_completed_at
 
     -- Semi-structured data
 
@@ -478,6 +502,8 @@ final as (
             on base_contracts.deel_contract_id = ah.deel_contract_id
         left join org_first_peo_contract_activity as first_act
             on base_contracts.organization_id = first_act.organization_id
+        left join status_timestamps as st
+            on base_contracts.deel_contract_id = st.contract_id
 )
 
 select *
