@@ -494,6 +494,7 @@ final as (
         i.total_tax,
         i.type,
         i.status,
+        i.reconciliation_status,
         i.shield_shielded_status,
         gp_one_off_invoice.reason as gp_one_off_invoice_reason,
         i.amount,
@@ -503,6 +504,7 @@ final as (
         iac.payment_amount_usd,
         i.payment_amount,
         i.actual_amount_paid,
+        i.reconciled_amount,
         iac.fx_exchange_fee_local_currency,
         iac.fx_exchange_fee_usd,
         i.currency,
@@ -916,6 +918,7 @@ select
     netx_type,
     initial_receivable_status,
     receivable_status,
+    reconciliation_status,
     saas_fees_contract_type,
 
     -- Numerics
@@ -925,6 +928,7 @@ select
     amount,
     payment_amount,
     actual_amount_paid,
+    reconciled_amount,
     exchange_fee,
     fee,
     deel_fee,

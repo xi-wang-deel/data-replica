@@ -654,3 +654,11 @@ models:
       - name: fee_credit_applied
         description: |
           {{ doc("base_invoices__fee_credit_applied") }}
+
+      - name: reconciliation_status
+        description: |
+          {{ doc("stg_deel_public__invoice__reconciliation_status") }}
+
+      - name: reconciled_amount
+        description: |
+          {{ doc("stg_deel_public__invoice__reconciled_amount") }}

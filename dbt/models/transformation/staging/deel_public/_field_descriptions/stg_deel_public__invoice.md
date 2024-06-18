@@ -374,3 +374,11 @@ list of all payment exchange fees
 {% docs stg_deel_public__invoice__fx_fees_params %}
 Exchange fees parameters
 {% enddocs %}
+
+{% docs stg_deel_public__invoice__reconciliation_status %}
+Represents the reconciliation status of the payment statement
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__reconciled_amount %}
+Real reconciled amount of the payment statement, sum of all the related payment transactions.
+{% enddocs %}

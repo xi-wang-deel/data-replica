@@ -14,3 +14,6 @@ sources:
       - name: ops_team_users
       - name: ops_teams
       - name: ops_roles
+      - name: processes
+      - name: process_steps
+      - name: process_external_steps
