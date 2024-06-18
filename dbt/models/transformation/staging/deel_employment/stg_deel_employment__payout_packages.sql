@@ -42,7 +42,7 @@ with final as (
         is_concerned_by_fx_contracts,
 
         -- Dates
-        due_date as due_date,
+        due_date,
 
         -- Timestamps
         created_at::timestamp_ntz as created_at,
