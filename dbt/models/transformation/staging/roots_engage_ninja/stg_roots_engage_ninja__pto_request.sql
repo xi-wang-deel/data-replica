@@ -19,6 +19,7 @@ with final as (
 
         -- Strings
         status,
+        message,
 
 
         -- Numerics
