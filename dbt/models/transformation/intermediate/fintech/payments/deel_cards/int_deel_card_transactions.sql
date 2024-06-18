@@ -19,6 +19,7 @@ with final as (
         ct.merchant_id,
         ct.terminal_id,
         ct.card_issuer_id,
+        ct.transaction_group_id,
 
         -- Strings
         ct.transaction_currency,

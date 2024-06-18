@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("stg_deel_cards__transactions__card_issuer_id") }}
 
+      - name: transaction_group_id
+        description: |
+          {{ doc("stg_deel_cards__transactions__transaction_group_id") }}          
+
       - name: transaction_currency
         description: |
           {{ doc("stg_deel_cards__transactions__transaction_currency") }}

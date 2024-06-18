@@ -36,7 +36,23 @@ with final as (
         adjustment_vat,
         shield_amount,
         shield_amount_usd,
+        contractor_saas_fees_revenue_lc,
+        contractor_service_fees_revenue_lc,
+        total_contractor_fees_revenue_lc,
+        eor_revenue_lc,
+        eor_benefits_admin_revenue_lc,
+        eor_benefits_share_revenue_lc,
+        eor_collection_fee_revenue_lc,
+        eor_off_boarding_revenue_lc,
+        eor_cycle_payroll_revenue_lc,
+        eor_setup_revenue_lc,
+        eor_wet_ink_revenue_lc,
+        eor_foreign_currency_revenue_lc,
+        total_eor_revenue_lc,
+        amount_diff,
         -- Booleans
+        is_amount_consistent,
+        is_fee_invoice,
         -- Dates
         -- Timestamps
         issued_at,

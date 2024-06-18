@@ -135,19 +135,19 @@ Revenue stream id 24 realized by deel, in USD (converted at the moment the withd
 Exchange variable revenue percentage applied by Deel (deducted from revenue realized)
 {% enddocs %}
 
-{% docs contractor_withdrawals_fintech_margin__deel_card_fee_revenue %}
-Revenue stream id ('2', '3', '4') realized by deel
+{% docs contractor_withdrawals_fintech_margin__deel_cards_new_revenue_usd %}
+Revenue stream id ('2') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
-{% docs contractor_withdrawals_fintech_margin__deel_card_fee_revenue_usd %}
-Revenue stream id ('2', '3', '4') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+{% docs contractor_withdrawals_fintech_margin__deel_cards_interchange_fee_usd %}
+Revenue stream id ('3') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
-{% docs contractor_withdrawals_fintech_margin__deel_card_fx_revenue %}
-Revenue stream id ('13', '14') realized by deel
+{% docs contractor_withdrawals_fintech_margin__deel_card_delivery_revenue_usd %}
+Revenue stream id ('4') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
-{% docs contractor_withdrawals_fintech_margin__deel_card_fx_revenue_usd %}
+{% docs contractor_withdrawals_fintech_margin__fx_deel_cards_revenue_usd %}
 Revenue stream id ('13', '14') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 

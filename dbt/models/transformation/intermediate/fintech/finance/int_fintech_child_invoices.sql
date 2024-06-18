@@ -8,7 +8,42 @@
   )
 }}
 
-with base_parent as ( -- select only paid parent invoices. This will be inner joined in the final CTE to keep only child invoices with paid parents
+with base_revenue as ( -- child invoice IC and EOR revenue
+    select
+        invoice_id,
+        sum(iff(revenue_stream_id = 28, revenue_in_local_currency, 0)) as contractor_saas_fees_revenue_lc,
+        sum(iff(revenue_stream_id = 29, revenue_in_local_currency, 0)) as contractor_service_fees_revenue_lc,
+        sum(iff(revenue_category = 'Contractor fees', revenue_in_local_currency, 0)) as total_contractor_fees_revenue_lc,
+        sum(iff(revenue_stream_id = 9, revenue_in_local_currency, 0)) as eor_revenue_lc,
+        sum(iff(revenue_stream_id = 10, revenue_in_local_currency, 0)) as eor_benefits_admin_revenue_lc,
+        sum(iff(revenue_stream_id = 41, revenue_in_local_currency, 0)) as eor_benefits_share_revenue_lc,
+        sum(iff(revenue_stream_id = 56, revenue_in_local_currency, 0)) as eor_collection_fee_revenue_lc,
+        sum(iff(revenue_stream_id = 57, revenue_in_local_currency, 0)) as eor_off_boarding_revenue_lc,
+        sum(iff(revenue_stream_id = 58, revenue_in_local_currency, 0)) as eor_cycle_payroll_revenue_lc,
+        sum(iff(revenue_stream_id = 59, revenue_in_local_currency, 0)) as eor_setup_revenue_lc,
+        sum(iff(revenue_stream_id = 60, revenue_in_local_currency, 0)) as eor_wet_ink_revenue_lc,
+        sum(iff(revenue_stream_id = 62, revenue_in_local_currency, 0)) as eor_foreign_currency_revenue_lc,
+        sum(iff(revenue_category = 'EOR', revenue_in_local_currency, 0)) as total_eor_revenue_lc
+    from {{ ref('fact_revenues_base') }}
+    where
+        revenue_category in ('EOR', 'Contractor fees')
+        and invoice_id is not null
+    group by all
+),
+
+base_hourly_report as ( -- all fee IC and EOR fee amount from the invoice hourly report
+    select
+        invoice_id,
+        array_agg(description) as description,
+        sum(total) as total_lc,
+        sum(total_usd) as total_usd
+    from {{ ref('int_hourly_report') }}
+    where
+        description in ('Management fee', 'Health Insurance Fee', 'Healthcare Service Fee', 'Anytime Payroll', 'Pension Fee', 'Pension Service Fee')
+    group by all
+),
+
+base_parent as ( -- select only paid parent invoices. This will be inner joined in the final CTE to keep only child invoices with paid parents
     select invoice_id
     from {{ ref('base_invoices') }}
     where
@@ -57,8 +92,12 @@ base_invoices as ( --select child invoices
         i.fx_rate_payment,
         i.adjustment as adjustment_vat,
         i.issued_at,
-        i.paid_at
+        i.paid_at,
+        h.total_lc is not null as is_fee_invoice,
+        coalesce(h.total_lc, 0) as total_invoice_fee_lc
     from {{ ref('base_invoices') }} as i
+        left join base_hourly_report as h
+            on i.invoice_id = h.invoice_id
     where
         i.is_parent_invoice = false
         and i.status in ('paid', 'cancelled', 'refunded', 'skipped', 'processing')
@@ -93,7 +132,28 @@ final as (
         i.adjustment_vat,
         sd.shield_amount,
         sd.shield_amount_usd,
+
+        r.contractor_saas_fees_revenue_lc,
+        r.contractor_service_fees_revenue_lc,
+        r.total_contractor_fees_revenue_lc,
+        r.eor_revenue_lc,
+        r.eor_benefits_admin_revenue_lc,
+        r.eor_benefits_share_revenue_lc,
+        r.eor_collection_fee_revenue_lc,
+        r.eor_off_boarding_revenue_lc,
+        r.eor_cycle_payroll_revenue_lc,
+        r.eor_setup_revenue_lc,
+        r.eor_wet_ink_revenue_lc,
+        r.eor_foreign_currency_revenue_lc,
+        r.total_eor_revenue_lc,
+        case
+            -- If it is a fee invoice, we need to calculate using the hourly report amount. If it is not, we need to compare using the invoice amount.
+            when i.is_fee_invoice then i.total_invoice_fee_lc - (r.total_contractor_fees_revenue_lc + r.total_eor_revenue_lc)
+            else i.amount - (r.total_contractor_fees_revenue_lc + r.total_eor_revenue_lc)
+        end as amount_diff,
         -- Booleans
+        abs(amount_diff) < 1 as is_amount_consistent,
+        i.is_fee_invoice,
         -- Dates
         -- Timestamps
         i.issued_at,
@@ -104,6 +164,8 @@ final as (
         base_invoices as i
         inner join base_parent as ibis
             on i.parent_invoice_id = ibis.invoice_id
+        left join base_revenue as r
+            on i.invoice_id = r.invoice_id
         left join base_shield as sd
             on i.invoice_id = sd.invoice_id
         /*remove the duplicate msa invoices*/

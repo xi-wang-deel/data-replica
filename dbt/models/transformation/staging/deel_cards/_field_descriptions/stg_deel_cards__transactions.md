@@ -25,6 +25,11 @@ Terminal id (from NIUM transaction)
 For card transactions, identify if issuer is NIUM (1) or Airwallex (2)
 {% enddocs %}
 
+{% docs stg_deel_cards__transactions__transaction_group_id %}
+Group transactions by a common id.
+Used to link new card fee and card delivered fee to the card_transaction_id  
+{% enddocs %}
+
 {% docs stg_deel_cards__transactions__transaction_currency %}
 Currency which the transaction was made
 {% enddocs %}
