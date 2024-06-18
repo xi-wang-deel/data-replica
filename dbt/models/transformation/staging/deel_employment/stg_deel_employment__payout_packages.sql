@@ -47,7 +47,7 @@ final as (
         (pp.name ilike '%OCP%')::boolean as is_ocp,
         pp.has_been_updated,
         pp.automated_flow as is_automated_flow,
-        pp.creation_reasons is not null or name ilike '%-manual%' as is_manual_payout_package,
+        pp.creation_reasons is not null or pp.name ilike '%-manual%' as is_manual_payout_package,
         pp.is_concerned_by_fx_contracts,
 
         -- Dates
