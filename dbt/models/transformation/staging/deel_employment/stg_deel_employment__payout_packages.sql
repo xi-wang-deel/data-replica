@@ -26,6 +26,8 @@ with final as (
         status,
         creation_reasons::text as creation_reasons,
         creation_reasons_description::text as creation_reasons_description,
+        payer_type::text as payer_type,
+        informational_status::text as informational_status,
 
         -- Numerics
         number_of_payout_requests::int as number_of_payout_requests,
@@ -36,6 +38,8 @@ with final as (
         (name ilike '%OCP%')::boolean as is_ocp,
         has_been_updated::boolean as has_been_updated,
         automated_flow::boolean as is_automated_flow,
+        creation_reasons is not null as is_manual_payout_package,
+        is_concerned_by_fx_contracts,
 
         -- Dates
         due_date::date as due_date,
