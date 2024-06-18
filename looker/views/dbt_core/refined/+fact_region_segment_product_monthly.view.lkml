@@ -97,24 +97,24 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${accounts_marketing_qualified_non_additive}
       else ${fact_region_segment_monthly.accounts_marketing_qualified} end ;;
-    description: "Number of Marketing Qualified Accounts"
-  }
+    description: "Number of Marketing Qualified accounts, who have shown interest in Deel by interacting with our advertising program"
+    }
 
   measure: accounts_sales_ready {
     group_label: "Accounts"
     type: number
     sql: case when ${has_product} then ${accounts_sales_ready_non_additive}
       else ${fact_region_segment_monthly.accounts_sales_ready} end ;;
-    description: "Number of Sales Ready Accounts Accounts"
-  }
+    description: "Number of accounts deemed ready for our Sales team to start working"
+    }
 
   measure: accounts_sales_working {
     group_label: "Accounts"
     type: number
     sql: case when ${has_product} then ${accounts_sales_working_non_additive}
       else ${fact_region_segment_monthly.accounts_sales_working} end ;;
-    description: "Number of Sales Ready Accounts Accounts"
-  }
+    description: "Number of accounts our Sales team has begun working on"
+    }
 
   measure: opportunities_closed_won {
     group_label: "Opportunities Closed Won"
@@ -444,6 +444,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: mqa_to_sra {
     group_label: "Ratios"
+    label: "% MQA to SRA"
     type: number
     sql: ${accounts_sales_ready} / nullif(${accounts_marketing_qualified}, 0)  ;;
     description: "% Marketing Qualified Accounts that turn into Sales Ready"
@@ -452,6 +453,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: sra_to_swa {
     group_label: "Ratios"
+    label: "% SRA to SWA"
     type: number
     sql: ${accounts_sales_working} / nullif(${accounts_sales_ready}, 0)  ;;
     description: "% Sales Ready Accounts that turn into Sales Working"
@@ -460,6 +462,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: swa_to_new_business_sqo {
     group_label: "Ratios"
+    label: "% NewBiz SWA to SQO"
     type: number
     sql: ${opportunities_new_business_sales_qualified} / nullif(${accounts_sales_working}, 0)  ;;
     description: "% Sales Ready Accounts that turn into Sales Working"
@@ -468,6 +471,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: new_business_sqo_to_closed_won {
     group_label: "Ratios"
+    label: "% NewBiz SQO to Closed Won"
     type: number
     sql: ${opportunities_new_business_closed_won} / nullif(${opportunities_new_business_sales_qualified}, 0)  ;;
     description: "% Sales Ready Accounts that turn into Sales Working"
@@ -476,6 +480,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: opportunity_win_rate {
     group_label: "Ratios"
+    label: "% Opportunity Win Rate"
     type: number
     sql: ${opportunities_closed_won} / nullif(${opportunities_closed}, 0)  ;;
     description: "% of closed opportunities that were won"
@@ -484,6 +489,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: opportunity_new_business_win_rate {
     group_label: "Ratios"
+    label: "% NewBiz Win Rate"
     type: number
     sql: ${opportunities_new_business_closed_won} / nullif(${opportunities_new_business_closed}, 0)  ;;
     description: "% of closed New Business opportunities that were won"
@@ -492,6 +498,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: opportunity_upsell_win_rate {
     group_label: "Ratios"
+    label: "% Upsell Win Rate"
     type: number
     sql: ${opportunities_upsell_closed_won} / nullif(${opportunities_upsell_closed}, 0)  ;;
     description: "% of closed Upsell opportunities that were won"
@@ -500,10 +507,29 @@ view: +fact_region_segment_product_monthly {
 
   measure: opportunity_cross_sell_win_rate {
     group_label: "Ratios"
+    label: "% x-Sell Win Rate"
     type: number
     sql: ${opportunities_cross_sell_closed_won} / nullif(${opportunities_cross_sell_closed}, 0)  ;;
     description: "% of closed Cross Sell opportunities that were won"
     value_format_name: percent_1
+  }
+
+  measure: paid_marketing_cost_per_newbiz_sqo {
+    group_label: "Ratios"
+    label: "$ Paid Cost per NewBiz SQO"
+    type: number
+    sql: ${paid_marketing_cost} / nullif(${opportunities_new_business_marketing_sales_qualified}, 0)  ;;
+    description: "% of closed Cross Sell opportunities that were won"
+    value_format_name: usd_0
+  }
+
+  measure: paid_marketing_cost_per_newbiz_closed_won {
+    group_label: "Ratios"
+    label: "$ Paid Cost per NewBiz CW"
+    type: number
+    sql: ${paid_marketing_cost} / nullif(${opportunities_new_business_marketing_closed_won}, 0)  ;;
+    description: "% of closed Cross Sell opportunities that were won"
+    value_format_name: usd_0
   }
 
 
