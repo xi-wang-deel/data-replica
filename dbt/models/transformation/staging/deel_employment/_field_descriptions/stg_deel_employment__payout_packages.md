@@ -86,3 +86,20 @@ Boolean indicates whether the payout package was created using automated flow
 {% docs stg_deel_employment__payout_packages__has_been_updated %}
 Boolean indicates whether the payout package was modified after submission
 {% enddocs %}
+
+{% docs deel_employment_payout_packages__payer_type %}
+Payer type for net salaries payout packages
+{% enddocs %}
+
+{% docs deel_employment_payout_packages__informational_status %}
+Define if the package containing requests that are paid by client or by deel, for filter by CFMs
+{% enddocs %}
+
+{% docs deel_employment_payout_packages__is_manual_payout_package %}
+TRUE if the payout package was created and processed manually, rather than through an automated system
+{% enddocs %}
+
+{% docs deel_employment_payout_packages__is_concerned_by_fx_contracts %}
+TRUE if the payout package contains EOR contracts in a different currency from the local currency (FX contracts)
+{% enddocs %}
+

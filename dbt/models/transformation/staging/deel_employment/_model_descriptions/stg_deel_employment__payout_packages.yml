@@ -81,3 +81,19 @@ models:
       - name: payroll_event_id
         description: |
           {{ doc("deel_employment_payout_packages__payroll_event_id") }}
+
+      - name: payer_type
+        description: |
+          {{ doc("deel_employment_payout_packages__payer_type") }}
+
+      - name: informational_status
+        description: |
+          {{ doc("deel_employment_payout_packages__informational_status") }}
+
+      - name: is_manual_payout_package
+        description: |
+          {{ doc("deel_employment_payout_packages__is_manual_payout_package") }}
+
+      - name: is_concerned_by_fx_contracts
+        description: |
+          {{ doc("deel_employment_payout_packages__is_concerned_by_fx_contracts") }}          
