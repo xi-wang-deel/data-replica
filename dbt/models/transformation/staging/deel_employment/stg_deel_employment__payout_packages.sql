@@ -38,7 +38,7 @@ with final as (
         (name ilike '%OCP%')::boolean as is_ocp,
         has_been_updated,
         automated_flow as is_automated_flow,
-        creation_reasons is not null as is_manual_payout_package,
+        creation_reasons is not null or name ilike '%-manual%' as is_manual_payout_package,
         is_concerned_by_fx_contracts,
 
         -- Dates
@@ -55,6 +55,7 @@ with final as (
     where
         _fivetran_deleted = false
         and {{ filter_out_test_entity_id('legal_entity_id') }}
+        and name not ilike '% test%'
 )
 
 select *
