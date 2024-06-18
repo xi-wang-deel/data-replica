@@ -10,7 +10,10 @@ from fivetran_provider_async.operators import FivetranOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
-from deel_custom_packages.operators.anonymization import AnonymizationOperator, AnonymizationTablesOperator
+from deel_custom_packages.operators.anonymization.anonymization import (
+    AnonymizationOperator,
+    AnonymizationTablesOperator
+)
 from deel_custom_packages.utils.airflow_utils import exe_cmd
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, upload_dbt_log_to_s3, download_latest_manifest
 from deel_custom_packages.utils.os_utils import get_current_folder_name
