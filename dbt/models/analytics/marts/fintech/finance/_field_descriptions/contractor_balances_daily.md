@@ -8,8 +8,8 @@ Unique key for model
 Contractor profile ID
 {% enddocs %}
 
-{% docs contractor_balances_daily__last_initial_withdrawal_currency %}
-Last withdrawal currency from fact_withdrawals
+{% docs contractor_balances_daily__currency %}
+Transaction currency
 {% enddocs %}
 
 {% docs contractor_balances__count_balance_days_type %}
@@ -17,7 +17,11 @@ Classify the daily balance in negative 30+ days, negative 0-29 days, positive 30
 {% enddocs %}
 
 {% docs contractor_balances_daily__balance_eod_usd %}
-Contractor balance at the end of day
+Contractor balance usd at the end of day
+{% enddocs %}
+
+{% docs contractor_balances_daily__balance_eod_lc %}
+Contractor balance lc at the end of day
 {% enddocs %}
 
 {% docs contractor_balances_daily__count_positives_balance_days %}

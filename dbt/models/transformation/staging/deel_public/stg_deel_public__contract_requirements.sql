@@ -19,6 +19,7 @@ with final as (
         country,
         legalstatus as legal_status,
         description,
+        long_description,
         type,
         template,
         state,
@@ -35,7 +36,9 @@ with final as (
         exclude_for_global_payroll,
 
         -- Timestamps
-        deletedat as deleted_at
+        deletedat as deleted_at,
+        created_at,
+        updated_at
 
     from {{ source('deel_public', 'contractrequirements') }}
     where _fivetran_deleted = false and deletedat is null

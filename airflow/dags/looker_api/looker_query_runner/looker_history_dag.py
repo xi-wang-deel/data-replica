@@ -3,7 +3,7 @@ import logging as log
 from datetime import datetime, timedelta
 from airflow.decorators import dag, task
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from looker_api.looker_query_runner.utils.looker_history import (
     LookerRunInlineQuery,
     append_delta_rows,
@@ -15,7 +15,7 @@ default_args = {
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime(2024, 2, 7),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=5),
 }

@@ -35,7 +35,7 @@ explore: dim_deel_employees_ssot {
     view_label: "Terminations"
     relationship: one_to_many
     type: left_outer
-    sql_on: ${dim_deel_employees_ssot.contract_oid} = ${dim_terminations.contract_id} ;;
+    sql_on: ${dim_deel_employees_ssot.contract_id} = ${dim_terminations.contract_id} ;;
   }
 
 }

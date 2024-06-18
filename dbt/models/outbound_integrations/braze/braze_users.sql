@@ -9,7 +9,7 @@
 
 {% set profile_properties = [
     'first_name', 'last_name', 'role', 'profile_type', 'is_eligible_for_advance',
-    'num_active_contracts', 'profile_country'] %}
+    'num_active_contracts', 'profile_country', 'job_title'] %}
 
 {% set organization_properties = [
     'salesforce_account_name', 'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'csm_name',
@@ -19,7 +19,7 @@
     'account_company_hq_country_name', 'survey_submission_list', 'product_of_interest_list','has_embedded_payroll_enabled',
     'has_active_gp', 'has_active_shield', 'has_active_peo', 'current_accounting_software', 'current_hris',
     'current_contractor_eor_provider', 'current_domestic_payroll_provider', 'is_in_onboarding',
-    'eor_hiring_objectives_list', 'is_churned'] %}
+    'eor_hiring_objectives_list', 'is_churned', 'industry'] %}
 
 {% set organization_time_properties = ['first_contract_start_date', 'first_shield_contractor_start_date'] %}
 

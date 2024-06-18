@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_eor_management_commissions
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C05C6K760TA
+
+      Intermediate model consolidating management commissions for EOR contracts
+
+    columns:
+      - name: eor_contract_id
+        tests:
+          - unique
+          - not_null

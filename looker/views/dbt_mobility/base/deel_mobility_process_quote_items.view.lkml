@@ -117,6 +117,11 @@ view: deel_mobility_process_quote_items {
     drill_fields: [detail*]
   }
 
+  measure: quote_items {
+    type: list
+    list_field: quote_item_type_name
+  }
+
 #}
 
 }

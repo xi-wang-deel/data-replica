@@ -35,6 +35,14 @@ models:
         description: |
           {{ doc("business_unit_revenue_mapping__business_unit") }}
 
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_revenue_mapping__primary_product_code") }}
+
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__saas_revenue_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_organization_revenue_daily__revenue_usd") }}

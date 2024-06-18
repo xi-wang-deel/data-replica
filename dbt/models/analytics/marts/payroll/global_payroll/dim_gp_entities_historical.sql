@@ -68,7 +68,7 @@ entities_w_active_payroll_event as (
     select
         payroll_legal_entity_id,
         count(distinct payroll_event_id) as open_payroll_events
-    from {{ ref('fact_payroll_cycles') }}
+    from {{ ref('int_payroll_events') }}
     where
         cycle_state in ('LOCKED', 'OPEN')
         and experience_type = 'GP'

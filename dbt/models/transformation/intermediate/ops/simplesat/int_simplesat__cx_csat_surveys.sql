@@ -13,7 +13,7 @@ with cte as (
         question_id,
         comment,
         ticket_team_member_email
-    from {{ ref('stg_simplesat__simplesat') }}
+    from {{ ref('stg_simplesat__surveys') }}
     where nullif(survey_id, '') = '21295'-- and dbt_valid_to is null
 )
 

@@ -336,6 +336,168 @@ view: +fact_connectivity_org_monthly_activity {
     description: "Count organizations that have adopted unknown as product category."
   }
 
+  # # # # # # # # # # # # # # # Revenue specific categories # # # # # # # # # # # # # # #
+
+  measure: total_revenue_usd {
+    type: sum
+    sql: ${revenue_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+    group_label: "Revenue Metrics"
+    description: "Sum revenue in usd"
+  }
+
+  measure: connectivity_revenue {
+    type: sum
+    sql: ${revenue_usd} ;;
+    drill_fields: [detail*]
+    filters: [has_active_connectivity_usage: "yes"]
+    value_format_name: currency_value_format
+    group_label: "Revenue Metrics"
+    description: "Sum revenue in usd for organizations with connectivity usage"
+  }
+
+  measure: api_revenue {
+    type: sum
+    sql: ${revenue_usd} ;;
+    drill_fields: [detail*]
+    filters: [has_active_api_usage: "yes"]
+    value_format_name: currency_value_format
+    group_label: "Revenue Metrics"
+    description: "Sum revenue in usd for organizations with api usage usage"
+  }
+
+  measure: deel_integration_revenue {
+    type: sum
+    sql: ${revenue_usd} ;;
+    drill_fields: [detail*]
+    filters: [has_active_deel_integration: "yes"]
+    value_format_name: currency_value_format
+    group_label: "Revenue Metrics"
+    description: "Sum revenue in usd for organization with deel built integrations usage"
+  }
+
+  measure: partner_built_integration_revenue {
+    type: sum
+    sql: ${revenue_usd} ;;
+    drill_fields: [detail*]
+    filters: [has_active_partner_integration: "yes"]
+    value_format_name: currency_value_format
+    group_label: "Revenue Metrics"
+    description: "Sum revenue in usd for organization with partner built integrations usage"
+  }
+
+  measure: perc_revenue_adopted_connectivity {
+    type: number
+    sql: ${connectivity_revenue}/NULLIF(${total_revenue_usd},0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    group_label: "Revenue Metrics"
+    description: "Percentage revenue in usd for organizations with connectivity usage"
+  }
+
+  measure: perc_revenue_adopted_api {
+    type: number
+    sql: ${api_revenue}/NULLIF(${total_revenue_usd},0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    group_label: "Revenue Metrics"
+    description: "Percentage revenue in usd for organizations with api usage"
+  }
+
+  measure: perc_revenue_adopted_deel_intg {
+    type: number
+    sql: ${deel_integration_revenue}/NULLIF(${total_revenue_usd},0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    group_label: "Revenue Metrics"
+    description: "Percentage revenue in usd for organizations with deel integrations usage"
+  }
+
+  measure: total_gmv_usd {
+    type: sum
+    sql: ${gmv_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+    group_label: "GMV Metrics"
+    description: "Sum gmv in usd"
+  }
+
+  measure: connectivity_gmv_usd {
+    type: sum
+    sql: ${gmv_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+    filters: [has_active_connectivity_usage: "yes"]
+    group_label: "GMV Metrics"
+    description: "Sum gmv in usd for organization which has connectivity usage"
+  }
+
+  measure: deel_built_integrations_gmv_usd {
+    type: sum
+    sql: ${gmv_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+    filters: [has_active_deel_integration: "yes"]
+    group_label: "GMV Metrics"
+    description: "Sum gmv in usd for organization which has active integrations usage"
+  }
+
+  measure: partner_built_integrations_gmv_usd {
+    type: sum
+    sql: ${gmv_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+    filters: [has_active_partner_integration: "yes"]
+    group_label: "GMV Metrics"
+    description: "Sum gmv in usd for organization which has active partner integrations usage"
+  }
+
+  measure: total_api_gmv_usd {
+    type: sum
+    sql: ${api_gmv_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+    group_label: "GMV Metrics"
+    description: "Sum gmv handled by api in usd"
+  }
+
+  measure: perc_api_gmv {
+    type: number
+    sql: ${total_api_gmv_usd}/NULLIF(${total_gmv_usd},0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    group_label: "GMV Metrics"
+    description: "Percentage gmv is handled by api"
+  }
+
+  measure: perc_deel_built_integrations_gmv {
+    type: number
+    sql: ${deel_built_integrations_gmv_usd}/NULLIF(${total_gmv_usd},0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    group_label: "GMV Metrics"
+    description: "Percentage gmv is from org that has deel built integrations"
+  }
+
+  measure: total_gp_integration_gmv_usd {
+    type: sum
+    sql: ${gp_integration_gmv_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+    group_label: "GMV Metrics"
+    description: "Sum gmv of gp integrations in usd"
+  }
+
+  measure: total_connectivity_handled_gmv_usd {
+    type: number
+    sql: ${total_gp_integration_gmv_usd} + ${total_api_gmv_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+    group_label: "GMV Metrics"
+    description: "Connectivity GMV in usd - sum of GMV handled by API and the GMV handled by GP integrations"
+  }
+
 #}
 
 #########################################

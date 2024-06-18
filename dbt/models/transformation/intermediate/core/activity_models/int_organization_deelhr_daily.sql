@@ -347,17 +347,21 @@ organizations as ( -- import organization ids
 cross_join as ( -- cross join date_spine with organization ids
     select
         date_base.date as date,
-        organizations.organization_id as organization_id
+        organizations.organization_id as organization_id,
+        'hris_people_software' as business_unit,
+        'dhr' as primary_product_code
     from date_base
         cross join organizations
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['cross_join.organization_id', 'cross_join.date']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['cross_join.date', 'cross_join.organization_id', 'cross_join.business_unit', 'cross_join.primary_product_code']) }}
+            as unique_key,
         cross_join.date,
         cross_join.organization_id::varchar as organization_id,
-        'hris_people_software' as business_unit,
+        cross_join.business_unit,
+        cross_join.primary_product_code,
 
         -- auto enabled
         tfour_release.is_deel_hr_auto_enabled as is_deel_hr_auto_enabled,

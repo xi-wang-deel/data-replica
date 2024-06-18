@@ -15,6 +15,7 @@ with final as (
         organizationid as organization_id,
         job_seniority_id,
         role,
+        role_id,
         department,
         job_title,
         createdat as created_at,

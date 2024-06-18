@@ -22,8 +22,8 @@ upsell_referrals as (
         org.organization_id,
         pr.profile_id as details,
         sf.sf_account_id,
-        a.slide_name as referral_name,
-        'Core' as product,
+        a.campaign_name as referral_name,
+        coalesce(a.upsell_product, 'Core') as product,
         'Upsell' as referral_type,
         a.event_at,
         current_timestamp as updated_at
@@ -35,12 +35,10 @@ upsell_referrals as (
         left join {{ ref('stg_deel_public__profile') }} as pr
             on a.profile_uuid = pr.profile_uuid
     where
-        a.event_action = 'CTA'
-        and a.event_product = 'Educational Modal'
-        and a.slide_name = 'Upsell Order Forms'
+        a.event_action = 'Referral'
+        and a.event_product = 'Upsell'
 
 )
-
 
 select *
 from upsell_referrals

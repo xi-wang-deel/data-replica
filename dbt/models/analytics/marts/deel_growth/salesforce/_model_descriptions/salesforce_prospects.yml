@@ -170,3 +170,7 @@ models:
       - name: lead_source_category
         description: |
           {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}
+
+      - name: is_demandbase_abm_account
+        description: |
+          {{ doc("salesforce_accounts__is_demandbase_abm_account") }}

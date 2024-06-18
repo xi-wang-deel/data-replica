@@ -34,7 +34,7 @@ view: dim_deel_profile {
 #{
 
   dimension: profile_id {
-    type: number
+    type: string
     sql: ${TABLE}.profile_id ;;
     description: "Primary key"
   }
@@ -46,13 +46,13 @@ view: dim_deel_profile {
   }
 
   dimension: user_id {
-    type: number
+    type: string
     sql: ${TABLE}.user_id ;;
     description: ""
   }
 
   dimension: team_id {
-    type: number
+    type: string
     sql: ${TABLE}.team_id ;;
     description: ""
   }

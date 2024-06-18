@@ -132,10 +132,10 @@ deel_hr_by_org_by_day as (
     {% endif %}
 ),
 
-
 final as ( -- join all activity tables to the data spine
     select
-        {{ dbt_utils.generate_surrogate_key(['dos.date', 'dos.organization_id', 'dos.business_unit']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['dos.date', 'dos.organization_id', 'dos.business_unit', 'dos.primary_product_code']) }}
+            as unique_key,
         dos.date,
         dos.is_week_last_day_or_now,
         dos.is_month_last_day_or_now,
@@ -145,33 +145,34 @@ final as ( -- join all activity tables to the data spine
         dos.account_id,
         coalesce(aood.owner_id, fao.owner_id, 'no_owner_found') as account_owner_id,
         dos.business_unit,
+        dos.primary_product_code,
+        dos.region,
+        dos.sub_region,
+        dos.segment,
 
         -- contracts
-        caod.contracts_active,
-        caod.contracts_new,
+        caod.contracts_active_daily,
+        caod.contracts_new_daily,
 
         -- terminations
         caod.terminations_executed,
         caod.terminations_addressable_executed,
 
-        -- contract addons
-        caod.addons_active,
-
         -- engage plugins active
-        ep.engage_plugins_active,
+        ep.engage_plugins_active_daily,
 
         -- zd tickets
         zd_tickets.zd_tickets_created,
 
         -- csat ratings
-        csat.reviews_submitted,
-        csat.good_reviews_submitted,
-        csat.bad_reviews_submitted,
-        csat.neutral_reviews_submitted,
+        csat.csat_reviews_submitted,
+        csat.csat_reviews_submitted_good,
+        csat.csat_reviews_submitted_bad,
+        csat.csat_reviews_submitted_neutral,
 
         -- invoices
         ipod.invoices_paid,
-        round(ipod.amount_usd_paid, 2) as amount_usd_paid,
+        round(ipod.invoice_paid_amount_usd, 2) as invoice_paid_amount_usd,
 
         -- gmv
         round(gmv.gmv_amount_usd, 2) as gmv_amount_usd,
@@ -181,12 +182,13 @@ final as ( -- join all activity tables to the data spine
         round(gmv.gmv_open_amount_usd, 2) as gmv_open_amount_usd,
 
         -- revenues, MRR, & ARR
+        rod.saas_revenue_usd,
         rod.revenue_usd,
         rod.mrr_usd,
         rod.arr_usd,
 
         -- boolean check
-        rod.revenue_usd > 0 or caod.contracts_active > 0 as is_organization_active,
+        rod.revenue_usd > 0 or caod.contracts_active_daily > 0 as is_organization_active_daily,
 
         -- deel hr
         deel_hr.count_custom_data_reports,
@@ -225,45 +227,21 @@ final as ( -- join all activity tables to the data spine
         left join first_account_owners as fao
             on dos.organization_id = fao.organization_id
         left join contracts_active_by_org_by_day as caod
-            on
-                dos.date::date = caod.date::date
-                and dos.organization_id = caod.organization_id
-                and dos.business_unit = caod.business_unit
+            on dos.unique_key = caod.unique_key
         left join revenue_by_org_by_day as rod
-            on
-                dos.date::date = rod.date::date
-                and dos.organization_id = rod.organization_id
-                and dos.business_unit = rod.business_unit
+            on dos.unique_key = rod.unique_key
         left join invoices_paid_by_org_by_day as ipod
-            on
-                dos.date::date = ipod.date::date
-                and dos.organization_id = ipod.organization_id
-                and dos.business_unit = ipod.business_unit
+            on dos.unique_key = ipod.unique_key
         left join csat_ratings_by_org_by_day as csat
-            on
-                dos.date::date = csat.date::date
-                and dos.organization_id = csat.organization_id
-                and dos.business_unit = csat.business_unit
+            on dos.unique_key = csat.unique_key
         left join zd_tickets_by_org_by_day as zd_tickets
-            on
-                zd_tickets.date::date = dos.date::date
-                and dos.organization_id = zd_tickets.organization_id
-                and dos.business_unit = zd_tickets.business_unit
+            on dos.unique_key = zd_tickets.unique_key
         left join gmv_by_org_by_day as gmv
-            on
-                gmv.date::date = dos.date::date
-                and dos.organization_id = gmv.organization_id
-                and dos.business_unit = gmv.business_unit
+            on dos.unique_key = gmv.unique_key
         left join engage_plugins_by_org_by_day as ep
-            on
-                dos.date::date = ep.date::date
-                and dos.organization_id = ep.organization_id
-                and dos.business_unit = ep.business_unit
+            on dos.unique_key = ep.unique_key
         left join deel_hr_by_org_by_day as deel_hr
-            on
-                dos.date = deel_hr.date
-                and dos.organization_id = deel_hr.organization_id
-                and dos.business_unit = deel_hr.business_unit
+            on dos.unique_key = deel_hr.unique_key
 )
 
 select *

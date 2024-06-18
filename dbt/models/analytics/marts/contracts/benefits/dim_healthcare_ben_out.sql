@@ -106,9 +106,9 @@ final as (
         )
     )
     and (cast(c.client_signed_at as timestamp_ntz)) is not null
-    and (cast(c.contractor_signed_at as timestamp_ntz)) is not null
+    and (cast(c.worker_signed_at as timestamp_ntz)) is not null
     and (cast(ec.client_signed_at as timestamp_ntz)) is not null
-    and (cast(ec.contractor_signed_at as timestamp_ntz)) is not null
+    and (cast(ec.worker_signed_at as timestamp_ntz)) is not null
     ) and (eor.eor_type in ('affiliate', 'deel'))
     and (
         ((benefits.client_selected_provider_name) like '%Ben%' or (benefits.client_selected_provider_name) like '%ben%')

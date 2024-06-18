@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_control_center__payroll_tracking_tasks
+    description:  |
+        Data Owner: Lam Dinh, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: Vladislav Sokolovsky
+        
+        This model is for storing the source records for payroll control center's tasks and related information 
+
+    columns:
+      - name: pcc_task_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__pcc_task_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__payroll_event_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__template_id") }}
+
+      - name: tracking_cycle_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__tracking_cycle_id") }}
+
+      - name: completed_by
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__completed_by") }}
+
+      - name: cycle_version
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__cycle_version") }}
+
+      - name: is_required
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__is_required") }}
+
+      - name: meta
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__meta") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__state") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__created_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__due_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__updated_at") }}

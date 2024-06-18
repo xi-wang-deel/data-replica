@@ -43,10 +43,94 @@ with deposits as (
         and hr.status not in ('not_payable', 'approved', 'processing')
 ),
 
+refund_payables as (
+    select distinct invoice_id
+    from deposits
+),
+
+refunds as (
+    select
+        c.contract_id,
+        c.contract_oid,
+        i.invoice_id,
+        hr.hourly_report_id,
+        i.organization_id,
+        le.legal_entity_id,
+        o.name as organization_name,
+        le.name as legal_entity_name,
+        'gp' as type,
+        i.currency,
+        i.amount,
+        i.created_at as transacted_date,
+        i.refund_for,
+        i.money_received_at is null as is_money_received_at_missing
+    from {{ ref('base_invoices') }} as i
+        inner join {{ ref('stg_deel_public__contract') }} as c
+            on i.contract_id = c.contract_id
+        inner join {{ ref('stg_deel_public__legal_entities') }} as le
+            on i.recipient_legal_entity_id = le.legal_entity_id
+        inner join {{ ref('stg_deel_public__organizations') }} as o
+            on i.organization_id = o.organization_id
+        inner join {{ ref('stg_deel_public__invoice') }} as si
+            on i.refund_for = si.invoice_id
+        inner join {{ ref('stg_deel_public__hourly_report') }} as hr
+            on i.invoice_id = hr.invoice_id
+        inner join refund_payables as rp
+            on i.refund_for = rp.invoice_id
+    where
+        i.type = 'CREDIT_NOTE'
+        and i.refunded_invoice_type in ('GP_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+),
+
+unioned as (
+    select
+        contract_id,
+        contract_oid,
+        invoice_id,
+        hourly_report_id,
+        organization_id,
+        legal_entity_id,
+        organization_name,
+        legal_entity_name,
+        type,
+        currency as payment_currency,
+        currency as deposit_currency,
+        'standard' as deposit_type,
+        'refund' as transaction_type,
+        amount as payment_amount,
+        amount as invoice_amount,
+        transacted_date,
+        is_money_received_at_missing
+    from refunds
+
+    union all
+
+    select
+        contract_id,
+        contract_oid,
+        invoice_id,
+        hourly_report_id,
+        organization_id,
+        legal_entity_id,
+        organization_name,
+        legal_entity_name,
+        type,
+        payment_currency,
+        currency as deposit_currency,
+        'standard' as deposit_type,
+        'deposit' as transaction_type,
+        payment_amount,
+        amount as invoice_amount,
+        transacted_date,
+        is_money_received_at_missing
+    from deposits
+),
+
+
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['contract_id' , 'invoice_id', 'amount', 'hourly_report_id']) }}
+        {{ dbt_utils.generate_surrogate_key(['contract_id' , 'invoice_id', 'invoice_amount', 'hourly_report_id']) }}
             as unique_key,
         contract_id,
         contract_oid,
@@ -59,12 +143,12 @@ final as (
         legal_entity_name,
         type,
         payment_currency,
-        currency as deposit_currency,
-        'standard' as deposit_type,
+        deposit_currency,
+        deposit_type,
         -- Numerics
         payment_amount,
-        amount as invoice_amount,
-        iff(amount > 0, 'deposit', 'refund') as transaction_type,
+        invoice_amount,
+        transaction_type,
         -- Booleans
         iff(transaction_type = 'deposit', is_money_received_at_missing, null) as is_money_received_at_missing,
         -- Dates
@@ -72,7 +156,7 @@ final as (
         transacted_date
     -- Semi-structured data
 
-    from deposits
+    from unioned
 )
 
 select *

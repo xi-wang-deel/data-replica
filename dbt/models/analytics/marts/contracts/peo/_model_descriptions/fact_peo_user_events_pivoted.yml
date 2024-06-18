@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: fact_peo_user_events_pivoted
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table showing key timestamps (requests + approvals) per PEO contract requesting each resource
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_peo_user_events_pivoted__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: deel_contract_id
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__deel_contract_id") }}
+
+      - name: deel_profile_id
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__deel_profile_id") }}
+
+      - name: prism_resource_request_id
+        description: |
+          {{ doc("stg_deel_peo__prism_resource_requests__prism_resource_request_id") }}
+
+      - name: resource_id
+        description: |
+          {{ doc("stg_deel_peo__peo_user_events__resource_id") }}
+
+      - name: position_approved_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__position_approved_timestamp") }}
+
+      - name: position_requested_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__position_requested_timestamp") }}
+
+      - name: work_location_approved_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__work_location_approved_timestamp") }}
+
+      - name: work_location_requested_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__work_location_requested_timestamp") }}
+
+      - name: ru_started_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ru_started_timestamp") }}
+
+      - name: ru_submitted_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ru_submitted_timestamp") }}
+
+      - name: ghq_started_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ghq_started_timestamp") }}
+
+      - name: ghq_submitted_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ghq_submitted_timestamp") }}
+
+      - name: services_selected_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__services_selected_timestamp") }}
+
+      - name: entity_created_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__entity_created_timestamp") }}

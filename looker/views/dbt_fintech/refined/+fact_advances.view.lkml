@@ -211,6 +211,26 @@ view: +fact_advances {
     description: "Total advance amount requested"
   }
 
+  measure: total_advance_amount_requested {
+    type: sum
+    group_label: "1) General Measures"
+    sql: ${advance_amount} ;;
+    filters: [status: "-new, -declined"]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [detail*]
+    description: "Total advance amount requested"
+  }
+
+  measure: total_advance_amount_requested_w_declined {
+    type: sum
+    group_label: "1) General Measures"
+    sql: ${advance_amount} ;;
+    filters: [status: "-new"]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [detail*]
+    description: "Total advance amount requested including declined for business control"
+  }
+
   measure: approved_count {
     type: count_distinct
     group_label: "1) General Measures"

@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: int_deel_card_transactions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel Cards
+
+      This table represents prod Deel Cards transactions (i.e. that have valid prod users attached to them),
+      decorated (i.e. joined) with cards, users, and card mcc code data.
+
+    columns:
+      - name: card_transaction_id
+        description: |
+          {{ doc("stg_deel_cards__transactions__transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: card_id
+        description: |
+          {{ doc("stg_deel_cards__transactions__card_card_id") }}
+
+      - name: card_user_id
+        description: |
+          {{ doc("int_deel_card_transactions__card_user_id") }}
+
+      - name: contractor_id
+        description: |
+          {{ doc("stg_deel_cards__users__contractor_id") }}
+
+      - name: merchant_id
+        description: |
+          {{ doc("stg_deel_cards__transactions__merchant_id") }}
+
+      - name: terminal_id
+        description: |
+          {{ doc("stg_deel_cards__transactions__terminal_id") }}
+
+      - name: card_issuer_id
+        description: |
+          {{ doc("stg_deel_cards__transactions__card_issuer_id") }}
+
+      - name: transaction_group_id
+        description: |
+          {{ doc("stg_deel_cards__transactions__transaction_group_id") }}          
+
+      - name: transaction_currency
+        description: |
+          {{ doc("stg_deel_cards__transactions__transaction_currency") }}
+
+      - name: merchant_name
+        description: |
+          {{ doc("stg_deel_cards__transactions__merchant_name") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_cards__transactions__status") }}
+
+      - name: decline_reason
+        description: |
+          {{ doc("stg_deel_cards__transactions__decline_reason") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_cards__transactions__type") }}
+
+      - name: ref
+        description: |
+          {{ doc("stg_deel_cards__transactions__ref") }}
+
+      - name: account_currency
+        description: |
+          {{ doc("stg_deel_cards__transactions__account_currency") }}
+
+      - name: merchant_city
+        description: |
+          {{ doc("stg_deel_cards__transactions__merchant_city") }}
+
+      - name: merchant_country
+        description: |
+          {{ doc("stg_deel_cards__transactions__merchant_country") }}
+
+      - name: auth_code
+        description: |
+          {{ doc("stg_deel_cards__transactions__auth_code") }}
+
+      - name: original_authorization_code
+        description: |
+          {{ doc("stg_deel_cards__transactions__original_authorization_code") }}
+
+      - name: retrieval_reference_number
+        description: |
+          {{ doc("stg_deel_cards__transactions__retrieval_reference_number") }}
+
+      - name: pos_entry_capability_code
+        description: |
+          {{ doc("stg_deel_cards__transactions__pos_entry_capability_code") }}
+
+      - name: pos_condition_code
+        description: |
+          {{ doc("stg_deel_cards__transactions__pos_condition_code") }}
+
+      - name: acquiring_institution_code
+        description: |
+          {{ doc("stg_deel_cards__transactions__acquiring_institution_code") }}
+
+      - name: acquirer_country_code
+        description: |
+          {{ doc("stg_deel_cards__transactions__acquirer_country_code") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_cards__transactions__transaction_type") }}
+
+      - name: combined_description
+        description: |
+          {{ doc("int_deel_card_transactions__combined_description") }}
+
+      - name: irs_description
+        description: |
+          {{ doc("int_deel_card_transactions__irs_description") }}
+
+      - name: card_issuer
+        description: |
+          {{ doc("stg_deel_cards__card_issuers__issuer") }}
+
+      - name: transaction_amount
+        description: |
+          {{ doc("stg_deel_cards__transactions__transaction_amount") }}
+
+      - name: account_amount
+        description: |
+          {{ doc("stg_deel_cards__transactions__account_amount") }}
+
+      - name: mcc
+        description: |
+          {{ doc("int_deel_card_transactions__mcc") }}
+
+      - name: is_irs_reportable
+        description: |
+          {{ doc("int_deel_card_transactions__is_irs_reportable") }}
+
+      - name: transaction_at
+        description: |
+          {{ doc("stg_deel_cards__transactions__transaction_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cards__transactions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cards__transactions__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_cards__transactions__deleted_at") }}

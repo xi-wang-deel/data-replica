@@ -15,12 +15,14 @@
 /dbt/models/analytics/marts/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 /dbt/models/transformation/intermediate/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 /looker/views/dbt_jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
+/looker/models/jira.model.lkml @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 
 
 # All zendesk dbt model and looker changes require Javier approval
 /dbt/models/analytics/marts/ops/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 /dbt/models/transformation/intermediate/ops/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 /looker/views/dbt_zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
+/looker/models/zendesk.model.lkml @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
 
 
 # All staging dbt model changes to Vitally and Gainsight require Monika/Trevor approval
@@ -40,9 +42,10 @@
 
 
 # All invoice model changes require Trevor, Elijah, or Aaron's approval
-/dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-/dbt/models/analytics/deel_databases/postgres_rds/fact_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-
+dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/transformation/intermediate/fintech/finance/int_fintech_child_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/analytics/marts/core/fact_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/transformation/intermediate/core/base_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
 
 # dim_contracts and int_contracts model changes require AE Contracts group approval
 /dbt/models/transformation/intermediate/contracts/int_contracts.sql @trevor-pahigian-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel

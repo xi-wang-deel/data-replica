@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_api_calcom_deel_bookings
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+
+      Slack Channel ID: 
+
+      DEV Owner: 
+
+      This table stores Booking fields from the Cal.com API endpoint.
+
+    columns:
+      - name: booking_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__booking_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: event_type_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__event_type_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__user_id") }}
+
+      - name: additional_notes
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__additional_notes") }}
+
+      - name: attendees
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__attendees") }}
+
+      - name: booking_host_email
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__booking_host_email") }}
+
+      - name: booking_host_name
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__booking_host_name") }}
+
+      - name: location
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__location") }}
+
+      - name: location_details
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__location_details") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__metadata") }}
+
+      - name: responses
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__responses") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__status") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__title") }}
+
+      - name: user
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__user") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__ended_at") }}
+
+      - name: started_at
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__started_at") }}

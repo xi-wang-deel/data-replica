@@ -14,7 +14,7 @@ from airflow.operators.bash import BashOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from airflow.utils.email import send_email
 
-from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
@@ -27,7 +27,7 @@ from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 default_args = {
     "start_date": datetime(2022, 6, 1),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 with DAG(
@@ -161,6 +161,7 @@ with DAG(
 
     def send_files(**provider) -> None:
         provider_name = provider["name"]
+        provider_manual_filename = provider.get("manual_filename")
         provider_method = provider.get("method").upper()
 
         filename = (
@@ -170,13 +171,27 @@ with DAG(
             + ".csv"
         )
         file_paths = [create_file(provider, filename, "full")]
-        # Also send delta file if method is email
+
+        # The email providers should also allow for sending a custom filename.
         if provider.get("method") == "email":
-            file_paths.append(
-                create_file(
-                    provider, filename.replace(".csv", "_changelog.csv"), "delta"
+            if not provider_manual_filename:
+                filename_changelog = filename.replace(".csv", "_changelog.csv")
+            else:
+                filename = (
+                    provider_manual_filename
+                    + "_"
+                    + datetime.utcnow().strftime("%Y%m%d")
+                    + ".csv"
                 )
-            )
+                filename_changelog = (
+                    provider_manual_filename
+                    + "_changelog_"
+                    + datetime.utcnow().strftime("%Y%m%d")
+                    + ".csv"
+                )
+            file_paths = [create_file(provider, filename, "full")]
+            # Also send delta file if method is email
+            file_paths.append(create_file(provider, filename_changelog, "delta"))
 
         file_paths = [f for f in file_paths if f is not None]
         if not file_paths:
@@ -300,7 +315,7 @@ with DAG(
         dag=dag,
         task_id="dbt_build",
         bash_command=f"dbt --use-experimental-parser build -s tag:health_care {DBT_CONFIG}",
-        on_failure_callback=send_dbt_failure_alert,
+        on_failure_callback=slack.send_dbt_failure_alert,
     )
 
     master = BranchPythonOperator(task_id="date_lookup", python_callable=date_lookup)

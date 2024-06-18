@@ -1,0 +1,178 @@
+version: 2
+
+models:
+  - name: fact_region_segment_product_monthly
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+      
+      Fact table for aggregated GMT + platform metrics on region + month + segment + business unit/primary product level. No cube.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_region_gtm_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_region_gtm_monthly__date") }}
+
+      - name: region
+        description: |
+          {{ doc("int_country__deel_region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_country__sub_region") }}
+
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}   
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: accounts_marketing_qualified
+        description: |
+          {{ doc("int_accounts_monthly__accounts_marketing_qualified") }}   
+
+      - name: accounts_sales_ready
+        description: |
+          {{ doc("int_accounts_monthly__accounts_sales_ready") }}   
+
+      - name: accounts_sales_working
+        description: |
+          {{ doc("int_accounts_monthly__accounts_sales_working") }}   
+          
+
+      - name: opportunities_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_new_business_sales_qualified") }}   
+
+      - name: opportunities_new_business_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_new_business_sales_qualified") }}   
+
+      - name: opportunities_upsell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_upsell_sales_qualified") }}   
+
+      - name: opportunities_marketing_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_marketing_sales_qualified") }} 
+
+      - name: opportunities_ae_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_ae_sales_qualified") }} 
+
+      - name: opportunities_sdr_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_sdr_sales_qualified") }} 
+
+      - name: opportunities_ae_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_partner_sales_qualified") }} 
+
+      - name: opportunities_cross_sell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_cross_sell_sales_qualified") }}   
+
+      - name: mrr_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_sales_qualified") }}   
+
+      - name: mrr_new_business_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_new_business_sales_qualified") }}   
+
+      - name: mrr_upsell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_upsell_sales_qualified") }}   
+
+      - name: mrr_cross_sell_sales_qualified
+        description: |
+          {{ doc("int_opportunities_sales_qualified_monthly__mrr_cross_sell_sales_qualified") }}   
+
+
+      - name: opportunities_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_new_business_closed_won") }}   
+
+      - name: opportunities_new_business_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_new_business_closed_won") }}   
+
+      - name: opportunities_upsell_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_upsell_closed_won") }}   
+
+      - name: opportunities_marketing_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_marketing_closed_won") }} 
+
+      - name: opportunities_ae_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_ae_closed_won") }} 
+
+      - name: opportunities_sdr_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_sdr_closed_won") }} 
+
+      - name: opportunities_ae_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_partner_closed_won") }} 
+
+      - name: opportunities_cross_sell_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__opportunities_cross_sell_closed_won") }}   
+
+      - name: mrr_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__mrr_closed_won") }}   
+
+      - name: mrr_new_business_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__mrr_new_business_closed_won") }}   
+
+      - name: mrr_upsell_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__mrr_upsell_closed_won") }}   
+
+      - name: mrr_cross_sell_closed_won
+      - name: mrr_cross_sell_closed_won
+        description: |
+          {{ doc("int_opportunities_closed_won_monthly__mrr_cross_sell_closed_won") }}   
+
+
+      - name: ae_active
+        description: |
+          {{ doc("int_sales_headcount_monthly__ae_active") }}  
+
+      - name: gwc_active
+        description: |
+          {{ doc("int_sales_headcount_monthly__gwc_active") }}  
+
+      - name: sdr_active
+        description: |
+          {{ doc("int_sales_headcount_monthly__sdr_active") }} 
+
+      - name: ae_ramped
+        description: |
+          {{ doc("int_sales_headcount_monthly__ae_ramped") }}  
+
+      - name: gwc_ramped
+        description: |
+          {{ doc("int_sales_headcount_monthly__gwc_ramped") }}  
+
+      - name: sdr_ramped
+        description: |
+          {{ doc("int_sales_headcount_monthly__sdr_ramped") }}    

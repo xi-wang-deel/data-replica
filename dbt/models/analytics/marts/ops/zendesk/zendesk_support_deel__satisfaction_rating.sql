@@ -15,6 +15,7 @@ with zd_users as (
 zd_tickets as (
     select
         ticket_id,
+        ticket_linked_organization_id,
         created_at,
         agent_csat_score,
         agent_resolution,
@@ -111,6 +112,7 @@ final as (
 
         -- IDs
         t.ticket_id,
+        t.ticket_linked_organization_id,
         t.escalated_from_ticket_id,
         coalesce(history_l1_csats.csat_group_assigned_category, history_l2_csats.csat_group_assigned_category) as csat_group_assigned_category,
 

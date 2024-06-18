@@ -80,6 +80,13 @@ view: +contractor_balances_daily {
     drill_fields: [details*]
     value_format_name: currency_value_format
   }
+  measure: total_balance_lc {
+    type: sum
+    description: "sum balance_eod_lc"
+    sql: ${balance_eod_lc} ;;
+    drill_fields: [details*]
+    value_format_name: currency_value_format
+  }
   measure: total_liability_usd {
     type: sum
     description: "sum(iff(${balance_eod_usd}>0, ${balance_eod_usd}, 0))"

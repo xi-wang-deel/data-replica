@@ -29,7 +29,7 @@ accounting as (
     select
         integration_id as old_integration_id,
         integration_uuid
-    from {{ ref('stg_deel_accounting__tmp_integrations') }}
+    from {{ ref('stg_deel_accounting__integrations') }}
     where integration_uuid is not null
 
 ),

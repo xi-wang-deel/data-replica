@@ -6,13 +6,21 @@ Unique id for a record. A surrogate key created from date, organization, and bus
 {% enddocs %}
 
 {% docs int_organization_zd_tickets_daily__date %}
-TBD
+Day that the organization's Zendesk activity occurred
 {% enddocs %}
 
 {% docs int_organization_zd_tickets_daily__organization_id %}
-TBD
+Deel organization identifier, pulled from the ticket_linked_organization_id field in Zendesk.
 {% enddocs %}
 
 {% docs int_organization_zd_tickets_daily__zd_tickets_created %}
 Number of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status.
+{% enddocs %}
+
+{% docs int_organization_zd_tickets_daily__zd_tickets_solved %}
+TBD - to be reviewed by Central Ops team.
+{% enddocs %}
+
+{% docs int_organization_zd_tickets_daily__zd_tickets_first_escalated %}
+TBD - to be reviewed by Central Ops team.
 {% enddocs %}

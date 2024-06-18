@@ -12,17 +12,20 @@ select
     coalesce(eor_contract.contract_id, c.contract_id) as contract_id,
     c.contract_id as employee_contract_id,
     us_employee_profile.profile_id as employee_id,
+    es.employee_personal_id as employee_personal_id,
     c.contract_oid as employee_oid,
     IFF(eor_contract.contract_id is not null, 'eor', c.contract_type) as contract_type,
     es.employee_legal_name as full_employee_legal_name,
     us_employee_profile.first_name as first_name,
     us_employee_profile.last_name as last_name,
+    es.employee_email as employee_email,
     c.gender as gender,
     c.data:additionalInfo:socialSecurity::text as ssn,
     c.data:additionalInfo:nameChinese::text as name_chinese,
     c.data:additionalInfo:passportNumber::text as passport_number,
     TRY_TO_DATE(c.data:additionalInfo:passportValidateDate::text) as passport_validity_date,
     us_employee_profile.email as email,
+    es.employee_address as employee_address,
     coalesce(
         hp_address.street,
         p_address.street,
@@ -66,6 +69,43 @@ select
     c.data:additionalInfo:idNumber::text as id_number,
     TRY_TO_DATE(c.data:additionalInfo:idValidateDate::text) as id_validity_date,
     us_employee_bank_info.data['fullName']::text as bank_information_full_name,
+    es.eor_employee_signature as sow_eor_employee_signature,
+    es.client_signature as sow_client_signature,
+    es.actioner_email as sow_actioner_email,
+    es.eor_client_signature as sow_eor_client_signature,
+    es.requester_name as sow_requester_name,
+    es.requester_email as sow_requester_email,
+
+    -- I9 1 details
+    i9_1.apartment as i9_sections_1_apartment,
+    i9_1.dob as i9_sections_1_dob,
+    i9_1.street as i9_sections_1_street,
+    i9_1.preparer_or_translator_last_name as i9_sections_1_preparer_or_translator_last_name,
+    i9_1.preparer_or_translator_first_name as i9_sections_1_preparer_or_translator_first_name,
+    i9_1.passport_number as i9_sections_1_passport_number,
+    i9_1.middle_name as i9_sections_1_middle_name,
+    i9_1.first_name as i9_sections_1_first_name,
+    i9_1.last_name as i9_sections_1_last_name,
+    i9_1.other_last_name as i9_sections_1_other_last_name,
+    i9_1.email as i9_sections_1_email,
+    i9_1.signature as i9_sections_1_signature,
+    i9_1.preparer_or_translator_address as i9_sections_1_preparer_or_translator_address,
+    i9_1.arn_uscis_number as i9_sections_1_arn_uscis_number,
+    i9_1.us_ssn as i9_sections_1_us_ssn,
+    i9_1.phone as i9_sections_1_phone,
+    i9_1.i94_number as i9_sections_1_i94_number,
+    i9_1.preparer_or_translator_zip as i9_sections_1_preparer_or_translator_zip,
+
+    -- I9 2 details
+    i9_2.representative_first_name as i9_sections_2_representative_first_name,
+    i9_2.representative_last_name as i9_sections_2_representative_last_name,
+    i9_2.employee_first_name as i9_sections_2_employee_first_name,
+    i9_2.employee_middle_name as i9_sections_2_employee_middle_name,
+    i9_2.employee_last_name as i9_sections_2_employee_last_name,
+    i9_2.representative_zip as i9_sections_2_representative_zip,
+
+    c.invited_contractor_email as onboarding_invited_employee_email,
+    onb.cancellation_actioner_email as onboarding_cancellation_actioner_email,
 
     case
         when nullif(us_employee_bank_info.data['A/C']::text, '') is not null then 'A/C'
@@ -325,7 +365,7 @@ select
 
 from {{ ref('stg_deel_public__contract') }} as c
     left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract on c.contract_id = eor_contract.employee_contract_id
-    left join {{ ref('stg_deel_public_eor__eor_sow') }} as es on eor_contract.eor_contract_id = es.eor_contract_id and es.status = 'active'
+    left join {{ ref('int_eor_sow') }} as es on eor_contract.eor_contract_id = es.eor_contract_id and es.status = 'active'
     left join {{ ref('stg_deel_eor_experience__termination_flows') }} as tf
         on
             eor_contract.contract_id = tf.eor_contract_id
@@ -345,6 +385,13 @@ from {{ ref('stg_deel_public__contract') }} as c
             us_employee_bank_info.client_ref = us_employee_profile.profile_id::text
             and us_employee_bank_info.is_active_version = true
             and us_employee_bank_info.archived_at is null
+    left join {{ ref('stg_deel_public__i9_sections_1') }} as i9_1
+            on eor_contract.employee_contract_id = i9_1.contract_id
+    left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_2
+        on eor_contract.employee_contract_id = i9_2.contract_id
+    left join {{ ref('base_eor_employee_onboarding_flows') }} as onb
+            on eor_contract.eor_contract_id = onb.eor_contract_id
+
     where c.contract_type != 'eor'
 qualify row_number() over (partition by coalesce(eor_contract.contract_id, c.contract_id) order by us_employee_bank_info.funds_distribution desc, c.updated_at desc) = 1
 

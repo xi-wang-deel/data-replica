@@ -38,6 +38,7 @@ select
     sow.amendment_type,
     sow.notice_period_type,
     sow.document_type,
+    sow.currency,
     u.email as actioner_email,
     p.name as requester_name,
     p.email as requester_email,
@@ -67,6 +68,7 @@ select
     sow.start_date,
     sow.late_start_date,
     sow.effective_date,
+    convert_timezone(c.timezone, sow.effective_date) as effective_timezone,
     sow.end_date,
 
     -- Timestamps

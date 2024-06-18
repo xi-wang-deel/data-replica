@@ -79,10 +79,26 @@ with api_logs as (
         iff(raw_endpoint in ('/rest/v1/contracts', '/rest/v2/contracts') and is_success = true and method = 'post', true, null)
             as is_contract_created,
         iff(contains(raw_endpoint, 'terminations') and is_success = true and method = 'post', true, null) as is_contract_terminated,
-        iff(contains(raw_endpoint, 'employment_cost') and is_success = true and method = 'post', true, null) as is_employee_cost_calculator
+        iff(contains(raw_endpoint, 'employment_cost') and is_success = true and method = 'post', true, null) as is_employee_cost_calculator,
+        iff((
+            (contains(raw_endpoint, 'adjustments') and contract_oid_filled is not null and api_resource = 'contracts') /* adjustments to contracts */
+            or raw_endpoint = '/rest/v2/adjustments'  /* other adjustments */
+        )
+        and is_success = true, true, false) as is_adjustment
 
     from {{ ref('stg_api__raw_datadog_logs') }}
     where try_to_number(organization_id) is not null
+
+),
+
+contracts as (
+
+    select
+        contract_oid,
+        contract_type_main,
+        contract_type_group,
+        contract_type
+    from {{ ref('stg_deel_public__contract') }}
 
 ),
 
@@ -90,41 +106,45 @@ final as (
 
     select
         -- IDs
-        request_id,
-        user_id,
-        organization_id,
-        profile_id,
-        oauth_client_id,
-        resource_id,
-        worker_id,
-        contract_oid_filled as contract_oid,
-        hris_profile_id,
+        api_logs.request_id,
+        api_logs.user_id,
+        api_logs.organization_id,
+        api_logs.profile_id,
+        api_logs.oauth_client_id,
+        api_logs.resource_id,
+        api_logs.worker_id,
+        api_logs.contract_oid_filled as contract_oid,
+        api_logs.hris_profile_id,
 
         -- Strings
-        method,
-        api_resource as resource,
-        api_version,
-        request_type,
-        base_url,
-        raw_endpoint,
+        api_logs.method,
+        api_logs.api_resource as resource,
+        api_logs.api_version,
+        api_logs.request_type,
+        api_logs.base_url,
+        api_logs.raw_endpoint,
+        contracts.contract_type_main,
 
         -- Numerics
-        status_code,
-        resource_amount,
-        resource_quantity,
+        api_logs.status_code,
+        api_logs.resource_amount,
+        api_logs.resource_quantity,
 
         -- Booleans
-        is_success,
-        is_contract_created,
-        is_contract_terminated,
-        is_employee_cost_calculator,
+        api_logs.is_success,
+        api_logs.is_contract_created,
+        api_logs.is_contract_terminated,
+        api_logs.is_employee_cost_calculator,
+        api_logs.is_adjustment,
 
         -- Timestamps
-        requested_at,
-        responsed_at as response_at
+        api_logs.requested_at,
+        api_logs.responsed_at as response_at
 
     from api_logs
+        left join contracts on api_logs.contract_oid_filled = contracts.contract_oid
 
 )
 
-select * from final
+select *
+from final

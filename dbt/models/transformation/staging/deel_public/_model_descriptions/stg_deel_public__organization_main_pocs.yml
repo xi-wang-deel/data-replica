@@ -1,0 +1,26 @@
+verion: 2
+
+models:
+  - name: stg_deel_public__organization_main_pocs
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains the main points of contact for each organization
+
+    columns:
+      - name: organization_main_poc_id
+        description: |
+          {{ doc("stg_deel_public__organization_main_pocs__organization_main_poc_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__organization_main_pocs__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__organization_main_pocs__profile_id") }}

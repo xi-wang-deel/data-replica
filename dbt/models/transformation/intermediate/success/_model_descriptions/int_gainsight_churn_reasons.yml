@@ -22,12 +22,12 @@ models:
 
       - name: churned_reason
         description: |
-          {{ doc("stg_vitally_deel_account_history__churned_reason") }}
+          {{ doc("stg_gainsight_deel__company_history__churned_reason") }}
 
       - name: churned_sub_reason
         description: |
-          {{ doc("stg_vitally_deel_account_history__churned_sub_reason") }}
+          {{ doc("stg_gainsight_deel__company_history__churned_sub_reason") }}
 
       - name: churned_addressable
         description: |
-          {{ doc("stg_vitally_deel_account_history__churned_addressable") }}
+          {{ doc("stg_gainsight_deel__company_history__churned_addressable") }}

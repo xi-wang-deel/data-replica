@@ -1,0 +1,47 @@
+from datetime import datetime, timezone
+from airflow.decorators import dag, task
+from airflow.operators.bash import BashOperator
+from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.os_utils import get_current_folder_name
+from send.send_salary_insights_s3.utils.salary_insights_utils import (
+    CONFIG,
+    STAGE,
+    unload_to_s3,
+    log,
+)
+
+
+@dag(
+    dag_id=get_current_folder_name(),
+    schedule=None,
+    start_date=datetime(2024, 6, 12),
+    on_failure_callback=slack.send_dag_failure_alert,
+    max_active_runs=1,
+    catchup=False,
+)
+def main():
+
+    build_dbt = BashOperator(
+        task_id="build_dbt",
+        bash_command="dbt build -s tag:s3_unload_salary_insights",
+        on_failure_callback=slack.send_dbt_failure_alert,
+    )
+
+    @task
+    def unload_data_s3(config):
+        """Unloads a table into S3"""
+        log.info(f"Unloading {config.get('table_name')}...")
+        if not config.get("output_filename"):
+            config["output_filename"] = config["table_name"].split(".")[2]
+        if config.get("append_date"):
+            config["output_filename"] += "_" + datetime.now(timezone.utc).strftime(
+                "%Y%m%d"
+            )
+
+        config.pop("append_date")
+        unload_to_s3(stage=STAGE, **config)
+
+    build_dbt >> unload_data_s3.expand(config=CONFIG)
+
+
+main()

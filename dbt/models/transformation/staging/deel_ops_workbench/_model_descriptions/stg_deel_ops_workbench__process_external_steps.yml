@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__process_external_steps
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        Dev Owner: None
+        
+        Workbench ops external process steps 
+
+    columns:
+      - name: process_external_step_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_external_steps__process_external_step_id") }}
+
+      - name: internal_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_external_steps__internal_description") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_external_steps__name") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_external_steps__status") }}
+
+      - name: step_actor_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_external_steps__step_actor_type") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_external_steps__completed_at") }}
+
+      - name: eta_completion_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_external_steps__eta_completion_at") }}
+
+      - name: started_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_external_steps__started_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_external_steps___fivetran_synced") }}

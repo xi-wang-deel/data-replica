@@ -1,0 +1,191 @@
+-- int_gtm_region_product_monthly.sql
+{{ config(
+    materialized = 'table',
+    schema = 'core',
+    tags = ['daily']
+) }}
+
+{% set opportunity_types = ['new_business', 'upsell', 'cross_sell'] %}
+
+{% set horsemen = ['marketing', 'ae', 'sdr', 'partner'] %}
+
+with date_base as ( -- import month values for date spine
+    select distinct date_trunc(month, date) as date
+    from {{ ref('dim_date') }}
+    where date <= current_date()
+),
+
+-- Import CTEs
+accounts_monthly as (
+    select * from {{ ref('int_accounts_region_product_monthly') }}
+),
+
+opportunities_closed as (
+    select * from {{ ref('int_opportunities_closed_region_product_monthly') }}
+),
+
+opportunities_sales_qualified as (
+    select * from {{ ref('int_opportunities_sales_qualified_region_product_monthly') }}
+),
+
+sales_headcount as (
+    select * from {{ ref('int_sales_headcount_region_monthly') }}
+),
+
+marketing_cost as (
+    select * from {{ ref('int_marketing_cost_monthly') }}
+),
+
+-- TODO: Add remaining int model imports
+
+ranges_unioned as (
+    select
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from accounts_monthly
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from opportunities_closed
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from opportunities_sales_qualified
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from sales_headcount
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from marketing_cost
+    group by all
+),
+
+ranges as (
+    select
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(start_date) as start_date,
+        max(end_date) as end_date
+    from ranges_unioned
+    group by all
+),
+
+date_spine as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'r.region', 'r.sub_region', 'r.segment',
+            'r.business_unit', 'r.primary_product_code']) }} as unique_key,
+        d.date,
+        r.region,
+        r.sub_region,
+        r.segment,
+        r.business_unit,
+        r.primary_product_code
+    from
+        date_base as d
+        inner join ranges as r
+            on d.date::date between r.start_date::date and r.end_date::date
+),
+
+final as (
+    select
+        ds.unique_key,
+        ds.date as reporting_month,
+        ds.region,
+        ds.sub_region,
+        ds.segment,
+        ds.business_unit,
+        ds.primary_product_code,
+        am.accounts_marketing_qualified,
+        am.accounts_sales_ready,
+        am.accounts_sales_working,
+        osq.opportunities_sales_qualified,
+        oc.opportunities_closed,
+        oc.opportunities_closed_won,
+        osq.expected_mrr_sales_qualified,
+        oc.expected_mrr_closed_won,
+        {% for opportunity_type in opportunity_types %}
+            osq.opportunities_{{ opportunity_type }}_sales_qualified,
+            osq.expected_mrr_{{ opportunity_type }}_sales_qualified,
+            oc.opportunities_{{ opportunity_type }}_closed,
+            oc.opportunities_{{ opportunity_type }}_closed_won,
+            oc.expected_mrr_{{ opportunity_type }}_closed_won,
+        {% endfor %}
+        {% for horseman in horsemen %}
+            osq.opportunities_{{ horseman }}_sales_qualified,
+            osq.expected_mrr_{{ horseman }}_sales_qualified,
+            oc.opportunities_{{ horseman }}_closed,
+            oc.opportunities_{{ horseman }}_closed_won,
+            oc.expected_mrr_{{ horseman }}_closed_won,
+        {% endfor %}
+        {% for opportunity_type in opportunity_types %}
+            {% for horseman in horsemen %}
+                osq.opportunities_{{ opportunity_type }}_{{ horseman }}_sales_qualified,
+                osq.expected_mrr_{{ opportunity_type }}_{{ horseman }}_sales_qualified,
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed,
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won,
+                oc.expected_mrr_{{ opportunity_type }}_{{ horseman }}_closed_won,
+            {% endfor %}
+        {% endfor %}
+        mc.paid_marketing_cost,
+        sh.ae_active,
+        sh.gwc_active,
+        sh.sdr_active,
+        sh.ae_ramped,
+        sh.gwc_ramped,
+        sh.sdr_ramped
+    -- TODO: Add remaining metrics from other GTM areas
+    from
+        date_spine as ds
+        left join accounts_monthly as am
+            on ds.unique_key = am.unique_key
+        -- TODO: Change joins to use unique keys
+        left join opportunities_sales_qualified as osq
+            on ds.unique_key = osq.unique_key
+        left join opportunities_closed as oc
+            on ds.unique_key = oc.unique_key
+        left join sales_headcount as sh
+            on ds.unique_key = sh.unique_key
+        left join marketing_cost as mc
+            on ds.unique_key = mc.unique_key
+-- TODO: Join in remaining other int GTM models
+)
+
+select * from final

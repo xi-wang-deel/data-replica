@@ -74,7 +74,7 @@ gp_contracts as (
     from
         {{ ref('int_contracts') }} as fc
         left join onboarding_completed_timestamps as o
-            on o.profile_id = fc.worker_profile_id
+            on fc.worker_profile_id = o.profile_id
     where fc.contract_type = 'global_payroll'
 ),
 
@@ -96,8 +96,15 @@ payroll_settings as (
         payroll_legal_entity_id,
         is_payroll_entity_setting_active
     from {{ ref('stg_deel_employment__payroll_settings') }}
-    where experience_type = 'GP'
-    qualify row_number() over (partition by payroll_legal_entity_id order by created_at desc) = 1
+    where
+        experience_type = 'GP'
+        and is_latest_payroll_setting = true
+),
+
+gp_employee_onboarding as (
+    select *
+    from {{ ref('int_gp_employee_onboarding') }}
+    qualify row_number() over (partition by employment_id order by user_created_at desc) = 1
 ),
 
 final as (
@@ -160,11 +167,11 @@ final as (
         left join gp_contracts
             on gp_employments.contract_oid = gp_contracts.contract_oid
         left join last_logged_in_at as ll
-            on ll.profile_id = gp_contracts.contractor_profile_id
+            on gp_contracts.contractor_profile_id = ll.profile_id
         left join gp_emails_aggregated as gpa
-            on gpa.last_profile_id = gp_contracts.contractor_profile_id
-        left join {{ ref('int_gp_employee_onboarding') }} as gpeo
-            on gpeo.employment_id = gp_employments.employment_id
+            on gp_contracts.contractor_profile_id = gpa.last_profile_id
+        left join gp_employee_onboarding as gpeo
+            on gp_employments.employment_id = gpeo.employment_id
         left join employees_entity_transfer as eet
             on gp_contracts.contractor_profile_id = eet.contractor_profile_id
         left join payroll_settings

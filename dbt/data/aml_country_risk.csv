@@ -1,0 +1,205 @@
+COUNTRY ,ISO_COUNTRY_CODE,RISK_LEVEL,RISK_VALUE
+Afghanistan,AF,High,3
+Albania,AL,Medium,2
+Algeria,DZ,High,3
+Andorra,AD,Low,1
+Angola,AO,Medium,2
+Anguilla,AI,Medium,2
+Antigua and Barbuda,AG,Medium,2
+Argentina,AR,Medium,2
+Armenia,AM,Medium,2
+Aruba,AW,Medium,2
+Australia,AU,Low,1
+Austria,AT,Low,1
+Azerbaijan,AZ,Medium,2
+Bahamas,BS,Medium,2
+Bahrain,BH,Medium,2
+Bangladesh,BD,Medium,2
+Barbados,BB,Medium,2
+Belarus,BY,High,3
+Belgium,BE,Low,1
+Belize,BZ,Medium,2
+Benin,BJ,Medium,2
+Bermuda,BM,Medium,2
+Bhutan,BT,Medium,2
+Bolivia,BO,Medium,2
+Bosnia and Herzegovina,BA,Medium,2
+Botswana,BW,Medium,2
+Brazil,BR,Medium,2
+Brunei Darussalam,BN,Medium,2
+Bulgaria,BG,High,3
+Burkina Faso,BF,Medium,2
+Burundi,BI,High,3
+Cambodia,KH,Medium,2
+Cameroon,CM,Medium,2
+Canada,CA,Low,1
+Cape Verde,CV,Medium,2
+Cayman Islands,KY,Medium,2
+Central African Republic,CF,High,3
+Chad,TD,Medium,2
+Chile,CL,Low,1
+China,CN,Medium,2
+Colombia,CO,Medium,2
+Comoros,KM,Medium,2
+Cook Island,CK,Low,1
+Costa Rica,CR,Low,1
+Cote D'ivoire,CI,Medium,2
+Croatia,HR,Medium,2
+Cuba,CU,High,3
+Curacao,,Medium,2
+Cyprus,CY,Medium,2
+Czech Republic,CZ,Low,1
+Denmark,DK,Low,1
+Djibouti,DJ,Medium,2
+Dominica,DM,Medium,2
+Dominican Republic,DO,Medium,2
+Ecuador,EC,Medium,2
+Egypt,EG,Medium,2
+El Salvador,SV,Medium,2
+Equatorial Guinea,GQ,Medium,2
+Eritrea,ER,High,3
+Estonia,EE,Low,1
+Ethiopia,ET,Medium,2
+Fiji,FJ,Medium,2
+Finland,FI,Low,1
+France,FR,Low,1
+Gabon,GA,Medium,2
+Gambia,GM,Medium,2
+Georgia,GE,Medium,2
+Germany,DE,Low,1
+Ghana,GH,Medium,2
+Greece,GR,Low,1
+Grenada,GD,Medium,2
+Guatemala,GT,Medium,2
+Guinea,GN,High,3
+Guinea-Bissau,GW,High,3
+Guyana,GY,Medium,2
+Haiti,HT,High,3
+Honduras,HN,Medium,2
+"Hong Kong SAR, China",HK,Medium,2
+Hungary,HU,Medium,2
+Iceland,IS,Low,1
+India,IN,Medium,2
+Indonesia,ID,Medium,2
+Iran,IR,High,3
+Iraq,IQ,High,3
+Ireland,IE,Low,1
+Israel,IL,Medium,2
+Italy,IT,Low,1
+Jamaica,JM,High,3
+Japan,JP,Medium,2
+Jordan,JO,Medium,2
+Kazakhstan,KZ,Medium,2
+Kenya,KE,Medium,2
+"Korea, North",KP,High,3
+"Korea, South",KR,Low,1
+Kosovo,KV,Medium,2
+Kuwait,KW,Medium,2
+Kyrgyzstan,KG,Medium,2
+Laos,LA,Medium,2
+Latvia,LV,Low,1
+Lebanon,LB,High,3
+Lesotho,LS,Medium,2
+Liberia,LR,High,3
+Libya,LY,High,3
+Liechtenstein,LI,Low,1
+Lithuania,LT,Low,1
+Luxembourg,LU,Low,1
+"Macao SAR, China",MO,Medium,2
+Macedonia,MK,Medium,2
+Madagascar,MG,Medium,2
+Malawi,MW,Medium,2
+Malaysia,MY,Medium,2
+Maldives,MV,Medium,2
+Mali,ML,High,3
+Malta,MT,Medium,2
+Marshall Islands,MH,Medium,2
+Mauritania,MR,High,3
+Mauritius,MU,Medium,2
+Mexico,MX,Medium,2
+Micronesia,FM,Low,1
+Moldova,MD,High,3
+Monaco,MC,Low,1
+Mongolia,MN,Medium,2
+Montenegro,ME,Medium,2
+Morocco,MA,Medium,2
+Mozambique,MZ,High,3
+Myanmar,MM,High,3
+Namibia,NA,Medium,2
+Nauru,NR,Medium,2
+Nepal,NP,Medium,2
+Netherlands,NL,Low,1
+New Zealand,NZ,Low,1
+Nicaragua,NI,High,3
+Niger,NE,High,3
+Nigeria,NG,High,3
+Norway,NO,Low,1
+Oman,OM,Medium,2
+Pakistan,PK,Medium,2
+Palau,PW,Medium,2
+Panama,PA,Medium,2
+Papua New Guinea,PG,High,3
+Paraguay,PY,Medium,2
+Peru,PE,Low,1
+Philippines,PH,High,3
+Poland,PL,Low,1
+Portugal,PT,Low,1
+Puerto Rico,PR,Low,1
+Qatar,QA,Medium,2
+Republic Of Congo,CG,High,3
+Romania,RO,Medium,2
+Russia,RU,High,3
+Rwanda,RW,Medium,2
+Saint Kitts and Nevis,KN,Medium,2
+Saint Lucia,LC,Medium,2
+Saint Vincent and The Grenadines,VC,,
+Samoa,WS,Medium,2
+San Marino,SM,Low,1
+Sao Tome and Principe,ST,Medium,2
+Saudi Arabia,SA,Medium,2
+Senegal,SN,High,3
+Serbia,RS,Medium,2
+Seychelles,SC,High,3
+Sierra Leone,SL,Medium,2
+Singapore,SG,Low,1
+Slovakia,SK,Low,1
+Slovenia,SI,Low,1
+Solomon Islands,SB,Medium,2
+Somalia,SO,High,3
+South Africa,ZA,High,3
+South Sudan,SS,High,3
+Spain,ES,Low,1
+Sri Lanka,LK,Medium,2
+Sudan,SD,High,3
+Suriname,SR,Medium,2
+Swaziland,SZ,Medium,2
+Sweden,SE,Low,1
+Switzerland,CH,Low,1
+Syrian Arab Republic,SY,High,3
+Taiwan,TW,Low,1
+Tajikistan,TJ,Medium,2
+Tanzania,TZ,High,3
+Thailand,TH,Medium,2
+The Democratic Republic Of The Congo,CD,High,3
+Timor-Leste,TL,Medium,2
+Togo,TG,Medium,2
+Tonga,TO,Medium,2
+Trinidad and Tobago,TT,Medium,2
+Tunisia,TN,Medium,2
+Turkey,TR,High,3
+Turkmenistan,TM,Medium,2
+Turks and Caicos Islands,TC,Medium,2
+Uganda,UG,High ,
+Ukraine,UA,High,3
+United Arab Emirates,AE,Medium,2
+United Kingdom,GB,Low,1
+United States,US,Low,1
+Uruguay,UY,Low,1
+Uzbekistan,UZ,Medium,2
+Vanuatu,VU,High,3
+Venezuela,VE,High,3
+Vietnam,VN,High,3
+Virgin Islands British,VG,Medium,2
+Yemen,YE,High,3
+Zambia,ZM,Medium,2
+Zimbabwe,ZW,High,3

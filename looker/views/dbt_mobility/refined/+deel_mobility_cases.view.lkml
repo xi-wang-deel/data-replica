@@ -48,6 +48,12 @@ view: +deel_mobility_cases {
     description: "Boolean for if the new case has the same type as the current one"
   }
 
+  dimension: case_link {
+    type: string
+    sql: concat('https://admin.deel.network/mobility/case-management/cases/', ${case_id}) ;;
+    description: "Link to the case in admin"
+  }
+
 #}
 
 #######################

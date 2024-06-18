@@ -111,13 +111,15 @@ latest_hourly_report as (
 invoices as (
     select
         contract_id,
+        is_parent_invoice,
         min(paid_at) as first_payment_at,
         max(paid_at) as last_payment_at
     from {{ ref('base_invoices') }}
     where
         is_paid = true
-    group by 1
+    group by 1, 2
 ),
+
 
 final as (
     select
@@ -142,6 +144,7 @@ final as (
         lhr.latest_hourly_report_status,
 
         -- Booleans
+        i.is_parent_invoice,
 
         -- Dates
 

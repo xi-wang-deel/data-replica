@@ -8,12 +8,7 @@
     tags = ['hourly'],
 ) }}
 
-with payroll_events as (
-    select *
-    from {{ ref('int_payroll_events') }}
-),
-
-calendar as (
+with calendar as (
     select *
     from {{ ref('int_payroll_calendar_steps_mapped') }}
 ),
@@ -70,17 +65,6 @@ scheduled_publish as (
         is_active,
         publishing_type
     from {{ ref('stg_deel_public__auto_publish_settings') }}
-),
-
-payroll_settings as (
-    select
-        payroll_legal_entity_id,
-        payroll_settings_id,
-        is_payroll_entity_setting_active,
-        created_at,
-        updated_at,
-        deactivated_at
-    from {{ ref('stg_deel_employment__payroll_settings') }}
 ),
 
 calendar_comparison as (
@@ -241,8 +225,8 @@ final as (
 
         -- Strings
         pe.payroll_cycle_reference,
-        pe.state as cycle_state,
-        pe.action_state as cycle_action_state,
+        pe.cycle_state,
+        pe.cycle_action_state,
         pe.cycle_type,
         pe.experience_type,
         pe.payroll_event_type,
@@ -316,7 +300,7 @@ final as (
         iff(calendar_comparison.payroll_submission_status = 'overdue', true, false) as has_submission_milestone_overdue,
         iff(has_payroll_milestone_due_today = true or has_payment_milestone_due_today = true, true, false) as has_milestone_due_today,
         iff(has_payroll_milestone_overdue = true or has_payment_milestone_overdue = true, true, false) as has_milestone_overdue,
-        coalesce(date_trunc(day, ps.deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
+        coalesce(date_trunc(day, pe.payroll_setting_deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
 
         -- Dates
         pe.cycle_start_date,
@@ -340,6 +324,14 @@ final as (
         calendar.last_payroll_published_at,
         calendar.first_payroll_approved_at,
         calendar.last_payroll_approved_at,
+        calendar.first_payroll_mark_paid_at,
+        calendar.last_payroll_mark_paid_at,
+        calendar.first_payroll_mark_completed_at,
+        calendar.last_payroll_mark_completed_at,
+        calendar.first_payroll_reverted_at,
+        calendar.last_payroll_reverted_at,
+        calendar.first_payroll_rejected_at,
+        calendar.last_payroll_rejected_at,
         calendar.calendar_updated_at,
         calendar.first_payslip_published_at,
         coalesce(calendar.last_payslip_published_at, scheduled_publish.published_at) as last_payslip_published_at,
@@ -350,9 +342,9 @@ final as (
         g2n.g2n_updated_at,
         g2nv.first_g2n_variance_created_at,
         g2nv.first_g2n_variance_explained_at,
-        ps.deactivated_at as payroll_setting_deactivated_at
+        pe.payroll_setting_deactivated_at
 
-    from payroll_events as pe
+    from {{ ref('int_payroll_events') }} as pe
         left join calendar
             on pe.payroll_event_id = calendar.payroll_event_id
         left join calendar_comparison
@@ -369,8 +361,6 @@ final as (
             on pe.global_ledger_log_id = gll.global_ledger_log_id
         left join legal_entity as le
             on pe.payroll_legal_entity_id = le.legal_entity_id
-        left join payroll_settings as ps
-            on pe.payroll_settings_id = ps.payroll_settings_id
         left join first_g2n_variance as g2nv
             on pe.payroll_event_id = g2nv.payroll_event_id
 

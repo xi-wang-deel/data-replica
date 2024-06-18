@@ -8,7 +8,7 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 
 """
 This DAG is collects relevant data for all airflow dags, such as schedule, has dbt commands, fivetran syncs etc.
@@ -122,7 +122,7 @@ default_args = {
     "start_date": datetime.datetime(2023, 8, 1),
     "email": ["leonardo.henriques@deel.com"],
     "email_on_failure": False,
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 dag = DAG(

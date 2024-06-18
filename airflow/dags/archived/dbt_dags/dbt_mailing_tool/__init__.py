@@ -5,11 +5,7 @@ from airflow.operators.bash import BashOperator
 from fivetran_provider_async.operators import FivetranOperator
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.slack_utils import (
-    slack_alert,
-    slack_miss_sla,
-    send_dbt_failure_alert,
-)
+from deel_custom_packages.utils.slack_utils import slack
 
 """
 Push SendGrid data to Snowflake and build mailing list for marketing
@@ -22,7 +18,7 @@ default_args = {
     "depends_on_past": True,
     "wait_for_downstream": False,
     "max_active_runs": 1,
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=5),
     "start_date": datetime.datetime(2021, 8, 10),
@@ -35,7 +31,7 @@ dag = DAG(
     schedule_interval="30 3-19/12 * * *",
     tags=["marketing", "fivetran"],
     description="Push SendGrid data to Snowflake and build mailing list for marketing",
-    sla_miss_callback=slack_miss_sla,
+    sla_miss_callback=slack.send_miss_sla,
     max_active_runs=1,
     catchup=False,
 )
@@ -55,7 +51,7 @@ dbt_build = BashOperator(
     dag=dag,
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG}",
-    on_failure_callback=send_dbt_failure_alert,
+    on_failure_callback=slack.send_dbt_failure_alert,
 )
 
 stage_sendgrid >> dbt_build

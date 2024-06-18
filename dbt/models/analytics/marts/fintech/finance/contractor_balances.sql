@@ -54,6 +54,7 @@ transaction_history as (
     where
         true
         and profile_id > 0
+        and amount_local_currency != 0
 ),
 
 transaction_history_with_cumulative_sums as (
@@ -69,9 +70,7 @@ transaction_history_with_cumulative_sums as (
         sum(
             amount_local_currency) over
         (partition by profile_id, transaction_currency order by created_at) as cumulative_sum_amount_local_currency,
-        sum(
-            amount_usd) over
-        (partition by profile_id, transaction_currency order by created_at) as cumulative_sum_amount_usd,
+        cumulative_sum_amount_local_currency * amount_usd / amount_local_currency as cumulative_sum_amount_usd,
 
         created_at
     from transaction_history
@@ -224,12 +223,6 @@ contractor_withdrawals_fintech_margin as (
     qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
 ),
 
-fintech__margin_payin as (
-    select invoice_id
-    from analytics.dbt_finance.fintech__margin_payin
-    qualify row_number() over (partition by invoice_id order by issued_at asc) = 1
-),
-
 treasury_reconciliations as (
     select
         r.deel_platform_id,
@@ -238,9 +231,9 @@ treasury_reconciliations as (
         sum(iff(t.direction = 'INCOMING', t.fee * t.usd_amount / t.amount, t.fee * t.usd_amount / t.amount * -1)) as usd_fee,
         sum(iff(t.direction = 'INCOMING', t.amount, t.amount * -1)) as amount,
         sum(iff(t.direction = 'INCOMING', t.fee, t.fee * -1)) as fee
-    from {{ ref('fact_treasury_reconciliations') }} as r
-        left join {{ ref('fact_treasury_transactions') }} as t
-            on r.reconciliation_id = t.reconciliation_id
+    from {{ ref('fact_treasury_transactions') }} as t
+        left join {{ ref('fact_treasury_reconciliations') }} as r
+            on t.reconciliation_id = r.reconciliation_id
     where
         r.is_reconciled = true
     group by all
@@ -355,8 +348,11 @@ base_contractors_balance as (
         cb.transaction_type,
         cb.transaction_currency,
         fi.payment_method,
-        fi.amount_usd as invoice_amount_usd,
+
         -- Numerics
+        fi.amount as invoice_amount,
+        fi.amount_usd as invoice_amount_usd,
+        fi.adjustment_vat as invoice_adjustment_vat,
         cb.amount_local_currency::number(30, 2) as amount_local_currency,
         cb.amount_usd::number(30, 2) as amount_usd,
         cb.cumulative_sum_amount_local_currency::number(30, 2) as cumulative_sum_amount_local_currency,
@@ -394,7 +390,7 @@ base_contractors_balance as (
             on cb.transaction_id = ft.transaction_id
         left join coalesce_repayments as cr
             on ft.repayment_id = cr.repayment_id
-        left join {{ ref('fact_invoices') }} as fi
+        left join {{ ref('int_fintech_child_invoices') }} as fi
             on
                 cb.transaction_id = fi.contractor_tx_id
                 and cb.transaction_type = 'pay_in'
@@ -462,7 +458,7 @@ final as (
             when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then 'pay_out withdrawal'
             when cb.transaction_type = 'pay_out' and br.transaction_id = true then 'pay_out early payout revenue'
             when cb.transaction_type = 'pay_out' and re.transaction_id = true then 'payout client refund'
-            when cb.transaction_type = 'pay_in' and fmp.invoice_id is not null then 'pay_in invoice'
+            when cb.transaction_type = 'pay_in' and cb.invoice_id is not null then 'pay_in invoice'
             when cb.transaction_type = 'pay_in' and bc.transaction_id is not null then 'pay_in deel cards'
             when cb.transaction_type = 'pay_in' and r.deel_platform_id is not null then 'pay_in funding transaction'
             when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
@@ -478,12 +474,15 @@ final as (
         cb.blocked_for_days,
         case
             when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then cb.amount_usd + cwm.initial_withdrawal_amount_usd
-            when cb.transaction_type = 'pay_in' and fmp.invoice_id is not null then cb.amount_usd - cb.invoice_amount_usd
+            when
+                cb.transaction_type = 'pay_in' and cb.invoice_id is not null
+                then cb.amount_local_currency - (cb.invoice_amount + cb.invoice_adjustment_vat)
             when cb.is_deel_advance = true then ba.advance_amount_diff
             when re.transaction_id is not null then cb.amount_local_currency - re.amount --client_refund
             when bc.transaction_id is not null then cb.amount_local_currency - bc.transaction_amount --payin_card
             when r.deel_platform_id is not null then cb.amount_usd - r.usd_amount --funding_transaction
             when br.transaction_id is not null then cb.amount_usd + br.revenue_usd --early payout rev
+            when cb.payment_method = 'internal' then cb.amount_local_currency - cb.invoice_amount --shield invoices
         end as amount_diff,
 
         -- Booleans
@@ -499,14 +498,19 @@ final as (
         coalesce(r.deel_platform_id is not null, false) as is_funding_transaction,
         coalesce(bc.transaction_id is not null, false) as is_payin_card,
         coalesce(re.transaction_id is not null, false) as is_payout_client_refund,
+        coalesce(cb.invoice_id is not null, false) as is_invoice,
         cb.is_deel_advance,
-        iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, fmp.invoice_id is not null) as is_paired_margin_model,
-        is_payout_client_refund
-        or is_payin_card
-        or is_funding_transaction
-        or cb.is_deel_advance
-        or is_paired_margin_model
-        or is_early_payout_revenue as is_paired_transaction,
+        iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, false) as is_paired_margin_model,
+        coalesce(
+            is_payout_client_refund
+            or is_deel_shield
+            or is_payin_card
+            or is_invoice
+            or is_funding_transaction
+            or cb.is_deel_advance
+            or is_paired_margin_model
+            or is_early_payout_revenue, false
+        ) as is_paired_transaction,
         abs(amount_diff) < 1 as is_amount_consistent,
 
         -- Dates
@@ -521,8 +525,6 @@ final as (
             on
                 cb.transaction_id = cwm.transaction_id
                 and cb.transaction_type = 'pay_out'
-        left join fintech__margin_payin as fmp
-            on cb.parent_invoice_id = fmp.invoice_id
         left join treasury_reconciliations as r
             on
                 cb.transaction_type = 'pay_in'

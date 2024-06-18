@@ -29,13 +29,17 @@ models:
         description: |
           {{ doc("contractor_balances__count_balance_days_type") }}
 
-      - name: last_initial_withdrawal_currency
+      - name: currency
         description: |
-          {{ doc("contractor_balances_daily__last_initial_withdrawal_currency") }}
+          {{ doc("contractor_balances_daily__currency") }}
 
       - name: balance_eod_usd
         description: |
           {{ doc("contractor_balances_daily__balance_eod_usd") }}
+
+      - name: balance_eod_lc
+        description: |
+          {{ doc("contractor_balances_daily__balance_eod_lc") }}          
 
       - name: is_last_day_month
         description: |

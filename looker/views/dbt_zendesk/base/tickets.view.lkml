@@ -972,7 +972,7 @@ view: tickets{
 
   dimension: recipient {
     type: string
-    sql: ${TABLE}.recipient ;;
+    sql: ${TABLE}.recipient_email ;;
     description: "The original recipient e-mail address of the ticket"
   }
 
@@ -1216,6 +1216,12 @@ view: tickets{
     description: "Destination Country* used mainly by mobility team"
   }
 
+  dimension: credit_control_reason {
+    type: string
+    sql: ${TABLE}.credit_control_reason;;
+    description: "Custom field to identify the reason for credit control"
+  }
+
   dimension_group: last_agent_comment_created_at {
     type: time
     datatype: timestamp
@@ -1298,6 +1304,18 @@ view: tickets{
     type: number
     sql: ${TABLE}.number_of_comments;;
     description: "Total number of public comments in ticket"
+  }
+
+  dimension: number_of_agent_comments {
+    type: number
+    sql: ${TABLE}.number_of_agent_comments;;
+    description: "Total number of public comments in ticket made by an agent"
+  }
+
+  dimension: number_of_end_user_comments {
+    type: number
+    sql: ${TABLE}.number_of_end_user_comments;;
+    description: "Total number of public comments in ticket made by an end user"
   }
 
   dimension: number_of_ex_comments {
@@ -1762,6 +1780,20 @@ view: tickets{
     type: string
     sql: ${TABLE}.reason_for_fast_lane ;;
     description: "Reason to request Support Fast Lane Help"
+  }
+
+  dimension: proactive_call_rejection_reason {
+    label: "Proactive Call Rejection Reason"
+    type: string
+    sql: ${TABLE}.proactive_call_rejection_reason ;;
+    description: "Custom Field to explain the reason for rejecting the proactive call"
+  }
+
+  dimension: proactive_call_rejection_reason_other {
+    label: "Proactive Call Rejection Reason (Other)"
+    type: string
+    sql: ${TABLE}.proactive_call_rejection_reason_other ;;
+    description: "Custom Field to explain the reason for rejecting the proactive call when choosing Other"
   }
 
   dimension: ai_sentiment {
@@ -2901,6 +2933,22 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.is_call_successful ;;
     description: "Is true if a call was registered for this ticket"
+  }
+
+  dimension: agent_comments_list {
+    label: "Agent Comments Aggregated"
+    group_label: "Tickets Comments filter"
+    type: string
+    sql: ${TABLE}.agent_comments_list ;;
+    description: "List of all comments left on the ticket by an agent. Should only be used with 'contains' filter."
+  }
+
+  dimension: end_user_comments_list {
+    label: "End User Comments Aggregated"
+    group_label: "Tickets Comments filter"
+    type: string
+    sql: ${TABLE}.end_user_comments_list ;;
+    description: "List of all comments left on the ticket by an end user. Should only be used with 'contains' filter."
   }
 
 #}

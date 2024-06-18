@@ -3,7 +3,7 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 
 
 default_args = {
@@ -12,7 +12,7 @@ default_args = {
     "start_date": datetime.datetime(2021, 8, 11),
     "email": ["piotr@letsdeel.com"],
     "email_on_failure": False,
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 dag = DAG(

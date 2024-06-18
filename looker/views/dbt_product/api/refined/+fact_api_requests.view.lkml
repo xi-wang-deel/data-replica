@@ -133,6 +133,13 @@ view: +fact_api_requests {
     description: "number of times the employee cost calculator is used via Deel API"
     sql: ${request_id} ;;
   }
+
+  measure: count_adjustments {
+    type: count_distinct
+    filters: [is_adjustment: "yes"]
+    description: "number of times Adjustments API is called"
+    sql: ${request_id} ;;
+  }
 #}
 
 #########################################

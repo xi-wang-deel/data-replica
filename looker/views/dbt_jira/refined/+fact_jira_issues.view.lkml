@@ -791,6 +791,14 @@ view: +fact_jira_issues {
     description: "The tickets stakeholder category - only relates to GTM project."
   }
 
+  dimension: was_nps_customer_contacted {
+  label: "Was NPS Customer Contacted?"
+  group_label: "OPS Feedback - NPS"
+  type: yesno
+  sql: iff( COALESCE(${opsf_nps_first_call_result}, ${opsf_nps_first_email_result}, ${opsf_nps_second_call_result}) IS NOT NULL, true, false);;
+  description: "Flags if NPS survey responder was reached out by team"
+  }
+
 #}
 
 #######################
@@ -2240,7 +2248,7 @@ measure: count_cs_dev_tickets {
       label: "Median days from Created to Compliance Release"
       group_label: "Time from Created to Compliance Release"
       value_format: "0.0"
-      sql: median(iff(${days_time_from_created_to_compliance_release_date} < 0, 0, ${days_time_from_created_to_compliance_release_date})) ;;
+      sql: median(${days_time_from_created_to_compliance_release_date}) ;;
       drill_fields: [issue_detail*]
       description: "Median days elapsed between the ticket was created and the indicated Compliance Release Date. If the Compliance Release Date is previous to the Create Date, the time is considered as 0 days"
     }
@@ -2630,7 +2638,7 @@ measure: count_cs_dev_tickets {
     label: "Product Feedback - Initial Product Review SLA NOT breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_not_breached} / ${count};;
     drill_fields: [issue_detail*]
-    description: "Ratio between the Initial Product Review SLA tickets which were not breached and total ticket"
+    description: "Ratio between the Initial Product Review SLA tickets which were not breached and total tickets"
   }
 
   measure: product_feedback_initial_product_review_sla_breached_ratio{
@@ -2640,7 +2648,47 @@ measure: count_cs_dev_tickets {
     label: "Product Feedback - Initial Product Review SLA breached - Ratio %"
     sql: ${count_product_feedback_initial_product_review_breached} / ${count};;
     drill_fields: [issue_detail*]
-    description: "Ratio between the breached Initial Product Review SLA tickets and total ticket"
+    description: "Ratio between the breached Initial Product Review SLA tickets and total tickets"
+  }
+
+  measure: count_product_feedback_requestor_response_time_not_breached{
+    type: count_distinct
+    group_label: "Product Feedback"
+    label: "Product Feedback - PF reqestor response time - SLA NOT breached"
+    sql: CASE WHEN ${jira_slas.sla_name} = 'PF reqestor response time' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
+    filters: [jira_slas.sla_name: "PF reqestor response time", jira_slas.is_sla_breached: "No"]
+    drill_fields: [issue_detail*]
+    description: "Count the distinct Product feedback tickets for which the PF reqestor response time was NOT breached"
+  }
+
+  measure: product_feedback_requestor_response_time_not_breached_ratio{
+    type: number
+    value_format: "0.0%"
+    group_label: "Product Feedback"
+    label: "Product Feedback - PF reqestor response time - Ratio %"
+    sql: ${count_product_feedback_requestor_response_time_not_breached} / ${count};;
+    drill_fields: [issue_detail*]
+    description: "Ratio between the PF reqestor response time SLA tickets which were not breached and total tickets"
+  }
+
+  measure: count_closing_feedback_loop_with_client_not_breached{
+    type: count_distinct
+    group_label: "Product Feedback"
+    label: "Product Feedback - Closing feedback loop with client - SLA NOT breached"
+    sql: CASE WHEN ${jira_slas.sla_name} = 'Closing feedback loop with client' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
+    filters: [jira_slas.sla_name: "Closing feedback loop with client", jira_slas.is_sla_breached: "No"]
+    drill_fields: [issue_detail*]
+    description: "Count the distinct Product feedback tickets for which the PF reqestor response time was NOT breached"
+  }
+
+  measure: count_closing_feedback_loop_with_client_not_breached_ratio{
+    type: number
+    value_format: "0.0%"
+    group_label: "Product Feedback"
+    label: "Product Feedback - Closing feedback loop with client - Ratio %"
+    sql: ${count_closing_feedback_loop_with_client_not_breached} / ${count};;
+    drill_fields: [issue_detail*]
+    description: "Ratio between the Closing feedback loop with client SLA tickets which were not breached and total tickets"
   }
 
   measure: count_status_completed_customer_informed {
@@ -2670,7 +2718,7 @@ measure: count_cs_dev_tickets {
   measure: count_status_on_the_roadmap {
     group_label: "Product Feedback"
     type: count_distinct
-    sql: case when ${status_name} = 'On the roadmap' and ${pf_due_date_date} <= current_date() then ${id} end ;;
+    sql: case when ${status_name} = 'On the roadmap' and ${due_date_date} <= current_date() then ${id} end ;;
     filters: [status_name: "On the roadmap"]
     drill_fields: [issue_detail*]
     description: "Total Issues with status = 'On the roadmap' and Due Date no later than today"

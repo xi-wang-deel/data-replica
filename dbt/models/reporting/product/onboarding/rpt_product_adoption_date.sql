@@ -74,7 +74,8 @@ deel_engage as (
         event_type = 'PRODUCT_ACTIVATION'
         and payload['activated']::boolean = true
         and payload['product'] = 'DEEL_ENGAGE'
-    group by 1
+    group by
+        1
 ),
 
 deel_entities as (
@@ -86,6 +87,79 @@ deel_entities as (
         {{ ref('stg_deel_public__legal_entities') }}
     qualify
         row_number() over (partition by organization_id order by created_at desc) = 2
+),
+
+background_checks as (
+    select
+        organization_id,
+        'background_checks' as contract_type_group,
+        min(created_at) as first_activation
+    from
+        {{ ref('fact_background_checks') }}
+    group by
+        1, 2
+),
+
+deel_integrations as (
+    select
+        organization_id as organization_id,
+        integration_category,
+        min(integration_activated_at) as first_activation
+    from {{ ref('fact_integrations') }}
+    where
+        integration_activated_at <= current_date()
+        and
+        integration_category in ('accounting', 'calendar', 'hris', 'company communications')
+    group by
+        1, 2
+),
+
+shield as (
+    select
+        contracts.organization_id,
+        'shield' as contract_type_group,
+        min(shield.created_at) as first_activation
+    from
+        {{ ref('stg_deel_public__shield_contracts') }} as shield
+        left join {{ ref('dim_contracts') }} as contracts
+            on shield.contract_id = contracts.contract_id
+    group by
+        1, 2
+),
+
+equity as (
+    select
+        organization_id,
+        'equity' as contract_type_group,
+        min(created_at) as first_activation
+    from
+        {{ ref('stg_deel_public__equity_enabled_organizations') }}
+    where
+        is_enabled = true
+    group by
+        1, 2
+),
+
+equipment as (
+    select
+        any_equipment_organization_id,
+        'equipment' as contract_type_group,
+        min(activated_at) as first_activation
+    from
+        {{ ref('int_equipment_activity') }}
+    group by
+        1, 2
+),
+
+wework as (
+    select
+        organization_id,
+        'wework' as contract_type_group,
+        min(activated_at) as first_activation
+    from
+        {{ ref('wework_activity') }}
+    group by
+        1, 2
 ),
 
 product_union as (
@@ -122,6 +196,42 @@ product_union as (
     select *
     from
         deel_entities
+
+    union all
+
+    select *
+    from
+        background_checks
+
+    union all
+
+    select *
+    from
+        shield
+
+    union all
+
+    select *
+    from
+        deel_integrations
+
+    union all
+
+    select *
+    from
+        equity
+
+    union all
+
+    select *
+    from
+        equipment
+
+    union all
+
+    select *
+    from
+        wework
 )
 
 select

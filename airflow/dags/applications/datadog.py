@@ -11,7 +11,7 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import write_dict_csv
 from deel_custom_packages.utils.snowflake_utils import get_table_column_names, add_column
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 
 
 def main():
@@ -86,7 +86,7 @@ def get_json(data_str: str, column_list: set):
 default_args = {
     "owner": "Bilal",
     "start_date": datetime(2023, 1, 4),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 dag = DAG(

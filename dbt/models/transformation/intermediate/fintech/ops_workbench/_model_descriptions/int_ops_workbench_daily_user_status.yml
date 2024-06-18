@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: int_ops_workbench_daily_user_status
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      This model is for tracking daily user status (i.e. online/offline) durations.
+      The grain of this model is 1 row per day per user.
+
+    tests:
+      - dbt_utils.expression_is_true:
+          expression: "total_duration_seconds <= 86400"
+          config:
+            severity: warn
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: ops_users_id
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__ops_users_id") }}
+
+      - name: online_duration_seconds
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__online_duration_seconds") }}
+
+      - name: online_duration_minutes
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__online_duration_minutes") }}
+
+      - name: online_duration_hours
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__online_duration_hours") }}
+
+      - name: offline_duration_seconds
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__offline_duration_seconds") }}
+
+      - name: offline_duration_minutes
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__offline_duration_minutes") }}
+
+      - name: offline_duration_hours
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__offline_duration_hours") }}
+
+      - name: total_duration_seconds
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__total_duration_seconds") }}
+
+      - name: date
+        description: |
+          {{ doc("int_ops_workbench_daily_user_status__date") }}

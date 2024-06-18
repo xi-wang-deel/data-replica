@@ -7,7 +7,7 @@ from airflow.operators.python import PythonOperator
 
 from deel_custom_packages.utils.aws_utils import S3Interface
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 
@@ -61,7 +61,7 @@ def load_records(raw_db: str, records: list):
 default_args = {
     "depends_on_past": False,
     "start_date": datetime(2021, 10, 4),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 dag = DAG(

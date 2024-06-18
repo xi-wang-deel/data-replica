@@ -188,6 +188,51 @@ view: time_off_requests {
     sql: ${TABLE}."TIME_OFF_REQUEST_AMOUNT" ;;
   }
 
+  dimension_group: start_date_timezone {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.time_off_start_timezone ;;
+    description: "Start of time off converted into the timezone on the contract"
+  }
+
+  dimension_group: end_date_timezone {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.time_off_end_timezone ;;
+    description: "End of time off converted into the timezone on the contract"
+  }
+
+  dimension_group: start_end_date_timezone {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.time_off_start_end_timezone ;;
+    description: "First non-null value of start_date_timezone, end_date_timezone"
+  }
+
   dimension_group: tracking_period {
     type: time
     timeframes: [

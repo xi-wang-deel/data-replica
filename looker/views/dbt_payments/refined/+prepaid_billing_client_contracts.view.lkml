@@ -34,12 +34,6 @@ view: +prepaid_billing_client_contracts  {
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
-  dimension: cpq_mode {
-    type: string
-    sql: case when ${sync_reference} is null then 'Manual'
-              else 'Synchronized' end;;
-    description: "Dev logic that helps to understand if upfront billing contract was created automatically"
-  }
 
 #################
 #--- MEASURES ---#
@@ -71,7 +65,7 @@ view: +prepaid_billing_client_contracts  {
   measure: count_contracts_created_automatically {
     type: count_distinct
     sql: ${prepaid_billing_client_contract_id};;
-    filters: [cpq_mode: "Synchronized"]
+    filters: [creation_method: "AUTOMATICALLY"]
     description: "The number of Upfront Billing contracts created automatically (sync_reference is not null)"
   }
 

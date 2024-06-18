@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: int_gp_deposit_liabilities
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: Sefi Litmanovich, Global Payroll EMEA 
+
+      Captures both deposits and refunds for global payroll
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_gp_deposit_liabilities__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_gp_deposit_liabilities__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_gp_deposit_liabilities__contract_oid") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_gp_deposit_liabilities__invoice_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_gp_deposit_liabilities__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_gp_deposit_liabilities__currency") }}
+
+      - name: type
+        description: |
+          {{ doc("int_gp_deposit_liabilities__type") }}
+
+      - name: transacted_date
+        description: |
+          {{ doc("int_gp_deposit_liabilities__transacted_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_name") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_name") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_currency") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_amount") }}
+
+      - name: is_money_received_at_missing
+        description: |
+          {{ doc("int_gp_deposit_liabilities__is_money_received_at_missing") }}
+
+      - name: deposit_type
+        description: |
+          {{ doc("int_gp_deposit_liabilities__deposit_type") }}

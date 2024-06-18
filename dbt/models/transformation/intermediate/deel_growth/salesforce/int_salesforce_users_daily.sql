@@ -38,6 +38,7 @@ with final as (
 
         -- Booleans
         is_manager_c as is_manager,
+        is_active,
         last_value(is_active) over (partition by id order by partition_date) as is_currently_active,
 
         -- Dates

@@ -457,7 +457,7 @@ final as ( -- final to combine all CTEs
         iff(datediff('day', ilspr.created_at, current_date()) > 30, ' 30 days +', to_char(ilspr.created_at, 'yyyy-mm-dd')) as created_date_category,
         iff(ilspr.resolved_at is null, timestampdiff(day, ilspr.created_at, current_date()), null) as days_open,
         datediff('hours', ilspr.created_at, ilspr.resolved_at) as hours_to_resolution,
-        datediff('day', ilspr.created_at, ilspr.resolved_at) as days_to_resolution,
+        datediff('day', ilspr.created_at, ilspr.resolved_at) as days_to_resolution,--to be deleted
 
         ---OSHD_subcategory & SOP fields
         aifhf.oshd_level,
@@ -670,6 +670,15 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_simplesat_survey_id,
         aifhf.opsf_has_deel_credits_applied,
         aifhf.opsf_deel_credits_amount,
+        aifhf.is_case_remediated,
+        aifhf.if_not_remediated_explanation,
+        iff(aifhf.is_cs_preventable = 'Yes', true, null) as is_cs_preventable,
+        aifhf.client_sentiment,
+        aifhf.steps_taken_to_mitigate,
+        iff(aifhf.was_successful_upsell_or_cross_sell = 'Yes', true, null) as was_successful_upsell_or_cross_sell,
+        aifhf.what_did_we_cross_sell,
+        aifhf.reason_for_unsuccessful_upsell_or_cross_sell,
+        try_to_number(aifhf.cross_sell_arr_added) as cross_sell_arr_added,
         --ops_feedback_project --NPS
         aifhf.opsf_nps_issue_type,
         coalesce(aifhf.opsf_nps_score, aifhf.opsf_nps_rating) as opsf_nps_score,
@@ -894,6 +903,10 @@ final as ( -- final to combine all CTEs
         iff(aifhf.is_platform_generated = 'True', true, null) as is_platform_generated,
         aifhf.oshd_zendesk_root_cause,
         aifhf.cohd_region,
+
+        -- deel_ops_issue_log_project
+        aifhf.is_question_raised_in_accordance_to_gtm_fast_lane_criteria,
+        aifhf.is_answer_to_the_request_available_in_open_deel,
 
         -----data_team_project
         aifhf.data_action_taken,

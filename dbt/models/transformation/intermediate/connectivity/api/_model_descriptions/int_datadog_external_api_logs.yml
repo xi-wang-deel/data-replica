@@ -69,6 +69,10 @@ models:
         description: |
           {{ doc("fact_api_org_daily_activity__request_type") }}
 
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
       - name: status_code
         description: |
           {{ doc("stg_api__raw_datadog_logs__status_code") }}
@@ -96,6 +100,10 @@ models:
       - name: is_employee_cost_calculator
         description: |
           {{ doc("int_datadog_external_api_logs__is_employee_cost_calculator") }}
+
+      - name: is_adjustment
+        description: |
+          {{ doc("int_datadog_external_api_logs__is_adjustment") }}
 
       - name: requested_at
         description: |

@@ -36,29 +36,32 @@ shield_invoices as (
         hr.currency as invoice_item_currency,
         -- hr.shield_source_invoice_id,  -- Invoice 3583087 has more than one id. That creates dups in revenue
         hr.shield_source_contract_id,
-        iff(inv.currency_rates['rates'][hr.currency] is null and hr.currency like 'USD%', 1, inv.currency_rates['rates'][hr.currency]::numeric(38,8)) as rate,
+        iff(
+            inv.currency_rates['rates'][hr.currency] is null
+            and hr.currency like 'USD%', 1, inv.currency_rates['rates'][hr.currency]::numeric(38, 8)
+        ) as rate,
         inv.currency_rates['risks'][hr.currency]::numeric(38, 8) as fx_risks,
         inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
         sum(hr.total) as management_fee
     from
-        {{ ref('stg_deel_public__invoice') }} inv
-        join {{ ref('stg_deel_public__contract') }} c
-            on inv.contract_id = c.contract_id
-            and c.contract_type = 'shield_msa'
-        join {{ ref('stg_deel_public__hourly_report') }} hr
+        {{ ref('stg_deel_public__invoice') }} as inv
+        inner join {{ ref('stg_deel_public__contract') }} as c
+            on
+                inv.contract_id = c.contract_id
+                and c.contract_type = 'shield_msa'
+        inner join {{ ref('stg_deel_public__hourly_report') }} as hr
             on hr.invoice_id = inv.invoice_id
     where
-        inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+        inv.status in ('pending', 'preprocessing', 'processing', 'paid')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
         and hr.type = 'management_fee'
-
-    {{ dbt_utils.group_by(21) }}
+    group by all
 ),
 
 final as (
     select
-        si.report_id::number(38,0) as report_id,
+        si.report_id::number(38, 0) as report_id,
         si.transaction_id,
         si.invoice_id,
         si.invoice_oid,
@@ -80,10 +83,11 @@ final as (
         si.management_fee,
         round(si.management_fee / coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex), 2) as management_fee_usd
     from
-        shield_invoices si
-        left join conversion fxt
-            on si.invoice_item_currency = fxt.to_currency
-            and fxt.conversion_date = si.paid_at::date
+        shield_invoices as si
+        left join conversion as fxt
+            on
+                si.invoice_item_currency = fxt.to_currency
+                and fxt.conversion_date = si.paid_at::date
 )
 
 select *

@@ -9,7 +9,23 @@
   )
 }}
 
-with base_contracts as (
+with
+
+peo_clients as (
+
+    select
+        id,
+        client_name,
+        activated_at,
+        deactivated_at,
+        is_active,
+        deel_entity_id
+    from {{ ref('stg_deel_peo__peo_clients') }}
+    qualify row_number() over (partition by deel_entity_id order by updated_at desc) = 1
+
+),
+
+base_contracts as (
     select
         peo_contracts.id as peo_contract_id,
         peo_contracts.deel_contract_id,
@@ -54,6 +70,7 @@ with base_contracts as (
         peo_contracts.activated_at,
         peo_contracts.deactivated_at,
         peo_contracts.is_active,
+        peo_contracts.prism_active_date,
         contract.country,
         contract.state,
         contract.contractor_profile_id as peo_employee_profile_id,
@@ -82,7 +99,7 @@ with base_contracts as (
             on contract.contractor_profile_id = emp_profile.profile_id
         left join {{ ref('base_team') }} as b_team
             on contract.team_id = b_team.team_id
-        left join {{ ref('stg_deel_peo__peo_clients') }} as peo_clients
+        left join peo_clients
             on peo_clients.deel_entity_id = contract.client_legal_entity_id
 ),
 
@@ -286,6 +303,21 @@ org_first_peo_contract_activity as (
     group by 1
 ),
 
+status_timestamps as (
+    select
+        contract_id,
+        min(case when status = 'onboarding' then status_updated_at end) as status_onboarding_at,
+        min(case when status = 'in_progress' then status_updated_at end) as status_in_progress_at,
+        min(case when status = 'waiting_for_employee_sign' then status_updated_at end) as status_waiting_for_employee_sign_at,
+        min(case when status = 'onboarded' then status_updated_at end) as status_onboarded_at,
+        min(case when status = 'under_review' then status_updated_at end) as status_under_review_at,
+        min(case when status = 'user_cancelled' then status_updated_at end) as status_user_cancelled_at,
+        min(case when status = 'waiting_for_contractor_sign' then status_updated_at end) as status_waiting_for_contractor_sign_at,
+        min(case when status = 'completed' then status_updated_at end) as status_completed_at
+    from {{ ref('int_contract_statuses_history') }}
+    group by 1
+),
+
 final as (
     select
 
@@ -408,6 +440,7 @@ final as (
         base_contracts.orig_hire_date,
         base_contracts.last_hire_date,
         base_contracts.i9_alien_registration_expiration_date,
+        base_contracts.prism_active_date,
 
         -- Timestamps
         base_contracts.created_at,
@@ -427,7 +460,16 @@ final as (
 
         i9sec2.i9section2_updated_at,
 
-        compliance_documents_agg.timestamp_all_mandatory_compliance_documents_submitted
+        compliance_documents_agg.timestamp_all_mandatory_compliance_documents_submitted,
+
+        st.status_onboarding_at,
+        st.status_in_progress_at,
+        st.status_waiting_for_employee_sign_at,
+        st.status_onboarded_at,
+        st.status_under_review_at,
+        st.status_user_cancelled_at,
+        st.status_waiting_for_contractor_sign_at,
+        st.status_completed_at
 
     -- Semi-structured data
 
@@ -460,6 +502,8 @@ final as (
             on base_contracts.deel_contract_id = ah.deel_contract_id
         left join org_first_peo_contract_activity as first_act
             on base_contracts.organization_id = first_act.organization_id
+        left join status_timestamps as st
+            on base_contracts.deel_contract_id = st.contract_id
 )
 
 select *

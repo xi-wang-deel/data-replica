@@ -1926,6 +1926,10 @@ Total recurring monthly allowance received in contract currency.
 Total non-recurring (one-off) allowance ever received in contract currency.
 {% enddocs %}
 
+{% docs dim_eor_contracts__allowance_descriptions %}
+Comma-separated descriptions of all fixed allowances of the contract
+{% enddocs %}
+
 {% docs dim_eor_contracts__is_probable_fake_quote %}
 Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate.
 {% enddocs %}
@@ -1944,4 +1948,56 @@ Timestamp when the contract's organization created its first EOR contract.
 
 {% docs dim_eor_contracts__is_org_first_eor_contract_created %}
 Flag indicating if the contract is its organization's first EOR contract created.
+{% enddocs %}
+
+{% docs dim_eor_contracts__contract_tags %}
+Tags existing at contract-level
+{% enddocs %}
+
+{% docs dim_eor_contracts__profile_tags %}
+Tags existing at the contract's profile-level
+{% enddocs %}
+
+{% docs dim_eor_contracts__organization_tags %}
+Tags existing at the contract's organization-level
+{% enddocs %}
+
+{% docs dim_eor_contracts__all_tags %}
+All tags existing at either contract-level, profile-level, or organization-level
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_additional_details_completed_at %}
+Timestamp when step_additional_details was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_bank_details_completed_at %}
+Timestamp when step_bank_details was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_compliance_docs_completed_at %}
+Timestamp when step_compliance_docs was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_deposit_completed_at %}
+Timestamp when step_deposit was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_sexual_harassment_training_completed_at %}
+Timestamp when step_sexual_harassment was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_sign_contract_completed_at %}
+Timestamp when step_sign_contract was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_sign_up_completed_at %}
+Timestamp when step_sign_up was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_signing_bonus_completed_at %}
+Timestamp when step_signing_bonus was completed.
+{% enddocs %}
+
+{% docs dim_eor_contracts__step_verify_your_identity_completed_at %}
+Timestamp when step_verify_your_identity was completed.
 {% enddocs %}

@@ -189,6 +189,17 @@ view: fact_hourly_report {
     sql: ${TABLE}."SERVICE_REPORT_ID" ;;
   }
 
+  dimension_group: eor_mid_month {
+    type: time
+    timeframes: [
+      time,
+      date,
+    ]
+    label: "Mid-month date"
+    sql: ${TABLE}.eor_mid_month ;;
+    description: "For employment countries in ('US', 'CA', 'MX', 'RU', 'PR', 'BY', 'UA'), the reviewed date converted to the contract timezone"
+  }
+
   ############################
   # CUSTOM DIMENSIONS
   ############################

@@ -3,27 +3,25 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.exceptions import AirflowException
+from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from fivetran_provider_async.operators import FivetranOperator
 
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
-from deel_custom_packages.operators.anonymization import AnonymizationOperator, AnonymizationTablesOperator
+from deel_custom_packages.operators.anonymization.anonymization import (
+    AnonymizationOperator,
+    AnonymizationTablesOperator
+)
 from deel_custom_packages.utils.airflow_utils import exe_cmd
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, upload_dbt_log_to_s3
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, upload_dbt_log_to_s3, download_latest_manifest
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import (
     check_snapshot_duplicates,
 )
 from dbt_dags.dbt_core_deel_databases.contract_data import insert_contract_data_changes
-from deel_custom_packages.utils.slack_utils import (
-    slack_alert,
-    slack_miss_sla,
-    send_slack,
-    send_task_failure_alert,
-    send_dbt_failure_alert,
-)
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.aws_utils import log_output
 
 
@@ -32,7 +30,7 @@ default_args = {
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime.datetime(2021, 8, 11),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 0,
     "retry_delay": datetime.timedelta(minutes=1),
     "sla": datetime.timedelta(minutes=120),
@@ -55,7 +53,7 @@ def build_dbt_models(**context):
         )
     msg = ":large_blue_circle: Found duplicated snapshots.\n"
     msg += "These are being deleetd and dbt will get built on the next run."
-    send_slack(msg, context)
+    slack.send_message(msg, context)
     dbt_log_path = os.environ["DBT_LOG_PATH"]
     upload_dbt_log_to_s3(dbt_log_path)
     Variable.set("delete_dups_query", delete_query)
@@ -73,11 +71,20 @@ dag = DAG(
     tags=["raw", "fivetran", "deel_platform"],
     default_args=default_args,
     description="Extract and load from deel databases",
-    sla_miss_callback=slack_miss_sla,
+    sla_miss_callback=slack.send_miss_sla,
     max_active_runs=1,
     catchup=False,
 )
 
+start_task = DummyOperator(task_id='start_task', dag=dag)
+end_task = DummyOperator(task_id='end_task', dag=dag, trigger_rule="one_success")
+
+download_manifest = PythonOperator(
+    dag=dag,
+    task_id="download_manifest",
+    provide_context=True,
+    python_callable=download_latest_manifest,
+)
 
 deel_trigger = FivetranOperator(
     task_id="deel_trigger",
@@ -85,7 +92,7 @@ deel_trigger = FivetranOperator(
     connector_id=CONNECTOR_ID,
     execution_timeout=datetime.timedelta(minutes=61),
     dag=dag,
-    on_failure_callback=send_task_failure_alert,
+    on_failure_callback=slack.send_task_failure_alert,
     deferrable=False,
 )
 
@@ -96,7 +103,7 @@ dbt_build = BranchPythonOperator(
     python_callable=build_dbt_models,
     execution_timeout=datetime.timedelta(minutes=150),
     provide_context=True,
-    on_failure_callback=send_dbt_failure_alert,
+    on_failure_callback=slack.send_dbt_failure_alert,
 )
 
 delete_dups = SnowflakeOperator(
@@ -124,5 +131,5 @@ anonymize_tables = AnonymizationOperator.partial(
     sla=None,
 ).expand(table=get_anon_tables.output)
 
-(deel_trigger >> dbt_build >> [contract_changes, delete_dups])
-deel_trigger >> get_anon_tables >> anonymize_tables
+start_task >> download_manifest >> deel_trigger >> dbt_build >> [contract_changes, delete_dups] >> end_task
+start_task >> deel_trigger >> get_anon_tables >> anonymize_tables >> end_task

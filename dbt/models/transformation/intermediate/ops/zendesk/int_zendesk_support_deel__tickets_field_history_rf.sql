@@ -17,24 +17,27 @@ with ticket_field_history as (
         iff(field_name = 'group_id', field_value, null) as group_name,
         iff(field_name = 'assignee_id', field_value, null) as assignee_name,
         last_value(group_id ignore nulls)
-            over (partition by ticket_id order by field_updated_at, group_id rows between unbounded preceding and current row)
+            over (partition by ticket_id order by field_updated_at asc, group_id asc rows between unbounded preceding and current row)
             as assigned_group_id,
         last_value(assignee_id ignore nulls)
-            over (partition by ticket_id order by field_updated_at, assignee_id rows between unbounded preceding and current row)
+            over (partition by ticket_id order by field_updated_at asc, assignee_id asc rows between unbounded preceding and current row)
             as assigned_user_id,
         last_value(group_name ignore nulls)
-            over (partition by ticket_id order by field_updated_at, group_id rows between unbounded preceding and current row)
+            over (partition by ticket_id order by field_updated_at asc, group_id asc rows between unbounded preceding and current row)
             as assigned_group_name,
         last_value(assignee_name ignore nulls)
-            over (partition by ticket_id order by field_updated_at, assignee_id rows between unbounded preceding and current row)
+            over (partition by ticket_id order by field_updated_at asc, assignee_id asc rows between unbounded preceding and current row)
             as assigned_user_name,
         last_value(status ignore nulls)
-            over (partition by ticket_id order by field_updated_at, status rows between unbounded preceding and current row)
+            over (partition by ticket_id order by field_updated_at asc, status asc rows between unbounded preceding and current row)
             as ticket_status,
+        lead(field_updated_at)
+            over (partition by ticket_id, field_name order by field_updated_at asc) as field_value_valid_to,
         rank() over (partition by ticket_id, field_name order by field_updated_at asc) as field_sequence_order_asc,
         rank() over (partition by ticket_id, field_name order by field_updated_at desc) as field_sequence_order_desc,
-        iff(field_sequence_order_asc = 1, true, false) as is_field_first_activity,
-        iff(field_sequence_order_desc = 1, true, false) as is_field_last_activity
+        row_number()
+            over (partition by ticket_id, date_trunc('day', field_updated_at) order by field_updated_at desc, tickets_field_history_unique_id asc)
+            as daily_activity_order_desc
     from {{ ref('base_zendesk_support_deel__tickets_field_history') }}
 ),
 
@@ -66,10 +69,12 @@ final as (
         ticket_field_history.field_sequence_order_desc,
 
         ticket_field_history.field_updated_at,
+        ticket_field_history.field_value_valid_to,
 
         ticket_field_history.is_update_active,
-        ticket_field_history.is_field_first_activity,
-        ticket_field_history.is_field_last_activity
+        iff(ticket_field_history.field_sequence_order_asc = 1, true, false) as is_field_first_activity,
+        iff(ticket_field_history.field_sequence_order_desc = 1, true, false) as is_field_last_activity,
+        iff(ticket_field_history.daily_activity_order_desc = 1, true, false) as is_last_activity_of_day
 
     from
         ticket_field_history

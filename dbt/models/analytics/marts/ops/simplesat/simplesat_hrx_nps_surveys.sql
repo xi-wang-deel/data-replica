@@ -45,6 +45,10 @@ jira_nps_promoters_to_filter_out as (
     select
         opsf_simplesat_survey_id,
         opsf_nps_user_turned_promoter,
+        iff(
+            coalesce(opsf_nps_first_call_result, opsf_nps_first_email_result, opsf_nps_second_call_result)
+            is not null, true, false
+        ) as was_nps_customer_contacted,
         opsf_customer_email,
         floor(opsf_nps_score) as opsf_nps_score,
         issue_key,
@@ -103,6 +107,7 @@ final as (
         n.issue_key,
         n.is_opsf_nps_ai_response_related_to_phone_support,
         n.opsf_nps_user_turned_promoter,
+        n.was_nps_customer_contacted,
 
         -- Dates
 
