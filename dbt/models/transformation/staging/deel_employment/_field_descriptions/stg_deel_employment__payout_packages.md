@@ -35,8 +35,7 @@ Contract currency
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__is_ocp %}
-"Custom boolean field. True if name has "OCP" substring.
-"
+Custom boolean field. True if name has "OCP" substring
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__legal_entity_name %}
@@ -60,7 +59,7 @@ Payout package type
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__created_at %}
-"When payout package is created"
+When payout package is created
 {% enddocs %}
 
 {% docs stg_deel_employment__payout_packages__due_date %}
