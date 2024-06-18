@@ -47,6 +47,8 @@ with final as (
         contracts.msa_document_id,
 
         -- Contract Core Info
+        -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
+        -- These fields are related to the contract itself
         contracts.contract_type,
         contracts.contract_type_group,
         contracts.contract_type_main,
@@ -80,6 +82,7 @@ with final as (
         contracts.is_usp_embedded_contract,
 
         -- Contract Main Milestones
+        -- This group is for main milestone points of a contract within its whole lifecycle.
         contracts.created_at,
         contracts.created_date_category,
         contracts.first_sign,
@@ -96,6 +99,7 @@ with final as (
         contracts.updated_at,
 
         -- Contract IC specific info
+        -- Fields related to the contract itself and specific to IC contracts
         contracts.ic_is_main_income,
         contracts.ic_special_clause,
         contracts.ic_attachment,
@@ -109,6 +113,7 @@ with final as (
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
 
         -- Contract EOR specific info
+        -- Fields related to the contract itself and specific to EOR contracts
         contracts.eor_employee_contract_admin_dash_link,
         contracts.eor_country_specific_check_items_done,
         contracts.eor_signature_on_sow,
@@ -123,6 +128,7 @@ with final as (
         contracts.eor_employee_additional_information_reviewed_at,
 
         -- Contract Addons/Features
+        -- Fields related addons or features that are in contract level and can be added to contract.
         contracts.is_shielded,
         contracts.is_premium,
         contracts.has_background_check,
@@ -136,6 +142,7 @@ with final as (
         contracts.has_wework_active,
 
         -- Employment Terms
+        -- Fields related to compensation data of the contract.
         contracts.compensation_currency,
         contracts.compensation_scale,
         contracts.compensation_rate,
@@ -146,6 +153,7 @@ with final as (
         contracts.employment_term_effective_date,
 
         -- Payments and Invoices
+        -- Fields for payments and invoices that the contract have.
         contracts.payment_cycle_scale,
         contracts.payment_cycle_status,
         contracts.paid_work_last_complete_month_amount_usd,
@@ -161,7 +169,8 @@ with final as (
         contracts.is_salary_insight_match,
         contracts.confidence,
 
-        -- Worker Fields (Workers of all contract types)
+        -- Worker Fields
+        -- Fields related to the information about the worker profile of the contract.
         contracts.worker_profile_type,
         contracts.worker_name,
         contracts.worker_first_name,
@@ -191,6 +200,7 @@ with final as (
         contracts.worker_last_login_at,
 
         -- Client fields
+        -- Fields related to the information about the client profile of the contract.
         contracts.client_profile_type,
         contracts.client_name,
         contracts.client_email,
@@ -212,7 +222,8 @@ with final as (
         contracts.client_email_onboarded_at,
         contracts.client_last_login_at,
 
-        -- Organization info
+        -- Organizations
+        -- Fields related to the organization that the contract is arranged with.
         contracts.company_name,
         contracts.legal_company_name_clean,
         contracts.company_size_segment,
@@ -230,6 +241,7 @@ with final as (
         contracts.time_from_client_entity_to_contract_creation_days,
 
         -- Salesforce Fields
+        -- Fields that are coming from salesforce and related to the contract.
         contracts.account_name,
         contracts.account_csm_segment,
         contracts.cs_customer_tier,
@@ -246,6 +258,8 @@ with final as (
         contracts.csm_sub_department,
 
         -- Terminations
+        -- Fields related to the termination flow of the contract.
+        -- Termination flow is initiated when there is going to be a termination. This are not set from the beginning of contract creation flow.
         contracts.termination_reason,
         contracts.termination_type,
         contracts.termination_description,
@@ -268,6 +282,8 @@ with final as (
         contracts.hris_termination_client_confirmed_at,
 
         -- MSA Data
+        -- Fields related to msa agreement of the contract.
+        -- shield_msa for shielded ic, gp_client_agreement for gp, eor_msa for eor and peo_csa for peo contracts.
         contracts.msa_type,
         contracts.msa_admin_dash_link,
         contracts.msa_effective_date,
@@ -277,6 +293,7 @@ with final as (
         contracts.msa_updated_at,
 
         -- CDD Screenings
+        -- Fields that are related to the cdd screening of the contract
         contracts.cdd1_status,
         contracts.cdd1_screening_number_per_organization,
         contracts.cdd1_date_of_screening,
@@ -287,12 +304,15 @@ with final as (
         contracts.cdd2_updated_at,
 
         -- Contract Revenue
+        -- Fields for revenue gerneated by the contract
         contracts.unique_months_generating_revenue,
         contracts.avg_monthly_revenue,
         contracts.total_revenue,
         contracts.first_revenue_date,
 
         -- Contract Movements
+        -- These fields are only filled if there is a following contract started after the original
+        -- contract for the same hris_profile_id
         movements.contract_id_next,
         movements.contract_type_group_next,
         movements.contract_type_main_next,

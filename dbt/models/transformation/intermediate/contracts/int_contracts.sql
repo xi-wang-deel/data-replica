@@ -397,6 +397,8 @@ final as (
         msa.msa_document_id,
 
         -- Contract Core Info
+        -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
+        -- These fields are related to the contract itself
         contracts.contract_type,
         contracts.contract_type_group,
         contracts.contract_type_main,
@@ -432,6 +434,7 @@ final as (
             as is_usp_embedded_contract,
 
         -- Contract Main Milestones
+        -- This group is for main milestone points of a contract within its whole lifecycle.
         contracts.created_at,
         case
             when datediff('day', contracts.created_at, current_date()) > 30 then ' 30 days +'
@@ -454,6 +457,7 @@ final as (
         contracts.updated_at,
 
         -- Contract IC specific info
+        -- Fields related to the contract itself and specific to IC contracts
         iff(contracts.contract_type_main = 'ic', contracts.is_main_income, null) as ic_is_main_income,
         contracts.special_clause as ic_special_clause,
         contracts.attachment as ic_attachment,
@@ -472,6 +476,7 @@ final as (
 
 
         -- Contract EOR specific info
+        -- Fields related to the contract itself and specific to EOR contracts
         contracts.eor_employee_contract_admin_dash_link,
         iff(contracts.contract_type in ('eor', 'employee'), contracts.country_specific_check_items_done, null)
             as eor_country_specific_check_items_done,
@@ -484,8 +489,8 @@ final as (
         eor_pay_dates.eor_expected_pay_date,
         contracts.additional_information_reviewed_at as eor_employee_additional_information_reviewed_at,
 
-
         -- Contract Addons/Features
+        -- Fields related addons or features that are in contract level and can be added to contract.
         shield_contracts.contract_id is not null as is_shielded,
         premium_contracts.contract_id is not null as is_premium,
         has_background_check.contract_oid is not null as has_background_check,
@@ -500,8 +505,8 @@ final as (
             as has_travel_insurance_active,
         iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'we_work', true, false)) as has_wework_active,
 
-
         -- Employment Terms
+        -- Fields related to compensation data of the contract.
         coalesce(et.compensation_currency, contracts.currency) as compensation_currency, ----coalesce for missing contracts in employment_terms
         et.compensation_scale,
         case
@@ -524,6 +529,7 @@ final as (
         et.employment_term_effective_date,
 
         -- Payments and Invoices
+        -- Fields for payments and invoices that the contract have.
         coalesce(et.payment_cycle_scale, work_statments.cycle_scale) as payment_cycle_scale, --coalesce for missing contracts in employment_terms
         contract_payments.payment_cycle_status,
         contract_payments.paid_work_last_complete_month_amount_usd,
@@ -542,7 +548,8 @@ final as (
         end as is_salary_insight_match,
         salary_insights.confidence,
 
-        -- Worker Fields (Workers of all contract types)
+        -- Worker Fields
+        -- Fields related to the information about the worker profile of the contract.
         worker_profiles.worker_profile_type as worker_profile_type,
         worker_profiles.name as worker_name,
         worker_profiles.first_name as worker_first_name,
@@ -572,6 +579,7 @@ final as (
         worker_profiles.last_login as worker_last_login_at,
 
         -- Client fields
+        -- Fields related to the information about the client profile of the contract.
         client_profiles.profile_type as client_profile_type,
         client_profiles.name as client_name,
         client_profiles.email as client_email,
@@ -593,7 +601,8 @@ final as (
         client_profiles.email_onboarded_at as client_email_onboarded_at,
         client_profiles.last_login as client_last_login_at,
 
-        -- Organization info
+        -- Organizations
+        -- Fields related to the organization that the contract is arranged with.
         org.name as company_name,
         org.legal_company_name_clean,
         org.company_size_segment,
@@ -611,6 +620,7 @@ final as (
         datediff('day', le.created_at, contracts.created_at) as time_from_client_entity_to_contract_creation_days,
 
         -- Salesforce Fields
+        -- Fields that are coming from salesforce and related to the contract.
         org.account_name,
         org.account_csm_segment,
         org.cs_customer_tier,
@@ -627,6 +637,8 @@ final as (
         csm_user.sub_department as csm_sub_department,
 
         -- Terminations
+        -- Fields related to the termination flow of the contract.
+        -- Termination flow is initiated when there is going to be a termination. This are not set from the beginning of contract creation flow.
         ct.termination_reason,
         ct.termination_type,
         ct.termination_description,
@@ -649,6 +661,8 @@ final as (
         ct.hris_termination_client_confirmed_at,
 
         -- MSA Data
+        -- Fields related to msa agreement of the contract.
+        -- shield_msa for shielded ic, gp_client_agreement for gp, eor_msa for eor and peo_csa for peo contracts.
         msa.msa_type,
         msa.msa_admin_dash_link,
         msa.msa_effective_date,
@@ -657,7 +671,8 @@ final as (
         msa.msa_created_at,
         msa.msa_updated_at,
 
-        -- Cdd Screenings
+        -- CDD Screenings
+        -- Fields that are related to the cdd screening of the contract
         cdd1.cdd1_status,
         cdd1.cdd1_screening_number_per_organization,
         cdd1.cdd1_date_of_screening,
@@ -668,6 +683,7 @@ final as (
         cdd2.cdd2_updated_at,
 
         -- Contract Revenue
+        -- Fields for revenue gerneated by the contract
         cr.unique_months_generating_revenue,
         cr.avg_monthly_revenue,
         cr.total_revenue,
