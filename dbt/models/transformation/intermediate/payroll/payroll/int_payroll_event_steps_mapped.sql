@@ -35,7 +35,7 @@ payroll_uploaded as (
         min(created_at) as first_payroll_prm_uploaded_at,
         max(created_at) as last_payroll_prm_uploaded_at
     from payroll_event_steps
-    where action = 'PUBLISH'
+    where action in ('PUBLISH', 'PREPARE_PAYROLL')
     group by 1
 ),
 
