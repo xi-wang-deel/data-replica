@@ -31,3 +31,11 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__credit_control_reason") }}
 
+      - name: first_proactive_call_assignee_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__first_proactive_call_assignee_id") }}
+
+      - name: first_proactive_call_assignee_name
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__first_proactive_call_assignee_name") }}
+

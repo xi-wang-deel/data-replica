@@ -138,7 +138,7 @@ first_solved_after_escalated_to_l2_support as (
     group by 1, 2
 ),
 
-first_escalated_assignee as (
+first_escalated_assignee as ( --CTE to retrieve the assignee name and ID at the time of the first escalation
     select
         escalation.ticket_id,
         escalation.is_tagged_cx_escalated_to_external_teams_min_at,
@@ -158,6 +158,28 @@ first_escalated_assignee as (
     -- without this clause, we'd have multiple rows where the assignee changes before escalation
     qualify
         row_number() over (partition by escalation.ticket_id order by escalation_assignee.field_updated_at desc) = 1
+),
+
+first_proactive_call_assignee as ( --CTE to retrieve the assignee name and ID at the time of the first proactive call incident
+    select
+        proactive_call.ticket_id,
+        proactive_call.is_tagged_proactive_call_incident_min_at,
+        proactive_call_assignee.field_value_raw::string as first_proactive_call_assignee_id,
+        proactive_call_assignee.field_value as first_proactive_call_assignee_name
+    from
+        mapped_tagged_events as proactive_call
+
+        left join zd_tickets_field_history as proactive_call_assignee
+            on
+                proactive_call.ticket_id = proactive_call_assignee.ticket_id
+                and proactive_call.is_tagged_cx_escalated_to_external_teams_min_at >= proactive_call_assignee.field_updated_at
+    where
+        proactive_call_assignee.field_name = 'assignee_id'
+        and proactive_call.is_tagged_proactive_call_incident = true
+    -- qualify clause to get the latest assignee just before the tag for proactive call was added
+    -- without this clause, we'd have multiple rows where the assignee changes before this point
+    qualify
+        row_number() over (partition by proactive_call.ticket_id order by proactive_call_assignee.field_updated_at desc) = 1
 ),
 
 final as (
@@ -207,6 +229,7 @@ final as (
         active_features.agent_assigned_atm_incident_raised_user_id,
         t.ticket_form_id,
         escalated_assignee.first_escalation_assignee_id,
+        proactive_call_assignee.first_proactive_call_assignee_id,
 
         t.type,
         t.url,
@@ -290,6 +313,7 @@ final as (
         t.vensure_issue_urgency,
         t.manual_long_process_category,
         t.credit_control_reason,
+        proactive_call_assignee.first_proactive_call_assignee_name,
 
         active_features.deel_advance_decision,
         active_features.poa_decision,
@@ -301,7 +325,6 @@ final as (
         t.sf_team_size,
         t.zd_profile_type,
         t.admin_tag,
-
 
         substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
         substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
@@ -483,6 +506,7 @@ final as (
         tg.is_tagged_cx_dsat_followup_created,
         tg.is_tagged_phone_support_dsat_ticket,
         tg.is_tagged_dsat,
+        tg.is_tagged_proactive_call_incident,
 
         {{ dbt_greatest(['tg.is_tagged_norah_pod_max_at', 'tg.is_tagged_client_pod_max_at', 'tg.is_tagged_country_pod_max_at',
                         'tg.is_tagged_core_pod_max_at', 'tg.is_tagged_reviews_pod_max_at']) }} as pod_max_tagged_at,--noqa
@@ -564,6 +588,7 @@ final as (
         tg.is_tagged__1_zd_incident_min_at as tag_l1_incident_at,
         tg.is_tagged__1_zd_incident_reviewed_at_min_at as tag_l1_incident_reviewed_at,
         tg.csat_score_min_at as tag_agent_csat_at,
+        tg.is_tagged_proactive_call_incident_min_at as tag_proactive_call_incident_at,
 
         gp.first_group_ever,
         gp.second_group_ever,
@@ -597,6 +622,8 @@ final as (
             on t.ticket_id = l2_count.ticket_id
         left join first_escalated_assignee as escalated_assignee
             on t.ticket_id = escalated_assignee.ticket_id
+        left join first_proactive_call_assignee as proactive_call_assignee
+            on t.ticket_id = proactive_call_assignee.ticket_id
 )
 
 select *

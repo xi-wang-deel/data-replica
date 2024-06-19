@@ -263,4 +263,15 @@ models:
       - name: number_of_agent_comments
         description: |
           {{ doc("zendesk_support_deel__tickets__number_of_agent_comments") }}
-      
+
+      - name: first_proactive_call_incident_at
+        description: |
+          {{ doc("zendesk_support_deel__tickets__proactive_call_incident_at") }}
+
+      - name: first_proactive_call_assignee_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__first_proactive_call_assignee_id") }}
+
+      - name: first_proactive_call_assignee_name
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__first_proactive_call_assignee_name") }}

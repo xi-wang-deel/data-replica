@@ -241,6 +241,8 @@ select
     t.quote_contract_id,
     t.internal_request_original_ticket_id,
     t.csat_owner_agent_id,
+    t.first_escalation_assignee_id,
+    t.first_proactive_call_assignee_id,
     ffr.fintech_frt_user_id,
     rpt.requester_previous_ticket_id,
 
@@ -318,6 +320,7 @@ select
     t.manual_long_process_category,
     t.credit_control_reason,
 
+    t.first_proactive_call_assignee_name,
     feedback_agent.name as agent_filling_ticket_name,
     feedback_agent.support_team_lead as agent_filling_ticket_team,
     feedback_agent.pod_affiliation as agent_filling_ticket_pod,
@@ -532,6 +535,7 @@ select
     t.has_l1_voice_mail_tag,
     t.has_scheduled_call_tag,
     t.has_cx_transfer_to_another_pod_tag,
+    t.is_tagged_proactive_call_incident as has_proactive_call_incident,
     rpt.requester_previous_ticket_has_autoclosed_tag,
     iff(sc.ticket_id is not null, true, false) as is_call_successful,
     iff(side_ticket.form_name = 'Support Internal requests', true, false) as was_internal_help_requested_on_this_ticket,
@@ -570,6 +574,7 @@ select
     t.tag_escalated_to_phone_support_at,
     t.tag_l1_incident_at,
     t.tag_l1_incident_reviewed_at,
+    t.tag_proactive_call_incident_at as proactive_call_incident_at,
     rpt.requester_previous_ticket_created_at,
     t.first_escalated_at,
     comments_aggregated.last_agent_comment_created_at,
@@ -587,7 +592,6 @@ select
     ame.periodic_update_time_breached_at,
     after_breach.first_status_update_after_breach_at,
     after_breach.first_comment_after_breach_at,
-
 
     -- Semi-structured data
     comments_aggregated.agent_comments_list,
