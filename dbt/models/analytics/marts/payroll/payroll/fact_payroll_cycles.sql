@@ -225,6 +225,7 @@ final as (
 
         -- Strings
         pe.payroll_cycle_reference,
+        pe.payroll_payment_method,
         pe.cycle_state,
         pe.cycle_action_state,
         pe.cycle_type,

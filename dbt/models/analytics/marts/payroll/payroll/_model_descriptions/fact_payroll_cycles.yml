@@ -378,3 +378,7 @@ models:
       - name: last_payroll_rejected_at
         description: |
           {{ doc("fact_payroll_cycles__last_payroll_rejected_at") }} 
+
+      - name: payroll_payment_method
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_payment_method") }}

@@ -353,17 +353,21 @@ It can be reverted
 {% enddocs %}
 
 {% docs fact_payroll_cycles__first_payroll_reverted_at %}
-First reverted action in the payroll cycle. Any step can be reverted, including after the cycle is marked as complete
+First date on which the reverted action was triggered in the payroll cycle. Any step can be reverted, including after the cycle is marked as complete
 {% enddocs %}
 
 {% docs fact_payroll_cycles__last_payroll_reverted_at %}
-Last reverted action in the payroll cycle. Any step can be reverted, including after the cycle is marked as complete
+Last date on which the reverted action was triggered in the payroll cycle. Any step can be reverted, including after the cycle is marked as complete
 {% enddocs %}
 
 {% docs fact_payroll_cycles__first_payroll_rejected_at %}
-First document rejection in the payroll cycle
+First date on which the client rejects the published payroll documents in the payroll cycle
 {% enddocs %}
 
 {% docs fact_payroll_cycles__last_payroll_rejected_at %}
-Last document rejection in the payroll cycle
+Last date on which the client rejects the published payroll documents in the payroll cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__payroll_payment_method %}
+Indicates whether the payroll cycle will be paid by DEEL or by the customer (SELF)
 {% enddocs %}
