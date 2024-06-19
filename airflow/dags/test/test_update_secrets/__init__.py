@@ -5,7 +5,10 @@ from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 import json
+import nltk
+from nltk.corpus import wordnet
 import random
+nltk.download('wordnet')
 
 default_args = {
     "owner": "Martin",
@@ -37,14 +40,15 @@ def main():
         if table_salt:
             return table_salt
         else:
-            verbs = [
-                "run", "jump", "swim", "write", "read", "sing", "dance", "eat", "drink", "sleep",
-                "talk", "walk", "play", "watch", "listen", "drive", "cook", "study", "work", "travel"
-            ]
-
-            # Generate 3 random verbs
-            random_verbs = random.sample(verbs, 3)
-            all_table_salts_dict[table_name.upper()] = "-".join(random_verbs)
+            verbs = []
+            while len(verbs) < 3:
+                synsets = list(wordnet.all_synsets('v'))
+                random_synset = random.choice(synsets)
+                lemma = random_synset.lemmas()[0]
+                verb = lemma.name().replace('_', ' ')
+                if verb not in verbs:
+                    verbs.append(verb)
+            all_table_salts_dict[table_name.upper()] = "-".join(verbs)
             Secrets.create_or_update_secret(secret_id=secret_id, new_value=all_table_salts_dict)
 
     get_table_salt()
