@@ -231,3 +231,11 @@ May not be the exact timestamp when status entered this state.
 Snapshot timestamp when contract status was first recorded as "completed_at".
 May not be the exact timestamp when status entered this state.
 {% enddocs %}
+
+{% docs int_peo_contracts__client_legal_entity_created_at %}
+Creation timestamp of the PEO client's legal entity
+{% enddocs %}
+
+{% docs int_peo_contracts__client_salesforce_opportunity_close_date %}
+Date when the salesforce opportunity corresponding to the PEO client was closed
+{% enddocs %}
