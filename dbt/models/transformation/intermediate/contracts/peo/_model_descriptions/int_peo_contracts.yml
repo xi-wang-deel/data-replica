@@ -485,5 +485,13 @@ models:
       - name: status_completed_at
         description: |
           {{ doc("int_peo_contracts__status_completed_at") }}
+
+      - name: client_legal_entity_created_at
+        description: |
+          {{ doc("int_peo_contracts__client_legal_entity_created_at") }}
+
+      - name: client_salesforce_opportunity_close_date
+        description: |
+          {{ doc("int_peo_contracts__client_salesforce_opportunity_close_date") }}
           
       
