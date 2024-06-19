@@ -1100,7 +1100,7 @@ view: peo_contracts {
     description: "Date of the desire end contract"
     sql: ${TABLE}.termination_desired_contract_end_date ;;
   }
-  
+
   dimension: previous_address {
     type: string
     group_label: "Employee details"
@@ -1151,6 +1151,30 @@ view: peo_contracts {
     group_label: "Termination Updated at"
     description: "Timestamp when PEO Termination was updated"
     sql: ${TABLE}.termination_updated_at ;;
+  }
+
+  dimension_group: client_legal_entity_created {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Creation timestamp of the PEO client's legal entity"
+    sql: ${TABLE}.client_legal_entity_created_at ;;
+  }
+
+  dimension_group: client_salesforce_opportunity_close {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Date when the salesforce opportunity corresponding to the PEO client was closed"
+    sql: ${TABLE}.client_salesforce_opportunity_close_date ;;
   }
 #}
 
