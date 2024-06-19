@@ -1,7 +1,12 @@
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timedelta
-from deel_custom_packages.utils.snowflake_utils import create_table, execute_query, snowflake_connection
-from jinja2 import Template
+from deel_custom_packages.operators.anonymization.queries import AnonQueries
+from deel_custom_packages.utils.snowflake_utils import (
+    create_table,
+    execute_query,
+    snowflake_connection,
+    get_table_column_names,
+)
 from snowflake.connector.pandas_tools import write_pandas
 from typing import Dict
 import hashlib
@@ -15,7 +20,7 @@ WAREHOUSE = "DEV"
 RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 ANALYTICS_DB = os.getenv("SNOWFLAKE_ANALYTICS_DB", "ANALYTICS")
 ANALYTICS_DB_ROLE = os.getenv("SNOWFLAKE_ANALYTICS_DB_ROLE", "TRANSFORMER")
-ANALYTICS_WAREHOUSE = os.getenv("SNOWFLAKE_ANALYTICS_WAREHOUSE", "AIRFLOW")
+ANALYTICS_WAREHOUSE = os.getenv("SNOWFLAKE_ANALYTICS_WAREHOUSE", "DEV")
 
 
 class AnonymizationTablesOperator(BaseOperator):
@@ -49,129 +54,14 @@ class AnonymizationTablesOperator(BaseOperator):
         """
         When called, it executes all the methods in the class
         """
-        # policies = self._get_anon_policies()
-        # tagged_tables = self._get_tagged_tables(policies)
 
         return self._get_anon_tables_to_refresh()
-
-    def _get_anon_policies(self) -> list[Dict]:
-        """
-        Get all the tables that at least one policy set.
-        """
-        logging.info("getting all the ANON_POLICY tags that exist")
-        anon_policies_query = """
-        select
-            tag_name as policy_name,
-            tag_database as policy_database,
-            tag_schema as policy_schema,
-            allowed_values
-        from snowflake.account_usage.tags
-        where
-            deleted is null
-            and tag_name = 'ANON_POLICY'
-        """
-        all_anon_policies = execute_query(anon_policies_query, returns_results=True, warehouse=WAREHOUSE)
-        logging.info("Successfuly fetched ANON_POLICY tags")
-
-        return all_anon_policies
-
-    def _get_tagged_tables(self, anon_policies: list[Dict]) -> list[Dict]:
-        """
-        Given a list of dicts of anon policies, get the tables tagged.
-        """
-        logging.info("Getting all tables tagged with ANON_POLICY")
-        tagged_tables = []
-        for policy in anon_policies:
-            tagged_cols_query = f"""
-            select
-                object_database as table_database,
-                object_schema as schema_name,
-                object_name as table_name,
-                array_agg(object_construct(column_name, tag_value)) as column_policies
-            from table(
-                snowflake.account_usage.tag_references_with_lineage(
-                    '{policy["POLICY_DATABASE"]}.{policy["POLICY_SCHEMA"]}.{policy["POLICY_NAME"]}'
-                )
-            )
-            where true
-            and upper(object_name) not like '%_MAPPING'
-            and upper(object_name) not like '%_ANON'
-            and object_name not like 'JIRA_USERS_TEMP%'
-            group by 1,2,3
-            """
-            tagged_cols_query  # added to pass lit
-            # tagged_columns = execute_query(tagged_cols_query, returns_results=True, warehouse=WAREHOUSE)
-            # tagged_tables.extend(tagged_columns)
-        logging.info("Successfully fetched all tables with ANON_POLICY")
-
-        return tagged_tables
 
     def _get_anon_tables_to_refresh(self):
         """
         get all tables synced by fivetran and have an anon policy. Also return the list of PKs on the table
         """
-        qry = f"""
-        with table_pks as (
-            select
-                upper(schema_.connector_id) as connector_id,
-                upper(schema_.name_in_destination) as schema_name,
-                upper(table_.name_in_source) as table_name,
-                array_agg(upper(column_.name_in_source)) as primary_keys,
-            from raw.data_observability.fivetran_schemas schema_
-            join raw.data_observability.fivetran_tables table_ on schema_.id = table_.parent_id
-            join raw.data_observability.fivetran_columns column_ on table_.id = column_.parent_id
-            where true
-            and column_.is_primary_key::boolean = TRUE
-            and schema_.connector_id = '{self.fivetran_connector}'
-            group by all
-        ),
-        sync_start as (
-            select
-                max(sync_start) last_sync_start
-            from raw.fivetran_log_fivetran_platform.fivetran_platform__audit_table
-            where true
-            and connector_id = '{self.fivetran_connector}'
-        ),
-        last_refresh as (
-            select
-                upper(connector_id) AS connector_id,
-                case
-                    when schema_name = 'deel' then 'PUBLIC'
-                    else upper(schema_name)
-                end as schema_name,
-                upper(trim(table_name, '"')) table_name,
-                max(sync_start) as sync_start
-            from raw.fivetran_log_fivetran_platform.fivetran_platform__audit_table
-            join sync_start
-            where true
-            and connector_id = '{self.fivetran_connector}'
-            and sync_start::date = last_sync_start::date
-            group by all
-        )
-        ,anon_policy as (
-            select
-                object_database as table_database,
-                object_schema as schema_name,
-                object_name as table_name,
-                array_agg(object_construct(column_name, tag_value)) as column_policies
-            from table(
-                snowflake.account_usage.tag_references_with_lineage(
-                    '{RAW_DB}.PUBLIC.ANON_POLICY'
-                )
-            )
-            where true
-            and upper(object_name) not like '%_MAPPING'
-            and upper(object_name) not like '%_ANON'
-            group by 1,2,3
-        )
-        ,base as (
-            select *
-            from last_refresh
-            join table_pks using(connector_id, schema_name, table_name)
-            join anon_policy using(schema_name, table_name)
-        )
-        select * from base
-        """
+        qry = AnonQueries.anon_tables_to_refresh(fivetran_connector=self.fivetran_connector, raw_db=RAW_DB)
         return execute_query(query=qry, returns_results=True, warehouse=WAREHOUSE)
 
 
@@ -203,13 +93,13 @@ class AnonymizationOperator(BaseOperator):
             policy = list(col.values())[0]
             if policy in ("pii", "uii"):
                 self.cols_with_policy_rid.append(f"{column_name}_RID")
-        # TODO use get_table_column_names function
-        self.table_query = execute_query(
-            f"select * from {self.full_table_name} limit 1",
-            returns_results=True,
-            warehouse=WAREHOUSE,
+        self.table_col_names = list(
+            get_table_column_names(
+                database=RAW_DB,
+                schema_name=self.schema_name,
+                table_name=self.table_name,
+            )
         )
-        self.table_col_names = list(self.table_query[0].keys())
         self.mapping_audit_cols = ["_mapping_created_at", "retention_valid_from", "retention_valid_to"]
         self.mapping_table_col_names = self.table_col_names + self.cols_with_policy_rid + self.mapping_audit_cols
         self.anon_table_col_names = self.table_col_names + self.cols_with_policy_rid
@@ -247,8 +137,16 @@ class AnonymizationOperator(BaseOperator):
             "retention_valid_from": "DATE",
             "retention_valid_to": "DATE",
         }
-        extended_dict = {col: "VARCHAR" for col in self.cols_with_policy_rid}
+        # get new columns that have been added to the main table after the mapping table was created
+        new_mapping_cols = get_table_column_names(
+            database=RAW_DB,
+            schema_name=self.schema_name,
+            table_name=f"{self.table_name}_mapping",
+        )
+        new_cols = list(set(self.table_col_names) - new_mapping_cols)
+        extended_dict = {col: "VARCHAR" for col in self.cols_with_policy_rid + new_cols}
         mapping_cols.update(extended_dict)
+        logging.info(mapping_cols)
         for col, data_type in mapping_cols.items():
             queries.append(f"alter table {self.table_mapping} add column if not exists {col} {data_type}")
 
@@ -269,19 +167,13 @@ class AnonymizationOperator(BaseOperator):
 
         logging.info(f"create mapping table for {self.full_table_name}")
         # execute_query(f"create table if not exists {table_mapping_temp} like {table_mapping}")
-        data_query = f"""
-            select
-                {", ".join([col for col in self.primary_keys + self.cols_with_policy])}
-            from {self.full_table_name}
-            where
-                _fivetran_synced::date <= '{ds}'::date
-                and _fivetran_synced > (
-                    select
-                        coalesce(max(_fivetran_synced), '1970-01-01'::date)
-                        from {self.table_mapping}
-                        where retention_valid_from = '{ds}'::date
-                    )
-            """
+        pii_and_pk_columns_template = AnonQueries.pii_and_pk_columns()
+        data_query = pii_and_pk_columns_template.render(
+            combined_columns=self.primary_keys+self.cols_with_policy,
+            full_table_name=self.full_table_name,
+            table_mapping=self.table_mapping,
+            ds=ds
+        )
 
         data = pd.DataFrame(execute_query(data_query, returns_results=True, warehouse=WAREHOUSE))
         logging.info(f"the length of the df is {len(data)}")
@@ -424,7 +316,15 @@ class AnonymizationOperator(BaseOperator):
         logging.info(f"creating anon table for {self.full_table_name.lower()}")
         queries.append(f"create table if not exists {self.table_anon} like {self.full_table_name}")
 
-        for col in self.cols_with_policy_rid:
+        # get new columns that have been added to the main table after the _anon table was created
+        anon_cols = get_table_column_names(
+            database=RAW_DB,
+            schema_name=self.schema_name,
+            table_name=f"{self.table_name}_anon",
+        )
+        new_cols = list(set(self.table_col_names) - anon_cols)
+
+        for col in self.cols_with_policy_rid + new_cols:
             queries.append(f"alter table {self.table_anon}  add column if not exists {col} VARCHAR")
         if drop_pii:
             logging.info(f"creating anon table for {self.full_table_name.lower()} - dropiing pii columns")
@@ -467,94 +367,21 @@ class AnonymizationOperator(BaseOperator):
             - the `_fivetran_synced` for every row in the main table is the same in the anon table.
             - the main table and the anon table has the same number of rows.
         """
-        test_queries = {}
-        test_queries["duplicates"] = (
-            f"""
-                select
-                    (count(1) - count(distinct {" || ".join([col for col in self.primary_keys])})) = 0
-                from {self.table_anon}
-            """
-        )
-        test_queries["row updates"] = (
-            f"""
-            select
-                booland_agg(main._fivetran_synced = anon._fivetran_synced)
-            from {self.table_anon} anon
-            join {self.full_table_name} main
-                on {" and ".join("anon." + col + "= main." + col for col in self.primary_keys)}
-            """
-        )
-        test_queries["row count"] = (
-            f"""
-            with main as (
-                select count(1) main_rowcount from {self.full_table_name}
-            ),
-            anon as (
-                select count(1) anon_rowcount from {self.table_anon}
-            )
-            select main_rowcount = anon_rowcount from main, anon
-            """
-        )
-        test_value_count_template = Template(
-            """
-            with main as (
-                {% for col in cols_with_policy %}
-                    select
-                    '{{ col }}' as column_name,
-                    count(distinct {{ col }}) as unique_records
-                from {{ full_table_name }}
-                where {{ col }} is not null
-                and {{ col }} != ''
-                {% if not loop.last %} union all {% endif %}
-                {% endfor %}
-            ),
-            anon as (
-                {% for col in cols_with_policy %}
-                    select
-                    '{{ col }}' as column_name,
-                    count(distinct {{ col ~ '_rid' }}) as unique_records
-                from {{ table_anon }}
-                where {{ col ~ '_rid' }} is not null
-                {% if not loop.last %} union all {% endif %}
-                {% endfor %}
-            )
-            select
-                booland_agg(main.unique_records = anon.unique_records)
-            from main
-            join anon
-                on main.column_name = anon.column_name
-            """
-        )
-        test_queries["value count"] = test_value_count_template.render(
-            cols_with_policy=self.cols_with_policy,
-            full_table_name=self.full_table_name,
-            table_anon=self.table_anon
-        )
-        test_queries["unique_analytics_rid_mappping"] = (
-            f"""
-            with base as (
-                select
-                    rid,
-                    source_table,
-                    source_column,
-                    count(1) freq
-                from {self.analytics_rid_mapping}
-                where true
-                and rid is not null
-                and retention_valid_from = '{ds}'
-                group by all
-            )
-            select
-                count(1) = 0
-            from base
-            where freq > 1
-            """
-        )
-        for test_name, query in test_queries.items():
-            logging.info("Running anonymization tests...")
-            query_results = execute_query(query=query, returns_results=True, warehouse=WAREHOUSE)
+        required_variables = {
+            "analytics_rid_mapping": self.analytics_rid_mapping,
+            "table_anon": self.table_anon,
+            "ds": ds,
+            "cols_with_policy": self.cols_with_policy,
+            "full_table_name": self.full_table_name,
+            "primary_keys": self.primary_keys
+        }
+        test_queries = AnonQueries.test_queries(**required_variables)
+
+        logging.info("Running anonymization tests...")
+        for test in test_queries:
+            query_results = execute_query(query=test["query"], returns_results=True, warehouse=WAREHOUSE)
             results = list(query_results[0].values())[0]
             if results:
-                logging.info(f"test {test_name} passed")
+                logging.info(f"test {test['query_name']} passed")
             else:
-                raise ValueError(f"the {test_name} test failed")
+                raise ValueError(f"the {test['query_name']} test failed")
