@@ -16,7 +16,7 @@ with invoices as ( -- import invoices for gmv calcs
         and status in ('paid', 'processing', 'pending', 'open')
         and status is not null
         and (contract_id not in ('-223', '-200') or contract_id is null)
-        and issued_at <= date_trunc(month, current_date) -- include all issued invoices for up to the current month (used in fact_ monthly aggregate table)
+        and date_trunc('month', issued_at) <= date_trunc(month, current_date) -- include all issued invoices for up to the current month (used in fact_ monthly aggregate table)
 ),
 
 invoice_gmv_metrics as ( -- define KPIs for gmv metrics
