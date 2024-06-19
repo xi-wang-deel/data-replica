@@ -33,7 +33,7 @@ salesforce_model as (
         l.last_name,
         l.state,
         l.status,
-        coalesce(l.lead_score,l.lead_score_for_eb_2) as lead_score_composite,
+        coalesce(l.lead_score, l.lead_score_for_eb_2) as lead_score_composite,
         l.lead_score,
         l.lead_score_for_eb_2,
         l.sdr_lead_score,
@@ -100,6 +100,8 @@ salesforce_model as (
         o.mr_entered_stage_date_agreement_sent,
         o.mr_entered_stage_date_new_opportunity,
         o.mr_entered_stage_date_introduced_to_ae,
+        o.last_stage_change_date,
+        coalesce(o.last_stage_change_date, o.created_date) < current_date - 60 and o.is_closed = false as is_opportunity_stale,
         o.has_moved_through_stages,
 
         -- account fields
@@ -112,11 +114,11 @@ salesforce_model as (
     from
         {{ ref("stg_salesforce_legalpad__lead") }} as l
         full outer join {{ ref("stg_salesforce_legalpad__opportunity") }} as o
-            on o.opportunity_id = l.converted_opportunity_id
+            on l.converted_opportunity_id = o.opportunity_id
         left join {{ ref("stg_salesforce_legalpad__account") }} as a
             on a.account_id = coalesce(o.account_id, l.converted_account_id)
         left join upsell_check as uc
-            on uc.opportunity_id = o.opportunity_id
+            on o.opportunity_id = uc.opportunity_id
 )
 
 select *

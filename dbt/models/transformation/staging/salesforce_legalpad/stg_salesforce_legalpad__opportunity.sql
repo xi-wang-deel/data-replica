@@ -60,6 +60,7 @@ with source as (
         fiscal_year,
         fiscal_quarter,
         created_date,
+        last_stage_change_date,
         mr_entered_stage_date_booked_c as mr_entered_stage_date_booked,
         mr_entered_stage_date_nurturing_c as mr_entered_stage_date_nurturing,
         mr_entered_stage_date_qualified_c as mr_entered_stage_date_qualified,
@@ -69,7 +70,7 @@ with source as (
         mr_entered_stage_date_introduced_to_ae_c as mr_entered_stage_date_introduced_to_ae
     from {{ source('salesforce_legalpad', 'opportunity') }}
     where is_deleted = false
-    )
+)
 
-    select *
-    from source
+select *
+from source

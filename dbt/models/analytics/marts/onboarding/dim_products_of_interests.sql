@@ -12,58 +12,37 @@ with stg_deel_public__organization_events as (
     from {{ ref('stg_deel_public__organization_events') }}
 ),
 
-int_contracts as (
-    select *
-    from {{ ref('int_contracts') }}
-),
-
-employer_of_record as (
+core_product as (
     select
         organization_id,
-        'EMPLOYER_OF_RECORD' as product_activated,
-        min(activated_at) as first_time_product_activated
-    from int_contracts
+        case
+            when contract_type_group = 'gp' then 'GLOBAL_PAYROLL'
+            when contract_type_group = 'ic' then 'CONTRACTOR_MANAGEMENT'
+            when contract_type_group = 'eor' then 'EMPLOYER_OF_RECORD'
+            when contract_type_group = 'peo' then 'PEO'
+        end as product_activated,
+        min(activated_at::date) as first_time_product_activated
+    from
+        {{ ref('int_all_contracts_activity') }}
     where
-        contract_type_main = 'eor'
-        and activated_at is not null
-    group by 1
-),
-
-global_payroll as (
-    select
-        organization_id,
-        'GLOBAL_PAYROLL' as product_activated,
-        min(activated_at) as first_time_product_activated
-    from int_contracts
-    where
-        contract_type_main = 'gp'
-        and activated_at is not null
-    group by 1
-),
-
-contractor_management as (
-    select
-        organization_id,
-        'CONTRACTOR_MANAGEMENT' as product_activated,
-        min(activated_at) as first_time_product_activated
-    from int_contracts
-    where
-        contract_type_main = 'ic'
-        and activated_at is not null
-    group by 1
+        contract_type_group in ('gp', 'ic', 'eor', 'peo')
+        and
+        activated_at is not null
+    group by
+        1, 2
 ),
 
 deel_hr as (
     select
         organization_id,
-        payload:product::string as product_activated,
-        min(created_at)::timestamp_ntz as first_time_product_activated
-    from stg_deel_public__organization_events
+        'DEEL_HR' as product_activated,
+        min(setup_date::date) as first_activation
+    from
+        {{ ref('deel_hr_activation') }}
     where
-        event_type = 'PRODUCT_ACTIVATION'
-        and payload:activated::boolean = true
-        and payload:product::string = 'DEEL_HR'
-    group by 1, 2
+        setup_date is not null
+    group by
+        1, 2
 ),
 
 deel_engage as (
@@ -81,16 +60,10 @@ deel_engage as (
 
 union_cte as (
     select *
-    from employer_of_record
-    union all
-    select *
-    from global_payroll
+    from core_product
     union all
     select *
     from deel_hr
-    union all
-    select *
-    from contractor_management
     union all
     select *
     from deel_engage

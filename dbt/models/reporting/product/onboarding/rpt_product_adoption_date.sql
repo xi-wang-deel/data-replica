@@ -17,7 +17,8 @@ with core_product as (
         {{ ref('int_all_contracts_activity') }}
     where
         contract_type_group in ('gp', 'ic', 'eor', 'peo')
-        and is_active = true
+        and
+        activated_at is not null
     group by
         1, 2
 ),
