@@ -14,14 +14,14 @@ with
 peo_clients as (
 
     select
-        id,
-        client_name,
-        activated_at,
-        deactivated_at,
-        is_active,
-        deel_entity_id
-    from {{ ref('stg_deel_peo__peo_clients') }}
-    qualify row_number() over (partition by deel_entity_id order by updated_at desc) = 1
+        c.id,
+        c.client_name,
+        c.activated_at,
+        c.deactivated_at,
+        c.is_active,
+        c.deel_entity_id
+    from {{ ref('stg_deel_peo__peo_clients') }} as c
+    qualify row_number() over (partition by c.deel_entity_id order by c.updated_at desc) = 1
 
 ),
 
@@ -504,6 +504,10 @@ final as (
             on base_contracts.organization_id = first_act.organization_id
         left join status_timestamps as st
             on base_contracts.deel_contract_id = st.contract_id
+        left join {{ ref('stg_salesforce_deel__accounts') }} as sda
+            on base_contracts.organization_id = sda.organization_id
+        left join {{ ref('stg_salesforce_deel__opportunities') }} as sdo
+            on a.account_id = sdo.account_id
 )
 
 select *
