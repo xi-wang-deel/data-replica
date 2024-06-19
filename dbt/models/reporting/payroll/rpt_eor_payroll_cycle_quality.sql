@@ -14,6 +14,7 @@ payslips as (
     select
         payroll_event_external_id,
         count(distinct payslip_id) as count_payslips,
+        count(distinct contract_oid) as count_contracts_with_payslips,
         count(
             distinct
             case when deleted_at is not null then payslip_id end
@@ -25,8 +26,10 @@ payslips as (
         count(
             distinct case when deleted_at > published_at then payslip_id end
         ) as count_payslips_deleted_after_publishing,
-        count(distinct case when published_at is not null and published_at::date <= expected_payslips_published_date::date then payslip_id end)
-            as count_payslips_published_on_time
+        count(distinct case when payslip_publishing_status in ('on_time', 'early') then payslip_id end)
+            as count_payslips_published_on_time,
+        count(distinct case when payslip_publishing_status in ('late') then payslip_id end)
+            as count_contracts_late_payslips
 
     from {{ ref('fact_payslips') }}
     group by 1
@@ -64,19 +67,37 @@ qa_flags as (
         payroll_event_id,
         listagg(distinct qa_type, ', ') within group (order by qa_type) as qa_type,
         listagg(distinct flag_type, ', ') within group (order by flag_type) as flag_type,
-        count(distinct flag_id) as count_qa_flag
+        count(distinct flag_id) as count_qa_flag,
+        count(distinct case when flag_status = 'pending' then flag_id end) as count_pending_flags
     from {{ ref('payroll_qa_flags') }}
     group by 1
 ),
 
 g2n_versions as (
     select
-        payroll_event_id,
-        count(distinct async_task_id) as count_g2n_version
+        g.payroll_event_id,
+        count(distinct g.async_task_id) as count_g2n_completed_version,
+        count(distinct case when g.g2n_generation_ended_at > c.cycle_lock_at then g.async_task_id end)
+            as count_g2n_uploaded_after_cutoff
 
-    from {{ ref('fact_g2n_generation') }}
-    where g2n_generation_status = 'COMPLETED'
+    from {{ ref('fact_g2n_generation') }} as g
+        left join {{ ref('fact_payroll_cycles') }} as c
+            on g.payroll_event_id = c.payroll_event_id
+    where g.g2n_generation_status = 'COMPLETED'
     group by 1
+),
+
+g2n_ontime as (
+    select
+        g.payroll_event_id,
+        coalesce(g.g2n_generation_ended_at < c.expected_payroll_publishing_date, false) as was_g2n_uploaded_ontime,
+        g.g2n_generation_ended_at as last_g2n_uploaded_at
+    from {{ ref('fact_g2n_generation') }} as g
+        left join {{ ref('int_payroll_calendar_steps_mapped') }} as c
+            on g.payroll_event_id = c.payroll_event_id
+    where
+        g.g2n_generation_status = 'COMPLETED'
+        and g.is_last_g2n_generation_in_cycle = true
 ),
 
 pcc_messages as (
@@ -131,12 +152,19 @@ payroll_cycles as (
         pc.cycle_start_date,
         pc.cycle_end_date,
         pc.g2n_total_employees,
+        pp.count_contracts_payroll_package,
+        payslips.count_contracts_with_payslips,
+        payslips.count_payslips,
         pc.net_salaries,
         pc.expected_pay_date,
         pc.first_payroll_submitted_at,
         coalesce(qa.count_qa_flag, 0) as count_qa_flag,
-        gv.count_g2n_version,
-        payslips.count_payslips,
+        coalesce(qa.count_pending_flags, 0) as count_pending_flags,
+        gv.count_g2n_completed_version,
+        gv.count_g2n_uploaded_after_cutoff,
+        go.was_g2n_uploaded_ontime,
+        go.last_g2n_uploaded_at,
+        pc.expected_payroll_submission_date,
         payslips.count_payslips_deleted,
         payslips.count_payslips_published,
         payslips.count_payslips_published_on_time,
@@ -144,20 +172,21 @@ payroll_cycles as (
         payslips.count_payslips_published / nullif(payslips.count_payslips, 0) as payslips_publish_rate,
         pp.count_payment_created_ontime / nullif(pp.count_contracts_payroll_package, 0) as payment_ontime_rate,
         payslips.count_payslips_deleted_after_publishing,
+        payslips.count_contracts_late_payslips,
         pp.count_payment_completed_ontime,
         pp.count_payment_created_ontime,
-        pp.count_contracts_payroll_package,
         pm.error_pcc_messages_per_cycle,
         cpp.total_payroll_packages,
         cpp.count_corrected_payroll_packages,
         cpp.count_payslip_packages,
         cpp.count_corrected_payslip_packages,
+        -- cn.count_credit_notes,
         datediff(day, e.created_at, pc.cycle_start_date) as entity_tenure_days,
         row_number() over (partition by pc.payroll_legal_entity_id order by pc.cycle_start_date asc) as cycle_order,
         coalesce(payslips.count_payslips_published_on_time / nullif(payslips.count_payslips_published, 0) >= 1, false)
             as was_payslip_ontime,
         coalesce(payslips.count_payslips_published / nullif(payslips.count_payslips, 0) < 1, false) as was_payslips_reuploaded,
-        coalesce(gv.count_g2n_version = 1, false) as has_single_g2n_upload,
+        coalesce(gv.count_g2n_completed_version = 1, false) as has_single_g2n_upload,
         coalesce(coalesce(qa.count_qa_flag, 0) > 0, false) as has_qa_flags,
         coalesce(cpp.count_corrected_payroll_packages > 0, false) as has_corrected_payroll_packages,
         coalesce(pp.count_payment_created_ontime / nullif(pp.count_contracts_payroll_package, 0) >= 1, false) as was_payment_ontime
@@ -172,12 +201,16 @@ payroll_cycles as (
             on pc.payroll_event_id = qa.payroll_event_id
         left join g2n_versions as gv
             on pc.payroll_event_id = gv.payroll_event_id
+        left join g2n_ontime as go
+            on pc.payroll_event_id = go.payroll_event_id
         left join pp
             on pc.payroll_event_id = pp.payroll_event_id
         left join pcc_messages as pm
             on pc.payroll_event_id = pm.payroll_event_id
         left join corrected_payslip_packages as cpp
             on pc.payroll_event_id = cpp.payroll_event_external_id
+        -- left join agg_credit_note as cn
+        -- on pc.payroll_event_id = cn.payroll_event_id
         left join {{ ref('dim_legal_entity') }} as e
             on pc.payroll_legal_entity_id = e.legal_entity_id
     where
