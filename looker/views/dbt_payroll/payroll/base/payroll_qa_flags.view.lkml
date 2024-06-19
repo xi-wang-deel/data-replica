@@ -1,3 +1,8 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: payroll_qa_flags {
   label: "Payroll QA Flags"
   sql_table_name:
@@ -158,6 +163,7 @@ view: payroll_qa_flags {
   }
 
   dimension: employee_name {
+    required_access_grants: [can_access_pii_data]
     type: string
     group_label: "Flag Information"
     sql: ${TABLE}.employee_name ;;

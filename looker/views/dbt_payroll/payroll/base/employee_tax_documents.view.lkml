@@ -1,3 +1,8 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: employee_tax_documents {
   sql_table_name:
     -- if dev -- dev_analytics.dbt_payroll.employee_tax_documents
@@ -158,6 +163,7 @@ view: employee_tax_documents {
   }
 
   dimension: file {
+    required_access_grants: [can_access_pii_data]
     type: string
     group_label: "Tax Document Information"
     description: "Employee tax document file name"

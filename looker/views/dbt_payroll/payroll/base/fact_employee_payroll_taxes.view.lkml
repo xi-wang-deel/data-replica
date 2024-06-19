@@ -1,3 +1,9 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
+
 view: fact_employee_payroll_taxes {
   label: "fact_employee_payroll_taxes"
   sql_table_name:
@@ -73,6 +79,7 @@ view: fact_employee_payroll_taxes {
   }
 
   dimension: employee_name {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}.employee_name ;;
     description: "Name of the employee associated with the tax"

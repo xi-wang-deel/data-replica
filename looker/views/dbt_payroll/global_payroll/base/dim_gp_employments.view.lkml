@@ -1,3 +1,8 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: dim_gp_employments {
   sql_table_name:
     -- if dev -- dev_analytics.dbt_payroll.dim_gp_employments
@@ -251,6 +256,7 @@ view: dim_gp_employments {
   }
 
   dimension: name {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}."NAME" ;;
   }
