@@ -1173,6 +1173,30 @@ view: peo_contracts {
     sql: ${TABLE}.termination_updated_at ;;
   }
 
+  dimension_group: client_legal_entity_created {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Creation timestamp of the PEO client's legal entity"
+    sql: ${TABLE}.client_legal_entity_created_at ;;
+  }
+
+  dimension_group: client_salesforce_opportunity_close {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Date when the salesforce opportunity corresponding to the PEO client was closed"
+    sql: ${TABLE}.client_salesforce_opportunity_close_date ;;
+  }
+  
   dimension_group: prism_active_date {
     label: ""
     type: time
