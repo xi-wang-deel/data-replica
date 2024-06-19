@@ -7,6 +7,7 @@ sources:
       - name: conversations
       - name: conversation_content
       - name: page_views
+      - name: page_feedbacks
 
   - name: wiki_public
     database: RAW

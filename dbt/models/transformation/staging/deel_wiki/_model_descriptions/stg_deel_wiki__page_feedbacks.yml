@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__page_feedbacks
+    description: |
+      Data Owner: Analytics Engineering Team
+
+
+      This model is the staging layer for wiki users page feedbacks aggregated details.
+
+    columns:
+      - name: page_feedback_id
+        description: |
+          {{ doc("stg_deel_wiki__page_views__page_view_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: page_id
+        description: |
+          {{ doc("stg_deel_wiki__page_feedbacks__page_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_wiki__page_feedbacks__user_id") }}
+
+      - name: feedback_resolution
+        description: |
+          {{ doc("stg_deel_wiki__page_feedbacks__feedback_resolution") }}
+
+      - name: feedback_status
+        description: |
+          {{ doc("stg_deel_wiki__page_feedbacks__feedback_status") }}
+
+      - name: page_feedback
+        description: |
+          {{ doc("stg_deel_wiki__page_feedbacks__page_feedback") }}
+
+      - name: page_feedback_rating
+        description: |
+          {{ doc("stg_deel_wiki__page_feedbacks__page_feedback_rating") }}
+
+      - name: page_feedback_created_at
+        description: |
+          {{ doc("stg_deel_wiki__page_feedbacks__page_feedback_created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_wiki__page_feedbacks___fivetran_synced") }}
+
+

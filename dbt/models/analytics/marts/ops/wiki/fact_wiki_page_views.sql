@@ -24,9 +24,9 @@ final as (
         pv.user_id,
 
         -- Strings
+        wu.user_name as page_viewer_name,
 
         -- Numerics
-        wu.user_name as page_viewer_name,
         pv.total_user_page_views_in_admin,
         pv.total_user_page_views_in_extension,
         pv.total_user_page_views_in_wiki,
