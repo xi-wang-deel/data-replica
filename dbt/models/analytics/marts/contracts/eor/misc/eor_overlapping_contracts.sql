@@ -9,6 +9,7 @@
 with final as (
 
     select
+
         -- IDs
         employee_profile_id,
         first_contract_id,
@@ -17,6 +18,8 @@ with final as (
         second_contract_oid,
 
         -- Strings
+        first_contract_current_status,
+        second_contract_current_status,
         first_contract_country,
         second_contract_country,
         first_contract_hrx_owners,
@@ -33,9 +36,17 @@ with final as (
         is_resolved,
         is_termination_in_progress_or_completed,
         is_true_overlap,
+        is_proactive_alert,
+        is_risk_alert,
 
         --Timestamps
         resolved_at,
+        first_contract_onboarding_start_at,
+        second_contract_onboarding_start_at,
+        first_contract_sow_signed_at,
+        second_contract_sow_signed_at,
+        first_contract_countersigned_at,
+        second_contract_countersigned_at,
         first_contract_in_progress_at,
         second_contract_in_progress_at,
         first_contract_start_at,

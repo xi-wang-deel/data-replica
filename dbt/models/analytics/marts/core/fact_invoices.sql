@@ -63,12 +63,14 @@ with final as (
         netx_type,
         initial_receivable_status,
         receivable_status,
+        reconciliation_status,
         saas_fees_contract_type,
 
         -- Numerics
         amount,
         payment_amount,
         actual_amount_paid,
+        reconciled_amount,
         exchange_fee,
         fee,
         deel_fee,

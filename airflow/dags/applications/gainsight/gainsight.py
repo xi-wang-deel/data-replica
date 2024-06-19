@@ -7,7 +7,7 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 # from airflow.operators.bash import BashOperator
 
 from deel_custom_packages.operators.gainsight import GainsightApiOperator
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 
 # from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from airflow.utils.task_group import TaskGroup
@@ -16,7 +16,7 @@ from airflow.utils.task_group import TaskGroup
 default_args = {
     "depends_on_past": False,
     "start_date": datetime(2024, 3, 5),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
     "params": {

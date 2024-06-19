@@ -2,16 +2,23 @@ view: customer_success_manager {
   derived_table: {
     sql:
       select
-        user_id,
-        user_name,
-        user_email,
-        manager_name,
-        segment,
-        region,
-        title,
-        sub_department
-      from analytics.dbt_sales.dim_salesforce_user
-      where team ilike '%success%' or department ilike '%success%';;
+        su.user_id,
+        su.name as user_name,
+        su.email as user_email,
+        su.manager_name,
+        mg.email as manager_email,
+        mg.manager_name as senior_manager_name,
+        smg.email as senior_manager_email,
+        su.segment,
+        su.region,
+        su.title,
+        su.sub_department
+      from analytics.dbt_marketing.salesforce_users as su
+      left join analytics.dbt_marketing.salesforce_users as mg
+          on su.manager_id = mg.user_id
+      left join analytics.dbt_marketing.salesforce_users as smg
+          on mg.manager_id = smg.user_id
+      where su.team ilike '%success%' or su.department ilike '%success%';;
   }
   dimension: user_id {
     type: string
@@ -29,6 +36,18 @@ view: customer_success_manager {
   dimension: manager_name {
     type: string
     sql: ${TABLE}.manager_name ;;
+  }
+  dimension: manager_email {
+    type: string
+    sql: ${TABLE}.manager_email ;;
+  }
+  dimension: senior_manager_name {
+    type: string
+    sql: ${TABLE}.senior_manager_name ;;
+  }
+  dimension: senior_manager_email {
+    type: string
+    sql: ${TABLE}.senior_manager_email ;;
   }
   dimension: csm_segment {
     type: string

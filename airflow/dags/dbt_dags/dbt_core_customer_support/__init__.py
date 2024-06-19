@@ -4,6 +4,7 @@ from airflow import DAG
 import logging
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
+from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from fivetran_provider_async.operators import FivetranOperator
@@ -11,12 +12,8 @@ from fivetran_provider_async.operators import FivetranOperator
 from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
 from deel_custom_packages.operators.playvox import PlayvoxOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.slack_utils import (
-    slack_alert,
-    send_task_failure_alert,
-    send_dbt_failure_alert,
-)
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
 from deel_custom_packages.utils.snowflake_utils import (
     check_table_duplicates,
     remove_table_duplicates,
@@ -47,7 +44,7 @@ def check_duplicate_step():
 default_args = {
     "depends_on_past": False,
     "start_date": datetime(2021, 9, 21),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
 }
@@ -63,6 +60,16 @@ dag = DAG(
     catchup=False,
 )
 
+start_task = DummyOperator(task_id='start_task', dag=dag)
+end_task = DummyOperator(task_id='end_task', dag=dag, trigger_rule="one_success")
+
+download_manifest = PythonOperator(
+    dag=dag,
+    task_id="download_manifest",
+    provide_context=True,
+    python_callable=download_latest_manifest,
+)
+
 zd_audit_group = TaskGroup(group_id="zd_audits", dag=dag)
 zd_link_group = TaskGroup(group_id="zd_links", dag=dag)
 playvox_group = TaskGroup(group_id="playvox", dag=dag)
@@ -75,7 +82,7 @@ stage_zendesk = FivetranOperator(
     execution_timeout=timedelta(minutes=60),
     poll_frequency=60,
     dag=dag,
-    on_failure_callback=send_task_failure_alert,
+    on_failure_callback=slack.send_task_failure_alert,
     deferrable=False,
 )
 
@@ -159,7 +166,7 @@ dbt_build = BashOperator(
     execution_timeout=timedelta(minutes=60),
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG}",
-    on_failure_callback=send_dbt_failure_alert,
+    on_failure_callback=slack.send_dbt_failure_alert,
 )
 
 dbt_build_metrics = BashOperator(
@@ -168,7 +175,7 @@ dbt_build_metrics = BashOperator(
     task_group=zd_metric_events_group,
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:zendesk_metric_events {DBT_CONFIG}",
-    on_failure_callback=send_dbt_failure_alert,
+    on_failure_callback=slack.send_dbt_failure_alert,
 )
 
 remove_duplicates = PythonOperator(
@@ -277,11 +284,11 @@ zd_logs_drop_delta = PythonOperator(
         "table_name": "zd_ticket_audit_logs_delta",
     },
 )
-stage_zendesk >> dbt_build
-zd_audits >> stage_audits >> remove_duplicates >> dbt_build
-zd_jira_links >> stage_links >> remove_duplicates >> dbt_build
-zd_metric_events >> stage_metric_events >> remove_duplicates >> dbt_build_metrics
-call_playvox >> stage_playvox >> remove_duplicates >> dbt_build
+start_task >> download_manifest >> stage_zendesk >> dbt_build >> end_task
+start_task >> download_manifest >> zd_audits >> stage_audits >> remove_duplicates >> dbt_build >> end_task
+start_task >> download_manifest >> zd_jira_links >> stage_links >> remove_duplicates >> dbt_build >> end_task
+start_task >> download_manifest >> zd_metric_events >> stage_metric_events >> remove_duplicates >> dbt_build_metrics
+start_task >> download_manifest >> call_playvox >> stage_playvox >> remove_duplicates >> dbt_build >> end_task
 (
     [zd_logs_get_data, zd_logs_create_delta]
     >> zd_logs_load_delta

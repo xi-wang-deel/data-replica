@@ -43,6 +43,9 @@ services:
               source: "~/rsa_snowflake_key.p8"
               target: "/usr/local/deel_user_files/rsa_snowflake_key.p8"
             - type: bind
+              source: "~/.aws/"
+              target: "/usr/local/.aws"
+            - type: bind
               source: "../../.env"
               target: "/usr/local/.env"
         ports:

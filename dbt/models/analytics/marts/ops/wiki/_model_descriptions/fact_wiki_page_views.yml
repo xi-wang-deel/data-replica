@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: fact_wiki_page_views
+    description: |
+      Data Owner: Analytics Engineering Team
+
+
+      Model Description: This model is the mart layer for wiki users page views aggregated details.
+
+    columns:
+      - name: page_id
+        description: |
+          {{ doc("stg_deel_wiki__page_views__page_id") }}
+
+      - name: page_view_id
+        description: |
+          {{ doc("stg_deel_wiki__page_views__page_view_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_wiki__page_views__user_id") }}
+
+      - name: total_user_page_views_in_admin
+        description: |
+          {{ doc("stg_deel_wiki__page_views__total_user_page_views_in_admin") }}
+
+      - name: total_user_page_views_in_extension
+        description: |
+          {{ doc("stg_deel_wiki__page_views__total_user_page_views_in_extension") }}
+
+      - name: total_user_page_views_in_wiki
+        description: |
+          {{ doc("stg_deel_wiki__page_views__total_user_page_views_in_wiki") }}
+
+      - name: last_viewed_by_user_at
+        description: |
+          {{ doc("stg_deel_wiki__page_views__last_viewed_by_user_at") }}
+
+      - name: page_viewer_name
+        description: |
+          {{ doc("stg_deel_wiki__users__user_name") }}
+

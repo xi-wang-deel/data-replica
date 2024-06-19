@@ -1,0 +1,169 @@
+version: 2
+
+models:
+  - name: stg_deel_public__i9_sections_1
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR Team
+
+      Staging file containing data from the raw table public.i9_sections_2.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__contract_id") }}
+
+      - name: id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__id") }}
+
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__reviewer_id") }}
+
+      - name: additional_document_type
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__additional_document_type") }}
+
+      - name: apartment
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__apartment") }}
+
+      - name: arn_uscis_number
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__arn_uscis_number") }}
+
+      - name: authorized_to_work_until
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__authorized_to_work_until") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__city") }}
+
+      - name: dob
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__dob") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__email") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__first_name") }}
+
+      - name: i94_number
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__i94_number") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__last_name") }}
+
+      - name: legal_status
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__legal_status") }}
+
+      - name: middle_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__middle_name") }}
+
+      - name: other_last_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__other_last_name") }}
+
+      - name: passport_issuing_country
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__passport_issuing_country") }}
+
+      - name: passport_number
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__passport_number") }}
+
+      - name: phone
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__phone") }}
+
+      - name: preparer_or_translator
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator") }}
+
+      - name: preparer_or_translator_address
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_address") }}
+
+      - name: preparer_or_translator_city
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_city") }}
+
+      - name: preparer_or_translator_first_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_first_name") }}
+
+      - name: preparer_or_translator_last_name
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_last_name") }}
+
+      - name: preparer_or_translator_state
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_state") }}
+
+      - name: preparer_or_translator_zip
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__preparer_or_translator_zip") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__rejection_reason") }}
+
+      - name: signature
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__signature") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__state") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__status") }}
+
+      - name: street
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__street") }}
+
+      - name: us_ssn
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__us_ssn") }}
+
+      - name: zip
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__zip") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__approved_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__created_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__rejected_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__i9_sections_1___fivetran_synced") }}

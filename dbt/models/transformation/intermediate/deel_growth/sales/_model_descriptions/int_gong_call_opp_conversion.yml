@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_gong_call_opp_conversion
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      DEV Owner: N/A
+
+      Model Description: Intermediate model for bring enriched gong call data together with opportunity data. We tied opp data to gona call through the associated object.
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: contract_requirements
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Herman Havrysh (Contracts Team)
+
+      This model is for storing the source version of contract requirements.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_contract_requirements__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_requirement_id
+        description: |
+          {{ doc("deel_public_contract_requirements__contract_requirement_id") }}
+        tests:
+          - not_null
+
+      - name: deel_fillable_template_id
+        description: |
+          {{ doc("deel_public_contract_requirements__deel_fillable_template_id") }}
+
+      - name: title
+        description: |
+          {{ doc("deel_public_contract_requirements__title") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_public_contract_requirements__country") }}
+
+      - name: legal_status
+        description: |
+          {{ doc("deel_public_contract_requirements__legal_status") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_contract_requirements__description") }}
+
+      - name: long_description
+        description: |
+          {{ doc("deel_public_contract_requirements__long_description") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_contract_requirements__type") }}
+
+      - name: template
+        description: |
+          {{ doc("deel_public_contract_requirements__template") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_public_contract_requirements__state") }}
+
+      - name: pages
+        description: |
+          {{ doc("deel_public_contract_requirements__pages") }}
+
+      - name: category
+        description: |
+          {{ doc("deel_public_contract_requirements__category") }}
+
+      - name: is_optional
+        description: |
+          {{ doc("deel_public_contract_requirements__is_optional") }}
+
+      - name: deel_fillable
+        description: |
+          {{ doc("deel_public_contract_requirements__deel_fillable") }}
+
+      - name: deel_fillable_test_mode_enabled
+        description: |
+          {{ doc("deel_public_contract_requirements__deel_fillable_test_mode_enabled") }}
+
+      - name: is_required_for_payroll
+        description: |
+          {{ doc("deel_public_contract_requirements__is_required_for_payroll") }}
+
+      - name: is_required_in_30_days
+        description: |
+          {{ doc("deel_public_contract_requirements__is_required_in_30_days") }}
+
+      - name: is_obsolete
+        description: |
+          {{ doc("deel_public_contract_requirements__is_obsolete") }}
+
+      - name: exclude_for_global_payroll
+        description: |
+          {{ doc("deel_public_contract_requirements__exclude_for_global_payroll") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_requirements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contract_requirements__updated_at") }}

@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: paid_search_keywords
+    description: >
+      Data Owner: Petter Premberg, Revenue & Growth
+
+      Paid keyword search data from Google and Bing, showing paid marketing kpis on a keyword, campaign, date level.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__pk") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: traffic_date
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__traffic_date") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__utm_medium") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__utm_source") }}
+
+      - name: campaign_id
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__campaign_id") }}
+
+      - name: keyword
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__keyword") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__primary_product_code") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__primary_product_code") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__business_unit") }}
+
+      - name: cost
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__cost") }}
+
+      - name: num_impressions
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__num_impressions") }}
+
+      - name: num_clicks
+        description: |
+          {{ doc("marketing_deel_paid_search_keywords__num_clicks") }}

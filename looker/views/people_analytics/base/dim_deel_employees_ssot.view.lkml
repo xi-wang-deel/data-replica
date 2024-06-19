@@ -46,7 +46,7 @@ view: dim_deel_employees_ssot {
 #{
 
   dimension: hris_profile_id {
-    type: number
+    type: string
     primary_key: yes
     sql: ${TABLE}.hris_profile_id ;;
     description: ""
@@ -59,13 +59,13 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: client_legal_entity_id {
-    type: number
+    type: string
     sql: ${TABLE}.client_legal_entity_id ;;
     description: ""
   }
 
   dimension: team_id {
-    type: number
+    type: string
     sql: ${TABLE}.team_id ;;
     description: ""
   }
@@ -83,7 +83,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: worker_id {
-    type: number
+    type: string
     sql: ${TABLE}.worker_id ;;
     description: ""
   }
@@ -274,8 +274,15 @@ view: dim_deel_employees_ssot {
     description: ""
   }
 
-  dimension: start_date {
-    type: date
+  dimension_group: start_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.start_date ;;
     description: ""
   }
@@ -308,8 +315,14 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: is_contract_active_now {
-    type: string
+    type: yesno
     sql: ${TABLE}.is_contract_active_now ;;
+    description: ""
+  }
+
+  dimension: contract_type_main {
+    type: string
+    sql: ${TABLE}.contract_type_main ;;
     description: ""
   }
 
@@ -343,9 +356,15 @@ view: dim_deel_employees_ssot {
     description: ""
   }
 
-  dimension: manager {
+  dimension: manager_first_name {
     type: string
-    sql: ${TABLE}.manager ;;
+    sql: ${TABLE}.manager_first_name ;;
+    description: ""
+  }
+
+  dimension: manager_last_name {
+    type: string
+    sql: ${TABLE}.manager_last_name ;;
     description: ""
   }
 
@@ -355,15 +374,15 @@ view: dim_deel_employees_ssot {
     description: ""
   }
 
-  dimension: manager_worker_id {
+  dimension: manager_hris_profile_id {
     type: string
-    sql: ${TABLE}.manager_worker_id ;;
+    sql: ${TABLE}.manager_hris_profile_id ;;
     description: ""
   }
 
-  dimension: manager_email {
+  dimension: manager_work_email {
     type: string
-    sql: ${TABLE}.manager_email ;;
+    sql: ${TABLE}.manager_work_email ;;
     description: ""
   }
 
@@ -529,6 +548,42 @@ view: dim_deel_employees_ssot {
   dimension: tshirt_size {
     type: string
     sql: ${TABLE}.tshirt_size ;;
+    description: ""
+  }
+
+  dimension: number_direct_reports {
+    type: number
+    sql: ${TABLE}.count_direct_reports ;;
+    description: ""
+  }
+
+  dimension: min_pto_date_last_4_weeks {
+    type: date
+    sql: ${TABLE}.min_pto_date_last_4_weeks ;;
+    description: ""
+  }
+
+  dimension: max_pto_date_last_4_weeks {
+    type: date
+    sql: ${TABLE}.max_pto_date_last_4_weeks ;;
+    description: ""
+  }
+
+  dimension: is_on_pto_now {
+    type: yesno
+    sql: ${TABLE}.is_on_pto_now ;;
+    description: ""
+  }
+
+  dimension: was_on_pto_in_past_4_weeks {
+    type: yesno
+    sql: ${TABLE}.was_on_pto_in_past_4_weeks ;;
+    description: ""
+  }
+
+  dimension: has_pto_in_next_4_weeks {
+    type: yesno
+    sql: ${TABLE}.has_pto_in_next_4_weeks ;;
     description: ""
   }
 

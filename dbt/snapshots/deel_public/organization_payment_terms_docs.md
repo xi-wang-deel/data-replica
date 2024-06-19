@@ -55,3 +55,7 @@ Timestamp when the snapshot record is valid from
 {% docs deel_public_organization_payment_terms__dbt_valid_to %}
 Timestamp when the snapshot record is valid to. `null` is current time.
 {% enddocs %}
+
+{% docs deel_public_organization__eor_early_invoice_currency %}
+Currency of EOR early invoices
+{% enddocs %}

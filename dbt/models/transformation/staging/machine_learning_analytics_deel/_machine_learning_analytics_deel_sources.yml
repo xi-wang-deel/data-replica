@@ -6,7 +6,6 @@ sources:
     schema: dbt_machine_learning
     tables:
       - name: fincrime_duplicate_profiles
-      - name: zd_sentiment
 
   - name: machine_learning_transformation_deel
     database: transformation

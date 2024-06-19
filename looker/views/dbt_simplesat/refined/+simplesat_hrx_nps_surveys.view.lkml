@@ -196,7 +196,7 @@ view: +simplesat_hrx_nps_surveys {
   measure: pct_nps_positive {
     label: "% Positive NPS "
     type: number
-    value_format: "0.00\%"
+    value_format: "0.00%"
     sql: 1.00 * ${count_nps_score_positive}/nullif(${count},0) ;;
     drill_fields: [details*]
     description: "Percentage of cases where NPS Score = positive"
@@ -205,7 +205,7 @@ view: +simplesat_hrx_nps_surveys {
   measure: pct_nps_negative {
     label: "% Negative NPS "
     type: number
-    value_format: "0.00\%"
+    value_format: "0.00%"
     sql: 1.00 * ${count_nps_score_negative}/nullif(${count},0) ;;
     drill_fields: [details*]
     description: "Percentage of cases where NPS Score = negative"
@@ -244,7 +244,7 @@ view: +simplesat_hrx_nps_surveys {
     type: number
     label: "% Sentiment Converted"
     group_label: "Sentiment Converted"
-    value_format: "0.00\%"
+    value_format: "0.00%"
     sql:${count_converted_customer}/nullif(${count},0);;
     drill_fields: [details*]
     description: "Percentage of previous Detractor that were converted in their following survey"
@@ -261,15 +261,37 @@ view: +simplesat_hrx_nps_surveys {
     description: "Total Surveys where AI detected the feedback is related to phone support"
   }
 
-  measure: pct_converted_customer {
+  measure: pct_related_to_phone_support {
     type: number
     label: "% Related to Phone Support"
     group_label: "Phone Support"
-    value_format: "0.00\%"
+    value_format: "0.00%"
     sql:${count_related_to_phone_support}/nullif(${count},0);;
     drill_fields: [details*]
     description: "Percentage of  Surveys where AI detected the feedback is related to phone support"
   }
+
+  measure: count_turned_promoter {
+    type: count_distinct
+    label: "Count Turned Promoter"
+    group_label: "Turned Promoter"
+    value_format: "0"
+    filters: [opsf_nps_user_turned_promoter: "Yes"]
+    sql:case when ${opsf_nps_user_turned_promoter} = 'Yes' then ${id} end;;
+    drill_fields: [details*]
+    description: "Total Surveys where a jira ticket was created and marked that the customer turned promoter"
+  }
+
+  measure: pct_turned_promoter {
+    type: number
+    label: "% Turned Promoter"
+    group_label: "Turned Promoter"
+    value_format: "0.00%"
+    sql:${count_turned_promoter}/nullif(${count},0);;
+    drill_fields: [details*]
+    description: "Percentage of Surveys where a jira ticket was created and marked that the customer turned promoter"
+  }
+
 
 
 

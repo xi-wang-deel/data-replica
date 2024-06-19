@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__page_tags
+    description: |
+      Data Owner: Analytics Engineering Team
+
+
+      This model is the staging layer for wiki page Tags details.
+
+    columns:
+      - name: page_tag_id
+        description: |
+          {{ doc("stg_deel_wiki__pages_tags__page_tag_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: page_id
+        description: |
+          {{ doc("stg_deel_wiki__pages_tags__page_id") }}     
+
+      - name: tag_id
+        description: |
+          {{ doc("stg_deel_wiki__pages_tags__tag_id") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_wiki__pages_tags___fivetran_synced") }}
+
+

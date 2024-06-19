@@ -1,9 +1,9 @@
-business_unit,product_vertical
-eor,EOR
+business_unit,product_vertical,primary_product_code
+eor,EOR,eor
 infrastructure_platform,Platform
 financial_services,Fintech
-payroll,Global Payroll
-contractor,Contractors
+payroll,Global Payroll,gp
+contractor,Contractors,ic
 incubation,Knowledge
-hris_people_software,Deel HR
+hris_people_software,Deel HR,dhr
 incubation,Connectivity

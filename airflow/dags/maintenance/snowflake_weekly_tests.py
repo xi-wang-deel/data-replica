@@ -3,12 +3,12 @@ from airflow import DAG
 from airflow.models import Variable
 
 from deel_custom_packages.operators.sql_test import SQLTestOperator
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 
 
 DBS = Variable.get("snowflake_dev_dbs")
 default_args = {
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "start_date": datetime.datetime(2022, 7, 17),
 }
 
@@ -28,5 +28,5 @@ SQLTestOperator(
     test_folders="journal_entries",
     message_type="csv",
     msg_header="As of {date}, there are *{row_count}* missing *{filename}* entries.",
-    slack_conn="journal_entries",
+    slack_channel="C03DV8WU0KB",
 )

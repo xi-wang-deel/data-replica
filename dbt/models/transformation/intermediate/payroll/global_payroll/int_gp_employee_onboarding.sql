@@ -32,7 +32,7 @@ gp_employees_via_integration as (
         r.data['deel']['contractId']::string as contract_id,
         i.type as integration_type
     from {{ ref('stg_deel_hr__resources') }} as r
-        inner join {{ ref('int_hr_integrations') }} as i
+        inner join {{ ref('stg_deel_hr__integrations') }} as i
             on r.integration_id = i.integration_id
         left join {{ ref('stg_deel_public__organizations') }} as o
             on i.organization_id = o.organization_id

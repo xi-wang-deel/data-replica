@@ -1,3 +1,8 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: gross_to_net_payroll_report_items {
   label: "Gross to Net Report Items"
   sql_table_name:
@@ -82,6 +87,7 @@ view: gross_to_net_payroll_report_items {
   }
 
   dimension: employee_name {
+    required_access_grants: [can_access_pii_data]
     type: string
     group_label: "G2N item information"
     sql: ${TABLE}.employee_name ;;

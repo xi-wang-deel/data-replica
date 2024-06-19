@@ -1,3 +1,8 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: fact_payslips {
   sql_table_name:
     -- if dev -- dev_analytics.dbt_payroll.fact_payslips
@@ -93,6 +98,7 @@ view: fact_payslips {
   }
 
   dimension: filename {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}."FILENAME" ;;
   }

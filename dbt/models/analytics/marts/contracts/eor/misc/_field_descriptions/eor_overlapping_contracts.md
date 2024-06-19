@@ -124,3 +124,47 @@ HRX Country owners of the second contract country
 {% docs eor_overlapping_contracts__all_hrx_owners %}
 All HRX Country owners of both contracts consolidated
 {% enddocs %}
+
+{% docs eor_overlapping_contracts__first_contract_current_status %}
+Current status of first contract overlapping contract
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__second_contract_current_status %}
+Current status of second contract overlapping contract
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__is_proactive_alert %}
+Indicates whether the overlapping contracts satisfy the following criteria:
+
+One contract is onboarding or finished onboarding, while the other contract has an SOW countersigned by the client.
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__is_risk_alert %}
+Indicates whether the overlapping contracts satisfy the following criteria:
+
+Both contracts are fully countersigned, and the difference between one contract's end date and the other's start date is < 90 days.
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__first_contract_onboarding_start_at %}
+Date when first contract started onboarding
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__second_contract_onboarding_start_at %}
+Date when second contract started onboarding
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__first_contract_sow_signed_at %}
+Date when first contract SOW was signed by client
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__second_contract_sow_signed_at %}
+Date when second contract SOW was signed by client
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__first_contract_countersigned_at %}
+Date when first contract was fully countersigned
+{% enddocs %}
+
+{% docs eor_overlapping_contracts__second_contract_countersigned_at %}
+Date when second contract was fully countersigned
+{% enddocs %}

@@ -46,7 +46,7 @@ models:
 
       - name: eor_id
         description: |
-          {{ doc("dim_eor_contracts__eor_id") }}
+          {{ doc("stg_deel_public__eor_contracts__eor_id") }}
 
       - name: organization_id
         description: |
@@ -118,11 +118,11 @@ models:
 
       - name: employment_country
         description: |
-          {{ doc("dim_eor_contracts__employment_country") }}
+          {{ doc("stg_deel_public__eor_contracts__eor_employment_country") }}
 
       - name: employment_state
         description: |
-          {{ doc("dim_eor_contracts__employment_state") }}
+          {{ doc("stg_deel_public__eor_contracts__employment_state") }}
 
       - name: eor_active_type
         description: |
@@ -346,3 +346,7 @@ models:
       - name: account_owner_user_name
         description: |
           {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: is_abandoned_ic_contract
+        description: |
+          {{ doc("int_all_contracts_activity__is_abandoned_ic_contract") }}

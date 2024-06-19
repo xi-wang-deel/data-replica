@@ -49,4 +49,20 @@ models:
 
       - name: business_unit
         description: |
-          {{ doc("business_unit_revenue_mapping__business_unit") }}
+          {{ doc("business_units__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_units__primary_product_code") }}
+
+      - name: segment
+        description: |
+          {{ doc("int_golden_deel__company_segment") }}
+
+      - name: region
+        description: |
+          {{ doc("int_orgranization_spine_daily__region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_orgranization_spine_daily__sub_region") }}

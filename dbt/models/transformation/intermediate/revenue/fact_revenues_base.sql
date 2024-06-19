@@ -199,6 +199,7 @@ final as (
         b.status,
         b.modification_category,
         rs.business_unit,
+        rs.primary_product_code,
         rs.new_revenue_type,
         rs.revenue_category,
         rs.new_revenue_stream

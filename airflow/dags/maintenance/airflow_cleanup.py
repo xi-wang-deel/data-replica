@@ -32,7 +32,7 @@ from datetime import datetime, timedelta, time
 import dateutil.parser
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import write_dict_csv
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 import logging
 from math import ceil
@@ -112,7 +112,7 @@ DEFAULT_ARGS = {
     "depends_on_past": False,
     "start_date": days_ago(1),
     "retries": 1,
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retry_delay": timedelta(minutes=1),
 }
 

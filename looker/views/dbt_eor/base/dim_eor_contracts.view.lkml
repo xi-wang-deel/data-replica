@@ -111,6 +111,7 @@ view: dim_eor_contracts {
 
   dimension: employee_personal_id {
     type: string
+    hidden: yes
     sql: ${TABLE}.employee_personal_id ;;
     description: ""
   }
@@ -295,6 +296,7 @@ view: dim_eor_contracts {
 
   dimension: employee_email {
     type: string
+    hidden: yes
     sql:
       case
          when ${organization_id} = '3536' then sha2(${TABLE}.employee_email, 224)
@@ -306,6 +308,7 @@ view: dim_eor_contracts {
 
   dimension: employee_address {
     type: string
+    hidden: yes
     sql:
       case
          when ${organization_id} = '3536' then sha2(${TABLE}.employee_address, 224)
@@ -354,6 +357,12 @@ view: dim_eor_contracts {
     type: string
     sql: ${TABLE}.holidays_type ;;
     description: ""
+  }
+
+  dimension: holidays_per_ea {
+    type: number
+    sql: ${TABLE}.holidays_per_ea ;;
+    description: "Holiday days on the contract."
   }
 
   dimension: probation_period_type {
@@ -653,10 +662,16 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: total_monthly_allowance {
+  dimension: total_fixed_allowance {
     type: number
     sql: ${TABLE}.total_monthly_allowance ;;
-    description: "Total recurring monthly allowance received in contract currency."
+    description: "Total recurring fixed (monthly) allowance received in contract currency."
+  }
+
+  dimension: fixed_allowance_descriptions {
+    type: string
+    sql: ${TABLE}.allowance_descriptions ;;
+    description: "Comma-separated descriptions of all fixed (monthly) allowances of the contract"
   }
 
   dimension: total_non_recurring_allowance {
@@ -1267,6 +1282,20 @@ view: dim_eor_contracts {
     description: ""
   }
 
+  dimension_group: contract_effective_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.contract_effective_date ;;
+    description: "Date when contract becomes effective (start date)"
+  }
+
   dimension_group: employee_sign_ea_at {
     type: time
     timeframes: [
@@ -1629,12 +1658,14 @@ view: dim_eor_contracts {
 
   dimension: sow_eor_client_signature {
     type: string
+    hidden: yes
     sql: ${TABLE}.sow_eor_client_signature ;;
     description: ""
   }
 
   dimension: sow_eor_employee_signature {
     type: string
+    hidden: yes
     sql:
       case
         when ${organization_id} = '3536' then sha2(${TABLE}.sow_eor_employee_signature, 224)
@@ -1655,6 +1686,7 @@ view: dim_eor_contracts {
 
   dimension: sow_client_signature {
     type: string
+    hidden: yes
     sql: ${TABLE}.sow_client_signature ;;
     description: ""
   }
@@ -1673,18 +1705,21 @@ view: dim_eor_contracts {
 
   dimension: sow_actioner_email {
     type: string
+    hidden: yes
     sql: ${TABLE}.sow_actioner_email ;;
     description: ""
   }
 
   dimension: sow_requester_name {
     type: string
+    hidden: yes
     sql: ${TABLE}.sow_requester_name ;;
     description: ""
   }
 
   dimension: sow_requester_email {
     type: string
+    hidden: yes
     sql: ${TABLE}.sow_requester_email ;;
     description: ""
   }
@@ -2773,6 +2808,7 @@ view: dim_eor_contracts {
 
   dimension: onboarding_cancellation_actioner_email {
     type: string
+    hidden: yes
     sql: ${TABLE}.onboarding_cancellation_actioner_email ;;
     description: ""
   }
@@ -2797,6 +2833,7 @@ view: dim_eor_contracts {
 
   dimension: onboarding_invited_employee_email {
     type: string
+    hidden: yes
     sql: ${TABLE}.onboarding_invited_employee_email ;;
     description: ""
   }
@@ -4493,10 +4530,10 @@ view: dim_eor_contracts {
     group_label: "EOR"
     sql: ${TABLE}."onboarding_has_ea_client_review" ;;
   }
-    dimension: onboarding_has_amendment_pre_ea {
-      type: yesno
-      group_label: "EOR"
-      sql: ${TABLE}."onboarding_has_amendment_pre_ea" ;;
+  dimension: onboarding_has_amendment_pre_ea {
+    type: yesno
+    group_label: "EOR"
+    sql: ${TABLE}."onboarding_has_amendment_pre_ea" ;;
   }
   dimension: onboarding_has_no_obstacles {
     type: yesno
@@ -4657,11 +4694,126 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}."INVITATION_SENT_AT" ;;
+  }
+
+  dimension_group: step_additional_details_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_additional_details was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_ADDITIONAL_DETAILS_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_bank_details_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_bank_details was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_BANK_DETAILS_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_compliance_docs_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_compliance_docs was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_COMPLIANCE_DOCS_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_deposit_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_deposit was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_DEPOSIT_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_sexual_harassment_training_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_sexual_harassment was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_SEXUAL_HARASSMENT_TRAINING_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_sign_contract_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_sign_contract was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_SIGN_CONTRACT_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_sign_up_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_sign_up was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_SIGN_UP_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_signing_bonus_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_signing_bonus was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_SIGNING_BONUS_COMPLETED_AT" ;;
+  }
+
+  dimension_group: step_verify_your_identity_completed_at {
+    type: time
+    group_label: "Onboarding steps"
+    description: "Timestamp when step_verify_your_identity was completed."
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."STEP_VERIFY_YOUR_IDENTITY_COMPLETED_AT" ;;
   }
 
 #}

@@ -3,14 +3,14 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.operators.openreplay import OpenReplayOpperator
-from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 
 default_args = {
     "depends_on_past": False,
     "start_date": datetime(2022, 2, 7),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
 }
@@ -38,7 +38,7 @@ transform = BashOperator(
     dag=dag,
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:openreplay_api {DBT_CONFIG}",
-    on_failure_callback=send_dbt_failure_alert,
+    on_failure_callback=slack.send_dbt_failure_alert,
 )
 
 extract >> load >> transform

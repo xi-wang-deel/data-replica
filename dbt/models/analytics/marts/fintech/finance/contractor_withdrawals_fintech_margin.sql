@@ -86,18 +86,42 @@ tms_base_table as (
     where t.direction = 'OUTGOING'
 ),
 
-cards_revenues as (
+base_new_cards_ids as (
+    /*
+    This is a custom logic to capture the new card fee and card delivery fee to the withdrawal.
+    These fees are in the withdrawal amount, but the associated card_transaction is liked through the transaction_group_id
+    */
     select
-        card_transaction_id,
-        sum(iff(revenue_stream_id in ('2', '3', '4'), revenue_local_currency, 0)) as fee_deel_cards_revenue,
-        sum(iff(revenue_stream_id in ('2', '3', '4'), revenue_usd, 0)) as fee_deel_cards_revenue_usd,
-        sum(iff(revenue_stream_id in ('13', '14'), revenue_local_currency, 0)) as fx_deel_cards_revenue,
-        sum(iff(revenue_stream_id in ('13', '14'), revenue_usd, 0)) as fx_deel_cards_revenue_usd,
-        sum(revenue_local_currency) as revenue_in_local_currency,
-        sum(revenue_usd) as revenue_in_usd
-    from {{ ref('transactional_revenue') }}
-    where revenue_category = 'Fintech cards'
-    group by card_transaction_id
+        f.fee_id as revenue_card_transaction_id,
+        c.transaction_group_id as withdrawal_card_transaction_id,
+        max(c.merchant_name = 'Deel Inc. - New Card Fee') as has_new_card_fee,
+        max(c.merchant_name = 'Deel Inc. - Card Delivery Fee') as has_delivery_fee
+    from {{ ref('int_deel_card_fees') }} as f
+        left join {{ ref('int_deel_card_transactions') }} as c
+            on
+                f.card_id = c.card_id
+                and f.description = c.merchant_name
+    where
+        withdrawal_card_transaction_id is not null
+        and revenue_card_transaction_id is not null
+    group by all
+    having
+        has_new_card_fee or has_delivery_fee
+),
+
+cards_revenues as ( -- deel cards revenue
+    select
+        coalesce(b.withdrawal_card_transaction_id, r.card_transaction_id) as card_transaction_id,
+        sum(iff(r.revenue_stream_id in ('2'), r.revenue_usd, 0)) as deel_cards_new_revenue_usd,
+        sum(iff(r.revenue_stream_id in ('3'), r.revenue_usd, 0)) as deel_cards_interchange_fee_usd,
+        sum(iff(r.revenue_stream_id in ('4'), r.revenue_usd, 0)) as deel_card_delivery_revenue_usd,
+        sum(iff(r.revenue_stream_id in ('13', '14'), r.revenue_usd, 0)) as fx_deel_cards_revenue_usd,
+        sum(r.revenue_usd) as revenue_in_usd
+    from {{ ref('transactional_revenue') }} as r
+        left join base_new_cards_ids as b
+            on r.card_transaction_id = b.revenue_card_transaction_id
+    where r.revenue_category = 'Fintech cards'
+    group by all
 ),
 
 fact_withdrawals as (
@@ -192,10 +216,10 @@ final as (
         iff(w.is_deel_card, 0, r.provider_cross_border_fee) as provider_cross_border_revenue,
         iff(w.is_deel_card, 0, r.provider_cross_border_fee_usd) as provider_cross_border_revenue_usd,
         round(payout_exchange_variable_revenue / w.initial_withdrawal_amount, 4) as calculated_exchanged_variable_pct,
-        iff(w.is_deel_card, rcard.fee_deel_cards_revenue, 0) as deel_card_fee_revenue,
-        iff(w.is_deel_card, rcard.fee_deel_cards_revenue, 0) as deel_card_fee_revenue_usd,
-        iff(w.is_deel_card, rcard.fx_deel_cards_revenue, 0) as deel_card_fx_revenue,
-        iff(w.is_deel_card, rcard.fx_deel_cards_revenue_usd, 0) as deel_card_fx_revenue_usd,
+        iff(w.is_deel_card, rcard.deel_cards_new_revenue_usd, 0) as deel_cards_new_revenue_usd,
+        iff(w.is_deel_card, rcard.deel_cards_interchange_fee_usd, 0) as deel_cards_interchange_fee_usd,
+        iff(w.is_deel_card, rcard.deel_card_delivery_revenue_usd, 0) as deel_card_delivery_revenue_usd,
+        iff(w.is_deel_card, rcard.fx_deel_cards_revenue_usd, 0) as fx_deel_cards_revenue_usd,
         --------------------------------------------------
         iff(
             w.is_deel_card,
@@ -209,7 +233,7 @@ final as (
         ) as payment_platform_conversion_live_rate,
         iff(
             w.is_deel_card,
-            round(rcard.fx_deel_cards_revenue / w.initial_withdrawal_amount_usd, 4),
+            round(rcard.fx_deel_cards_revenue_usd / w.initial_withdrawal_amount_usd, 4),
             round(p.fees_fx_spread / w.initial_withdrawal_amount, 4)
         ) as calculated_deel_variable_fx_spread_pct,
 

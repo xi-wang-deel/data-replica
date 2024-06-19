@@ -156,3 +156,15 @@ models:
 
       - name: amended_items_for_legal_review
         description: "Column indicating what fields have been modified in legal amendment."
+
+      - name: effective_timezone
+        description: |
+            {{ doc("fact_eor_sow__effective_timezone") }}
+
+      - name: is_amendment_pre_ea_countersignature
+        description: |
+            {{ doc("fact_eor_sow__is_amendment_pre_ea_countersignature") }}
+
+      - name: is_last_amendment
+        description: |
+            {{ doc("fact_eor_sow__is_last_amendment") }}

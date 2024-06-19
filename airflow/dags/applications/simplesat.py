@@ -4,14 +4,14 @@ from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.operators.simplesat import SimplesatApiOperator
-from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 
 default_args = {
     "depends_on_past": False,
     "start_date": datetime(2022, 7, 21),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 2,
     "retry_delay": timedelta(minutes=1),
 }
@@ -63,7 +63,7 @@ dbt_build = BashOperator(
     dag=dag,
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:simplesat {DBT_CONFIG}",
-    on_failure_callback=send_dbt_failure_alert,
+    on_failure_callback=slack.send_dbt_failure_alert,
 )
 
 api_task = SimplesatApiOperator(task_id="fetch_endpoints", dataset="simplesat_api_data", dag=dag)

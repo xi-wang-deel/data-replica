@@ -1203,6 +1203,69 @@ Source: JIRA  -customfield_14541 -
 Business Owner: georgi.tomov@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__is_case_remediated %}
+POST OPS Feedback Project: R&C case remediated?-
+label: R&C case remediated? - 
+Source: JIRA  -customfield_14383 - 
+Business Owner: georgi.tomov@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__if_not_remediated_explanation %}
+POST OPS Feedback Project: If not remediated, please explain why -
+label: If not remediated, please explain why - 
+Source: JIRA  -customfield_14384 - 
+Business Owner: georgi.tomov@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__is_cs_preventable %}
+POST OPS Feedback Project: Is CS Preventable? -
+label: Is CS Preventable? - 
+Source: JIRA  -customfield_14620 - 
+Business Owner: jaime.trope@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__client_sentiment %}
+POST OPS Feedback Project: Client Sentiment -
+label: Client Sentiment - 
+Source: JIRA  -customfield_14622 - 
+Business Owner: jaime.trope@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__steps_taken_to_mitigate %}
+POST OPS Feedback Project: Steps taken to Mitigate -
+label: Steps taken to Mitigate - 
+Source: JIRA  -customfield_14622 - 
+Business Owner: jaime.trope@deel.com.
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__was_successful_upsell_or_cross_sell %}
+POST OPS Feedback Project: Successful upsell/cross-sell? -
+label: Successful upsell/cross-sell? - 
+Source: JIRA  -customfield_14916 - 
+Business Owner: marina.lima@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__what_did_we_cross_sell %}
+POST OPS Feedback Project: What did we cross-sell? -
+label: What did we cross-sell? - 
+Source: JIRA  -customfield_14917 - 
+Business Owner: marina.lima@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__reason_for_unsuccessful_upsell_or_cross_sell %}
+POST OPS Feedback Project: Reason for unsuccessful upsell/cross-sell? -
+label: Reason for unsuccessful upsell/cross-sell? - 
+Source: JIRA  -customfield_14919 - 
+Business Owner: marina.lima@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__cross_sell_arr_added %}
+POST OPS Feedback Project: Cross-sell ARR added -
+label: Cross-sell ARR added? - 
+Source: JIRA  -customfield_14927 - 
+Business Owner: marina.lima@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__opsf_simplesat_id %}
 POST OPS Feedback Project: Simplesat ID -
 label: Simplesat ID - 
@@ -2594,6 +2657,20 @@ Service Desk: COHD -
 Field: Region
 Source: JIRA  -customfield_13734- 
 Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__is_question_raised_in_accordance_to_gtm_fast_lane_criteria %}
+POST Project:  -
+label: Did the requestor raise a question in accordance with the GTM fast lane criteria?
+Source: JIRA customfield_14946 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__is_answer_to_the_request_available_in_open_deel %}
+POST Project:  -
+label: Could the answer to the request be found within Open Deel? If yes, please add the link.
+Source: JIRA customfield_14947 -
+Business Owner: marina.lima@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__first_assigned_at %}

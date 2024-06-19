@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__adjustments
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech
+        Slack Channel ID: C05BE04PLTF
+
+        DEV Owner: |
+
+        Table which stores all Deel adjustments related to expenses
+
+    columns:
+      - name: adjuster_profile_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__adjuster_profile_id") }}
+
+      - name: adjustment_category_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__adjustment_category_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__contract_oid") }}
+
+      - name: adjustments_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__id") }}
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__integration_id") }}
+
+      - name: legacy_adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__legacy_adjustment_id") }}
+
+      - name: recurring_adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__recurring_adjustment_id") }}
+
+      - name: adjuster_type
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__adjuster_type") }}
+
+      - name: adjustment_amount
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__amount") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__contract_type") }}
+
+      - name: cycle_reference
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__cycle_reference") }}
+
+      - name: adjustment_at
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__date_of_adjustment") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__description") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__integration_name") }}
+
+      - name: original_currency
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__original_currency") }}
+
+      - name: adjustment_status
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__status") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__title") }}
+
+      - name: vendor_name
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__vendor_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__updated_at") }}

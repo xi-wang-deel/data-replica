@@ -98,7 +98,7 @@
             eor.start_date,
             eor.quote_requested_at,
             eor.quote_responded_at,
-            fc.contractor_signed_at,
+            fc.worker_signed_at as contractor_signed_at,
             eor.first_deposit_paid_at
         from
             {{ ref('fact_eor_contracts') }} as eor
@@ -116,10 +116,11 @@
             fc.client_profile_id,
             fc.contract_id as tech_id,
             fc.contract_oid,
+            fc.eor_employee_contract_oid,
             fc.contract_type,
             eor.employment_country,
-            datediff('days', eor.start_date, fc.contractor_signed_at) as days_to_start,
-            fc.contractor_signed_at
+            datediff('days', eor.start_date, fc.worker_signed_at) as days_to_start,
+            fc.worker_signed_at as contractor_signed_at
         from
             {{ ref('fact_eor_contracts') }} as eor
             inner join {{ ref('int_contracts') }} as fc
@@ -131,8 +132,8 @@
             fc.organization_id,
             eor.employee_profile_id as profile_id,
             fc.client_profile_id,
-            fc.contract_id as tech_id,
-            fc.contract_oid,
+            fc.eor_employee_contract_id as tech_id,
+            fc.eor_employee_contract_oid as contract_oid,
             cs.contract_type,
             cs.status,
             eor.employee_nationality,
@@ -145,7 +146,7 @@
             inner join {{ ref('fact_eor_contracts') }} as eor
                 on cs.contract_id = eor.contract_id
             inner join {{ ref('int_contracts') }} as fc
-                on eor.contract_id = fc.contract_id
+                on eor.contract_id = fc.eor_employee_contract_id
         qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
     ),
 
@@ -168,7 +169,7 @@
             integration_name,
             integration_category,
             integration_created_at
-        from {{ ref('stg_deel_accounting__tmp_integrations') }}
+        from {{ ref('stg_deel_accounting__integrations') }}
         where
             integration_status = 'ready'
             and is_auto_sync_enabled = false -- checks that all 3 product types (eor, ic & shield) have flag set to disabled
@@ -245,6 +246,24 @@
             and event_at::date < current_date -- look into complete days
         group by all
 
+    ),
+
+    gp_pending_deactivation as (
+        select
+            organization_id,
+            (organization_id || replace(gp_hard_churn_date,'-'))::int as tech_id,
+            gp_hard_churn_date,
+            payroll_legal_entity_id,
+            legal_entity_name,
+            is_gp_hard_churn,
+            is_payroll_entity_setting_active
+        from {{ ref('dim_gp_entities') }}
+        where
+            is_gp_hard_churn = true -- GP entity that hasn't approved their payroll for two consecutive months or is deactivated
+            and is_payroll_entity_setting_active = true -- GP entity not deactivated
+            and organization_id not in (64628, 66092, 61108)
+            and has_embedded_payroll_enabled = false
+            and is_soft_gp_enabled = false
     ),
     -----------------------
     -----------------------
@@ -617,16 +636,16 @@
             es.client_profile_id as profile_id,
             es.tech_id,
             null as events_count,
-            'https://admin.deel.network/contracts/' || es.contract_oid || '/profile' as admin_link,
+            'https://admin.deel.network/contracts/' || es.eor_employee_contract_oid || '/profile' as admin_link,
             object_construct(
                 'Employee Profile ID', es.profile_id,
-                'Contract OID', es.contract_oid,
+                'Contract OID', es.eor_employee_contract_oid,
                 'Employment Country', es.employment_country,
                 'Days to Start', es.days_to_start
             ) as meta_data
         from eor_signed as es
         where
-            es.contract_type = 'employee'
+            es.contract_type = 'eor'
             and es.contractor_signed_at is not null
 
         union all
@@ -732,6 +751,25 @@
                 'Event Date', event_date
             ) as meta_data
         from gp_document_download
+
+        union all
+
+        select
+            'GP Pending Deactivation' as event,
+            current_timestamp as timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
+            object_construct(
+                'Payroll Legal Entity Id', payroll_legal_entity_id,
+                'Legal Entity Name', legal_entity_name,
+                'Is GP Hard Churn', is_gp_hard_churn,
+                'Is Payroll Entity Setting Active', is_payroll_entity_setting_active,
+                'GP Hard Churn Date', gp_hard_churn_date
+            ) as meta_data
+        from gp_pending_deactivation
 
     )
 

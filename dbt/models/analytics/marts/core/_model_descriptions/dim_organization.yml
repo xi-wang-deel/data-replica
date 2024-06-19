@@ -327,6 +327,10 @@ models:
       - name: count_total_contracts_active_w_work_visa
         description: ""
 
+      - name: count_usp_contracts_active
+        description: |
+          {{ doc("dim_organization__count_usp_contracts_active") }}
+
       - name: count_total_contracts_active_w_premium
         description: |
           {{ doc("dim_organization__count_total_contracts_active_w_premium") }}

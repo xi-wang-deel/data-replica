@@ -44,7 +44,7 @@ active_contractor_contracts as (
 
 active_employee_contracts as (
     select
-        employee_profile_id as profile_id,
+        worker_profile_id as profile_id,
         count(distinct contract_id) as num_active_employee_contracts
     from contracts
     where

@@ -16,6 +16,9 @@ with final as (
         --removing hris as it seems that the data is both HRIS and GP
         hris_profile_id as profile_id,
         hris_termination_reason_id as termination_reason_id,
+        termination_impact_id,
+        termination_letter_id,
+        custom_termination_reason_id,
         responsibility_assignee,
         executed_by,
         contract_id,
@@ -27,6 +30,7 @@ with final as (
         type,
         state,
         payroll_type,
+        eligible_for_rehire_reason,
 
         -- Numerics
         confirmed_vacation_days_used,
@@ -34,6 +38,7 @@ with final as (
         -- Booleans
         is_voluntary,
         confirmed_client_notification,
+        coalesce(eligible_for_rehire = 'YES', false) as is_eligible_for_rehire,
 
         -- Dates
 
@@ -42,7 +47,8 @@ with final as (
         creation_date as created_at,
         _fivetran_synced as updated_at,
         last_date_of_work,
-        desired_end_date
+        desired_end_date,
+        end_date
 
         -- Semi-structured data
 

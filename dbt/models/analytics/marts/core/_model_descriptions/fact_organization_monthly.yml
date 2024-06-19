@@ -3,7 +3,7 @@ version: 2
 models:
   - name: fact_organization_monthly
     description: |
-      Data Owner: Analytics Engineering
+      Data Owner: Data Platform Team
 
       Slack Channel ID: C0514AZSN9Z
 
@@ -21,7 +21,7 @@ models:
 
       - name: organization_month_key
         description: |
-          {{ doc("fact_organization_monthly__organization_month_key") }} 
+          {{ doc("int_organization_spine_monthly__organization_month_key") }} 
 
       - name: date
         description: |
@@ -33,15 +33,31 @@ models:
 
       - name: business_unit
         description: |
-          {{ doc("business_unit_revenue_mapping__business_unit") }}        
+          {{ doc("business_units__business_unit") }}        
 
-      - name: contracts_active
+      - name: primary_product_code
         description: |
-          {{ doc("int_organization_contracts_monthly__contracts_active") }}
+          {{ doc("business_units__primary_product_code") }}          
 
-      - name: contracts_new
+      - name: segment
         description: |
-          {{ doc("int_organization_contracts_monthly__contracts_new") }}
+          {{ doc("int_orgranization_spine_monthly__segment") }}
+
+      - name: region
+        description: |
+          {{ doc("int_orgranization_spine_monthly__region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_orgranization_spine_monthly__sub_region") }}
+
+      - name: contracts_active_monthly
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_active_monthly") }}
+
+      - name: contracts_new_monthly
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_new_monthly") }}
 
       - name: terminations_executed
         description: |
@@ -51,44 +67,41 @@ models:
         description: |
           {{ doc("int_organization_contracts_daily__terminations_addressable_executed") }}
 
-      - name: addons_active
+      - name: engage_plugins_active_monthly
         description: |
-          {{ doc("int_organization_contracts_monthly__addons_active") }}
-
-      - name: engage_plugins_active
-        description: |
-          {{ doc("int_organization_engage_monthly__engage_plugins_active") }}
+          {{ doc("int_organization_engage_monthly__engage_plugins_active_monthly") }}
 
       - name: zd_tickets_created
         description: |
           {{ doc("int_organization_zd_tickets_daily__zd_tickets_created") }}
 
-      - name: reviews_submitted
+      - name: csat_reviews_submitted
         description: |
-          {{ doc("int_organization_csat_daily__reviews_submitted") }}
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted") }}
 
-      - name: good_reviews_submitted
+      - name: csat_reviews_submitted_good
         description: |
-          {{ doc("int_organization_csat_daily__good_reviews_submitted") }}
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_good") }}
 
-      - name: bad_reviews_submitted
+      - name: csat_reviews_submitted_bad
         description: |
-          {{ doc("int_organization_csat_daily__bad_reviews_submitted") }}
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_bad") }}
 
-      - name: neutral_reviews_submitted
+      - name: csat_reviews_submitted_neutral
         description: |
-          {{ doc("int_organization_csat_daily__neutral_reviews_submitted") }}
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_neutral") }}
 
-      - name: contracts_payable
-        description: 'TBD'
+      - name: contracts_payable_monthly
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_payable_monthly") }}
 
       - name: invoices_paid
         description: |
           {{ doc("int_organization_invoices_paid_daily__invoices_paid") }}
 
-      - name: amount_usd_paid
+      - name: invoice_paid_amount_usd
         description: |
-          {{ doc("int_organization_invoices_paid_daily__amount_usd_paid") }}
+          {{ doc("int_organization_invoices_paid_daily__invoice_paid_amount_usd") }}
 
       - name: gmv_amount_usd
         description: |
@@ -114,6 +127,10 @@ models:
         description: |
           {{ doc("int_organization_revenue_monthly__contracts_revenue_contributing") }}
 
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_organization_revenue_daily__saas_revenue_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_organization_revenue_daily__revenue_usd") }}
@@ -126,9 +143,9 @@ models:
         description: |
           {{ doc("int_organization_revenue_daily__arr_usd") }}
 
-      - name: is_organization_active
+      - name: is_organization_active_monthly
         description: |
-          {{ doc("fact_organization_monthly__is_organization_active") }}
+          {{ doc("fact_organization_monthly__is_organization_active_monthly") }}
 
       - name: is_organization_revenue_contributing
         description: |

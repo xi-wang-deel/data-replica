@@ -1,3 +1,8 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: dim_user {
   sql_table_name:
     -- if dev -- dev_analytics.dbt_postgres_rds.dim_user
@@ -19,6 +24,7 @@ view: dim_user {
   }
 
   dimension: email {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}."EMAIL" ;;
   }
@@ -67,6 +73,7 @@ view: dim_user {
   }
 
   dimension: totp_secret {
+    required_access_grants: [can_access_pii_data]
     description: "This field is populated when the user has set up a 2MFA password."
     type: string
     sql: ${TABLE}."TOTP_SECRET" ;;
@@ -191,6 +198,7 @@ view: dim_user {
   }
 
   dimension: backup_email {
+    required_access_grants: [can_access_pii_data]
     type: string
     description: "The email address of the backup email for the user"
     sql: ${TABLE}."BACKUP_EMAIL" ;;

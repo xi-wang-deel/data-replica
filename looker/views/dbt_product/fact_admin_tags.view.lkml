@@ -97,8 +97,8 @@ view: fact_admin_tags {
 
   dimension: is_pay_group{
     type: yesno
-    description: "identifies organizations with paygroup tags"
-    sql: ${TABLE}."TAG_NAME" in ('paygroup', 'pay group customer');;
+    description: "identifies organizations with paygroup tags ('paygroup', 'pay group customer')"
+    sql: ${TABLE}."IS_PAY_GROUP";;
   }
 
   ##### MEASURES #####

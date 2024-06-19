@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: stg_deel_public_eor__eors
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR Team
+
+      Staging file containing data from the raw table public.eors.
+
+    columns:
+      - name: eor_id
+        description: |
+          {{ doc("stg_deel_public_eor__eors__eor_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public_eor__eors__profile_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public_eor__eors__team_id") }}
+
+      - name: eor_taxdata_id
+        description: |
+          {{ doc("stg_deel_public_eor__eors__eor_taxdata_id") }}
+
+      - name: last_health_provider_id
+        description: |
+          {{ doc("stg_deel_public_eor__eors__last_health_provider_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_public_eor__eors__icp_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_eor__eors__legal_entity_id") }}
+
+      - name: billing_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_eor__eors__billing_legal_entity_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public_eor__eors__country") }}
+
+      - name: internal_name
+        description: |
+          {{ doc("stg_deel_public_eor__eors__internal_name") }}
+
+      - name: original_eor_management_commission
+        description: |
+          {{ doc("stg_deel_public_eor__eors__original_eor_management_commission") }}
+
+      - name: quote_currency
+        description: |
+          {{ doc("stg_deel_public_eor__eors__quote_currency") }}
+
+      - name: first_payroll_lock
+        description: |
+          {{ doc("stg_deel_public_eor__eors__first_payroll_lock") }}
+
+      - name: second_payroll_lock
+        description: |
+          {{ doc("stg_deel_public_eor__eors__second_payroll_lock") }}
+
+      - name: first_payroll_end
+        description: |
+          {{ doc("stg_deel_public_eor__eors__first_payroll_end") }}
+
+      - name: payroll_cycle_type
+        description: |
+          {{ doc("stg_deel_public_eor__eors__payroll_cycle_type") }}
+
+      - name: signatory_position
+        description: |
+          {{ doc("stg_deel_public_eor__eors__signatory_position") }}
+
+      - name: sample_ea_file_name
+        description: |
+          {{ doc("stg_deel_public_eor__eors__sample_ea_file_name") }}
+
+      - name: health_insurance_status
+        description: |
+          {{ doc("stg_deel_public_eor__eors__health_insurance_status") }}
+
+      - name: pay_day_type
+        description: |
+          {{ doc("stg_deel_public_eor__eors__pay_day_type") }}
+
+      - name: is_deel
+        description: |
+          {{ doc("stg_deel_public_eor__eors__is_deel") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_public_eor__eors__is_enabled") }}
+
+      - name: has_health_insurance
+        description: |
+          {{ doc("stg_deel_public_eor__eors__has_health_insurance") }}
+
+      - name: has_work_visa
+        description: |
+          {{ doc("stg_deel_public_eor__eors__has_work_visa") }}
+
+      - name: is_deposit_accrual_enabled
+        description: |
+          {{ doc("stg_deel_public_eor__eors__is_deposit_accrual_enabled") }}
+
+      - name: is_affiliate
+        description: |
+          {{ doc("stg_deel_public_eor__eors__is_affiliate") }}
+
+      - name: is_internal
+        description: |
+          {{ doc("stg_deel_public_eor__eors__is_internal") }}
+
+      - name: is_invoice_breakdown_enabled
+        description: |
+          {{ doc("stg_deel_public_eor__eors__is_invoice_breakdown_enabled") }}
+
+      - name: is_countersign_enabled
+        description: |
+          {{ doc("stg_deel_public_eor__eors__is_countersign_enabled") }}
+
+      - name: is_deel_or_affiliate
+        description: |
+          {{ doc("stg_deel_public_eor__eors__is_deel_or_affiliate") }}
+
+      - name: payment_due_day
+        description: |
+          {{ doc("stg_deel_public_eor__eors__payment_due_day") }}
+
+      - name: pay_day
+        description: |
+          {{ doc("stg_deel_public_eor__eors__pay_day") }}
+          
+      - name: is_employee_agreement_countersign_enabled
+        description: |
+          {{ doc("stg_deel_public_eor__eors__is_employee_agreement_countersign_enabled") }}

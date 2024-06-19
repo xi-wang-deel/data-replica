@@ -28,23 +28,28 @@ models:
           {{ doc("int_organization_csat_daily__organization_id") }}
 
       - name: business_unit
-        description: 'n/a'
-
-      - name: reviews_submitted
         description: |
-          {{ doc("int_organization_csat_daily__reviews_submitted") }}
+          {{ doc("business_unit_csat_mapping__business_unit") }}
 
-      - name: good_reviews_submitted
+      - name: primary_product_code
         description: |
-          {{ doc("int_organization_csat_daily__good_reviews_submitted") }}
+          {{ doc("business_unit_csat_mapping__primary_product_code") }}
 
-      - name: bad_reviews_submitted
+      - name: csat_reviews_submitted
         description: |
-          {{ doc("int_organization_csat_daily__bad_reviews_submitted") }}
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted") }}
 
-      - name: neutral_reviews_submitted
+      - name: csat_reviews_submitted_good
         description: |
-          {{ doc("int_organization_csat_daily__neutral_reviews_submitted") }}
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_good") }}
+
+      - name: csat_reviews_submitted_bad
+        description: |
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_bad") }}
+
+      - name: csat_reviews_submitted_neutral
+        description: |
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_neutral") }}
 
       - name: daily_rating_details
         description: |

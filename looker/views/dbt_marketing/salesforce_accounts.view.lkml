@@ -245,7 +245,7 @@ view: salesforce_accounts {
   }
 
   dimension: organization_id {
-    type: string
+    type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 

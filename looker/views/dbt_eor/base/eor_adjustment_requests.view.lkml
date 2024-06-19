@@ -405,7 +405,7 @@ view: eor_adjustment_requests {
 
   dimension: is_expense_reclasified {
     type: yesno
-    sql: IFF(${payroll_verification_status} = 'RECLASSIFIED_AS_ALLOWANCE', TRUE, ELSE) ;;
+    sql: IFF(${payroll_verification_status} = 'RECLASSIFIED_AS_ALLOWANCE', true, false) ;;
   }
 
   dimension: amount_usd_buckets {

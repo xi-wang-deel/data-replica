@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_contract_action_events
+    description: |
+      DEV Owner: Herman Havrysh (Contracts Team)
+
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      This model is for storing incremental contract action events.
+
+    columns:
+      - name: contract_action_event_id
+        description: The primary key of the table
+        tests:
+          - unique
+          - not_null
+
+      - name: initiated_by_profile_id
+        description: The profile id of the user at the time of the event
+
+      - name: contract_id
+        description: The id of the contract created
+
+      - name: team_id
+        description: The id of the team of the organization
+
+      - name: event_type
+        description: The type of the event (i.e. 'CREATE', 'UPDATE', 'DELETE')
+
+      - name: event_action
+        description: The action performed in the event
+
+      - name: ip
+        description: The IP of the user at the time of the event
+
+      - name: profile_name
+        description: The profile name of the user at the time of the event
+
+      - name: created_at
+        description: The date when the event was created
+
+      - name: invited_contractor_email
+        description: The contractor's email to which the invitation to sign the contract was sent
+
+      - name: invited_client_email
+        description: The client's email to which the invitation to sign the contract was sent

@@ -18,11 +18,7 @@ from datetime import datetime, timedelta, timezone
 from airflow import AirflowException
 from airflow.decorators import dag, task
 from deel_custom_packages.operators.fivetran_connectors import FivetranApiOperator
-from deel_custom_packages.utils.slack_utils import (
-    slack_alert,
-    send_task_failure_alert,
-    send_slack_message_api
-)
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.table_ingestion_log_utils import insert_table_ingestion_logs
 from deel_custom_packages.utils.postgres_utils import execute_sql
 import logging
@@ -37,7 +33,7 @@ default_args = {
     "owner": "Martin",
     "depends_on_past": False,
     "start_date": datetime(2024, 3, 1),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
     "params": params
@@ -53,7 +49,7 @@ default_args = {
     max_active_runs=1,
     dagrun_timeout=timedelta(minutes=60),
     catchup=False,
-    on_failure_callback=send_task_failure_alert,
+    on_failure_callback=slack.send_task_failure_alert,
     doc_md=__doc__,
 )
 def taskflow():
@@ -223,7 +219,7 @@ def taskflow():
             message += f"    - deel_{table['schema_name']}.{table['table_name']}\n"
         message += "```"
 
-        send_slack_message_api(message=message, channel="C06GKLXB4N8", context=kwargs)
+        slack.send_message(message=message, channel="C06GKLXB4N8", context=kwargs)
 
     t_send_slack_alert = send_slack_alert(synced_tables)
 

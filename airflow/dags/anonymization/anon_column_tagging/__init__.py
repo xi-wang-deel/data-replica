@@ -1,10 +1,7 @@
 from datetime import datetime, timedelta
 from airflow.decorators import dag, task
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.slack_utils import (
-    slack_alert,
-    send_task_failure_alert,
-)
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import execute_query
 import os
 import logging
@@ -16,7 +13,7 @@ default_args = {
     "owner": "Martin",
     "depends_on_past": False,
     "start_date": datetime(2024, 3, 1),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
 }
@@ -35,7 +32,6 @@ with open(abs_config_path, 'r') as file:
     max_active_runs=1,
     dagrun_timeout=timedelta(minutes=60),
     catchup=False,
-    on_failure_callback=send_task_failure_alert,
 )
 def anon_column_tagging():
     @task

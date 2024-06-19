@@ -56,7 +56,6 @@ final as (
         c.state,
         c.compensation_currency as currency,
         aca.is_effective,
-        iff(c.contract_type in ('employee', 'shield_msa'), true, false) as is_msa,
         case
             when
                 aca.date < '2023-10-01'
@@ -73,8 +72,9 @@ final as (
             false
         ) as is_new_contract,
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
-        c.has_misclassification_signal,
-        c.is_paid_outside_of_deel,
+        c.ic_has_misclassification_signal as has_misclassification_signal,
+        c.ic_is_paid_outside_of_deel as is_paid_outside_of_deel,
+        aca.is_abandoned_ic_contract,
         coalesce(ec.late_start_date, ec.start_date, c.effective_date) as start_date,
         c.actual_end_date,
         aca.activated_at,
@@ -132,7 +132,7 @@ final as (
         c.company_size_segment,
         c.company_segment,
         c.industry,
-        c.first_payment_date,
+        c.org_first_payment_date as first_payment_date,
         c.deel_hr_access_status_changed_at,
 
         -- Salesforce fields

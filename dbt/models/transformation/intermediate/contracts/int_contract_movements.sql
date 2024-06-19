@@ -61,7 +61,7 @@ ordering_contracts as (
 -- GP contracts, gp client agreements mapping in order to pull revenue for gp contracts (revenue comes from gp client agreements)
 entity_agreement as (
     select distinct
-        contract_id as gp_client_agreement_contract_id,
+        msa_contract_id as gp_client_agreement_contract_id,
         client_legal_entity_id
     from int_contracts
     where

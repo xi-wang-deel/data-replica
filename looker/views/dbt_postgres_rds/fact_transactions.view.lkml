@@ -33,8 +33,7 @@ view: fact_transactions {
   }
 
   dimension: item_id {
-    hidden:  yes
-    type: number
+    type: string
     sql: ${TABLE}."ITEM_ID" ;;
   }
 

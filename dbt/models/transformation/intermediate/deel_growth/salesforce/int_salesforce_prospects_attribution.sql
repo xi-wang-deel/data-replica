@@ -97,6 +97,7 @@ final as (
         prospect_id,
         lead_id,
         contact_id,
+        account_id,
         hubspot_id,
         heap_id,
         amplitude_device_id,
@@ -156,7 +157,10 @@ final as (
         marketing_qualified_at,
         sales_ready_date,
         sales_working_at,
-        first_demo_occurred_date
+        first_demo_occurred_date,
+
+        -- Booleans
+        is_demandbase_abm_account
 
     from with_attribution
 )

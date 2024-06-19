@@ -5,11 +5,15 @@ Unique id for a record. A surrogate key created from date, organization, and bus
 {% enddocs %}
 
 {% docs int_organization_revenue_daily__date %}
-TBD
+Day that the organization's revenue activity occurred, the timestamp for recognition can differ based on the revenue category/stream
 {% enddocs %}
 
 {% docs int_organization_revenue_daily__organization_id %}
-TBD
+Deel organization identifier that the revenue activity is attributed to
+{% enddocs %}
+
+{% docs int_organization_revenue_daily__saas_revenue_usd %}
+Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE.
 {% enddocs %}
 
 {% docs int_organization_revenue_daily__revenue_usd %}

@@ -6,10 +6,7 @@ from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from deel_custom_packages.operators.jira import JiraApiOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.slack_utils import (
-    slack_alert,
-    send_task_failure_alert,
-)
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import (
     create_table,
     drop_table,
@@ -51,7 +48,7 @@ default_args = {
     "owner": "Martin",
     "depends_on_past": False,
     "start_date": dag_params["start_date"],
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
 }
@@ -98,7 +95,7 @@ audit_logs_get_data = JiraApiOperator(
     backfill=dag_params["backfill"],
     execution_timeout=timedelta(minutes=60),
     dag=dag,
-    on_failure_callback=send_task_failure_alert,
+    on_failure_callback=slack.send_task_failure_alert,
 )
 
 audit_logs_create_table = PythonOperator(

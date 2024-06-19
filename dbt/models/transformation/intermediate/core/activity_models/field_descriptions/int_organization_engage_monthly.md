@@ -5,9 +5,9 @@ Unique id for a record. A surrogate key created from date (month), organization,
 {% enddocs %}
 
 {% docs int_organization_engage_monthly__date %}
-TBD
+Month that the organization's engage activity occurred
 {% enddocs %}
 
-{% docs int_organization_engage_monthly__engage_plugins_active %}
+{% docs int_organization_engage_monthly__engage_plugins_active_monthly %}
 Total number of plugins with a status = active in a given month
 {% enddocs %}

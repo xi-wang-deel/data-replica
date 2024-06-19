@@ -36,22 +36,34 @@
 with organization_spine_daily as (
     select *
     from {{ ref('int_organization_spine_daily') }}
+    where
+    /* utilize date filter to only ingest the latest dimensions per month / or current date */
+        (is_month_last_day_or_now = true
+            or date = current_date - interval '1 day')
 
     {% if is_incremental() %} -- noqa
     /* utilize incremental flag for the date import, this way we ingest only data for the current month to perform transformations and insert */
-      where date >= '{{ max_date }}' --noqa
+        and date >= '{{ max_date }}' --noqa
     {% endif %}
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['date_trunc(month, date)', 'organization_id', 'business_unit']) }} as unique_key,
         date_trunc(month, date) as date,
         organization_id,
-        business_unit
+        business_unit,
+        primary_product_code,
+        region,
+        sub_region,
+        segment
     from organization_spine_daily
     group by all
 )
 
-select *
+select
+    {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'business_unit', 'primary_product_code']) }}
+        as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['date', 'organization_id']) }}
+        as organization_month_key,
+    *
 from final

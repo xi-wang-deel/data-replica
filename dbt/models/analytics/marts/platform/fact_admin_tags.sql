@@ -16,11 +16,13 @@ select
     pat.tag_id,
     pat.tag_name,
     pat.tag_description,
+    --identify paygroup organizations
+    pat.tag_name in ('paygroup', 'pay group customer') as is_pay_group,
     pat.tag_created_at
 from {{ ref('product_admin_tags') }} as pat
 -- We are joining the dim_organization model as there is a tag for which we want get the company name,
 -- but in Looker the dim_organization view is filtered to contain only orgs with at least one contract,
 -- and the tag which Dan wants to use in this model contains only orgs with no contracts, so this was not
 -- possible to be done in Looker, so we had to do it on dbt level. For reference ticket - DR-9528
-left join {{ ref('dim_organization') }} as dor
-    on dor.organization_id = pat.organization_id
+    left join {{ ref('dim_organization') }} as dor
+        on pat.organization_id = dor.organization_id

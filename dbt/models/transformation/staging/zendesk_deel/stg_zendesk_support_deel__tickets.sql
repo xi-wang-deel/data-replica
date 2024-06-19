@@ -16,6 +16,7 @@ with final as (
         tic.forum_topic_id,
         tic.group_id,
         tic.organization_id,
+        tic.custom_admin_organization_id as admin_organization_id,
         tic.requester_id,
         tic.problem_id,
         tic.submitter_id,
@@ -133,7 +134,10 @@ with final as (
         nullif(tic.custom_vensure_escalation_topic, '') as vensure_escalation_topic,
         nullif(tic.custom_vensure_issue_urgency, '') as vensure_issue_urgency,
         tic.custom_reason_for_fast_lane as reason_for_fast_lane,
+        nullif(tic.custom_proactive_call_rejection_reason, '') as proactive_call_rejection_reason,
+        nullif(tic.custom_proactive_call_rejection_reason_other_, '') as proactive_call_rejection_reason_other,
         iff(tic.custom_is_this_a_long_process_ = false, null, tic.custom_long_process) as manual_long_process_category,
+        tic.custom_credit_control_reason as credit_control_reason,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,

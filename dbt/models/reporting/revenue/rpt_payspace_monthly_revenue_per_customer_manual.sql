@@ -57,6 +57,26 @@ payspace_source as (
 
     union all
 
+        select
+        agency,
+        transyearmonth,
+        companyname as company_name,
+        --normalizing column inactive
+        inactive::string as inactive,
+        companygroupid as companygroup_id,
+        billingcurrency as billing_currency,
+        outsourcecustomer::string as outsource_customer,
+        country,
+        revenuetype as revenue_type,
+        countrycount as country_count,
+        companycount as company_count,
+        empcount as emp_count,
+        amount as original_amount,
+        'historic' as source
+    from {{ ref('payspace_revenues_historic_3') }}
+
+    union all
+
     select
         agency,
         transyearmonth,

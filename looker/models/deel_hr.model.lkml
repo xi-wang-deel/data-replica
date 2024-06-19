@@ -315,3 +315,24 @@ explore: deel_time_tracking_new {
     sql_on: ${fact_contracts.organization_id} = ${organization.id} ;;
   }
 }
+
+explore: fact_zavvy_assignments {
+  view_label: "Assignments"
+  label: "Deel Engage - Zavvy"
+
+  join: company_users{
+    view_label: "Workers (Company Users)"
+    from: dim_zavvy_company_users
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_zavvy_assignments.company_user_id} =  ${company_users.company_user_id} ;;
+  }
+
+  join: companies {
+    view_label: "Organizations"
+    from: dim_zavvy_companies
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_zavvy_assignments.company_id} = ${companies.company_id} ;;
+  }
+}

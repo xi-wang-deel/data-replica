@@ -302,8 +302,20 @@ final as (
         and contracts.deel_sign_sow_at is not null
         and contracts.deel_countersign_ea_at is not null
         and contracts.employee_sign_ea_at is not null
-            as is_insurer_list_3_months
-
+            as is_insurer_list_3_months,
+        (
+            end_at >= current_date()
+            or contracts.status in ('in_progress', 'processing_payment')
+            or (
+                contracts.status in ('completed', 'cancelled', 'user_cancelled')
+                and contracts.salary_end_date >= current_date()
+            )
+        )
+        and contracts.client_sign_sow_at is not null
+        and contracts.deel_sign_sow_at is not null
+        and contracts.deel_countersign_ea_at is not null
+        and contracts.employee_sign_ea_at is not null
+            as is_insurer_list
     from ba_contract_benefits
         left join ba_benefit_providers as client_selected_provider
             on ba_contract_benefits.client_selected_provider_id = client_selected_provider.ba_benefit_provider_id

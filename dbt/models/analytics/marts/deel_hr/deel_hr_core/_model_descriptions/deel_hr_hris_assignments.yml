@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: deel_hr_hris_assignments
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+
+        This model contains tasks 
+
+    columns:
+      - name: hris_assignment_id
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__hris_assignment_id") }}
+        test:
+          - unique
+          - not_null
+
+      - name: hris_assignment_oid
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__hris_assignment_oid") }}
+
+      - name: hris_workflow_id
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__hris_workflow_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__organization_id") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__created_by") }}
+
+      - name: assignment_description
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__assignment_description") }}
+
+      - name: reminder_sent
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__reminder_sent") }}
+
+      - name: assingment_status
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__assignment_status") }}
+
+      - name: target_custom_title
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__target_custom_title") }}
+
+      - name: target_custom_url
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__target_custom_url") }}
+
+      - name: target_page
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__target_page") }}
+
+      - name: assignment_title
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__assignment_title") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__due_date") }}
+
+      - name: remind_at
+        description: |
+          {{ doc("stg_deel_public__hris_assignments__remind_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__hris_assignments___fivetran_synced") }}

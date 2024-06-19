@@ -1,4 +1,4 @@
--- stg_model.sql
+-- stg_deel_public__hris_trigger_types.sql
 
 {{ config(
     materialized = "view",

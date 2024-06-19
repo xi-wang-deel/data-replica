@@ -215,6 +215,7 @@ view: zendesk_support_deel__events_history {
     timeframes: [
       raw,
       time,
+      hour_of_day,
       date,
       week,
       month,

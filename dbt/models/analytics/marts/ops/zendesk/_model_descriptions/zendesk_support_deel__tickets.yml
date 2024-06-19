@@ -244,3 +244,34 @@ models:
         description: Shows the ticket direction
       - name: custom_destination_country
         description: Destination country for mobility team
+      - name: agent_comments_list
+        description: |
+          {{ doc("zendesk_support_deel__tickets__agent_comments_list") }}
+
+      - name: end_user_comments_list
+        description: |
+          {{ doc("zendesk_support_deel__tickets__end_user_comments_list") }}
+
+      - name: credit_control_reason
+        description: |
+          {{ doc("zendesk_support_deel_tickets__credit_control_reason") }}
+
+      - name: number_of_end_user_comments
+        description: |
+          {{ doc("zendesk_support_deel__tickets__number_of_agent_comments") }}
+
+      - name: number_of_agent_comments
+        description: |
+          {{ doc("zendesk_support_deel__tickets__number_of_agent_comments") }}
+
+      - name: first_proactive_call_incident_at
+        description: |
+          {{ doc("zendesk_support_deel__tickets__proactive_call_incident_at") }}
+
+      - name: first_proactive_call_assignee_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__first_proactive_call_assignee_id") }}
+
+      - name: first_proactive_call_assignee_name
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__first_proactive_call_assignee_name") }}

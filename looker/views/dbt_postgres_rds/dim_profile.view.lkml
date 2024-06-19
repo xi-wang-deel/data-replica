@@ -1,3 +1,8 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: dim_profile {
   sql_table_name:
     -- if dev -- dev_analytics.dbt_postgres_rds.dim_profile
@@ -39,6 +44,7 @@ view: dim_profile {
   }
 
   dimension_group: birth {
+    required_access_grants: [can_access_pii_data]
     type: time
     timeframes: [
       raw,
@@ -96,11 +102,13 @@ view: dim_profile {
   }
 
   dimension: email {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}."EMAIL" ;;
   }
 
   dimension: first_name {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}."FIRST_NAME" ;;
     group_label: "Personal information"
@@ -188,6 +196,7 @@ view: dim_profile {
   }
 
   dimension: last_name {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}."LAST_NAME" ;;
     group_label: "Personal information"
@@ -266,6 +275,7 @@ view: dim_profile {
   }
 
   dimension: name {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}."NAME" ;;
   }
@@ -291,6 +301,7 @@ view: dim_profile {
   }
 
   dimension: phone_number {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}."PHONE_NUMBER" ;;
     group_label: "Personal information"
@@ -438,6 +449,7 @@ view: dim_profile {
   }
 
   dimension: street {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}."STREET" ;;
     group_label: "Personal information"
@@ -462,6 +474,7 @@ view: dim_profile {
   }
 
   dimension: zip {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: case
           when ${residential_country} = 'CA' then
@@ -613,6 +626,7 @@ view: dim_profile {
   # dd-mm-yyyy for MX providers
 
   dimension: birth_date_dd_mm_yyyy {
+    required_access_grants: [can_access_pii_data]
     group_label: "EOR Insurer fields"
     type: string
     sql: concat(split_part(${birth_date}, '-', 3), '-', split_part(${birth_date}, '-', 2), '-', split_part(${birth_date}, '-', 1));;

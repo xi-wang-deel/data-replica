@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__process_steps
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        Dev Owner: None
+        
+        Stores the Process steps for ops workbench associated with tasks
+
+    columns:
+      - name: ops_workbench_task_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__ops_workbench_task_id") }}
+
+      - name: process_external_step_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__process_external_step_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__process_id") }}
+
+      - name: process_step_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__process_step_id") }}
+
+      - name: external_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__external_description") }}
+
+      - name: step_number
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__step_number") }}
+
+      - name: step_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__step_type") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps___fivetran_synced") }}

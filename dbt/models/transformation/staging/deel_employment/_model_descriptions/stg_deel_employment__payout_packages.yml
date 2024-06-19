@@ -1,0 +1,123 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payout_packages
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: ...
+
+      This staging file is for preparing the payout_packages data for downstream data modeling.
+
+    columns:
+      - name: payout_package_id
+        description: |
+          {{ doc("deel_employment_payout_packages__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__legal_entity_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__payroll_event_id") }}
+
+      - name: s3_file_id
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__s3_file_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__amount") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__country") }}
+
+      - name: creation_reasons
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__creation_reasons") }}
+
+      - name: creation_reasons_description
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__creation_reasons_description") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__currency") }}
+
+      - name: has_been_updated
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__has_been_updated") }}
+
+      - name: informational_status
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__informational_status") }}
+
+      - name: is_automated_flow
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__is_automated_flow") }}
+
+      - name: is_completed
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__is_completed") }}
+
+      - name: is_concerned_by_fx_contracts
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__is_concerned_by_fx_contracts") }}
+
+      - name: is_manual_payout_package
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__is_manual_payout_package") }}
+
+      - name: is_ocp
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__is_ocp") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__legal_entity_name") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__name") }}
+
+      - name: number_of_payout_requests
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__number_of_payout_requests") }}
+
+      - name: original_file_s3_key
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__original_file_s3_key") }}
+
+      - name: payer_type
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__payer_type") }}
+
+      - name: payout_type
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__payout_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__deleted_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__due_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__updated_at") }}              

@@ -54,6 +54,29 @@ org_monthly_analysis as (
     group by 1, 2, 3, 4
 ),
 
+contracts_activity as (
+    select
+        contract_oid,
+        organization_id,
+        date_trunc('month', date) as analysed_month,
+        boolor_agg(is_contract_payable_current_month) as is_payable
+    from {{ ref('fact_contracts_activity') }}
+    group by 1, 2, 3
+),
+
+contracts_payable as (
+    select
+        contract_oid,
+        organization_id,
+        analysed_month,
+        coalesce(is_payable, false) as is_payable,
+        coalesce(
+            lag(is_payable, 1) over (partition by contract_oid order by analysed_month),
+            false
+        ) as is_payable_last_month
+    from contracts_activity
+),
+
 contracts as (
     -- Filter and lighter preprocess contracts as frequently used
     select
@@ -64,12 +87,9 @@ contracts as (
         c.contract_type_main,
         c.contract_type_group,
         c.created_at,
-        date(cad.activated_at) as activated_at,
-        coalesce(date(cad.deactivated_at), current_date()) as deactivated_at
-    from
-        {{ ref('int_contracts') }} as c
-        left join {{ ref('int_all_contracts_activation_dates') }} as cad
-            on c.contract_oid = cad.contract_oid
+        c.activated_at::date as activation_date,
+        c.deactivated_at::date as deactivation_date
+    from {{ ref('dim_contracts') }} as c
     where c.contract_id > 0
 ),
 
@@ -288,6 +308,14 @@ active_contracts_metrics as (
         oma.organization_id,
         oma.analysed_month,
         count(*) as total_contracts,
+        avg(datediff('day', oma.analysed_month, c.deactivation_date)) as avg_contract_days_to_deactivation,
+        max(datediff('day', oma.analysed_month, c.deactivation_date)) as max_contract_days_to_deactivation,
+        max(datediff('month', oma.analysed_month, c.activation_date)) as months_since_first_active_contract_activated,
+        min(datediff('month', oma.analysed_month, c.activation_date)) as months_since_last_active_contract_activated,
+        sum(iff(p.is_payable, 1, 0)) as active_payable_contracts,
+        sum(iff(p.is_payable, 0, 1)) as active_non_payable_contracts,
+        sum(iff(p.is_payable_last_month, 1, 0)) as active_payable_last_month_contracts,
+        sum(iff(p.is_payable_last_month, 0, 1)) as active_non_payable_last_month_contracts,
         sum(iff(c.contract_type_main = 'ic', 1, 0)) as active_ic_contracts,
         sum(iff(c.contract_type_main = 'eor', 1, 0)) as active_eor_contracts,
         sum(iff(c.contract_type_main = 'gp', 1, 0)) as active_gp_contracts,
@@ -304,7 +332,11 @@ active_contracts_metrics as (
         left join contracts as c
             on
                 oma.organization_id = c.organization_id
-                and oma.analysed_month between c.activated_at and c.deactivated_at
+                and oma.analysed_month between c.activation_date and coalesce(c.deactivation_date, current_date())
+        left join contracts_payable as p
+            on
+                oma.organization_id = p.organization_id
+                and oma.analysed_month = p.analysed_month
     where c.created_at < oma.analysed_month
     group by 1, 2
 ),
@@ -606,69 +638,57 @@ active_integrations_metrics as (
 
 accounting_integrations_synced as (
     select
-        te.organization_id,
+        oma.organization_id,
         oma.analysed_month,
-        count(distinct acci.type) as total_synced_integrations,
-        count(*) as total_synced_contractors
+        count(distinct syncs.integration_name) as total_synced_integrations,
+        count(distinct syncs.integration_id) as total_synced_contractors
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_team') }} as te
-            on oma.organization_id = te.organization_id
-        left join {{ ref('stg_deel_accounting__vendors') }} as accv
-            on accv.team_id = te.team_id::varchar
-        left join {{ ref('stg_deel_accounting__integrations') }} as acci
-            on
-                accv.accounting_integration_id = acci.integration_id
-                and acci.status != 'failed'
-    where acci.created_at < oma.analysed_month
+        left join {{ ref('int_accounting_integration_syncs') }} as syncs
+            on oma.organization_id = syncs.organization_id
+    where
+        syncs.sync_created_at < oma.analysed_month
+        and syncs.sync_item in ('vendor', 'eor_vendor')
+        and syncs.is_synced = true
     group by 1, 2
 ),
 
 hr_integrations_synced as (
     select
-        te.organization_id,
+        oma.organization_id,
         oma.analysed_month,
-        count(distinct hri.type) as total_synced_integrations,
-        count(*) as total_synced_contractors
+        count(distinct syncs.integration_name) as total_synced_integrations,
+        count(distinct syncs.integration_id) as total_synced_contractors
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_team') }} as te
-            on oma.organization_id = te.organization_id
-        left join {{ ref('stg_deel_hr__employee_mappings') }} as hrem
-            on hrem.team_id = te.team_id::varchar
-        left join {{ ref('int_hr_integrations') }} as hri
-            on
-                hrem.hr_integration_id = hri.integration_id
-                and hri.status != 'failed'
-    where hri.created_at < oma.analysed_month
+        left join {{ ref('int_integration_syncs') }} as syncs
+            on oma.organization_id = syncs.organization_id
+    where
+        syncs.sync_created_at < oma.analysed_month
+        and syncs.sync_item in ('employee', 'person')
+        and syncs.is_synced = true
     group by 1, 2
 ),
 
 support_tickets as (
     select
-        t.ticket_id,
+        m.ticket_id,
         m.organization_id,
-        t.created_at,
-        s.ticket_sentiment as sentiment,
+        m.created_at,
+        m.ai_sentiment as sentiment,
         sr.l1_csat_score,
-        t.count_requester_wait_time,
-        t.last_chat_load_root_cause,
-        sum(case when co.comment_author_role = 'Requester' then 1 else 0 end) as count_user_comments,
-        sum(case when ch.actor_type = 'end-user' then 1 else 0 end) as count_user_chat_messages
+        t.custom_root_cause_support as last_chat_load_root_cause,
+        count(case when sla.metric = 'requester_wait_time' then sla.ticket_id end) as count_requester_wait_time
     from
         {{ ref('zd_tickets_org_mapping') }} as m
-        left join {{ ref('zendesk_support_deel__tickets') }} as t
+        left join {{ ref('base_zendesk_support_deel__tickets') }} as t
             on m.ticket_id = t.ticket_id
-        left join {{ ref('zendesk_support_deel__satisfaction_rating') }} as sr
-            on m.ticket_id = sr.ticket_id
-        left join {{ ref('zendesk_support_deel__tickets_comments') }} as co
-            on t.ticket_id = co.ticket_id
-        left join {{ ref('stg_api_zendesk_support_deel__ticket_audit_event_history') }} as ch
-            on t.ticket_id = ch.ticket_id
-        left join {{ ref('zendesk_support_deel__groups') }} as g
+        left join {{ ref('stg_zendesk_support_deel__groups') }} as g
             on t.group_id = g.group_id
-        left join {{ ref('stg_machine_learning_analytics_deel__zd_sentiment') }} as s
-            on t.ticket_id = s.ticket_id
+        left join {{ ref('int_zendesk_support_deel__slas') }} as sla
+            on t.ticket_id = sla.ticket_id
+        left join {{ ref('zendesk_support_deel__satisfaction_rating') }} as sr --to be replaced in the future for zowie staging file
+            on m.ticket_id = sr.ticket_id
     where
         t.status != 'deleted'
         --- the following filters out anything that's not a user-created ticket
@@ -676,11 +696,11 @@ support_tickets as (
         and (t.form_name != 'Support Internal requests' or t.form_name is null)
         and g.group_category = 'L1 Support'
         --- the following filters out noise (spam and duplicates)
-        and t.last_chat_load_root_cause is not null
-        and t.last_chat_load_root_cause not like '%other__internal_email'
-        and t.last_chat_load_root_cause not like '%other__random/spam__random/spam'
-        and t.last_chat_load_root_cause not like '%other__duplicate_conversation__duplicate_conversation'
-    group by 1, 2, 3, 4, 5, 6, 7
+        and t.custom_root_cause_support is not null
+        and t.custom_root_cause_support not like '%other__internal_email'
+        and t.custom_root_cause_support not like '%other__random/spam__random/spam'
+        and t.custom_root_cause_support not like '%other__duplicate_conversation__duplicate_conversation'
+    group by 1, 2, 3, 4, 5, 6
 ),
 
 support_tickets_metrics as (
@@ -887,11 +907,12 @@ final as (
         coalesce(org.name, '') as org_name,
         coalesce(org.domain, '') as org_domain,
         coalesce(org.type, '') as org_type,
-        coalesce(sfacc.company_size_segment, '') as org_size_segment,
-        coalesce(sfacc.industry, '') as org_industry,
-        coalesce(sfacc.billing_country_code, '') as billing_country_code,
-        coalesce(sfacc.specialities, '') as org_specialties,
-        iff(sfacc.account_id is null, 0, 1) as has_sf_data,
+        coalesce(org.company_size_segment, '') as org_size_segment,
+        coalesce(org.industry, '') as org_industry,
+        coalesce(org.billing_country_code, '') as billing_country_code,
+        coalesce(datediff('month', org.first_payment_date, oma.analysed_month), 0) as months_since_first_payment,
+        coalesce(datediff('month', org.created_date, oma.analysed_month), 0) as months_since_creation,
+        1 as has_sf_data,
         coalesce(le.country_code, '') as country_code,
         coalesce(le.total_entities, 0) as total_entities,
         coalesce(le.total_company_entities, 0) as total_company_entities,
@@ -924,6 +945,14 @@ final as (
         coalesce(revm.total_saas_rev_usd_12_months, 0) as total_saas_rev_usd_12_months,
         -- Active contracts
         coalesce(acm.total_contracts, 0) as total_contracts,
+        coalesce(acm.avg_contract_days_to_deactivation, 30) as avg_contract_days_to_deactivation,
+        coalesce(acm.max_contract_days_to_deactivation, 30) as max_contract_days_to_deactivation,
+        coalesce(acm.months_since_first_active_contract_activated, 0) as months_since_first_active_contract_activated,
+        coalesce(acm.months_since_last_active_contract_activated, 0) as months_since_last_active_contract_activated,
+        coalesce(acm.active_payable_contracts, 0) as active_payable_contracts,
+        coalesce(acm.active_non_payable_contracts, 0) as active_non_payable_contracts,
+        coalesce(acm.active_payable_last_month_contracts, 0) as active_payable_last_month_contracts,
+        coalesce(acm.active_non_payable_last_month_contracts, 0) as active_non_payable_last_month_contracts,
         coalesce(acm.active_ic_contracts, 0) as active_ic_contracts,
         coalesce(acm.active_eor_contracts, 0) as active_eor_contracts,
         coalesce(acm.active_gp_contracts, 0) as active_gp_contracts,
@@ -1067,8 +1096,6 @@ final as (
                 and oma_prev.analysed_month = oma.analysed_month - interval '1 month'
         left join {{ ref('dim_organization') }} as org
             on oma.organization_id = org.organization_id
-        left join {{ ref('active_salesforce_accounts') }} as sfacc
-            on org.account_id = sfacc.account_id
         left join legal_entities as le
             on
                 oma.organization_id = le.organization_id

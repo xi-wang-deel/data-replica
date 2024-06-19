@@ -96,9 +96,8 @@ view: +dim_treasury_account {
     description: " Temporary field. Exclude financial accounts the finance analytics team is not tracking."
     sql:
       case
-        when ${financial_account_id} in (1302, 3107, 8140, 2285) then false
-        when ${name} like 'ALVIERE - USD - Subledger%' then false
-        when ${name} like 'GoCardless%' then false
+        when ${financial_account_id} in (1302, 3107, 8140, 2285) then false --nium accounts
+        when ${account_use} in ('FBO') then false
         else true
       end;;
 

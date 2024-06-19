@@ -6,6 +6,7 @@
     unique_key = 'invoice_id',
     incremental_strategy = 'merge',
     schema = 'deel_public',
+    on_schema_change = 'append_new_columns',
     tags = ['hourly'],
     post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
   )
@@ -82,6 +83,7 @@ with final as (
         type,
         status,
         shield_shielded_status,
+        reconciliation_status,
         currency,
         payment_currency,
         payment_method,
@@ -101,6 +103,7 @@ with final as (
         total_tax,
         amount,
         payment_amount,
+        reconciled_amount,
         actual_amount_paid,
         exchange_fee,
         fee,

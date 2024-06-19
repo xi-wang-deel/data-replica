@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_contract_payable_monthly
     description: |
-      Data Owner: Analytics Engineering Team
+      Data Owner: Data Platform Team
 
       Slack Channel ID: C0514AZSN9Z
 

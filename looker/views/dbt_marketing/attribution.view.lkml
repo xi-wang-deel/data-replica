@@ -32,7 +32,7 @@ view: attribution {
       group_label: "UTM Parameters"
       description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
       type: yesno
-      sql: ${utm_medium} in ('article','ctv','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') ;;
+      sql:  ${utm_source_pl_group} in ('other_paid','other_paid-social','paid-company-listing','paid-lead-buy','paid-listicle','paid-search / bing','paid-search / google','paid-social / facebook','paid-social / linkedin','sponsored-newsletter','sponsored-post');;
     }
 
     dimension: is_intl_mkt_medium {
@@ -75,43 +75,64 @@ view: attribution {
       sql: CONCAT(${TABLE}."UTM_MEDIUM", ' / ', ${TABLE}."UTM_SOURCE") ;;
     }
 
-    dimension: utm_source_pl_group {
-      group_label: "UTM Parameters"
-      description: "facebook, linkedin, google,bing, paid listicles, review sites, newsletters, content syndication, all other paid sources are grouped for P&L analysis."
-      type: string
-      sql:case --paid new utm medium-source
-        when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-social' or (${TABLE}."UTM_MEDIUM" = 'article' and ${TABLE}."UTM_SOURCE" = 'quora') then 'other_paid-social'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-search' then 'paid-search / google'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-listicle' then 'paid-listicle'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-lead-buy' then 'paid-lead-buy'
-        when ${TABLE}."UTM_MEDIUM" = 'sponsored-post' then 'sponsored-post'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' then 'paid-company-listing'
-        when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' then 'sponsored-newsletter'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-content-syndication' then 'paid-content-syndication'
-        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-video','podcast','print-ad') then 'other_paid'
-        --paid old utm medium-source
-        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid', 'paidsocial', 'paid social') and ${TABLE}."UTM_SOURCE" in ('facebook', 'Facebook') then 'paid-social / facebook'
-        when ${TABLE}."UTM_MEDIUM" = 'facebook' and ${TABLE}."UTM_SOURCE" = 'paid-social' then 'paid-social / facebook'
-        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid') and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
-        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
-        when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
-        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
-        when ${TABLE}."UTM_SOURCE" in ('selectsoftwarereviews', 'mvf-global', 'peoplemanagingpeople', 'naturalint', 'recruiterslineup') then 'paid-listicle'
-        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'capterra' then 'paid-company-listing'
-        when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' or ${TABLE}."UTM_SOURCE" = 'hrgrapevine' then 'sponsored-newsletter'
-        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid-search', 'other_paid') or ${TABLE}."UTM_SOURCE" in ('BuiltToSellNews') then 'other_paid'
-        --nonpaid
-        when left(${TABLE}."UTM_MEDIUM", 4) = 'int-' then 'nonpaid'
-        when ${TABLE}."UTM_MEDIUM" in ('tradeshow-sponsorship', 'hosted-deel-event', 'Tradeshow', 'webinar', 'email', 'mql-email', 'referral', 'in-app', 'tradeshow-attendance-only', 'self-signup', 'deel-hosted-event', 'event', 'Event', 'direct-referral', 'free-company-profile', 'tradeshow', 'mm-content-synd', 'Webinar', 'organic-community', 'nonpaid', 'banner' ,'company_profile', 'email+sequence', 'prospect newsletter') then 'nonpaid'
-        when ${TABLE}."UTM_MEDIUM" is null and (${TABLE}."UTM_SOURCE" is null or ${TABLE}."UTM_SOURCE" in ('direct', 'tradeshow-sponsorship')) then 'nonpaid'
-        --organic
-        when ${TABLE}."UTM_MEDIUM" in ('organic', 'pdf', 'survey') or ${TABLE}."UTM_SOURCE" in ('organic', 'google') then 'organic'
-        else 'non-growth' end;;
-    }
+  dimension: utm_source_pl_group {
+    group_label: "UTM Parameters"
+    description: "Grouping of utm_mediums / utm_source as required for P&L analysis. Mapping based on Google sheet definitions (https://docs.google.com/spreadsheets/d/1MVwgjpBmrHb8GDuWlQydWXGKKUD86OY-QBhB1e6r3GA)."
+    type: string
+    sql:  case
+              --sponsored-post/newsletter
+              when ${utm_medium} in ('sponsored-post') then 'sponsored-post'
+              when ${utm_medium} in ('sponsored-newsletter') then 'sponsored-newsletter'
+              --social
+              when ${utm_medium} in ('social','organic-social','Linkedin','free-company-profile','company_profile','boosted-social') then 'social'
+              when ${utm_medium} is null and ${utm_source} in ('linkedin') then 'social'
+              --paid-social facebook/linkedin/other
+              when ${utm_source} = 'linkedin' and ${utm_medium} in ('cpc','cpm','paid','paid-social') then 'paid-social / linkedin'
+              when ${utm_source} = 'facebook' and ${utm_medium} in ('cpc','paid','paid-social') then 'paid-social / facebook'
+              when ${utm_medium} in ('paid-social') and ${utm_source} not in ('facebook','linkedin') then 'other_paid-social'
+              --paid-search bing/google
+              when ${utm_medium} = 'paid-search' and ${utm_source} = 'bing' then 'paid-search / bing'
+              when ${utm_medium} = 'paid-search' and ${utm_source} != 'bing' then 'paid-search / google'
+              when ${utm_medium} = 'cpc' and ${utm_source} = 'google' then 'paid-search / google'
+              when regexp_like(${utm_medium}, '^[0-9]{11}$') and ${utm_source} = 'google' then 'paid-search / google'
+              --paid-listicle
+              when ${utm_medium} in ('paid-listicle') then 'paid-listicle'
+              when ${utm_medium} in ('cpc') and ${utm_source} in ('hrlineup','recruiterslineup') then 'paid-listicle'
+              --paid-lead-buy/paid-company-listing
+              when ${utm_medium} in ('paid-lead-buy') then 'paid-lead-buy'
+              when ${utm_medium} in ('paid-company-listing') then 'paid-company-listing'
+              --other_paid
+              when ${utm_medium} in ('display','paid-video','podcast') then 'other_paid'
+              when ${utm_medium} in ('cpc','cpm') and ${utm_source} in ('partner') then 'other_paid'
+              when ${utm_medium} in ('course','organic') and ${utm_source} in ('partner') then 'other_paid'
+              --organic
+              when ${utm_medium} in ('webinar','Webinar','banner','course') and ${utm_source} in ('webinar','Webinar','deel_blog','gated_assets') then 'organic'
+              when ${utm_medium} in ('organic','pdf') then 'organic'
+              when ${utm_medium} is null and ${utm_source} in ('webinar') then 'organic'
+              --mktg
+              when ${utm_medium} in ('webinar','Webinar') and ${utm_source} in ('partnership','pave','Partner') then 'mktg'
+              when ${utm_medium} in ('community','direct-referral','email','in-app','referral','self-signup','intercom','global-hiring-toolkit') then 'mktg'
+              when ${utm_medium} is null and ${utm_source} in ('direct','global-hiring-toolkit','intercom') then 'mktg'
+              --international
+              when ${utm_medium} in ('int-content-synd','int-email','int-event','int-lead-buy','int-partner','int-parner','int-social','int-tradeshow','int-sponsored-newsletter','int-webinar','int-website','mm-content-synd') then 'international'
+              when ${utm_medium} in ('event') and ${utm_source} in ('int-event') then 'international'
+              --events
+              when ${utm_medium} in ('event') and ${utm_source} in ('Partner','event','partnership','partner') then 'events'
+              when ${utm_medium} in ('deel-hosted-event','hosted-deel-event','tradeshow-attendance-only','tradeshow-sponsorship') then 'events'
+              -- null (no utm_medium/source)
+              when ${utm_medium} is null and ${utm_source} is null then null
+              -- The rest
+              else 'non-growth'
+            end ;;
+  }
+
+  dimension: utm_medium_inb_mktg_group {
+    group_label: "UTM Parameters"
+    label: "UTM Medium: Inb. Mktg Group"
+    description: "Inbound Marketing Grouping of utm_source_pl_grouping (utm_mediums / utm_sources), where 'non-growth' = 'other', else 'inbound-mktg-all'."
+    type: string
+    sql: case when ${utm_source_pl_group} = 'non-growth' then 'other' else 'inbound-mktg-all' end;;
+  }
 
     dimension: utm_campaign {
       group_label: "UTM Parameters"
@@ -193,27 +214,46 @@ view: attribution {
       sql: SPLIT_PART(${content_details}, '-', 3) ;;
     }
 
-    dimension: utm_ad_product_category {
-      view_label: "Marketing Contents"
-      label: "Ad/Content Name: Product"
-      type: string
-      sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'mobility'
-          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'ic'
-            when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'eor'
-              when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'hris'
-                when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'peo / usp'
-              when lower(replace(${utm_content},'_','-')) like any ('%compliance%','%legal%','%-lc-%','%lc-rtgall%') then 'compliance'
-            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'gp'
-          else 'general' end;;
-    }
+  dimension: utm_ad_product_category {
+    view_label: "Marketing Contents"
+    group_label: "Product Category"
+    label: "Ad/Content Name: Product"
+    description: "Product category extracted from the ad-name (utm_content)."
+    type: string
+    sql: case when lower(replace(${utm_content},'_','-')) like any ('%gmobil%','%mobility%') then 'MOB'
+          when lower(replace(${utm_content},'_','-')) like any ('%ghic%','%contractor%','%-ic-%','%ic-rtgall%') then 'IC / SHD'
+            when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'EOR'
+              when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'DHR'
+                when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'PEO / USP'
+            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'GP'
+          else 'General / Other' end;;
+  }
+
+
 #}
 
     dimension: utm_product_combo {
       label: "UTM Product Combo"
       type: string
-      description: "UTM campaign name and UTM ad/content name product combo. It uses product info from ad/content name if possible. If not, it uses product info from campaign name. Else general"
-      sql: case when ${utm_ad_product_category} != 'general' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
+      description: "UTM campaign name and UTM ad/content name product combo. It uses product info from ad/content name if possible. If not, it uses product info from campaign name. Else 'General / Other'"
+      sql: case when ${utm_ad_product_category} != 'General / Other' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
     }
+
+  dimension: utm_term_product_category {
+    view_label: "Marketing Contents"
+    group_label: "Product Category"
+    label: "UTM Term: Product"
+    type: string
+    description: "Product category extracted from the utm_term (search keyword when filtering utm_medium = 'paid-search')."
+    sql: case when lower(${utm_term}) like any ('%eor%','%employer of record%','%global hiring%','%employee of record%', '%global hiring%','%hiring in%', '%hire%', '%hiring%') then 'EOR'
+          when lower(${utm_term}) like any ('%contractor%', '%contingent%','%shield%','%freelancer%','%1099%','%contratistas%') then 'IC / SHD'
+            when lower(${utm_term}) like any ('%payroll%','%pay%','%nomina%','%paie%','%portage salarial%','%pagos,paga%') then 'GP'
+                when lower(${utm_term}) like any ('%mobility%','%immigration%','%visa%','%relocate%','%relocation%','%sponsor%','%immigratie%','%legalpad%') then 'MOB'
+              when lower(${utm_term}) like any ('%peo%','%professional employer organization%','%professional employee organization%','%us payroll%','%domestic payroll%','%usa payroll%','%employee leasing%','%benefit%','%domestic payroll%','%local payroll%','%insurance%','%healthcare%','%401k%')  then 'PEO / USP'
+          when lower(${utm_term}) like any ('%deel hr%','%deal hr%','%hris%','%hrms%','%hrit%','%hcm%','%engage%','%onboarding%','%survey%','%pto%','%rh%','%free%','%performance%','%lms%','%zavvy%','%time off%') then 'DHR'
+        else 'General / Other' end;;
+  }
+
 
     dimension: lead_source_category {
       group_label: "Prospect Details"
@@ -334,6 +374,21 @@ view: attribution {
       sql: ${TABLE}."PRODUCT_CODE_LIST" ;;
     }
 
+    dimension: product_code_list_category_grouping {
+      group_label: "Opportunity Details"
+      label: "Product Code List (Marketing Grouping)"
+      description: "Marketing product grouping based on the 'Product Code List'. Multi-product SQOs are grouped under 'General / Other'."
+      type: string
+      sql: case when replace(${product_code_list},'_','-')  like any ('%GP%','%PGGP%') then 'GP'
+              when replace(${product_code_list},'_','-')  like any ('MOB-EOR','MOB-SA') then 'MOB'
+                when replace(${product_code_list},'_','-')  like any ('EOR') then 'EOR'
+                  when replace(${product_code_list},'_','-')  like any ('IC','SHD-A','SHD') then 'IC / SHD'
+                when replace(${product_code_list},'_','-')  like any ('PEO-T1','PEO-T2','USP','PEO Implementation fee','BAM','PRC') then 'PEO / USP'
+              when replace(${product_code_list},'_','-')  like any ('DHR','DHR-P','ENG','Deel HR + Engage') then 'DHR'
+            else 'General / Other' end;;
+    }
+
+
     dimension: is_multiple_product {
       group_label: "Opportunity Details"
       description: "True if the opportunity has more than one product code (e.g. EOR + GP)."
@@ -353,6 +408,13 @@ view: attribution {
       description: "True if Opp Type is New Business and Qualifying Source is either Marketing Direct or Influenced."
       type: yesno
       sql: ${opportunity_type} in ('New Business', 'PAYGO - New Business') and ${qualifying_source_category} in ('Inbound Marketing Direct', 'Inbound Marketing Influenced') ;;
+    }
+
+    dimension: is_demandbase_abm_account {
+      group_label: "Acccount Details"
+      description: "Boolean (Yes / No) to identify Salesforce Account IDs, which are being targeted by Demandbase."
+      type: yesno
+      sql:  ${TABLE}."IS_DEMANDBASE_ABM_ACCOUNT";;
     }
 
 #salesforce_campaigns{
@@ -474,6 +536,12 @@ view: attribution {
         url: "https://deel.lightning.force.com/lightning/r/Opportunity/{{ value }}/view"
       }
     }
+
+  dimension: account_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
 
     dimension: salesforce_campaign_id {
       group_label: "Salesforce Campaign Details"
@@ -854,7 +922,7 @@ view: attribution {
     set: drill_set {
       fields: [contact_id, lead_id, opportunity_id, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
         touched_date, marketing_qualified_date, sales_ready_date, demo_occurred_date, qualified_meeting_date, sales_qualified_date, opportunity_close_date,
-        num_downloads, num_marketing_qualified, num_sales_ready, num_demo, num_sales_qualified, num_closed_won]
+        num_downloads, num_marketing_qualified, num_sales_ready, num_demo, num_sales_qualified, num_closed_won, pipeline_arr_generated]
     }
 #}
 

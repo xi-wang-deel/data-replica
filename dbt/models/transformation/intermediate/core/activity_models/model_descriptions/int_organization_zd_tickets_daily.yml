@@ -35,6 +35,18 @@ models:
         description: |
           {{ doc("business_unit_zendesk_mapping__business_unit") }}
 
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_zendesk_mapping__primary_product_code") }}
+
       - name: zd_tickets_created
         description: |
           {{ doc("int_organization_zd_tickets_daily__zd_tickets_created") }}
+
+      - name: zd_tickets_solved
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_solved") }}
+
+      - name: zd_tickets_first_escalated
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_first_escalated") }}

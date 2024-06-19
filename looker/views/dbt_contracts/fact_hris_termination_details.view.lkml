@@ -31,15 +31,15 @@ view: fact_hris_termination_details {
             hris_termination_is_severance_confirmed_with_icp as is_severance_confirmed_with_icp,
             hris_termination_is_end_date_confirmed_with_client as is_end_date_confirmed_with_client,
             hris_termination_last_date_of_work as last_date_of_work,
-            hris_termination_desired_end_date as desired_end_date,
+            termination_desired_end_date as desired_end_date,
             termination_created_at as created_at,
-            hris_termination_effective_from as effective_from,
+            termination_end_date as effective_from,
             hris_termination_client_confirmed_at as client_confirmed_at,
             hris_termination_prm_confirmed_at as prm_confirmed_at
         from
         -- if dev -- dev_analytics.dbt_contracts.fact_contract_terminations
         -- if prod -- analytics.dbt_contracts.fact_contract_terminations
-        where hris_termination_id is not null
+        where termination_id is not null
         ;;
   }
 

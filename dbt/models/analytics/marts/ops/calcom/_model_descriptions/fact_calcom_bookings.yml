@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: fact_calcom_bookings
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+
+      Slack Channel ID: 
+
+      DEV Owner: 
+
+      This table is the intermediate layer for Cal.com Bookings.
+
+    columns:
+      - name: booking_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__booking_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: event_type_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__event_type_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__user_id") }}
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("int_calcom_bookings__zendesk_ticket_id") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__title") }}
+
+      - name: additional_notes
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__additional_notes") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__status") }}
+
+      - name: booking_host_email
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__booking_host_email") }}
+
+      - name: booking_host_name
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__booking_host_name") }}
+
+      - name: location
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__location") }}
+
+      - name: location_details
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__location_details") }}        
+
+      - name: attendees_email_list
+        description: |
+          {{ doc("int_calcom_bookings__attendees_email_list") }}
+
+      - name: attendees_name_list
+        description: |
+          {{ doc("int_calcom_bookings__attendees_name_list") }}      
+          
+      - name: duration_in_seconds
+        description: |
+          {{ doc("int_calcom_bookings__duration_in_seconds") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__ended_at") }}
+
+      - name: started_at
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__started_at") }}
+
+      - name: host_department
+        description: |
+          {{ doc("fact_calcom_bookings__host_department") }}
+
+      - name: host_direct_manager_email
+        description: |
+          {{ doc("fact_calcom_bookings__host_direct_manager_email") }}
+
+      - name: host_direct_manager_name
+        description: |
+          {{ doc("fact_calcom_bookings__host_direct_manager_name") }}

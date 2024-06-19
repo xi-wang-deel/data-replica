@@ -132,3 +132,47 @@ models:
 
       - name: cancellation_actioner_type
         description: "Type of an actioner who cancelled an onboarding - internal or external."
+
+      - name: aged_or_expired_category
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__aged_or_expired_category") }}
+
+      - name: is_actionable_by_deel
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__is_actionable_by_deel") }}
+
+      - name: is_active_actionable_by_deel
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__is_active_actionable_by_deel") }}
+
+      - name: is_aged_or_expired
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__is_aged_or_expired") }}
+
+      - name: is_ea_signed_by_employee
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__is_ea_signed_by_employee") }}
+
+      - name: number_of_additional_details_rejections
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__number_of_additional_details_rejections") }}
+
+      - name: number_of_compliance_docs_rejections
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__number_of_compliance_docs_rejections") }}
+
+      - name: number_of_employee_agreements_sent
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__number_of_employee_agreements_sent") }}
+
+      - name: number_of_payroll_details_rejections
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__number_of_payroll_details_rejections") }}
+
+      - name: number_of_total_rejections
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__number_of_total_rejections") }}
+
+      - name: number_of_work_eligibility_rejections
+        description: |
+            {{ doc("fact_eor_employee_onboarding_flows__number_of_work_eligibility_rejections") }}

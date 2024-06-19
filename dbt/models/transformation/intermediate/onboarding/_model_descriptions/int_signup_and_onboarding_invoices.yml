@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_signup_and_onboarding_invoices
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for storing a contractor invoices for every profile type
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("int_signup_and_onboarding_invoices__profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: type
+        description: |
+          {{ doc("int_signup_and_onboarding_invoices__type") }}
+
+      - name: first_invoice_paid_at
+        description: |
+          {{ doc("int_signup_and_onboarding_invoices__first_invoice_paid_at") }}

@@ -21,7 +21,7 @@ with contracts as (
             when (
                 dt.name like '%Shield%'
                 or dt.is_deel_shield = true
-                or fc.contract_type = 'shield_msa'
+                or fc.msa_type = 'shield_msa'
             ) then 'shield'
             when
                 fc.contract_type in

@@ -169,6 +169,110 @@
         group by 1
     ),
 
+    --------- Import further CTEs ---------
+
+    golden_deel_points as ( -- pull in the golden deel total points
+        select
+            organization_id,
+            total_points as golden_deel_total_points
+        from {{ ref('int_golden_deel') }}
+    ),
+
+    nps_last_30_days as ( -- pull in nps score for the last 30 days
+        select
+            organization_id,
+            (count_if(lower(answer_label) = 'promoter')/count(*) - count_if(lower(answer_label) = 'detractor')/count(*))*100 as nps_score_last30d,
+            count(*) as nps_num_responses_last30d
+        from {{ ref('simplesat_hrx_nps_surveys') }}
+        where created::date >= current_date - interval '29 days'
+        group by 1
+    ),
+
+    csat_typeform as ( -- pull in obm/csm csat for last 30 days
+        select 
+            organization_id,
+            lower(question_category) as question_category,
+            lower(question_category) as question_category1, -- temp column, relevant for the pivot function below
+            {{ calculate_csat_score('answer_value_numeric') }} as csat_score,
+            count(answer_value_numeric) as csat_num_responses
+        from {{ ref('csat_typeform') }}
+        where 
+            submitted_at::date >= current_date - interval '29 days'
+            and lower(question_category) in ('csm rating', 'obm rating')
+        group by all
+    ), 
+    
+    csat_obm_csm as ( -- pivot csm/obm csat
+
+        select 
+            *,
+            round((zeroifnull(csat_csm_score_last30d * csat_csm_num_responses_last30d) 
+                + zeroifnull(csat_obm_score_last30d * csat_obm_num_responses_last30d))/
+                (zeroifnull(csat_csm_num_responses_last30d) + zeroifnull(csat_obm_num_responses_last30d)
+            ), 2) as weighted_average_csat_csm_obm_last30d,
+        from csat_typeform
+        pivot(sum(csat_score) for question_category in ('csm rating', 'obm rating'))
+        as p
+        pivot(sum(csat_num_responses) for question_category1 in ('csm rating', 'obm rating'))
+        as p1 (organization_id, csat_csm_score_last30d, csat_obm_score_last30d, csat_csm_num_responses_last30d, csat_obm_num_responses_last30d)
+    
+    ),
+
+    csat_support as ( -- pull in support csat 
+        select
+            ticket_linked_organization_id as organization_id,
+            l1_csat_score,
+            l2_csat_score,
+            l1_csat_inserted_at,
+            l2_csat_inserted_at
+        from {{ ref('zendesk_support_deel__satisfaction_rating') }}
+        where ticket_linked_organization_id is not null
+    ),
+
+    csat_l1_l2_support as ( -- calculate level 1 and level 2 csat 
+
+        select
+            organization_id,
+            {{ calculate_csat_score('l1_csat_score') }} as csat_l1_support_score_last30d,
+            count(l1_csat_score) as csat_l1_support_num_responses_last30d,
+            null as csat_l2_support_score_last30d,
+            null as csat_l2_support_num_responses_last30d
+        from csat_support
+        where l1_csat_score is not null
+        and l1_csat_inserted_at::date >= current_date() - interval '29 days'
+        group by 1
+    
+        union
+
+        select
+            organization_id,
+            null as csat_l1_support_score_last30d,
+            null as csat_l1_support_num_responses_last30d,
+            {{ calculate_csat_score('l2_csat_score') }} as csat_l2_support_score_last30d,
+            count(l2_csat_score) as csat_l2_support_num_responses_last30d
+        from csat_support
+        where l2_csat_score is not null
+        and l2_csat_inserted_at::date >= current_date() - interval '29 days'
+        group by 1
+    ),
+
+    csat_l1_l2_final as ( -- calculate weighted average of level 1 and level 2 csat support
+
+        select
+            organization_id,
+            round(sum(csat_l1_support_score_last30d),2) as csat_l1_support_score_last30d,
+            round(sum(csat_l1_support_num_responses_last30d),2) as csat_l1_support_num_responses_last30d,
+            round(sum(csat_l2_support_score_last30d), 2) as csat_l2_support_score_last30d,
+            round(sum(csat_l2_support_num_responses_last30d), 2) as csat_l2_support_num_responses_last30d,
+            round((zeroifnull(sum(csat_l1_support_score_last30d) * sum(csat_l1_support_num_responses_last30d)) 
+                + zeroifnull(sum(csat_l2_support_score_last30d) * sum(csat_l2_support_num_responses_last30d)))/
+                (zeroifnull(sum(csat_l1_support_num_responses_last30d)) + zeroifnull(sum(csat_l2_support_num_responses_last30d))
+            ), 2) as weighted_average_csat_l1_l2_last30d
+        
+        from csat_l1_L2_support
+        group by 1
+
+    ),
     -----------------------
     -----------------------
 
@@ -200,6 +304,19 @@
             o.count_gp_entities_submission_milestone_overdue,
             o.count_gp_entities_approval_milestone_overdue,
             o.count_gp_entities_payment_receipt_milestone_overdue,
+            gd.golden_deel_total_points,
+            round(nps.nps_score_last30d, 2) as nps_score_last30d,
+            round(nps.nps_num_responses_last30d, 2) as nps_num_responses_last30d,
+            round(csat_oc.csat_obm_score_last30d, 2) as csat_obm_score_last30d,
+            round(csat_oc.csat_obm_num_responses_last30d, 2) as csat_obm_num_responses_last30d,
+            round(csat_oc.csat_csm_score_last30d, 2) as csat_csm_score_last30d,
+            round(csat_oc.csat_csm_num_responses_last30d, 2) as csat_csm_num_responses_last30d,
+            csat_oc.weighted_average_csat_csm_obm_last30d,
+            l1_l2.csat_l1_support_score_last30d,
+            l1_l2.csat_l1_support_num_responses_last30d,
+            l1_l2.csat_l2_support_score_last30d,
+            l1_l2.csat_l2_support_num_responses_last30d,
+            l1_l2.weighted_average_csat_l1_l2_last30d,
 
             -- Contracts
             o.count_total_contracts_active as count_contracts_active_total,
@@ -295,6 +412,15 @@
                 on o.organization_id = lsmac.organization_id
             left join current_payg_no_work_submitted as nws
                 on o.organization_id = nws.organization_id
+            left join golden_deel_points as gd
+                on o.organization_id = gd.organization_id
+            left join nps_last_30_days as nps
+                on o.organization_id = nps.organization_id
+            left join csat_obm_csm as csat_oc
+                on o.organization_id = csat_oc.organization_id
+            left join csat_l1_l2_final as l1_l2
+                on o.organization_id = l1_l2.organization_id
+
     )
 
     select *

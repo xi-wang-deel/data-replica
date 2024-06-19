@@ -1,0 +1,42 @@
+version: 2
+
+models:
+    - name: s3_salary_insights
+      description: |
+        Data Owner: Leonardo Henriques, Platform Data Team | Moris Moysis AI Team
+
+        Slack Channel ID: C05B5SLE8CX
+
+        DEV Owner: Ash Rhazaly, Nirali Zaveri
+
+        This model is unloaded monthly to S3 and is used by the engineering team, to display data on the Salary Insights tool. 
+
+    - name: s3_salary_quarterly_trends
+      description: |
+        Data Owner: Leonardo Henriques, Platform Data Team | Moris Moysis AI Team
+
+        Slack Channel ID: C05B5SLE8CX
+
+        DEV Owner: Ash Rhazaly, Nirali Zaveri
+
+        This model is unloaded monthly to S3 and is used by the engineering team, to display data on the Salary Insights tool. 
+
+    - name: s3_all_active_contracts_org
+      description: |
+        Data Owner: Leonardo Henriques, Platform Data Team | Moris Moysis AI Team
+
+        Slack Channel ID: C05B5SLE8CX
+
+        DEV Owner: Ash Rhazaly, Nirali Zaveri
+
+        This model is unloaded monthly to S3 and is used by the engineering team, to display data on the Salary Insights tool. 
+
+    - name: s3_last_month_active_contracts
+      description: |
+        Data Owner: Leonardo Henriques, Platform Data Team | Moris Moysis AI Team
+
+        Slack Channel ID: C05B5SLE8CX
+
+        DEV Owner: Ash Rhazaly, Nirali Zaveri
+
+        This model is unloaded monthly to S3 and is used by the engineering team, to display data on the Salary Insights tool. 

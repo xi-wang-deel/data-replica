@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__reviews
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech
+        Slack Channel ID: C05BE04PLTF
+
+        DEV Owner: |
+
+        Table which stores all Deel adjustments related to expense reviews 
+
+    columns:
+      - name: adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__adjustment_id") }}
+
+      - name: review_id
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__id") }}
+
+      - name: reviewer_profile_id
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__reviewer_profile_id") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__reason") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__deleted_at") }}

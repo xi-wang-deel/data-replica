@@ -115,7 +115,7 @@ first_contracts_details as (
         fc.organization_id,
         fc.first_contract_at::date as first_contract_date,
         datediff(day, fc.first_contract_at, c.client_signed_at) as days_client_signature,
-        datediff(day, fc.first_contract_at, c.contractor_signed_at) as days_contractor_signature
+        datediff(day, fc.first_contract_at, c.worker_signed_at) as days_contractor_signature
     from
         first_contracts as fc
         inner join {{ ref('int_contracts') }} as c

@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_positions
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Staging model for deel_public.hris_positions source
+
+    columns:
+      - name: hris_position_id
+        description: |
+          {{ doc("stg_deel_public__hris_positions__hris_position_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__hris_positions__hris_profile_id") }}
+
+      - name: hris_team_id
+        description: |
+          {{ doc("stg_deel_public__hris_positions__hris_team_id") }}
+
+      - name: role_id
+        description: |
+          {{ doc("stg_deel_public__hris_positions__role_id") }}
+
+      - name: is_supportive
+        description: |
+          {{ doc("stg_deel_public__hris_positions__is_supportive") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_positions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__hris_positions__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__hris_positions___fivetran_synced") }}

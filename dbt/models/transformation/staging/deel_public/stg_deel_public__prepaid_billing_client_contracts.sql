@@ -22,6 +22,7 @@ with final as (
         status as status,
         billing_frequency,
         sync_reference,
+        creation_method,
 
         -- Numerics
         prepaid_amount_total::number(16, 2) as prepaid_amount_total,

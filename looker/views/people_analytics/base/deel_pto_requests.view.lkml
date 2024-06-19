@@ -4,11 +4,11 @@ view: deel_pto_requests {
 
   dimension: deel_pto_request_id {
     primary_key: yes
-    type: number
+    type: string
     sql: ${TABLE}."DEEL_PTO_REQUEST_ID" ;;
   }
   dimension: approver_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}."APPROVER_PROFILE_ID" ;;
   }
   dimension_group: created {
@@ -36,7 +36,7 @@ view: deel_pto_requests {
     sql: ${TABLE}."IS_PUBLIC_HOLIDAY" ;;
   }
   dimension: original_approver_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}."ORIGINAL_APPROVER_PROFILE_ID" ;;
   }
   dimension: pto_status {
@@ -48,8 +48,12 @@ view: deel_pto_requests {
     sql: ${TABLE}."PTO_TYPE" ;;
   }
   dimension: requestor_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}."REQUESTOR_PROFILE_ID" ;;
+  }
+  dimension: leave_reason {
+    type: string
+    sql: ${TABLE}."LEAVE_REASON" ;;
   }
   dimension_group: returned_early_on {
     type: time

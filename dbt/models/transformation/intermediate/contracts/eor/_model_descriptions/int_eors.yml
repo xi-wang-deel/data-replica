@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_eors
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C05C6K760TA
+
+      Intermediate model consolidating data on EOR entities
+
+    columns:
+      - name: eor_id
+        tests:
+          - unique
+          - not_null

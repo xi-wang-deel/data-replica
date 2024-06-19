@@ -97,6 +97,10 @@
     group_label: "Success Plan Dimensions"
     type: string
     sql: ${TABLE}.success_plan_name ;;
+    link: {
+      label: "View Succes Plan in Gainsight"
+      url: "{{ success_plan_url }}"
+    }
     description: "Name of the success plan in Gainsight"
     drill_fields: [detail*]
   }
@@ -276,20 +280,117 @@
     description: "Planned go live date of success plan"
   }
 
-#}
-
-##################
-#----MEASURES----#
-##################
-
-#{
-
-  measure: count_success_plan {
-    hidden: no
-    type: count_distinct
-    drill_fields: [detail*]
+  dimension: onboarding_journey {
+    group_label: "SP Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}.onboarding_journey ;;
+    description: "Name of the onboarding journey"
   }
 
-#}
+  dimension: percent_complete {
+    group_label: "Success Plan Dimensions"
+    type: number
+    value_format_name: percent_0
+    sql: ${TABLE}.percent_complete ;;
+    description: "Percentage of project completion"
+  }
+
+  dimension: sales_expected_first_pay_cycle_quantity {
+    group_label: "SP Sales Dimensions"
+    type: number
+    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
+    description: "First pay-cycle expected sales quantity"
+  }
+
+  dimension: initial_mrr_sales {
+    group_label: "SP Sales Dimensions"
+    type: number
+    sql: ${TABLE}.initial_mrr_sales ;;
+    description: "Calculated field by product for the expected MRR from a sales perspective"
+  }
+
+  dimension: initial_mrr_obm {
+    group_label: "SP Onboarding Dimensions"
+    type: number
+    sql: ${TABLE}.initial_mrr_obm ;;
+    description: "Calculated field by product for the expected MRR from a OBM perspective"
+  }
+
+  dimension: realized_mrr {
+    group_label: "SP Contract Dimensions"
+    type: number
+    sql: ${TABLE}.realized_mrr ;;
+    description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts by the sales price."
+  }
+
+  dimension: is_high_potential_account {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_high_potential_account ;;
+    description: "A High Potential Account is an account that has been identified as having significant potential for growth and is therefore given special attention during onboarding and CS processes."
+  }
+
+  dimension: prmpim_email {
+    group_label: "PRM/PIM Dimensions"
+    type: string
+    sql: ${TABLE}.prmpim_email ;;
+    description: "Email for the Payroll Manager or Payroll Implementation Manager who was involved in the GP/USP project"
+  }
+
+  dimension: prm_1_email {
+    group_label: "PRM/PIM Dimensions"
+    type: string
+    sql: ${TABLE}.prm_1_email ;;
+    description: "Email for the first Payroll Manager who was involved in the GP/USP project"
+  }
+
+  dimension: prm_2_email {
+    group_label: "PRM/PIM Dimensions"
+    type: string
+    sql: ${TABLE}.prm_2_email ;;
+    description: "Email for the second Payroll Manager who was involved in the GP/USP project"
+  }
+
+  dimension: pim_1_email {
+    group_label: "PRM/PIM Dimensions"
+    type: string
+    sql: ${TABLE}.pim_1_email ;;
+    description: "Email for the first Payroll Implementation Manager who was involved in the GP/USP project"
+  }
+
+  dimension: pim_2_email {
+    group_label: "PRM/PIM Dimensions"
+    type: string
+    sql: ${TABLE}.pim_2_email ;;
+    description: "Email for the second Payroll Implementation Manager who was involved in the GP/USP project"
+  }
+
+  dimension: entity_id {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.entity_id ;;
+    description: "Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc"
+  }
+
+  dimension: success_plan_url {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.success_plan_url ;;
+    description: "Link to Success Plan"
+  }
+
+  dimension: target_first_payment_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.target_first_payment_date ;;
+    description: "Target first payment date as confirmed by the OBM with the client at the commencement of onboarding"
+  }
+
+  dimension: expected_first_payroll_start_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.expected_first_payroll_start_date ;;
+    description: "Expected start date coming from the opportunity product which is linked to the onboarding project"
+  }
 
 }

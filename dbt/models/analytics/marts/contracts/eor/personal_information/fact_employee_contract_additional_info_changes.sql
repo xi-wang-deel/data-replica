@@ -64,7 +64,7 @@ select
     combined.field_name,
     combined.change_type
 from combined
-    left join {{ ref('int_contracts') }} as fc on combined.contract_id = fc.contract_id
+    left join {{ ref('int_contracts') }} as fc on combined.contract_id = fc.eor_employee_contract_id
 where
-    fc.contract_type = 'employee'
+    fc.contract_type = 'eor'
     and combined.path_name ilike 'additionalInfo.%'

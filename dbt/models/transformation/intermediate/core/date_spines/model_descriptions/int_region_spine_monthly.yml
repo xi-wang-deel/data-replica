@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: int_region_spine_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model provides a spine for regional monthly activity models. This model includes grouped roll-ups, so use with care.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_region_spine_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_organization_spine_monthly__date") }}  
+
+      - name: region
+        description: |
+          {{ doc("int_country__deel_region") }}  
+
+      - name: sub_region
+        description: |
+          {{ doc("int_country__sub_region") }}  
+
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}  
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_revenue_mapping__primary_product_code") }}

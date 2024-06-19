@@ -1,0 +1,282 @@
+# stg_deel_public__contract
+
+{% docs stg_deel_public__contract__client_legal_entity_id %}
+Client legal entity ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__client_profile_id %}
+Client profile ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contract_id %}
+Numerical contract D from Deel platform
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contract_oid %}
+Hashed ID for the contract, used on Deel Platform.
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contractor_profile_id %}
+Contractor profile ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__creator_profile_id %}
+Contract creator profile ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__custom_template_id %}
+Id of the custom agreement used to create the contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__eor_team_id %}
+EOR Team ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__hris_profile_id %}
+Reference to profile on hris_profiles table
+{% enddocs %}
+
+{% docs stg_deel_public__contract__job_title_id %}
+Job title ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__seniority_id %}
+Seniority ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__team_id %}
+Team ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__template_id %}
+Contract template ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__admin_dash_link %}
+Contract admin dashboard link
+{% enddocs %}
+
+{% docs stg_deel_public__contract__approves %}
+Number of approves required
+{% enddocs %}
+
+{% docs stg_deel_public__contract__attachment %}
+Contract attachments
+{% enddocs %}
+
+{% docs stg_deel_public__contract__client_signature %}
+Client signature
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contract_type %}
+Type of contract (payg tasks, time based, etc.)
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contract_type_group %}
+Shows the type of contract. There are 3 main contract types deel has;
+1. IC
+    a. Pay as you go: pay_as_you_go_time_based, payg_tasks
+    b. Fixed-term contract: ongoing_time_based
+    c. Milestone: payg_milestones
+2. EOR: eor
+3. Direct Employee
+    a. GP: global_payroll
+    b. HRIS: hris_direct_employee
+    C. CMOD: contractor_outside_deel
+4. PEO: peo 
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contract_type_main %}
+Main contract type:
+1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
+2. EOR
+3. GP
+4. HRIS
+5. PEO
+6. CMOD
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contractor_signature %}
+Contractor signature
+{% enddocs %}
+
+{% docs stg_deel_public__contract__country %}
+Contract country
+{% enddocs %}
+
+{% docs stg_deel_public__contract__country_specific_check_items_done %}
+Boolean flag to identify if contract has completed country specific items
+{% enddocs %}
+
+{% docs stg_deel_public__contract__currency %}
+Payment currency of the contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__data %}
+extra data not requiring indexing
+{% enddocs %}
+
+{% docs stg_deel_public__contract__days_to_start %}
+Days until contract start date
+{% enddocs %}
+
+{% docs stg_deel_public__contract__days_to_start_bucket %}
+Distribution bucket for days until contract start date
+{% enddocs %}
+
+{% docs stg_deel_public__contract__description %}
+Contract description
+{% enddocs %}
+
+{% docs stg_deel_public__contract__first_sign %}
+First party to sign contract (client/contractor)
+{% enddocs %}
+
+{% docs stg_deel_public__contract__gender %}
+{% enddocs %}
+
+{% docs stg_deel_public__contract__has_required_docs %}
+{% enddocs %}
+
+{% docs stg_deel_public__contract__invited_client_email %}
+Client email when sending invitation
+{% enddocs %}
+
+{% docs stg_deel_public__contract__invited_contractor_email %}
+Contractor email when sending invitation
+{% enddocs %}
+
+{% docs stg_deel_public__contract__is_active_now %}
+Boolean flag to identify if contract is currently active
+{% enddocs %}
+
+{% docs stg_deel_public__contract__is_contractor_invited %}
+Boolean flag to identify if contractor invitation has been sent
+{% enddocs %}
+
+{% docs stg_deel_public__contract__is_main_income %}
+Boolean flag to identify if contract is main income of contractor.
+{% enddocs %}
+
+{% docs stg_deel_public__contract__job_title_name %}
+Name of the contract's job title
+{% enddocs %}
+
+{% docs stg_deel_public__contract__may_have_equity %}
+Boolean flag to identify if contract could have equity
+{% enddocs %}
+
+{% docs stg_deel_public__contract__name %}
+Contract(or) Name
+{% enddocs %}
+
+{% docs stg_deel_public__contract__national_register_number %}
+{% enddocs %}
+
+{% docs stg_deel_public__contract__note %}
+Note attached to contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__pdf %}
+Contract PDF
+{% enddocs %}
+
+{% docs stg_deel_public__contract__special_clause %}
+Special Clauses description
+{% enddocs %}
+
+{% docs stg_deel_public__contract__state %}
+Country state (location) of the contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__status %}
+
+Current contract status. One of the following values: 
+
+| status                        | description                                |
+|-------------------------------|--------------------------------------------|
+| new                           | Contract is new                            |
+| onboarding                    | Contract is onboarding                     |
+| under_review                  | Contract is under review                   |
+| processing_payment            | Contract is processing payment             |
+| in_progress                   | Contract is in progress                    |
+| awaiting_deposit_payment      | Contract is awaiting deposit payment       |
+| waiting_for_employee_contract | Contract is waiting for employee contract  |
+| waiting_for_client_payment    | Contract is waiting for client payment     |
+| waiting_for_eor_sign          | Contract is waiting for EOR signature      |
+| waiting_for_contractor_sign   | Contract is waiting for contractor sign    |
+| waiting_for_employee_sign     | Contract is waiting for employee signature |
+| waiting_for_client_sign       | Contract is waiting for client signature   |
+| completed                     | Contract is completed                      |
+| user_cancelled                | Contract has been cancelled by the user    |
+| rejected                      | Contract has been rejected                 |
+
+{% enddocs %}
+
+{% docs stg_deel_public__contract__termination_notice_days %}
+Amount of days for notice before termination
+{% enddocs %}
+
+{% docs stg_deel_public__contract__termination_notice_days_group %}
+Bucket for which the contract's termination notice days fits into
+{% enddocs %}
+
+{% docs stg_deel_public__contract__time_to_countersign %}
+Time elapsed to countersign contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__timezone %}
+Contract timezone
+{% enddocs %}
+
+{% docs stg_deel_public__contract__who_reports %}
+Flag to identify who is allowed to submit work
+{% enddocs %}
+
+{% docs stg_deel_public__contract__withholding_tax_percentage %}
+Withholding tax rate for the contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__additional_information_reviewed_at %}
+Date when additional information was reviewed
+{% enddocs %}
+
+{% docs stg_deel_public__contract__client_signed_at %}
+Client signature date
+{% enddocs %}
+
+{% docs stg_deel_public__contract__completed_at %}
+Date of (actual) contract completion
+{% enddocs %}
+
+{% docs stg_deel_public__contract__completion_date %}
+Date of (estimated) contract completion
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contractor_signed_at %}
+Contractor signature date
+{% enddocs %}
+
+{% docs stg_deel_public__contract__created_at %}
+Contract creation timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__contract__effective_date %}
+Date when contract becomes effective (start date)
+{% enddocs %}
+
+{% docs stg_deel_public__contract__initial_effective_date %}
+The start date when the contract was first signed
+{% enddocs %}
+
+{% docs stg_deel_public__contract__signed_completion_date %}
+Contract completion date, signed
+{% enddocs %}
+
+{% docs stg_deel_public__contract__updated_at %}
+Contract update date
+{% enddocs %}
+
+{% docs stg_deel_public__contract__is_paid_outside_of_deel %}
+Boolean flag to indicate that contractor is paid through external payment provider
+{% enddocs %}

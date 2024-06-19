@@ -5,13 +5,13 @@ from airflow.operators.bash import BashOperator
 
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.slack_utils import slack_alert, slack_miss_sla
+from deel_custom_packages.utils.slack_utils import slack
 
 default_args = {
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime.datetime(2021, 8, 11),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 0,
     "retry_delay": datetime.timedelta(minutes=1),
     "sla": datetime.timedelta(minutes=120),
@@ -23,7 +23,7 @@ dag = DAG(
     tags=["raw", "fivetran", "deel_quick_sync"],
     default_args=default_args,
     description="Extract and load from deel databases quicksync tables",
-    sla_miss_callback=slack_miss_sla,
+    sla_miss_callback=slack.send_miss_sla,
     max_active_runs=1,
     catchup=False,
 )

@@ -14,7 +14,7 @@ with active_orgs_monthly as (
         date as activity_month
     from {{ ref('int_organization_contracts_monthly') }}
     where
-        contracts_active > 0
+        contracts_active_monthly > 0
         and (organization_id is not null and organization_id != 'no_organization_attributed')
 
 ),
@@ -27,7 +27,7 @@ revenue_monthly as (
     from {{ ref('int_organization_revenue_monthly') }}
     where
         revenue_usd is not null
-        and (organization_id is not null and organization_id != 'no_organization_attributed')
+        and organization_id != 'no_organization_attributed'
     group by 1, 2
 
 ),
@@ -41,9 +41,8 @@ gmv_monthly as (
         sum(coalesce(gmv_paid_amount_usd, 0) + coalesce(gmv_processing_amount_usd, 0)) as gmv_usd
     from {{ ref('int_organization_gmv_daily') }}
     where
-        date <= current_date
+        organization_id != 'no_organization_attributed'
         and (gmv_paid_amount_usd is not null or gmv_processing_amount_usd is not null)
-        and (organization_id is not null and organization_id != 'no_organization_attributed')
     group by 1, 2
 
 ),
@@ -56,6 +55,17 @@ api_gmv_monthly as (
         sum(gmv_amount_usd) as api_gmv_usd
     from {{ ref('fact_api_gmv') }}
     group by 1, 2
+
+),
+
+gp_integration_gmv_monthly as (
+
+    select
+        activity_month as gmv_month,
+        organization_id,
+        gmv_usd as gp_integration_gmv_usd
+    from {{ ref('fact_gp_integration_metrics') }}
+    where has_gp_integration_activated = true
 
 ),
 
@@ -150,6 +160,7 @@ final as (
         coalesce(revenue_monthly.revenue_usd, 0) as revenue_usd,
         coalesce(gmv_monthly.gmv_usd, 0) as gmv_usd,
         coalesce(api_gmv_monthly.api_gmv_usd, 0) as api_gmv_usd,
+        coalesce(gp_integration_gmv_monthly.gp_integration_gmv_usd, 0) as gp_integration_gmv_usd,
         iff(connectivity_activity.organization_id is not null and connectivity_activity.activity_month is not null, true, false)
             as has_active_connectivity_usage,
         connectivity_activity.has_active_api_usage,
@@ -176,6 +187,10 @@ final as (
             on
                 active_orgs_monthly.organization_id = api_gmv_monthly.organization_id
                 and active_orgs_monthly.activity_month = api_gmv_monthly.gmv_month
+        left join gp_integration_gmv_monthly
+            on
+                active_orgs_monthly.organization_id = gp_integration_gmv_monthly.organization_id
+                and active_orgs_monthly.activity_month = gp_integration_gmv_monthly.gmv_month
 
 )
 

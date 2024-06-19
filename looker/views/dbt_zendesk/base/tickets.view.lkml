@@ -972,7 +972,7 @@ view: tickets{
 
   dimension: recipient {
     type: string
-    sql: ${TABLE}.recipient ;;
+    sql: ${TABLE}.recipient_email ;;
     description: "The original recipient e-mail address of the ticket"
   }
 
@@ -1132,8 +1132,9 @@ view: tickets{
   }
 
   dimension: via_source_rel {
+    label: "Relationship To Source"
     type: string
-    sql: ${TABLE}.via_source_rel ;;
+    sql: ${TABLE}.relationship_to_source ;;
     description: "Relationship of original source ticket"
   }
 
@@ -1214,6 +1215,12 @@ view: tickets{
     type: string
     sql: ${TABLE}.destination_country;;
     description: "Destination Country* used mainly by mobility team"
+  }
+
+  dimension: credit_control_reason {
+    type: string
+    sql: ${TABLE}.credit_control_reason;;
+    description: "Custom field to identify the reason for credit control"
   }
 
   dimension_group: last_agent_comment_created_at {
@@ -1298,6 +1305,18 @@ view: tickets{
     type: number
     sql: ${TABLE}.number_of_comments;;
     description: "Total number of public comments in ticket"
+  }
+
+  dimension: number_of_agent_comments {
+    type: number
+    sql: ${TABLE}.number_of_agent_comments;;
+    description: "Total number of public comments in ticket made by an agent"
+  }
+
+  dimension: number_of_end_user_comments {
+    type: number
+    sql: ${TABLE}.number_of_end_user_comments;;
+    description: "Total number of public comments in ticket made by an end user"
   }
 
   dimension: number_of_ex_comments {
@@ -1587,6 +1606,21 @@ view: tickets{
     description: "Timestamp for First Escalation"
   }
 
+  dimension_group: proactive_call_incident_at {
+    group_label: "CX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.proactive_call_incident_at ;;
+    description: "Timestamp for Proactive call incident tags (call_suggested_7days,call_suggested_ai_sentiment,call_suggested_onboarding,call_suggested_multiple_reopens,call_suggested_multiple_reassignments,call_suggested_callme)"
+  }
+
   dimension_group: tag_dsat_no_involvement_at {
     type: time
     datatype: timestamp
@@ -1762,6 +1796,22 @@ view: tickets{
     type: string
     sql: ${TABLE}.reason_for_fast_lane ;;
     description: "Reason to request Support Fast Lane Help"
+  }
+
+  dimension: proactive_call_rejection_reason {
+    label: "Proactive Call Rejection Reason"
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.proactive_call_rejection_reason ;;
+    description: "Custom Field to explain the reason for rejecting the proactive call"
+  }
+
+  dimension: proactive_call_rejection_reason_other {
+    label: "Proactive Call Rejection Reason (Other)"
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.proactive_call_rejection_reason_other ;;
+    description: "Custom Field to explain the reason for rejecting the proactive call when choosing Other"
   }
 
   dimension: ai_sentiment {
@@ -2461,6 +2511,13 @@ view: tickets{
     description: "The 1st ever assignee to the ticket"
   }
 
+  dimension: proactive_call_assignee_name {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.first_proactive_call_assignee_name ;;
+    description: "The assignee at the time that the proactive call tag was added"
+  }
+
   dimension: first_assignee_support_team_lead {
     type: string
     sql: ${TABLE}.first_assignee_support_team_lead ;;
@@ -2560,6 +2617,13 @@ view: tickets{
     label: "HRX Form - Briefly explain what happened"
     sql: ${TABLE}.hrx_form_sla_breached_explain_what_happened ;;
     description: "Freetext to explain what happened."
+  }
+
+  dimension: has_proactive_call_incident {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.has_proactive_call_incident = true;;
+    description: "True if tickets have the following tags: call_suggested_7days, call_suggested_ai_sentiment, call_suggested_onboarding, call_suggested_multiple_reopens, call_suggested_multiple_reassignments, call_suggested_callme"
   }
 
   dimension: has_tags_user_non_responsive {
@@ -2901,6 +2965,22 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.is_call_successful ;;
     description: "Is true if a call was registered for this ticket"
+  }
+
+  dimension: agent_comments_list {
+    label: "Agent Comments Aggregated"
+    group_label: "Tickets Comments filter"
+    type: string
+    sql: ${TABLE}.agent_comments_list ;;
+    description: "List of all comments left on the ticket by an agent. Should only be used with 'contains' filter."
+  }
+
+  dimension: end_user_comments_list {
+    label: "End User Comments Aggregated"
+    group_label: "Tickets Comments filter"
+    type: string
+    sql: ${TABLE}.end_user_comments_list ;;
+    description: "List of all comments left on the ticket by an end user. Should only be used with 'contains' filter."
   }
 
 #}
