@@ -58,6 +58,10 @@ view: +fact_wiki_page_feedbacks {
 #---DIMENSIONS---#
 ##################
 
+#{
+
+
+#}
 
 ##################
 #----MEASURES----#
@@ -67,6 +71,7 @@ view: +fact_wiki_page_feedbacks {
 
   measure: count {
     type: count
+    filters: [page_feedback_rating: ">=0"]
     drill_fields: [detail*]
   }
 
@@ -76,7 +81,7 @@ view: +fact_wiki_page_feedbacks {
     type: average
     sql: ${page_feedback_rating};;
     value_format: "0.00"
-    drill_fields: [detail*]
+    filters: [page_feedback_rating: ">=0"]
     description: "Average aggregated page feedbacks ratings"
   }
 
@@ -84,4 +89,4 @@ view: +fact_wiki_page_feedbacks {
 
 
 
-   }
+}
