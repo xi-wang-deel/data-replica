@@ -32,14 +32,14 @@ view: dim_wiki_users {
   }
 
   dimension: user_name {
-    label: "Name"
+    label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Name"
     type: string
     sql: ${TABLE}.user_name ;;
     description: "User Name"
   }
 
   dimension: user_email {
-    label: "Email"
+    label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Email"
     type: string
     sql: ${TABLE}.user_email ;;
     description: "User email"
@@ -98,7 +98,7 @@ view: dim_wiki_users {
 ########################
 
   dimension: user_department {
-    label: "User Department"
+    label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Deparment"
     group_label: "Deel Org Chart"
     type: string
     sql: ${TABLE}.user_department ;;
@@ -106,7 +106,7 @@ view: dim_wiki_users {
   }
 
   dimension: user_direct_manager_email {
-    label: "User Direct Manager Email"
+    label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Direct Manager Email"
     group_label: "Deel Org Chart"
     type: string
     sql: ${TABLE}.user_direct_manager_email ;;
@@ -114,7 +114,7 @@ view: dim_wiki_users {
   }
 
   dimension: user_direct_manager_name {
-    label: "User Direct Manager Name"
+    label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Direct Manager Name"
     group_label: "Deel Org Chart"
     type: string
     sql: ${TABLE}.user_direct_manager_name ;;

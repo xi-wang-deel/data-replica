@@ -28,19 +28,46 @@ explore: fact_wiki_pages {
     relationship: one_to_many
   }
 
-  join: dim_wiki_users {
-    view_label: "3. Users"
+  join: page_viewer {
+    from: dim_wiki_users
+    view_label: "2.1 Viewer User Details"
     type: left_outer
-    sql_on:${fact_wiki_page_views.user_id} = ${dim_wiki_users.user_id};;
+    sql_on:${fact_wiki_page_views.user_id} = ${page_viewer.user_id};;
     relationship: one_to_one
   }
 
-  join: dim_wiki_user_groups {
-    view_label: "4. User Groups"
+  join: page_viewer_group {
+    from: dim_wiki_user_groups
+    view_label: "2.2 Viewer User Groups"
     type: left_outer
-    sql_on:${dim_wiki_users.user_id} = ${dim_wiki_user_groups.user_id};;
+    sql_on:${page_viewer.user_id} = ${page_viewer_group.user_id};;
     relationship: one_to_many
   }
+
+  join: fact_wiki_page_feedbacks {
+    view_label: "3. User Feedbacks"
+    type: left_outer
+    sql_on:${fact_wiki_pages.page_id} = ${fact_wiki_page_feedbacks.page_id};;
+    relationship: one_to_many
+  }
+
+  join: feedback_submitter {
+    from: dim_wiki_users
+    view_label: "3.1 Feedbacks Submitter Details"
+    type: left_outer
+    sql_on:${fact_wiki_page_feedbacks.user_id} = ${feedback_submitter.user_id};;
+    relationship: one_to_one
+  }
+
+  join: feedback_submitter_group {
+    from: dim_wiki_user_groups
+    view_label: "3.2 Feedbacks Submitter Groups"
+    type: left_outer
+    sql_on:${feedback_submitter.user_id} = ${feedback_submitter_group.user_id};;
+    relationship: one_to_many
+  }
+
+
 }
 
 #}

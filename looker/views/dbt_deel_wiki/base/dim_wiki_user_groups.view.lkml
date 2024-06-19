@@ -46,7 +46,7 @@ view: dim_wiki_user_groups {
   }
 
   dimension: group_name {
-    label: "Name"
+    label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Name"
     type: string
     sql: ${TABLE}.group_name ;;
     description: "Group name"
