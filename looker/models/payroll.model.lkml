@@ -1294,3 +1294,23 @@ explore: rpt_eor_payroll_cycle_quality {
     sql_on: ${rpt_eor_payroll_cycle_quality.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
+
+explore: fact_payout_packages {
+  label: "Employments Payout Packages"
+  view_label: "» Fact Payout Packages"
+  description: "This explore stores employments payout packages and related metrics and information"
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payout_packages.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payout_packages.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
