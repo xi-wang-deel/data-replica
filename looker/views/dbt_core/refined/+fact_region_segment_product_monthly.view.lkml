@@ -74,7 +74,7 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: metric_2 {
-     group_label: "Self Service"
+    group_label: "Self Service"
     description: "Dynamic primary metric, to be used for self-service"
     type: number
     sql:
@@ -93,31 +93,34 @@ view: +fact_region_segment_product_monthly {
 # Non additive measures
 
   measure: accounts_marketing_qualified {
-    group_label: "Accounts"
+    group_label: "Prospecting"
+    label: "# Accounts Marketing Qualified"
     type: number
     sql: case when ${has_product} then ${accounts_marketing_qualified_non_additive}
       else ${fact_region_segment_monthly.accounts_marketing_qualified} end ;;
     description: "Number of Marketing Qualified accounts, who have shown interest in Deel by interacting with our advertising program"
-    }
+  }
 
   measure: accounts_sales_ready {
-    group_label: "Accounts"
+    group_label: "Prospecting"
+    label: "# Accounts Sales Ready"
     type: number
     sql: case when ${has_product} then ${accounts_sales_ready_non_additive}
       else ${fact_region_segment_monthly.accounts_sales_ready} end ;;
     description: "Number of accounts deemed ready for our Sales team to start working"
-    }
+  }
 
   measure: accounts_sales_working {
-    group_label: "Accounts"
+    group_label: "Prospecting"
+    label: "# Accounts Sales Working"
     type: number
     sql: case when ${has_product} then ${accounts_sales_working_non_additive}
       else ${fact_region_segment_monthly.accounts_sales_working} end ;;
     description: "Number of accounts our Sales team has begun working on"
-    }
+  }
 
   measure: opportunities_closed_won {
-    group_label: "Opportunities Closed Won"
+    group_label: "Opportunities"
     label: "Opps Closed Won"
     type: number
     sql: case when ${has_product} then ${opportunities_closed_won_non_additive}
@@ -158,8 +161,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "SQO"
+    group_label: "Opportunities"
+    label: "# SQO"
     type: number
     sql: case when ${has_product} then ${opportunities_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_sales_qualified} end ;;
@@ -167,8 +170,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_cross_sell_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "Cross-Sell Opps Closed Won"
+    group_label: "Opportunities"
+    label: "# xSell Opps Closed Won"
     type: number
     sql: case when ${has_product} then ${opportunities_cross_sell_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_cross_sell_closed_won} end ;;
@@ -176,8 +179,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_cross_sell_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "Cross-Sell SQO"
+    group_label: "Opportunities"
+    label: "# xSell SQO"
     type: number
     sql: case when ${has_product} then ${opportunities_cross_sell_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_cross_sell_sales_qualified} end ;;
@@ -185,26 +188,26 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_ae_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "Opps Closed Won - AE"
+    group_label: "Opportunities - Horsemen"
+    label: "# Opps Closed Won - AE"
     type: number
     sql: case when ${has_product} then ${opportunities_ae_closed_won_non_additive}
-    else ${fact_region_segment_monthly.opportunities_ae_closed_won} end ;;
+      else ${fact_region_segment_monthly.opportunities_ae_closed_won} end ;;
     description: "Number of opportunities that have been Closed Won, qualified by our AE horseman"
   }
 
   measure: opportunities_ae_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "SQO - AE"
+    group_label: "Opportunities - Horsemen"
+    label: "# SQO - AE"
     type: number
     sql: case when ${has_product} then ${opportunities_ae_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_ae_sales_qualified} end ;;
     description: "Number of opportunities sales qualified by our AE horseman lead sources "
-    }
+  }
 
   measure: opportunities_marketing_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "Opps Closed Won - Marketing"
+    group_label: "Opportunities - Horsemen"
+    label: "# Opps Closed Won - Marketing"
     type: number
     sql: case when ${has_product} then ${opportunities_marketing_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_marketing_closed_won} end ;;
@@ -212,8 +215,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_marketing_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "SQO - Marketing"
+    group_label: "Opportunities - Horsemen"
+    label: "# SQO - Marketing"
     type: number
     sql: case when ${has_product} then ${opportunities_marketing_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_marketing_sales_qualified} end ;;
@@ -221,8 +224,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_new_business_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "NewBiz Opps Closed Won"
+    group_label: "Opportunities"
+    label: "# NewBiz Opps Closed Won"
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_closed_won} end ;;
@@ -230,8 +233,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_new_business_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "New Business SQO"
+    group_label: "Opportunities"
+    label: "# New Business SQO"
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_sales_qualified} end ;;
@@ -239,8 +242,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_partner_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "Opps Closed Won - Partner"
+    group_label: "Opportunities - Horsemen"
+    label: "# Opps Closed Won - Partner"
     type: number
     sql: case when ${has_product} then ${opportunities_partner_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_partner_closed_won} end ;;
@@ -248,161 +251,17 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_partner_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "SQO - Partner"
+    group_label: "Opportunities - Horsemen"
+    label: "# SQO - Partner"
     type: number
     sql: case when ${has_product} then ${opportunities_partner_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_partner_sales_qualified} end ;;
     description: "Number of opportunities sales qualified by our partner horseman lead sources "
   }
 
-  measure: opportunities_new_business_marketing_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "NewBiz SQO - Marketing"
-    type: number
-    sql: case when ${has_product} then ${opportunities_new_business_marketing_sales_qualified_non_additive}
-      else ${fact_region_segment_monthly.opportunities_new_business_marketing_sales_qualified} end ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_marketing_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "ExistingBiz SQO - Marketing"
-    type: number
-    sql: case when ${has_product} then ${opportunities_existing_business_marketing_sales_qualified_non_additive}
-      else ${fact_region_segment_monthly.opportunities_existing_business_marketing_sales_qualified} end ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_ae_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "NewBiz SQO - AE"
-    type: number
-    sql: case when ${has_product} then ${opportunities_new_business_ae_sales_qualified_non_additive}
-      else ${fact_region_segment_monthly.opportunities_new_business_ae_sales_qualified} end ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_ae_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "ExistingBiz SQO - AE"
-    type: number
-    sql: case when ${has_product} then ${opportunities_existing_business_ae_sales_qualified_non_additive}
-      else ${fact_region_segment_monthly.opportunities_existing_business_ae_sales_qualified} end ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_sdr_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "NewBiz SQO - SDR"
-    type: number
-    sql: case when ${has_product} then ${opportunities_new_business_sdr_sales_qualified_non_additive}
-      else ${fact_region_segment_monthly.opportunities_new_business_sdr_sales_qualified} end ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_sdr_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "ExistingBiz SQO - SDR"
-    type: number
-    sql: case when ${has_product} then ${opportunities_existing_business_sdr_sales_qualified_non_additive}
-      else ${fact_region_segment_monthly.opportunities_existing_business_sdr_sales_qualified} end ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_partner_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "NewBiz SQO - Partner"
-    type: number
-    sql: case when ${has_product} then ${opportunities_new_business_partner_sales_qualified_non_additive}
-      else ${fact_region_segment_monthly.opportunities_new_business_partner_sales_qualified} end ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_partner_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "ExistingBiz SQO - Partner"
-    type: number
-    sql: case when ${has_product} then ${opportunities_existing_business_partner_sales_qualified_non_additive}
-      else ${fact_region_segment_monthly.opportunities_existing_business_partner_sales_qualified} end ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_marketing_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "NewBiz Opps Closed Won - Marketing"
-    type: number
-    sql: case when ${has_product} then ${opportunities_new_business_marketing_closed_won_non_additive}
-      else ${fact_region_segment_monthly.opportunities_new_business_marketing_closed_won} end ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_marketing_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "ExistingBiz Opps Closed Won - Marketing"
-    type: number
-    sql: case when ${has_product} then ${opportunities_existing_business_marketing_closed_won_non_additive}
-      else ${fact_region_segment_monthly.opportunities_existing_business_marketing_closed_won} end ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_ae_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "NewBiz Opps Closed Won - AE"
-    type: number
-    sql: case when ${has_product} then ${opportunities_new_business_ae_closed_won_non_additive}
-      else ${fact_region_segment_monthly.opportunities_new_business_ae_closed_won} end ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_ae_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "ExistingBiz Opps Closed Won - AE"
-    type: number
-    sql: case when ${has_product} then ${opportunities_existing_business_ae_closed_won_non_additive}
-      else ${fact_region_segment_monthly.opportunities_existing_business_ae_closed_won} end ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_sdr_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "NewBiz Opps Closed Won - SDR"
-    type: number
-    sql: case when ${has_product} then ${opportunities_new_business_sdr_closed_won_non_additive}
-      else ${fact_region_segment_monthly.opportunities_new_business_sdr_closed_won} end ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_sdr_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "ExistingBiz Opps Closed Won - SDR"
-    type: number
-    sql: case when ${has_product} then ${opportunities_existing_business_sdr_closed_won_non_additive}
-      else ${fact_region_segment_monthly.opportunities_existing_business_sdr_closed_won} end ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_partner_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "NewBiz Opps Closed Won - Partner"
-    type: number
-    sql: case when ${has_product} then ${opportunities_new_business_partner_closed_won_non_additive}
-      else ${fact_region_segment_monthly.opportunities_new_business_partner_closed_won} end ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_partner_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "ExistingBiz Opps Closed Won - Partner"
-    type: number
-    sql: case when ${has_product} then ${opportunities_existing_business_partner_closed_won_non_additive}
-      else ${fact_region_segment_monthly.opportunities_existing_business_partner_closed_won} end ;;
-    description: ""
-  }
-
   measure: opportunities_sdr_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "Opps Closed Won - SDR"
+    group_label: "Opportunities - Horsemen"
+    label: "# Opps Closed Won - SDR"
     type: number
     sql: case when ${has_product} then ${opportunities_sdr_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_sdr_closed_won} end ;;
@@ -410,8 +269,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_sdr_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "SQO - SDR"
+    group_label: "Opportunities - Horsemen"
+    label: "# SQO - SDR"
     type: number
     sql: case when ${has_product} then ${opportunities_sdr_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_sdr_sales_qualified} end ;;
@@ -419,8 +278,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_upsell_closed_won {
-    group_label: "Opportunities Closed Won"
-    label: "Upsell Opps Closed Won"
+    group_label: "Opportunities"
+    label: "# Upsell Opps Closed Won"
     type: number
     sql: case when ${has_product} then ${opportunities_upsell_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_upsell_closed_won} end ;;
@@ -429,8 +288,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunities_upsell_sales_qualified {
-    group_label: "Opportunities Sales Qualified"
-    label: "Upsell SQO"
+    group_label: "Opportunities"
+    label: "# Upsell SQO"
     type: number
     sql: case when ${has_product} then ${opportunities_upsell_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_upsell_sales_qualified} end ;;
@@ -443,8 +302,8 @@ view: +fact_region_segment_product_monthly {
   # Ratios
 
   measure: mqa_to_sra {
-    group_label: "Ratios"
-    label: "% MQA to SRA"
+    group_label: "Pipeline Ratios"
+    label: "Ratio MQA to SRA"
     type: number
     sql: ${accounts_sales_ready} / nullif(${accounts_marketing_qualified}, 0)  ;;
     description: "% Marketing Qualified Accounts that turn into Sales Ready"
@@ -452,8 +311,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: sra_to_swa {
-    group_label: "Ratios"
-    label: "% SRA to SWA"
+    group_label: "Pipeline Ratios"
+    label: "Ratio - SRA to SWA"
     type: number
     sql: ${accounts_sales_working} / nullif(${accounts_sales_ready}, 0)  ;;
     description: "% Sales Ready Accounts that turn into Sales Working"
@@ -461,25 +320,25 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: swa_to_new_business_sqo {
-    group_label: "Ratios"
-    label: "% NewBiz SWA to SQO"
+    group_label: "Pipeline Ratios"
+    label: "Ratio - NewBiz SWA to SQO"
     type: number
     sql: ${opportunities_new_business_sales_qualified} / nullif(${accounts_sales_working}, 0)  ;;
     description: "% Sales Ready Accounts that turn into Sales Working"
     value_format_name: percent_1
   }
 
-  measure: new_business_sqo_to_closed_won {
-    group_label: "Ratios"
-    label: "% NewBiz SQO to Closed Won"
-    type: number
-    sql: ${opportunities_new_business_closed_won} / nullif(${opportunities_new_business_sales_qualified}, 0)  ;;
-    description: "% Sales Ready Accounts that turn into Sales Working"
-    value_format_name: percent_1
-  }
+  # measure: new_business_sqo_to_closed_won {
+  #   group_label: "Pipeline Ratios"
+  #   label: "Ratio - NewBiz SQO to Closed Won"
+  #   type: number
+  #   sql: ${opportunities_new_business_closed_won} / nullif(${opportunities_new_business_sales_qualified}, 0)  ;;
+  #   description: "% Sales Ready Accounts that turn into Sales Working"
+  #   value_format_name: percent_1
+  # }
 
   measure: opportunity_win_rate {
-    group_label: "Ratios"
+    group_label: "Pipeline Ratios"
     label: "% Opportunity Win Rate"
     type: number
     sql: ${opportunities_closed_won} / nullif(${opportunities_closed}, 0)  ;;
@@ -488,7 +347,7 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunity_new_business_win_rate {
-    group_label: "Ratios"
+    group_label: "Pipeline Ratios"
     label: "% NewBiz Win Rate"
     type: number
     sql: ${opportunities_new_business_closed_won} / nullif(${opportunities_new_business_closed}, 0)  ;;
@@ -497,7 +356,7 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunity_upsell_win_rate {
-    group_label: "Ratios"
+    group_label: "Pipeline Ratios"
     label: "% Upsell Win Rate"
     type: number
     sql: ${opportunities_upsell_closed_won} / nullif(${opportunities_upsell_closed}, 0)  ;;
@@ -506,7 +365,7 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: opportunity_cross_sell_win_rate {
-    group_label: "Ratios"
+    group_label: "Pipeline Ratios"
     label: "% x-Sell Win Rate"
     type: number
     sql: ${opportunities_cross_sell_closed_won} / nullif(${opportunities_cross_sell_closed}, 0)  ;;
@@ -514,23 +373,78 @@ view: +fact_region_segment_product_monthly {
     value_format_name: percent_1
   }
 
-  measure: paid_marketing_cost_per_newbiz_sqo {
-    group_label: "Ratios"
-    label: "$ Paid Cost per NewBiz SQO"
+  measure: mrr_new_business_cw_per_ramped_ae {
+    group_label: "Sales Ratios"
+    label: "$ NewBiz eMRR CW per Ramped AE"
     type: number
-    sql: ${paid_marketing_cost} / nullif(${opportunities_new_business_marketing_sales_qualified}, 0)  ;;
-    description: "% of closed Cross Sell opportunities that were won"
+    sql: ${expected_mrr_new_business_closed_won} / nullif(${ae_ramped}, 0)  ;;
+    description: "Expected Closed Won MRR for new business opportunities / # Ramped AE"
     value_format_name: usd_0
   }
 
-  measure: paid_marketing_cost_per_newbiz_closed_won {
-    group_label: "Ratios"
-    label: "$ Paid Cost per NewBiz CW"
+  measure: mrr_existing_business_cw_per_ramped_ae {
+    group_label: "Sales Ratios"
+    label: "$ ExistingBiz eMRR CW per Ramped AE"
     type: number
-    sql: ${paid_marketing_cost} / nullif(${opportunities_new_business_marketing_closed_won}, 0)  ;;
-    description: "% of closed Cross Sell opportunities that were won"
+    sql: (${expected_mrr_cross_sell_closed_won} + ${expected_mrr_upsell_closed_won}) / nullif(${ae_ramped}, 0)  ;;
+    description: "Expected Closed Won expected MRR for existing business opportunities / # Ramped AE"
     value_format_name: usd_0
   }
+
+  measure: mrr_new_business_cw_per_ramped_gwc {
+    group_label: "Sales Ratios"
+    label: "$ NewBiz eMRR CW per Ramped GWC"
+    type: number
+    sql: ${expected_mrr_new_business_closed_won} / nullif(${gwc_ramped}, 0)  ;;
+    description: "Expected Closed Won MRR for new business opportunities / # Ramped GWC"
+    value_format_name: usd_0
+  }
+
+  measure: mrr_existing_business_cw_per_ramped_gwc {
+    group_label: "Sales Ratios"
+    label: "$ ExistingBiz eMRR CW per Ramped GWC"
+    type: number
+    sql: (${expected_mrr_cross_sell_closed_won} + ${expected_mrr_upsell_closed_won}) / nullif(${gwc_ramped}, 0)  ;;
+    description: "Expected Closed Won expected MRR for existing business opportunities / # Ramped GWC"
+    value_format_name: usd_0
+  }
+
+  measure: opportunity_sales_qualified_ae_per_ramped_ae {
+    group_label: "Sales Ratios"
+    label: "# SQO - Outbound AE per Ramped AE"
+    type: number
+    sql: ${opportunities_ae_sales_qualified} / nullif(${ae_ramped}, 0)  ;;
+    description: "Number of AE SQOs / # Ramped AE"
+    value_format_name: decimal_1
+  }
+
+  measure: opportunity_sales_qualified_sdr_per_ramped_sdr {
+    group_label: "Sales Ratios"
+    label: "# SQO - Outbound SDR per Ramped SDR"
+    type: number
+    sql: ${opportunities_sdr_sales_qualified} / nullif(${sdr_ramped}, 0)  ;;
+    description: "Number of SDR SQOs / # Ramped SDR"
+    value_format_name: decimal_1
+  }
+
+  measure: expected_mrr_sales_qualified_ae_per_ramped_ae {
+    group_label: "Sales Ratios"
+    label: "$ eMRR SQ - AE per Ramped AE"
+    type: number
+    sql: ${expected_mrr_ae_sales_qualified} / nullif(${ae_ramped}, 0)  ;;
+    description: "$ Expected MRR for AE SQOs / # Ramped AE"
+    value_format_name: usd_0
+  }
+
+  measure: expected_mrr_sales_qualified_sdr_per_ramped_sdr {
+    group_label: "Sales Ratios"
+    label: "$ eMRR SQ - SDR per Ramped SDR"
+    type: number
+    sql: ${expected_mrr_sdr_sales_qualified} / nullif(${sdr_ramped}, 0)  ;;
+    description: "$ Expected MRR for SDR SQOs / # Ramped SDR"
+    value_format_name: usd_0
+  }
+
 
 
 }

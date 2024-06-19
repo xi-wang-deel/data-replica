@@ -42,6 +42,15 @@ view: fact_region_segment_product_monthly {
     sql: ${TABLE}."REPORTING_MONTH" ;;
   }
 
+  dimension_group: current {
+    type: time
+    hidden: yes
+    timeframes: [month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: current_date ;;
+  }
+
   dimension: primary_product_code {
     type: string
     sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
@@ -91,6 +100,15 @@ view: fact_region_segment_product_monthly {
   #----MEASURES----#
   ##################
 
+  measure: eom_estimate_multiplier {
+    group_label: "Self Service"
+    type: number
+    sql: case when ${reporting_month} = ${current_month}
+          then 1 / ((dayofmonth(current_date) - 1) / 30.5)
+          else 1 end ;;
+    description: "Multiplier to bring month to date numbers to an EOM estimate. E.g. if half the month has passed, this value will be 2, meaning we can multiply this month's SQO to date by 2 to get an estimate for the full month. Will be 1 for all months up until the current one"
+  }
+
   measure: accounts_marketing_qualified_non_additive {
     hidden: yes
     group_label: "Accounts"
@@ -124,18 +142,21 @@ view: fact_region_segment_product_monthly {
 
   measure: ae_active {
     group_label: "Headcount"
+    label: "# Active AEs"
     type: sum
     sql: ${TABLE}."AE_ACTIVE" ;;
   }
 
   measure: ae_ramped {
     group_label: "Headcount"
+    label: "# Ramped AEs"
     type: sum
     sql: ${TABLE}."AE_RAMPED" ;;
   }
 
   measure: contracts_active {
     group_label: "Contracts"
+    label: "# Active Contracts"
     type: sum
     sql: ${TABLE}."CONTRACTS_ACTIVE_MONTHLY" ;;
     description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
@@ -143,6 +164,7 @@ view: fact_region_segment_product_monthly {
 
   measure: contracts_new {
     group_label: "Contracts"
+    label: "# New Contracts"
     type: sum
     sql: ${TABLE}."CONTRACTS_NEW_MONTHLY" ;;
     description: "Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation."
@@ -150,6 +172,7 @@ view: fact_region_segment_product_monthly {
 
   measure: contracts_revenue_contributing {
     group_label: "Contracts"
+    label: "# Revenue Contributing Contracts"
     type: sum
     sql: ${TABLE}."CONTRACTS_REVENUE_CONTRIBUTING" ;;
     description: "Number of contracts that have revenue attributed in given time period. This accounts for revenue from ALL streams."
@@ -157,18 +180,20 @@ view: fact_region_segment_product_monthly {
 
   measure: gwc_active {
     group_label: "Headcount"
+    label: "# Active GWCs"
     type: sum
     sql: ${TABLE}."GWC_ACTIVE" ;;
   }
 
   measure: gwc_ramped {
     group_label: "Headcount"
+    label: "# Ramped GWCs"
     type: sum
     sql: ${TABLE}."GWC_RAMPED" ;;
   }
 
   measure: expected_mrr_closed_won {
-    group_label: "Expected MRR Closed Won"
+    group_label: "Opportunities - MRR"
     label: "$ eMRR Closed Won"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_CLOSED_WON" ;;
@@ -177,7 +202,7 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_cross_sell_closed_won {
-    group_label: "Expected MRR Closed Won"
+    group_label: "Opportunities - MRR"
     label: "$ x-Sell eMRR Closed Won"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_CROSS_SELL_CLOSED_WON" ;;
@@ -187,7 +212,7 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_cross_sell_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
+    group_label: "Opportunities - MRR"
     label: "$ x-Sell eMRR Sales Qualified"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_CROSS_SELL_SALES_QUALIFIED" ;;
@@ -197,7 +222,7 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_new_business_closed_won {
-    group_label: "Expected MRR Closed Won"
+    group_label: "Opportunities - MRR"
     label: "$ NewBiz eMRR Closed Won"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_NEW_BUSINESS_CLOSED_WON" ;;
@@ -205,7 +230,7 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_new_business_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
+    group_label: "Opportunities - MRR"
     label: "$ NewBiz eMRR Sales Qualified"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_NEW_BUSINESS_SALES_QUALIFIED" ;;
@@ -215,7 +240,7 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
+    group_label: "Opportunities - MRR"
     label: "$ eMRR Sales Qualfied"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_SALES_QUALIFIED" ;;
@@ -224,7 +249,7 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_marketing_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
+    group_label: "Opportunities - MRR"
     label: "$ eMRR Sales Qualfied - Marketing"
     type: sum
     sql: ${TABLE}.expected_mrr_marketing_sales_qualified ;;
@@ -233,7 +258,7 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_ae_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
+    group_label: "Opportunities - MRR"
     label: "$ eMRR Sales Qualfied - AE"
     type: sum
     sql: ${TABLE}.expected_mrr_ae_sales_qualified ;;
@@ -242,7 +267,7 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_sdr_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
+    group_label: "Opportunities - MRR"
     label: "$ eMRR Sales Qualfied - SDR"
     type: sum
     sql: ${TABLE}.expected_mrr_sdr_sales_qualified ;;
@@ -251,7 +276,7 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_partner_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
+    group_label: "Opportunities - MRR"
     label: "$ eMRR Sales Qualfied - Partner"
     type: sum
     sql: ${TABLE}.expected_mrr_partner_sales_qualified ;;
@@ -260,7 +285,7 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_upsell_closed_won {
-    group_label: "Expected MRR Closed Won"
+    group_label: "Opportunities - MRR"
     label: "$ Upsell eMRR Closed Won"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_UPSELL_CLOSED_WON" ;;
@@ -270,192 +295,12 @@ view: fact_region_segment_product_monthly {
   }
 
   measure: expected_mrr_upsell_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
+    group_label: "Opportunities - MRR"
     label: "$ Upsell eMRR Sales Qualified"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_UPSELL_SALES_QUALIFIED" ;;
     description: "ARR for Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_marketing_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ eMRR Closed Won - Marketing"
-    type: sum
-    sql: ${TABLE}.expected_mrr_marketing_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_ae_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ eMRR Closed Won - AE"
-    type: sum
-    sql: ${TABLE}.expected_mrr_ae_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_sdr_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ eMRR Closed Won - SDR"
-    type: sum
-    sql: ${TABLE}.expected_mrr_sdr_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_partner_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ eMRR Closed Won - Partner"
-    type: sum
-    sql: ${TABLE}.expected_mrr_partner_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_new_business_marketing_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ NewBiz eMRR CW - Marketing"
-    type: sum
-    sql: ${TABLE}.expected_mrr_new_business_marketing_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_existing_business_marketing_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ ExistingBiz eMRR CW - Marketing"
-    type: sum
-    sql: ${TABLE}.expected_mrr_existing_business_marketing_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_new_business_ae_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ NewBiz eMRR CW - AE"
-    type: sum
-    sql: ${TABLE}.expected_mrr_new_business_ae_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_existing_business_ae_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ ExistingBiz eMRR CW - AE"
-    type: sum
-    sql: ${TABLE}.expected_mrr_existing_business_ae_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_new_business_sdr_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ NewBiz eMRR CW - SDR"
-    type: sum
-    sql: ${TABLE}.expected_mrr_new_business_sdr_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_existing_business_sdr_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ ExistingBiz eMRR CW - SDR"
-    type: sum
-    sql: ${TABLE}.expected_mrr_existing_business_sdr_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_new_business_partner_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ NewBiz eMRR CW - Partner"
-    type: sum
-    sql: ${TABLE}.expected_mrr_new_business_partner_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_existing_business_partner_closed_won {
-    group_label: "Expected MRR Closed Won"
-    label: "$ ExistingBiz eMRR CW - Partner"
-    type: sum
-    sql: ${TABLE}.expected_mrr_existing_business_partner_closed_won ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_new_business_marketing_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
-    label: "$ NewBiz eMRR SQ - Marketing"
-    type: sum
-    sql: ${TABLE}.expected_mrr_new_business_marketing_sales_qualified ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_existing_business_marketing_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
-    label: "$ ExistingBiz eMRR SQ - Marketing"
-    type: sum
-    sql: ${TABLE}.expected_mrr_existing_business_marketing_sales_qualified ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_new_business_ae_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
-    label: "$ NewBiz eMRR SQ - AE"
-    type: sum
-    sql: ${TABLE}.expected_mrr_new_business_ae_sales_qualified ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_existing_business_ae_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
-    label: "$ ExistingBiz eMRR SQ - AE"
-    type: sum
-    sql: ${TABLE}.expected_mrr_existing_business_ae_sales_qualified ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_new_business_sdr_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
-    label: "$ NewBiz eMRR SQ - SDR"
-    type: sum
-    sql: ${TABLE}.expected_mrr_new_business_sdr_sales_qualified ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_existing_business_sdr_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
-    label: "$ ExistingBiz eMRR SQ - SDR"
-    type: sum
-    sql: ${TABLE}.expected_mrr_existing_business_sdr_sales_qualified ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_new_business_partner_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
-    label: "$ NewBiz eMRR SQ - Partner"
-    type: sum
-    sql: ${TABLE}.expected_mrr_new_business_partner_sales_qualified ;;
-    description: ""
-    value_format_name: usd_0
-  }
-
-  measure: expected_mrr_existing_business_partner_sales_qualified {
-    group_label: "Expected MRR Sales Qualified"
-    label: "$ ExistingBiz eMRR SQ - Partner"
-    type: sum
-    sql: ${TABLE}.expected_mrr_existing_business_partner_sales_qualified ;;
-    description: ""
     value_format_name: usd_0
   }
 
@@ -596,119 +441,6 @@ view: fact_region_segment_product_monthly {
     has had a previous Closed Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_new_business_marketing_sales_qualified_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_new_business_marketing_sales_qualified ;;
-    description: "Number of Upsell opportunities that have been Closed Won. Upsell in this context means that the account has had a previous
-    Closed Won opportunity for the same primary product   "
-  }
-
-  measure: opportunities_existing_business_marketing_sales_qualified_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_existing_business_marketing_sales_qualified ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_ae_sales_qualified_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_new_business_ae_sales_qualified ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_ae_sales_qualified_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_existing_business_ae_sales_qualified ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_sdr_sales_qualified_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_new_business_sdr_sales_qualified ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_sdr_sales_qualified_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_existing_business_sdr_sales_qualified ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_partner_sales_qualified_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_new_business_partner_sales_qualified ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_partner_sales_qualified_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_existing_business_partner_sales_qualified ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_marketing_closed_won_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_new_business_marketing_closed_won ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_marketing_closed_won_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_existing_business_marketing_closed_won ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_ae_closed_won_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_new_business_ae_closed_won ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_ae_closed_won_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_existing_business_ae_closed_won ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_sdr_closed_won_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_new_business_sdr_closed_won ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_sdr_closed_won_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_existing_business_sdr_closed_won ;;
-    description: ""
-  }
-
-  measure: opportunities_new_business_partner_closed_won_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_new_business_partner_closed_won ;;
-    description: ""
-  }
-
-  measure: opportunities_existing_business_partner_closed_won_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_existing_business_partner_closed_won ;;
-    description: ""
-  }
-
   measure: rev_contributing_organizations {
     group_label: "Organizations"
     type: sum
@@ -718,6 +450,7 @@ view: fact_region_segment_product_monthly {
 
   measure: saas_revenue_usd {
     group_label: "Revenue"
+    label: "$ SaaS Revenue"
     type: sum
     sql: ${TABLE}."SAAS_REVENUE_USD" ;;
     description: "Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE."
@@ -726,12 +459,14 @@ view: fact_region_segment_product_monthly {
 
   measure: sdr_active {
     group_label: "Headcount"
+    label: "# Active SDRs"
     type: sum
     sql: ${TABLE}."SDR_ACTIVE" ;;
   }
 
   measure: sdr_ramped {
     group_label: "Headcount"
+    label: "# Ramped SDRs"
     type: sum
     sql: ${TABLE}."SDR_RAMPED" ;;
   }
