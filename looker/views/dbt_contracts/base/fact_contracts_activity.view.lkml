@@ -200,13 +200,6 @@ view: fact_contracts_activity {
       description: "Boolean showing whether the contract compensation scale hourly"
     }
 
-    dimension: is_msa {
-      type: yesno
-      group_label: "Contract fields"
-      sql: ${TABLE}.is_msa ;;
-      description: "Boolean showing whether the contract type has msa"
-    }
-
     dimension: is_background_check_eligible {
       type: yesno
       group_label: "Contract fields"

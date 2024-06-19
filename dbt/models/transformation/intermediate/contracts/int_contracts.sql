@@ -412,6 +412,7 @@ final as (
         seniority.seniority_level,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+
         contracts.state,
         contracts.country,
         coalesce(et.country, eor_contracts.employment_country) as employment_country,

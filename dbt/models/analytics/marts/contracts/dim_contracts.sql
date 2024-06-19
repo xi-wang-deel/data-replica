@@ -53,6 +53,8 @@ with final as (
         contracts.contract_type_group,
         contracts.contract_type_main,
         contracts.status,
+        contracts.people_list_status,
+
         contracts.last_status_updated_at,
         contracts.is_active_now, -- this includes internal eors as well
         contracts.admin_dash_link,
@@ -61,6 +63,7 @@ with final as (
         {{ generate_job_title_group('contracts.job_title_name', 'ec.job_title') }} as job_title_group,
         contracts.seniority_name,
         contracts.seniority_level,
+
         contracts.state,
         contracts.country,
         contracts.employment_country,
@@ -70,7 +73,6 @@ with final as (
         contracts.description,
         contracts.pdf,
         contracts.current_tags,
-        contracts.people_list_status,
         contracts.hiring_objective,
         contracts.hiring_objective_details,
         contracts.i9_sections_1_status,

@@ -33,3 +33,7 @@ Timestamp when EOR (usually Deel) signed Statement of Work (SOW)
 {% docs int_eor_contract_mapping__eor_signed_ea_at %}
 Timestamp when EOR (usually Deel) signed Employment Agreement (EA)
 {% enddocs %}
+
+{% docs int_eor_contract_mapping__eor_employee_contract_status %}
+Status of the EOR Employee contract
+{% enddocs %}

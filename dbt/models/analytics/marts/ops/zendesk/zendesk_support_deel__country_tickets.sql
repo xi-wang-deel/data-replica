@@ -16,7 +16,7 @@ with counts as (
     from {{ ref('dim_date') }} as d
         left join {{ ref('int_contracts') }} as c
             on case
-                when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee')
+                when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee') -- Change this including client_signed and worker_signed timesamps
                     then
                         d.date >= c.created_at
                         and (c.created_at is not null)

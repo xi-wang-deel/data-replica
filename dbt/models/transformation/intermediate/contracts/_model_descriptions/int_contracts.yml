@@ -123,6 +123,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__status") }}
 
+      - name: eor_employee_contract_status
+        description: |
+          {{ doc("int_eor_contract_mapping__eor_employee_contract_status") }}
+
       - name: people_list_status
         description: |
           {{ doc("int_contracts__people_list_status") }}

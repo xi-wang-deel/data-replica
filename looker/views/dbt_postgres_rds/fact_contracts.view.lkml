@@ -2522,7 +2522,7 @@ view: fact_contracts {
       group_label: "I9 dimensions - US only"
       type: yesno
       sql: case
-          when ${contract_type} = 'employee' and ${client_signed_date} >= '2023-08-01'::date then true
+          when ${contract_type} = 'eor' and ${eor_signed_ea_at} >= '2023-08-01'::date then true
           when ${contract_type} = 'global_payroll' and ${start_date} >= '2023-08-16'::date then true
           else false
          end
@@ -2540,7 +2540,7 @@ view: fact_contracts {
       type: date
       sql: case
             when ${country} = 'US' and ${is_new_i9_process} = 'no' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then '2023-08-31'::date
-            when ${contract_type} = 'employee' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${client_signed_date}::date)
+            when ${contract_type} = 'eor' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${eor_signed_ea_at}::date)
             when ${contract_type} = 'global_payroll' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${start_date}::date)
          end;;
     }

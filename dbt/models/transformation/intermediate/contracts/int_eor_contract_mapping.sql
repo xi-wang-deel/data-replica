@@ -34,6 +34,7 @@ with final as (
         c.admin_dash_link,
         emp_c.admin_dash_link as eor_employee_contract_admin_dash_link,
         c.status,
+        emp_c.status as eor_employee_contract_status,
         c.name,
         c.state,
         c.job_title_name,
@@ -99,10 +100,11 @@ with final as (
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
         left join {{ ref('stg_deel_public__contract') }} as emp_c
-            on ec.employee_contract_id = emp_c.contract_id
+            on
+                ec.employee_contract_id = emp_c.contract_id
+                and emp_c.contract_type = 'employee'
     where
         c.contract_type = 'eor'
-        and emp_c.contract_type = 'employee'
 
 )
 

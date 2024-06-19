@@ -56,7 +56,6 @@ final as (
         c.state,
         c.compensation_currency as currency,
         aca.is_effective,
-        iff(c.contract_type in ('employee', 'shield_msa'), true, false) as is_msa,
         case
             when
                 aca.date < '2023-10-01'

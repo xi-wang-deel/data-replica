@@ -10,10 +10,12 @@ with contracts_data as (
     select
         organization_id,
         contract_id,
+        eor_employee_contract_id,
         contract_type,
         created_at,
         status,
-        eor_has_work_visa as has_work_visa
+        eor_has_work_visa as has_work_visa,
+        msa_type
     from
         {{ ref('int_contracts') }}
 ),
@@ -37,7 +39,7 @@ grouping_data as (
     select
         coalesce(fc.organization_id, dhe.organization_id) as organization_id,
         coalesce(date_trunc(month, fc.created_at)::date, dhe.deel_hr_enabled_date) as contract_date,
-        count_if(fc.contract_type in ('eor', 'employee')) as total_eor_contracts,
+        count_if(fc.contract_type = 'eor') + count(distinct fc.eor_employee_contract_id) as total_eor_contracts, -- Sum Client and Employee agreements
         count_if(fc.contract_type in ('ongoing_time_based', 'time_based')) as total_fixed_contracts,
         count_if(fc.contract_type in ('payg_tasks', 'pay_as_you_go_time_based')) as total_payg_contracts,
         count_if(fc.contract_type in ('milestones', 'payg_milestones')) as total_milestone_contracts,
@@ -45,7 +47,7 @@ grouping_data as (
             fc.contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'time_based', 'milestones', 'payg_milestones')
         ) as total_contractor_contracts,
         count_if(fc.contract_type = 'global_payroll') as total_gp_contracts,
-        count_if(fc.contract_type = 'shield_msa') as total_shield_msa_contracts,
+        count(distinct case when fc.msa_type = 'shield_msa' then fc.contract_id end) as total_shield_msa_contracts,
         count_if(fc.has_work_visa = true) as total_mobility_contracts,
         count_if(dhe.deel_hr_enabled = 1) as deel_hr_enabled
     from contracts_data as fc

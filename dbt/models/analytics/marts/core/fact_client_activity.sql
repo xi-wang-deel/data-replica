@@ -123,11 +123,11 @@ active_shield_msas as (
         d.date,
         c.client_profile_id as client_id,
         c.organization_id,
-        sum(case when c.contract_type = 'shield_msa' then 1 else 0 end) as count_shield_msas_active
+        count(distinct case when c.msa_type = 'shield_msa' then c.msa_contract_id end) as count_shield_msas_active
     from
         {{ ref('dim_date') }} as d
         left join {{ ref('int_contracts') }} as c
-            on d.date between greatest(c.client_signed_at, c.worker_signed_at) and coalesce(date(c.expected_end_date), current_date())
+            on d.date between greatest(c.msa_client_signed_at, c.msa_deel_signed_at) and coalesce(date(c.expected_end_date), current_date())
     where
         d.date <= current_date()
     group by 1, 2, 3

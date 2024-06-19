@@ -116,6 +116,7 @@
             fc.client_profile_id,
             fc.contract_id as tech_id,
             fc.contract_oid,
+            fc.eor_employee_contract_oid,
             fc.contract_type,
             eor.employment_country,
             datediff('days', eor.start_date, fc.worker_signed_at) as days_to_start,
@@ -131,8 +132,8 @@
             fc.organization_id,
             eor.employee_profile_id as profile_id,
             fc.client_profile_id,
-            fc.contract_id as tech_id,
-            fc.contract_oid,
+            fc.eor_employee_contract_id as tech_id,
+            fc.eor_employee_contract_oid as contract_oid,
             cs.contract_type,
             cs.status,
             eor.employee_nationality,
@@ -145,7 +146,7 @@
             inner join {{ ref('fact_eor_contracts') }} as eor
                 on cs.contract_id = eor.contract_id
             inner join {{ ref('int_contracts') }} as fc
-                on eor.contract_id = fc.contract_id
+                on eor.contract_id = fc.eor_employee_contract_id
         qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
     ),
 
@@ -635,16 +636,16 @@
             es.client_profile_id as profile_id,
             es.tech_id,
             null as events_count,
-            'https://admin.deel.network/contracts/' || es.contract_oid || '/profile' as admin_link,
+            'https://admin.deel.network/contracts/' || es.eor_employee_contract_oid || '/profile' as admin_link,
             object_construct(
                 'Employee Profile ID', es.profile_id,
-                'Contract OID', es.contract_oid,
+                'Contract OID', es.eor_employee_contract_oid,
                 'Employment Country', es.employment_country,
                 'Days to Start', es.days_to_start
             ) as meta_data
         from eor_signed as es
         where
-            es.contract_type = 'employee'
+            es.contract_type = 'eor'
             and es.contractor_signed_at is not null
 
         union all
