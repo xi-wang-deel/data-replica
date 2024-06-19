@@ -248,6 +248,15 @@ view: +dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  measure: avg_total_hours_as_pending_entity_setup {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_hours_as_pending_entity_setup} ;;
+    description: "Average hours on status Pending Entity Setup"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
   measure: avg_total_hours_as_pending_internal {
     group_label: "Hs on a Status - Avg"
     type: average
@@ -257,11 +266,38 @@ view: +dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  measure: avg_total_hours_as_pending_another_team {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_hours_as_pending_another_team} ;;
+    description: "Average hours on status Pending Another Team"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
   measure: avg_total_hours_as_reopened {
     group_label: "Hs on a Status - Avg"
     type: average
     sql: ${total_hours_as_reopened} ;;
     description: "Average hours on status Reopened"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_legal_review {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_hours_as_legal_review} ;;
+    description: "Average hours on status Legal Review"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_upload_in_progress {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_hours_as_upload_in_progress} ;;
+    description: "Average hours on status Upload in Progress"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -334,6 +370,15 @@ view: +dim_jira_status_duration {
     type: average
     sql: ${total_hours_as_pending_requestor} ;;
     description: "Average hours on status Pending Requestor"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_pending_customer {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_hours_as_pending_customer} ;;
+    description: "Average hours on status Pending Customer"
     drill_fields: [details*]
     value_format_name: duration_hours
   }

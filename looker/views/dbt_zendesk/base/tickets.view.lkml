@@ -1132,8 +1132,9 @@ view: tickets{
   }
 
   dimension: via_source_rel {
+    label: "Relationship To Source"
     type: string
-    sql: ${TABLE}.via_source_rel ;;
+    sql: ${TABLE}.relationship_to_source ;;
     description: "Relationship of original source ticket"
   }
 
@@ -1605,6 +1606,21 @@ view: tickets{
     description: "Timestamp for First Escalation"
   }
 
+  dimension_group: proactive_call_incident_at {
+    group_label: "CX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.proactive_call_incident_at ;;
+    description: "Timestamp for Proactive call incident tags (call_suggested_7days,call_suggested_ai_sentiment,call_suggested_onboarding,call_suggested_multiple_reopens,call_suggested_multiple_reassignments,call_suggested_callme)"
+  }
+
   dimension_group: tag_dsat_no_involvement_at {
     type: time
     datatype: timestamp
@@ -1784,6 +1800,7 @@ view: tickets{
 
   dimension: proactive_call_rejection_reason {
     label: "Proactive Call Rejection Reason"
+    group_label: "CX dimensions"
     type: string
     sql: ${TABLE}.proactive_call_rejection_reason ;;
     description: "Custom Field to explain the reason for rejecting the proactive call"
@@ -1791,6 +1808,7 @@ view: tickets{
 
   dimension: proactive_call_rejection_reason_other {
     label: "Proactive Call Rejection Reason (Other)"
+    group_label: "CX dimensions"
     type: string
     sql: ${TABLE}.proactive_call_rejection_reason_other ;;
     description: "Custom Field to explain the reason for rejecting the proactive call when choosing Other"
@@ -2493,6 +2511,13 @@ view: tickets{
     description: "The 1st ever assignee to the ticket"
   }
 
+  dimension: proactive_call_assignee_name {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.first_proactive_call_assignee_name ;;
+    description: "The assignee at the time that the proactive call tag was added"
+  }
+
   dimension: first_assignee_support_team_lead {
     type: string
     sql: ${TABLE}.first_assignee_support_team_lead ;;
@@ -2592,6 +2617,13 @@ view: tickets{
     label: "HRX Form - Briefly explain what happened"
     sql: ${TABLE}.hrx_form_sla_breached_explain_what_happened ;;
     description: "Freetext to explain what happened."
+  }
+
+  dimension: has_proactive_call_incident {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.has_proactive_call_incident = true;;
+    description: "True if tickets have the following tags: call_suggested_7days, call_suggested_ai_sentiment, call_suggested_onboarding, call_suggested_multiple_reopens, call_suggested_multiple_reassignments, call_suggested_callme"
   }
 
   dimension: has_tags_user_non_responsive {
