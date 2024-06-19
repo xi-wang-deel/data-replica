@@ -12,31 +12,34 @@ import yaml
 
 DAG_PREFIX = "dbt"
 current_dir = os.path.dirname(os.path.abspath(__file__))
-abs_config_path = os.path.join(current_dir, 'config.yaml')
+abs_config_path = os.path.join(current_dir, "config.yaml")
 current_dag_id = get_parsing_context().dag_id
 
-with open(abs_config_path, 'r') as file:
+with open(abs_config_path, "r") as file:
     dbt_configs = yaml.safe_load(file)
 
 for dbt_run in dbt_configs:
-    name = dbt_run['name']
+    name = dbt_run["name"]
     dag_id = f"{DAG_PREFIX}_{name}"
     if current_dag_id is not None and current_dag_id != dag_id:
         continue
     # create required args
-    owner = dbt_run['owner']
-    schedule_interval = dbt_run['schedule_interval']
-    dbt_models_tags = dbt_run['dbt_models_tags']
-    description = dbt_run['description']
+    owner = dbt_run["owner"]
+    schedule_interval = dbt_run["schedule_interval"]
+    dbt_models_tags = dbt_run["dbt_models_tags"]
+    description = dbt_run["description"]
 
     # create optional args
     sla_miss_callback = dbt_run.get("sla_miss_callback")
     connector_id = dbt_run.get("connector_id")
+    custom_dbt_command = dbt_run.get("dbt_custom_command")
+    start_date = dbt_run.get("start_date", "2024-01-01")
+
     sla_miss_callback = slack.send_miss_sla if sla_miss_callback else None
     default_args = {
         "owner": owner,
         "depends_on_past": False,
-        "start_date": datetime(2024, 1, 1),
+        "start_date": datetime.strptime(start_date, "%Y-%m-%d"),
         "retries": 1,
         "on_failure_callback": slack.send_dag_failure_alert,
         "retry_delay": timedelta(minutes=1),
@@ -51,7 +54,7 @@ for dbt_run in dbt_configs:
         default_args=default_args,
         description=description,
         sla_miss_callback=sla_miss_callback,
-        )
+    )
     def run_dbt_models_dag():
         @task
         def start_task():
@@ -90,19 +93,20 @@ for dbt_run in dbt_configs:
             deferrable=False,
         )
 
-        @task(on_failure_callback=slack.send_dbt_failure_alert, trigger_rule="one_success")
-        def run_dbt_models(dbt_models_tags: str = None):
+        @task(
+            on_failure_callback=slack.send_dbt_failure_alert, trigger_rule="one_success"
+        )
+        def run_dbt_models(dbt_models_tags: str = None, custom_dbt_command: str = None):
             """
             Executed a dbt command
             """
-            dbt_command = f"dbt --use-experimental-parser build -s tag:{dbt_models_tags} {DBT_CONFIG}"
+            if custom_dbt_command:
+                dbt_command = custom_dbt_command
+            else:
+                dbt_command = f"dbt --use-experimental-parser build -s tag:{dbt_models_tags} {DBT_CONFIG}"
             logging.info(f"running the dbt command: {dbt_command}")
             result = subprocess.run(
-                dbt_command,
-                shell=True,
-                check=True,
-                text=True,
-                capture_output=True
+                dbt_command, shell=True, check=True, text=True, capture_output=True
             )
             return result.stdout.strip()
 
@@ -117,7 +121,7 @@ for dbt_run in dbt_configs:
         t_download_manifest = download_manifest()
         t_check_fivetran_connector = check_fivetran_connector(connector_id=connector_id)
         t_skip_fivetran_refresh = skip_fivetran_refresh()
-        t_run_dbt_models = run_dbt_models(dbt_models_tags)
+        t_run_dbt_models = run_dbt_models(dbt_models_tags, custom_dbt_command)
         t_end_task = end_task()
 
         (
@@ -128,4 +132,5 @@ for dbt_run in dbt_configs:
             >> t_run_dbt_models
             >> t_end_task
         )
+
     run_dbt_models_dag()

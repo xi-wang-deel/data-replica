@@ -29,8 +29,8 @@ dag = DAG(
     max_active_runs=1,
 )
 
-start_task = DummyOperator(task_id='start_task', dag=dag)
-end_task = DummyOperator(task_id='end_task', dag=dag)
+start_task = DummyOperator(task_id="start_task", dag=dag)
+end_task = DummyOperator(task_id="end_task", dag=dag)
 
 download_manifest = PythonOperator(
     dag=dag,
@@ -70,12 +70,6 @@ interest_rates = SnowflakeOperator(
     """,
 )
 
-dbt_full_refresh_weekly = BashOperator(
-    dag=dag,
-    task_id="dbt_full_refresh_weekly",
-    bash_command="dbt --use-experimental-parser build --full-refresh -s tag:weekly_full_refresh",
-    on_failure_callback=slack.send_dbt_failure_alert,
-)
 
-start_task >> download_manifest >> [dbt_build_weekly, dbt_full_refresh_weekly] >> end_task
+(start_task >> download_manifest >> dbt_build_weekly >> end_task)
 start_task >> [project_evaluator_weekly, interest_rates] >> end_task
