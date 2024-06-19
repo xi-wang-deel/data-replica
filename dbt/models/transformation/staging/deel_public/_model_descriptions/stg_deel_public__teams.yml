@@ -20,4 +20,4 @@ models:
 
       - name: is_hris_approve_enabled
         description: |
-          {{ doc("stg_deel_public_teams__is_hris_approve_enabled") }}
+          {{ doc("stg_deel_public__teams__is_hris_approve_enabled") }}

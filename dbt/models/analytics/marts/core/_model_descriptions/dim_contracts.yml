@@ -39,7 +39,7 @@ models:
 
       - name: employee_profile_id
         description: |
-          {{ doc("dim_eor_contracts__employee_profile_id") }}
+          {{ doc("stg_deel_public__eor_contracts__employee_profile_id") }}
 
       - name: organization_id
         description: |
@@ -991,7 +991,7 @@ models:
 
       - name: eor_contract_id
         description: |
-          {{ doc("deel_public_eor_contracts__eor_contract_id") }}
+          {{ doc("stg_deel_public__eor_contracts__eor_contract_id") }}
 
       - name: primary_product_code
         description: |
@@ -1051,7 +1051,7 @@ models:
 
       - name: eor_probation_period
         description: |
-          {{ doc("dim_eor_contracts__probation_period") }}
+          {{ doc("stg_deel_public_eor__eor_sow__probation_period") }}
 
       - name: is_activated_before_reactivation
         description: |

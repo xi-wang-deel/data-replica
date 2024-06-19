@@ -14,239 +14,243 @@ models:
     columns:
       - name: eor_sow_id
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_eor_sow_id") }}
+          {{ doc("stg_deel_public_eor__eor_sow__eor_sow_id") }}
         tests:
           - unique
           - not_null
 
       - name: eor_contract_id
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_eor_contract_id") }}
+          {{ doc("stg_deel_public_eor__eor_sow__eor_contract_id") }}
 
       - name: employee_template_id
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employee_template_id") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employee_template_id") }}
 
       - name: client_template_id
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_client_template_id") }}
+          {{ doc("stg_deel_public_eor__eor_sow__client_template_id") }}
 
       - name: employee_personal_id
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employee_personal_id") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employee_personal_id") }}
 
       - name: seniority_id
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_seniority_id") }}
+          {{ doc("stg_deel_public_eor__eor_sow__seniority_id") }}
 
       - name: actioned_by
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_actioned_by") }}
+          {{ doc("stg_deel_public_eor__eor_sow__actioned_by") }}
 
       - name: requested_by
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_requested_by") }}
+          {{ doc("stg_deel_public_eor__eor_sow__requested_by") }}
 
       - name: previous_active_eorsow_id
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_previous_active_eorsow_id") }}
+          {{ doc("stg_deel_public_eor__eor_sow__previous_active_eorsow_id") }}
 
       - name: job_title
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_job_title") }}
+          {{ doc("stg_deel_public_eor__eor_sow__job_title") }}
 
       - name: employee_legal_name
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employee_legal_name") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employee_legal_name") }}
 
       - name: employee_email
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employee_email") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employee_email") }}
 
       - name: employee_address
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employee_address") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employee_address") }}
 
       - name: employee_nationality
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employee_nationality") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employee_nationality") }}
 
       - name: employment_type
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employment_type") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employment_type") }}
 
       - name: variable
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_variable") }}
+          {{ doc("stg_deel_public_eor__eor_sow__variable") }}
 
       - name: organization_type
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_organization_type") }}
+          {{ doc("stg_deel_public_eor__eor_sow__organization_type") }}
 
       - name: holidays_type
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_holidays_type") }}
+          {{ doc("stg_deel_public_eor__eor_sow__holidays_type") }}
 
       - name: probation_period_type
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_probation_period_type") }}
+          {{ doc("stg_deel_public_eor__eor_sow__probation_period_type") }}
 
       - name: scope
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_scope") }}
+          {{ doc("stg_deel_public_eor__eor_sow__scope") }}
 
       - name: status
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_status") }}
+          {{ doc("stg_deel_public_eor__eor_sow__status") }}
 
       - name: employee_qualification
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employee_qualification") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employee_qualification") }}
 
       - name: eor_client_signature
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_eor_client_signature") }}
+          {{ doc("stg_deel_public_eor__eor_sow__eor_client_signature") }}
 
       - name: eor_employee_signature
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_eor_employee_signature") }}
+          {{ doc("stg_deel_public_eor__eor_sow__eor_employee_signature") }}
 
       - name: employee_signature
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employee_signature") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employee_signature") }}
 
       - name: client_signature
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_client_signature") }}
+          {{ doc("stg_deel_public_eor__eor_sow__client_signature") }}
 
       - name: amendment_type
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_amendment_type") }}
+          {{ doc("stg_deel_public_eor__eor_sow__amendment_type") }}
 
       - name: notice_period_type
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_notice_period_type") }}
+          {{ doc("stg_deel_public_eor__eor_sow__notice_period_type") }}
 
       - name: document_type
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_document_type") }}
+          {{ doc("stg_deel_public_eor__eor_sow__document_type") }}
 
       - name: employer_cost
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employer_cost") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employer_cost") }}
 
       - name: management_fee
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_management_fee") }}
+          {{ doc("stg_deel_public_eor__eor_sow__eor_management_fee") }}
 
       - name: health_benefit
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_health_benefit") }}
+          {{ doc("stg_deel_public_eor__eor_sow__health_benefit") }}
 
       - name: annual_variable_compensation
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_annual_variable_compensation") }}
+          {{ doc("stg_deel_public_eor__eor_sow__annual_variable_compensation") }}
 
       - name: holidays
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_holidays") }}
+          {{ doc("stg_deel_public_eor__eor_sow__holidays") }}
 
       - name: probation_period
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_probation_period") }}
+          {{ doc("stg_deel_public_eor__eor_sow__probation_period") }}
 
       - name: management_fee_usd
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_management_fee_usd") }}
+          {{ doc("stg_deel_public_eor__eor_sow__eor_management_fee_usd") }}
 
       - name: salary
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_salary") }}
+          {{ doc("stg_deel_public_eor__eor_sow__salary") }}
 
       - name: sick_leave_days
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_sick_leave_days") }}
+          {{ doc("stg_deel_public_eor__eor_sow__sick_leave_days") }}
 
       - name: eor_management_fee
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_eor_management_fee") }}
+          {{ doc("stg_deel_public_eor__eor_sow__eor_management_fee") }}
 
       - name: eor_management_fee_usd
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_eor_management_fee_usd") }}
+          {{ doc("stg_deel_public_eor__eor_sow__eor_management_fee_usd") }}
 
       - name: notice_period_after_probation
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_notice_period_after_probation") }}
+          {{ doc("stg_deel_public_eor__eor_sow__notice_period_after_probation") }}
 
       - name: notice_period_during_probation
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_notice_period_during_probation") }}
+          {{ doc("stg_deel_public_eor__eor_sow__notice_period_during_probation") }}
 
       - name: is_initial
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_is_initial") }}
+          {{ doc("stg_deel_public_eor__eor_sow__is_initial") }}
 
       - name: is_created_by_admin
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_is_created_by_admin") }}
+          {{ doc("stg_deel_public_eor__eor_sow__is_created_by_admin") }}
 
       - name: start_date
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_start_date") }}
+          {{ doc("stg_deel_public_eor__eor_sow__start_date") }}
 
       - name: late_start_date
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_late_start_date") }}
+          {{ doc("stg_deel_public_eor__eor_sow__late_start_date") }}
 
       - name: effective_date
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_effective_date") }}
+          {{ doc("stg_deel_public_eor__eor_sow__effective_date") }}
 
       - name: end_date
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_end_date") }}
+          {{ doc("stg_deel_public_eor__eor_sow__end_date") }}
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_created_at") }}
+          {{ doc("stg_deel_public_eor__eor_sow__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_updated_at") }}
+          {{ doc("stg_deel_public_eor__eor_sow__updated_at") }}
 
       - name: sent_to_client_at
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_sent_to_client_at") }}
+          {{ doc("stg_deel_public_eor__eor_sow__sent_to_client_at") }}
 
       - name: sent_to_employee_at
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_sent_to_employee_at") }}
+          {{ doc("stg_deel_public_eor__eor_sow__sent_to_employee_at") }}
 
       - name: eor_client_signed_at
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_eor_client_signed_at") }}
+          {{ doc("stg_deel_public_eor__eor_sow__eor_client_signed_at") }}
 
       - name: eor_employee_signed_at
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_eor_employee_signed_at") }}
+          {{ doc("stg_deel_public_eor__eor_sow__eor_employee_signed_at") }}
 
       - name: client_signed_at
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_client_signed_at") }}
+          {{ doc("stg_deel_public_eor__eor_sow__client_signed_at") }}
 
       - name: employee_signed_at
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_employee_signed_at") }}
+          {{ doc("stg_deel_public_eor__eor_sow__employee_signed_at") }}
 
       - name: amended_items
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_amended_items") }}
+          {{ doc("stg_deel_public_eor__eor_sow__amended_items") }}
 
       - name: work_schedule
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_work_schedule") }}
+          {{ doc("stg_deel_public_eor__eor_sow__work_schedule") }}
 
       - name: time_off_type
         description: |
-          {{ doc("stg_deel_public_eor__eor_sow_time_off_type") }}
+          {{ doc("stg_deel_public_eor__eor_sow__time_off_type") }}
+
+      - name: currency
+        description: |
+            {{ doc("stg_deel_public_eor__eor_sow__currency") }}

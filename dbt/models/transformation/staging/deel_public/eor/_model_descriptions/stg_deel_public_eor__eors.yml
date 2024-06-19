@@ -14,135 +14,135 @@ models:
     columns:
       - name: eor_id
         description: |
-          {{ doc("deel_public_eor__eors_eor_id") }}
+          {{ doc("stg_deel_public_eor__eors__eor_id") }}
         tests:
           - unique
           - not_null
 
       - name: profile_id
         description: |
-          {{ doc("deel_public_eor__eors_profile_id") }}
+          {{ doc("stg_deel_public_eor__eors__profile_id") }}
 
       - name: team_id
         description: |
-          {{ doc("deel_public_eor__eors_team_id") }}
+          {{ doc("stg_deel_public_eor__eors__team_id") }}
 
       - name: eor_taxdata_id
         description: |
-          {{ doc("deel_public_eor__eors_eor_taxdata_id") }}
+          {{ doc("stg_deel_public_eor__eors__eor_taxdata_id") }}
 
       - name: last_health_provider_id
         description: |
-          {{ doc("deel_public_eor__eors_last_health_provider_id") }}
+          {{ doc("stg_deel_public_eor__eors__last_health_provider_id") }}
 
       - name: icp_id
         description: |
-          {{ doc("deel_public_eor__eors_icp_id") }}
+          {{ doc("stg_deel_public_eor__eors__icp_id") }}
 
       - name: legal_entity_id
         description: |
-          {{ doc("deel_public_eor__eors_legal_entity_id") }}
+          {{ doc("stg_deel_public_eor__eors__legal_entity_id") }}
 
       - name: billing_legal_entity_id
         description: |
-          {{ doc("deel_public_eor__eors_billing_legal_entity_id") }}
+          {{ doc("stg_deel_public_eor__eors__billing_legal_entity_id") }}
 
       - name: country
         description: |
-          {{ doc("deel_public_eor__eors_country") }}
+          {{ doc("stg_deel_public_eor__eors__country") }}
 
       - name: internal_name
         description: |
-          {{ doc("deel_public_eor__internal_name") }}
+          {{ doc("stg_deel_public_eor__eors__internal_name") }}
 
       - name: original_eor_management_commission
         description: |
-          {{ doc("deel_public_eor__eors_original_eor_management_commission") }}
+          {{ doc("stg_deel_public_eor__eors__original_eor_management_commission") }}
 
       - name: quote_currency
         description: |
-          {{ doc("deel_public_eor__eors_quote_currency") }}
+          {{ doc("stg_deel_public_eor__eors__quote_currency") }}
 
       - name: first_payroll_lock
         description: |
-          {{ doc("deel_public_eor__eors_first_payroll_lock") }}
+          {{ doc("stg_deel_public_eor__eors__first_payroll_lock") }}
 
       - name: second_payroll_lock
         description: |
-          {{ doc("deel_public_eor__eors_second_payroll_lock") }}
+          {{ doc("stg_deel_public_eor__eors__second_payroll_lock") }}
 
       - name: first_payroll_end
         description: |
-          {{ doc("deel_public_eor__eors_first_payroll_end") }}
+          {{ doc("stg_deel_public_eor__eors__first_payroll_end") }}
 
       - name: payroll_cycle_type
         description: |
-          {{ doc("deel_public_eor__eors_payroll_cycle_type") }}
+          {{ doc("stg_deel_public_eor__eors__payroll_cycle_type") }}
 
       - name: signatory_position
         description: |
-          {{ doc("deel_public_eor__eors_signatory_position") }}
+          {{ doc("stg_deel_public_eor__eors__signatory_position") }}
 
       - name: sample_ea_file_name
         description: |
-          {{ doc("deel_public_eor__eors_sample_ea_file_name") }}
+          {{ doc("stg_deel_public_eor__eors__sample_ea_file_name") }}
 
       - name: health_insurance_status
         description: |
-          {{ doc("deel_public_eor__eors_health_insurance_status") }}
+          {{ doc("stg_deel_public_eor__eors__health_insurance_status") }}
 
       - name: pay_day_type
         description: |
-          {{ doc("deel_public_eor__eors_pay_day_type") }}
+          {{ doc("stg_deel_public_eor__eors__pay_day_type") }}
 
       - name: is_deel
         description: |
-          {{ doc("deel_public_eor__eors_is_deel") }}
+          {{ doc("stg_deel_public_eor__eors__is_deel") }}
 
       - name: is_enabled
         description: |
-          {{ doc("deel_public_eor__eors_is_enabled") }}
+          {{ doc("stg_deel_public_eor__eors__is_enabled") }}
 
       - name: has_health_insurance
         description: |
-          {{ doc("deel_public_eor__eors_has_health_insurance") }}
+          {{ doc("stg_deel_public_eor__eors__has_health_insurance") }}
 
       - name: has_work_visa
         description: |
-          {{ doc("deel_public_eor__eors_has_work_visa") }}
+          {{ doc("stg_deel_public_eor__eors__has_work_visa") }}
 
       - name: is_deposit_accrual_enabled
         description: |
-          {{ doc("deel_public_eor__eors_is_deposit_accrual_enabled") }}
+          {{ doc("stg_deel_public_eor__eors__is_deposit_accrual_enabled") }}
 
       - name: is_affiliate
         description: |
-          {{ doc("deel_public_eor__eors_is_affiliate") }}
+          {{ doc("stg_deel_public_eor__eors__is_affiliate") }}
 
       - name: is_internal
         description: |
-          {{ doc("deel_public_eor__eors_is_internal") }}
+          {{ doc("stg_deel_public_eor__eors__is_internal") }}
 
       - name: is_invoice_breakdown_enabled
         description: |
-          {{ doc("deel_public_eor__eors_is_invoice_breakdown_enabled") }}
+          {{ doc("stg_deel_public_eor__eors__is_invoice_breakdown_enabled") }}
 
       - name: is_countersign_enabled
         description: |
-          {{ doc("deel_public_eor__eors_is_countersign_enabled") }}
+          {{ doc("stg_deel_public_eor__eors__is_countersign_enabled") }}
 
       - name: is_deel_or_affiliate
         description: |
-          {{ doc("deel_public_eor__eors_is_deel_or_affiliate") }}
+          {{ doc("stg_deel_public_eor__eors__is_deel_or_affiliate") }}
 
       - name: payment_due_day
         description: |
-          {{ doc("deel_public_eor__eors_payment_due_day") }}
+          {{ doc("stg_deel_public_eor__eors__payment_due_day") }}
 
       - name: pay_day
         description: |
-          {{ doc("deel_public_eor__eors_pay_day") }}
+          {{ doc("stg_deel_public_eor__eors__pay_day") }}
           
       - name: is_employee_agreement_countersign_enabled
         description: |
-          {{ doc("deel_public_eor__is_employee_agreement_countersign_enabled") }}
+          {{ doc("stg_deel_public_eor__eors__is_employee_agreement_countersign_enabled") }}

@@ -51,7 +51,7 @@ models:
 
       - name: is_ea_wet_ink_signature_required
         description: |
-          {{ doc("dim_eor_contracts__is_ea_wet_ink_signature_required") }}
+          {{ doc("stg_deel_public__eor_country_data__is_ea_wet_ink_signature_required") }}
 
       - name: is_hourly
         description: |
@@ -59,7 +59,7 @@ models:
 
       - name: onboarding_duration_days
         description: |
-          {{ doc("dim_eor_contracts__onboarding_onboarding_duration_days") }}
+          {{ doc("fact_eor_employee_onboarding_flows__onboarding_duration_days") }}
 
       - name: onboarding_duration_percentile_group
         description: |
@@ -71,4 +71,4 @@ models:
 
       - name: first_redline_requested_at
         description: |
-          {{ doc("dim_eor_contracts__first_redline_requested_at") }}
+          {{ doc("eor_onboarding_obstacle_flags__first_redline_requested_at") }}

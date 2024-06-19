@@ -91,7 +91,7 @@ models:
 
       - name: was_migrated_to_gp
         description: |
-          {{ doc("deel_public_eor_contracts__was_migrated_to_gp") }}
+          {{ doc("stg_deel_public__eor_contracts__was_migrated_to_gp") }}
 
       - name: is_discount_end
         description: |

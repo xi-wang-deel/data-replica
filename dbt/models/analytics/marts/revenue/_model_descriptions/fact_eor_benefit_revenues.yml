@@ -41,13 +41,13 @@ models:
         description: ''
 
       - name: job_title
-        description: '{{ doc("stg_deel_public_eor__eor_sow_job_title") }}'
+        description: '{{ doc("stg_deel_public_eor__eor_sow__job_title") }}'
 
       - name: employee_legal_name
-        description: '{{ doc("stg_deel_public_eor__eor_sow_employee_legal_name") }}'
+        description: '{{ doc("stg_deel_public_eor__eor_sow__employee_legal_name") }}'
 
       - name: employee_email
-        description: '{{ doc("stg_deel_public_eor__eor_sow_employee_email") }}'
+        description: '{{ doc("stg_deel_public_eor__eor_sow__employee_email") }}'
 
       - name: employment_type
         description: ''

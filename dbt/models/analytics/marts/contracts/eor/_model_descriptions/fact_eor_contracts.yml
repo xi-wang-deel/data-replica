@@ -430,4 +430,4 @@ models:
 
       - name: is_early_invoice_enabled
         description: |
-          {{ doc("deel_public_eor_contracts__is_early_invoice_enabled") }}
+          {{ doc("stg_deel_public__eor_contracts__is_early_invoice_enabled") }}

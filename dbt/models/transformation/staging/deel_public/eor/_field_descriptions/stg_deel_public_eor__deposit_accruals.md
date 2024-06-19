@@ -39,3 +39,15 @@ Timestamp of record last update
 {% docs deel_public_eor__deposit_accruals_created_at %}
 Timestamp of record creation
 {% enddocs %}
+
+{% docs stg_deel_public_eor__deposit_accruals__status %}
+Status of deposit accrual
+{% enddocs %}
+
+{% docs stg_deel_public_eor__deposit_accruals__total %}
+Total deposit accrual
+{% enddocs %}
+
+{% docs stg_deel_public_eor__deposit_accruals__total_months %}
+Number of months accrued
+{% enddocs %}

@@ -17,7 +17,7 @@ Additional document type.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__apartment %}
-Apartment number of an employee.
+Apartment number of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__arn_uscis_number %}
@@ -33,15 +33,15 @@ City name.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__dob %}
-Date of birth of an employee.
+Date of birth of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__email %}
-Email of an employee.
+Email of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__first_name %}
-First name of an employee.
+First name of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__i94_number %}
@@ -49,31 +49,31 @@ I94 number (US).
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__last_name %}
-Last name of an employee.
+Last name of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__legal_status %}
-Legal status of an employee.
+Legal status of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__middle_name %}
-Middle name (first letter) of an employee.
+Middle name (first letter) of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__other_last_name %}
-Other last name of an employee.
+Other last name of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__passport_issuing_country %}
-Passport issuing country of an employee.
+Passport issuing country of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__passport_number %}
-Passport number of an employee.
+Passport number of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__phone %}
-Phone number of an employee.
+Phone number of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__preparer_or_translator %}
@@ -109,11 +109,11 @@ I9 section 1 rejection reason.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__signature %}
-Signature of an employee.
+Signature of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__state %}
-State of an employee.
+State of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__status %}
@@ -121,7 +121,7 @@ Status of a I9 section 1.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__street %}
-Street of an employee.
+Street of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__us_ssn %}
@@ -129,7 +129,7 @@ Social security number (US).
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__zip %}
-ZIP code of an employee.
+ZIP code of the employee.
 {% enddocs %}
 
 {% docs stg_deel_public__i9_sections_1__approved_at %}

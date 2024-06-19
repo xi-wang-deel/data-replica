@@ -40,3 +40,15 @@ models:
       - name: is_incentive_plan_allowed
         description: |
           {{ doc("stg_deel_public__eor_country_data__is_incentive_plan_allowed") }}
+
+      - name: eor_country_odp_payment_processing_sla
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__odp_payment_processing_sla") }}
+
+      - name: eor_country_odp_payment_settlement_sla
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__odp_payment_settlement_sla") }}
+
+      - name: eor_country_odp_payroll_processing_sla
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__odp_payroll_processing_sla") }}

@@ -12,7 +12,7 @@ models:
     columns:
       - name: eor_contract_id
         description: |
-          {{ doc("deel_public_eor_contracts__eor_contract_id") }}
+          {{ doc("stg_deel_public__eor_contracts__eor_contract_id") }}
         tests:
           - unique
           - not_null

@@ -30,7 +30,7 @@ Flag (T/F) whether there is an attachment to the latest MSA.
 {% enddocs %}
 
 {% docs int_contract_msa__msa_template_name %}
-Name of the MSA template.
+Name of the latest MSA template.
 {% enddocs %}
 
 {% docs int_contract_msa__msa_type %}
@@ -56,3 +56,5 @@ Timestamp when the latest MSA is effective from.
 {% docs int_contract_msa__msa_updated_at %}
 Timestamp when MSA was last updated
 {% enddocs %}
+
+
