@@ -16,11 +16,11 @@ import os
 import pandas as pd
 import snowflake.connector
 
-WAREHOUSE = "DEV"
+WAREHOUSE = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
 RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 ANALYTICS_DB = os.getenv("SNOWFLAKE_ANALYTICS_DB", "ANALYTICS")
 ANALYTICS_DB_ROLE = os.getenv("SNOWFLAKE_ANALYTICS_DB_ROLE", "TRANSFORMER")
-ANALYTICS_WAREHOUSE = os.getenv("SNOWFLAKE_ANALYTICS_WAREHOUSE", "DEV")
+ANALYTICS_WAREHOUSE = os.getenv("SNOWFLAKE_ANALYTICS_WAREHOUSE", "AIRFLOW")
 
 
 class AnonymizationTablesOperator(BaseOperator):
