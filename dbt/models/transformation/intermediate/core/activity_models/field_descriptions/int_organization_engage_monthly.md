@@ -1,7 +1,7 @@
 ## int_organization_engage_monthly
 
 {% docs int_organization_engage_monthly__unique_key %}
-Unique id for a record. A surrogate key created from date (month), organization, and business unit.
+Unique id for a record. A surrogate key created from date (month), organization, and business unit, and primary product code.
 {% enddocs %}
 
 {% docs int_organization_engage_monthly__date %}

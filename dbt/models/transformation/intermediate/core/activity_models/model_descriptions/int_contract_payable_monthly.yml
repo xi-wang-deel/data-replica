@@ -5,11 +5,9 @@ models:
     description: |
       Data Owner: Data Platform Team
 
-      Slack Channel ID: C0514AZSN9Z
+      DEV Owner: None
 
-      DEV Owner: 
-
-      This model aggregates a daily log for Payable Contracts at the granularity of date / contract id
+      This model is intended to aggegate Payable Contracts at the month, contract, business unit, and product code granularity. 
 
     columns:
       - name: unique_key

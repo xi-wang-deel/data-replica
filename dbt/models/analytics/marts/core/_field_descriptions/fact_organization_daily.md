@@ -1,7 +1,7 @@
 ## fact_organization_daily
 
 {% docs fact_organization_daily__unique_key %}
-Unique id for a record. A surrogate key created from date, organization, and business unit.
+Unique id for a record. A surrogate key created from date, organization, and business unit, and primary product code.
 {% enddocs %}
 
 {% docs fact_organization_daily__date %}

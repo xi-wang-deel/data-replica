@@ -5,11 +5,9 @@ models:
     description: |
       Data Owner: Data Platform Team
 
-      Slack Channel ID: C0514AZSN9Z
+      DEV Owner: 
 
-      DEV Owner: None
-
-      This model is a daily log of active contract addons at the granularity of date / contract addon id
+      This model is intended to output Contract Addon activity at the day, contract, business unit, and product code granularity. 
 
     columns:
       - name: unique_key
@@ -43,8 +41,10 @@ models:
           {{ doc("int_contract_addon_activation_dates__product_id") }}
 
       - name: business_unit
-        description: |
-          {{ doc("int_contract_addon_daily__business_unit") }}
+        description: 'Hardcoded as `benefits`'
+
+      - name: primary_product_code
+        description: 'Hardcoded as `no_primary_product_attributed`'
 
       - name: product_type
         description: |

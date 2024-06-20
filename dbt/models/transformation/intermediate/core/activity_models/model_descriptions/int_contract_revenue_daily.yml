@@ -5,15 +5,50 @@ models:
     description: |
       Data Owner: Data Platform Team
 
-      Slack Channel ID: C0514AZSN9Z
-
       DEV Owner: None
 
-      This model aggregates a daily log of revenue by contract at the granularity of date / contract id / organization id
+      This model is intended to aggegate Invoice activity at the day, contract, business unit, and product code granularity.
 
     columns:
       - name: unique_key
-        description: "Unique key"
+        description: |
+          {{ doc("int_organization_contracts_daily__unique_key") }}
         tests:
           - unique
           - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_contract_revenue_daily__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_month_last_day_or_now") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_revenue_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_revenue_mapping__primary_product_code") }}
+
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+
+      - name: mrr_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__mrr_usd") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__arr_usd") }}      

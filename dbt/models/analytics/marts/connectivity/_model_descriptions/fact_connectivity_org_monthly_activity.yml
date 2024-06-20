@@ -54,7 +54,7 @@ models:
 
       - name: revenue_usd
         description: |
-          {{ doc("int_organization_revenue_daily__revenue_usd") }}
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
 
       - name: gmv_usd
         description: |

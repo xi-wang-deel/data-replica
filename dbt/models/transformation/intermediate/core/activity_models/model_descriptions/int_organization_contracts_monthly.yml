@@ -3,13 +3,11 @@ version: 2
 models:
   - name: int_organization_contracts_monthly
     description: |
-      Data Owner: Analytics Engineering Team
-
-      Slack Channel ID: C0514AZSN9Z
+      Data Owner: Data Platform Team
 
       DEV Owner: None
 
-      This model aggregates a monthly log of Organization level contract metrics at the granularity of month / org id
+      This model is intended to aggegate Contract activity at the month, organization, business unit, and product code granularity.
 
     columns:
       - name: unique_key

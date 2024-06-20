@@ -3,13 +3,11 @@ version: 2
 models:
   - name: int_organization_revenue_daily
     description: |
-      Data Owner: Analytics Engineering Team
-
-      Slack Channel ID: C0514AZSN9Z
+      Data Owner: Data Platform Team
 
       DEV Owner: None
 
-      This model aggregates a daily log of revenue by organization at the granularity of date / organization id
+      This model is intended to aggegate Revenue activity at the day, organization, business unit, and product code granularity.
 
     columns:
       - name: unique_key
@@ -29,7 +27,7 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("int_organization_revenue_daily__organization_id") }}
+          {{ doc("int_contract_revenue_daily__organization_id") }}
 
       - name: business_unit
         description: |
@@ -41,16 +39,16 @@ models:
 
       - name: saas_revenue_usd
         description: |
-          {{ doc("int_organization_revenue_daily__saas_revenue_usd") }}
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
 
       - name: revenue_usd
         description: |
-          {{ doc("int_organization_revenue_daily__revenue_usd") }}
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
 
       - name: mrr_usd
         description: |
-          {{ doc("int_organization_revenue_daily__mrr_usd") }}
+          {{ doc("int_contract_revenue_daily__mrr_usd") }}
 
       - name: arr_usd
         description: |
-          {{ doc("int_organization_revenue_daily__arr_usd") }}      
+          {{ doc("int_contract_revenue_daily__arr_usd") }}      

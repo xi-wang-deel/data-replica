@@ -3,13 +3,11 @@ version: 2
 models:
   - name: int_organization_invoices_paid_daily
     description: |
-      Data Owner: Analytics Engineering Team
-
-      Slack Channel ID: C0514AZSN9Z
+      Data Owner: Data Platform Team
 
       DEV Owner: None
 
-      This model aggregates a daily log of invoices paid by organization at the granularity of date / organization id
+      This model is intended to aggegate Invoice activity at the day, organization, business unit, and product code granularity.
 
     columns:
       - name: unique_key

@@ -5,11 +5,20 @@ models:
     description: |
       Data Owner: Data Platform Team
 
-      Slack Channel ID: C0514AZSN9Z
-
       DEV Owner: None
 
-      Model Description: TBD DEF
+      Model Description: 
+      
+      We have prepared a model at the granularity of day, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
+      
+      This model contains information pertaining to various domains, Contracts, CSAT, Invoices, HR, Revenue, etc. in the goal to define a SSOT to be used across the Data Platform. 
+      
+      You can find the logic for how we attribute dates and other key dimensions, like business units, to our KPI metrics in the document below:
+      https://docs.google.com/spreadsheets/d/1F6MkSszMy4if4JWB6m_X48_eNyOF6ksB5hZm2jG4zq8/edit#gid=1502819086
+      
+      Notes:
+      - We utilize incremental modeling to fetch records from the intermediate layer. This means that we update the current and last completed month on each run. On Wednesdays and Sundays, we execute a full-refresh on the Core analytics tables.
+      - Some metrics are non-additive meaning that they are calculated at a specific granularity. Example being contracts_active_daily. For each Core aggregation, we will redefine these metrics at their specific grain.
 
     columns:
       - name: unique_key
@@ -141,19 +150,19 @@ models:
 
       - name: saas_revenue_usd
         description: |
-          {{ doc("int_organization_revenue_daily__saas_revenue_usd") }}
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
 
       - name: revenue_usd
         description: |
-          {{ doc("int_organization_revenue_daily__revenue_usd") }}
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
 
       - name: mrr_usd
         description: |
-          {{ doc("int_organization_revenue_daily__mrr_usd") }}
+          {{ doc("int_contract_revenue_daily__mrr_usd") }}
 
       - name: arr_usd
         description: |
-          {{ doc("int_organization_revenue_daily__arr_usd") }}
+          {{ doc("int_contract_revenue_daily__arr_usd") }}
 
       - name: is_organization_active_daily
         description: |

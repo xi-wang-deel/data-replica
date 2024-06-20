@@ -159,7 +159,7 @@ models:
 
       - name: saas_revenue_usd
         description: |
-          {{ doc("int_organization_revenue_daily__saas_revenue_usd") }}
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
 
       - name: active_organizations
         description: |
