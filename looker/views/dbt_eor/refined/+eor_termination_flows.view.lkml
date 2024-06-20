@@ -28,7 +28,6 @@ view: +dim_eor_contracts {
     allowed_value: { value: "Date" }
     allowed_value: { value: "Week" }
     allowed_value: { value: "Month" }
-    allowed_value: { value: "Quarter" }
     default_value: "Date"
   }
 
@@ -103,7 +102,6 @@ view: +dim_eor_contracts {
         when {% parameter timeframe_picker %} = 'Date' then ${termination_created_at_date}
         when {% parameter timeframe_picker %} = 'Week' then ${termination_created_at_week}
         when {% parameter timeframe_picker %} = 'Month' then ${termination_created_at_month}
-        when {% parameter timeframe_picker %} = 'Quarter' then ${termination_created_at_quarter}
       end ;;
   }
 
@@ -115,7 +113,6 @@ view: +dim_eor_contracts {
       when {% parameter timeframe_picker %} = 'Date' then ${termination_ex_review_step__confirmed_at_date}
       when {% parameter timeframe_picker %} = 'Week' then ${termination_ex_review_step__confirmed_at_week}
       when {% parameter timeframe_picker %} = 'Month' then ${termination_ex_review_step__confirmed_at_month}
-      when {% parameter timeframe_picker %} = 'Quarter' then ${termination_ex_review_step__confirmed_at_quarter}
     end ;;
   }
 
@@ -127,7 +124,6 @@ view: +dim_eor_contracts {
       when {% parameter timeframe_picker %} = 'Date' then ${termination_csm_review_step__confirmed_at_date}
       when {% parameter timeframe_picker %} = 'Week' then ${termination_csm_review_step__confirmed_at_week}
       when {% parameter timeframe_picker %} = 'Month' then ${termination_csm_review_step__confirmed_at_month}
-      when {% parameter timeframe_picker %} = 'Quarter' then ${termination_csm_review_step__confirmed_at_quarter}
     end ;;
   }
 
@@ -139,7 +135,6 @@ view: +dim_eor_contracts {
       when {% parameter timeframe_picker %} = 'Date' then ${termination_legal_review_step__confirmed_at_date}
       when {% parameter timeframe_picker %} = 'Week' then ${termination_legal_review_step__confirmed_at_week}
       when {% parameter timeframe_picker %} = 'Month' then ${termination_legal_review_step__confirmed_at_month}
-      when {% parameter timeframe_picker %} = 'Quarter' then ${termination_legal_review_step__confirmed_at_quarter}
     end ;;
   }
 
@@ -151,7 +146,6 @@ view: +dim_eor_contracts {
       when {% parameter timeframe_picker %} = 'Date' then ${termination_end_details_step__confirmed_at_date}
       when {% parameter timeframe_picker %} = 'Week' then ${termination_end_details_step__confirmed_at_week}
       when {% parameter timeframe_picker %} = 'Month' then ${termination_end_details_step__confirmed_at_month}
-      when {% parameter timeframe_picker %} = 'Quarter' then ${termination_end_details_step__confirmed_at_quarter}
     end ;;
   }
 
@@ -163,7 +157,6 @@ view: +dim_eor_contracts {
       when {% parameter timeframe_picker %} = 'Date' then ${termination_offboarding_payments_step__confirmed_at_date}
       when {% parameter timeframe_picker %} = 'Week' then ${termination_offboarding_payments_step__confirmed_at_week}
       when {% parameter timeframe_picker %} = 'Month' then ${termination_offboarding_payments_step__confirmed_at_month}
-      when {% parameter timeframe_picker %} = 'Quarter' then ${termination_offboarding_payments_step__confirmed_at_quarter}
     end ;;
   }
 
@@ -175,7 +168,6 @@ view: +dim_eor_contracts {
       when {% parameter timeframe_picker %} = 'Date' then ${termination_documents_step__confirmed_at_date}
       when {% parameter timeframe_picker %} = 'Week' then ${termination_documents_step__confirmed_at_week}
       when {% parameter timeframe_picker %} = 'Month' then ${termination_documents_step__confirmed_at_month}
-      when {% parameter timeframe_picker %} = 'Quarter' then ${termination_documents_step__confirmed_at_quarter}
     end ;;
   }
 
@@ -187,7 +179,6 @@ view: +dim_eor_contracts {
       when {% parameter timeframe_picker %} = 'Date' then ${termination_unenrollment_step__confirmed_at_date}
       when {% parameter timeframe_picker %} = 'Week' then ${termination_unenrollment_step__confirmed_at_week}
       when {% parameter timeframe_picker %} = 'Month' then ${termination_unenrollment_step__confirmed_at_month}
-      when {% parameter timeframe_picker %} = 'Quarter' then ${termination_unenrollment_step__confirmed_at_quarter}
     end ;;
   }
 
@@ -199,7 +190,6 @@ view: +dim_eor_contracts {
       when {% parameter timeframe_picker %} = 'Date' then ${termination_off_cycle_step__confirmed_at_date}
       when {% parameter timeframe_picker %} = 'Week' then ${termination_off_cycle_step__confirmed_at_week}
       when {% parameter timeframe_picker %} = 'Month' then ${termination_off_cycle_step__confirmed_at_month}
-      when {% parameter timeframe_picker %} = 'Quarter' then ${termination_off_cycle_step__confirmed_at_quarter}
     end ;;
   }
 
@@ -211,7 +201,6 @@ view: +dim_eor_contracts {
       when {% parameter timeframe_picker %} = 'Date' then ${termination_fee_and_adjustments_step__confirmed_at_date}
       when {% parameter timeframe_picker %} = 'Week' then ${termination_fee_and_adjustments_step__confirmed_at_week}
       when {% parameter timeframe_picker %} = 'Month' then ${termination_fee_and_adjustments_step__confirmed_at_month}
-      when {% parameter timeframe_picker %} = 'Quarter' then ${termination_fee_and_adjustments_step__confirmed_at_quarter}
     end ;;
   }
 
@@ -223,7 +212,6 @@ view: +dim_eor_contracts {
       when {% parameter timeframe_picker %} = 'Date' then ${termination_deposit_refund_step__confirmed_at_date}
       when {% parameter timeframe_picker %} = 'Week' then ${termination_deposit_refund_step__confirmed_at_week}
       when {% parameter timeframe_picker %} = 'Month' then ${termination_deposit_refund_step__confirmed_at_month}
-      when {% parameter timeframe_picker %} = 'Quarter' then ${termination_deposit_refund_step__confirmed_at_quarter}
     end ;;
   }
 
