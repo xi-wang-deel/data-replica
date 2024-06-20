@@ -29,6 +29,7 @@ view: +fact_organization_monthly {
     description: "Count of terminations executed by an organization in given time period. This is captured across all contacts types."
     type: sum
     sql: ${TABLE}.terminations_executed ;;
+    drill_fields: [detail*, count_terminations_executed]
   }
 
   measure: count_terminations_addressable_executed {
@@ -36,6 +37,7 @@ view: +fact_organization_monthly {
     description: "Count of addressable terminations executed by an organization in given time period. This is captured across all contract types. Addressable logic is defined per contract type."
     type: sum
     sql: ${TABLE}.terminations_addressable_executed ;;
+    drill_fields: [detail*, count_terminations_addressable_executed]
   }
 
   measure: count_engage_plugins_active_monthly {
@@ -43,6 +45,7 @@ view: +fact_organization_monthly {
     description: "Distinct count of engage plugins with a status = active in a given month"
     type: sum
     sql: ${TABLE}.engage_plugins_active_monthly ;;
+    drill_fields: [detail*, count_engage_plugins_active_monthly]
   }
 
   measure: count_zd_tickets_created {
@@ -50,6 +53,7 @@ view: +fact_organization_monthly {
     description: "Count of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
     type: sum
     sql: ${TABLE}.zd_tickets_created ;;
+    drill_fields: [detail*, count_engage_plugins_active_monthly]
   }
 
   measure: count_csat_reviews_submitted {
@@ -57,6 +61,7 @@ view: +fact_organization_monthly {
     description: "Count of total CSAT reviews recorded for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted ;;
+    drill_fields: [detail*, count_csat_reviews_submitted]
   }
 
   measure: count_csat_reviews_submitted_good {
@@ -64,6 +69,7 @@ view: +fact_organization_monthly {
     description: "Count of CSAT reviews recorded with a `good` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_good ;;
+    drill_fields: [detail*, count_csat_reviews_submitted_good]
   }
 
   measure: count_csat_reviews_submitted_bad {
@@ -71,6 +77,7 @@ view: +fact_organization_monthly {
     description: "Count of CSAT reviews recorded with a `bad` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_bad ;;
+    drill_fields: [detail*, count_csat_reviews_submitted_bad]
   }
 
   measure: count_csat_reviews_submitted_neutral {
@@ -78,6 +85,7 @@ view: +fact_organization_monthly {
     description: "Count of CSAT reviews recorded with a `nuetral` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_neutral ;;
+    drill_fields: [detail*, count_csat_reviews_submitted_neutral]
   }
 
   measure: count_contracts_payable_monthly {
@@ -85,6 +93,7 @@ view: +fact_organization_monthly {
     description: "Distinct count of contracts with paid/issued invoices in a given month paid by the organization"
     type: sum
     sql: ${TABLE}.contracts_payable_monthly ;;
+    drill_fields: [detail*, count_contracts_payable_monthly]
   }
 
   measure: count_invoices_paid {
@@ -92,6 +101,7 @@ view: +fact_organization_monthly {
     description: "Count of invoices paid for an organization"
     type: sum
     sql: ${TABLE}.invoices_paid ;;
+    drill_fields: [detail*, count_invoices_paid]
   }
 
   measure: sum_invoice_paid_amount_usd {
@@ -100,6 +110,7 @@ view: +fact_organization_monthly {
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.invoice_paid_amount_usd ;;
+    drill_fields: [detail*, sum_invoice_paid_amount_usd]
   }
 
   measure: sum_gmv_amount_usd {
@@ -194,6 +205,7 @@ view: +fact_organization_monthly {
     filters: [is_organization_revenue_contributing: "Yes"]
     type: count_distinct
     sql: ${organization_id} ;;
+    drill_fields: [detail*, count_organizations_revenue_contributing, count_contracts_revenue_contributing, sum_revenue_usd]
   }
 
   measure: count_contracts_revenue_contributing {
@@ -201,7 +213,7 @@ view: +fact_organization_monthly {
     description: "Sum of contracts that generated revenue above $0 in a given month"
     type: sum
     sql: ${TABLE}.contracts_revenue_contributing ;;
-    drill_fields: [detail*, count_contracts_revenue_contributing]
+    drill_fields: [detail*, count_contracts_revenue_contributing, sum_revenue_usd]
   }
 
   measure: count_orgs_active {
@@ -229,7 +241,6 @@ view: +fact_organization_monthly {
 ##################
 #{
 
-
   parameter: grouping_option_param {
     view_label: "Parameters"
     type: unquoted
@@ -241,17 +252,28 @@ view: +fact_organization_monthly {
       label: "Business Unit"
       value: "business_unit"
     }
+    allowed_value: {
+      label: "Primary Product Code"
+      value: "primary_product_code"
+    }
+  }
+
+  parameter: date_granularity_param {
+    type: unquoted
+    allowed_value: {value: "Daily"}
+    allowed_value: {value: "Weekly"}
+    allowed_value: {value: "Monthly"}
+    allowed_value: {value: "Quarterly"}
+    allowed_value: {value: "Yearly"}
   }
 
 #}
-
 
 
 ##################
 #---- Dynamic Behavior ----#
 ##################
 #{
-
 
   dimension: grouping_option_dynamic {
     group_label: "Dynamic Dimensions"
@@ -262,9 +284,32 @@ view: +fact_organization_monthly {
         'Aggregate'
       {% elsif grouping_option_param._parameter_value == "business_unit" %}
         ${business_unit}
+      {% elsif grouping_option_param._parameter_value == "primary_product_code" %}
+        ${primary_product_code}
       {% else %}
         'Aggregate'
       {% endif %} ;;
+  }
+
+  dimension: date_granularity_dynamic{
+    group_label: "Date Dimensions Dynamic"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    label: "{%
+    if date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%
+    elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Yearly' %}Years{%
+    elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Monthly' %}Months{%
+    else %}Date Granularity Dynamic{%
+    endif %}"
+    sql:
+    {% if date_granularity_param._parameter_value == 'Monthly' %}
+      ${date_month}
+    {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
+      ${date_quarter}
+    {% elsif date_granularity_param._parameter_value == 'Yearly' %}
+      ${date_year}
+    {% else %}
+      ${date_date}
+    {% endif %} ;;
   }
 
 #}

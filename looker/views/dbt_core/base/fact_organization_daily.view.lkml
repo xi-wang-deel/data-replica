@@ -13,7 +13,21 @@ view: fact_organization_daily {
 ## Owner:'TREVOR_PAHIGIAN' ;;
 ## Created date:06/14/24;;
 ## Updated date:06/14/24;;
-## Description:' TBD DEF ';;
+## Description:'
+
+#       We have prepared a model at the granularity of date, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
+
+#       This model contains information pertaining to various domains, Contracts, CSAT, Invoices, HR, Revenue, etc. in the goal to define a SSOT to be used across the Data Platform.
+
+#       You can find the logic for how we attribute dates and other key dimensions, like business units, to our KPI metrics in the document below:
+#       https://docs.google.com/spreadsheets/d/1F6MkSszMy4if4JWB6m_X48_eNyOF6ksB5hZm2jG4zq8/edit#gid=1502819086
+
+#       Notes:
+#       - We utilize incremental modeling to fetch records from the intermediate layer. This means that we update the current and last completed month on each run. On Wednesdays and Sundays, we execute a full-refresh on the Core analytics tables.
+#       - Some metrics are non-additive meaning that they are calculated at a specific granularity. Example being contracts_active_daily. For each Core aggregation, we will redefine these metrics at their specific grain.
+
+
+# ';;
 
 #}
 
@@ -46,7 +60,7 @@ view: fact_organization_daily {
     label: "Unique Key"
     type: string
     sql: ${TABLE}.unique_key ;;
-    description: "Unique id for a record. A surrogate key created from date, organization, and business unit."
+    description: "Unique id for a record. A surrogate key created from date, organization, and business unit, and primary product code."
   }
 
   dimension_group: date {

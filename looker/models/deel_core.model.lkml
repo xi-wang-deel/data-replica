@@ -21,12 +21,13 @@ access_grant: can_view_region_model {
 
 explore: fact_organization_daily {
   label: "Core Deel KPIs (Daily KPIs by Org)"
-  description: "This explore contains organization level metrics at the granularity of organization / day. We join to Organization and User level metadata."
-  sql_always_where:
-  1=1
-  {% if fact_organization_daily.current_vs_previous_period_advanced._in_query %}and ${fact_organization_daily.current_vs_previous_period_advanced} is not null{% endif %}
-  {% if parameters.apply_to_date_filter_advanced._is_filtered %}and ${fact_organization_daily.is_to_date_advanced}{% endif %}
-  ;;
+  description: "
+  We have prepared a model at the granularity of day, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
+
+  This model contains information pertaining to various domains, Contracts, CSAT, Invoices, HR, Revenue, etc. in the goal to define a SSOT to be used across the Data Platform.
+
+  Additionally, we join to views like salesforce user and organization for additional metadata.
+  "
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
@@ -47,13 +48,18 @@ explore: fact_organization_daily {
     relationship: many_to_one
     sql_on: ${dim_organization.csm_id} = ${dim_salesforce_user_csm.user_id} ;;
   }
-  join: parameters {}
 }
 
 
 explore: fact_organization_monthly {
   label: "Core Deel KPIs (Monthly KPIs by Org)"
-  description: "This explore contains organization level metrics at the granularity of organization / month. We join to Organization and User level metadata."
+  description: "
+  We have prepared a model at the granularity of month, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
+
+  This model contains information pertaining to various domains, Contracts, CSAT, Invoices, HR, Revenue, etc. in the goal to define a SSOT to be used across the Data Platform.
+
+  Additionally, we join to views like salesforce user and organization for additional metadata.
+  "
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
@@ -74,7 +80,6 @@ explore: fact_organization_monthly {
     relationship: many_to_one
     sql_on: ${dim_organization.csm_id} = ${dim_salesforce_user_csm.user_id} ;;
   }
-  join: parameters {}
 }
 
 explore: fact_region_monthly {

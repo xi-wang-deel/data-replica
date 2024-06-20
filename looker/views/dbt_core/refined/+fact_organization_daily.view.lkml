@@ -26,7 +26,7 @@ view: +fact_organization_daily {
     group_label: "Organization Measures"
     description: "Total count of organizations"
     type: count
-    drill_fields: [detail*]
+    drill_fields: [detail*, count_organizations]
   }
 
   measure: count_distinct_organizations {
@@ -34,7 +34,7 @@ view: +fact_organization_daily {
     description: "Unique count of organizations"
     type: count_distinct
     sql: ${organization_id} ;;
-    drill_fields: [detail*]
+    drill_fields: [detail*, count_distinct_organizations]
   }
 
   measure: count_unique_organizations_active {
@@ -43,6 +43,7 @@ view: +fact_organization_daily {
     type: count_distinct
     filters: [is_organization_active_daily: "yes"]
     sql: ${organization_id} ;;
+    drill_fields: [detail*, count_unique_organizations_active]
   }
 
   measure: count_contracts_active_daily {
@@ -84,6 +85,7 @@ view: +fact_organization_daily {
     description: "Distinct count of engage plugins with a status = active on a given day"
     type: sum
     sql: ${TABLE}.engage_plugins_active_daily ;;
+    drill_fields: [detail*, count_engage_plugins_active_daily]
   }
 
   measure: count_engage_plugins_active_eom {
@@ -92,6 +94,7 @@ view: +fact_organization_daily {
     type: sum
     filters: [is_month_last_day_or_now_enahnced: "yes"]
     sql: ${TABLE}.engage_plugins_active_daily ;;
+    drill_fields: [detail*, count_engage_plugins_active_eom]
   }
 
   measure: count_csat_reviews_submitted {
@@ -107,6 +110,7 @@ view: +fact_organization_daily {
     description: "Count of CSAT reviews recorded with a `good` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_good ;;
+    drill_fields: [detail*, count_csat_reviews_submitted_good]
   }
 
   measure: count_csat_reviews_submitted_bad {
@@ -114,6 +118,7 @@ view: +fact_organization_daily {
     description: "Count of CSAT reviews recorded with a `bad` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_bad ;;
+    drill_fields: [detail*, count_csat_reviews_submitted_bad]
   }
 
   measure: count_csat_reviews_submitted_neutral {
@@ -121,6 +126,7 @@ view: +fact_organization_daily {
     description: "Count of CSAT reviews recorded with a `neutral` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_neutral ;;
+    drill_fields: [detail*, count_csat_reviews_submitted_neutral]
   }
 
   measure: count_terminations_executed {
@@ -128,6 +134,7 @@ view: +fact_organization_daily {
     description: "Count of terminations executed by an organization in given time period. This is captured across all contacts types."
     type: sum
     sql: ${TABLE}.terminations_executed ;;
+    drill_fields: [detail*, count_terminations_executed]
   }
 
   measure: count_terminations_addressable_executed {
@@ -135,6 +142,7 @@ view: +fact_organization_daily {
     description: "Count of addressable terminations executed by an organization in given time period. This is captured across all contract types. Addressable logic is defined per contract type."
     type: sum
     sql: ${TABLE}.terminations_addressable_executed ;;
+    drill_fields: [detail*, count_terminations_addressable_executed]
   }
 
   measure: count_zd_tickets_created {
@@ -168,6 +176,7 @@ view: +fact_organization_daily {
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.gmv_amount_usd ;;
+    drill_fields: [detail*, sum_gmv_amount_usd]
   }
 
   measure: sum_gmv_paid_amount_usd {
@@ -176,6 +185,7 @@ view: +fact_organization_daily {
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.gmv_paid_amount_usd ;;
+    drill_fields: [detail*, sum_gmv_paid_amount_usd]
   }
 
   measure: sum_gmv_processing_amount_usd {
@@ -184,6 +194,7 @@ view: +fact_organization_daily {
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.gmv_processing_amount_usd ;;
+    drill_fields: [detail*, sum_gmv_processing_amount_usd]
   }
 
   measure: sum_gmv_pending_amount_usd {
@@ -192,6 +203,7 @@ view: +fact_organization_daily {
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.gmv_pending_amount_usd ;;
+    drill_fields: [detail*, sum_gmv_pending_amount_usd]
   }
 
   measure: sum_gmv_open_amount_usd {
@@ -200,6 +212,7 @@ view: +fact_organization_daily {
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.gmv_open_amount_usd ;;
+    drill_fields: [detail*, sum_gmv_open_amount_usd]
   }
 
   measure: sum_saas_revenue_usd {
@@ -228,6 +241,7 @@ view: +fact_organization_daily {
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.mrr_usd ;;
+    drill_fields: [detail*, mrr_usd]
   }
 
   measure: sum_arr_usd {
@@ -238,6 +252,7 @@ view: +fact_organization_daily {
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.arr_usd ;;
+    drill_fields: [detail*, arr_usd]
   }
 
 #}
@@ -422,326 +437,87 @@ view: +fact_organization_daily {
   }
 
 
+
 ##################
-#----KPI Parameter ----#
+#---- Parameter ----#
 ##################
 #{
 
-  parameter: fact_organization_kpi_selector {
+  parameter: grouping_option_param {
     view_label: "Parameters"
     type: unquoted
     allowed_value: {
-      label: "Zendesk Tickets Created"
-      value: "zendesk_tickets"
+      label: "Aggregate"
+      value: "aggregate"
     }
     allowed_value: {
-      label: "Revenue USD"
-      value: "revenue_usd"
+      label: "Business Unit"
+      value: "business_unit"
     }
     allowed_value: {
-      label: "CSAT Reviews Submitted"
-      value: "reviews_submitted"
-    }
-    allowed_value: {
-      label: "ARR USD"
-      value: "arr_usd"
-    }
-    allowed_value: {
-      label: "GMV USD"
-      value: "gmv_usd"
-    }
-    allowed_value: {
-      label: "Organizations Active"
-      value: "organizations_active"
-    }
-    allowed_value: {
-      label: "GP Migrations"
-      value: "gp_migrations"
-    }
-    allowed_value: {
-      label: "Contracts Active EOM"
-      value: "contracts_active"
-    }
-    allowed_value: {
-      label: "Engage Plugins Active EOM"
-      value: "enagge_plugins_active"
+      label: "Primary Product Code"
+      value: "primary_product_code"
     }
   }
 
-  measure: kpi_dynamic {
-    group_label: "Dynamic KPI Measures"
-    description: "Dynamic KPI field to switch between different KPI metrics"
-    label: "{%
-    if fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'zendesk_tickets' %}Zendesk Tickets Created{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'revenue_usd' %}Revenue USD{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'reviews_submitted' %}CSAT Reviews Submitted{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'arr_usd' %}ARR USD{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'gmv_usd' %}GMV USD{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'organizations_active' %}Organizations Active{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'gp_migrations' %}GP Migrations{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'contracts_active' %}Avg Contracts Active Daily{%
-    elsif fact_organization_kpi_selector._is_filtered and fact_organization_kpi_selector._parameter_value == 'enagge_plugins_active' %}Avg Engage Plugins Active Daily{%
-    else %}KPI Dynamic{%
-    endif %}"
-    type: number
-    sql:
-      {% if fact_organization_kpi_selector._parameter_value == "zendesk_tickets" %}
-        ${count_zd_tickets_created}
-      {% elsif fact_organization_kpi_selector._parameter_value == "revenue_usd" %}
-        ${sum_revenue_usd}
-      {% elsif fact_organization_kpi_selector._parameter_value == "reviews_submitted" %}
-        ${count_csat_reviews_submitted}
-      {% elsif fact_organization_kpi_selector._parameter_value == "arr_usd" %}
-        ${sum_arr_usd}
-      {% elsif fact_organization_kpi_selector._parameter_value == "gmv_usd" %}
-        ${sum_gmv_amount_usd}
-      {% elsif fact_organization_kpi_selector._parameter_value == "organizations_active" %}
-        ${count_unique_organizations_active}
-      {% elsif fact_organization_kpi_selector._parameter_value == "contracts_active" %}
-        ${count_contracts_active_eom}
-      {% elsif fact_organization_kpi_selector._parameter_value == "enagge_plugins_active" %}
-        ${count_engage_plugins_active_eom}
-      {% else %}
-        ${sum_revenue_usd}
-      {% endif %} ;;
+  parameter: date_granularity_param {
+    type: unquoted
+    allowed_value: {value: "Daily"}
+    allowed_value: {value: "Weekly"}
+    allowed_value: {value: "Monthly"}
+    allowed_value: {value: "Quarterly"}
+    allowed_value: {value: "Yearly"}
   }
 
 #}
 
 
+##################
+#---- Dynamic Behavior ----#
+##################
+#{
 
+  dimension: grouping_option_dynamic {
+    group_label: "Dynamic Dimensions"
+    description: ""
+    type: string
+    sql:
+      {% if grouping_option_param._parameter_value == "aggregate" %}
+        'Aggregate'
+      {% elsif grouping_option_param._parameter_value == "business_unit" %}
+        ${business_unit}
+      {% elsif grouping_option_param._parameter_value == "primary_product_code" %}
+        ${primary_product_code}
+      {% else %}
+        'Aggregate'
+      {% endif %} ;;
+  }
 
-
-  dimension: dynamic_date_field{
+  dimension: date_granularity_dynamic{
     group_label: "Date Dimensions Dynamic"
     description: "Date field that can be set to a specified aggregate level via parameter selection."
     label: "{%
-    if parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Yearly' %}Years{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Monthly' %}Months{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Weekly' %}Weeks{%
-    elsif parameters.date_granularity_param._is_filtered and parameters.date_granularity_param._parameter_value == 'Daily' %}Days{%
-    else %}Dynamic Date Field{%
+    if date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%
+    elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Yearly' %}Years{%
+    elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Monthly' %}Months{%
+    elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Weekly' %}Weeks{%
+    elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Daily' %}Days{%
+    else %}Date Granularity Dynamic{%
     endif %}"
     sql:
-    {% if parameters.date_granularity_param._parameter_value == 'Daily' %}
+    {% if date_granularity_param._parameter_value == 'Daily' %}
       ${date_date}
-    {% elsif parameters.date_granularity_param._parameter_value == 'Weekly' %}
+    {% elsif date_granularity_param._parameter_value == 'Weekly' %}
       ${date_week}
-    {% elsif parameters.date_granularity_param._parameter_value == 'Monthly' %}
+    {% elsif date_granularity_param._parameter_value == 'Monthly' %}
       ${date_month}
-    {% elsif parameters.date_granularity_param._parameter_value == 'Quarterly' %}
+    {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
       ${date_quarter}
-    {% elsif parameters.date_granularity_param._parameter_value == 'Yearly' %}
+    {% elsif date_granularity_param._parameter_value == 'Yearly' %}
       ${date_year}
     {% else %}
       ${date_date}
     {% endif %} ;;
-  }
-
-##################
-#----Period over Period Parameter ----#
-##################
-#{
-
-  dimension: created_month_of_quarter_advanced {
-    group_label: "Date Dimensions"
-    label: "Month of Quarter"
-    type: number
-    sql:
-      case
-        when ${date_month_num} IN (1,4,7,10) THEN 1
-        when ${date_month_num} IN (2,5,8,11) THEN 2
-        else 3
-      end
-    ;;
-  }
-
-  dimension_group: selected_reference_date {
-    type: time
-    hidden: yes
-    timeframes: [raw,hour,date,week,month,month_name,month_num,year,hour_of_day,day_of_week_index,day_of_month,day_of_year]
-    sql: {% date_start parameters.select_reference_date_advanced %} ;;
-  }
-
-  dimension: selected_reference_date_month_of_quarter_advanced {
-    type: number
-    hidden: yes
-    sql:
-      CASE
-        WHEN ${selected_reference_date_month_num} IN (1,4,7,10) THEN 1
-        WHEN ${selected_reference_date_month_num} IN (2,5,8,11) THEN 2
-        ELSE 3
-      END
-    ;;
-  }
-
-  dimension: is_to_date_advanced {
-    type: yesno
-    hidden: yes
-    sql:
-      {% if parameters.select_timeframe_advanced._parameter_value == 'ytd' %}true
-      {% else %}
-        {% if parameters.apply_to_date_filter_advanced._parameter_value == 'true' %}
-          {% if parameters.select_timeframe_advanced._parameter_value == 'week' %}
-            ${date_day_of_week_index} <= ${selected_reference_date_day_of_week_index}
-          {% elsif parameters.select_timeframe_advanced._parameter_value == 'day' %}
-            ${date_hour_of_day} <= ${selected_reference_date_hour_of_day}
-          {% elsif parameters.select_timeframe_advanced._parameter_value == 'quarter' %}
-            ${created_month_of_quarter_advanced} <= ${selected_reference_date_month_of_quarter_advanced}
-          {% elsif parameters.select_timeframe_advanced._parameter_value == 'year' %}
-            ${date_day_of_year} <= ${selected_reference_date_day_of_year}
-          {% else %}
-            ${date_day_of_month} <= ${selected_reference_date_day_of_month}
-          {% endif %}
-        {% else %} true
-        {% endif %}
-      {% endif %}
-    ;;
-  }
-
-  dimension: selected_dynamic_timeframe_advanced  {
-    label_from_parameter: parameters.select_timeframe_advanced
-    type: string
-    hidden: yes
-    sql:
-      {% if parameters.select_timeframe_advanced._parameter_value == 'day' %}
-        ${date_date}
-      {% elsif parameters.select_timeframe_advanced._parameter_value == 'week' %}
-        ${date_week}
-      {% elsif parameters.select_timeframe_advanced._parameter_value == 'year' %}
-        ${date_year}
-      {% elsif parameters.select_timeframe_advanced._parameter_value == 'quarter' %}
-        ${date_quarter}
-      {% elsif parameters.select_timeframe_advanced._parameter_value == 'ytd' %}
-        CONCAT('YTD (',${date_year},'-',${parameters.selected_reference_date_default_today_advanced_month_num},'-',${parameters.selected_reference_date_default_today_advanced_day_of_month},')')
-      {% else %}
-        ${date_month}
-      {% endif %}
-    ;;
-  }
-
-  dimension: selected_dynamic_day_of_advanced  {
-    group_label: "Date Dimensions Dynamic"
-    label: "{%
-    if parameters.select_timeframe_advanced._is_filtered and parameters.select_timeframe_advanced._parameter_value == 'month' %}Day of Month{%
-    elsif parameters.select_timeframe_advanced._is_filtered and parameters.select_timeframe_advanced._parameter_value == 'week' %}Day of Week{%
-    elsif parameters.select_timeframe_advanced._is_filtered and parameters.select_timeframe_advanced._parameter_value == 'day' %}Hour of Day{%
-    elsif parameters.select_timeframe_advanced._is_filtered and parameters.select_timeframe_advanced._parameter_value == 'year' %}Months{%
-    elsif parameters.select_timeframe_advanced._is_filtered and parameters.select_timeframe_advanced._parameter_value == 'quarter' %}Month of Quarter{%
-    elsif parameters.select_timeframe_advanced._is_filtered and parameters.select_timeframe_advanced._parameter_value == 'ytd' %}Day of Year{%
-    else %}Selected Dynamic Timeframe Granularity{%
-    endif %}"
-    order_by_field: fact_organization_daily.selected_dynamic_day_of_sort_advanced
-    type: string
-    sql:
-    {% if parameters.select_timeframe_advanced._parameter_value == 'day' %}
-      ${date_hour_of_day}
-    {% elsif parameters.select_timeframe_advanced._parameter_value == 'week' %}
-      ${date_day_of_week}
-    {% elsif parameters.select_timeframe_advanced._parameter_value == 'year' %}
-      ${date_month_name}
-    {% elsif parameters.select_timeframe_advanced._parameter_value == 'quarter' %}
-      ${created_month_of_quarter_advanced}
-      {% elsif parameters.select_timeframe_advanced._parameter_value == 'ytd' %}
-      ${date_day_of_year}
-    {% else %}
-      ${date_day_of_month}
-    {% endif %}
-    ;;
-  }
-
-  dimension: selected_dynamic_day_of_sort_advanced  {
-    hidden: yes
-    label_from_parameter: parameters.select_timeframe_advanced
-    type: number
-    sql:
-    {% if parameters.select_timeframe_advanced._parameter_value == 'day' %}
-      ${date_hour_of_day}
-    {% elsif parameters.select_timeframe_advanced._parameter_value == 'week' %}
-      ${date_day_of_week_index}
-    {% elsif parameters.select_timeframe_advanced._parameter_value == 'year' %}
-      ${date_month_num}
-    {% elsif parameters.select_timeframe_advanced._parameter_value == 'quarter' %}
-      ${created_month_of_quarter_advanced}
-    {% elsif parameters.select_timeframe_advanced._parameter_value == 'ytd' %}
-      ${date_day_of_year}
-    {% else %}
-      ${date_day_of_month}
-    {% endif %}
-    ;;
-  }
-
-
-  #####  CURRENT/REFERENCE [Timeframe] VS PREVIOUS [Timeframe]
-
-  dimension: current_vs_previous_period_advanced {
-    group_label: "Date Dimensions Dynamic"
-    description: "Use this dimension along with \"Select Timeframe\", \"Select Reference Date\", \"To Date\" and \"Select Comparison\" filters"
-    label: "Current vs Previous Period"
-    type: string
-    sql:
-      {% if parameters.select_timeframe_advanced._parameter_value == "ytd" %}
-        case
-          when ${date_date} BETWEEN date_trunc(year, ${parameters.selected_reference_date_default_today_advanced_raw}) and ${parameters.selected_reference_date_default_today_advanced_date}
-            then ${selected_dynamic_timeframe_advanced}
-          when ${date_date} BETWEEN date_trunc(year, dateadd(year, -1,${parameters.selected_reference_date_default_today_advanced_raw})) and dateadd(year, -1, ${parameters.selected_reference_date_default_today_advanced_date})
-            then ${selected_dynamic_timeframe_advanced}
-          else null
-        end
-      {% else %}
-        {% if parameters.select_comparison._parameter_value == "year" %}
-          case
-            when date_trunc({% parameter parameters.select_timeframe_advanced %}, ${date_raw}) = date_trunc({% parameter parameters.select_timeframe_advanced %}, ${parameters.selected_reference_date_default_today_advanced_raw})
-              then ${selected_dynamic_timeframe_advanced}
-            when date_trunc({% parameter parameters.select_timeframe_advanced %}, ${date_raw}) = date_trunc({% parameter parameters.select_timeframe_advanced %}, dateadd(year, -1, ${parameters.selected_reference_date_default_today_advanced_raw}))
-              then ${selected_dynamic_timeframe_advanced}
-          end
-        {% elsif parameters.select_comparison._parameter_value == "period" %}
-          case
-            when date_trunc({% parameter parameters.select_timeframe_advanced %}, ${date_raw}) = date_trunc({% parameter parameters.select_timeframe_advanced %}, ${parameters.selected_reference_date_default_today_advanced_raw})
-              then ${selected_dynamic_timeframe_advanced}
-            when date_trunc({% parameter parameters.select_timeframe_advanced %}, ${date_raw}) = date_trunc({% parameter parameters.select_timeframe_advanced %}, dateadd({% parameter parameters.select_timeframe_advanced %}, -1, ${parameters.selected_reference_date_default_today_advanced_raw}))
-              then ${selected_dynamic_timeframe_advanced}
-          end
-        {% endif %}
-      {% endif %}
-      ;;
-  }
-
-
-  dimension: current_vs_previous_period_hidden_advanced {
-    description: "Hide this measure so that it doesn't appear in the field picket and use it to filter measures (since the values are static)"
-    label: "Current vs Previous Period (Hidden - for measure only)"
-    type: string
-    hidden: yes
-    sql:
-      {% if parameters.select_timeframe_advanced._parameter_value == "ytd" %}
-        case
-          when ${date_raw} BETWEEN date_trunc(year, ${parameters.selected_reference_date_default_today_advanced_raw}) and ${parameters.selected_reference_date_default_today_advanced_raw}
-            then 'reference'
-          when ${date_raw} BETWEEN date_trunc(year, dateadd(year, -1, ${parameters.selected_reference_date_default_today_advanced_raw})) and dateadd(year, -1, ${parameters.selected_reference_date_default_today_advanced_date})
-            then 'comparison'
-          else null
-        end
-      {% else %}
-        {% if parameters.select_comparison._parameter_value == "year" %}
-          case
-            when date_trunc({% parameter parameters.select_timeframe_advanced %}, ${date_raw}) = date_trunc({% parameter parameters.select_timeframe_advanced %}, ${parameters.selected_reference_date_default_today_advanced_raw})
-              then 'reference'
-            when date_trunc({% parameter parameters.select_timeframe_advanced %}, ${date_raw}) = date_trunc({% parameter parameters.select_timeframe_advanced %}, dateadd(year, -1, ${parameters.selected_reference_date_default_today_advanced_raw}))
-              then 'comparison'
-          end
-        {% elsif parameters.select_comparison._parameter_value == "period" %}
-          case
-            when date_trunc({% parameter parameters.select_timeframe_advanced %}, ${date_raw}) = date_trunc({% parameter parameters.select_timeframe_advanced %}, ${parameters.selected_reference_date_default_today_advanced_raw})
-              then 'reference'
-            when date_trunc({% parameter parameters.select_timeframe_advanced %}, ${date_raw}) = date_trunc({% parameter parameters.select_timeframe_advanced %}, dateadd({% parameter parameters.select_timeframe_advanced %}, -1, ${parameters.selected_reference_date_default_today_advanced_raw}))
-              then 'comparison'
-          end
-        {% endif %}
-      {% endif %}
-    ;;
   }
 
 #}
