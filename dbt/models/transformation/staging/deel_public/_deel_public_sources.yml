@@ -117,6 +117,7 @@ sources:
       - name: shield_approvals
       - name: shieldagreementdata
       - name: shieldagreementdatumcontractconnections
+      - name: spreadsheet_import_jobs
       - name: spreadsheet_import_rows
       - name: supporting_document_templates
       - name: supporting_legal_documents

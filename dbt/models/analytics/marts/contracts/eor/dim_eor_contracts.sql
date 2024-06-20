@@ -85,6 +85,7 @@ final as (
             coalesce(empc.current_tags, [])
         ) as current_tags,
         coalesce(c.has_background_check, false) as has_background_check,
+        c.was_in_mass_upload,
 
         -- Organization-wide Activity Fields
         org_act.org_first_eor_contract_onboarded_at,

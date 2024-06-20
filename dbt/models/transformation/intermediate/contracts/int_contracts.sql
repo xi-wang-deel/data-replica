@@ -256,7 +256,7 @@ has_benefit_flag as (
 
 was_mass_upload_contract_flag as (
     select distinct contract_id
-    from {{ ref('stg_deel_public__spreadsheet_import_jobs') }}
+    from {{ ref('stg_deel_public__spreadsheet_import_rows') }}
 ),
 
 has_background_check as (

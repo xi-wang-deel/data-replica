@@ -20,21 +20,36 @@ models:
           - unique
           - not_null
 
-      - name: contract_id
+      - name: oid
         description: |
-          {{ doc("deel_public__spreadsheet_import_jobs__contract_id") }}
+          {{ doc("deel_public__spreadsheet_import_jobs__oid") }}
+        tests:
+          - unique
+          - not_null
 
-      - name: spreadsheet_import_job_id
+      - name: creator_profile_id
         description: |
-          {{ doc("deel_public__spreadsheet_import_jobs__spreadsheet_import_job_id") }}
+          {{ doc("deel_public__spreadsheet_import_jobs__creator_profile_id") }}
 
-      - name: contract_oid
+      - name: organization_id
         description: |
-          {{ doc("deel_public__spreadsheet_import_jobs__spreadsheet_import_job_id") }}
+          {{ doc("deel_public__spreadsheet_import_jobs__organization_id") }}
 
       - name: status
         description: |
-          {{ doc("deel_public__spreadsheet_import_jobs__contract_oid") }}
+          {{ doc("deel_public__spreadsheet_import_jobs__status") }}
+
+      - name: status_reason
+        description: |
+          {{ doc("deel_public__spreadsheet_import_jobs__status_reason") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public__spreadsheet_import_jobs__type") }}
+
+      - name: metadata
+        description: |
+          {{ doc("deel_public__spreadsheet_import_jobs__metadata") }}
 
       - name: created_at
         description: |

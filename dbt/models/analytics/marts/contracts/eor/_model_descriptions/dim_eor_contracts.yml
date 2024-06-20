@@ -3149,3 +3149,7 @@ models:
       - name: termination_employee_documents_sent_offline
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows__employee_documents_sent_offline") }}
+
+      - name: was_in_mass_upload
+        description: |
+          {{ doc("int_contracts__was_in_mass_upload") }}
