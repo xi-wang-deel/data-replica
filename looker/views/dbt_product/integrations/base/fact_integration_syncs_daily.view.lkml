@@ -1,8 +1,9 @@
-view: fact_gp_integration_syncs {
+view: fact_integration_syncs_daily {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_integrations.fact_gp_integration_syncs
-    -- if prod -- analytics.dbt_deel_integrations.fact_gp_integration_syncs
-    ;;
+  -- if dev -- dev_analytics.dbt_deel_integrations.fact_integration_syncs_daily
+  -- if prod -- analytics.dbt_deel_integrations.fact_integration_syncs_daily
+  ;;
+
 
 ##################
 #---VIEW ADMIN---#
@@ -12,8 +13,7 @@ view: fact_gp_integration_syncs {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:03/08/24;;
-## Updated date:03/08/24;;
-## Description:'This table returns GP integration sync events per day per external employee. It is designed to find GP sync errors of employees to report on outstanding (unresolved) errors over time.';;
+## Updated date:06/21/24;;
 
 #}
 
@@ -86,6 +86,12 @@ view: fact_gp_integration_syncs {
     description: "The name of the integration. e.g. `slack`, `bamboohr`, `xero` etc."
   }
 
+  dimension: integration_segment {
+    type: string
+    sql: ${TABLE}.integration_segment ;;
+    description: "Segment of the integration e.g. accounting or gp."
+  }
+
   dimension: sync_status {
     type: string
     sql: ${TABLE}.sync_status ;;
@@ -150,6 +156,12 @@ view: fact_gp_integration_syncs {
     type: yesno
     sql: ${TABLE}.is_resolved_next_date ;;
     description: "Flag whether the sync error has been resolved within the next day after a failure."
+  }
+
+  dimension: is_resolved_next_3d {
+    type: yesno
+    sql: ${TABLE}.is_resolved_next_3d ;;
+    description: "Flag whether the sync error has been resolved within the next 3 days after a failure."
   }
 
   dimension: is_deleted {

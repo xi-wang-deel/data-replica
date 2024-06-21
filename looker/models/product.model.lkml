@@ -206,18 +206,17 @@ explore: fact_integration_syncs {
   }
 }
 
-explore: fact_gp_integration_syncs {
-  view_label: "» GP Integration sync attempts"
+explore: fact_integration_syncs_daily {
+  view_label: "» Integration sync attempts Daily"
   group_label: "Connectivity - Integrations"
-  description: "This table returns GP integration sync events per day per external employee.
-It is designed to find GP sync errors of employees to report on outstanding (unresolved) errors over time."
+  description: "This table returns integration sync events per day, designed to track outstanding errors and resolution time. Integration segment could be GP / Accounting."
 
-  from: fact_gp_integration_syncs
+  from: fact_integration_syncs_daily
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_gp_integration_syncs.organization_id};;
+    sql_on: ${organization.id} = ${fact_integration_syncs_daily.organization_id};;
   }
 }
 
@@ -231,8 +230,9 @@ explore: fact_eod_gp_integration_errors_daily {
       date_time_date : "before today"
       ]}
   join: error_created {
-    from: fact_gp_integration_syncs
+    from: fact_integration_syncs_daily
     type: left_outer
+    sql_where: ${error_resolved.integration_segment} = 'gp' ;;
     fields: [error_created.count_gp_errors,error_created.accumulative_count_gp_errors]
     relationship: many_to_one
     sql_on: ${error_created.sync_created_at_date} = ${fact_eod_gp_integration_errors_daily.date_time_date}
@@ -240,8 +240,9 @@ explore: fact_eod_gp_integration_errors_daily {
         and ${error_created.is_outstanding} = 1;;
   }
   join: error_resolved {
-    from: fact_gp_integration_syncs
+    from: fact_integration_syncs_daily
     type: left_outer
+    sql_where: ${error_resolved.integration_segment} = 'gp' ;;
     fields: [error_resolved.count_gp_errors,error_resolved.accumulative_count_gp_errors]
     relationship: many_to_one
     sql_on: ${error_resolved.resolved_at_date} = ${fact_eod_gp_integration_errors_daily.date_time_date}
