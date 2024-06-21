@@ -521,6 +521,47 @@ view: rpt_payroll_cycle_quality_framework {
     group_label: "Payroll Quality Metrics"
   }
 
+  measure: count_contracts_no_payslips_created {
+    type: sum
+    sql: ${TABLE}.contracts_no_payslips_created ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of contracts in payroll cycle without any payslip created"
+  }
+
+  measure: count_contracts_no_payslips_published {
+    type: sum
+    sql: ${TABLE}.contracts_no_payslips_published ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of contracts in payroll cycle without any payslip published"
+  }
+
+  measure: count_contracts_in_cycle {
+    type: sum
+    sql: ${TABLE}.total_contracts_in_cycle ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of total contracts that has any payslips created"
+  }
+
+  measure: count_rejected_payroll_packages {
+    type: sum
+    sql: ${TABLE}.count_rejected_payroll_packages ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of rejected payroll packages"
+  }
+
+  measure: count_contracts_late_published_payslip {
+    type: sum
+    sql: ${TABLE}.contracts_late_published_payslip ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of contracts with late payslips published"
+  }
+
+  measure: count_contracts_reissued_ps_after_deadline {
+    type: sum
+    sql: ${TABLE}.contracts_reissued_ps_after_deadline ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of contracts with payslips reissued after the deadline"
+  }
 
 #}
 
