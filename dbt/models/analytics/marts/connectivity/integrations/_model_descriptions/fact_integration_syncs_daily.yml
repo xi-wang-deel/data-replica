@@ -1,8 +1,8 @@
 version: 2
 
 models:
-  - name: fact_gp_integration_syncs
-    description: '{{ doc("fact_gp_integration_syncs") }}'
+  - name: fact_integration_syncs_daily
+    description: '{{ doc("fact_integration_syncs_daily") }}'
 
     columns:
       - name: sync_id
@@ -40,6 +40,10 @@ models:
         description: |
           {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
 
+      - name: integration_segment
+        description: |
+          {{ doc("fact_integration_syncs_daily__integration_segment") }}
+
       - name: sync_status
         description: |
           {{ doc("fact_integration_syncs__sync_status") }}
@@ -54,15 +58,15 @@ models:
 
       - name: number_of_days_to_resolve
         description: |
-          {{ doc("fact_gp_integration_syncs__number_of_days_to_resolve") }}
+          {{ doc("fact_integration_syncs_daily__number_of_days_to_resolve") }}
 
       - name: number_of_days_still_outstanding
         description: |
-          {{ doc("fact_gp_integration_syncs__number_of_days_still_outstanding") }}
+          {{ doc("fact_integration_syncs_daily__number_of_days_still_outstanding") }}
 
       - name: rank_error_group
         description: |
-          {{ doc("fact_gp_integration_syncs__rank_error_group") }}
+          {{ doc("fact_integration_syncs_daily__rank_error_group") }}
 
       - name: is_synced
         description: |
@@ -70,19 +74,23 @@ models:
 
       - name: is_outstanding
         description: |
-          {{ doc("fact_gp_integration_syncs__is_outstanding") }}
+          {{ doc("fact_integration_syncs_daily__is_outstanding") }}
 
       - name: is_now_outstanding
         description: |
-          {{ doc("fact_gp_integration_syncs__is_now_outstanding") }}
+          {{ doc("fact_integration_syncs_daily__is_now_outstanding") }}
 
       - name: is_resolved
         description: |
-          {{ doc("fact_gp_integration_syncs__is_resolved") }}
+          {{ doc("fact_integration_syncs_daily__is_resolved") }}
 
       - name: is_resolved_next_date
         description: |
-          {{ doc("fact_gp_integration_syncs__is_resolved_next_date") }}
+          {{ doc("fact_integration_syncs_daily__is_resolved_next_date") }}
+
+      - name: is_resolved_next_3d
+        description: |
+          {{ doc("fact_integration_syncs_daily__is_resolved_next_3d") }}
 
       - name: is_deleted
         description: |
@@ -90,7 +98,7 @@ models:
 
       - name: is_last_in_error_group
         description: |
-          {{ doc("fact_gp_integration_syncs__is_last_in_error_group") }}
+          {{ doc("fact_integration_syncs_daily__is_last_in_error_group") }}
 
       - name: sync_created_at
         description: |
@@ -98,8 +106,8 @@ models:
 
       - name: sync_group_first_failed_at
         description: |
-          {{ doc("fact_gp_integration_syncs__sync_group_first_failed_at") }}
+          {{ doc("fact_integration_syncs_daily__sync_group_first_failed_at") }}
 
       - name: resolved_at
         description: |
-          {{ doc("fact_gp_integration_syncs__resolved_at") }}
+          {{ doc("fact_integration_syncs_daily__resolved_at") }}

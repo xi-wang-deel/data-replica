@@ -1,8 +1,7 @@
--- fact_gp_integration_syncs.sql
+-- int_gp_integration_syncs_daily.sql
 
 {{ config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_integrations',
     tags = ['bi_daily']
 ) }}
@@ -83,6 +82,12 @@ processed_syncs as (
             true,
             false
         ) as is_resolved_next_date,
+        iff(
+            sync_status = 'sync_failed' and next_sync_status = 'sync_completed'
+            and sync_group_resolved_at::date <= sync_group_first_failed_at::date + interval '3 day',
+            true,
+            false
+        ) as is_resolved_next_3d,
 
         datediff(day, sync_group_first_failed_at, sync_group_resolved_at) as number_of_days_to_resolve,
 
@@ -119,6 +124,7 @@ final as (
 
         -- Strings
         integration_name,
+        'gp' as integration_segment,
         sync_status,
         sync_item,
         error_message,
@@ -134,6 +140,7 @@ final as (
         is_now_outstanding,
         is_resolved,
         is_resolved_next_date,
+        is_resolved_next_3d,
         is_deleted,
         is_last_in_error_group,
 
