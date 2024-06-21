@@ -1,6 +1,6 @@
 
-  include: "/looker/views/dbt_product/integrations/base/fact_gp_integration_syncs.view.lkml"
-  view: +fact_gp_integration_syncs {
+  include: "/looker/views/dbt_product/integrations/base/fact_integration_syncs_daily.view.lkml"
+  view: +fact_integration_syncs_daily {
 
 ##################
 #---VIEW ADMIN---#

@@ -1,8 +1,7 @@
-view: fact_gp_integration_syncs {
+view: fact_integration_syncs_daily {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_integrations.fact_gp_integration_syncs
-    -- if prod -- analytics.dbt_deel_integrations.fact_gp_integration_syncs
-    ;;
+    analytics.dbt_deel_integrations.fact_integration_syncs_daily
+   ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -12,8 +11,7 @@ view: fact_gp_integration_syncs {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:03/08/24;;
-## Updated date:03/08/24;;
-## Description:'This table returns GP integration sync events per day per external employee. It is designed to find GP sync errors of employees to report on outstanding (unresolved) errors over time.';;
+## Updated date:06/21/24;;
 
 #}
 
@@ -84,6 +82,12 @@ view: fact_gp_integration_syncs {
     type: string
     sql: ${TABLE}.integration_name ;;
     description: "The name of the integration. e.g. `slack`, `bamboohr`, `xero` etc."
+  }
+
+  dimension: integration_segment {
+    type: string
+    sql: ${TABLE}.integration_segment ;;
+    description: "Segment of the integration e.g. accounting or gp."
   }
 
   dimension: sync_status {
