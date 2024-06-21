@@ -156,6 +156,12 @@ view: fact_integration_syncs_daily {
     description: "Flag whether the sync error has been resolved within the next day after a failure."
   }
 
+  dimension: is_resolved_next_3d {
+    type: yesno
+    sql: ${TABLE}.is_resolved_next_3d ;;
+    description: "Flag whether the sync error has been resolved within the next 3 days after a failure."
+  }
+
   dimension: is_deleted {
     type: yesno
     sql: ${TABLE}.is_deleted ;;

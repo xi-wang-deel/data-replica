@@ -463,6 +463,15 @@
       drill_fields: [detail*]
     }
 
+    measure: count_resolved_3d_accounting_errors {
+      group_label: "Accounting errors"
+      type: count_distinct
+      filters: [is_synced: "no",is_resolved: "yes", is_resolved_next_3d: "yes", integration_segment: "accounting"]
+      description: "count number of accounting sync errors ended up being resolved"
+      sql: ${sync_id} ;;
+      drill_fields: [detail*]
+    }
+
     measure: pct_accounting_errors_resolved {
       type: number
       group_label: "Accounting errors"
