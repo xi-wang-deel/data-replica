@@ -28,7 +28,7 @@ with final as (
             on events.event_type_id = event_types.event_type_id
 
     {% if is_incremental() %}
-        where events.event_updated_at >= (select max(event_updated_at) from {{ this }})
+        where events.event_updated_at >= (select max(event_updated_at)::date from {{ this }})
     {% endif %}
 
 )
