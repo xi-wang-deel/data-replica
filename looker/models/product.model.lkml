@@ -208,8 +208,7 @@ explore: fact_integration_syncs {
 explore: fact_integration_syncs_daily {
   view_label: "» Integration sync attempts Daily"
   group_label: "Connectivity - Integrations"
-  description: "This table returnsintegration sync events per day per resource / external employee. Integration segment could be GP / Accounting.
-It is designed to find GP / Accounting sync errors of employees to report on outstanding (unresolved) errors over time."
+  description: "This table returns integration sync events per day, designed to track outstanding errors and resolution time. Integration segment could be GP / Accounting."
 
   from: fact_integration_syncs_daily
   join: organization {

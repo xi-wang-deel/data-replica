@@ -8,7 +8,7 @@
 
 ## Owner: Marco Mong
 ## Created date: 2024-03-11
-## Updated date: 2024-03-11
+## Updated date: 2024-06-21
 
 
 
@@ -35,6 +35,7 @@
         legal_entity_id,
         organization_id,
         integration_name,
+        integration_segment,
         sync_status,
         sync_item,
         error_message,
@@ -45,7 +46,8 @@
         is_now_outstanding,
         is_resolved,
         is_resolved_next_date,
-        sync_created_at_date
+        sync_created_at_date,
+        is_resolved_next_3d
 
       ]
     }
