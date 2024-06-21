@@ -10,16 +10,29 @@
   )
 }}
 
-with int_region_spine_monthly as ( -- import values for date spine, and create unique key
+with date_base as ( -- import month values for date spine
+    select distinct date_trunc(month, date) as date
+    from {{ ref('dim_date') }}
+    where date <= current_date()
+),
+
+region_segment_product_spine as (
+    select * from {{ ref('region_segment_product_values') }}
+),
+
+date_spine as (
     select
-        unique_key,
-        date,
-        business_unit,
-        primary_product_code,
-        region,
-        sub_region,
-        segment
-    from {{ ref('int_region_spine_monthly') }}
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'rsps.region', 'rsps.sub_region', 'rsps.segment',
+            'rsps.business_unit', 'rsps.primary_product_code']) }} as unique_key,
+        d.date,
+        rsps.region,
+        rsps.sub_region,
+        rsps.segment,
+        rsps.business_unit,
+        rsps.primary_product_code
+    from
+        date_base as d,
+        region_segment_product_spine as rsps
 ),
 
 -- Import CTEs
@@ -58,11 +71,11 @@ final as (
     select
         spine.unique_key,
         spine.date as reporting_month,
-        spine.region,
-        spine.sub_region,
-        spine.segment,
-        spine.business_unit,
-        spine.primary_product_code,
+        coalesce(spine.region, 'no_region_attributed') as region,
+        coalesce(spine.sub_region, 'no_sub_region_attributed') as sub_region,
+        coalesce(spine.segment, 'no_segment_attributed') as segment,
+        coalesce(spine.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(spine.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         gtm.accounts_marketing_qualified,
         gtm.accounts_sales_ready,
         gtm.accounts_sales_working,
@@ -162,6 +175,9 @@ final as (
             as expected_mrr_existing_business_partner_closed_won,
 
         gtm.paid_marketing_cost,
+        gtm.paid_marketing_acquisition_cost,
+        gtm.paid_marketing_awareness_cost,
+        gtm.paid_marketing_consideration_cost,
         gtm.ae_active,
         gtm.gwc_active,
         gtm.sdr_active,
@@ -174,7 +190,7 @@ final as (
         cmm.saas_revenue_usd,
         cmm.active_organizations,
         cmm.rev_contributing_organizations
-    from int_region_spine_monthly as spine
+    from date_spine as spine
         left join region_gtm_monthly as gtm
             on spine.unique_key = gtm.unique_key
         left join core_metrics_monthly_clean as cmm

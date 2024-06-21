@@ -165,6 +165,9 @@ final as (
             {% endfor %}
         {% endfor %}
         mc.paid_marketing_cost,
+        mc.paid_marketing_acquisition_cost,
+        mc.paid_marketing_awareness_cost,
+        mc.paid_marketing_consideration_cost,
         sh.ae_active,
         sh.gwc_active,
         sh.sdr_active,

@@ -30,7 +30,10 @@ non_search_costs as (
         mc.segment,
         mc.business_unit,
         mc.primary_product_code,
-        sum(pp.cost) as paid_marketing_cost
+        sum(pp.cost) as paid_marketing_cost,
+        sum(case when mc.campaign_group = 'acq' then pp.cost end) as paid_marketing_acquisition_cost,
+        sum(case when mc.campaign_group = 'aware' then pp.cost end) as paid_marketing_awareness_cost,
+        sum(case when mc.campaign_group in ('engage', 'consider') then pp.cost end) as paid_marketing_consideration_cost
     from
         paid_platforms as pp
         left join marketing_campaigns as mc
@@ -53,7 +56,10 @@ paid_search_costs as (
         mc.segment,
         psk.business_unit,
         psk.primary_product_code,
-        sum(psk.cost) as paid_marketing_cost
+        sum(psk.cost) as paid_marketing_cost,
+        sum(case when mc.campaign_group = 'acq' then psk.cost end) as paid_marketing_acquisition_cost,
+        sum(case when mc.campaign_group = 'aware' then psk.cost end) as paid_marketing_awareness_cost,
+        sum(case when mc.campaign_group in ('engage', 'consider') then psk.cost end) as paid_marketing_consideration_cost
     from
         paid_search_keywords as psk
         left join marketing_campaigns as mc
@@ -79,7 +85,10 @@ final as (
         segment,
         business_unit,
         primary_product_code,
-        sum(paid_marketing_cost) as paid_marketing_cost
+        sum(paid_marketing_cost) as paid_marketing_cost,
+        sum(paid_marketing_acquisition_cost) as paid_marketing_acquisition_cost,
+        sum(paid_marketing_awareness_cost) as paid_marketing_awareness_cost,
+        sum(paid_marketing_consideration_cost) as paid_marketing_consideration_cost
     from unioned
     group by all
 )

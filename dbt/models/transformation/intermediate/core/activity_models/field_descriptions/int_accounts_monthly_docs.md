@@ -1,4 +1,4 @@
-{% docs int_accounts_monthly__activity_month %}
+{% docs int_region_gtm_monthly__reporting_month %}
 Month of the account conversion (marketing qualified/sales ready/sales working)
 {% enddocs %}
 

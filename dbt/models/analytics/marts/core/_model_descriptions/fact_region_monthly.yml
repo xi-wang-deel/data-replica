@@ -17,7 +17,7 @@ models:
 
       - name: date
         description: |
-          {{ doc("int_organization_spine_monthly__date") }}
+          {{ doc("int_organization_spine_monthly__reporting_month") }}
 
       - name: region
         description: |

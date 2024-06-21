@@ -19,7 +19,7 @@ models:
 
       - name: reporting_month
         description: |
-          {{ doc("int_region_gtm_monthly__date") }}
+          {{ doc("int_region_gtm_monthly__reporting_month") }}
 
       - name: region
         description: |
