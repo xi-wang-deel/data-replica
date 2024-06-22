@@ -16,19 +16,20 @@ with date_base as ( -- import month values for date spine
 ),
 
 region_segment_product_spine as (
-    select * from {{ ref('region_segment_product_values') }}
+    select distinct
+        region,
+        sub_region,
+        segment
+    from {{ ref('region_segment_product_values') }}
 ),
 
 date_spine as (
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'rsps.region', 'rsps.sub_region', 'rsps.segment',
-            'rsps.business_unit', 'rsps.primary_product_code']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'rsps.region', 'rsps.sub_region', 'rsps.segment']) }} as unique_key,
         d.date as reporting_month,
         rsps.region,
         rsps.sub_region,
-        rsps.segment,
-        rsps.business_unit,
-        rsps.primary_product_code
+        rsps.segment
     from
         date_base as d,
         region_segment_product_spine as rsps
@@ -40,8 +41,6 @@ organizations as ( -- get active organizations
         coalesce(region, 'no_region_attributed') as region,
         coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(segment, 'no_segment_attributed') as segment,
-        coalesce(business_unit, 'no_business_unit_attributed') as business_unit,
-        coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         count(distinct case when is_organization_active_monthly = true then organization_id end) as active_organizations,
         count(distinct case when is_organization_revenue_contributing = true then organization_id end) as rev_contributing_organizations
     from {{ ref('fact_organization_monthly') }}
@@ -50,8 +49,7 @@ organizations as ( -- get active organizations
 
 organizations_with_key as (
     select
-        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment', 'business_unit',
-            'primary_product_code']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment']) }} as unique_key,
         *
     from organizations
 ),
