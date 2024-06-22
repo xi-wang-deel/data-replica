@@ -104,6 +104,20 @@ view: fact_region_segment_monthly {
     description: "Number of accounts our Sales team has begun working on"
   }
 
+  measure: active_organizations {
+    group_label: "Organizations"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}."ACTIVE_ORGANIZATIONS" ;;
+    }
+
+    measure: rev_contributing_organizations {
+      group_label: "Organizations"
+      hidden: yes
+      type: sum
+      sql: ${TABLE}."REV_CONTRIBUTING_ORGANIZATIONS" ;;
+      }
+
   measure: opportunities_ae_closed_won {
     type: sum
     sql: ${TABLE}."OPPORTUNITIES_AE_CLOSED_WON" ;;
