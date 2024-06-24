@@ -5,7 +5,8 @@
     tags = ['daily'],
     unique_key = 'primary_key',
     strategy = 'check',
-    check_cols = 'all'
+    check_cols = 'all',
+    enabled = false
 ) }}
 
 select
