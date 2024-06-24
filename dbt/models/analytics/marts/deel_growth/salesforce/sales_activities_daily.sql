@@ -168,7 +168,7 @@ line_items_aggregated as (
         {% for product in product_codes %}
             sum(case
                 when
-                    line_items_products.primary_product_code = upper('{{ product }}')
+                    line_items_products.primary_product_code = '{{ product }}'
                     and opportunities.stage_name not in ('Closed Won', 'Closed Lost')
                     then
                         line_items_products.expected_mrr
@@ -176,7 +176,7 @@ line_items_aggregated as (
 
             sum(
                 case
-                    when line_items_products.primary_product_code = upper('{{ product }}')
+                    when line_items_products.primary_product_code = '{{ product }}'
                         then
                             line_items_products.expected_mrr
                             * opportunities.win_probability
@@ -185,7 +185,7 @@ line_items_aggregated as (
 
             sum(case
                 when
-                    line_items_products.primary_product_code = upper('{{ product }}')
+                    line_items_products.primary_product_code = '{{ product }}'
                     and opportunities.stage_name = 'Closed Won'
                     then
                         line_items_products.expected_mrr
@@ -193,7 +193,7 @@ line_items_aggregated as (
 
             sum(case
                 when
-                    line_items_products.primary_product_code = upper('{{ product }}')
+                    line_items_products.primary_product_code = '{{ product }}'
                     and opportunities.stage_name = 'Closed Lost'
                     then
                         line_items_products.expected_mrr
@@ -294,14 +294,14 @@ product_pipeline as (
                 case
                     when
                         opportunities_daily.stage_name not in ('Closed Lost', 'Closed Won')
-                        and line_items_products.primary_product_code = upper('{{ product }}') then 1
+                        and line_items_products.primary_product_code = '{{ product }}' then 1
                 end
             ) as num_{{ product }}_opportunities_pipeline,
             sum(
                 case
                     when
                         opportunities_daily.stage_name not in ('Closed Lost', 'Closed Won')
-                        and line_items_products.primary_product_code = upper('{{ product }}') then line_items_products.expected_mrr
+                        and line_items_products.primary_product_code = '{{ product }}' then line_items_products.expected_mrr
                 end
             ) as mrr_{{ product }}_pipeline
             {% if not loop.last %}
