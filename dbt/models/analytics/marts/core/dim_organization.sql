@@ -4,7 +4,6 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
-    snowflake_warehouse = 'TRANSFORMING_S',
     tags = ['postgres_rds_dimensions', 'hourly', 'transform'],
 ) }}
 
@@ -156,8 +155,8 @@ count_country_eor_by_org as (
 organization_onboarding as (
     select
         organization_id,
-        onboarding_completed_datetime as onboarding_check_list_completed_at
-    from {{ ref('fact_signup_and_onboarding_organizations') }}
+        onboarding_completed_at::timestamp_ntz as onboarding_check_list_completed_at
+    from {{ ref('dim_signup_and_onboarding_organizations') }}
 ),
 
 --------- Integration CTEs ---------------

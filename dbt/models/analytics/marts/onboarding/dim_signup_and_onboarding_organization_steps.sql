@@ -3,20 +3,48 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    unique_key = 'onboarding_step_id',
     schema = 'product',
     tags = ['hourly', 'product']
 ) }}
 
-with final_aggregations as (
+with step_durations as (
     select
-        *,
-        -- adding new step order for organizations as we might have profiles which completed the different steps and the 'last step' and 'time between steps' will be then broken
-        lag(current_step) over (partition by organization_id order by current_step_completed_datetime asc) as previous_step,
-        lag(current_step_completed_datetime)
-            over (partition by organization_id order by current_step_completed_datetime asc)
-            as previous_step_completed_datetime,
-        datediff(second, previous_step_completed_datetime, current_step_completed_datetime) as seconds_spent_at_each_step,
-        datediff(second, previous_step_completed_datetime, current_step_completed_datetime) / 60 as minutes_spent_at_each_step,
+        onboarding_step_id,
+        organization_id,
+        current_step,
+        cs_customer_tier,
+        checklist_type,
+        current_step_completed_at,
+        organization_created_at,
+        'organization' as profile_type,
+        lag(current_step) over (partition by organization_id order by current_step_completed_at asc) as previous_step,
+        lag(current_step_completed_at) over (partition by organization_id order by current_step_completed_at asc) as previous_step_completed_at,
+        datediff(
+            second,
+            lag(current_step_completed_at) over (partition by organization_id order by current_step_completed_at asc),
+            current_step_completed_at
+        ) as seconds_spent_at_each_step
+    from {{ ref('int_organization_onboarding_steps') }}
+),
+
+final as (
+    select
+        onboarding_step_id,
+        organization_id,
+        current_step,
+        cs_customer_tier,
+        checklist_type,
+        current_step_completed_at,
+        organization_created_at,
+        profile_type,
+        previous_step,
+        previous_step_completed_at,
+        seconds_spent_at_each_step,
+        seconds_spent_at_each_step / 60 as minutes_spent_at_each_step,
+        sum(coalesce(seconds_spent_at_each_step / 60, 0))
+            over (partition by organization_id order by current_step_completed_at asc)
+            as total_time_spent_on_all_steps,
         case
             when minutes_spent_at_each_step >= 0 and minutes_spent_at_each_step <= 10 then '<10m'
             when minutes_spent_at_each_step > 10 and minutes_spent_at_each_step <= 20 then '10m-20m'
@@ -49,43 +77,8 @@ with final_aggregations as (
             when groups_minutes_spent_on_each_step = '6d-7d' then 13
             when groups_minutes_spent_on_each_step = '7d<' then 14
         end as groups_minutes_spent_on_each_step_number
-    from {{ ref('int_organization_onboarding_steps') }}
-),
-
-remove_orgs_with_deel_accounts as (
-    select distinct org.organization_id
-    from {{ ref('dim_user') }} as user
-        left join {{ ref('stg_deel_public__profile') }} as profile
-            on user.user_id = profile.user_id
-        left join {{ ref('stg_deel_public__organizations') }} as org
-            on profile.last_organization_id = org.organization_id
-    where
-        (contains(user.email, 'deel.com') or contains(user.email, 'deel.wtf'))
-        and org.organization_id is not null
-        and profile.profile_type = 'client'
-),
-
-final as (
-    select
-        final_agg.organization_id,
-        final_agg.created_date,
-        final_agg.cs_customer_tier,
-        final_agg.onboarding_step_completed_by_profile_id,
-        'organization' as profile_type,
-        final_agg.current_step,
-        final_agg.previous_step,
-        final_agg.current_step_completed_datetime,
-        final_agg.previous_step_completed_datetime,
-        final_agg.seconds_spent_at_each_step,
-        final_agg.minutes_spent_at_each_step,
-        final_agg.signup_or_onboarding_step,
-        sum(coalesce(final_agg.minutes_spent_at_each_step, 0)) over (partition by final_agg.organization_id) as total_time_spent_on_all_steps,
-        final_agg.groups_minutes_spent_on_each_step,
-        final_agg.groups_minutes_spent_on_each_step_number
-    from final_aggregations as final_agg
-        left join remove_orgs_with_deel_accounts as deel_accounts
-            on final_agg.organization_id = deel_accounts.organization_id
-    where deel_accounts.organization_id is null
+    from
+        step_durations
 )
 
 select * from final
