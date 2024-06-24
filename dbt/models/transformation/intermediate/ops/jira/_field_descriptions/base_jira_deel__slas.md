@@ -69,3 +69,19 @@ Indicates the SLA last iteration in case the SLA can be retriggered several time
 {% docs base_jira_deel_slas__is_sla_to_be_filtered %}
 Data Team Rank Filter to remove unwanted SLA interactions.
 {% enddocs %}
+
+{% docs base_jira_deel_slas__sla_breach_assignee_id %}
+Unique ID of the JIRA user assigned to the issue at the time that the SLA was breached.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__sla_breach_assignee_name %}
+Name of the JIRA user assigned to the issue at the time that the SLA was breached.
+{% enddocs %}
+
+{% docs base_jira_deel_slas__unique_key %}
+Primary key of table. Formed using sla_id, issue_id, sla_start_time
+{% enddocs %}
+
+{% docs base_jira_deel_slas__sla_category %}
+Standardised SLA mapping, updating using the Google sheet. This aims unify SLAs that represent the same metric but have different names in different projects.
+{% enddocs %}

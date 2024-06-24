@@ -18,9 +18,28 @@ models:
         tests:
           - not_null
 
+      - name: unique_key
+        description: |
+          {{ doc("base_jira_deel_slas__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: sla_breach_assignee_id
+        description: |
+          {{ doc("base_jira_deel_slas__sla_breach_assignee_id") }}
+
       - name: sla_name
         description: |
           {{ doc("base_jira_deel_slas__sla_name") }}
+
+      - name: sla_breach_assignee_name
+        description: |
+          {{ doc("base_jira_deel_slas__sla_breach_assignee_name") }}
+
+      - name: sla_breach_assignee_name
+        description: |
+          {{ doc("base_jira_deel_slas__sla_category") }}
 
       - name: sla_start_time
         description: |

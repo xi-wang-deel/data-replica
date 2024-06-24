@@ -22,6 +22,7 @@ final as (
     select
 
     -- IDs
+        slas.unique_key,
         slas.ticket_id,
         slas.instance_id,
         breach_assignee.field_value_raw::string as sla_breach_assignee_id,
@@ -63,7 +64,7 @@ final as (
     -- qualify clause to get the latest assignee just before the sla breach time
     -- without this clause, we'd have multiple rows where the assignee changes between breaches
     qualify
-        row_number() over (partition by slas.ticket_id, slas.sla_breached_at order by breach_assignee.field_updated_at desc) = 1
+        row_number() over (partition by slas.unique_key order by breach_assignee.field_updated_at desc) = 1
 )
 
 select *
