@@ -104,7 +104,6 @@ class AnonQueries():
                     select
                         coalesce(max(_fivetran_synced), '1970-01-01'::date)
                     from {{ table_mapping }}
-                    where retention_valid_from = '{{ ds }}'::date
                 )
             """
         )
@@ -132,10 +131,10 @@ class AnonQueries():
         row_count_query = Template(
             """
             with main as (
-                select count(1) main_rowcount from {{ full_table_name }}
+                select count(1) main_rowcount from {{ full_table_name }} where not _fivetran_deleted
             ),
             anon as (
-                select count(1) anon_rowcount from {{ table_anon }}
+                select count(1) anon_rowcount from {{ table_anon }} where not _fivetran_deleted
             )
             select main_rowcount = anon_rowcount
             from main, anon
@@ -203,7 +202,6 @@ class AnonQueries():
                 from {{ analytics_rid_mapping }}
                 where true
                     and rid is not null
-                    and retention_valid_from = '{{ ds }}'
                 group by rid, source_table, source_column
             )
             select
