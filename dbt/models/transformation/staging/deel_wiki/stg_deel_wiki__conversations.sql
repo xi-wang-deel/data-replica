@@ -46,12 +46,12 @@ with final as (
                 )
                 then 'worker'
             when
-                lower(user_type) = 'support_user' and profile_type_filled = 'client' then 'chat support client'
+                lower(user_type) = 'support_user' and profile_type_filled = 'client' then 'chat_support_client'
             when
                 lower(user_type) = 'support_user' and profile_type_filled in ('employee', 'direct_employee', 'peo_employee', 'contractor')
-                then 'chat support worker'
+                then 'chat_support_worker'
             when
-                lower(user_type) = 'slack_community_user' then 'slack community user'
+                lower(user_type) = 'slack_community_user' then 'slack_community_user'
             else 'unknown'
         end as user_category,
 
