@@ -37,6 +37,8 @@ with final as (
             when
                 lower(user_type) = 'deel_user'
                 and profile_type_filled in ('employee', 'direct_employee', 'peo_employee', 'contractor') then 'worker'
+            when
+                lower(user_type) = 'support_user' then 'chat support user'
             else 'unknown'
         end as user_category,
 
@@ -44,6 +46,7 @@ with final as (
             when lower(user_type) = 'slack_external_user' then 'slack integration'
             when contains(lower(user_type), 'slack') then 'slack'
             when contains(lower(user_type), 'zapier') then 'zapier'
+            when lower(user_type) = 'support_user' then 'chat support user'
             else 'app'
         end as channel,
 
