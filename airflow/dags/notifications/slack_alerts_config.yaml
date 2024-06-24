@@ -330,7 +330,7 @@
   owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 8 * * *'
-  channel: U03800LM7QD
+  channel: C06FPFFQKS9
   message: |
     See below for a revenue comparison between `fact_organization_monthly` and `int_organization_revenue_monthly`.
     Note, we only output values where `abs(diff)` is greater than 5,000.
