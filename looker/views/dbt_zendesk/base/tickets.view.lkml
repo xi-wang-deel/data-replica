@@ -1994,6 +1994,12 @@ view: tickets{
     description: "True if brand is default"
   }
 
+  dimension: is_paygroup_tag_in_admin {
+    type: yesno
+    sql: ${TABLE}.is_paygroup_tag_in_admin ;;
+    description:  "Identifies tickets from organizations with paygroup tags in Admin ('paygroup', 'pay group customer')"
+  }
+
   ##############################################################
   #          DIMENSIONS FOR CX NORAH      #
   ##############################################################
