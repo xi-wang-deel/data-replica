@@ -50,7 +50,10 @@ with final as (
         timestampadd(millisecond, feedback_total_response_time, feedback_opened_at) as feedback_review_resolved_at,
         timestampadd(millisecond, feedback_close_time, feedback_opened_at) as feedback_review_closed_at,
         created_at::timestamp as created_at,
-        slack_message_ts::timestamp as slack_message_sent_at
+        slack_message_ts::timestamp as slack_message_sent_at,
+
+        -- Semi-structured data
+        pages
 
     from {{ source('wiki_deel', 'conversation_content') }}
     where not _fivetran_deleted
