@@ -528,32 +528,79 @@ view: tickets{
 
   dimension: is_resolution_sla_breached {
     type: yesno
+    group_label: "SLA Breach flags"
     sql: ${TABLE}.is_resolution_sla_breached ;;
     description: "Is true if agent work time was breached at least once."
   }
 
   dimension: is_requester_wait_time_sla_breached {
     type: yesno
+    group_label: "SLA Breach flags"
     sql: ${TABLE}.is_requester_wait_time_sla_breached ;;
     description: "Is true if agent requester wait time was breached at least once."
   }
 
   dimension: is_periodic_update_time_sla_breached {
     type: yesno
+    group_label: "SLA Breach flags"
     sql: ${TABLE}.is_periodic_update_time_sla_breached ;;
     description: "Is true if periodic update time SLA was breached at least once."
   }
 
   dimension: is_first_reply_sla_breached {
     type: yesno
+    group_label: "SLA Breach flags"
     sql: ${TABLE}.is_first_reply_sla_breached ;;
     description: "Is true if First Reply Time was breached at least once."
   }
 
   dimension: is_next_reply_sla_breached {
     type: yesno
+    group_label: "SLA Breach flags"
     sql: ${TABLE}.is_next_reply_sla_breached ;;
     description: "Is true if Next Reply Time was breached at least once."
+  }
+
+  dimension: count_resolution_sla_breach {
+    type: number
+    group_label: "SLA Breach counts"
+    sql: ${TABLE}.count_agent_work_time_breach ;;
+    description: "Number of times the agent work time SLA was breached."
+  }
+
+  dimension: count_first_reply_time_sla_breach {
+    type: number
+    group_label: "SLA Breach counts"
+    sql: ${TABLE}.count_first_reply_time_breach ;;
+    description: "Number of times the First Reply Time was breached."
+  }
+
+  dimension: count_next_reply_time_sla_breach {
+    type: number
+    group_label: "SLA Breach counts"
+    sql: ${TABLE}.count_next_reply_time_breach ;;
+    description: "Number of times the Next Reply Time was breached."
+  }
+
+  dimension: count_resolution_sla {
+    type: number
+    group_label: "SLA Applied counts"
+    sql: ${TABLE}.count_agent_work_time ;;
+    description: "Number of times the agent work time SLA was applied."
+  }
+
+  dimension: count_first_reply_time_sla {
+    type: number
+    group_label: "SLA Applied counts"
+    sql: ${TABLE}.count_first_reply_time ;;
+    description: "Number of times the First Reply Time was applied."
+  }
+
+  dimension: count_next_reply_time_sla {
+    type: number
+    group_label: "SLA Applied counts"
+    sql: ${TABLE}.count_next_reply_time ;;
+    description: "Number of times the Next Reply Time was applied."
   }
 
   dimension: total_minutes_agent_work_time {
