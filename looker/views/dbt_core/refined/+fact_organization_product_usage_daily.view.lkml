@@ -1,0 +1,214 @@
+include: "/looker/views/dbt_core/base/fact_organization_product_usage_daily.view.lkml"
+
+view: +fact_organization_product_usage_daily {
+
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'Maciej Szturo' ;;
+## Created date:06/24/24;;
+## Description: 'Refined model fact_organization_product_usage_daily. Model is the SSOT for all product data on Organization level
+##               and it aims to standardize reporting across all products and ensure unified naming conventions for metrics.';
+
+#}
+
+
+########################
+#------PARAMETERS------#
+########################
+
+#{
+
+  parameter: product_item_selector {
+    label: "Parameter: Product Item to track"
+    allowed_value: {label: "Product: EOR Contracts" value: "eor_contracts"}
+    allowed_value: {label: "Product: GP Contracts" value: "gp_contracts"}
+    allowed_value: {label: "Product: IC Contracts" value: "ic_contracts"}
+    allowed_value: {label: "Product: PEO Contracts" value: "peo_contracts"}
+    allowed_value: {label: "Product: HRIS Contracts" value: "hris_contracts"}
+    allowed_value: {label: "Product: CMOD Contracts" value: "cmod_contracts"}
+    allowed_value: {label: "Feature: EOR Expenses" value: "eor_expenses"}
+    allowed_value: {label: "Feature: EOR Benefits" value: "eor_benefits"}
+    allowed_value: {label: "Feature: Deel AI" value: "deel_ai"}
+    allowed_value: {label: "Feature: Client payment autopay" value: "client_payment_autopay"}
+    allowed_value: {label: "Feature: Client payment billing credits" value: "client_payment_billing_credits"}
+    allowed_value: {label: "Feature: Client payment prefunding" value: "client_payment_prefunding"}
+    allowed_value: {label: "Feature: Client payment NetX fee" value: "client_payment_netx_fee"}
+    allowed_value: {label: "All features" value: "all"}
+    description: "Use this parameter to select a product item to track."
+  }
+
+  parameter: timeframe_picker {
+    label: "Parameter: Date Aggregation"
+    type: string
+    allowed_value: { value: "Day" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    default_value: "Month"
+    description: "Use this parameter to select a date cadence (daily / weekly/ monthly)"
+  }
+
+#}
+
+############
+#---SETS---#
+############
+
+#{
+
+  set: detail {
+    fields: [
+      date_date,
+      organization_id,
+      feature_name,
+      feature_category,
+      input_metric_1,
+      input_metric_1_name,
+      input_metric_2,
+      input_metric_2_name,
+      output_metric,
+      output_metric_name_clean
+    ]
+  }
+
+#}
+
+###########################
+#----CUSTOM DIMENSIONS----#
+###########################
+
+  dimension: dynamic_timeframe_observed {
+    type: string
+    sql:
+        -- Due to the fact we have daily records of each feature per organization we cannot apply standard weekly/monthly aggregation.
+        -- As a result following logic was applied for each of timeframe picker values:
+        --    day: use date
+        --    week: use records from 1st day of the week (Monday)
+        --    month: use records from last day of the month or previous day if month hasn't ended yet
+        case
+          when {% parameter timeframe_picker %} = 'Day' then ${date_date}
+          when {% parameter timeframe_picker %} = 'Week' and ${date_day_of_week_index} + 1 = 1 then ${date_week}
+          when {% parameter timeframe_picker %} = 'Month' and (last_day(${date_date}::date) = ${date_date}::date or ${date_date}::date = current_date() - 2) then ${date_month}
+        end ;;
+    description: "Date of a product item adoption. Use Product Item to track parameter to select a product item to track:
+                    - Day - you will see data on a daily basis
+                    - Week - wou will see a weekly snapshot data from each Monday
+                    - Month - you will see a monthly snapshot data from last day of each month or last available date for current month"
+  }
+
+  dimension: output_metric_name_clean {
+    type: string
+    group_label: "Output metric dimensions"
+    sql:
+        case
+          when ${output_metric_name} = 'pct_active_eor_contracts' then '% active EOR contracts'
+          when ${output_metric_name} = 'pct_active_gp_contracts' then '% active GP contracts'
+          when ${output_metric_name} = 'pct_active_ic_contracts' then '% active IC contracts'
+          when ${output_metric_name} = 'pct_active_peo_contracts' then '% active PEO contracts'
+          when ${output_metric_name} = 'pct_active_hris_contracts' then '% active HRIS contracts'
+          when ${output_metric_name} = 'pct_active_cmod_contracts' then '% active CMOD contracts'
+          when ${output_metric_name} = 'pct_active_eor_contracts_w_expenses' then '% active EOR contracts with expenses'
+          when ${output_metric_name} = 'pct_active_eor_contracts_w_benefits' then '% active EOR contracts with benefits'
+          when ${output_metric_name} = 'pct_orgs_paid_via_billing_credits' then '% orgs paid via billing credits'
+          when ${output_metric_name} = 'pct_orgs_w_prefunded_balance' then '% orgs with prefunded balance'
+          when ${output_metric_name} = 'pct_orgs_w_paid_netx_fee' then '% orgs with paid NetX fee'
+          when ${output_metric_name} = 'pct_contracts_active_w_autopay_enabled' then '% active contracts with autopay enabled'
+          when ${output_metric_name} = 'deel_ai_conversations_last_90_days' then '# Deel AI conversations - last 90 days'
+          else ${output_metric_name}
+        end ;;
+    description: "Clean version of an output metric name."
+  }
+
+  dimension: is_feature_name_filter_applied {
+    type: yesno
+    hidden: yes
+    sql: {% parameter product_item_selector %} = ${feature_name} or {% parameter product_item_selector %} = 'all' ;;
+    description: "Flag that indicates whether product_item_selector is in use. This flag prevents from incorrect aggregations of the data as we cannot mix different product items."
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count_product_items_tracked {
+    type: count_distinct
+    sql: ${feature_name} ;;
+    description: "Count product items tracked in the model"
+  }
+
+  measure: count_orgs_adopted {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [detail*]
+    filters: [is_adopted: "yes", is_feature_name_filter_applied: "yes"]
+    description: "Count organizations with a product item adopted. Works only with a product item selected."
+  }
+
+  measure: count_orgs_eligible {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [detail*]
+    filters: [is_feature_name_filter_applied: "yes"]
+    description: "Count organizations eligible to adopt a product item. Works only with a product item selected."
+  }
+
+  measure: percentage_orgs_adopted {
+    type: number
+    label: "% Orgs Adopted"
+    sql: ${count_orgs_adopted} / nullif(${count_orgs_eligible}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail*]
+    description: "Percentage of organizations with selected product item adopted. Formula: count_orgs_adopted / count_orgs_eligible."
+  }
+
+  measure: avg_output_metric {
+    type: average
+    label: "AVG Output Metric"
+    sql: ${output_metric} ;;
+    drill_fields: [detail*]
+    filters: [is_feature_name_filter_applied: "yes"]
+    description: "AVG output metric. An output metric is a KPI that drives the adoption of a given product item. Use output_metric_name in order to find out what is the metric name."
+  }
+
+  measure: avg_zendesk_tickets_last_30_days {
+    type: string
+    label: "AVG ZD Support Tickets [last 30d]"
+    sql: 'WIP' ;;
+    drill_fields: [detail*]
+    description: "Measure work in progress - will be added in future."
+  }
+
+  measure: avg_zendesk_csat_last_30_days {
+    type: string
+    label: "AVG ZD Support CSAT [last 30d]"
+    sql: 'WIP' ;;
+    drill_fields: [detail*]
+    description: "Measure work in progress - will be added in future."
+  }
+
+  measure: avg_time_to_adopt_days {
+    type: string
+    label: "AVG Time to adopt [days]"
+    sql: 'WIP' ;;
+    drill_fields: [detail*]
+    description: "Measure work in progress - will be added in future."
+  }
+
+#}
+
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+#}
+}
