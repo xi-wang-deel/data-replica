@@ -43,6 +43,12 @@ view: deel_mobility_process_quotes {
     description: "Unique ID for the record"
   }
 
+  dimension: invoice_id {
+    type: number
+    sql: ${TABLE}.invoice_id ;;
+    description: "Unique ID for the records invoice"
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}.status ;;

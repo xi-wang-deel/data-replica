@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_public__employee_onboarding_steps_statuses
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing data on each individual status of an employee onboarding step
+
+    columns:
+      - name: employee_onboarding_step_status_id
+        description: |
+          {{ doc("stg_deel_public__employee_onboarding_steps_statuses__employee_onboarding_step_status_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: duration_id
+        description: |
+          {{ doc("stg_deel_public__employee_onboarding_steps_statuses__duration_id") }}
+
+      - name: employee_onboarding_step_id
+        description: |
+          {{ doc("stg_deel_public__employee_onboarding_steps_statuses__employee_onboarding_step_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__employee_onboarding_steps_statuses__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__employee_onboarding_steps_statuses__created_at") }}
+
+      - name: reverted_at
+        description: |
+          {{ doc("stg_deel_public__employee_onboarding_steps_statuses__reverted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__employee_onboarding_steps_statuses__updated_at") }}

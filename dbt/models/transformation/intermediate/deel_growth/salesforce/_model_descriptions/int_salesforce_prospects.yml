@@ -1,0 +1,213 @@
+version: 2
+
+models:
+  - name: int_salesforce_prospects
+    description: |
+      Data Owner: Petter Premberg
+
+      This model holds customer lifecycle data for Deel prospects (leads/contacts). Each field will be taken from the 
+      contact object if there is one, from lead if not. Some additional info:
+
+      https://docs.google.com/presentation/d/1O7gRghLeyB3IkRf9eRIeOMD2b5QP85S7K1RdYboHiAw/
+
+      Note: Opportunity owner and SDR owner fields are based on the creation time of the opportunity. Those fields
+      are described by the names, not documented specifically here
+
+    columns:
+      - name: prospect_id
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
+
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__hubspot_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__owner_id") }}
+
+      - name: prospect_sdr_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_sdr_owner_id") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__email") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__name") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__title") }}
+
+      - name: phone
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__phone") }}
+
+      - name: lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source") }}
+
+      - name: lead_source_details
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source_details") }}
+
+      - name: lead_source_assets
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source_assets") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__partner_lead_source") }}
+
+      - name: forecasting_category
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__forecasting_category") }}
+
+      - name: inbound_product_interest
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__inbound_product_interest") }}
+
+      - name: prospect_frontier_score
+        description: |
+          {{ doc("base_salesforce_deel_contacts__frontier_score") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__status") }}
+
+      - name: sub_status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sub_status") }}
+
+      - name: status_details
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__status_details") }}
+
+      - name: is_no_show
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__is_no_show") }}
+
+      - name: opportunity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+
+      - name: is_won
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_won") }}
+
+      - name: lost_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
+
+      - name: lost_sub_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }}
+
+      - name: num_expected_ic
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }}
+
+      - name: num_expected_eor
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }}
+
+      - name: expected_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__expected_mrr") }}
+
+      - name: lead_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
+
+      - name: contact_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_created_at") }}
+
+      - name: marketing_engaged_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__marketing_engaged_date") }}
+
+      - name: marketing_qualified_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__marketing_qualified_at") }}
+
+      - name: sales_working_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__sales_working_at") }}
+
+      - name: first_demo_date
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__first_demo_date") }}
+
+      - name: nurtured_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__nurtured_at") }}
+
+      - name: num_scheduled_demos
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__num_scheduled_demos") }}
+
+      - name: num_completed_demos
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__num_completed_demos") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_leads__industry") }}
+
+      - name: country_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__country_name") }}
+
+      - name: company
+        description: |
+          {{ doc("stg_salesforce_deel_leads__company") }}
+
+      - name: website
+        description: |
+          {{ doc("stg_salesforce_deel_leads__website") }}
+
+      - name: company_size
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__company_size") }}
+
+      - name: prospect_created_at
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__prospect_created_at") }}
+        tests:
+          - not_null
+
+      - name: opportunity_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+      - name: closed_won_date
+        description: |
+          {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
+
+      - name: lead_source_category
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}

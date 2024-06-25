@@ -24,6 +24,7 @@ with final as (
         status,
         billing_frequency,
         sync_reference,
+        creation_method,
 
         -- Numerics
         prepaid_amount_total,

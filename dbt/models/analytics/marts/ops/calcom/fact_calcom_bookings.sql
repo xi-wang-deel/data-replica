@@ -1,0 +1,57 @@
+-- fact_calcom_bookings.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'calcom',
+    tags = ['daily']
+) }}
+
+with deel_user_org_details as (
+    select *
+    from {{ ref('int_deel_engage_deel_org_chart') }}
+),
+
+final as (
+    select
+
+        -- IDs
+        b.booking_id,
+        b.event_type_id,
+        b.user_id,
+        b.zendesk_ticket_id,
+
+        -- Strings
+        b.title,
+        b.additional_notes,
+        b.status,
+        b.booking_host_email,
+        b.location,
+        b.location_details,
+        b.attendees_email_list,
+        b.attendees_name_list,
+        org.name as booking_host_name,
+        org.department as host_department,
+        org.manager_deel_work_email as host_direct_manager_email,
+        org.manager_name as host_direct_manager_name,
+
+        -- Numerics
+        b.duration_in_seconds,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        b.started_at,
+        b.ended_at
+
+        -- Semi-structured data
+
+    from {{ ref('int_calcom_bookings') }} as b
+        left join deel_user_org_details as org
+            on b.booking_host_email = org.deel_work_email
+)
+
+select *
+from final

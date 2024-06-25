@@ -275,7 +275,7 @@ api_usage_base as (
         min(activity_month) as first_month,
         max(activity_month) as last_month,
         coalesce(last_month = date_trunc(month, current_date), false) as is_active
-    from {{ ref('fact_external_api_org_activity') }}
+    from {{ ref('fact_api_org_monthly_activity') }}
     group by 1
 ),
 

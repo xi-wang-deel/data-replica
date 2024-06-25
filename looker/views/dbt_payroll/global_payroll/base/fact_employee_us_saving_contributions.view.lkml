@@ -1,3 +1,8 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: fact_employee_us_saving_contributions {
   label: "fact_employee_us_saving_contributions"
   sql_table_name:
@@ -49,6 +54,7 @@ view: fact_employee_us_saving_contributions {
   }
 
   dimension: employee_name {
+    required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}.employee_name ;;
     description: "Employee name"
@@ -110,10 +116,11 @@ view: fact_employee_us_saving_contributions {
 
 #{
 
-  measure: count {
+  measure: count_employees {
     hidden: no
-    type: count
-    drill_fields: [detail*]
+    type: count_distinct
+    sql: ${contract_oid} ;;
+    drill_fields: [contract_oid,employee_name, item_type, label, input_unit_of_measure, input_value, output_value]
   }
 
   measure: input_value {
@@ -128,6 +135,7 @@ view: fact_employee_us_saving_contributions {
     sql: ${TABLE}.output_value ;;
     description: "Output value"
     value_format: "$#.00;($#.00)"
+    drill_fields: [contract_oid,employee_name, item_type, label, input_unit_of_measure, input_value, output_value]
 
   }
 

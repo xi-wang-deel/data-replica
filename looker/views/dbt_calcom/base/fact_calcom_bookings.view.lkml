@@ -1,0 +1,175 @@
+view: fact_calcom_bookings {
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_calcom.fact_calcom_bookings
+   -- if prod -- analytics.dbt_calcom.fact_calcom_bookings
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:06/07/24;;
+## Updated date:06/07/24;;
+## Description:' Cal.com mart table to track bookings. ';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: booking_id {
+    type: string
+    sql: ${TABLE}.booking_id ;;
+    description: "Unique identifier for each booking."
+  }
+
+  dimension: event_type_id {
+    type: number
+    sql: ${TABLE}.event_type_id ;;
+    description: "Identifier for the type of event associated with the booking."
+  }
+
+  dimension: user_id {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.user_id ;;
+    description: "Unique identifier for the user who made the booking."
+  }
+
+  dimension: zendesk_ticket_id {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.zendesk_ticket_id ;;
+    description: "Identifier linking the booking to a corresponding Zendesk ticket."
+  }
+
+  dimension: title {
+    type: string
+    sql: ${TABLE}.title ;;
+    description: "Title or subject of the booking."
+  }
+
+  dimension: additional_notes {
+    type: string
+    sql: ${TABLE}.additional_notes ;;
+    description: "Description or notes associated with the booking."
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+    description: "Current status of the booking (e.g., accepted, cancelled, rejected, awaiting host, pending)."
+  }
+
+  dimension: booking_host_email {
+    type: string
+    sql: ${TABLE}.booking_host_email ;;
+    description: "Email or identifier of the person who created the booking."
+  }
+
+  dimension: booking_host_name {
+    type: string
+    sql: ${TABLE}.booking_host_name ;;
+    description: "Name or identifier of the person who created the booking."
+  }
+
+  dimension: location {
+    type: string
+    sql: ${TABLE}.location ;;
+    description: "Details about the location of the booking, indicating where the booked event or meeting will take place."
+  }
+
+  dimension: location_details {
+    type: string
+    sql: ${TABLE}.location_details ;;
+    description: "Additional details about the location of the booking, offering more specific information about the booked venue or meeting place."
+  }
+
+  dimension: attendees_email_list {
+    type: string
+    sql: ${TABLE}.attendees_email_list ;;
+    description: "List of attendees' emails for the booking."
+  }
+
+  dimension: attendees_name_list {
+    type: string
+    sql: ${TABLE}.attendees_name_list ;;
+    description: "List of attendees for the booking, typically including their names."
+  }
+
+  dimension: duration_in_seconds {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.duration_in_seconds ;;
+    description: "Duration of the booking in seconds."
+  }
+
+  dimension_group: started_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.started_at ;;
+    description: "Start time of the booking."
+  }
+
+  dimension_group: ended_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ended_at ;;
+    description: "End time of the booking."
+  }
+
+########################
+#---   DEEL ORg Chart--#
+########################
+
+  dimension: host_department {
+    label: "Host Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.host_department ;;
+    description: "Host Department defined in the Deel platform"
+  }
+
+  dimension: host_direct_manager_email {
+    label: "Host Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.host_direct_manager_email ;;
+    description: "Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: host_direct_manager_name {
+    label: "Host Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.host_direct_manager_name ;;
+    description: "Direct Manager Name defined in the Deel platform"
+  }
+
+#}
+
+
+
+ }

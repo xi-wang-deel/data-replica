@@ -11,14 +11,14 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'payments_transaction_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'payments_transaction_id','amount']) }} as unique_key,
         invoice_id,
         payments_transaction_id,
 
         -- Strings
 
         -- Numerics
-
+        amount,
         -- Booleans
         _fivetran_deleted,
 

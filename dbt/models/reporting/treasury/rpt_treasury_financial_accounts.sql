@@ -37,30 +37,51 @@ with balances as (
         sum(case when datediff(day, bd.balance_at::date, current_date()) > 5 then bd.balance_diff end) as balance_diff_totald_5,
         sum(case when datediff(day, bd.balance_at::date, current_date()) > 6 then bd.balance_diff end) as balance_diff_totald_6,
         sum(case when datediff(day, bd.balance_at::date, current_date()) > 7 then bd.balance_diff end) as balance_diff_totald_7,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 8 then bd.balance_diff end) as balance_diff_totald_8,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 9 then bd.balance_diff end) as balance_diff_totald_9,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 10 then bd.balance_diff end) as balance_diff_totald_10,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 11 then bd.balance_diff end) as balance_diff_totald_11,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 12 then bd.balance_diff end) as balance_diff_totald_12,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 13 then bd.balance_diff end) as balance_diff_totald_13,
+        sum(case when datediff(day, bd.balance_at::date, current_date()) > 14 then bd.balance_diff end) as balance_diff_totald_14,
         sum(case when ta.closing_date::date < bd.balance_at::date then iff(bd.closing_balance_local_currency is not null, 1, 0) end)
             as balances_after_closing_date,
         iff(
-            least(
-                coalesce(abs(balance_diff_totald_2), 1000),
-                coalesce(abs(balance_diff_totald_3), 1000),
-                coalesce(abs(balance_diff_totald_4), 1000),
-                coalesce(abs(balance_diff_totald_5), 1000),
-                coalesce(abs(balance_diff_totald_6), 1000),
-                coalesce(abs(balance_diff_totald_7), 1000),
+            least_ignore_nulls(
+                abs(balance_diff_totald_2),
+                abs(balance_diff_totald_3),
+                abs(balance_diff_totald_4),
+                abs(balance_diff_totald_5),
+                abs(balance_diff_totald_6),
+                abs(balance_diff_totald_7),
+                abs(balance_diff_totald_8),
+                abs(balance_diff_totald_9),
+                abs(balance_diff_totald_10),
+                abs(balance_diff_totald_11),
+                abs(balance_diff_totald_12),
+                abs(balance_diff_totald_13),
+                abs(balance_diff_totald_14),
                 iff(
                     balance_diff_totald_2 is null
                     and balance_diff_totald_3 is null
                     and balance_diff_totald_4 is null
                     and balance_diff_totald_5 is null
                     and balance_diff_totald_6 is null
-                    and balance_diff_totald_7 is null,
+                    and balance_diff_totald_7 is null
+                    and balance_diff_totald_8 is null
+                    and balance_diff_totald_9 is null
+                    and balance_diff_totald_10 is null
+                    and balance_diff_totald_11 is null
+                    and balance_diff_totald_12 is null
+                    and balance_diff_totald_13 is null
+                    and balance_diff_totald_14 is null,
                     0,
                     1000
                 )
             ) < 1000,
             true,
             false
-        ) as diffs_7_days_less_than_1000, --this column checks if in the past 7 days the the account had at least 1 balance_diff smaller than 1k
+        ) as diffs_14_days_less_than_1000, --this column checks if in the past 14 days the the account had at least 1 balance_diff smaller than 1k
         min(
             iff(
                 bd.closing_balance_local_currency is null
@@ -204,7 +225,7 @@ final as (
         round(b.balance_diff_2024, 2) as balance_diff_2024,
         round(b.balance_diff_op_202401, 2) as balance_diff_op_202401,
         b.balances_after_closing_date,
-        b.diffs_7_days_less_than_1000,
+        b.diffs_14_days_less_than_1000,
         b.first_missing_balance_at,
         coalesce(tt.treasury_transactions_before_opening_date, 0) as treasury_transactions_before_opening_date,
         coalesce(tt.treasury_transactions_after_closing, 0) as treasury_transactions_after_closing,
@@ -220,8 +241,8 @@ final as (
         or datediff(days, b.first_missing_balance_at, current_date()) <= 14
             as has_less_than_3_missing_balances,
         abs(b.balance_diff_total) < 1000
-        or b.diffs_7_days_less_than_1000 = true
-        or b.diffs_7_days_less_than_1000 is null as has_balance_diff_less_than_1000,
+        or b.diffs_14_days_less_than_1000 = true
+        or b.diffs_14_days_less_than_1000 is null as has_balance_diff_less_than_1000,
         iff(b.account_status = 'Close', b.closing_date is not null, true) as has_closing_date, --- not in final cte
         (b.balances_after_closing_date = 0 or b.balances_after_closing_date is null) as has_0_balances_after_closing_date,
         flb.first_balance_type,

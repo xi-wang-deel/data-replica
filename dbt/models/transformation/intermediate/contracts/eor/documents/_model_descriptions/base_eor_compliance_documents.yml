@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: base_eor_compliance_documents
+    description: Base eor compliance document table
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

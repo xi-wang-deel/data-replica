@@ -79,6 +79,12 @@ view: prepaid_billing_client_contracts {
     description: "At the creation of the contract it will be active, when the end date is reached it will be completed, if the contract is cancelled at any moment before completion it will be cancelled"
   }
 
+  dimension: creation_method {
+    type: string
+    sql: ${TABLE}.creation_method ;;
+    description: "Can get two values AUTOMATICALLY and MANUALLY"
+  }
+
   dimension: billing_frequency {
     type: string
     sql: ${TABLE}.billing_frequency ;;

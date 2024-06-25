@@ -11,6 +11,7 @@ with final as (
     select
         date as traffic_date,
         keyword_text as keyword,
+        campaign_id,
         clicks as num_clicks,
         impressions as num_impressions,
         cost_micros / 1000000 as cost

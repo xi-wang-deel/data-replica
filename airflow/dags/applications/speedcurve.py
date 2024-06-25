@@ -5,8 +5,9 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.operators.speedcurve import SpeedCurveApiOperator
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 def load_delta_table(ti):
@@ -51,14 +52,14 @@ def insert_into_snowflake():
 default_args = {
     "depends_on_past": False,
     "start_date": datetime(2023, 3, 28),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
 }
 
 dag = DAG(
     dag_id="read_speedcurve_api",
-    schedule_interval="0 2 * * *",
+    schedule_interval="0 2 * * *" if is_prod() else None,
     tags=["speedcurve", "api"],
     default_args=default_args,
     description="Fetch typeform data and create data models",

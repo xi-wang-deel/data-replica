@@ -2,7 +2,7 @@ import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
 
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 
@@ -10,7 +10,7 @@ default_args = {
     "owner": "Bilal",
     "depends_on_past": False,
     "start_date": datetime.datetime(2021, 9, 9),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 dag = DAG(

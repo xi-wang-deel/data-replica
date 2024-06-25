@@ -5,8 +5,9 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator, BranchPythonOperator
 from airflow.utils.trigger_rule import TriggerRule
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.operators.deel_communities import DeelCommunitiesOperator
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 #  For Manual Runs use a dict like the one below:
 # {
@@ -67,14 +68,14 @@ def insert_into_snowflake():
 default_args = {
     "depends_on_past": False,
     "start_date": datetime(2023, 10, 25),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
 }
 
 dag = DAG(
     dag_id="read_deel_communities_api",
-    schedule_interval="@daily",
+    schedule_interval="@daily" if is_prod() else None,
     tags=["deel_communities", "api", "events"],
     default_args=default_args,
     description="Gets events from Deel communities API on Atlas",

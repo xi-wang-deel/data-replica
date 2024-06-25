@@ -16,13 +16,13 @@ with counts as (
     from {{ ref('dim_date') }} as d
         left join {{ ref('int_contracts') }} as c
             on case
-                when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee')
+                when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee') -- Change this including client_signed and worker_signed timesamps
                     then
                         d.date >= c.created_at
                         and (c.created_at is not null)
                 else
-                    greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
-                    and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
+                    greatest(c.client_signed_at, c.worker_signed_at) <= d.date  -- 'in_progress' from here onwards
+                    and (c.client_signed_at is not null and c.worker_signed_at is not null) -- contract started
             end
             and c.contract_id > 0
             and ((

@@ -528,32 +528,79 @@ view: tickets{
 
   dimension: is_resolution_sla_breached {
     type: yesno
+    group_label: "SLA Breach flags"
     sql: ${TABLE}.is_resolution_sla_breached ;;
     description: "Is true if agent work time was breached at least once."
   }
 
   dimension: is_requester_wait_time_sla_breached {
     type: yesno
+    group_label: "SLA Breach flags"
     sql: ${TABLE}.is_requester_wait_time_sla_breached ;;
     description: "Is true if agent requester wait time was breached at least once."
   }
 
   dimension: is_periodic_update_time_sla_breached {
     type: yesno
+    group_label: "SLA Breach flags"
     sql: ${TABLE}.is_periodic_update_time_sla_breached ;;
     description: "Is true if periodic update time SLA was breached at least once."
   }
 
   dimension: is_first_reply_sla_breached {
     type: yesno
+    group_label: "SLA Breach flags"
     sql: ${TABLE}.is_first_reply_sla_breached ;;
     description: "Is true if First Reply Time was breached at least once."
   }
 
   dimension: is_next_reply_sla_breached {
     type: yesno
+    group_label: "SLA Breach flags"
     sql: ${TABLE}.is_next_reply_sla_breached ;;
     description: "Is true if Next Reply Time was breached at least once."
+  }
+
+  dimension: count_resolution_sla_breach {
+    type: number
+    group_label: "SLA Breach counts"
+    sql: ${TABLE}.count_agent_work_time_breach ;;
+    description: "Number of times the agent work time SLA was breached."
+  }
+
+  dimension: count_first_reply_time_sla_breach {
+    type: number
+    group_label: "SLA Breach counts"
+    sql: ${TABLE}.count_first_reply_time_breach ;;
+    description: "Number of times the First Reply Time was breached."
+  }
+
+  dimension: count_next_reply_time_sla_breach {
+    type: number
+    group_label: "SLA Breach counts"
+    sql: ${TABLE}.count_next_reply_time_breach ;;
+    description: "Number of times the Next Reply Time was breached."
+  }
+
+  dimension: count_resolution_sla {
+    type: number
+    group_label: "SLA Applied counts"
+    sql: ${TABLE}.count_agent_work_time ;;
+    description: "Number of times the agent work time SLA was applied."
+  }
+
+  dimension: count_first_reply_time_sla {
+    type: number
+    group_label: "SLA Applied counts"
+    sql: ${TABLE}.count_first_reply_time ;;
+    description: "Number of times the First Reply Time was applied."
+  }
+
+  dimension: count_next_reply_time_sla {
+    type: number
+    group_label: "SLA Applied counts"
+    sql: ${TABLE}.count_next_reply_time ;;
+    description: "Number of times the Next Reply Time was applied."
   }
 
   dimension: total_minutes_agent_work_time {
@@ -972,7 +1019,7 @@ view: tickets{
 
   dimension: recipient {
     type: string
-    sql: ${TABLE}.recipient ;;
+    sql: ${TABLE}.recipient_email ;;
     description: "The original recipient e-mail address of the ticket"
   }
 
@@ -1132,8 +1179,9 @@ view: tickets{
   }
 
   dimension: via_source_rel {
+    label: "Relationship To Source"
     type: string
-    sql: ${TABLE}.via_source_rel ;;
+    sql: ${TABLE}.relationship_to_source ;;
     description: "Relationship of original source ticket"
   }
 
@@ -1214,6 +1262,12 @@ view: tickets{
     type: string
     sql: ${TABLE}.destination_country;;
     description: "Destination Country* used mainly by mobility team"
+  }
+
+  dimension: credit_control_reason {
+    type: string
+    sql: ${TABLE}.credit_control_reason;;
+    description: "Custom field to identify the reason for credit control"
   }
 
   dimension_group: last_agent_comment_created_at {
@@ -1298,6 +1352,18 @@ view: tickets{
     type: number
     sql: ${TABLE}.number_of_comments;;
     description: "Total number of public comments in ticket"
+  }
+
+  dimension: number_of_agent_comments {
+    type: number
+    sql: ${TABLE}.number_of_agent_comments;;
+    description: "Total number of public comments in ticket made by an agent"
+  }
+
+  dimension: number_of_end_user_comments {
+    type: number
+    sql: ${TABLE}.number_of_end_user_comments;;
+    description: "Total number of public comments in ticket made by an end user"
   }
 
   dimension: number_of_ex_comments {
@@ -1587,6 +1653,21 @@ view: tickets{
     description: "Timestamp for First Escalation"
   }
 
+  dimension_group: proactive_call_incident_at {
+    group_label: "CX dimensions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.proactive_call_incident_at ;;
+    description: "Timestamp for Proactive call incident tags (call_suggested_7days,call_suggested_ai_sentiment,call_suggested_onboarding,call_suggested_multiple_reopens,call_suggested_multiple_reassignments,call_suggested_callme)"
+  }
+
   dimension_group: tag_dsat_no_involvement_at {
     type: time
     datatype: timestamp
@@ -1764,6 +1845,22 @@ view: tickets{
     description: "Reason to request Support Fast Lane Help"
   }
 
+  dimension: proactive_call_rejection_reason {
+    label: "Proactive Call Rejection Reason"
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.proactive_call_rejection_reason ;;
+    description: "Custom Field to explain the reason for rejecting the proactive call"
+  }
+
+  dimension: proactive_call_rejection_reason_other {
+    label: "Proactive Call Rejection Reason (Other)"
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.proactive_call_rejection_reason_other ;;
+    description: "Custom Field to explain the reason for rejecting the proactive call when choosing Other"
+  }
+
   dimension: ai_sentiment {
     type: string
     sql: ${TABLE}.ai_sentiment ;;
@@ -1895,6 +1992,12 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.brand_is_default ;;
     description: "True if brand is default"
+  }
+
+  dimension: is_paygroup_tag_in_admin {
+    type: yesno
+    sql: ${TABLE}.is_paygroup_tag_in_admin ;;
+    description:  "Identifies tickets from organizations with paygroup tags in Admin ('paygroup', 'pay group customer')"
   }
 
   ##############################################################
@@ -2461,6 +2564,13 @@ view: tickets{
     description: "The 1st ever assignee to the ticket"
   }
 
+  dimension: proactive_call_assignee_name {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.first_proactive_call_assignee_name ;;
+    description: "The assignee at the time that the proactive call tag was added"
+  }
+
   dimension: first_assignee_support_team_lead {
     type: string
     sql: ${TABLE}.first_assignee_support_team_lead ;;
@@ -2560,6 +2670,13 @@ view: tickets{
     label: "HRX Form - Briefly explain what happened"
     sql: ${TABLE}.hrx_form_sla_breached_explain_what_happened ;;
     description: "Freetext to explain what happened."
+  }
+
+  dimension: has_proactive_call_incident {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.has_proactive_call_incident = true;;
+    description: "True if tickets have the following tags: call_suggested_7days, call_suggested_ai_sentiment, call_suggested_onboarding, call_suggested_multiple_reopens, call_suggested_multiple_reassignments, call_suggested_callme"
   }
 
   dimension: has_tags_user_non_responsive {
@@ -2901,6 +3018,22 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.is_call_successful ;;
     description: "Is true if a call was registered for this ticket"
+  }
+
+  dimension: agent_comments_list {
+    label: "Agent Comments Aggregated"
+    group_label: "Tickets Comments filter"
+    type: string
+    sql: ${TABLE}.agent_comments_list ;;
+    description: "List of all comments left on the ticket by an agent. Should only be used with 'contains' filter."
+  }
+
+  dimension: end_user_comments_list {
+    label: "End User Comments Aggregated"
+    group_label: "Tickets Comments filter"
+    type: string
+    sql: ${TABLE}.end_user_comments_list ;;
+    description: "List of all comments left on the ticket by an end user. Should only be used with 'contains' filter."
   }
 
 #}

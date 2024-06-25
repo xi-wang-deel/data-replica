@@ -15,25 +15,13 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/reporting/*.view.lkml"
 
-
 ################
 #---EXPLORES---#
 ################
 
 explore: dim_deel_employment_employments {
+  fields: [ALL_FIELDS*, -dim_eor_contracts.holidays_per_ea]
   label: "Global Employment Base"
-  fields: [ALL_FIELDS*,
-    -dim_eor_contracts.i9_deadline,
-    -dim_eor_contracts.is_insurer_list_3_months,
-    -dim_eor_contracts.confirmed_end_date_dd_mm_yyyy,
-    -dim_eor_contracts.is_insurer_list,
-    -dim_eor_contracts.payroll_lock_date_filter,
-    -dim_eor_contracts.eor_mid_month_time,
-    -dim_eor_contracts.eor_mid_month_date,
-    -dim_eor_contracts.created_approved_in_payroll,
-    -dim_eor_contracts.time_from_employee_signup_to_ea_countersigned_median,
-    -dim_eor_contracts.holidays_per_ea
-  ]
   join: dim_deel_employment_entities {
     type: left_outer
     relationship: many_to_one

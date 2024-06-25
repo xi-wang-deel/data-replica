@@ -9,36 +9,45 @@
     )
 }}
 
-with hris_profiles as (
+with hris_profiles as ( -- Get spine of all HRIS profile related to Deel Org ID
     select
-        hris_profile_id,
-        oid,
-        user_id,
-        organization_id,
-        slack_user_id,
-        address_id,
-        worker_id,
-        zavvy_company_user_id,
+        hp.hris_profile_id,
+        hp.oid,
+        hp.user_id,
+        hp.organization_id,
+        hp.slack_user_id,
+        hp.address_id,
+        hp.worker_id,
+        hp.zavvy_company_user_id,
 
-        first_name,
-        middle_name,
-        last_name,
-        preferred_name,
+        hp.first_name,
+        hp.middle_name,
+        hp.last_name,
+        hp.preferred_name,
 
-        date_of_birth,
-        country as hp_country,
-        nationality,
-        state,
-        email,
-        work_email,
-        start_date,
-        created_at
+        hps.direct_manager_id as manager_hris_profile_id,
+        manager_information.first_name as manager_first_name,
+        manager_information.last_name as manager_last_name,
+        manager_information.work_email as manager_work_email,
 
-    from {{ ref('stg_deel_public__hris_profiles') }}
-    where organization_id = 3536
+        hp.date_of_birth,
+        hp.country as hp_country,
+        hp.nationality,
+        hp.state,
+        hp.email,
+        hp.work_email,
+        hp.start_date,
+        hp.created_at
+
+    from {{ ref('stg_deel_public__hris_profiles') }} as hp
+        left join {{ ref('stg_deel_public__hris_profile_static') }} as hps
+            on hp.hris_profile_id = hps.hris_profile_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as manager_information
+            on hps.direct_manager_id = manager_information.hris_profile_id
+    where hp.organization_id = 3536
 ),
 
-hris_employees as (
+hris_employees as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional attributes
     select
         he.hris_employment_id,
         he.hris_profile_id,
@@ -109,7 +118,7 @@ hris_employees as (
 
 ),
 
-org_structure as (
+org_structure as ( -- Get Org Chart fields from HRIS for Deelers
     select
         hp.hris_profile_id,
         hp.first_name,
@@ -134,7 +143,7 @@ org_structure as (
     qualify row_number() over (partition by hp.hris_profile_id order by p.created_at desc) = 1
 ),
 
-last_hris_compensation as (
+last_hris_compensation as ( -- Get the most recent HRIS compensation record for each Deel HRIS Profile
     select
         hc.hris_compensation_id,
         hc.hris_employment_id,
@@ -149,7 +158,7 @@ last_hris_compensation as (
     qualify row_number() over (partition by he.hris_employment_id order by hc.created_at desc) = 1
 ),
 
-hris_terminations as (
+hris_terminations as ( -- CTE for Terminations
     select
         contract_id,
         termination_reason,
@@ -158,7 +167,7 @@ hris_terminations as (
     from {{ ref('int_contract_terminations') }}
 ),
 
-custom_fields as (
+custom_fields as ( -- CTE to get custom field data for 3 key fields
     select
         cf.hris_profile_id,
         max(case when f.id = 284964 then cf.value end) as region,
@@ -170,7 +179,7 @@ custom_fields as (
     group by 1
 ),
 
-variable_compensation_base as (
+variable_compensation_base as ( -- CTE to build variable compensation base for Deelers, includes all var comp types
     select
         hp.hris_profile_id,
         c.contract_oid,
@@ -194,7 +203,7 @@ variable_compensation_base as (
     where hp.organization_id = 3536
 ),
 
-bonuses as (
+bonuses as ( -- CTE to extract out just Bonuses from variable compensation base and apply transformations
     select
         hris_profile_id,
         contract_oid,
@@ -211,7 +220,7 @@ bonuses as (
     qualify row_number() over (partition by hris_profile_id order by effective_date desc) = 1
 ),
 
-commission as (
+commission as ( -- CTE to extract out just Commissions from variable compensation base and apply transformations
     select
         hris_profile_id,
         contract_oid,
@@ -223,6 +232,30 @@ commission as (
     from variable_compensation_base
     where title = 'Commission'
     qualify row_number() over (partition by hris_profile_id order by effective_date desc) = 1
+),
+
+direct_report_count as ( -- Counts the number of direct reports per Manager
+    select
+        manager_hris_profile_id,
+        count(distinct hris_profile_id) as count_direct_reports
+    from hris_employees
+    where manager_hris_profile_id is not null
+    group by all
+),
+
+daily_pto_logs as ( -- PTO Logs in 8 week window for each Deel Employee
+    select
+        profile_id,
+        employee_deel_email,
+        min(pto_date) as min_pto_date_last_4_weeks,
+        max(pto_date) as max_pto_date_last_4_weeks,
+        sum(case
+            when datediff(day, current_date(), pto_date::date) = 0 then 1
+            else 0
+        end) as is_on_pto_now
+    from {{ ref('int_deel_engage_pto_pto_logs') }}
+    where datediff(day, pto_date::date, current_date()) between -28 and 28
+    group by all
 ),
 
 final as (
@@ -274,15 +307,18 @@ final as (
         he.completion_date,
         he.hiring_status as status,
         he.is_contract_active_now,
+        he.contract_type_main,
         case when he.contract_type_main = 'ic' then 'contractor' else 'fte' end as type,
         null as overtime_exemption,
         coalesce(org.department, org.team_name) as department,
         case when org.department is not null then org.team_name end as team_name,
         he.people_list_group,
-        null as manager,
-        null as is_manager,
-        null as manager_worker_id,
-        null as manager_email,
+        coalesce(drc.count_direct_reports >= 1, false) as is_manager,
+        drc.count_direct_reports,
+        he.manager_hris_profile_id,
+        he.manager_first_name,
+        he.manager_last_name,
+        he.manager_work_email,
         null as teams,
         null as sales_region,
         null as sales_segment,
@@ -308,16 +344,33 @@ final as (
         he.timezone,
         cf.acquired_org,
         cf.region,
-        cf.tshirt_size
+        cf.tshirt_size,
+
+        -- PTO Log Fields from Deel Time Off Plugin in Slack
+        daily_pto_logs.min_pto_date_last_4_weeks,
+        daily_pto_logs.max_pto_date_last_4_weeks,
+        coalesce(daily_pto_logs.is_on_pto_now = 1, false) as is_on_pto_now,
+        coalesce(daily_pto_logs.min_pto_date_last_4_weeks < current_date, false) as was_on_pto_in_past_4_weeks,
+        coalesce(daily_pto_logs.max_pto_date_last_4_weeks > current_date, false) as has_pto_in_next_4_weeks
 
 
     from hris_employees as he
-        left join last_hris_compensation as lhc on he.hris_employment_id = lhc.hris_employment_id
-        left join hris_terminations as ht on he.contract_id = ht.contract_id
-        left join org_structure as org on he.hris_profile_id = org.hris_profile_id
-        left join custom_fields as cf on he.hris_profile_id = cf.hris_profile_id
-        left join bonuses as bonus on he.hris_profile_id = bonus.hris_profile_id
-        left join commission on he.hris_profile_id = commission.hris_profile_id
+        left join last_hris_compensation as lhc
+            on he.hris_employment_id = lhc.hris_employment_id
+        left join hris_terminations as ht
+            on he.contract_id = ht.contract_id
+        left join org_structure as org
+            on he.hris_profile_id = org.hris_profile_id
+        left join custom_fields as cf
+            on he.hris_profile_id = cf.hris_profile_id
+        left join bonuses as bonus
+            on he.hris_profile_id = bonus.hris_profile_id
+        left join commission
+            on he.hris_profile_id = commission.hris_profile_id
+        left join direct_report_count as drc
+            on he.hris_profile_id = drc.manager_hris_profile_id
+        left join daily_pto_logs
+            on he.work_email = daily_pto_logs.employee_deel_email
     where he.is_primary = true
 )
 

@@ -32,7 +32,7 @@ payroll_cycle as (
     from {{ ref('int_deel_employment_payroll_events_joined') }} as pej
         left join {{ ref('int_payroll_calendar_steps_mapped') }} as csm
             on pej.payroll_event_id = csm.payroll_event_id
-    where pej.payroll_event_status in ('AWAITING_SELF_PAYMENT', 'AWAITING_GP_PAYMENT')
+    where pej.cycle_action_state in ('AWAITING_SELF_PAYMENT', 'AWAITING_GP_PAYMENT')
     qualify row_number() over (partition by pej.contract_oid order by pej.cycle_start_date desc) = 1
 ),
 
@@ -111,13 +111,15 @@ latest_hourly_report as (
 invoices as (
     select
         contract_id,
+        is_parent_invoice,
         min(paid_at) as first_payment_at,
         max(paid_at) as last_payment_at
     from {{ ref('base_invoices') }}
     where
         is_paid = true
-    group by 1
+    group by 1, 2
 ),
+
 
 final as (
     select
@@ -142,6 +144,7 @@ final as (
         lhr.latest_hourly_report_status,
 
         -- Booleans
+        i.is_parent_invoice,
 
         -- Dates
 

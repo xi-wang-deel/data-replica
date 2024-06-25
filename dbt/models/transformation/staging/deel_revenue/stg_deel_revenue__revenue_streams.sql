@@ -1,4 +1,4 @@
---stg_deel_revenue__revenue_streams.sql
+-- stg_deel_revenue__revenue_streams.sql
 
 {{ config(
     materialized = 'view',
@@ -18,6 +18,7 @@ with final as (
         bod_revenue_category,
         revenue_type,
         business_unit,
+        primary_product_code,
         new_revenue_type,
         new_revenue_stream,
 

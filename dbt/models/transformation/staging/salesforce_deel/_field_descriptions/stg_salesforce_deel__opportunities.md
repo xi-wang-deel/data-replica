@@ -1,0 +1,241 @@
+
+# stg_salesforce_deel_opportunities
+
+{% docs stg_salesforce_deel_opportunities__opportunity_id %}
+Identifier for an opportunity in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_name %}
+Name of the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_owner_id %}
+The owner of the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__account_id %}
+The Salesforce account associated with the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_sdr_owner_id %}
+The sales development rep responsible for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_main_contact_id %}
+The main contact associated with the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_main_poc_contact_id %}
+The main contact marked as POC for the opportunity (most often the same as main contact)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__sdr_owner_email %}
+The email address of the SDR responsible for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_type %}
+One of:
+- New Business
+- Existing Business
+- Expansion CSM
+- Partner Referral
+- Partnership Opportunity
+- Alliance Opportunity
+- Latam Partnership
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__onboarding_journey_types %}
+Some kind of campaign related to the onboarding of an opportunity. Most common values:
+- Core - Low Touch
+- IC - Drip Campaign
+- Global Payroll - Medium Touch
+- Core - Medium Touch
+- Drip Campaign
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__stage_name %}
+Status of opportunity on salesforce.
+
+| Stage Name               | description                                                    |
+|--------------------------|----------------------------------------------------------------|
+| Closed Lost              | Opportunity is closed. Prospect is lost.                       |
+| Closed Won               | Opportunity is closed. Sales process is done. Prospect is won. |
+| Evaluation               | Prospect is evaluating the product.                            |
+| Interest                 | Prospect is interested in Deel product.                        |
+| Proposal \ Negotiation   | Pricing proposal is sent. Working on negotiation.              |
+| Onboarding               | Prospect is on onboarding stage to Deel product.               |
+| Mutual Agreement         | -                                                              |
+| Unqualified              | Prospect is not qualified enough to proceed sales process.     |
+| First Client to Deel     | It is first client to Deel.                                    |
+
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__stage_name_ordered %}
+Same as stage_name, but with an integer before stage name to know the chronological order of the stages
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__is_won %}
+True if stage_name is 'Closed Won'
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__is_no_show %}
+True if there has ever been a no show status on a meeting related to the opportunity (matched to the "No Show" tickbox 
+on opportunity level in Salesforce)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__num_expected_ic %}
+The number of ICs expected for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__num_expected_eor %}
+The number of EORs expected for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__expected_mrr %}
+The sum of total line item price for all product codes, i.e. the forecasted revenue for the opportunity. "amount" in 
+Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__lost_reason %}
+The reason the opportunity was lost
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__lost_sub_reason %}
+More detailed reason of why the opportunity was lost
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__loss_detail %}
+Loss detail specified in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__main_challenge %}
+Main challenge faced by customer specified in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__main_value %}
+Main value provided by Deel to the customer specified in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__competitor_detail %}
+Notes about competitor on Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__competitor %}
+Name of the competitor we lost the opportunity to
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_lead_source %}
+Set as 'Marketing' if lead source category is 'Inbound-Marketing' and lead source is 'Inbound-Deel-Website', otherwise
+lead_source_v_2_c
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_lead_source_category %}
+The main source category for the opportunity, based on lead_source_category_v_2_c
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__partner_lead_source %}
+Lead source of the partner generating the opportunity 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__forecasting_category %}
+"Potential to Close" in Salesforce, possible values (if included):
+- Pipeline
+- Best Case
+- Commit
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__loss_stage %}
+The stage the opportunity was in before it was lost
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_created_at %}
+The time of when the opportunity was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__first_demo_date %}
+The date of the first demo being held for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__qualified_meeting_date %}
+The date of the first meeting where the opportunity was qualified, typically between demo and Sales qualified 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__sales_qualified_date %}
+The date of when the opportunity was converted into a Sales Qualified Stage
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_close_date %}
+The date of when the opportunity was closed (with any outcome)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__qualifying_source_type %}
+The last source that drives opportunity to be sales qualified. It is stamped by RevOps team. 
+It can be Inbound, Outbound, Partner or Other.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__qualifying_source_category %}
+The last source that drives opportunity to be sales qualified. It is stamped by RevOps team. 
+It is used by marketing team to identify marketing generated SQOs and marketing assisted SQOs.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__deal_room_status %}
+External status of a quote sent out to a customer:
+- DRAFT
+- WON
+- PUBLISHED
+- OF SIGNED
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__deal_type %}
+The type of deal we have with the customer: 
+- PAYGO
+- Committed
+- Customer Self Sign-Up
+- Self-serve
+
+The first two are covered by CPQ
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__amount %}
+Total price for the whole order form
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__missing_product_features %}
+Product features Deel misses, which led to loss of an opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__missing_product_features_detail %}
+Free text information of what product features misses led to loss of an opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__global_payroll_account_owner_id %}
+Identifier of the Global Payroll AE for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_closed_lost_reason_category %}
+Reason Category based on AI Notes from Gong call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_closed_lost_summary %}
+Closed lost summary based on AI Notes from Gong call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_competitor %}
+Competitor based on AI Notes from Gong call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_pricing_specifics %}
+Pricing specifics
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_prospects_pain_points %}
+Prospect pain points based on AI Notes from Gong call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__ai_notes_existing_systems %}
+Customer's existing systems based on AI Notes from Gong call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__payspace_sale_type %}
+Type of sale classified by PaySpace
+{% enddocs %}

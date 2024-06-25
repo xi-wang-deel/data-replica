@@ -3,13 +3,11 @@ version: 2
 models:
   - name: int_organization_contracts_daily
     description: |
-      Data Owner: Analytics Engineering Team
-
-      Slack Channel ID: C0514AZSN9Z
+      Data Owner: Data Platform Team
 
       DEV Owner: None
 
-      This model aggregates a daily log of Organization level active contract metrics at the granularity of date / org id
+      This model is intended to aggegate Contract activity at the day, organization, business unit, and product code granularity.
 
     columns:
       - name: unique_key
@@ -35,17 +33,21 @@ models:
         description: |
           {{ doc("business_unit_contract_mapping__business_unit") }}
 
-      - name: contracts_active
+      - name: primary_product_code
         description: |
-          {{ doc("int_organization_contracts_daily__contracts_active") }}
+          {{ doc("business_unit_contract_mapping__primary_product_code") }}                    
 
-      - name: contracts_new
+      - name: contracts_active_daily
         description: |
-          {{ doc("int_organization_contracts_daily__contracts_new") }}
+          {{ doc("int_organization_contracts_daily__contracts_active_daily") }}
 
-      - name: addons_active
+      - name: contracts_new_daily
         description: |
-          {{ doc("int_organization_contracts_daily__addons_active") }}
+          {{ doc("int_organization_contracts_daily__contracts_new_daily") }}
+
+      - name: contract_addons_active_daily
+        description: |
+          {{ doc("int_organization_contracts_daily__contract_addons_active_daily") }}
 
       - name: terminations_executed
         description: |

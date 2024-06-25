@@ -133,4 +133,4 @@ models:
 
       - name: is_employee_agreement_countersign_enabled
         description: |
-          {{ doc("deel_public_eor__is_employee_agreement_countersign_enabled") }}
+          {{ doc("stg_deel_public_eor__eors__is_employee_agreement_countersign_enabled") }}

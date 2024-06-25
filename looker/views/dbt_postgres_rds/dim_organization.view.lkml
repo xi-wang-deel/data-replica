@@ -1277,6 +1277,32 @@ view: dim_organization {
     sql: CAST(${TABLE}."LAST_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_prepaid_invoice_payment {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_PREPAID_INVOICE_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: last_prepaid_invoice_payment {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_PREPAID_INVOICE_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: last_saas_revenue {
     type: time
     timeframes: [

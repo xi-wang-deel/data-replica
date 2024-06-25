@@ -31,7 +31,9 @@ select
     prospects.lead_id,
     prospects.hubspot_id,
     opportunities.opportunity_id,
+    prospects.account_id,
     prospects.heap_id,
+    prospects.prospect_owner_id,
     prospects.amplitude_device_id,
     prospects.amplitude_session_id,
     prospects.salesforce_campaign_id,
@@ -93,7 +95,10 @@ select
     opportunities.opportunity_created_at,
     opportunities.qualified_meeting_date,
     opportunities.sales_qualified_date,
-    opportunities.opportunity_close_date
+    opportunities.opportunity_close_date,
+
+    -- Booleans
+    prospects.is_demandbase_abm_account
 
 from
     prospects

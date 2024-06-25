@@ -3,7 +3,7 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.airflow_utils import exe_cmd
-from deel_custom_packages.utils.slack_utils import slack_alert, slack_dbt_error
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from airflow.exceptions import AirflowException
@@ -24,7 +24,7 @@ default_args = {
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime(2023, 9, 1),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 0,
     "retry_delay": timedelta(minutes=1),
     "sla": timedelta(minutes=120),
@@ -94,7 +94,7 @@ with DAG(
                 "s3_path": configs["s3_path"],
                 "is_delta": configs["is_delta"],
             },
-            on_failure_callback=slack_dbt_error,
+            on_failure_callback=slack.dbt_error,
         )
 
         unload_to_s3 = SnowflakeOperator(

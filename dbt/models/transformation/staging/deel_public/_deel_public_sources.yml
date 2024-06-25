@@ -50,6 +50,7 @@ sources:
       - name: eor_time_offs
       - name: employee_document_data
       - name: employee_onboarding_steps
+      - name: employee_onboarding_steps_statuses
       - name: employee_tax_documents
       - name: employee_tax_document_approvals
       - name: employee_tax_document_packages
@@ -116,6 +117,7 @@ sources:
       - name: shield_approvals
       - name: shieldagreementdata
       - name: shieldagreementdatumcontractconnections
+      - name: spreadsheet_import_jobs
       - name: spreadsheet_import_rows
       - name: supporting_document_templates
       - name: supporting_legal_documents
@@ -126,6 +128,7 @@ sources:
       - name: teams
       - name: teamprofiles
       - name: termination_reasons
+      - name: termination_impacts
       - name: transaction
       - name: users
       - name: withdrawal
@@ -295,6 +298,13 @@ sources:
       - name: async_tasks
       - name: legal_entity_document_unsolicited_submissions
       - name: sale_exception_requests
+      - name: hris_org_structures
+      - name: hris_positions
+      - name: hris_teams
+      - name: organization_main_pocs
+      - name: ready_reports_templates
+      - name: hris_assignments
+      - name: pricing_ic_contract
 
 
 

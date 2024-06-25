@@ -59,7 +59,7 @@ models:
 
       - name: desired_end_date
         description: |
-          {{ doc("stg_deel_eor_experience__termination_flows_desired_end_date") }}
+          {{ doc("stg_deel_eor_experience__termination_flows__desired_end_date") }}
 
       - name: completion_date
         description: |

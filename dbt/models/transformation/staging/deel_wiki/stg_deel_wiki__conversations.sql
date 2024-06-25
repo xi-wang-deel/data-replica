@@ -36,7 +36,7 @@ with final as (
             when lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user') then 'deel_internal'
             when
                 lower(user_type) = 'deel_user'
-                and profile_type_filled in ('employee', 'direct_employee', 'peo_employee') then 'worker'
+                and profile_type_filled in ('employee', 'direct_employee', 'peo_employee', 'contractor') then 'worker'
             else 'unknown'
         end as user_category,
 
@@ -53,6 +53,7 @@ with final as (
             when profile_type_filled = 'direct_employee' then 'gp'
             when profile_type_filled = 'employee' then 'eor'
             when profile_type_filled = 'peo_employee' then 'peo_employee'
+            when profile_type_filled = 'contractor' then 'ic'
             else 'unknown'
         end as worker_type,
 

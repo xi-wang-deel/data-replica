@@ -92,34 +92,6 @@ dimension: cash_burn_sub_type {
   description: ""
 }
 
-dimension: cash_burn_type_in {
-  type: string
-  hidden: yes
-  sql: ${TABLE}.cash_burn_type_in ;;
-  description: ""
-}
-
-dimension: cash_burn_sub_type_in {
-  type: string
-  hidden: yes
-  sql: ${TABLE}.cash_burn_sub_type_in ;;
-  description: ""
-}
-
-dimension: cash_burn_type_out {
-  type: string
-  hidden: yes
-  sql: ${TABLE}.cash_burn_type_out ;;
-  description: ""
-}
-
-dimension: cash_burn_sub_type_out {
-  type: string
-  hidden: yes
-  sql: ${TABLE}.cash_burn_sub_type_out ;;
-  description: ""
-}
-
 dimension: tms_usd_amount {
   type: number
   group_label: " USD"

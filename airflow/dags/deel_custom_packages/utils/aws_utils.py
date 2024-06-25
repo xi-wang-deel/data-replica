@@ -1,25 +1,20 @@
 import os
 import json
 import datetime
-import logging
 import gzip as gz
 import shutil
 
 from airflow.models import Variable
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
+from deel_custom_packages.utils.airflow_utils import log
 from dotenv import load_dotenv
 
 load_dotenv()
 
-logging.basicConfig(
-    level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
-)
-log = logging.getLogger(__name__)
-
 
 def aws_secret(secret_id: str) -> str:
-    """Returns a secret string from AWS"""
+    """Please use `Secrets.get_secret()` method from this file instead"""
     if Variable.get("is_prod", "false") != "true":
         return os.getenv(secret_id)
 
@@ -39,6 +34,84 @@ def aws_secret(secret_id: str) -> str:
 
     secrets = json.loads(secret_response["SecretString"])
     return secrets[secret_id]
+
+
+class Secrets:
+    """
+    Operations on AWS secrets
+    """
+    secret_name = "data/prod/doppler"
+
+    @classmethod
+    def _get_secret_name(cls) -> str:
+        """
+        get the secrets name
+        """
+        return cls.secret_name
+
+    @classmethod
+    def set_secret_name(cls, secret_name: str):
+        """
+        set the secrets name to work with
+        """
+        cls.secret_name = secret_name
+
+    @staticmethod
+    def _create_client():
+        """
+        creates am AWS secret manager client
+        """
+        hook = None
+        client = None
+        if Variable.get("is_old_airflow", "false") != "true":
+            hook = AwsBaseHook(client_type="secretsmanager", region_name="eu-west-1")
+            client = hook.get_client_type()
+        else:
+            hook = AwsBaseHook(client_type="secretsmanager")
+            client = hook.get_client_type("secretsmanager", region_name="eu-west-1")
+
+        return client
+
+    @staticmethod
+    def __get_all_secrets() -> dict:
+        """
+        Gets all secrets stored in our AWS secret manager
+        """
+        client = Secrets._create_client()
+        secret_response = client.get_secret_value(SecretId=Secrets._get_secret_name())
+
+        if "SecretString" not in secret_response:
+            raise Exception(f"Oops.. SecretString not found!\nResponse: {secret_response}")
+
+        secrets = json.loads(secret_response["SecretString"])
+        return secrets
+
+    @staticmethod
+    def get_secret(secret_id: str) -> str:
+        """
+        Gets the secret value using the secret ID/key
+        """
+        if Variable.get("is_prod", "false") != "true":
+            return os.getenv(secret_id)
+        secrets = Secrets.__get_all_secrets()
+        secret = secrets[secret_id]
+
+        return secret
+
+    @staticmethod
+    def create_or_update_secret(secret_id: str, new_value):
+        """
+        creates a new secret with the secret_id as they key and new_value. If key already exists overwrites with the
+        new value. Returns the new value for the secret.
+        """
+        client = Secrets._create_client()
+        secrets = Secrets.__get_all_secrets()
+        secrets[secret_id] = json.dumps(new_value)
+        client.update_secret(
+            SecretId=Secrets._get_secret_name(),
+            SecretString=json.dumps(secrets)
+        )
+        return Secrets.get_secret(secret_id=secret_id)
 
 
 class S3Interface(S3Hook):
@@ -195,6 +268,43 @@ def log_output(output, log_level="info"):
     """
     for log_line in output.split("\n"):
         if log_level == "info":
-            logging.info(log_line)
+            log.info(log_line)
         elif log_level == "warning":
-            logging.warning(log_line)
+            log.warning(log_line)
+
+
+def download_file_from_s3(s3_path: str, local_path: str, file_name: str):
+    """
+    Downloads a file from S3 to the local file system. Checks that the file is already in S3 first, then deletes it
+    in the target path before downloading it.
+
+    Args:
+        s3_path: The path to the folder containing the file. For example, the path for the S3 file
+            s3://deel-data/airflow/dags/dbt/target/manifest.json is airflow/dags/dbt/target/
+        local_path: The target folder path. This must be in existence.
+        file_name: the file to be downloaded.
+    """
+    s3 = S3Interface()
+    local_file = local_path + file_name
+    s3_key = s3_path + file_name
+    s3_file_exists = s3.check_for_key(bucket_name=s3.bucket_name, key=s3_key)
+    file_metadata = s3.head_object(bucket_name=s3.bucket_name, key=s3_key)
+    if s3_file_exists:
+        log.info(
+            f"""
+            Found the file {file_name} in the {s3_path} path.
+            Version ID of the file: {file_metadata.get("VersionId")}
+            """
+        )
+        if os.path.exists(local_file):
+            log.info(f"file {local_file} already exists, removing it first...")
+            os.remove(local_file)
+            s3.download_file(
+                bucket_name=s3.bucket_name,
+                key=s3_key,
+                local_path=local_path,
+                preserve_file_name=True,
+                use_autogenerated_subdir=False,
+            )
+    else:
+        log.info(f"The file {file_name} was not found in the {s3_path} path.")

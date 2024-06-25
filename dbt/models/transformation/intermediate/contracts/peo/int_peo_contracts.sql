@@ -9,7 +9,23 @@
   )
 }}
 
-with base_contracts as (
+with
+
+peo_clients as (
+
+    select
+        c.id,
+        c.client_name,
+        c.activated_at,
+        c.deactivated_at,
+        c.is_active,
+        c.deel_entity_id
+    from {{ ref('stg_deel_peo__peo_clients') }} as c
+    qualify row_number() over (partition by c.deel_entity_id order by c.updated_at desc) = 1
+
+),
+
+base_contracts as (
     select
         peo_contracts.id as peo_contract_id,
         peo_contracts.deel_contract_id,
@@ -54,6 +70,7 @@ with base_contracts as (
         peo_contracts.activated_at,
         peo_contracts.deactivated_at,
         peo_contracts.is_active,
+        peo_contracts.prism_active_date,
         contract.country,
         contract.state,
         contract.contractor_profile_id as peo_employee_profile_id,
@@ -72,7 +89,9 @@ with base_contracts as (
         peo_clients.client_name,
         peo_clients.activated_at as client_activated_at,
         peo_clients.deactivated_at as client_deactivated_at,
-        peo_clients.is_active as is_client_active
+        peo_clients.is_active as is_client_active,
+
+        le.created_at as client_legal_entity_created_at
 
     from
         {{ ref('stg_deel_peo__peo_contracts') }} as peo_contracts
@@ -82,8 +101,10 @@ with base_contracts as (
             on contract.contractor_profile_id = emp_profile.profile_id
         left join {{ ref('base_team') }} as b_team
             on contract.team_id = b_team.team_id
-        left join {{ ref('stg_deel_peo__peo_clients') }} as peo_clients
-            on peo_clients.deel_entity_id = contract.client_legal_entity_id
+        left join peo_clients
+            on contract.client_legal_entity_id = peo_clients.deel_entity_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on peo_clients.deel_entity_id = le.legal_entity_id
 ),
 
 peo_employees as (
@@ -286,6 +307,38 @@ org_first_peo_contract_activity as (
     group by 1
 ),
 
+status_timestamps as (
+    select
+        contract_id,
+        min(case when status = 'onboarding' then status_updated_at end) as status_onboarding_at,
+        min(case when status = 'in_progress' then status_updated_at end) as status_in_progress_at,
+        min(case when status = 'waiting_for_employee_sign' then status_updated_at end) as status_waiting_for_employee_sign_at,
+        min(case when status = 'onboarded' then status_updated_at end) as status_onboarded_at,
+        min(case when status = 'under_review' then status_updated_at end) as status_under_review_at,
+        min(case when status = 'user_cancelled' then status_updated_at end) as status_user_cancelled_at,
+        min(case when status = 'waiting_for_contractor_sign' then status_updated_at end) as status_waiting_for_contractor_sign_at,
+        min(case when status = 'completed' then status_updated_at end) as status_completed_at
+    from {{ ref('int_contract_statuses_history') }}
+    group by 1
+),
+
+sf_opportunities as (
+
+    select
+        a.organization_id,
+        o.opportunity_close_date
+    from {{ ref('stg_salesforce_deel__accounts') }} as a
+        left join {{ ref('int_salesforce_opportunities') }} as o
+            on a.account_id = o.account_id
+    where
+        o.opportunity_type = 'New Business'
+        and o.is_won
+        and o.product_code_list like '%PEO%'
+    -- Should already be unique, but add a qualify statement to enforce uniqueness
+    qualify row_number() over (partition by a.organization_id order by o.opportunity_close_date) = 1
+
+),
+
 final as (
     select
 
@@ -408,6 +461,7 @@ final as (
         base_contracts.orig_hire_date,
         base_contracts.last_hire_date,
         base_contracts.i9_alien_registration_expiration_date,
+        base_contracts.prism_active_date,
 
         -- Timestamps
         base_contracts.created_at,
@@ -417,6 +471,7 @@ final as (
         base_contracts.deactivated_at,
         base_contracts.client_activated_at,
         base_contracts.client_deactivated_at,
+        base_contracts.client_legal_entity_created_at,
         i9sec1.i9_section_1_approved_at,
         i9sec1.i9_section_1_rejected_at,
         ah.address_updated_at,
@@ -427,7 +482,19 @@ final as (
 
         i9sec2.i9section2_updated_at,
 
-        compliance_documents_agg.timestamp_all_mandatory_compliance_documents_submitted
+        compliance_documents_agg.timestamp_all_mandatory_compliance_documents_submitted,
+
+        st.status_onboarding_at,
+        st.status_in_progress_at,
+        st.status_waiting_for_employee_sign_at,
+        st.status_onboarded_at,
+        st.status_under_review_at,
+        st.status_user_cancelled_at,
+        st.status_waiting_for_contractor_sign_at,
+        st.status_completed_at,
+
+        sfo.opportunity_close_date as client_salesforce_opportunity_close_date
+
 
     -- Semi-structured data
 
@@ -460,6 +527,10 @@ final as (
             on base_contracts.deel_contract_id = ah.deel_contract_id
         left join org_first_peo_contract_activity as first_act
             on base_contracts.organization_id = first_act.organization_id
+        left join status_timestamps as st
+            on base_contracts.deel_contract_id = st.contract_id
+        left join sf_opportunities as sfo
+            on base_contracts.organization_id = sfo.organization_id
 )
 
 select *

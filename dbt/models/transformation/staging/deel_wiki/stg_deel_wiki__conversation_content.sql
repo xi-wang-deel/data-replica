@@ -4,28 +4,28 @@
   config(
     materialized = 'view',
     schema = 'deel_wiki',
-    tags = ['daily']
+    tags = ['bi_daily']
   )
 }}
 
 with final as (
-    select
 
+    select
         -- IDs
         id::varchar as conversation_content_id,
         conversation_id::varchar as conversation_id,
 
         -- Strings
-        feedback,
-        question,
-        answer,
-        feedback_type,
+        trim(question) as question,
+        trim(answer) as answer,
+        trim(feedback) as feedback,
+        feedback_type,  /* currently null */
         feedback_group,
-        resolution,
+        {{ nullify('resolution') }} as resolution,
         status,
         answer_type,
-        gpt_type,
-        ai_type,
+        {{ nullify('gpt_type') }} as gpt_type,
+        {{ nullify('ai_type') }} as ai_type,
 
         -- Numerics
         score as feedback_score,
@@ -50,10 +50,14 @@ with final as (
         timestampadd(millisecond, feedback_total_response_time, feedback_opened_at) as feedback_review_resolved_at,
         timestampadd(millisecond, feedback_close_time, feedback_opened_at) as feedback_review_closed_at,
         created_at::timestamp as created_at,
-        slack_message_ts::timestamp as slack_message_sent_at
+        slack_message_ts::timestamp as slack_message_sent_at,
+
+        -- Semi-structured data
+        pages
 
     from {{ source('wiki_deel', 'conversation_content') }}
     where not _fivetran_deleted
+
 )
 
 select *

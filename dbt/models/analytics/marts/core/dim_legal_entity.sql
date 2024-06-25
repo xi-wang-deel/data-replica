@@ -13,7 +13,7 @@ with gp_integrations as (
         pay_groups_mapping.value:legalEntityId as legal_entity_id,
         hi.settings['onboardingGPPlugin']['isEnabled']::boolean as is_gp_plugin_enabled,
         min(iff(is_gp_plugin_enabled = true, hi.created_at, null)) over (partition by legal_entity_id) as gp_plugin_enabled_at
-    from {{ ref('int_hr_integrations') }} as hi,
+    from {{ ref('stg_deel_hr__integrations') }} as hi,
         table(flatten(input => parse_json(hi.settings['onboardingGPPlugin']['payGroupsMapping']), outer => true)) as pay_groups_mapping
     where legal_entity_id is not null
     qualify row_number() over (partition by legal_entity_id order by hi.created_at desc) = 1

@@ -1,4 +1,5 @@
 include: "/looker/views/dbt_deel_peo/base/peo_contracts.view.lkml"
+
 view: +peo_contracts {
 
 ##################
@@ -140,6 +141,13 @@ view: +peo_contracts {
     If start date of PEO contract is within 10 calendar days from now, then it is at risk."
   }
 
+  dimension: product_code_list {
+    type: string
+    hidden: yes
+    sql: ${salesforce_opportunities.product_code_list} ;;
+    description: "Product code list"
+  }
+
 #}
 
 #################
@@ -163,6 +171,66 @@ view: +peo_contracts {
     sql: ${organization_id} ;;
     drill_fields: [detail*]
     description: "Count PEO clients"
+  }
+
+  measure: median_days_onboarded_to_first_contract {
+    type: median
+    group_label: "Onboarding metrics"
+    label: "Median days from client onboarding to first PEO contract"
+    sql: datediff('day',${salesforce_opportunities.min_onboarding_date},${org_first_peo_contract_created_at_date}) ;;
+    filters: [product_code_list: "%PEO%"]
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average days from client onboarding to first PEO contract"
+  }
+
+  measure: avg_days_onboarded_to_first_contract {
+    type: average
+    group_label: "Onboarding metrics"
+    label: "Avg days from client onboarding to first PEO contract"
+    sql: datediff('day',${salesforce_opportunities.min_onboarding_date},${org_first_peo_contract_created_at_date}) ;;
+    filters: [product_code_list: "%PEO%"]
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average days from client onboarding to first PEO contract"
+  }
+
+  measure: median_days_opportunity_closed_to_peo_enabled {
+    type: median
+    group_label: "Onboarding metrics"
+    sql: datediff("day",${client_salesforce_opportunity_close_date},${dim_organization.deel_peo_last_enabled_date}) ;;
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Median days from opportunity closed to PEO enabled"
+  }
+
+  measure: avg_days_opportunity_closed_to_peo_enabled {
+    type: average
+    group_label: "Onboarding metrics"
+    sql: datediff("day",${client_salesforce_opportunity_close_date},${dim_organization.deel_peo_last_enabled_date}) ;;
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average days from opportunity closed to PEO enabled"
+  }
+
+  measure: median_days_peo_enabled_to_first_peo_contract {
+    type: median
+    group_label: "Onboarding metrics"
+    sql: datediff("day",${dim_organization.deel_peo_last_enabled_date},${created_date}) ;;
+    filters: [is_org_first_peo_contract_created: "yes"]
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Median days from PEO enabled to first PEO Contract created"
+  }
+
+  measure: avg_days_peo_enabled_to_first_peo_contract {
+    type: average
+    group_label: "Onboarding metrics"
+    sql: datediff("day",${dim_organization.deel_peo_last_enabled_date},${created_date}) ;;
+    filters: [is_org_first_peo_contract_created: "yes"]
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average days from PEO enabled to first PEO Contract created"
   }
 
 #}

@@ -79,32 +79,8 @@ contracts_input as (
             and fact_contracts.status in ('in_progress', 'processing_payment')
         ) as noneor_contracts_count,
         count_if(fact_contracts.contract_type = 'eor') as total_eor_contracts_ever,
-        count_if(fact_contracts.has_work_visa = true) as total_contracts_ever_w_work_visa,
+        count_if(fact_contracts.eor_has_work_visa = true) as total_contracts_ever_w_work_visa,
         count_if(fact_contracts.has_background_check = true) as total_contracts_ever_w_bgc,
-        min(case
-            when
-            --If a contract is EOR with the deposit paid and also first payment, get the minimum date between them
-                fact_contracts.contract_type = 'eor'
-                and fact_eor_contracts.first_deposit_paid_at is not null
-                and fact_contracts.first_payment_at is not null
-                then least(fact_contracts.first_payment_at, fact_eor_contracts.first_deposit_paid_at)
-            when
-            --If any of those payments above is not made, consider the deposit paid or the sow effective date
-                fact_contracts.contract_type = 'eor'
-                and (fact_eor_contracts.first_deposit_paid_at is not null or fact_contracts.first_payment_at is not null)
-                then coalesce(fact_eor_contracts.first_deposit_paid_at, fact_eor_contracts.sow_effective_date)
-            when
-            --If both first payment and deposit are not paid but the contract is signed, consider the sow effective date
-                fact_contracts.contract_type = 'eor'
-                and fact_eor_contracts.first_deposit_paid_at is null
-                and fact_contracts.first_payment_at is null
-                and fact_contracts.contractor_signed_at is not null
-                and fact_contracts.client_signed_at is not null
-                then fact_eor_contracts.sow_effective_date
-            when fact_contracts.contract_type != 'eor' then fact_contracts.first_payment_at
-            --If a contract is not EOR, just consider the first payment of a contract.
-            --The minimum date will be the credit window start for a given company
-        end)::date as crediting_window_start_date,
         min(fact_contracts.first_revenue_date) as first_revenue_date,
         count(*) as total_contracts_ever
     from
@@ -131,11 +107,12 @@ active_contract_stats as (
         count(distinct iff(aca.contract_type_group = 'hris', aca.contract_oid, null)) as count_hris_contracts_active,
         count(distinct iff(aca.contract_type_group = 'gp', aca.contract_oid, null)) as count_gp_contracts_active,
         count(distinct iff(aca.contract_type_group = 'peo', aca.contract_oid, null)) as count_peo_contracts_active,
-        count(distinct iff(fc.has_work_visa = true, aca.contract_oid, null)) as count_total_contracts_active_w_work_visa,
+        count(distinct iff(fc.eor_has_work_visa = true, aca.contract_oid, null)) as count_total_contracts_active_w_work_visa,
         count(distinct iff(fc.is_premium = true, aca.contract_oid, null)) as count_total_contracts_active_w_premium,
         count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility,
         count(distinct iff(tt.contract_type = 'EOR' and tt.is_hourly, aca.contract_oid, null))
-            as count_hourly_eor_contracts_active
+            as count_hourly_eor_contracts_active,
+        count(distinct iff(aca.is_usp_embedded_contract = true, aca.contract_oid, null)) as count_usp_contracts_active
     from
         {{ ref('int_all_contracts_activity') }} as aca
         inner join {{ ref('int_contracts') }} as fc
@@ -178,8 +155,8 @@ count_country_eor_by_org as (
 organization_onboarding as (
     select
         organization_id,
-        onboarding_completed_datetime as onboarding_check_list_completed_at
-    from {{ ref('fact_signup_and_onboarding_organizations') }}
+        onboarding_completed_at::timestamp_ntz as onboarding_check_list_completed_at
+    from {{ ref('dim_signup_and_onboarding_organizations') }}
 ),
 
 --------- Integration CTEs ---------------
@@ -259,7 +236,6 @@ final as (
         base_organization.csm_id,
         base_organization.sf_onboarding_manager_id, -- OBM field CS
         base_organization.sf_main_poc_id,
-        base_organization.poc_profile_id,
         base_organization.organization_payment_terms_id,
 
         -- Strings
@@ -295,6 +271,7 @@ final as (
         base_organization.poc_last_name,
         base_organization.poc_email,
         base_organization.poc_phone_number,
+        base_organization.poc_profile_id,
         base_organization.credit_control_email,
         base_organization.cs_customer_tier,
         base_organization.main_poc_territory,
@@ -344,6 +321,7 @@ final as (
         active_contract_stats.count_total_contracts_active_w_premium,
         active_contract_stats.count_eor_contracts_active_with_mobility,
         active_contract_stats.count_hourly_eor_contracts_active,
+        active_contract_stats.count_usp_contracts_active,
 
         -- Contract Stats
         contracts_input.eor_contracts_count,
@@ -467,7 +445,7 @@ final as (
         base_organization.last_payment_date,
         base_organization.first_prepaid_invoice_payment_date,
         base_organization.last_prepaid_invoice_payment_date,
-        contracts_input.crediting_window_start_date,
+        base_organization.crediting_window_start_date,
         contracts_input.first_revenue_date,
         org_ic_discount_end_dates.max_discount_ic_end_at,
         connected_integrations.min_integration_date,

@@ -1,4 +1,4 @@
---int_all_contracts_activity
+-- int_all_contracts_activity
 
 {{ config(
     materialized = 'table',
@@ -19,18 +19,33 @@ with date_base as (
     where date <= current_date()
 ),
 
+employment_terms as (
+    select
+        contract_id,
+        job_title,
+        compensation_rate,
+        annualized_compensation_estimated,
+        compensation_rate_usd,
+        annualized_compensation_estimated_usd,
+        effective_from,
+        effective_to
+    from {{ ref('int_employment_terms_scd') }}
+    where organization_id = 3536
+),
+
 
 contract_activation_details as (
     select
-        ad.contract_oid,
-        ad.contract_id,
+        c.contract_oid,
+        c.contract_id,
         c.client_profile_id,
         c.client_legal_entity_id,
         c.worker_profile_id as contractor_profile_id,
         c.organization_id,
         c.business_unit,
-        ad.contract_type_main,
-        ad.contract_type_group,
+        c.primary_product_code,
+        c.contract_type_main,
+        c.contract_type_group,
         c.is_shielded,
         c.is_termination_addressable,
         c.is_usp_embedded_contract,
@@ -44,13 +59,14 @@ contract_activation_details as (
         c.end_date,
         date(least_ignore_nulls(c.created_at, ad.activated_at)) as custom_start_date,
         date(greatest_ignore_nulls(c.termination_end_date, coalesce(ad.deactivated_at, current_date()))) as custom_end_date
-    from {{ ref('int_all_contracts_activation_dates') }} as ad
-        left join {{ ref('int_contracts') }} as c
-            on ad.contract_oid = c.contract_oid
+    from {{ ref('int_contracts') }} as c
+        left join {{ ref('int_all_contracts_activation_dates') }} as ad
+            on c.contract_oid = ad.contract_oid
         left join {{ ref('base_eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
         left join {{ ref('stg_deel_public_eor__eors') }} as eor
             on ec.eor_id = eor.eor_id
+    where c.contract_type_main is not null
 ),
 
 final as (
@@ -77,14 +93,30 @@ final as (
         d.date = c.end_date as is_last_day_of_work,
         d.date = c.termination_end_date as is_terminated,
         d.date = c.termination_end_date and c.is_termination_addressable = true as is_termination_addressable,
+        coalesce(
+            c.contract_type_main = 'ic' and d.date > dateadd(month, 4, cp.last_payment_at) and not cp.is_parent_invoice,
+            false
+        ) as is_abandoned_ic_contract,
         c.business_unit,
+        c.primary_product_code,
         c.contract_type_main,
         c.contract_type_group,
+        emp_terms.job_title,
+        emp_terms.compensation_rate,
+        emp_terms.annualized_compensation_estimated,
+        emp_terms.compensation_rate_usd,
+        emp_terms.annualized_compensation_estimated_usd,
         c.activated_at,
         c.deactivated_at
     from date_base as d
         inner join contract_activation_details as c
             on d.date between date(c.custom_start_date) and date(c.custom_end_date)
+        left join employment_terms as emp_terms
+            on
+                c.contract_id = emp_terms.contract_id
+                and d.date between date(emp_terms.effective_from) and date(emp_terms.effective_to)
+        left join {{ ref('int_contract_payment_aggregates') }} as cp
+            on c.contract_id = cp.contract_id
     where d.date <= current_date
 )
 

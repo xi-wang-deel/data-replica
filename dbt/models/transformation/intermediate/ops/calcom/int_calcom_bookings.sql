@@ -1,0 +1,77 @@
+-- int_calcom_bookings.sql
+
+{{ config(
+    materialized = 'table',
+    schema = 'calcom',
+    tags = ['daily'],
+) }}
+
+with bookings as (
+    select *
+    from {{ ref('stg_api_calcom_deel__bookings') }}
+),
+
+responses as ( --Aggregates in a list all the booking attendees
+    select
+        b.booking_id,
+        array_to_string(
+            array_compact(array_agg(case when r.value:email::string != '' then r.value:email::string end)),
+            ', '
+        ) as attendees_email_list,
+        array_to_string(
+            array_compact(array_agg(case when r.value:name::string != '' then r.value:name::string end)),
+            ', '
+        ) as attendees_name_list
+    from bookings as b,
+        lateral flatten(attendees) as r
+    group by 1
+),
+
+final as (
+    select
+
+        -- IDs
+        b.booking_id,
+        b.event_type_id,
+        b.user_id,
+        try_to_number(split_part(b.title, '- #', 2)) as zendesk_ticket_id,
+
+        -- Strings
+        b.title,
+        b.additional_notes,
+        b.status,
+        b.booking_host_email,
+        b.booking_host_name,
+        case
+            when b.location = 'integrations:google:meet' then 'Google Meet'
+            when b.location = 'integrations:daily' then 'Cal Video'
+            when b.location = 'link' then 'Link'
+            when b.location = 'integrations:zoom' then 'Zoom'
+            when b.location = 'phone' then 'Phone'
+            when b.location = 'conferencing' then 'Conferencing'
+            when b.location = '""' then null
+        end as location,
+        b.location_details,
+        r.attendees_email_list,
+        r.attendees_name_list,
+
+        -- Numerics
+        timestampdiff(second, b.started_at, b.ended_at) as duration_in_seconds,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        b.started_at,
+        b.ended_at
+
+        -- Semi-structured data
+
+    from bookings as b
+        left join responses as r
+            on b.booking_id = r.booking_id
+)
+
+select *
+from final

@@ -12,7 +12,7 @@
 
 with g2n_item as (
     select *
-    from {{ ref('stg_deel_public__g2n_report_items') }}
+    from {{ ref('int_g2n_report_items_flattened') }}
     where deleted_at is null
 ),
 
@@ -35,7 +35,7 @@ final as (
         g2n_item.paid_through_deel,
         g2n_item.not_paid_through_deel,
         g2n_item.total_severance_pay,
-        g2n_item.eor_ops_current_paycycle_base_salary,
+        g2n_item.eor_ops_current_pay_cycle_base_salary,
         g2n_item.eor_ops_severance_payout,
         g2n_item.eor_ops_net_salary,
         g2n_item.eor_ops_vacation_accrual_payout,

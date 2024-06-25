@@ -1,0 +1,10 @@
+business_unit,contract_type_main,contract_type,primary_product_code
+incubation,cmod,contractor_outside_deel,dhr
+eor,eor,eor,eor
+payroll,gp,global_payroll,gp
+hris_people_software,hris,hris_direct_employee,dhr
+contractor,ic,ongoing_time_based,ic
+contractor,ic,pay_as_you_go_time_based,ic
+contractor,ic,payg_milestones,ic
+contractor,ic,payg_tasks,ic
+incubation,peo,peo,peo

@@ -99,7 +99,8 @@ explore: fact_activation_revenue_contributors {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_activation_revenue_contributors.contract_id} = ${fact_contracts.contract_id} ;;
-    fields: [fact_contracts.contract_type,
+    fields: [fact_contracts.contract_type, fact_contracts.contract_type_main,
+      fact_contracts.contract_type_group, fact_contracts.msa_type,
       fact_contracts.created_at_date, fact_contracts.created_at_month,
       fact_contracts.effective_date_date, fact_contracts.effective_date_month,
       fact_contracts.completed_at_date, fact_contracts.completed_at_month]
@@ -125,7 +126,8 @@ explore: fact_activation_payable_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_activation_payable_contracts.contract_id} = ${fact_contracts.contract_id} ;;
-    fields: [fact_contracts.contract_type,
+    fields: [fact_contracts.contract_type, fact_contracts.contract_type_main,
+      fact_contracts.contract_type_group, fact_contracts.msa_type,
       fact_contracts.created_at_date, fact_contracts.created_at_month,
       fact_contracts.effective_date_date, fact_contracts.effective_date_month,
       fact_contracts.completed_at_date, fact_contracts.completed_at_month]

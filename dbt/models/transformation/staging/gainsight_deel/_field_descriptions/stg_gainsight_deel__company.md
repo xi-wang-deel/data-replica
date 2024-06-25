@@ -1,0 +1,51 @@
+
+# stg_gainsight_deel__company
+
+{% docs stg_gainsight_deel__company__gs_company_id %}
+Unique GSID of the Company, this Relationship is associated with
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__organization_id %}
+The Deel organization ID extracted from the GS company
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__sf_account_id %}
+Salesforce Account ID associated with the GS company
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__total_workforce %}
+Total number of employees associated with the GS company
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__gs_onboarding_stage %}
+Stage field from gainsight to denote whether an organization is in onboarding, or onboarding is complete. Note: differs 
+from stage_c in Salesforce
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__organization_name %}
+Name of the organization in GS
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__created_at %}
+Timestamp in which the organization was created
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__created_date %}
+Creation date for the organization
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__updated_at %}
+Timestamp that the company record was last updated
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company___fivetran_synced %}
+Timestamp that the organization record was last updated in fivetran
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__stakeholder_seniority_level_finance %}
+Seniority level (1-5) of client's finance stakeholder.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__stakeholder_seniority_level_hr %}
+Seniority level (1-5) of client's HR stakeholder.
+{% enddocs %}

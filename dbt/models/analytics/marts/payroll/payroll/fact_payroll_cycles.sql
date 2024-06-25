@@ -8,12 +8,7 @@
     tags = ['hourly'],
 ) }}
 
-with payroll_events as (
-    select *
-    from {{ ref('int_payroll_events') }}
-),
-
-calendar as (
+with calendar as (
     select *
     from {{ ref('int_payroll_calendar_steps_mapped') }}
 ),
@@ -70,17 +65,6 @@ scheduled_publish as (
         is_active,
         publishing_type
     from {{ ref('stg_deel_public__auto_publish_settings') }}
-),
-
-payroll_settings as (
-    select
-        payroll_legal_entity_id,
-        payroll_settings_id,
-        is_payroll_entity_setting_active,
-        created_at,
-        updated_at,
-        deactivated_at
-    from {{ ref('stg_deel_employment__payroll_settings') }}
 ),
 
 calendar_comparison as (
@@ -226,6 +210,49 @@ first_g2n_variance as (
     group by payroll_event_id
 ),
 
+/* CTEs to get list of prm and prm backup per country */
+prep_prms as (
+    select
+        country_code,
+        manager_type,
+        date_month,
+        listagg(distinct deel_work_email, ' | ') within group (order by deel_work_email) as list
+    from {{ ref('int_prm_cfm_countries') }}
+    where manager_type in ('prm', 'prm_backup')
+    group by country_code, manager_type, date_month
+),
+
+prms as (
+    select
+        country_code,
+        date_month,
+        max(case when manager_type = 'prm' then list end) as prm_list,
+        max(case when manager_type = 'prm_backup' then list end) as prm_backup_list
+    from prep_prms
+    group by country_code, date_month
+),
+/* End of CTEs to get list of prm and prm backup per country */
+
+zendesk_payroll_tickets as (
+    select
+        date_trunc(month, t.created_at) as month,
+        d.alpha_2 as country,
+        count_if(t.custom_domain = 'Payroll Payslips') as count_payslip_tickets,
+        count_if(t.custom_domain = 'Payroll Calculations') as count_payroll_calcs_tickets,
+        count_if(t.custom_domain = 'Payroll Invoices') as count_payroll_invoices_tickets,
+        count_if(t.custom_domain = 'Payroll Adjustments') as count_payroll_adjustments_tickets,
+        count_if(t.custom_domain = 'Payroll Payouts') as count_payroll_payouts_tickets,
+        count(*) as count_total_tickets
+    from
+        {{ ref('zendesk_support_deel__tickets') }} as t
+        left join {{ ref('countries') }} as d
+            on t.employee_country = d.zendesk_employee_country
+    where
+        t.domain_product_team_mapping in ('Payroll', 'Global Payroll')
+        and t.custom_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')
+    group by month, country
+),
+
 final as (
     select
         -- IDs
@@ -241,8 +268,9 @@ final as (
 
         -- Strings
         pe.payroll_cycle_reference,
-        pe.state as cycle_state,
-        pe.action_state as cycle_action_state,
+        pe.payroll_payment_method,
+        pe.cycle_state,
+        pe.cycle_action_state,
         pe.cycle_type,
         pe.experience_type,
         pe.payroll_event_type,
@@ -252,6 +280,9 @@ final as (
         calendar_comparison.payroll_approval_status,
         calendar_comparison.payslip_publishing_status,
         calendar_comparison.payment_receipt_status,
+        pe.payroll_legal_entity_country_code,
+        prms.prm_list,
+        prms.prm_backup_list,
 
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
@@ -277,6 +308,12 @@ final as (
         items.total_recurring_items,
         items.recurring_items_amount,
         pe.payroll_current_version,
+        zpt.count_total_tickets,
+        zpt.count_payslip_tickets,
+        zpt.count_payroll_calcs_tickets,
+        zpt.count_payroll_invoices_tickets,
+        zpt.count_payroll_adjustments_tickets,
+        zpt.count_payroll_payouts_tickets,
 
         -- Booleans
         pe.has_gl_generation_error, --flag with accurate information from 16th Feb, the date when the database in the backend was created
@@ -316,7 +353,7 @@ final as (
         iff(calendar_comparison.payroll_submission_status = 'overdue', true, false) as has_submission_milestone_overdue,
         iff(has_payroll_milestone_due_today = true or has_payment_milestone_due_today = true, true, false) as has_milestone_due_today,
         iff(has_payroll_milestone_overdue = true or has_payment_milestone_overdue = true, true, false) as has_milestone_overdue,
-        coalesce(date_trunc(day, ps.deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
+        coalesce(date_trunc(day, pe.payroll_setting_deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
 
         -- Dates
         pe.cycle_start_date,
@@ -340,6 +377,14 @@ final as (
         calendar.last_payroll_published_at,
         calendar.first_payroll_approved_at,
         calendar.last_payroll_approved_at,
+        calendar.first_payroll_mark_paid_at,
+        calendar.last_payroll_mark_paid_at,
+        calendar.first_payroll_mark_completed_at,
+        calendar.last_payroll_mark_completed_at,
+        calendar.first_payroll_reverted_at,
+        calendar.last_payroll_reverted_at,
+        calendar.first_payroll_rejected_at,
+        calendar.last_payroll_rejected_at,
         calendar.calendar_updated_at,
         calendar.first_payslip_published_at,
         coalesce(calendar.last_payslip_published_at, scheduled_publish.published_at) as last_payslip_published_at,
@@ -350,9 +395,9 @@ final as (
         g2n.g2n_updated_at,
         g2nv.first_g2n_variance_created_at,
         g2nv.first_g2n_variance_explained_at,
-        ps.deactivated_at as payroll_setting_deactivated_at
+        pe.payroll_setting_deactivated_at
 
-    from payroll_events as pe
+    from {{ ref('int_payroll_events') }} as pe
         left join calendar
             on pe.payroll_event_id = calendar.payroll_event_id
         left join calendar_comparison
@@ -369,11 +414,16 @@ final as (
             on pe.global_ledger_log_id = gll.global_ledger_log_id
         left join legal_entity as le
             on pe.payroll_legal_entity_id = le.legal_entity_id
-        left join payroll_settings as ps
-            on pe.payroll_settings_id = ps.payroll_settings_id
         left join first_g2n_variance as g2nv
             on pe.payroll_event_id = g2nv.payroll_event_id
-
+        left join prms
+            on
+                pe.payroll_legal_entity_country_code = prms.country_code
+                and date_trunc(month, pe.cycle_start_date) = prms.date_month
+        left join zendesk_payroll_tickets as zpt
+            on
+                date_trunc(month, pe.cycle_start_date) = zpt.month
+                and pe.payroll_legal_entity_country_code = zpt.country
 )
 
 select *

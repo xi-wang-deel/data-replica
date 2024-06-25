@@ -494,6 +494,7 @@ final as (
         i.total_tax,
         i.type,
         i.status,
+        i.reconciliation_status,
         i.shield_shielded_status,
         gp_one_off_invoice.reason as gp_one_off_invoice_reason,
         i.amount,
@@ -503,6 +504,7 @@ final as (
         iac.payment_amount_usd,
         i.payment_amount,
         i.actual_amount_paid,
+        i.reconciled_amount,
         iac.fx_exchange_fee_local_currency,
         iac.fx_exchange_fee_usd,
         i.currency,
@@ -587,17 +589,19 @@ final as (
         -- Contract Type for Invoice
         cs.contract_type_main,
         case
-            when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'contractors'
-            when cs.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp & us payroll'
-            when cs.contract_type in ('peo') then 'peo'
+            when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then cs.contract_type
+            when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then cs.contract_type
+            when cs.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
+            when cs.contract_type in ('peo') then cs.contract_type
             else 'others'
         end as invoice_contract_type,
         case
-            when cs_internal.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when cs_internal.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'contractors'
-            when cs_internal.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp & us payroll'
-            when cs_internal.contract_type in ('peo') then 'peo'
+            when cs_internal.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then cs_internal.contract_type
+            when
+                cs_internal.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
+                then cs_internal.contract_type
+            when cs_internal.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
+            when cs_internal.contract_type in ('peo') then cs.contract_type
             else 'others'
         end as internal_invoice_contract_type,
         case
@@ -914,6 +918,7 @@ select
     netx_type,
     initial_receivable_status,
     receivable_status,
+    reconciliation_status,
     saas_fees_contract_type,
 
     -- Numerics
@@ -923,6 +928,7 @@ select
     amount,
     payment_amount,
     actual_amount_paid,
+    reconciled_amount,
     exchange_fee,
     fee,
     deel_fee,

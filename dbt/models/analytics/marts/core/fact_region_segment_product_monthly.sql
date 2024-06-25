@@ -1,0 +1,201 @@
+-- fact_region_segment_product_monthly
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'core',
+    unique_key = 'unique_key',
+    tags = ['daily', 'core']
+  )
+}}
+
+with date_base as ( -- import month values for date spine
+    select distinct date_trunc(month, date) as date
+    from {{ ref('dim_date') }}
+    where date <= current_date()
+),
+
+region_segment_product_spine as (
+    select * from {{ ref('region_segment_product_values') }}
+),
+
+date_spine as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'rsps.region', 'rsps.sub_region', 'rsps.segment',
+            'rsps.business_unit', 'rsps.primary_product_code']) }} as unique_key,
+        d.date,
+        rsps.region,
+        rsps.sub_region,
+        rsps.segment,
+        rsps.business_unit,
+        rsps.primary_product_code
+    from
+        date_base as d,
+        region_segment_product_spine as rsps
+),
+
+-- Import CTEs
+region_gtm_monthly as (
+    select *
+    from {{ ref('int_gtm_region_product_monthly') }}
+),
+
+core_metrics_monthly as ( -- Creates monthly rollups for core metrics
+    select
+        date,
+        coalesce(region, 'no_region_attributed') as region,
+        coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
+        coalesce(segment, 'no_segment_attributed') as segment,
+        coalesce(business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        sum(contracts_active_monthly) as contracts_active_monthly,
+        sum(contracts_new_monthly) as contracts_new_monthly,
+        sum(contracts_revenue_contributing) as contracts_revenue_contributing,
+        sum(saas_revenue_usd) as saas_revenue_usd,
+        count(distinct case when is_organization_active_monthly = true then organization_id end) as active_organizations,
+        count(distinct case when is_organization_revenue_contributing = true then organization_id end) as rev_contributing_organizations
+    from {{ ref('fact_organization_monthly') }}
+    group by all
+),
+
+core_metrics_monthly_clean as ( -- this CTE coalesces the rollup dims and generates a unique key for core metrics
+    select
+        {{ dbt_utils.generate_surrogate_key(['date', 'region', 'sub_region', 'segment', 'business_unit',
+            'primary_product_code']) }} as unique_key,
+        *
+    from core_metrics_monthly
+),
+
+final as (
+    select
+        spine.unique_key,
+        spine.date as reporting_month,
+        coalesce(spine.region, 'no_region_attributed') as region,
+        coalesce(spine.sub_region, 'no_sub_region_attributed') as sub_region,
+        coalesce(spine.segment, 'no_segment_attributed') as segment,
+        coalesce(spine.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(spine.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        gtm.accounts_marketing_qualified,
+        gtm.accounts_sales_ready,
+        gtm.accounts_sales_working,
+
+        -- Opportunities Sales Qualified
+        gtm.opportunities_sales_qualified,
+        gtm.opportunities_new_business_sales_qualified,
+        gtm.opportunities_upsell_sales_qualified,
+        gtm.opportunities_cross_sell_sales_qualified,
+        gtm.opportunities_marketing_sales_qualified,
+        gtm.opportunities_ae_sales_qualified,
+        gtm.opportunities_sdr_sales_qualified,
+        gtm.opportunities_partner_sales_qualified,
+        gtm.opportunities_new_business_marketing_sales_qualified,
+        gtm.opportunities_upsell_marketing_sales_qualified + gtm.opportunities_cross_sell_marketing_sales_qualified
+            as opportunities_existing_business_marketing_sales_qualified,
+        gtm.opportunities_new_business_ae_sales_qualified,
+        gtm.opportunities_upsell_ae_sales_qualified + gtm.opportunities_cross_sell_ae_sales_qualified
+            as opportunities_existing_business_ae_sales_qualified,
+        gtm.opportunities_new_business_sdr_sales_qualified,
+        gtm.opportunities_upsell_sdr_sales_qualified + gtm.opportunities_cross_sell_sdr_sales_qualified
+            as opportunities_existing_business_sdr_sales_qualified,
+        gtm.opportunities_new_business_partner_sales_qualified,
+        gtm.opportunities_upsell_partner_sales_qualified + gtm.opportunities_cross_sell_partner_sales_qualified
+            as opportunities_existing_business_partner_sales_qualified,
+
+        -- Expected MRR Sales Qualified
+        gtm.expected_mrr_sales_qualified,
+        gtm.expected_mrr_new_business_sales_qualified,
+        gtm.expected_mrr_upsell_sales_qualified,
+        gtm.expected_mrr_cross_sell_sales_qualified,
+        gtm.expected_mrr_marketing_sales_qualified,
+        gtm.expected_mrr_ae_sales_qualified,
+        gtm.expected_mrr_sdr_sales_qualified,
+        gtm.expected_mrr_partner_sales_qualified,
+        gtm.expected_mrr_new_business_marketing_sales_qualified,
+        gtm.expected_mrr_upsell_marketing_sales_qualified + gtm.expected_mrr_cross_sell_marketing_sales_qualified
+            as expected_mrr_existing_business_marketing_sales_qualified,
+        gtm.expected_mrr_new_business_ae_sales_qualified,
+        gtm.expected_mrr_upsell_ae_sales_qualified + gtm.expected_mrr_cross_sell_ae_sales_qualified
+            as expected_mrr_existing_business_ae_sales_qualified,
+        gtm.expected_mrr_new_business_sdr_sales_qualified,
+        gtm.expected_mrr_upsell_sdr_sales_qualified + gtm.expected_mrr_cross_sell_sdr_sales_qualified
+            as expected_mrr_existing_business_sdr_sales_qualified,
+        gtm.expected_mrr_new_business_partner_sales_qualified,
+        gtm.expected_mrr_upsell_partner_sales_qualified + gtm.expected_mrr_cross_sell_partner_sales_qualified
+            as expected_mrr_existing_business_partner_sales_qualified,
+
+        -- Opportunities Closed
+        gtm.opportunities_closed,
+        gtm.opportunities_new_business_closed,
+        gtm.opportunities_upsell_closed,
+        gtm.opportunities_cross_sell_closed,
+
+        -- Opportunities Closed Won
+        gtm.opportunities_closed_won,
+        gtm.opportunities_new_business_closed_won,
+        gtm.opportunities_upsell_closed_won,
+        gtm.opportunities_cross_sell_closed_won,
+        gtm.opportunities_marketing_closed_won,
+        gtm.opportunities_ae_closed_won,
+        gtm.opportunities_sdr_closed_won,
+        gtm.opportunities_partner_closed_won,
+        gtm.opportunities_new_business_marketing_closed_won,
+        gtm.opportunities_upsell_marketing_closed_won + gtm.opportunities_cross_sell_marketing_closed_won
+            as opportunities_existing_business_marketing_closed_won,
+        gtm.opportunities_new_business_ae_closed_won,
+        gtm.opportunities_upsell_ae_closed_won + gtm.opportunities_cross_sell_ae_closed_won
+            as opportunities_existing_business_ae_closed_won,
+        gtm.opportunities_new_business_sdr_closed_won,
+        gtm.opportunities_upsell_sdr_closed_won + gtm.opportunities_cross_sell_sdr_closed_won
+            as opportunities_existing_business_sdr_closed_won,
+        gtm.opportunities_new_business_partner_closed_won,
+        gtm.opportunities_upsell_partner_closed_won + gtm.opportunities_cross_sell_partner_closed_won
+            as opportunities_existing_business_partner_closed_won,
+
+        -- Expected MRR Closed Won
+        gtm.expected_mrr_closed_won,
+        gtm.expected_mrr_new_business_closed_won,
+        gtm.expected_mrr_upsell_closed_won,
+        gtm.expected_mrr_cross_sell_closed_won,
+        gtm.expected_mrr_marketing_closed_won,
+        gtm.expected_mrr_ae_closed_won,
+        gtm.expected_mrr_sdr_closed_won,
+        gtm.expected_mrr_partner_closed_won,
+        gtm.expected_mrr_new_business_marketing_closed_won,
+        gtm.expected_mrr_upsell_marketing_closed_won + gtm.expected_mrr_cross_sell_marketing_closed_won
+            as expected_mrr_existing_business_marketing_closed_won,
+        gtm.expected_mrr_new_business_ae_closed_won,
+        gtm.expected_mrr_upsell_ae_closed_won + gtm.expected_mrr_cross_sell_ae_closed_won
+            as expected_mrr_existing_business_ae_closed_won,
+        gtm.expected_mrr_new_business_sdr_closed_won,
+        gtm.expected_mrr_upsell_sdr_closed_won + gtm.expected_mrr_cross_sell_sdr_closed_won
+            as expected_mrr_existing_business_sdr_closed_won,
+        gtm.expected_mrr_new_business_partner_closed_won,
+        gtm.expected_mrr_upsell_partner_closed_won + gtm.expected_mrr_cross_sell_partner_closed_won
+            as expected_mrr_existing_business_partner_closed_won,
+
+        gtm.paid_marketing_cost,
+        gtm.paid_marketing_acquisition_cost,
+        gtm.paid_marketing_awareness_cost,
+        gtm.paid_marketing_consideration_cost,
+        gtm.ae_active,
+        gtm.gwc_active,
+        gtm.sdr_active,
+        gtm.ae_ramped,
+        gtm.gwc_ramped,
+        gtm.sdr_ramped,
+        cmm.contracts_active_monthly,
+        cmm.contracts_new_monthly,
+        cmm.contracts_revenue_contributing,
+        cmm.saas_revenue_usd,
+        cmm.active_organizations,
+        cmm.rev_contributing_organizations
+    from date_spine as spine
+        left join region_gtm_monthly as gtm
+            on spine.unique_key = gtm.unique_key
+        left join core_metrics_monthly_clean as cmm
+            on spine.unique_key = cmm.unique_key
+)
+
+select *
+from final

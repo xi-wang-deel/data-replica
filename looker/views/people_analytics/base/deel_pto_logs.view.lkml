@@ -6,15 +6,16 @@ view: deel_pto_logs {
     sql: ${TABLE}."EMPLOYEE_DEEL_EMAIL" ;;
   }
   dimension: engage_ninja_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}."ENGAGE_NINJA_PROFILE_ID" ;;
   }
   dimension: engage_ninja_pto_day_id {
-    type: number
+    type: string
+    primary_key: yes
     sql: ${TABLE}."ENGAGE_NINJA_PTO_DAY_ID" ;;
   }
   dimension: engage_ninja_pto_request_id {
-    type: number
+    type: string
     sql: ${TABLE}."ENGAGE_NINJA_PTO_REQUEST_ID" ;;
   }
   dimension: hours {
@@ -39,7 +40,7 @@ view: deel_pto_logs {
     sql: ${TABLE}."NAME" ;;
   }
   dimension: profile_id {
-    type: number
+    type: string
     sql: ${TABLE}."PROFILE_ID" ;;
   }
   dimension_group: pto {

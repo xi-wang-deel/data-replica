@@ -3,7 +3,7 @@ from airflow.operators.python_operator import BranchPythonOperator
 from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
-from deel_custom_packages.utils.slack_utils import slack_alert, send_slack_file, send_slack_message_api
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import execute_query
 import logging
 import os
@@ -29,7 +29,7 @@ for idx, alert in enumerate(alert_configs):
         "depends_on_past": False,
         "start_date": datetime(2024, 1, 1),
         "retries": 1,
-        "on_failure_callback": slack_alert,
+        "on_failure_callback": slack.send_dag_failure_alert,
         "retry_delay": timedelta(minutes=1),
     }
 
@@ -125,8 +125,8 @@ for idx, alert in enumerate(alert_configs):
                         comment += f"\n cc {formatted_users}"
 
                     results.to_csv(file_name, index=False)
-                    send_slack_file(
-                        file_path=file_name, comment=comment, connections=channel
+                    slack.send_file(
+                        file_path=file_name, message=comment, channel=channel
                     )
                 else:
                     logging.info("Query produced no results. Exiting without sending alert.")
@@ -135,7 +135,7 @@ for idx, alert in enumerate(alert_configs):
                 results = list(query_results[0].values())[0]
                 if results is True:
                     print(context.get("dag"))
-                    send_slack_message_api(message=comment, channel=channel, context=context)
+                    slack.send_message(message=comment, channel=channel, context=context)
                 elif results is False:
                     return "Query returned False. Not going to trigger the alert but Dag successful"
                 else:
@@ -147,8 +147,22 @@ for idx, alert in enumerate(alert_configs):
                         )
             elif alert_type == "query_output_to_message":
                 results = list(query_results[0].values())[0]
-                send_slack_message_api(message=results, channel=channel, context=context)
+                slack.send_message(message=results, channel=channel, context=context)
 
+            elif alert_type == "send_query_results_loop":
+                import pandas as pd
+                file_name = f"{file_name}.csv"
+                results = pd.DataFrame(query_results)
+                if not results.empty:
+                    tagged_users_column = tagged_users.upper()
+                    users = results[tagged_users_column].unique().tolist()
+                    for user in users:
+                        user_results = results[results[tagged_users_column] == user]
+                        user_results = user_results.drop(tagged_users_column, axis=1)
+                        message = f"<@{user}> \n" + comment
+
+                        user_results.to_csv(file_name, index=False)
+                        slack.send_file(file_path=file_name, message=message, channel=channel)
             else:
                 raise ValueError("Slack alert type unknown")
 

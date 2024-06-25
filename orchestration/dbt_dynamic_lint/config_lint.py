@@ -25,6 +25,8 @@ def define_schema() -> JsonType:
                 "description": {"type": "string"},
                 "sla_miss_callback": {"type": "boolean"},
                 "connector_id": {"type": "string"},
+                "custom_dbt_command": {"type": "string"},
+                "start_date": {"type": "string"},
             },
             "required": [
                 "name",

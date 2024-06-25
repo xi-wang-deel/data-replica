@@ -182,9 +182,9 @@ payin as (
         date_trunc('month', paid_at) as month,
         provider as provider,
         round(sum(payment_amount_usd), 2) as total_volumes_usd,
-        round(sum(fintech_revenue_usd - coalesce(late_payment_fee_revenue_usd, 0)), 2) as revenue_usd,
+        round(sum(fintech_revenue_usd), 2) as revenue_usd,
         round(sum(tms_fees_usd), 2) as cost_usd,
-        round(sum(fintech_margin_usd - coalesce(late_payment_fee_revenue_usd, 0)), 2) as margin_usd,
+        round(sum(fintech_margin_usd), 2) as margin_usd,
         round(sum(payin_provider_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
         round(sum(iff(currency = payment_currency, 0, payment_amount_usd)), 2) as fx_final_usd_amount,
         count(distinct invoice_id) as count_transactions,
@@ -298,6 +298,23 @@ refund as (
 
     from {{ ref('fintech_margin_refund_payin') }}
     group by all
+),
+
+external_manual_margins as (
+    select
+        transaction_type as type,
+        sub_type,
+        month,
+        provider,
+        0 as total_volumes_usd,
+        case when type = 'revenue' then amount_usd else 0 end as revenue_usd,
+        case when type = 'cost' then amount_usd else 0 end as cost_usd,
+        revenue_usd - cost_usd as margin_usd,
+        0 as payment_exchange_fixed_revenue_usd,
+        0 as fx_final_usd_amount,
+        0 as count_transactions,
+        iff(transaction_id is null, true, false) as is_not_paid_revenue
+    from {{ ref('stg_external_tables__manual_margins_fintech') }}
 ),
 
 unioned as (
@@ -487,12 +504,31 @@ unioned as (
 
     from payin_late_payment_fee
     where month is not null
+
+    union all
+
+    select
+        type,
+        sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
+    from external_manual_margins
+    where month is not null
 ),
 
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['type', 'sub_type', 'month', 'provider']) }}
+        {{ dbt_utils.generate_surrogate_key(['type', 'sub_type', 'month', 'provider','revenue_usd','cost_usd']) }}
             as monthly_fintech_margin_id,
         -- Strings
         sub_type,

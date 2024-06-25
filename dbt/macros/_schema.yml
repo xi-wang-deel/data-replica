@@ -54,3 +54,10 @@ macros:
       - name: separator
         type: string
         description: "List separator. Comma and space (', ') by default."
+
+  - name: calculate_csat_score
+    description: A macro to calculate the CSAT score using the most commonly accepted formula. The number of customers who are “very satisfied” (5) or “satisfied” (4) divided by the total number of responses.
+    arguments:
+      - name: ratings
+        type: integer
+        description: Column with individual CSAT ratings.

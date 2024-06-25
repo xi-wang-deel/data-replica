@@ -59,15 +59,20 @@ successful_calls as (
 
 comments_aggregated as (
     select
+        -- in most cases below we only want to consider "public" comments, except for the aggregated comments lists
         ticket_id,
-        max(case when role = 'agent' then created end) as last_agent_comment_created_at,
-        max(case when role = 'end-user' then created end) as last_requestor_comment_created_at,
-        max(case when is_employee_experience = true then created end) as last_employee_experience_comment_created_at,
-        max(case when is_payroll = true then created end) as last_payroll_comment_created_at,
-        max(case when is_customer_support = true then created end) as last_customer_support_comment_created_at,
-        min(created) as first_comment_created_at,
-        count(created) as number_of_comments,
-        count(case when body ilike any ('%employee%', '%experience%') then 1 end) as number_of_ex_comments
+        max(case when role = 'agent' and is_public = true then created end) as last_agent_comment_created_at,
+        max(case when role = 'end-user' and is_public = true then created end) as last_requestor_comment_created_at,
+        max(case when is_employee_experience = true and is_public = true then created end) as last_employee_experience_comment_created_at,
+        max(case when is_payroll = true and is_public = true then created end) as last_payroll_comment_created_at,
+        max(case when is_customer_support = true and is_public = true then created end) as last_customer_support_comment_created_at,
+        min(case when is_public = true then created end) as first_comment_created_at,
+        count(case when is_public = true then created end) as number_of_comments,
+        count(case when is_public = true and role = 'agent' then ticket_id end) as number_of_agent_comments,
+        count(case when is_public = true and role = 'end-user' then ticket_id end) as number_of_end_user_comments,
+        count(case when body ilike any ('%employee%', '%experience%') and is_public = true then 1 end) as number_of_ex_comments,
+        listagg(iff(role = 'agent', body, null), ' | ') within group (order by created) as agent_comments_list,
+        listagg(iff(role = 'end-user', body, null), ' | ') within group (order by created) as end_user_comments_list
     from base_conversation
     group by 1
 ),
@@ -139,6 +144,7 @@ first_status_update__and_comment_after_breach as (
             on
                 b.ticket_id = com.ticket_id
                 and b.requester_wait_time_breached_at <= com.created
+                and com.is_public = true
     group by 1
 ),
 
@@ -156,6 +162,7 @@ first_ever_assignee as (
     select
         eh.ticket_id,
         u.name as first_assignee_name,
+        u.user_id as first_assignee_id,
         u.support_team_lead as first_assignee_support_team_lead,
         u.pod_affiliation as first_assignee_pod_affiliation,
         u.user_age as first_assignee_age,
@@ -182,6 +189,7 @@ fintech_first_reply as (
             on
                 t.ticket_id = bc.ticket_id
                 and t.escalated_to_fintech_at <= bc.created
+                and bc.is_public = true
         left join zd_users as users
             on bc.user_id = users.user_id
     where contains(users.group_ids, '9073098537745') --- need ot check that the person who answered belongs to group FinTech Support
@@ -215,6 +223,7 @@ select
     t.problem_id,
     t.requester_id,
     t.submitter_id,
+    first_assignee.first_assignee_id,
     t.ticket_form_id,
     t.via_source_from_id,
     t.sunshine_user_id,
@@ -232,6 +241,8 @@ select
     t.quote_contract_id,
     t.internal_request_original_ticket_id,
     t.csat_owner_agent_id,
+    t.first_escalation_assignee_id,
+    t.first_proactive_call_assignee_id,
     ffr.fintech_frt_user_id,
     rpt.requester_previous_ticket_id,
 
@@ -301,11 +312,15 @@ select
     t.ai_sentiment_reasoning,
     t.ai_summary,
     t.reason_for_fast_lane,
+    t.proactive_call_rejection_reason,
+    t.proactive_call_rejection_reason_other,
     t.vensure_issue_reporter_name_and_department,
     t.vensure_escalation_topic,
     t.vensure_issue_urgency,
     t.manual_long_process_category,
+    t.credit_control_reason,
 
+    t.first_proactive_call_assignee_name,
     feedback_agent.name as agent_filling_ticket_name,
     feedback_agent.support_team_lead as agent_filling_ticket_team,
     feedback_agent.pod_affiliation as agent_filling_ticket_pod,
@@ -395,6 +410,8 @@ select
     tsd.hold_status_duration_hours,
     reopens.times_reopened,
     comments_aggregated.number_of_comments,
+    comments_aggregated.number_of_agent_comments,
+    comments_aggregated.number_of_end_user_comments,
     comments_aggregated.number_of_ex_comments,
     t.times_l2_escalated,
     ame.count_agent_work_time,
@@ -471,6 +488,7 @@ select
     t.tags_l2_confirmed,
     t.tags_frt_is_breached,
     t.ticket_linked_organization_id,
+    t.is_paygroup_tag_in_admin,
     t.tags_escalated_to_phone_support,
     t.tags_2fa_call_back,
     t.tags_enterprise,
@@ -518,8 +536,11 @@ select
     t.has_l1_voice_mail_tag,
     t.has_scheduled_call_tag,
     t.has_cx_transfer_to_another_pod_tag,
+    t.is_tagged_proactive_call_incident as has_proactive_call_incident,
     rpt.requester_previous_ticket_has_autoclosed_tag,
     iff(sc.ticket_id is not null, true, false) as is_call_successful,
+    iff(side_ticket.form_name = 'Support Internal requests', true, false) as was_internal_help_requested_on_this_ticket,
+    iff(t.form_name = 'Support Internal requests', true, false) as is_internal_help_ticket,
 
     -- Dates
     submitter.agent_cohort as internal_help_requester_cohort,
@@ -554,6 +575,7 @@ select
     t.tag_escalated_to_phone_support_at,
     t.tag_l1_incident_at,
     t.tag_l1_incident_reviewed_at,
+    t.tag_proactive_call_incident_at as proactive_call_incident_at,
     rpt.requester_previous_ticket_created_at,
     t.first_escalated_at,
     comments_aggregated.last_agent_comment_created_at,
@@ -570,10 +592,11 @@ select
     ame.next_reply_time_breached_at,
     ame.periodic_update_time_breached_at,
     after_breach.first_status_update_after_breach_at,
-    after_breach.first_comment_after_breach_at
-
+    after_breach.first_comment_after_breach_at,
 
     -- Semi-structured data
+    comments_aggregated.agent_comments_list,
+    comments_aggregated.end_user_comments_list
 
 
 
@@ -586,6 +609,8 @@ from
         on t.escalated_side_ticket_id = escalated_ticket.ticket_id
     left join zd_tickets as escalated_from_ticket
         on t.escalated_from_ticket_id = escalated_from_ticket.ticket_id
+    left join zd_tickets as side_ticket
+        on t.side_ticket_id = side_ticket.ticket_id
     left join fintech_first_reply as ffr
         on t.ticket_id = ffr.ticket_id
     -- user table joins

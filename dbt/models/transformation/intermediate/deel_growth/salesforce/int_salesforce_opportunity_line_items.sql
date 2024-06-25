@@ -19,7 +19,7 @@ product_codes as (
 ),
 
 business_units as (
-    select * from {{ ref('stg_google_sheets_deel__map_sales_product_code_primary_product') }}
+    select * from {{ ref('business_units_product_code_mapping') }}
 ),
 
 opportunities as (
@@ -77,8 +77,8 @@ final as (
         product_codes.product_name,
         line_items.line_item_country_name,
         line_items.order_form_year,
-        business_units.primary_product_code,
-        business_units.business_unit,
+        coalesce(business_units.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(business_units.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         product_opportunity_types.product_opportunity_type,
 
         -- Numerics

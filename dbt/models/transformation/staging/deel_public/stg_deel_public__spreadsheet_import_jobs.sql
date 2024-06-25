@@ -1,4 +1,4 @@
--- stg_deel_public__spreadsheet_import_jobs.sql.sql
+-- stg_deel_public__spreadsheet_import_jobs.sql
 
 {{
   config(
@@ -13,12 +13,14 @@ with final as (
 
         -- IDs
         id,
-        spreadsheet_import_job_id,
-        process_result['contractId']::string as contract_id,
-        process_result['contractOid']::string as contract_oid,
+        oid,
+        creator_profile_id,
+        organization_id,
 
         -- Strings
         status,
+        status_reason,
+        type,
 
         -- Numerics
 
@@ -31,12 +33,9 @@ with final as (
         updated_at,
 
         -- Semi-structured data
-        data,
-        metadata,
-        process_result,
-        errors
+        metadata
 
-    from {{ source('deel_public', 'spreadsheet_import_rows') }}
+    from {{ source('deel_public', 'spreadsheet_import_jobs') }}
     where _fivetran_deleted = false
 )
 

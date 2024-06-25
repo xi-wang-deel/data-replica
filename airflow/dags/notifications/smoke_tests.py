@@ -2,7 +2,7 @@ import datetime
 import logging
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from deel_custom_packages.utils.slack_utils import slack_alert, send_slack_message_api
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 
@@ -10,7 +10,7 @@ default_args = {
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime.datetime(2023, 6, 19),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": datetime.timedelta(minutes=5),
 }
@@ -45,7 +45,7 @@ def process_results(results, results_name, snowflake_link, context):
     else:
         logging.info(f"{results_name} has no rows...")
         msg = f"*{results_name} total count:* 0"
-    send_slack_message_api(message=msg, context=context, channel=SLACK_CHANNEL_ID)
+    slack.send_message(message=msg, context=context, channel=SLACK_CHANNEL_ID)
 
 
 def execute_queries_and_notify(**context):

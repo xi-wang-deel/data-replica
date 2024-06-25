@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__processes
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        Dev Owner: None
+        
+        Stores the processes from ops workbench
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__organization_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__owner_id") }}
+
+      - name: process_template_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__process_template_id") }}
+
+      - name: processes_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__processes_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__team_id") }}
+
+      - name: worker_hris_profile_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__worker_hris_profile_id") }}
+
+      - name: external_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__external_description") }}
+
+      - name: internal_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__internal_description") }}
+
+      - name: processes_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__processes_name") }}
+
+      - name: started_by
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__started_by") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__created_at") }}
+
+      - name: estimated_due_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__estimated_due_at") }}
+
+      - name: started_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__started_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes___fivetran_synced") }}

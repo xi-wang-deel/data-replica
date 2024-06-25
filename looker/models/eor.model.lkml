@@ -23,11 +23,6 @@ include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 
-access_grant: can_access_pii_data {
-  user_attribute: can_access_pii_data
-  allowed_values: [ "yes" ]
-}
-
 ################
 #---EXPLORES---#
 ################
@@ -219,7 +214,6 @@ explore: eor_contracts_base {
     type: left_outer
     sql_on: ${contract_personal_information.contract_id} = ${eor_contracts_base.contract_id}  ;;
     relationship: one_to_one
-    required_access_grants: [can_access_pii_data]
   }
   join: payroll_settings_and_schedules {
     view_label: "EOR Payroll settings and schedules"
@@ -236,6 +230,293 @@ explore: eor_contracts_base {
 
 explore: eor_contracts {
   extends: [eor_contracts_base]
+  fields: [
+    ALL_FIELDS*
+
+    , -contract.contract_id
+    , -deel_mobility_visas.contract_id
+    , -employee_contract.contract_id
+    , -i9_sections_1.contract_id
+    , -i9_sections_2.contract_id
+    , -invoices.contract_id
+    , -saas_fees_details.contract_id
+    , -simplesat_hrx_nps_surveys.contract_id
+    , -fact_ba_benefits.contract_id
+    , -changes_in_employee_contract_additional_info.contract_id
+    , -fact_compliance_docs_validation_logs.contract_id
+    , -contract_hourly_report.contract_id
+    , -contract_invoice.contract_id
+    , -contract_personal_information.contract_id
+    , -deposits.contract_id
+    , -employee_contract_statuses_history.contract_id
+    , -eor_benefit_revenues.contract_id
+    , -eor_contract_statuses_history.contract_id
+    , -eor_off_cycle_hourly_report.contract_id
+    , -eor_off_cycle_invoices.contract_id
+    , -eor_off_cycles.contract_id
+    , -healthcare_events.contract_id
+    , -invoice_hourly_report.contract_id
+    , -organization_tags.contract_id
+    , -parent_invoices.contract_id
+    , -payment_cycles.contract_id
+    , -payslips.contract_id
+
+    , -country_employer_checks.eor_contract_id
+    , -eor_amendment_flows.eor_contract_id
+    , -eor_sow.eor_contract_id
+    , -deposits.eor_contract_id
+    , -employee_tax_documents.eor_contract_id
+    , -eor_adjustment_requests.eor_contract_id
+    , -eor_compliance_documents.eor_contract_id
+    , -eor_contract_benefits.eor_contract_id
+    , -eor_contract_history.eor_contract_id
+    , -eor_deposit_accruals.eor_contract_id
+    , -eor_deposit_refunds.eor_contract_id
+    , -eor_redline_requests.eor_contract_id
+    , -healthcare_events.eor_contract_id
+    , -in_previous_payroll.eor_contract_id
+    , -payrolls.eor_contract_id
+    , -payslips.eor_contract_id
+    , -eor_employee_post_onboarding_tasks.eor_contract_id
+
+    , -contract.organization_id
+    , -contract_invoice.organization_id
+    , -dim_legal_entity.organization_id
+    , -employee_contract.organization_id
+    , -eor_off_cycle_invoices.organization_id
+    , -invoices.organization_id
+    , -work_authorization_verifications.organization_id
+    , -organization_eor_deposit_rules.organization_id
+    , -parent_invoices.organization_id
+    , -saas_fees_details.organization_id
+    , -team.organization_id
+    , -time_off_requests.organization_id
+    , -organization.organization_id
+    , -organization_tags.organization_id
+    , -simplesat_hrx_nps_surveys.organization_id
+
+    , -eor_off_cycles.invoice_id
+    , -contract_hourly_report.invoice_id
+    , -contract_invoice.invoice_id
+    , -eor_off_cycle_hourly_report.invoice_id
+    , -eor_off_cycle_invoices.invoice_id
+    , -invoice_hourly_report.invoice_id
+    , -invoice_payment_cycles.invoice_id
+    , -invoice_payments_transactions.invoice_id
+    , -parent_invoices.invoice_id
+
+    , -contract_invoice.team_id
+    , -employee_contract.team_id
+    , -eor_off_cycle_invoices.team_id
+    , -invoices.team_id
+    , -parent_invoices.team_id
+    , -saas_fees_details.team_id
+    , -team.team_id
+
+    , -employee_contract.client_profile_id
+    , -contract_invoice.client_profile_id
+    , -eor_off_cycle_invoices.client_profile_id
+    , -invoices.client_profile_id
+    , -parent_invoices.client_profile_id
+
+    , -invoices.eor_team_id
+    , -contract_invoice.eor_team_id
+    , -employee_contract.eor_team_id
+    , -eor_off_cycle_invoices.eor_team_id
+    , -parent_invoices.eor_team_id
+
+    , -in_previous_payroll.hourly_report_id
+    , -eor_adjustment_requests.hourly_report_id
+    , -eor_off_cycle_hourly_report.hourly_report_id
+    , -invoice_hourly_report.hourly_report_id
+    , -payroll_hourly_report.hourly_report_id
+
+    , -eor_off_cycle_hourly_report.payment_cycle_id
+    , -invoice_hourly_report.payment_cycle_id
+    , -invoice_payment_cycles.payment_cycle_id
+    , -payment_cycles.payment_cycle_id
+    , -payrolls.payment_cycle_id
+
+    , -contract_invoice.contractor_profile_id
+    , -employee_tax_documents.contractor_profile_id
+    , -eor_off_cycle_invoices.contractor_profile_id
+    , -invoices.contractor_profile_id
+    , -parent_invoices.contractor_profile_id
+
+    , -employee_contract.account_id
+    , -organization.account_id
+    , -employee_contract.account_owner_id
+    , -eor_amendment_flows.active_eor_sow_id
+    , -deel_mobility_visas.applicant_id
+    , -work_authorization_verifications.applicant_id
+    , -contract_invoice.automation_rule_id
+    , -eor_off_cycle_invoices.automation_rule_id
+    , -invoices.automation_rule_id
+    , -parent_invoices.automation_rule_id
+    , -contract_invoice.autopay_rule_id
+    , -eor_off_cycle_invoices.autopay_rule_id
+    , -invoices.autopay_rule_id
+    , -parent_invoices.autopay_rule_id
+    , -client.card_user_id
+    , -contract_creator.card_user_id
+    , -contractor.card_user_id
+    , -wav_agent_profile.card_user_id
+    , -contract.client_country_id
+    , -employee_contract.client_country_id
+    , -contract.client_legal_entity_id
+    , -employee_contract.client_legal_entity_id
+    , -employee_tax_documents.client_legal_entity_id
+    , -eor_contracts_base.client_legal_entity_id
+    , -eor_deposit_refunds.client_method_id
+    , -refund_client_method.client_method_id
+    , -fact_ba_benefits.client_selected_plan_id
+    , -eor_contract_benefits.client_selected_plan_id
+    , -fact_ba_benefits.client_selected_provider_id
+    , -eor_contract_benefits.client_selected_provider_id
+    , -contract.client_user_id
+    , -employee_contract.client_user_id
+    , -contract_invoice.contractor_tx_id
+    , -eor_off_cycle_invoices.contractor_tx_id
+    , -invoices.contractor_tx_id
+    , -parent_invoices.contractor_tx_id
+    , -nationality_country.country_id
+    , -organization_country.country_id
+    , -resident_country.country_id
+    , -employee_contract.creator_profile_id
+    , -eor_redline_requests.creator_profile_id
+    , -contract.custom_template_id
+    , -employee_contract.custom_template_id
+    , -contract_hourly_report.deposit_id
+    , -eor_off_cycle_hourly_report.deposit_id
+    , -invoice_hourly_report.deposit_id
+    , -employee_contract_additional_info.employee_contract_id
+    , -eor_sow.employee_personal_id
+    , -employee_bank_info.employee_profile_id
+    , -employee_tax_documents.employee_profile_id
+    , -eor_compliance_documents.employee_profile_id
+    , -payslips.employee_profile_id
+    , -eor_contract_benefits.employee_selected_plan_id
+    , -fact_ba_benefits.employee_selected_provider_id
+    , -eor_contract_benefits.employee_selected_provider_id
+    , -eor_amendment_flows.eor_sow_id
+    , -eor_sow_qes.eor_sow_id
+    , -contract_invoice.external_transaction_id
+    , -eor_off_cycle_invoices.external_transaction_id
+    , -invoices.external_transaction_id
+    , -parent_invoices.external_transaction_id
+    , -employee_tax_documents.hris_contract_id
+    , -payslips.hris_contract_id
+    , -contract.hris_profile_id
+    , -employee_contract.hris_profile_id
+    , -contract.job_title_id
+    , -employee_contract.job_title_id
+    , -contract_creator.last_organization_id
+    , -contractor.last_organization_id
+    , -wav_agent_profile.last_organization_id
+    , -client.last_sf_contact_id
+    , -contract_creator.last_sf_contact_id
+    , -contractor.last_sf_contact_id
+    , -wav_agent_profile.last_sf_contact_id
+    , -eor_employee_onboarding_logs.onboarding_flow_id
+    , -contract.org_country_id
+    , -employee_contract.org_country_id
+    , -contract_invoice.organization_payment_terms_id
+    , -eor_off_cycle_invoices.organization_payment_terms_id
+    , -invoices.organization_payment_terms_id
+    , -organization.organization_payment_terms_id
+    , -parent_invoices.organization_payment_terms_id
+    , -contract_invoice.outstanding_balance_payment_id
+    , -eor_off_cycle_invoices.outstanding_balance_payment_id
+    , -invoices.outstanding_balance_payment_id
+    , -parent_invoices.outstanding_balance_payment_id
+    , -team.owner_id
+    , -contract_invoice.parent_invoice_id
+    , -eor_off_cycle_invoices.parent_invoice_id
+    , -invoices.parent_invoice_id
+    , -parent_invoices.parent_invoice_id
+    , -contract_invoice.payment_method_id
+    , -eor_off_cycle_invoices.payment_method_id
+    , -invoices.payment_method_id
+    , -parent_invoices.payment_method_id
+    , -eor_adjustment_requests.payroll_event_id
+    , -eor_amendment_flows.payroll_event_id
+    , -payroll_hourly_report.payroll_id
+    , -payrolls.payroll_id
+    , -employee_tax_documents.peo_contract_id
+    , -payslips.peo_contract_id
+    , -contract_invoice.reactivated_invoice_id
+    , -eor_off_cycle_invoices.reactivated_invoice_id
+    , -invoices.reactivated_invoice_id
+    , -parent_invoices.reactivated_invoice_id
+    , -contract_invoice.recipient_legal_entity_id
+    , -eor_off_cycle_invoices.recipient_legal_entity_id
+    , -invoices.recipient_legal_entity_id
+    , -parent_invoices.recipient_legal_entity_id
+    , -transactions.reconciliation_id
+    , -contract_hourly_report.recurring_report_id
+    , -eor_off_cycle_hourly_report.recurring_report_id
+    , -invoice_hourly_report.recurring_report_id
+    , -contract_hourly_report.remover_profile_id
+    , -eor_off_cycle_hourly_report.remover_profile_id
+    , -invoice_hourly_report.remover_profile_id
+    , -contract_hourly_report.reporter_profile_id
+    , -eor_off_cycle_hourly_report.reporter_profile_id
+    , -invoice_hourly_report.reporter_profile_id
+    , -i9_sections_1.reviewer_id
+    , -i9_sections_2.reviewer_id
+    , -contract_hourly_report.reviewer_profile_id
+    , -eor_adjustment_requests.reviewer_profile_id
+    , -eor_off_cycle_hourly_report.reviewer_profile_id
+    , -invoice_hourly_report.reviewer_profile_id
+    , -contract_invoice.saas_fees_contract_id
+    , -eor_off_cycle_invoices.saas_fees_contract_id
+    , -invoices.saas_fees_contract_id
+    , -parent_invoices.saas_fees_contract_id
+    , -contract_invoice.sender_legal_entity_id
+    , -eor_off_cycle_invoices.sender_legal_entity_id
+    , -invoices.sender_legal_entity_id
+    , -parent_invoices.sender_legal_entity_id
+    , -contract.seniority_id
+    , -employee_contract.seniority_id
+    , -eor_amendment_flows.seniority_id
+    , -eor_sow.seniority_id
+    , -contract_hourly_report.service_report_id
+    , -eor_off_cycle_hourly_report.service_report_id
+    , -invoice_hourly_report.service_report_id
+    , -contract.shield_msa_contract_id
+    , -employee_contract.shield_msa_contract_id
+    , -contract_invoice.shield_msa_invoice_id
+    , -eor_off_cycle_invoices.shield_msa_invoice_id
+    , -invoices.shield_msa_invoice_id
+    , -parent_invoices.shield_msa_invoice_id
+    , -contract.template_id
+    , -employee_contract.template_id
+    , -contract.termination_id
+    , -employee_contract.termination_id
+    , -contract.termination_reason_id
+    , -employee_contract.termination_reason_id
+    , -contract_invoice.transaction_id
+    , -eor_off_cycle_invoices.transaction_id
+    , -invoices.transaction_id
+    , -parent_invoices.transaction_id
+    , -contract_invoice.transformed_client_profile_id
+    , -eor_off_cycle_invoices.transformed_client_profile_id
+    , -invoices.transformed_client_profile_id
+    , -parent_invoices.transformed_client_profile_id
+    , -contract_invoice.transformed_contractor_profile_id
+    , -eor_off_cycle_invoices.transformed_contractor_profile_id
+    , -invoices.transformed_contractor_profile_id
+    , -parent_invoices.transformed_contractor_profile_id
+    , -customer_success_manager.user_id
+    , -client.users_id
+    , -contract_creator.users_id
+    , -wav_agent_profile.users_id
+    , -contract.worker_country_id
+    , -employee_contract.worker_country_id
+    , -employee_contract.worker_profile_id
+    , -contract.worker_user_id
+    , -employee_contract.worker_user_id
+  ]
 
   join: changes_in_employee_contract_additional_info {
     from: fact_employee_contract_additional_info_changes

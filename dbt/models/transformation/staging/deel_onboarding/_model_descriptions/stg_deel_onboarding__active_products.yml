@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_onboarding__active_products
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains the checklists for the onboarding process of organizations
+
+    columns:
+      - name: active_product_id
+        description: |
+          {{ doc("stg_deel_onboarding__active_products__active_product_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_deel_onboarding__active_products__entity_id") }}
+
+      - name: product_id
+        description: |
+          {{ doc("stg_deel_onboarding__active_products__product_id") }}
+
+      - name: is_call_scheduled
+        description: |
+          {{ doc("stg_deel_onboarding__active_products__is_call_scheduled") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_onboarding__active_products__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_onboarding__active_products__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_onboarding__active_products__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_onboarding__active_products___fivetran_synced") }}

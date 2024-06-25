@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_eor_revenues
+    description: |
+      Data Owner: Kevyn Borges, GTM Analytics team
+
+      Slack Channel ID: C04SEHYPA85
+
+      Intermediate model consolidating "base" data on EOR Contracts
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}

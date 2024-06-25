@@ -20,7 +20,7 @@
     'survey_submission_list', 'product_of_interest_list', 'has_embedded_payroll_enabled', 'has_active_gp',
     'has_active_shield', 'has_active_peo', 'current_accounting_software', 'current_hris', 'current_contractor_eor_provider',
     'current_domestic_payroll_provider', 'is_in_onboarding', 'eor_hiring_objectives_list', 'is_churned',
-    'profile_country'] %}
+    'profile_country', 'job_title', 'industry'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -42,7 +42,8 @@ roles as (
     select
         profile_id,
         organization_id,
-        role
+        role,
+        job_title
     from {{ ref('stg_deel_public__organization_profiles') }}
 ),
 
@@ -73,6 +74,7 @@ organization_properties as (
         organizations.poc_profile_id,
         organizations.poc_email,
         organizations.count_entities > 1 as has_multiple_entities,
+        organizations.industry as industry,
         salesforce_gainsight.salesforce_account_name,
         salesforce_gainsight.account_company_hq_country_name,
         split_part(organizations.company_size_segment, ': ', 2) as company_size,
@@ -136,6 +138,7 @@ users_all_orgs as (
         coalesce(profiles.first_name, '') as first_name,
         coalesce(profiles.last_name, '') as last_name,
         coalesce(roles.role, '') as role,
+        coalesce(roles.job_title, '') as job_title,
         coalesce(profiles.profile_type, '') as profile_type,
         coalesce(profiles.profile_country, '') as profile_country,
         coalesce(organization_properties.has_multiple_entities, false) as has_multiple_entities,
@@ -145,6 +148,7 @@ users_all_orgs as (
         coalesce(organization_properties.company_size, '') as company_size,
         coalesce(organization_properties.company_segment, '') as company_segment,
         coalesce(organization_properties.owned_entities, '') as owned_entities,
+        coalesce(organization_properties.industry, '') as industry,
         coalesce(organization_properties.account_csm_segment, '') as account_csm_segment,
         coalesce(organization_properties.onboarding_journey_types, '') as onboarding_journey_types,
         coalesce(organization_properties.current_accounting_software, '') as current_accounting_software,

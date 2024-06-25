@@ -833,6 +833,20 @@ view: fact_invoices {
     description: "Days since due for all Invoices Statuses"
   }
 
+  dimension: days_since_issued_date {
+    type: number
+    sql: datediff(day, ${issued_time},current_timestamp());;
+    description: "Difference in days between now and the time the invoice was issued"
+  }
+
+  dimension: days_since_issued_date_brackets {
+    type: tier
+    tiers: [0, 30, 60, 90, 120]
+    style: interval
+    sql: ${days_since_issued_date} ;;
+    description: "Difference in days between now and the time the invoice was issued in brackets"
+  }
+
   dimension: overdue_limit {
     group_label: "»Credit Control"
     type: date

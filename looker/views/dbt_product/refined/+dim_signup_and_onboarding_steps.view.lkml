@@ -45,6 +45,13 @@ measure: avg_minutes_spent_at_each_step {
   drill_fields: [detail*]
 }
 
+measure: median_minutes_spent_at_each_step {
+  type: median
+  value_format: "0"
+  sql: ifnull(${minutes_spent_at_each_step},0);;
+  drill_fields: [detail*]
+}
+
 measure: total_minutes_spent_in_the_funnel {
   type: sum
   value_format: "0"

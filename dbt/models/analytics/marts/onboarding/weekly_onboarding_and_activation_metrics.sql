@@ -27,11 +27,11 @@ signed_up as (
     union all
 
     select
-        date_trunc(week, fo.created_date) as date,
+        date_trunc(week, fo.organization_created_at) as date,
         fo.profile_type,
         coalesce(dio.cs_customer_tier, 'no tier') as tier,
-        count(distinct case when fo.created_date is not null then fo.organization_id end) as count_signed_up
-    from {{ ref('fact_signup_and_onboarding_organizations') }} as fo
+        count(distinct case when fo.organization_created_at is not null then fo.organization_id end) as count_signed_up
+    from {{ ref('dim_signup_and_onboarding_organizations') }} as fo
         left join {{ ref('dim_organization') }} as dio on fo.organization_id = dio.organization_id
     group by 1, 2, 3
 ),
@@ -48,11 +48,11 @@ signup_completed as (
     union all
 
     select
-        date_trunc(week, fo.signup_completed_datetime) as date,
+        date_trunc(week, fo.signup_completed_at) as date,
         fo.profile_type,
         coalesce(dio.cs_customer_tier, 'no tier') as tier,
-        count(distinct case when fo.signup_completed_datetime is not null then fo.organization_id end) as count_signup_completed
-    from {{ ref('fact_signup_and_onboarding_organizations') }} as fo
+        count(distinct case when fo.signup_completed_at is not null then fo.organization_id end) as count_signup_completed
+    from {{ ref('dim_signup_and_onboarding_organizations') }} as fo
         left join {{ ref('dim_organization') }} as dio on fo.organization_id = dio.organization_id
     group by 1, 2, 3
 ),
@@ -69,11 +69,11 @@ onboarded as (
     union all
 
     select
-        date_trunc(week, fo.onboarding_completed_datetime) as date,
+        date_trunc(week, fo.onboarding_completed_at) as date,
         fo.profile_type,
         coalesce(dio.cs_customer_tier, 'no tier') as tier,
-        count(distinct case when fo.onboarding_completed_datetime is not null then fo.organization_id end) as count_onboarded_orgs
-    from {{ ref('fact_signup_and_onboarding_organizations') }} as fo
+        count(distinct case when fo.onboarding_completed_at is not null then fo.organization_id end) as count_onboarded_orgs
+    from {{ ref('dim_signup_and_onboarding_organizations') }} as fo
         left join {{ ref('dim_organization') }} as dio on fo.organization_id = dio.organization_id
     group by 1, 2, 3
 ),
@@ -94,7 +94,7 @@ activated as (
         fo.profile_type,
         coalesce(dio.cs_customer_tier, 'no tier') as tier,
         count(distinct case when fo.first_paid_invoice_at is not null then fo.organization_id end) as count_activated_orgs
-    from {{ ref('fact_signup_and_onboarding_organizations') }} as fo
+    from {{ ref('dim_signup_and_onboarding_organizations') }} as fo
         left join {{ ref('dim_organization') }} as dio on fo.organization_id = dio.organization_id
     group by 1, 2, 3
 ),

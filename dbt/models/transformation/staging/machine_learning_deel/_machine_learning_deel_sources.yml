@@ -10,3 +10,7 @@ sources:
     database: transformation
     tables:
       - name: product_recs_v1
+      - name: salary_insights
+      - name: salary_quarterly_trends
+      - name: last_month_active_contracts
+      - name: all_active_contracts_org

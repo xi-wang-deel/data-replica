@@ -8,18 +8,19 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, aws_secret
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 default_args = {
     "start_date": datetime(2022, 6, 13),
-    "on_failure_callback": slack_alert,
+    "on_failure_callback": slack.send_dag_failure_alert,
 }
 
 
 @dag(
     dag_id=get_current_folder_name(),  # read_audit_logs_postgres
-    schedule_interval="@daily",
+    schedule_interval="@daily" if is_prod() else None,
     default_args=default_args,
     catchup=False,
 )

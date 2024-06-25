@@ -220,6 +220,55 @@ view: fact_deel_ai_conversations {
     description: "has feedback category"
   }
 
+  dimension: items_in_interest {
+    type: string
+    group_label: "Question content info"
+    sql: ${TABLE}.items_in_interest ;;
+    description: "A list of interests associated with the conversation content."
+  }
+
+  dimension: business_lines {
+    type: string
+    sql: ${TABLE}.business_lines ;;
+    group_label: "Question content info"
+    description: "Business lines associated with the conversation content."
+  }
+
+  dimension: country_codes {
+    type: string
+    sql: ${TABLE}.country_codes ;;
+    group_label: "Question content info"
+    description: "Country codes associated with the conversation content."
+  }
+
+  dimension: is_tagged {
+    type: yesno
+    sql: ${TABLE}.is_tagged ;;
+    group_label: "Question content info"
+    description: "Flag whether the conversation content is tagged."
+  }
+
+  dimension: has_items_in_interest {
+    type: yesno
+    sql:  CASE WHEN ${TABLE}.items_in_interest IS NOT NULL THEN TRUE ELSE FALSE END;;
+    group_label: "Question content info"
+    description: "Flag whether items in interest associated with the conversation content."
+  }
+
+  dimension: has_country_codes {
+    type: yesno
+    sql:  CASE WHEN ${TABLE}.country_codes IS NOT NULL THEN TRUE ELSE FALSE END;;
+    group_label: "Question content info"
+    description: "Flag whether country code associated with the conversation content."
+  }
+
+  dimension: has_business_lines {
+    type: yesno
+    sql:  CASE WHEN ${TABLE}.business_lines IS NOT NULL THEN TRUE ELSE FALSE END;;
+    group_label: "Question content info"
+    description: "Flag whether business_lines associated with the conversation content."
+  }
+
   dimension: ai_type {
     type: string
     group_label: "AI / Engine info"
@@ -270,7 +319,6 @@ view: fact_deel_ai_conversations {
     sql: ${TABLE}.feedback_opened_at ;;
     description: "Timestamp when feedback is given (score or feedback group)"
   }
-
 
   dimension_group: feedback_review_started_at {
     group_label: "feedback review timestamps"

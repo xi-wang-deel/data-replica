@@ -253,6 +253,16 @@ view: fact_ba_benefits {
     type: yesno
     sql: ${TABLE}."IS_HSA_COMPATIBLE" ;;
   }
+  dimension: is_insurer_list_3_months {
+    type: yesno
+    sql: ${TABLE}.is_insurer_list_3_months ;;
+    description: "Flag (T/F) - indicates if an employee benefits is currently active or was active in the last 3 months."
+  }
+  dimension: is_insurer_list {
+    type: yesno
+    sql: ${TABLE}.is_insurer_list ;;
+    description: "Flag (T/F) - indicates if an employee benefits is currently active."
+  }
   dimension: provider_country {
     type: string
     sql: ${TABLE}."PROVIDER_COUNTRY" ;;
@@ -310,6 +320,12 @@ view: fact_ba_benefits {
     type:  number
     sql: ${TABLE}.total_annual_contribution ;;
     description: "Total annual contribution calculated as employee total contribution + client total contribution."
+  }
+  dimension: confirmed_end_date_dd_mm_yyyy {
+    group_label: "dd-mm-yyyy"
+    type: string
+    sql: concat(split_part(${end_at_date}, '-', 3), '-', split_part(${end_at_date}, '-', 2), '-', split_part(${end_at_date}, '-', 1));;
+    description: "End date of benefit in the form dd-mm-yyyy"
   }
   measure: benefit_count {
     type: count

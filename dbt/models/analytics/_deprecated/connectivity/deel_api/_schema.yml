@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: fact_external_api_org_activity
+    description: |
+      Data Owner: Elia Ficapal, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: API Team
+
+      DEPRECATED: DO NOT USE!
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("fact_external_api_org_activity__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_external_api_org_activity__organization_name") }}
+
+      - name: resource_list
+        description: |
+          {{ doc("fact_external_api_org_activity__resource_list") }}
+
+      - name: api_calls_count
+        description: |
+          {{ doc("fact_external_api_org_activity__api_calls_count") }}
+
+      - name: is_org_using_api
+        description: |
+          {{ doc("fact_external_api_org_activity__is_org_using_api") }}
+
+      - name: is_org_using_api_deel_engage
+        description: |
+          {{ doc("fact_external_api_org_activity__is_org_using_api_deel_engage") }}
+
+      - name: is_org_using_api_not_deel_engage
+        description: |
+          {{ doc("fact_external_api_org_activity__is_org_using_api_not_deel_engage") }}
+
+      - name: activity_month
+        description: |
+          {{ doc("fact_external_api_org_activity__activity_month") }}
+
+  - name: data_access_tokens_compliance
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: 
+
+      This model is for storing information about access tokens compliance.
+
+    columns:
+      - name: access_token_id
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__access_token_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__organization_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__user_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__profile_id") }}
+
+      - name: client_id
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__client_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__updated_at") }}
+
+  - name: data_clients_compliance
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: 
+
+      This model is for storing information about clients compliance.
+
+    columns:
+      - name: client_id
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__client_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__organization_id") }}
+
+      - name: consumer_id
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__consumer_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__name") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__updated_at") }} 

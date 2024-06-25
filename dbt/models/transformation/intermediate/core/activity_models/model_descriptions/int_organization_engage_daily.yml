@@ -3,13 +3,11 @@ version: 2
 models:
   - name: int_organization_engage_daily
     description: |
-      Data Owner: Analytics Engineering Team
-
-      Slack Channel ID: C0514AZSN9Z
+      Data Owner: Data Platform Team
 
       DEV Owner: None
 
-      This model aggregates a daily log for Deel Engage Plugin usage at the granularity of date / organization id
+      This model is intended to aggegate Engage activity at the day, organization, business unit, and product code granularity.
 
     columns:
       - name: unique_key
@@ -20,7 +18,10 @@ models:
           - not_null
 
       - name: business_unit
-        description: 'benefits'
+        description: 'This field is under TESTING - hardcoded to hris_people_software'
+
+      - name: primary_product_code
+        description: 'This field is under TESTING - hardcoded to eng'
 
       - name: date
         description: |
@@ -34,6 +35,6 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__organization_id") }}
 
-      - name: engage_plugins_active
+      - name: engage_plugins_active_daily
         description: |
-          {{ doc("int_organization_engage_daily__engage_plugins_active") }}
+          {{ doc("int_organization_engage_daily__engage_plugins_active_daily") }}

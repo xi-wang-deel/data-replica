@@ -122,6 +122,12 @@ view: fact_api_requests {
     - `internal`: request having the internal header or internal endpoint"
   }
 
+  dimension: contract_type_main {
+    type: string
+    sql: ${TABLE}.contract_type_main ;;
+    description: "Main contract type e.g. ic, eor, hris etc."
+  }
+
   dimension: status_code_category {
     type: string
     sql: ${TABLE}.status_code_category ;;
@@ -166,6 +172,12 @@ view: fact_api_requests {
     type: yesno
     sql: ${TABLE}.is_employee_cost_calculator ;;
     description: "Flag whether the employee cost calculator is used via Deel API."
+  }
+
+  dimension: is_adjustment {
+    type: yesno
+    sql: ${TABLE}.is_adjustment ;;
+    description: "Flag whether Adjustments API is called. Adjustments can be additions or deductions like bonuses, expenses, or custom adjustments specific to an organization."
   }
 
   dimension_group: requested_at {

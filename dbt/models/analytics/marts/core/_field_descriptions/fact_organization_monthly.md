@@ -1,18 +1,14 @@
 ## fact_organization_monthly
 
 {% docs fact_organization_monthly__unique_key %}
-Unique id for a record. A surrogate key created from date (month), organization, and business unit.
+Unique id for a record. A surrogate key created from date (month), organization, and business unit, and primary product code.
 {% enddocs %}
 
 {% docs fact_organization_monthly__date %}
-TBD
+Month that the organization's activity occurred. We leverage multiple activity tables in building this final output, time based dimensionality may be specific to the metric included.
 {% enddocs %}
 
-{% docs fact_organization_monthly__organization_month_key %}
-Unique id for an organization and month combination.
-{% enddocs %}
-
-{% docs fact_organization_monthly__is_organization_active %}
+{% docs fact_organization_monthly__is_organization_active_monthly %}
 Returns TRUE if an organization had either revenue above 0 or contracts active above 0 in a given month
 {% enddocs %}
 

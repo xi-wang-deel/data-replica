@@ -25,6 +25,10 @@ models:
         description: |
           {{ doc("int_contract_terminations__termination_type") }}
 
+      - name: termination_impact
+        description: |
+          {{ doc("int_contract_terminations__termination_impact") }}
+
       - name: contract_type_main
         description: |
           {{ doc("int_contract_terminations__contract_type_main") }}
@@ -89,10 +93,6 @@ models:
         description: |
           {{ doc("int_ic_contract_terminations__termination_letter_client_signed_at") }}
 
-      - name: hris_termination_id
-        description: |
-          {{ doc("deel_public_hris_termination_details__id") }}
-
       - name: hris_termination_profile_id
         description: |
           {{ doc("deel_public_hris_termination_details__hris_profile_id") }}
@@ -108,10 +108,6 @@ models:
       - name: hris_termination_additional_details
         description: |
           {{ doc("deel_public_hris_termination_details__additional_details") }}
-
-      - name: hris_termination_effective_from
-        description: |
-          {{ doc("deel_public_hris_termination_details__effective_from") }}
 
       - name: hris_termination_executed_by
         description: |
@@ -140,10 +136,6 @@ models:
       - name: hris_termination_last_date_of_work
         description: |
           {{ doc("deel_public_hris_termination_details__last_date_of_work") }}
-
-      - name: hris_termination_desired_end_date
-        description: |
-          {{ doc("deel_public_hris_termination_details__desired_end_date") }}
 
       - name: hris_termination_confirmed_client_notification
         description: |
@@ -176,3 +168,15 @@ models:
       - name: hris_termination_client_confirmed_at
         description: |
           {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("int_contract_terminations__termination_end_date") }}
+
+      - name: termination_desired_end_date
+        description: |
+          {{ doc("int_contract_terminations__termination_desired_end_date") }}
+
+      - name: is_termination_executed
+        description: |
+          {{ doc("int_contract_terminations__is_termination_executed") }}

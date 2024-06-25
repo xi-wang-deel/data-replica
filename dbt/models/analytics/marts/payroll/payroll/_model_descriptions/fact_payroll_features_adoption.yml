@@ -69,3 +69,11 @@ models:
       - name: is_last_day_year
         description: |
           {{ doc("fact_payroll_features_adoption__is_last_day_year") }}
+
+      - name: gtm_epic
+        description: |
+          {{ doc("fact_payroll_features_adoption__gtm_epic")}}
+
+      - name: gtm_data_task
+        description: |
+          {{ doc("fact_payroll_features_adoption__gtm_data_task")}}

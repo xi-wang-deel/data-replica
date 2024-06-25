@@ -79,7 +79,7 @@
 - name: people_analytics
   owner: Elijah Evans
   schedule_interval: "0 */12 * * *"
-  dbt_models_tags: people_analytics
+  dbt_models_tags: people
   description: "Runs models with People tag every 12 hours. This is for Deel People team internal HR analytics."
 
 - name: psps
@@ -119,3 +119,17 @@
   schedule_interval: "0 5 * * *"
   dbt_models_tags: zavyy
   description: "DAG for Zavyy models, runs once a day at 5 am UTC"
+
+- name: full_refresh
+  owner: Leonardo Henriques
+  schedule_interval: "20 0 * * 0,3"
+  dbt_models_tags: weekly_full_refresh
+  description: "DAG to fully refresh dbt models tagged with weekly_full_refresh twice a week. Runs on SUN and WED."
+  custom_dbt_command: "dbt --use-experimental-parser build --full-refresh -s tag:weekly_full_refresh"
+  start_date: "2024-06-18"
+
+- name: legalpad_models
+  owner: Elijah Evans
+  schedule_interval: "0 */4 * * *"
+  dbt_models_tags: legalpad
+  description: "DAG for legalpad models"

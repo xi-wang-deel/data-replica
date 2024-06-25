@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_country_data
+    description: |
+      Data Owner: Charles Verrell, EOR Team
+
+      Slack Channel ID: C05C6K760TA      
+
+      Staging model for storing EOR country data
+
+    columns:
+      - name: country_data_id
+        description: |
+          {{ doc("stg_deel_public__eor_country_data__country_data_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__eor_country_data__country_code") }}
+
+      - name: is_foreign_currency_allowed
+        description: |
+          {{ doc("stg_deel_public__eor_country_data__is_foreign_currency_allowed") }}
+
+      - name: foreign_currency_management_fee_usd
+        description: |
+          {{ doc("stg_deel_public__eor_country_data__foreign_currency_management_fee_usd") }}
+
+      - name: is_foreign_currency_management_fee_required
+        description: |
+          {{ doc("stg_deel_public__eor_country_data__is_foreign_currency_management_fee_required") }}
+
+      - name: is_ea_wet_ink_signature_required
+        description: |
+          {{ doc("stg_deel_public__eor_country_data__is_ea_wet_ink_signature_required") }}
+
+      - name: is_incentive_plan_allowed
+        description: |
+          {{ doc("stg_deel_public__eor_country_data__is_incentive_plan_allowed") }}
+
+      - name: eor_country_odp_payment_processing_sla
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__odp_payment_processing_sla") }}
+
+      - name: eor_country_odp_payment_settlement_sla
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__odp_payment_settlement_sla") }}
+
+      - name: eor_country_odp_payroll_processing_sla
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__odp_payroll_processing_sla") }}

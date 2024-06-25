@@ -273,9 +273,9 @@
 
 - name: cs_eor_unescalated_termination
   owner: Monika Pavlova
-  type: send_query_results
-  schedule_interval: '0 9,14 * * *'
-  channel: C05F0U6NLJ3
+  type: send_query_results_loop
+  schedule_interval: '0 13 * * *'
+  channel: C06GFRKDJ2H
   message: |
     Your client, listed below, triggered an addressable EOR off-boarding.
 
@@ -299,3 +299,59 @@
   
   query_path: alert_queries/eor_contracts_sweden_in_old_entity.sql
 
+- name: cs_peo_active_contracts_without_csm
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '0 11 * * 1'
+  channel: C06U1FVDHTP
+  message: |
+   :red-siren: PEO Active Contract(s): No Segment or CSM assigned
+  query_path: alert_queries/cs_peo_active_contracts_without_csm.sql
+
+- name: cs_shield_active_contracts_without_csm
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '0 11 * * 1'
+  channel: C06U1FVDHTP
+  message: |
+   :red-siren: Shield Active Contract(s): No Segment or CSM assigned
+  query_path: alert_queries/cs_shield_active_contracts_without_csm.sql
+
+- name: cs_usp_active_contracts_without_csm
+  owner: Monika Pavlova
+  type: send_query_results
+  schedule_interval: '0 11 * * 1'
+  channel: C06U1FVDHTP
+  message: |
+   :red-siren: USP Active Contract(s): No Segment or CSM assigned
+  query_path: alert_queries/cs_usp_active_contracts_without_csm.sql
+
+- name: core_revenue_qc_comparison
+  owner: Trevor Pahigian
+  type: send_query_results
+  schedule_interval: '0 8 * * *'
+  channel: C06FPFFQKS9
+  message: |
+    See below for a revenue comparison between `fact_organization_monthly` and `int_organization_revenue_monthly`.
+    Note, we only output values where `abs(diff)` is greater than 5,000.
+  query_path: alert_queries/data_platform/core_revenue_qc_comparison.sql
+
+- name: core_segment_region_revenue_change_over_50_perc
+  owner: Trevor Pahigian
+  type: send_query_results
+  schedule_interval: '0 8 5 * *'
+  channel: C06FPFFQKS9
+  message: |
+    See below for a `Region | Segment | Month` combinations that had over 50% change in revenue:
+  query_path: alert_queries/data_platform/core_segment_region_revenue_change_over_50_perc.sql
+
+- name: mischarged_orgs_with_percentage_based_pricing
+  owner: Isin Pesch
+  type: send_query_results
+  schedule_interval: '0 0 20 * *'
+  channel: C079FP11X0S
+  message: |
+    :money_with_wings: Following organizations are mischarged for the previous month!
+    Please investigate!
+  query_path: alert_queries/mischarged_orgs_with_percentage_based_pricing.sql
+  dbt_command: "dbt --use-experimental-parser build -s tag:mischarging_alerts"

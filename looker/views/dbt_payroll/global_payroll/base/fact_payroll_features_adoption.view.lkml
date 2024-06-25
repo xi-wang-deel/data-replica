@@ -84,6 +84,38 @@ view: fact_payroll_features_adoption {
     sql: ${TABLE}."IS_LAST_DAY_YEAR" ;;
   }
 
+  dimension: gtm_epic_code {
+    type: string
+    hidden: yes
+    sql: ${TABLE}."GTM_EPIC" ;;
+  }
+
+  dimension: gtm_epic {
+    type: string
+    label: "GTM Epic Key"
+    sql: ${gtm_epic_code} ;;
+    link: {
+      label: "Go to Jira"
+      url: "https://letsdeel.atlassian.net/browse/{{value}}"
+    }
+  }
+
+  dimension: gtm_data_task_code {
+    type: string
+    label: "GTM Data Task Key"
+    hidden: yes
+    sql: ${TABLE}."GTM_DATA_TASK" ;;
+  }
+
+  dimension: gtm_data_task{
+    type: string
+    sql: ${gtm_data_task_code} ;;
+    link: {
+      label: "Go to Jira"
+      url: "https://letsdeel.atlassian.net/browse/{{value}}"
+    }
+  }
+
   #}
 
 ##################
@@ -93,21 +125,21 @@ view: fact_payroll_features_adoption {
 #{
 
   measure: adoption_rate {
-    type: number
-    value_format: "0.00\%"
-    sql: sum(${adoption_rate_numerator}) / sum(${adoption_rate_denominator}) ;;
+    type: sum
+    value_format: "0.0%"
+    sql: ${TABLE}."ADOPTION_RATE" ;;
   }
 
   measure: ar_numerator {
-    type: number
+    type: sum
     label: "Adoption Rate Numerator"
-    sql: sum(${TABLE}."ADOPTION_RATE_NUMERATOR") ;;
+    sql: ${TABLE}."ADOPTION_RATE_NUMERATOR" ;;
   }
 
   measure: ar_denominator {
-    type: number
+    type: sum
     label: "Adoption Rate Denominator"
-    sql: sum(${TABLE}."ADOPTION_RATE_DENOMINATOR") ;;
+    sql: ${TABLE}."ADOPTION_RATE_DENOMINATOR" ;;
   }
 
 #}

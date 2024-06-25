@@ -27,7 +27,7 @@ with max_min_employment_cycle_dates as (
         min(case when epe.employee_status = 'leaver' then pe.cycle_end_date end) as leaver_cycle_end_date
 
     from {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
-        inner join {{ ref('int_payroll_events') }} as pe
+        inner join {{ ref('stg_deel_employment__payroll_events') }} as pe
             on epe.payroll_event_id = pe.payroll_event_id
     group by epe.employment_id
 ),

@@ -1,0 +1,131 @@
+domain_product_name,primary_product_code,business_unit
+IC,ic,contractor
+SHD,shd,contractor
+IC-P,ic,contractor
+PYG-IC,ic,contractor
+SHD-A,shd,contractor
+EOR,eor,eor
+DHR,dhr,hris_people_software
+ENG,eng,hris_people_software
+DHR-P,dhr,hris_people_software
+Managed HR,dhr,hris_people_software
+HHS,dhr,hris_people_software
+Deel HR + Engage,dhr,hris_people_software
+PEO-T2,peo,incubation
+PEO-T1,peo,incubation
+PEO Implementation Fee,peo,incubation
+MOB-EOR,mob,mobility
+MOB-SA,mob,mobility
+GP,gp,payroll
+PAY-SU,gp,payroll
+Global rerun of payroll and reports,gp,payroll
+PAY-OB,gp,payroll
+Payroll Offboarding Fee,gp,payroll
+PAY-MOD-OC,gp,payroll
+GP End of the Year Report,gp,payroll
+USP,usp,payroll
+Parallel Payroll Fee,gp,payroll
+GBR-M-C-Reporting the Payroll Submissions,gp,payroll
+GBR-M-C-Request termination calculation using,gp,payroll
+GBR-M-C-Perform termination calculation within,gp,payroll
+GBR-M-C-Informing to gov of termination,gp,payroll
+GBR-M-C-Pay all Tax,gp,payroll
+GP-T2,gp,payroll
+GP-T3,gp,payroll
+PRC,gp,payroll
+PAY-EC,gp,payroll
+GBR-O-C-Employee enrollment and registration,gp,payroll
+GBR-O-C-Pension,gp,payroll
+PAY-CLA,gp,payroll
+PAY-BANK,gp,payroll
+GBR-O-C-registration in Pension Fund,gp,payroll
+PAY-VISA,gp,payroll
+PAY-EXCEPT,gp,payroll
+PAY-MEAL,gp,payroll
+PAY-MAN,gp,payroll
+PAY-ESLIPS,gp,payroll
+PAY-ADVPAY,gp,payroll
+PAY-RISK,gp,payroll
+PAY-CIDM,gp,payroll
+JPN-M-C-Support for social insurance,gp,payroll
+CHE-M-C-Registrations,gp,payroll
+CHE-M-C-Pension,gp,payroll
+Payroll Registration Setup & Service Fee,gp,payroll
+Franchise Registration Setup & Service Fee,usp,payroll
+PGGP,gp,payroll
+POL-M-C-ZUS,gp,payroll
+POL-M-C-PPK,gp,payroll
+POL-M-C-TAX,gp,payroll
+SGP-O-C-Monthly CPF Submission,gp,payroll
+PRT-M-C-Monthly Social Security submission,gp,payroll
+PRT-M-C-Accidents at Work Insurance,gp,payroll
+PRT-M-C-Monthly IRS submission,gp,payroll
+PRT-M-C-registration on social security,gp,payroll
+PRT-M-C-Enroll employee in social,gp,payroll
+PRT-M-C-Social Security Unemployment documents,gp,payroll
+SGP-O-C-IR21,gp,payroll
+NLD-O-C-Monthly tax declaration submission,gp,payroll
+NOR-M-C-Income report,gp,payroll
+NOR-M-C-Liability payment report,gp,payroll
+SGP-O-C-Government Reporting,gp,payroll
+AUS-O-C-Payment-of-superannuation,gp,payroll
+Franchise Registration State Filing Fee,usp,payroll
+ISR-M-C-Pension monthly report,gp,payroll
+AUS-O-C-Lodgment-of-State-payroll -taxes,gp,payroll
+JPN-O-C-Payment of monthly clients,gp,payroll
+ISR-M-C-Monthly report for the tax,gp,payroll
+AUS-O-C-Payment-of-payg-taxes,gp,payroll
+ISR-M-C-161 for termination employees,gp,payroll
+AUS-O-C-Payment-of-State-payroll-taxes,gp,payroll
+ISR-M-C-Monthly Bituach Leumi report,gp,payroll
+JPN-O-C-Payment of monthly witholding,gp,payroll
+NLD-O-C-Pension monthly deduction employee,gp,payroll
+AUS-O-C-Payment-of-Workers-Compensation,gp,payroll
+NLD-O-C-Employee enrollment and registration,gp,payroll
+NLD-O-C-Reimbursement request for maternity,gp,payroll
+NLD-O-C- ruling request,gp,payroll
+BGR-M-C-Registration of new EAs,gp,payroll
+BGR-M-C-Filing tax returns for disability,gp,payroll
+BGR-M-C-Processing social security,gp,payroll
+BGR-M-C-Sibmit Declaration Form 1,gp,payroll
+"PER-M-C-Process and payslips for Mandatory
+Explore
+Filter on ""PER-M-C-Process and payslips for Mandatory""",gp,payroll
+PER-M-C-Process and payslips for Mandatory CTS,gp,payroll
+GES-1,gp,payroll
+PER-M-C-AFP NET Report,gp,payroll
+PER-M-C-Income tax Reporting,gp,payroll
+BEL-O-C-Monthly tax declaration submission,gp,payroll
+NLD-O-C-Taxes calculation for equity,gp,payroll
+NLD-O-C-Wage tax number request,gp,payroll
+NLD-O-C-Taxation split payroll,gp,payroll
+URY-M-C-Process and payslips for Mandatory,gp,payroll
+SWE-O-C-Additional pension reporting,gp,payroll
+MYS-O-C-Lodge annual client withholding,gp,payroll
+MYS-O-C-Payment of monthly witholding,gp,payroll
+SWE-O-C-Reports to pension providers,gp,payroll
+DNK-O-C-Additional pension reporting,gp,payroll
+SWE-O-C-Employee certificates to Arbetgivarintyg,gp,payroll
+MYS-O-C-Payment of monthly pension,gp,payroll
+ZAF-O-C-Monthly Submissions,gp,payroll
+NGA-M-C-Tax certificates for the employees,gp,payroll
+HKG-O-C-IR56E,gp,payroll
+AUS-O-C-Payroll Tax lodgement,gp,payroll
+MYS-O-C-Payment of LEVY for client,gp,payroll
+AUS-O-C-Tax liability payments to Inland,gp,payroll
+AUS-O-C-Superannuation Contribution,gp,payroll
+AUS-O-C-ATO PAYG Lodgement via STP,gp,payroll
+HKG-O-C-MPF new member enrolment,gp,payroll
+HKG-O-C-Monthly MPF Submission,gp,payroll
+MYS-O-C-Payment of monthly social,gp,payroll
+BEL-O-C-Accidents at Work Insurance,gp,payroll
+BGR-O-C- 37a of the Ordinance,gp,payroll
+HKG-O-C-Provide IR56F or IR56G,gp,payroll
+KEN-O-C-Monthly Submissions,gp,payroll
+BGR-O-C-Quarterly and yearly reports,gp,payroll
+HKG-O-C-Payment of MPF,gp,payroll
+PRT-O-C-Social Security registration proof,gp,payroll
+BEL-O-C-Taxes calculation for equity,gp,payroll
+NZL-O-C-Employee enrollment in KiwiSaver,gp,payroll
+NZL-O-C-Tax liability payments to Inland,gp,payroll
+NZL-O-C-Inform Inland Revenue of termination,gp,payroll

@@ -1,0 +1,13 @@
+# stg_front_deel__comment_mention
+
+{% docs stg_front_deel_comment_mention__comment_id %}
+Comment Table Unique Identifier
+{% enddocs %}
+
+{% docs stg_front_deel_comment_mention__teammate_id %}
+Teammate Table Unique Identifier
+{% enddocs %}
+
+{% docs stg_front_deel_comment_mention__fivetran_synced %}
+Fivetran Connector sync timestamp
+{% enddocs %}

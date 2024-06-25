@@ -1,0 +1,97 @@
+ # int_zendesk_support_deel__agent_tickets_daily_activity
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__agent_user_id %}
+Unique ID of the user that is actioning on a ticket eg. breached SLA, solved ticket etc.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__eod_assigned_agent_id %}
+Unique ID of the agent that was assigned to the ticket at the end of the day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_id %}
+Unique ID of the group that was assigned to the ticket at the end of the day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__ticket_id %}
+""
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__agent_day_key %}
+Unique key on an agent x day granularity. Formed using 'date' and 'agent_user_id'.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__d_date %}
+Date spine.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__d_day_number %}
+Date spine day of month.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__days_since_created %}
+Number of days since the ticket was created.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__eod_assigned_agent_name %}
+Name of the agent that was assigned to the ticket at the end of the day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_category %}
+Group category that was assigned to the ticket at the end of the day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_name %}
+Name of the group that was assigned to the ticket at the end of the day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__eod_status %}
+Status of the ticket at the end of the day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_count_by_agent %}
+Number of FRT breached by the agent on the ticket on each day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__is_ticket_created %}
+Boolean to indicate the date that the ticket was created.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_breach_count_by_agent %}
+Number of NRT breached by the agent on the ticket on each day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_breach_count_by_agent %}
+Number of Requester Wait Time breached by the agent on the ticket on each day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__ticket_agent_day_key %}
+Unique key on a ticket x agent x day granularity. Formed using 'date', 'agent_user_id' and 'ticket_id'.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__ticket_day_key %}
+Unique key on a ticket x day granularity. Formed using 'date' and 'ticket_id'.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__times_solved_by_agent %}
+Number of times the ticket was solved by the agent on each day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__was_finally_solved_by_agent %}
+Boolean to indicate the date that the ticket was solved for the last time and by which agent.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__was_first_solved_by_agent %}
+Boolean to indicate the date that the ticket was first solved and by which agent.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__public_comment_count_by_agent %}
+Number of public comments made by the agent on each day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__internal_comment_count_by_agent %}
+Number of internal comments made by the agent on each day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__is_first_escalated_by_agent %}
+Boolean to indicate the date that the ticket was first escalated and by which agent (the assignee at the time of escalation)
+{% enddocs %}

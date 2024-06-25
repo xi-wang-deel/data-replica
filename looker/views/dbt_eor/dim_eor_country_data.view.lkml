@@ -199,6 +199,12 @@ view: dim_eor_country_data {
     sql: ${TABLE}."IS_REDUCTION_ALLOWED" ;;
   }
 
+  dimension: is_incentive_plan_allowed {
+    type: yesno
+    sql: ${TABLE}.is_incentive_plan_allowed ;;
+    description: "Flag indicating whether or not incentive plan is allowed"
+  }
+
   dimension: same_month_payment {
     type: string
     sql: ${TABLE}."SAME_MONTH_PAYMENT" ;;

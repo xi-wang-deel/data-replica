@@ -1,0 +1,134 @@
+-- int_gtm_region_monthly.sql
+
+{{ config(
+    materialized = 'table',
+    schema = 'core',
+    tags = ['daily']
+) }}
+
+{% set opportunity_types = ['new_business', 'upsell', 'cross_sell'] %}
+
+{% set horsemen = ['marketing', 'ae', 'sdr', 'partner'] %}
+
+with date_base as ( -- import month values for date spine
+    select distinct date_trunc(month, date) as date
+    from {{ ref('dim_date') }}
+    where date <= current_date()
+),
+
+-- Import CTEs
+accounts_monthly as (
+    select * from {{ ref('int_accounts_region_monthly') }}
+),
+
+opportunities_closed as (
+    select * from {{ ref('int_opportunities_closed_region_monthly') }}
+),
+
+opportunities_sales_qualified as (
+    select * from {{ ref('int_opportunities_sales_qualified_region_monthly') }}
+),
+
+-- TODO: Add remaining int model imports
+
+ranges_unioned as (
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from accounts_monthly
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from opportunities_closed
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from opportunities_sales_qualified
+    group by all
+),
+
+ranges as (
+    select
+        region,
+        sub_region,
+        segment,
+        min(start_date) as start_date,
+        max(end_date) as end_date
+    from ranges_unioned
+    group by all
+),
+
+date_spine as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'r.region', 'r.sub_region', 'r.segment']) }} as unique_key,
+        d.date,
+        r.region,
+        r.sub_region,
+        r.segment
+    from
+        date_base as d
+        inner join ranges as r
+            on d.date::date between r.start_date::date and r.end_date::date
+),
+
+final as (
+    select
+        ds.unique_key,
+        ds.date as reporting_month,
+        ds.region,
+        ds.sub_region,
+        ds.segment,
+        am.accounts_marketing_qualified,
+        am.accounts_sales_ready,
+        am.accounts_sales_working,
+        osq.opportunities_sales_qualified,
+        oc.opportunities_closed,
+        oc.opportunities_closed_won,
+        {% for opportunity_type in opportunity_types %}
+            osq.opportunities_{{ opportunity_type }}_sales_qualified,
+            oc.opportunities_{{ opportunity_type }}_closed,
+            oc.opportunities_{{ opportunity_type }}_closed_won,
+        {% endfor %}
+        {% for horseman in horsemen %}
+            osq.opportunities_{{ horseman }}_sales_qualified,
+            oc.opportunities_{{ horseman }}_closed,
+            oc.opportunities_{{ horseman }}_closed_won,
+        {% endfor %}
+        {% for opportunity_type in opportunity_types %}
+            {% for horseman in horsemen %}
+                osq.opportunities_{{ opportunity_type }}_{{ horseman }}_sales_qualified,
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed,
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won
+                {% if not loop.last %}
+                    ,
+                {% endif %}
+            {% endfor %}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
+    from
+        date_spine as ds
+        left join accounts_monthly as am
+            on ds.unique_key = am.unique_key
+        left join opportunities_sales_qualified as osq
+            on ds.unique_key = osq.unique_key
+        left join opportunities_closed as oc
+            on ds.unique_key = oc.unique_key
+-- TODO: Join in remaining other int GTM models
+)
+
+select * from final

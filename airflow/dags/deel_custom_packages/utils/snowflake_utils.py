@@ -11,11 +11,18 @@ from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 from snowflake.connector.pandas_tools import write_pandas
 from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.airflow_utils import is_prod, log
 from typing import List, Tuple
 
 
 snowflake_config = BaseHook.get_connection("snowflake_conn")
 snowflake_extra = json.loads(snowflake_config.get_extra())
+
+FILE_TYPE_MAP = {
+    "JSON": "RAW.API.json_format_strip_array",
+    "CSV": "RAW.API.csv_format_parse_header",
+    "CSV_PIPE_SEPARATED": "RAW.API.csv_pipe_separated"
+}
 
 
 def snowflake_connection(
@@ -126,7 +133,7 @@ def get_last_updated_at(
 
 
 def get_table_column_names(
-    database: str, schema_name: str, table_name: str
+    database: str, schema_name: str, table_name: str, role: str = None, warehouse: str = None
 ) -> Set[str]:
     qry = f"""
     select upper(column_name)
@@ -135,7 +142,12 @@ def get_table_column_names(
     """
     with snowflake_connection() as con:
         try:
-            cols = con.cursor().execute(qry).fetchall()
+            cursor = con.cursor()
+            if role:
+                cursor.execute(f"USE ROLE {role}")
+            if warehouse:
+                cursor.execute(f"USE WAREHOUSE {warehouse}")
+            cols = cursor.execute(qry).fetchall()
             cols = {c[0] for c in cols}
         except snowflake.connector.errors.ProgrammingError as e:
             logging.error(f"Returnning no columns for table {table_name}.\n{e}")
@@ -182,7 +194,7 @@ def check_snapshot_duplicates() -> object:
     and check for duplicates.
     """
     # to avoid SF connector to pollute the log unnecessary info
-    logging.info("Checking for snapshot duplicates")
+    log.info("Checking for snapshot duplicates")
     manifest = get_snapshot_tables_from_manifest()
     con = snowflake_connection()
     dup_query = """
@@ -195,8 +207,8 @@ def check_snapshot_duplicates() -> object:
     """
     delete_dups = []
     cnt = 0
-    logging.info(f"NUMBER OF SNAPSHOT TABLES: {str(len(manifest.keys()))}")
-    logging.getLogger("snowflake.connector").setLevel(logging.WARNING)
+    log.info(f"NUMBER OF SNAPSHOT TABLES: {str(len(manifest.keys()))}")
+    # logging.getLogger("snowflake.connector").setLevel(logging.WARNING)
 
     for table, info in manifest.items():
         schema = info["schema"]
@@ -216,12 +228,12 @@ def check_snapshot_duplicates() -> object:
                 delete_dups.append(sql)
 
         except snowflake.connector.errors.ProgrammingError as e:
-            logging.error("ERROR!!")
-            logging.error(e.msg)
+            log.error("ERROR!!")
+            log.error(e.msg)
             continue
     con.close()
 
-    logging.info(f"Processed {str(cnt)} Snapshot tables.")
+    log.info(f"Processed {str(cnt)} Snapshot tables.")
     if delete_dups:
         return f"use schema {target_db}.public;" + "\n".join(delete_dups)
 
@@ -500,10 +512,18 @@ def execute_query(
                     return result_list
 
             elif isinstance(query, list):
+                result_list = [] if returns_results else None
                 for idx, qry in enumerate(query):
-                    logging.info(qry)
-                    cursor.execute(qry)
+                    results = cursor.execute(qry)
+                    if returns_results:
+                        rows = results.fetchall()
+                        # Get column names from the cursor description
+                        column_names = [desc[0] for desc in results.description]
+                        result_list.append(
+                            [dict(zip(column_names, row)) for row in rows]
+                        )
                     logging.info(f"executed query {idx+1}/{len(query)} successfully")
+                return result_list
             else:
                 raise ValueError("query is neither a string or a list of strings")
 
@@ -529,12 +549,44 @@ def drop_table(
     )
 
 
+def create_table_from_file(
+    db: str, schema: str, table_name: str, file_location: str, file_type: str
+):
+    """Creates a table based on a file.
+    Current supported file types: JSON, CSV
+    """
+
+    file_format = FILE_TYPE_MAP.get(file_type.upper())
+    if not file_format:
+        raise ValueError(
+            f"Invalid file_type! Available file types: {','.join(FILE_TYPE_MAP.keys())}"
+        )
+    qry = [
+        f"use database {db}",
+        f"""
+            create table {db}.{schema}.{table_name}
+            using template (
+            select  array_agg(object_construct(*))
+                from table(
+                    infer_schema(
+                        location=>'{file_location}',
+                        file_format=>'{file_format}',
+                        IGNORE_CASE => TRUE
+                    )
+                )
+            )
+            """,
+    ]
+    return qry
+
+
 def create_table(
     db: str,
     schema: str,
     table_name: str,
     cols_dict: dict = None,
-    csv_file_location: str = None,
+    file_location: str = None,
+    file_type: str = None,
     drop_first: bool = False,
     role: str = None,
     warehouse: str = None,
@@ -545,32 +597,21 @@ def create_table(
         - If cols_dict has been provided, creates the table with columns defined in cols dict
         - If csv_file_location has been provided, creates the table with columns as defined on the csv in S3
     """
-    if not cols_dict and not csv_file_location:
-        raise ValueError("Provide cols_dict or csv_file_location to get table columns")
-    elif cols_dict and csv_file_location:
-        raise ValueError("Provide either cols_dict or csv_file_location")
+    if not cols_dict and not file_location:
+        raise ValueError("Provide cols_dict or file_location to get table columns")
+    elif cols_dict and file_location:
+        raise ValueError("Provide either cols_dict or file_location")
+    elif file_location and not file_type:
+        raise ValueError(
+            "Provide file_type to create table from file. Supported types: CSV, JSON."
+        )
     elif cols_dict:
         qry = f"""
             CREATE TABLE IF NOT EXISTS {db}.{schema}.{table_name}
             ({", ".join(f"{colname} {data_type}" for colname, data_type in cols_dict.items())});
         """
     else:
-        qry = [
-            f"use database {db}",
-            f"""
-            create table {db}.{schema}.{table_name}
-            using template (
-            select  array_agg(object_construct(*))
-                from table(
-                    infer_schema(
-                        location=>'{csv_file_location}',
-                        file_format=>'csv_format_parse_header',
-                        IGNORE_CASE => TRUE
-                    )
-                )
-            )
-            """,
-        ]
+        qry = create_table_from_file(db, schema, table_name, file_location, file_type)
     if drop_first:
         drop_table(
             db=db, schema=schema, table_name=table_name, role=role, warehouse=warehouse
@@ -637,3 +678,114 @@ def bulk_insert(sql: str, values: List[Tuple]):
     except snowflake.connector.errors.ProgrammingError as e:
         error = f"An error occurred while executing the query: {e}"
         raise Exception(error)
+
+
+def put_file(
+    local_file_path: str,
+    internal_stage: str = "@~",
+    log: str = "File PUT successfull!",
+    overwrite: str = "TRUE",
+):
+    """
+    Uploads a file from local storage to a Snowflake internal stage.
+    Args:
+        local_file_path: Path to the local file make sure the add the first '/'. e.g.: /tmp/file.json
+    """
+    logging.info(
+        f"Uploading file {local_file_path} to Snowflake internal stage {internal_stage}."
+    )
+    sql = f"PUT file://{local_file_path} {internal_stage} OVERWRITE = {overwrite};"
+    res = execute_query(sql, returns_results=True)[0]
+    if res["status"] != "UPLOADED":
+        raise FileExistsError(f"PUT Failed! The File was not uploaded. {res}")
+    else:
+        logging.info(log)
+        return os.path.join(internal_stage, res["target"])
+
+
+def remove_file_from_stage(filepath):
+    """Removes a file from a stage."""
+    sql = f"remove {filepath};"
+    res = execute_query(sql, returns_results=True)
+    logging.info(f"File {filepath} removed from Stage! {res}")
+    execute_query(sql)
+
+
+class SnowflakeLoader:
+    def __init__(
+        self,
+        filepath: str,
+        full_table_name: str,
+        file_format: str,
+        stage: str = "@~",
+        is_delta_load: str = False,
+        add_audit_cols: bool = False,  # If set to true will add the col inserted_at to the table.
+    ) -> None:
+        if len(full_table_name.split(".")) != 3:
+            raise AssertionError(
+                "Wrong table_name format. Use a fully qualified table name: <db>.<schema>.<table>"
+            )
+        self.filepath = filepath
+        self.full_table_name = full_table_name
+        self.file_format = file_format
+        self.stage = stage
+        self.is_delta_load = is_delta_load
+        self.add_audit_cols = add_audit_cols
+        table_name_split = full_table_name.split(".")
+        self.db = table_name_split[0]
+        self.schema = table_name_split[1]
+        self.table_name = table_name_split[2]
+        self.role = "LOADER" if is_prod() else "DEVELOPER"
+        self.warehouse = "LOADING" if is_prod() else "DEV"
+
+    def load_stage(self):
+        return put_file(self.filepath, self.stage)
+
+    def create_table(self, stage_file_path):
+        table_name = self.table_name
+        if self.is_delta_load:
+            table_name += "_delta"
+        create_table(
+            db=self.db,
+            schema=self.schema,
+            table_name=table_name,
+            file_location=stage_file_path,
+            file_type=self.file_format,
+            drop_first=True,
+            role=self.role,
+            warehouse=self.warehouse,
+        )
+        if self.add_audit_cols:
+            logging.info("Adding Audit column inserted_at")
+            sql = [
+                f"use {self.db}.{self.schema}",
+                f"alter table {self.full_table_name} add inserted_at timestamp_ntz",
+            ]
+            execute_query(sql, role=self.role, warehouse=self.warehouse)
+
+    def load_table(self, stage_file_path: str):
+        file_format = FILE_TYPE_MAP[self.file_format]
+        audit = ""
+        if self.add_audit_cols:
+            audit = """INCLUDE_METADATA = (
+                inserted_at = METADATA$START_SCAN_TIME)"""
+        logging.info(
+            f"Loading data from {stage_file_path} into table {self.full_table_name}"
+        )
+        sql = [
+            f"""use {self.db}.{self.schema};""",
+            f"""
+                copy into {self.full_table_name}
+                from {stage_file_path}
+                FILE_FORMAT = (FORMAT_NAME = '{file_format}')
+                MATCH_BY_COLUMN_NAME='CASE_INSENSITIVE'
+                PURGE = TRUE
+                {audit};
+            """,
+        ]
+        execute_query(sql, role=self.role, warehouse=self.warehouse)
+
+    def load(self):
+        stage_file_path = self.load_stage()
+        self.create_table(stage_file_path)
+        self.load_table(stage_file_path=stage_file_path)

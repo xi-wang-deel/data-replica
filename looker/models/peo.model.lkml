@@ -7,10 +7,14 @@ include: "../views/dbt_deel_peo/refined/+peo_contracts.view.lkml"
 # Specific includes
 include: "../views/dbt_postgres_rds/fact_contracts.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_emails/fact_emails.view.lkml"
 include: "../views/dbt_deel_peo/base/peo_benefit_groups.view.lkml"
 include: "../views/dbt_deel_peo/base/peo_organization_applications.view.lkml"
-
+include: "../views/dbt_deel_peo/base/prism_resource_requests.view.lkml"
+include: "../views/dbt_deel_peo/base/fact_peo_user_events_pivoted.view.lkml"
+include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
+include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -25,6 +29,14 @@ explore: peo_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${peo_contracts.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: dim_profile {
+    from: dim_profile
+    fields: []
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${peo_contracts.organization_id} = ${dim_profile.last_organization_id} ;;
   }
 
   join: fact_contracts {
@@ -57,5 +69,63 @@ explore: peo_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${peo_organization_applications.organization_id} = ${peo_contracts.organization_id} ;;
+  }
+
+  join: prism_resource_requests {
+    from: prism_resource_requests
+    view_label: "Prism Resource Requests "
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ARRAY_CONTAINS(${peo_contracts.deel_contract_id}::VARIANT,${prism_resource_requests.contract_id}) = true ;;
+  }
+
+  join: peo_contract_events {
+    from: fact_peo_user_events_pivoted
+    view_label: "PEO Contract events"
+    fields: [
+      resource_id,
+      prism_resource_request_id,
+      position_requested_timestamp_date,
+      position_approved_timestamp_date,
+      work_location_requested_timestamp_date,
+      work_location_approved_timestamp_date,
+    ]
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${peo_contract_events.deel_contract_id} = ${peo_contracts.deel_contract_id} ;;
+  }
+
+  join: peo_client_events {
+    from: fact_peo_user_events_pivoted
+    view_label: "PEO Client events"
+    fields: [
+      resource_id,
+      prism_resource_request_id,
+      ru_started_timestamp_date,
+      ru_submitted_timestamp_date,
+      ghq_started_timestamp_date,
+      ghq_submitted_timestamp_date,
+      services_selected_timestamp_date,
+      entity_created_timestamp_date,
+    ]
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${peo_client_events.deel_profile_id} = ${dim_profile.profile_id} ;;
+  }
+  
+  join: salesforce_accounts {
+    from: salesforce_accounts
+    fields: []
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.organization_id} = ${peo_contracts.organization_id} ;;
+  }
+
+  join: salesforce_opportunities {
+    from: salesforce_opportunities
+    fields: []
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
   }
 }

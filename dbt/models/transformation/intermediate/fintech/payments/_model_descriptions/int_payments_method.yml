@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: int_payments_method
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-out
+
+      This model is for adding profile_id to each method that is depends on client_type.
+
+    columns:
+      - name: payment_method_id
+        description: |
+          {{ doc("stg_deel_payments_method__payment_method_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: payment_method_uuid
+        description: |
+          {{ doc("stg_deel_payments_method__payment_method_uuid") }}
+
+      - name: payment_method_chain_id
+        description: |
+          {{ doc("stg_deel_payments_method__payment_method_chain_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments_method__status") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments_method__provider") }}
+
+      - name: client_ref
+        description: |
+          {{ doc("stg_deel_payments_method__client_ref") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_payments_method__profile_id") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("stg_deel_payments_method__provider_ref") }}
+
+      - name: method_name
+        description: |
+          {{ doc("stg_deel_payments_method__method_name") }}
+
+      - name: client_type
+        description: |
+          {{ doc("stg_deel_payments_method__client_type") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_payments_method__country_code") }}
+
+      - name: funds_distribution
+        description: |
+          {{ doc("stg_deel_payments_method__funds_distribution") }}
+
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_payments_method__is_default") }}
+
+      - name: is_active_version
+        description: |
+          {{ doc("stg_deel_payments_method__is_active_version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments_method__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments_method__updated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_payments_method__archived_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_payments_method__deleted_at") }}

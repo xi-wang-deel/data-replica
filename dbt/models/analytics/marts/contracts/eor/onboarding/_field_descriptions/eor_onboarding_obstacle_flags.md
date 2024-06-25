@@ -38,5 +38,5 @@ The count of Qualified Electronic Signatures in the initial SOW of the contract
 {% enddocs %}
 
 {% docs eor_onboarding_obstacle_flags__first_redline_requested_at %}
-""
+Timestamp when the first redline was requested during contract onboarding flow
 {% enddocs %}

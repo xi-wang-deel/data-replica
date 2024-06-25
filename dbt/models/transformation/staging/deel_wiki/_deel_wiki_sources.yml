@@ -6,8 +6,21 @@ sources:
     tables:
       - name: conversations
       - name: conversation_content
+      - name: page_views
+      - name: page_feedbacks
 
   - name: wiki_public
     database: RAW
     tables:
       - name: database_model_details
+      - name: groups
+      - name: pages
+      - name: pageTags
+      - name: tags
+      - name: users
+      - name: usergroups
+
+  - name: dbt_machine_learning
+    database: transformation
+    tables:
+      - name: deel_ai_conversation_tag

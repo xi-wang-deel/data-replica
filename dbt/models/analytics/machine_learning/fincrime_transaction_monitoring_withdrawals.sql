@@ -129,6 +129,9 @@ withdrawals as (
         withdraw.created_at,
         withdraw.account_number,
         withdraw.beneficiary_name,
+        withdraw.withdrawal_method,
+        withdraw.payments_method_uuid,
+        withdraw.purpose,
         riskscore.normalized_risk_score as contractor_risk_score,
         grwi.total_pair_count_last_30_days,
         grwi.total_pair_withdrawal_amount_usd_last_30_days,
@@ -158,7 +161,29 @@ withdrawals as (
             on withdraw.withdrawer_profile_id = grwi.withdrawer_profile_id
     where
         withdraw.created_at >= dateadd(day, -30, current_timestamp())
-        and withdraw.purpose != 'client_refund'
+),
+
+-- Client Refunds
+client_refunds_name_match as (
+    select
+        withd.withdrawal_id,
+        met.data:name as withdrawal_method_name,
+        array_agg(le.name) as expected_names,
+        max(soundex(le.name) = soundex(met.data:name)) as soundex_match,
+        max(jarowinkler_similarity(met.data:name, le.name)) > 70 as levenshtein_match
+    from withdrawals as withd
+        inner join {{ ref('stg_deel_payments__method') }} as met
+            on withd.payments_method_uuid = met.payment_method_uuid
+        inner join {{ source('deel_public', 'client_methods') }} as cm
+            on met.payment_method_uuid = cm.payments_method_uuid
+        inner join {{ source('deel_public', 'legalentities') }} as le
+            on cm.organization_id = le.organizationid
+        inner join {{ ref('stg_deel_public__organizations') }} as org
+            on cm.organization_id = org.organization_id
+    group by
+        org.name,
+        withd.withdrawal_id,
+        met.data:name
 ),
 
 -- (2) Retrieve records where risky payment methods were used for the first time within the last month.
@@ -267,6 +292,7 @@ select
     withd.country in {{ middle_east_countries }} as country_in_middle_east,
     withd.account_number,
     withd.beneficiary_name,
+    withd.purpose,
     wmr.withdrawal_method_used_ratio_last_6_months,
     coalesce(adt.is_safe, false) as is_safe,
     coalesce(adt.is_monitor, false) as is_monitor,
@@ -286,6 +312,7 @@ select
     coalesce(ftur.used_risky_method_first_time, false) as used_risky_method_first_time,
     coalesce(mdpsa.max_distinct_profiles_sharing_account_number, 0) as number_of_profiles_sharing_account_number,
     coalesce(mdpsb.max_distinct_profiles_sharing_beneficiary_name, 0) as number_of_profiles_sharing_beneficiary_name,
+    (clre.soundex_match or clre.levenshtein_match) as client_name_match_legal_entity,
     withd.created_at,
     current_timestamp() as saved_at
 from
@@ -304,6 +331,12 @@ from
             and withd.payment_method = wmr.payment_method
     left join admin_tags as adt
         on withd.withdrawer_profile_id = adt.profile_id
+    left join client_refunds_name_match as clre
+        on withd.withdrawal_id = clre.withdrawal_id
 where
     prof.domain not in ('deel', 'letsdeel')
     and coalesce(adt.is_deeler, false) = false
+    and (
+        (withd.purpose = 'client_refund' and (clre.soundex_match or clre.levenshtein_match) = false)
+        or (withd.purpose != 'client_refund')
+    )

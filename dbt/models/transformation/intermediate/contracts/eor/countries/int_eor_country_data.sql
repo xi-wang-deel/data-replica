@@ -71,6 +71,7 @@ final as (
         cd.is_foreign_currency_allowed as is_fx_currency_allowed,
         cd.is_ea_wet_ink_signature_required,
         sd.same_month_payment,
+        cd.is_incentive_plan_allowed,
 
         -- Timestamps
         cd.created_at,

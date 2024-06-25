@@ -331,3 +331,79 @@ The timestamp of the first variance created at for that payroll cycle
 {% docs fact_payroll_cycles__first_g2n_variance_explained_at %}
 The timestamp of the first variance explained at for that payroll cycle
 {% enddocs %}
+
+{% docs fact_payroll_cycles__first_payroll_mark_paid_at %}
+First date on which the payroll cycle has been marked as paid by the client when client pays the employees
+{% enddocs %}
+
+{% docs fact_payroll_cycles__last_payroll_mark_paid_at %}
+Last date on which the payroll cycle has been marked as paid by the client when client pays the employees
+{% enddocs %}
+
+{% docs fact_payroll_cycles__first_payroll_mark_completed_at %}
+First date on which the payroll cycle has been marked as completed. 
+MARK COMPLETED action is an “automatic” action taken by the system and occurs when the system confirms that payslips have been published and payments to employees have been made (the client has marked paid or, if paying with deel, the client has funded Deel).
+It can be reverted
+{% enddocs %}
+
+{% docs fact_payroll_cycles__last_payroll_mark_completed_at %}
+Last date on which the payroll cycle has been marked as completed. 
+MARK COMPLETED action is an “automatic” action taken by the system and occurs when the system confirms that payslips have been published and payments to employees have been made (the client has marked paid or, if paying with deel, the client has funded Deel).
+It can be reverted
+{% enddocs %}
+
+{% docs fact_payroll_cycles__first_payroll_reverted_at %}
+First date on which the reverted action was triggered in the payroll cycle. Any step can be reverted, including after the cycle is marked as complete
+{% enddocs %}
+
+{% docs fact_payroll_cycles__last_payroll_reverted_at %}
+Last date on which the reverted action was triggered in the payroll cycle. Any step can be reverted, including after the cycle is marked as complete
+{% enddocs %}
+
+{% docs fact_payroll_cycles__first_payroll_rejected_at %}
+First date on which the client rejects the published payroll documents in the payroll cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__last_payroll_rejected_at %}
+Last date on which the client rejects the published payroll documents in the payroll cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__payroll_payment_method %}
+Indicates whether the payroll cycle will be paid by DEEL or by the customer (SELF)
+{% enddocs %}
+
+{% docs fact_payroll_cycles__prm_list %}
+List of PRMs. The value is null for future cycles until the cycle starts and it is null for cycles before year 2024
+{% enddocs %}
+
+{% docs fact_payroll_cycles__prm_backup_list %}
+List of PRM backups. The value is null for future cycles until the cycle starts and it is null for cycles before year 2024
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_total_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll'
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_payslip_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'Payroll Payslips' domain
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_payroll_calcs_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'Payroll Calculations' domain
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_payroll_invoices_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'Payroll Invoices' domain
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_payroll_adjustments_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'Payroll Adjustments' domain
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_payroll_payouts_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'Payroll Payouts' domain
+{% enddocs %}
+
+{% docs fact_payroll_cycles__payroll_legal_entity_country_code %}
+Payroll legal entity country code in alpha-2 format 
+{% enddocs %}
