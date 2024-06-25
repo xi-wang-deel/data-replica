@@ -86,16 +86,6 @@ view: fact_region_segment_product_monthly {
     sql: ${TABLE}."BUSINESS_UNIT" ;;
   }
 
-  dimension: has_product {
-    hidden: yes
-    type: yesno
-    sql: {% if primary_product_code._is_selected or primary_product_code._is_filtered or business_unit._is_selected or business_unit._is_filtered %}
-          true
-        {% else %}
-          false
-        {% endif %} ;;
-  }
-
   ##################
   #----MEASURES----#
   ##################
@@ -441,6 +431,21 @@ view: fact_region_segment_product_monthly {
     description: "Number of Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
   }
+
+  measure: opportunities_new_business_qualified_meeting_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.opportunities_new_business_qualified_meeting ;;
+  }
+
+  measure: expected_mrr_new_business_qualified_meeting_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.expected_mrr_new_business_qualified_meeting ;;
+    description: "Number of Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
+    has had a previous Closed Won opportunity for the same primary product   "
+  }
+
 
   measure: rev_contributing_organizations_non_additive {
     hidden: yes
