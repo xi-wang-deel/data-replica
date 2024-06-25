@@ -65,6 +65,7 @@ union_events_to_slas as (
 select
 
     -- IDs
+    {{ dbt_utils.generate_surrogate_key(['a.ticket_id', 'a.instance_id', 'a.metric']) }} as unique_key,
     a.ticket_id,
     a.instance_id,
 

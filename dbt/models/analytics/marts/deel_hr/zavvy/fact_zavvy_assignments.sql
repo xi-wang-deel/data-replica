@@ -14,7 +14,7 @@ with company_users as (
         company_user_id,
         user_id,
         company_id
-    from {{ ref("stg_zavvy__company_users") }}
+    from {{ ref('stg_zavvy__company_users') }}
 ),
 
 assignments as (
@@ -24,7 +24,7 @@ assignments as (
         updated_at,
         company_user_id,
         assignable_type
-    from {{ ref("stg_zavvy__assignments") }}
+    from {{ ref('stg_zavvy__assignments') }}
 ),
 
 goals as (
@@ -97,7 +97,7 @@ union_cte as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['assignment_id', 'company_user_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['assignment_id', 'company_user_id', 'assignment_type']) }} as unique_key,
         assignment_id,
         created_at,
         updated_at,

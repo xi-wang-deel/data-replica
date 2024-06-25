@@ -85,6 +85,18 @@ view: deel_hr_workflow_actions {
     description: ""
   }
 
+  dimension: is_automate_payroll_approval {
+    type: yesno
+    sql: ${TABLE}.is_automate_payroll_approval ;;
+    description: "indicates if payroll approval is automated"
+  }
+
+  dimension: is_automate_payroll_submit {
+    type: yesno
+    sql: ${TABLE}.is_automate_payroll_submit ;;
+    description: "indicates if payroll submission is automated"
+  }
+
 #}
 
 ##################

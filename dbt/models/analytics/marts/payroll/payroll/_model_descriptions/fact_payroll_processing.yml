@@ -1,0 +1,227 @@
+version: 2
+
+models:
+  - name: fact_payroll_processing
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This table centralizes the main information related to the payroll cycle at contract level from various data sources. 
+        The table contains data on gross to net (G2N) reports, payment requests, payslips and payroll cycle dimensions.
+
+    columns:
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("fact_payroll_processing__employment_payroll_event_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_payroll_processing__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_payroll_processing__contract_oid") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("fact_payroll_processing__employment_id") }}
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("fact_payroll_processing__g2n_report_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_payroll_processing__organization_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("fact_payroll_processing__payout_package_id") }}
+
+      - name: payout_request_id
+        description: |
+          {{ doc("fact_payroll_processing__payout_request_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_payroll_processing__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_payroll_processing__payroll_legal_entity_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("fact_payroll_processing__payroll_package_id") }}
+
+      - name: payslip_id
+        description: |
+          {{ doc("fact_payroll_processing__payslip_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("fact_payroll_processing__third_party_id") }}
+
+      - name: worker_profile_id
+        description: |
+          {{ doc("fact_payroll_processing__worker_profile_id") }}
+
+      - name: worker_user_id
+        description: |
+          {{ doc("fact_payroll_processing__worker_user_id") }}
+
+      - name: base_salary
+        description: |
+          {{ doc("fact_payroll_processing__base_salary") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("fact_payroll_processing__contract_type_main") }}
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("fact_payroll_processing__cycle_action_state") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("fact_payroll_processing__cycle_state") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("fact_payroll_processing__employee_status") }}
+
+      - name: employer_cost
+        description: |
+          {{ doc("fact_payroll_processing__employer_cost") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("fact_payroll_processing__experience_type") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("fact_payroll_processing__funding_amount") }}
+
+      - name: gross_pay
+        description: |
+          {{ doc("fact_payroll_processing__gross_pay") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("fact_payroll_processing__has_embedded_payroll_enabled") }}
+
+      - name: has_g2n_blocking_errors
+        description: |
+          {{ doc("fact_payroll_processing__has_g2n_blocking_errors") }}
+
+      - name: is_payslip_published_on_time
+        description: |
+          {{ doc("fact_payroll_processing__is_payslip_published_on_time") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("fact_payroll_processing__is_soft_gp_enabled") }}
+
+      - name: last_payslip_status
+        description: |
+          {{ doc("fact_payroll_processing__last_payslip_status") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("fact_payroll_processing__net_pay") }}
+
+      - name: not_paid_through_deel
+        description: |
+          {{ doc("fact_payroll_processing__not_paid_through_deel") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_payroll_processing__organization_name") }}
+
+      - name: paid_through_deel
+        description: |
+          {{ doc("fact_payroll_processing__paid_through_deel") }}
+
+      - name: payout_request_amount
+        description: |
+          {{ doc("fact_payroll_processing__payout_request_amount") }}
+
+      - name: payout_request_payment_timeliness
+        description: |
+          {{ doc("fact_payroll_processing__payout_request_payment_timeliness") }}
+
+      - name: payout_request_status
+        description: |
+          {{ doc("fact_payroll_processing__payout_request_status") }}
+
+      - name: payroll_current_version
+        description: |
+          {{ doc("fact_payroll_processing__payroll_current_version") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("fact_payroll_processing__payroll_cycle_reference") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("fact_payroll_processing__payroll_event_type") }}
+
+      - name: payroll_legal_entity_country_code
+        description: |
+          {{ doc("fact_payroll_processing__payroll_legal_entity_country_code") }}
+
+      - name: payroll_legal_entity_name
+        description: |
+          {{ doc("fact_payroll_processing__payroll_legal_entity_name") }}
+
+      - name: payroll_payment_method
+        description: |
+          {{ doc("fact_payroll_processing__payroll_payment_method") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("fact_payroll_processing__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("fact_payroll_processing__cycle_lock_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("fact_payroll_processing__cycle_start_date") }}
+
+      - name: expected_payslips_published_date
+        description: |
+          {{ doc("fact_payroll_processing__expected_payslips_published_date") }}
+
+      - name: last_payslip_created_at
+        description: |
+          {{ doc("fact_payroll_processing__last_payslip_created_at") }}
+
+      - name: last_payslip_published_at
+        description: |
+          {{ doc("fact_payroll_processing__last_payslip_published_at") }}
+
+      - name: last_request_approved_at
+        description: |
+          {{ doc("fact_payroll_processing__last_request_approved_at") }}
+
+      - name: last_request_created_at
+        description: |
+          {{ doc("fact_payroll_processing__last_request_created_at") }}
+
+      - name: last_request_payment_done_at
+        description: |
+          {{ doc("fact_payroll_processing__last_request_payment_done_at") }}
+
+      - name: payout_request_due_date
+        description: |
+          {{ doc("fact_payroll_processing__payout_request_due_date") }}
+
+      - name: payroll_event_created_at
+        description: |
+          {{ doc("fact_payroll_processing__payroll_event_created_at") }}

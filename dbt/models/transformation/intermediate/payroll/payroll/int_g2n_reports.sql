@@ -17,7 +17,7 @@ count_g2n_employees as (
     select
         g2n_report_id,
         count(distinct contract_oid) as g2n_total_employees
-    from {{ ref('stg_deel_public__g2n_report_items') }}
+    from {{ ref('int_g2n_report_items_flattened') }}
     where deleted_at is null
     group by g2n_report_id
 ),
@@ -55,6 +55,7 @@ final as (
             when g2n_employee.g2n_total_employees is not null and discrepancies.g2n_contracts_discrepancies is null then 0
             else discrepancies.g2n_contracts_discrepancies
         end as g2n_contracts_discrepancies,
+        row_number() over (partition by g2n.payroll_event_external_id order by g2n.g2n_updated_at desc) as order_g2n_per_payroll_cycle,
 
         -- Booleans
         g2n.has_blocking_errors,

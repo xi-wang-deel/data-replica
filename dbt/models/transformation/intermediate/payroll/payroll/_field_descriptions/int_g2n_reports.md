@@ -79,3 +79,7 @@ expected pay date from the calendar
 {% docs int_g2n_reports__g2n_updated_at %}
 last time when the g2n report record was updated
 {% enddocs %}
+
+{% docs int_g2n_reports__order_g2n_per_payroll_cycle %}
+The order of the G2N report created for a specific payroll cycle
+{% enddocs %}

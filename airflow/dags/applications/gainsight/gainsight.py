@@ -11,6 +11,7 @@ from deel_custom_packages.utils.slack_utils import slack
 
 # from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from airflow.utils.task_group import TaskGroup
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 default_args = {
@@ -42,7 +43,7 @@ columns_dict = {
 }
 with DAG(
     dag_id="read_gainsight_api",
-    schedule_interval="@daily",
+    schedule_interval="@daily" if is_prod() else None,
     tags=["gainsight", "api", "dbt"],
     default_args=default_args,
     max_active_runs=1,

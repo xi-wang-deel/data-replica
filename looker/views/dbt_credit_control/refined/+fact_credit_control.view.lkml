@@ -1,0 +1,97 @@
+include: "/looker/views/dbt_credit_control/base/fact_credit_control.view.lkml"
+
+view: +fact_credit_control {
+
+##################
+#---VIEW ADMIN---#
+##################
+
+## Owner: Bohdan Karasov
+## Created date: 06/21/24
+## Updated date: 06/21/24
+## Description: Table for data about storing overdue invoices.
+
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+
+#}
+
+############
+#---SETS---#
+############
+
+#{
+
+
+#}
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+#{
+
+
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+
+  measure: total_amount_ovedue_usd {
+    group_label: "1) Total Amounts"
+    type: sum
+    sql: ${amount_usd} ;;
+    value_format_name: usd
+    description: "The sum of amount USD"
+  }
+
+  measure: count_overdue_invoices {
+    group_label: "2) Total Counts"
+    type: count_distinct
+    sql: ${invoice_id} ;;
+    description: "The number of overdue invoices"
+  }
+
+  measure: count_organizations {
+    group_label: "2) Total Counts"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "The number of organizations with overdue invoices"
+  }
+
+  measure: total_amount_ovedue_more_30d_usd {
+    group_label: "1) Total Amounts"
+    type: sum
+    filters: [overdue_days_cnt: ">30"]
+    sql: ${amount_usd} ;;
+    value_format_name: usd
+    description: "The sum of amount USD for more than 30 days"
+  }
+
+  measure: count_overdue_invoices_more_30d {
+    group_label: "2) Total Counts"
+    type: count_distinct
+    filters: [overdue_days_cnt: ">30"]
+    sql: ${invoice_id} ;;
+    description: "The number of overdue invoices for more than 30 days"
+  }
+
+#}
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+
+
+#}
+
+}

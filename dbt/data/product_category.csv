@@ -1,0 +1,45 @@
+contract_type,product_category
+milestones,null
+time_based,null
+ongoing_time_based,null
+pay_as_you_go_time_based,null
+commission,null
+payg_milestones,null
+payg_tasks,null
+unknown,null
+employee,null
+shield_msa,null
+gp_client_agreement,null
+ep_client_agreement,null
+power_of_attorney,null
+debt_authorization,null
+hris_direct_employee,null
+contractor_outside_deel,null
+hris_service_agreement,Deel Fee
+hofy_standalone_payment,Deel Fee
+wework_standalone_payment,Deel Fee
+prepaid_billing,Deel Fee
+missing_saas_fees,Deel Fee
+one_off_service_fee,Deel Fee
+engage_monthly_subscription_fee,Deel Fee
+benefits_admin_monthly_platform_fee,Deel Fee
+late_payment_fee,Deel Fee
+background_check_standalone_payment,Deel Fee
+payment_processing_fee,Deel Fee
+deel_percentage_fee,Deel Fee
+netx_fee,Deel Fee
+travel_insurance_standalone_payment,Deel Fee
+PEO_FUNDING_STATEMENT,PEO
+peo,PEO
+peo_csa,PEO
+peo_service_fee,PEO
+eor_management_fee,EOR
+eor_one_off_management_fee,EOR
+eor,EOR
+global_payroll,Global Payroll
+GP_DEPOSIT_STATEMENT,Global Payroll
+GP_FUNDING_STATEMENT,Global Payroll
+GP_DEPOSIT,Global Payroll
+GLOBAL_PAYROLL_FEES,Global Payroll
+US_PAYROLL_FUNDING_STATEMENT,US Payroll
+US_PAYROLL_FEE,US Payroll

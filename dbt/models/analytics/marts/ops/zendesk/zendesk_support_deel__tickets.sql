@@ -488,6 +488,7 @@ select
     t.tags_l2_confirmed,
     t.tags_frt_is_breached,
     t.ticket_linked_organization_id,
+    t.is_paygroup_tag_in_admin,
     t.tags_escalated_to_phone_support,
     t.tags_2fa_call_back,
     t.tags_enterprise,

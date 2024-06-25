@@ -152,6 +152,26 @@ view: legalpad_salesforce_model {
     sql: coalesce(${TABLE}."CREATED_DATE", ${TABLE}."OPP_CREATED_DATE") ;;
   }
 
+  dimension_group: last_stage_change {
+    type:  time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: coalesce(${TABLE}."LAST_STAGE_CHANGE_DATE", ${TABLE}."CREATED_DATE") ;;
+    description: "Date for the last time the opportunity stage was changed, if null, the day the opportunity was created"
+  }
+
+  dimension: is_opportunity_stale {
+    type: yesno
+    sql: ${TABLE}."IS_OPPORTUNITY_STALE" ;;
+    description: "Boolean flag to indicate if the opportunity has not change stage in the past 60 days"
+  }
+
   dimension: days_from_qualified_to_booked {
     type: number
     sql: ${TABLE}."DAYS_FROM_QUALIFIED_TO_BOOKED" ;;
@@ -613,6 +633,25 @@ view: legalpad_salesforce_model {
     sql:
       case when ${is_closed} = true
             and ${is_won} = true
+            then 1 else 0 end ;;
+    drill_fields: [account_name, name, opportunity_name, stage_name]
+  }
+
+  measure: stale_opps {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+      case when ${is_opportunity_stale} = true
+            then 1 else 0 end ;;
+    drill_fields: [account_name, name, opportunity_name, stage_name]
+  }
+
+  measure: active_opps {
+    group_label: "Opportunities"
+    type: sum
+    sql:
+      case when ${is_opportunity_stale} = false
+            and ${is_closed} = false
             then 1 else 0 end ;;
     drill_fields: [account_name, name, opportunity_name, stage_name]
   }

@@ -320,6 +320,13 @@ explore: tms_cash_classified {
     type: left_outer
     sql_on: ${all_transactions.financial_account_id} = ${treasury_account.financial_account_id} ;;
   }
+
+}
+
+explore: rpt_treasury_liquidity {
+  label: "Treasury Liquidity"
+  view_label: "» Treasury Liquidity"
+  description: "Cash Base Assets and Liabilities"
 }
 
 #

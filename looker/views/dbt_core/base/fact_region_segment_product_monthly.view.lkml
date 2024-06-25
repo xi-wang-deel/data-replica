@@ -1,6 +1,6 @@
 view: fact_region_segment_product_monthly {
   sql_table_name:
-   -- if dev -- analytics.dbt_core.fact_region_segment_product_monthly
+   -- if dev -- dev_analytics.dbt_core.fact_region_segment_product_monthly
    -- if prod -- analytics.dbt_core.fact_region_segment_product_monthly
    ;;
 
@@ -133,7 +133,8 @@ view: fact_region_segment_product_monthly {
     description: "Number of accounts our Sales team has begun working on"
   }
 
-  measure: active_organizations {
+  measure: active_organizations_non_additive {
+    hidden: yes
     group_label: "Organizations"
     type: sum
     sql: ${TABLE}."ACTIVE_ORGANIZATIONS" ;;
@@ -441,7 +442,8 @@ view: fact_region_segment_product_monthly {
     has had a previous Closed Won opportunity for the same primary product   "
   }
 
-  measure: rev_contributing_organizations {
+  measure: rev_contributing_organizations_non_additive {
+    hidden: yes
     group_label: "Organizations"
     type: sum
     sql: ${TABLE}."REV_CONTRIBUTING_ORGANIZATIONS" ;;
@@ -479,5 +481,33 @@ view: fact_region_segment_product_monthly {
     description: "Funds spent on paid marketing (platform costs only)"
     value_format_name: usd_0
   }
+
+  measure: paid_marketing_acquisition_cost {
+    group_label: "Marketing Costs"
+    label: "$ Paid Marketing Acquisition Cost"
+    type: sum
+    sql: ${TABLE}.paid_marketing_acquisition_cost ;;
+    description: "Funds spent on paid marketing acquisition campaigns (platform costs only)"
+    value_format_name: usd_0
+  }
+
+  measure: paid_marketing_awareness_cost {
+    group_label: "Marketing Costs"
+    label: "$ Paid Marketing Awareness Cost"
+    type: sum
+    sql: ${TABLE}.paid_marketing_awareness_cost ;;
+    description: "Funds spent on paid marketing awareness campaigns (platform costs only)"
+    value_format_name: usd_0
+  }
+
+  measure: paid_marketing_consideration_cost {
+    group_label: "Marketing Costs"
+    label: "$ Paid Marketing Consideration Cost"
+    type: sum
+    sql: ${TABLE}.paid_marketing_consideration_cost ;;
+    description: "Funds spent on paid marketing consideration campaigns (platform costs only)"
+    value_format_name: usd_0
+  }
+
 
 }

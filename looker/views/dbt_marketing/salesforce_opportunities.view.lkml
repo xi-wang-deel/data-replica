@@ -309,6 +309,24 @@ view: salesforce_opportunities {
     sql: ${TABLE}."DISCOUNT_RATIONALE" ;;
   }
 
+  dimension: opportunity_owner_region {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_REGION" ;;
+  }
+
+  dimension: opportunity_owner_sub_region {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SUB_REGION" ;;
+  }
+
+  dimension: opportunity_owner_segment {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
+  }
+
   dimension: deal_type {
     group_label: "Quote Details"
     type: string

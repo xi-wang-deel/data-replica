@@ -13,7 +13,7 @@ DB_PREFIX = "DEV_" if not is_prod() else ""
 
 @dag(
     dag_id=get_current_folder_name(),
-    schedule="37 0 * * *",
+    schedule="37 0 * * *" if is_prod() else None,
     start_date=datetime(2024, 6, 7),
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,

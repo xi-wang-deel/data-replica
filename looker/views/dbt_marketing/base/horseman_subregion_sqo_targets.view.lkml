@@ -58,6 +58,21 @@ view: horseman_subregion_sqo_targets {
     description: "Calendar month of target"
   }
 
+  dimension: is_current_month {
+    hidden: yes
+    type: yesno
+    sql: ${target_month} = to_char(date_trunc(month, current_date), 'YYYY-MM') ;;
+  }
+
+  dimension: current_month_multiplier {
+    hidden: yes
+    type: number
+    sql: case when ${is_current_month}
+        then (extract(day from current_date) - 1)
+          / (extract(day from current_date) + datediff(days, current_date, date_trunc(month, dateadd('month', 1, current_date))) - 1)
+          else 1 end;;
+  }
+
   dimension: region {
     group_label: "Sales Targets"
     type: string
@@ -110,27 +125,43 @@ view: horseman_subregion_sqo_targets {
     group_label: "Sales Targets"
     label: "SQO Target"
     type: sum
-    sql: iff(date_trunc(month, current_date) = cast(${target_date} as datetime), div0(${TABLE}.sqo_target, dayofmonth(last_day(current_date))) *dayofmonth(current_date), ${TABLE}.sqo_target)  ;;
+    sql: ${TABLE}.sqo_target ;;
     value_format_name: decimal_0
+    description: "Sales Qualified Opportunity(SQO) target value"
+  }
+
+  measure: sqo_target_current_month_adjusted{
+    group_label: "Sales Targets"
+    label: "SQO Target (Current Month Adjusted)"
+    type: number
+    sql: ${sqo_target} * ${current_month_multiplier} ;;
     description: "Sales Qualified Opportunity(SQO) target value - for current month, it is realized for number of day of month passed"
-    sql_distinct_key: ${horseman_subregion_month_id} ;;
+    value_format_name: decimal_0
   }
 
   measure: mrr_target {
     group_label: "Sales Targets"
     label: "$ MRR Target"
     type: sum
-    sql: iff(date_trunc(month, current_date) = cast(${target_date} as datetime), div0(${TABLE}.mrr_target, dayofmonth(last_day(current_date))) *dayofmonth(current_date), ${TABLE}.mrr_target)  ;;
+    sql: ${TABLE}.mrr_target  ;;
+    value_format_name: usd_0
+    description: "$ MRR target value"
+  }
+
+  measure: mrr_target_current_month_adjusted {
+    group_label: "Sales Targets"
+    label: "$ MRR Target (Current Month Adjusted)"
+    type: number
+    sql: ${mrr_target} * ${current_month_multiplier}  ;;
     value_format_name: usd_0
     description: "$ MRR target value - for current month, it is realized for number of day of month passed"
-    sql_distinct_key: ${horseman_subregion_month_id} ;;
   }
 
   measure: num_sqo_vs_target {
     label: "SQO vs Target %"
     group_label: "Sales Targets"
     type: number
-    sql: 1.0 * ${salesforce_opportunities.num_sales_qualified_opportunities} / nullif(${sqo_target}, 0) ;;
+    sql: 1.0 * ${salesforce_opportunities.num_qualified_meeting_opportunities} / nullif(${sqo_target}, 0) ;;
     value_format_name: percent_1
   }
 

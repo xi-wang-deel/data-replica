@@ -4698,6 +4698,11 @@ view: dim_eor_contracts {
     ]
     sql: ${TABLE}."INVITATION_SENT_AT" ;;
   }
+  dimension: was_in_mass_upload {
+    type: yesno
+    description: "True if the contract was created using the mass upload tool from the add people page."
+    sql: ${TABLE}."WAS_IN_MASS_UPLOAD" ;;
+  }
 
   dimension_group: step_additional_details_completed_at {
     type: time

@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: fact_credit_control
+
+    description: |
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Benji Winkler, Credit Control Team
+      
+      Table for data about storing overdue invoices.
+
+    columns:
+      - name: primary_key
+        description: "Unique key per each record based on date and invoice_id"
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_credit_control__invoice_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_invoices__organization_id") }}
+
+      - name: shield_agreement_datum_id
+        description: |
+          {{ doc("deel_public_shield_contracts__shieldAgreementDatumId") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("stg_deel_public__invoice__status") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_credit_control__product_category") }}
+
+      - name: invoice_category
+        description: |
+          {{ doc("int_credit_control__invoice_category") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: invoice_type
+        description: |
+          {{ doc("stg_deel_public__invoice__type") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: screening_status
+        description: |
+          {{ doc("deel_public_organization__screening_status") }}
+
+      - name: admin_org_link
+        description: |
+          {{ doc("int_credit_control__admin_org_link") }}
+
+      - name: csm
+        description: |
+          {{ doc("int_credit_control__csm") }}
+
+      - name: netx_type
+        description: |
+          {{ doc("base_organization__netx_type") }}
+
+      - name: admin_invoice_dash_link
+        description: |
+          {{ doc("base_invoices__admin_dash_link") }}
+
+      - name: payment_method_type_group
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_method_type") }}
+
+      - name: current_overdue_days_cnt
+        description: |
+          {{ doc("int_credit_control__current_overdue_days_cnt") }}
+
+      - name: overdue_days_cnt
+        description: |
+          {{ doc("int_credit_control__overdue_days_cnt") }}     
+
+      - name: amount_usd
+        description: |
+          {{ doc("base_invoices__amount_usd") }}
+
+      - name: is_contractor_payout_blocked
+        description: |
+          {{ doc("deel_public_organization__is_contractor_payout_blocked") }}
+
+      - name: is_deposit_refund_blocked
+        description: |
+          {{ doc("deel_public_organization__is_deposit_refund_blocked") }}
+
+      - name: is_week_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_week_last_day_or_now") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_month_last_day_or_now") }}
+
+      - name: is_quarter_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_quarter_last_day_or_now") }}
+
+      - name: is_year_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_year_last_day_or_now") }}
+
+      - name: is_current_state
+        description: |
+          {{ doc("int_credit_control__is_current_state") }}     
+
+      - name: date
+        description: |
+          {{ doc("fact_organization_daily__date") }}
+
+      - name: paid_or_current_date
+        description: |
+          {{ doc("int_credit_control__paid_or_current_date") }}     
+
+      - name: modified_due_date
+        description: |
+          {{ doc("int_credit_control__modified_due_date") }}   
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: collection_stages
+        description: |
+          {{ doc("int_credit_control__collection_stages") }}
+
+      - name: collection_actions
+        description: |
+          {{ doc("int_credit_control__collection_actions") }}

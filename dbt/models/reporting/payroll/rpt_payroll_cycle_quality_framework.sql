@@ -49,7 +49,6 @@ payslip_by_emp as (
 agg_payslips as (
     select
         payroll_event_id,
-        payroll_legal_entity_id,
         cycle_start_date,
         cycle_end_date,
         count(distinct contract_oid) as total_contracts_in_cycle,
@@ -63,7 +62,6 @@ agg_payslips as (
     from payslip_by_emp
     group by
         payroll_event_id,
-        payroll_legal_entity_id,
         cycle_start_date,
         cycle_end_date
 ),

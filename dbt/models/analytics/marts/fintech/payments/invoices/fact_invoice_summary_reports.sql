@@ -9,7 +9,6 @@
 
 select
     -- IDs
-    primary_key,
     invoice_summary_report_id,
     organization_id,
     team_ids,
