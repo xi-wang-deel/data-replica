@@ -115,7 +115,10 @@ final as (
             as opportunities_existing_business_sdr_closed_won,
         gtm.opportunities_new_business_partner_closed_won,
         gtm.opportunities_upsell_partner_closed_won + gtm.opportunities_cross_sell_partner_closed_won
-            as opportunities_existing_business_partner_closed_won
+            as opportunities_existing_business_partner_closed_won,
+        gtm.opportunities_new_business_qualified_meeting,
+        gtm.expected_mrr_new_business_qualified_meeting
+
 
     from
         date_spine as ds

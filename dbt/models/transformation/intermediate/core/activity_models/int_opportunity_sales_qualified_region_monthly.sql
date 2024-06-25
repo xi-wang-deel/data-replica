@@ -1,4 +1,4 @@
---int_opportunities_sales_qualified_region_monthly.sql
+--int_opportunity_sales_qualified_region_monthly.sql
 
 {{ config(
     materialized = 'table',

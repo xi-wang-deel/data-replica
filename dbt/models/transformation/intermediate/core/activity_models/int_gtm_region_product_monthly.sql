@@ -21,11 +21,15 @@ accounts_monthly as (
 ),
 
 opportunities_closed as (
-    select * from {{ ref('int_opportunities_closed_region_product_monthly') }}
+    select * from {{ ref('int_opportunity_closed_region_product_monthly') }}
 ),
 
 opportunities_sales_qualified as (
-    select * from {{ ref('int_opportunities_sales_qualified_region_product_monthly') }}
+    select * from {{ ref('int_opportunity_sales_qualified_region_product_monthly') }}
+),
+
+opportunities_qualified_meeting as (
+    select * from {{ ref('int_opportunity_qualified_meeting_region_product_monthly') }}
 ),
 
 sales_headcount as (
@@ -164,6 +168,8 @@ final as (
                 oc.expected_mrr_{{ opportunity_type }}_{{ horseman }}_closed_won,
             {% endfor %}
         {% endfor %}
+        qm.opportunities_new_business_qualified_meeting,
+        qm.expected_mrr_new_business_qualified_meeting,
         mc.paid_marketing_cost,
         mc.paid_marketing_acquisition_cost,
         mc.paid_marketing_awareness_cost,
@@ -188,6 +194,8 @@ final as (
             on ds.unique_key = sh.unique_key
         left join marketing_cost as mc
             on ds.unique_key = mc.unique_key
+        left join opportunities_qualified_meeting as qm
+            on ds.unique_key = qm.unique_key
 -- TODO: Join in remaining other int GTM models
 )
 

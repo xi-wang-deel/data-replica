@@ -174,6 +174,8 @@ final as (
         gtm.expected_mrr_upsell_partner_closed_won + gtm.expected_mrr_cross_sell_partner_closed_won
             as expected_mrr_existing_business_partner_closed_won,
 
+        gtm.opportunities_new_business_qualified_meeting,
+        gtm.expected_mrr_new_business_qualified_meeting,
         gtm.paid_marketing_cost,
         gtm.paid_marketing_acquisition_cost,
         gtm.paid_marketing_awareness_cost,

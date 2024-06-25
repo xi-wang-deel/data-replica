@@ -1,4 +1,4 @@
---int_opportunities_closed_region_product_monthly.sql
+--int_opportunity_closed_region_product_monthly.sql
 
 {{ config(
     materialized = 'table',

@@ -22,11 +22,15 @@ accounts_monthly as (
 ),
 
 opportunities_closed as (
-    select * from {{ ref('int_opportunities_closed_region_monthly') }}
+    select * from {{ ref('int_opportunity_closed_region_monthly') }}
 ),
 
 opportunities_sales_qualified as (
-    select * from {{ ref('int_opportunities_sales_qualified_region_monthly') }}
+    select * from {{ ref('int_opportunity_sales_qualified_region_monthly') }}
+),
+
+opportunities_qualified_meeting as (
+    select * from {{ ref('int_opportunity_qualified_meeting_region_monthly') }}
 ),
 
 -- TODO: Add remaining int model imports
@@ -111,15 +115,11 @@ final as (
             {% for horseman in horsemen %}
                 osq.opportunities_{{ opportunity_type }}_{{ horseman }}_sales_qualified,
                 oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed,
-                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won
-                {% if not loop.last %}
-                    ,
-                {% endif %}
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won,
             {% endfor %}
-            {% if not loop.last %}
-                ,
-            {% endif %}
         {% endfor %}
+        qm.opportunities_new_business_qualified_meeting,
+        qm.expected_mrr_new_business_qualified_meeting
     from
         date_spine as ds
         left join accounts_monthly as am
@@ -128,6 +128,8 @@ final as (
             on ds.unique_key = osq.unique_key
         left join opportunities_closed as oc
             on ds.unique_key = oc.unique_key
+        left join opportunities_qualified_meeting as qm
+            on ds.unique_key = qm.unique_key
 -- TODO: Join in remaining other int GTM models
 )
 
