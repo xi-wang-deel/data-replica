@@ -35,16 +35,8 @@ with final as (
                 and (profile_type_filled is null or profile_type_filled = 'client') then 'client'
             when lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user', 'deel_user') then 'deel_internal'
             when
-                (
-                    lower(user_type) = 'deel_user'
-                    and profile_type_filled in ('employee', 'direct_employee', 'peo_employee', 'contractor')
-                )
-                or
-                (
-                    lower(user_type) = 'slack_external_user'
-                    and profile_type_filled in ('employee', 'direct_employee', 'peo_employee', 'contractor')
-                )
-                then 'worker'
+when lower(user_type) in ('deel_user', 'slack_external_user') 
+         and profile_type_filled in ('employee', 'direct_employee', 'peo_employee', 'contractor') then 'worker'
             when
                 lower(user_type) = 'support_user' and profile_type_filled = 'client' then 'chat_support_client'
             when
