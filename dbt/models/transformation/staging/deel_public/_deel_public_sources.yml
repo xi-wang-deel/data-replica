@@ -304,6 +304,7 @@ sources:
       - name: organization_main_pocs
       - name: ready_reports_templates
       - name: hris_assignments
+      - name: pricing_ic_contract
 
 
 

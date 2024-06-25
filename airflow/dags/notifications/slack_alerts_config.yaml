@@ -344,3 +344,14 @@
   message: |
     See below for a `Region | Segment | Month` combinations that had over 50% change in revenue:
   query_path: alert_queries/data_platform/core_segment_region_revenue_change_over_50_perc.sql
+
+- name: mischarged_orgs_with_percentage_based_pricing
+  owner: Isin Pesch
+  type: send_query_results
+  schedule_interval: '0 0 20 * *'
+  channel: C079FP11X0S
+  message: |
+    :money_with_wings: Following organizations are mischarged for the previous month!
+    Please investigate!
+  query_path: alert_queries/mischarged_orgs_with_percentage_based_pricing.sql
+  dbt_command: "dbt --use-experimental-parser build -s tag:mischarging_alerts"
