@@ -89,7 +89,6 @@ explore: fact_region_monthly {
 
 explore: fact_region_segment_product_monthly {
   description: "This is an experimental explore on Month / Region / SubRegion / Segment / BU / Product. The metrics are GTM and Revenue focused."
-  required_access_grants: [can_view_region_model]
   join: fact_region_segment_monthly {
     relationship: many_to_one
     sql_on: ${fact_region_segment_product_monthly.reporting_month} = ${fact_region_segment_monthly.reporting_month}
