@@ -13,48 +13,91 @@ models:
     columns:
       - name: employment_payroll_event_id
         description: |
-          {{ doc("deel_employment_employment_payroll_events__id") }}
+          {{ doc("int_deel_employment_payroll_events_joined__employment_payroll_event_id") }}
         tests:
           - not_null
+          - unique
 
-      - name: payroll_event_id
+      - name: client_team_id
         description: |
-          {{ doc("deel_employment_payroll_events__id") }}
-
-      - name: employment_id
-        description: |
-          {{ doc("deel_employment_employments__id") }}
-        tests:
-          - not_null
+          {{ doc("int_deel_employment_payroll_events_joined__client_team_id") }}
 
       - name: contract_oid
         description: |
-          {{ doc("deel_employment_employments__contract_oid") }}
+          {{ doc("int_deel_employment_payroll_events_joined__contract_oid") }}
 
-      - name: payroll_legal_entity_id
+      - name: employment_id
         description: |
-          {{ doc("deel_employment_payroll_settings__payroll_legal_entity_id") }}
+          {{ doc("int_deel_employment_payroll_events_joined__employment_id") }}
 
       - name: gp_contract_id
         description: |
-          {{ doc("deel_employment_employments__gp_contract_id") }}
+          {{ doc("int_deel_employment_payroll_events_joined__gp_contract_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__icp_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_legal_entity_id") }}
 
       - name: payroll_settings_id
         description: |
-          {{ doc("deel_employment_payroll_settings__id") }}
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_settings_id") }}
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_action_state") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_state") }}
 
       - name: employee_status
         description: |
-          {{ doc("deel_employment_employment_payroll_events__employee_status") }}
+          {{ doc("int_deel_employment_payroll_events_joined__employee_status") }}
 
-      - name: payroll_event_state
+      - name: experience_type
         description: |
-          {{ doc("deel_employment_payroll_events__state") }}
+          {{ doc("int_deel_employment_payroll_events_joined__experience_type") }}
 
-      - name: cycle_start_date
+      - name: is_created_by_admin
         description: |
-          {{ doc("deel_employment_payroll_events__start") }}
+          {{ doc("int_deel_employment_payroll_events_joined__is_created_by_admin") }}
+
+      - name: is_migrated_from_previous_payroll_provider
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__is_migrated_from_previous_payroll_provider") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_cycle_reference") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_event_type") }}
 
       - name: cycle_end_date
         description: |
-          {{ doc("deel_employment_payroll_events__end") }}
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_lock_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_start_date") }}
+
+      - name: payroll_event_created_at
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_event_created_at") }}
+
+      - name: cycle_closed_at
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_closed_at") }}

@@ -89,9 +89,9 @@ models:
         description: |
           {{ doc("int_payroll_events__payroll_event_type") }}
 
-      - name: payroll_legal_country_code
+      - name: payroll_legal_entity_country_code
         description: |
-          {{ doc("int_payroll_events__payroll_legal_country_code") }}
+          {{ doc("int_payroll_events__payroll_legal_entity_country_code") }}
 
       - name: payroll_legal_entity_name
         description: |
@@ -124,3 +124,11 @@ models:
       - name: payroll_setting_deactivated_at
         description: |
           {{ doc("int_payroll_events__payroll_setting_deactivated_at") }}
+
+      - name: is_created_by_admin
+        description: |
+          {{ doc("int_payroll_events__payroll_is_created_by_admin") }}
+
+      - name: cycle_closed_at
+        description: |
+          {{ doc("int_payroll_events__payroll_cycle_closed_at") }}    

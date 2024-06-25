@@ -9,38 +9,7 @@
   )
 }}
 
-with employment as (
-    select *
-    from {{ ref('stg_deel_employment__employments') }}
-),
-
-employment_payroll_events as (
-    select *
-    from {{ ref('stg_deel_employment__employment_payroll_events') }}
-),
-
-payroll_events as (
-    select *
-    from {{ ref('stg_deel_employment__payroll_events') }}
-),
-
-payroll_setting as (
-    select
-        payroll_settings_id,
-        experience_type
-    from {{ ref('stg_deel_employment__payroll_settings') }}
-),
-
-cycle_closed_at as (
-    select
-        payroll_event_id,
-        max(updated_at) as cycle_closed_at
-    from payroll_events
-    where state = 'CLOSED'
-    group by 1
-),
-
-final as (
+with final as (
     select
         -- IDs
         employment_payroll_events.employment_payroll_event_id,
@@ -56,31 +25,27 @@ final as (
         -- Strings
         payroll_events.payroll_cycle_reference,
         employment_payroll_events.employee_status,
-        payroll_events.state as payroll_event_state,
+        payroll_events.cycle_state,
         payroll_events.payroll_event_type,
-        ps.experience_type,
-        payroll_events.action_state as payroll_event_status,
+        payroll_events.experience_type,
+        payroll_events.cycle_action_state,
 
         -- Booleans
         employment.is_migrated_from_previous_payroll_provider,
         payroll_events.is_created_by_admin,
 
         -- Dates
-        cycle_closed_at.cycle_closed_at,
         payroll_events.cycle_start_date,
         payroll_events.cycle_end_date,
         payroll_events.cycle_lock_at,
-        payroll_events.created_at
+        payroll_events.cycle_closed_at,
+        payroll_events.payroll_event_created_at
 
-    from employment_payroll_events
-        inner join payroll_events
+    from {{ ref('stg_deel_employment__employment_payroll_events') }} as employment_payroll_events
+        inner join {{ ref('int_payroll_events') }} as payroll_events
             on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
-        inner join payroll_setting as ps
-            on payroll_events.payroll_settings_id = ps.payroll_settings_id
-        left join employment
+        left join {{ ref('stg_deel_employment__employments') }} as employment
             on employment_payroll_events.employment_id = employment.employment_id
-        left join cycle_closed_at
-            on payroll_events.payroll_event_id = cycle_closed_at.payroll_event_id
 )
 
 select *
