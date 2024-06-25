@@ -45,6 +45,7 @@ view: dim_eor_contracts {
 
   dimension: active_eor_sow_id {
     type: number
+    hidden: yes
     sql: ${TABLE}.active_eor_sow_id ;;
     description: ""
   }
@@ -62,12 +63,14 @@ view: dim_eor_contracts {
   }
 
   dimension: employee_contract_id {
+    hidden: yes
     type: number
     sql: ${TABLE}.employee_contract_id ;;
     description: ""
   }
 
   dimension: employee_contract_oid {
+    hidden: yes
     type: string
     sql: ${TABLE}.employee_contract_oid ;;
     description: ""
@@ -98,12 +101,14 @@ view: dim_eor_contracts {
   }
 
   dimension: country_data_version_id {
+    hidden: yes
     type: number
     sql: ${TABLE}.country_data_version_id ;;
     description: ""
   }
 
   dimension: refund_client_method_id {
+    hidden: yes
     type: number
     sql: ${TABLE}.refund_client_method_id ;;
     description: ""
@@ -129,6 +134,7 @@ view: dim_eor_contracts {
   }
 
   dimension: timezone {
+    hidden: yes
     type: string
     sql: ${TABLE}.timezone ;;
     description: ""
@@ -141,6 +147,7 @@ view: dim_eor_contracts {
   }
 
   dimension: eor_type_order {
+    hidden: yes
     type: number
     sql: ${TABLE}.eor_type_order ;;
     description: ""
@@ -225,30 +232,35 @@ view: dim_eor_contracts {
   }
 
   dimension: quote {
+    hidden: yes
     type: string
     sql: ${TABLE}.quote ;;
     description: ""
   }
 
   dimension: ea_request_changes_reason {
+    hidden: yes
     type: string
     sql: ${TABLE}.ea_request_changes_reason ;;
     description: ""
   }
 
   dimension: ending_type {
+    hidden: yes
     type: string
     sql: ${TABLE}.ending_type ;;
     description: ""
   }
 
   dimension: ending_info_reason {
+    hidden: yes
     type: string
     sql: ${TABLE}.ending_info_reason ;;
     description: ""
   }
 
   dimension: ending_approval_status {
+    hidden: yes
     type: string
     sql: ${TABLE}.ending_approval_status ;;
     description: ""
@@ -342,18 +354,21 @@ view: dim_eor_contracts {
   }
 
   dimension: variable {
+    hidden: yes
     type: string
     sql: ${TABLE}.variable ;;
     description: ""
   }
 
   dimension: organization_type {
+    hidden: yes
     type: string
     sql: ${TABLE}.organization_type ;;
     description: ""
   }
 
   dimension: holidays_type {
+    hidden: yes
     type: string
     sql: ${TABLE}.holidays_type ;;
     description: ""
@@ -378,9 +393,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.salary_effective_timezone ;;
     description: ""
@@ -399,6 +412,7 @@ view: dim_eor_contracts {
   }
 
   dimension: step_bank_details {
+    hidden: yes
     type: string
     sql: ${TABLE}.step_bank_details ;;
     description: ""
@@ -411,6 +425,7 @@ view: dim_eor_contracts {
   }
 
   dimension: step_deposit {
+    hidden: yes
     type: string
     sql: ${TABLE}.step_deposit ;;
     description: ""
@@ -423,18 +438,21 @@ view: dim_eor_contracts {
   }
 
   dimension: step_sign_contract {
+    hidden: yes
     type: string
     sql: ${TABLE}.step_sign_contract ;;
     description: ""
   }
 
   dimension: step_sign_up {
+    hidden: yes
     type: string
     sql: ${TABLE}.step_sign_up ;;
     description: ""
   }
 
   dimension: step_signing_bonus {
+    hidden: yes
     type: string
     sql: ${TABLE}.step_signing_bonus ;;
     description: ""
@@ -453,6 +471,7 @@ view: dim_eor_contracts {
   }
 
   dimension: severance_accrual_status {
+    hidden: yes
     type: string
     sql: ${TABLE}.severance_accrual_status ;;
     description: ""
@@ -465,36 +484,42 @@ view: dim_eor_contracts {
   }
 
   dimension: hiring_objective_details {
+    hidden: yes
     type: string
     sql: ${TABLE}.hiring_objective_details ;;
     description: "Extended details on the reason for hiring the given EOR contract (nullable field)"
   }
 
   dimension: first_month_employer_cost {
+    hidden: yes
     type: number
     sql: ${TABLE}.first_month_employer_cost ;;
     description: ""
   }
 
   dimension: signing_bonus {
+    hidden: yes
     type: number
     sql: ${TABLE}.signing_bonus ;;
     description: ""
   }
 
   dimension: signing_bonus_usd {
+    hidden: yes
     type: string
     sql: ${TABLE}.signing_bonus_usd ;;
     description: ""
   }
 
   dimension: deposit_months {
+    hidden: yes
     type: number
     sql: ${TABLE}.deposit_months ;;
     description: ""
   }
 
   dimension: employer_cost {
+    hidden: yes
     type: number
     sql: ${TABLE}.employer_cost ;;
     description: ""
@@ -507,6 +532,7 @@ view: dim_eor_contracts {
   }
 
   dimension: probation_period {
+    hidden: yes
     type: number
     sql: ${TABLE}.probation_period ;;
     description: ""
@@ -531,18 +557,21 @@ view: dim_eor_contracts {
   }
 
   dimension: count_deposits {
+    hidden: yes
     type: number
     sql: ${TABLE}.count_deposits ;;
     description: ""
   }
 
   dimension: total_deposit_paid {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_deposit_paid ;;
     description: ""
   }
 
   dimension: total_deposit_paid_usd {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_deposit_paid_usd ;;
     description: ""
@@ -555,6 +584,7 @@ view: dim_eor_contracts {
   }
 
   dimension: pay_day {
+    hidden: yes
     type: number
     sql: ${TABLE}.pay_day ;;
     description: ""
@@ -567,54 +597,63 @@ view: dim_eor_contracts {
   }
 
   dimension: severance_accrual_amount_paid {
+    hidden: yes
     type: string
     sql: ${TABLE}.severance_accrual_amount_paid ;;
     description: ""
   }
 
   dimension: severance_accrual_total_amount {
+    hidden: yes
     type: string
     sql: ${TABLE}.severance_accrual_total_amount ;;
     description: ""
   }
 
   dimension: severance_accrual_paid_months {
+    hidden: yes
     type: number
     sql: ${TABLE}.severance_accrual_paid_months ;;
     description: ""
   }
 
   dimension: severance_accrual_total_months {
+    hidden: yes
     type: number
     sql: ${TABLE}.severance_accrual_total_months ;;
     description: ""
   }
 
   dimension: total_requirements {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_requirements ;;
     description: ""
   }
 
   dimension: total_non_optional_requirements {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_non_optional_requirements ;;
     description: ""
   }
 
   dimension: total_uploaded_files {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_uploaded_files ;;
     description: ""
   }
 
   dimension: total_non_optional_uploaded_files {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_non_optional_uploaded_files ;;
     description: ""
   }
 
   dimension: total_missing_files {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_missing_files ;;
     description: ""
@@ -627,36 +666,42 @@ view: dim_eor_contracts {
   }
 
   dimension: total_acrrual_deposit_paid {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_acrrual_deposit_paid ;;
     description: ""
   }
 
   dimension: total_acrrual_deposit_paid_usd {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_acrrual_deposit_paid_usd ;;
     description: ""
   }
 
   dimension: total_active_payslips {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_active_payslips ;;
     description: ""
   }
 
   dimension: total_active_payslips_pending_approval {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_active_payslips_pending_approval ;;
     description: ""
   }
 
   dimension: total_active_payslips_approved {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_active_payslips_approved ;;
     description: ""
   }
 
   dimension: redline_request_count {
+    hidden: yes
     type: number
     sql: ${TABLE}.redline_request_count ;;
     description: ""
@@ -675,6 +720,7 @@ view: dim_eor_contracts {
   }
 
   dimension: total_non_recurring_allowance {
+    hidden: yes
     type: number
     sql: ${TABLE}.total_non_recurring_allowance ;;
     description: "Total non-recurring (one-off) allowance ever received in contract currency."
@@ -717,6 +763,7 @@ view: dim_eor_contracts {
   }
 
   dimension: is_ea_review_enabled {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.is_ea_review_enabled ;;
     description: ""
@@ -753,6 +800,7 @@ view: dim_eor_contracts {
   }
 
   dimension: is_employee_onboarding_delayed {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.is_employee_onboarding_delayed ;;
     description: ""
@@ -765,18 +813,21 @@ view: dim_eor_contracts {
   }
 
   dimension: has_probation_period {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.has_probation_period ;;
     description: ""
   }
 
   dimension: msa_has_attachment {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.msa_has_attachment ;;
     description: ""
   }
 
   dimension: is_offboarding_fee_required {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.is_offboarding_fee_required ;;
     description: ""
@@ -795,12 +846,14 @@ view: dim_eor_contracts {
   }
 
   dimension: has_adjs_to_approve {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.has_adjs_to_approve ;;
     description: ""
   }
 
   dimension: has_fixed_adjustment_from_quote_flow {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.has_fixed_adjustment_from_quote_flow ;;
     description: ""
@@ -813,6 +866,7 @@ view: dim_eor_contracts {
   }
 
   dimension: is_final_invoice_paid {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.is_final_invoice_paid ;;
     description: ""
@@ -843,18 +897,21 @@ view: dim_eor_contracts {
   }
 
   dimension: invoice_updated_after_15th {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.invoice_updated_after_15th ;;
     description: ""
   }
 
   dimension: invoice_updated_after_25th {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.invoice_updated_after_25th ;;
     description: ""
   }
 
   dimension: is_ex_onhold {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.is_ex_onhold ;;
     description: ""
@@ -885,6 +942,7 @@ view: dim_eor_contracts {
   }
 
   dimension: is_insurer_full_file {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.is_insurer_full_file ;;
     description: ""
@@ -897,12 +955,14 @@ view: dim_eor_contracts {
   }
 
   dimension: has_up_to_date_bank_info {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.has_up_to_date_bank_info ;;
     description: ""
   }
 
   dimension: has_nonoptional_missing_contract_requirements {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.has_nonoptional_missing_contract_requirements ;;
     description: ""
@@ -917,9 +977,7 @@ view: dim_eor_contracts {
       week,
       day_of_week,
       day_of_week_index,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.created_at ;;
     description: ""
@@ -932,9 +990,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.eor_contract_updated_at ;;
     description: ""
@@ -947,9 +1003,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.quote_requested_at ;;
     description: ""
@@ -962,9 +1016,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.start_date ;;
     description: ""
@@ -977,9 +1029,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.late_start_date ;;
     description: ""
@@ -992,9 +1042,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.actual_start_date ;;
     description: ""
@@ -1013,9 +1061,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.end_of_probation_period ;;
     description: ""
@@ -1028,15 +1074,14 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sow_end_date ;;
     description: ""
   }
 
   dimension: eor_expected_pay_date {
+    hidden: yes
     type: date
     sql: ${TABLE}.eor_expected_pay_date ;;
     description: ""
@@ -1049,9 +1094,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.benefit_reporting_end_date ;;
     description: ""
@@ -1064,9 +1107,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.exclusivity_end ;;
     description: ""
@@ -1079,9 +1120,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.ending_approved_at ;;
     description: ""
@@ -1094,9 +1133,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.end_date_confirmed_at ;;
     description: ""
@@ -1109,9 +1146,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.contract_end_date ;;
     description: ""
@@ -1124,9 +1159,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.ending_documents_confirmed_at ;;
     description: ""
@@ -1139,9 +1172,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.ending_final_payment_confirmed_at ;;
     description: ""
@@ -1154,9 +1185,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sow_effective_date ;;
     description: ""
@@ -1169,9 +1198,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.msa_effective_date ;;
     description: ""
@@ -1184,9 +1211,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_completed_end_date ;;
     description: ""
@@ -1199,9 +1224,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.proof_of_work_expiration_date ;;
     description: ""
@@ -1214,9 +1237,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.first_rejection_at ;;
     description: ""
@@ -1229,9 +1250,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.quote_responded_at ;;
     description: ""
@@ -1244,9 +1263,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.quote_sent_to_client_at ;;
     description: ""
@@ -1259,9 +1276,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.deel_sign_sow_at ;;
     description: ""
@@ -1274,9 +1289,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.client_sign_sow_at ;;
     description: ""
@@ -1303,9 +1316,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.employee_sign_ea_at ;;
     description: ""
@@ -1318,9 +1329,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.deel_countersign_ea_at ;;
     description: ""
@@ -1333,9 +1342,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.additional_information_reviewed_at ;;
     description: ""
@@ -1348,9 +1355,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.ea_client_reviewed_at ;;
     description: ""
@@ -1363,9 +1368,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.registered_by_icp_at ;;
     description: ""
@@ -1378,9 +1381,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sent_to_client_at ;;
     description: ""
@@ -1393,9 +1394,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sent_to_employee_at ;;
     description: ""
@@ -1408,9 +1407,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.salary_effective_at ;;
     description: ""
@@ -1423,9 +1420,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.msa_deel_signed_at ;;
     description: ""
@@ -1438,9 +1433,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.msa_client_signed_at ;;
     description: ""
@@ -1453,9 +1446,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.step_signup_at ;;
     description: ""
@@ -1468,9 +1459,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.first_deposit_created_at ;;
     description: ""
@@ -1483,9 +1472,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.first_deposit_due_at ;;
     description: ""
@@ -1498,9 +1485,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.first_deposit_paid_at ;;
     description: ""
@@ -1513,9 +1498,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.bank_info_updated_at ;;
     description: ""
@@ -1528,9 +1511,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.last_onhold_note_created_at ;;
     description: ""
@@ -1543,9 +1524,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.last_profile_note_created_at ;;
     description: ""
@@ -1558,15 +1537,14 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.first_redline_requested_at ;;
     description: ""
   }
 
   dimension: ending_additional_info {
+    hidden: yes
     type: string
     sql: ${TABLE}.ending_additional_info ;;
     description: ""
@@ -1609,24 +1587,28 @@ view: dim_eor_contracts {
   }
 
   dimension: sow_eor_sow_id {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_eor_sow_id ;;
     description: ""
   }
 
   dimension: sow_eor_contract_id {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_eor_contract_id ;;
     description: ""
   }
 
   dimension: sow_employee_template_id {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_employee_template_id ;;
     description: ""
   }
 
   dimension: sow_client_template_id {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_client_template_id ;;
     description: ""
@@ -1639,18 +1621,21 @@ view: dim_eor_contracts {
   }
 
   dimension: sow_actioned_by {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_actioned_by ;;
     description: ""
   }
 
   dimension: sow_requested_by {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_requested_by ;;
     description: ""
   }
 
   dimension: sow_previous_active_eorsow_id {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_previous_active_eorsow_id ;;
     description: ""
@@ -1675,6 +1660,7 @@ view: dim_eor_contracts {
   }
 
   dimension: sow_employee_signature {
+    hidden: yes
     type: string
     sql:
       case
@@ -1692,12 +1678,14 @@ view: dim_eor_contracts {
   }
 
   dimension: sow_notice_period_type {
+    hidden: yes
     type: string
     sql: ${TABLE}.sow_notice_period_type ;;
     description: ""
   }
 
   dimension: sow_document_type {
+    hidden: yes
     type: string
     sql: ${TABLE}.sow_document_type ;;
     description: ""
@@ -1731,24 +1719,28 @@ view: dim_eor_contracts {
   }
 
   dimension: sow_sick_leave_days {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_sick_leave_days ;;
     description: ""
   }
 
   dimension: sow_eor_management_fee {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_eor_management_fee ;;
     description: ""
   }
 
   dimension: sow_eor_management_fee_usd {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_eor_management_fee_usd ;;
     description: ""
   }
 
   dimension: sow_notice_period_after_probation {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_notice_period_after_probation ;;
     description: ""
@@ -1760,18 +1752,21 @@ view: dim_eor_contracts {
   }
 
   dimension: sow_notice_period_during_probation {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_notice_period_during_probation ;;
     description: ""
   }
 
   dimension: sow_is_created_by_admin {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.sow_is_created_by_admin ;;
     description: ""
   }
 
   dimension: sow_is_legal_amendment {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.sow_is_legal_amendment ;;
     description: ""
@@ -1784,9 +1779,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sow_created_at ;;
     description: ""
@@ -1799,9 +1792,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sow_updated_at ;;
     description: ""
@@ -1814,9 +1805,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sow_eor_client_signed_at ;;
     description: ""
@@ -1829,9 +1818,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sow_eor_employee_signed_at ;;
     description: ""
@@ -1844,9 +1831,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sow_client_signed_at ;;
     description: ""
@@ -1859,9 +1844,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sow_employee_signed_at ;;
     description: ""
@@ -1874,75 +1857,84 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sow_deel_countersign_ea_at ;;
     description: ""
   }
 
   dimension: sow_amended_items {
+    hidden: yes
     type: string
     sql: ${TABLE}.sow_amended_items ;;
     description: ""
   }
 
   dimension: sow_work_schedule {
+    hidden: yes
     type: string
     sql: ${TABLE}.sow_work_schedule ;;
     description: ""
   }
 
   dimension: sow_amended_items_for_legal_review {
+    hidden: yes
     type: string
     sql: ${TABLE}.sow_amended_items_for_legal_review ;;
     description: ""
   }
 
   dimension: sow_amendments_order {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_amendments_order ;;
     description: ""
   }
 
   dimension: sow_is_last_amendment {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.sow_is_last_amendment ;;
     description: ""
   }
 
   dimension: sow_created_date_category {
+    hidden: yes
     type: string
     sql: ${TABLE}.sow_created_date_category ;;
     description: ""
   }
 
   dimension: sow_amendment_admin_link {
+    hidden: yes
     type: string
     sql: ${TABLE}.sow_amendment_admin_link ;;
     description: ""
   }
 
   dimension: sow_hours_since_last_sow_update {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_hours_since_last_sow_update ;;
     description: ""
   }
 
   dimension: sow_days_since_last_sow_update {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_days_since_last_sow_update ;;
     description: ""
   }
 
   dimension: sow_business_hours_since_last_sow_update {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_business_hours_since_last_sow_update ;;
     description: ""
   }
 
   dimension: sow_business_days_since_last_sow_update {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_business_days_since_last_sow_update ;;
     description: ""
@@ -1955,75 +1947,84 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.sow_countersinged_at_or_now ;;
     description: ""
   }
 
   dimension: sow_is_ea_countersigned {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.sow_is_ea_countersigned ;;
     description: ""
   }
 
   dimension: sow_is_amendment_pre_ea_countersignature {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.sow_is_amendment_pre_ea_countersignature ;;
     description: ""
   }
 
   dimension: sow_time_amendment_sent_to_client_to_signed_by_client_hours {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_time_amendment_sent_to_client_to_signed_by_client_hours ;;
     description: ""
   }
 
   dimension: sow_time_amendment_sent_to_employee_to_signed_by_employee_hours {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_time_amendment_sent_to_employee_to_signed_by_employee_hours ;;
     description: ""
   }
 
   dimension: sow_total_processing_time_hours {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_total_processing_time_hours ;;
     description: ""
   }
 
   dimension: sow_deel_processing_time_hours {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_deel_processing_time_hours ;;
     description: ""
   }
 
   dimension: sow_time_amendment_sent_to_client_to_signed_by_client_business_hours {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_time_amendment_sent_to_client_to_signed_by_client_business_hours ;;
     description: ""
   }
 
   dimension: sow_time_amendment_sent_to_employee_to_signed_by_employee_business_hours {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_time_amendment_sent_to_employee_to_signed_by_employee_business_hours ;;
     description: ""
   }
 
   dimension: sow_total_processing_time_business_hours {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_total_processing_time_business_hours ;;
     description: ""
   }
 
   dimension: sow_deel_processing_time_business_hours {
+    hidden: yes
     type: number
     sql: ${TABLE}.sow_deel_processing_time_business_hours ;;
     description: ""
   }
 
   dimension: has_onboarding_details {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.has_onboarding_details ;;
     description: ""
@@ -2120,9 +2121,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_created_at ;;
     description: ""
@@ -2135,27 +2134,28 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_updated_at ;;
     description: ""
   }
 
   dimension: onboarding_work_eligibility_data_issue_url {
+    hidden: yes
     type: string
     sql: ${TABLE}.onboarding_work_eligibility_data_issue_url ;;
     description: ""
   }
 
   dimension: onboarding_work_eligibility_data_issue_key {
+    hidden: yes
     type: string
     sql: ${TABLE}.onboarding_work_eligibility_data_issue_key ;;
     description: ""
   }
 
   dimension: onboarding_work_eligibility_data_onhold_description {
+    hidden: yes
     type: string
     sql: ${TABLE}.onboarding_work_eligibility_data_onhold_description ;;
     description: ""
@@ -2210,6 +2210,7 @@ view: dim_eor_contracts {
   }
 
   dimension: onboarding_post_active_tasks {
+    hidden: yes
     type: string
     sql: ${TABLE}.onboarding_post_active_tasks ;;
     description: ""
@@ -2222,9 +2223,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_clicked_activation_link_timestamp ;;
     description: ""
@@ -2237,9 +2236,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_provided_additional_info_timestamp_first_attempt ;;
     description: ""
@@ -2252,9 +2249,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_provided_additional_info_timestamp_last_attempt ;;
     description: ""
@@ -2267,9 +2262,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_provided_payroll_compliance_details_timestamp_first_attempt ;;
     description: ""
@@ -2282,9 +2275,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_provided_payroll_compliance_details_timestamp_last_attempt ;;
     description: ""
@@ -2297,9 +2288,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_provided_work_eligibility_details_timestamp_first_attempt ;;
     description: ""
@@ -2312,9 +2301,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_provided_work_eligibility_details_timestamp_last_attempt ;;
     description: ""
@@ -2327,9 +2314,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_provided_compliance_docs_timestamp_first_attempt ;;
     description: ""
@@ -2342,9 +2327,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_provided_compliance_docs_timestamp_last_attempt ;;
     description: ""
@@ -2357,9 +2340,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_provided_bank_details_timestamp_first_attempt ;;
     description: ""
@@ -2372,9 +2353,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_provided_bank_details_timestamp_last_attempt ;;
     description: ""
@@ -2387,9 +2366,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ex_approved_additonal_info_timestamp ;;
     description: ""
@@ -2402,9 +2379,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ex_approved_payroll_compliance_details_timestamp ;;
     description: ""
@@ -2417,9 +2392,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ex_approved_compliance_docs_timestamp ;;
     description: ""
@@ -2432,9 +2405,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ex_approved_work_eligibility_details_timestamp ;;
     description: ""
@@ -2447,9 +2418,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ex_sent_ea_timestamp_first_attempt ;;
     description: ""
@@ -2462,9 +2431,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ex_sent_ea_timestamp_last_attempt ;;
     description: ""
@@ -2477,9 +2444,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_signed_ea_timestamp ;;
     description: ""
@@ -2492,9 +2457,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_deposit_marked_as_paid_timestamp ;;
     description: ""
@@ -2507,9 +2470,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_all_docs_approved_waiting_for_ea_countersign_timestamp ;;
     description: ""
@@ -2522,9 +2483,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_employee_onboarded_timestamp ;;
     description: ""
@@ -2537,21 +2496,21 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_deel_countersigned_ea_timestamp ;;
     description: ""
   }
 
   dimension: onboarding_number_of_employee_agreements_sent {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_number_of_employee_agreements_sent ;;
     description: ""
   }
 
   dimension: onboarding_number_of_total_rejections {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_number_of_total_rejections ;;
     description: ""
@@ -2570,12 +2529,14 @@ view: dim_eor_contracts {
   }
 
   dimension: onboarding_number_of_work_eligibility_rejections {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_number_of_work_eligibility_rejections ;;
     description: ""
   }
 
   dimension: onboarding_number_of_payroll_details_rejections {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_number_of_payroll_details_rejections ;;
     description: ""
@@ -2588,9 +2549,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_work_eligibility_put_onhold_timestamp ;;
     description: ""
@@ -2603,9 +2562,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ea_signing_paused_timestamp ;;
     description: ""
@@ -2618,9 +2575,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_cancelled_timestamp ;;
     description: ""
@@ -2633,9 +2588,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ex_rejected_additonal_info_timestamp ;;
     description: ""
@@ -2648,9 +2601,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ex_rejected_payroll_compliance_details_timestamp ;;
     description: ""
@@ -2663,9 +2614,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ex_rejected_compliance_docs_timestamp ;;
     description: ""
@@ -2678,9 +2627,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_ex_rejected_work_eligibility_details_timestamp ;;
     description: ""
@@ -2693,9 +2640,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_active_employee_provided_compliance_docs_timestamp_last_attempt ;;
     description: ""
@@ -2708,9 +2653,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_active_employee_updated_employment_info_timestamp_last_attempt ;;
     description: ""
@@ -2723,9 +2666,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_active_employee_updated_payroll_info_timestamp_last_attempt ;;
     description: ""
@@ -2738,9 +2679,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_active_employee_provided_mising_data_timestamp_last_attempt ;;
     description: ""
@@ -2753,9 +2692,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_active_ex_approved_compliance_docs_timestamp_last_attempt ;;
     description: ""
@@ -2768,9 +2705,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_active_ex_approved_employment_info_timestamp_last_attempt ;;
     description: ""
@@ -2783,9 +2718,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_active_ex_approved_payroll_info_timestamp_last_attempt ;;
     description: ""
@@ -2798,9 +2731,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.onboarding_active_ex_approved_mising_data_timestamp_last_attempt ;;
     description: ""
@@ -2845,6 +2776,7 @@ view: dim_eor_contracts {
   }
 
   dimension: onboarding_last_actioner_email {
+    hidden: yes
     type: string
     sql: ${TABLE}.onboarding_last_actioner_email ;;
     description: ""
@@ -2881,6 +2813,7 @@ view: dim_eor_contracts {
   }
 
   dimension: onboarding_onboarding_duration_business_days {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_onboarding_duration_business_days ;;
     description: ""
@@ -2959,48 +2892,56 @@ view: dim_eor_contracts {
   }
 
   dimension: onboarding_active_duration_hours_since_employee_provided_compliance_docs_last_attempt {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_active_duration_hours_since_employee_provided_compliance_docs_last_attempt ;;
     description: ""
   }
 
   dimension: onboarding_active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt ;;
     description: ""
   }
 
   dimension: onboarding_active_duration_hours_since_employee_updated_employment_info_last_attempt {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_active_duration_hours_since_employee_updated_employment_info_last_attempt ;;
     description: ""
   }
 
   dimension: onboarding_active_duration_business_hours_since_employee_updated_employment_info_last_attempt {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_active_duration_business_hours_since_employee_updated_employment_info_last_attempt ;;
     description: ""
   }
 
   dimension: onboarding_active_duration_hours_since_employee_updated_payroll_info_last_attempt {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_active_duration_hours_since_employee_updated_payroll_info_last_attempt ;;
     description: ""
   }
 
   dimension: onboarding_active_duration_business_hours_since_employee_updated_payroll_info_last_attempt {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_active_duration_business_hours_since_employee_updated_payroll_info_last_attempt ;;
     description: ""
   }
 
   dimension: onboarding_active_duration_hours_since_employee_provided_mising_data_last_attempt {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_active_duration_hours_since_employee_provided_mising_data_last_attempt ;;
     description: ""
   }
 
   dimension: onboarding_active_duration_business_hours_since_employee_provided_mising_data_last_attempt {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_active_duration_business_hours_since_employee_provided_mising_data_last_attempt ;;
     description: ""
@@ -3079,6 +3020,7 @@ view: dim_eor_contracts {
   }
 
   dimension: onboarding_duration_hours_since_work_eligibility_put_onhold {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_duration_hours_since_work_eligibility_put_onhold ;;
     description: ""
@@ -3091,12 +3033,14 @@ view: dim_eor_contracts {
   }
 
   dimension: onboarding_duration_hours_since_last_onboarding_update {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_duration_hours_since_last_onboarding_update ;;
     description: ""
   }
 
   dimension: onboarding_duration_business_hours_since_last_onboarding_update {
+    hidden: yes
     type: number
     sql: ${TABLE}.onboarding_duration_business_hours_since_last_onboarding_update ;;
     description: ""
@@ -3109,6 +3053,7 @@ view: dim_eor_contracts {
   }
 
   dimension: onboarding_aged_or_expired_category {
+    hidden: yes
     type: string
     sql: ${TABLE}.onboarding_aged_or_expired_category ;;
     description: ""
@@ -3148,6 +3093,7 @@ view: dim_eor_contracts {
   }
 
   dimension: has_termination_requested_during_probation_period {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.has_termination_requested_during_probation_period ;;
@@ -3161,9 +3107,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.requested_termination_timezone ;;
     description: ""
@@ -3176,9 +3120,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.amended_start_timezone ;;
     description: ""
@@ -3270,6 +3212,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_triggered_by {
+    hidden: yes
     group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_triggered_by ;;
@@ -3277,6 +3220,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_cancelled_by {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_cancelled_by ;;
@@ -3312,6 +3256,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_deposit_refund_step__status {
+    hidden: yes
     group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_deposit_refund_step__status ;;
@@ -3333,6 +3278,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_legal_review_step__severance_type {
+    hidden: yes
     group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_legal_review_step__severance_type ;;
@@ -3361,6 +3307,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_request_step__severance_type {
+    hidden: yes
     group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_request_step__severance_type ;;
@@ -3410,6 +3357,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_aged_or_expired_category {
+    hidden: yes
     group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_aged_or_expired_category ;;
@@ -3417,6 +3365,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_fees_and_adjustments_status {
+    hidden: yes
     group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_fees_and_adjustments_status ;;
@@ -3424,6 +3373,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_off_cycle_status {
+    hidden: yes
     group_label: "Termination details"
     type: string
     sql: ${TABLE}.termination_off_cycle_status ;;
@@ -3462,6 +3412,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_request_step__severance_amount {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_request_step__severance_amount ;;
@@ -3492,6 +3443,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_days_since_created {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_days_since_created ;;
@@ -3499,6 +3451,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_request_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_request_hours_to_confirmed ;;
@@ -3506,6 +3459,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_ex_review_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_ex_review_hours_to_confirmed ;;
@@ -3513,6 +3467,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_csm_review_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_csm_review_hours_to_confirmed ;;
@@ -3520,6 +3475,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_legal_review_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_legal_review_hours_to_confirmed ;;
@@ -3527,6 +3483,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_resignation_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_resignation_hours_to_confirmed ;;
@@ -3534,6 +3491,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_end_details_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_end_details_hours_to_confirmed ;;
@@ -3541,6 +3499,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_offboarding_payments_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_offboarding_payments_hours_to_confirmed ;;
@@ -3548,6 +3507,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_documents_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_documents_hours_to_confirmed ;;
@@ -3555,6 +3515,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_unenrollment_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_unenrollment_hours_to_confirmed ;;
@@ -3562,6 +3523,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_offcycle_invoice_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_offcycle_invoice_hours_to_confirmed ;;
@@ -3569,6 +3531,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_fee_and_adjustments_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_fee_and_adjustments_hours_to_confirmed ;;
@@ -3576,6 +3539,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_deposit_hours_to_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_deposit_hours_to_confirmed ;;
@@ -3590,6 +3554,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_employee_experience_processing_time_hours {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_employee_experience_processing_time_hours ;;
@@ -3604,6 +3569,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_active_step_documents_duration_business_days {
+    hidden: yes
     group_label: "Termination details"
     type: number
     sql: ${TABLE}.termination_active_step_documents_duration_business_days ;;
@@ -3642,6 +3608,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_documents_step__is_employee_informed {
+    hidden: yes
     group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_documents_step__is_employee_informed ;;
@@ -3657,6 +3624,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_offboarding_payments_step__is_severance_confirmed {
+    hidden: yes
     group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_offboarding_payments_step__is_severance_confirmed ;;
@@ -3700,6 +3668,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_is_termination_general_duration_sla_breached {
+    hidden: yes
     group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_is_termination_general_duration_sla_breached ;;
@@ -3707,6 +3676,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_is_termination_ex_duration_sla_breached {
+    hidden: yes
     group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_is_termination_ex_duration_sla_breached ;;
@@ -3714,6 +3684,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_is_resignation_general_duration_sla_breached {
+    hidden: yes
     group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_is_resignation_general_duration_sla_breached ;;
@@ -3749,9 +3720,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.requested_termination_timezone ;;
     description: ""
@@ -3765,9 +3734,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_end_date ;;
     description: ""
@@ -3781,9 +3748,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_cancelled_at ;;
     description: ""
@@ -3797,9 +3762,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_requested_at ;;
     description: ""
@@ -3813,9 +3776,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_updated_at ;;
     description: ""
@@ -3829,9 +3790,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_request_step__confirmed_at ;;
     description: ""
@@ -3845,9 +3804,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_ex_review_step__confirmed_at ;;
     description: ""
@@ -3861,9 +3818,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_csm_review_step__confirmed_at ;;
     description: ""
@@ -3877,9 +3832,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_legal_review_step__confirmed_at ;;
     description: ""
@@ -3893,9 +3846,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_resignation_step__confirmed_at ;;
     description: ""
@@ -3909,9 +3860,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_end_details_step__confirmed_at ;;
     description: ""
@@ -3925,9 +3874,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_offboarding_payments_step__confirmed_at ;;
     description: ""
@@ -3941,9 +3888,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_documents_step__confirmed_at ;;
     description: ""
@@ -3957,9 +3902,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_unenrollment_step__confirmed_at ;;
     description: ""
@@ -3973,9 +3916,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_off_cycle_step__confirmed_at ;;
     description: ""
@@ -3989,9 +3930,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_fee_and_adjustments_step__confirmed_at ;;
     description: ""
@@ -4005,9 +3944,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_deposit_refund_step__confirmed_at ;;
     description: ""
@@ -4021,9 +3958,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_deposit_refund_step__sent_at ;;
     description: ""
@@ -4037,9 +3972,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_last_step_confirmed_at ;;
     description: ""
@@ -4053,9 +3986,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_off_cycle_or_fee_and_adjustments_step__confirmed ;;
     description: ""
@@ -4069,9 +4000,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.termination_notice_end ;;
     description: ""
@@ -4106,6 +4035,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_employee_documents_sent_offline {
+    hidden: yes
     group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_employee_documents_sent_offline ;;
@@ -4119,9 +4049,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.updated_at ;;
     description: ""
@@ -4134,9 +4062,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.start_end_date_updated_at ;;
     description: ""
@@ -4161,15 +4087,14 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.contract_anticipated_or_realized_end_date ;;
     description: ""
   }
 
   dimension: benefit_effective_date {
+    hidden: yes
     type: date
     sql: ${TABLE}.benefit_effective_date ;;
     description: ""
@@ -4194,6 +4119,7 @@ view: dim_eor_contracts {
   }
 
   dimension: health_insurance_plan_status {
+    hidden: yes
     type: string
     sql: ${TABLE}.health_insurance_plan_status ;;
     description: ""
@@ -4206,9 +4132,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.health_plan_enrolled_at_date ;;
     description: ""
@@ -4333,15 +4257,14 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}."EMPLOYEE_SELECTED_HEALTH_PLAN_ENROLLED_AT" ;;
     group_label: "Healthcare - enrollment details"
   }
 
   dimension: number_of_dependents_on_plan {
+    hidden: yes
     type: number
     sql: ${TABLE}."NUMBER_OF_DEPENDENTS_ON_PLAN" ;;
     group_label: "Healthcare - enrollment details"
@@ -4353,6 +4276,7 @@ view: dim_eor_contracts {
   }
 
   dimension: eor_country_insurance_fee {
+    hidden: yes
     type: number
     sql: ${TABLE}."EOR_COUNTRY_INSURANCE_FEE" ;;
   }
@@ -4368,6 +4292,7 @@ view: dim_eor_contracts {
     sql: ${TABLE}."EOR_LEGAL_ENTITY_ID" ;;
   }
   dimension: eor_icp_id {
+    hidden: yes
     type: number
     group_label: "EOR"
     sql: ${TABLE}."EOR_ICP_ID" ;;
@@ -4394,14 +4319,13 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}."EOR_AUTO_QUOTE_VALIDATION_ENABLED_AT" ;;
     group_label: "EOR"
   }
   dimension: eor_billing_legal_entity_id {
+    hidden: yes
     type: number
     group_label: "EOR"
     sql: ${TABLE}."EOR_BILLING_LEGAL_ENTITY_ID" ;;
@@ -4412,6 +4336,7 @@ view: dim_eor_contracts {
     sql: ${TABLE}."EOR_BILLING_LEGAL_ENTITY_NAME" ;;
   }
   dimension: eor_profile_id {
+    hidden: yes
     type: string
     group_label: "EOR"
     sql: ${TABLE}."EOR_PROFILE_ID" ;;
@@ -4432,11 +4357,13 @@ view: dim_eor_contracts {
     sql: ${TABLE}."EOR_IS_AUTO_QUOTE_VALIDATION_ENABLED" ;;
   }
   dimension: eor_is_countersigned_enabled {
+    hidden: yes
     type: yesno
     group_label: "EOR"
     sql: ${TABLE}."EOR_IS_COUNTERSIGNED_ENABLED" ;;
   }
   dimension: eor_is_deel {
+    hidden: yes
     type: yesno
     group_label: "EOR"
     sql: ${TABLE}."EOR_IS_DEEL" ;;
@@ -4492,6 +4419,7 @@ view: dim_eor_contracts {
     sql: ${TABLE}."EOR_SIGNER_NAME_ON_SOW_AND_EA" ;;
   }
   dimension: eor_country_start_date_buffer {
+    hidden: yes
     type: number
     group_label: "EOR"
     sql: ${TABLE}."EOR_COUNTRY_START_DATE_BUFFER" ;;
@@ -4503,9 +4431,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     group_label: "EOR"
     sql: ${TABLE}."EOR_EARLY_INVOICE_ENABLED_AT" ;;
@@ -4516,6 +4442,7 @@ view: dim_eor_contracts {
     sql: case when ${onboarding_cancelled_timestamp_date} is not null then true else false end ;;
   }
   dimension: onboarding_has_qes {
+    hidden: yes
     type: yesno
     group_label: "EOR"
     sql: ${TABLE}."onboarding_has_qes" ;;
@@ -4526,16 +4453,19 @@ view: dim_eor_contracts {
     sql: ${TABLE}."onboarding_has_mobility_visa" ;;
   }
   dimension: onboarding_has_ea_client_review {
+    hidden: yes
     type: yesno
     group_label: "EOR"
     sql: ${TABLE}."onboarding_has_ea_client_review" ;;
   }
   dimension: onboarding_has_amendment_pre_ea {
+    hidden: yes
     type: yesno
     group_label: "EOR"
     sql: ${TABLE}."onboarding_has_amendment_pre_ea" ;;
   }
   dimension: onboarding_has_no_obstacles {
+    hidden: yes
     type: yesno
     group_label: "EOR"
     sql: ${TABLE}."onboarding_has_no_obstacles" ;;
@@ -4570,6 +4500,7 @@ view: dim_eor_contracts {
     sql: ${TABLE}."TAX_REDUCTION_EMPLOYEE_STATUS" ;;
   }
   dimension: tax_reduction_id {
+    hidden: yes
     type: string
     group_label: "Tax reduction"
     description: "Id of the tax reduction."
@@ -4619,9 +4550,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     group_label: "EOR"
     sql: ${TABLE}."RESUBMITTED_AT" ;;
@@ -4638,13 +4567,12 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}."ORG_FIRST_EOR_CONTRACT_ONBOARDED_AT" ;;
   }
   dimension: is_org_first_eor_contract_onboarded {
+    hidden: yes
     type: yesno
     description: "Flag indicating if the contract is its organization's first EOR contract that completed onboarding."
     sql: ${TABLE}."IS_ORG_FIRST_EOR_CONTRACT_ONBOARDED" ;;
@@ -4656,9 +4584,7 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}."ORG_FIRST_EOR_CONTRACT_CREATED_AT" ;;
   }
@@ -4678,6 +4604,7 @@ view: dim_eor_contracts {
     sql: ${TABLE}."HAS_BACKGROUND_CHECK" ;;
   }
   dimension: is_job_scope_and_title_from_template {
+    hidden: yes
     type: yesno
     description: "Flag indicating if job scope was filled via a pre-existing template."
     sql: ${TABLE}."IS_JOB_SCOPE_AND_TITLE_FROM_TEMPLATE" ;;
