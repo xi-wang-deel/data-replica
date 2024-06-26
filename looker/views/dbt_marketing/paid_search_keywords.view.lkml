@@ -65,10 +65,10 @@ view: paid_search_keywords {
           end;;
   }
 
-  dimension: flag_keyword_unmapped_product_category {
+  dimension: is_keyword_product_category_unmapped {
     type: yesno
     group_label: "Product Category | Business Unit"
-    label: "Flag: Unmapped Product Category"
+    label: "Flag: Keyword Product Category Unmapped"
     description: "This flag (Yes / No) allows us to identify all new keywords, which haven't been mapped to a product category yet."
     sql: case when ${primary_product_code} is null then True else False end ;;
   }
