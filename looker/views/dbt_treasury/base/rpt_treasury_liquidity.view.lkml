@@ -183,6 +183,14 @@ view: rpt_treasury_liquidity {
     description: "taken from contractor balances daily, taking the last balances of each month"
   }
 
+  dimension: pending_invoice_payments_usd {
+    label: "Pending Invoice Payments USD"
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.pending_invoice_payments_usd ;;
+    description: "Credit control data for payments 30 days or less overdue - pending invoice payments"
+  }
+
   dimension_group: month {
     type: time
     timeframes: [

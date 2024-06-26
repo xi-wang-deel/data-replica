@@ -61,7 +61,7 @@ view: +rpt_treasury_liquidity {
     label: "Cash Remaining"
     value_format_name: usd
     description: "Liquid Cash minus AP, IC debt, deposits and expected payouts"
-    sql: (${notional_pool_accounts} + ((${long_term_investments} + ${short_medium_term_investments})* 0.4) + ${psp_accounts}) -
+    sql: ((${notional_pool_accounts} + ((${long_term_investments} + ${short_medium_term_investments})* 0.4) + ${psp_accounts}) + ${pending_invoice_payments_usd}) -
     (${tms_ap_usd_amount_out} + ((${deposit_usd_running_bal})*0.5) + ((${ic_debt})*0.8) + ${expected_eor_payouts_usd} + ${expected_gp_payouts_usd});;
     ##sql: sum(notional_pool_accounts + ((long_term_investments + short_medium_term_investments)* 0.4) + psp_accounts);;
   }
@@ -123,6 +123,14 @@ view: +rpt_treasury_liquidity {
     value_format_name: usd
     sql: ${TABLE}.psp_accounts ;;
     description: "treasury accounts where account_type = psp"
+  }
+
+  measure: sum_pending_invoice_payments_usd {
+    label: "Pending Invoice Payments USD"
+    type: sum
+    value_format_name: usd
+    sql: ${TABLE}.pending_invoice_payments_usd ;;
+    description: "Credit control data for payments 30 days or less overdue - pending invoice payments"
   }
 
   measure: sum_expected_eor_payouts_usd {
