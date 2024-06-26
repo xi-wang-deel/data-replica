@@ -16,6 +16,7 @@ with contracts as (
         null as eor_contract_id,
         null as eor_employee_contract_id,
         null as eor_employee_contract_oid,
+        null as eor_id,
         c.contract_id as employee_contract_id, -- Temporary field for joining
         c.client_legal_entity_id,
         c.client_profile_id,
@@ -105,6 +106,7 @@ with contracts as (
         eor_contract_id,
         eor_employee_contract_id,
         eor_employee_contract_oid,
+        eor_id,
         eor_employee_contract_id as employee_contract_id, -- Temporary field for joining
         client_legal_entity_id,
         client_profile_id,
@@ -369,6 +371,7 @@ final as (
         contracts.eor_contract_id,
         contracts.eor_employee_contract_id,
         contracts.eor_employee_contract_oid,
+        contracts.eor_id,
         contracts.hris_profile_id,
         contracts.creator_profile_id,
         worker_profiles.profile_id as worker_profile_id,
