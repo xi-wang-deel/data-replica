@@ -794,122 +794,135 @@ view: attribution {
     }
 
     dimension: d_propect_created_date {
+      type: date
       group_label: "Dynamic Dimension"
       description: "Dynamic Prospect creation date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${prospect_created_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${prospect_created_week})
-        when {% parameter period_component %} = 'Month' then to_char(${prospect_created_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${prospect_created_quarter})
+        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."PROSPECT_CREATED_AT")
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."PROSPECT_CREATED_AT")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."PROSPECT_CREATED_AT")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."PROSPECT_CREATED_AT")
       end ;;
     }
 
     dimension: d_mql_date {
+      type: date
       group_label: "Dynamic Dimension"
       description: "Dynamic marketing qualified date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${marketing_qualified_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${marketing_qualified_week})
-        when {% parameter period_component %} = 'Month' then to_char(${marketing_qualified_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${marketing_qualified_quarter})
+        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."MARKETING_QUALIFIED_AT")
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."MARKETING_QUALIFIED_AT")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."MARKETING_QUALIFIED_AT")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."MARKETING_QUALIFIED_AT")
       end ;;
     }
 
     dimension: d_srl_date {
+      type: date
       group_label: "Dynamic Dimension"
       description: "Dynamic sales ready date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${sales_ready_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${sales_ready_week})
-        when {% parameter period_component %} = 'Month' then to_char(${sales_ready_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${sales_ready_quarter})
+        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."SALES_READY_DATE")
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."SALES_READY_DATE")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."SALES_READY_DATE")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."SALES_READY_DATE")
       end ;;
     }
 
+
     dimension: d_swl_date {
+      type: date
       group_label: "Dynamic Dimension"
       description: "Dynamic sales working date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${sales_working_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${sales_working_week})
-        when {% parameter period_component %} = 'Month' then to_char(${sales_working_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${sales_working_quarter})
+        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."SALES_WORKING_AT")
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."SALES_WORKING_AT")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."SALES_WORKING_AT")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."SALES_WORKING_AT")
       end ;;
     }
 
     dimension: d_demo_occurred_date {
+      type: date
       group_label: "Dynamic Dimension"
       description: "Dynamic demo occurred date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${demo_occurred_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${demo_occurred_week})
-        when {% parameter period_component %} = 'Month' then to_char(${demo_occurred_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${demo_occurred_quarter})
+        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."FIRST_DEMO_OCCURRED_DATE")
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."FIRST_DEMO_OCCURRED_DATE")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."FIRST_DEMO_OCCURRED_DATE")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."FIRST_DEMO_OCCURRED_DATE")
       end ;;
     }
 
     dimension: d_opp_created_date {
+      type: date
       group_label: "Dynamic Dimension"
       description: "Dynamic opportunity creation date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${opportunity_created_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${opportunity_created_week})
-        when {% parameter period_component %} = 'Month' then to_char(${opportunity_created_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${opportunity_created_quarter})
+        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."OPPORTUNITY_CREATED_AT")
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."OPPORTUNITY_CREATED_AT")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."OPPORTUNITY_CREATED_AT")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."OPPORTUNITY_CREATED_AT")
       end ;;
     }
 
+
     dimension: d_sqo_date {
+      type: date
       group_label: "Dynamic Dimension"
       description: "Dynamic sales qualified opportunity date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${sales_qualified_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${sales_qualified_week})
-        when {% parameter period_component %} = 'Month' then to_char(${sales_qualified_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${sales_qualified_quarter})
+        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."SALES_QUALIFIED_DATE")
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."SALES_QUALIFIED_DATE")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."SALES_QUALIFIED_DATE")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."SALES_QUALIFIED_DATE")
       end ;;
     }
 
+
     dimension: d_opp_closed_date {
+      type: date
       group_label: "Dynamic Dimension"
       description: "Dynamic opportunity closed date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${opportunity_close_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${opportunity_close_week})
-        when {% parameter period_component %} = 'Month' then to_char(${opportunity_close_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${opportunity_close_quarter})
+        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."OPPORTUNITY_CLOSE_DATE")
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."OPPORTUNITY_CLOSE_DATE")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."OPPORTUNITY_CLOSE_DATE")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."OPPORTUNITY_CLOSE_DATE")
       end ;;
     }
 
     dimension: d_touched_date {
+      type: date
       group_label: "Dynamic Dimension"
       description: "Dynamic touched date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${touched_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${touched_week})
-        when {% parameter period_component %} = 'Month' then to_char(${touched_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${touched_quarter})
+        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."TOUCHED_AT")
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."TOUCHED_AT")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."TOUCHED_AT")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."TOUCHED_AT")
       end ;;
     }
 
     dimension: d_qm_date {
+      type: date
       group_label: "Dynamic Dimension"
       description: "Dynamic qualified meeting date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${qualified_meeting_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${qualified_meeting_week})
-        when {% parameter period_component %} = 'Month' then to_char(${qualified_meeting_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${qualified_meeting_quarter})
+        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."QUALIFIED_MEETING_DATE")
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."QUALIFIED_MEETING_DATE")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."QUALIFIED_MEETING_DATE")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."QUALIFIED_MEETING_DATE")
       end ;;
     }
 #}
