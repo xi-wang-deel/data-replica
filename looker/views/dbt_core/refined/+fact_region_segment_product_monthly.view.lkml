@@ -525,7 +525,7 @@ view: +fact_region_segment_product_monthly {
     group_label: "Revenue Ratios"
     label: "SaaS Revenue per Rev Generating Contract"
     type: number
-    sql: ${saas_revenue_usd} / nullif(${contracts_revenue_contributing}, 0)  ;;
+    sql: ${saas_revenue_usd} / nullif(${contracts_generating_revenue}, 0)  ;;
     description: ""
     value_format_name: usd_0
   }

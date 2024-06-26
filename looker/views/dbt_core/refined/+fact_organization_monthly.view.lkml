@@ -214,15 +214,15 @@ view: +fact_organization_monthly {
     filters: [is_organization_generating_revenue_monthly: "Yes"]
     type: count_distinct
     sql: ${organization_id} ;;
-    drill_fields: [detail*, count_distinct_organizations_generating_revenue, count_contracts_revenue_contributing, sum_revenue_usd]
+    drill_fields: [detail*, count_distinct_organizations_generating_revenue, count_contracts_generating_revenue, sum_revenue_usd]
   }
 
-  measure: count_contracts_revenue_contributing {
+  measure: count_contracts_generating_revenue {
     group_label: "Contract Measures"
     description: "Sum of contracts that generated revenue above $0 in a given month"
     type: sum
-    sql: ${TABLE}.contracts_revenue_contributing ;;
-    drill_fields: [detail*, count_contracts_revenue_contributing, sum_revenue_usd]
+    sql: ${TABLE}.contracts_generating_revenue ;;
+    drill_fields: [detail*, count_contracts_generating_revenue, sum_revenue_usd]
   }
 
   measure: count_distinct_organizations_active {
@@ -246,7 +246,7 @@ view: +fact_organization_monthly {
     group_label: "Organization Measures"
     description: "Unique count of organizations that generated SaaS or service revenue in a given time period"
     type: count_distinct
-    filters: [is_organization_generating_saas_services_revenue_monthly: "yes"]
+    filters: [is_organization_generating_saas_service_revenue_monthly: "yes"]
     sql: ${organization_id} ;;
     drill_fields: [detail*, count_distinct_organizations_gen_saas_service_revenue]
   }

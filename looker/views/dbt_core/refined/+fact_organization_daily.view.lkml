@@ -41,7 +41,7 @@ view: +fact_organization_daily {
     group_label: "Organization Measures"
     description: "Unique count of organizations that generated SaaS or service revenue in a given time period"
     type: count_distinct
-    filters: [is_organization_generating_saas_services_revenue_daily: "yes"]
+    filters: [is_organization_generating_saas_service_revenue_daily: "yes"]
     sql: ${organization_id} ;;
     drill_fields: [detail*, count_distinct_organizations_gen_saas_service_revenue]
   }

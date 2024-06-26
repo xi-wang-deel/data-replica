@@ -476,11 +476,11 @@ view: fact_organization_daily {
     description: "Returns TRUE is an organization has either saas_revenue, service_revenue, or contracts_active above that value of 0 on a given day."
   }
 
-  dimension: is_organization_generating_saas_services_revenue_daily {
+  dimension: is_organization_generating_saas_service_revenue_daily {
     hidden: yes
     group_label: "Organization Booleans"
     type: yesno
-    sql: ${TABLE}.is_organization_generating_saas_services_revenue_daily ;;
+    sql: ${TABLE}.is_organization_generating_saas_service_revenue_daily ;;
     description: "Returns TRUE is the organization has generated SaaS or Service revenues above 0 dollars in a given day"
   }
 
