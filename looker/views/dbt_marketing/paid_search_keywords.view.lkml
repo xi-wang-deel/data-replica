@@ -61,9 +61,16 @@ view: paid_search_keywords {
               when ${primary_product_code} = 'mob' then 'MOB'
                 when ${primary_product_code} in ('peo','usp') then 'PEO / USP'
               when ${primary_product_code} = 'dhr' then 'DHR'
-            when ${primary_product_code} = 'no_primary_product_code' then 'General / Other'
-          when ${primary_product_code} is null then 'New Keyword: Unmapped'
+            else 'General / Other'
           end;;
+  }
+
+  dimension: flag_keyword_unmapped_product_category {
+    type: yesno
+    group_label: "Product Category | Business Unit"
+    label: "Flag: Unmapped Product Category"
+    description: "This flag (Yes / No) allows us to identify all new keywords, which haven't been mapped to a product category yet."
+    sql: case when ${primary_product_code} is null then True else False end ;;
   }
 
   dimension: suggested_product_category {
