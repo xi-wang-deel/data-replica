@@ -30,9 +30,9 @@ sales_crediting_arr_frozen as ( -- Get the snapshot of each month on the 3 busin
         partition_date as snapshot_date,
         false as is_live
     from rpt_sales_crediting_arr_original_daily
-    where dayofweekiso(partition_date) not in (6,7)
-    and date_trunc(month, credit_at) = date_trunc(month, partition_date) - interval '1 month'
-    qualify dense_rank() over (partition by date_trunc(month, partition_date) order by partition_date) = 3
+    where dayofweekiso(partition_date) not in (6,7) -- Remove weekend snapshots
+    and date_trunc(month, credit_at) = date_trunc(month, partition_date) - interval '1 month' -- Take only prior month to the snapshot date
+    qualify dense_rank() over (partition by date_trunc(month, partition_date) order by partition_date) = 3 -- Takes 3rd business day
 ),
 
 sales_crediting_arr as ( -- Fallback for all months where we don't have a frozen month
