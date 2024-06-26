@@ -1102,3 +1102,7 @@ models:
       - name: time_from_client_entity_to_contract_creation_days
         description: |
           {{ doc("int_contracts__time_from_client_entity_to_contract_creation_days") }}
+
+      - name: eor_id
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__eor_id") }}

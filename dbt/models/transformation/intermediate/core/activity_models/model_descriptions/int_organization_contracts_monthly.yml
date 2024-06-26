@@ -56,3 +56,7 @@ models:
       - name: contracts_payable_monthly
         description: |
           {{ doc("int_organization_contracts_monthly__contracts_payable_monthly") }}
+
+      - name: is_organization_payable_monthly
+        description: |
+          {{ doc("int_organization_contracts_monthly__is_organization_payable_monthly") }}

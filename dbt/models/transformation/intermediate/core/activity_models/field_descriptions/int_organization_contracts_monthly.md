@@ -23,3 +23,7 @@ Total number of contracts with paid/issued invoices in a given month paid by the
 {% docs int_organization_contracts_monthly__contract_addons_active_monthly %}
 TBD
 {% enddocs %}
+
+{% docs int_organization_contracts_monthly__is_organization_payable_monthly %}
+Returns TRUE for organizations that have at least one contract with an issued/payable invoice in a given month. 
+{% enddocs %}

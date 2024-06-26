@@ -167,10 +167,11 @@ final as ( -- join all aggregations together and use date spine to represent all
         round(oacd.gmv_open_amount_usd, 2) as gmv_open_amount_usd,
 
         -- revenue producing contracts
-        rc.contracts_revenue_contributing,
+        rc.contracts_generating_revenue,
 
         -- revenues, MRR, & ARR
         rc.saas_revenue_usd,
+        rc.service_revenue_usd,
         rc.revenue_usd,
         rc.mrr_usd,
         rc.arr_usd,
@@ -178,8 +179,10 @@ final as ( -- join all aggregations together and use date spine to represent all
         -- hr
         oacd.sum_features_used,
 
-        rc.contracts_revenue_contributing > 0 as is_organization_revenue_contributing,
-        rc.revenue_usd > 0 or ocm.contracts_active_monthly > 0 as is_organization_active_monthly
+        ocm.is_organization_payable_monthly,
+        rc.contracts_generating_revenue > 0 as is_organization_generating_revenue_monthly,
+        rc.is_organization_generating_saas_service_revenue_monthly,
+        rc.saas_revenue_usd > 0 or rc.service_revenue_usd > 0 or ocm.contracts_active_monthly > 0 as is_organization_active_monthly
 
     from
         active_org_date_spine as acods
