@@ -44,6 +44,12 @@ stg_deel_public__shield_msa_data as (select * from {{ ref('stg_deel_public__shie
 
 stg_deel_public__service_reports as (select * from {{ ref('stg_deel_public__service_reports') }}),
 
+stg_deel_public__hourly_report as (select * from {{ ref('stg_deel_public__hourly_report') }}),
+
+rev_shield_new_model as (select * from {{ ref('rev_shield_new_model') }}),
+
+rev_gp as (select * from {{ ref('rev_gp') }}),
+
 shieldsows as (select * from {{ source('deel_public','shieldsows') }}),
 
 sale_exception_requests as (select * from {{ source('deel_public','sale_exception_requests') }}),
@@ -97,7 +103,7 @@ shield_deposit as ( -- Retrives each Shield contract first deposit amount and da
     where
         type = 'SHIELD_DEPOSIT'
         and paid_at is not null
-        and status != 'failed'
+        and status not in ('failed', 'refunded')
     qualify row_number() over (partition by contract_id order by paid_at) = 1
 ),
 
@@ -133,9 +139,9 @@ contractor_premium_first_payment as ( -- For Premium Contractors get the sepated
 first_payment as ( -- Defines dates for first sucessful payment, EOR first payroll initiation and deposit payment date
     select
         contract_id,
-        min(iff(status in ('paid', 'refunded') or (is_paid and status != 'failed'), paid_at, null)) as first_payment_at,
+        min(iff(status in ('paid', 'refunded') or (is_paid and status not in ('failed', 'refunded')), paid_at, null)) as first_payment_at,
         min(iff(type = 'PAYMENT', issued_at, null)) as first_payroll_at,
-        min(iff((status in ('paid', 'refunded') or (is_paid and status != 'failed')) and type = 'EOR_DEPOSIT', paid_at, null))
+        min(iff((status in ('paid', 'refunded') or (is_paid and status not in ('failed', 'refunded'))) and type = 'EOR_DEPOSIT', paid_at, null))
             as first_eor_deposit_paid_at
     from fact_invoices
     where
@@ -510,7 +516,7 @@ hofy_crediting as ( -- Gets the Hofy crediting value based on revenue per organi
     qualify row_number() over (partition by r.organization_id order by i.issued_at) = 1
 ),
 
-shd_gp_peo_engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Engage revenues monhly
+peo_engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Engage revenues monhly
     select
         r.organization_id,
         r.contract_id,
@@ -523,39 +529,8 @@ shd_gp_peo_engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO a
     from fact_revenues as r
         left join fact_invoices as i
             on r.invoice_id = i.invoice_id
-    where r.revenue_stream_id in (5, 36, 73, 37)
+    where r.revenue_stream_id in (73, 37)
     group by all
-),
-
--- GLOBAL PAYROLL CREDITING
-gp_crediting as ( -- Gets the crediting value of GP by contract based on the incremental monthly revenue
-    select
-        organization_id,
-        contract_id,
-        'gp' as contract_category,
-        'global_payroll' as crediting_value_rule,
-        revenue_stream_id,
-        issued_at as credit_at,
-        iff(
-            revenue_in_usd
-            < coalesce(
-                max(revenue_in_usd)
-                    over (partition by contract_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
-                0
-            ),
-            0,
-            revenue_in_usd
-            - coalesce(
-                max(revenue_in_usd)
-                    over (partition by contract_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
-                0
-            )
-        ) as credited_mrr
-    from shd_gp_peo_engage_monthly_fee
-    where
-        revenue_stream_id = 36
-        and contract_id is not null
-    qualify credited_mrr > 0
 ),
 
 -- PEO FEES CREDITING
@@ -582,45 +557,10 @@ peo_crediting as ( -- Gets the crediting value of PEO by organization based on t
                 0
             )
         ) as credited_mrr
-    from shd_gp_peo_engage_monthly_fee
+    from peo_engage_monthly_fee
     where
         revenue_stream_id = 73
         and organization_id is not null
-    qualify credited_mrr > 0
-),
-
--- SHIELD PAY-AS-YOU-GO AND MILESTONE CREDITING
-shield_payg_crediting as ( -- Gets the SHD payg/milestone crediting value by contract based on the incremental monthly revenue
-    select
-        f.organization_id,
-        f.contract_id,
-        c.contract_category,
-        'shield_payg' as crediting_value_rule,
-        f.revenue_stream_id,
-        f.issued_at as credit_at,
-        iff(
-            f.revenue_in_usd
-            < coalesce(
-                max(f.revenue_in_usd)
-                    over (partition by f.contract_id, f.revenue_stream_id order by f.revenue_month rows between unbounded preceding and 1 preceding),
-                0
-            ),
-            0,
-            f.revenue_in_usd
-            - coalesce(
-                max(f.revenue_in_usd)
-                    over (partition by f.contract_id, f.revenue_stream_id order by f.revenue_month rows between unbounded preceding and 1 preceding),
-                0
-            )
-        ) as credited_mrr
-    from shd_gp_peo_engage_monthly_fee as f
-        left join contracts as c
-            on f.contract_id = c.contract_id
-    where
-        f.revenue_stream_id = 5
-        and f.contract_id is not null
-        and c.contract_category = 'shield'
-        and c.contract_type_group != 'fixed'
     qualify credited_mrr > 0
 ),
 
@@ -648,8 +588,117 @@ engage_crediting as ( -- Gets the Engage crediting values by organization based 
                 0
             )
         ) as credited_mrr
-    from shd_gp_peo_engage_monthly_fee
+    from peo_engage_monthly_fee
     where revenue_stream_id = 37
+    qualify credited_mrr > 0
+),
+
+shield_paygo_monthly_fees as (
+    select
+        sh.organization_id,
+        sh.shield_source_contract_id as contract_id,
+        c.contract_category,
+        5 as revenue_stream_id,
+        date_trunc('month', sh.paid_at::date) as payment_month,
+        max(sh.paid_at) as paid_at,
+        sum(management_fee_usd) as amount_usd
+    from
+        rev_shield_new_model as sh
+        left join contracts as c
+                on sh.shield_source_contract_id = c.contract_id
+    where 
+        sh.paid_at is not null
+        and sh.invoice_status not in ('failed', 'refunded')
+        and c.contract_category = 'shield'
+        and c.contract_type_group != 'fixed'
+    group by all
+),
+
+-- SHIELD PAY-AS-YOU-GO AND MILESTONE CREDITING
+shield_payg_crediting as ( -- Gets the SHD payg/milestone crediting value by contract based on the incremental monthly revenue
+    select
+        organization_id,
+        contract_id,
+        contract_category,
+        'shield_payg' as crediting_value_rule,
+        revenue_stream_id,
+        paid_at as credit_at,
+        iff(
+            amount_usd
+            < coalesce(
+                max(amount_usd)
+                    over (partition by contract_id order by payment_month rows between unbounded preceding and 1 preceding),
+                0
+            ),
+            0,
+            amount_usd
+            - coalesce(
+                max(amount_usd)
+                    over (partition by contract_id order by payment_month rows between unbounded preceding and 1 preceding),
+                0
+            )
+        ) as credited_mrr
+    from shield_paygo_monthly_fees
+    qualify credited_mrr > 0
+),
+
+gp_monthly_fees as (
+    select
+        coalesce(gp.organization_id, dc.organization_id) as organization_id,
+        gp.contract_id,
+        gp.gp_fee_type,
+        case
+            when gp.gp_fee_type = 'gp_payroll_employee_fee' then 36
+            when gp.gp_fee_type = 'gp_payroll_funding_fee' then 46
+        end as revenue_stream_id,
+        date_trunc('month', gp.paid_at::date) as payment_month,
+        max(gp.paid_at) as paid_at,
+        case
+            when gp.gp_fee_type = 'gp_payroll_employee_fee' then max(gp.gp_fee_usd) -- Invoiced once a month
+            when gp.gp_fee_type = 'gp_payroll_funding_fee' then max(gp.gp_fee_usd)*2 -- Invoiced 2 times a month
+            else sum(gp.gp_fee_usd)/12
+        end as amount_usd
+    from
+        rev_gp as gp
+        left join dim_contracts as dc
+            on gp.contract_id = dc.contract_id
+    where
+        gp.gp_fee_type in ('gp_payroll_employee_fee', 'gp_payroll_funding_fee')
+        and gp.paid_at is not null
+        and gp.status not in ('failed', 'refunded')
+        group by all
+),
+
+-- GLOBAL PAYROLL CREDITING
+gp_crediting as ( -- Gets the crediting value of GP by contract based on the incremental monthly revenue
+    select
+        organization_id,
+        contract_id,
+        'gp' as contract_category,
+        gp_fee_type as crediting_value_rule,
+        -- 'global_payroll' as crediting_value_rule,
+        revenue_stream_id,
+        paid_at as credit_at,
+        case
+            when revenue_stream_id in (36, 46)
+                then iff(
+                    amount_usd
+                    < coalesce(
+                        max(amount_usd)
+                            over (partition by contract_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
+                        0
+                    ),
+                    0,
+                    amount_usd
+                    - coalesce(
+                        max(amount_usd)
+                            over (partition by contract_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
+                        0
+                    )
+                )
+            else amount_usd
+        end as credited_mrr
+    from gp_monthly_fees
     qualify credited_mrr > 0
 ),
 
@@ -745,7 +794,7 @@ crediting_buckets as ( -- Defines the Crediting buckets for each organization
             where
                 type in ('PAYMENT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
                 and paid_at is not null
-                and status != 'failed'
+                and status not in ('failed', 'refunded')
                 and is_parent_invoice = false
             group by 1, 2
         )
