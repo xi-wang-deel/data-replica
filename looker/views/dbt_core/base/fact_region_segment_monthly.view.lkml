@@ -104,6 +104,20 @@ view: fact_region_segment_monthly {
     description: "Number of accounts our Sales team has begun working on"
   }
 
+  measure: active_organizations {
+    group_label: "Organizations"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}."ACTIVE_ORGANIZATIONS" ;;
+    }
+
+    measure: rev_contributing_organizations {
+      group_label: "Organizations"
+      hidden: yes
+      type: sum
+      sql: ${TABLE}."REV_CONTRIBUTING_ORGANIZATIONS" ;;
+      }
+
   measure: opportunities_ae_closed_won {
     type: sum
     sql: ${TABLE}."OPPORTUNITIES_AE_CLOSED_WON" ;;
@@ -248,6 +262,18 @@ view: fact_region_segment_monthly {
   measure: opportunities_partner_closed {
     type: sum
     sql: ${TABLE}.opportunities_partner_closed ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_qualified_meeting {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_qualified_meeting ;;
+    description: ""
+  }
+
+  measure: expected_mrr_new_business_qualified_meeting {
+    type: sum
+    sql: ${TABLE}.expected_mrr_new_business_qualified_meeting ;;
     description: ""
   }
 

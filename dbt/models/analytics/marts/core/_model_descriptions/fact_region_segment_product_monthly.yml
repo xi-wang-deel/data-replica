@@ -56,101 +56,101 @@ models:
 
       - name: opportunities_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_new_business_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_monthly__opportunities_new_business_sales_qualified") }}   
 
       - name: opportunities_new_business_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_new_business_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_monthly__opportunities_new_business_sales_qualified") }}   
 
       - name: opportunities_upsell_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_upsell_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_monthly__opportunities_upsell_sales_qualified") }}   
 
       - name: opportunities_marketing_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_marketing_sales_qualified") }} 
+          {{ doc("int_opportunity_sales_qualified_monthly__opportunities_marketing_sales_qualified") }} 
 
       - name: opportunities_ae_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_ae_sales_qualified") }} 
+          {{ doc("int_opportunity_sales_qualified_monthly__opportunities_ae_sales_qualified") }} 
 
       - name: opportunities_sdr_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_sdr_sales_qualified") }} 
+          {{ doc("int_opportunity_sales_qualified_monthly__opportunities_sdr_sales_qualified") }} 
 
       - name: opportunities_ae_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_partner_sales_qualified") }} 
+          {{ doc("int_opportunity_sales_qualified_monthly__opportunities_partner_sales_qualified") }} 
 
       - name: opportunities_cross_sell_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__opportunities_cross_sell_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_monthly__opportunities_cross_sell_sales_qualified") }}   
 
       - name: mrr_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__mrr_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_monthly__mrr_sales_qualified") }}   
 
       - name: mrr_new_business_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__mrr_new_business_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_monthly__mrr_new_business_sales_qualified") }}   
 
       - name: mrr_upsell_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__mrr_upsell_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_monthly__mrr_upsell_sales_qualified") }}   
 
       - name: mrr_cross_sell_sales_qualified
         description: |
-          {{ doc("int_opportunities_sales_qualified_monthly__mrr_cross_sell_sales_qualified") }}   
+          {{ doc("int_opportunity_sales_qualified_monthly__mrr_cross_sell_sales_qualified") }}   
 
 
       - name: opportunities_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__opportunities_new_business_closed_won") }}   
+          {{ doc("int_opportunity_closed_won_monthly__opportunities_new_business_closed_won") }}   
 
       - name: opportunities_new_business_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__opportunities_new_business_closed_won") }}   
+          {{ doc("int_opportunity_closed_won_monthly__opportunities_new_business_closed_won") }}   
 
       - name: opportunities_upsell_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__opportunities_upsell_closed_won") }}   
+          {{ doc("int_opportunity_closed_won_monthly__opportunities_upsell_closed_won") }}   
 
       - name: opportunities_marketing_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__opportunities_marketing_closed_won") }} 
+          {{ doc("int_opportunity_closed_won_monthly__opportunities_marketing_closed_won") }} 
 
       - name: opportunities_ae_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__opportunities_ae_closed_won") }} 
+          {{ doc("int_opportunity_closed_won_monthly__opportunities_ae_closed_won") }} 
 
       - name: opportunities_sdr_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__opportunities_sdr_closed_won") }} 
+          {{ doc("int_opportunity_closed_won_monthly__opportunities_sdr_closed_won") }} 
 
       - name: opportunities_ae_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__opportunities_partner_closed_won") }} 
+          {{ doc("int_opportunity_closed_won_monthly__opportunities_partner_closed_won") }} 
 
       - name: opportunities_cross_sell_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__opportunities_cross_sell_closed_won") }}   
+          {{ doc("int_opportunity_closed_won_monthly__opportunities_cross_sell_closed_won") }}   
 
       - name: mrr_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__mrr_closed_won") }}   
+          {{ doc("int_opportunity_closed_won_monthly__mrr_closed_won") }}   
 
       - name: mrr_new_business_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__mrr_new_business_closed_won") }}   
+          {{ doc("int_opportunity_closed_won_monthly__mrr_new_business_closed_won") }}   
 
       - name: mrr_upsell_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__mrr_upsell_closed_won") }}   
+          {{ doc("int_opportunity_closed_won_monthly__mrr_upsell_closed_won") }}   
 
       - name: mrr_cross_sell_closed_won
       - name: mrr_cross_sell_closed_won
         description: |
-          {{ doc("int_opportunities_closed_won_monthly__mrr_cross_sell_closed_won") }}   
+          {{ doc("int_opportunity_closed_won_monthly__mrr_cross_sell_closed_won") }}   
 
 
       - name: ae_active

@@ -15,16 +15,12 @@ models:
       invoice platform data.
 
     columns:
-      - name: primary_key
-        description: |
-          {{ doc("stg_external_tables__invoice_summary_reports__primary_key") }}
-        tests:
-          - unique
-          - not_null
-
       - name: invoice_summary_report_id
         description: |
           {{ doc("stg_external_tables__invoice_summary_reports__invoice_summary_report_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: organization_id
         description: |

@@ -28,7 +28,6 @@ view: +dim_eor_contracts {
     allowed_value: { value: "Date" }
     allowed_value: { value: "Week" }
     allowed_value: { value: "Month" }
-    allowed_value: { value: "Quarter" }
     default_value: "Date"
   }
 
@@ -132,7 +131,6 @@ view: +dim_eor_contracts {
     WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${onboarding_deel_countersigned_ea_timestamp_date})
     WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${onboarding_deel_countersigned_ea_timestamp_week})
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${onboarding_deel_countersigned_ea_timestamp_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${onboarding_deel_countersigned_ea_timestamp_quarter})
     END ;;
   }
 
@@ -144,7 +142,6 @@ view: +dim_eor_contracts {
     WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${onboarding_created_at_date})
     WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${onboarding_created_at_week})
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${onboarding_created_at_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${onboarding_created_at_quarter})
     END ;;
   }
 
@@ -156,7 +153,6 @@ view: +dim_eor_contracts {
     WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${onboarding_updated_at_date})
     WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${onboarding_updated_at_week})
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${onboarding_updated_at_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${onboarding_updated_at_quarter})
     END ;;
   }
 

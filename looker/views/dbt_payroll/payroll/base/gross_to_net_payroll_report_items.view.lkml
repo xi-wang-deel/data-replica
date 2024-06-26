@@ -146,7 +146,7 @@ view: gross_to_net_payroll_report_items {
   dimension: eor_ops_current_paycycle_base_salary {
     type: string
     group_label: "G2N item information"
-    sql: ${TABLE}.eor_ops_current_paycycle_base_salary ;;
+    sql: ${TABLE}.eor_ops_current_pay_cycle_base_salary ;;
     description: ""
   }
 

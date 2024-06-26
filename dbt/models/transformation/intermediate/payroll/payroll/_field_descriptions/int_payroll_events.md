@@ -76,7 +76,7 @@ Payroll cycle name. It consists by the year and the type of payroll: weekly, bi-
 Indicates the type of payroll event
 {% enddocs %}
 
-{% docs int_payroll_events__payroll_legal_country_code %}
+{% docs int_payroll_events__payroll_legal_entity_country_code %}
 Payroll legal entity country code in alpha-2 format 
 {% enddocs %}
 
@@ -110,4 +110,12 @@ Date when the payroll cycle was created
 
 {% docs int_payroll_events__payroll_setting_deactivated_at %}
 Date when the payroll settings was deactivated. Each payroll cycle has a payroll settings and multiples cycles could have the same payroll settings
+{% enddocs %}
+
+{% docs int_payroll_events__payroll_is_created_by_admin %}
+TRUE when the payroll event is created by an admin, and FALSE on all other cases. It can be uses to distinguish whether an off-cycle was created by an admin or the client
+{% enddocs %}
+
+{% docs int_payroll_events__payroll_cycle_closed_at %}
+Date when the cycle was closed
 {% enddocs %}

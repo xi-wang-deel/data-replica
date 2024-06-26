@@ -44,7 +44,7 @@ base_payslip as ( -- to be replaced once we have the net pay in the payslip mode
         p.status,
         case
             when gr.net_salaries = 0 then 0
-            else coalesce(try_cast(gri.net_pay as float), try_cast(gri.eor_ops_net_salary as float))
+            else coalesce(gri.net_pay, gri.eor_ops_net_salary)
         end as net_pay,
         p.payslip_type,
         gr.net_salaries as g2n_report_total_salaries

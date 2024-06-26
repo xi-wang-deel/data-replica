@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: base_jira_deel__status
+    description:  |
+        
+        This base model brings the status category onto the status model.
+
+    columns:
+      - name: status_category_id
+        description: |
+          {{ doc("jira_deel_status__status_category_id") }}
+
+      - name: status_id
+        description: |
+          {{ doc("jira_deel_status__id") }}
+
+      - name: name
+        description: |
+          {{ doc("jira_deel_status__name") }}
+
+      - name: status_category_name
+        description: |
+          {{ doc("jira_deel_status_category__name") }}
+
+      - name: status_description
+        description: |
+          {{ doc("jira_deel_status__description") }}
+
+      - name: status_name
+        description: |
+          {{ doc("jira_deel_status__status_name") }}

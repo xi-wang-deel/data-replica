@@ -7,6 +7,7 @@ from airflow.utils.trigger_rule import TriggerRule
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.operators.deel_communities import DeelCommunitiesOperator
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 #  For Manual Runs use a dict like the one below:
 # {
@@ -74,7 +75,7 @@ default_args = {
 
 dag = DAG(
     dag_id="read_deel_communities_api",
-    schedule_interval="@daily",
+    schedule_interval="@daily" if is_prod() else None,
     tags=["deel_communities", "api", "events"],
     default_args=default_args,
     description="Gets events from Deel communities API on Atlas",

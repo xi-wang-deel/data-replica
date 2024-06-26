@@ -5,18 +5,40 @@ models:
     description: |
       Data Owner: Orest Tokovenko, Platform & HR
       Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
+      Dev Owner: Rafael Sobrinho
 
       This table is for storing organization onboarding steps
 
     columns:
       - name: onboarding_step_id
-        description: "unique key"
+        description: |
+          {{ doc("int_organization_onboarding_steps__onboarding_step_id") }}
         tests:
           - unique
           - not_null
 
-      - name: signup_or_onboarding_step
-        description: "indicates whether the onboarding step is a signup or onboarding step"
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_onboarding_steps__organization_id") }}
+
+      - name: checklist_type
+        description: |
+          {{ doc("int_organization_onboarding_steps__checklist_type") }}
         tests:
           - not_null
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("int_organization_onboarding_steps__cs_customer_tier") }}
+
+      - name: current_step
+        description: |
+          {{ doc("int_organization_onboarding_steps__current_step") }}
+
+      - name: current_step_completed_at
+        description: |
+          {{ doc("int_organization_onboarding_steps__current_step_completed_at") }}
+
+      - name: organization_created_at
+        description: |
+          {{ doc("int_organization_onboarding_steps__organization_created_at") }}

@@ -100,6 +100,7 @@ final as (
         account_id,
         hubspot_id,
         heap_id,
+        prospect_owner_id,
         amplitude_device_id,
         amplitude_session_id,
         salesforce_campaign_id,

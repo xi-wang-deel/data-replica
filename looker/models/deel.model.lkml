@@ -1448,17 +1448,17 @@ explore: organization {
     sql_where: ${fact_payroll_cycles.experience_type} = 'GP' ;;
   }
 
-  join: dim_signup_and_onboarding_steps_organizations {
-    from: dim_signup_and_onboarding_steps_organizations
+  join: dim_signup_and_onboarding_organization_steps {
+    from: dim_signup_and_onboarding_organization_steps
     type: left_outer
     relationship: one_to_many
-    sql_on: ${organization.organization_id} = ${dim_signup_and_onboarding_steps_organizations.organization_id};;
+    sql_on: ${organization.organization_id} = ${dim_signup_and_onboarding_organization_steps.organization_id};;
   }
 
-  join: fact_signup_and_onboarding_organizations {
-    from: fact_signup_and_onboarding_organizations
+  join: dim_signup_and_onboarding_organizations {
+    from: dim_signup_and_onboarding_organizations
     type: left_outer
-    sql_on: ${organization.organization_id} = ${fact_signup_and_onboarding_organizations.organization_id} ;;
+    sql_on: ${organization.organization_id} = ${dim_signup_and_onboarding_organizations.organization_id} ;;
     relationship: one_to_one
   }
 

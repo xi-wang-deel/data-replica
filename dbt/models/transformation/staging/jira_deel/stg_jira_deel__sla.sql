@@ -20,9 +20,9 @@ with final as (
         -- Numerics
         sla.goal_duration,
         sla.elapsed_time,
-        round((sla.goal_duration / 3600000),2) as sla_goal_duration_hs,
-        round((sla.remaining_time / 3600000),2) as sla_remaining_time_hs,
-        round((sla.elapsed_time / 3600000),2) as elapsed_time_business_hs_open,
+        round((sla.goal_duration / 3600000), 2) as sla_goal_duration_hs,
+        round((sla.remaining_time / 3600000), 2) as sla_remaining_time_hs,
+        round((sla.elapsed_time / 3600000), 2) as elapsed_time_business_hs_open,
         case
             when sla.stop_time is null then datediff(hour, current_date(), sla.start_time)
             else datediff(hour, sla.start_time, sla.stop_time)
@@ -38,8 +38,7 @@ with final as (
 
         -- Timestamps
         sla.start_time as sla_start_time,
-        sla.stop_time as sla_stop_time,
-        sla._fivetran_synced
+        sla.stop_time as sla_stop_time
 
         -- Semi-structured data
 

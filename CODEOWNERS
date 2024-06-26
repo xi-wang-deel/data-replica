@@ -10,6 +10,10 @@
 /dbt/data/ @letsdeel/analytics-engineer-data-team
 /dbt/macros/ @letsdeel/analytics-engineer-data-team
 
+# All People Analytics dbt model and looker changes require Marlon or Elijah approval
+/dbt/models/people_analytics/ @elijah-evans-deel @marlon-moro-deel
+/looker/views/people_analytics/ @elijah-evans-deel @marlon-moro-deel
+/looker/models/people_analytics.model.lkml @elijah-evans-deel @marlon-moro-deel
 
 # All jira dbt model and looker changes require Javier approval
 /dbt/models/analytics/marts/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel

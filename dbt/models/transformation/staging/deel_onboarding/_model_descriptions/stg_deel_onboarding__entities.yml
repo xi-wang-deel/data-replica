@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_deel_onboarding__entities
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+      
+        This table stores legal entities and organizations data
+
+    columns:
+      - name: entity_id
+        description: |
+          {{ doc("stg_deel_onboarding__entities__entity_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_onboarding__entities__external_id") }}
+
+      - name: external_public_id
+        description: |
+          {{ doc("stg_deel_onboarding__entities__external_public_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_onboarding__entities__country_code") }}
+
+      - name: external_name
+        description: |
+          {{ doc("stg_deel_onboarding__entities__external_name") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_onboarding__entities__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_onboarding__entities__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_onboarding__entities__deleted_at") }}
+
+      - name: first_payroll_run_at
+        description: |
+          {{ doc("stg_deel_onboarding__entities__first_payroll_run_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_onboarding__entities__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_onboarding__entities___fivetran_synced") }}

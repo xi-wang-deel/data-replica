@@ -210,6 +210,49 @@ first_g2n_variance as (
     group by payroll_event_id
 ),
 
+/* CTEs to get list of prm and prm backup per country */
+prep_prms as (
+    select
+        country_code,
+        manager_type,
+        date_month,
+        listagg(distinct deel_work_email, ' | ') within group (order by deel_work_email) as list
+    from {{ ref('int_prm_cfm_countries') }}
+    where manager_type in ('prm', 'prm_backup')
+    group by country_code, manager_type, date_month
+),
+
+prms as (
+    select
+        country_code,
+        date_month,
+        max(case when manager_type = 'prm' then list end) as prm_list,
+        max(case when manager_type = 'prm_backup' then list end) as prm_backup_list
+    from prep_prms
+    group by country_code, date_month
+),
+/* End of CTEs to get list of prm and prm backup per country */
+
+zendesk_payroll_tickets as (
+    select
+        date_trunc(month, t.created_at) as month,
+        d.alpha_2 as country,
+        count_if(t.custom_domain = 'Payroll Payslips') as count_payslip_tickets,
+        count_if(t.custom_domain = 'Payroll Calculations') as count_payroll_calcs_tickets,
+        count_if(t.custom_domain = 'Payroll Invoices') as count_payroll_invoices_tickets,
+        count_if(t.custom_domain = 'Payroll Adjustments') as count_payroll_adjustments_tickets,
+        count_if(t.custom_domain = 'Payroll Payouts') as count_payroll_payouts_tickets,
+        count(*) as count_total_tickets
+    from
+        {{ ref('zendesk_support_deel__tickets') }} as t
+        left join {{ ref('countries') }} as d
+            on t.employee_country = d.zendesk_employee_country
+    where
+        t.domain_product_team_mapping in ('Payroll', 'Global Payroll')
+        and t.custom_domain in ('Payroll Payslips', 'Payroll Calculations', 'Payroll Invoices', 'Payroll Payouts', 'Payroll Adjustments')
+    group by month, country
+),
+
 final as (
     select
         -- IDs
@@ -237,6 +280,9 @@ final as (
         calendar_comparison.payroll_approval_status,
         calendar_comparison.payslip_publishing_status,
         calendar_comparison.payment_receipt_status,
+        pe.payroll_legal_entity_country_code,
+        prms.prm_list,
+        prms.prm_backup_list,
 
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
@@ -262,6 +308,12 @@ final as (
         items.total_recurring_items,
         items.recurring_items_amount,
         pe.payroll_current_version,
+        zpt.count_total_tickets,
+        zpt.count_payslip_tickets,
+        zpt.count_payroll_calcs_tickets,
+        zpt.count_payroll_invoices_tickets,
+        zpt.count_payroll_adjustments_tickets,
+        zpt.count_payroll_payouts_tickets,
 
         -- Booleans
         pe.has_gl_generation_error, --flag with accurate information from 16th Feb, the date when the database in the backend was created
@@ -364,7 +416,14 @@ final as (
             on pe.payroll_legal_entity_id = le.legal_entity_id
         left join first_g2n_variance as g2nv
             on pe.payroll_event_id = g2nv.payroll_event_id
-
+        left join prms
+            on
+                pe.payroll_legal_entity_country_code = prms.country_code
+                and date_trunc(month, pe.cycle_start_date) = prms.date_month
+        left join zendesk_payroll_tickets as zpt
+            on
+                date_trunc(month, pe.cycle_start_date) = zpt.month
+                and pe.payroll_legal_entity_country_code = zpt.country
 )
 
 select *

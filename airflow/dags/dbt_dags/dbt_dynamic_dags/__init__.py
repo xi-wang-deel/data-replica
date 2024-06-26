@@ -32,7 +32,7 @@ for dbt_run in dbt_configs:
     # create optional args
     sla_miss_callback = dbt_run.get("sla_miss_callback")
     connector_id = dbt_run.get("connector_id")
-    custom_dbt_command = dbt_run.get("dbt_custom_command")
+    custom_dbt_command = dbt_run.get("custom_dbt_command")
     start_date = dbt_run.get("start_date", "2024-01-01")
 
     sla_miss_callback = slack.send_miss_sla if sla_miss_callback else None

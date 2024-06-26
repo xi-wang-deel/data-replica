@@ -371,3 +371,39 @@ Last date on which the client rejects the published payroll documents in the pay
 {% docs fact_payroll_cycles__payroll_payment_method %}
 Indicates whether the payroll cycle will be paid by DEEL or by the customer (SELF)
 {% enddocs %}
+
+{% docs fact_payroll_cycles__prm_list %}
+List of PRMs. The value is null for future cycles until the cycle starts and it is null for cycles before year 2024
+{% enddocs %}
+
+{% docs fact_payroll_cycles__prm_backup_list %}
+List of PRM backups. The value is null for future cycles until the cycle starts and it is null for cycles before year 2024
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_total_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll'
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_payslip_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'Payroll Payslips' domain
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_payroll_calcs_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'Payroll Calculations' domain
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_payroll_invoices_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'Payroll Invoices' domain
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_payroll_adjustments_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'Payroll Adjustments' domain
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_payroll_payouts_tickets %}
+Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'Payroll Payouts' domain
+{% enddocs %}
+
+{% docs fact_payroll_cycles__payroll_legal_entity_country_code %}
+Payroll legal entity country code in alpha-2 format 
+{% enddocs %}

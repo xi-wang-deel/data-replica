@@ -62,7 +62,8 @@ view: paid_search_keywords {
                 when ${primary_product_code} in ('peo','usp') then 'PEO / USP'
               when ${primary_product_code} = 'dhr' then 'DHR'
             when ${primary_product_code} = 'no_primary_product_code' then 'General / Other'
-          when ${primary_product_code} is null then 'New Keyword: Unmapped';;
+          when ${primary_product_code} is null then 'New Keyword: Unmapped'
+          end;;
   }
 
   dimension: suggested_product_category {

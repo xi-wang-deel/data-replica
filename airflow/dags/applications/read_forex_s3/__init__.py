@@ -9,6 +9,7 @@ from deel_custom_packages.utils.aws_utils import S3Interface
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 def main():
@@ -66,7 +67,7 @@ default_args = {
 
 dag = DAG(
     dag_id=get_current_folder_name(),  # read_forex_s3
-    schedule_interval="*/10 * * * *",
+    schedule_interval="*/10 * * * *" if is_prod() else None,
     tags=["api", "forex"],
     default_args=default_args,
     description="Load forex rates from fixer.io",

@@ -10,6 +10,7 @@ models:
       Slack Channel ID: C05BE04PLTF
 
       Model Description: This table shows the content of conversations on Deel AI.
+      Each row represents an individual message of a conversation.
 
     columns:
       - name: conversation_content_id
@@ -71,6 +72,11 @@ models:
       - name: feedback_score
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_score") }}
+        tests:
+          - accepted_values:
+              values: [1, 2, 3, 4]
+              config:
+                severity: warn
 
       - name: feedback_last_response_time
         description: |

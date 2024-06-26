@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     schema = 'core',
-    tags = ['daily', 'core', 'product_features']
+    tags = ['daily', 'core', 'product_usage']
   )
 }}
 
@@ -13,6 +13,7 @@ with daily_organization_spine as ( -- import date / contract_id values for date 
         date::date as date,
         organization_id
     from {{ ref('int_organization_spine_daily') }}
+    where organization_id != 'no_organization_attributed'
     group by all
 ),
 
@@ -30,9 +31,75 @@ deel_ai__count_deel_ai_conversations as (
     group by all
 ),
 
+fintech__count_paid_invoices_w_billing_credits as (
+    select
+        created_at::date as start_date,
+        created_at::date as end_date, -- measuring occurrence as instance in time
+        organization_id,
+        'fintech' as feature_category,
+        'client_payment_billing_credits' as feature_name,
+        'count_paid_invoices_w_billing_credits' as metric_name,
+        count(*) as metric_result
+    from {{ ref('base_invoices') }}
+    where
+        is_parent_invoice = true
+        and status = 'paid'
+        and fee_credit_applied > 0
+    group by all
+),
+
+fintech__count_invoices_w_prefunded_balance as (
+    select
+        created_at::date as start_date,
+        created_at::date as end_date, -- measuring occurrence as instance in time
+        organization_id,
+        'fintech' as feature_category,
+        'client_payment_prefunding' as feature_name,
+        'count_invoices_w_prefunded_balance' as metric_name,
+        count(*) as metric_result
+    from {{ ref('base_invoices') }}
+    where
+        status = 'paid'
+        and type = 'PREPAID_FUNDING_STATEMENT'
+    group by all
+),
+
+fintech__count_invoices_paid_w_netx_fee as (
+    select
+        i.created_at::date as start_date,
+        i.created_at::date as end_date, -- measuring occurrence as instance in time
+        i.organization_id,
+        'fintech' as feature_category,
+        'client_payment_netx_fee' as feature_name,
+        'count_invoices_paid_w_netx_fee' as metric_name,
+        count(*) as metric_result
+    from {{ ref('stg_deel_public__service_reports') }} as sr
+        left join {{ ref('base_invoices') }} as i
+            on sr.invoice_id = i.invoice_id
+    where
+        i.status = 'paid'
+        and sr.type = 'netx_fee'
+    group by all
+),
+
 organization_feature_union as ( -- Union all organization feature CTE's into one table
     select *
     from deel_ai__count_deel_ai_conversations
+
+    union all
+
+    select *
+    from fintech__count_paid_invoices_w_billing_credits
+
+    union all
+
+    select *
+    from fintech__count_invoices_w_prefunded_balance
+
+    union all
+
+    select *
+    from fintech__count_invoices_paid_w_netx_fee
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

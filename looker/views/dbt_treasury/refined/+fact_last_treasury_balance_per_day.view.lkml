@@ -184,6 +184,138 @@ view: +fact_last_treasury_balance_per_day {
             ${difference_to_be_funded_lc}
           {% endif %} ;;
   }
+
+  measure: amd_currency_usd_amount {
+    type: sum
+    label: "AMD USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('AMD') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: all_currency_usd_amount {
+    type: sum
+    label: "ALL USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('ALL') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: bam_currency_usd_amount {
+    type: sum
+    label: "BAM USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('BAM') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: irn_currency_usd_amount {
+    type: sum
+    label: "IRN USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('INR') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: idr_currency_usd_amount {
+    type: sum
+    label: "IDR USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('IDR') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: php_currency_usd_amount {
+    type: sum
+    label: "PHP USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('PHP') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: twd_currency_usd_amount {
+    type: sum
+    label: "TWD USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('TWD') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: krw_currency_usd_amount {
+    type: sum
+    label: "KRW USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('KRW') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: rwf_currency_usd_amount {
+    type: sum
+    label: "RWF USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('RWF') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: uyu_currency_usd_amount {
+    type: sum
+    label: "UYU USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('UYU') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: bob_currency_usd_amount {
+    type: sum
+    label: "BOB USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('BOB') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: ars_currency_usd_amount {
+    type: sum
+    label: "ARS USD Amount"
+    value_format_name: usd
+    sql:case
+         when  ${currency} in ('ARS') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
 #}
 
 #########################################

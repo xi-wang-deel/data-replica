@@ -2,15 +2,22 @@ include: "/looker/views/dbt_core/base/fact_region_segment_product_monthly.view.l
 
 view: +fact_region_segment_product_monthly {
 
-  parameter: segmentation_selection {
+  parameter: region_segment_selection {
     group_label: "Self Service"
     description: "Lets a user pick a segmentation to break down charts/tables by, e.g. Business Unit"
     type: string
     allowed_value: {value: "Region"}
     allowed_value: {value: "Sub-Region"}
     allowed_value: {value: "Segment"}
+  }
+
+  parameter: product_selection {
+    group_label: "Self Service"
+    description: "Lets a user pick a segmentation to break down charts/tables by, e.g. Business Unit"
+    type: string
     allowed_value: {value: "Business Unit"}
     allowed_value: {value: "Primary Product"}
+    allowed_value: {value: "All Products"}
   }
 
   parameter: metric_1_selection {
@@ -42,17 +49,27 @@ view: +fact_region_segment_product_monthly {
   }
 
 
-  dimension: segmentation_dimension {
+  dimension: region_segment_dimension {
     group_label: "Self Service"
     description: "Dynamic grouping based on the Segmentation value"
     type: string
     sql:
       case
-        when {% parameter segmentation_selection %} = 'Region' then  ${region}
-        when {% parameter segmentation_selection %} = 'Sub-Region' then ${sub_region}
-        when {% parameter segmentation_selection %} = 'Segment' then ${segment}
-        when {% parameter segmentation_selection %} = 'Business Unit' then ${business_unit}
-        when {% parameter segmentation_selection %} = 'Primary Product' then ${primary_product_code}
+        when {% parameter region_segment_selection %} = 'Region' then  ${region}
+        when {% parameter region_segment_selection %} = 'Sub-Region' then ${sub_region}
+        when {% parameter region_segment_selection %} = 'Segment' then ${segment}
+      end ;;
+  }
+
+  dimension: product_dimension {
+    group_label: "Self Service"
+    description: "Dynamic grouping based on the Segmentation value"
+    type: string
+    sql:
+      case
+        when {% parameter product_selection %} = 'Business Unit' then ${business_unit}
+        when {% parameter product_selection %} = 'Primary Product' then ${primary_product_code}
+        when {% parameter product_selection %} = 'All Products' then 'All Products'
       end ;;
   }
 
@@ -90,7 +107,24 @@ view: +fact_region_segment_product_monthly {
       end ;;
   }
 
-# Non additive measures
+  dimension: has_product {
+    hidden: yes
+    type: yesno
+    sql: {% if primary_product_code._is_selected or primary_product_code._is_filtered or business_unit._is_selected or business_unit._is_filtered
+      or (product_selection._parameter_value != "'All Products'"
+        and product_dimension._is_selected) %}
+          true
+        {% else %}
+          false
+        {% endif %} ;;
+  }
+
+  dimension: whatproduct {
+    type: string
+    sql: {% parameter product_selection %} ;;
+  }
+
+# Non additive measures   ((product_selection._parameter_value == "'Business Unit'" or product_selection._parameter_value == "'Primary Product'")
 
   measure: accounts_marketing_qualified {
     group_label: "Prospecting"
@@ -297,7 +331,24 @@ view: +fact_region_segment_product_monthly {
     has had a previous Closed Won opportunity for the same primary product   "
   }
 
+  measure: opportunities_new_business_qualified_meeting {
+    group_label: "Opportunities"
+    label: "# NewBiz Opps Qualified Meeting"
+    type: number
+    sql: case when ${has_product} then ${opportunities_new_business_qualified_meeting_non_additive}
+      else ${fact_region_segment_monthly.opportunities_new_business_qualified_meeting} end ;;
+    description: "Number of opportunities where Qualified Meeting Date is set"
+  }
 
+  measure: expected_mrr_new_business_qualified_meeting {
+    group_label: "Opportunities"
+    label: "$ NewBiz eMRR Qualified Meeting"
+    type: number
+    sql: case when ${has_product} then ${expected_mrr_new_business_qualified_meeting_non_additive}
+      else ${fact_region_segment_monthly.expected_mrr_new_business_qualified_meeting} end ;;
+    description: "Expected MRR for opportunities with a Qualified Meeting"
+    value_format_name: usd_0
+  }
 
   # Ratios
 
@@ -382,31 +433,47 @@ view: +fact_region_segment_product_monthly {
     value_format_name: usd_0
   }
 
-  measure: mrr_existing_business_cw_per_ramped_ae {
+  measure: opportunities_new_business_cw_per_ramped_ae {
     group_label: "Sales Ratios"
-    label: "$ ExistingBiz eMRR CW per Ramped AE"
+    label: "# NewBiz Opps CW per Ramped AE"
     type: number
-    sql: (${expected_mrr_cross_sell_closed_won} + ${expected_mrr_upsell_closed_won}) / nullif(${ae_ramped}, 0)  ;;
-    description: "Expected Closed Won expected MRR for existing business opportunities / # Ramped AE"
-    value_format_name: usd_0
-  }
-
-  measure: mrr_new_business_cw_per_ramped_gwc {
-    group_label: "Sales Ratios"
-    label: "$ NewBiz eMRR CW per Ramped GWC"
-    type: number
-    sql: ${expected_mrr_new_business_closed_won} / nullif(${gwc_ramped}, 0)  ;;
-    description: "Expected Closed Won MRR for new business opportunities / # Ramped GWC"
-    value_format_name: usd_0
+    sql: ${opportunities_new_business_closed_won} / nullif(${ae_ramped}, 0)  ;;
+    description: "Opportunities Closed Won for new business opportunities / # Ramped AE"
+    value_format_name: decimal_1
   }
 
   measure: mrr_existing_business_cw_per_ramped_gwc {
     group_label: "Sales Ratios"
     label: "$ ExistingBiz eMRR CW per Ramped GWC"
     type: number
-    sql: (${expected_mrr_cross_sell_closed_won} + ${expected_mrr_upsell_closed_won}) / nullif(${gwc_ramped}, 0)  ;;
-    description: "Expected Closed Won expected MRR for existing business opportunities / # Ramped GWC"
+    sql: (${expected_mrr_cross_sell_closed_won} + ${expected_mrr_upsell_closed_won}) / nullif(${ae_ramped}, 0)  ;;
+    description: "Expected Closed Won MRR for existing business opportunities / # Ramped GWC"
     value_format_name: usd_0
+  }
+
+  measure: opportunities_existing_business_cw_per_ramped_gwc {
+    group_label: "Sales Ratios"
+    label: "# ExistingBiz Opps CW per Ramped GWC"
+    type: number
+    sql: (${opportunities_cross_sell_closed_won} + ${opportunities_upsell_closed_won}) / nullif(${ae_ramped}, 0)  ;;
+    description: "Opportunities Closed Won for existing business opportunities / # Ramped GWC"
+    value_format_name: decimal_1
+  }
+
+  measure: active_organizations {
+    group_label: "Organizations"
+    type: number
+    sql: case when ${has_product} then ${active_organizations_non_additive}
+      else ${fact_region_segment_monthly.active_organizations} end ;;
+    description: "Count of distinct organizations in a given month with either revenue above 0 or contracts active above 0"
+  }
+
+  measure: rev_contributing_organizations {
+    group_label: "Organizations"
+    type: number
+    sql: case when ${has_product} then ${rev_contributing_organizations_non_additive}
+      else ${fact_region_segment_monthly.active_organizations} end ;;
+    description: "Count of distinct organizations in a given month with at least one contract contributing revenue"
   }
 
   measure: opportunity_sales_qualified_ae_per_ramped_ae {
@@ -444,6 +511,37 @@ view: +fact_region_segment_product_monthly {
     description: "$ Expected MRR for SDR SQOs / # Ramped SDR"
     value_format_name: usd_0
   }
+
+  measure: saas_revenue_per_active_contract {
+    group_label: "Revenue Ratios"
+    label: "SaaS Revenue per Active Contract"
+    type: number
+    sql: ${saas_revenue_usd} / nullif(${contracts_active}, 0)  ;;
+    description: ""
+    value_format_name: usd_0
+  }
+
+  measure: saas_revenue_per_revenue_generating_contract {
+    group_label: "Revenue Ratios"
+    label: "SaaS Revenue per Rev Generating Contract"
+    type: number
+    sql: ${saas_revenue_usd} / nullif(${contracts_revenue_contributing}, 0)  ;;
+    description: ""
+    value_format_name: usd_0
+  }
+
+  measure: saas_revenue_per_active_organization {
+    group_label: "Revenue Ratios"
+    label: "SaaS Revenue per Active Organization"
+    type: number
+    sql: ${saas_revenue_usd} / nullif(${active_organizations}, 0)  ;;
+    description: ""
+    value_format_name: usd_0
+  }
+
+#
+#
+#
 
 
 

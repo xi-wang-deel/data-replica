@@ -49,7 +49,6 @@ payslip_by_emp as (
 agg_payslips as (
     select
         payroll_event_id,
-        payroll_legal_entity_id,
         cycle_start_date,
         cycle_end_date,
         count(distinct contract_oid) as total_contracts_in_cycle,
@@ -63,7 +62,6 @@ agg_payslips as (
     from payslip_by_emp
     group by
         payroll_event_id,
-        payroll_legal_entity_id,
         cycle_start_date,
         cycle_end_date
 ),
@@ -560,7 +558,8 @@ qa_flags as (
         payroll_event_id,
         listagg(distinct qa_type, ', ') within group (order by qa_type) as qa_type,
         listagg(distinct flag_type, ', ') within group (order by flag_type) as flag_type,
-        count(distinct flag_id) as count_qa_flag
+        count(distinct flag_id) as count_qa_flag,
+        count(distinct case when flag_status = 'pending' then flag_id end) as count_pending_flags
     from {{ ref('payroll_qa_flags') }}
     group by payroll_event_id
 ),
@@ -648,6 +647,7 @@ quality_join as (
         rpt.rejected_by_job_title,
         rpt.g2n_total_employees,
         qa.count_qa_flag,
+        qa.count_pending_flags,
         datediff(day, e.created_at, rpt.cycle_start_date) as entity_tenure_days,
         datediff(day, pc.first_payroll_submitted_at, pc.first_payslip_published_at) as days_to_process_payroll,
         -- Payroll Cycle Quality Key Drivers

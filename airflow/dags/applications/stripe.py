@@ -8,6 +8,7 @@ from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.operators.stripe import StripeOperator
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 default_args = {
@@ -31,7 +32,7 @@ def stage_data(ti):
 
 dag = DAG(
     dag_id="read_stripe_api",
-    schedule_interval="0 */3 * * *",
+    schedule_interval="0 */3 * * *" if is_prod() else None,
     tags=["stripe", "api", "dbt"],
     default_args=default_args,
     description="Fetch stripe data and create data models",

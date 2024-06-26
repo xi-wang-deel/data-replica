@@ -1,23 +1,23 @@
 # stg_deel_wiki__conversation_content
 
 {% docs deel_wiki_conversation_content__conversation_content_id %}
-PK of the table
+ID of the conversation content.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__conversation_id %}
-Id of the conversations, link to the conversations table
+Id of the conversation, link to the conversations table
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback %}
-Feedback text
+Feedback by the user.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__question %}
-Question text
+Question from the user.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__answer %}
-Answer text
+Answer from AI.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback_type %}
@@ -25,43 +25,43 @@ Type of feedback
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback_group %}
-feedback options: amazing, not_enough_details , irrelevant , no_answer
+The feedback group of the answer e.g. amazing, not_enough_details , irrelevant , no_answer etc.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__resolution %}
-Current resolution of the state
+Final resolution of the answer.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__status %}
-Status of the conversation
+Status of the feedback e.g. open, in_progress, resolved, dismissed or pending.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__answer_type %}
-Type of answer given
+Type of answer from AI, e.g. salary_insights, employer_cost, worker_info etc.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__gpt_type %}
-Gpt type to answer the question
+Gpt type used to generate the answer.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__ai_type %}
-AI type to answer the question: default, follow_up, gpt, greeting, etc
+AI type used to generate the answer, e.g. default, follow_up, gpt, greeting, etc
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback_score %}
-Score given for provided answer
+User feedback score given for provided answer, from 1 to 4.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback_last_response_time %}
-Time since last feedback response
+Time in milliseconds since last feedback response.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback_total_response_time%}
-Total time for feedback response
+Total time took in milliseconds for feedback response.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__feedback_close_time %}
-Time to close the feedback
+Time took in milliseconds to close the feedback.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__routing_cost %}

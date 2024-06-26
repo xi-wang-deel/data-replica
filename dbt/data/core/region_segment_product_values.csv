@@ -1,0 +1,1106 @@
+region,sub_region,segment,business_unit,primary_product_code
+AMS,LATAM NON-BRAZIL,ENT,contractor,ic
+AMS,LATAM NON-BRAZIL,ENT,contractor,shd
+AMS,LATAM NON-BRAZIL,ENT,eor,eor
+AMS,LATAM NON-BRAZIL,ENT,financial_services,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,ENT,hris_people_software,dhr
+AMS,LATAM NON-BRAZIL,ENT,hris_people_software,eng
+AMS,LATAM NON-BRAZIL,ENT,incubation,peo
+AMS,LATAM NON-BRAZIL,ENT,infrastructure_platform,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,ENT,mobility,mob
+AMS,LATAM NON-BRAZIL,ENT,no_business_unit_attributed,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,ENT,payroll,gp
+AMS,LATAM NON-BRAZIL,ENT,payroll,usp
+AMS,LATAM NON-BRAZIL,MM,contractor,ic
+AMS,LATAM NON-BRAZIL,MM,contractor,shd
+AMS,LATAM NON-BRAZIL,MM,eor,eor
+AMS,LATAM NON-BRAZIL,MM,financial_services,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,MM,hris_people_software,dhr
+AMS,LATAM NON-BRAZIL,MM,hris_people_software,eng
+AMS,LATAM NON-BRAZIL,MM,incubation,peo
+AMS,LATAM NON-BRAZIL,MM,infrastructure_platform,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,MM,mobility,mob
+AMS,LATAM NON-BRAZIL,MM,no_business_unit_attributed,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,MM,payroll,gp
+AMS,LATAM NON-BRAZIL,MM,payroll,usp
+AMS,LATAM NON-BRAZIL,SMB,contractor,ic
+AMS,LATAM NON-BRAZIL,SMB,contractor,shd
+AMS,LATAM NON-BRAZIL,SMB,eor,eor
+AMS,LATAM NON-BRAZIL,SMB,financial_services,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,SMB,hris_people_software,dhr
+AMS,LATAM NON-BRAZIL,SMB,hris_people_software,eng
+AMS,LATAM NON-BRAZIL,SMB,incubation,peo
+AMS,LATAM NON-BRAZIL,SMB,infrastructure_platform,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,SMB,mobility,mob
+AMS,LATAM NON-BRAZIL,SMB,no_business_unit_attributed,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,SMB,payroll,gp
+AMS,LATAM NON-BRAZIL,SMB,payroll,usp
+AMS,LATAM NON-BRAZIL,no_segment_attributed,contractor,ic
+AMS,LATAM NON-BRAZIL,no_segment_attributed,contractor,shd
+AMS,LATAM NON-BRAZIL,no_segment_attributed,eor,eor
+AMS,LATAM NON-BRAZIL,no_segment_attributed,financial_services,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,no_segment_attributed,hris_people_software,dhr
+AMS,LATAM NON-BRAZIL,no_segment_attributed,hris_people_software,eng
+AMS,LATAM NON-BRAZIL,no_segment_attributed,incubation,peo
+AMS,LATAM NON-BRAZIL,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,no_segment_attributed,mobility,mob
+AMS,LATAM NON-BRAZIL,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+AMS,LATAM NON-BRAZIL,no_segment_attributed,payroll,gp
+AMS,LATAM NON-BRAZIL,no_segment_attributed,payroll,usp
+AMS,NAM,ENT,contractor,ic
+AMS,NAM,ENT,contractor,shd
+AMS,NAM,ENT,eor,eor
+AMS,NAM,ENT,financial_services,no_primary_product_attributed
+AMS,NAM,ENT,hris_people_software,dhr
+AMS,NAM,ENT,hris_people_software,eng
+AMS,NAM,ENT,incubation,peo
+AMS,NAM,ENT,infrastructure_platform,no_primary_product_attributed
+AMS,NAM,ENT,mobility,mob
+AMS,NAM,ENT,no_business_unit_attributed,no_primary_product_attributed
+AMS,NAM,ENT,payroll,gp
+AMS,NAM,ENT,payroll,usp
+AMS,NAM,MM,contractor,ic
+AMS,NAM,MM,contractor,shd
+AMS,NAM,MM,eor,eor
+AMS,NAM,MM,financial_services,no_primary_product_attributed
+AMS,NAM,MM,hris_people_software,dhr
+AMS,NAM,MM,hris_people_software,eng
+AMS,NAM,MM,incubation,peo
+AMS,NAM,MM,infrastructure_platform,no_primary_product_attributed
+AMS,NAM,MM,mobility,mob
+AMS,NAM,MM,no_business_unit_attributed,no_primary_product_attributed
+AMS,NAM,MM,payroll,gp
+AMS,NAM,MM,payroll,usp
+AMS,NAM,SMB,contractor,ic
+AMS,NAM,SMB,contractor,shd
+AMS,NAM,SMB,eor,eor
+AMS,NAM,SMB,financial_services,no_primary_product_attributed
+AMS,NAM,SMB,hris_people_software,dhr
+AMS,NAM,SMB,hris_people_software,eng
+AMS,NAM,SMB,incubation,peo
+AMS,NAM,SMB,infrastructure_platform,no_primary_product_attributed
+AMS,NAM,SMB,mobility,mob
+AMS,NAM,SMB,no_business_unit_attributed,no_primary_product_attributed
+AMS,NAM,SMB,payroll,gp
+AMS,NAM,SMB,payroll,usp
+AMS,NAM,no_segment_attributed,contractor,ic
+AMS,NAM,no_segment_attributed,contractor,shd
+AMS,NAM,no_segment_attributed,eor,eor
+AMS,NAM,no_segment_attributed,financial_services,no_primary_product_attributed
+AMS,NAM,no_segment_attributed,hris_people_software,dhr
+AMS,NAM,no_segment_attributed,hris_people_software,eng
+AMS,NAM,no_segment_attributed,incubation,peo
+AMS,NAM,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+AMS,NAM,no_segment_attributed,mobility,mob
+AMS,NAM,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+AMS,NAM,no_segment_attributed,payroll,gp
+AMS,NAM,no_segment_attributed,payroll,usp
+AMS,no_sub_region_attributed,ENT,contractor,ic
+AMS,no_sub_region_attributed,ENT,contractor,shd
+AMS,no_sub_region_attributed,ENT,eor,eor
+AMS,no_sub_region_attributed,ENT,financial_services,no_primary_product_attributed
+AMS,no_sub_region_attributed,ENT,hris_people_software,dhr
+AMS,no_sub_region_attributed,ENT,hris_people_software,eng
+AMS,no_sub_region_attributed,ENT,incubation,peo
+AMS,no_sub_region_attributed,ENT,infrastructure_platform,no_primary_product_attributed
+AMS,no_sub_region_attributed,ENT,mobility,mob
+AMS,no_sub_region_attributed,ENT,no_business_unit_attributed,no_primary_product_attributed
+AMS,no_sub_region_attributed,ENT,payroll,gp
+AMS,no_sub_region_attributed,ENT,payroll,usp
+AMS,no_sub_region_attributed,MM,contractor,ic
+AMS,no_sub_region_attributed,MM,contractor,shd
+AMS,no_sub_region_attributed,MM,eor,eor
+AMS,no_sub_region_attributed,MM,financial_services,no_primary_product_attributed
+AMS,no_sub_region_attributed,MM,hris_people_software,dhr
+AMS,no_sub_region_attributed,MM,hris_people_software,eng
+AMS,no_sub_region_attributed,MM,incubation,peo
+AMS,no_sub_region_attributed,MM,infrastructure_platform,no_primary_product_attributed
+AMS,no_sub_region_attributed,MM,mobility,mob
+AMS,no_sub_region_attributed,MM,no_business_unit_attributed,no_primary_product_attributed
+AMS,no_sub_region_attributed,MM,payroll,gp
+AMS,no_sub_region_attributed,MM,payroll,usp
+AMS,no_sub_region_attributed,SMB,contractor,ic
+AMS,no_sub_region_attributed,SMB,contractor,shd
+AMS,no_sub_region_attributed,SMB,eor,eor
+AMS,no_sub_region_attributed,SMB,financial_services,no_primary_product_attributed
+AMS,no_sub_region_attributed,SMB,hris_people_software,dhr
+AMS,no_sub_region_attributed,SMB,hris_people_software,eng
+AMS,no_sub_region_attributed,SMB,incubation,peo
+AMS,no_sub_region_attributed,SMB,infrastructure_platform,no_primary_product_attributed
+AMS,no_sub_region_attributed,SMB,mobility,mob
+AMS,no_sub_region_attributed,SMB,no_business_unit_attributed,no_primary_product_attributed
+AMS,no_sub_region_attributed,SMB,payroll,gp
+AMS,no_sub_region_attributed,SMB,payroll,usp
+AMS,no_sub_region_attributed,no_segment_attributed,contractor,ic
+AMS,no_sub_region_attributed,no_segment_attributed,contractor,shd
+AMS,no_sub_region_attributed,no_segment_attributed,eor,eor
+AMS,no_sub_region_attributed,no_segment_attributed,financial_services,no_primary_product_attributed
+AMS,no_sub_region_attributed,no_segment_attributed,hris_people_software,dhr
+AMS,no_sub_region_attributed,no_segment_attributed,hris_people_software,eng
+AMS,no_sub_region_attributed,no_segment_attributed,incubation,peo
+AMS,no_sub_region_attributed,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+AMS,no_sub_region_attributed,no_segment_attributed,mobility,mob
+AMS,no_sub_region_attributed,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+AMS,no_sub_region_attributed,no_segment_attributed,payroll,gp
+AMS,no_sub_region_attributed,no_segment_attributed,payroll,usp
+APAC,ANZ,ENT,contractor,ic
+APAC,ANZ,ENT,contractor,shd
+APAC,ANZ,ENT,eor,eor
+APAC,ANZ,ENT,financial_services,no_primary_product_attributed
+APAC,ANZ,ENT,hris_people_software,dhr
+APAC,ANZ,ENT,hris_people_software,eng
+APAC,ANZ,ENT,incubation,peo
+APAC,ANZ,ENT,infrastructure_platform,no_primary_product_attributed
+APAC,ANZ,ENT,mobility,mob
+APAC,ANZ,ENT,no_business_unit_attributed,no_primary_product_attributed
+APAC,ANZ,ENT,payroll,gp
+APAC,ANZ,ENT,payroll,usp
+APAC,ANZ,MM,contractor,ic
+APAC,ANZ,MM,contractor,shd
+APAC,ANZ,MM,eor,eor
+APAC,ANZ,MM,financial_services,no_primary_product_attributed
+APAC,ANZ,MM,hris_people_software,dhr
+APAC,ANZ,MM,hris_people_software,eng
+APAC,ANZ,MM,incubation,peo
+APAC,ANZ,MM,infrastructure_platform,no_primary_product_attributed
+APAC,ANZ,MM,mobility,mob
+APAC,ANZ,MM,no_business_unit_attributed,no_primary_product_attributed
+APAC,ANZ,MM,payroll,gp
+APAC,ANZ,MM,payroll,usp
+APAC,ANZ,SMB,contractor,ic
+APAC,ANZ,SMB,contractor,shd
+APAC,ANZ,SMB,eor,eor
+APAC,ANZ,SMB,financial_services,no_primary_product_attributed
+APAC,ANZ,SMB,hris_people_software,dhr
+APAC,ANZ,SMB,hris_people_software,eng
+APAC,ANZ,SMB,incubation,peo
+APAC,ANZ,SMB,infrastructure_platform,no_primary_product_attributed
+APAC,ANZ,SMB,mobility,mob
+APAC,ANZ,SMB,no_business_unit_attributed,no_primary_product_attributed
+APAC,ANZ,SMB,payroll,gp
+APAC,ANZ,SMB,payroll,usp
+APAC,ANZ,no_segment_attributed,contractor,ic
+APAC,ANZ,no_segment_attributed,contractor,shd
+APAC,ANZ,no_segment_attributed,eor,eor
+APAC,ANZ,no_segment_attributed,financial_services,no_primary_product_attributed
+APAC,ANZ,no_segment_attributed,hris_people_software,dhr
+APAC,ANZ,no_segment_attributed,hris_people_software,eng
+APAC,ANZ,no_segment_attributed,incubation,peo
+APAC,ANZ,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+APAC,ANZ,no_segment_attributed,mobility,mob
+APAC,ANZ,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+APAC,ANZ,no_segment_attributed,payroll,gp
+APAC,ANZ,no_segment_attributed,payroll,usp
+APAC,ASEAN,ENT,contractor,ic
+APAC,ASEAN,ENT,contractor,shd
+APAC,ASEAN,ENT,eor,eor
+APAC,ASEAN,ENT,financial_services,no_primary_product_attributed
+APAC,ASEAN,ENT,hris_people_software,dhr
+APAC,ASEAN,ENT,hris_people_software,eng
+APAC,ASEAN,ENT,incubation,peo
+APAC,ASEAN,ENT,infrastructure_platform,no_primary_product_attributed
+APAC,ASEAN,ENT,mobility,mob
+APAC,ASEAN,ENT,no_business_unit_attributed,no_primary_product_attributed
+APAC,ASEAN,ENT,payroll,gp
+APAC,ASEAN,ENT,payroll,usp
+APAC,ASEAN,MM,contractor,ic
+APAC,ASEAN,MM,contractor,shd
+APAC,ASEAN,MM,eor,eor
+APAC,ASEAN,MM,financial_services,no_primary_product_attributed
+APAC,ASEAN,MM,hris_people_software,dhr
+APAC,ASEAN,MM,hris_people_software,eng
+APAC,ASEAN,MM,incubation,peo
+APAC,ASEAN,MM,infrastructure_platform,no_primary_product_attributed
+APAC,ASEAN,MM,mobility,mob
+APAC,ASEAN,MM,no_business_unit_attributed,no_primary_product_attributed
+APAC,ASEAN,MM,payroll,gp
+APAC,ASEAN,MM,payroll,usp
+APAC,ASEAN,SMB,contractor,ic
+APAC,ASEAN,SMB,contractor,shd
+APAC,ASEAN,SMB,eor,eor
+APAC,ASEAN,SMB,financial_services,no_primary_product_attributed
+APAC,ASEAN,SMB,hris_people_software,dhr
+APAC,ASEAN,SMB,hris_people_software,eng
+APAC,ASEAN,SMB,incubation,peo
+APAC,ASEAN,SMB,infrastructure_platform,no_primary_product_attributed
+APAC,ASEAN,SMB,mobility,mob
+APAC,ASEAN,SMB,no_business_unit_attributed,no_primary_product_attributed
+APAC,ASEAN,SMB,payroll,gp
+APAC,ASEAN,SMB,payroll,usp
+APAC,ASEAN,no_segment_attributed,contractor,ic
+APAC,ASEAN,no_segment_attributed,contractor,shd
+APAC,ASEAN,no_segment_attributed,eor,eor
+APAC,ASEAN,no_segment_attributed,financial_services,no_primary_product_attributed
+APAC,ASEAN,no_segment_attributed,hris_people_software,dhr
+APAC,ASEAN,no_segment_attributed,hris_people_software,eng
+APAC,ASEAN,no_segment_attributed,incubation,peo
+APAC,ASEAN,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+APAC,ASEAN,no_segment_attributed,mobility,mob
+APAC,ASEAN,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+APAC,ASEAN,no_segment_attributed,payroll,gp
+APAC,ASEAN,no_segment_attributed,payroll,usp
+APAC,INDIA,ENT,contractor,ic
+APAC,INDIA,ENT,contractor,shd
+APAC,INDIA,ENT,eor,eor
+APAC,INDIA,ENT,financial_services,no_primary_product_attributed
+APAC,INDIA,ENT,hris_people_software,dhr
+APAC,INDIA,ENT,hris_people_software,eng
+APAC,INDIA,ENT,incubation,peo
+APAC,INDIA,ENT,infrastructure_platform,no_primary_product_attributed
+APAC,INDIA,ENT,mobility,mob
+APAC,INDIA,ENT,no_business_unit_attributed,no_primary_product_attributed
+APAC,INDIA,ENT,payroll,gp
+APAC,INDIA,ENT,payroll,usp
+APAC,INDIA,MM,contractor,ic
+APAC,INDIA,MM,contractor,shd
+APAC,INDIA,MM,eor,eor
+APAC,INDIA,MM,financial_services,no_primary_product_attributed
+APAC,INDIA,MM,hris_people_software,dhr
+APAC,INDIA,MM,hris_people_software,eng
+APAC,INDIA,MM,incubation,peo
+APAC,INDIA,MM,infrastructure_platform,no_primary_product_attributed
+APAC,INDIA,MM,mobility,mob
+APAC,INDIA,MM,no_business_unit_attributed,no_primary_product_attributed
+APAC,INDIA,MM,payroll,gp
+APAC,INDIA,MM,payroll,usp
+APAC,INDIA,SMB,contractor,ic
+APAC,INDIA,SMB,contractor,shd
+APAC,INDIA,SMB,eor,eor
+APAC,INDIA,SMB,financial_services,no_primary_product_attributed
+APAC,INDIA,SMB,hris_people_software,dhr
+APAC,INDIA,SMB,hris_people_software,eng
+APAC,INDIA,SMB,incubation,peo
+APAC,INDIA,SMB,infrastructure_platform,no_primary_product_attributed
+APAC,INDIA,SMB,mobility,mob
+APAC,INDIA,SMB,no_business_unit_attributed,no_primary_product_attributed
+APAC,INDIA,SMB,payroll,gp
+APAC,INDIA,SMB,payroll,usp
+APAC,INDIA,no_segment_attributed,contractor,ic
+APAC,INDIA,no_segment_attributed,contractor,shd
+APAC,INDIA,no_segment_attributed,eor,eor
+APAC,INDIA,no_segment_attributed,financial_services,no_primary_product_attributed
+APAC,INDIA,no_segment_attributed,hris_people_software,dhr
+APAC,INDIA,no_segment_attributed,hris_people_software,eng
+APAC,INDIA,no_segment_attributed,incubation,peo
+APAC,INDIA,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+APAC,INDIA,no_segment_attributed,mobility,mob
+APAC,INDIA,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+APAC,INDIA,no_segment_attributed,payroll,gp
+APAC,INDIA,no_segment_attributed,payroll,usp
+APAC,NASIA,ENT,contractor,ic
+APAC,NASIA,ENT,contractor,shd
+APAC,NASIA,ENT,eor,eor
+APAC,NASIA,ENT,financial_services,no_primary_product_attributed
+APAC,NASIA,ENT,hris_people_software,dhr
+APAC,NASIA,ENT,hris_people_software,eng
+APAC,NASIA,ENT,incubation,peo
+APAC,NASIA,ENT,infrastructure_platform,no_primary_product_attributed
+APAC,NASIA,ENT,mobility,mob
+APAC,NASIA,ENT,no_business_unit_attributed,no_primary_product_attributed
+APAC,NASIA,ENT,payroll,gp
+APAC,NASIA,ENT,payroll,usp
+APAC,NASIA,MM,contractor,ic
+APAC,NASIA,MM,contractor,shd
+APAC,NASIA,MM,eor,eor
+APAC,NASIA,MM,financial_services,no_primary_product_attributed
+APAC,NASIA,MM,hris_people_software,dhr
+APAC,NASIA,MM,hris_people_software,eng
+APAC,NASIA,MM,incubation,peo
+APAC,NASIA,MM,infrastructure_platform,no_primary_product_attributed
+APAC,NASIA,MM,mobility,mob
+APAC,NASIA,MM,no_business_unit_attributed,no_primary_product_attributed
+APAC,NASIA,MM,payroll,gp
+APAC,NASIA,MM,payroll,usp
+APAC,NASIA,SMB,contractor,ic
+APAC,NASIA,SMB,contractor,shd
+APAC,NASIA,SMB,eor,eor
+APAC,NASIA,SMB,financial_services,no_primary_product_attributed
+APAC,NASIA,SMB,hris_people_software,dhr
+APAC,NASIA,SMB,hris_people_software,eng
+APAC,NASIA,SMB,incubation,peo
+APAC,NASIA,SMB,infrastructure_platform,no_primary_product_attributed
+APAC,NASIA,SMB,mobility,mob
+APAC,NASIA,SMB,no_business_unit_attributed,no_primary_product_attributed
+APAC,NASIA,SMB,payroll,gp
+APAC,NASIA,SMB,payroll,usp
+APAC,NASIA,no_segment_attributed,contractor,ic
+APAC,NASIA,no_segment_attributed,contractor,shd
+APAC,NASIA,no_segment_attributed,eor,eor
+APAC,NASIA,no_segment_attributed,financial_services,no_primary_product_attributed
+APAC,NASIA,no_segment_attributed,hris_people_software,dhr
+APAC,NASIA,no_segment_attributed,hris_people_software,eng
+APAC,NASIA,no_segment_attributed,incubation,peo
+APAC,NASIA,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+APAC,NASIA,no_segment_attributed,mobility,mob
+APAC,NASIA,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+APAC,NASIA,no_segment_attributed,payroll,gp
+APAC,NASIA,no_segment_attributed,payroll,usp
+APAC,SINGAPORE,ENT,contractor,ic
+APAC,SINGAPORE,ENT,contractor,shd
+APAC,SINGAPORE,ENT,eor,eor
+APAC,SINGAPORE,ENT,financial_services,no_primary_product_attributed
+APAC,SINGAPORE,ENT,hris_people_software,dhr
+APAC,SINGAPORE,ENT,hris_people_software,eng
+APAC,SINGAPORE,ENT,incubation,peo
+APAC,SINGAPORE,ENT,infrastructure_platform,no_primary_product_attributed
+APAC,SINGAPORE,ENT,mobility,mob
+APAC,SINGAPORE,ENT,no_business_unit_attributed,no_primary_product_attributed
+APAC,SINGAPORE,ENT,payroll,gp
+APAC,SINGAPORE,ENT,payroll,usp
+APAC,SINGAPORE,MM,contractor,ic
+APAC,SINGAPORE,MM,contractor,shd
+APAC,SINGAPORE,MM,eor,eor
+APAC,SINGAPORE,MM,financial_services,no_primary_product_attributed
+APAC,SINGAPORE,MM,hris_people_software,dhr
+APAC,SINGAPORE,MM,hris_people_software,eng
+APAC,SINGAPORE,MM,incubation,peo
+APAC,SINGAPORE,MM,infrastructure_platform,no_primary_product_attributed
+APAC,SINGAPORE,MM,mobility,mob
+APAC,SINGAPORE,MM,no_business_unit_attributed,no_primary_product_attributed
+APAC,SINGAPORE,MM,payroll,gp
+APAC,SINGAPORE,MM,payroll,usp
+APAC,SINGAPORE,SMB,contractor,ic
+APAC,SINGAPORE,SMB,contractor,shd
+APAC,SINGAPORE,SMB,eor,eor
+APAC,SINGAPORE,SMB,financial_services,no_primary_product_attributed
+APAC,SINGAPORE,SMB,hris_people_software,dhr
+APAC,SINGAPORE,SMB,hris_people_software,eng
+APAC,SINGAPORE,SMB,incubation,peo
+APAC,SINGAPORE,SMB,infrastructure_platform,no_primary_product_attributed
+APAC,SINGAPORE,SMB,mobility,mob
+APAC,SINGAPORE,SMB,no_business_unit_attributed,no_primary_product_attributed
+APAC,SINGAPORE,SMB,payroll,gp
+APAC,SINGAPORE,SMB,payroll,usp
+APAC,SINGAPORE,no_segment_attributed,contractor,ic
+APAC,SINGAPORE,no_segment_attributed,contractor,shd
+APAC,SINGAPORE,no_segment_attributed,eor,eor
+APAC,SINGAPORE,no_segment_attributed,financial_services,no_primary_product_attributed
+APAC,SINGAPORE,no_segment_attributed,hris_people_software,dhr
+APAC,SINGAPORE,no_segment_attributed,hris_people_software,eng
+APAC,SINGAPORE,no_segment_attributed,incubation,peo
+APAC,SINGAPORE,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+APAC,SINGAPORE,no_segment_attributed,mobility,mob
+APAC,SINGAPORE,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+APAC,SINGAPORE,no_segment_attributed,payroll,gp
+APAC,SINGAPORE,no_segment_attributed,payroll,usp
+APAC,no_sub_region_attributed,ENT,contractor,ic
+APAC,no_sub_region_attributed,ENT,contractor,shd
+APAC,no_sub_region_attributed,ENT,eor,eor
+APAC,no_sub_region_attributed,ENT,financial_services,no_primary_product_attributed
+APAC,no_sub_region_attributed,ENT,hris_people_software,dhr
+APAC,no_sub_region_attributed,ENT,hris_people_software,eng
+APAC,no_sub_region_attributed,ENT,incubation,peo
+APAC,no_sub_region_attributed,ENT,infrastructure_platform,no_primary_product_attributed
+APAC,no_sub_region_attributed,ENT,mobility,mob
+APAC,no_sub_region_attributed,ENT,no_business_unit_attributed,no_primary_product_attributed
+APAC,no_sub_region_attributed,ENT,payroll,gp
+APAC,no_sub_region_attributed,ENT,payroll,usp
+APAC,no_sub_region_attributed,MM,contractor,ic
+APAC,no_sub_region_attributed,MM,contractor,shd
+APAC,no_sub_region_attributed,MM,eor,eor
+APAC,no_sub_region_attributed,MM,financial_services,no_primary_product_attributed
+APAC,no_sub_region_attributed,MM,hris_people_software,dhr
+APAC,no_sub_region_attributed,MM,hris_people_software,eng
+APAC,no_sub_region_attributed,MM,incubation,peo
+APAC,no_sub_region_attributed,MM,infrastructure_platform,no_primary_product_attributed
+APAC,no_sub_region_attributed,MM,mobility,mob
+APAC,no_sub_region_attributed,MM,no_business_unit_attributed,no_primary_product_attributed
+APAC,no_sub_region_attributed,MM,payroll,gp
+APAC,no_sub_region_attributed,MM,payroll,usp
+APAC,no_sub_region_attributed,SMB,contractor,ic
+APAC,no_sub_region_attributed,SMB,contractor,shd
+APAC,no_sub_region_attributed,SMB,eor,eor
+APAC,no_sub_region_attributed,SMB,financial_services,no_primary_product_attributed
+APAC,no_sub_region_attributed,SMB,hris_people_software,dhr
+APAC,no_sub_region_attributed,SMB,hris_people_software,eng
+APAC,no_sub_region_attributed,SMB,incubation,peo
+APAC,no_sub_region_attributed,SMB,infrastructure_platform,no_primary_product_attributed
+APAC,no_sub_region_attributed,SMB,mobility,mob
+APAC,no_sub_region_attributed,SMB,no_business_unit_attributed,no_primary_product_attributed
+APAC,no_sub_region_attributed,SMB,payroll,gp
+APAC,no_sub_region_attributed,SMB,payroll,usp
+APAC,no_sub_region_attributed,no_segment_attributed,contractor,ic
+APAC,no_sub_region_attributed,no_segment_attributed,contractor,shd
+APAC,no_sub_region_attributed,no_segment_attributed,eor,eor
+APAC,no_sub_region_attributed,no_segment_attributed,financial_services,no_primary_product_attributed
+APAC,no_sub_region_attributed,no_segment_attributed,hris_people_software,dhr
+APAC,no_sub_region_attributed,no_segment_attributed,hris_people_software,eng
+APAC,no_sub_region_attributed,no_segment_attributed,incubation,peo
+APAC,no_sub_region_attributed,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+APAC,no_sub_region_attributed,no_segment_attributed,mobility,mob
+APAC,no_sub_region_attributed,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+APAC,no_sub_region_attributed,no_segment_attributed,payroll,gp
+APAC,no_sub_region_attributed,no_segment_attributed,payroll,usp
+BRAZIL,BRAZIL,ENT,contractor,ic
+BRAZIL,BRAZIL,ENT,contractor,shd
+BRAZIL,BRAZIL,ENT,eor,eor
+BRAZIL,BRAZIL,ENT,financial_services,no_primary_product_attributed
+BRAZIL,BRAZIL,ENT,hris_people_software,dhr
+BRAZIL,BRAZIL,ENT,hris_people_software,eng
+BRAZIL,BRAZIL,ENT,incubation,peo
+BRAZIL,BRAZIL,ENT,infrastructure_platform,no_primary_product_attributed
+BRAZIL,BRAZIL,ENT,mobility,mob
+BRAZIL,BRAZIL,ENT,no_business_unit_attributed,no_primary_product_attributed
+BRAZIL,BRAZIL,ENT,payroll,gp
+BRAZIL,BRAZIL,ENT,payroll,usp
+BRAZIL,BRAZIL,MM,contractor,ic
+BRAZIL,BRAZIL,MM,contractor,shd
+BRAZIL,BRAZIL,MM,eor,eor
+BRAZIL,BRAZIL,MM,financial_services,no_primary_product_attributed
+BRAZIL,BRAZIL,MM,hris_people_software,dhr
+BRAZIL,BRAZIL,MM,hris_people_software,eng
+BRAZIL,BRAZIL,MM,incubation,peo
+BRAZIL,BRAZIL,MM,infrastructure_platform,no_primary_product_attributed
+BRAZIL,BRAZIL,MM,mobility,mob
+BRAZIL,BRAZIL,MM,no_business_unit_attributed,no_primary_product_attributed
+BRAZIL,BRAZIL,MM,payroll,gp
+BRAZIL,BRAZIL,MM,payroll,usp
+BRAZIL,BRAZIL,SMB,contractor,ic
+BRAZIL,BRAZIL,SMB,contractor,shd
+BRAZIL,BRAZIL,SMB,eor,eor
+BRAZIL,BRAZIL,SMB,financial_services,no_primary_product_attributed
+BRAZIL,BRAZIL,SMB,hris_people_software,dhr
+BRAZIL,BRAZIL,SMB,hris_people_software,eng
+BRAZIL,BRAZIL,SMB,incubation,peo
+BRAZIL,BRAZIL,SMB,infrastructure_platform,no_primary_product_attributed
+BRAZIL,BRAZIL,SMB,mobility,mob
+BRAZIL,BRAZIL,SMB,no_business_unit_attributed,no_primary_product_attributed
+BRAZIL,BRAZIL,SMB,payroll,gp
+BRAZIL,BRAZIL,SMB,payroll,usp
+BRAZIL,BRAZIL,no_segment_attributed,contractor,ic
+BRAZIL,BRAZIL,no_segment_attributed,contractor,shd
+BRAZIL,BRAZIL,no_segment_attributed,eor,eor
+BRAZIL,BRAZIL,no_segment_attributed,financial_services,no_primary_product_attributed
+BRAZIL,BRAZIL,no_segment_attributed,hris_people_software,dhr
+BRAZIL,BRAZIL,no_segment_attributed,hris_people_software,eng
+BRAZIL,BRAZIL,no_segment_attributed,incubation,peo
+BRAZIL,BRAZIL,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+BRAZIL,BRAZIL,no_segment_attributed,mobility,mob
+BRAZIL,BRAZIL,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+BRAZIL,BRAZIL,no_segment_attributed,payroll,gp
+BRAZIL,BRAZIL,no_segment_attributed,payroll,usp
+BRAZIL,no_sub_region_attributed,ENT,contractor,ic
+BRAZIL,no_sub_region_attributed,ENT,contractor,shd
+BRAZIL,no_sub_region_attributed,ENT,eor,eor
+BRAZIL,no_sub_region_attributed,ENT,financial_services,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,ENT,hris_people_software,dhr
+BRAZIL,no_sub_region_attributed,ENT,hris_people_software,eng
+BRAZIL,no_sub_region_attributed,ENT,incubation,peo
+BRAZIL,no_sub_region_attributed,ENT,infrastructure_platform,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,ENT,mobility,mob
+BRAZIL,no_sub_region_attributed,ENT,no_business_unit_attributed,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,ENT,payroll,gp
+BRAZIL,no_sub_region_attributed,ENT,payroll,usp
+BRAZIL,no_sub_region_attributed,MM,contractor,ic
+BRAZIL,no_sub_region_attributed,MM,contractor,shd
+BRAZIL,no_sub_region_attributed,MM,eor,eor
+BRAZIL,no_sub_region_attributed,MM,financial_services,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,MM,hris_people_software,dhr
+BRAZIL,no_sub_region_attributed,MM,hris_people_software,eng
+BRAZIL,no_sub_region_attributed,MM,incubation,peo
+BRAZIL,no_sub_region_attributed,MM,infrastructure_platform,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,MM,mobility,mob
+BRAZIL,no_sub_region_attributed,MM,no_business_unit_attributed,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,MM,payroll,gp
+BRAZIL,no_sub_region_attributed,MM,payroll,usp
+BRAZIL,no_sub_region_attributed,SMB,contractor,ic
+BRAZIL,no_sub_region_attributed,SMB,contractor,shd
+BRAZIL,no_sub_region_attributed,SMB,eor,eor
+BRAZIL,no_sub_region_attributed,SMB,financial_services,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,SMB,hris_people_software,dhr
+BRAZIL,no_sub_region_attributed,SMB,hris_people_software,eng
+BRAZIL,no_sub_region_attributed,SMB,incubation,peo
+BRAZIL,no_sub_region_attributed,SMB,infrastructure_platform,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,SMB,mobility,mob
+BRAZIL,no_sub_region_attributed,SMB,no_business_unit_attributed,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,SMB,payroll,gp
+BRAZIL,no_sub_region_attributed,SMB,payroll,usp
+BRAZIL,no_sub_region_attributed,no_segment_attributed,contractor,ic
+BRAZIL,no_sub_region_attributed,no_segment_attributed,contractor,shd
+BRAZIL,no_sub_region_attributed,no_segment_attributed,eor,eor
+BRAZIL,no_sub_region_attributed,no_segment_attributed,financial_services,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,no_segment_attributed,hris_people_software,dhr
+BRAZIL,no_sub_region_attributed,no_segment_attributed,hris_people_software,eng
+BRAZIL,no_sub_region_attributed,no_segment_attributed,incubation,peo
+BRAZIL,no_sub_region_attributed,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,no_segment_attributed,mobility,mob
+BRAZIL,no_sub_region_attributed,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+BRAZIL,no_sub_region_attributed,no_segment_attributed,payroll,gp
+BRAZIL,no_sub_region_attributed,no_segment_attributed,payroll,usp
+EMEA,BENELUX,ENT,contractor,ic
+EMEA,BENELUX,ENT,contractor,shd
+EMEA,BENELUX,ENT,eor,eor
+EMEA,BENELUX,ENT,financial_services,no_primary_product_attributed
+EMEA,BENELUX,ENT,hris_people_software,dhr
+EMEA,BENELUX,ENT,hris_people_software,eng
+EMEA,BENELUX,ENT,incubation,peo
+EMEA,BENELUX,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,BENELUX,ENT,mobility,mob
+EMEA,BENELUX,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,BENELUX,ENT,payroll,gp
+EMEA,BENELUX,ENT,payroll,usp
+EMEA,BENELUX,MM,contractor,ic
+EMEA,BENELUX,MM,contractor,shd
+EMEA,BENELUX,MM,eor,eor
+EMEA,BENELUX,MM,financial_services,no_primary_product_attributed
+EMEA,BENELUX,MM,hris_people_software,dhr
+EMEA,BENELUX,MM,hris_people_software,eng
+EMEA,BENELUX,MM,incubation,peo
+EMEA,BENELUX,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,BENELUX,MM,mobility,mob
+EMEA,BENELUX,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,BENELUX,MM,payroll,gp
+EMEA,BENELUX,MM,payroll,usp
+EMEA,BENELUX,SMB,contractor,ic
+EMEA,BENELUX,SMB,contractor,shd
+EMEA,BENELUX,SMB,eor,eor
+EMEA,BENELUX,SMB,financial_services,no_primary_product_attributed
+EMEA,BENELUX,SMB,hris_people_software,dhr
+EMEA,BENELUX,SMB,hris_people_software,eng
+EMEA,BENELUX,SMB,incubation,peo
+EMEA,BENELUX,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,BENELUX,SMB,mobility,mob
+EMEA,BENELUX,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,BENELUX,SMB,payroll,gp
+EMEA,BENELUX,SMB,payroll,usp
+EMEA,BENELUX,no_segment_attributed,contractor,ic
+EMEA,BENELUX,no_segment_attributed,contractor,shd
+EMEA,BENELUX,no_segment_attributed,eor,eor
+EMEA,BENELUX,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,BENELUX,no_segment_attributed,hris_people_software,dhr
+EMEA,BENELUX,no_segment_attributed,hris_people_software,eng
+EMEA,BENELUX,no_segment_attributed,incubation,peo
+EMEA,BENELUX,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,BENELUX,no_segment_attributed,mobility,mob
+EMEA,BENELUX,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,BENELUX,no_segment_attributed,payroll,gp
+EMEA,BENELUX,no_segment_attributed,payroll,usp
+EMEA,CEE & BALTICS,ENT,contractor,ic
+EMEA,CEE & BALTICS,ENT,contractor,shd
+EMEA,CEE & BALTICS,ENT,eor,eor
+EMEA,CEE & BALTICS,ENT,financial_services,no_primary_product_attributed
+EMEA,CEE & BALTICS,ENT,hris_people_software,dhr
+EMEA,CEE & BALTICS,ENT,hris_people_software,eng
+EMEA,CEE & BALTICS,ENT,incubation,peo
+EMEA,CEE & BALTICS,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,CEE & BALTICS,ENT,mobility,mob
+EMEA,CEE & BALTICS,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,CEE & BALTICS,ENT,payroll,gp
+EMEA,CEE & BALTICS,ENT,payroll,usp
+EMEA,CEE & BALTICS,MM,contractor,ic
+EMEA,CEE & BALTICS,MM,contractor,shd
+EMEA,CEE & BALTICS,MM,eor,eor
+EMEA,CEE & BALTICS,MM,financial_services,no_primary_product_attributed
+EMEA,CEE & BALTICS,MM,hris_people_software,dhr
+EMEA,CEE & BALTICS,MM,hris_people_software,eng
+EMEA,CEE & BALTICS,MM,incubation,peo
+EMEA,CEE & BALTICS,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,CEE & BALTICS,MM,mobility,mob
+EMEA,CEE & BALTICS,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,CEE & BALTICS,MM,payroll,gp
+EMEA,CEE & BALTICS,MM,payroll,usp
+EMEA,CEE & BALTICS,SMB,contractor,ic
+EMEA,CEE & BALTICS,SMB,contractor,shd
+EMEA,CEE & BALTICS,SMB,eor,eor
+EMEA,CEE & BALTICS,SMB,financial_services,no_primary_product_attributed
+EMEA,CEE & BALTICS,SMB,hris_people_software,dhr
+EMEA,CEE & BALTICS,SMB,hris_people_software,eng
+EMEA,CEE & BALTICS,SMB,incubation,peo
+EMEA,CEE & BALTICS,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,CEE & BALTICS,SMB,mobility,mob
+EMEA,CEE & BALTICS,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,CEE & BALTICS,SMB,payroll,gp
+EMEA,CEE & BALTICS,SMB,payroll,usp
+EMEA,CEE & BALTICS,no_segment_attributed,contractor,ic
+EMEA,CEE & BALTICS,no_segment_attributed,contractor,shd
+EMEA,CEE & BALTICS,no_segment_attributed,eor,eor
+EMEA,CEE & BALTICS,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,CEE & BALTICS,no_segment_attributed,hris_people_software,dhr
+EMEA,CEE & BALTICS,no_segment_attributed,hris_people_software,eng
+EMEA,CEE & BALTICS,no_segment_attributed,incubation,peo
+EMEA,CEE & BALTICS,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,CEE & BALTICS,no_segment_attributed,mobility,mob
+EMEA,CEE & BALTICS,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,CEE & BALTICS,no_segment_attributed,payroll,gp
+EMEA,CEE & BALTICS,no_segment_attributed,payroll,usp
+EMEA,DACH,ENT,contractor,ic
+EMEA,DACH,ENT,contractor,shd
+EMEA,DACH,ENT,eor,eor
+EMEA,DACH,ENT,financial_services,no_primary_product_attributed
+EMEA,DACH,ENT,hris_people_software,dhr
+EMEA,DACH,ENT,hris_people_software,eng
+EMEA,DACH,ENT,incubation,peo
+EMEA,DACH,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,DACH,ENT,mobility,mob
+EMEA,DACH,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,DACH,ENT,payroll,gp
+EMEA,DACH,ENT,payroll,usp
+EMEA,DACH,MM,contractor,ic
+EMEA,DACH,MM,contractor,shd
+EMEA,DACH,MM,eor,eor
+EMEA,DACH,MM,financial_services,no_primary_product_attributed
+EMEA,DACH,MM,hris_people_software,dhr
+EMEA,DACH,MM,hris_people_software,eng
+EMEA,DACH,MM,incubation,peo
+EMEA,DACH,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,DACH,MM,mobility,mob
+EMEA,DACH,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,DACH,MM,payroll,gp
+EMEA,DACH,MM,payroll,usp
+EMEA,DACH,SMB,contractor,ic
+EMEA,DACH,SMB,contractor,shd
+EMEA,DACH,SMB,eor,eor
+EMEA,DACH,SMB,financial_services,no_primary_product_attributed
+EMEA,DACH,SMB,hris_people_software,dhr
+EMEA,DACH,SMB,hris_people_software,eng
+EMEA,DACH,SMB,incubation,peo
+EMEA,DACH,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,DACH,SMB,mobility,mob
+EMEA,DACH,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,DACH,SMB,payroll,gp
+EMEA,DACH,SMB,payroll,usp
+EMEA,DACH,no_segment_attributed,contractor,ic
+EMEA,DACH,no_segment_attributed,contractor,shd
+EMEA,DACH,no_segment_attributed,eor,eor
+EMEA,DACH,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,DACH,no_segment_attributed,hris_people_software,dhr
+EMEA,DACH,no_segment_attributed,hris_people_software,eng
+EMEA,DACH,no_segment_attributed,incubation,peo
+EMEA,DACH,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,DACH,no_segment_attributed,mobility,mob
+EMEA,DACH,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,DACH,no_segment_attributed,payroll,gp
+EMEA,DACH,no_segment_attributed,payroll,usp
+EMEA,FRANCE,ENT,contractor,ic
+EMEA,FRANCE,ENT,contractor,shd
+EMEA,FRANCE,ENT,eor,eor
+EMEA,FRANCE,ENT,financial_services,no_primary_product_attributed
+EMEA,FRANCE,ENT,hris_people_software,dhr
+EMEA,FRANCE,ENT,hris_people_software,eng
+EMEA,FRANCE,ENT,incubation,peo
+EMEA,FRANCE,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,FRANCE,ENT,mobility,mob
+EMEA,FRANCE,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,FRANCE,ENT,payroll,gp
+EMEA,FRANCE,ENT,payroll,usp
+EMEA,FRANCE,MM,contractor,ic
+EMEA,FRANCE,MM,contractor,shd
+EMEA,FRANCE,MM,eor,eor
+EMEA,FRANCE,MM,financial_services,no_primary_product_attributed
+EMEA,FRANCE,MM,hris_people_software,dhr
+EMEA,FRANCE,MM,hris_people_software,eng
+EMEA,FRANCE,MM,incubation,peo
+EMEA,FRANCE,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,FRANCE,MM,mobility,mob
+EMEA,FRANCE,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,FRANCE,MM,payroll,gp
+EMEA,FRANCE,MM,payroll,usp
+EMEA,FRANCE,SMB,contractor,ic
+EMEA,FRANCE,SMB,contractor,shd
+EMEA,FRANCE,SMB,eor,eor
+EMEA,FRANCE,SMB,financial_services,no_primary_product_attributed
+EMEA,FRANCE,SMB,hris_people_software,dhr
+EMEA,FRANCE,SMB,hris_people_software,eng
+EMEA,FRANCE,SMB,incubation,peo
+EMEA,FRANCE,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,FRANCE,SMB,mobility,mob
+EMEA,FRANCE,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,FRANCE,SMB,payroll,gp
+EMEA,FRANCE,SMB,payroll,usp
+EMEA,FRANCE,no_segment_attributed,contractor,ic
+EMEA,FRANCE,no_segment_attributed,contractor,shd
+EMEA,FRANCE,no_segment_attributed,eor,eor
+EMEA,FRANCE,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,FRANCE,no_segment_attributed,hris_people_software,dhr
+EMEA,FRANCE,no_segment_attributed,hris_people_software,eng
+EMEA,FRANCE,no_segment_attributed,incubation,peo
+EMEA,FRANCE,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,FRANCE,no_segment_attributed,mobility,mob
+EMEA,FRANCE,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,FRANCE,no_segment_attributed,payroll,gp
+EMEA,FRANCE,no_segment_attributed,payroll,usp
+EMEA,ISRAEL,ENT,contractor,ic
+EMEA,ISRAEL,ENT,contractor,shd
+EMEA,ISRAEL,ENT,eor,eor
+EMEA,ISRAEL,ENT,financial_services,no_primary_product_attributed
+EMEA,ISRAEL,ENT,hris_people_software,dhr
+EMEA,ISRAEL,ENT,hris_people_software,eng
+EMEA,ISRAEL,ENT,incubation,peo
+EMEA,ISRAEL,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,ISRAEL,ENT,mobility,mob
+EMEA,ISRAEL,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,ISRAEL,ENT,payroll,gp
+EMEA,ISRAEL,ENT,payroll,usp
+EMEA,ISRAEL,MM,contractor,ic
+EMEA,ISRAEL,MM,contractor,shd
+EMEA,ISRAEL,MM,eor,eor
+EMEA,ISRAEL,MM,financial_services,no_primary_product_attributed
+EMEA,ISRAEL,MM,hris_people_software,dhr
+EMEA,ISRAEL,MM,hris_people_software,eng
+EMEA,ISRAEL,MM,incubation,peo
+EMEA,ISRAEL,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,ISRAEL,MM,mobility,mob
+EMEA,ISRAEL,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,ISRAEL,MM,payroll,gp
+EMEA,ISRAEL,MM,payroll,usp
+EMEA,ISRAEL,SMB,contractor,ic
+EMEA,ISRAEL,SMB,contractor,shd
+EMEA,ISRAEL,SMB,eor,eor
+EMEA,ISRAEL,SMB,financial_services,no_primary_product_attributed
+EMEA,ISRAEL,SMB,hris_people_software,dhr
+EMEA,ISRAEL,SMB,hris_people_software,eng
+EMEA,ISRAEL,SMB,incubation,peo
+EMEA,ISRAEL,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,ISRAEL,SMB,mobility,mob
+EMEA,ISRAEL,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,ISRAEL,SMB,payroll,gp
+EMEA,ISRAEL,SMB,payroll,usp
+EMEA,ISRAEL,no_segment_attributed,contractor,ic
+EMEA,ISRAEL,no_segment_attributed,contractor,shd
+EMEA,ISRAEL,no_segment_attributed,eor,eor
+EMEA,ISRAEL,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,ISRAEL,no_segment_attributed,hris_people_software,dhr
+EMEA,ISRAEL,no_segment_attributed,hris_people_software,eng
+EMEA,ISRAEL,no_segment_attributed,incubation,peo
+EMEA,ISRAEL,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,ISRAEL,no_segment_attributed,mobility,mob
+EMEA,ISRAEL,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,ISRAEL,no_segment_attributed,payroll,gp
+EMEA,ISRAEL,no_segment_attributed,payroll,usp
+EMEA,MENA,ENT,contractor,ic
+EMEA,MENA,ENT,contractor,shd
+EMEA,MENA,ENT,eor,eor
+EMEA,MENA,ENT,financial_services,no_primary_product_attributed
+EMEA,MENA,ENT,hris_people_software,dhr
+EMEA,MENA,ENT,hris_people_software,eng
+EMEA,MENA,ENT,incubation,peo
+EMEA,MENA,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,MENA,ENT,mobility,mob
+EMEA,MENA,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,MENA,ENT,payroll,gp
+EMEA,MENA,ENT,payroll,usp
+EMEA,MENA,MM,contractor,ic
+EMEA,MENA,MM,contractor,shd
+EMEA,MENA,MM,eor,eor
+EMEA,MENA,MM,financial_services,no_primary_product_attributed
+EMEA,MENA,MM,hris_people_software,dhr
+EMEA,MENA,MM,hris_people_software,eng
+EMEA,MENA,MM,incubation,peo
+EMEA,MENA,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,MENA,MM,mobility,mob
+EMEA,MENA,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,MENA,MM,payroll,gp
+EMEA,MENA,MM,payroll,usp
+EMEA,MENA,SMB,contractor,ic
+EMEA,MENA,SMB,contractor,shd
+EMEA,MENA,SMB,eor,eor
+EMEA,MENA,SMB,financial_services,no_primary_product_attributed
+EMEA,MENA,SMB,hris_people_software,dhr
+EMEA,MENA,SMB,hris_people_software,eng
+EMEA,MENA,SMB,incubation,peo
+EMEA,MENA,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,MENA,SMB,mobility,mob
+EMEA,MENA,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,MENA,SMB,payroll,gp
+EMEA,MENA,SMB,payroll,usp
+EMEA,MENA,no_segment_attributed,contractor,ic
+EMEA,MENA,no_segment_attributed,contractor,shd
+EMEA,MENA,no_segment_attributed,eor,eor
+EMEA,MENA,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,MENA,no_segment_attributed,hris_people_software,dhr
+EMEA,MENA,no_segment_attributed,hris_people_software,eng
+EMEA,MENA,no_segment_attributed,incubation,peo
+EMEA,MENA,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,MENA,no_segment_attributed,mobility,mob
+EMEA,MENA,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,MENA,no_segment_attributed,payroll,gp
+EMEA,MENA,no_segment_attributed,payroll,usp
+EMEA,NORDICS,ENT,contractor,ic
+EMEA,NORDICS,ENT,contractor,shd
+EMEA,NORDICS,ENT,eor,eor
+EMEA,NORDICS,ENT,financial_services,no_primary_product_attributed
+EMEA,NORDICS,ENT,hris_people_software,dhr
+EMEA,NORDICS,ENT,hris_people_software,eng
+EMEA,NORDICS,ENT,incubation,peo
+EMEA,NORDICS,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,NORDICS,ENT,mobility,mob
+EMEA,NORDICS,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,NORDICS,ENT,payroll,gp
+EMEA,NORDICS,ENT,payroll,usp
+EMEA,NORDICS,MM,contractor,ic
+EMEA,NORDICS,MM,contractor,shd
+EMEA,NORDICS,MM,eor,eor
+EMEA,NORDICS,MM,financial_services,no_primary_product_attributed
+EMEA,NORDICS,MM,hris_people_software,dhr
+EMEA,NORDICS,MM,hris_people_software,eng
+EMEA,NORDICS,MM,incubation,peo
+EMEA,NORDICS,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,NORDICS,MM,mobility,mob
+EMEA,NORDICS,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,NORDICS,MM,payroll,gp
+EMEA,NORDICS,MM,payroll,usp
+EMEA,NORDICS,SMB,contractor,ic
+EMEA,NORDICS,SMB,contractor,shd
+EMEA,NORDICS,SMB,eor,eor
+EMEA,NORDICS,SMB,financial_services,no_primary_product_attributed
+EMEA,NORDICS,SMB,hris_people_software,dhr
+EMEA,NORDICS,SMB,hris_people_software,eng
+EMEA,NORDICS,SMB,incubation,peo
+EMEA,NORDICS,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,NORDICS,SMB,mobility,mob
+EMEA,NORDICS,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,NORDICS,SMB,payroll,gp
+EMEA,NORDICS,SMB,payroll,usp
+EMEA,NORDICS,no_segment_attributed,contractor,ic
+EMEA,NORDICS,no_segment_attributed,contractor,shd
+EMEA,NORDICS,no_segment_attributed,eor,eor
+EMEA,NORDICS,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,NORDICS,no_segment_attributed,hris_people_software,dhr
+EMEA,NORDICS,no_segment_attributed,hris_people_software,eng
+EMEA,NORDICS,no_segment_attributed,incubation,peo
+EMEA,NORDICS,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,NORDICS,no_segment_attributed,mobility,mob
+EMEA,NORDICS,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,NORDICS,no_segment_attributed,payroll,gp
+EMEA,NORDICS,no_segment_attributed,payroll,usp
+EMEA,ROEMEA,ENT,contractor,ic
+EMEA,ROEMEA,ENT,contractor,shd
+EMEA,ROEMEA,ENT,eor,eor
+EMEA,ROEMEA,ENT,financial_services,no_primary_product_attributed
+EMEA,ROEMEA,ENT,hris_people_software,dhr
+EMEA,ROEMEA,ENT,hris_people_software,eng
+EMEA,ROEMEA,ENT,incubation,peo
+EMEA,ROEMEA,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,ROEMEA,ENT,mobility,mob
+EMEA,ROEMEA,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,ROEMEA,ENT,payroll,gp
+EMEA,ROEMEA,ENT,payroll,usp
+EMEA,ROEMEA,MM,contractor,ic
+EMEA,ROEMEA,MM,contractor,shd
+EMEA,ROEMEA,MM,eor,eor
+EMEA,ROEMEA,MM,financial_services,no_primary_product_attributed
+EMEA,ROEMEA,MM,hris_people_software,dhr
+EMEA,ROEMEA,MM,hris_people_software,eng
+EMEA,ROEMEA,MM,incubation,peo
+EMEA,ROEMEA,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,ROEMEA,MM,mobility,mob
+EMEA,ROEMEA,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,ROEMEA,MM,payroll,gp
+EMEA,ROEMEA,MM,payroll,usp
+EMEA,ROEMEA,SMB,contractor,ic
+EMEA,ROEMEA,SMB,contractor,shd
+EMEA,ROEMEA,SMB,eor,eor
+EMEA,ROEMEA,SMB,financial_services,no_primary_product_attributed
+EMEA,ROEMEA,SMB,hris_people_software,dhr
+EMEA,ROEMEA,SMB,hris_people_software,eng
+EMEA,ROEMEA,SMB,incubation,peo
+EMEA,ROEMEA,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,ROEMEA,SMB,mobility,mob
+EMEA,ROEMEA,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,ROEMEA,SMB,payroll,gp
+EMEA,ROEMEA,SMB,payroll,usp
+EMEA,ROEMEA,no_segment_attributed,contractor,ic
+EMEA,ROEMEA,no_segment_attributed,contractor,shd
+EMEA,ROEMEA,no_segment_attributed,eor,eor
+EMEA,ROEMEA,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,ROEMEA,no_segment_attributed,hris_people_software,dhr
+EMEA,ROEMEA,no_segment_attributed,hris_people_software,eng
+EMEA,ROEMEA,no_segment_attributed,incubation,peo
+EMEA,ROEMEA,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,ROEMEA,no_segment_attributed,mobility,mob
+EMEA,ROEMEA,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,ROEMEA,no_segment_attributed,payroll,gp
+EMEA,ROEMEA,no_segment_attributed,payroll,usp
+EMEA,SOUTH EUROPE,ENT,contractor,ic
+EMEA,SOUTH EUROPE,ENT,contractor,shd
+EMEA,SOUTH EUROPE,ENT,eor,eor
+EMEA,SOUTH EUROPE,ENT,financial_services,no_primary_product_attributed
+EMEA,SOUTH EUROPE,ENT,hris_people_software,dhr
+EMEA,SOUTH EUROPE,ENT,hris_people_software,eng
+EMEA,SOUTH EUROPE,ENT,incubation,peo
+EMEA,SOUTH EUROPE,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,SOUTH EUROPE,ENT,mobility,mob
+EMEA,SOUTH EUROPE,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,SOUTH EUROPE,ENT,payroll,gp
+EMEA,SOUTH EUROPE,ENT,payroll,usp
+EMEA,SOUTH EUROPE,MM,contractor,ic
+EMEA,SOUTH EUROPE,MM,contractor,shd
+EMEA,SOUTH EUROPE,MM,eor,eor
+EMEA,SOUTH EUROPE,MM,financial_services,no_primary_product_attributed
+EMEA,SOUTH EUROPE,MM,hris_people_software,dhr
+EMEA,SOUTH EUROPE,MM,hris_people_software,eng
+EMEA,SOUTH EUROPE,MM,incubation,peo
+EMEA,SOUTH EUROPE,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,SOUTH EUROPE,MM,mobility,mob
+EMEA,SOUTH EUROPE,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,SOUTH EUROPE,MM,payroll,gp
+EMEA,SOUTH EUROPE,MM,payroll,usp
+EMEA,SOUTH EUROPE,SMB,contractor,ic
+EMEA,SOUTH EUROPE,SMB,contractor,shd
+EMEA,SOUTH EUROPE,SMB,eor,eor
+EMEA,SOUTH EUROPE,SMB,financial_services,no_primary_product_attributed
+EMEA,SOUTH EUROPE,SMB,hris_people_software,dhr
+EMEA,SOUTH EUROPE,SMB,hris_people_software,eng
+EMEA,SOUTH EUROPE,SMB,incubation,peo
+EMEA,SOUTH EUROPE,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,SOUTH EUROPE,SMB,mobility,mob
+EMEA,SOUTH EUROPE,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,SOUTH EUROPE,SMB,payroll,gp
+EMEA,SOUTH EUROPE,SMB,payroll,usp
+EMEA,SOUTH EUROPE,no_segment_attributed,contractor,ic
+EMEA,SOUTH EUROPE,no_segment_attributed,contractor,shd
+EMEA,SOUTH EUROPE,no_segment_attributed,eor,eor
+EMEA,SOUTH EUROPE,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,SOUTH EUROPE,no_segment_attributed,hris_people_software,dhr
+EMEA,SOUTH EUROPE,no_segment_attributed,hris_people_software,eng
+EMEA,SOUTH EUROPE,no_segment_attributed,incubation,peo
+EMEA,SOUTH EUROPE,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,SOUTH EUROPE,no_segment_attributed,mobility,mob
+EMEA,SOUTH EUROPE,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,SOUTH EUROPE,no_segment_attributed,payroll,gp
+EMEA,SOUTH EUROPE,no_segment_attributed,payroll,usp
+EMEA,UKI,ENT,contractor,ic
+EMEA,UKI,ENT,contractor,shd
+EMEA,UKI,ENT,eor,eor
+EMEA,UKI,ENT,financial_services,no_primary_product_attributed
+EMEA,UKI,ENT,hris_people_software,dhr
+EMEA,UKI,ENT,hris_people_software,eng
+EMEA,UKI,ENT,incubation,peo
+EMEA,UKI,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,UKI,ENT,mobility,mob
+EMEA,UKI,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,UKI,ENT,payroll,gp
+EMEA,UKI,ENT,payroll,usp
+EMEA,UKI,MM,contractor,ic
+EMEA,UKI,MM,contractor,shd
+EMEA,UKI,MM,eor,eor
+EMEA,UKI,MM,financial_services,no_primary_product_attributed
+EMEA,UKI,MM,hris_people_software,dhr
+EMEA,UKI,MM,hris_people_software,eng
+EMEA,UKI,MM,incubation,peo
+EMEA,UKI,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,UKI,MM,mobility,mob
+EMEA,UKI,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,UKI,MM,payroll,gp
+EMEA,UKI,MM,payroll,usp
+EMEA,UKI,SMB,contractor,ic
+EMEA,UKI,SMB,contractor,shd
+EMEA,UKI,SMB,eor,eor
+EMEA,UKI,SMB,financial_services,no_primary_product_attributed
+EMEA,UKI,SMB,hris_people_software,dhr
+EMEA,UKI,SMB,hris_people_software,eng
+EMEA,UKI,SMB,incubation,peo
+EMEA,UKI,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,UKI,SMB,mobility,mob
+EMEA,UKI,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,UKI,SMB,payroll,gp
+EMEA,UKI,SMB,payroll,usp
+EMEA,UKI,no_segment_attributed,contractor,ic
+EMEA,UKI,no_segment_attributed,contractor,shd
+EMEA,UKI,no_segment_attributed,eor,eor
+EMEA,UKI,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,UKI,no_segment_attributed,hris_people_software,dhr
+EMEA,UKI,no_segment_attributed,hris_people_software,eng
+EMEA,UKI,no_segment_attributed,incubation,peo
+EMEA,UKI,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,UKI,no_segment_attributed,mobility,mob
+EMEA,UKI,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,UKI,no_segment_attributed,payroll,gp
+EMEA,UKI,no_segment_attributed,payroll,usp
+EMEA,no_sub_region_attributed,ENT,contractor,ic
+EMEA,no_sub_region_attributed,ENT,contractor,shd
+EMEA,no_sub_region_attributed,ENT,eor,eor
+EMEA,no_sub_region_attributed,ENT,financial_services,no_primary_product_attributed
+EMEA,no_sub_region_attributed,ENT,hris_people_software,dhr
+EMEA,no_sub_region_attributed,ENT,hris_people_software,eng
+EMEA,no_sub_region_attributed,ENT,incubation,peo
+EMEA,no_sub_region_attributed,ENT,infrastructure_platform,no_primary_product_attributed
+EMEA,no_sub_region_attributed,ENT,mobility,mob
+EMEA,no_sub_region_attributed,ENT,no_business_unit_attributed,no_primary_product_attributed
+EMEA,no_sub_region_attributed,ENT,payroll,gp
+EMEA,no_sub_region_attributed,ENT,payroll,usp
+EMEA,no_sub_region_attributed,MM,contractor,ic
+EMEA,no_sub_region_attributed,MM,contractor,shd
+EMEA,no_sub_region_attributed,MM,eor,eor
+EMEA,no_sub_region_attributed,MM,financial_services,no_primary_product_attributed
+EMEA,no_sub_region_attributed,MM,hris_people_software,dhr
+EMEA,no_sub_region_attributed,MM,hris_people_software,eng
+EMEA,no_sub_region_attributed,MM,incubation,peo
+EMEA,no_sub_region_attributed,MM,infrastructure_platform,no_primary_product_attributed
+EMEA,no_sub_region_attributed,MM,mobility,mob
+EMEA,no_sub_region_attributed,MM,no_business_unit_attributed,no_primary_product_attributed
+EMEA,no_sub_region_attributed,MM,payroll,gp
+EMEA,no_sub_region_attributed,MM,payroll,usp
+EMEA,no_sub_region_attributed,SMB,contractor,ic
+EMEA,no_sub_region_attributed,SMB,contractor,shd
+EMEA,no_sub_region_attributed,SMB,eor,eor
+EMEA,no_sub_region_attributed,SMB,financial_services,no_primary_product_attributed
+EMEA,no_sub_region_attributed,SMB,hris_people_software,dhr
+EMEA,no_sub_region_attributed,SMB,hris_people_software,eng
+EMEA,no_sub_region_attributed,SMB,incubation,peo
+EMEA,no_sub_region_attributed,SMB,infrastructure_platform,no_primary_product_attributed
+EMEA,no_sub_region_attributed,SMB,mobility,mob
+EMEA,no_sub_region_attributed,SMB,no_business_unit_attributed,no_primary_product_attributed
+EMEA,no_sub_region_attributed,SMB,payroll,gp
+EMEA,no_sub_region_attributed,SMB,payroll,usp
+EMEA,no_sub_region_attributed,no_segment_attributed,contractor,ic
+EMEA,no_sub_region_attributed,no_segment_attributed,contractor,shd
+EMEA,no_sub_region_attributed,no_segment_attributed,eor,eor
+EMEA,no_sub_region_attributed,no_segment_attributed,financial_services,no_primary_product_attributed
+EMEA,no_sub_region_attributed,no_segment_attributed,hris_people_software,dhr
+EMEA,no_sub_region_attributed,no_segment_attributed,hris_people_software,eng
+EMEA,no_sub_region_attributed,no_segment_attributed,incubation,peo
+EMEA,no_sub_region_attributed,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+EMEA,no_sub_region_attributed,no_segment_attributed,mobility,mob
+EMEA,no_sub_region_attributed,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+EMEA,no_sub_region_attributed,no_segment_attributed,payroll,gp
+EMEA,no_sub_region_attributed,no_segment_attributed,payroll,usp
+no_region_attributed,no_sub_region_attributed,ENT,contractor,ic
+no_region_attributed,no_sub_region_attributed,ENT,contractor,shd
+no_region_attributed,no_sub_region_attributed,ENT,eor,eor
+no_region_attributed,no_sub_region_attributed,ENT,financial_services,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,ENT,hris_people_software,dhr
+no_region_attributed,no_sub_region_attributed,ENT,hris_people_software,eng
+no_region_attributed,no_sub_region_attributed,ENT,incubation,peo
+no_region_attributed,no_sub_region_attributed,ENT,infrastructure_platform,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,ENT,mobility,mob
+no_region_attributed,no_sub_region_attributed,ENT,no_business_unit_attributed,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,ENT,payroll,gp
+no_region_attributed,no_sub_region_attributed,ENT,payroll,usp
+no_region_attributed,no_sub_region_attributed,MM,contractor,ic
+no_region_attributed,no_sub_region_attributed,MM,contractor,shd
+no_region_attributed,no_sub_region_attributed,MM,eor,eor
+no_region_attributed,no_sub_region_attributed,MM,financial_services,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,MM,hris_people_software,dhr
+no_region_attributed,no_sub_region_attributed,MM,hris_people_software,eng
+no_region_attributed,no_sub_region_attributed,MM,incubation,peo
+no_region_attributed,no_sub_region_attributed,MM,infrastructure_platform,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,MM,mobility,mob
+no_region_attributed,no_sub_region_attributed,MM,no_business_unit_attributed,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,MM,payroll,gp
+no_region_attributed,no_sub_region_attributed,MM,payroll,usp
+no_region_attributed,no_sub_region_attributed,SMB,contractor,ic
+no_region_attributed,no_sub_region_attributed,SMB,contractor,shd
+no_region_attributed,no_sub_region_attributed,SMB,eor,eor
+no_region_attributed,no_sub_region_attributed,SMB,financial_services,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,SMB,hris_people_software,dhr
+no_region_attributed,no_sub_region_attributed,SMB,hris_people_software,eng
+no_region_attributed,no_sub_region_attributed,SMB,incubation,peo
+no_region_attributed,no_sub_region_attributed,SMB,infrastructure_platform,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,SMB,mobility,mob
+no_region_attributed,no_sub_region_attributed,SMB,no_business_unit_attributed,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,SMB,payroll,gp
+no_region_attributed,no_sub_region_attributed,SMB,payroll,usp
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,contractor,ic
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,contractor,shd
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,eor,eor
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,financial_services,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,hris_people_software,dhr
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,hris_people_software,eng
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,incubation,peo
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,infrastructure_platform,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,mobility,mob
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,no_business_unit_attributed,no_primary_product_attributed
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,payroll,gp
+no_region_attributed,no_sub_region_attributed,no_segment_attributed,payroll,usp
+

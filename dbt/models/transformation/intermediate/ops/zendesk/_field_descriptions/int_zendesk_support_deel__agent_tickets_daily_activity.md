@@ -20,11 +20,11 @@ Unique ID of the group that was assigned to the ticket at the end of the day.
 Unique key on an agent x day granularity. Formed using 'date' and 'agent_user_id'.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__date %}
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__d_date %}
 Date spine.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__day_number %}
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__d_day_number %}
 Date spine day of month.
 {% enddocs %}
 
