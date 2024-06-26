@@ -85,3 +85,7 @@ models:
       - name: total_cash
         description: |
           {{ doc("rpt_treasury_liquidity__total_cash") }}
+
+      - name: pending_invoice_payments_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity__pending_invoice_payments_usd") }}

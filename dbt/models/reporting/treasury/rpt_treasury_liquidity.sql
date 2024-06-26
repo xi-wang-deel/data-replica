@@ -14,7 +14,7 @@ with cash_base as (
         sum(bal.usd_balance) as total_cash,
         sum(
             case
-                when bal.currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'IDR', 'TWD', 'KRW', 'RWF', 'UYU', 'BOB', 'ARS') then bal.usd_balance
+                when bal.currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'TWD', 'KRW', 'RWF', 'UYU', 'BOB', 'ARS') then bal.usd_balance
             end
         ) as exotic_currency_accounts,
 
@@ -140,6 +140,15 @@ gp_expected_payouts as (
     group by 1
 ),
 
+pending_payments as (
+    select
+        date_trunc(month, date) as month,
+        sum(case when overdue_days_cnt <= 30 then round(amount_usd, 2) end) as pending_invoice_payments_usd -- 30 days or less overdue
+    from {{ ref('fact_credit_control') }}
+    where is_month_last_day_or_now = 1
+    group by 1
+),
+
 final as (
     select
 
@@ -151,6 +160,7 @@ final as (
         cb.short_medium_term_investments,
         cb.local_bank_accounts,
         cb.psp_accounts,
+        pp.pending_invoice_payments_usd,
 
         -- liabilities
         coalesce(eor.expected_eor_payouts_usd, 0) as expected_eor_payouts_usd,
@@ -177,6 +187,8 @@ final as (
             on b.month = eor.month
         left join gp_expected_payouts as gp
             on b.month = gp.month
+        left join pending_payments as pp
+            on b.month = pp.month
 )
 
 select *
