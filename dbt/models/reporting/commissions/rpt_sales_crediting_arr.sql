@@ -18,9 +18,37 @@ sale_exception_requests as (select * from {{ source('deel_public','sale_exceptio
 
 rpt_sales_crediting_arr_original as (select * from {{ ref('rpt_sales_crediting_arr_original') }}),
 
+rpt_sales_crediting_arr_original_daily as (select * from {{ ref('rpt_sales_crediting_arr_original_daily') }}),
+
 rpt_account_attribution_daily as (select * from {{ ref('rpt_account_attribution_daily') }}),
 
 rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta') }}),
+
+sales_crediting_arr_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
+    select
+        * exclude(partition_date),
+        partition_date as snapshot_date,
+        false as is_live
+    from rpt_sales_crediting_arr_original_daily
+    where dayofweekiso(partition_date) not in (6,7)
+    and date_trunc(month, credit_at) = date_trunc(month, partition_date) - interval '1 month'
+    qualify dense_rank() over (partition by date_trunc(month, partition_date) order by partition_date) = 3
+),
+
+sales_crediting_arr as ( -- Fallback for all months where we don't have a frozen month
+    select
+        *
+    from sales_crediting_arr_frozen
+
+    union all
+
+    select
+        *,
+        current_date as snapshot_date,
+        true as is_live
+    from rpt_sales_crediting_arr_original
+    where crediting_month not in (select distinct crediting_month from sales_crediting_arr_frozen)
+),
 
 greatest_exception as ( -- Support CTE to deduplicate exception requests in case more than 1 for each org
     select *
@@ -75,9 +103,11 @@ final as ( -- Adds crediting window exception rules
                 then true
             else false
         end as is_window_exception,
-        e.exception_days as requested_exception_days
+        e.exception_days as requested_exception_days,
+        o.snapshot_date,
+        o.is_live
 
-    from rpt_sales_crediting_arr_original as o
+    from sales_crediting_arr as o
         left join greatest_exception as e
             on
                 o.organization_id = e.organization_id

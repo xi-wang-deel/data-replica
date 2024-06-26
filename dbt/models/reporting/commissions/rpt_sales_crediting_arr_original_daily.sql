@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'incremental',
     full_refresh = false,
-    on_schema_change = 'append_new_columns',
+    on_schema_change = 'sync_all_columns',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'commissions',
     tags = ['daily']
