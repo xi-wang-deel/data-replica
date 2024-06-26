@@ -297,7 +297,9 @@ core_crediting as (
                     )
             when 'shield_payg'
                 then null -- THIS WILL BE REMOVED FROM THIS CTE - CALCULATION IN A LATER CTE
-        end as credited_mrr
+        end as credited_mrr,
+
+        {{ dbt_utils.generate_surrogate_key(['ct.organization_id', 'ct.contract_id', 'crediting_value_rule']) }} as uid
 
     from contracts as ct
         left join revenue_based_pricing as rp
@@ -331,7 +333,8 @@ premium_crediting as ( -- Gets the final crediting value for premium fees
         'premium' as crediting_value_rule,
         34 as revenue_stream_id,
         ct.premium_first_payment_at as credit_at,
-        coalesce(tp.pricing_plan_fee, op.pricing_plan_fee) as credited_mrr
+        coalesce(tp.pricing_plan_fee, op.pricing_plan_fee) as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['ct.organization_id', 'ct.contract_id', 'crediting_value_rule']) }} as uid
     from contracts as ct
         left join pricing as op -- Org level Premium pricing
             on
@@ -361,7 +364,8 @@ eor_benefits_crediting as ( -- Gets the crediting values for EOR Benefits based 
         'eor_benefits' as crediting_value_rule,
         10 as revenue_stream_id,
         rp.paid_at as credit_at,
-        iff(rp.revenue > 15, 15, rp.revenue) as credited_mrr
+        iff(rp.revenue > 15, 15, rp.revenue) as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['ct.organization_id', 'ct.contract_id', 'crediting_value_rule']) }} as uid
     from contracts as ct
         left join revenue_based_pricing as rp
             on
@@ -382,7 +386,8 @@ eor_mobility_crediting as ( -- Gets the crediting values for EOR Immigartion fee
         'eor_mobility' as crediting_value_rule,
         38 as revenue_stream_id,
         rp.paid_at as credit_at,
-        coalesce(tp.pricing_plan_fee, op.pricing_plan_fee) as credited_mrr
+        coalesce(tp.pricing_plan_fee, op.pricing_plan_fee) as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['ct.organization_id', 'ct.contract_id', 'crediting_value_rule']) }} as uid
     from contracts as ct
         left join pricing as op -- Org level Premium pricing
             on
@@ -417,7 +422,8 @@ contractor_services_crediting as ( -- Gets the contractor services crediting val
         'contractor_services' as crediting_value_rule,
         r.revenue_stream_id,
         i.paid_at as credit_at,
-        r.revenue_in_usd / 12 as credited_mrr
+        r.revenue_in_usd / 12 as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['r.organization_id', 'r.contract_id', 'crediting_value_rule', 'r.invoice_id']) }} as uid
     from fact_revenues as r
         left join fact_invoices as i
             on r.invoice_id = i.invoice_id
@@ -437,7 +443,8 @@ background_checks_crediting as ( -- Gets the background checks crediting value b
         'background_checks' as crediting_value_rule,
         fr.revenue_stream_id,
         fi.paid_at as credit_at,
-        fi.amount_usd as credited_mrr
+        fi.amount_usd as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['fr.organization_id', 'crediting_value_rule', 'fr.invoice_id']) }} as uid
     from fact_revenues as fr
         left join fact_invoices as fi
             on fr.invoice_id = fi.invoice_id
@@ -456,7 +463,8 @@ equity_crediting as ( -- Gets the crediting value for equity services based on i
         case r.type
             when 'equity_eor_per_head_fee' then i.amount_usd
             when 'equity_implementation_fee' then i.amount_usd / 12
-        end as credited_mrr
+        end as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['i.organization_id', 'crediting_value_rule', 'r.type', 'i.invoice_id']) }} as uid
     from fact_invoices as i
         left join stg_deel_public__service_reports as r
             on i.invoice_id = r.invoice_id
@@ -480,7 +488,8 @@ consulting_crediting as ( -- Gets the crediting value for consulting services ba
             when 'global_hr_consulting_managed_hr_monthly_subscription_fee' then i.amount_usd
             when 'global_hr_consulting_annual_subscription_fee' then i.amount_usd / 12
             when 'global_hr_consulting_project_fee' then i.amount_usd / 12
-        end as credited_mrr
+        end as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['i.organization_id', 'crediting_value_rule', 'i.invoice_id']) }} as uid
     from fact_invoices as i
         left join stg_deel_public__service_reports as r
             on i.invoice_id = r.invoice_id
@@ -500,7 +509,8 @@ hofy_crediting as ( -- Gets the Hofy crediting value based on revenue per organi
         'hofy' as crediting_value_rule,
         r.revenue_stream_id,
         i.issued_at as credit_at,
-        500 as credited_mrr
+        500 as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['r.organization_id', 'crediting_value_rule', 'r.invoice_id']) }} as uid
     from fact_revenues as r
         left join fact_invoices as i
             on r.invoice_id = i.invoice_id
@@ -548,7 +558,8 @@ peo_crediting as ( -- Gets the crediting value of PEO by organization based on t
                     over (partition by organization_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
                 0
             )
-        ) as credited_mrr
+        ) as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'revenue_month']) }} as uid
     from peo_engage_monthly_fee
     where
         revenue_stream_id = 73
@@ -579,7 +590,8 @@ engage_crediting as ( -- Gets the Engage crediting values by organization based 
                     over (partition by organization_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
                 0
             )
-        ) as credited_mrr
+        ) as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'revenue_month']) }} as uid
     from peo_engage_monthly_fee
     where revenue_stream_id = 37
     qualify credited_mrr > 0
@@ -629,7 +641,8 @@ shield_payg_crediting as ( -- Gets the SHD payg/milestone crediting value by con
                     over (partition by contract_id order by payment_month rows between unbounded preceding and 1 preceding),
                 0
             )
-        ) as credited_mrr
+        ) as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'contract_id', 'crediting_value_rule', 'payment_month']) }} as uid
     from shield_paygo_monthly_fees
     qualify credited_mrr > 0
 ),
@@ -689,7 +702,8 @@ gp_crediting as ( -- Gets the crediting value of GP by contract based on the inc
                     )
                 )
             else amount_usd
-        end as credited_mrr
+        end as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'contract_id', 'crediting_value_rule', 'payment_month']) }} as uid
     from gp_monthly_fees
     qualify credited_mrr > 0
 ),
@@ -723,7 +737,8 @@ hris_crediting as ( -- Gets the crediting value for HRIS per organization based 
             active_count < coalesce(lag(active_count, 1) over (partition by organization_id order by crediting_month), 0),
             0,
             active_count - coalesce(lag(active_count, 1) over (partition by organization_id order by crediting_month), 0)
-        ) * 5 as credited_mrr
+        ) * 5 as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'crediting_month']) }} as uid
     from hris_usage
     where perc_adoption >= 0.5
 ),
@@ -760,6 +775,7 @@ unified as ( -- Unites as crediting CTEs
 
 original as (
     select
+        uid,
         row_number() over (order by u.credit_at, u.organization_id, u.contract_id, u.crediting_value_rule) as id,
         to_varchar(date_trunc('month', u.credit_at::date), 'yyyy-MM') as crediting_month,
         ad.account_id,
