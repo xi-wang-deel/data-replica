@@ -210,7 +210,7 @@ view: +fact_organization_monthly {
 
   measure: count_distinct_organizations_generating_revenue {
     group_label: "Organization Measures"
-    description: "Count of organizations that had at least one contract contributing revenue in a given month"
+    description: "Distinct count of organizations that had at least one contract generating revenue in the user-defined time period"
     filters: [is_organization_generating_revenue_monthly: "Yes"]
     type: count_distinct
     sql: ${organization_id} ;;
@@ -227,7 +227,7 @@ view: +fact_organization_monthly {
 
   measure: count_distinct_organizations_active {
     group_label: "Organization Measures"
-    description: "Count of organizations that had either revenue above $0 or an active contract - counted per month"
+    description: "Distinct count of organizations that are active in the user-defined time period, meaning the organization had either SaaS revenue, Service Revenue, or Contracts Active above 0 in that period"
     filters: [is_organization_active_monthly: "Yes"]
     type: count_distinct
     sql: ${organization_id} ;;
@@ -236,7 +236,7 @@ view: +fact_organization_monthly {
 
   measure: count_distinct_organizations_active_contracts {
     group_label: "Organization Measures"
-    description: "Count of organizations that had an active contract - counted per month"
+    description: "Distinct count of organizations that had active_contract NOT NULL in the user defined time period"
     type: count_distinct
     sql:  case when ${TABLE}.contracts_active_monthly is not null then ${organization_id} end;;
     drill_fields: [detail*, count_distinct_organizations_active_contracts]
@@ -244,7 +244,7 @@ view: +fact_organization_monthly {
 
   measure: count_distinct_organizations_gen_saas_service_revenue {
     group_label: "Organization Measures"
-    description: "Unique count of organizations that generated SaaS or service revenue in a given time period"
+    description: "Distinct count of organizations that generated SaaS revenue or Service Revenue in the user-defined time period"
     type: count_distinct
     filters: [is_organization_generating_saas_service_revenue_monthly: "yes"]
     sql: ${organization_id} ;;
@@ -253,7 +253,7 @@ view: +fact_organization_monthly {
 
   measure: count_distinct_organizations_payable {
     group_label: "Organization Measures"
-    description: "Unique count of organizations that had at least 1 contract with an issued/payable invoice in a given time period"
+    description: "Distinct count of organizations that had at least one contract with an issued/payable invoice in the user-defined time period"
     type: count_distinct
     filters: [is_organization_payable_monthly: "yes"]
     sql: ${organization_id} ;;

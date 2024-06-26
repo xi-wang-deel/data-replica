@@ -21,17 +21,9 @@ view: +fact_organization_daily {
 #----CORE MEASURES----#
 ##################
 
-#{
-  measure: count_organizations {
-    group_label: "Organization Measures"
-    description: "Total count of organizations"
-    type: count
-    drill_fields: [detail*, count_organizations]
-  }
-
   measure: count_distinct_organizations {
     group_label: "Organization Measures"
-    description: "Unique count of organizations"
+    description: "Distinct count of organizations that are present in the user-defined time period"
     type: count_distinct
     sql: ${organization_id} ;;
     drill_fields: [detail*, count_distinct_organizations]
@@ -39,7 +31,7 @@ view: +fact_organization_daily {
 
   measure: count_distinct_organizations_gen_saas_service_revenue {
     group_label: "Organization Measures"
-    description: "Unique count of organizations that generated SaaS or service revenue in a given time period"
+    description: "Distinct count of organizations that generated SaaS Revenue or Service Revenue in the user-defined time period"
     type: count_distinct
     filters: [is_organization_generating_saas_service_revenue_daily: "yes"]
     sql: ${organization_id} ;;
@@ -48,7 +40,7 @@ view: +fact_organization_daily {
 
   measure: count_distinct_organizations_active {
     group_label: "Organization Measures"
-    description: "Unique number of organizations that are active in a specified period. Active is defined as having revenue or contracts active > 0."
+    description: "Distinct count of organizations that are active in the user-defined time period, meaning the organization had either SaaS revenue, Service Revenue, or Contracts Active above 0 in that period"
     type: count_distinct
     filters: [is_organization_active_daily: "yes"]
     sql: ${organization_id} ;;
@@ -65,7 +57,7 @@ view: +fact_organization_daily {
 
   measure: count_contracts_active_eom {
     group_label: "Contract Measures"
-    description: "Distinct count of contracts active for an organization on the last day of a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
+    description: "Distinct count of contracts active for an organization on the last day of a given month."
     type: sum
     filters: [is_month_last_day_or_now_enahnced: "yes"]
     sql: ${TABLE}.contracts_active_daily ;;
@@ -82,7 +74,7 @@ view: +fact_organization_daily {
 
   measure: count_contracts_new_eom {
     group_label: "Contract Measures"
-    description: "Distinct count of new contracts for an organization in a given day. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+    description: "Distinct count of new contracts for an organization on the last day of a given month. New is defined as a contract within the same calendar month as activation."
     type: sum
     filters: [is_month_last_day_or_now_enahnced: "yes"]
     sql: ${TABLE}.contracts_new_daily ;;
@@ -99,7 +91,7 @@ view: +fact_organization_daily {
 
   measure: count_engage_plugins_active_eom {
     group_label: "Product Usage Measures"
-    description: "Distinct count of engage plugins with a status = active on a given day"
+    description: "Distinct count of engage plugins with a status = active on the last day of a given month for an organization"
     type: sum
     filters: [is_month_last_day_or_now_enahnced: "yes"]
     sql: ${TABLE}.engage_plugins_active_daily ;;

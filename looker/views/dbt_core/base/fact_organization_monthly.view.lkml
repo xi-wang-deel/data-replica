@@ -368,10 +368,11 @@ view: fact_organization_monthly {
 
 #{
 
-  measure: count {
+  measure: count_rows {
     hidden: yes
     type: count
     drill_fields: [detail*]
+    description: "Number of rows in the source table"
   }
 
 #}
