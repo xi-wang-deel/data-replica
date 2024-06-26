@@ -139,6 +139,12 @@ view: fact_integration_syncs {
     description: "True if sync is associated with invoice."
   }
 
+  dimension: is_gl {
+    type: yesno
+    sql: ${TABLE}.is_gl ;;
+    description: "True if sync is associated with GL (General Ledger). General Ledger is a complete record of all the financial transactions of a business, organized by accounts. Deel allows clients to set up a GL from an approved payroll."
+  }
+
   dimension: is_deleted {
     type: yesno
     sql: ${TABLE}.is_deleted ;;
