@@ -61,3 +61,8 @@ True if sync is associated with GP (global payroll).
 {% docs stg_deel_integrations__events__is_invoice %}
 True if sync is associated with invoice.
 {% enddocs %}
+
+{% docs stg_deel_integrations__events__is_gl %}
+True if sync is associated with GL (General Ledger).  
+General Ledger is a complete record of all the financial transactions of a business, organized by accounts. Deel allows clients to set up a GL from an approved payroll.
+{% enddocs %}
