@@ -804,6 +804,22 @@ crediting_buckets as ( -- Defines the Crediting buckets for each organization
     )
 ),
 
+deelhr_manager as ( -- Support CTE to get the assigned manager in DeelHR for each worker
+    select distinct
+        hp.work_email,
+        manager_information.work_email as manager_email,
+        hps.job_title
+    from hris_profiles as hp
+        left join hris_profile_static as hps
+            on hp.id = hps.hris_profile_id
+        inner join hris_profiles as manager_information
+            on hps.direct_manager_id = manager_information.id
+    where
+        hp.organization_id = 3536
+        and hp.work_email is not null
+    qualify row_number() over (partition by hp.work_email order by hp.created_at desc) = 1
+),
+
 original as ( -- Adds SFDC data for crediting owner assignment - No accouting for window extensions
     select
         row_number() over (order by u.credit_at, u.organization_id, u.contract_id, u.crediting_value_rule) as id,
@@ -817,7 +833,23 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
         u.crediting_value_rule,
         u.revenue_stream_id,
         -- coalesce(o.first_payment_date_including_deposits, u.credit_at::date) as crediting_window_start,
-        coalesce(cb.bucket_start, u.credit_at::date) as crediting_window_start,
+        coalesce(
+            case
+                when m.job_title in (
+                    'Account Executive, MM',
+                    'Account Executive, SMB',
+                    'Manager, Account Executive, MM',
+                    'Manager, Account Executive, MM-ENT',
+                    'Manager, Account Executive, SMB',
+                    'Senior Account Executive, MM',
+                    'Senior Account Executive, SMB',
+                    'Senior Manager, Account Executive, SMB',
+                    'Senior Manager, Account Executive, SMB-MM'
+                ) then cb.bucket_start
+                else o.crediting_window_start_date
+            end,
+            u.credit_at::date
+        ) as crediting_window_start,
         case
             when s.segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB')
                 then dateadd(day, 180, crediting_window_start)
@@ -851,6 +883,8 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
         s.name as credited_owner_name,
         s.email as credited_owner_email,
         s.manager as credited_owner_manager,
+        m.manager_email as credited_owner_manager_email_deelhr,
+        m.job_title as credited_owner_job_title,
         case
             when crediting_window_end is null then null
             when u.credit_at::date <= crediting_window_end then 'New'
@@ -873,6 +907,8 @@ original as ( -- Adds SFDC data for crediting owner assignment - No accouting fo
                 u.organization_id = a.organization_id
         left join salesforce_users as s
             on original_credited_owner_id = s.user_id
+        left join deelhr_manager as m
+            on s.email = m.work_email
         left join crediting_buckets as cb
             on
                 u.organization_id = cb.organization_id
@@ -886,22 +922,6 @@ greatest_exception as ( -- Support CTE to deduplicate exception requests in case
     from sale_exception_requests
     where deal_type = 'ARR'
     qualify row_number() over (partition by organization_id order by exception_days desc) = 1
-),
-
-deelhr_manager as ( -- Support CTE to get the assigned manager in DeelHR for each worker
-    select distinct
-        hp.work_email,
-        manager_information.work_email as manager_email,
-        hps.job_title
-    from hris_profiles as hp
-        left join hris_profile_static as hps
-            on hp.id = hps.hris_profile_id
-        inner join hris_profiles as manager_information
-            on hps.direct_manager_id = manager_information.id
-    where
-        hp.organization_id = 3536
-        and hp.work_email is not null
-    qualify row_number() over (partition by hp.work_email order by hp.created_at desc) = 1
 ),
 
 final as ( -- Adds crediting window exception rules
