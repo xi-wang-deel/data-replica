@@ -13,7 +13,11 @@ Deel organization identifier that the revenue activity is attributed to
 {% enddocs %}
 
 {% docs int_contract_revenue_daily__saas_revenue_usd %}
-Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE.
+Total amount of SaaS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'.
+{% enddocs %}
+
+{% docs int_contract_revenue_daily__service_revenue_usd %}
+Total amount of Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'Services'.
 {% enddocs %}
 
 {% docs int_contract_revenue_daily__revenue_usd %}

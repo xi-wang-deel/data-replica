@@ -9,10 +9,10 @@ Month that the organization's activity occurred. We leverage multiple activity t
 {% enddocs %}
 
 {% docs fact_organization_monthly__is_organization_active_monthly %}
-Returns TRUE if an organization had either revenue above 0 or contracts active above 0 in a given month
+Returns TRUE if an organization had either saas_revenue, service_revenue, or contracts_active above 0 in a given month
 {% enddocs %}
 
-{% docs fact_organization_monthly__is_organization_revenue_contributing %}
+{% docs fact_organization_monthly__is_organization_generating_revenue_monthly %}
 Returns TRUE if an organization had at least one contract contributing revenue in a given month
 {% enddocs %}
 

@@ -183,12 +183,14 @@ final as ( -- join all activity tables to the data spine
 
         -- revenues, MRR, & ARR
         rod.saas_revenue_usd,
+        rod.service_revenue_usd,
         rod.revenue_usd,
         rod.mrr_usd,
         rod.arr_usd,
 
         -- boolean check
-        rod.revenue_usd > 0 or caod.contracts_active_daily > 0 as is_organization_active_daily,
+        rod.is_organization_generating_saas_service_revenue_daily,
+        rod.saas_revenue_usd > 0 or rod.service_revenue_usd > 0 or caod.contracts_active_daily > 0 as is_organization_active_daily,
 
         -- deel hr
         deel_hr.count_custom_data_reports,

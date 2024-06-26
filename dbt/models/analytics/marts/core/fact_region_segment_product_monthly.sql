@@ -51,10 +51,10 @@ core_metrics_monthly as ( -- Creates monthly rollups for core metrics
         coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         sum(contracts_active_monthly) as contracts_active_monthly,
         sum(contracts_new_monthly) as contracts_new_monthly,
-        sum(contracts_revenue_contributing) as contracts_revenue_contributing,
+        sum(contracts_generating_revenue) as contracts_generating_revenue,
         sum(saas_revenue_usd) as saas_revenue_usd,
         count(distinct case when is_organization_active_monthly = true then organization_id end) as active_organizations,
-        count(distinct case when is_organization_revenue_contributing = true then organization_id end) as rev_contributing_organizations
+        count(distinct case when is_organization_generating_revenue_monthly = true then organization_id end) as rev_contributing_organizations
     from {{ ref('fact_organization_monthly') }}
     group by all
 ),
@@ -188,7 +188,7 @@ final as (
         gtm.sdr_ramped,
         cmm.contracts_active_monthly,
         cmm.contracts_new_monthly,
-        cmm.contracts_revenue_contributing,
+        cmm.contracts_generating_revenue,
         cmm.saas_revenue_usd,
         cmm.active_organizations,
         cmm.rev_contributing_organizations

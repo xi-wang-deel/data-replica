@@ -42,7 +42,7 @@ organizations as ( -- get active organizations
         coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(segment, 'no_segment_attributed') as segment,
         count(distinct case when is_organization_active_monthly = true then organization_id end) as active_organizations,
-        count(distinct case when is_organization_revenue_contributing = true then organization_id end) as rev_contributing_organizations
+        count(distinct case when is_organization_generating_revenue_monthly = true then organization_id end) as rev_contributing_organizations
     from {{ ref('fact_organization_monthly') }}
     group by all
 ),

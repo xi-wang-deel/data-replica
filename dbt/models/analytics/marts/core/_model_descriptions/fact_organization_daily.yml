@@ -152,6 +152,10 @@ models:
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
 
+      - name: service_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__revenue_usd") }}
@@ -167,6 +171,10 @@ models:
       - name: is_organization_active_daily
         description: |
           {{ doc("fact_organization_daily__is_organization_active_daily") }}
+
+      - name: is_organization_generating_saas_service_revenue_daily
+        description: |
+          {{ doc("int_organization_revenue_daily__is_organization_generating_saas_service_revenue_daily") }}      
 
       - name: count_custom_data_reports
         description: |
