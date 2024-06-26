@@ -160,11 +160,20 @@ view: +fact_organization_monthly {
 
   measure: sum_saas_revenue_usd {
     group_label: "Revenue Measures"
-    description: "Sum of total SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE."
+    description: "Sum of total SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = SaaS Subscription."
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.saas_revenue_usd ;;
     drill_fields: [detail*, sum_saas_revenue_usd]
+  }
+
+  measure: sum_service_revenue_usd {
+    group_label: "Revenue Measures"
+    description: "Sum of total Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = Services."
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.service_revenue_usd ;;
+    drill_fields: [detail*, sum_service_revenue_usd]
   }
 
   measure: sum_revenue_usd {
@@ -199,40 +208,57 @@ view: +fact_organization_monthly {
   }
 
 
-  measure: count_organizations_revenue_contributing {
-    group_label: "Revenue Measures"
+  measure: count_distinct_organizations_generating_revenue {
+    group_label: "Organization Measures"
     description: "Count of organizations that had at least one contract contributing revenue in a given month"
-    filters: [is_organization_revenue_contributing: "Yes"]
+    filters: [is_organization_generating_revenue_monthly: "Yes"]
     type: count_distinct
     sql: ${organization_id} ;;
-    drill_fields: [detail*, count_organizations_revenue_contributing, count_contracts_revenue_contributing, sum_revenue_usd]
+    drill_fields: [detail*, count_distinct_organizations_generating_revenue, count_contracts_revenue_contributing, sum_revenue_usd]
   }
 
   measure: count_contracts_revenue_contributing {
-    group_label: "Revenue Measures"
+    group_label: "Contract Measures"
     description: "Sum of contracts that generated revenue above $0 in a given month"
     type: sum
     sql: ${TABLE}.contracts_revenue_contributing ;;
     drill_fields: [detail*, count_contracts_revenue_contributing, sum_revenue_usd]
   }
 
-  measure: count_orgs_active {
+  measure: count_distinct_organizations_active {
     group_label: "Organization Measures"
     description: "Count of organizations that had either revenue above $0 or an active contract - counted per month"
     filters: [is_organization_active_monthly: "Yes"]
     type: count_distinct
     sql: ${organization_id} ;;
-    drill_fields: [detail*, count_orgs_active]
+    drill_fields: [detail*, count_distinct_organizations_active]
   }
 
-  measure: count_orgs_active_contracts {
+  measure: count_distinct_organizations_active_contracts {
     group_label: "Organization Measures"
     description: "Count of organizations that had an active contract - counted per month"
     type: count_distinct
     sql:  case when ${TABLE}.contracts_active_monthly is not null then ${organization_id} end;;
-    drill_fields: [detail*, count_orgs_active_contracts]
+    drill_fields: [detail*, count_distinct_organizations_active_contracts]
   }
 
+  measure: count_distinct_organizations_gen_saas_service_revenue {
+    group_label: "Organization Measures"
+    description: "Unique count of organizations that generated SaaS or service revenue in a given time period"
+    type: count_distinct
+    filters: [is_organization_generating_saas_services_revenue_monthly: "yes"]
+    sql: ${organization_id} ;;
+    drill_fields: [detail*, count_distinct_organizations_gen_saas_service_revenue]
+  }
+
+  measure: count_distinct_organizations_payable {
+    group_label: "Organization Measures"
+    description: "Unique count of organizations that had at least 1 contract with an issued/payable invoice in a given time period"
+    type: count_distinct
+    filters: [is_organization_payable_monthly: "yes"]
+    sql: ${organization_id} ;;
+    drill_fields: [detail*, count_distinct_organizations_payable]
+  }
 
 #}
 

@@ -37,13 +37,22 @@ view: +fact_organization_daily {
     drill_fields: [detail*, count_distinct_organizations]
   }
 
-  measure: count_unique_organizations_active {
+  measure: count_distinct_organizations_gen_saas_service_revenue {
+    group_label: "Organization Measures"
+    description: "Unique count of organizations that generated SaaS or service revenue in a given time period"
+    type: count_distinct
+    filters: [is_organization_generating_saas_services_revenue_daily: "yes"]
+    sql: ${organization_id} ;;
+    drill_fields: [detail*, count_distinct_organizations_gen_saas_service_revenue]
+  }
+
+  measure: count_distinct_organizations_active {
     group_label: "Organization Measures"
     description: "Unique number of organizations that are active in a specified period. Active is defined as having revenue or contracts active > 0."
     type: count_distinct
     filters: [is_organization_active_daily: "yes"]
     sql: ${organization_id} ;;
-    drill_fields: [detail*, count_unique_organizations_active]
+    drill_fields: [detail*, count_distinct_organizations_active]
   }
 
   measure: count_contracts_active_daily {
@@ -217,11 +226,20 @@ view: +fact_organization_daily {
 
   measure: sum_saas_revenue_usd {
     group_label: "Revenue Measures"
-    description: "Sum of total SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE."
+    description: "Sum of total SaaS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = SaaS Subscription."
     type: sum
     value_format_name: currency_value_format
     sql: ${TABLE}.saas_revenue_usd ;;
     drill_fields: [detail*, sum_saas_revenue_usd]
+  }
+
+  measure: sum_service_revenue_usd {
+    group_label: "Revenue Measures"
+    description: "Sum of total Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = Services."
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.service_revenue_usd ;;
+    drill_fields: [detail*, sum_service_revenue_usd]
   }
 
   measure: sum_revenue_usd {

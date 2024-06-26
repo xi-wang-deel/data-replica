@@ -1,6 +1,6 @@
 view: fact_organization_monthly {
   sql_table_name:
-   -- if dev -- analytics.dbt_core.fact_organization_monthly
+   -- if dev -- dev_analytics.dbt_core.fact_organization_monthly
    -- if prod -- analytics.dbt_core.fact_organization_monthly
    ;;
 
@@ -201,12 +201,12 @@ view: fact_organization_monthly {
     description: "Total amount of Gross Merchandise Value tied to open invoices"
   }
 
-  dimension: contracts_revenue_contributing {
+  dimension: contracts_generating_revenue {
     hidden: yes
-    label: "Contracts Revenue Contributing"
+    label: "Contracts Generating Revenue"
     group_label: "Revenue Dimensions"
     type: number
-    sql: ${TABLE}.contracts_revenue_contributing ;;
+    sql: ${TABLE}.contracts_generating_revenue ;;
     description: "Number of contracts that have revenue attributed in given time period. This accounts for revenue from ALL streams."
   }
 
@@ -216,7 +216,16 @@ view: fact_organization_monthly {
     group_label: "Revenue Dimensions"
     type: string
     sql: ${TABLE}.saas_revenue_usd ;;
-    description: "Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE."
+    description: "Total amount of Saas revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
+  }
+
+  dimension: service_revenue_usd {
+    hidden: yes
+    label: "Service Revenue USD"
+    group_label: "Revenue Dimensions"
+    type: string
+    sql: ${TABLE}.service_revenue_usd ;;
+    description: "Total amount of Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'Services'."
   }
 
   dimension: revenue_usd {
@@ -246,12 +255,12 @@ view: fact_organization_monthly {
     description: "Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
   }
 
-  dimension: is_organization_revenue_contributing {
+  dimension: is_organization_generating_revenue_monthly {
     hidden: yes
-    label: "Is Organization Revenue Contributing"
+    label: "Is Organization Generating Revenue Monthly"
     group_label: "Revenue Dimensions"
     type: yesno
-    sql: ${TABLE}.is_organization_revenue_contributing ;;
+    sql: ${TABLE}.is_organization_generating_revenue_monthly ;;
     description: "Returns TRUE if an organization had at least one contract contributing revenue in a given month"
   }
 
@@ -332,7 +341,23 @@ view: fact_organization_monthly {
     group_label: "Organization Booleans"
     type: yesno
     sql: ${TABLE}.is_organization_active_monthly ;;
-    description: "Returns TRUE if an organization had either revenue above 0 or contracts active above 0 in a given month"
+    description: "Returns TRUE if an organization had either saas_revenue, service_revenue, or contracts_active above 0 in a given month"
+  }
+
+  dimension: is_organization_generating_saas_services_revenue_monthly {
+    hidden: yes
+    group_label: "Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_organization_generating_saas_services_revenue_monthly ;;
+    description: "Returns TRUE is the organization has generated SaaS or Service revenues above 0 dollars in a given month"
+  }
+
+  dimension: is_organization_payable_monthly {
+    hidden: yes
+    group_label: "Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_organization_payable_monthly ;;
+    description: "Returns TRUE for organizations that have at least one contract with an issued/payable invoice in a given month"
   }
 
 #}

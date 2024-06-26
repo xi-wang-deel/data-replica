@@ -1,6 +1,6 @@
 view: fact_organization_daily {
   sql_table_name:
-  -- if dev -- analytics.dbt_core.fact_organization_daily
+  -- if dev -- dev_analytics.dbt_core.fact_organization_daily
   -- if prod -- analytics.dbt_core.fact_organization_daily
   ;;
 
@@ -248,7 +248,17 @@ view: fact_organization_daily {
     type: number
     value_format_name: currency_value_format
     sql: ${TABLE}.saas_revenue_usd ;;
-    description: "Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE."
+    description: "Total amount of SaaS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
+  }
+
+  dimension: service_revenue_usd {
+    hidden:  yes
+    label: "Service Revenue USD"
+    group_label: "Revenue Dimensions"
+    type: number
+    value_format_name: currency_value_format
+    sql: ${TABLE}.service_revenue_usd ;;
+    description: "Total amount of Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'Services'."
   }
 
   dimension: revenue_usd {
@@ -463,7 +473,15 @@ view: fact_organization_daily {
     group_label: "Organization Booleans"
     type: yesno
     sql: ${TABLE}.is_organization_active_daily ;;
-    description: "Returns TRUE is an organization has either revenue_usd or contracts_active above that value of 0 on a given day."
+    description: "Returns TRUE is an organization has either saas_revenue, service_revenue, or contracts_active above that value of 0 on a given day."
+  }
+
+  dimension: is_organization_generating_saas_services_revenue_daily {
+    hidden: yes
+    group_label: "Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_organization_generating_saas_services_revenue_daily ;;
+    description: "Returns TRUE is the organization has generated SaaS or Service revenues above 0 dollars in a given day"
   }
 
 #}

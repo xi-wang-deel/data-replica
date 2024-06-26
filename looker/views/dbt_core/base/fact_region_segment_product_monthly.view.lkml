@@ -161,11 +161,11 @@ view: fact_region_segment_product_monthly {
     description: "Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation."
   }
 
-  measure: contracts_revenue_contributing {
+  measure: contracts_generating_revenue {
     group_label: "Contracts"
-    label: "# Revenue Contributing Contracts"
+    label: "# Contracts Generating Revenue"
     type: sum
-    sql: ${TABLE}."CONTRACTS_REVENUE_CONTRIBUTING" ;;
+    sql: ${TABLE}.contracts_generating_revenue ;;
     description: "Number of contracts that have revenue attributed in given time period. This accounts for revenue from ALL streams."
   }
 
