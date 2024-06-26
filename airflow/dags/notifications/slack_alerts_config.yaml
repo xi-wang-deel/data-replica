@@ -352,6 +352,5 @@
   channel: C079FP11X0S
   message: |
     :money_with_wings: Following organizations are mischarged for the previous month!
-    Please investigate!
   query_path: alert_queries/mischarged_orgs_with_percentage_based_pricing.sql
   dbt_command: "dbt --use-experimental-parser build -s tag:mischarging_alerts"

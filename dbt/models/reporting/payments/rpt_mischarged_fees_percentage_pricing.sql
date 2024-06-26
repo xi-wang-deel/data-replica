@@ -40,7 +40,7 @@ with teams_with_percentange_pricing as (
         and p.pricing_plan_name != 'Standard' --Custom, YC, Low Cost Country, Startups etc
         and p.salary_fee != 0
         and (not o.is_churn or o.is_churn is null)
-        and o.organization_id != '3536' and o.organization_id = '43511'
+        and o.organization_id != '3536' -- Deel
 ),
 
 -- Get revenue per legal entity that percentage priced teams are in
@@ -123,6 +123,7 @@ base as (
         left join compensation_previous_month as comp
             on c.contract_id = comp.contract_id
     where c.contract_type_main = 'ic'
+    and r.legal_entity_id != '56965' -- Deel Inc
 
 ),
 
