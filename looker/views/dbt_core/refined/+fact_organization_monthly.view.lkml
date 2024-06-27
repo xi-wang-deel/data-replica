@@ -234,14 +234,6 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, count_distinct_organizations_active]
   }
 
-  measure: count_distinct_organizations_active_contracts {
-    group_label: "Organization Measures"
-    description: "Distinct count of organizations that had active_contract NOT NULL in the user defined time period"
-    type: count_distinct
-    sql:  case when ${TABLE}.contracts_active_monthly is not null then ${organization_id} end;;
-    drill_fields: [detail*, count_distinct_organizations_active_contracts]
-  }
-
   measure: count_distinct_organizations_gen_saas_service_revenue {
     group_label: "Organization Measures"
     description: "Distinct count of organizations that generated SaaS revenue or Service Revenue in the user-defined time period"
