@@ -40,6 +40,11 @@
 /looker/views/dbt_core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
 /looker/models/deel_core.model.lkml @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
 
+# All dbt and looker model changes to Product usage require Trevor, Elijah, or Maciej's approval
+dbt/models/transformation/intermediate/core/product_usage @trevor-pahigian-deel @elijah-evans-deel @maciej-szturo-deel
+dbt/models/analytics/marts/core/product_usage @trevor-pahigian-deel @elijah-evans-deel @maciej-szturo-deel
+looker/views/dbt_core/base/fact_organization_product_usage_daily.view.lkml @trevor-pahigian-deel @elijah-evans-deel @maciej-szturo-deel
+looker/views/dbt_core/refined/+fact_organization_product_usage_daily.view.lkml @trevor-pahigian-deel @elijah-evans-deel @maciej-szturo-deel
 
 # All dbt model changes to Amplitude intermediate tables require Trevor, Elijah or Petter's approval
 /dbt/models/transformation/intermediate/deel_growth/amplitude/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
