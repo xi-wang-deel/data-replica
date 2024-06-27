@@ -24,6 +24,10 @@ rpt_account_attribution_daily as (select * from {{ ref('rpt_account_attribution_
 
 rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta') }}),
 
+dim_organization as (select * from {{ ref('dim_organization') }}),
+
+override_mapped_audit_log_adjustment as (select * from {{ source('google_sheets','override_mapped_audit_log_adjustment') }}),
+
 sales_crediting_arr_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
     select
         * exclude(partition_date),
@@ -57,9 +61,9 @@ greatest_exception as ( -- Support CTE to deduplicate exception requests in case
     qualify row_number() over (partition by organization_id order by exception_days desc) = 1
 ),
 
-final as ( -- Adds crediting window exception rules
+pre_audit as ( -- Adds crediting window exception rules
     select
-        o.id,
+        o.uid,
         o.crediting_month,
         o.account_id,
         o.company_name,
@@ -96,6 +100,8 @@ final as ( -- Adds crediting window exception rules
                 then 'New'
             else 'Expansion'
         end as credit_status,
+        o.snapshot_date,
+        o.is_live,
         case
             when e.exception_days is null
                 then false
@@ -104,8 +110,8 @@ final as ( -- Adds crediting window exception rules
             else false
         end as is_window_exception,
         e.exception_days as requested_exception_days,
-        o.snapshot_date,
-        o.is_live
+        false as is_audit_override,
+        null as audit_file_row
 
     from sales_crediting_arr as o
         left join greatest_exception as e
@@ -118,6 +124,64 @@ final as ( -- Adds crediting window exception rules
         left join rpt_credit_owner_meta as om
             on
                 credited_owner_id = om.user_id
+),
+
+audit_overrides as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['la.organization_id', 'la.crediting_value_rule', 'la.credit_at', 'la._row']) }} as uid,
+        la.crediting_month,
+        la.account_id,
+        coalesce(do.account_name, do.name) as company_name,
+        la.credited_owner_id,
+        la.organization_id,
+        la.contract_id,
+        la.contract_category,
+        la.crediting_value_rule,
+        la.revenue_stream_id,
+        la.crediting_window_start,
+        la.crediting_window_end,
+        la.credit_at,
+        la.credited_mrr,
+        la.credited_mrr * 12 as credited_arr,
+        om.segment,
+        om.region,
+        om.sub_region,
+        om.owner_team as credited_owner_team,
+        om.owner_name as credited_owner_name,
+        om.owner_email as credited_owner_email,
+        om.owner_manager_sfdc as credited_owner_manager,
+        om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
+        om.owner_job_title as credited_owner_job_title,
+        case
+            when la.crediting_window_end is null then null
+            when la.credit_at::date <= la.crediting_window_end then 'New'
+            else 'Expansion'
+        end as credit_status,
+        current_date as snapshot_date,
+        true as is_live,
+        false as is_window_exception,
+        null as requested_exception_days,
+        true as is_audit_override,
+        la._row as audit_file_row
+    from override_mapped_audit_log_adjustment as la
+    left join rpt_credit_owner_meta as om
+        on
+            la.credited_owner_id = om.user_id
+    left join dim_organization as do
+        on la.organization_id = do.organization_id
+),
+
+unified as (
+    select * from pre_audit
+    union all
+    select * from audit_overrides
+),
+
+final as (
+    select
+        row_number() over (order by credit_at, organization_id, contract_id, crediting_value_rule, uid) as id,
+        *
+    from unified
 )
 
 select * from final
