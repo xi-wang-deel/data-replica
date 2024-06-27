@@ -41,7 +41,6 @@ view: fact_looker_dashboard_elements {
     }
 
     dimension: dashboard_element_id {
-      hidden: yes
       type: number
       sql: ${TABLE}.dashboard_element_id ;;
       description: "The unique ID of the dashboard element."

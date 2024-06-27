@@ -1,4 +1,3 @@
-
 # int_organization_deelhr_daily
 
 {% docs int_organization_deelhr_daily__organization_id %}
@@ -140,3 +139,14 @@ The date when setup for Deel HR features was completed for the organization.
 {% docs int_organization_deelhr_daily__count_number_of_workers_mass_edited %}
 The date when setup for Deel HR features was completed for the organization.
 {% enddocs %}
+
+{% docs int_organization_deelhr_daily__daily_sum_features_used %}
+Total count of features used by an organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__primary_product_code %}
+The primary product code of the product. Mapping done via seed (search_keywords_business_units_product_code_mapping)
+{% enddocs %}
+
+
+

@@ -15,7 +15,3 @@ Returns TRUE if an organization had either saas_revenue, service_revenue, or con
 {% docs fact_organization_monthly__is_organization_generating_revenue_monthly %}
 Returns TRUE if an organization had at least one contract contributing revenue in a given month
 {% enddocs %}
-
-{% docs fact_organization_monthly__sum_features_used %}
-sum of all features used in a given month
-{% enddocs %}

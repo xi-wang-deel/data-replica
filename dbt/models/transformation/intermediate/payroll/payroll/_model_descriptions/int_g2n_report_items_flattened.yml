@@ -33,6 +33,18 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened__base_salary") }}
 
+      - name: employee_bonuses_and_allowances
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employee_bonuses_and_allowances") }}
+
+      - name: employee_deductions_and_taxes
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employee_deductions_and_taxes") }}
+
+      - name: employee_income_tax
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employee_income_tax") }}
+
       - name: employee_name
         description: |
           {{ doc("int_g2n_report_items_flattened__employee_name") }}
@@ -41,21 +53,9 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened__employer_contribution") }}
 
-      - name: employer_cost
+      - name: employer_total_liabilities
         description: |
-          {{ doc("int_g2n_report_items_flattened__employer_cost") }}
-
-      - name: eor_ops_current_pay_cycle_base_salary
-        description: |
-          {{ doc("int_g2n_report_items_flattened__eor_ops_current_pay_cycle_base_salary") }}
-
-      - name: eor_ops_employer_contributions
-        description: |
-          {{ doc("int_g2n_report_items_flattened__eor_ops_employer_contributions") }}
-
-      - name: eor_ops_net_salary
-        description: |
-          {{ doc("int_g2n_report_items_flattened__eor_ops_net_salary") }}
+          {{ doc("int_g2n_report_items_flattened__employer_total_liabilities") }}
 
       - name: eor_ops_severance_payout
         description: |
@@ -76,10 +76,6 @@ models:
       - name: net_pay
         description: |
           {{ doc("int_g2n_report_items_flattened__net_pay") }}
-
-      - name: net_salary
-        description: |
-          {{ doc("int_g2n_report_items_flattened__net_salary") }}
 
       - name: not_paid_through_deel
         description: |
@@ -103,4 +99,4 @@ models:
 
       - name: updated_at
         description: |
-          {{ doc("int_g2n_report_items_flattened__updated_at") }}
+          {{ doc("int_g2n_report_items_flattened__updated_at") }}      

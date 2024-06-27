@@ -16,7 +16,7 @@ view: +fact_looker_dashboard_element_fields {
 #{
 
   set: detail {
-    fields: [dashboard_id, dashboard_element_id, query_model, query_explore, element_title, query_fields, field_usage_category]
+    fields: [dashboard_id, dashboard_element_id, model_name, explore_name, element_title, field_full_name, field_usage_category]
   }
 
 #}

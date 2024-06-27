@@ -32,7 +32,20 @@ view: fact_looker_looks {
   dimension: folder_name {
     type: string
     sql: ${TABLE}.folder_name ;;
+    html: <a href="https://deel.cloud.looker.com/boards/{{ folder_id._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
     description: "The name of the folder."
+  }
+
+  dimension: folder_category {
+    type: string
+    sql: ${TABLE}.folder_category ;;
+    description: "The `folder_category` field classifies folders into specific categories based on their `folder_id` and properties. The classification is determined as follows:
+
+    - **users**: Folders with `folder_id = '2'`
+    - **embed users**: Folders with `folder_id = '3'`
+    - **embed groups**: Folders with `folder_id = '4'`
+    - **personal**: Folders that are either personal folders (`is_personal = true`) or descendants of personal folders (`is_personal_descendant = true`)
+    - **shared**: All other folders that do not meet the above criteria"
   }
 
   dimension: folder_creator_email {
@@ -64,6 +77,13 @@ view: fact_looker_looks {
     type: number
     sql: ${TABLE}.look_favorite_count ;;
     description: "Number of times the Look has been marked as a favorite by users."
+  }
+
+  dimension: was_used_in_the_last_90_days {
+    label: "Was Used in the last 90 Days?"
+    type: yesno
+    sql: ${TABLE}.was_used_in_the_last_90_days ;;
+    description: "Boolean flagging if element was used in the last 90 days"
   }
 
   dimension: days_since_last_accessed_at {

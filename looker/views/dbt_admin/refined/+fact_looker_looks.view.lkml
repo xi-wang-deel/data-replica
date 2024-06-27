@@ -16,7 +16,7 @@ view: +fact_looker_looks {
 #{
 
   set: detail {
-    fields: [folder_name, look_title, look_view_count, look_favorite_count, last_accessed_at_date, days_since_last_accessed_at]
+    fields: [folder_name, folder_category, look_title, look_view_count, look_favorite_count, last_accessed_at_date, days_since_last_accessed_at]
   }
 
 #}
