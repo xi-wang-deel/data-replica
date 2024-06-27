@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: metrics_deelhr__bu_product_org_monthly
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This table contains daily metrics for Deel HR products and organizations, aggregated at the monthly level
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_deelhr_daily__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: monthly_sum_features_used
+        description: |
+          {{ doc("metrics_deelhr__bu_product_org_monthly__monthly_sum_features_used") }}
+        tests:
+         - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 10

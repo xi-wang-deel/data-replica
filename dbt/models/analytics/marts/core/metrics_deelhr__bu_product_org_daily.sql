@@ -1,0 +1,51 @@
+-- metrics_deelhr__bu_product_org_daily
+
+{{
+  config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'core',
+    unique_key = 'unique_key',
+    tags = ['daily', 'core']
+  )
+}}
+
+
+with final as (
+    select
+        unique_key,
+        date,
+        organization_id,
+        business_unit,
+        primary_product_code,
+
+        count_custom_data_reports,
+        count_custom_fields,
+        count_dashboards,
+        count_direct_employees,
+        count_direct_employees_logged_in,
+        count_direct_employees_offboarded,
+        count_direct_employees_onboarded,
+        count_mass_edits,
+        count_number_of_workers_mass_edited,
+        count_org_chart,
+        count_time_offs,
+        count_workflows_used,
+
+        is_custom_data_reports_used_on_date,
+        is_custom_fields_used_on_date,
+        is_dashboards_used_on_date,
+        is_deel_hr_auto_enabled,
+        is_deel_hr_enabled,
+        is_mass_edits_used_on_date,
+        is_org_chart_used_on_date,
+        is_time_offs_used_on_date,
+        is_workflow_used_on_date,
+        is_deel_hr_active_on_date,
+        are_direct_employees_logged_in_on_date,
+        are_direct_employees_offboarded_on_date,
+        are_direct_employees_onboarded_on_date
+    from {{ ref('int_organization_deelhr_daily') }}
+)
+
+select * from final
