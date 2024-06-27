@@ -11,14 +11,14 @@ with table_freshness as (
         and table_name != 'fivetran_audit'
     group by all
     having
-        hours_since_last_sync > 3
+        hours_since_last_sync > 4
         and hours_since_last_sync <= 24
+),
+
+aggregate as ( -- aggregate to a single granularity so we can apply a filter in select statement in following section
+    select count(*) as table_count
+    from table_freshness
 )
 
-select
-   connector_name,
-   schema_name,
-   table_name,
-   hours_since_last_sync
-from table_freshness
-order by 2, 4 desc
+select 1 from aggregate
+where table_count > 200
