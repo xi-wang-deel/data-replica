@@ -104,7 +104,7 @@ view: gross_to_net_payroll_report_items {
   dimension: employer_cost {
     type: string
     group_label: "G2N item information"
-    sql: ${TABLE}.employer_cost ;;
+    sql: ${TABLE}.employer_total_liabilities ;;
     description: ""
   }
 

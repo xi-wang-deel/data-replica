@@ -10,44 +10,42 @@
   )
 }}
 
-with g2n_item as (
-    select *
-    from {{ ref('int_g2n_report_items_flattened') }}
-    where deleted_at is null
-),
-
-final as (
+with final as (
     select
         -- IDs
-        g2n_item.g2n_report_item_id,
-        g2n_item.g2n_report_id,
-        g2n_item.contract_id,
-        g2n_item.contract_oid,
+        g2n_report_item_id,
+        g2n_report_id,
+        contract_id,
+        contract_oid,
 
         -- Strings
-        g2n_item.base_salary,
-        g2n_item.net_salary,
-        g2n_item.employee_name,
-        g2n_item.employer_contribution,
-        g2n_item.employer_cost,
-        g2n_item.gross_pay,
-        g2n_item.net_pay,
-        g2n_item.paid_through_deel,
-        g2n_item.not_paid_through_deel,
-        g2n_item.total_severance_pay,
-        g2n_item.eor_ops_current_pay_cycle_base_salary,
-        g2n_item.eor_ops_severance_payout,
-        g2n_item.eor_ops_net_salary,
-        g2n_item.eor_ops_vacation_accrual_payout,
+        employee_name,
 
         -- Numerics
+        base_salary,
+        gross_pay,
+        net_pay,
+        employee_bonuses_and_allowances,
+        employee_income_tax,
+        employee_deductions_and_taxes,
+        employer_contribution,
+        employer_total_liabilities,
+        funding_amount,
+        paid_through_deel,
+        not_paid_through_deel,
+        total_severance_pay,
+        eor_ops_severance_payout,
+        eor_ops_vacation_accrual_payout,
+
         -- Booleans
         -- Dates
-        -- Timestamps
-        g2n_item.created_at,
-        g2n_item.updated_at
 
-    from g2n_item
+        -- Timestamps
+        created_at,
+        updated_at
+
+    from {{ ref('int_g2n_report_items_flattened') }}
+    where deleted_at is null
 )
 
 select *
