@@ -103,7 +103,7 @@
   message: |
     <!here> We have over 200 Fivetran Connections that stopped syncing today. Please investigate!
     
-    See <https://app.snowflake.com/iawnckz/fk65371/#/fivetran-connection-check-d4QYcD9DB%7C"Fivetran Connection Check"> for the full list.
+    See <https://app.snowflake.com/iawnckz/fk65371/#/fivetran-connection-check-d4QYcD9DB|Fivetran Connection Check> for the full list.
   query_path: alert_queries/data_platform/dbt_model_freshness_today.sql
 
 - name: empty_utm_mediums

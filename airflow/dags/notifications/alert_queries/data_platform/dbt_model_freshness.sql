@@ -19,7 +19,7 @@ table_aggregate_stats as (
             when hours_since_last_sync <= 24 then '1) Within 1 day'
             when hours_since_last_sync > 24 and hours_since_last_sync <= 72 then '2) Within 1-3 days'
             when hours_since_last_sync > 72 and hours_since_last_sync <= 168 then '3) Within 3-7 days'
-            else '4) Over one week'
+            else '4) Over 1 week'
         end as last_sync_window,
         count(*) as count_tables
     from table_freshness
