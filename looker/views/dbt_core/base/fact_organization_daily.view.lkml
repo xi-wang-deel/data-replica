@@ -1,6 +1,6 @@
 view: fact_organization_daily {
   sql_table_name:
-  -- if dev -- analytics.dbt_core.fact_organization_daily
+  -- if dev -- dev_analytics.dbt_core.fact_organization_daily
   -- if prod -- analytics.dbt_core.fact_organization_daily
   ;;
 
@@ -248,7 +248,17 @@ view: fact_organization_daily {
     type: number
     value_format_name: currency_value_format
     sql: ${TABLE}.saas_revenue_usd ;;
-    description: "Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE."
+    description: "Total amount of SaaS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
+  }
+
+  dimension: service_revenue_usd {
+    hidden:  yes
+    label: "Service Revenue USD"
+    group_label: "Revenue Dimensions"
+    type: number
+    value_format_name: currency_value_format
+    sql: ${TABLE}.service_revenue_usd ;;
+    description: "Total amount of Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'Services'."
   }
 
   dimension: revenue_usd {
@@ -279,118 +289,6 @@ view: fact_organization_daily {
     value_format_name: currency_value_format
     sql: ${TABLE}.arr_usd ;;
     description: "Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
-  }
-
-  dimension: is_custom_data_reports_used_on_date {
-    label: "Is Custom Data Reports Used on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_custom_data_reports_used_on_date ;;
-    description: "Boolean flag indicating whether custom data reports were accessed on the specified date."
-  }
-
-  dimension: is_custom_fields_used_on_date {
-    label: "Is Custom Fields Used on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_custom_fields_used_on_date ;;
-    description: "Shows whether custom fields were used by the organization on the specified date."
-  }
-
-  dimension: is_dashboards_used_on_date {
-    label: "Is Dashboards Used on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_dashboards_used_on_date ;;
-    description: "Indicates if dashboards were accessed by the organization on the specified date."
-  }
-
-  dimension: is_deel_hr_auto_enabled {
-    label: "Is Deel Hr Auto Enabled"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_deel_hr_auto_enabled ;;
-    description: "Indicates whether the auto-enable feature for Deel HR is activated for the organization."
-  }
-
-  dimension: is_deel_hr_enabled {
-    label: "Is Deel Hr Enabled"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_deel_hr_enabled ;;
-    description: "Has Deel Engage feature enabled?"
-  }
-
-  dimension: is_deel_hr_feature_active_on_date {
-    label: "Is Deel Hr Feature Active on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_deel_hr_feature_active_on_date ;;
-    description: "Boolean flag denoting if any Deel HR feature was active for the organization on the specified date."
-  }
-
-  dimension: is_mass_edits_used_on_date {
-    label: "Is Mass Edits Used on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_mass_edits_used_on_date ;;
-    description: "Reflects whether mass edits were performed by the organization on the specified date."
-  }
-
-  dimension: is_org_chart_used_on_date {
-    label: "Is Org Chart Used on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_org_chart_used_on_date ;;
-    description: "Indicates if the org chart feature was utilized by the organization on the specified date."
-  }
-
-  dimension: is_time_offs_used_on_date {
-    label: "Is Time Offs Used on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_time_offs_used_on_date ;;
-    description: "Shows if any time-off related features were used by the organization on the specified date."
-  }
-
-  dimension: is_workflow_used_on_date {
-    label: "Is Workflow Used on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_workflow_used_on_date ;;
-    description: "Boolean flag indicating if workflow features were used by the organization on the specified date."
-  }
-
-  dimension: is_deel_hr_active_on_date {
-    label: "Is Deel HR Active on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_deel_hr_active_on_date ;;
-    description: ""
-  }
-
-  dimension: are_direct_employees_logged_in_on_date {
-    label: "Are Direct Employees Logged In on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.are_direct_employees_logged_in_on_date ;;
-    description: "Boolean flag indicating if any direct employee logged in on the specified date."
-  }
-
-  dimension: are_direct_employees_offboarded_on_date {
-    label: "Are Direct Employees Offboarded on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.are_direct_employees_offboarded_on_date ;;
-    description: "Boolean flag showing whether any direct employees were offboarded on the specified date."
-  }
-
-  dimension: are_direct_employees_onboarded_on_date {
-    label: "Are Direct Employees Onboarded on Date"
-    group_label: "Deel HR Dimensions"
-    type: yesno
-    sql: ${TABLE}.are_direct_employees_onboarded_on_date ;;
-    description: "Boolean flag indicating if any direct employees were onboarded on the specified date."
   }
 
   dimension: contracts_active_daily {
@@ -463,7 +361,15 @@ view: fact_organization_daily {
     group_label: "Organization Booleans"
     type: yesno
     sql: ${TABLE}.is_organization_active_daily ;;
-    description: "Returns TRUE is an organization has either revenue_usd or contracts_active above that value of 0 on a given day."
+    description: "Returns TRUE is an organization has either saas_revenue, service_revenue, or contracts_active above that value of 0 on a given day."
+  }
+
+  dimension: is_organization_generating_saas_service_revenue_daily {
+    hidden: yes
+    group_label: "Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_organization_generating_saas_service_revenue_daily ;;
+    description: "Returns TRUE is the organization has generated SaaS or Service revenues above 0 dollars in a given day"
   }
 
 #}
@@ -474,10 +380,11 @@ view: fact_organization_daily {
 
 #{
 
-  measure: count {
+  measure: count_rows {
     hidden: yes
     type: count
     drill_fields: [detail*]
+    description: "Number of rows in the source table"
   }
 
 #}

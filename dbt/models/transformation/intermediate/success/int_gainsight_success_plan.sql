@@ -103,6 +103,7 @@ final as (
         success_plan.pim_1_email,
         success_plan.pim_2_email,
         success_plan.onboarding_journey,
+        success_plan.obm_pulse,
         gs_user.user_email as owner_email,
         gs_user.name as owner_name,
         gs_manager.user_email as manager_email,

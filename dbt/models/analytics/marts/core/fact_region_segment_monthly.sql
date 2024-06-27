@@ -42,7 +42,7 @@ organizations as ( -- get active organizations
         coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(segment, 'no_segment_attributed') as segment,
         count(distinct case when is_organization_active_monthly = true then organization_id end) as active_organizations,
-        count(distinct case when is_organization_revenue_contributing = true then organization_id end) as rev_contributing_organizations
+        count(distinct case when is_organization_generating_revenue_monthly = true then organization_id end) as rev_contributing_organizations
     from {{ ref('fact_organization_monthly') }}
     group by all
 ),
@@ -70,51 +70,51 @@ final as (
         -- Opportunities Sales Qualified
         gtm.opportunities_sales_qualified,
         gtm.opportunities_new_business_sales_qualified,
-        gtm.opportunities_upsell_sales_qualified,
+        gtm.opportunities_expansion_sales_qualified,
         gtm.opportunities_cross_sell_sales_qualified,
         gtm.opportunities_marketing_sales_qualified,
         gtm.opportunities_ae_sales_qualified,
         gtm.opportunities_sdr_sales_qualified,
         gtm.opportunities_partner_sales_qualified,
         gtm.opportunities_new_business_marketing_sales_qualified,
-        gtm.opportunities_upsell_marketing_sales_qualified + gtm.opportunities_cross_sell_marketing_sales_qualified
+        gtm.opportunities_expansion_marketing_sales_qualified + gtm.opportunities_cross_sell_marketing_sales_qualified
             as opportunities_existing_business_marketing_sales_qualified,
         gtm.opportunities_new_business_ae_sales_qualified,
-        gtm.opportunities_upsell_ae_sales_qualified + gtm.opportunities_cross_sell_ae_sales_qualified
+        gtm.opportunities_expansion_ae_sales_qualified + gtm.opportunities_cross_sell_ae_sales_qualified
             as opportunities_existing_business_ae_sales_qualified,
         gtm.opportunities_new_business_sdr_sales_qualified,
-        gtm.opportunities_upsell_sdr_sales_qualified + gtm.opportunities_cross_sell_sdr_sales_qualified
+        gtm.opportunities_expansion_sdr_sales_qualified + gtm.opportunities_cross_sell_sdr_sales_qualified
             as opportunities_existing_business_sdr_sales_qualified,
         gtm.opportunities_new_business_partner_sales_qualified,
-        gtm.opportunities_upsell_partner_sales_qualified + gtm.opportunities_cross_sell_partner_sales_qualified
+        gtm.opportunities_expansion_partner_sales_qualified + gtm.opportunities_cross_sell_partner_sales_qualified
             as opportunities_existing_business_partner_sales_qualified,
 
         -- Opportunities Closed
         gtm.opportunities_closed,
         gtm.opportunities_new_business_closed,
-        gtm.opportunities_upsell_closed,
+        gtm.opportunities_expansion_closed,
         gtm.opportunities_cross_sell_closed,
 
         -- Opportunities Closed Won
         gtm.opportunities_closed_won,
         gtm.opportunities_new_business_closed_won,
-        gtm.opportunities_upsell_closed_won,
+        gtm.opportunities_expansion_closed_won,
         gtm.opportunities_cross_sell_closed_won,
         gtm.opportunities_marketing_closed_won,
         gtm.opportunities_ae_closed_won,
         gtm.opportunities_sdr_closed_won,
         gtm.opportunities_partner_closed_won,
         gtm.opportunities_new_business_marketing_closed_won,
-        gtm.opportunities_upsell_marketing_closed_won + gtm.opportunities_cross_sell_marketing_closed_won
+        gtm.opportunities_expansion_marketing_closed_won + gtm.opportunities_cross_sell_marketing_closed_won
             as opportunities_existing_business_marketing_closed_won,
         gtm.opportunities_new_business_ae_closed_won,
-        gtm.opportunities_upsell_ae_closed_won + gtm.opportunities_cross_sell_ae_closed_won
+        gtm.opportunities_expansion_ae_closed_won + gtm.opportunities_cross_sell_ae_closed_won
             as opportunities_existing_business_ae_closed_won,
         gtm.opportunities_new_business_sdr_closed_won,
-        gtm.opportunities_upsell_sdr_closed_won + gtm.opportunities_cross_sell_sdr_closed_won
+        gtm.opportunities_expansion_sdr_closed_won + gtm.opportunities_cross_sell_sdr_closed_won
             as opportunities_existing_business_sdr_closed_won,
         gtm.opportunities_new_business_partner_closed_won,
-        gtm.opportunities_upsell_partner_closed_won + gtm.opportunities_cross_sell_partner_closed_won
+        gtm.opportunities_expansion_partner_closed_won + gtm.opportunities_cross_sell_partner_closed_won
             as opportunities_existing_business_partner_closed_won,
         gtm.opportunities_new_business_qualified_meeting,
         gtm.expected_mrr_new_business_qualified_meeting

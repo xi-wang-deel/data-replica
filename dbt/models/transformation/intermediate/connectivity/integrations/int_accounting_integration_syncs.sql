@@ -37,6 +37,7 @@ all_syncs as (
         is_synced,
         is_error,
         is_invoice,
+        is_gl,
         is_deleted,
         event_created_at as sync_created_at
 
@@ -58,6 +59,7 @@ xero_syncs as (
         is_synced,
         is_error,
         true as is_invoice,
+        false as is_gl,
         false as is_deleted,                -- deleted rows excluded in this table, hence it is false
         sync_updated_at as sync_created_at  -- data gets updated in this table, hence taking sync_updated_at
 
@@ -93,6 +95,7 @@ final as (
         stitched.is_synced,
         stitched.is_error,
         stitched.is_invoice,
+        stitched.is_gl,
         stitched.is_deleted,
         iff(stitched.is_invoice = true and stitched.is_synced = true, stitched.sync_created_at, null) as invoice_synced_at,
         stitched.sync_created_at

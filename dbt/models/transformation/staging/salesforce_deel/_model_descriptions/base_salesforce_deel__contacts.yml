@@ -165,3 +165,7 @@ models:
       - name: frontier_score
         description: |
           {{ doc("base_salesforce_deel_contacts__frontier_score") }}
+
+      - name: is_email_valid
+        description: |
+          {{ doc("base_salesforce_deel_contacts__is_email_valid") }}

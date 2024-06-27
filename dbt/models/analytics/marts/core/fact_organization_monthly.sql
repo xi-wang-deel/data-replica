@@ -101,20 +101,7 @@ organization_monthly_agg as (
         sum(odc.gmv_paid_amount_usd) as gmv_paid_amount_usd,
         sum(odc.gmv_processing_amount_usd) as gmv_processing_amount_usd,
         sum(odc.gmv_pending_amount_usd) as gmv_pending_amount_usd,
-        sum(odc.gmv_open_amount_usd) as gmv_open_amount_usd,
-
-        -- hr
-        count(distinct case when odc.count_custom_data_reports > 0 then 'count_custom_data_reports' end)
-        + count(distinct case when odc.count_custom_fields > 0 then 'count_custom_fields' end)
-        + count(distinct case when odc.count_dashboards > 0 then 'count_dashboards' end)
-        + count(distinct case when odc.count_direct_employees_logged_in > 0 then 'count_direct_employees_logged_in' end)
-        + count(distinct case when odc.count_direct_employees_offboarded > 0 then 'count_direct_employees_offboarded' end)
-        + count(distinct case when odc.count_direct_employees_onboarded > 0 then 'count_direct_employees_onboarded' end)
-        + count(distinct case when odc.count_mass_edits > 0 then 'count_mass_edits' end)
-        + count(distinct case when odc.count_number_of_workers_mass_edited > 0 then 'count_number_of_workers_mass_edited' end)
-        + count(distinct case when odc.count_org_chart > 0 then 'count_org_chart' end)
-        + count(distinct case when odc.count_time_offs > 0 then 'count_time_offs' end)
-        + count(distinct case when odc.count_workflows_used > 0 then 'count_workflows_used' end) as sum_features_used
+        sum(odc.gmv_open_amount_usd) as gmv_open_amount_usd
 
     from organization_daily_stats as odc
     group by 1, 2, 3, 4
@@ -167,22 +154,20 @@ final as ( -- join all aggregations together and use date spine to represent all
         round(oacd.gmv_open_amount_usd, 2) as gmv_open_amount_usd,
 
         -- revenue producing contracts
-        rc.contracts_revenue_contributing,
+        rc.contracts_generating_revenue,
 
         -- revenues, MRR, & ARR
         rc.saas_revenue_usd,
+        rc.service_revenue_usd,
         rc.revenue_usd,
         rc.mrr_usd,
         rc.arr_usd,
+        ocm.is_organization_payable_monthly,
+        rc.contracts_generating_revenue > 0 as is_organization_generating_revenue_monthly,
+        rc.is_organization_generating_saas_service_revenue_monthly,
+        rc.saas_revenue_usd > 0 or rc.service_revenue_usd > 0 or ocm.contracts_active_monthly > 0 as is_organization_active_monthly
 
-        -- hr
-        oacd.sum_features_used,
-
-        rc.contracts_revenue_contributing > 0 as is_organization_revenue_contributing,
-        rc.revenue_usd > 0 or ocm.contracts_active_monthly > 0 as is_organization_active_monthly
-
-    from
-        active_org_date_spine as acods
+    from active_org_date_spine as acods
         left join organization_monthly_agg as oacd
             on acods.unique_key = oacd.unique_key
         left join org_rev_monthly as rc

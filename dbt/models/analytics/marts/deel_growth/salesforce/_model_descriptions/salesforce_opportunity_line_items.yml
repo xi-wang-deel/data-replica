@@ -48,6 +48,10 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__map_primary_product__business_unit") }}
 
+      - name: lifecycle_opportunity_line_item_type
+        description: |
+          {{ doc("int_salesforce_opportunities__lifecycle_opportunity_line_item_type") }}
+
       - name: line_item_quantity
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity") }}

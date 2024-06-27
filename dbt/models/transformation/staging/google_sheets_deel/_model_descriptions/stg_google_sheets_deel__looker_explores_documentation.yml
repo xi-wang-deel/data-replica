@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__looker_explores_documentation
+    description: |
+      Data Owner: Javier Gamboa
+
+      This model is for storing data for looker explores manual mappings.
+      Gsheet documentation link: https://docs.google.com/spreadsheets/d/18z6gTnspJfgd1QTVPDIWk-gqv-NM6ONfUAVXaIqlvWE/edit#gid=0
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__pk") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: row_id
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__row_id") }}
+
+      - name: business_owner_email
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__business_owner_email") }}
+
+      - name: team_owner
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__team_owner") }}
+
+      - name: data_owner_email
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__data_owner_email") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__description") }}
+
+      - name: explore_label
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__explore_label") }}
+
+      - name: explore_model
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__explore_model") }}
+
+      - name: explore_name
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__explore_name") }}
+
+      - name: explore_wiki
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__explore_wiki") }}
+
+      - name: use_case
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__use_case") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation___fivetran_synced") }}
+

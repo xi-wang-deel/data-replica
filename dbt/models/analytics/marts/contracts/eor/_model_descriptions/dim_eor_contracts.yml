@@ -3153,3 +3153,7 @@ models:
       - name: was_in_mass_upload
         description: |
           {{ doc("int_contracts__was_in_mass_upload") }}
+
+      - name: invitation_sent_at
+        description: |
+          {{ doc("dim_eor_contracts__invitation_sent_at") }}

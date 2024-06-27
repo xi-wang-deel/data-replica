@@ -207,9 +207,9 @@ view: fact_region_segment_monthly {
     description: "Number of New Business opportunities sales qualified by our SDR horseman lead sources "
   }
 
-  measure: opportunities_upsell_closed_won {
+  measure: opportunities_expansion_closed_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_UPSELL_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_EXPANSION_CLOSED_WON" ;;
     description: "Number of Upsell opportunities that have been Closed Won. Upsell in this context means that the account has had a previous
     Closed Won opportunity for the same primary product   "
   }
@@ -221,17 +221,17 @@ view: fact_region_segment_monthly {
     description: ""
   }
 
-  measure: opportunities_upsell_sales_qualified {
+  measure: opportunities_expansion_sales_qualified {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_UPSELL_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_EXPANSION_SALES_QUALIFIED" ;;
     description: "Number of Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
   }
 
 
-  measure: opportunities_upsell_closed {
+  measure: opportunities_expansion_closed {
     type: sum
-    sql: ${TABLE}.opportunities_upsell_closed ;;
+    sql: ${TABLE}.opportunities_expansion_closed ;;
     description: ""
   }
 

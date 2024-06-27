@@ -57,3 +57,9 @@ explore: fact_employee_contracts_monthly {
     sql_on: ${fact_employee_contracts_monthly.contract_oid} = ${dim_deel_employees_ssot.contract_oid} ;;
   }
 }
+
+explore: fact_hris_data_quality_checks {
+  label: "Data Audit SSOT x HRIS "
+  description: "This explore contains the data check across the SSOT Google Spreadsheet and Deel HRIS system."
+
+}

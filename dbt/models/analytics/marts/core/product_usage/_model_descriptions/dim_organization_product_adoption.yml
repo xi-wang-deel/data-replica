@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_organization_product_adoption
+    description: |
+      Data Owner: Data Platform Team
+
+      This model is a dimension table with one row per Organization and Feature. It contains metrics at that granularity. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_organization_product_adoption__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_product_usage_daily__organization_id") }}
+
+      - name: feature_category
+        description: |
+          {{ doc("int_organization_product_usage_daily__feature_category") }}
+
+      - name: feature_name
+        description: |
+          {{ doc("int_organization_product_usage_daily__feature_name") }}
+
+      - name: onboarding_completed_date
+        description: |
+          {{ doc("dim_organization_product_adoption__onboarding_completed_date") }}
+
+      - name: first_adopted_date
+        description: |
+          {{ doc("dim_organization_product_adoption__first_adopted_date") }}
+
+      - name: days_to_value
+        description: |
+          {{ doc("dim_organization_product_adoption__days_to_value") }}

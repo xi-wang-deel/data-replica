@@ -1,0 +1,145 @@
+version: 2
+
+models:
+  - name: int_looker_model_explores_views_fields
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table maps  Looker Models, Explores, Views and fields.
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__looker_history_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: model_name
+        description: |
+          {{ doc("stg_looker_deel__model_explores__model_name") }}
+
+      - name: explore_name
+        description: |
+          {{ doc("stg_looker_deel__model_explores__explore_name") }}
+
+      - name: explore_label
+        description: |
+          {{ doc("stg_looker_deel__model_explores__explore_label") }}
+
+      - name: explore_description
+        description: |
+          {{ doc("stg_looker_deel__model_explores__explore_description") }}
+
+      - name: is_explore_hidden
+        description: |
+          {{ doc("stg_looker_deel__model_explores__is_explore_hidden") }}
+
+      - name: view_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__view_name") }}
+
+      - name: view_original_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__original_view") }}
+
+      - name: view_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__view_label") }}
+
+      - name: view_category
+        description: |
+          {{ doc("int_looker_model_explores_views_fields__view_category") }}
+
+      - name: relationship
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__relationship") }}
+
+      - name: sql_on
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__sql_on") }}
+
+      - name: join_type
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__join_type") }}
+
+      - name: filtered_fields
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__filtered_fields") }}
+
+      - name: field_category
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_category") }}
+
+      - name: field_type
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_type") }}
+
+      - name: field_full_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_full_name") }}
+
+      - name: field_original_full_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_original_full_name") }}
+
+      - name: field_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_name") }}
+
+      - name: field_description
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_description") }}
+
+      - name: field_full_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_full_label") }}
+
+      - name: field_short_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_short_label") }}
+
+      - name: macro_label_short
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__macro_label_short") }}
+
+      - name: field_group_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_group_label") }}
+
+      - name: macro_field_group_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__macro_field_group_label") }}
+
+      - name: field_sql
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_sql") }}
+
+      - name: lookml_link
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__lookml_link") }}
+
+      - name: field_lookml_layer
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_lookml_layer") }}
+
+      - name: num_times_historically_used
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__num_times_historically_used") }}
+
+      - name: is_field_hidden
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__is_field_hidden") }}
+
+      - name: is_field_primary_key
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__is_field_primary_key") }}
+
+      - name: field_inserted_at
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_inserted_at") }}
+
+      - name: field_tags
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_tags") }}
+

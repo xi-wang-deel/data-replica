@@ -131,7 +131,8 @@ org_contracts_payable_monthly as ( -- aggregate and define KPIs for organization
         primary_product_code::text as primary_product_code_c,
         {{ dbt_utils.generate_surrogate_key(['date_c', 'organization_id_c', 'business_unit_c', 'primary_product_code_C']) }}
             as unique_key,
-        count(distinct contract_id) as contracts_payable_monthly
+        count(distinct contract_id) as contracts_payable_monthly,
+        contracts_payable_monthly > 0 as is_organization_payable_monthly
     from contracts_payable
     group by 1, 2, 3, 4, 5
 ),
@@ -148,7 +149,8 @@ final as ( -- join all aggregations together and use date spine to represent all
         oacam.contract_addons_active_monthly,
         oacm.terminations_executed,
         oacm.terminations_addressable_executed,
-        ocmp.contracts_payable_monthly
+        ocmp.contracts_payable_monthly,
+        ocmp.is_organization_payable_monthly
     from
         active_org_date_spine as acods
         left join org_active_contracts_monthly as oacm
