@@ -43,6 +43,7 @@ view: +dim_looker_view_fields {
 
   measure: count {
     type: count
+    filters: [pk: "-NULL"]
     drill_fields: [detail*]
   }
 

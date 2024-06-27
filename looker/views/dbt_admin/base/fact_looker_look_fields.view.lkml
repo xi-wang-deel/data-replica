@@ -45,18 +45,25 @@ view: fact_looker_look_fields {
     description: "The identifier for the specific query executed within Looker."
   }
 
-  dimension: query_model {
+  dimension: model_name {
     type: string
-    sql: ${TABLE}.query_model ;;
+    sql: ${TABLE}.model_name ;;
     html: <a href="https://deel.cloud.looker.com/projects/deel/files/looker/models/{{ value }}.model.lkml" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
-    description: "The LookML model used in the query."
+    description: "This field specifies the name of the Looker model to which the explore belongs. The model name helps in identifying the context and the set of explores, views, and dimensions that are associated with a particular subject area or data source."
   }
 
-  dimension: query_explore {
+  dimension: explore_name {
     type: string
-    sql: ${TABLE}.query_explore ;;
-    html: <a href="https://deel.cloud.looker.com/projects/deel/files/looker/models/{{ query_model._value }}.model.lkml" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
-    description: "The Explore from which the query was run."
+    sql: ${TABLE}.explore_name ;;
+    html: <a href="https://deel.cloud.looker.com/projects/deel/files/looker/models/{{ model_name._value }}.model.lkml" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "This field indicates the technical name of the Looker explore. It is used internally within Looker to reference the explore in LookML and other configurations. The name should follow consistent naming conventions to ensure clarity and ease of use."
+  }
+
+  dimension: explore_label {
+    type: string
+    sql: ${TABLE}.explore_label ;;
+    html: <a href="https://deel.cloud.looker.com/projects/deel/files/looker/models/{{ model_name._value }}.model.lkml" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "Specifies the original view from which the field is derived."
   }
 
   dimension: look_title {
@@ -66,16 +73,30 @@ view: fact_looker_look_fields {
     description: "Title of the Look."
   }
 
-  dimension: query_fields {
+  dimension: field_full_name {
     type: string
-    sql: ${TABLE}.query_fields ;;
-    description: "The fields that were queried."
+    sql: ${TABLE}.field_full_name ;;
+    html: <a href="https://deel.cloud.looker.com{{ dim_looker_view_fields.lookml_link._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "Presents the full name or identifier of the field in Looker (view + field name)"
   }
 
   dimension: field_usage_category {
     type: string
     sql: ${TABLE}.field_usage_category ;;
     description: "Custom fields to differentiate between filters and dimensions used/selected in the looker query"
+  }
+
+  dimension: team_owner {
+    type: string
+    sql: ${TABLE}.team_owner ;;
+    description: "The slack group address of the data team responsible for the data within the Explore."
+  }
+
+
+  dimension: data_owner_email {
+    type: string
+    sql: ${TABLE}.data_owner_email ;;
+    description: "The email address of the data owner responsible for the data within the Explore."
   }
 
 #}

@@ -16,7 +16,7 @@ view: +fact_looker_dashboards {
 #{
 
   set: detail {
-    fields: [folder_name, dashboard_title, item_view_count, item_favorite_count]
+    fields: [folder_name, folder_category, dashboard_title, item_view_count, item_favorite_count]
   }
 
 #}

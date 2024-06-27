@@ -72,14 +72,14 @@ explore: fact_dashboard_components {
   join: dim_looker_view_fields{
     view_label: "4. Elements Fields Details"
     type: left_outer
-    sql_on:${fact_looker_dashboard_element_fields.query_model} = ${dim_looker_view_fields.model_name}
-            and ${fact_looker_dashboard_element_fields.query_explore} = ${dim_looker_view_fields.explore_name}
-            and ${fact_looker_dashboard_element_fields.query_fields} = ${dim_looker_view_fields.field_full_name};;
-    relationship: one_to_many
+    sql_on:${fact_looker_dashboard_element_fields.model_name} = ${dim_looker_view_fields.model_name}
+            and ${fact_looker_dashboard_element_fields.explore_name} = ${dim_looker_view_fields.explore_name}
+            and ${fact_looker_dashboard_element_fields.field_full_name} = ${dim_looker_view_fields.field_full_name};;
+    relationship: many_to_many
   }
 
   join: fact_looker_board_items{
-    view_label: "5. Boards"
+    view_label: "5. Board Items"
     type: left_outer
     sql_on:${fact_dashboard_components.dashboard_id} = ${fact_looker_board_items.dashboard_id};;
     relationship: one_to_many
@@ -102,9 +102,16 @@ explore: fact_look_components {
   join: dim_looker_view_fields{
     view_label: "3. Look Fields Details"
     type: left_outer
-    sql_on:${fact_looker_look_fields.query_model} = ${dim_looker_view_fields.model_name}
-            and ${fact_looker_look_fields.query_explore} = ${dim_looker_view_fields.explore_name}
-            and ${fact_looker_look_fields.query_fields} = ${dim_looker_view_fields.field_full_name};;
+    sql_on:${fact_looker_look_fields.model_name} = ${dim_looker_view_fields.model_name}
+            and ${fact_looker_look_fields.explore_name} = ${dim_looker_view_fields.explore_name}
+            and ${fact_looker_look_fields.field_full_name} = ${dim_looker_view_fields.field_full_name};;
+    relationship: many_to_many
+  }
+
+  join: fact_looker_board_items{
+    view_label: "4. Board Items"
+    type: left_outer
+    sql_on:${fact_look_components.look_id} = ${fact_looker_board_items.look_id};;
     relationship: one_to_many
   }
 }
