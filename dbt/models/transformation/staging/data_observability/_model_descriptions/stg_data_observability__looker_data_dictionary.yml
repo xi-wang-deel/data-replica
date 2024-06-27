@@ -31,6 +31,10 @@ models:
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__original_view") }}
 
+      - name: view_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__view_name") }}
+
       - name: view_label
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__view_label") }}
@@ -46,6 +50,10 @@ models:
       - name: field_full_name
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__field_full_name") }}
+
+      - name: field_original_full_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_original_full_name") }}
 
       - name: field_name
         description: |
@@ -83,9 +91,13 @@ models:
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__lookml_link") }}
 
-      - name: num_times_used
+      - name: field_lookml_layer
         description: |
-          {{ doc("stg_data_observability_looker_data_dictionary__num_times_used") }}
+          {{ doc("stg_data_observability_looker_data_dictionary__field_lookml_layer") }}
+
+      - name: num_times_historically_used
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__num_times_historically_used") }}
 
       - name: is_field_hidden
         description: |
