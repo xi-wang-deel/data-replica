@@ -98,16 +98,19 @@ view: dim_looker_view_fields {
   dimension: field_full_label {
     type: string
     sql: ${TABLE}.field_full_label ;;
+    html: <a href="https://deel.cloud.looker.com{{ lookml_link._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Represents the full label or display name of the field."
   }
 
   dimension: field_short_label {
     type: string
     sql: ${TABLE}.field_short_label ;;
+    html: <a href="https://deel.cloud.looker.com{{ lookml_link._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Indicates a shortened or abbreviated label for the field."
   }
 
   dimension: macro_label_short {
+    hidden: yes
     type: string
     sql: ${TABLE}.macro_label_short ;;
     description: "Refers to a shortened or abbreviated label to be used by the create_lookml macro."
@@ -120,6 +123,7 @@ view: dim_looker_view_fields {
   }
 
   dimension: macro_field_group_label {
+    hidden: yes
     type: string
     sql: ${TABLE}.macro_field_group_label ;;
     description: "Refers to a the field_group label to be used by the create_lookml macro."
