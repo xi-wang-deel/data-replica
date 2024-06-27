@@ -31,3 +31,4 @@ sources:
       - name: revenue_streams
       - name: map_marketing_campaign_category_primary_product
       - name: map_sales_product_code_primary_product
+      - name: override_mapped_audit_log_adjustment
