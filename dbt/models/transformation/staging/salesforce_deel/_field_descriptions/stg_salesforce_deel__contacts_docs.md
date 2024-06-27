@@ -193,3 +193,7 @@ The current Frontier score for the contact's account. Note: should ideally be se
 is sometimes set after contact creation (and should then be carried over to all the account's contacts), we perform that 
 transformation in a base table in dbt instead
 {% enddocs %}
+
+{% docs base_salesforce_deel_contacts__is_email_valid %}
+True if email of lead/contact is valid email address
+{% enddocs %}
