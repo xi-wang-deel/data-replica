@@ -47,6 +47,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
 
+      - name: lifecycle_opportunity_type
+        description: |
+          {{ doc("int_salesforce_opportunities__lifecycle_opportunity_type") }}
+
       - name: lost_reason
         description: |
           {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
