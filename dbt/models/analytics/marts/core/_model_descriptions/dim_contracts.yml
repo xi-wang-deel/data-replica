@@ -1021,6 +1021,10 @@ models:
         description: | 
           {{ doc("int_contracts__avg_monthly_revenue") }}
 
+      - name: avg_monthly_saas_revenue_last_6_months
+        description: |
+          {{ doc("int_contracts__avg_monthly_saas_revenue_last_6_months") }}
+
       - name: total_revenue
         description: |
           {{ doc("int_contracts__total_revenue") }}

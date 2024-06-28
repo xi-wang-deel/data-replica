@@ -22,18 +22,20 @@ quotes as (
     select * from {{ ref('stg_salesforce_deel__quotes') }}
 ),
 
-opportunity_line_items as (
+opportunity_line_items as ( -- Get line item info. Note - if an opportunity has at least one cross sell product, it will
+    -- count as cross-sell
     select
         opportunity_id,
+        min(lifecycle_opportunity_line_item_type) as lifecycle_opportunity_type,
         min(first_invoice_date) as first_invoice_date,
-        sum(case when product_code = 'IC' then line_item_quantity end) as ic_quantity,
-        sum(case when product_code = 'EOR' then line_item_quantity end) as eor_quantity,
-        sum(case when product_code like 'GP%' then line_item_quantity end) as gp_quantity,
-        sum(case when product_code = 'SHD' then line_item_quantity end) as shd_quantity,
-        sum(case when product_code = 'DHR' then line_item_quantity end) as dhr_quantity,
+        sum(case when primary_product_code = 'ic' then line_item_quantity end) as ic_quantity,
+        sum(case when primary_product_code = 'eor' then line_item_quantity end) as eor_quantity,
+        sum(case when primary_product_code = 'gp' then line_item_quantity end) as gp_quantity,
+        sum(case when primary_product_code = 'shd' then line_item_quantity end) as shd_quantity,
+        sum(case when primary_product_code = 'dhr' then line_item_quantity end) as dhr_quantity,
         listagg(distinct product_code, ' | ') within group (order by product_code) as product_code_list
     from
-        {{ ref('stg_salesforce_deel__opportunity_line_items') }}
+        {{ ref('int_salesforce_opportunity_line_items') }}
     group by 1
 ),
 
@@ -126,6 +128,7 @@ final as (
         opportunities.opportunity_lead_source_category,
         opportunities.forecasting_category,
         opportunity_line_items.product_code_list,
+        opportunity_line_items.lifecycle_opportunity_type,
         opportunities.onboarding_journey_types,
         opportunities.main_value,
         opportunities.main_challenge,

@@ -45,9 +45,9 @@ final as ( -- Extract opportunity metrics by closed won date
         ae.segment,
         li.business_unit,
         li.primary_product_code,
-        count(distinct case when li.product_opportunity_type = 'New Business' then li.opportunity_id end)
+        count(distinct case when o.lifecycle_opportunity_type = 'New Business' then li.opportunity_id end)
             as opportunities_new_business_qualified_meeting,
-        sum(case when li.product_opportunity_type = 'New Business' then li.expected_mrr end) as expected_mrr_new_business_qualified_meeting
+        sum(case when o.lifecycle_opportunity_type = 'New Business' then li.expected_mrr end) as expected_mrr_new_business_qualified_meeting
 
     from
         line_items as li

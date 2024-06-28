@@ -30,23 +30,8 @@ Employer contributions refer to the amounts paid by the employer towards benefit
 These contributions are in addition to the employee's gross salary.
 {% enddocs %}
 
-{% docs int_g2n_report_items_flattened__employer_cost %}
-Employer cost is the total expense incurred by the employer for an employee, including the gross salary, employer contributions, and any other additional costs such as bonuses or allowances.
-{% enddocs %}
-
-{% docs int_g2n_report_items_flattened__eor_ops_current_pay_cycle_base_salary %}
-This field represents the base salary for the current pay cycle as calculated by the Employer of Record (EOR) operations team. 
-It is the portion of the annual base salary allocated to the current pay period.
-{% enddocs %}
-
-{% docs int_g2n_report_items_flattened__eor_ops_employer_contributions %}
-This field includes the employer contributions calculated by the EOR operations team for the current pay cycle. 
-It encompasses all mandatory and voluntary contributions made by the employer.
-{% enddocs %}
-
-{% docs int_g2n_report_items_flattened__eor_ops_net_salary %}
-The net salary calculated by the EOR operations team for the current pay cycle. 
-It is the amount the employee takes home after all deductions such as taxes, social security, and other withholdings.
+{% docs int_g2n_report_items_flattened__employer_total_liabilities %}
+Employer total liabilities is the total expense incurred by the employer for an employee, including the gross salary, employer contributions, and any other additional costs such as bonuses or allowances.
 {% enddocs %}
 
 {% docs int_g2n_report_items_flattened__eor_ops_severance_payout %}
@@ -72,11 +57,6 @@ Net pay is the amount of money an employee takes home after all deductions have 
 This includes taxes, social security contributions, and other withholdings.
 {% enddocs %}
 
-{% docs int_g2n_report_items_flattened__net_salary %}
-Similar to net pay, net salary is the take-home amount after all deductions. 
-It is the actual amount credited to the employee's bank account.
-{% enddocs %}
-
 {% docs int_g2n_report_items_flattened__not_paid_through_deel %}
 This field indicates any amounts that are not processed through Deel's payroll system. 
 It could include external payments or benefits managed outside of Deel.
@@ -90,6 +70,20 @@ It encompasses salaries, bonuses, and any other payments managed by Deel.
 {% docs int_g2n_report_items_flattened__total_severance_pay %}
 Total severance pay is the cumulative amount of severance payments due to an employee. 
 It includes all severance-related payouts calculated for the employee upon termination or resignation.
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened__employee_bonuses_and_allowances %}
+It is the sum of bonuses and allowances pre-tax and deductions the employee receives.
+The field is calculated by the following equation (gross_pay - base_salary - gross_deduction)
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened__employee_deductions_and_taxes %}
+It is the total of employee deduction and taxes (income taxes and other taxes)
+The field is calculated by the following equation (gross_pay - net_pay)
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened__employee_income_tax %}
+Employee income tax
 {% enddocs %}
 
 {% docs int_g2n_report_items_flattened__created_at %}

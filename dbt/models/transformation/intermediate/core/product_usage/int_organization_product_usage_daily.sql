@@ -170,7 +170,13 @@ eor__eor_expenses_cte_1 as ( -- initial aggregation for EOR Expense Feature metr
         ca.organization_id,
         'eor' as feature_category,
         'eor_expenses' as feature_name,
-        count(distinct case when b_icfd.feature_name = 'eor_expenses' and b_icfd.date = b_icfd.first_date then b_icfd.contract_id end) as eor_contracts_w_expenses_90r, -- starts count distinct from first occurrence of contract
+        count(distinct case
+            when
+                b_icfd.feature_name = 'eor_expenses'
+                and b_icfd.first_usage_date <= ca.date
+                and (b_icfd.last_usage_date >= dateadd(day, -89, ca.date) or b_icfd.last_usage_date is null)
+                then b_icfd.contract_id
+        end) as eor_contracts_w_expenses_90r,
         max(ca.eor_contracts_active) as eor_contracts_active
     from
         contracts_active as ca
@@ -181,14 +187,18 @@ eor__eor_expenses_cte_1 as ( -- initial aggregation for EOR Expense Feature metr
         left join --noqa
             (--noqa
                 select
-                    *,
-                    min(date) over (partition by organization_id, contract_id, feature_name) as first_date
+                    organization_id,
+                    contract_id,
+                    feature_name,
+                    min(date) as first_usage_date,
+                    max(date) as last_usage_date
                 from {{ ref('int_contract_features_daily') }}
                 where feature_name = 'eor_expenses'
+                group by 1, 2, 3
             ) as b_icfd
             on
                 ca.organization_id = b_icfd.organization_id
-                and ca.date between dateadd(day, -89, ca.date) and ca.date
+                and ca.date >= b_icfd.first_usage_date
     where ca.eor_contracts_active > 0
     group by 1, 2, 3, 4
 ),

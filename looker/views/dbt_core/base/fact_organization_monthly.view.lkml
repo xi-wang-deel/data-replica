@@ -344,11 +344,11 @@ view: fact_organization_monthly {
     description: "Returns TRUE if an organization had either saas_revenue, service_revenue, or contracts_active above 0 in a given month"
   }
 
-  dimension: is_organization_generating_saas_services_revenue_monthly {
+  dimension: is_organization_generating_saas_service_revenue_monthly {
     hidden: yes
     group_label: "Organization Booleans"
     type: yesno
-    sql: ${TABLE}.is_organization_generating_saas_services_revenue_monthly ;;
+    sql: ${TABLE}.is_organization_generating_saas_service_revenue_monthly ;;
     description: "Returns TRUE is the organization has generated SaaS or Service revenues above 0 dollars in a given month"
   }
 
@@ -368,10 +368,11 @@ view: fact_organization_monthly {
 
 #{
 
-  measure: count {
+  measure: count_rows {
     hidden: yes
     type: count
     drill_fields: [detail*]
+    description: "Number of rows in the source table"
   }
 
 #}

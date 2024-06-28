@@ -153,7 +153,7 @@ expected_legal_entity_level_revenue as (
                 then sum(coalesce(b.expected_revenue_previous_month, 0)) + ep.expected_revenue_per_legal_entity_previous_month
             when ep.legal_entity_id is null then sum(coalesce(b.expected_revenue_previous_month, 0))
         end as total_expected_revenue_in_usd_previous_month,
-        total_expected_revenue_in_usd_previous_month - b.total_revenue_in_usd_previous_month as revenue_difference_previous_month,
+        b.total_revenue_in_usd_previous_month - total_expected_revenue_in_usd_previous_month as revenue_difference_previous_month,
         iff(revenue_difference_previous_month < -10, true, false) as should_send_alert
     from base as b
         left join exceptionally_priced_team_expected_revenue as ep

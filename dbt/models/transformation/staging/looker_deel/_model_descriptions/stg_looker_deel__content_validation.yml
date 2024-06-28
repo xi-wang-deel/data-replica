@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_looker_deel__content_validation
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores all Looker Content Validation from the Looker API endpoint: ContentValidation (https://developers.looker.com/api/explorer/4.0/types/Content/ContentValidation?sdk=py&s=content)
+    columns:
+      - name: computation_time
+        description: |
+          {{ doc("stg_looker_deel__content_validation__computation_time") }}
+
+      - name: content_with_errors
+        description: |
+          {{ doc("stg_looker_deel__content_validation__content_with_errors") }}
+
+      - name: total_alerts_validated
+        description: |
+          {{ doc("stg_looker_deel__content_validation__total_alerts_validated") }}
+
+      - name: total_dashboard_elements_validated
+        description: |
+          {{ doc("stg_looker_deel__content_validation__total_dashboard_elements_validated") }}
+
+      - name: total_dashboard_filters_validated
+        description: |
+          {{ doc("stg_looker_deel__content_validation__total_dashboard_filters_validated") }}
+
+      - name: total_explores_validated
+        description: |
+          {{ doc("stg_looker_deel__content_validation__total_explores_validated") }}
+
+      - name: total_looks_validated
+        description: |
+          {{ doc("stg_looker_deel__content_validation__total_looks_validated") }}
+
+      - name: total_scheduled_plans_validated
+        description: |
+          {{ doc("stg_looker_deel__content_validation__total_scheduled_plans_validated") }}
+
+      - name: inserted_at
+        description: |
+          {{ doc("stg_looker_deel__content_validation__inserted_at") }}
+
+

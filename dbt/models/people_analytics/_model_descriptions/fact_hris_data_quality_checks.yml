@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  
+  - name: fact_hris_data_quality_checks
+    description: |
+      Data Owner: Marlon Moro
+      Table of Data Quality checks between SSOT and HRIS
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_hris_data_quality_checks__unique_key") }}
+        tests:
+          - unique
+          - not_null
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("fact_hris_data_quality_checks__hris_profile_id") }}
+      
+      - name: contract_oid
+        description: |
+          {{ doc("fact_hris_data_quality_checks__contract_oid") }}
+      
+      - name: contract_type_main
+        description: |
+          {{ doc("fact_hris_data_quality_checks__contract_type_main") }}
+      
+      - name: data_check_name
+        description: |
+          {{ doc("fact_hris_data_quality_checks__data_check_name") }}
+
+      - name: ssot_value
+        description: |
+          {{ doc("fact_hris_data_quality_checks__ssot_value") }}
+      
+      - name: hris_value
+        description: |
+          {{ doc("fact_hris_data_quality_checks__hris_value") }}
+      
+      - name: acquired_org
+        description: |
+          {{ doc("fact_hris_data_quality_checks__acquired_org") }}
+      - name: hris_start_date
+        description: |
+          {{ doc("fact_hris_data_quality_checks__hris_start_date" )}}
+      
+      - name: ssot_is_null
+        description: |
+          {{ doc("fact_hris_data_quality_checks__ssot_is_null") }}
+      
+      - name: hris_is_null
+        description: |
+          {{ doc("fact_hris_data_quality_checks__hris_is_null") }}
+      
+      - name: checked_at
+        description: |
+          {{ doc("fact_hris_data_quality_checks__checked_at") }}

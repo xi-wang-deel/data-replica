@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: fact_looker_looks
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      Model Description: This table stores Looks details.
+    columns:
+      - name: look_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__look_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: folder_name
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_name") }}
+
+      - name: folder_category
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_category") }}
+
+      - name: folder_creator_email
+        description: "Name of Folder Creator"
+
+      - name: look_title
+        description: |
+          {{ doc("stg_looker_deel__looks__look_title") }}
+
+      - name: look_description
+        description: |
+          {{ doc("stg_looker_deel__looks__look_description") }}
+
+      - name: look_view_count
+        description: |
+          {{ doc("stg_looker_deel__looks__view_count") }}
+
+      - name: look_favorite_count
+        description: |
+          {{ doc("stg_looker_deel__looks__favorite_count") }}
+
+      - name: was_used_in_the_last_90_days
+        description: 'Boolean flagging if element was used in the last 90 days'
+
+      - name: days_since_last_accessed_at
+        description: |
+          {{ doc("stg_looker_deel__looks__last_accessed_at") }}
+
+      - name: last_accessed_at
+        description: |
+          {{ doc("stg_looker_deel__looks__last_accessed_at") }}

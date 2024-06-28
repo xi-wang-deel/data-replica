@@ -63,6 +63,7 @@ final as (
         l.query_id as looker_query_id,
         l.user_id as looker_user_id,
         l.dashboard_id_user_defined_only as looker_dashboard_id,
+        concat('http://deel.cloud.looker.com/dashboards/', looker_dashboard_id) as looker_dashboard_url,
 
         -- Strings
         l.history_status as looker_history_status,

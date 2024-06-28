@@ -74,6 +74,7 @@ with final as (
         no_show_cp_c as is_no_show,
         do_not_contact_c as is_do_not_contact,
         has_opted_out_of_email,
+        email_valid_c as is_email_valid,
 
         -- Timestamps
         created_date as lead_created_at,

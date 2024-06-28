@@ -6,7 +6,7 @@
     tags = ['daily']
 ) }}
 
-{% set opportunity_types = [('New Business', 'new_business'), ('Upsell', 'upsell'),
+{% set opportunity_types = [('New Business', 'new_business'), ('Expansion', 'expansion'),
     ('Cross-Sell', 'cross_sell')] %}
 
 {% set horsemen = ['Marketing', 'AE', 'SDR', 'Partner'] %}
@@ -47,9 +47,9 @@ final as ( -- Extract opportunity metrics by reporting month
         ae.region,
         ae.sub_region,
         ae.segment,
-        count(distinct case when li.product_opportunity_type = 'New Business' then li.opportunity_id end)
+        count(distinct case when o.lifecycle_opportunity_type = 'New Business' then li.opportunity_id end)
             as opportunities_new_business_qualified_meeting,
-        sum(case when li.product_opportunity_type = 'New Business' then li.expected_mrr end) as expected_mrr_new_business_qualified_meeting
+        sum(case when o.lifecycle_opportunity_type = 'New Business' then li.expected_mrr end) as expected_mrr_new_business_qualified_meeting
 
     from
         line_items as li
