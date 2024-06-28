@@ -20,7 +20,7 @@ with contracts as (
 
     from
         {{ ref('stg_deel_public__contract') }} as fc
-        left join {{ ref('base_eor_contracts') }} as eor
+        left join {{ ref('int_eor_contracts') }} as eor
             on fc.contract_id = eor.contract_id
         left join {{ ref('stg_deel_public__shield_contracts') }} as scs
             on fc.contract_id = scs.contract_id
@@ -37,7 +37,7 @@ accrual_and_severance_contracts as (
         das.type
     from
         {{ ref('stg_deel_public_eor__deposit_accruals') }} as das
-        inner join {{ ref('base_eor_contracts') }} as eor
+        inner join {{ ref('int_eor_contracts') }} as eor
             on das.eor_contract_id = eor.eor_contract_id
     where das.type in ('STANDARD', 'SEVERANCE')
 ),

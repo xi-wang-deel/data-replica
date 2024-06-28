@@ -89,7 +89,7 @@
   owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 8 * * *'
-  channel: C06E8Q1SF1R
+  channel: C06FPFFQKS9
   message: |
     See below for summary of Fivetran Connections per last_sync_window.
       - Only accounting for the Deel Connector
@@ -99,12 +99,11 @@
   owner: Trevor Pahigian
   type: send_if_true
   schedule_interval: '0 */3 * * 1-5'
-  channel: C06E8Q1SF1R
+  channel: C06FPFFQKS9
   message: |
-    @here We have over 200 Fivetran Connections that stopped syncing today. Please investigate!
+    <!here> We have over 200 Fivetran Connections that stopped syncing today. Please investigate!
     
-    See here for full list:
-    https://app.snowflake.com/iawnckz/fk65371/#/fivetran-connection-check-d4QYcD9DB
+    See <https://app.snowflake.com/iawnckz/fk65371/#/fivetran-connection-check-d4QYcD9DB|Fivetran Connection Check> for the full list.
   query_path: alert_queries/data_platform/dbt_model_freshness_today.sql
 
 - name: empty_utm_mediums

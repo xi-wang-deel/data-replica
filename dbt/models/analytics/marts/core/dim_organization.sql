@@ -72,7 +72,7 @@ contracts_input as (
         fact_contracts.organization_id,
         count_if(fact_contracts.contract_type = 'eor' and fact_contracts.status in ('in_progress', 'processing_payment'))
             as eor_contracts_count,
-        count_if(fact_contracts.contract_type = 'eor' and fact_eor_contracts.was_healthcare_ever_offered = true)
+        count_if(fact_contracts.contract_type = 'eor' and fact_eor_contracts.is_healthcare_benefit_offered = true)
             as eor_contracts_healthcare_offered_count,
         count_if(
             fact_contracts.contract_type not in ('eor', 'employee')
@@ -85,7 +85,7 @@ contracts_input as (
         count(*) as total_contracts_ever
     from
         {{ ref('int_contracts') }} as fact_contracts
-        left join {{ ref('fact_eor_contracts') }} as fact_eor_contracts
+        left join {{ ref('dim_eor_contracts') }} as fact_eor_contracts
             on fact_contracts.contract_id = fact_eor_contracts.contract_id
     where
         fact_contracts.organization_id is not null
@@ -117,7 +117,7 @@ active_contract_stats as (
         {{ ref('int_all_contracts_activity') }} as aca
         inner join {{ ref('int_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
-        left join {{ ref('fact_eor_contracts') }} as fec
+        left join {{ ref('dim_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
         left join {{ ref('int_deel_time_tracking') }} as tt
             on aca.contract_oid = tt.contract_oid

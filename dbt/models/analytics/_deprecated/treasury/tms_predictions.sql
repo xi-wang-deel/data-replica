@@ -95,7 +95,7 @@ contracts as (
         coalesce(ecb.final_client_contribution, 0) as client_healthcare_cost,
         coalesce(ecb.final_employee_contribution, 0) as employee_healthcare_cost -- monthly
     from
-        {{ ref('fact_eor_contracts') }} as ec
+        {{ ref('int_eor_contracts') }} as ec
         left join {{ ref('int_contracts') }} as c
             on ec.contract_id = c.contract_id
         left join {{ ref('int_contracts') }} as empc
@@ -288,7 +288,7 @@ invoices as (
                 then coalesce(round(i.amount, 2), 0)
         end) as total_amount_refund
     from
-        {{ ref('fact_eor_contracts') }} as ec
+        {{ ref('int_eor_contracts') }} as ec
         left join {{ ref('int_contracts') }} as c
             on ec.contract_id = c.contract_id
         left join {{ ref('int_contracts') }} as empc

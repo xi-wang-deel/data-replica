@@ -20,5 +20,4 @@ aggregate as ( -- aggregate to a single granularity so we can apply a filter in 
     from table_freshness
 )
 
-select 1 from aggregate
-where table_count > 200
+select iff(table_count > 200, true, false) as check_value from aggregate

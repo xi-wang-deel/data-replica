@@ -15,8 +15,12 @@ view: +fact_looker_board_items {
 
 #{
 
-  set: detail {
-    fields: [board_title, board_description, board_creator_email, board_created_at_date]
+  set: items_detail {
+    fields: [board_item_id, board_title, board_description, board_creator_email, board_created_at_date, content_updated_at_date]
+  }
+
+  set: board_detail {
+    fields: [board_id, board_title, board_description, board_creator_email, board_created_at_date]
   }
 
 #}
@@ -40,9 +44,17 @@ view: +fact_looker_board_items {
 
 #{
 
-  measure: count {
+  measure: count_board_items {
     type: count
-    drill_fields: [detail*]
+    filters: [board_item_id: "-NULL"]
+    drill_fields: [items_detail*]
+  }
+
+  measure: count_distinct_boards {
+    type: count_distinct
+    sql: ${board_id} ;;
+    filters: [board_id: "-NULL"]
+    drill_fields: [board_detail*]
   }
 
 #}

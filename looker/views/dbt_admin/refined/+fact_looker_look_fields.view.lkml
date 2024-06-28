@@ -16,7 +16,7 @@ view: +fact_looker_look_fields {
 #{
 
   set: detail {
-    fields: [look_id, query_model, query_explore, look_title, query_fields, field_usage_category]
+    fields: [look_id, model_name, explore_name, look_title, field_full_name, field_usage_category]
   }
 
 #}

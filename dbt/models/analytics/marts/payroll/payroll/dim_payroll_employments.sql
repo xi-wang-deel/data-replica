@@ -30,7 +30,7 @@ base_eor_contracts as (
         contract_id,
         pay_day as eor_pay_day
     from
-        {{ ref('base_eor_contracts') }}
+        {{ ref('int_eor_contracts') }}
 ),
 
 onboarding_integration as (

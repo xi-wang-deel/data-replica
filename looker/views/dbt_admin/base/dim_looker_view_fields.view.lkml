@@ -48,6 +48,7 @@ view: dim_looker_view_fields {
   }
 
   dimension: view_name {
+    hidden: yes
     type: string
     sql: ${TABLE}.view_name ;;
     html: <a href="https://deel.cloud.looker.com{{ lookml_link._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
@@ -55,6 +56,7 @@ view: dim_looker_view_fields {
   }
 
   dimension: view_original_name {
+    hidden: yes
     type: string
     sql: ${TABLE}.view_original_name ;;
     html: <a href="https://deel.cloud.looker.com{{ lookml_link._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
@@ -96,16 +98,19 @@ view: dim_looker_view_fields {
   dimension: field_full_label {
     type: string
     sql: ${TABLE}.field_full_label ;;
+    html: <a href="https://deel.cloud.looker.com{{ lookml_link._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Represents the full label or display name of the field."
   }
 
   dimension: field_short_label {
     type: string
     sql: ${TABLE}.field_short_label ;;
+    html: <a href="https://deel.cloud.looker.com{{ lookml_link._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Indicates a shortened or abbreviated label for the field."
   }
 
   dimension: macro_label_short {
+    hidden: yes
     type: string
     sql: ${TABLE}.macro_label_short ;;
     description: "Refers to a shortened or abbreviated label to be used by the create_lookml macro."
@@ -118,6 +123,7 @@ view: dim_looker_view_fields {
   }
 
   dimension: macro_field_group_label {
+    hidden: yes
     type: string
     sql: ${TABLE}.macro_field_group_label ;;
     description: "Refers to a the field_group label to be used by the create_lookml macro."
@@ -133,6 +139,12 @@ view: dim_looker_view_fields {
     type: string
     sql: ${TABLE}.lookml_link ;;
     description: "Provides a link or reference to the LookML definition associated with the field."
+  }
+
+  dimension: field_lookml_layer {
+    type: string
+    sql: ${TABLE}.field_lookml_layer ;;
+    description: "LookML layering allows for organizing code into flexible layers, enabling dimensions and logic to be defined and refined across multiple views. This field defines the `field_layer` which can be base, refinements, or extended layers, enhancing code readability and modularity within Looker projects."
   }
 
   dimension: num_times_historically_used {

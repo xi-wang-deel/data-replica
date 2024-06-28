@@ -178,11 +178,11 @@ view: +fact_region_segment_product_monthly {
     description: "Number of Closed new business opportunities"
   }
 
-  measure: opportunities_upsell_closed {
+  measure: opportunities_expansion_closed {
     hidden: yes
     type: number
-    sql: case when ${has_product} then ${opportunities_upsell_closed_non_additive}
-      else ${fact_region_segment_monthly.opportunities_upsell_closed} end ;;
+    sql: case when ${has_product} then ${opportunities_expansion_closed_non_additive}
+      else ${fact_region_segment_monthly.opportunities_expansion_closed} end ;;
     description: "Number of Closed new business opportunities"
   }
 
@@ -311,22 +311,22 @@ view: +fact_region_segment_product_monthly {
     description: "Number of opportunities sales qualified by our SDR horseman lead sources "
   }
 
-  measure: opportunities_upsell_closed_won {
+  measure: opportunities_expansion_closed_won {
     group_label: "Opportunities"
     label: "# Upsell Opps Closed Won"
     type: number
-    sql: case when ${has_product} then ${opportunities_upsell_closed_won_non_additive}
-      else ${fact_region_segment_monthly.opportunities_upsell_closed_won} end ;;
+    sql: case when ${has_product} then ${opportunities_expansion_closed_won_non_additive}
+      else ${fact_region_segment_monthly.opportunities_expansion_closed_won} end ;;
     description: "Number of Upsell opportunities that have been Closed Won. Upsell in this context means that the account has had a previous
     Closed Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_upsell_sales_qualified {
+  measure: opportunities_expansion_sales_qualified {
     group_label: "Opportunities"
     label: "# Upsell SQO"
     type: number
-    sql: case when ${has_product} then ${opportunities_upsell_sales_qualified_non_additive}
-      else ${fact_region_segment_monthly.opportunities_upsell_sales_qualified} end ;;
+    sql: case when ${has_product} then ${opportunities_expansion_sales_qualified_non_additive}
+      else ${fact_region_segment_monthly.opportunities_expansion_sales_qualified} end ;;
     description: "Number of Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
   }
@@ -406,11 +406,11 @@ view: +fact_region_segment_product_monthly {
     value_format_name: percent_1
   }
 
-  measure: opportunity_upsell_win_rate {
+  measure: opportunity_expansion_win_rate {
     group_label: "Pipeline Ratios"
     label: "% Upsell Win Rate"
     type: number
-    sql: ${opportunities_upsell_closed_won} / nullif(${opportunities_upsell_closed}, 0)  ;;
+    sql: ${opportunities_expansion_closed_won} / nullif(${opportunities_expansion_closed}, 0)  ;;
     description: "% of closed Upsell opportunities that were won"
     value_format_name: percent_1
   }
@@ -446,7 +446,7 @@ view: +fact_region_segment_product_monthly {
     group_label: "Sales Ratios"
     label: "$ ExistingBiz eMRR CW per Ramped GWC"
     type: number
-    sql: (${expected_mrr_cross_sell_closed_won} + ${expected_mrr_upsell_closed_won}) / nullif(${ae_ramped}, 0)  ;;
+    sql: (${expected_mrr_cross_sell_closed_won} + ${expected_mrr_expansion_closed_won}) / nullif(${ae_ramped}, 0)  ;;
     description: "Expected Closed Won MRR for existing business opportunities / # Ramped GWC"
     value_format_name: usd_0
   }
@@ -455,7 +455,7 @@ view: +fact_region_segment_product_monthly {
     group_label: "Sales Ratios"
     label: "# ExistingBiz Opps CW per Ramped GWC"
     type: number
-    sql: (${opportunities_cross_sell_closed_won} + ${opportunities_upsell_closed_won}) / nullif(${ae_ramped}, 0)  ;;
+    sql: (${opportunities_cross_sell_closed_won} + ${opportunities_expansion_closed_won}) / nullif(${ae_ramped}, 0)  ;;
     description: "Opportunities Closed Won for existing business opportunities / # Ramped GWC"
     value_format_name: decimal_1
   }
@@ -472,7 +472,7 @@ view: +fact_region_segment_product_monthly {
     group_label: "Organizations"
     type: number
     sql: case when ${has_product} then ${rev_contributing_organizations_non_additive}
-      else ${fact_region_segment_monthly.active_organizations} end ;;
+      else ${fact_region_segment_monthly.rev_contributing_organizations} end ;;
     description: "Count of distinct organizations in a given month with at least one contract contributing revenue"
   }
 

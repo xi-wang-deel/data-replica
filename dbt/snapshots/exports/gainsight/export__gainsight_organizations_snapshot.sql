@@ -123,7 +123,7 @@
             c.organization_id,
             count(distinct c.contract_id) as count_terminations_eor_requested_last30d
         from
-            {{ ref('fact_eor_contracts') }} as ec
+            {{ ref('int_eor_contracts') }} as ec
             left join {{ ref('int_contracts') }} as c
                 on ec.contract_id = c.contract_id
             inner join {{ ref('eor_termination_flows') }} as etf

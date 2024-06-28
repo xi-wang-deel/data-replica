@@ -123,7 +123,7 @@ eor_invoices as (
             on
                 inv.contract_id = c.contract_id
                 and c.contract_type = 'eor'
-        inner join {{ ref('base_eor_contracts') }} as eor_c
+        inner join {{ ref('int_eor_contracts') }} as eor_c
             on c.contract_id = eor_c.contract_id
         left join {{ ref('dim_eors') }} as eor
             on eor_c.eor_id = eor.eor_id

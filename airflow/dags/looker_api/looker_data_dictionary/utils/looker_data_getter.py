@@ -10,9 +10,10 @@ from deel_custom_packages.utils.snowflake_utils import (
     create_table,
     put_file,
     remove_file_from_stage,
-    FILE_TYPE_MAP
+    FILE_TYPE_MAP,
 )
 from deel_custom_packages.utils.airflow_utils import is_prod
+from concurrent.futures import ThreadPoolExecutor
 
 
 ROLE = "LOADER" if is_prod() else "DEVELOPER"
@@ -130,7 +131,10 @@ class LookerDataGetter(DeelLooker):
         return self.results_to_dict(data)
 
     def write_to_file(
-        self, data: Union[List[Dict[str, Any]], Dict[str, Any]], filepath: str
+        self,
+        data: Union[List[Dict[str, Any]], Dict[str, Any]],
+        filepath: str,
+        add_date_to_name: bool = True,
     ) -> str:
         """
         Write data to a JSON file.
@@ -142,7 +146,10 @@ class LookerDataGetter(DeelLooker):
         Returns:
             str: The full path to the written file.
         """
-        filename = f"{self.table_name}.json"
+
+        file_name_suffix = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%s")
+
+        filename = f"{self.table_name}_{file_name_suffix}.json"
         full_path = os.path.join(filepath, filename)
         with open(full_path, "w") as f:
             json.dump(data, f)
@@ -210,7 +217,7 @@ class LookerDataGetter(DeelLooker):
             return self.write_to_file(all_boards, self.local_folder)
         return ""
 
-    def load(self, file_to_put: str):
+    def load(self, file_to_put: str, drop_first=True):
         """
         Load data into the table by staging the file and executing the insert statement.
 
@@ -225,7 +232,7 @@ class LookerDataGetter(DeelLooker):
             db=self.db,
             schema=self.schema,
             table_name=self.table_name,
-            drop_first=True,
+            drop_first=drop_first,
             file_location=staged_file,
             file_type="JSON",
             role=ROLE,
@@ -255,3 +262,75 @@ class LookerDataGetter(DeelLooker):
         if not file_to_put:
             raise UserWarning("No data extracted!")
         self.load(file_to_put=file_to_put)
+
+    def extract_batch(self, batch_field, batch_elements: str):
+        """Sets the kwargs for the instance, extracts data in batches"""
+        print(batch_elements)
+        self.func_kwargs[batch_field] = batch_elements
+        return self.extract()
+
+    def execute_etl_batches(
+        self, ids: list[str], batch_size: int, batch_field: str, num_threads=3
+    ):
+        """
+        First it extracts and stores all data, only then everything is Put and Loaded into snowflake.
+        Useful when you have a hierachical relationship, like Dashboards and Dashboard Elements.
+        params:
+             ids: List with the ids. Since looker accepts
+             batch_field: the field that will be used to batch the data. it must be part of the kwargs and will
+                 get the values for each batch. e.g.: for dashboard elements this parameter is set to dashboard_id,
+                 which will then receive a batch of 100 ids.
+        """
+        # Outputs a list with a csv string with ids, with the lentgh of the batch size.
+        # example: ["1,2,3", "4,5,6"] if the batch_size = 3
+        batched_ids = [
+            ",".join(ids[i : i + batch_size])
+            for i in range(0, len(ids) + 1, batch_size)
+        ]
+        with ThreadPoolExecutor(max_workers=num_threads) as executor:
+            files_to_put = executor.map(
+                lambda x: self.extract_batch(batch_elements=x, batch_field=batch_field),
+                batched_ids,
+            )
+
+        # because we always load all data for Looker API, drop the table now and re-create it on the first batch.
+        execute_query(f"drop table if exists {self.full_table_name};")
+        if not files_to_put:
+            raise UserWarning("No data extracted!")
+        # TODO: Re-write
+        for file in files_to_put:
+            self.load(file_to_put=file, drop_first=False)
+
+
+def get_dashboards():
+    kwargs = {"transport_options": {"timeout": 600}}
+    LookerDataGetter(
+        full_table_name="dev_raw.api.looker_dashboards",
+        func="all_dashboards",
+        func_kwargs=kwargs,
+    ).execute_etl()
+    results = execute_query(
+        query="select id from dev_raw.api.looker_dashboards order by id",
+        returns_results=True,
+        role=ROLE,
+        warehouse=WAREHOUSE,
+    )
+    ids = [result["ID"] for result in results]
+    return ids
+
+
+def get_dashboard_elements(ids: list[str]):
+    BATCH_SIZE = 100
+    THREADS = 8
+    TIMEOUT = 600
+    func_kwargs = {
+        "transport_options": {"timeout": TIMEOUT},
+        "dashboard_id": "",
+    }
+    LookerDataGetter(
+        full_table_name="dev_raw.api.looker_dashboard_elements",
+        func="search_dashboard_elements",
+        func_kwargs=func_kwargs,
+    ).execute_etl_batches(
+        ids, batch_field="dashboard_id", batch_size=BATCH_SIZE, num_threads=THREADS
+    )

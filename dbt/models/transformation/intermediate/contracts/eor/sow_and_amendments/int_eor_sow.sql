@@ -138,4 +138,4 @@ from
     {{ ref('stg_deel_public_eor__eor_sow') }} as sow
     left join {{ ref('stg_deel_public__users') }} as u on sow.actioned_by = u.user_id
     left join {{ ref('stg_deel_public__profile') }} as p on sow.requested_by = p.profile_id
-    left join {{ ref('base_eor_contracts') }} as c on sow.eor_contract_id = c.eor_contract_id
+    left join {{ ref('int_eor_contracts') }} as c on sow.eor_contract_id = c.eor_contract_id

@@ -25,12 +25,14 @@ view: fact_looker_board_items {
 #{
 
   dimension: board_id {
+    hidden: yes
     type: string
     sql: ${TABLE}.board_id ;;
     description: "Unique Id."
   }
 
   dimension: board_section_id {
+    hidden: yes
     type: string
     sql: ${TABLE}.board_section_id ;;
     description: "Associated Board Section."
@@ -38,18 +40,21 @@ view: fact_looker_board_items {
 
   dimension: board_item_id {
     primary_key: yes
+    hidden: yes
     type: string
     sql: ${TABLE}.board_item_id ;;
     description: "Unique Id."
   }
 
   dimension: dashboard_id {
+    hidden: yes
     type: string
     sql: ${TABLE}.dashboard_id ;;
     description: "The ID of the dashboard to which the element belongs."
   }
 
   dimension: look_id {
+    hidden: yes
     type: string
     sql: ${TABLE}.look_id ;;
     description: "The ID of the Look associated with the dashboard element."

@@ -32,7 +32,6 @@ with final as (
         r.pension_fee_usd,
         r.health_fee_usd + r.pension_fee_usd as total_eor_grid_revenue,
         r.health_allowance_usd,
-        r.health_provider_name,
         r.insurance_premium_paid_usd,
         r.life_insurance_fee_usd
         --r.revenue_premium_share_usd --NOT YET CATEGORIZED AS REVENUE - FOR BENEFIT INTERNAL USE ONLY
@@ -68,7 +67,6 @@ with final as (
         r.pension_fee_usd,
         r.health_fee_usd + r.pension_fee_usd as total_eor_grid_revenue,
         r.health_allowance_usd,
-        r.health_provider_name,
         r.insurance_premium_paid_usd,
         r.life_insurance_fee_usd
         --r.revenue_premium_share_usd --NOT YET CATEGORIZED AS REVENUE - FOR BENEFIT INTERNAL USE ONLY

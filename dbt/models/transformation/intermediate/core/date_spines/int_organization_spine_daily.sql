@@ -1,4 +1,4 @@
--- int_organization_spine_daily
+-- int_organization_spine_daily.sql
 
 {{
   config(
@@ -46,21 +46,25 @@ with date_base as (
         {% endif %}
 ),
 
+salesforce_users as (
+    select * from {{ ref('stg_salesforce_deel__users') }}
+),
+
 orgs_with_placeholder as (
     /* import all organizations and add a placeholder for non attributed stats */
     select
         org.organization_id::text as organization_id,
         org.account_id,
-        coalesce(c.deel_region, 'no_region_attributed') as region,
-        coalesce(c.sub_region, 'no_sub_region_attributed') as sub_region,
+        coalesce(su.region, 'no_region_attributed') as region,
+        coalesce(su.sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(org.company_segment, 'no_segment_attributed') as segment,
         org.created_at,
         org.min_revenue_date,
         date_trunc(month, org.min_revenue_date)::date as min_revenue_month,
         least_ignore_nulls(org.created_at, org.min_revenue_date) as start_date
     from {{ ref('base_organization') }} as org
-        left join {{ ref('int_country') }} as c
-            on org.billing_country_code = c.alpha_2
+        left join salesforce_users as su
+            on org.owner_id = su.user_id
 
     union all
 

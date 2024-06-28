@@ -12,9 +12,7 @@
 with success_plan as (
     select *
     from {{ ref('int_gainsight_success_plan_by_product') }}
-    where
-        created_date >= '2024-01-01' -- The date since gainsight success plans are synced with salesforce sales opportunities
-        and sf_opportunity_id is not null -- Keeping only success plans with assigned sales opportunities. (Requirement for onboarding SPs, setup by the CS team)
+    where sf_opportunity_id is not null -- Keeping only success plans with assigned sales opportunities. (Requirement for onboarding SPs, setup by the CS team)
 ),
 --------------------
 

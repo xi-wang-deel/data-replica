@@ -803,6 +803,14 @@ explore:  deel_mobility_visa_applicants {
           fields: [process_invoices.amount_usd, process_invoices.sum_amount_usd, process_invoices.description, process_invoices.actual_amount_paid, process_invoices.admin_dash_link, process_invoices.receivable_status]
         }
 
+        join: file_exports {
+          from: deel_mobility_file_exports
+          view_label: "MBP File Exports"
+          type: left_outer
+          relationship: one_to_many
+          sql_on: ${processes.process_id} = ${file_exports.process_id};;
+        }
+
       join: process_document_submissions {
         from: deel_mobility_process_document_submissions
         view_label: "MBP Process Document Submissions"
