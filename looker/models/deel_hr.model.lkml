@@ -24,6 +24,17 @@ include: "../views/dbt_contracts/refined/*.view.lkml"
 #---EXPLORES---#
 ################
 
+explore: deel_hr_daily {
+  from: metrics_deelhr__bu_product_org_daily
+  view_label: "Fact Deel HR Daily"
+
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_hr_daily.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 
 explore: deel_hr_usage {
   join: dim_organization {

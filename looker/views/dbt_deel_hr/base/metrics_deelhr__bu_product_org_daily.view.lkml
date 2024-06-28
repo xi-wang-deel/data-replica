@@ -72,67 +72,67 @@ view: metrics_deelhr__bu_product_org_daily {
     description: ""
   }
 
-  dimension: count_custom_fields {
+  dimension: custom_fields {
     type: number
     sql: ${TABLE}.count_custom_fields ;;
     description: ""
   }
 
-  dimension: count_dashboards {
+  dimension: dashboards {
     type: number
     sql: ${TABLE}.count_dashboards ;;
     description: ""
   }
 
-  dimension: count_direct_employees {
+  dimension: direct_employees {
     type: number
     sql: ${TABLE}.count_direct_employees ;;
     description: ""
   }
 
-  dimension: count_direct_employees_logged_in {
+  dimension: direct_employees_logged_in {
     type: number
     sql: ${TABLE}.count_direct_employees_logged_in ;;
     description: ""
   }
 
-  dimension: count_direct_employees_offboarded {
+  dimension: direct_employees_offboarded {
     type: number
     sql: ${TABLE}.count_direct_employees_offboarded ;;
     description: ""
   }
 
-  dimension: count_direct_employees_onboarded {
+  dimension: direct_employees_onboarded {
     type: number
     sql: ${TABLE}.count_direct_employees_onboarded ;;
     description: ""
   }
 
-  dimension: count_mass_edits {
+  dimension: mass_edits {
     type: number
     sql: ${TABLE}.count_mass_edits ;;
     description: ""
   }
 
-  dimension: count_number_of_workers_mass_edited {
+  dimension: number_of_workers_mass_edited {
     type: number
     sql: ${TABLE}.count_number_of_workers_mass_edited ;;
     description: ""
   }
 
-  dimension: count_org_chart {
+  dimension: org_chart {
     type: number
     sql: ${TABLE}.count_org_chart ;;
     description: ""
   }
 
-  dimension: count_time_offs {
+  dimension: time_offs {
     type: number
     sql: ${TABLE}.count_time_offs ;;
     description: ""
   }
 
-  dimension: count_workflows_used {
+  dimension: workflows_used {
     type: number
     sql: ${TABLE}.count_workflows_used ;;
     description: ""
