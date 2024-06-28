@@ -135,6 +135,7 @@ explore: eor_contracts_base {
     relationship: one_to_one
   }
   join: eor_contract_benefits {
+    view_label: "DO NOT USE- TO BE DEPRECATED - EOR Benefits"
     from:  fact_eor_contract_benefits
     type: left_outer
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
