@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'base',
-    tags = ['hourly', 'eor']
+    tags = ['hourly', 'eor'],
+    enabled = False
 ) }}
 
 with conversion_for_pricing_amount as (

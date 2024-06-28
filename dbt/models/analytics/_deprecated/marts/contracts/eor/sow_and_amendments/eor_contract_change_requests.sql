@@ -6,7 +6,8 @@
     unique_key = 'contract_change_request_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_eor_experience',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = False
   )
 }}
 

@@ -566,7 +566,7 @@ base_contracts as (
     from base_contract_invoices as i
         left join {{ ref('stg_deel_public__contract') }} as c
             on i.contract_id = c.contract_id
-        left join {{ ref('fact_eor_contracts') }} as fec
+        left join {{ ref('int_eor_contracts') }} as fec
             on i.contract_id = fec.contract_id
         left join {{ ref('dim_eors') }} as eor
             on fec.eor_id = eor.eor_id

@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'eor',
-    tags = ['hourly', 'eor']
+    tags = ['hourly', 'eor'],
+    enabled = False
 ) }}
 
 with deel_eor_countries as (
@@ -95,7 +96,7 @@ eor_contract_accruing_deposits as (
         sum(hr.total) as total_acrrual_deposit_paid,
         sum(hr.total / i.fx_rate) as total_acrrual_deposit_paid_usd
     from
-        {{ ref('base_eor_contracts') }} as ec
+        {{ ref('int_eor_contracts') }} as ec
         inner join {{ ref('stg_deel_public__hourly_report') }} as hr
             on
                 ec.contract_id = hr.contract_id
@@ -709,7 +710,7 @@ final as (
         {{ dbt_greatest(['lecc.eor_contract_updated_at', 'lesc.eor_sow_updated_at', 'lcc.contract_updated_at', 'lconc.contractor_updated_at']
         ) }} as start_end_date_updated_at --noqa: PRS
     from
-        {{ ref('base_eor_contracts') }} as ec
+        {{ ref('int_eor_contracts') }} as ec
         -- Fact custom fields
         left join deel_eor_countries as deorc
             on ec.employment_country = deorc.country

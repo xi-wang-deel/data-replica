@@ -543,7 +543,7 @@ final as (
             on eof.onboarding_id = cgs.eor_employee_onboarding_flow_id
         left join last_actioner as la
             on eof.onboarding_id = la.onboarding_flow_id
-        left join {{ ref('base_eor_contracts') }} as eor
+        left join {{ ref('int_eor_contracts') }} as eor
             on eof.eor_contract_id = eor.eor_contract_id
         left join {{ ref('stg_deel_public__contract') }} as fc
             on eor.contract_id = fc.contract_id

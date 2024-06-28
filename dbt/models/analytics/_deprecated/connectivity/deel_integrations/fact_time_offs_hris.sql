@@ -20,7 +20,7 @@ time_off_integrations as (
 
 base_eor_contracts as (
     select *
-    from {{ ref('base_eor_contracts') }}
+    from {{ ref('int_eor_contracts') }}
 ),
 
 fact_contracts as (

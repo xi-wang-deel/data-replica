@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'eor',
-    tags = ['eor', 'hourly']
+    tags = ['eor', 'hourly'],
+    enabled = False
 ) }}
 
 with final as (

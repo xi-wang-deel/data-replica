@@ -2,7 +2,8 @@
     materialized = "table",
     unique_key = 'eor_sow_id',
     schema = "deel_public",
-    tags = ['hourly', 'eor']
+    tags = ['hourly', 'eor'],
+    enabled = False
 ) }}
 
 select

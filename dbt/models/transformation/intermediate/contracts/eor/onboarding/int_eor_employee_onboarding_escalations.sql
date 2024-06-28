@@ -115,7 +115,7 @@ countries as (
         events.onboarding_flow_id,
         contracts.employment_country
     from profile_events as events
-        left join {{ ref('base_eor_contracts') }} as contracts
+        left join {{ ref('int_eor_contracts') }} as contracts
             on events.eor_contract_id = contracts.eor_contract_id
 
 ),

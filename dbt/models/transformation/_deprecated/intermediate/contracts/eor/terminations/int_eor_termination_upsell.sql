@@ -5,7 +5,8 @@
     materialized = 'table',
     unique_key = 'contract_oid',
     schema = 'eor',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = False
   )
 }}
 

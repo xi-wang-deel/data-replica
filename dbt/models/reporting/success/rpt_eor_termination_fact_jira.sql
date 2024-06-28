@@ -34,7 +34,7 @@ eor_contracts as ( -- get eor contract level data
         salary,
         management_fee_usd,
         eor_management_commission
-    from {{ ref('fact_eor_contracts') }}
+    from {{ ref('int_eor_contracts') }}
     where eor_contract_id is not null
 ),
 

@@ -24,12 +24,12 @@
             fec.employee_profile_id,
             ft.desired_end_date,
             ft.is_addressable,
-            fec.end_date,
+            fec.sow_end_date as end_date,
             ft.created_at,
             ft.updated_at
         from
             {{ ref('eor_termination_flows') }} as ft
-            inner join {{ ref('fact_eor_contracts') }} as fec
+            inner join {{ ref('dim_eor_contracts') }} as fec
                 on ft.eor_contract_id = fec.eor_contract_id
             inner join {{ ref('int_contracts') }} as fc
                 on fec.contract_id = fc.contract_id
@@ -72,7 +72,7 @@
             eor_sow.employee_signed_at,
             eor_sow.client_signed_at as eor_sow_client_signed_at
         from
-            {{ ref('fact_eor_contracts') }} as eor
+            {{ ref('dim_eor_contracts') }} as eor
             inner join {{ ref('int_contracts') }} as fc
                 on eor.contract_id = fc.contract_id
             inner join {{ ref('fact_eor_sow') }} as eor_sow
@@ -89,8 +89,8 @@
             cli.name,
             eor.job_title,
             cli.country,
-            eor.is_onboarding_cancelled,
-            eor.onboarding_cancelled_at,
+            eor.onboarding_is_cancelled as is_onboarding_cancelled,
+            eor.onboarding_cancelled_timestamp as onboarding_cancelled_at,
             eor.cancellation_reason,
             eor.employee_nationality,
             eor.total_deposit_paid_usd,
@@ -101,7 +101,7 @@
             fc.worker_signed_at as contractor_signed_at,
             eor.first_deposit_paid_at
         from
-            {{ ref('fact_eor_contracts') }} as eor
+            {{ ref('dim_eor_contracts') }} as eor
             inner join {{ ref('int_contracts') }} as fc
                 on eor.contract_id = fc.contract_id
             inner join {{ ref('dim_profile') }} as cli
@@ -122,7 +122,7 @@
             datediff('days', eor.start_date, fc.worker_signed_at) as days_to_start,
             fc.worker_signed_at as contractor_signed_at
         from
-            {{ ref('fact_eor_contracts') }} as eor
+            {{ ref('dim_eor_contracts') }} as eor
             inner join {{ ref('int_contracts') }} as fc
                 on eor.contract_id = fc.contract_id
     ),
@@ -143,7 +143,7 @@
             cs.updated_at
         from
             {{ ref('contract_snapshot') }} as cs
-            inner join {{ ref('fact_eor_contracts') }} as eor
+            inner join {{ ref('dim_eor_contracts') }} as eor
                 on cs.contract_id = eor.contract_id
             inner join {{ ref('int_contracts') }} as fc
                 on eor.contract_id = fc.eor_employee_contract_id

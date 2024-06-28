@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = False
 ) }}
 
 with dim_organization as (
@@ -61,7 +62,7 @@ final as (
             else coalesce((eor_termination_flows.end_date), (to_char(date_trunc('second', c.actual_end_date), 'YYYY-MM-DD HH24:MI:SS')))
         end)) as eor_benefit_end_date,
         (to_date(ecb.start_end_date_updated_at)) as start_end_date_updated_date
-    from {{ ref('fact_eor_contracts') }} as ecb
+    from {{ ref('int_eor_contracts') }} as ecb
         left join {{ ref('int_contracts') }} as c
             on ecb.contract_id = c.contract_id
         left join {{ ref('dim_profile') }} as ct

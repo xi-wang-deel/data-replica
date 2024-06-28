@@ -170,7 +170,7 @@ final as (
         left join {{ ref('stg_deel_public__profile') }} as con
             on aca.contractor_profile_id = con.profile_id
         -- EOR joins
-        left join {{ ref('fact_eor_contracts') }} as ec
+        left join {{ ref('dim_eor_contracts') }} as ec
             on aca.contract_id = ec.contract_id
         left join {{ ref('int_eors') }} as eor
             on ec.eor_id = eor.eor_id

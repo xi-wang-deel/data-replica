@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['hourly', 'eor']
+    tags = ['hourly', 'eor'],
+    enabled = False
 ) }}
 
 with final as (
