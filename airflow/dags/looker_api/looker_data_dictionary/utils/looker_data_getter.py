@@ -305,12 +305,12 @@ class LookerDataGetter(DeelLooker):
 def get_dashboards():
     kwargs = {"transport_options": {"timeout": 600}}
     LookerDataGetter(
-        full_table_name="dev_raw.api.looker_dashboards",
+        full_table_name=f"{DB_PREFIX}.api.looker_dashboards",
         func="all_dashboards",
         func_kwargs=kwargs,
     ).execute_etl()
     results = execute_query(
-        query="select id from dev_raw.api.looker_dashboards order by id",
+        query=f"select id from {DB_PREFIX}.api.looker_dashboards order by id",
         returns_results=True,
         role=ROLE,
         warehouse=WAREHOUSE,
@@ -328,7 +328,7 @@ def get_dashboard_elements(ids: list[str]):
         "dashboard_id": "",
     }
     LookerDataGetter(
-        full_table_name="dev_raw.api.looker_dashboard_elements",
+        full_table_name=f"{DB_PREFIX}.api.looker_dashboard_elements",
         func="search_dashboard_elements",
         func_kwargs=func_kwargs,
     ).execute_etl_batches(
