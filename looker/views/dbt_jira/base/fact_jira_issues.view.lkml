@@ -2000,6 +2000,26 @@ dimension_group: sla_start_timer{
     Business Owner: natalia.lukianenko@deel.com"
   }
 
+  dimension: gsc_quality_analyst {
+    type: string
+    label: "GSC Quality Analyst"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_quality_analyst ;;
+    description: "GSC Project: GSC Quality Analyst-
+    Source: JIRA customfield_15039 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_team {
+    type: string
+    label: "GSC Team"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_team ;;
+    description: "GSC Project: GSC Team -
+    Source: JIRA customfield_15040 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: gsc_peo_case_chosen {
     type: string
     label: "Case Chosen"
@@ -2135,11 +2155,11 @@ dimension_group: sla_start_timer{
 
   }
 
-  dimension: main_category_global_payroll {
+  dimension: global_payroll_urgency {
     type: string
-    sql: ${TABLE}.main_category_global_payroll ;;
-    description: "OSHD Service Desk: Main Category Global Payroll -
-    label: Main Category Global Payroll -
+    sql: ${TABLE}.global_payroll_urgency ;;
+    description: "OSHD Service Desk: Global Payroll Urgency -
+    label: Global Payroll Urgency -
     Source: JIRA  -customfield_10777 -
     Business Owner: ."
 
@@ -2727,6 +2747,16 @@ dimension_group: sla_start_timer{
     Business Owner: abdur.siddiqui@deel.com."
   }
 
+  dimension: number_of_questions_in_questionnaire {
+    label: "RFP - Number of questions in questionnaire "
+    type: number
+    sql: ${TABLE}.number_of_questions_in_questionnaire;;
+    description: "RSD Project: RFP - Number of questions in questionnaire -
+    label: RFP - Number of questions in questionnaire
+    Source: JIRA customfield_14901 -
+    Business Owner: abdur.siddiqui@deel.com."
+  }
+
   dimension: gtm_stakeholder_governance_closed_tickets {
     label: "Stakeholder Governance Closed Tickets"
     group_label: "GTM"
@@ -2849,6 +2879,30 @@ dimension_group: sla_start_timer{
                   Source: JIRA  combination of -customfield_14503, customfield_14504, customfield_14505,
                   customfield_14509, customfield_14510-
                   Business Owner: Juraj Podgajski."
+  }
+
+    ########################
+  #       CX Enablement    -#
+  ##########################
+
+  dimension: cx_exnablement_pod_role {
+    type: string
+    label: "Enablement Pod/Role"
+    sql: ${TABLE}.cx_exnablement_pod_role ;;
+    description: "CXEN Project: Enablement Pod/Role -
+    label: Enablement Pod/Role -
+    Source: JIRA  combination of -customfield_13558, customfield_14512-
+    Business Owner: viviana.mira@deel.com."
+  }
+
+  dimension: cx_request_type_training {
+    type: string
+    label: "CX Training - Request Type "
+    sql: ${TABLE}.cx_request_type_training ;;
+    description: "CXEN Project: Request Type - CX Training -
+    label: Request Type - CX Training -
+    Source: JIRA  -customfield_14506-
+    Business Owner: viviana.mira@deel.com."
   }
 
 
@@ -4538,6 +4592,56 @@ dimension_group: sla_start_timer{
     description: "PSD Project: Quality Label Reason  -
                   Source: JIRA customfield_12981 -
                   Business Owner: Roman Kowalski"
+  }
+
+  dimension: embedded_payroll_bugs_id_link {
+    type: string
+    label: "Embedded Payroll Bugs - Payroll ID link"
+    sql: ${TABLE}.embedded_payroll_bugs_id_link ;;
+    description: "OSHD Service Desk: Embedded Payroll Bugs - Payroll ID link -
+    label: Embedded Payroll Bugs - Payroll ID link -
+    Source: JIRA  -customfield_15031 -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
+  dimension: embedded_payroll_bugs_cycle_date {
+    type: string
+    label: "Embedded Payroll Bugs - Payroll cycle date"
+    sql: ${TABLE}.embedded_payroll_bugs_cycle_date ;;
+    description: "OSHD Service Desk: Embedded Payroll Bugs - Payroll cycle date -
+    label: Embedded Payroll Bugs - Payroll cycle date -
+    Source: JIRA  -customfield_15032 -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
+  dimension: embedded_payroll_tax_form {
+    type: string
+    label: "Embedded Payroll Bugs - Related Tax form"
+    sql: ${TABLE}.embedded_payroll_tax_form ;;
+    description: "OSHD Service Desk: Embedded Payroll Bugs - Related Tax form -
+    label: Embedded Payroll Bugs - Related Tax form -
+    Source: JIRA  -customfield_15033 -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
+  dimension: embedded_payroll_area {
+    type: string
+    label: "Embedded Payroll Area"
+    sql: ${TABLE}.embedded_payroll_area ;;
+    description: "OSHD Service Desk: Embedded Payroll Area -
+    label: Embedded Payroll Area -
+    Source: JIRA  -customfield_14649 -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
+  dimension: closed_disposition {
+    type: string
+    label: "Closed Disposition"
+    sql: ${TABLE}.closed_disposition ;;
+    description: "OSHD Service Desk: Closed Disposition -
+    label: Closed Disposition -
+    Source: JIRA  -customfield_15035 -
+    Business Owner: salome.schwarz@deel.com."
   }
 
 
