@@ -193,6 +193,3 @@ final as (
 )
 
 select * from final
-where true
-and crediting_month = '2024-06'
-and organization_id = 153368
