@@ -61,6 +61,7 @@ with final as (
             when team_size_segment_c = '2000+' then 'ENT'
             else 'other'
         end as contact_company_size_segment,
+        email_validation_detail_c as email_validation_detail,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,

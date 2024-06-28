@@ -197,3 +197,7 @@ transformation in a base table in dbt instead
 {% docs base_salesforce_deel_contacts__is_email_valid %}
 True if email of lead/contact is valid email address
 {% enddocs %}
+
+{% docs base_salesforce_deel_contacts__email_validation_detail %}
+Details of email validation: Valid, Invalid Personal, Invalid, Catchall
+{% enddocs %}

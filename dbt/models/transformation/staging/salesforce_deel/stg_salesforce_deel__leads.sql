@@ -65,6 +65,7 @@ with final as (
             else 'other'
         end as lead_company_size_segment,
         frontier_score_c as frontier_score,
+        email_validation_detail_c as email_validation_detail,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
