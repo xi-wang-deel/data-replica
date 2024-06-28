@@ -386,6 +386,13 @@ Source: JIRA customfield_14708 -
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__number_of_questions_in_questionnaire %}
+RSD Project: RFP - Number of questions in questionnaire -
+label: RFP - Number of questions in questionnaire
+Source: JIRA customfield_14901 -
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gm_contract_id %}
 Contract ID for visa being serviced by Global Mobility.
 {% enddocs %}
@@ -678,6 +685,20 @@ label: System SubCategory -
 Source: JIRA  combination of -customfield_14503, customfield_14504, customfield_14505,
 customfield_14509, customfield_14510- 
 Business Owner: Juraj Podgajski.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__cx_exnablement_pod_role %}
+CXEN Project: Enablement Pod/Role -
+label: Enablement Pod/Role - 
+Source: JIRA  combination of -customfield_13558, customfield_14512-
+Business Owner: viviana.mira@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__cx_request_type_training %}
+CXEN Project: Request Type - CX Training -
+label: Request Type - CX Training - 
+Source: JIRA  -customfield_14506-
+Business Owner: viviana.mira@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__pf_client %}
@@ -1644,6 +1665,41 @@ Source: JIRA  -customfield_12981 -
 Business Owner: Roman Kowalski.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__embedded_payroll_bugs_id_link %}
+OSHD Service Desk: Embedded Payroll Bugs - Payroll ID link -
+label: Embedded Payroll Bugs - Payroll ID link - 
+Source: JIRA  -customfield_15031 - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__embedded_payroll_bugs_cycle_date %}
+OSHD Service Desk: Embedded Payroll Bugs - Payroll cycle date -
+label: Embedded Payroll Bugs - Payroll cycle date - 
+Source: JIRA  -customfield_15032 - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__embedded_payroll_tax_form %}
+OSHD Service Desk: Embedded Payroll Bugs - Related Tax form -
+label: Embedded Payroll Bugs - Related Tax form - 
+Source: JIRA  -customfield_15033 - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__embedded_payroll_area %}
+OSHD Service Desk: Embedded Payroll Area -
+label: Embedded Payroll Area - 
+Source: JIRA  -customfield_14649 - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__closed_disposition %}
+OSHD Service Desk: Closed Disposition -
+label: Closed Disposition - 
+Source: JIRA  -customfield_15035 - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__payroll_product_area %}
 OSHD Service Desk: Payroll Product Area -
 label: Payroll Product Area - 
@@ -1658,9 +1714,9 @@ Source: JIRA  -customfield_11225 -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_deel_issues__main_category_global_payroll %}
-OSHD Service Desk: Main Category Global Payroll -
-label: Main Category Global Payroll - 
+{% docs int_jira_deel_issues__global_payroll_urgency %}
+OSHD Service Desk: Global Payroll Urgency -
+label: Global Payroll Urgency - 
 Source: JIRA  -customfield_10777 - 
 Business Owner: .
 {% enddocs %}
@@ -1796,6 +1852,18 @@ GSC Service Desk: Case Chosen  -
 label: Case Chosen  - 
 Source: JIRA  - customfield_14173 - 
 Business Owner: natalia.lukianenko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_quality_analyst %}
+GSC Project: GSC Quality Analyst-
+Source: JIRA customfield_15039 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_team %}
+GSC Project: GSC Team -
+Source: JIRA customfield_15040 -
+Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__gsc_peo_preferred_go_live_date %}

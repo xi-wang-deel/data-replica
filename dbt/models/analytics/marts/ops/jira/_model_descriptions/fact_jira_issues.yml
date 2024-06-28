@@ -399,6 +399,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__number_of_questions_processed") }}
 
+      - name: number_of_questions_in_questionnaire
+        description: |
+          {{ doc("int_jira_deel_issues__number_of_questions_in_questionnaire") }}
+
       - name: gm_contract_id
         description: |
           {{ doc("int_jira_deel_issues__gm_contract_id") }}
@@ -586,6 +590,14 @@ models:
       - name: cxaa_system_subcategory
         description: |
           {{ doc("int_jira_deel_issues__cxaa_system_subcategory") }}
+
+      - name: cx_exnablement_pod_role
+        description: |
+          {{ doc("int_jira_deel_issues__cx_exnablement_pod_role") }}
+
+      - name: cx_request_type_training
+        description: |
+          {{ doc("int_jira_deel_issues__cx_request_type_training") }}
 
       - name: pf_client
         description: |
@@ -1128,9 +1140,9 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__global_payroll_area") }}
 
-      - name: main_category_global_payroll
+      - name: global_payroll_urgency
         description: |
-          {{ doc("int_jira_deel_issues__main_category_global_payroll") }}
+          {{ doc("int_jira_deel_issues__global_payroll_urgency") }}
 
       - name: does_the_fix_require_deployment
         description: |
@@ -1207,6 +1219,14 @@ models:
       - name: gsc_peo_case_chosen
         description: |
           {{ doc("int_jira_deel_issues__gsc_peo_case_chosen") }}
+
+      - name: gsc_quality_analyst
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_quality_analyst") }}
+
+      - name: gsc_team
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_team") }}
 
       - name: gsc_peo_preferred_go_live_date
         description: |
@@ -1367,6 +1387,26 @@ models:
       - name: psd_quality_label_reason
         description: |
           {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}
+
+      - name: embedded_payroll_bugs_id_link
+        description: |
+          {{ doc("int_jira_deel_issues__embedded_payroll_bugs_id_link") }}
+
+      - name: embedded_payroll_bugs_cycle_date
+        description: |
+          {{ doc("int_jira_deel_issues__embedded_payroll_bugs_cycle_date") }}
+
+      - name: embedded_payroll_tax_form
+        description: |
+          {{ doc("int_jira_deel_issues__embedded_payroll_tax_form") }}
+
+      - name: embedded_payroll_area
+        description: |
+          {{ doc("int_jira_deel_issues__embedded_payroll_area") }}
+
+      - name: closed_disposition
+        description: |
+          {{ doc("int_jira_deel_issues__closed_disposition") }}
 
       - name: bug_discovered_on
         description: |

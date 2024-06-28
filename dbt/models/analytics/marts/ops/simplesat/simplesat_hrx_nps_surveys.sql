@@ -43,7 +43,7 @@ profiles as (
 
 jira_nps_promoters_to_filter_out as (
     select
-        opsf_simplesat_survey_id,
+        coalesce(opsf_simplesat_survey_id, opsf_simplesat_id) as simplesat_survey_id,
         opsf_nps_user_turned_promoter,
         iff(
             coalesce(opsf_nps_first_call_result, opsf_nps_first_email_result, opsf_nps_second_call_result)
@@ -57,7 +57,7 @@ jira_nps_promoters_to_filter_out as (
         {{ ref('int_jira_deel__issues') }}
     where
         opsf_customer_email != 'tester@example.com'
-    qualify row_number() over (partition by opsf_simplesat_survey_id order by issue_key desc) = 1 -- to prevent duplicate errors from OPS side breaking the pipeline, we only display the last record ilnked to an NPS
+    qualify row_number() over (partition by simplesat_survey_id order by issue_key desc) = 1 -- to prevent duplicate errors from OPS side breaking the pipeline, we only display the last record ilnked to an NPS
 ),
 
 final as (
@@ -95,6 +95,8 @@ final as (
         s.follow_up_answer_question_title,
         s.follow_up_answer_question_type,
         s.user_category_based_on_support_tickets_count_to_date,
+        s.survey_cohort_month,
+        s.cohort_category,
         p.survey_profile_type,
         bo.name as organization_name,
 
@@ -126,7 +128,7 @@ final as (
         left join profiles as p
             on s.customer_email = p.customer_email
         left join jira_nps_promoters_to_filter_out as n
-            on s.id = n.opsf_simplesat_survey_id
+            on s.id = n.simplesat_survey_id
         left join base_organization as bo
             on p.organization_id = bo.organization_id
         left join zd_users as zdu

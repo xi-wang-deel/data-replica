@@ -10,6 +10,12 @@ with nps_surveys as (
         {{ ref('stg_simplesat__surveys') }}
 ),
 
+custom_attributes as (
+    select *
+    from
+        {{ ref('stg_simplesat__custom_attributes') }}
+),
+
 customer_support_tickets_to_date as (
     select
         nps.customer_email,
@@ -60,6 +66,17 @@ select
     nps.follow_up_answer_question_title,
     nps.follow_up_answer_question_type,
     t.user_category_based_on_support_tickets_count_to_date,
+    try_to_number(regexp_substr(ca.survey_cohort, '[0-9]+')) as survey_cohort_month,
+    case
+        when survey_name like '%onboarding%' then '1 - onboarding'
+        when survey_name = 'Quarterly NPS' and survey_cohort_month = '3' then '2 - 3 months'
+        when survey_name = 'Quarterly NPS' and survey_cohort_month = '6' then '3 - 6 months'
+        when survey_name = 'Quarterly NPS' and survey_cohort_month = '9' then '4 - 9 months'
+        when survey_name = 'Quarterly NPS' and survey_cohort_month = '12' then '5 - 12 months'
+        when survey_name = 'Quarterly NPS' and survey_cohort_month between '15' and '21' then '6 - 1-2 years'
+        when survey_name = 'Quarterly NPS' and survey_cohort_month between '24' and '33' then '7 - 2-3 years'
+        when survey_name = 'Quarterly NPS' and survey_cohort_month >= '36' then '8 - 3+ years'
+    end as cohort_category,
 
     -- Numerics
     nps.rating,
@@ -87,6 +104,8 @@ from
     nps_surveys as nps
     left join customer_support_tickets_to_date as t
         on nps.customer_email = t.customer_email
+    left join custom_attributes as ca
+        on nps.session = ca.session_id
 where
     nps.question_metric = 'nps'
     and nps.survey_name ilike '%NPS%'
