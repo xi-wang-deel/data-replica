@@ -239,73 +239,73 @@ view: fact_region_segment_product_monthly {
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_marketing_sales_qualified {
-    group_label: "Opportunities - MRR"
+  measure: expected_mrr_new_business_marketing_sales_qualified {
+    group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - Marketing"
     type: sum
-    sql: ${TABLE}.expected_mrr_marketing_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_business_marketing_sales_qualified ;;
     description: ""
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_ae_sales_qualified {
-    group_label: "Opportunities - MRR"
+  measure: expected_mrr_new_business_ae_sales_qualified {
+    group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - AE"
     type: sum
-    sql: ${TABLE}.expected_mrr_ae_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_business_ae_sales_qualified ;;
     description: ""
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_sdr_sales_qualified {
-    group_label: "Opportunities - MRR"
+  measure: expected_mrr_new_business_sdr_sales_qualified {
+    group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - SDR"
     type: sum
-    sql: ${TABLE}.expected_mrr_sdr_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_business_sdr_sales_qualified ;;
     description: ""
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_partner_sales_qualified {
-    group_label: "Opportunities - MRR"
+  measure: expected_mrr_new_business_partner_sales_qualified {
+    group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - Partner"
     type: sum
-    sql: ${TABLE}.expected_mrr_partner_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_business_partner_sales_qualified ;;
     description: ""
     value_format_name: usd_0
   }
 
   measure: expected_mrr_expansion_closed_won {
     group_label: "Opportunities - MRR"
-    label: "$ Upsell eMRR Closed Won"
+    label: "$ Expansion eMRR Closed Won"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_EXPANSION_CLOSED_WON" ;;
-    description: "ARR for Upsell opportunities that have been Closed Won by our sales team. Upsell in this context means that the account
+    description: "ARR for Expansion opportunities that have been Closed Won by our sales team. Expansion in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
     value_format_name: usd_0
   }
 
   measure: expected_mrr_expansion_sales_qualified {
     group_label: "Opportunities - MRR"
-    label: "$ Upsell eMRR Sales Qualified"
+    label: "$ Expansion eMRR Sales Qualified"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_EXPANSION_SALES_QUALIFIED" ;;
-    description: "ARR for Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
+    description: "ARR for Expansion opportunities that have been Sales Qualified by our sales team. Expansion in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
     value_format_name: usd_0
   }
 
-  measure: opportunities_ae_closed_won_non_additive {
+  measure: opportunities_new_business_ae_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_AE_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_AE_CLOSED_WON" ;;
     description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
   }
 
-  measure: opportunities_ae_sales_qualified_non_additive {
+  measure: opportunities_new_business_ae_sales_qualified_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_AE_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_AE_SALES_QUALIFIED" ;;
   }
 
   measure: opportunities_closed_won_non_additive {
@@ -352,17 +352,17 @@ view: fact_region_segment_product_monthly {
     a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_marketing_closed_won_non_additive {
+  measure: opportunities_new_business_marketing_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_MARKETING_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_MARKETING_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our Marketing horseman lead sources "
   }
 
-  measure: opportunities_marketing_sales_qualified_non_additive {
+  measure: opportunities_new_business_marketing_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_MARKETING_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_MARKETING_SALES_QUALIFIED" ;;
     description: "Number of New Business opportunities sales qualified by our Marketing horseman lead sources "
   }
 
@@ -381,17 +381,17 @@ view: fact_region_segment_product_monthly {
     type in Salesforce   "
   }
 
-  measure: opportunities_partner_closed_won_non_additive {
+  measure: opportunities_new_business_partner_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_PARTNER_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_PARTNER_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our Partner horseman lead sources "
   }
 
-  measure: opportunities_partner_sales_qualified_non_additive {
+  measure: opportunities_new_business_partner_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_PARTNER_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_PARTNER_SALES_QUALIFIED" ;;
   }
 
   measure: opportunities_sales_qualified_non_additive {
@@ -402,17 +402,17 @@ view: fact_region_segment_product_monthly {
     type in Salesforce   "
   }
 
-  measure: opportunities_sdr_closed_won_non_additive {
+  measure: opportunities_new_business_sdr_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_SDR_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_SDR_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our SDR horseman lead sources "
   }
 
-  measure: opportunities_sdr_sales_qualified_non_additive {
+  measure: opportunities_new_business_sdr_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_SDR_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_SDR_SALES_QUALIFIED" ;;
     description: "Number of New Business opportunities sales qualified by our SDR horseman lead sources "
   }
 
@@ -420,7 +420,7 @@ view: fact_region_segment_product_monthly {
     type: sum
     hidden: yes
     sql: ${TABLE}."OPPORTUNITIES_EXPANSION_CLOSED_WON" ;;
-    description: "Number of Upsell opportunities that have been Closed Won. Upsell in this context means that the account has had a previous
+    description: "Number of Expansion opportunities that have been Closed Won. Expansion in this context means that the account has had a previous
     Closed Won opportunity for the same primary product   "
   }
 
@@ -428,7 +428,7 @@ view: fact_region_segment_product_monthly {
     type: sum
     hidden: yes
     sql: ${TABLE}."OPPORTUNITIES_EXPANSION_SALES_QUALIFIED" ;;
-    description: "Number of Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
+    description: "Number of Expansion opportunities that have been Sales Qualified by our sales team. Expansion in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
   }
 
@@ -442,7 +442,7 @@ view: fact_region_segment_product_monthly {
     type: sum
     hidden: yes
     sql: ${TABLE}.expected_mrr_new_business_qualified_meeting ;;
-    description: "Number of Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
+    description: "Number of Expansion opportunities that have been Sales Qualified by our sales team. Expansion in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
   }
 
