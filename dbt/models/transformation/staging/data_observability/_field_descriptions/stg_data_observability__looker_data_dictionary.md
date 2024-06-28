@@ -16,6 +16,10 @@ Indicates the name of the explore associated with the field. An explore in Looke
 Specifies the original view from which the field is derived.
 {% enddocs %}
 
+{% docs stg_data_observability_looker_data_dictionary__view_name %}
+Specifies the new view name assigned to the table in the join.
+{% enddocs %}
+
 {% docs stg_data_observability_looker_data_dictionary__view_label %}
 Represents the label or display name of the view to which the Looker field belongs. View labels provide a human-readable identifier for views within Looker.
 {% enddocs %}
@@ -30,6 +34,10 @@ Describes the data type of the field. Field types specify the kind of data that 
 
 {% docs stg_data_observability_looker_data_dictionary__field_full_name %}
 Presents the full name or identifier of the field in Looker (view + field name)
+{% enddocs %}
+
+{% docs stg_data_observability_looker_data_dictionary__field_original_full_name %}
+Presents the full original name or identifier of the field in Looker (original view name + field name)
 {% enddocs %}
 
 {% docs stg_data_observability_looker_data_dictionary__field_name %}
@@ -68,7 +76,11 @@ Contains the SQL code or expression associated with the field .
 Provides a link or reference to the LookML definition associated with the field.
 {% enddocs %}
 
-{% docs stg_data_observability_looker_data_dictionary__num_times_used %}
+{% docs stg_data_observability_looker_data_dictionary__field_lookml_layer %}
+LookML layering allows for organizing code into flexible layers, enabling dimensions and logic to be defined and refined across multiple views. This field defines the `field_layer` which can be base, refinements, or extended layers, enhancing code readability and modularity within Looker projects.
+{% enddocs %}
+
+{% docs stg_data_observability_looker_data_dictionary__num_times_historically_used %}
 ndicates the number of times the field has been used within Looker reports, dashboards, or queries. This metric helps assess the popularity and relevance of the field in data analysis.
 {% enddocs %}
 

@@ -45,7 +45,7 @@ contract_activation_details as ( -- import contract details for activation and d
             on c.team_id = bt.team_id
         left join {{ ref('stg_deel_public__shield_contracts') }} as scs
             on c.contract_id = scs.contract_id
-        left join {{ ref('base_eor_contracts') }} as ec
+        left join {{ ref('int_eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
         left join {{ ref('stg_deel_public_eor__eors') }} as eor
             on ec.eor_id = eor.eor_id

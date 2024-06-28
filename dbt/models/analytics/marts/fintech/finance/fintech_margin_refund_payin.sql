@@ -181,7 +181,7 @@ final as (
         r.fintech_revenue,
         r.fintech_revenue_usd,
         round((i.payment_amount - i.amount - (i.deel_fee + i.fee) - coalesce(r.fintech_revenue, 0)), 2) as fintech_revenue_reconciliation,
-        round((i.payment_amount_usd - i.amount_usd - (i.deel_fee_usd + i.fee) - coalesce(r.fintech_revenue_usd, 0)), 2)
+        round((i.payment_amount_usd - i.amount_usd - (i.deel_fee_usd + i.fee_usd) - coalesce(r.fintech_revenue_usd, 0)), 2)
             as fintech_revenue_reconciliation_usd,
         i.deposit_refund_from_client_balance_usd,
         i.deposit_refund_from_client_balance,
@@ -203,7 +203,7 @@ final as (
         coalesce(r.fintech_revenue_usd, 0)
         - coalesce(total_fees, 0) * tms_fx_rate as fintech_margin_usd,
         round(i.net_payment_amount - coalesce(net_tms_cashout, 0) - coalesce(total_fees, 0), 2) as fintech_cost_reconciliation,
-        round(fintech_cost_reconciliation * tms_fx_rate) as fintech_cost_reconciliation_usd,
+        round(i.net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0), 2) as fintech_cost_reconciliation_usd,
 
         -- Booleans
         i.is_parent_invoice,

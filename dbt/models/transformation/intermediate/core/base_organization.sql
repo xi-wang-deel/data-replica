@@ -32,7 +32,7 @@ first_date_for_organization_contracts_input as (
             on c.team_id = bt.team_id
         left join {{ ref('int_eor_contract_org_referential') }} as eo
             on c.contract_id = eo.employee_contract_id
-        left join {{ ref('base_eor_contracts') }} as eor_c
+        left join {{ ref('int_eor_contracts') }} as eor_c
             on c.contract_id = eor_c.contract_id
     where
         c.created_at is not null
@@ -477,6 +477,7 @@ final as (
         salesforce_accounts.account_id,
         salesforce_accounts.owner_id,
         salesforce_accounts.csm_id,
+        salesforce_accounts.sdr_owner_id,
         salesforce_accounts.sf_onboarding_manager_id, -- OBM field CS
         salesforce_accounts.sf_main_poc_id,
 
@@ -518,9 +519,14 @@ final as (
         salesforce_accounts.industry as industry,
         salesforce_accounts.account_owner,
         salesforce_accounts.account_owner_email,
+        salesforce_accounts.account_owner_region,
+        salesforce_accounts.account_owner_sub_region,
+        salesforce_accounts.account_owner_segment,
         salesforce_accounts.sf_onboarding_manager_name,
         salesforce_accounts.csm,
         salesforce_accounts.csm_email,
+        salesforce_accounts.sdr_owner,
+        salesforce_accounts.sdr_owner_email,
         salesforce_accounts.alliance_account_name,
         salesforce_accounts.alliance_manager,
         aopt.netx_days_until_payment_due,

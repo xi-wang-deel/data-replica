@@ -9,6 +9,7 @@ from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, aws_secret
 from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 default_args = {
@@ -19,7 +20,7 @@ default_args = {
 
 @dag(
     dag_id=get_current_folder_name(),  # read_audit_logs_postgres
-    schedule_interval="@daily",
+    schedule_interval="@daily" if is_prod() else None,
     default_args=default_args,
     catchup=False,
 )

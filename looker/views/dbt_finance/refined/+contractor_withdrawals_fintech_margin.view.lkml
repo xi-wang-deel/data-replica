@@ -445,7 +445,7 @@ view: +contractor_withdrawals_fintech_margin {
     group_label: "Revenue to GMV USD"
     label:: "Pct GMV without Revenue USD"
     value_format_name: percent_2
-    sql: ${total_gmv_without_revenue_usd} / ${total_final_withdrawal_amount_usd};;
+    sql: div0(${total_gmv_without_revenue_usd}, ${total_final_withdrawal_amount_usd});;
   }
   measure: total_revenue_to_gmv_in_usd {
     type: number
@@ -453,7 +453,7 @@ view: +contractor_withdrawals_fintech_margin {
     label:: "Total Revenue to GMV in USD"
     description: "Amount of revenue in USD per GMV (final_withdrawal_amount)"
     value_format: "$0.00000"
-    sql: ${total_fintech_revenue_usd} / ${total_final_withdrawal_amount_usd};;
+    sql: div0(${total_fintech_revenue_usd}, ${total_final_withdrawal_amount_usd});;
   }
   #}
 

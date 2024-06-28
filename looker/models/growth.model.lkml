@@ -32,6 +32,13 @@ join: dim_country {
           AND lower(${attribution.utm_source}) = lower(${marketing_campaigns.utm_source})
           AND lower(${attribution.utm_campaign}) = lower(${marketing_campaigns.campaign_join_key});;
   }
+
+  join: prospect_owner_current {
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${attribution.prospect_owner_id} = ${prospect_owner_current.user_id} ;;
+  }
 }
 
 explore: paid_marketing_performance {

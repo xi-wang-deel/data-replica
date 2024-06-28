@@ -130,11 +130,6 @@ view: fact_eor_benefit_revenues_extend {
     sql: ${TABLE}."FX_RATE" ;;
   }
 
-  dimension: health_provider_name {
-    type: string
-    sql: ${TABLE}."HEALTH_PROVIDER_NAME" ;;
-  }
-
   measure: health_benefit_usd {
     type: sum
     sql: ${TABLE}."HEALTH_BENEFIT_USD" ;;

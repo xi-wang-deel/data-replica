@@ -38,6 +38,12 @@ cd aws-mwaa-local-runner;
 ./mwaa-local-env --help
 ```
 
+### Step zero: Setup AWS SSO
+setup a sso profile as DEV from https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html
+Use developer account in options for when asked to choose aws account
+then refresh token with this before running airflow,  ```aws sso login --profile DEV``` 
+It will refresh token in your local environment, Usually token expires within 24 hours
+
 ### Step one: profile_docker file 
 create ```~/.dbt/profiles_docker.yml``` with the following contents. Replace the placeholders with your info.
 ```

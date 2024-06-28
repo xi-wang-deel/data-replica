@@ -9,6 +9,22 @@ databases:
                 policy: pii
               - name: first_name
                 policy: pii
+
+          - name: users
+            columns:
+              - name: email
+                policy: pii
+              - name: backup_email
+                policy: pii
+              - name: useragent
+                policy: pii
+              - name: fingerprint
+                policy: pii
+              - name: totpsecret
+                policy: pii
+              - name: normalizedemail
+                policy: pii
+
       - name: deel_cards
         tables:
           - name: addresses

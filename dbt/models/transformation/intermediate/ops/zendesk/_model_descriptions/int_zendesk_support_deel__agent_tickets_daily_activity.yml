@@ -10,7 +10,7 @@ models:
         Intermediate model on a ticket x agent x day granularity. 
         This model records the state of a ticket on a daily basis, as well as the actions of each agent on the ticket.
         There is one row per ticket per day per agent that actions on the ticket on that day.
-        This model will be used downstream in the ticket daily activity and agent daily acitivity.
+        This model will be used downstream in the ticket daily activity and agent daily activity.
 
     columns:
       - name: agent_user_id
@@ -37,13 +37,13 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__agent_day_key") }}
 
-      - name: date
+      - name: d_date
         description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__date") }}
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__d_date") }}
 
-      - name: day_number
+      - name: d_day_number
         description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__day_number") }}
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__d_day_number") }}
 
       - name: days_since_created
         description: |

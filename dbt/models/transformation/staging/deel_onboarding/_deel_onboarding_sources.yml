@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: deel_onboarding
+    database: RAW
+    tables:
+      - name: checklists
+      - name: active_products
+      - name: products
+      - name: entities
+      - name: default_steps
+      - name: steps

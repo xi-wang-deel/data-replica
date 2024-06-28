@@ -5,6 +5,7 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.operators.openreplay import OpenReplayOpperator
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 default_args = {
@@ -17,7 +18,7 @@ default_args = {
 
 dag = DAG(
     dag_id="read_openreplay_api",
-    schedule_interval="0 */12 * * *",
+    schedule_interval="0 */12 * * *" if is_prod() else None,
     tags=["openreplay", "api", "dbt"],
     default_args=default_args,
     max_active_runs=1,

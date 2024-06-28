@@ -109,12 +109,6 @@ view: rpt_eor_payroll_cycle_quality {
     description: "Cycle end date"
   }
 
-  dimension: g2n_total_employees {
-    type: number
-    sql: ${TABLE}.g2n_total_employees ;;
-    description: "number of contracts in g2n report"
-  }
-
   dimension: net_salaries {
     type: number
     sql: ${TABLE}.net_salaries ;;
@@ -131,42 +125,6 @@ view: rpt_eor_payroll_cycle_quality {
     type: date
     sql: ${TABLE}.first_payroll_submitted_at ;;
     description: "First date the client submitted the payroll report"
-  }
-
-  dimension: count_qa_flag {
-    type: number
-    sql: ${TABLE}.count_qa_flag ;;
-    description: "Count the numbers of qa flag for that payroll cycle"
-  }
-
-  dimension: count_g2n_version {
-    type: number
-    sql: ${TABLE}.count_g2n_version ;;
-    description: "Count how many versions of G2N were uploaded successfully"
-  }
-
-  dimension: count_payslips {
-    type: number
-    sql: ${TABLE}.count_payslips ;;
-    description: "Count the numbers of payslip"
-  }
-
-  dimension: count_payslips_deleted {
-    type: number
-    sql: ${TABLE}.count_payslips_deleted ;;
-    description: "Count the numbers of deleted payslip"
-  }
-
-  dimension: count_payslips_published {
-    type: number
-    sql: ${TABLE}.count_payslips_published ;;
-    description: "Count payslips published"
-  }
-
-  dimension: count_payslips_published_on_time {
-    type: number
-    sql: ${TABLE}.count_payslips_published_on_time ;;
-    description: "Count payslips published on time"
   }
 
   dimension: payslips_publish_ontime_rate {
@@ -187,58 +145,10 @@ view: rpt_eor_payroll_cycle_quality {
     description: "The percentage of payment being completed on time"
   }
 
-  dimension: count_payslips_deleted_after_publishing {
-    type: number
-    sql: ${TABLE}.count_payslips_deleted_after_publishing ;;
-    description: "Count the numbers of deleted payslip after publishing"
-  }
-
-  dimension: count_payment_completed_ontime {
-    type: number
-    sql: ${TABLE}.count_payment_completed_ontime ;;
-    description: "Count how many payment requests were completed before expected pay date"
-  }
-
-  dimension: count_payment_created_ontime {
-    type: number
-    sql: ${TABLE}.count_payment_created_ontime ;;
-    description: "Count how many payment requests were created before expected pay date"
-  }
-
-  dimension: count_contracts_payroll_package {
-    type: number
-    sql: ${TABLE}.count_contracts_payroll_package ;;
-    description: "Count number of contracts in that cycle from payroll packages data"
-  }
-
   dimension: error_pcc_messages_per_cycle {
     type: number
     sql: ${TABLE}.error_pcc_messages_per_cycle ;;
     description: "The number of payroll communication center messages per cycle"
-  }
-
-  dimension: total_payroll_packages {
-    type: number
-    sql: ${TABLE}.total_payroll_packages ;;
-    description: "The number of payroll packages"
-  }
-
-  dimension: count_corrected_payroll_packages {
-    type: number
-    sql: ${TABLE}.count_corrected_payroll_packages ;;
-    description: "Count the numbers of corrected payroll packages"
-  }
-
-  dimension: count_payslip_packages {
-    type: number
-    sql: ${TABLE}.count_payslip_packages ;;
-    description: "Count the numbers of payslip packages"
-  }
-
-  dimension: count_corrected_payslip_packages {
-    type: number
-    sql: ${TABLE}.count_corrected_payslip_packages ;;
-    description: "Count the numbers of corrected payslip packages"
   }
 
   dimension: entity_tenure_days {
@@ -295,6 +205,19 @@ view: rpt_eor_payroll_cycle_quality {
     description: "The cycle quality, e.g, good, perfect, bad or missing calendar"
   }
 
+  dimension: was_g2n_uploaded_ontime {
+    type: yesno
+    sql: ${TABLE}.was_g2n_uploaded_ontime ;;
+    description: "Boolean indicates whether the last g2n version was uploaded before due date"
+  }
+
+  dimension: last_g2n_uploaded_at {
+    type: date_time
+    sql: ${TABLE}.last_g2n_uploaded_at ;;
+    description: "Timestamp of the last g2n uploaded"
+
+  }
+
 #}
 
 ##################
@@ -309,6 +232,96 @@ view: rpt_eor_payroll_cycle_quality {
     drill_fields: [detail*]
     description: "Count number of payroll cycles"
 
+  }
+
+  measure: count_g2n_version {
+    type: sum
+    sql: ${TABLE}.count_g2n_completed_version ;;
+    description: "Count how many versions of G2N were uploaded successfully"
+  }
+
+  measure: count_payslips {
+    type: sum
+    sql: ${TABLE}.count_payslips ;;
+    description: "Count the numbers of payslip"
+  }
+
+  measure: count_payslips_deleted {
+    type: sum
+    sql: ${TABLE}.count_payslips_deleted ;;
+    description: "Count the numbers of deleted payslip"
+  }
+
+  measure: count_payslips_published {
+    type: sum
+    sql: ${TABLE}.count_payslips_published ;;
+    description: "Count payslips published"
+  }
+
+  measure: count_payslips_published_on_time {
+    type: sum
+    sql: ${TABLE}.count_payslips_published_on_time ;;
+    description: "Count payslips published on time"
+  }
+
+  measure: count_qa_flag {
+    type: sum
+    sql: ${TABLE}.count_qa_flag ;;
+    description: "Count the numbers of qa flag for that payroll cycle"
+  }
+
+  measure: g2n_total_employees {
+    type: sum
+    sql: ${TABLE}.g2n_total_employees ;;
+    description: "number of contracts in g2n report"
+  }
+
+  measure: count_payslips_deleted_after_publishing {
+    type: sum
+    sql: ${TABLE}.count_payslips_deleted_after_publishing ;;
+    description: "Count the numbers of deleted payslip after publishing"
+  }
+
+  measure: count_payment_completed_ontime {
+    type: sum
+    sql: ${TABLE}.count_payment_completed_ontime ;;
+    description: "Count how many payment requests were completed before expected pay date"
+  }
+
+  measure: count_payment_created_ontime {
+    type: sum
+    sql: ${TABLE}.count_payment_created_ontime ;;
+    description: "Count how many payment requests were created before expected pay date"
+  }
+
+  measure: count_contracts_payroll_package {
+    type: sum
+    sql: ${TABLE}.count_contracts_payroll_package ;;
+    description: "Count number of contracts in that cycle from payroll packages data"
+  }
+
+  measure: total_payroll_packages {
+    type: sum
+    sql: ${TABLE}.total_payroll_packages ;;
+    description: "The number of payroll packages"
+  }
+
+  measure: count_corrected_payroll_packages {
+    type: sum
+    sql: ${TABLE}.count_corrected_payroll_packages ;;
+    description: "Count the numbers of corrected payroll packages"
+  }
+
+  measure: count_payslip_packages {
+    type: sum
+    sql: ${TABLE}.count_payslip_packages ;;
+    description: "Count the numbers of payslip packages"
+  }
+
+  measure: count_corrected_payslip_packages {
+    type: sum
+    sql: ${TABLE}.count_corrected_payslip_packages ;;
+    description: "Count the numbers of corrected payslip packages"
   }
 
 #}

@@ -285,13 +285,6 @@ explore: tickets {
     sql_on: ${tickets.id} = ${beehive_metrics.l1_root_ticket} ;;
   }
 
-  join: fact_admin_tags {
-    view_label: "Organization Tag"
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${organizations.id} = ${fact_admin_tags.organization_id}  ;;
-  }
-
 
 }
 

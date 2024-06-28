@@ -22,6 +22,10 @@ All possible lineages leading to the column. If there are multiple lineages, the
 All of the "first" nodes, or raw source nodes, of each possible path to the column.
 {% enddocs %}
 
+{% docs snowflake_column_lineage_paths__sensitive_source_nodes %}
+All of the sensitive "first" nodes, or raw source nodes, of each possible path to the column.
+{% enddocs %}
+
 {% docs snowflake_column_lineage_paths__is_sensitive %}
 Boolean indicating if the columns contain sensitive data in its lineage.
 {% enddocs %}

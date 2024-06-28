@@ -16,7 +16,9 @@ with final as (
         projects_using_field,
         available_in_snowflake_y_n_ as is_available_in_snowflake,
         snowflake_name as field_snowflake_name,
-        snowflake_field_selection
+        snowflake_field_selection,
+        customfield_categories,
+        coalesce(customfield_subcategories, 'other') as customfield_subcategories
 
     from
         {{ source('google_sheets', 'data_jira_manual_mappings_repository_customfields') }}

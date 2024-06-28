@@ -36,24 +36,42 @@ active_contracts as (
     group by 1
 ),
 
-transaction_history as (
+contractor_withdrawals_fintech_margin as ( -- fintech withdrawal data.
     select
-        profile_id,
         transaction_id,
-        transaction_type,
-        transaction_currency,
+        initial_withdrawal_amount_usd,
+        withdrawal_paid_at
+    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    -- qualify to remove duplicates. duplicates are due to issues in operations (e.g. 1 withdrawals reconciled with 2 financial transactions
+    qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
+),
+
+transaction_history as ( --base fact_transaction table excluding amount = 0 and negative profiles
+    select
+        t.transaction_id,
+        t.profile_id,
+        t.transaction_type,
+        t.transaction_currency,
 
         -- This logic is actually INCORRECT in general, as there are transactions that do not adhere to this!
         -- An example is currency conversion, contract_id: -206
         -- Transform amounts to negative if it's a pay_out:
-        case when transaction_type = 'pay_out' then -1 * amount_local_currency else amount_local_currency end as amount_local_currency,
-        case when transaction_type = 'pay_out' then -1 * amount_usd else amount_usd end as amount_usd,
+        case when t.transaction_type = 'pay_out' then -1 * t.amount_local_currency else t.amount_local_currency end as amount_local_currency,
+        case when t.transaction_type = 'pay_out' then -1 * t.amount_usd else t.amount_usd end as amount_usd,
 
-        created_at
-    from {{ ref('fact_transactions') }}
+        t.created_at,
+        case
+        -- in pay-out withdrawals transactions the moment the money leaves the account is not the fact_transaction created_at date.
+        -- the date that we should consider to subtract from the balance is the withdrawal_paid_at date
+            when c.transaction_id is not null then coalesce(c.withdrawal_paid_at, t.created_at)
+            else t.created_at
+        end as paid_at
+    from {{ ref('fact_transactions') }} as t
+        left join contractor_withdrawals_fintech_margin as c
+            on t.transaction_id = c.transaction_id
     where
         true
-        and profile_id > 0
+        and t.profile_id > 0
         and amount_local_currency != 0
 ),
 
@@ -69,12 +87,13 @@ transaction_history_with_cumulative_sums as (
 
         sum(
             amount_local_currency) over
-        (partition by profile_id, transaction_currency order by created_at) as cumulative_sum_amount_local_currency,
+        (partition by profile_id, transaction_currency order by paid_at) as cumulative_sum_amount_local_currency,
         cumulative_sum_amount_local_currency * amount_usd / amount_local_currency as cumulative_sum_amount_usd,
 
-        created_at
+        created_at,
+        paid_at
     from transaction_history
-    group by 1, 2, 3, 4, 5, 6, 9
+    group by 1, 2, 3, 4, 5, 6, 9, 10
 ),
 
 cumulative_balances as (
@@ -96,16 +115,17 @@ cumulative_balances as (
 
         case
             when cumulative_sum_amount_local_currency < 0
-                then rank() over (partition by profile_id, transaction_currency, cumulative_sum_amount_local_currency < 0 order by created_at)
+                then rank() over (partition by profile_id, transaction_currency, cumulative_sum_amount_local_currency < 0 order by paid_at)
         end as negative_local_currency_balance_occurrence_counter,
 
         -- Booleans
-        (rank() over (partition by profile_id, transaction_currency order by created_at desc) = 1) as is_current_balance,
+        (rank() over (partition by profile_id, transaction_currency order by paid_at desc) = 1) as is_current_balance,
 
         -- Dates
 
         -- Timestamps
-        created_at
+        created_at,
+        paid_at
     from transaction_history_with_cumulative_sums
 ),
 
@@ -130,6 +150,7 @@ contractor_balances_ranking as (
         is_current_balance,
 
         created_at,
+        paid_at,
 
         -- HELPER FIELDS
         -- Introduce ranking helper ranking logic
@@ -159,6 +180,7 @@ contractor_balances_with_grouped_transactions as (
         is_current_balance,
 
         created_at,
+        paid_at,
 
         -- HELPER FIELDS
         -- This introduces a "group ID" for each chunk of consecutive records with same currency balance sign (+ or -)
@@ -204,26 +226,19 @@ contractor_balances_with_consecutive_negative_balance_counter as (
         is_current_balance,
 
         created_at,
+        paid_at,
 
         -- HELPER FIELDS
         -- Sum all over the differences within each group to get since how many days the balance is negative
         -- but only sum if the local currency balance is negative
         case
             when negative_local_currency_balance_occurrence_counter is not null
-                then sum(difference_for_negative_in_days) over (partition by profile_id, transaction_currency, group_id order by created_at)
+                then sum(difference_for_negative_in_days) over (partition by profile_id, transaction_currency, group_id order by paid_at)
         end as consecutively_negative_balance_in_days
     from contractor_balances_with_grouped_transactions
 ),
 
-contractor_withdrawals_fintech_margin as (
-    select
-        transaction_id,
-        initial_withdrawal_amount_usd
-    from {{ ref('contractor_withdrawals_fintech_margin') }}
-    qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
-),
-
-treasury_reconciliations as (
+treasury_reconciliations as ( -- reconciled treasury financial transactions
     select
         r.deel_platform_id,
         r.deel_platform_type,
@@ -366,7 +381,7 @@ base_contractors_balance as (
         -- Booleans
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at desc) = 1) as is_current_balance,
         row_number()
-            over (partition by cb.profile_id, cb.created_at::date order by cb.created_at desc, abs(cumulative_sum_amount_local_currency) asc)
+            over (partition by cb.profile_id, cb.paid_at::date order by cb.paid_at desc, abs(cumulative_sum_amount_local_currency) asc)
         = 1 as is_eod_balance,
         dp.is_contractor_blocked,
         do.is_trading_company,
@@ -375,6 +390,7 @@ base_contractors_balance as (
         iff(ac.contractor_profile_id is not null, true, false) as has_currently_active_contract,
         ac.currently_active_contract_oids, -- String field, but logically belongs here
         cb.created_at,
+        cb.paid_at,
         dp.profile_blocked_at
 
     from contractor_balances_with_consecutive_negative_balance_counter as cb
@@ -517,6 +533,7 @@ final as (
 
         -- Timestamps
         cb.created_at,
+        cb.paid_at,
         cb.profile_blocked_at
 
         -- Semi-structured data

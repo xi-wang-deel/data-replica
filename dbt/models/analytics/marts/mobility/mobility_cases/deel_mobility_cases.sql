@@ -18,6 +18,9 @@ with final as (
         cases.applicant_id,
         cases.organization_id,
         cases.updated_by_id,
+        cases.created_by_id,
+        cases.visa_type_id,
+        cases.draft_contract_oid,
 
         -- other case data
         cases.status,
@@ -26,6 +29,7 @@ with final as (
         cases.closure_reason_type,
         cases.closure_note,
         cases.origin,
+        doc_types.document_type_name as visa_type,
 
         -- new case data
         coalesce(cases.new_case_id is not null, false) as has_new_case,
@@ -55,6 +59,8 @@ with final as (
             on cases.new_case_id = new_cases.case_id
         left join {{ ref('stg_deel_mobility__case_types') }} as new_case_types
             on new_cases.case_type_id = new_case_types.case_type_id
+        left join {{ ref('stg_deel_mobility__document_types') }} as doc_types
+            on cases.visa_type_id = doc_types.document_type_id
 )
 
 select *

@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("snowflake_column_lineage_paths__source_nodes") }}
 
+      - name: sensitive_source_nodes
+        description: |
+          {{ doc("snowflake_column_lineage_paths__sensitive_source_nodes") }}
+
       - name: is_sensitive
         description: |
           {{ doc("snowflake_column_lineage_edgelist__is_sensitive") }}

@@ -19,6 +19,7 @@ with final as (
         contracts.eor_contract_id,
         contracts.eor_employee_contract_id,
         contracts.eor_employee_contract_oid,
+        contracts.eor_id,
         contracts.hris_profile_id,
         contracts.creator_profile_id,
         contracts.worker_profile_id,
@@ -309,6 +310,7 @@ with final as (
         -- Fields for revenue gerneated by the contract
         contracts.unique_months_generating_revenue,
         contracts.avg_monthly_revenue,
+        contracts.avg_monthly_saas_revenue_last_6_months,
         contracts.total_revenue,
         contracts.first_revenue_date,
 

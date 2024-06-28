@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: stg_deel_onboarding__products
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains the checklists for the onboarding process of organizations
+
+    columns:
+      - name: product_id
+        description: |
+          {{ doc("stg_deel_onboarding__products__product_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: go_to_faq_action_id
+        description: |
+          {{ doc("stg_deel_onboarding__products__go_to_faq_action_id") }}
+
+      - name: help_action_id
+        description: |
+          {{ doc("stg_deel_onboarding__products__help_action_id") }}
+
+      - name: schedule_activation_action_id
+        description: |
+          {{ doc("stg_deel_onboarding__products__schedule_activation_action_id") }}
+
+      - name: activation_call_scheduled_description
+        description: |
+          {{ doc("stg_deel_onboarding__products__activation_call_scheduled_description") }}
+
+      - name: activation_call_scheduled_title
+        description: |
+          {{ doc("stg_deel_onboarding__products__activation_call_scheduled_title") }}
+
+      - name: completion_feedback_text
+        description: |
+          {{ doc("stg_deel_onboarding__products__completion_feedback_text") }}
+
+      - name: completion_feedback_title
+        description: |
+          {{ doc("stg_deel_onboarding__products__completion_feedback_title") }}
+
+      - name: completion_review_title
+        description: |
+          {{ doc("stg_deel_onboarding__products__completion_review_title") }}
+
+      - name: completion_review_type
+        description: |
+          {{ doc("stg_deel_onboarding__products__completion_review_type") }}
+
+      - name: order_num
+        description: |
+          {{ doc("stg_deel_onboarding__products__order_num") }}
+
+      - name: product_icon
+        description: |
+          {{ doc("stg_deel_onboarding__products__product_icon") }}
+
+      - name: product_name
+        description: |
+          {{ doc("stg_deel_onboarding__products__product_name") }}
+
+      - name: product_need_help_text
+        description: |
+          {{ doc("stg_deel_onboarding__products__product_need_help_text") }}
+
+      - name: product_slug
+        description: |
+          {{ doc("stg_deel_onboarding__products__product_slug") }}
+
+      - name: product_type
+        description: |
+          {{ doc("stg_deel_onboarding__products__product_type") }}
+
+      - name: schedule_activation_call_title
+        description: |
+          {{ doc("stg_deel_onboarding__products__schedule_activation_call_title") }}
+
+      - name: schedule_activation_description
+        description: |
+          {{ doc("stg_deel_onboarding__products__schedule_activation_description") }}
+
+      - name: short_description
+        description: |
+          {{ doc("stg_deel_onboarding__products__short_description") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_onboarding__products__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_onboarding__products__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_onboarding__products__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_onboarding__products___fivetran_synced") }}

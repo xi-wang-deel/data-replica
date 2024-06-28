@@ -63,6 +63,10 @@ models:
       - name: is_invoice
         description: |
           {{ doc("stg_deel_integrations__events__is_invoice") }}
+      
+      - name: is_gl
+        description: |
+          {{ doc("stg_deel_integrations__events__is_gl") }}
 
       - name: is_deleted
         description: |

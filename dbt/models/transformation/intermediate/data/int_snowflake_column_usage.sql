@@ -15,9 +15,24 @@ with access_history_filtered as (
     -- Minimum date possible for Looker data. Earlier Access History (without Looker data) available upon request
     where
         acc.query_start_time >= '2023-11-22'
-        {% if is_incremental() %}
+    {% if is_incremental() %} --noqa
         and acc.query_start_time > (select max(query_start_time) from {{ this }}) --noqa
-        {% endif %}
+    {% endif %} --noqa
+
+),
+
+query_history_filtered as (
+
+    select
+        query_id,
+        query_text
+    from {{ ref('stg_snowflake_security_monitoring__query_history_archive') }}
+    -- Minimum date possible for Looker data. Earlier Access History (without Looker data) available upon request
+    where
+        start_time > '2023-11-22'
+    {% if is_incremental() %} --noqa
+        and start_time > (select max(query_start_time) from {{ this }}) --noqa
+    {% endif %} --noqa
 
 ),
 
@@ -66,7 +81,7 @@ final as (
         cols.query_id,
         coalesce(lqh.snowflake_user_name, cols.user_name) as user_name,
         cols.user_name as user_name_raw,
-        coalesce(lqh.user_email, u.email) as user_email,
+        iff(cols.user_name = 'LOOKER_USER', coalesce(lqh.user_email, 'unknown_looker_user'), u.email) as user_email_final,
         cols.query_start_time,
         cols.reference,
         cols.db,
@@ -75,7 +90,8 @@ final as (
         cols.column_name,
         cols.user_name = 'LOOKER_USER' as is_looker_query,
         coalesce(lin.is_sensitive, false) as is_sensitive,
-        contains(upper(lqh.query_text), upper(cols.column_name)) as is_explicit_select
+        contains(upper(qhf.query_text), upper(cols.column_name)) as is_explicit_select,
+        is_looker_query or (user_email_final != 'deel_data@letsdeel.com' and user_name not like '%_USER') as is_human_user
     from columns_flattened as cols
         left join {{ ref('int_snowflake_column_lineage_paths') }} as lin
             on
@@ -85,7 +101,24 @@ final as (
             on cols.query_id = lqh.snowflake_query_id
         left join user_emails as u
             on coalesce(lqh.snowflake_user_name, cols.user_name) = u.name
+        left join query_history_filtered as qhf
+            on cols.query_id = qhf.query_id
 )
 
-select *
+select
+    unique_key,
+    query_id,
+    user_name,
+    user_name_raw,
+    user_email_final as user_email,
+    query_start_time,
+    reference,
+    db,
+    table_schema,
+    table_name,
+    column_name,
+    is_looker_query,
+    is_sensitive,
+    is_explicit_select,
+    is_human_user
 from final

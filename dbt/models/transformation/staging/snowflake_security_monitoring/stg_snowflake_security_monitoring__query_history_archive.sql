@@ -19,7 +19,7 @@ with import as (
     from {{ source('security_monitoring', 't_account_usage_query_history_archive') }}
     where
         -- Include DEV_ANALYTICS because a lot of Looker analytics occurs in that DB
-        database_name in ('RAW', 'TRANSFORMATION', 'ANALYTICS', 'DEV_ANALYTICS')
+        (database_name is null or database_name in ('RAW', 'TRANSFORMATION', 'ANALYTICS', 'DEV_ANALYTICS'))
         and query_type in ('SELECT', 'CREATE_TABLE_AS_SELECT', 'CREATE_VIEW')
         and user_name not in ('ML_USER', 'amplitude_user', 'FIVETRAN_USER', 'AIRFLOW_USER')
     {% if is_incremental() %} --noqa

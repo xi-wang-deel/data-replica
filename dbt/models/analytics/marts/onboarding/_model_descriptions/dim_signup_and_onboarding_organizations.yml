@@ -1,0 +1,194 @@
+version: 2
+
+models:
+  - name: dim_signup_and_onboarding_organizations
+    description: |
+      Data Owner: Orest Tokovenko, Platform & HR
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: Rafael Sobrinho
+
+      dimensional model which tracks onboarding steps for each organization
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__organization_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: activated_30days_after_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__activated_30days_after_onboarding") }}
+
+      - name: activated_60days_after_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__activated_60days_after_onboarding") }}
+
+      - name: checklist_type
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__checklist_type") }}
+
+      - name: completed_signup_no_onboarding_started
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__completed_signup_no_onboarding_started") }}
+
+      - name: is_activate_global_payroll_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_activate_global_payroll_step_completed") }}
+
+      - name: is_add_your_people_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_add_your_people_step_completed") }}
+
+      - name: is_create_a_time_off_policy_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_create_a_time_off_policy_step_completed") }}
+
+      - name: is_create_client_account_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_create_client_account_step_completed") }}
+
+      - name: is_first_payroll_cycle_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_first_payroll_cycle_step_completed") }}
+
+      - name: is_first_personal_details_completed_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_first_personal_details_completed_step_completed") }}
+
+      - name: is_first_profile_completed_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_first_profile_completed_step_completed") }}
+
+      - name: is_first_team_created_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_first_team_created_step_completed") }}
+
+      - name: is_first_user_verified_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_first_user_verified_step_completed") }}
+
+      - name: is_link_your_services_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_link_your_services_step_completed") }}
+
+      - name: is_parallel_run_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_parallel_run_step_completed") }}
+
+      - name: is_pay_deposit_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_pay_deposit_step_completed") }}
+
+      - name: is_provide_your_company_details_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_provide_your_company_details_step_completed") }}
+
+      - name: is_set_up_a_payment_method_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_set_up_a_payment_method_step_completed") }}
+
+      - name: is_set_up_your_organization_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_set_up_your_organization_step_completed") }}
+
+      - name: is_upload_registration_documents_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_upload_registration_documents_step_completed") }}
+
+      - name: minutes_in_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__minutes_in_onboarding") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__profile_type") }}
+
+      - name: activate_global_payroll_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__activate_global_payroll_step_at") }}
+
+      - name: add_your_people_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__add_your_people_step_at") }}
+
+      - name: create_a_time_off_policy_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__create_a_time_off_policy_step_at") }}
+
+      - name: create_client_account_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__create_client_account_step_at") }}
+
+      - name: first_paid_invoice_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__first_paid_invoice_at") }}
+
+      - name: first_payroll_cycle_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__first_payroll_cycle_step_at") }}
+
+      - name: first_personal_details_completed_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__first_personal_details_completed_step_at") }}
+
+      - name: first_profile_completed_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__first_profile_completed_step_at") }}
+
+      - name: first_team_created_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__first_team_created_step_at") }}
+
+      - name: first_user_verified_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__first_user_verified_step_at") }}
+
+      - name: link_your_services_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__link_your_services_step_at") }}
+
+      - name: onboarding_completed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__onboarding_completed_at") }}
+
+      - name: organization_created_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__organization_created_at") }}
+
+      - name: parallel_run_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__parallel_run_step_at") }}
+
+      - name: pay_deposit_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__pay_deposit_step_at") }}
+
+      - name: provide_your_company_details_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__provide_your_company_details_step_at") }}
+
+      - name: set_up_a_payment_method_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__set_up_a_payment_method_step_at") }}
+
+      - name: set_up_your_organization_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__set_up_your_organization_step_at") }}
+
+      - name: signup_completed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__signup_completed_at") }}
+
+      - name: upload_registration_documents_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__upload_registration_documents_step_at") }}
+
+      - name: is_onboarding_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_onboarding_completed") }}
+
+      - name: is_signup_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_signup_completed") }}

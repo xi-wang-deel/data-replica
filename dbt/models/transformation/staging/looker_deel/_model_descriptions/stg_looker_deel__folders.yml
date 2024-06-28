@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: stg_looker_deel__folders
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores all Looker folders coming from fivetran Looker Connector.
+    columns:
+      - name: folder_id
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: content_metadata_id
+        description: |
+          {{ doc("stg_looker_deel__folders__content_metadata_id") }}
+
+      - name: folder_creator_id
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_creator_id") }}
+
+      - name: folder_id
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_id") }}
+
+      - name: folder_category
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_category") }}
+
+      - name: folder_parent_id
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_parent_id") }}
+
+      - name: can_create
+        description: |
+          {{ doc("stg_looker_deel__folders__can_create") }}
+
+      - name: can_destroy
+        description: |
+          {{ doc("stg_looker_deel__folders__can_destroy") }}
+
+      - name: can_edit_content
+        description: |
+          {{ doc("stg_looker_deel__folders__can_edit_content") }}
+
+      - name: can_index
+        description: |
+          {{ doc("stg_looker_deel__folders__can_index") }}
+
+      - name: can_move_content
+        description: |
+          {{ doc("stg_looker_deel__folders__can_move_content") }}
+
+      - name: can_save_shared_space_as_embed_user
+        description: |
+          {{ doc("stg_looker_deel__folders__can_save_shared_space_as_embed_user") }}
+
+      - name: can_see_admin_spaces
+        description: |
+          {{ doc("stg_looker_deel__folders__can_see_admin_spaces") }}
+
+      - name: can_show
+        description: |
+          {{ doc("stg_looker_deel__folders__can_show") }}
+
+      - name: can_update
+        description: |
+          {{ doc("stg_looker_deel__folders__can_update") }}
+
+      - name: child_count
+        description: |
+          {{ doc("stg_looker_deel__folders__child_count") }}
+
+      - name: folder_name
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_name") }}
+
+      - name: is_embed
+        description: |
+          {{ doc("stg_looker_deel__folders__is_embed") }}
+
+      - name: is_embed_shared_root
+        description: |
+          {{ doc("stg_looker_deel__folders__is_embed_shared_root") }}
+
+      - name: is_embed_users_root
+        description: |
+          {{ doc("stg_looker_deel__folders__is_embed_users_root") }}
+
+      - name: is_personal
+        description: |
+          {{ doc("stg_looker_deel__folders__is_personal") }}
+
+      - name: is_personal_descendant
+        description: |
+          {{ doc("stg_looker_deel__folders__is_personal_descendant") }}
+
+      - name: is_shared_root
+        description: |
+          {{ doc("stg_looker_deel__folders__is_shared_root") }}
+
+      - name: is_users_root
+        description: |
+          {{ doc("stg_looker_deel__folders__is_users_root") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_looker_deel__folders__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_looker_deel__folders___fivetran_synced") }}
+

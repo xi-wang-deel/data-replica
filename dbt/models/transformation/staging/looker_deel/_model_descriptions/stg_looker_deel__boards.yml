@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_looker_deel__boards
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores all Looker Boards from the Looker API endpoint: Board (https://developers.looker.com/api/explorer/4.0/types/Board/Board?sdk=py&s=board)
+    columns:
+      - name: board_id
+        description: |
+          {{ doc("stg_looker_deel__boards__board_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: board_content_metadata_id
+        description: |
+          {{ doc("stg_looker_deel__boards__board_content_metadata_id") }}
+
+      - name: board_creator_id
+        description: |
+          {{ doc("stg_looker_deel__boards__board_creator_id") }}
+
+      - name: board_description
+        description: |
+          {{ doc("stg_looker_deel__boards__board_description") }}
+
+      - name: board_section_order
+        description: |
+          {{ doc("stg_looker_deel__boards__board_section_order") }}
+
+      - name: board_sections
+        description: |
+          {{ doc("stg_looker_deel__boards__board_sections") }}
+
+      - name: board_title
+        description: |
+          {{ doc("stg_looker_deel__boards__board_title") }}
+
+      - name: is_board_primary_homepage
+        description: |
+          {{ doc("stg_looker_deel__boards__is_board_primary_homepage") }}
+
+      - name: user_board_permissions
+        description: |
+          {{ doc("stg_looker_deel__boards__user_board_permissions") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_looker_deel__boards__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_looker_deel__boards__deleted_at") }}
+
+      - name: inserted_at
+        description: |
+          {{ doc("stg_looker_deel__boards__inserted_at") }}
+
+

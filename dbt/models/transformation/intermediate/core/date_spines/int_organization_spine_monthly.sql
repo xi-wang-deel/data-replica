@@ -51,6 +51,8 @@ final as (
     select
         date_trunc(month, date) as date,
         organization_id,
+        account_id,
+        account_owner_id,
         business_unit,
         primary_product_code,
         region,

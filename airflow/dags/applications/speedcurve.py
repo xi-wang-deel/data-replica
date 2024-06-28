@@ -7,6 +7,7 @@ from airflow.operators.python import PythonOperator
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.operators.speedcurve import SpeedCurveApiOperator
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 def load_delta_table(ti):
@@ -58,7 +59,7 @@ default_args = {
 
 dag = DAG(
     dag_id="read_speedcurve_api",
-    schedule_interval="0 2 * * *",
+    schedule_interval="0 2 * * *" if is_prod() else None,
     tags=["speedcurve", "api"],
     default_args=default_args,
     description="Fetch typeform data and create data models",

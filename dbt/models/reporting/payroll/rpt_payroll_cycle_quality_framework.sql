@@ -49,7 +49,6 @@ payslip_by_emp as (
 agg_payslips as (
     select
         payroll_event_id,
-        payroll_legal_entity_id,
         cycle_start_date,
         cycle_end_date,
         count(distinct contract_oid) as total_contracts_in_cycle,
@@ -63,7 +62,6 @@ agg_payslips as (
     from payslip_by_emp
     group by
         payroll_event_id,
-        payroll_legal_entity_id,
         cycle_start_date,
         cycle_end_date
 ),
@@ -235,16 +233,21 @@ adjustments_per_payslip as (
 -- Corrected Payroll Packages
 corrected_payslip_packages as (
     select
-        payroll_event_external_id,
-        count(distinct payroll_package_id) as total_payroll_packages,
-        count(distinct case when rejecter_id is not null then payroll_package_id end) as count_rejected_payroll_packages,
-        sum(case when is_correction = 'true' then 1 else 0 end) as count_corrected_payroll_packages,
-        count(distinct case when package_type in ('payslips', 'GPPayslips') then payroll_package_id end) as count_payslip_packages,
-        sum(case when package_type in ('payslips', 'GPPayslips') and is_correction = 'true' then 1 else 0 end) as count_corrected_payslip_packages
+        p.payroll_event_external_id,
+        count(distinct p.payroll_package_id) as total_payroll_packages,
+        count(distinct case when p.rejecter_id is not null then p.payroll_package_id end) as count_rejected_payroll_packages,
+        sum(case when p.is_correction = 'true' then 1 else 0 end) as count_corrected_payroll_packages,
+        count(distinct case when p.package_type in ('payslips', 'GPPayslips') then p.payroll_package_id end) as count_payslip_packages,
+        sum(case when p.package_type in ('payslips', 'GPPayslips') and p.is_correction = 'true' then 1 else 0 end)
+            as count_corrected_payslip_packages,
+        count(distinct case when date_trunc(day, p.published_at) > c.expected_payroll_publishing_date then p.payroll_package_id end)
+            as count_late_payroll_packages
     from
-        {{ ref('stg_deel_public__payroll_packages') }}
-    where payroll_event_external_id is not null
-    group by payroll_event_external_id
+        {{ ref('stg_deel_public__payroll_packages') }} as p
+        left join {{ ref('int_payroll_calendar_steps_mapped') }} as c
+            on p.payroll_event_external_id = c.payroll_event_id
+    where p.payroll_event_external_id is not null
+    group by p.payroll_event_external_id
 ),
 
 -- Payroll Rejection Metrics 
@@ -328,6 +331,7 @@ quality as (
         cpp.count_payslip_packages,
         cpp.count_corrected_payslip_packages,
         cpp.total_payroll_packages,
+        cpp.count_late_payroll_packages,
         cpp.count_rejected_payroll_packages,
         cpp.count_corrected_payroll_packages,
 
@@ -560,7 +564,8 @@ qa_flags as (
         payroll_event_id,
         listagg(distinct qa_type, ', ') within group (order by qa_type) as qa_type,
         listagg(distinct flag_type, ', ') within group (order by flag_type) as flag_type,
-        count(distinct flag_id) as count_qa_flag
+        count(distinct flag_id) as count_qa_flag,
+        count(distinct case when flag_status = 'pending' then flag_id end) as count_pending_flags
     from {{ ref('payroll_qa_flags') }}
     group by payroll_event_id
 ),
@@ -639,6 +644,7 @@ quality_join as (
         ap.contracts_late_published_payslip,
         ap.contracts_reissued_ps_after_deadline,
         rpt.total_payroll_packages,
+        rpt.count_late_payroll_packages,
         rpt.count_rejected_payroll_packages,
         rpt.count_corrected_payroll_packages,
         rpt.was_rejected,
@@ -648,6 +654,7 @@ quality_join as (
         rpt.rejected_by_job_title,
         rpt.g2n_total_employees,
         qa.count_qa_flag,
+        qa.count_pending_flags,
         datediff(day, e.created_at, rpt.cycle_start_date) as entity_tenure_days,
         datediff(day, pc.first_payroll_submitted_at, pc.first_payslip_published_at) as days_to_process_payroll,
         -- Payroll Cycle Quality Key Drivers

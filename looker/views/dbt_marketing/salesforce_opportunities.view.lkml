@@ -309,6 +309,24 @@ view: salesforce_opportunities {
     sql: ${TABLE}."DISCOUNT_RATIONALE" ;;
   }
 
+  dimension: opportunity_owner_region {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_REGION" ;;
+  }
+
+  dimension: opportunity_owner_sub_region {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SUB_REGION" ;;
+  }
+
+  dimension: opportunity_owner_segment {
+    group_label: "Quote Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
+  }
+
   dimension: deal_type {
     group_label: "Quote Details"
     type: string
@@ -717,6 +735,26 @@ view: salesforce_opportunities {
       is_won: "Yes"]
   }
 
+  measure: num_closed_won_opportunities_90d {
+    type: count
+    hidden: yes
+    drill_fields: [drill_set*]
+    filters: [opportunity_close_date: "-NULL",
+      is_won: "Yes",
+      sqo_to_closed_date_diff_d: "<= 90"]
+  }
+
+  measure: num_closed_won_opportunities_30d {
+    type: count
+    hidden: yes
+    drill_fields: [drill_set*]
+    filters: [opportunity_close_date: "-NULL",
+      is_won: "Yes",
+      sqo_to_closed_date_diff_d: "<= 30"]
+  }
+
+
+
   measure: num_closed_lost_opportunities {
     type: count
     label: "# Closed Lost Opportunity"
@@ -900,6 +938,30 @@ view: salesforce_opportunities {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${num_closed_won_opportunities} / nullif(${num_closed_opportunities}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: sales_qualified_to_closed_won {
+    label: "% Sales Qualified > Closed Won"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_closed_won_opportunities} / nullif(${num_sales_qualified_opportunities}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: sales_qualified_to_closed_won_30d {
+    label: "% Sales Qualified > Closed Won - 30d"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_closed_won_opportunities_30d} / nullif(${num_sales_qualified_opportunities}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: sales_qualified_to_closed_won_90d {
+    label: "% Sales Qualified > Closed Won - 90d"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_closed_won_opportunities_90d} / nullif(${num_sales_qualified_opportunities}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -1160,6 +1222,13 @@ view: salesforce_opportunities {
   ############################
   #--FUNNEL STEPS DATE DIFF--#
   ############################
+
+  dimension: sqo_to_closed_date_diff_d {
+    hidden: yes
+    type: number
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${sales_qualified_date}, ${opportunity_close_date}) ;;
+  }
 
   measure: creation_to_sqo_date_diff {
     group_label: "Funnel Steps Date Diffs"

@@ -70,6 +70,7 @@ revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at orga
         r.business_unit,
         r.primary_product_code,
         sum(r.saas_revenue_usd) as saas_revenue_usd,
+        sum(r.service_revenue_usd) as service_revenue_usd,
         sum(r.revenue_usd) as revenue_usd,
         sum(r.mrr_usd) as mrr_usd,
         sum(r.arr_usd) as arr_usd
@@ -83,7 +84,7 @@ revenue_contributions_monthly as ( -- group by month and count distinct contract
         business_unit,
         organization_id,
         primary_product_code,
-        count(distinct contract_id) as contracts_revenue_contributing
+        count(distinct contract_id) as contracts_generating_revenue
     from {{ ref('int_contract_revenue_daily') }}
     where revenue_usd > 0
     group by 1, 2, 3, 4
@@ -98,11 +99,13 @@ final as ( -- combine date spine and key revenue metrics at organization level
         rods.business_unit,
         rods.primary_product_code,
 
-        rcm.contracts_revenue_contributing,
+        rcm.contracts_generating_revenue,
         round(rmd.saas_revenue_usd, 2) as saas_revenue_usd,
+        round(rmd.service_revenue_usd, 2) as service_revenue_usd,
         round(rmd.revenue_usd, 2) as revenue_usd,
         round(rmd.mrr_usd, 2) as mrr_usd,
-        round(rmd.arr_usd, 2) as arr_usd
+        round(rmd.arr_usd, 2) as arr_usd,
+        rmd.saas_revenue_usd > 0 or rmd.service_revenue_usd > 0 as is_organization_generating_saas_service_revenue_monthly
     from
         revenue_org_date_spine as rods
         left join revenue_metrics_monthly as rmd

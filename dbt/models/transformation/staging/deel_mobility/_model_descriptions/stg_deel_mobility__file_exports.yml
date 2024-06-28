@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__file_exports
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Matheus Cardoso Mobility team
+        
+        table that contains all pdf templates exports
+
+    columns:
+      - name: file_export_id
+        description: |
+          {{ doc("stg_deel_mobility__file_exports__file_export_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: document_id
+        description: |
+          {{ doc("stg_deel_mobility__file_exports__document_id") }}
+
+      - name: external_pdf_template_id
+        description: |
+          {{ doc("stg_deel_mobility__file_exports__external_pdf_template_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_mobility__file_exports__process_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_mobility__file_exports__name") }}
+
+      - name: submission_ids
+        description: |
+          {{ doc("stg_deel_mobility__file_exports__submission_ids") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__file_exports__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_mobility__file_exports__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__file_exports__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__file_exports___fivetran_synced") }}
