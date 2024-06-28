@@ -33,34 +33,8 @@
 {% endif %}
 
 
--- import and transform custom Account owner information --
-with account_owner_by_org_by_day as (
-    select
-        partition_date,
-        account_id,
-        account_owner_id as owner_id,
-        organization_id::text as organization_id,
-        first_account_owner_id,
-        {{ dbt_utils.generate_surrogate_key(['partition_date', 'organization_id']) }} as unique_key
-    from {{ ref('int_salesforce_accounts_daily') }}
-    {% if is_incremental() %}
-      where partition_date >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-first_account_owners as (
-    -- We need a separate CTE that can be joined on organization_id only, for when revenue date comes before the org's
-    -- first partition_date
-    select
-        organization_id::text as organization_id,
-        max(first_account_owner_id) as owner_id,
-        max(account_id) as account_id
-    from account_owner_by_org_by_day
-    group by 1
-),
-
 -- Importing CTEs --
-organization_spine_daily as ( -- bring in organization daily spine
+with organization_spine_daily as ( -- bring in organization daily spine
     select *
     from {{ ref('int_organization_spine_daily') }}
     {% if is_incremental() %}
@@ -143,7 +117,7 @@ final as ( -- join all activity tables to the data spine
         dos.is_year_last_day_or_now,
         dos.organization_id,
         dos.account_id,
-        coalesce(aood.owner_id, fao.owner_id, 'no_owner_found') as account_owner_id,
+        dos.account_owner_id,
         dos.business_unit,
         dos.primary_product_code,
         dos.region,
@@ -197,12 +171,6 @@ final as ( -- join all activity tables to the data spine
         deel_hr.daily_sum_features_used
 
     from organization_spine_daily as dos
-        left join account_owner_by_org_by_day as aood
-            on
-                dos.date::date = aood.partition_date::date
-                and dos.organization_id = aood.organization_id
-        left join first_account_owners as fao
-            on dos.organization_id = fao.organization_id
         left join contracts_active_by_org_by_day as caod
             on dos.unique_key = caod.unique_key
         left join revenue_by_org_by_day as rod

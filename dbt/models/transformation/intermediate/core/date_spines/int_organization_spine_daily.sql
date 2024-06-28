@@ -51,6 +51,7 @@ orgs_with_placeholder as (
     select
         organization_id::text as organization_id,
         account_id,
+        coalesce(owner_id, 'no_owner_found') as account_owner_id,
         coalesce(account_owner_region, 'no_region_attributed') as region,
         coalesce(account_owner_sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(account_owner_segment, 'no_segment_attributed') as segment,
@@ -65,6 +66,7 @@ orgs_with_placeholder as (
     select
         'no_organization_attributed' as organization_id,
         'n/a' as account_id,
+        'no_owner_found' as account_owner_id,
         'no_region_attributed' as region,
         'no_sub_region_attributed' as sub_region,
         'no_segment_attributed' as segment,
@@ -114,6 +116,7 @@ final as (
         d.is_year_last_day_or_now,
         org.organization_id::text as organization_id,
         org.account_id,
+        org.account_owner_id,
         org.business_unit,
         org.primary_product_code,
         org.region,

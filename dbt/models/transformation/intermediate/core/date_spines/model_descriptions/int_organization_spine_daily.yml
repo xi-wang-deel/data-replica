@@ -47,6 +47,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
 
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
       - name: business_unit
         description: |
           {{ doc("business_units__business_unit") }}

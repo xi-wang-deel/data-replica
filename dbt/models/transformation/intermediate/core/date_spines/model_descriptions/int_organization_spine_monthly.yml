@@ -27,6 +27,14 @@ models:
         description: |
           {{ doc("deel_public_organization__id") }}  
 
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}  
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}  
+
       - name: organization_month_key
         description: |
           {{ doc("int_organization_spine_monthly__organization_month_key") }}  

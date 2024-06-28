@@ -113,6 +113,8 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.organization_month_key,
         acods.date,
         acods.organization_id,
+        acods.account_id,
+        acods.account_owner_id,
         acods.business_unit,
         acods.primary_product_code,
         acods.region,
