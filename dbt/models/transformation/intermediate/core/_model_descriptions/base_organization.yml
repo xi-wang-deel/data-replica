@@ -153,6 +153,14 @@ models:
         description: |
           {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
 
+      - name: sdr_owner
+        description: |
+          {{ doc("int_organization_salesforce__sdr_owner") }}
+
+      - name: sdr_owner_email
+        description: |
+          {{ doc("int_organization_salesforce__sdr_owner_email") }}
+
       - name: is_deel_hr_enabled
         description: |
           {{ doc("base_organization__is_deel_hr_enabled") }}

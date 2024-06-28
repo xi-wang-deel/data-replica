@@ -42,6 +42,7 @@ final as (
         salesforce_accounts.account_id,
         salesforce_accounts.account_owner_id as owner_id,
         salesforce_accounts.csm_id,
+        salesforce_accounts.sdr_owner_id,
         salesforce_accounts.account_onboarding_manager_id as sf_onboarding_manager_id,
         salesforce_accounts.account_main_poc_contact_id as sf_main_poc_id,
         salesforce_accounts.account_name,
@@ -68,6 +69,8 @@ final as (
         onboarding_managers.name as sf_onboarding_manager_name,
         csm.name as csm,
         csm.email as csm_email,
+        sdr.name as sdr_owner,
+        sdr.email as sdr_owner_email,
         alliance_source_accounts.account_name as alliance_account_name,
         salesforce_accounts.total_workforce,
         salesforce_accounts.total_workforce_nam,
@@ -101,6 +104,9 @@ final as (
         left join salesforce_users as onboarding_managers
             on
                 salesforce_accounts.account_onboarding_manager_id = onboarding_managers.user_id
+        left join salesforce_users as sdr
+            on
+                salesforce_accounts.sdr_owner_id = sdr.user_id
         left join partner_ref_codes
             on salesforce_accounts.account_id = partner_ref_codes.account_id
 )

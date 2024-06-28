@@ -22,6 +22,10 @@ Total number of employees associated with the company
 "Vitally ID for the team member that is the account's CSM"
 {% enddocs %}
 
+{% docs base_organization__sdr_owner_id %}
+Id of the currently assigned SDR to the Account
+{% enddocs %}
+
 {% docs base_organization__csm_journey %}
 "The account's csm journey which is a filter between Escalations Only / CSM Owned accounts"
 {% enddocs %}
