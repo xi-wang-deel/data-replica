@@ -264,6 +264,12 @@ explore: cs_onboarding {
     relationship: many_to_one
     sql_on: ${cs_onboarding.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
   }
+  join: gainsight_call_to_action {
+    view_label: "Call to Action"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${cs_onboarding.success_plan_id} = ${gainsight_call_to_action.success_plan_id} ;;
+  }
 }
 
 explore: rpt_big_dot_gtm_pipeline {
