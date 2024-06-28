@@ -504,7 +504,7 @@ explore: eor_contracts {
     from: fact_eor_compliance_documents
     type: left_outer
     sql_on: ${eor_compliance_documents.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
-    sql_where: ${eor_compliance_documents.title} not in ('Employee Agreement', 'Proof of employment eligibility') and ${eor_compliance_documents.is_obsolete} = 'No' ;;
+    sql_where: ${eor_compliance_documents.title} not in ('Employee Agreement', 'Proof of employment eligibility') ;;
     relationship: many_to_one
   }
   join: eor_contract_history {
