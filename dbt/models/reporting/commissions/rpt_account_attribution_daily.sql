@@ -1,4 +1,4 @@
--- rpt_account_attribution_daily.sql
+-- rpt_account_attribution_daily
 
 {{ config(
     materialized = 'table',

@@ -1,4 +1,4 @@
--- rpt_sales_crediting_arr_original.sql
+-- rpt_sales_crediting_arr_original
 
 {{ config(
     materialized = 'table',

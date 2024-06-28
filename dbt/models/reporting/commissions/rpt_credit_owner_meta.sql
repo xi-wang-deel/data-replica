@@ -1,4 +1,4 @@
--- rpt_credit_owner_meta.sql
+-- rpt_credit_owner_meta
 
 {{ config(
     materialized = 'table',

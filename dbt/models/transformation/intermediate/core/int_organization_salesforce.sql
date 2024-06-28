@@ -1,4 +1,4 @@
--- int_organization_salesforce.sql
+-- int_organization_salesforce
 
 {{ config(
     materialized = 'view',
@@ -15,10 +15,8 @@
 
 with salesforce_users as (
     select *
-    from {{ ref('int_salesforce_users_daily') }}
-    where partition_date = max_partition_date
+    from {{ ref('stg_salesforce_deel__users') }}
 ),
-
 
 partner_ref_codes as (
     select distinct
@@ -64,6 +62,9 @@ final as (
         salesforce_accounts.account_industry as industry,
         account_owners.name as account_owner,
         account_owners.email as account_owner_email,
+        account_owners.region as account_owner_region,
+        account_owners.sub_region as account_owner_sub_region,
+        account_owners.segment as account_owner_segment,
         onboarding_managers.name as sf_onboarding_manager_name,
         csm.name as csm,
         csm.email as csm_email,

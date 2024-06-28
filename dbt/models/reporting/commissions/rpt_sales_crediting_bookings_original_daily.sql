@@ -1,4 +1,4 @@
--- rpt_sales_crediting_bookings_original_daily.sql
+-- rpt_sales_crediting_bookings_original_daily
 
 {{ config(
     materialized = 'incremental',

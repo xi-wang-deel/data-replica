@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_organization_salesforce
+    description: |
+      Data Owner: Data Platform Team
+
+      Model Description:
+      
+      TBD
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+        tests:
+          - unique
+
+      - name: account_owner_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_region") }}            
+
+      - name: account_owner_sub_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}            
+
+      - name: account_owner_segment
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_segment") }}            

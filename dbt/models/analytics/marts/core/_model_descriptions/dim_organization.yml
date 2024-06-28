@@ -140,6 +140,18 @@ models:
       - name: account_owner_email
         description: "Email of the accounts owner at Deel"
 
+      - name: account_owner_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_region") }}
+
+      - name: account_owner_sub_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}
+
+      - name: account_owner_segment
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_segment") }}
+
       - name: sf_onboarding_manager_name
         description: "Name of the on-boarding manager of the organization"
 

@@ -50,15 +50,15 @@ models:
 
       - name: segment
         description: |
-          {{ doc("int_orgranization_spine_monthly__segment") }}
+          {{ doc("int_organization_salesforce__account_owner_segment") }}
 
       - name: region
         description: |
-          {{ doc("int_orgranization_spine_monthly__region") }}
+          {{ doc("int_organization_salesforce__account_owner_region") }}
 
       - name: sub_region
         description: |
-          {{ doc("int_orgranization_spine_monthly__sub_region") }}
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}
 
       - name: contracts_active_monthly
         description: |

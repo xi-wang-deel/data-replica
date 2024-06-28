@@ -78,6 +78,18 @@ models:
       - name: account_owner_email
         description: 'Email of the account owner'
 
+      - name: account_owner_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_region") }}
+
+      - name: account_owner_sub_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}
+
+      - name: account_owner_segment
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_segment") }}
+
       - name: account_type
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_type") }}

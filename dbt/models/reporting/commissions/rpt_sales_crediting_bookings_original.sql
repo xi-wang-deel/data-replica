@@ -1,4 +1,4 @@
--- rpt_sales_crediting_bookings_original.sql
+-- rpt_sales_crediting_bookings_original
 
 {{ config(
     materialized = 'table',

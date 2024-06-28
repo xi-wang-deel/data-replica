@@ -46,25 +46,19 @@ with date_base as (
         {% endif %}
 ),
 
-salesforce_users as (
-    select * from {{ ref('stg_salesforce_deel__users') }}
-),
-
 orgs_with_placeholder as (
     /* import all organizations and add a placeholder for non attributed stats */
     select
-        org.organization_id::text as organization_id,
-        org.account_id,
-        coalesce(su.region, 'no_region_attributed') as region,
-        coalesce(su.sub_region, 'no_sub_region_attributed') as sub_region,
-        coalesce(org.company_segment, 'no_segment_attributed') as segment,
-        org.created_at,
-        org.min_revenue_date,
-        date_trunc(month, org.min_revenue_date)::date as min_revenue_month,
-        least_ignore_nulls(org.created_at, org.min_revenue_date) as start_date
-    from {{ ref('base_organization') }} as org
-        left join salesforce_users as su
-            on org.owner_id = su.user_id
+        organization_id::text as organization_id,
+        account_id,
+        coalesce(account_owner_region, 'no_region_attributed') as region,
+        coalesce(account_owner_sub_region, 'no_sub_region_attributed') as sub_region,
+        coalesce(account_owner_segment, 'no_segment_attributed') as segment,
+        created_at,
+        min_revenue_date,
+        date_trunc(month, min_revenue_date)::date as min_revenue_month,
+        least_ignore_nulls(created_at, min_revenue_date) as start_date
+    from {{ ref('base_organization') }}
 
     union all
 
