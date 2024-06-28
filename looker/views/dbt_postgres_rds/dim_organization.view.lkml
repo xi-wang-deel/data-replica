@@ -76,6 +76,13 @@ view: dim_organization {
     sql: ${TABLE}."CSM_ID" ;;
   }
 
+  dimension: sdr_owner_id {
+    group_label: "1) Organization Dimensions"
+    type: string
+    hidden:  yes
+    sql: ${TABLE}."SDR_OWNER_ID" ;;
+  }
+
   dimension: organization_payment_terms_id {
     group_label: "1) Organization Dimensions"
     type: number
@@ -231,6 +238,12 @@ view: dim_organization {
     sql: ${TABLE}."CSM" ;;
   }
 
+  dimension: sdr_owner {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."SDR_OWNER" ;;
+  }
+
   dimension: credit_control_email {
     group_label: "1) Organization Dimensions"
     type: string
@@ -301,6 +314,12 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."CSM_EMAIL" ;;
+  }
+
+  dimension: sdr_owner_email {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."SDR_OWNER_EMAIL" ;;
   }
 
   dimension: account_name {
