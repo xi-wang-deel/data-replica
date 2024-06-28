@@ -31,6 +31,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__csm_id") }}
 
+      - name: sdr_owner_id
+        description: |
+          {{ doc("base_organization__sdr_owner_id") }}
+
       - name: sf_onboarding_manager_id
         description: |
           sf_onboarding_manager_id
@@ -160,6 +164,14 @@ models:
 
       - name: csm_email
         description: "Email of the CSM agent/team"
+
+      - name: sdr_owner
+        description: |
+          {{ doc("int_organization_salesforce__sdr_owner") }}
+
+      - name: sdr_owner_email
+        description: |
+          {{ doc("int_organization_salesforce__sdr_owner_email") }}
 
       - name: alliance_account_name
         description: "Name of the alliance"

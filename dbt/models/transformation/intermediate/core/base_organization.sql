@@ -477,6 +477,7 @@ final as (
         salesforce_accounts.account_id,
         salesforce_accounts.owner_id,
         salesforce_accounts.csm_id,
+        salesforce_accounts.sdr_owner_id,
         salesforce_accounts.sf_onboarding_manager_id, -- OBM field CS
         salesforce_accounts.sf_main_poc_id,
 
@@ -524,6 +525,8 @@ final as (
         salesforce_accounts.sf_onboarding_manager_name,
         salesforce_accounts.csm,
         salesforce_accounts.csm_email,
+        salesforce_accounts.sdr_owner,
+        salesforce_accounts.sdr_owner_email,
         salesforce_accounts.alliance_account_name,
         salesforce_accounts.alliance_manager,
         aopt.netx_days_until_payment_due,

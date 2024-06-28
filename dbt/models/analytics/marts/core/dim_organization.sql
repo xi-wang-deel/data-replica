@@ -234,6 +234,7 @@ final as (
         base_organization.creator_profile_id,
         base_organization.owner_id,
         base_organization.csm_id,
+        base_organization.sdr_owner_id,
         base_organization.sf_onboarding_manager_id, -- OBM field CS
         base_organization.sf_main_poc_id,
         base_organization.organization_payment_terms_id,
@@ -266,6 +267,8 @@ final as (
         base_organization.sf_onboarding_manager_name,
         base_organization.csm,
         base_organization.csm_email,
+        base_organization.sdr_owner,
+        base_organization.sdr_owner_email,
         base_organization.alliance_account_name,
         base_organization.alliance_manager,
         base_organization.financial_poc_full_name,
