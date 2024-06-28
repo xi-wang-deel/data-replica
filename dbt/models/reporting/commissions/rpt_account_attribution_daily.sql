@@ -33,21 +33,26 @@ historical_assignment as (
         case
             when sad.account_owner_id is not null then 'Account History'
             when sa.account_owner_id_current is not null then 'Current Date'
-            when lag(sad.account_owner_id, -1) ignore nulls over (partition by do.organization_id order by dd.date) is not null then 'First Attribution'
+            when
+                lag(sad.account_owner_id, -1) ignore nulls over (partition by do.organization_id order by dd.date) is not null
+                then 'First Attribution'
             else 'Fallback Current'
         end as attribution_rule
     from dim_organization as do
-    left join dim_date as dd
-        on dd.date >= do.created_date::date
-        and dd.date <= current_date
-    left join int_salesforce_accounts_daily as sad
-        on do.organization_id = sad.organization_id
-        and dd.date = sad.partition_date
-    left join salesforce_accounts as sa
-        on do.account_id = sa.account_id
-        and dd.date = current_date
-    left join salesforce_accounts as sa0
-        on do.organization_id = sa0.organization_id
+        left join dim_date as dd
+            on
+                dd.date >= do.created_date::date
+                and dd.date <= current_date
+        left join int_salesforce_accounts_daily as sad
+            on
+                do.organization_id = sad.organization_id
+                and dd.date = sad.partition_date
+        left join salesforce_accounts as sa
+            on
+                do.account_id = sa.account_id
+                and dd.date = current_date
+        left join salesforce_accounts as sa0
+            on do.organization_id = sa0.organization_id
 ),
 
 org_payments as (
@@ -99,13 +104,15 @@ final as (
         cb0.bucket_start as first_crediting_window_start_date,
         coalesce(cb1.bucket_start, cb0.bucket_start) as restarted_crediting_window_start_date
     from historical_assignment as ha
-    left join crediting_buckets as cb1
-        on ha.organization_id = cb1.organization_id
-        and ha.date >= cb1.bucket_start
-        and ha.date <= cb1.bucket_end
-    left join crediting_buckets as cb0
-        on ha.organization_id = cb0.organization_id
-        and cb0.window_number = 1
+        left join crediting_buckets as cb1
+            on
+                ha.organization_id = cb1.organization_id
+                and ha.date >= cb1.bucket_start
+                and ha.date <= cb1.bucket_end
+        left join crediting_buckets as cb0
+            on
+                ha.organization_id = cb0.organization_id
+                and cb0.window_number = 1
 )
 
 select * from final

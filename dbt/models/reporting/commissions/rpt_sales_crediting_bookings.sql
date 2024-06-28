@@ -18,22 +18,20 @@ rpt_sales_crediting_bookings_original as (select * from {{ ref('rpt_sales_credit
 
 rpt_sales_crediting_bookings_original_daily as (select * from {{ ref('rpt_sales_crediting_bookings_original_daily') }}),
 
-rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta') }}),
-
 sales_crediting_bookings_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
     select
-        * exclude(partition_date),
+        * exclude (partition_date),
         partition_date as snapshot_date,
         false as is_live
     from rpt_sales_crediting_bookings_original_daily
-    where dayofweekiso(partition_date) not in (6,7) -- Remove weekend snapshots
-    and date_trunc(month, credit_at) = date_trunc(month, partition_date) - interval '1 month' -- Take only prior month to the snapshot date
+    where
+        dayofweekiso(partition_date) not in (6, 7) -- Remove weekend snapshots
+        and date_trunc(month, credit_at) = date_trunc(month, partition_date) - interval '1 month' -- Take only prior month to the snapshot date
     qualify dense_rank() over (partition by date_trunc(month, partition_date) order by partition_date) = 3 -- Takes 3rd business day
 ),
 
 sales_crediting_bookings as ( -- Fallback for all months where we don't have a frozen month
-    select
-        *
+    select *
     from sales_crediting_bookings_frozen
 
     union all

@@ -292,8 +292,7 @@ core_specialist_double_credit as ( -- Duplicates the records for the Speciliast 
 
 original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting owner assignment -- Ignores exceptions
     select
-        {# row_number() over (order by dc.contract_created_at, dc.prepaid_billing_client_contract_id, dc.product, dc.crediting_owner_type) as id, #}
-        {{ dbt_utils.generate_surrogate_key(['dc.organization_id', 'dc.prepaid_billing_client_contract_id', 'dc.product', 'dc.crediting_owner_type', 'dc.amount_source']) }} as uid,
+        {{ dbt_utils.generate_surrogate_key(['dc.organization_id', 'dc.prepaid_billing_client_contract_id', 'dc.product', 'dc.crediting_owner_type', 'dc.amount_source']) }} as uid, -- noqa
         to_varchar(date_trunc('month', iff(dc.crediting_owner_type = 'CORE', dc.first_payment_at::date, dc.contract_created_at::date)), 'yyyy-MM')
             as crediting_month,
         do.account_id,
@@ -366,7 +365,7 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
             when credit_at <= crediting_window_end then 'New'
             else 'Expansion'
         end as credit_status #}
-        null as credit_status, -- TODO: Keep column until engineering team removes form front-end
+        null as credit_status -- TODO: Keep column until engineering team removes form front-end
 
     from core_specialist_double_credit as dc
         left join dim_organization as do

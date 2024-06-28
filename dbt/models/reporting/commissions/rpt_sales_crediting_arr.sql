@@ -30,18 +30,18 @@ override_mapped_audit_log_adjustment as (select * from {{ source('google_sheets'
 
 sales_crediting_arr_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
     select
-        * exclude(partition_date),
+        * exclude (partition_date),
         partition_date as snapshot_date,
         false as is_live
     from rpt_sales_crediting_arr_original_daily
-    where dayofweekiso(partition_date) not in (6,7) -- Remove weekend snapshots
-    and date_trunc(month, credit_at) = date_trunc(month, partition_date) - interval '1 month' -- Take only prior month to the snapshot date
+    where
+        dayofweekiso(partition_date) not in (6, 7) -- Remove weekend snapshots
+        and date_trunc(month, credit_at) = date_trunc(month, partition_date) - interval '1 month' -- Take only prior month to the snapshot date
     qualify dense_rank() over (partition by date_trunc(month, partition_date) order by partition_date) = 3 -- Takes 3rd business day
 ),
 
 sales_crediting_arr as ( -- Fallback for all months where we don't have a frozen month
-    select
-        *
+    select *
     from sales_crediting_arr_frozen
 
     union all
@@ -164,11 +164,11 @@ audit_overrides as (
         true as is_audit_override,
         la._row as audit_file_row
     from override_mapped_audit_log_adjustment as la
-    left join rpt_credit_owner_meta as om
-        on
-            la.credited_owner_id = om.user_id
-    left join dim_organization as do
-        on la.organization_id = do.organization_id
+        left join rpt_credit_owner_meta as om
+            on
+                la.credited_owner_id = om.user_id
+        left join dim_organization as do
+            on la.organization_id = do.organization_id
 ),
 
 unified as (

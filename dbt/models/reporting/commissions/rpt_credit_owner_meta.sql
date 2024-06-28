@@ -77,7 +77,7 @@ final as (
             'Senior Manager, Account Executive, SMB-MM'
         ) as is_new_biz_ae
     from salesforce_users as su
-    left join deelhr_manager as m
+        left join deelhr_manager as m
             on su.email = m.work_email
 )
 

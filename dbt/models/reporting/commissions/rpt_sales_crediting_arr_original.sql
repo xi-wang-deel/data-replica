@@ -38,8 +38,6 @@ stg_deel_public__shield_msa_data as (select * from {{ ref('stg_deel_public__shie
 
 stg_deel_public__service_reports as (select * from {{ ref('stg_deel_public__service_reports') }}),
 
-stg_deel_public__hourly_report as (select * from {{ ref('stg_deel_public__hourly_report') }}),
-
 rev_shield_new_model as (select * from {{ ref('rev_shield_new_model') }}),
 
 rev_gp as (select * from {{ ref('rev_gp') }}),
@@ -605,12 +603,12 @@ shield_paygo_monthly_fees as (
         5 as revenue_stream_id,
         date_trunc('month', sh.paid_at::date) as payment_month,
         max(sh.paid_at) as paid_at,
-        sum(management_fee_usd) as amount_usd
+        sum(sh.management_fee_usd) as amount_usd
     from
         rev_shield_new_model as sh
         left join contracts as c
-                on sh.shield_source_contract_id = c.contract_id
-    where 
+            on sh.shield_source_contract_id = c.contract_id
+    where
         sh.paid_at is not null
         and sh.invoice_status not in ('failed', 'refunded')
         and c.contract_category = 'shield'
@@ -660,8 +658,8 @@ gp_monthly_fees as (
         max(gp.paid_at) as paid_at,
         case
             when gp.gp_fee_type = 'gp_payroll_employee_fee' then max(gp.gp_fee_usd) -- Invoiced once a month
-            when gp.gp_fee_type = 'gp_payroll_funding_fee' then max(gp.gp_fee_usd)*2 -- Invoiced 2 times a month
-            else sum(gp.gp_fee_usd)/12
+            when gp.gp_fee_type = 'gp_payroll_funding_fee' then max(gp.gp_fee_usd) * 2 -- Invoiced 2 times a month
+            else sum(gp.gp_fee_usd) / 12
         end as amount_usd
     from
         rev_gp as gp
@@ -671,7 +669,7 @@ gp_monthly_fees as (
         gp.gp_fee_type in ('gp_payroll_employee_fee', 'gp_payroll_funding_fee')
         and gp.paid_at is not null
         and gp.status not in ('failed', 'refunded')
-        group by all
+    group by all
 ),
 
 -- GLOBAL PAYROLL CREDITING
@@ -690,14 +688,22 @@ gp_crediting as ( -- Gets the crediting value of GP by contract based on the inc
                     amount_usd
                     < coalesce(
                         max(amount_usd)
-                            over (partition by contract_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
+                            over (
+                                partition by contract_id, revenue_stream_id
+                                order by payment_month
+                                rows between unbounded preceding and 1 preceding
+                            ),
                         0
                     ),
                     0,
                     amount_usd
                     - coalesce(
                         max(amount_usd)
-                            over (partition by contract_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
+                            over (
+                                partition by contract_id, revenue_stream_id
+                                order by payment_month
+                                rows between unbounded preceding and 1 preceding
+                            ),
                         0
                     )
                 )
@@ -775,7 +781,7 @@ unified as ( -- Unites as crediting CTEs
 
 original as (
     select
-        uid,
+        u.uid,
         row_number() over (order by u.credit_at, u.organization_id, u.contract_id, u.crediting_value_rule) as id,
         to_varchar(date_trunc('month', u.credit_at::date), 'yyyy-MM') as crediting_month,
         ad.account_id,
