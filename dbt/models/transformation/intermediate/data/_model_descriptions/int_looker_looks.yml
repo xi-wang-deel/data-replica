@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: int_looker_looks
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores which Looker fields are used to each look.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__looker_history_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: look_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__look_id") }}
+
+      - name: folder_id
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_id") }}
+
+      - name: folder_category
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_category") }}
+
+      - name: folder_creator_id
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_creator_id") }}
+
+      - name: folder_parent_id
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_parent_id") }}
+
+      - name: model_id
+        description: |
+          {{ doc("stg_looker_deel__dashboards__model_id") }}
+
+      - name: content_metadata_id
+        description: |
+          {{ doc("stg_looker_deel__dashboards__content_metadata_id") }}
+
+      - name: query_id
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_id") }}
+
+      - name: folder_name
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_name") }}
+
+      - name: folder_creator_email
+        description: "Name of Folder Creator"
+
+      - name: look_title
+        description: |
+          {{ doc("stg_looker_deel__looks__look_title") }}
+
+      - name: look_description
+        description: |
+          {{ doc("stg_looker_deel__looks__look_description") }}
+
+      - name: query_model
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_model") }}
+
+      - name: query_explore
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_explore") }}
+
+      - name: look_view_count
+        description: |
+          {{ doc("stg_looker_deel__looks__view_count") }}
+
+      - name: look_favorite_count
+        description: |
+          {{ doc("stg_looker_deel__looks__favorite_count") }}
+
+      - name: days_since_last_accessed_at
+        description: |
+          {{ doc("stg_looker_deel__looks__last_accessed_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements___fivetran_synced") }}
+
+      - name: last_accessed_at
+        description: |
+          {{ doc("stg_looker_deel__looks__last_accessed_at") }}
+
+      - name: query_fields
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_fields") }}
+
+      - name: query_filters
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_filters") }}
+
+      - name: query_pivots
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_pivots") }}
+

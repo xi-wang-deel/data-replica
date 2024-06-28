@@ -111,6 +111,30 @@ all_signup_and_onboarding_steps as (
             {% endfor %}
             , true, false -- noqa: LT04
         ) as is_deel_hr_onboarding_completed,
+        iff(
+            is_deel_hr_onboarding_completed,
+            greatest(
+                {% for step in deel_hr_steps %}
+                    {{ step }}_step_at
+                    {% if not loop.last %}
+                        ,
+                    {% endif %}
+                {% endfor %}
+            ),
+            null
+        ) as deel_hr_onboarding_completed_at,
+        iff(
+            is_deel_hr_onboarding_completed,
+            least(
+                {% for step in deel_hr_steps %}
+                    {{ step }}_step_at
+                    {% if not loop.last %}
+                        ,
+                    {% endif %}
+                {% endfor %}
+            ),
+            null
+        ) as deel_hr_onboarding_started_at,
         -- Having first_profile_completed indicates an org has completed the signup
         max(current_step = 'first_profile_completed') as is_signup_completed
     from
@@ -125,6 +149,7 @@ final as (
         dso.organization_created_at,
         aso.first_profile_completed_step_at as signup_completed_at,
         aso.onboarding_completed_at,
+        aso.deel_hr_onboarding_completed_at,
         ido.first_paid_invoice_at,
         datediff(minute, aso.onboarding_started_at, aso.onboarding_completed_at) as minutes_in_onboarding,
         aso.is_basic_onboarding_completed,

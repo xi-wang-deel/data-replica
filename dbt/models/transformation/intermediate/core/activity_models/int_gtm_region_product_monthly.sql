@@ -5,7 +5,7 @@
     tags = ['daily']
 ) }}
 
-{% set opportunity_types = ['new_business', 'upsell', 'cross_sell'] %}
+{% set opportunity_types = ['new_business', 'expansion', 'cross_sell'] %}
 
 {% set horsemen = ['marketing', 'ae', 'sdr', 'partner'] %}
 

@@ -21,17 +21,9 @@ view: +fact_organization_daily {
 #----CORE MEASURES----#
 ##################
 
-#{
-  measure: count_organizations {
-    group_label: "Organization Measures"
-    description: "Total count of organizations"
-    type: count
-    drill_fields: [detail*, count_organizations]
-  }
-
   measure: count_distinct_organizations {
     group_label: "Organization Measures"
-    description: "Unique count of organizations"
+    description: "Distinct count of organizations that are present in the user-defined time period"
     type: count_distinct
     sql: ${organization_id} ;;
     drill_fields: [detail*, count_distinct_organizations]
@@ -39,16 +31,16 @@ view: +fact_organization_daily {
 
   measure: count_distinct_organizations_gen_saas_service_revenue {
     group_label: "Organization Measures"
-    description: "Unique count of organizations that generated SaaS or service revenue in a given time period"
+    description: "Distinct count of organizations that generated SaaS Revenue or Service Revenue in the user-defined time period"
     type: count_distinct
-    filters: [is_organization_generating_saas_services_revenue_daily: "yes"]
+    filters: [is_organization_generating_saas_service_revenue_daily: "yes"]
     sql: ${organization_id} ;;
     drill_fields: [detail*, count_distinct_organizations_gen_saas_service_revenue]
   }
 
   measure: count_distinct_organizations_active {
     group_label: "Organization Measures"
-    description: "Unique number of organizations that are active in a specified period. Active is defined as having revenue or contracts active > 0."
+    description: "Distinct count of organizations that are active in the user-defined time period, meaning the organization had either SaaS revenue, Service Revenue, or Contracts Active above 0 in that period"
     type: count_distinct
     filters: [is_organization_active_daily: "yes"]
     sql: ${organization_id} ;;
@@ -65,7 +57,7 @@ view: +fact_organization_daily {
 
   measure: count_contracts_active_eom {
     group_label: "Contract Measures"
-    description: "Distinct count of contracts active for an organization on the last day of a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
+    description: "Distinct count of contracts active for an organization on the last day of a given month."
     type: sum
     filters: [is_month_last_day_or_now_enahnced: "yes"]
     sql: ${TABLE}.contracts_active_daily ;;
@@ -82,7 +74,7 @@ view: +fact_organization_daily {
 
   measure: count_contracts_new_eom {
     group_label: "Contract Measures"
-    description: "Distinct count of new contracts for an organization in a given day. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+    description: "Distinct count of new contracts for an organization on the last day of a given month. New is defined as a contract within the same calendar month as activation."
     type: sum
     filters: [is_month_last_day_or_now_enahnced: "yes"]
     sql: ${TABLE}.contracts_new_daily ;;
@@ -99,7 +91,7 @@ view: +fact_organization_daily {
 
   measure: count_engage_plugins_active_eom {
     group_label: "Product Usage Measures"
-    description: "Distinct count of engage plugins with a status = active on a given day"
+    description: "Distinct count of engage plugins with a status = active on the last day of a given month for an organization"
     type: sum
     filters: [is_month_last_day_or_now_enahnced: "yes"]
     sql: ${TABLE}.engage_plugins_active_daily ;;
@@ -275,184 +267,7 @@ view: +fact_organization_daily {
 
 #}
 
-###############################################
-#----Deel HR MEASURES & Custom Dimensions ----#
-###############################################
 
-  dimension: number_of_features_used {
-    group_label: "Deel HR Dimensions"
-    description: "How many features an organization used in the specified period"
-    type: number
-    sql:  (
-          iff(${fact_organization_daily.is_custom_data_reports_used_on_date} = 'yes',1,0)+
-          iff(${fact_organization_daily.is_custom_fields_used_on_date}='yes',1,0)+
-          iff(${fact_organization_daily.is_dashboards_used_on_date}='yes',1,0)+
-          iff(${fact_organization_daily.is_org_chart_used_on_date}='yes',1,0)+
-          iff(${fact_organization_daily.is_time_offs_used_on_date}='yes',1,0)+
-          iff(${fact_organization_daily.is_workflow_used_on_date}='yes',1,0)+
-          iff(${fact_organization_daily.is_mass_edits_used_on_date}='yes',1,0)+
-          iff(${fact_organization_daily.are_direct_employees_onboarded_on_date}='yes',1,0)+
-          iff(${fact_organization_daily.are_direct_employees_logged_in_on_date}='yes',1,0)+
-          iff(${fact_organization_daily.are_direct_employees_offboarded_on_date}='yes',1,0)
-          ) ;;
-  }
-
-
-  measure: count_direct_employees_onboarded {
-    group_label: "Deel HR Measures"
-    description: "The sum of the onboarded workers per date"
-    type: sum
-    sql: ${TABLE}.count_direct_employees_onboarded ;;
-  }
-
-  measure: count_direct_employees {
-    group_label: "Deel HR Measures"
-    description: "The sum of the active workers per date"
-    type: sum
-    sql: ${TABLE}.count_direct_employees ;;
-  }
-
-  measure: count_direct_employees_offboarded {
-    group_label: "Deel HR Measures"
-    description: "The sum of the offboarding workers per date"
-    type: sum
-    sql: ${TABLE}.count_direct_employees_offboarded ;;
-  }
-
-  measure: count_direct_employees_logged_in {
-    group_label: "Deel HR Measures"
-    description: "Direct employees logged per date"
-    type: sum
-    sql: ${TABLE}.count_direct_employees_logged_in ;;
-  }
-
-  measure: count_org_chart {
-    group_label: "Deel HR Measures"
-    description: "Count of Org chart feature used per date"
-    type: sum
-    sql: ${TABLE}.count_org_chart ;;
-  }
-
-  measure: count_direct_employees_onboarded {
-    group_label: "Deel HR Measures"
-    description: "Count of Direct employees onboarded per date"
-    type: sum
-    sql: ${TABLE}.count_direct_employees_onboarded ;;
-  }
-
-  measure: count_dashboards {
-    group_label: "Deel HR Measures"
-    description: "Count of Dashboards feature used per date"
-    type: sum
-    sql: ${TABLE}.count_dashboards ;;
-  }
-
-  measure: count_custom_data_reports {
-    group_label: "Deel HR Measures"
-    description: "Count of Reports feature used per date"
-    type: sum
-    sql: ${TABLE}.count_custom_data_reports ;;
-  }
-
-  measure: count_mass_edits {
-    group_label: "Deel HR Measures"
-    description: "Count of Mass edits feature used per date"
-    type: sum
-    sql: ${TABLE}.count_mass_edits ;;
-  }
-
-  measure: count_time_offs {
-    group_label: "Deel HR Measures"
-    description: "Count of Time off feature used per date"
-    type: sum
-    sql: ${TABLE}.count_time_offs ;;
-  }
-
-  measure: count_workflows {
-    group_label: "Deel HR Measures"
-    description: "Count of Workflows feature used per date"
-    type: sum
-    sql: ${TABLE}.count_workflows_used ;;
-  }
-
-  measure: count_custom_fields {
-    group_label: "Deel HR Measures"
-    description: "Count of Custom fields feature used per date"
-    type: sum
-    sql: ${TABLE}.count_custom_fields ;;
-  }
-
-  measure: count_organizations_used_custom_data_reports {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations that used Custom Data Reports on date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_custom_data_reports_used_on_date: "Yes"]
-  }
-
-  measure: count_organizations_used_custom_fields {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations that used Custom Fields on date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_custom_fields_used_on_date: "Yes"]
-  }
-
-  measure: count_organizations_used_dashboards {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations that used Analytics Dashboards on date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_dashboards_used_on_date: "Yes"]
-  }
-
-  measure: count_organizations_used_mass_edit {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations that used Mass Edit on date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_mass_edits_used_on_date: "Yes"]
-  }
-
-  measure: count_organizations_used_org_chart {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations that used Org Chart on date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_org_chart_used_on_date: "Yes"]
-  }
-
-  measure: count_organizations_used_time_off {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations that used Time Off on date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_time_offs_used_on_date: "Yes"]
-  }
-
-  measure: count_organizations_used_workflow {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations that used Workflow Automation on date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_workflow_used_on_date: "Yes"]
-  }
-
-  measure: count_organizations_direct_employee_logged_in {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations where a Direct Employee logged in on date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [are_direct_employees_logged_in_on_date: "Yes"]
-  }
-
-  measure: count_organizations_feature_active_on_date {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations which had any of the Deel HR features used on a given date"
-    type: count_distinct
-    sql: ${organization_id} ;;
-    filters: [is_deel_hr_feature_active_on_date: "Yes"]
-  }
 
 
 

@@ -84,6 +84,11 @@ view: salesforce_prospects {
     sql: ${TABLE}."IS_NO_SHOW" ;;
   }
 
+  dimension: is_email_valid {
+    type: yesno
+    sql: ${TABLE}."IS_EMAIL_VALID" ;;
+  }
+
   dimension: lead_source {
     group_label: "Lead Source"
     type: string

@@ -233,16 +233,21 @@ adjustments_per_payslip as (
 -- Corrected Payroll Packages
 corrected_payslip_packages as (
     select
-        payroll_event_external_id,
-        count(distinct payroll_package_id) as total_payroll_packages,
-        count(distinct case when rejecter_id is not null then payroll_package_id end) as count_rejected_payroll_packages,
-        sum(case when is_correction = 'true' then 1 else 0 end) as count_corrected_payroll_packages,
-        count(distinct case when package_type in ('payslips', 'GPPayslips') then payroll_package_id end) as count_payslip_packages,
-        sum(case when package_type in ('payslips', 'GPPayslips') and is_correction = 'true' then 1 else 0 end) as count_corrected_payslip_packages
+        p.payroll_event_external_id,
+        count(distinct p.payroll_package_id) as total_payroll_packages,
+        count(distinct case when p.rejecter_id is not null then p.payroll_package_id end) as count_rejected_payroll_packages,
+        sum(case when p.is_correction = 'true' then 1 else 0 end) as count_corrected_payroll_packages,
+        count(distinct case when p.package_type in ('payslips', 'GPPayslips') then p.payroll_package_id end) as count_payslip_packages,
+        sum(case when p.package_type in ('payslips', 'GPPayslips') and p.is_correction = 'true' then 1 else 0 end)
+            as count_corrected_payslip_packages,
+        count(distinct case when date_trunc(day, p.published_at) > c.expected_payroll_publishing_date then p.payroll_package_id end)
+            as count_late_payroll_packages
     from
-        {{ ref('stg_deel_public__payroll_packages') }}
-    where payroll_event_external_id is not null
-    group by payroll_event_external_id
+        {{ ref('stg_deel_public__payroll_packages') }} as p
+        left join {{ ref('int_payroll_calendar_steps_mapped') }} as c
+            on p.payroll_event_external_id = c.payroll_event_id
+    where p.payroll_event_external_id is not null
+    group by p.payroll_event_external_id
 ),
 
 -- Payroll Rejection Metrics 
@@ -326,6 +331,7 @@ quality as (
         cpp.count_payslip_packages,
         cpp.count_corrected_payslip_packages,
         cpp.total_payroll_packages,
+        cpp.count_late_payroll_packages,
         cpp.count_rejected_payroll_packages,
         cpp.count_corrected_payroll_packages,
 
@@ -638,6 +644,7 @@ quality_join as (
         ap.contracts_late_published_payslip,
         ap.contracts_reissued_ps_after_deadline,
         rpt.total_payroll_packages,
+        rpt.count_late_payroll_packages,
         rpt.count_rejected_payroll_packages,
         rpt.count_corrected_payroll_packages,
         rpt.was_rejected,

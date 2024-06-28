@@ -376,11 +376,21 @@ adoption_data_change_report as (
 
 active_cycles as (
     select
-        last_day(cycle_start_date, month) as cycle_start_month,
+        date_trunc('month', cycle_start_date) as cycle_start_month,
         count(distinct case when experience_type = 'GP' then payroll_event_id end) as count_gp_cycles,
         count(distinct case when experience_type = 'EOR' then payroll_event_id end) as count_eor_cycles
     from {{ ref('fact_payroll_cycles') }}
     group by 1
+),
+
+active_cycles_adj as (
+    select
+        cycle_start_month,
+        iff(cycle_start_month < date_trunc('month', current_date()), count_gp_cycles, lag(count_gp_cycles) over (order by cycle_start_month))
+            as count_gp_cycles,
+        iff(cycle_start_month < date_trunc('month', current_date()), count_eor_cycles, lag(count_eor_cycles) over (order by cycle_start_month))
+            as count_eor_cycles
+    from active_cycles
 ),
 
 flag_triggered as (
@@ -395,7 +405,7 @@ flag_triggered as (
 
 agg_flag_cycles as (
     select
-        last_day(c.cycle_start_date, 'month') as cycle_start_month,
+        date_trunc('month', c.cycle_start_date) as cycle_start_month,
         count(distinct case when c.experience_type = 'GP' and t.gp_flag_date is null then c.payroll_event_id end) as count_cycles_no_gp_flag,
         count(distinct case when c.experience_type = 'EOR' and t.eor_flag_date is null then c.payroll_event_id end) as count_cycles_no_eor_flag
 
@@ -404,6 +414,23 @@ agg_flag_cycles as (
             on c.payroll_event_id = t.payroll_event_id
     where c.cycle_start_date <= current_date()
     group by 1
+),
+
+agg_flag_cycles_adj as (
+
+    select
+        cycle_start_month,
+        iff(
+            cycle_start_month < date_trunc('month', current_date()),
+            count_cycles_no_gp_flag,
+            lag(count_cycles_no_gp_flag) over (order by cycle_start_month)
+        ) as count_cycles_no_gp_flag,
+        iff(
+            cycle_start_month < date_trunc('month', current_date()),
+            count_cycles_no_eor_flag,
+            lag(count_cycles_no_eor_flag) over (order by cycle_start_month)
+        ) as count_cycles_no_eor_flag
+    from agg_flag_cycles
 ),
 
 cycles_no_gp_balancing_flag as (
@@ -418,10 +445,11 @@ cycles_no_gp_balancing_flag as (
         'GTM-37204' as gtm_epic,
         'GTM-37204' as gtm_data_task
     from dim_date as d
-        left join agg_flag_cycles as f
-            on d.date = f.cycle_start_month
-        left join active_cycles as c
-            on d.date = c.cycle_start_month
+        left join agg_flag_cycles_adj as f
+            on date_trunc('month', d.date) = f.cycle_start_month
+        left join active_cycles_adj as c
+            on date_trunc('month', d.date) = c.cycle_start_month
+
 ),
 
 cycles_no_eor_balancing_flag as (
@@ -436,10 +464,11 @@ cycles_no_eor_balancing_flag as (
         'GTM-40960' as gtm_epic,
         'GTM-42388' as gtm_data_task
     from dim_date as d
-        left join agg_flag_cycles as f
-            on d.date = f.cycle_start_month
-        left join active_cycles as c
-            on d.date = c.cycle_start_month
+        left join agg_flag_cycles_adj as f
+            on date_trunc('month', d.date) = f.cycle_start_month
+        left join active_cycles_adj as c
+            on date_trunc('month', d.date) = c.cycle_start_month
+
 ),
 
 /* Improve GP Reports - CSAT */

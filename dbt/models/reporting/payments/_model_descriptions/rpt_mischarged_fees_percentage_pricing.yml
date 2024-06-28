@@ -5,11 +5,11 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      Slack Channel ID: C0609TD9C6N
+      Slack Channel ID: C07965X7W2W
 
       Description: Shows the normally expected revenue that should be paid to deel vs the revenue actually paid for previous month relative
       to the month of run for teams that has percentage pricing. 
-      This model is run only 1 time per month and the results are for from the previous month.
+      This model is run only 1 time per month on 20th and the results are for from the previous month.
 
     columns:
       - name: legal_entity_id

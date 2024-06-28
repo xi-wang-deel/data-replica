@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_organization_deelhr_monthly
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: None
+
+      This model aggregates a daily log of Deel HR usage by organization at the granularity of date / organization id
+
+    columns:
+      - name: monthly_sum_features_used
+        description: |
+          {{ doc("int_organization_deelhr_monthly__monthly_sum_features_used") }}
+        tests:
+         - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 10
+
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_deelhr_daily__unique_key") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_deelhr_daily__organization_id") }}
+      
+      - name: business_unit
+        description: |
+          {{ doc("int_organization_deelhr_daily__business_unit") }}
+      
+      - name: month
+        description: |
+          {{ doc("int_organization_deelhr_monthly__month") }}
+      
+      - name: primary_product_code
+        description: |
+          {{ doc("int_organization_deelhr_daily__primary_product_code") }}
+ 

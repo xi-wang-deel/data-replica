@@ -1425,6 +1425,20 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_legal_entity.organization_id} ;;
   }
 
+    join: dim_signup_and_onboarding_entities {
+      from: dim_signup_and_onboarding_entities
+      type: left_outer
+      relationship: one_to_one
+      sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_signup_and_onboarding_entities.entity_id} ;;
+    }
+
+    join: dim_signup_and_onboarding_entity_steps {
+      from: dim_signup_and_onboarding_entity_steps
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_signup_and_onboarding_entity_steps.entity_id} ;;
+    }
+
   join: dim_organization_profiles {
     from: dim_organization_profiles
     type: left_outer

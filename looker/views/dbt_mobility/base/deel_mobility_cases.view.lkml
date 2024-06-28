@@ -71,6 +71,24 @@ view: deel_mobility_cases {
     description: "Id of the user who last updated the case"
   }
 
+  dimension: created_by_id {
+    type: string
+    sql: ${TABLE}.created_by_id ;;
+    description: "Id of the user who created the case"
+  }
+
+  dimension: visa_type_id {
+    type: string
+    sql: ${TABLE}.updated_by_id ;;
+    description: "Id of the visa type of the case"
+  }
+
+  dimension: draft_contract_oid {
+    type: string
+    sql: ${TABLE}.draft_contract_oid ;;
+    description: "Id of the draft contract used for the standalone visa"
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}.status ;;
@@ -87,6 +105,12 @@ view: deel_mobility_cases {
     type: string
     sql: ${TABLE}.case_type_name ;;
     description: "Name of the case type"
+  }
+
+  dimension: visa_type {
+    type: string
+    sql: ${TABLE}.visa_type ;;
+    description: "Type of visa the case relates to"
   }
 
   dimension: is_onboarding {
