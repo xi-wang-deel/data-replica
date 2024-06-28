@@ -330,6 +330,8 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
                 crediting_window_start
             )
         end as crediting_window_end, #}
+        null as crediting_window_start, -- TODO: Keep column until engineering team removes form front-end
+        null as crediting_window_end, -- TODO: Keep column until engineering team removes form front-end
 
         dc.contract_start_date,
         dc.contract_end_date,
@@ -364,6 +366,7 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
             when credit_at <= crediting_window_end then 'New'
             else 'Expansion'
         end as credit_status #}
+        null as credit_status, -- TODO: Keep column until engineering team removes form front-end
 
     from core_specialist_double_credit as dc
         left join dim_organization as do
