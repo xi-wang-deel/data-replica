@@ -47,6 +47,8 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
 pre_audit as (
     select
         *,
+        false as is_window_exception,
+        null as requested_exception_days,
         false as is_audit_override,
         null as audit_file_row
     from sales_crediting_bookings
