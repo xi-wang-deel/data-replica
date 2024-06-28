@@ -62,7 +62,7 @@ explore: legalpad_visa_cases {
     sql_on: ${legalpad_visa_cases.opportunity_id} = ${legalpad_salesforce_model.opportunity_id} ;;
   }
 
-   join: legalpad_visa_field_history {
+  join: legalpad_visa_field_history {
     from: legalpad_visa_field_history
     view_label: "Case Field History"
     type: left_outer
@@ -558,176 +558,166 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${deel_mobility_visa_applicants.contract_id} = ${contract.contract_id} ;;
   }
 
-    join: dim_organization {
-      from: dim_organization
-      view_label: "SP Organization"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${contract.organization_id} = ${dim_organization.id};;
-    }
+  join: dim_organization {
+    from: dim_organization
+    view_label: "SP Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contract.organization_id} = ${dim_organization.id};;
+  }
 
-    join: organization {
-      from: dim_organization
-      view_label: "SP Organization"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${contract.organization_id} = ${organization.id};;
-    }
+  join: organization {
+    from: dim_organization
+    view_label: "SP Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contract.organization_id} = ${organization.id};;
+  }
 
-      join: salesforce_model {
-        view_label: "SP Salesforce Model"
-        type:  left_outer
-        relationship: one_to_many
-        sql_on:  ${organization.account_id} = ${salesforce_model.account_id};;
-      }
+  join: salesforce_model {
+    view_label: "SP Salesforce Model"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on:  ${organization.account_id} = ${salesforce_model.account_id};;
+  }
 
   ######## CHURN #########
 
-    join: churn_and_retention{
-      view_label: "CHURN Metrics Monthly"
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${churn_and_retention.contract_id} = ${contract.contract_id} ;;
-    }
+  join: churn_and_retention{
+    view_label: "CHURN Metrics Monthly"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${churn_and_retention.contract_id} = ${contract.contract_id} ;;
+  }
 
 
   ######## REVENUE #########
 
-    join: revenues {
-      view_label: "REV Contract Revenues"
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${revenues.contract_id} = ${contract.contract_id} ;;
-    }
+  join: revenues {
+    view_label: "REV Contract Revenues"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${revenues.contract_id} = ${contract.contract_id} ;;
+  }
 
-      join: revenue_stream {
-        view_label: "REV Contract Revenue Streams"
-        from: dim_revenue_stream
-        type: full_outer
-        relationship: many_to_one
-        sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
-      }
+  join: revenue_stream {
+    view_label: "REV Contract Revenue Streams"
+    from: dim_revenue_stream
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+  }
 
-      join: fact_eor_revenues {
-        view_label: "REV EOR Contract Revenues"
-        type: full_outer
-        relationship: one_to_many
-        sql_on: ${fact_eor_revenues.contract_id} = ${contract.contract_id} ;;
-      }
+  join: fact_eor_revenues {
+    view_label: "REV EOR Contract Revenues"
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${fact_eor_revenues.contract_id} = ${contract.contract_id} ;;
+  }
 
-      join: deel_vs_legalpad_revenue {
-        view_label: "REV Deel vs Legalpad Accounting"
-        from: rpt_mobility_deel_vs_legalpad_revenue
-        type: full_outer
-        relationship: many_to_many
-        sql_on: ${revenues.ref_id}::varchar = ${deel_vs_legalpad_revenue.transaction_id}::varchar ;;
-      }
+  join: deel_vs_legalpad_revenue {
+    view_label: "REV Deel vs Legalpad Accounting"
+    from: rpt_mobility_deel_vs_legalpad_revenue
+    type: full_outer
+    relationship: many_to_many
+    sql_on: ${revenues.ref_id}::varchar = ${deel_vs_legalpad_revenue.transaction_id}::varchar ;;
+  }
 
 
   ######## EOR #########
-    join: dim_eor_contracts {
-      from: dim_eor_contracts
-      view_label: "EOR Contracts Consolidated"
-      type: left_outer
-      sql_on: ${contract.contract_id} = ${dim_eor_contracts.contract_id} ;;
-      relationship: one_to_one
-    }
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    view_label: "EOR Contracts Consolidated"
+    type: left_outer
+    sql_on: ${contract.contract_id} = ${dim_eor_contracts.contract_id} ;;
+    relationship: one_to_one
+  }
 
-      join: eor_sow {
-        from: fact_eor_sow
-        view_label: "EOR Sow"
-        type: left_outer
-        sql_on: ${dim_eor_contracts.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
-        relationship: one_to_many
-      }
+  join: eor_sow {
+    from: fact_eor_sow
+    view_label: "EOR Sow"
+    type: left_outer
+    sql_on: ${dim_eor_contracts.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
+    relationship: one_to_many
+  }
 
-      join: employee_contract {
-        from: fact_contracts
-        view_label: "EOR Employee Contract"
-        type: left_outer
-        sql_on: ${dim_eor_contracts.employee_contract_id} = ${employee_contract.contract_id} ;;
-        relationship: many_to_one
-      }
+  join: employee_contract {
+    from: fact_contracts
+    view_label: "EOR Employee Contract"
+    type: left_outer
+    sql_on: ${dim_eor_contracts.employee_contract_id} = ${employee_contract.contract_id} ;;
+    relationship: many_to_one
+  }
 
-      join: employment_country {
-        from: dim_country
-        view_label: "EOR Employment Country"
-        type: left_outer
-        relationship: many_to_one
-        sql_on: ${dim_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
-      }
+  join: employment_country {
+    from: dim_country
+    view_label: "EOR Employment Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
+  }
 
-      join: eor_country_data {
-        from: dim_eor_country_data
-        view_label: "EOR Country Data"
-        type: left_outer
-        sql_on: ${dim_eor_contracts.employment_country} = ${eor_country_data.country_code} and ${dim_eor_contracts.country_data_version_id} = ${eor_country_data.country_data_id};;
-        relationship: many_to_one
-      }
+  join: eor_country_data {
+    from: dim_eor_country_data
+    view_label: "EOR Country Data"
+    type: left_outer
+    sql_on: ${dim_eor_contracts.employment_country} = ${eor_country_data.country_code} and ${dim_eor_contracts.country_data_version_id} = ${eor_country_data.country_data_id};;
+    relationship: many_to_one
+  }
 
-      join: time_off_requests {
-        from: time_off_requests
-        view_label: "EOR SP Time Offs"
-        type: left_outer
-        relationship: one_to_many
-        sql_on: ${dim_eor_contracts.employee_profile_id} = ${time_off_requests.requestor_profile_id} ;;
-        fields: [start_date_raw]
-      }
+  join: time_off_requests {
+    from: time_off_requests
+    view_label: "EOR SP Time Offs"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_eor_contracts.employee_profile_id} = ${time_off_requests.requestor_profile_id} ;;
+    fields: [start_date_raw]
+  }
 
-      join: contract_hourly_report {
-        from: fact_hourly_report
-        view_label: "EOR SP Contract Hourly Report"
-        type: left_outer
-        sql_on: ${dim_eor_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
-        relationship: one_to_many
-        fields: [reviewed_raw, created_raw, hourly_report_id]
-      }
+  join: contract_hourly_report {
+    from: fact_hourly_report
+    view_label: "EOR SP Contract Hourly Report"
+    type: left_outer
+    sql_on: ${dim_eor_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
+    relationship: one_to_many
+    fields: [reviewed_raw, created_raw, hourly_report_id]
+  }
 
-      join: payrolls {
-        from: fact_eor_payrolls
-        view_label: "EOR SP Payrolls"
-        type: left_outer
-        sql_on: ${dim_eor_contracts.eor_contract_id} = ${payrolls.eor_contract_id} ;;
-        relationship: one_to_many
-        fields: [lock_time]
-      }
+  join: payrolls {
+    from: fact_eor_payrolls
+    view_label: "EOR SP Payrolls"
+    type: left_outer
+    sql_on: ${dim_eor_contracts.eor_contract_id} = ${payrolls.eor_contract_id} ;;
+    relationship: one_to_many
+    fields: [lock_time]
+  }
 
-        join: payroll_hourly_report  {
-          from: fact_eor_payroll_hourly_report
-          view_label: "EOR SP Payroll Hourly Report"
-          type: left_outer
-          relationship: many_to_one
-          sql_on: ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id}
-            and ${payroll_hourly_report.hourly_report_id} = ${contract_hourly_report.hourly_report_id} ;;
-          fields: [payroll_id]
-        }
+  join: payroll_hourly_report  {
+    from: fact_eor_payroll_hourly_report
+    view_label: "EOR SP Payroll Hourly Report"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id}
+      and ${payroll_hourly_report.hourly_report_id} = ${contract_hourly_report.hourly_report_id} ;;
+    fields: [payroll_id]
+  }
+  join: i9_sections_1 {
+    from: i9_sections_1
+    view_label: "EOR SP I9 section 1"
+    type: left_outer
+    sql_on: ${dim_eor_contracts.employee_contract_id} = ${i9_sections_1.contract_id} ;;
+    relationship: one_to_many
+    fields: [status]
+  }
 
-      join: eor_contract_benefits {
-        from: fact_eor_contract_benefits
-        view_label: "EOR SP Contract Benefits"
-        type: left_outer
-        sql_on: ${dim_eor_contracts.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
-        relationship: many_to_one
-        fields: [ended_raw]
-      }
-
-      join: i9_sections_1 {
-        from: i9_sections_1
-        view_label: "EOR SP I9 section 1"
-        type: left_outer
-        sql_on: ${dim_eor_contracts.employee_contract_id} = ${i9_sections_1.contract_id} ;;
-        relationship: one_to_many
-        fields: [status]
-      }
-
-      join: i9_sections_2 {
-        from: i9_sections_2
-        view_label: "EOR SP I9 section 2"
-        type: left_outer
-        sql_on: ${dim_eor_contracts.employee_contract_id} = ${i9_sections_2.contract_id} ;;
-        relationship: one_to_many
-        fields: [status]
-      }
+  join: i9_sections_2 {
+    from: i9_sections_2
+    view_label: "EOR SP I9 section 2"
+    type: left_outer
+    sql_on: ${dim_eor_contracts.employee_contract_id} = ${i9_sections_2.contract_id} ;;
+    relationship: one_to_many
+    fields: [status]
+  }
 
   join: fact_ba_benefits {
     view_label: "Benefits Admin Contracts"
@@ -738,13 +728,13 @@ explore:  deel_mobility_visa_applicants {
 
   ######## Mobility #########
 
-    join: subscriptions {
-      from: deel_mobility_subscriptions
-      view_label: "MBP Subscriptions"
-      type: left_outer
-      relationship: one_to_one
-      sql_on: ${contract.contract_oid} = ${subscriptions.contract_oid};;
-    }
+  join: subscriptions {
+    from: deel_mobility_subscriptions
+    view_label: "MBP Subscriptions"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${contract.contract_oid} = ${subscriptions.contract_oid};;
+  }
 
   join: cases {
     from: deel_mobility_cases
@@ -754,94 +744,86 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${contract.contract_oid} = ${cases.contract_oid};;
   }
 
-    join: cases_country {
-      from: dim_country
-      view_label: "SP Cases Country"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${cases.country} = ${cases_country.alpha_2};;
-    }
+  join: cases_country {
+    from: dim_country
+    view_label: "SP Cases Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cases.country} = ${cases_country.alpha_2};;
+  }
 
-    join: processes {
-      from: deel_mobility_processes
-      view_label: "MBP Processes"
-      type: full_outer
-      relationship: one_to_many
-      sql_on: ${cases.case_id} = ${processes.case_id};;
-    }
+  join: processes {
+    from: deel_mobility_processes
+    view_label: "MBP Processes"
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${cases.case_id} = ${processes.case_id};;
+  }
 
-      join: process_stage_duration {
-        from: deel_mobility_process_stage_duration
-        view_label: "MBP Process Stage Duration"
-        type: left_outer
-        relationship: one_to_many
-        sql_on: ${processes.process_id} = ${process_stage_duration.process_id};;
-      }
+  join: process_stage_duration {
+    from: deel_mobility_process_stage_duration
+    view_label: "MBP Process Stage Duration"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${processes.process_id} = ${process_stage_duration.process_id};;
+  }
 
-      join: process_quotes {
-        from: deel_mobility_process_quotes
-        view_label: "MBP Process Quotes"
-        type: left_outer
-        relationship: one_to_many
-        sql_on: ${processes.process_id} = ${process_quotes.process_id};;
-      }
+  join: process_quotes {
+    from: deel_mobility_process_quotes
+    view_label: "MBP Process Quotes"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${processes.process_id} = ${process_quotes.process_id};;
+  }
 
-        join: process_quote_items {
-          from: deel_mobility_process_quote_items
-          view_label: "MBP Process Quotes Items"
-          type: left_outer
-          relationship: one_to_many
-          sql_on: ${process_quotes.quote_id} = ${process_quote_items.quote_id};;
-        }
+  join: process_quote_items {
+    from: deel_mobility_process_quote_items
+    view_label: "MBP Process Quotes Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${process_quotes.quote_id} = ${process_quote_items.quote_id};;
+  }
 
-        join: process_invoices {
-          from: fact_invoices
-          view_label: "MBP Process Invoices"
-          type: left_outer
-          relationship: one_to_one
-          sql_on: ${process_quotes.invoice_id} = ${process_invoices.invoice_id} ;;
-          fields: [process_invoices.amount_usd, process_invoices.sum_amount_usd, process_invoices.description, process_invoices.actual_amount_paid, process_invoices.admin_dash_link, process_invoices.receivable_status]
-        }
+  join: process_invoices {
+    from: fact_invoices
+    view_label: "MBP Process Invoices"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${process_quotes.invoice_id} = ${process_invoices.invoice_id} ;;
+    fields: [process_invoices.amount_usd, process_invoices.sum_amount_usd, process_invoices.description, process_invoices.actual_amount_paid, process_invoices.admin_dash_link, process_invoices.receivable_status]
+  }
 
-        join: file_exports {
-          from: deel_mobility_file_exports
-          view_label: "MBP File Exports"
-          type: left_outer
-          relationship: one_to_many
-          sql_on: ${processes.process_id} = ${file_exports.process_id};;
-        }
+  join: process_document_submissions {
+    from: deel_mobility_process_document_submissions
+    view_label: "MBP Process Document Submissions"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${processes.process_id} = ${process_document_submissions.process_id};;
+  }
 
-      join: process_document_submissions {
-        from: deel_mobility_process_document_submissions
-        view_label: "MBP Process Document Submissions"
-        type: left_outer
-        relationship: one_to_many
-        sql_on: ${processes.process_id} = ${process_document_submissions.process_id};;
-      }
+  join: ai_document_reviews {
+    from: deel_mobility_ai_document_reviews
+    view_label: "MBP AI Document Reviews"
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${ai_document_reviews.document_id} = ${process_document_submissions.document_id};;
+  }
 
-        join: ai_document_reviews {
-          from: deel_mobility_ai_document_reviews
-          view_label: "MBP AI Document Reviews"
-          type: full_outer
-          relationship: one_to_many
-          sql_on: ${ai_document_reviews.document_id} = ${process_document_submissions.document_id};;
-        }
+  join: immigration_wallets {
+    from: deel_mobility_immigration_wallets
+    view_label: "MBP Immigration Wallets"
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${cases.case_id} = ${immigration_wallets.case_id};;
+  }
 
-    join: immigration_wallets {
-      from: deel_mobility_immigration_wallets
-      view_label: "MBP Immigration Wallets"
-      type: full_outer
-      relationship: one_to_many
-      sql_on: ${cases.case_id} = ${immigration_wallets.case_id};;
-    }
-
-      join: document_types {
-        from: deel_mobility_document_types
-        view_label: "MBP Document Types"
-        type: left_outer
-        relationship: many_to_one
-        sql_on: ${immigration_wallets.document_type_id} = ${document_types.document_type_id};;
-      }
+  join: document_types {
+    from: deel_mobility_document_types
+    view_label: "MBP Document Types"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${immigration_wallets.document_type_id} = ${document_types.document_type_id};;
+  }
 
   join: visas {
     from: deel_mobility_visas
@@ -851,13 +833,13 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${contract.contract_id} = ${visas.contract_id};;
   }
 
-    join: visa_types {
+  join: visa_types {
     from: deel_mobility_visa_types
     view_label: "MBP Visa Types"
     type: full_outer
     relationship: many_to_one
     sql_on: ${visas.type_id} = ${visa_types.id};;
-    }
+  }
 
   join: visa_applications {
     from: deel_mobility_visa_applications
@@ -867,13 +849,13 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${visa_applications.contract_id} = ${contract.contract_id} ;;
   }
 
-    join: application_stage_duration {
-      from: deel_mobility_application_stage_duration
-      view_label: "MBP Visa Application Time in Status"
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${visa_applications.visa_application_id} = ${application_stage_duration.id} ;;
-    }
+  join: application_stage_duration {
+    from: deel_mobility_application_stage_duration
+    view_label: "MBP Visa Application Time in Status"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${visa_applications.visa_application_id} = ${application_stage_duration.id} ;;
+  }
 
   join: visa_quotes {
     from: deel_mobility_visa_quotes
@@ -883,14 +865,14 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${visa_quotes.applicant_profile_id} = ${deel_mobility_visa_applicants.profile_id} ;;
   }
 
-    join: quotes_invoices {
-      from: fact_invoices
-      view_label: "MBP Visa Quotes Invoices (Old)"
-      type: left_outer
-      relationship: one_to_one
-      sql_on: ${visa_quotes.invoice_id} = ${quotes_invoices.invoice_id} ;;
-      fields: [quotes_invoices.amount_usd, quotes_invoices.sum_amount_usd]
-    }
+  join: quotes_invoices {
+    from: fact_invoices
+    view_label: "MBP Visa Quotes Invoices (Old)"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${visa_quotes.invoice_id} = ${quotes_invoices.invoice_id} ;;
+    fields: [quotes_invoices.amount_usd, quotes_invoices.sum_amount_usd]
+  }
 
   join: mobility_quotes {
     from: deel_mobility_quotes
@@ -900,30 +882,30 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${contract.contract_id} = ${mobility_quotes.contract_id};;
   }
 
-    join: mobility_quote_line_items {
-      from: deel_mobility_quote_line_items
-      view_label: "MBP Quote Line Items (Previous)"
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${mobility_quotes.quote_id} = ${mobility_quote_line_items.quote_id} ;;
-    }
+  join: mobility_quote_line_items {
+    from: deel_mobility_quote_line_items
+    view_label: "MBP Quote Line Items (Previous)"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${mobility_quotes.quote_id} = ${mobility_quote_line_items.quote_id} ;;
+  }
 
-    join: mobility_invoices {
-      from: fact_invoices
-      view_label: "MBP Invoices (Previous)"
-      type: left_outer
-      relationship: one_to_one
-      sql_on: ${mobility_quotes.invoice_id} = ${mobility_invoices.invoice_id} ;;
-      fields: [mobility_invoices.amount_usd, mobility_invoices.sum_amount_usd, mobility_invoices.description]
-    }
+  join: mobility_invoices {
+    from: fact_invoices
+    view_label: "MBP Invoices (Previous)"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${mobility_quotes.invoice_id} = ${mobility_invoices.invoice_id} ;;
+    fields: [mobility_invoices.amount_usd, mobility_invoices.sum_amount_usd, mobility_invoices.description]
+  }
 
-    join: mobility_invoicing_by_type {
-      from: rpt_mobility_invoicing_by_type
-      view_label: "MBP Invoicing by Type"
-      type: full_outer
-      relationship: one_to_one
-      sql_on: ${mobility_quotes.invoice_id} = ${mobility_invoicing_by_type.invoice_id} ;;
-    }
+  join: mobility_invoicing_by_type {
+    from: rpt_mobility_invoicing_by_type
+    view_label: "MBP Invoicing by Type"
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${mobility_quotes.invoice_id} = ${mobility_invoicing_by_type.invoice_id} ;;
+  }
 
   join: visa_immigration_assessments {
     from: deel_mobility_visa_immigration_assessments
@@ -933,62 +915,62 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${contract.contract_oid} = ${visa_immigration_assessments.contract_oid};;
   }
 
-    join: via_agent_profile {
-      from: dim_profile
-      view_label: "MBP VIA Agent Profile"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${via_agent_profile.profile_id} = ${visa_immigration_assessments.agent_profile_id} ;;
-    }
+  join: via_agent_profile {
+    from: dim_profile
+    view_label: "MBP VIA Agent Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${via_agent_profile.profile_id} = ${visa_immigration_assessments.agent_profile_id} ;;
+  }
 
-    join: via_additional_questions {
-      from: deel_mobility_via_additional_questions
-      view_label: "MBP VIA Additional Questions"
-      type:  left_outer
-      relationship: one_to_many
-      sql_on: ${via_additional_questions.assessment_id} = ${visa_immigration_assessments.id};;
-    }
+  join: via_additional_questions {
+    from: deel_mobility_via_additional_questions
+    view_label: "MBP VIA Additional Questions"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${via_additional_questions.assessment_id} = ${visa_immigration_assessments.id};;
+  }
 
-    join: via_stage_duration {
-      from: deel_mobility_via_stage_duration
-      view_label: "MBP VIA Time in Status"
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${visa_immigration_assessments.id} = ${via_stage_duration.id} ;;
-    }
+  join: via_stage_duration {
+    from: deel_mobility_via_stage_duration
+    view_label: "MBP VIA Time in Status"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${visa_immigration_assessments.id} = ${via_stage_duration.id} ;;
+  }
 
-    join: via_support_requests {
-      from: deel_mobility_support_requests
-      view_label: "MBP VIA Support Requests"
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${visa_immigration_assessments.id} = ${via_support_requests.assessment_id} ;;
-    }
+  join: via_support_requests {
+    from: deel_mobility_support_requests
+    view_label: "MBP VIA Support Requests"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${visa_immigration_assessments.id} = ${via_support_requests.assessment_id} ;;
+  }
 
-    join: via_quotes {
-      from: deel_mobility_quotes
-      view_label: "MBP VIA Quotes"
-      type: left_outer
-      relationship: one_to_one
-      sql_on: ${visa_immigration_assessments.id} = ${via_quotes.related_ticket_id} and ${via_quotes.related_ticket_type} = 'VISA_IMMIGRATION_ASSESSMENT';;
-    }
+  join: via_quotes {
+    from: deel_mobility_quotes
+    view_label: "MBP VIA Quotes"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${visa_immigration_assessments.id} = ${via_quotes.related_ticket_id} and ${via_quotes.related_ticket_type} = 'VISA_IMMIGRATION_ASSESSMENT';;
+  }
 
-      join: via_quote_line_items {
-        from: deel_mobility_quote_line_items
-        view_label: "MBP VIA Quote Line Items"
-        type: left_outer
-        relationship: one_to_many
-        sql_on: ${via_quotes.quote_id} = ${via_quote_line_items.quote_id} ;;
-      }
+  join: via_quote_line_items {
+    from: deel_mobility_quote_line_items
+    view_label: "MBP VIA Quote Line Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${via_quotes.quote_id} = ${via_quote_line_items.quote_id} ;;
+  }
 
-      join: via_invoices {
-        from: fact_invoices
-        view_label: "MBP VIA Invoices"
-        type: left_outer
-        relationship: one_to_one
-        sql_on: ${via_quotes.invoice_id} = ${via_invoices.invoice_id} ;;
-        fields: [via_invoices.amount_usd, via_invoices.sum_amount_usd]
-      }
+  join: via_invoices {
+    from: fact_invoices
+    view_label: "MBP VIA Invoices"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${via_quotes.invoice_id} = ${via_invoices.invoice_id} ;;
+    fields: [via_invoices.amount_usd, via_invoices.sum_amount_usd]
+  }
 
   join: work_authorization_verifications {
     from: deel_mobility_work_authorization_verifications
@@ -998,70 +980,70 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${contract.contract_oid} = ${work_authorization_verifications.contract_oid};;
   }
 
-    join: wav_agent_profile {
-      from: dim_profile
-      view_label: "MBP WAV Agent Profile"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${wav_agent_profile.profile_id} = ${work_authorization_verifications.agent_profile_id} ;;
-    }
+  join: wav_agent_profile {
+    from: dim_profile
+    view_label: "MBP WAV Agent Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${wav_agent_profile.profile_id} = ${work_authorization_verifications.agent_profile_id} ;;
+  }
 
-    join: wav_csm_profile {
-      from: dim_profile
-      view_label: "MBP WAV CSM Profile"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${wav_csm_profile.profile_id} = ${work_authorization_verifications.customer_success_profile_id} ;;
-    }
+  join: wav_csm_profile {
+    from: dim_profile
+    view_label: "MBP WAV CSM Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${wav_csm_profile.profile_id} = ${work_authorization_verifications.customer_success_profile_id} ;;
+  }
 
-    join: wav_ee_profile {
-      from: dim_profile
-      view_label: "MBP WAV Employee Experience Profile"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${wav_ee_profile.profile_id} = ${work_authorization_verifications.employee_experience_profile_id} ;;
-    }
+  join: wav_ee_profile {
+    from: dim_profile
+    view_label: "MBP WAV Employee Experience Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${wav_ee_profile.profile_id} = ${work_authorization_verifications.employee_experience_profile_id} ;;
+  }
 
-    join: wav_stage_duration {
-      from: deel_mobility_wav_stage_duration
-      view_label: "MBP WAV Time in Status"
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${work_authorization_verifications.id} = ${wav_stage_duration.id} ;;
-    }
+  join: wav_stage_duration {
+    from: deel_mobility_wav_stage_duration
+    view_label: "MBP WAV Time in Status"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${work_authorization_verifications.id} = ${wav_stage_duration.id} ;;
+  }
 
-    join: wav_support_requests {
-      from: deel_mobility_support_requests
-      view_label: "MBP WAV Support Requests"
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${work_authorization_verifications.id} = ${via_support_requests.authorization_id} ;;
-    }
+  join: wav_support_requests {
+    from: deel_mobility_support_requests
+    view_label: "MBP WAV Support Requests"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${work_authorization_verifications.id} = ${via_support_requests.authorization_id} ;;
+  }
 
-    join: wav_quotes {
-      from: deel_mobility_quotes
-      view_label: "MBP WAV Quotes"
-      type: left_outer
-      relationship: one_to_one
-      sql_on: ${work_authorization_verifications.id} = ${wav_quotes.related_ticket_id} and ${wav_quotes.related_ticket_type} = 'WORK_AUTHORIZATION_VERIFICATION';;
-    }
+  join: wav_quotes {
+    from: deel_mobility_quotes
+    view_label: "MBP WAV Quotes"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${work_authorization_verifications.id} = ${wav_quotes.related_ticket_id} and ${wav_quotes.related_ticket_type} = 'WORK_AUTHORIZATION_VERIFICATION';;
+  }
 
-      join: wav_quote_line_items {
-        from: deel_mobility_quote_line_items
-        view_label: "MBP WAV Quote Line Items"
-        type: left_outer
-        relationship: one_to_many
-        sql_on: ${wav_quotes.quote_id} = ${wav_quote_line_items.quote_id} ;;
-      }
+  join: wav_quote_line_items {
+    from: deel_mobility_quote_line_items
+    view_label: "MBP WAV Quote Line Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${wav_quotes.quote_id} = ${wav_quote_line_items.quote_id} ;;
+  }
 
-      join: wav_invoices {
-        from: fact_invoices
-        view_label: "MBP WAV Invoices"
-        type: left_outer
-        relationship: one_to_one
-        sql_on: ${wav_quotes.invoice_id} = ${wav_invoices.invoice_id} ;;
-        fields: [wav_invoices.amount_usd, wav_invoices.sum_amount_usd]
-      }
+  join: wav_invoices {
+    from: fact_invoices
+    view_label: "MBP WAV Invoices"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${wav_quotes.invoice_id} = ${wav_invoices.invoice_id} ;;
+    fields: [wav_invoices.amount_usd, wav_invoices.sum_amount_usd]
+  }
 
   join: all_mobility_tickets {
     from: mobility_tickets_over_time_by_type
@@ -1071,17 +1053,17 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${contract.contract_id} = ${all_mobility_tickets.contract_id};;
   }
 
-    join: fact_jira_issues {
-      view_label: "SP Jira Issues"
-      type: left_outer
-      relationship: one_to_one
-      sql_on: ${all_mobility_tickets.id}::varchar = ${fact_jira_issues.id}::varchar ;;
-      sql_where: ${all_mobility_tickets.type} = 'jira';;
-      fields: [fact_jira_issues.id, fact_jira_issues.assignee, fact_jira_issues.issue_summary, fact_jira_issues.issue_type,
-        fact_jira_issues.issue_description, fact_jira_issues.all_countries, fact_jira_issues.gm_country , fact_jira_issues.gm_contract_id ,
-        fact_jira_issues.gm_request_type , fact_jira_issues.gm_request_subtype , fact_jira_issues.gm_visa_type_array , fact_jira_issues.created_at_date,
-        fact_jira_issues.global_mobility_ticket_category, fact_jira_issues.issue_project_key]
-    }
+  join: fact_jira_issues {
+    view_label: "SP Jira Issues"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${all_mobility_tickets.id}::varchar = ${fact_jira_issues.id}::varchar ;;
+    sql_where: ${all_mobility_tickets.type} = 'jira';;
+    fields: [fact_jira_issues.id, fact_jira_issues.assignee, fact_jira_issues.issue_summary, fact_jira_issues.issue_type,
+      fact_jira_issues.issue_description, fact_jira_issues.all_countries, fact_jira_issues.gm_country , fact_jira_issues.gm_contract_id ,
+      fact_jira_issues.gm_request_type , fact_jira_issues.gm_request_subtype , fact_jira_issues.gm_visa_type_array , fact_jira_issues.created_at_date,
+      fact_jira_issues.global_mobility_ticket_category, fact_jira_issues.issue_project_key]
+  }
 }
 
 explore: deel_mobility_retention {
@@ -1127,34 +1109,34 @@ explore: fact_eor_revenues {
 
 # VALUE FORMATS
 
-  named_value_format: currency_value_format {
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-  }
-
-  named_value_format: negative_currency_value_format {
-    value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"
-  }
-
-  named_value_format: million_thousand_value_format {
-    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
-  }
-
-  named_value_format: negative_million_thousand_value_format {
-    value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
-  }
-
-  named_value_format: duration_minutes {
-    value_format: "0.0 \" min\""
-  }
-
-  named_value_format: duration_hours {
-    value_format: "0.0 \" h\""
-  }
-
-  named_value_format: duration_days {
-    value_format: "0.0 \" d\""
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
 
-  named_value_format: currency_value_format_2dec {
-    value_format: "0.00%"
+named_value_format: negative_currency_value_format {
+  value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"
+}
+
+named_value_format: million_thousand_value_format {
+  value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+}
+
+named_value_format: negative_million_thousand_value_format {
+  value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
+}
+
+named_value_format: duration_minutes {
+  value_format: "0.0 \" min\""
+}
+
+named_value_format: duration_hours {
+  value_format: "0.0 \" h\""
+}
+
+named_value_format: duration_days {
+  value_format: "0.0 \" d\""
+}
+
+named_value_format: currency_value_format_2dec {
+  value_format: "0.00%"
 }

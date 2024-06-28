@@ -81,17 +81,11 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.eor_country_code} = ${country.alpha_2} ;;
     relationship: many_to_one
   }
-  join: country_employer_checks {
-    from: fact_country_employer_checks
-    type: left_outer
-    sql_on: ${country_employer_checks.eor_contract_id} =  ${eor_contracts_base.eor_contract_id} ;;
-    relationship: many_to_one
-  }
   join: employee_contract {
-      from: fact_contracts
-      type: left_outer
-      sql_on: ${eor_contracts_base.employee_contract_id} = ${employee_contract.contract_id} ;;
-      relationship: many_to_one
+    from: fact_contracts
+    type: left_outer
+    sql_on: ${eor_contracts_base.employee_contract_id} = ${employee_contract.contract_id} ;;
+    relationship: many_to_one
   }
   join: eor_country_data {
     from: dim_eor_country_data
@@ -134,14 +128,7 @@ explore: eor_contracts_base {
     fields: [country]
     relationship: one_to_one
   }
-  join: eor_contract_benefits {
-    view_label: "DO NOT USE- TO BE DEPRECATED - EOR Benefits"
-    from:  fact_eor_contract_benefits
-    type: left_outer
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
-    relationship: many_to_one
-  }
-
+  
   join: in_previous_payroll {
     type: left_outer
     relationship: one_to_one
@@ -250,14 +237,12 @@ explore: eor_contracts {
     , -payment_cycles.contract_id
     , -payslips.contract_id
 
-    , -country_employer_checks.eor_contract_id
     , -eor_amendment_flows.eor_contract_id
     , -eor_sow.eor_contract_id
     , -deposits.eor_contract_id
     , -employee_tax_documents.eor_contract_id
     , -eor_adjustment_requests.eor_contract_id
     , -eor_compliance_documents.eor_contract_id
-    , -eor_contract_benefits.eor_contract_id
     , -eor_contract_history.eor_contract_id
     , -eor_deposit_accruals.eor_contract_id
     , -eor_deposit_refunds.eor_contract_id
@@ -351,9 +336,7 @@ explore: eor_contracts {
     , -eor_contracts_base.client_legal_entity_id
     , -eor_deposit_refunds.client_method_id
     , -fact_ba_benefits.client_selected_plan_id
-    , -eor_contract_benefits.client_selected_plan_id
     , -fact_ba_benefits.client_selected_provider_id
-    , -eor_contract_benefits.client_selected_provider_id
     , -contract.client_user_id
     , -employee_contract.client_user_id
     , -contract_invoice.contractor_tx_id
@@ -376,9 +359,7 @@ explore: eor_contracts {
     , -employee_tax_documents.employee_profile_id
     , -eor_compliance_documents.employee_profile_id
     , -payslips.employee_profile_id
-    , -eor_contract_benefits.employee_selected_plan_id
     , -fact_ba_benefits.employee_selected_provider_id
-    , -eor_contract_benefits.employee_selected_provider_id
     , -eor_amendment_flows.eor_sow_id
     , -contract_invoice.external_transaction_id
     , -eor_off_cycle_invoices.external_transaction_id
@@ -686,12 +667,12 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${deposits.eor_contract_id} ;;
     relationship: one_to_one
   }
- join: simplesat_hrx_nps_surveys {
-   from: simplesat_hrx_nps_surveys
-   type: left_outer
-   sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${contractor.email} ;;
-   relationship: many_to_one
- }
+  join: simplesat_hrx_nps_surveys {
+    from: simplesat_hrx_nps_surveys
+    type: left_outer
+    sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${contractor.email} ;;
+    relationship: many_to_one
+  }
   join: master_country_teams {
     from: master_country_teams
     type: left_outer

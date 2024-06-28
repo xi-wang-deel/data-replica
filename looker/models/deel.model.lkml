@@ -236,7 +236,7 @@ explore: fact_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_contracts.organization_id} =  ${fact_saas_fees.organization_id}
-            or ${fact_contracts.team_id} =  ${fact_saas_fees.team_id};;
+      or ${fact_contracts.team_id} =  ${fact_saas_fees.team_id};;
   }
   join: deposits {
     from: deposits
@@ -806,7 +806,7 @@ explore: fact_poa_verifications {
     type: left_outer
     relationship: one_to_many
     sql_on: to_varchar(${fact_poa_verifications.profile_id}) = ${ops_workbench_tasks.source_id}
-            and ${ops_workbench_tasks.source_type} = 'POA';;
+      and ${ops_workbench_tasks.source_type} = 'POA';;
   }
 }
 
@@ -863,23 +863,23 @@ explore: fact_cdd2_screenings {
   }
 }
 
- explore: fact_transactions {
+explore: fact_transactions {
 
-   join: reconciliations {
-     from: fact_treasury_reconciliations
+  join: reconciliations {
+    from: fact_treasury_reconciliations
     view_label: "Treasury Reconciliations"
-     type: left_outer
-     relationship: many_to_one
-     sql_on:  ${fact_transactions.invoice_id} = ${reconciliations.deel_platform_id}  ;;
-   }
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${fact_transactions.invoice_id} = ${reconciliations.deel_platform_id}  ;;
+  }
 
-   join: transactions {
-     from: fact_treasury_transactions
+  join: transactions {
+    from: fact_treasury_transactions
     view_label: "Treasury Transactions"
-     relationship: one_to_many
-     type: left_outer
-     sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
-   }
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
+  }
 
   join: dim_profile {
     from: dim_profile
@@ -888,7 +888,7 @@ explore: fact_cdd2_screenings {
     type: left_outer
     sql_on: ${fact_transactions.profile_id} = ${dim_profile.profile_id};;
   }
- }
+}
 
 explore: payment_methods {
   from: fact_payment_methods
@@ -1723,10 +1723,6 @@ explore: auto_billing_configurations {
   }
 }
 
-explore: dim_healthcare_ben_out {
-  label: "ThankBen Export"
-}
-
 explore: prepaid_billing_client_contracts {
   label: "Prepaid Billing Client Contracts"
   join: organization {
@@ -1736,10 +1732,10 @@ explore: prepaid_billing_client_contracts {
     sql_on: ${prepaid_billing_client_contracts.organization_id} = ${organization.id} ;;
   }
   join: account_owner {
-  from: salesforce_users
-  relationship: many_to_one
-  sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-}
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
 }
 
 explore: fact_paygroup_invoices {
