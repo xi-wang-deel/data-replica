@@ -139,7 +139,14 @@ audit_overrides as (
         la.crediting_value_rule,
         la.revenue_stream_id,
         la.crediting_window_start,
-        la.crediting_window_end,
+        coalesce(
+            la.crediting_window_end,
+            dateadd(
+                day,
+                om.crediting_window_length_days,
+                la.crediting_window_start
+            )
+        ) as crediting_window_end_adjusted,
         la.credit_at,
         la.credited_mrr,
         la.credited_mrr * 12 as credited_arr,
@@ -153,8 +160,8 @@ audit_overrides as (
         om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
         om.owner_job_title as credited_owner_job_title,
         case
-            when la.crediting_window_end is null then null
-            when la.credit_at::date <= la.crediting_window_end then 'New'
+            when crediting_window_end_adjusted is null then null
+            when la.credit_at::date <= crediting_window_end_adjusted then 'New'
             else 'Expansion'
         end as credit_status,
         current_date as snapshot_date,
@@ -186,3 +193,6 @@ final as (
 )
 
 select * from final
+where true
+and crediting_month = '2024-06'
+and organization_id = 153368
