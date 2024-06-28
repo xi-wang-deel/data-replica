@@ -24,77 +24,77 @@ dimension: number_of_features_used {
           ) ;;
 }
 
-measure: count_direct_employees_onboarded {
+measure: sum_direct_employees_onboarded {
   group_label: "Deel HR Measures"
   description: "The sum of the onboarded workers per date"
   type: sum
   sql: ${TABLE}.count_direct_employees_onboarded ;;
 }
 
-measure: count_direct_employees {
+measure: sum_direct_employees {
   group_label: "Deel HR Measures"
   description: "The sum of the active workers per date"
   type: sum
   sql: ${TABLE}.count_direct_employees ;;
 }
 
-measure: count_direct_employees_offboarded {
+measure: sum_direct_employees_offboarded {
   group_label: "Deel HR Measures"
   description: "The sum of the offboarding workers per date"
   type: sum
   sql: ${TABLE}.count_direct_employees_offboarded ;;
 }
 
-measure: count_direct_employees_logged_in {
+measure: sum_direct_employees_logged_in {
   group_label: "Deel HR Measures"
   description: "Direct employees logged per date"
   type: sum
   sql: ${TABLE}.count_direct_employees_logged_in ;;
 }
 
-measure: count_org_chart {
+measure: sum_org_chart {
   group_label: "Deel HR Measures"
   description: "Count of Org chart feature used per date"
   type: sum
   sql: ${TABLE}.count_org_chart ;;
 }
 
-measure: count_direct_employees_onboarded {
+measure: sum_direct_employees_onboarded {
   group_label: "Deel HR Measures"
   description: "Count of Direct employees onboarded per date"
   type: sum
   sql: ${TABLE}.count_direct_employees_onboarded ;;
 }
 
-measure: count_dashboards {
+measure: sum_dashboards {
   group_label: "Deel HR Measures"
   description: "Count of Dashboards feature used per date"
   type: sum
   sql: ${TABLE}.count_dashboards ;;
 }
 
-measure: count_custom_data_reports {
+measure: sum_custom_data_reports {
   group_label: "Deel HR Measures"
   description: "Count of Reports feature used per date"
   type: sum
   sql: ${TABLE}.count_custom_data_reports ;;
 }
 
-measure: count_mass_edits {
+measure: sum_mass_edits {
   group_label: "Deel HR Measures"
   description: "Count of Mass edits feature used per date"
   type: sum
   sql: ${TABLE}.count_mass_edits ;;
 }
 
-measure: count_time_offs {
+measure: sum_time_offs {
   group_label: "Deel HR Measures"
   description: "Count of Time off feature used per date"
   type: sum
   sql: ${TABLE}.count_time_offs ;;
 }
 
-measure: count_workflows {
+measure: sum_workflows {
   group_label: "Deel HR Measures"
   description: "Count of Workflows feature used per date"
   type: sum
