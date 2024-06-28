@@ -182,6 +182,7 @@ final as (
         row_number() over (order by credit_at, organization_id, contract_id, crediting_value_rule, uid) as id,
         *
     from unified
+    where credit_at >= '2024-06-01'
 )
 
 select * from final
