@@ -105,19 +105,19 @@ view: fact_organization_monthly {
   dimension: region {
     type: string
     sql: ${TABLE}.region ;;
-    description: "Region value from the country table, through organization's billing_country_code. The monthly perspective takes the most recent value within each month."
+    description: "The region (region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
   dimension: sub_region {
     type: string
     sql: ${TABLE}.sub_region ;;
-    description: "Sub region value from the country table, through organization's billing_country_code. The monthly perspective takes the most recent value within each month."
+    description: "The sub_region (sub_region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
   dimension: segment {
     type: string
     sql: ${TABLE}.segment ;;
-    description: "Company segment from salesforce account, only accounting for the value at end of month or most recent day in current month"
+    description: "The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
   dimension: terminations_executed {

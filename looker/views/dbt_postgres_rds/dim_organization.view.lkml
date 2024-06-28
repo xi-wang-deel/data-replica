@@ -121,6 +121,30 @@ view: dim_organization {
     sql: ${TABLE}."ACCOUNT_OWNER_EMAIL" ;;
   }
 
+  dimension: account_owner_region {
+    group_label: "1) Organization Dimensions"
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}.account_owner_region ;;
+    description: "The region (region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
+  }
+
+  dimension: account_owner_sub_region {
+    group_label: "1) Organization Dimensions"
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}.account_owner_sub_region ;;
+    description: "The sub_region (sub_region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
+  }
+
+  dimension: account_owner_segment {
+    group_label: "1) Organization Dimensions"
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}.account_owner_segment ;;
+    description: "The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
+  }
+
   dimension: company_name {
     group_label: "1) Organization Dimensions"
     type: string
