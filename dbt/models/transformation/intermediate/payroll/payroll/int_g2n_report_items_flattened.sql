@@ -6,7 +6,7 @@
     unique_key = 'g2n_report_item_id',
     schema = 'payroll',
     tags = ['hourly'],
-    on_schema_change = 'append_new_columns'
+    on_schema_change = 'sync_all_columns'
   )
 }}
 
@@ -18,10 +18,12 @@
         'Net Pay', 'Paid Through Deel', 'Not paid through Deel',
         'Total Severance Pay', 'EOR-Ops Current Pay Cycle Base Salary',
         'EOR-Ops Severance Payout', 'EOR-Ops Net Salary',
-        'EOR-Ops Vacation Accrual Payout', 'EOR-Ops Employer Contributions'
+        'EOR-Ops Vacation Accrual Payout', 'EOR-Ops Employer Contributions',
+        'EE - Income Tax', 'Total Taxes', 'Gross Deduction'
     ]
 -%}
 
+-- total hours = hours paid | need to me renamed
 /* add below the string fields to be extracted from json field 'data' */
 {%- set data_string_fields =
     [
@@ -40,7 +42,7 @@
     The set will be used in CTEs to clean and transform numerical data fields  */
 {% set numerical_column_names = [] %}
 {% for field in data_numerical_fields %}
-    {% set new_field = field.lower().replace(' ', '_').replace('-', '_') %} --eg "Base Salary" key in data JSON field will create a column named base_salary
+    {% set new_field = field.lower().replace(' ', '_').replace('-', '_') %}
     {% do numerical_column_names.append(new_field) %}
 {% endfor %}
 
@@ -125,6 +127,18 @@ casted_numerical_fields as (
         {% endfor %}
     from numerical_fields_transformed_no_commas
 ),
+
+/* transforming all null values to be 0. It is important for calculated fields in final CTE */
+null_as_zero_numerical_fields as (
+    select
+        g2n_report_item_id,
+        {% for field in numerical_column_names %}
+            coalesce({{ field }}, 0) as {{ field }}
+            {% if not loop.last %},{% endif %}
+        {% endfor %}
+    from casted_numerical_fields
+),
+
 /* -----
 End of CTEs to clean and standardize numerical fields from json 'data' field
 -----  */
@@ -140,6 +154,53 @@ string_fields_transformed as (
     from g2n_items_source
 ),
 
+all_transformed_fields as (
+    select
+        g2ni.g2n_report_item_id,
+
+        -- string transformed fields
+        {% for field in string_column_names %}
+            string.{{ field }}
+            {% if not loop.last %},{% endif %}
+        {% endfor %},
+
+        -- numerical transformed fields
+        {% for field in numerical_column_names %}
+            numerical.{{ field }}
+            {% if not loop.last %},{% endif %}
+        {% endfor %}
+
+    from g2n_items_source as g2ni
+        left join null_as_zero_numerical_fields as numerical
+            on g2ni.g2n_report_item_id = numerical.g2n_report_item_id
+        left join string_fields_transformed as string
+            on g2ni.g2n_report_item_id = string.g2n_report_item_id
+),
+
+coalescing_transformed_fields as (
+    select
+        g2n_report_item_id,
+        contract_oid,
+        employee_name,
+        coalesce(base_salary, eor_ops_current_pay_cycle_base_salary) as base_salary,
+        gross_pay,
+        coalesce(net_pay, net_salary, eor_ops_net_salary) as net_pay,
+        coalesce(employer_contribution, eor_ops_employer_contributions) as employer_contribution,
+        case
+            when coalesce(ee___income_tax, total_taxes) < 0 then coalesce(ee___income_tax, total_taxes) * (-1)
+            else coalesce(ee___income_tax, total_taxes)
+        end as employee_income_tax,
+        gross_deduction,
+        employer_cost,
+        funding_amount,
+        eor_ops_severance_payout,
+        total_severance_pay,
+        eor_ops_vacation_accrual_payout,
+        not_paid_through_deel,
+        paid_through_deel
+    from all_transformed_fields
+),
+
 final as (
     select
         -- IDs
@@ -148,16 +209,29 @@ final as (
         g2ni.contract_id,
 
         -- Strings
-        {% for field in string_column_names %}
-            string.{{ field }}
-            {% if not loop.last %},{% endif %}
-        {% endfor %},
+        ctf.contract_oid,
+        ctf.employee_name,
 
         -- Numerics
-        {% for field in numerical_column_names %}
-            numerical.{{ field }}
-            {% if not loop.last %},{% endif %}
-        {% endfor %},
+        ctf.base_salary,
+        ctf.gross_pay,
+        ctf.net_pay,
+        ctf.employer_contribution,
+        ctf.employee_income_tax,
+        ctf.gross_pay - ctf.base_salary - ctf.gross_deduction as employee_bonuses_and_allowances,
+        ctf.gross_pay - ctf.net_pay as employee_deductions_and_taxes,
+
+        case
+            when pe.experience_type = 'EOR' then ctf.employer_contribution + ctf.gross_pay
+            else ctf.employer_cost
+        end as employer_total_liabilities,
+
+        ctf.funding_amount,
+        ctf.eor_ops_severance_payout,
+        ctf.total_severance_pay,
+        ctf.eor_ops_vacation_accrual_payout,
+        ctf.not_paid_through_deel,
+        ctf.paid_through_deel,
 
         -- Booleans
 
@@ -168,14 +242,14 @@ final as (
         g2ni.updated_at,
         g2ni.deleted_at
 
-        -- Semi-structured data
-
-
     from g2n_items_source as g2ni
-        left join casted_numerical_fields as numerical
-            on g2ni.g2n_report_item_id = numerical.g2n_report_item_id
-        left join string_fields_transformed as string
-            on g2ni.g2n_report_item_id = string.g2n_report_item_id
+        left join coalescing_transformed_fields as ctf
+            on g2ni.g2n_report_item_id = ctf.g2n_report_item_id
+        left join {{ ref('stg_deel_public__g2n_report') }} as g2n_report
+            on g2ni.g2n_report_id = g2n_report.g2n_report_id
+        left join {{ ref('int_payroll_events') }} as pe
+            on g2n_report.payroll_event_external_id = pe.payroll_event_id
+    where g2n_report.g2n_deleted_at is null
 )
 
 select *

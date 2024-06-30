@@ -103,7 +103,7 @@ eor_contracts as (
         ec.effective_date,
         ec.admin_dash_link
     from
-        {{ ref('fact_eor_contracts') }} as fec
+        {{ ref('int_eor_contracts') }} as fec
         inner join enriched_contracts as ec
             on fec.contract_id = ec.contract_id
     where fec.salary_usd > 300000

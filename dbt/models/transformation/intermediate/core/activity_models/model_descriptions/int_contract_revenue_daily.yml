@@ -41,6 +41,10 @@ models:
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
 
+      - name: service_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__revenue_usd") }}

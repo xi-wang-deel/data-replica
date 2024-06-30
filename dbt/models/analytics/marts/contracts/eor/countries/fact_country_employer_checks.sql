@@ -27,7 +27,7 @@ with final as (
         cec.other_description
 
     from
-        {{ ref('base_eor_contracts') }} as ec
+        {{ ref('int_eor_contracts') }} as ec
         left join {{ ref('stg_deel_public__country_employer_work_items') }} as cewi
             on cewi.employee_contract_id = ec.employee_contract_id
         left join {{ ref('stg_deel_public__country_employer_checks') }} as cec

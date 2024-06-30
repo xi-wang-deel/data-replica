@@ -62,7 +62,7 @@ contract_activation_details as (
     from {{ ref('int_contracts') }} as c
         left join {{ ref('int_all_contracts_activation_dates') }} as ad
             on c.contract_oid = ad.contract_oid
-        left join {{ ref('base_eor_contracts') }} as ec
+        left join {{ ref('int_eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
         left join {{ ref('stg_deel_public_eor__eors') }} as eor
             on ec.eor_id = eor.eor_id

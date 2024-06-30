@@ -413,10 +413,10 @@ view: fact_payroll_implement_quality_score {
     type: string
     group_label: "Implementation Quality Score"
     sql: case
-    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 0 then 'Perfect'
-    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 1 then 'Good'
-    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 2 then 'Bad'
-    when ${fact_payroll_implement_quality_score.implementation_quality_score} >= 3 then 'Very Bad'
+    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 0 then 'Successful'
+    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 1 then 'Successful'
+    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 2 then 'Potential Issues'
+    when ${fact_payroll_implement_quality_score.implementation_quality_score} >= 3 then 'Potential Issues'
     else null
     end
      ;;
@@ -429,64 +429,34 @@ view: fact_payroll_implement_quality_score {
     drill_fields: [detail*]
   }
 
-  measure: count_perfect_implementation {
+  measure: count_successful_implementation {
     type: count_distinct
     group_label: "Implementation Quality Metrics"
     sql: ${payroll_legal_entity_id} ;;
     drill_fields: [detail*]
-    filters: [implementation_quality: "Perfect"]
+    filters: [implementation_quality: "Successful"]
   }
 
-  measure: count_good_implementation {
+  measure: count_potential_issues_implementation {
     type: count_distinct
     group_label: "Implementation Quality Metrics"
     sql: ${payroll_legal_entity_id} ;;
     drill_fields: [detail*]
-    filters: [implementation_quality: "Good"]
+    filters: [implementation_quality: "Potential Issues"]
   }
 
-  measure: count_bad_implementation {
-    type: count_distinct
-    group_label: "Implementation Quality Metrics"
-    sql: ${payroll_legal_entity_id} ;;
-    drill_fields: [detail*]
-    filters: [implementation_quality: "Bad"]
-  }
-
-  measure: count_very_bad_implementation {
-    type: count_distinct
-    group_label: "Implementation Quality Metrics"
-    sql: ${payroll_legal_entity_id} ;;
-    drill_fields: [detail*]
-    filters: [implementation_quality: "Very Bad"]
-  }
-
-  measure: perfect_implementation_rate {
+  measure: successful_implementation_rate {
     type: number
     value_format_name: percent_2
     group_label: "Implementation Quality Metrics"
-    sql: ${count_perfect_implementation}/${count_entities} ;;
+    sql: ${count_successful_implementation}/${count_entities} ;;
   }
 
-  measure: good_implementation_rate {
+  measure: potential_issues_implementation_rate {
     type: number
     value_format_name: percent_2
     group_label: "Implementation Quality Metrics"
-    sql: ${count_good_implementation}/${count_entities} ;;
-  }
-
-  measure: bad_implementation_rate {
-    type: number
-    value_format_name: percent_2
-    group_label: "Implementation Quality Metrics"
-    sql: ${count_bad_implementation}/${count_entities} ;;
-  }
-
-  measure: very_bad_implementation_rate {
-    type: number
-    value_format_name: percent_2
-    group_label: "Implementation Quality Metrics"
-    sql: ${count_very_bad_implementation}/${count_entities} ;;
+    sql: ${count_potential_issues_implementation}/${count_entities} ;;
   }
 
 }

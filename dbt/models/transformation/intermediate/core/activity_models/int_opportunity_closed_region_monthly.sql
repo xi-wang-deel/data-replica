@@ -6,7 +6,7 @@
     tags = ['daily']
 ) }}
 
-{% set opportunity_types = [('New Business', 'new_business'), ('Upsell', 'upsell'),
+{% set opportunity_types = [('New Business', 'new_business'), ('Expansion', 'expansion'),
     ('Cross-Sell', 'cross_sell')] %}
 
 {% set horsemen = ['Marketing', 'AE', 'SDR', 'Partner'] %}
@@ -55,14 +55,14 @@ final as ( -- Extract opportunity metrics by closed won date
             count(
                 distinct
                 case
-                    when li.product_opportunity_type = '{{ opportunity_type.0 }}' and o.stage_name = 'Closed Won'
+                    when o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}' and o.stage_name = 'Closed Won'
                         then li.opportunity_id
                 end
             ) as opportunities_{{ opportunity_type.1 }}_closed_won,
             count(
                 distinct
                 case
-                    when li.product_opportunity_type = '{{ opportunity_type.0 }}'
+                    when o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}'
                         then li.opportunity_id
                 end
             ) as opportunities_{{ opportunity_type.1 }}_closed,
@@ -93,7 +93,7 @@ final as ( -- Extract opportunity metrics by closed won date
                     distinct
                     case
                         when
-                            li.product_opportunity_type = '{{ opportunity_type.0 }}'
+                            o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}'
                             and o.qualifying_horseman = '{{ horseman }}'
                             and o.stage_name = 'Closed Won'
                             then li.opportunity_id
@@ -103,7 +103,7 @@ final as ( -- Extract opportunity metrics by closed won date
                     distinct
                     case
                         when
-                            li.product_opportunity_type = '{{ opportunity_type.0 }}'
+                            o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}'
                             and o.qualifying_horseman = '{{ horseman }}'
                             then li.opportunity_id
                     end

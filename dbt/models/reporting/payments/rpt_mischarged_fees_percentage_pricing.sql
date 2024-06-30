@@ -40,7 +40,7 @@ with teams_with_percentange_pricing as (
         and p.pricing_plan_name != 'Standard' --Custom, YC, Low Cost Country, Startups etc
         and p.salary_fee != 0
         and (not o.is_churn or o.is_churn is null)
-        and o.organization_id != '3536' and o.organization_id = '43511'
+        and o.organization_id != '3536' -- Deel
 ),
 
 -- Get revenue per legal entity that percentage priced teams are in
@@ -123,6 +123,7 @@ base as (
         left join compensation_previous_month as comp
             on c.contract_id = comp.contract_id
     where c.contract_type_main = 'ic'
+    and r.legal_entity_id != '56965' -- Deel Inc
 
 ),
 
@@ -152,7 +153,7 @@ expected_legal_entity_level_revenue as (
                 then sum(coalesce(b.expected_revenue_previous_month, 0)) + ep.expected_revenue_per_legal_entity_previous_month
             when ep.legal_entity_id is null then sum(coalesce(b.expected_revenue_previous_month, 0))
         end as total_expected_revenue_in_usd_previous_month,
-        total_expected_revenue_in_usd_previous_month - b.total_revenue_in_usd_previous_month as revenue_difference_previous_month,
+        b.total_revenue_in_usd_previous_month - total_expected_revenue_in_usd_previous_month as revenue_difference_previous_month,
         iff(revenue_difference_previous_month < -10, true, false) as should_send_alert
     from base as b
         left join exceptionally_priced_team_expected_revenue as ep

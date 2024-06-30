@@ -33,7 +33,6 @@ with final as (
             when
                 lower(user_type) in ('deel_user', 'slack_external_user')
                 and (profile_type_filled is null or profile_type_filled = 'client') then 'client'
-            when lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user', 'deel_user') then 'deel_internal'
             when
                 lower(user_type) in ('deel_user', 'slack_external_user')
                 and profile_type_filled in ('employee', 'direct_employee', 'peo_employee', 'contractor') then 'worker'
@@ -44,6 +43,7 @@ with final as (
                 then 'chat_support_worker'
             when
                 lower(user_type) = 'slack_community_user' then 'slack_community_user'
+            when lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user', 'deel_user') then 'deel_internal'
             else 'unknown'
         end as user_category,
 

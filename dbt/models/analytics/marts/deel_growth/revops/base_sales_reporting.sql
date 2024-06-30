@@ -85,7 +85,7 @@ contracts as (
         fc.owner_id as contract_owner_id
     from
        {{ ref('int_contracts') }} as fc
-        left join {{ ref('fact_eor_contracts') }} as fec
+        left join {{ ref('int_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
         left join {{ ref('dim_eors') }} eor
             on fec.eor_id = eor.eor_id
@@ -121,7 +121,7 @@ min_org_dt as (
           end )) as crediting_window_start_dt
     from
          {{ ref('int_contracts') }} as fc
-            left join {{ ref('fact_eor_contracts') }} as fec
+            left join {{ ref('int_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
     where
         fc.organization_id is not null

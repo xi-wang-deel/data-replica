@@ -1,0 +1,235 @@
+view: metrics_deelhr__bu_product_org_daily {
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_core.metrics_deelhr__bu_product_org_daily
+   -- if prod -- analytics.dbt_core.metrics_deelhr__bu_product_org_daily
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_DIEZ' ;;
+## Created date:06/25/24;;
+## Updated date:06/25/24;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "Serves as the primary key for the table, uniquely identifying each record."
+  }
+
+  dimension: date {
+    type: date
+    sql: ${TABLE}.date ;;
+    description: ""
+  }
+
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: ""
+  }
+
+  dimension: business_unit {
+    type: string
+    sql: ${TABLE}.business_unit ;;
+    description: ""
+  }
+
+  dimension: primary_product_code {
+    type: string
+    sql: ${TABLE}.primary_product_code ;;
+    description: ""
+  }
+
+  dimension: count_custom_data_reports {
+    type: number
+    sql: ${TABLE}.count_custom_data_reports ;;
+    description: ""
+  }
+
+  dimension: custom_fields {
+    type: number
+    sql: ${TABLE}.count_custom_fields ;;
+    description: ""
+  }
+
+  dimension: dashboards {
+    type: number
+    sql: ${TABLE}.count_dashboards ;;
+    description: ""
+  }
+
+  dimension: direct_employees {
+    type: number
+    sql: ${TABLE}.count_direct_employees ;;
+    description: ""
+  }
+
+  dimension: direct_employees_logged_in {
+    type: number
+    sql: ${TABLE}.count_direct_employees_logged_in ;;
+    description: ""
+  }
+
+  dimension: direct_employees_offboarded {
+    type: number
+    sql: ${TABLE}.count_direct_employees_offboarded ;;
+    description: ""
+  }
+
+  dimension: direct_employees_onboarded {
+    type: number
+    sql: ${TABLE}.count_direct_employees_onboarded ;;
+    description: ""
+  }
+
+  dimension: mass_edits {
+    type: number
+    sql: ${TABLE}.count_mass_edits ;;
+    description: ""
+  }
+
+  dimension: number_of_workers_mass_edited {
+    type: number
+    sql: ${TABLE}.count_number_of_workers_mass_edited ;;
+    description: ""
+  }
+
+  dimension: org_chart {
+    type: number
+    sql: ${TABLE}.count_org_chart ;;
+    description: ""
+  }
+
+  dimension: time_offs {
+    type: number
+    sql: ${TABLE}.count_time_offs ;;
+    description: ""
+  }
+
+  dimension: workflows_used {
+    type: number
+    sql: ${TABLE}.count_workflows_used ;;
+    description: ""
+  }
+
+  dimension: is_custom_data_reports_used_on_date {
+    type: yesno
+    sql: ${TABLE}.is_custom_data_reports_used_on_date ;;
+    description: ""
+  }
+
+  dimension: is_custom_fields_used_on_date {
+    type: yesno
+    sql: ${TABLE}.is_custom_fields_used_on_date ;;
+    description: ""
+  }
+
+  dimension: is_dashboards_used_on_date {
+    type: yesno
+    sql: ${TABLE}.is_dashboards_used_on_date ;;
+    description: ""
+  }
+
+  dimension: is_deel_hr_auto_enabled {
+    type: yesno
+    sql: ${TABLE}.is_deel_hr_auto_enabled ;;
+    description: ""
+  }
+
+  dimension: is_deel_hr_enabled {
+    type: string
+    sql: ${TABLE}.is_deel_hr_enabled ;;
+    description: ""
+  }
+
+  dimension: is_mass_edits_used_on_date {
+    type: yesno
+    sql: ${TABLE}.is_mass_edits_used_on_date ;;
+    description: ""
+  }
+
+  dimension: is_org_chart_used_on_date {
+    type: yesno
+    sql: ${TABLE}.is_org_chart_used_on_date ;;
+    description: ""
+  }
+
+  dimension: is_time_offs_used_on_date {
+    type: yesno
+    sql: ${TABLE}.is_time_offs_used_on_date ;;
+    description: ""
+  }
+
+  dimension: is_workflow_used_on_date {
+    type: yesno
+    sql: ${TABLE}.is_workflow_used_on_date ;;
+    description: ""
+  }
+
+  dimension: is_deel_hr_active_on_date {
+    type: yesno
+    sql: ${TABLE}.is_deel_hr_active_on_date ;;
+    description: ""
+  }
+
+  dimension: are_direct_employees_logged_in_on_date {
+    type: yesno
+    sql: ${TABLE}.are_direct_employees_logged_in_on_date ;;
+    description: ""
+  }
+
+  dimension: are_direct_employees_offboarded_on_date {
+    type: yesno
+    sql: ${TABLE}.are_direct_employees_offboarded_on_date ;;
+    description: ""
+  }
+
+  dimension: are_direct_employees_onboarded_on_date {
+    type: yesno
+    sql: ${TABLE}.are_direct_employees_onboarded_on_date ;;
+    description: ""
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+#}
+
+}

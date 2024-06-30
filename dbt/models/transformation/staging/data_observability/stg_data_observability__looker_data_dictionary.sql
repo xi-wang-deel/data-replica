@@ -19,11 +19,13 @@ with final as (
         model_name,
         explore_name,
         original_view,
-        view_label,
+        view as view_name,
+        coalesce(view_label, initcap(replace(view_name, '_', ' '))) as view_label,
         iff(category like '%dimension%', 'Dimension', 'Measure') as field_category,
         type as field_type,
         name as field_full_name,
         coalesce(split_part(dimension_group, '.', 2), split_part(name, '.', 2)) as field_name,
+        concat(coalesce(original_view, view_name), '.', field_name) as field_original_full_name,
         description as field_description,
         label as field_full_label,
         label_short as field_short_label,
@@ -36,9 +38,15 @@ with final as (
         iff(field_type like 'date_%', replace(field_group_label, ' Date', ''), field_group_label) as macro_field_group_label, --custom dimension for create_lookml macro
         sql as field_sql,
         lookml_link,
+        case
+            when source_file like '%/base/%' then 'base'
+            when source_file like '%/refined/%' then 'refined'
+            when source_file like '%/extented/%' then 'extended'
+            else 'uncategorized'
+        end as field_lookml_layer,
 
         -- Numerics
-        times_used as num_times_used,
+        coalesce(round(times_used, 0), 0) as num_times_historically_used,
 
         -- Booleans
         iff(hidden = 'True' and field_type != 'date_raw', true, false) as is_field_hidden, --fix & investigate why API request output has 'date_raw' always as hidden:yes

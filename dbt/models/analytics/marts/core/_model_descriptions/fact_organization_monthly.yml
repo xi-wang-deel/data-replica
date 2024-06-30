@@ -50,15 +50,15 @@ models:
 
       - name: segment
         description: |
-          {{ doc("int_orgranization_spine_monthly__segment") }}
+          {{ doc("int_organization_salesforce__account_owner_segment") }}
 
       - name: region
         description: |
-          {{ doc("int_orgranization_spine_monthly__region") }}
+          {{ doc("int_organization_salesforce__account_owner_region") }}
 
       - name: sub_region
         description: |
-          {{ doc("int_orgranization_spine_monthly__sub_region") }}
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}
 
       - name: contracts_active_monthly
         description: |
@@ -132,13 +132,17 @@ models:
         description: |
           {{ doc("int_organization_gmv_daily__gmv_open_amount_usd") }}
 
-      - name: contracts_revenue_contributing
+      - name: contracts_generating_revenue
         description: |
-          {{ doc("int_organization_revenue_monthly__contracts_revenue_contributing") }}
+          {{ doc("int_organization_revenue_monthly__contracts_generating_revenue") }}
 
       - name: saas_revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+
+      - name: service_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
 
       - name: revenue_usd
         description: |
@@ -156,14 +160,14 @@ models:
         description: |
           {{ doc("fact_organization_monthly__is_organization_active_monthly") }}
 
-      - name: is_organization_revenue_contributing
+      - name: is_organization_payable_monthly
         description: |
-          {{ doc("fact_organization_monthly__is_organization_revenue_contributing") }}
+          {{ doc("int_organization_contracts_monthly__is_organization_payable_monthly") }}
 
-      - name: sum_features_used
+      - name: is_organization_generating_saas_service_revenue_monthly
         description: |
-          {{ doc("fact_organization_monthly__sum_features_used") }}
-        tests:
-         - dbt_utils.accepted_range:
-              min_value: 0
-              max_value: 11
+          {{ doc("int_organization_revenue_monthly__is_organization_generating_saas_service_revenue_monthly") }}      
+
+      - name: is_organization_generating_revenue_monthly
+        description: |
+          {{ doc("fact_organization_monthly__is_organization_generating_revenue_monthly") }}

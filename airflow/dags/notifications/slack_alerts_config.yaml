@@ -91,21 +91,19 @@
   schedule_interval: '0 8 * * *'
   channel: C06FPFFQKS9
   message: |
-    See below for ALL Fivetran connections to Deel that have NOT refreshed recently.
+    See below for summary of Fivetran Connections per last_sync_window.
       - Only accounting for the Deel Connector
-      - Output is ordered by schema, table, and hours since last update in descending order
   query_path: alert_queries/data_platform/dbt_model_freshness.sql
 
 - name: dbt_model_freshness_today
   owner: Trevor Pahigian
-  type: send_query_results
+  type: send_if_true
   schedule_interval: '0 */3 * * 1-5'
   channel: C06FPFFQKS9
   message: |
-    See below for Fivetran connections to Deel that stopped syncing today. 
-      - Only accounting for the Deel Connector
-      - Only account for sources that have refreshed in the last 24 hours
-      - Output is ordered by schema, table, and hours since last update in descending order
+    <!here> We have over 200 Fivetran Connections that stopped syncing today. Please investigate!
+    
+    See <https://app.snowflake.com/iawnckz/fk65371/#/fivetran-connection-check-d4QYcD9DB|Fivetran Connection Check> for the full list.
   query_path: alert_queries/data_platform/dbt_model_freshness_today.sql
 
 - name: empty_utm_mediums
@@ -352,6 +350,5 @@
   channel: C079FP11X0S
   message: |
     :money_with_wings: Following organizations are mischarged for the previous month!
-    Please investigate!
   query_path: alert_queries/mischarged_orgs_with_percentage_based_pricing.sql
   dbt_command: "dbt --use-experimental-parser build -s tag:mischarging_alerts"

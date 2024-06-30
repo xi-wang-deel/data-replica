@@ -6,7 +6,7 @@
     tags = ['daily']
 ) }}
 
-{% set opportunity_types = [('New Business', 'new_business'), ('Upsell', 'upsell'),
+{% set opportunity_types = [('New Business', 'new_business'), ('Expansion', 'expansion'),
     ('Cross-Sell', 'cross_sell')] %}
 
 {% set horsemen = ['Marketing', 'AE', 'SDR', 'Partner'] %}
@@ -54,7 +54,7 @@ final as ( -- Extract opportunity metrics by Sales Qualified date
             count(
                 distinct
                 case
-                    when li.product_opportunity_type = '{{ opportunity_type.0 }}'
+                    when o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}'
                         then li.opportunity_id
                 end
             ) as opportunities_{{ opportunity_type.1 }}_sales_qualified,
@@ -78,7 +78,7 @@ final as ( -- Extract opportunity metrics by Sales Qualified date
                     distinct
                     case
                         when
-                            li.product_opportunity_type = '{{ opportunity_type.0 }}'
+                            o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}'
                             and o.qualifying_horseman = '{{ horseman }}'
                             then li.opportunity_id
                     end

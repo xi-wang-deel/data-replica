@@ -188,3 +188,11 @@ models:
       - name: nurtured_at
         description: |
           {{ doc("stg_salesforce_deel_leads__nurtured_at") }}
+
+      - name: is_email_valid
+        description: |
+          {{ doc("base_salesforce_deel_contacts__is_email_valid") }}
+
+      - name: email_validation_detail
+        description: |
+          {{ doc("base_salesforce_deel_contacts__email_validation_detail") }}

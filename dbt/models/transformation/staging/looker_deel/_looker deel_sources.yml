@@ -8,3 +8,15 @@ sources:
       - name: role
       - name: user_role
       - name: user_credential_embed
+      - name: dashboard
+      - name: dashboard_element
+      - name: folder
+      - name: lookml_model_explore
+      - name: look
+
+  - name: api
+    database: RAW
+    tables:
+      - name: looker_content_validation
+      - name: looker_boards
+      - name: looker_board_items

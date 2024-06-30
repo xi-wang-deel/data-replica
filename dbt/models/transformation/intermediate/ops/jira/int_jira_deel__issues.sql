@@ -115,7 +115,9 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
             acf.oshd_subcategory__contractor_withdrawal_others,
             acf.oshd_subcategory__global_payroll_bugs,
             acf.oshd_subcategory__deposits_exceptions,
-            acf.oshd_subcategory__internal_tools
+            acf.oshd_subcategory__internal_tools,
+            acf.oshd_subcategory__msa_addendums,
+            acf.oshd_subcategory__embedded_payroll_bugs
         ) as oshd_subcategory,
         coalesce(
             acf.oshd_subcategory__core_ops_general_pension,
@@ -126,13 +128,14 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         coalesce(
             acf.main_category_deleted1,
             acf.main_category_deleted2,
-            acf.main_category_global_payroll,
             acf.main_category__ic_contracts,
             acf.main_category__integrations,
             acf.main_category__payments,
             acf.main_category__growth_product,
             acf.main_category__hris,
-            acf.main_category__payroll
+            acf.main_category__payroll,
+            acf.main_category__msa_addendums,
+            acf.main_category__embedded_payroll_bugs
         ) as l2_and_l3_main_or_sub_category,
         acf.organization_id as organization_id,
         acf.current_release_date::date as current_release_date,
@@ -525,6 +528,7 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_compliance_related_details,
         aifhf.gtm_release_impact_scale,
         try_to_number(aifhf.number_of_questions_processed) as number_of_questions_processed,
+        try_to_number(aifhf.number_of_questions_in_questionnaire) as number_of_questions_in_questionnaire,
 
         --global_mobility_project
         aifhf.gm_contract_id,
@@ -587,6 +591,10 @@ final as ( -- final to combine all CTEs
             aifhf.cxaa_system_ai_subcategory, aifhf.cxaa_system_jira_subcategory, aifhf.cxaa_system_slack_subcategory,
             aifhf.cxaa_system_zapier_subcategory, aifhf.cxaa_system_zendesk_subcategory
         ) as cxaa_system_subcategory,
+
+        --cx enablement project
+        coalesce(aifhf.cx_exnablement_pod_role_1, aifhf.cx_exnablement_pod_role_2) as cx_exnablement_pod_role,
+        aifhf.cx_request_type_training,
 
         --product_feedback_project
         aifhf.pf_client,
@@ -738,11 +746,16 @@ final as ( -- final to combine all CTEs
         aifhf.psd_initial_ticket_quality,
         aifhf.payroll_product_area,
         aifhf.global_payroll_area,
-        aifhf.main_category_global_payroll,
+        aifhf.global_payroll_urgency,
         aifhf.does_the_fix_require_deployment,
         aifhf.payroll_month,
         aifhf.payroll_year,
         aifhf.psd_quality_label_reason,
+        aifhf.embedded_payroll_bugs_id_link,
+        aifhf.embedded_payroll_bugs_cycle_date,
+        aifhf.embedded_payroll_tax_form,
+        aifhf.embedded_payroll_area,
+        aifhf.closed_disposition,
         --gsc_project
         aifhf.gsc_okr_type,
         trim(aifhf.gsc_weekly_score, '%') as gsc_weekly_score,
@@ -760,6 +773,8 @@ final as ( -- final to combine all CTEs
         aifhf.gsc_contract_id,
         aifhf.gsc_peo_request_type,
         aifhf.gsc_peo_case_chosen,
+        aifhf.gsc_quality_analyst,
+        aifhf.gsc_team,
         try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
         try_to_date(aifhf.gsc_peo_prospect_confirmation_date) as gsc_peo_prospect_confirmation_date,
         --GOISD_project
@@ -866,9 +881,9 @@ final as ( -- final to combine all CTEs
         ijc_fields.reasons_for_handover_author_name,
         aifhf.contractor_name,
         aifhf.amount_to_be_refunded,
-        substring(
+        coalesce(substring(
             regexp_substr(aifhf.admin_contract_link, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/') + 1
-        ) as contract_oid,
+        ), aifhf.contract_oid) as contract_oid,
         aifhf.admin_contract_link,
         aifhf.customer_tier,
         aifhf.product_line_assignment,

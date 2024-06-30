@@ -16,6 +16,7 @@ with contracts as (
         null as eor_contract_id,
         null as eor_employee_contract_id,
         null as eor_employee_contract_oid,
+        null as eor_id,
         c.contract_id as employee_contract_id, -- Temporary field for joining
         c.client_legal_entity_id,
         c.client_profile_id,
@@ -105,6 +106,7 @@ with contracts as (
         eor_contract_id,
         eor_employee_contract_id,
         eor_employee_contract_oid,
+        eor_id,
         eor_employee_contract_id as employee_contract_id, -- Temporary field for joining
         client_legal_entity_id,
         client_profile_id,
@@ -344,7 +346,32 @@ contract_revenues as (
         count(distinct date_trunc(month, revenue_date)) as unique_months_generating_revenue,
         sum(revenue_in_usd) as total_revenue,
         total_revenue / nullif(unique_months_generating_revenue, 0) as avg_monthly_revenue,
-        min(case when revenue_in_usd > 0 then revenue_date end) as first_revenue_date
+        min(case when revenue_in_usd > 0 then revenue_date end) as first_revenue_date,
+        count(
+            distinct
+            iff(
+                new_revenue_type = 'SaaS Subscription'
+                and revenue_date
+                between date_trunc(month, current_date) - interval '6 month'
+                and date_trunc(month, current_date) - interval '1 day',
+                date_trunc(month, revenue_date),
+                null
+            )
+        ) as unique_months_generating_saas_revenue_last_6_months,
+        sum(
+            iff(
+                new_revenue_type = 'SaaS Subscription'
+                and revenue_date
+                between date_trunc(month, current_date) - interval '6 month'
+                and date_trunc(month, current_date) - interval '1 day',
+                revenue_in_usd,
+                0
+            )
+        ) as total_saas_revenue_last_6_months,
+        div0(
+            total_saas_revenue_last_6_months,
+            unique_months_generating_saas_revenue_last_6_months
+        ) as avg_monthly_saas_revenue_last_6_months
     from {{ ref('fact_revenues_base') }} -- Actually an intermediate model; Name is misleading
     group by 1
 ),
@@ -369,6 +396,7 @@ final as (
         contracts.eor_contract_id,
         contracts.eor_employee_contract_id,
         contracts.eor_employee_contract_oid,
+        contracts.eor_id,
         contracts.hris_profile_id,
         contracts.creator_profile_id,
         worker_profiles.profile_id as worker_profile_id,
@@ -408,7 +436,7 @@ final as (
         contracts.admin_dash_link,
         contracts.name,
         contracts.job_title_name,
-        seniority.seniority_name as seniority_name,
+        seniority.seniority_name,
         seniority.seniority_level,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
@@ -551,7 +579,7 @@ final as (
 
         -- Worker Fields
         -- Fields related to the information about the worker profile of the contract.
-        worker_profiles.worker_profile_type as worker_profile_type,
+        worker_profiles.worker_profile_type,
         worker_profiles.name as worker_name,
         worker_profiles.first_name as worker_first_name,
         worker_profiles.last_name as worker_last_name,
@@ -687,6 +715,7 @@ final as (
         -- Fields for revenue gerneated by the contract
         cr.unique_months_generating_revenue,
         cr.avg_monthly_revenue,
+        cr.avg_monthly_saas_revenue_last_6_months,
         cr.total_revenue,
         cr.first_revenue_date
 

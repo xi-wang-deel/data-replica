@@ -3,7 +3,7 @@ select
     c.admin_dash_link,             
     c.status as contract_status,
     TO_CHAR(ec.salary_usd, 'FM$999,999,999') as yearly_rate_usd
-from analytics.dbt_eor.fact_eor_contracts ec
+from analytics.dbt_eor.dim_eor_contracts ec
 inner join analytics.dbt_contracts.dim_contracts c 
     on ec.contract_id = c.contract_id
 left join analytics.dbt_postgres_rds.dim_organization o 

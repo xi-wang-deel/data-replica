@@ -78,3 +78,7 @@ aggregated monthly total for taxes_and_exp_usd_amount_out
 {% docs rpt_treasury_liquidity__total_cash %}
 sum of USD balances from fact_last_treasury_balance_per_day
 {% enddocs %}
+
+{% docs rpt_treasury_liquidity__pending_invoice_payments_usd %}
+pending invoices from credit control data, where payment is overdue by 30 days or less (specified by treasury)
+{% enddocs %}
