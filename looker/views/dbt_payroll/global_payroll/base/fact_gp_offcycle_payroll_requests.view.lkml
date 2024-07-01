@@ -156,6 +156,14 @@ view: fact_gp_offcycle_payroll_requests {
     sql: ${TABLE}."REPORT_SUBMITTED_AT" ;;
   }
 
+  dimension_group: payment_request_issued_at {
+    type: time
+    datatype: timestamp
+    timeframes: [raw, time, date, week, month, quarter, year]
+    description: "Date the off-cycle payroll cycle moved to deel-payment or self payment state "
+    sql: ${TABLE}."PAYMENT_REQUEST_ISSUED_AT" ;;
+  }
+
   dimension_group: cycle_closed {
     type: time
     datatype: date

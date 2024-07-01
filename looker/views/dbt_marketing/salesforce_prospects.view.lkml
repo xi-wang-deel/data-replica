@@ -85,8 +85,15 @@ view: salesforce_prospects {
   }
 
   dimension: is_email_valid {
+    group_label: "Prospect Email Details"
     type: yesno
     sql: ${TABLE}."IS_EMAIL_VALID" ;;
+  }
+
+  dimension: email_validation_detail {
+    group_label: "Prospect Email Details"
+    type: string
+    sql: ${TABLE}."EMAIL_VALIDATION_DETAIL" ;;
   }
 
   dimension: lead_source {
@@ -186,6 +193,7 @@ view: salesforce_prospects {
 
   dimension: prospect_email_domain {
     type: string
+    group_label: "Prospect Email Details"
     sql: SPLIT_PART(${TABLE}."PROSPECT_EMAIL", '@', 2) ;;
   }
 

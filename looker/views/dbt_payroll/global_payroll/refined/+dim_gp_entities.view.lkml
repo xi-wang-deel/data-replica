@@ -146,5 +146,14 @@ view: +dim_gp_entities {
   }
 
 
+  measure: count_gp_employees_in_last_approved_regular_cycle {
+    group_label: "Count metrics"
+    label: "Count Gp Employees in the Last Approved Regular Cycle"
+    description: "Number of gp employees in the last approved regular cycle per entity"
+    type: sum
+    value_format_name: decimal_0
+    sql: ${gp_employees_in_last_approved_regular_cycle} ;;
+  }
+
 
 }
