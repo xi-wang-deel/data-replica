@@ -347,7 +347,7 @@
   owner: Isin Pesch
   type: send_query_results
   schedule_interval: '0 0 20 * *'
-  channel: C079FP11X0S
+  channel: C07965X7W2W
   message: |
     :money_with_wings: Following organizations are mischarged for the previous month!
   query_path: alert_queries/mischarged_orgs_with_percentage_based_pricing.sql
