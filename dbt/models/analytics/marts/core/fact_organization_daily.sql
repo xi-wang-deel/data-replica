@@ -1,4 +1,4 @@
--- fact_organization_daily.sql
+-- fact_organization_daily
 
 {{
   config(

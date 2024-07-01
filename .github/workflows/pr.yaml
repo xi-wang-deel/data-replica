@@ -217,6 +217,8 @@ jobs:
               "/dim_contracts.sql:contract"
               "/fact_revenues.sql:revenue"
               "/attribution.sql:marketing"
+              "/fact_organization_daily.sql:core_daily"
+              "/fact_organization_monthly.sql:core_monthly"          
           )
 
           for file in ${CHANGED_FILES[@]}; do
