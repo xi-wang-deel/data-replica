@@ -219,6 +219,13 @@ view: dim_gp_entities {
     sql: ${time_since_first_payroll_cycle_days}/30 ;;
   }
 
+  dimension: count_gp_employees_in_last_approved_regular_cycle {
+    group_label: "Entity Information"
+    description: "Number of G2N emplyees in the last approved regular cycle"
+    type: number
+    sql: ${TABLE}."COUNT_GP_EMPLOYEES_IN_LAST_APPROVED_CYCLE" ;;
+  }
+
   dimension_group: created {
     group_label: "Date Fields"
     description: "Creation date of the entity"
@@ -529,6 +536,21 @@ view: dim_gp_entities {
       quarter
     ]
     sql: ${TABLE}.last_payroll_setting_created_at ;;
+  }
+
+  dimension_group: most_recent_approved_cycle_start_date {
+    group_label: "Date Fields"
+    description: "Date when the most recent approved payroll cycle started (regular or other)"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."MOST_RECENT_APPROVED_CYCLE_START_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
 #########################
