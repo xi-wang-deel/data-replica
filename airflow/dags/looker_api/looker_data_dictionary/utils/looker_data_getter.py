@@ -295,7 +295,7 @@ def get_dashboard_elements(ids: list[str], batch_size: int = 100):
                 full_table_name=f"{DB_PREFIX}raw.api.looker_dashboard_elements",
                 func="search_dashboard_elements",
                 func_kwargs={
-                    "transport_options": {"timeout": 600},
+                    "transport_options": {"timeout": 900},
                     "dashboard_id": x,
                 },
             ).extract(),
