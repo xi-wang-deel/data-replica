@@ -25,11 +25,12 @@ view: dim_dbt_models {
 
   set: detail {
     fields: [
+      sub_directory,
       table_reference,
       model_type,
       materialization_type,
       is_described,
-      is_primary_key_tested,
+      is_pk_tested,
       is_enabled
     ]
   }
@@ -53,6 +54,18 @@ view: dim_dbt_models {
   dimension: table_reference {
     type: string
     sql: ${TABLE}.table_reference ;;
+    description: ""
+  }
+
+  dimension: parent_directory {
+    type: string
+    sql: ${TABLE}.parent_directory ;;
+    description: ""
+  }
+
+  dimension: sub_directory {
+    type: string
+    sql: ${TABLE}.sub_directory ;;
     description: ""
   }
 
@@ -86,75 +99,45 @@ view: dim_dbt_models {
     description: ""
   }
 
-  dimension: macro_dependencies {
-    type: string
-    sql: ${TABLE}.macro_dependencies ;;
-    description: ""
-  }
-
-  dimension: hard_coded_references {
-    type: string
-    sql: ${TABLE}.hard_coded_references ;;
-    description: ""
-  }
-
-  dimension: num_hardcoded_references {
-    type: number
-    sql: ${TABLE}.num_hardcoded_references ;;
-    description: ""
-  }
-
   dimension: num_columns_defined {
+    hidden: yes
     type: number
     sql: ${TABLE}.num_columns_defined ;;
     description: ""
   }
 
   dimension: num_columns_described {
+    hidden: yes
     type: number
     sql: ${TABLE}.num_columns_described ;;
     description: ""
   }
 
-  dimension: num_stg_depend_stg {
+  dimension: num_columns_undescribed {
+    hidden: yes
     type: number
-    sql: ${TABLE}.num_stg_depend_stg ;;
-    description: ""
-  }
-
-  dimension: num_stg_depend_int_mart {
-    type: number
-    sql: ${TABLE}.num_stg_depend_int_mart ;;
-    description: ""
-  }
-
-  dimension: num_tests {
-    type: number
-    sql: ${TABLE}.num_tests ;;
+    sql: ${TABLE}.num_columns_undescribed ;;
     description: ""
   }
 
   dimension: is_described {
+    group_label: "Model Booleans"
     type: yesno
     sql: ${TABLE}.is_described ;;
     description: ""
   }
 
-  dimension: is_primary_key_tested {
+  dimension: is_pk_tested {
+    group_label: "Model Booleans"
     type: yesno
     sql: ${TABLE}.is_primary_key_tested ;;
     description: ""
   }
 
   dimension: is_enabled {
+    group_label: "Model Booleans"
     type: yesno
     sql: ${TABLE}.is_enabled ;;
-    description: ""
-  }
-
-  dimension: is_source_unused {
-    type: yesno
-    sql: ${TABLE}.is_source_unused ;;
     description: ""
   }
 
@@ -166,7 +149,7 @@ view: dim_dbt_models {
 
 #{
 
-  measure: count {
+  measure: count_models {
     hidden: no
     type: count
     drill_fields: [detail*]
