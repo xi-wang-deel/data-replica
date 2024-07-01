@@ -103,10 +103,61 @@ view: fact_compliance_documents {
     description: "Timestamp of when the file was uploaded/delivered by the employee"
   }
 
+  dimension_group: file_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.file_updated_at ;;
+    description: "Timestamp of when the file was updated by the employee"
+  }
+
+  dimension_group: file_approved_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.file_approved_at ;;
+    description: "Timestamp of when the file was approved"
+  }
+
+  dimension_group: file_first_rejected_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.file_first_rejected_at ;;
+    description: "Timestamp of when the file was rejected"
+  }
+
   dimension: title {
     type: string
     sql: ${TABLE}.title ;;
     description: "Name of the document being uploaded/delivered by the employee"
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}.description ;;
+    description: "Description of the document being uploaded/delivered by the employee"
   }
 
   dimension: is_optional {

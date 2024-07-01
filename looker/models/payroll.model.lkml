@@ -540,6 +540,14 @@ explore: dim_gp_employments {
     sql_on: ${dim_gp_employments.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
+  join: fact_compliance_documents {
+    view_label: "Compliance Documents"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:  ${dim_gp_employments.gp_contract_id} = ${fact_compliance_documents.contract_id} ;;
+    sql_where: ${fact_compliance_documents.contract_type_main} = 'gp' ;;
+  }
+
 }
 
 explore: dim_gp_entities {
