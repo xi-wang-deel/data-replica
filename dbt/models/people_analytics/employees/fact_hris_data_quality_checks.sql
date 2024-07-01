@@ -41,8 +41,8 @@ with the logic min of table build time and last refresh for spreadsheet ingest *
     {%- set last_altered_hris = hris_query_result.columns[0].values()[0] -%}
 
 {% else %}
-    {%- set last_altered_ssot = '1900-01-01' -%}
-    {%- set last_altered_hris = '1900-01-01' -%}
+    {%- set last_altered_ssot = null -%}
+    {%- set last_altered_hris = null -%}
 {% endif %}
 
 with acquired_org_check as (
@@ -58,7 +58,7 @@ with acquired_org_check as (
     )
 
     select
-        hris.worker_id as hris_profile_id,
+        hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
         hris.contract_type_main,
         'acquired_org_check' as data_check_name,
@@ -68,7 +68,7 @@ with acquired_org_check as (
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
-        least_ignore_nulls('{{ last_altered_hris }}', '{{ last_altered_ssot }}') as checked_at
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
         people_analytics.dbt_employees.dim_deel_employees_hris as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
@@ -89,7 +89,7 @@ address_line_1_2_check as (
     )
 
     select
-        hris.worker_id as hris_profile_id,
+        hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
         hris.contract_type_main,
         'address_line_1_2_check' as data_check_name,
@@ -99,7 +99,7 @@ address_line_1_2_check as (
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
-        least_ignore_nulls('{{ last_altered_hris }}', '{{ last_altered_ssot }}') as checked_at
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
         people_analytics.dbt_employees.dim_deel_employees_hris as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
@@ -121,7 +121,7 @@ ats_req__check as (
     )
 
     select
-        hris.worker_id as hris_profile_id,
+        hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
         hris.contract_type_main,
         'ats_req__check' as data_check_name,
@@ -131,7 +131,7 @@ ats_req__check as (
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
-        least_ignore_nulls('{{ last_altered_hris }}', '{{ last_altered_ssot }}') as checked_at
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
         people_analytics.dbt_employees.dim_deel_employees_hris as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
@@ -152,7 +152,7 @@ base_comp_check as (
     )
 
     select
-        hris.worker_id as hris_profile_id,
+        hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
         hris.contract_type_main,
         'base_comp_check' as data_check_name,
@@ -162,7 +162,7 @@ base_comp_check as (
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
-        least_ignore_nulls('{{ last_altered_hris }}', '{{ last_altered_ssot }}') as checked_at
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
         people_analytics.dbt_employees.dim_deel_employees_hris as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
@@ -185,7 +185,7 @@ country_check as (
     )
 
     select
-        hris.worker_id as hris_profile_id,
+        hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
         hris.contract_type_main,
         'country_check' as data_check_name,
@@ -195,7 +195,7 @@ country_check as (
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
-        least_ignore_nulls('{{ last_altered_hris }}', '{{ last_altered_ssot }}') as checked_at
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
         people_analytics.dbt_employees.dim_deel_employees_hris as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
@@ -217,7 +217,7 @@ country_code_check as (
     )
 
     select
-        hris.worker_id as hris_profile_id,
+        hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
         hris.contract_type_main,
         'country_code_check' as data_check_name,
@@ -227,7 +227,7 @@ country_code_check as (
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
-        least_ignore_nulls('{{ last_altered_hris }}', '{{ last_altered_ssot }}') as checked_at
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
         people_analytics.dbt_employees.dim_deel_employees_hris as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
@@ -249,7 +249,7 @@ currency_code_check as (
     )
 
     select
-        hris.worker_id as hris_profile_id,
+        hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
         hris.contract_type_main,
         'currency_code_check' as data_check_name,
@@ -259,7 +259,7 @@ currency_code_check as (
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
-        least_ignore_nulls('{{ last_altered_hris }}', '{{ last_altered_ssot }}') as checked_at
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
         people_analytics.dbt_employees.dim_deel_employees_hris as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
@@ -281,7 +281,7 @@ title_check as (
     )
 
     select
-        hris.worker_id as hris_profile_id,
+        hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
         hris.contract_type_main,
         'title_check' as data_check_name,
@@ -291,7 +291,7 @@ title_check as (
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
-        least_ignore_nulls('{{ last_altered_hris }}', '{{ last_altered_ssot }}') as checked_at
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
         people_analytics.dbt_employees.dim_deel_employees_hris as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
@@ -313,7 +313,7 @@ date_of_birth_check as (
     )
 
     select
-        hris.worker_id as hris_profile_id,
+        hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
         hris.contract_type_main,
         'date_of_birth_check' as data_check_name,
@@ -323,7 +323,7 @@ date_of_birth_check as (
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
-        least_ignore_nulls('{{ last_altered_hris }}', '{{ last_altered_ssot }}') as checked_at
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
         people_analytics.dbt_employees.dim_deel_employees_hris as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
@@ -348,7 +348,7 @@ start_date_check as (
     )
 
     select
-        hris.worker_id as hris_profile_id,
+        hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
         hris.contract_type_main,
         'start_date_check' as data_check_name,
@@ -358,7 +358,7 @@ start_date_check as (
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
-        least_ignore_nulls('{{ last_altered_hris }}', '{{ last_altered_ssot }}') as checked_at
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
         people_analytics.dbt_employees.dim_deel_employees_hris as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)

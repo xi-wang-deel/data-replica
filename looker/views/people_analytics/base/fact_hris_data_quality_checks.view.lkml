@@ -43,7 +43,7 @@ view: fact_hris_data_quality_checks {
   }
 
   dimension: hris_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}.hris_profile_id ;;
     description: "The profile id of a worker on Deel HRIS."
   }
