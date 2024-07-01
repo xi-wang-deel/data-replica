@@ -1,7 +1,7 @@
 import os
 import json
 import attrs
-import logging
+import random
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Union
 from deel_custom_packages.utils.looker_utils import DeelLooker
@@ -12,7 +12,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     remove_file_from_stage,
     FILE_TYPE_MAP,
 )
-from deel_custom_packages.utils.airflow_utils import is_prod
+from deel_custom_packages.utils.airflow_utils import is_prod, log
 from concurrent.futures import ThreadPoolExecutor
 
 
@@ -147,13 +147,17 @@ class LookerDataGetter(DeelLooker):
             str: The full path to the written file.
         """
 
-        file_name_suffix = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%s")
+        file_name_suffix = (
+            datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%s")
+            + "_"
+            + str(random.randint(1, 10000))
+        )
 
         filename = f"{self.table_name}_{file_name_suffix}.json"
         full_path = os.path.join(filepath, filename)
         with open(full_path, "w") as f:
             json.dump(data, f)
-        logging.info(f"File written to {full_path}")
+        log.info(f"File written to {full_path}")
         return full_path
 
     def read_sql_script(self) -> str:
@@ -199,7 +203,7 @@ class LookerDataGetter(DeelLooker):
             Any: The result of the query execution.
         """
         sql_statements = self.format_sql(staged_file)
-        logging.info(f"Loading data to table: {self.full_table_name}")
+        log.info(f"Loading data to table: {self.full_table_name}")
         return execute_query(
             sql_statements, role=ROLE, warehouse=WAREHOUSE, returns_results=True
         )
@@ -211,7 +215,7 @@ class LookerDataGetter(DeelLooker):
         Returns:
             str: The path to the written file, or an empty string if no data was extracted.
         """
-        logging.info(f"Extracting data using function: {self.func}.")
+        log.info(f"Extracting data using function: {self.func}.")
         all_boards = self.get_data()
         if all_boards:
             return self.write_to_file(all_boards, self.local_folder)
@@ -240,12 +244,10 @@ class LookerDataGetter(DeelLooker):
         )
         res = self.insert_table(staged_file)
         if res[1][0].get("status") == "LOADED":
-            logging.info(
-                "Data successfully loaded. Removing file from Snowflake stage..."
-            )
+            log.info("Data successfully loaded. Removing file from Snowflake stage...")
             remove_file_from_stage(staged_file)
         else:
-            logging.error("Failed to load table!")
+            log.error("Failed to load table!")
             raise RuntimeError(
                 f"""The insert to table operation failed.
                 COPY INTO STATEMENT STATUS: {res[1][0].get('status', 'UNKNOWN')}."""
@@ -262,44 +264,6 @@ class LookerDataGetter(DeelLooker):
         if not file_to_put:
             raise UserWarning("No data extracted!")
         self.load(file_to_put=file_to_put)
-
-    def extract_batch(self, batch_field, batch_elements: str):
-        """Sets the kwargs for the instance, extracts data in batches"""
-        print(batch_elements)
-        self.func_kwargs[batch_field] = batch_elements
-        return self.extract()
-
-    def execute_etl_batches(
-        self, ids: list[str], batch_size: int, batch_field: str, num_threads=3
-    ):
-        """
-        First it extracts and stores all data, only then everything is Put and Loaded into snowflake.
-        Useful when you have a hierachical relationship, like Dashboards and Dashboard Elements.
-        params:
-             ids: List with the ids. Since looker accepts
-             batch_field: the field that will be used to batch the data. it must be part of the kwargs and will
-                 get the values for each batch. e.g.: for dashboard elements this parameter is set to dashboard_id,
-                 which will then receive a batch of 100 ids.
-        """
-        # Outputs a list with a csv string with ids, with the lentgh of the batch size.
-        # example: ["1,2,3", "4,5,6"] if the batch_size = 3
-        batched_ids = [
-            ",".join(ids[i : i + batch_size])
-            for i in range(0, len(ids) + 1, batch_size)
-        ]
-        with ThreadPoolExecutor(max_workers=num_threads) as executor:
-            files_to_put = executor.map(
-                lambda x: self.extract_batch(batch_elements=x, batch_field=batch_field),
-                batched_ids,
-            )
-
-        # because we always load all data for Looker API, drop the table now and re-create it on the first batch.
-        execute_query(f"drop table if exists {self.full_table_name};")
-        if not files_to_put:
-            raise UserWarning("No data extracted!")
-        # TODO: Re-write
-        for file in files_to_put:
-            self.load(file_to_put=file, drop_first=False)
 
 
 def get_dashboards():
@@ -319,18 +283,29 @@ def get_dashboards():
     return ids
 
 
-def get_dashboard_elements(ids: list[str]):
-    BATCH_SIZE = 100
-    THREADS = 8
-    TIMEOUT = 600
-    func_kwargs = {
-        "transport_options": {"timeout": TIMEOUT},
-        "dashboard_id": "",
-    }
-    LookerDataGetter(
-        full_table_name=f"{DB_PREFIX}RAW.api.looker_dashboard_elements",
+def get_dashboard_elements(ids: list[str], batch_size: int = 100):
+
+    batched_ids = [
+        ",".join(ids[i : i + batch_size]) for i in range(0, len(ids) + 1, batch_size)
+    ]
+
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        files_to_put = executor.map(
+            lambda x: LookerDataGetter(
+                full_table_name="dev_raw.api.looker_dashboard_elements",
+                func="search_dashboard_elements",
+                func_kwargs={
+                    "transport_options": {"timeout": 600},
+                    "dashboard_id": x,
+                },
+            ).extract(),
+            batched_ids,
+        )
+    # TODO: Decouple getting data from the Load part (use Snowflake Data Loader.)
+    loader = LookerDataGetter(
+        full_table_name="dev_raw.api.looker_dashboard_elements",
         func="search_dashboard_elements",
-        func_kwargs=func_kwargs,
-    ).execute_etl_batches(
-        ids, batch_field="dashboard_id", batch_size=BATCH_SIZE, num_threads=THREADS
     )
+    for file in files_to_put:
+        if file:
+            loader.load(file, drop_first=False)
