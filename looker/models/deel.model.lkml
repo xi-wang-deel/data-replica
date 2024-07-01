@@ -949,9 +949,10 @@ explore: fact_pro_rata_payments {}
 explore: fact_hofy_equipments {
   case_sensitive: no
   label: "Hofy Equipment"
-  view_label: "Hofy Equipment"
+  view_label: "» Hofy Equipment"
+
   join: fact_contracts {
-    view_label: "Contracts"
+    view_label: "Hofy Contracts"
     type: inner
     relationship: many_to_one
     sql_on: ${fact_hofy_equipments.contract_id}=${fact_contracts.contract_id} ;;
@@ -977,10 +978,39 @@ explore: fact_hofy_equipments {
     relationship: one_to_many
     sql_on:  ${deel_service_reports.hofy_equipment_id}=${fact_hofy_equipments.hofy_equipment_id};;
   }
+
+  join: hris_profiles {
+    view_label: "Deel HR HRIS Profiles"
+    from:  deel_hr_hris_profiles
+    type:  left_outer
+    relationship: one_to_one
+    fields: [
+      is_hris_profile_active
+    ]
+    sql_on: ${fact_contracts.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
+  }
+
+  join: other_hris_profile_contracts {
+    from: fact_contracts
+    view_label: "Other HRIS profile contracts"
+    type: left_outer
+    relationship: one_to_many
+    fields: [
+      contract_id,
+      contract_oid,
+      contract_type_group,
+      status
+    ]
+    sql_on: ${hris_profiles.hris_profile_id} = ${other_hris_profile_contracts.hris_profile_id};;
+  }
 }
 
 explore: travel_insurances {
+  view_label: "» Travel Insurance Info"
+
   join: fact_contracts {
+    from: fact_contracts
+    view_label: "Travel insurance contracts"
     type: inner
     relationship: one_to_one
     sql_on: ${fact_contracts.contract_id} = ${travel_insurances.contract_id};;
@@ -992,11 +1022,40 @@ explore: travel_insurances {
     relationship: many_to_one
     sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
   }
+
+  join: hris_profiles {
+    view_label: "Deel HR HRIS Profiles"
+    from:  deel_hr_hris_profiles
+    type:  left_outer
+    relationship: one_to_one
+    fields: [
+      is_hris_profile_active
+    ]
+    sql_on: ${travel_insurances.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
+  }
+
+  join: other_hris_profile_contracts {
+    from: fact_contracts
+    view_label: "Other HRIS profile contracts"
+    type: left_outer
+    relationship: one_to_many
+    fields: [
+      contract_id,
+      contract_oid,
+      contract_type_group,
+      status
+    ]
+    sql_on: ${hris_profiles.hris_profile_id} = ${other_hris_profile_contracts.hris_profile_id};;
+  }
+
 }
 
 
 explore: fact_wework_accesses {
+  view_label: "» Wework Access"
+
   join: fact_contracts {
+    view_label: "Wework access contracts"
     type: inner
     relationship: one_to_one
     sql_on: ${fact_contracts.contract_id} = ${fact_wework_accesses.contract_id};;
@@ -1007,6 +1066,31 @@ explore: fact_wework_accesses {
     type: inner
     relationship: many_to_one
     sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
+  }
+
+  join: hris_profiles {
+    view_label: "Deel HR HRIS Profiles"
+    from:  deel_hr_hris_profiles
+    type:  left_outer
+    relationship: one_to_one
+    fields: [
+      is_hris_profile_active
+    ]
+    sql_on: ${fact_contracts.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
+  }
+
+  join: other_hris_profile_contracts {
+    from: fact_contracts
+    view_label: "Other HRIS profile contracts"
+    type: left_outer
+    relationship: one_to_many
+    fields: [
+      contract_id,
+      contract_oid,
+      contract_type_group,
+      status
+    ]
+    sql_on: ${hris_profiles.hris_profile_id} = ${other_hris_profile_contracts.hris_profile_id};;
   }
 }
 
