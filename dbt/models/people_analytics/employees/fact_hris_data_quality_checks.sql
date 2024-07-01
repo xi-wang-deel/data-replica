@@ -60,6 +60,8 @@ with acquired_org_check as (
     select
         hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
+        hris.preferred_name,
+        hris.is_contract_active_now,
         hris.contract_type_main,
         'acquired_org_check' as data_check_name,
         ssot.acquired_org::varchar as ssot_value,
@@ -69,8 +71,8 @@ with acquired_org_check as (
         (ssot_value is null) as ssot_is_null,
         (hris_value is null) as hris_is_null,
         least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
-    from
-        people_analytics.dbt_employees.dim_deel_employees_hris as hris
+    from 
+        {{ ref('dim_deel_employees_hris') }} as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
     where
         trim(ssot.acquired_org::varchar) != trim(hris.acquired_org::varchar)
@@ -91,6 +93,8 @@ address_line_1_2_check as (
     select
         hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
+        hris.preferred_name,
+        hris.is_contract_active_now,
         hris.contract_type_main,
         'address_line_1_2_check' as data_check_name,
         ssot.address_line_1_2::varchar as ssot_value,
@@ -101,7 +105,7 @@ address_line_1_2_check as (
         (hris_value is null) as hris_is_null,
         least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
-        people_analytics.dbt_employees.dim_deel_employees_hris as hris
+        {{ ref('dim_deel_employees_hris') }} as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
     where
         ssot.address_line_1_2::varchar != hris.street::varchar
@@ -123,6 +127,8 @@ ats_req__check as (
     select
         hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
+        hris.preferred_name,
+        hris.is_contract_active_now,
         hris.contract_type_main,
         'ats_req__check' as data_check_name,
         ssot.ats_req_::varchar as ssot_value,
@@ -133,7 +139,7 @@ ats_req__check as (
         (hris_value is null) as hris_is_null,
         least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
-        people_analytics.dbt_employees.dim_deel_employees_hris as hris
+        {{ ref('dim_deel_employees_hris') }} as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
     where
         ssot.ats_req_::varchar != hris.ats_req_number::varchar
@@ -154,6 +160,8 @@ base_comp_check as (
     select
         hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
+        hris.preferred_name,
+        hris.is_contract_active_now,
         hris.contract_type_main,
         'base_comp_check' as data_check_name,
         ssot.base_comp::varchar as ssot_value,
@@ -164,7 +172,7 @@ base_comp_check as (
         (hris_value is null) as hris_is_null,
         least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
-        people_analytics.dbt_employees.dim_deel_employees_hris as hris
+        {{ ref('dim_deel_employees_hris') }} as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
     where
         abs((
@@ -187,6 +195,8 @@ country_check as (
     select
         hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
+        hris.preferred_name,
+        hris.is_contract_active_now,
         hris.contract_type_main,
         'country_check' as data_check_name,
         ssot.ssot_column::varchar as ssot_value,
@@ -197,7 +207,7 @@ country_check as (
         (hris_value is null) as hris_is_null,
         least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
-        people_analytics.dbt_employees.dim_deel_employees_hris as hris
+        {{ ref('dim_deel_employees_hris') }} as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
     where
         trim(ssot.ssot_column::varchar) != trim(hris.country::varchar)
@@ -219,6 +229,8 @@ country_code_check as (
     select
         hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
+        hris.preferred_name,
+        hris.is_contract_active_now,
         hris.contract_type_main,
         'country_code_check' as data_check_name,
         ssot.ssot_column::varchar as ssot_value,
@@ -229,7 +241,7 @@ country_code_check as (
         (hris_value is null) as hris_is_null,
         least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
-        people_analytics.dbt_employees.dim_deel_employees_hris as hris
+        {{ ref('dim_deel_employees_hris') }} as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
     where
         trim(ssot.ssot_column::varchar) != trim(hris.contract_country::varchar)
@@ -251,6 +263,8 @@ currency_code_check as (
     select
         hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
+        hris.preferred_name,
+        hris.is_contract_active_now,
         hris.contract_type_main,
         'currency_code_check' as data_check_name,
         ssot.ssot_column::varchar as ssot_value,
@@ -261,7 +275,7 @@ currency_code_check as (
         (hris_value is null) as hris_is_null,
         least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
-        people_analytics.dbt_employees.dim_deel_employees_hris as hris
+        {{ ref('dim_deel_employees_hris') }} as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
     where
         trim(ssot.ssot_column::varchar) != trim(hris.currency::varchar)
@@ -283,6 +297,8 @@ title_check as (
     select
         hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
+        hris.preferred_name,
+        hris.is_contract_active_now,
         hris.contract_type_main,
         'title_check' as data_check_name,
         ssot.ssot_column::varchar as ssot_value,
@@ -293,7 +309,7 @@ title_check as (
         (hris_value is null) as hris_is_null,
         least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
-        people_analytics.dbt_employees.dim_deel_employees_hris as hris
+        {{ ref('dim_deel_employees_hris') }} as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
     where
         trim(ssot.ssot_column::varchar) != trim(hris.job_title::varchar)
@@ -315,6 +331,8 @@ date_of_birth_check as (
     select
         hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
+        hris.preferred_name,
+        hris.is_contract_active_now,
         hris.contract_type_main,
         'date_of_birth_check' as data_check_name,
         ssot.ssot_column::varchar as ssot_value,
@@ -325,7 +343,7 @@ date_of_birth_check as (
         (hris_value is null) as hris_is_null,
         least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
-        people_analytics.dbt_employees.dim_deel_employees_hris as hris
+        {{ ref('dim_deel_employees_hris') }} as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
     where
         to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD') != trim(hris.date_of_birth::varchar)
@@ -350,6 +368,8 @@ start_date_check as (
     select
         hris.worker_id::varchar as hris_profile_id,
         hris.contract_oid,
+        hris.preferred_name,
+        hris.is_contract_active_now,
         hris.contract_type_main,
         'start_date_check' as data_check_name,
         ssot.start_date_ssot::varchar as ssot_value,
@@ -360,7 +380,7 @@ start_date_check as (
         (hris_value is null) as hris_is_null,
         least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from
-        people_analytics.dbt_employees.dim_deel_employees_hris as hris
+        {{ ref('dim_deel_employees_hris') }} as hris
         left join ssot on trim(hris.work_email) = trim(ssot.work_email)
     where
         ssot_value != hris_value

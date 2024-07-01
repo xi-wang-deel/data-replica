@@ -59,7 +59,8 @@ explore: fact_employee_contracts_monthly {
 }
 
 explore: fact_hris_data_quality_checks {
-  label: "Data Audit SSOT x HRIS "
+  label: "Data Audit SSOT x HRIS"
+  view_label: "Data Audit"
   description: "This explore contains the data check across the SSOT Google Spreadsheet and Deel HRIS system."
 
 }

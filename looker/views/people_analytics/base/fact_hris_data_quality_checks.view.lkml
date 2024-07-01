@@ -38,6 +38,7 @@ view: fact_hris_data_quality_checks {
 
   dimension: unique_key {
     type: string
+    hidden: yes
     sql: ${TABLE}.unique_key ;;
     description: "Surrogate key of hris_profile_id, contract_oid and data_check_name fields."
   }
@@ -52,6 +53,18 @@ view: fact_hris_data_quality_checks {
     type: string
     sql: ${TABLE}.contract_oid ;;
     description: "The contract oid."
+  }
+
+  dimension: preferred_name {
+    type: string
+    sql: ${TABLE}.preferred_name ;;
+    description: "Employee preferred name."
+  }
+
+  dimension: is_contract_active_now {
+    type: yesno
+    sql: ${TABLE}.is_contract_active_now ;;
+    description: "Boolean showing whether the contract is currently active or not"
   }
 
   dimension: contract_type_main {
