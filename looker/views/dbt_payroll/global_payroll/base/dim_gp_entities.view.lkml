@@ -219,7 +219,7 @@ view: dim_gp_entities {
     sql: ${time_since_first_payroll_cycle_days}/30 ;;
   }
 
-  dimension: count_gp_employees_in_last_approved_regular_cycle {
+  dimension: gp_employees_in_last_approved_regular_cycle {
     group_label: "Entity Information"
     description: "Number of G2N emplyees in the last approved regular cycle"
     type: number
