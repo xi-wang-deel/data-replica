@@ -127,6 +127,14 @@ models:
         description: |
           {{ doc("int_simplesat_hrx_nps_surveys__user_category_based_on_support_tickets_count_to_date") }}
 
+      - name: survey_cohort
+        description: |
+          {{ doc("int_simplesat_hrx_nps_surveys__survey_cohort") }}
+
+      - name: cohort_category
+        description: |
+          {{ doc("int_simplesat_hrx_nps_surveys__cohort_category") }}
+
       - name: survey_profile_type
         description: |
           {{ doc("simplesat_hrx_nps_surveys__survey_profile_type") }}

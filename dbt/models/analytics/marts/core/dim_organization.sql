@@ -4,7 +4,6 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
-    snowflake_warehouse = 'TRANSFORMING_S',
     tags = ['postgres_rds_dimensions', 'hourly', 'transform'],
 ) }}
 
@@ -73,7 +72,7 @@ contracts_input as (
         fact_contracts.organization_id,
         count_if(fact_contracts.contract_type = 'eor' and fact_contracts.status in ('in_progress', 'processing_payment'))
             as eor_contracts_count,
-        count_if(fact_contracts.contract_type = 'eor' and fact_eor_contracts.was_healthcare_ever_offered = true)
+        count_if(fact_contracts.contract_type = 'eor' and fact_eor_contracts.is_healthcare_benefit_offered = true)
             as eor_contracts_healthcare_offered_count,
         count_if(
             fact_contracts.contract_type not in ('eor', 'employee')
@@ -86,7 +85,7 @@ contracts_input as (
         count(*) as total_contracts_ever
     from
         {{ ref('int_contracts') }} as fact_contracts
-        left join {{ ref('fact_eor_contracts') }} as fact_eor_contracts
+        left join {{ ref('dim_eor_contracts') }} as fact_eor_contracts
             on fact_contracts.contract_id = fact_eor_contracts.contract_id
     where
         fact_contracts.organization_id is not null
@@ -118,7 +117,7 @@ active_contract_stats as (
         {{ ref('int_all_contracts_activity') }} as aca
         inner join {{ ref('int_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
-        left join {{ ref('fact_eor_contracts') }} as fec
+        left join {{ ref('dim_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
         left join {{ ref('int_deel_time_tracking') }} as tt
             on aca.contract_oid = tt.contract_oid
@@ -156,8 +155,8 @@ count_country_eor_by_org as (
 organization_onboarding as (
     select
         organization_id,
-        onboarding_completed_datetime as onboarding_check_list_completed_at
-    from {{ ref('fact_signup_and_onboarding_organizations') }}
+        onboarding_completed_at::timestamp_ntz as onboarding_check_list_completed_at
+    from {{ ref('dim_signup_and_onboarding_organizations') }}
 ),
 
 --------- Integration CTEs ---------------
@@ -235,6 +234,7 @@ final as (
         base_organization.creator_profile_id,
         base_organization.owner_id,
         base_organization.csm_id,
+        base_organization.sdr_owner_id,
         base_organization.sf_onboarding_manager_id, -- OBM field CS
         base_organization.sf_main_poc_id,
         base_organization.organization_payment_terms_id,
@@ -261,9 +261,14 @@ final as (
         base_organization.industry as industry,
         base_organization.account_owner,
         base_organization.account_owner_email,
+        base_organization.account_owner_region,
+        base_organization.account_owner_sub_region,
+        base_organization.account_owner_segment,
         base_organization.sf_onboarding_manager_name,
         base_organization.csm,
         base_organization.csm_email,
+        base_organization.sdr_owner,
+        base_organization.sdr_owner_email,
         base_organization.alliance_account_name,
         base_organization.alliance_manager,
         base_organization.financial_poc_full_name,

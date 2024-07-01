@@ -23,7 +23,7 @@ view: fact_gp_offcycle_payroll_requests {
 
   dimension: payroll_event_status {
     type: string
-    sql: ${TABLE}."PAYROLL_EVENT_STATUS" ;;
+    sql: ${TABLE}."CYCLE_ACTION_STATE" ;;
   }
 
   dimension_group: cycle_end {
@@ -135,7 +135,7 @@ view: fact_gp_offcycle_payroll_requests {
 
   dimension: payroll_event_state {
     type: string
-    sql: ${TABLE}."PAYROLL_EVENT_STATE" ;;
+    sql: ${TABLE}."CYCLE_STATE" ;;
   }
   dimension: payroll_legal_entity_id {
     type: number

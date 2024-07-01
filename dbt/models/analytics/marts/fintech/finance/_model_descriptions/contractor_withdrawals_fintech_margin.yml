@@ -137,10 +137,6 @@ models:
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__deel_cards_new_revenue_usd") }}
 
-      - name: deel_cards_interchange_fee_usd
-        description: |
-          {{ doc("contractor_withdrawals_fintech_margin__deel_cards_interchange_fee_usd") }}
-
       - name: deel_card_delivery_revenue_usd
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__deel_card_delivery_revenue_usd") }}

@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: int_jira_deel__agent_issues_daily_activity
+    description:  |
+        
+        Intermediate model on a issue x agent x day granularity. 
+        This model records the state of a issue on a daily basis, as well as the actions of each agent on the issue.
+        There is one row per issue per day per agent that actions on the issue on that day.
+        This model will be used downstream in the ticket daily activity and agent daily activity.
+
+    columns:
+      - name: agent_user_id
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__agent_user_id") }}
+
+      - name: eod_assigned_agent_id
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__eod_assigned_agent_id") }}
+
+      - name: issue_id
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__issue_id") }}
+
+      - name: agent_day_key
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__agent_day_key") }}
+
+      - name: d_day_number
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__d_day_number") }}
+
+      - name: days_since_created
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__days_since_created") }}
+
+      - name: eod_assigned_agent_name
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__eod_assigned_agent_name") }}
+
+      - name: eod_assigned_team_name
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__eod_assigned_team_name") }}
+
+      - name: eod_ops_sd_subcategory
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__eod_ops_sd_subcategory") }}
+
+      - name: eod_status
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__eod_status") }}
+
+      - name: eod_status_category
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__eod_status_category") }}
+
+      - name: first_reply_breach_count_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__first_reply_breach_count_by_agent") }}
+
+      - name: internal_comment_count_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__internal_comment_count_by_agent") }}
+
+      - name: is_first_escalated_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__is_first_escalated_by_agent") }}
+
+      - name: is_issue_created
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__is_issue_created") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: issue_day_key
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__issue_day_key") }}
+
+      - name: processing_time_breach_count_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__processing_time_breach_count_by_agent") }}
+
+      - name: public_comment_count_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__public_comment_count_by_agent") }}
+
+      - name: reply_breach_count_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__reply_breach_count_by_agent") }}
+
+      - name: resolution_time_breach_count_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__resolution_time_breach_count_by_agent") }}
+
+      - name: times_resolved_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__times_resolved_by_agent") }}
+
+      - name: was_finally_resolved_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__was_finally_resolved_by_agent") }}
+
+      - name: was_first_resolved_by_agent
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__was_first_resolved_by_agent") }}
+
+      - name: was_marked_as_resolved
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__was_marked_as_resolved") }}
+
+      - name: d_date
+        description: |
+          {{ doc("int_jira_deel__agent_issues_daily_activity__d_date") }}

@@ -5,13 +5,94 @@ models:
     description: |
       Data Owner: Joao Ducatti, Payroll Data
       Slack Channel ID: C05BGTUMZ9Q
-      DEV Owner: Core Payroll
+      DEV Owner: -
 
-      This model is for surfacing the Gross to Net Payroll Report Items in the Analytics database.
+      This model is for surfacing the Gross to Net Payroll Report Items in the Analytics database
 
     columns:
       - name: g2n_report_item_id
-        description: "Unique key for each row"
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__g2n_report_item_id") }}
         tests:
-          - unique
           - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__contract_oid") }}
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__g2n_report_id") }}
+
+      - name: base_salary
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__base_salary") }}
+
+      - name: employee_bonuses_and_allowances
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__employee_bonuses_and_allowances") }}
+
+      - name: employee_deductions_and_taxes
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__employee_deductions_and_taxes") }}
+
+      - name: employee_income_tax
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__employee_income_tax") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__employee_name") }}
+
+      - name: employer_contribution
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__employer_contribution") }}
+
+      - name: employer_total_liabilities
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__employer_total_liabilities") }}
+
+      - name: eor_ops_severance_payout
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__eor_ops_severance_payout") }}
+
+      - name: eor_ops_vacation_accrual_payout
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__eor_ops_vacation_accrual_payout") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__funding_amount") }}
+
+      - name: gross_pay
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__gross_pay") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__net_pay") }}
+
+      - name: not_paid_through_deel
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__not_paid_through_deel") }}
+
+      - name: paid_through_deel
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__paid_through_deel") }}
+
+      - name: total_severance_pay
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__total_severance_pay") }}
+
+      - name: created_at
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__updated_at") }}

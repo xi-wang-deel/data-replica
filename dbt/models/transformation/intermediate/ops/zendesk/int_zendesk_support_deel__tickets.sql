@@ -172,7 +172,7 @@ first_proactive_call_assignee as ( --CTE to retrieve the assignee name and ID at
         left join zd_tickets_field_history as proactive_call_assignee
             on
                 proactive_call.ticket_id = proactive_call_assignee.ticket_id
-                and proactive_call.is_tagged_cx_escalated_to_external_teams_min_at >= proactive_call_assignee.field_updated_at
+                and proactive_call.is_tagged_proactive_call_incident_min_at >= proactive_call_assignee.field_updated_at
     where
         proactive_call_assignee.field_name = 'assignee_id'
         and proactive_call.is_tagged_proactive_call_incident = true
@@ -180,6 +180,13 @@ first_proactive_call_assignee as ( --CTE to retrieve the assignee name and ID at
     -- without this clause, we'd have multiple rows where the assignee changes before this point
     qualify
         row_number() over (partition by proactive_call.ticket_id order by proactive_call_assignee.field_updated_at desc) = 1
+),
+
+paygroup_admin_tags as ( --CTE to get organizations tagged as paygroup in Admin
+    select cast(organization_id as varchar) as organization_id
+    from {{ ref('product_admin_tags') }}
+    where
+        tag_name in ('paygroup', 'pay group customer')
 ),
 
 final as (
@@ -589,6 +596,7 @@ final as (
         tg.is_tagged__1_zd_incident_reviewed_at_min_at as tag_l1_incident_reviewed_at,
         tg.csat_score_min_at as tag_agent_csat_at,
         tg.is_tagged_proactive_call_incident_min_at as tag_proactive_call_incident_at,
+        iff(admin_tags.organization_id is not null, true, false) as is_paygroup_tag_in_admin,
 
         gp.first_group_ever,
         gp.second_group_ever,
@@ -624,6 +632,8 @@ final as (
             on t.ticket_id = escalated_assignee.ticket_id
         left join first_proactive_call_assignee as proactive_call_assignee
             on t.ticket_id = proactive_call_assignee.ticket_id
+        left join paygroup_admin_tags as admin_tags
+            on tg.ticket_linked_organization_id = admin_tags.organization_id
 )
 
 select *

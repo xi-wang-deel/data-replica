@@ -15,6 +15,9 @@ include: "../views/dbt_deel_adjustments/base/*.view.lkml"
 include: "../views/dbt_deel_adjustments/refined/*.view.lkml"
 include: "../views/dbt_invoices/base/*.view.lkml"
 include: "../views/dbt_invoices/refined/*.view.lkml"
+include: "../views/dbt_credit_control/base/*.view.lkml"
+include: "../views/dbt_credit_control/refined/*.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -290,5 +293,32 @@ explore: fact_invoice_summary_reports {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_invoice_summary_reports.organization_id} = ${dim_organization.id} ;;
+  }
+}
+
+explore: fact_credit_control {
+  from: fact_credit_control
+  label: "Credit Control"
+  view_label: "» Overdue Invoices"
+  join: dim_organization {
+    from: dim_organization
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_credit_control.organization_id} = ${dim_organization.id} ;;
+  }
+  join: fact_invoices {
+    from: fact_invoices
+    view_label: "All Invoices"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${fact_credit_control.invoice_id} = ${fact_invoices.invoice_id} ;;
+  }
+  join: team {
+    from: dim_team
+    view_label: "Team"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
   }
 }

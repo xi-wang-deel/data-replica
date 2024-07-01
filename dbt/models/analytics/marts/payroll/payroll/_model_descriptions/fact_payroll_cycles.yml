@@ -382,3 +382,39 @@ models:
       - name: payroll_payment_method
         description: |
           {{ doc("fact_payroll_cycles__payroll_payment_method") }}
+
+      - name: prm_list
+        description: |
+          {{ doc("fact_payroll_cycles__prm_list") }}
+
+      - name: prm_backup_list
+        description: |
+          {{ doc("fact_payroll_cycles__prm_backup_list") }}
+
+      - name: count_total_tickets
+        description: |
+          {{ doc("fact_payroll_cycles__count_total_tickets") }}
+
+      - name: count_payslip_tickets
+        description: |
+          {{ doc("fact_payroll_cycles__count_payslip_tickets") }}
+
+      - name: count_payroll_calcs_tickets
+        description: |
+          {{ doc("fact_payroll_cycles__count_payroll_calcs_tickets") }}
+
+      - name: count_payroll_invoices_tickets
+        description: |
+          {{ doc("fact_payroll_cycles__count_payroll_invoices_tickets") }}
+
+      - name: count_payroll_adjustments_tickets
+        description: |
+          {{ doc("fact_payroll_cycles__count_payroll_adjustments_tickets") }}
+
+      - name: count_payroll_payouts_tickets
+        description: |
+          {{ doc("fact_payroll_cycles__count_payroll_payouts_tickets") }}          
+
+      - name: payroll_legal_entity_country_code
+        description: |
+          {{ doc("fact_payroll_cycles__payroll_legal_entity_country_code") }}

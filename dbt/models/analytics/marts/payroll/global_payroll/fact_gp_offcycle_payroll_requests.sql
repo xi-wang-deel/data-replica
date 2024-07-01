@@ -50,9 +50,9 @@ final as (
         -- Strings
         payroll_events.payroll_cycle_reference,
         payroll_events.employee_status,
-        payroll_events.payroll_event_state,
+        payroll_events.cycle_state,
         payment_request.status as payment_request_status,
-        payroll_events.payroll_event_status,
+        payroll_events.cycle_action_state,
 
         -- Numerics
         --anytime_payroll_fees.anytime_payroll_fee_usd,
@@ -78,7 +78,7 @@ final as (
         ) as hours_open_total,
 
         -- Booleans
-        payroll_events.payroll_event_state = 'CLOSED' as is_payroll_cycle_closed,
+        payroll_events.cycle_state = 'CLOSED' as is_payroll_cycle_closed,
         payment_request.request_completed_at is not null as is_payment_completed,
         payroll_events.is_created_by_admin,
 
@@ -91,12 +91,11 @@ final as (
         pes.report_submitted_at,
         pes.published_at,
         pes.approved_at,
+        pes.payment_request_issued_at,
         payment_request.request_created_at as payment_created_at,
         payment_request.request_completed_at as payment_completed_at
 
     from payroll_events
-    --     left join anytime_payroll_fees
-        --         on anytime_payroll_fees.invoice_id = offcycle_payments.invoice_id
         left join payroll_event_steps as pes
             on payroll_events.payroll_event_id = pes.payroll_event_id
         left join payment_request

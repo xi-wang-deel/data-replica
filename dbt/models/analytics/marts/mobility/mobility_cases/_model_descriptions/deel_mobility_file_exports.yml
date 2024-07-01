@@ -1,0 +1,52 @@
+version: 2
+
+models:
+
+  - name: deel_mobility_file_exports
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Matheus Cardoso, Mobility Team
+        
+        Table containing all exports of pdf files for mobility cases
+
+    columns:
+      - name: file_export_id
+        description: |
+          {{ doc("deel_mobility_file_exports__file_export_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: document_id
+        description: |
+          {{ doc("deel_mobility_file_exports__document_id") }}
+
+      - name: external_pdf_template_id
+        description: |
+          {{ doc("deel_mobility_file_exports__external_pdf_template_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_file_exports__process_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_mobility_file_exports__name") }}
+
+      - name: submission_ids
+        description: |
+          {{ doc("deel_mobility_file_exports__submission_ids") }}
+
+      - name: template_type
+        description: |
+          {{ doc("deel_mobility_file_exports__template_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_file_exports__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_file_exports__updated_at") }}
+

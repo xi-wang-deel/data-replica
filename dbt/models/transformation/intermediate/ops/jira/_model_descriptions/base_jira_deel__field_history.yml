@@ -58,3 +58,27 @@ models:
       - name: build_source
         description: |
           {{ doc("base_jira_deel_field_history__build_source") }}
+
+      - name: issue_status
+        description: |
+          {{ doc("base_jira_deel__field_history__issue_status") }}
+
+      - name: issue_status_category
+        description: |
+          {{ doc("base_jira_deel__field_history__issue_status_category") }}
+
+      - name: issue_type
+        description: |
+          {{ doc("base_jira_deel__field_history__issue_type") }}
+
+      - name: is_last_activity_of_day
+        description: |
+          {{ doc("base_jira_deel__field_history__is_last_activity_of_day") }}
+
+      - name: assigned_team_name
+        description: |
+          {{ doc("base_jira_deel__field_history__assigned_team_name") }}
+
+      - name: assigned_user_name
+        description: |
+          {{ doc("base_jira_deel__field_history__assigned_user_name") }}

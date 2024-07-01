@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_deel_onboarding__default_steps
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains the default steps for the onboarding process of organizations
+
+    columns:
+      - name: default_step_id
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__default_step_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: action_id
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__action_id") }}
+
+      - name: default_checklist_id
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__default_checklist_id") }}
+
+      - name: view_action_id
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__view_action_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__description") }}
+
+      - name: icon
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__icon") }}
+
+      - name: image
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__image") }}
+
+      - name: is_dismissible
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__is_dismissible") }}
+
+      - name: no_permission_alternative_description
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__no_permission_alternative_description") }}
+
+      - name: order_num
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__order_num") }}
+
+      - name: slug
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__slug") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__title") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_onboarding__default_steps___fivetran_synced") }}

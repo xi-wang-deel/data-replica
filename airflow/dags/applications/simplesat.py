@@ -6,6 +6,7 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.operators.simplesat import SimplesatApiOperator
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 default_args = {
@@ -51,7 +52,7 @@ where exists  (select concat(question_id,ticket_external_id)
 
 dag = DAG(
     dag_id="read_simplesat_api",
-    schedule_interval="0 */4 * * *",
+    schedule_interval="0 */4 * * *" if is_prod() else None,
     tags=["simplesat", "api", "dbt"],
     default_args=default_args,
     description="Fetch simplesat data and create data models",
@@ -66,7 +67,9 @@ dbt_build = BashOperator(
     on_failure_callback=slack.send_dbt_failure_alert,
 )
 
-api_task = SimplesatApiOperator(task_id="fetch_endpoints", dataset="simplesat_api_data", dag=dag)
+api_task = SimplesatApiOperator(
+    task_id="fetch_endpoints", dataset="simplesat_api_data", dag=dag
+)
 
 load = SnowflakeOperator(
     task_id="stage_data",

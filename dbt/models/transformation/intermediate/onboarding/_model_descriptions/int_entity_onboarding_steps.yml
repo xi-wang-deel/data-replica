@@ -1,0 +1,48 @@
+version: 2
+
+models:
+
+  - name: int_entity_onboarding_steps
+    description:  |
+        Data Owner: First Last, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table description 
+
+    columns:
+      - name: entity_id
+        description: |
+          {{ doc("int_entity_onboarding_steps__entity_id") }}
+
+      - name: onboarding_step_id
+        description: |
+          {{ doc("int_entity_onboarding_steps__onboarding_step_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_entity_onboarding_steps__organization_id") }}
+
+      - name: checklist_type
+        description: |
+          {{ doc("int_entity_onboarding_steps__checklist_type") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("int_entity_onboarding_steps__cs_customer_tier") }}
+
+      - name: current_step
+        description: |
+          {{ doc("int_entity_onboarding_steps__current_step") }}
+
+      - name: current_step_completed_at
+        description: |
+          {{ doc("int_entity_onboarding_steps__current_step_completed_at") }}
+
+      - name: entity_created_at
+        description: |
+          {{ doc("int_entity_onboarding_steps__entity_created_at") }}
+
+      - name: organization_created_at
+        description: |
+          {{ doc("int_entity_onboarding_steps__organization_created_at") }}

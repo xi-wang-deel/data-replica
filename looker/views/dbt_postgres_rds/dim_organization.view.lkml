@@ -76,6 +76,13 @@ view: dim_organization {
     sql: ${TABLE}."CSM_ID" ;;
   }
 
+  dimension: sdr_owner_id {
+    group_label: "1) Organization Dimensions"
+    type: string
+    hidden:  yes
+    sql: ${TABLE}."SDR_OWNER_ID" ;;
+  }
+
   dimension: organization_payment_terms_id {
     group_label: "1) Organization Dimensions"
     type: number
@@ -119,6 +126,30 @@ view: dim_organization {
     type: string
     #hidden:  yes
     sql: ${TABLE}."ACCOUNT_OWNER_EMAIL" ;;
+  }
+
+  dimension: account_owner_region {
+    group_label: "1) Organization Dimensions"
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}.account_owner_region ;;
+    description: "The region (region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
+  }
+
+  dimension: account_owner_sub_region {
+    group_label: "1) Organization Dimensions"
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}.account_owner_sub_region ;;
+    description: "The sub_region (sub_region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
+  }
+
+  dimension: account_owner_segment {
+    group_label: "1) Organization Dimensions"
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}.account_owner_segment ;;
+    description: "The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
   dimension: company_name {
@@ -231,6 +262,12 @@ view: dim_organization {
     sql: ${TABLE}."CSM" ;;
   }
 
+  dimension: sdr_owner {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."SDR_OWNER" ;;
+  }
+
   dimension: credit_control_email {
     group_label: "1) Organization Dimensions"
     type: string
@@ -301,6 +338,12 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."CSM_EMAIL" ;;
+  }
+
+  dimension: sdr_owner_email {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."SDR_OWNER_EMAIL" ;;
   }
 
   dimension: account_name {

@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fact_looker_dashboards
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+
+      Model Description: This model stores Looker active dashsboards details. 
+
+    columns:
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__dashboard_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: folder_id
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_id") }}
+
+      - name: folder_category
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_category") }}
+
+      - name: folder_creator_email
+        description: "Name of Folder Creator"
+
+      - name: folder_name
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_name") }}
+
+      - name: dashboard_title
+        description: |
+          {{ doc("stg_looker_deel__dashboards__title") }}
+
+      - name: dashboard_description
+        description: |
+          {{ doc("stg_looker_deel__dashboards__description") }}
+
+      - name: item_favorite_count
+        description: |
+          {{ doc("stg_looker_deel__board_items__item_favorite_count") }}
+
+      - name: item_view_count
+        description: |
+          {{ doc("stg_looker_deel__board_items__item_view_count") }}
+
+      - name: was_used_in_the_last_90_days
+        description: 'Boolean flagging if element was used in the last 90 days'
+
+      - name: last_dashboard_query_ran_at
+        description: 'Timestamp of when the last dashboard query was executed'
+
+      - name: days_since_last_dashboard_query_ran
+        description: 'Time elapsed since the last dashboard query was run'

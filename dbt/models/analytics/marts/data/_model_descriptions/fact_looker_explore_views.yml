@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fact_looker_explore_views
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+
+      Model Description: This model stores the mapping between active explores & the views its using. 
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__looker_history_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: model_name
+        description: |
+          {{ doc("stg_looker_deel__model_explores__model_name") }}
+
+      - name: explore_name
+        description: |
+          {{ doc("stg_looker_deel__model_explores__explore_name") }}
+
+      - name: view_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__view_name") }}
+
+      - name: view_original_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__original_view") }}
+
+      - name: view_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__view_label") }}
+
+      - name: view_category
+        description: |
+          {{ doc("int_looker_model_explores_views_fields__view_category") }}
+
+      - name: relationship
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__relationship") }}
+
+      - name: sql_on
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__sql_on") }}
+
+      - name: join_type
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__join_type") }}
+
+      - name: filtered_fields
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__filtered_fields") }}

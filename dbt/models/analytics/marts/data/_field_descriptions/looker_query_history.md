@@ -5,6 +5,10 @@
 ID of Looker Dashboard through which the query was run
 {% enddocs %}
 
+{% docs looker_query_history__looker_dashboard_url %}
+URL of Looker Dashboard through which the query was run
+{% enddocs %}
+
 {% docs looker_query_history__looker_history_id %}
 Unique ID of Looker History
 {% enddocs %}

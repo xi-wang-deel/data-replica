@@ -84,7 +84,7 @@ final as (
         sr.data['requestContext']['teams'] as team_ids,
         {{ dbt_utils.generate_surrogate_key(['sr.file_name', 'sr.organization_id']) }} as primary_key,
         {{ dbt_utils.generate_surrogate_key(['row_limit', 'team_ids', 'report_timezone', 'sr.organization_id',
-        'input_due_date_range_from_at || input_due_date_range_to_at',
+        'input_due_date_range_from_at || input_due_date_range_to_at', 'input_contract_ids',
         'input_invoice_statuses', 'input_issued_date_range_from_at || input_issued_date_range_to_at',
         'input_paid_date_range_from_at || input_paid_date_range_to_at', 'input_processed_date_range_from_at || input_processed_date_range_to_at',
         'input_contract_oids', 'num_results', 'date_trunc(hour, to_timestamp_ntz(pv.created_at))']) }}

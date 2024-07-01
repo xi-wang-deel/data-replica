@@ -65,7 +65,7 @@
     {% endif %}
 
 
-with issue_field_history as ( -- noqa: PRS
+with issue_field_history as ( -- noqa: PRS-
     select
         ifh.*,
         iff(

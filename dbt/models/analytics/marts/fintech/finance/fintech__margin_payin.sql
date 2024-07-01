@@ -265,6 +265,7 @@ reconciliation_invoices_agg as (
     select
         invoice_id,
         count(distinct reconciliation_id) as total_reconciliations,
+        count(distinct financial_transaction_id) as total_financial_transactions,
         count(distinct reconciliation_id) > 1 as has_invoice_more_than_1_reconciliation,
         count(distinct deel_platform_type) as count_deel_platform_type,
         array_agg(reconciliation_id) within group (order by direction asc, reconciled_at desc)[0]::string as reconciliation_id,
@@ -304,6 +305,7 @@ tms_base_table as (
         tmt.net_tms_cashin * transaction_ratio as net_tms_cashin,
         tmt.net_tms_cashin_usd * transaction_ratio as net_tms_cashin_usd,
         ria.total_reconciliations,
+        ria.total_financial_transactions,
         ria.reconciliation_id,
         ria.netsuite_journal_entry_id,
         ria.financial_transaction_id,
@@ -346,19 +348,19 @@ final as (
         t.provider,
         iff(t.count_currency > 1, 'USD', t.currency_code) as account_currency,
         case
-            when t.deel_platform_type = 'Invoice' and t.total_reconciliations = 1
+            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions = 1
                 then 'one invoice one transaction'
-            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts = 1 and t.count_currency = 1
+            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions > 1 and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'one invoice many transactions - same account'
-            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts > 1 and t.count_currency = 1
+            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency = 1
                 then 'one invoice many transactions - same currency multiple accounts'
-            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts > 1 and t.count_currency > 1
+            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency > 1
                 then 'one invoice many transactions - multiple currencies'
             when t.deel_platform_type = 'InvoicePaymentTransaction' and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'many invoices one transaction'
             when
                 t.deel_platform_type = 'InvoicePaymentTransaction'
-                and t.total_reconciliations > 1
+                and t.total_financial_transactions > 1
                 and t.count_financial_accounts > 1
                 and t.count_currency = 1
                 then 'many invoice many transactions - same currency multiple accounts'

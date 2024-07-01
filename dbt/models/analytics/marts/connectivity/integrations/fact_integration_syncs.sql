@@ -26,6 +26,7 @@ with syncs as (
         is_error,
         is_gp_resource,
         false as is_invoice,
+        false as is_gl,
         is_deleted,
         sync_created_at
 
@@ -52,6 +53,7 @@ accounting_syncs as (
         is_error,
         false as is_gp_resource,
         is_invoice,
+        is_gl,
         is_deleted,
         sync_created_at
 
@@ -69,4 +71,5 @@ final as (
 
 )
 
-select * from final
+select *
+from final

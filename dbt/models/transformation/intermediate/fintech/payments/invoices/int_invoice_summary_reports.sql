@@ -250,7 +250,6 @@ child_invoices as (
 -- and then apply summary report input filters in the where clause on invoice data
 joined_and_apply_input_filters as (
     select
-        coalesce(sr.primary_key, i.primary_key) as primary_key,
         coalesce(sr.invoice_summary_report_id, i.invoice_summary_report_id) as invoice_summary_report_id,
         coalesce(sr.organization_id, i.organization_id) as organization_id,
         coalesce(sr.team_ids, i.team_ids) as team_ids,
@@ -306,7 +305,6 @@ joined_and_apply_input_filters as (
 final as (
     select
         -- IDs
-        primary_key,
         invoice_summary_report_id,
         organization_id,
         team_ids,

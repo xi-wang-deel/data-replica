@@ -70,7 +70,7 @@ payroll_events as (
     select
         pe.contract_oid,
         pe.payroll_event_id,
-        pe.created_at as payroll_event_created_at,
+        pe.payroll_event_created_at,
         pe.cycle_start_date,
         pe.cycle_end_date,
         pe.cycle_lock_at,

@@ -104,15 +104,29 @@ view: fact_region_segment_monthly {
     description: "Number of accounts our Sales team has begun working on"
   }
 
-  measure: opportunities_ae_closed_won {
+  measure: active_organizations {
+    group_label: "Organizations"
+    hidden: yes
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_AE_CLOSED_WON" ;;
+    sql: ${TABLE}."ACTIVE_ORGANIZATIONS" ;;
+    }
+
+    measure: rev_contributing_organizations {
+      group_label: "Organizations"
+      hidden: yes
+      type: sum
+      sql: ${TABLE}."REV_CONTRIBUTING_ORGANIZATIONS" ;;
+      }
+
+  measure: opportunities_new_business_ae_closed_won {
+    type: sum
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_AE_CLOSED_WON" ;;
     description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
   }
 
-  measure: opportunities_ae_sales_qualified {
+  measure: opportunities_new_business_ae_sales_qualified {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_AE_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_AE_SALES_QUALIFIED" ;;
     description: "Number of New Business opportunities sales qualified by our Partner horseman lead sources "
   }
 
@@ -138,15 +152,15 @@ view: fact_region_segment_monthly {
     a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_marketing_closed_won {
+  measure: opportunities_new_business_marketing_closed_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_MARKETING_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_MARKETING_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our Marketing horseman lead sources "
   }
 
-  measure: opportunities_marketing_sales_qualified {
+  measure: opportunities_new_business_marketing_sales_qualified {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_MARKETING_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_MARKETING_SALES_QUALIFIED" ;;
     description: "Number of New Business opportunities sales qualified by our Marketing horseman lead sources "
   }
 
@@ -163,15 +177,15 @@ view: fact_region_segment_monthly {
     type in Salesforce   "
   }
 
-  measure: opportunities_partner_closed_won {
+  measure: opportunities_new_business_partner_closed_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_PARTNER_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_PARTNER_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our Partner horseman lead sources "
   }
 
-  measure: opportunities_partner_sales_qualified {
+  measure: opportunities_new_business_partner_sales_qualified {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_PARTNER_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_PARTNER_SALES_QUALIFIED" ;;
   }
 
   measure: opportunities_sales_qualified {
@@ -181,21 +195,21 @@ view: fact_region_segment_monthly {
     type in Salesforce   "
   }
 
-  measure: opportunities_sdr_closed_won {
+  measure: opportunities_new_business_sdr_closed_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_SDR_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_SDR_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our SDR horseman lead sources "
   }
 
-  measure: opportunities_sdr_sales_qualified {
+  measure: opportunities_new_business_sdr_sales_qualified {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_SDR_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_SDR_SALES_QUALIFIED" ;;
     description: "Number of New Business opportunities sales qualified by our SDR horseman lead sources "
   }
 
-  measure: opportunities_upsell_closed_won {
+  measure: opportunities_expansion_closed_won {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_UPSELL_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_EXPANSION_CLOSED_WON" ;;
     description: "Number of Upsell opportunities that have been Closed Won. Upsell in this context means that the account has had a previous
     Closed Won opportunity for the same primary product   "
   }
@@ -207,17 +221,17 @@ view: fact_region_segment_monthly {
     description: ""
   }
 
-  measure: opportunities_upsell_sales_qualified {
+  measure: opportunities_expansion_sales_qualified {
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_UPSELL_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_EXPANSION_SALES_QUALIFIED" ;;
     description: "Number of Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
   }
 
 
-  measure: opportunities_upsell_closed {
+  measure: opportunities_expansion_closed {
     type: sum
-    sql: ${TABLE}.opportunities_upsell_closed ;;
+    sql: ${TABLE}.opportunities_expansion_closed ;;
     description: ""
   }
 
@@ -248,6 +262,18 @@ view: fact_region_segment_monthly {
   measure: opportunities_partner_closed {
     type: sum
     sql: ${TABLE}.opportunities_partner_closed ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_qualified_meeting {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_qualified_meeting ;;
+    description: ""
+  }
+
+  measure: expected_mrr_new_business_qualified_meeting {
+    type: sum
+    sql: ${TABLE}.expected_mrr_new_business_qualified_meeting ;;
     description: ""
   }
 

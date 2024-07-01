@@ -613,3 +613,7 @@ Total non-recurring (one-off) allowance ever received in contract currency.
 {% docs dim_eor_contracts__was_job_title_or_scope_edited_by_deel_employee %}
 Boolean indicating if job title/description was edited by an internal Deel employee to validate quote.
 {% enddocs %}
+
+{% docs dim_eor_contracts__invitation_sent_at %}
+Timestamp when email invitation was sent to employee
+{% enddocs %}

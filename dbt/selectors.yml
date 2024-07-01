@@ -26,8 +26,6 @@ selectors:
           value: 'models/analytics/marts/core/fact_organization_daily.sql'
         - method: path
           value: 'models/analytics/marts/core/fact_organization_monthly.sql'
-        - method: path
-          value: 'models/analytics/marts/core/fact_region_monthly.sql'
 
   - name: core_spines
     description: "This will run all core spines."

@@ -7,7 +7,9 @@
 ) }}
 
 {% set my_seed_customfield_sla_mapping_query %}
- select customfield_id
+ select
+     customfield_id,
+     customfield_subcategories
  from {{ ref('stg_google_sheets_deel__jira_manual_mappings_customfields') }}
  where field_snowflake_name = 'sla_name'
 {% endset %}
@@ -27,13 +29,26 @@
     ('Total Processing Time - GSC', 'total_processing_time_gsc_breached', 'total_processing_time_gsc_breached_at')
 ] %}
 
-with int_jira_changelogs as (
+with
+
+field_history as (
+    select *
+    from {{ ref('base_jira_deel__field_history') }}
+),
+
+int_jira_changelogs as (
     select
         issue_id,
         field_updated_at
     from
-        {{ ref('base_jira_deel__field_history') }}
+        field_history
     where field_name = 'Status'
+),
+
+assignees as (
+    select *
+    from field_history
+    where field_name = 'Assignee'
 ),
 
 breached_at_history as (
@@ -69,26 +84,34 @@ comments as (
 
 issue_field_history as ( -- noqa: PRS
     select
-        field_history.value,
-        field.field_name
+        field_history.field_value_raw,
+        field_history.field_name,
+        -- macro below maps each SLA custom field to its assigned category from the gsheet
+        case
+            {% for row in results_mapping_customfields_sla %}
+                -- when field_id = '{customfield_xxx}' then '{sla_category}'
+                when field_history.field_id = '{{ row[0] }}' then '{{ row[1] }}'
+            {% endfor %}
+        end as sla_category
 
     from
-        {{ ref('stg_jira_deel__issue_field_history') }} as field_history -- noqa: PRS
-        left join {{ ref('stg_jira_deel__field') }} as field
-            on field_history.field_id = field.id
+        field_history as field_history -- noqa: PRS
+
     where
         field_history.field_id in (
             {% for row in results_mapping_customfields_sla %}'{{ row[0] }}'{% if not loop.last %},{% endif %}
             {% endfor %}
         )
-        and field_history.is_active = true
-    group by 1, 2
+        and field_history.is_update_active = true
+    group by 1, 2, 3
 ),
 
 slas as (
     select
         _slas.*,
+        {{ dbt_utils.generate_surrogate_key(['_slas.issue_id', '_slas.sla_id', '_slas.sla_start_time']) }} as unique_key,
         field_history.field_name as sla_name,
+        field_history.sla_category,
         {% set case_statements = [] %}
         {% for sla_name, breach_tag, field_name in breached_at_sla_mapping %}
             {% set case_statement = "when field_history.field_name = '" ~ sla_name ~ "' then multiselect." ~ field_name %}
@@ -104,7 +127,7 @@ slas as (
     from
         {{ ref('stg_jira_deel__sla') }} as _slas
         left join issue_field_history as field_history
-            on field_history.value::string = _slas.sla_id::string
+            on field_history.field_value_raw::string = _slas.sla_id::string
         left join breached_at_history as multiselect
             on _slas.issue_id = multiselect.issue_id
 ),
@@ -133,8 +156,10 @@ first_status_update__and_comment_after_breach as (
 
 final as (
     select
+        _slas.unique_key,
         _slas.issue_id,
         _slas.sla_name,
+        _slas.sla_category,
         _slas.sla_start_time,
         _slas.sla_stop_time,
         _slas.is_sla_breached,
@@ -146,6 +171,8 @@ final as (
         _slas.sla_breached_at,
         after_breach.first_status_update_after_breach_at,
         after_breach.first_comment_after_breach_at,
+        breach_assignee.field_value_raw::string as sla_breach_assignee_id,
+        breach_assignee.field_value_name as sla_breach_assignee_name,
         rank() over (partition by _slas.issue_id, _slas.sla_name order by _slas.sla_start_time asc) as sla_occurrence_order_asc,
         rank() over (partition by _slas.issue_id, _slas.sla_name order by _slas.sla_start_time desc) as sla_occurrence_order_desc,
         iff(sla_occurrence_order_asc = 1, true, false) as is_sla_first_occurrence,
@@ -160,6 +187,16 @@ final as (
                 _slas.issue_id = after_breach.issue_id
                 and _slas.sla_name = after_breach.sla_name
                 and _slas.sla_breached_at = after_breach.sla_breached_at
+
+        left join assignees as breach_assignee
+            on
+                _slas.issue_id = breach_assignee.issue_id
+                and _slas.sla_breached_at >= breach_assignee.field_updated_at
+
+    -- qualify clause to get the latest assignee just before the sla breach time
+    -- without this clause, we'd have multiple rows where the assignee changes between breaches
+    qualify
+        row_number() over (partition by _slas.unique_key order by breach_assignee.field_updated_at desc) = 1
 )
 
 select *

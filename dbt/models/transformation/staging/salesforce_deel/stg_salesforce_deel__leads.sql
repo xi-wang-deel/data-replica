@@ -65,6 +65,7 @@ with final as (
             else 'other'
         end as lead_company_size_segment,
         frontier_score_c as frontier_score,
+        email_validation_detail_c as email_validation_detail,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
@@ -74,6 +75,7 @@ with final as (
         no_show_cp_c as is_no_show,
         do_not_contact_c as is_do_not_contact,
         has_opted_out_of_email,
+        email_valid_c as is_email_valid,
 
         -- Timestamps
         created_date as lead_created_at,

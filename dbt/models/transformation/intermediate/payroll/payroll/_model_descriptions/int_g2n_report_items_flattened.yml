@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: int_g2n_report_items_flattened
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        This template enriches stg_deel_public__g2n_report_items model flattening the 'data' json field and cleans up the data, formatting it in the appropriate format, ready for use in downstream models  
+
+    columns:
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("int_g2n_report_items_flattened__g2n_report_item_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("int_g2n_report_items_flattened__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_g2n_report_items_flattened__contract_oid") }}
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("int_g2n_report_items_flattened__g2n_report_id") }}
+
+      - name: base_salary
+        description: |
+          {{ doc("int_g2n_report_items_flattened__base_salary") }}
+
+      - name: employee_bonuses_and_allowances
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employee_bonuses_and_allowances") }}
+
+      - name: employee_deductions_and_taxes
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employee_deductions_and_taxes") }}
+
+      - name: employee_income_tax
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employee_income_tax") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employee_name") }}
+
+      - name: employer_contribution
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employer_contribution") }}
+
+      - name: employer_total_liabilities
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employer_total_liabilities") }}
+
+      - name: eor_ops_severance_payout
+        description: |
+          {{ doc("int_g2n_report_items_flattened__eor_ops_severance_payout") }}
+
+      - name: eor_ops_vacation_accrual_payout
+        description: |
+          {{ doc("int_g2n_report_items_flattened__eor_ops_vacation_accrual_payout") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("int_g2n_report_items_flattened__funding_amount") }}
+
+      - name: gross_pay
+        description: |
+          {{ doc("int_g2n_report_items_flattened__gross_pay") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("int_g2n_report_items_flattened__net_pay") }}
+
+      - name: not_paid_through_deel
+        description: |
+          {{ doc("int_g2n_report_items_flattened__not_paid_through_deel") }}
+
+      - name: paid_through_deel
+        description: |
+          {{ doc("int_g2n_report_items_flattened__paid_through_deel") }}
+
+      - name: total_severance_pay
+        description: |
+          {{ doc("int_g2n_report_items_flattened__total_severance_pay") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_g2n_report_items_flattened__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("int_g2n_report_items_flattened__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_g2n_report_items_flattened__updated_at") }}      

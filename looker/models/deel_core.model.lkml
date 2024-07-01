@@ -50,7 +50,6 @@ explore: fact_organization_daily {
   }
 }
 
-
 explore: fact_organization_monthly {
   label: "Core Deel KPIs (Monthly KPIs by Org)"
   description: "
@@ -90,7 +89,6 @@ explore: fact_region_monthly {
 
 explore: fact_region_segment_product_monthly {
   description: "This is an experimental explore on Month / Region / SubRegion / Segment / BU / Product. The metrics are GTM and Revenue focused."
-  required_access_grants: [can_view_region_model]
   join: fact_region_segment_monthly {
     relationship: many_to_one
     sql_on: ${fact_region_segment_product_monthly.reporting_month} = ${fact_region_segment_monthly.reporting_month}
@@ -99,6 +97,19 @@ explore: fact_region_segment_product_monthly {
       and ${fact_region_segment_product_monthly.segment} = ${fact_region_segment_monthly.segment};;
   }
 }
+
+explore: fact_organization_product_usage_daily {
+  label: "Product Data Hub: Core Deel Product KPIs (Daily KPIs by Org)"
+  view_label: "» Product Data Hub: Core Deel Product KPIs (Daily KPIs by Org)"
+  description: "This explore contains organization level product metrics at the granularity of organization / date. We join to Organization metadata."
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_organization_product_usage_daily.organization_id} = to_char(${dim_organization.organization_id}) ;;
+  }
+}
+
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"

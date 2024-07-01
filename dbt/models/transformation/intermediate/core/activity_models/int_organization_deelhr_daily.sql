@@ -356,8 +356,10 @@ cross_join as ( -- cross join date_spine with organization ids
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['cross_join.date', 'cross_join.organization_id', 'cross_join.business_unit', 'cross_join.primary_product_code']) }}
-            as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['cross_join.date',
+                                             'cross_join.organization_id',
+                                             'cross_join.business_unit',
+                                             'cross_join.primary_product_code']) }} as unique_key,
         cross_join.date,
         cross_join.organization_id::varchar as organization_id,
         cross_join.business_unit,
@@ -433,7 +435,19 @@ final as (
             or is_org_chart_used_on_date
             or is_mass_edits_used_on_date,
             true, false
-        ) as is_deel_hr_feature_active_on_date
+        ) as is_deel_hr_feature_active_on_date,
+
+        -- summing the number of features used on the date
+        case when is_custom_fields_used_on_date then 1 else 0 end
+        + case when are_direct_employees_onboarded_on_date then 1 else 0 end
+        + case when are_direct_employees_offboarded_on_date then 1 else 0 end
+        + case when is_workflow_used_on_date then 1 else 0 end
+        + case when is_custom_data_reports_used_on_date then 1 else 0 end
+        + case when is_dashboards_used_on_date then 1 else 0 end
+        + case when are_direct_employees_logged_in_on_date then 1 else 0 end
+        + case when is_time_offs_used_on_date then 1 else 0 end
+        + case when is_org_chart_used_on_date then 1 else 0 end
+        + case when is_mass_edits_used_on_date then 1 else 0 end as daily_sum_features_used
     from cross_join
         left join custom_fields_agg
             on

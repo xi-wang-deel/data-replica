@@ -79,7 +79,7 @@ with contracts as (
         dor.account_owner
     from
         {{ ref('int_contracts') }} as fc
-        left join {{ ref('fact_eor_contracts') }} as fec
+        left join {{ ref('int_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
         left join {{ ref('dim_team') }} as dt
             on fc.team_id = dt.team_id

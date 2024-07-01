@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_form_builder
+    schema: deel_form_builder
+    database: RAW
+    tables:
+      - name: pdf_templates

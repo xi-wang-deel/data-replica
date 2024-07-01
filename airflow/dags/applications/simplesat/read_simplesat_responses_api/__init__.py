@@ -7,11 +7,12 @@ from deel_custom_packages.utils.snowflake_utils import (
     create_table,
     drop_table,
     load_delta_table,
-    insert_delta_data
+    insert_delta_data,
 )
 import logging
 import os
 import pendulum
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 default_args = {
@@ -52,7 +53,7 @@ responses_table = "simplesat_responses"
 
 @dag(
     dag_id=get_current_folder_name(),  # read_simplesat_responses_api
-    schedule_interval="@daily",
+    schedule_interval="@daily" if is_prod() else None,
     tags=["api", "simplesat"],
     default_args=default_args,
     description="Fetch Simplesat responses via API",
@@ -81,7 +82,12 @@ def read_simplesat_responses():
 
     @task
     def create_main_table():
-        create_table(db=raw_db, schema="api", table_name=responses_table, cols_dict=responses_cols)
+        create_table(
+            db=raw_db,
+            schema="api",
+            table_name=responses_table,
+            cols_dict=responses_cols,
+        )
 
     @task
     def create_delta_table():

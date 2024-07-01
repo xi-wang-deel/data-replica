@@ -389,6 +389,10 @@ models:
         description: |
           {{ doc("int_product_usage__product_activation__is_deel_shield_enabled") }}
 
+      - name: is_deel_hr_adopted
+        description: |
+          {{ doc("int_golden_deel__is_deel_hr_adopted") }}
+
       - name: min_payment_date
         description: |
           {{ doc("base_organization__first_payment_date") }}

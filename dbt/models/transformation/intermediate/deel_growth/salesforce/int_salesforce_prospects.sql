@@ -97,6 +97,8 @@ lead_contact as (
         contact_opportunity.is_won,
         contacts.is_no_show,
         iff(demandbase_abm_account.account_id is null, false, true) as is_demandbase_abm_account,
+        coalesce(contacts.is_email_valid, leads.is_email_valid) as is_email_valid,
+        coalesce(contacts.email_validation_detail, leads.email_validation_detail) as email_validation_detail,
 
         -- Dates
         coalesce(contacts.last_activity_date, leads.last_activity_date) as last_activity_date,

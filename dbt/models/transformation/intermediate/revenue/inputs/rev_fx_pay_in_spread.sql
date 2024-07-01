@@ -26,12 +26,8 @@ refunded_input as (
     where
         ri.child_invoice_exchange_fees > 0
         --for deposits, we don't give back the fx amounts to the client when we refund the deposit starting in 2023
-        and (
-            i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT')
-            and i.issued_at >= '2023-01-01'
-        )
-        or i.issued_at < '2023-01-01'
-
+        and
+        i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT')
     group by 1
 ),
 

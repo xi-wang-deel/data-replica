@@ -66,7 +66,7 @@ view: +deel_mobility_process_quotes {
   measure: total_invoiced_amount_usd {
     type: sum
     sql: ${invoice_amount_usd} ;;
-    value_format_name: decimal_1
+    value_format_name: usd
     drill_fields: [detail*]
     description: "Average number of hours it took for the quote to be processed"
   }
@@ -74,7 +74,7 @@ view: +deel_mobility_process_quotes {
   measure: total_paid_amount_usd {
     type: sum
     sql: case when ${is_invoice_paid} then ${invoice_amount_usd} end ;;
-    value_format_name: decimal_1
+    value_format_name: usd
     drill_fields: [detail*]
     description: "Average number of hours it took for the quote to be processed"
   }

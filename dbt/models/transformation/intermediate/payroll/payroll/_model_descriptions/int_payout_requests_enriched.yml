@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: int_payout_requests_enriched
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Payment request table enriched with date for different statuses in the payment request process.
+        A payment request is an instruction to make a payment to a specific employee or third party
+
+    columns:
+      - name: payout_request_id
+        description: |
+          {{ doc("int_payout_requests_enriched__payout_request_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_payout_requests_enriched__contract_oid") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("int_payout_requests_enriched__employee_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("int_payout_requests_enriched__payout_package_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_payout_requests_enriched__payroll_event_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("int_payout_requests_enriched__third_party_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_payout_requests_enriched__amount") }}
+
+      - name: bank_reference
+        description: |
+          {{ doc("int_payout_requests_enriched__bank_reference") }}
+
+      - name: counterparty_name
+        description: |
+          {{ doc("int_payout_requests_enriched__counterparty_name") }}
+
+      - name: first_request_approved_at
+        description: |
+          {{ doc("int_payout_requests_enriched__first_request_approved_at") }}
+
+      - name: first_request_created_at
+        description: |
+          {{ doc("int_payout_requests_enriched__first_request_created_at") }}
+
+      - name: first_request_payment_done_at
+        description: |
+          {{ doc("int_payout_requests_enriched__first_request_payment_done_at") }}
+
+      - name: last_request_approved_at
+        description: |
+          {{ doc("int_payout_requests_enriched__last_request_approved_at") }}
+
+      - name: last_request_created_at
+        description: |
+          {{ doc("int_payout_requests_enriched__last_request_created_at") }}
+
+      - name: last_request_payment_done_at
+        description: |
+          {{ doc("int_payout_requests_enriched__last_request_payment_done_at") }}
+
+      - name: payout_request_payment_timeliness
+        description: |
+          {{ doc("int_payout_requests_enriched__payout_request_payment_timeliness") }}
+
+      - name: status
+        description: |
+          {{ doc("int_payout_requests_enriched__status") }}
+
+      - name: payout_request_deleted_at
+        description: |
+          {{ doc("int_payout_requests_enriched__payout_request_deleted_at") }}
+
+      - name: payout_request_due_date
+        description: |
+          {{ doc("int_payout_requests_enriched__payout_request_due_date") }}

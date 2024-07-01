@@ -21,7 +21,6 @@ include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
-include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -82,17 +81,11 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.eor_country_code} = ${country.alpha_2} ;;
     relationship: many_to_one
   }
-  join: country_employer_checks {
-    from: fact_country_employer_checks
-    type: left_outer
-    sql_on: ${country_employer_checks.eor_contract_id} =  ${eor_contracts_base.eor_contract_id} ;;
-    relationship: many_to_one
-  }
   join: employee_contract {
-      from: fact_contracts
-      type: left_outer
-      sql_on: ${eor_contracts_base.employee_contract_id} = ${employee_contract.contract_id} ;;
-      relationship: many_to_one
+    from: fact_contracts
+    type: left_outer
+    sql_on: ${eor_contracts_base.employee_contract_id} = ${employee_contract.contract_id} ;;
+    relationship: many_to_one
   }
   join: eor_country_data {
     from: dim_eor_country_data
@@ -120,13 +113,13 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
     relationship: one_to_many
   }
-  join: eor_sow_qes {
-    from: eor_sow_qes
-    view_label: "QES details"
-    type: left_outer
-    sql_on: ${eor_sow_qes.eor_sow_id} = ${eor_sow.eor_sow_id} ;;
-    relationship: many_to_one
-  }
+  # join: eor_sow_qes {
+  #   from: eor_sow_qes
+  #   view_label: "QES details"
+  #   type: left_outer
+  #   sql_on: ${eor_sow_qes.eor_sow_id} = ${eor_sow.eor_sow_id} ;;
+  #   relationship: many_to_one
+  # }
   join: eor_country {
     view_label: "Eor"
     from: dim_country
@@ -135,13 +128,7 @@ explore: eor_contracts_base {
     fields: [country]
     relationship: one_to_one
   }
-  join: eor_contract_benefits {
-    from:  fact_eor_contract_benefits
-    type: left_outer
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
-    relationship: many_to_one
-  }
-
+  
   join: in_previous_payroll {
     type: left_outer
     relationship: one_to_one
@@ -155,14 +142,6 @@ explore: eor_contracts_base {
     relationship: many_to_one
     sql_on: ${organization.id} = ${contract.organization_id} ;;
   }
-  join: organization_eor_deposit_rules {
-    view_label: "Organization Deposit Rules"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${organization_eor_deposit_rules.organization_id} = ${organization.id}
-      and ${organization_eor_deposit_rules.country} = ${eor_contracts_base.employment_country} ;;
-  }
-
   join: payrolls {
     from: fact_eor_payrolls
     type: left_outer
@@ -239,7 +218,6 @@ explore: eor_contracts {
     , -i9_sections_1.contract_id
     , -i9_sections_2.contract_id
     , -invoices.contract_id
-    , -saas_fees_details.contract_id
     , -simplesat_hrx_nps_surveys.contract_id
     , -fact_ba_benefits.contract_id
     , -changes_in_employee_contract_additional_info.contract_id
@@ -248,32 +226,27 @@ explore: eor_contracts {
     , -contract_invoice.contract_id
     , -contract_personal_information.contract_id
     , -deposits.contract_id
-    , -employee_contract_statuses_history.contract_id
     , -eor_benefit_revenues.contract_id
     , -eor_contract_statuses_history.contract_id
     , -eor_off_cycle_hourly_report.contract_id
     , -eor_off_cycle_invoices.contract_id
     , -eor_off_cycles.contract_id
-    , -healthcare_events.contract_id
     , -invoice_hourly_report.contract_id
     , -organization_tags.contract_id
     , -parent_invoices.contract_id
     , -payment_cycles.contract_id
     , -payslips.contract_id
 
-    , -country_employer_checks.eor_contract_id
     , -eor_amendment_flows.eor_contract_id
     , -eor_sow.eor_contract_id
     , -deposits.eor_contract_id
     , -employee_tax_documents.eor_contract_id
     , -eor_adjustment_requests.eor_contract_id
     , -eor_compliance_documents.eor_contract_id
-    , -eor_contract_benefits.eor_contract_id
     , -eor_contract_history.eor_contract_id
     , -eor_deposit_accruals.eor_contract_id
     , -eor_deposit_refunds.eor_contract_id
     , -eor_redline_requests.eor_contract_id
-    , -healthcare_events.eor_contract_id
     , -in_previous_payroll.eor_contract_id
     , -payrolls.eor_contract_id
     , -payslips.eor_contract_id
@@ -285,10 +258,7 @@ explore: eor_contracts {
     , -employee_contract.organization_id
     , -eor_off_cycle_invoices.organization_id
     , -invoices.organization_id
-    , -work_authorization_verifications.organization_id
-    , -organization_eor_deposit_rules.organization_id
     , -parent_invoices.organization_id
-    , -saas_fees_details.organization_id
     , -team.organization_id
     , -time_off_requests.organization_id
     , -organization.organization_id
@@ -310,7 +280,6 @@ explore: eor_contracts {
     , -eor_off_cycle_invoices.team_id
     , -invoices.team_id
     , -parent_invoices.team_id
-    , -saas_fees_details.team_id
     , -team.team_id
 
     , -employee_contract.client_profile_id
@@ -348,7 +317,6 @@ explore: eor_contracts {
     , -employee_contract.account_owner_id
     , -eor_amendment_flows.active_eor_sow_id
     , -deel_mobility_visas.applicant_id
-    , -work_authorization_verifications.applicant_id
     , -contract_invoice.automation_rule_id
     , -eor_off_cycle_invoices.automation_rule_id
     , -invoices.automation_rule_id
@@ -360,7 +328,6 @@ explore: eor_contracts {
     , -client.card_user_id
     , -contract_creator.card_user_id
     , -contractor.card_user_id
-    , -wav_agent_profile.card_user_id
     , -contract.client_country_id
     , -employee_contract.client_country_id
     , -contract.client_legal_entity_id
@@ -368,11 +335,8 @@ explore: eor_contracts {
     , -employee_tax_documents.client_legal_entity_id
     , -eor_contracts_base.client_legal_entity_id
     , -eor_deposit_refunds.client_method_id
-    , -refund_client_method.client_method_id
     , -fact_ba_benefits.client_selected_plan_id
-    , -eor_contract_benefits.client_selected_plan_id
     , -fact_ba_benefits.client_selected_provider_id
-    , -eor_contract_benefits.client_selected_provider_id
     , -contract.client_user_id
     , -employee_contract.client_user_id
     , -contract_invoice.contractor_tx_id
@@ -395,11 +359,8 @@ explore: eor_contracts {
     , -employee_tax_documents.employee_profile_id
     , -eor_compliance_documents.employee_profile_id
     , -payslips.employee_profile_id
-    , -eor_contract_benefits.employee_selected_plan_id
     , -fact_ba_benefits.employee_selected_provider_id
-    , -eor_contract_benefits.employee_selected_provider_id
     , -eor_amendment_flows.eor_sow_id
-    , -eor_sow_qes.eor_sow_id
     , -contract_invoice.external_transaction_id
     , -eor_off_cycle_invoices.external_transaction_id
     , -invoices.external_transaction_id
@@ -412,11 +373,9 @@ explore: eor_contracts {
     , -employee_contract.job_title_id
     , -contract_creator.last_organization_id
     , -contractor.last_organization_id
-    , -wav_agent_profile.last_organization_id
     , -client.last_sf_contact_id
     , -contract_creator.last_sf_contact_id
     , -contractor.last_sf_contact_id
-    , -wav_agent_profile.last_sf_contact_id
     , -eor_employee_onboarding_logs.onboarding_flow_id
     , -contract.org_country_id
     , -employee_contract.org_country_id
@@ -452,7 +411,6 @@ explore: eor_contracts {
     , -eor_off_cycle_invoices.recipient_legal_entity_id
     , -invoices.recipient_legal_entity_id
     , -parent_invoices.recipient_legal_entity_id
-    , -transactions.reconciliation_id
     , -contract_hourly_report.recurring_report_id
     , -eor_off_cycle_hourly_report.recurring_report_id
     , -invoice_hourly_report.recurring_report_id
@@ -510,7 +468,6 @@ explore: eor_contracts {
     , -customer_success_manager.user_id
     , -client.users_id
     , -contract_creator.users_id
-    , -wav_agent_profile.users_id
     , -contract.worker_country_id
     , -employee_contract.worker_country_id
     , -employee_contract.worker_profile_id
@@ -543,17 +500,11 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.employee_contract_id} = ${employee_contract_additional_info.employee_contract_id} ;;
     relationship: one_to_one
   }
-  join: employee_contract_statuses_history {
-    from: fact_contract_statuses_history
-    type: left_outer
-    sql_on: ${employee_contract.contract_id} = ${employee_contract_statuses_history.contract_id} ;;
-    relationship: one_to_many
-  }
   join: eor_compliance_documents {
     from: fact_eor_compliance_documents
     type: left_outer
     sql_on: ${eor_compliance_documents.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
-    sql_where: ${eor_compliance_documents.title} not in ('Employee Agreement', 'Proof of employment eligibility') and ${eor_compliance_documents.is_obsolete} = 'No' ;;
+    sql_where: ${eor_compliance_documents.title} not in ('Employee Agreement', 'Proof of employment eligibility') ;;
     relationship: many_to_one
   }
   join: eor_contract_history {
@@ -578,13 +529,6 @@ explore: eor_contracts {
     type: left_outer
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_deposit_refunds.eor_contract_id};;
     relationship: one_to_many
-  }
-  join: eor_deposit_refund_invoice_status {
-    from: fact_invoices
-    type: left_outer
-    relationship: one_to_one
-    fields: [status]
-    sql_on: ${eor_deposit_refund_invoice_status.invoice_id} = ${eor_deposit_refunds.refund_invoice_id} ;;
   }
   join: eor_off_cycles {
     from: fact_eor_off_cycles
@@ -622,13 +566,6 @@ explore: eor_contracts {
     sql_on: ${invoices.invoice_id} = ${invoice_payment_cycles.invoice_id} ;;
     relationship: one_to_many
   }
-  join: saas_fees_details {
-    from: fact_saas_fees
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${invoices.team_id} = ${saas_fees_details.team_id}
-      and ${invoices.created_date} >= ${saas_fees_details.trial_end_date};;
-  }
   join: nationality_country {
     from: dim_country
     type: left_outer
@@ -653,12 +590,6 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.employee_profile_id} = ${profile_notes.profile_id};;
     relationship: one_to_many
   }
-  join: refund_client_method {
-    from:  dim_client_method
-    type:  left_outer
-    sql_on: ${eor_contracts_base.refund_client_method_id} = ${refund_client_method.client_method_id} ;;
-    relationship: many_to_one
-  }
   join: resident_country {
     from: dim_country
     type: left_outer
@@ -680,15 +611,8 @@ explore: eor_contracts {
     sql_on:  ${parent_invoices.invoice_id} = ${reconciliations.deel_platform_id}  ;;
   }
 
-  join: transactions {
-    from: fact_treasury_transactions
-    view_label: "Treasury Transactions"
-    relationship: one_to_many
-    type: left_outer
-    sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
-  }
-
   join: invoice_payments_transactions {
+    fields: [] # hiding all fields as view is only useful for joining payment_transactions below
     from: fact_invoice_payments_transactions
     type: left_outer
     relationship: one_to_many
@@ -731,12 +655,6 @@ explore: eor_contracts {
     relationship: many_to_one
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
   }
-  join: healthcare_events {
-    from: fact_eor_healthcare_events
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${healthcare_events.eor_contract_id} ;;
-  }
   join: eor_benefit_revenues {
     from: fact_eor_benefit_revenues
     type: left_outer
@@ -749,12 +667,12 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${deposits.eor_contract_id} ;;
     relationship: one_to_one
   }
- join: simplesat_hrx_nps_surveys {
-   from: simplesat_hrx_nps_surveys
-   type: left_outer
-   sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${contractor.email} ;;
-   relationship: many_to_one
- }
+  join: simplesat_hrx_nps_surveys {
+    from: simplesat_hrx_nps_surveys
+    type: left_outer
+    sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${contractor.email} ;;
+    relationship: many_to_one
+  }
   join: master_country_teams {
     from: master_country_teams
     type: left_outer
@@ -805,34 +723,12 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_redline_requests.eor_contract_id} ;;
   }
-  join: work_authorization_verifications {
-    from: deel_mobility_work_authorization_verifications
-    view_label: "MBP WAV (Work Authorization Verifications)"
-    type: full_outer
-    relationship: one_to_many
-    sql_on: ${contract.contract_oid} = ${work_authorization_verifications.contract_oid};;
-  }
-  join: wav_agent_profile {
-    from: dim_profile
-    view_label: "MBP WAV Agent Profile"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${wav_agent_profile.profile_id} = ${work_authorization_verifications.agent_profile_id} ;;
-  }
   join: salesforce_accounts {
     from: salesforce_accounts
     type: left_outer
     fields: []
     relationship: one_to_one
     sql_on: ${salesforce_accounts.organization_id} = ${eor_contracts_base.organization_id} ;;
-  }
-  join: salesforce_opportunities {
-    from: salesforce_opportunities
-    view_label: "Salesforce Opportunities"
-    type: left_outer
-    fields: [opportunity_lead_source]
-    relationship: one_to_many
-    sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id} ;;
   }
   join: fact_compliance_docs_validation_logs {
     view_label: "Compliance Docs Validation Logs"
