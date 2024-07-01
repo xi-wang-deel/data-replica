@@ -35,7 +35,12 @@ service_reports as (
         end as global_hr_monthly_fee_usd  -- monthly amount for semi annual
     from {{ ref('stg_deel_public__service_reports') }}
     where
-        type in ('global_hr_consulting_project_fee', 'global_hr_consulting_annual_subscription_fee', 'global_hr_consulting_monthly_subscription_fee')
+        type in (
+            'global_hr_consulting_project_fee',
+            'global_hr_consulting_annual_subscription_fee',
+            'global_hr_consulting_monthly_subscription_fee',
+            'global_hr_consulting_managed_hr_monthly_subscription_fee'
+        )
         and status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 ),
 
@@ -117,7 +122,12 @@ invoice_modelation as (
         inner join service_reports as sr
             on inv.invoice_id = sr.invoice_id
 
-    where sr.type in ('global_hr_consulting_project_fee', 'global_hr_consulting_monthly_subscription_fee')
+    where
+        sr.type in (
+            'global_hr_consulting_project_fee',
+            'global_hr_consulting_monthly_subscription_fee',
+            'global_hr_consulting_managed_hr_monthly_subscription_fee'
+        )
 ),
 
 final as (

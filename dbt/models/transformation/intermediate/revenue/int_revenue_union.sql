@@ -1740,6 +1740,7 @@ with revenue_union as (
             when type = 'global_hr_consulting_monthly_subscription_fee' then 48
             when type = 'global_hr_consulting_project_fee' then 84
             when type = 'global_hr_consulting_annual_subscription_fee' then 85
+            when type = 'global_hr_consulting_managed_hr_monthly_subscription_fee' then 114
         end as revenue_stream_id,
         null as payment_method,
         profile_id,
@@ -1772,6 +1773,7 @@ with revenue_union as (
         case
             when type = 'deel_entity_setup_fee' then 111
             when type = 'netx_fee' then 112
+            when type = 'office_solution_fee' then 113
         end as revenue_stream_id,
         null as payment_method,
         profile_id,
@@ -1913,7 +1915,9 @@ final as (
                 and profile.profile_type = prof_split.profile_type
                 and revenue_union.team_id is null
         left join {{ ref('stg_deel_public__teams') }} as teams
-            on teams.team_id = coalesce(revenue_union.team_id, prof_split.team_id)
+            on
+                prof_split.team_id = teams.team_id
+                and revenue_union.team_id is null
         left join {{ ref('stg_deel_revenue__revenues_manual_shift') }} as manual_shift
             on
                 revenue_union.invoice_id = manual_shift.invoice_id
