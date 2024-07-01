@@ -30,8 +30,8 @@
 
 
 # All staging dbt model changes to Vitally and Gainsight require Monika/Trevor approval
-/dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian-deel @monika-pavlova-deel @elaine-lu-deel @juliano-garcia-deel
-/dbt/models/transformation/staging/gainsight_deel/ @trevor-pahigian-deel @monika-pavlova-deel @elaine-lu-deel @juliano-garcia-deel
+/dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian-deel @monika-pavlova-deel @petter-premberg-deel @juliano-garcia-deel
+/dbt/models/transformation/staging/gainsight_deel/ @trevor-pahigian-deel @monika-pavlova-deel @petter-premberg-deel @juliano-garcia-deel
 
 
 # All dbt and looker model changes to Core require Trevor, Elijah, or Petter's approval
