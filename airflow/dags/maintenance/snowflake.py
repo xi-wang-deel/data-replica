@@ -232,6 +232,12 @@ developer_grants = """
     grant ownership on all tables in database IDENTIFIER($dev_env) to role {role} revoke current grants;
     grant ownership on all views in database IDENTIFIER($dev_env) to role {role} revoke current grants;
     grant ownership on all functions in database IDENTIFIER($dev_env) to role {role} revoke current grants;
+
+    --future grants (to avoid PLATFORM_DEVELOPER conflicts)
+    grant ownership on future schemas in database IDENTIFIER($dev_env) to role {role};
+    grant ownership on future tables in database IDENTIFIER($dev_env) to role {role};
+    grant ownership on future functions in database IDENTIFIER($dev_env) to role {role};
+    grant ownership on future views in database IDENTIFIER($dev_env) to role {role};
 """
 reporter_grants = """
     grant usage on database IDENTIFIER($dev_env) to role reporter;
