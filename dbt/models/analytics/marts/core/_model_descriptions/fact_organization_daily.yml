@@ -160,10 +160,6 @@ models:
         description: |
           {{ doc("int_contract_revenue_daily__revenue_usd") }}
 
-      - name: mrr_usd
-        description: |
-          {{ doc("int_contract_revenue_daily__mrr_usd") }}
-
       - name: arr_usd
         description: |
           {{ doc("int_contract_revenue_daily__arr_usd") }}

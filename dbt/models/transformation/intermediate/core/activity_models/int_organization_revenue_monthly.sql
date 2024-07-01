@@ -72,7 +72,6 @@ revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at orga
         sum(r.saas_revenue_usd) as saas_revenue_usd,
         sum(r.service_revenue_usd) as service_revenue_usd,
         sum(r.revenue_usd) as revenue_usd,
-        sum(r.mrr_usd) as mrr_usd,
         sum(r.arr_usd) as arr_usd
     from revenues as r
     group by all
@@ -103,7 +102,6 @@ final as ( -- combine date spine and key revenue metrics at organization level
         round(rmd.saas_revenue_usd, 2) as saas_revenue_usd,
         round(rmd.service_revenue_usd, 2) as service_revenue_usd,
         round(rmd.revenue_usd, 2) as revenue_usd,
-        round(rmd.mrr_usd, 2) as mrr_usd,
         round(rmd.arr_usd, 2) as arr_usd,
         rmd.saas_revenue_usd > 0 or rmd.service_revenue_usd > 0 as is_organization_generating_saas_service_revenue_monthly
     from

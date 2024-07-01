@@ -38,7 +38,6 @@ revenue_metrics_daily as ( -- group by day and list key revenue KPIs at contract
         sum(iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, 0)) as saas_revenue_usd,
         sum(iff(new_revenue_type = 'Services', revenue_in_usd, 0)) as service_revenue_usd,
         sum(revenue_in_usd) as revenue_usd,
-        sum(mrr_in_usd) as mrr_usd,
         sum(arr_in_usd) as arr_usd
     from revenues
     where
@@ -58,7 +57,6 @@ final as ( -- combine date spine and key revenue metrics at contract level
         saas_revenue_usd,
         service_revenue_usd,
         revenue_usd,
-        mrr_usd,
         arr_usd
     from revenue_metrics_daily
 )

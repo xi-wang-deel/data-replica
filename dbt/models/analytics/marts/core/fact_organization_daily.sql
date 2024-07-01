@@ -159,7 +159,6 @@ final as ( -- join all activity tables to the data spine
         rod.saas_revenue_usd,
         rod.service_revenue_usd,
         rod.revenue_usd,
-        rod.mrr_usd,
         rod.arr_usd,
 
         -- boolean check

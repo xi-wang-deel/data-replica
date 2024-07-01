@@ -162,7 +162,6 @@ final as ( -- join all aggregations together and use date spine to represent all
         rc.saas_revenue_usd,
         rc.service_revenue_usd,
         rc.revenue_usd,
-        rc.mrr_usd,
         rc.arr_usd,
         ocm.is_organization_payable_monthly,
         rc.contracts_generating_revenue > 0 as is_organization_generating_revenue_monthly,
