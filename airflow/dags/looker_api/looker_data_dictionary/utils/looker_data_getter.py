@@ -292,7 +292,7 @@ def get_dashboard_elements(ids: list[str], batch_size: int = 100):
     with ThreadPoolExecutor(max_workers=5) as executor:
         files_to_put = executor.map(
             lambda x: LookerDataGetter(
-                full_table_name="dev_raw.api.looker_dashboard_elements",
+                full_table_name=f"{DB_PREFIX}raw.api.looker_dashboard_elements",
                 func="search_dashboard_elements",
                 func_kwargs={
                     "transport_options": {"timeout": 600},
@@ -303,7 +303,7 @@ def get_dashboard_elements(ids: list[str], batch_size: int = 100):
         )
     # TODO: Decouple getting data from the Load part (use Snowflake Data Loader.)
     loader = LookerDataGetter(
-        full_table_name="dev_raw.api.looker_dashboard_elements",
+        full_table_name=f"{DB_PREFIX}raw.api.looker_dashboard_elements",
         func="search_dashboard_elements",
     )
     for file in files_to_put:
