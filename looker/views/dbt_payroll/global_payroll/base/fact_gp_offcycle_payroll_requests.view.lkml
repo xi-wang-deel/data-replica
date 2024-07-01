@@ -160,6 +160,7 @@ view: fact_gp_offcycle_payroll_requests {
     type: time
     datatype: timestamp
     timeframes: [raw, time, date, week, month, quarter, year]
+    description: "Date the off-cycle payroll cycle moved to deel-payment or self payment state "
     sql: ${TABLE}."PAYMENT_REQUEST_ISSUED_AT" ;;
   }
 
