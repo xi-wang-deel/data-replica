@@ -4222,6 +4222,13 @@ view: dim_eor_contracts {
     description: "Legal name of the EOR"
   }
 
+  dimension: eor_legal_entity_name {
+    type: string
+    group_label: "EOR details"
+    sql: ${TABLE}.eor_legal_entity_name ;;
+    description: "Legal Entity name of the EOR"
+  }
+
   dimension: eor_state {
     type: string
     group_label: "EOR details"

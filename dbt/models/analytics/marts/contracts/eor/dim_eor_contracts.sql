@@ -148,6 +148,7 @@ final as (
         eors.eor_internal_name,
         eors.eor_email,
         eors.eor_legal_name,
+        eors.eor_legal_entity_name,
         eors.eor_state,
         eors.eor_city,
         eors.eor_address,
