@@ -237,15 +237,6 @@ view: fact_organization_monthly {
     description: "Total amount of revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams."
   }
 
-  dimension: mrr_usd {
-    hidden: yes
-    label: "MRR USD"
-    group_label: "Revenue Dimensions"
-    type: string
-    sql: ${TABLE}.mrr_usd ;;
-    description: "Monthly Recurring Revenue (MRR) is the money we expect to make from our subscription services each month. It shows our regular income from ongoing subscriptions, excluding one-time fees and variable charges."
-  }
-
   dimension: arr_usd {
     hidden: yes
     label: "ARR USD"

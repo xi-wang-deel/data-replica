@@ -185,17 +185,6 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, sum_revenue_usd]
   }
 
-  measure: sum_mrr_usd {
-    group_label: "Revenue Measures"
-    description: "Sum of total MRR recognized for an organization, revenue where is_mrr = true.
-
-    Monthly Recurring Revenue (MRR) is the money we expect to make from our subscription services each month. It shows our regular income from ongoing subscriptions, excluding one-time fees and variable charges."
-    type: sum
-    value_format_name: currency_value_format
-    sql: ${TABLE}.mrr_usd ;;
-    drill_fields: [detail*, sum_mrr_usd]
-  }
-
   measure: sum_arr_usd {
     group_label: "Revenue Measures"
     description: "Sum of total ARR recognized for an organization, revenue where is_arr = true and multiplied by 12.
