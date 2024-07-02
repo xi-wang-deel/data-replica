@@ -26,6 +26,7 @@ with final as (
         ea_client_reviewed_at,
         ea_request_changes_reason,
         startdate as start_date,
+        seniority_date::date as seniority_date,
 
         exclusivityend as exclusivity_end,
         employmentcountry as employment_country,
