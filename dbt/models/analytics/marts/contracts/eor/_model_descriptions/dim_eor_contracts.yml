@@ -3157,3 +3157,7 @@ models:
       - name: invitation_sent_at
         description: |
           {{ doc("dim_eor_contracts__invitation_sent_at") }}
+
+      - name: seniority_date
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__seniority_date") }}

@@ -4755,6 +4755,17 @@ view: dim_eor_contracts {
     sql: ${TABLE}."STEP_VERIFY_YOUR_IDENTITY_COMPLETED_AT" ;;
   }
 
+  dimension_group: seniority_at {
+    type: time
+    description: "Applicable only to EORs that are transferred. Transfer settings must be enabled on Deel Engine for the respective country. The seniority date is the original start date."
+    timeframes: [
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."SENIORITY_DATE" ;;
+  }
+
 #}
 
 ##################
