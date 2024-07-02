@@ -6,7 +6,8 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'mobility',
     unique_key = '',
-    tags = ['legalpad']
+    tags = ['legalpad'],
+    enabled = False
   )
 }}
 
