@@ -2757,7 +2757,7 @@ view: fact_contracts {
     label: "Total Realized Avg MRR in Last 6 Months"
     description: "Sum of Avg realized SaaS revenue of past 6 closed months per contract"
     value_format_name: usd_0
-    sql: ${avg_monthly_saas_revenue} ;;
+    sql: ${avg_monthly_saas_revenue_last_6_months} ;;
     drill_fields: [detail*]
   }
 
