@@ -37,7 +37,7 @@ date_spine as (
 
 organizations as ( -- get active organizations
     select
-        date as reporting_month,
+        reporting_month,
         coalesce(region, 'no_region_attributed') as region,
         coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(segment, 'no_segment_attributed') as segment,
