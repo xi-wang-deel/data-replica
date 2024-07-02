@@ -352,3 +352,20 @@
     :money_with_wings: Following organizations are mischarged for the previous month!
   query_path: alert_queries/mischarged_orgs_with_percentage_based_pricing.sql
   dbt_command: "dbt --use-experimental-parser build -s tag:mischarging_alerts"
+
+- name: looker_content_validation_error
+  owner: Javier Gamboa
+  type: send_query_results_loop
+  schedule_interval: '0 1 * * 5'
+  channel: C07AZ5F014Z
+  message: |
+    :red-siren: Alert! LookML Errors Detected in Production :red-siren:
+    
+    Check the <https://deel.cloud.looker.com/content_validator|"Looker Content Validator"> to fix them :looker_:
+    
+    We have identified several LookML errors in production as of midnight. Please review and resolve the errors assigned to your team by the end of the week.
+
+    Note that some errors might be due to ongoing developments on your branches and can be disregarded. However, all other errors must be addressed promptly.
+
+  query_path: alert_queries/looker_content_validation_errors.sql
+  slack_user_column: slack_user_column

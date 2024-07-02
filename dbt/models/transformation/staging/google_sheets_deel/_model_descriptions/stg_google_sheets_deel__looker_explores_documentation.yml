@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__looker_explores_documentation__team_owner") }}
 
+      - name: team_owner_slack_group_id
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__team_owner_slack_group_id") }}
+
       - name: data_owner_email
         description: |
           {{ doc("stg_google_sheets_deel__looker_explores_documentation__data_owner_email") }}

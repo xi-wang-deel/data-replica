@@ -17,6 +17,10 @@ The email address of the business owner responsible for the Explore.
 The slack group address of the team owner responsible for the data within the Explore.
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__looker_explores_documentation__team_owner_slack_group_id %}
+The slack group ID of the team owner responsible for the data within the Explore.
+{% enddocs %}
+
 {% docs stg_google_sheets_deel__looker_explores_documentation__data_owner_email %}
 The email address of the data owner responsible for the data within the Explore.
 {% enddocs %}

@@ -157,7 +157,7 @@ for idx, alert in enumerate(alert_configs):
                 results = pd.DataFrame(query_results)
                 if not results.empty:
                     tagged_users_column = tagged_users.upper()
-                    users = results[tagged_users_column].unique().tolist()
+                    users = results[tagged_users_column].dropna().unique().tolist()
                     for user in users:
                         user_results = results[results[tagged_users_column] == user]
                         user_results = user_results.drop(tagged_users_column, axis=1)

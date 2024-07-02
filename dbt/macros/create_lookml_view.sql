@@ -117,22 +117,6 @@
     {% do lookml_view.append('') %}
     {% do lookml_view.append('#}') %}
 
-    -- Create sets placeholder
-    {% do lookml_view.append(
-'
-##################
-#------SETS------#
-##################
-    ') %}
-    {% do lookml_view.append('#{') %}
-    {% do lookml_view.append('') %}
-    {% do lookml_view.append('  set: detail {') %}
-    {% do lookml_view.append('    fields: [') %}
-    {% do lookml_view.append('    ]') %}
-    {% do lookml_view.append('  }') %}
-    {% do lookml_view.append('') %}
-    {% do lookml_view.append('#}') %}
-
     -- Create dimensions
     {% do lookml_view.append(
 '
@@ -241,23 +225,6 @@
 
     {% endfor %}
 
-    {% do lookml_view.append('#}') %}
-
-    -- Create measures
-    {% do lookml_view.append(
-'
-##################
-#----MEASURES----#
-##################
-    ') %}
-    {% do lookml_view.append('#{') %}
-    {% do lookml_view.append('') %}
-    {% do lookml_view.append('  measure: count {') %}
-    {% do lookml_view.append('    hidden: no') %}
-    {% do lookml_view.append('    type: count') %}
-    {% do lookml_view.append('    drill_fields: [detail*]') %}
-    {% do lookml_view.append('  }') %}
-    {% do lookml_view.append('') %}
     {% do lookml_view.append('#}') %}
 
     -- End of view file

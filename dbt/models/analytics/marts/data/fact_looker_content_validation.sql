@@ -30,6 +30,7 @@ final as (
         cv.model_name,
         cv.explore_name,
         eo.team_owner,
+        eo.team_owner_slack_group_id,
         eo.data_owner_email,
 
         --Numerics

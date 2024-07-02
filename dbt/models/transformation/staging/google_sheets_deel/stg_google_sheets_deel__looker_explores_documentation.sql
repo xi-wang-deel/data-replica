@@ -22,12 +22,13 @@ with final as (
         explore_name,
         explore_label,
         team_owner,
+        team_owner_slack_group_id,
         data_owner_email_ as data_owner_email,
         explore_wiki,
         description,
         use_case,
         business_owner_email_ as business_owner_email,
-        slack_channel
+        slack_channel,
 
 
         -- Numerics
@@ -35,7 +36,7 @@ with final as (
         -- Booleans
 
         -- Timestamps
-            as _fivetran_synced
+        _fivetran_synced
 
     -- Semi-structured Data
 
