@@ -24,8 +24,8 @@ revenue_org_ranges_unioned as ( -- union all sources with min and max date -- ge
         organization_id,
         business_unit,
         primary_product_code,
-        min(date)::date as start_date,
-        max(date)::date as end_date
+        min(reporting_date)::date as start_date,
+        max(reporting_date)::date as end_date
     from revenues
     group by all
 ),
@@ -65,7 +65,7 @@ revenue_org_date_spine as ( -- create spine using start and end dates for each o
 
 revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at organization level
     select
-        date_trunc(month, r.date) as date,
+        date_trunc(month, r.reporting_date) as date,
         r.organization_id,
         r.business_unit,
         r.primary_product_code,
@@ -79,7 +79,7 @@ revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at orga
 
 revenue_contributions_monthly as ( -- group by month and count distinct contracts contributing revenue
     select
-        date_trunc(month, date) as date,
+        date_trunc(month, reporting_date) as date,
         business_unit,
         organization_id,
         primary_product_code,
@@ -93,7 +93,7 @@ final as ( -- combine date spine and key revenue metrics at organization level
     select
         {{ dbt_utils.generate_surrogate_key(['rods.date', 'rods.organization_id', 'rods.business_unit', 'rods.primary_product_code']) }}
             as unique_key,
-        rods.date,
+        rods.date as reporting_month,
         rods.organization_id,
         rods.business_unit,
         rods.primary_product_code,

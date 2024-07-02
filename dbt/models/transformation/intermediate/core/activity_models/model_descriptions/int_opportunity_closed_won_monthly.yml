@@ -17,7 +17,7 @@ models:
           - unique
           - not_null
 
-      - name: closed_won_month
+      - name: reporting_month
         description: |
           {{ doc("int_region_gtm_monthly__reporting_month") }}
 

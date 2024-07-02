@@ -1,4 +1,4 @@
--- int_organization_spine_daily.sql
+-- int_organization_spine_daily
 
 {{
   config(
@@ -18,18 +18,18 @@
     This lookback value is captured in the `date_query` value below.
     During the execution of the model, we will log the date value for reference. */
 
-{%- if execute and is_incremental() -%} --noqa
-    {%- set date_query -%}
-        select max(date)::date from {{ this }}
-    {% endset %}
-    {%- set date_result = run_query(date_query) -%}
-    {%- set max_date = date_result.columns[0].values()[0] -%}
+{%- if execute and is_incremental() -%} -- noqa
+    {%- set date_query -%} -- noqa
+        select max(reporting_date)::date from {{ this }} -- noqa
+    {% endset %} -- noqa
+    {%- set date_result = run_query(date_query) -%} -- noqa
+    {%- set max_date = date_result.columns[0].values()[0] -%} -- noqa
 
-    {{ log("Utilizing incremental materialization with date filtering.", True) }}
-    {{ log("Date Filter Value: " ~ max_date, True) }}
-{% elif execute %}
-    {{ log("Running as table materialization.", True) }}
-{% endif %}
+    {{ log("Utilizing incremental materialization with date filtering.", True) }} -- noqa
+    {{ log("Date Filter Value: " ~ max_date, True) }} -- noqa
+{% elif execute %} -- noqa
+    {{ log("Running as table materialization.", True) }} -- noqa
+{% endif %} -- noqa
 
 ------------
 
@@ -59,7 +59,7 @@ orgs_with_placeholder as (
         min_revenue_date,
         date_trunc(month, min_revenue_date)::date as min_revenue_month,
         least_ignore_nulls(created_at, min_revenue_date) as start_date
-    from {{ ref('base_organization') }}
+    from {{ ref('base_organization') }} -- noqa
 
     union all
 
@@ -109,7 +109,7 @@ final as (
     select distinct
         {{ dbt_utils.generate_surrogate_key(['d.date', 'org.organization_id::text', 'org.business_unit', 'org.primary_product_code']) }}
             as unique_key,
-        d.date,
+        d.date as reporting_date,
         d.is_week_last_day_or_now,
         d.is_month_last_day_or_now,
         d.is_quarter_last_day_or_now,

@@ -17,7 +17,7 @@ with date_base as ( -- import date values for date spine
         is_month_last_day_or_now
     from {{ ref('dim_date') }}
     {% if is_incremental() %}
-        where date >= (select max(date) from {{ this }})
+        where date >= (select max(reporting_date) from {{ this }})
     {% endif %}
 ),
 
@@ -30,7 +30,7 @@ profile_addons as ( -- import contract addon object contains date range start an
 final as ( -- use date spine to create table with record per day that a contract addon was active
     select
         {{ dbt_utils.generate_surrogate_key(['d.date' , 'pa.hris_profile_id', 'pa.product_id']) }} as unique_key,
-        d.date,
+        d.date as reporting_date,
         d.is_month_last_day_or_now,
         pa.organization_id,
         pa.hris_profile_id,

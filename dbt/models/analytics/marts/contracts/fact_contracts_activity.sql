@@ -22,7 +22,7 @@ with active_eor_payrolls as (
 
 contract_addons as (
     select
-        date,
+        reporting_date,
         contract_id,
         product_id,
         product_type
@@ -194,7 +194,7 @@ final as (
         left join contract_addons as addons
             on
                 aca.contract_id = addons.contract_id
-                and aca.date = addons.date
+                and aca.date = addons.reporting_date
     where
         aca.contract_id > 0
         and aca.is_active = true

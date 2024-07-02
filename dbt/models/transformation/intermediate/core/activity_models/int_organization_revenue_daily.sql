@@ -15,12 +15,12 @@ with revenues as ( -- get all revenues records
 
 aggregation_daily as ( -- group by day and list key revenue KPIs at organization level
     select
-        {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'business_unit', 'primary_product_code']) }}
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id', 'business_unit', 'primary_product_code']) }}
             as unique_key,
         organization_id,
         business_unit,
         primary_product_code,
-        date::date as date,
+        reporting_date,
         round(sum(saas_revenue_usd), 2) as saas_revenue_usd,
         round(sum(service_revenue_usd), 2) as service_revenue_usd,
         round(sum(revenue_usd), 2) as revenue_usd,

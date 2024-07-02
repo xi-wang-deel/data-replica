@@ -52,7 +52,7 @@ Count of time-off requests or management actions by the organization on the spec
 Indicates the number of times workflow-related features were used by the organization on the specified date.
 {% enddocs %}
 
-{% docs int_organization_deelhr_daily__date %}
+{% docs int_organization_deelhr_daily__reporting_date %}
 Any day from 2018 until the current date.
 {% enddocs %}
 

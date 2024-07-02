@@ -9,7 +9,7 @@ Unique id for a record. A surrogate key created from date, organization, and bus
 Deel organization identifier sourced from the product reviews object
 {% enddocs %}
 
-{% docs int_organization_csat_daily__date %}
+{% docs int_organization_csat_daily__reporting_date %}
 Day that the organization's CSAT reviews were submitted
 {% enddocs %}
 

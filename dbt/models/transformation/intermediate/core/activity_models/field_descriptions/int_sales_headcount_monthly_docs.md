@@ -2,7 +2,7 @@
 This is a unique md5 hash on month, region, subregion, segment level
 {% enddocs %}
 
-{% docs int_sales_headcount_monthly__headcount_month %}
+{% docs int_sales_headcount_monthly__reporting_month %}
 Month that the headcount numbers are for, at the beginning of the month
 {% enddocs %}
 

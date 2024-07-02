@@ -4,7 +4,7 @@
 Unique id for a record. A surrogate key created from date, contract, and business unit, and primary product code.
 {% enddocs %}
 
-{% docs int_contract_revenue_daily__date %}
+{% docs int_contract_revenue_daily__reporting_date %}
 Day that the contract's revenue activity occurred, the timestamp for recognition can differ based on the revenue category/stream
 {% enddocs %}
 

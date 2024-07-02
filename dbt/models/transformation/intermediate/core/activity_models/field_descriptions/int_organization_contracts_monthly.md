@@ -4,7 +4,7 @@
 Unique id for a record. A surrogate key created from date (month), organization, and business unit, and primary product code.
 {% enddocs %}
 
-{% docs int_organization_contracts_monthly__date %}
+{% docs int_organization_contracts_monthly__reporting_date %}
 Month that the organization's contract activity occurred
 {% enddocs %}
 

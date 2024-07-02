@@ -19,7 +19,7 @@ models:
 
       - name: activity_month
         description: |
-          {{ doc("int_accounts_monthly__activity_month") }}
+          {{ doc("int_accounts_monthly__reporting_month") }}
 
       - name: deel_region
         description: |

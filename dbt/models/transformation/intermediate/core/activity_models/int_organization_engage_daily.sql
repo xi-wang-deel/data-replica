@@ -29,7 +29,7 @@ plugin_connections as ( -- getting plugin connection data, and filtering out ina
 
 joined as (
     select
-        date_base.date,
+        date_base.date as reporting_date,
         date_base.business_unit,
         date_base.primary_product_code,
         coalesce(connections.organization_id::text, 'no_organization_attributed') as organization_id,
@@ -42,7 +42,7 @@ joined as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'business_unit', 'primary_product_code']) }}
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id', 'business_unit', 'primary_product_code']) }}
             as unique_key,
         *
     from joined

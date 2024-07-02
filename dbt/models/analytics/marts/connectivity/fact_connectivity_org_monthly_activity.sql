@@ -11,7 +11,7 @@ with active_orgs_monthly as (
 
     select distinct
         organization_id,
-        date as activity_month
+        reporting_month as activity_month
     from {{ ref('int_organization_contracts_monthly') }}
     where
         contracts_active_monthly > 0
@@ -21,7 +21,7 @@ with active_orgs_monthly as (
 
 revenue_monthly as (
     select
-        date as revenue_month,
+        reporting_month as revenue_month,
         organization_id,
         sum(revenue_usd) as revenue_usd
     from {{ ref('int_organization_revenue_monthly') }}
@@ -35,7 +35,7 @@ revenue_monthly as (
 gmv_monthly as (
 
     select
-        date_trunc('month', date) as gmv_month,
+        date_trunc('month', reporting_date) as gmv_month,
         organization_id,
         /* processed + paid GMV are taken */
         sum(coalesce(gmv_paid_amount_usd, 0) + coalesce(gmv_processing_amount_usd, 0)) as gmv_usd

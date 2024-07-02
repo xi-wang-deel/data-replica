@@ -66,9 +66,9 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__count_workflows") }}
 
-      - name: date
+      - name: reporting_date
         description: |
-          {{ doc("int_organization_deelhr_daily__date") }}
+          {{ doc("int_organization_deelhr_daily__reporting_date") }}
 
       - name: is_deel_hr_auto_enabled
         description: |

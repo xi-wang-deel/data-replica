@@ -12,7 +12,7 @@ with active_orgs_monthly as (
 
     select distinct
         organization_id,
-        date as activity_month
+        reporting_month as activity_month
     from {{ ref('int_organization_contracts_monthly') }}
     where
         contracts_active_monthly > 0

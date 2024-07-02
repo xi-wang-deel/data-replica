@@ -16,15 +16,16 @@ with organization_daily_stats as ( -- import for data points on organization lev
 
 organization_monthly_agg as ( -- aggregate data points on organization level to monthly level
     select
-        date_trunc(month, date) as month,
+        date_trunc(month, reporting_date) as reporting_month,
         organization_id,
         business_unit,
         primary_product_code,
-        {{ dbt_utils.generate_surrogate_key(['month', 'organization_id', 'business_unit', 'primary_product_code']) }}
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id', 'business_unit', 'primary_product_code']) }}
             as unique_key,
 
         max(case when is_custom_fields_used_on_date then 1 else 0 end)
         + max(case when are_direct_employees_onboarded_on_date then 1 else 0 end)
+        + max(case when are_direct_employees_offboarded_on_date then 1 else 0 end)
         + max(case when are_direct_employees_offboarded_on_date then 1 else 0 end)
         + max(case when is_workflow_used_on_date then 1 else 0 end)
         + max(case when is_custom_data_reports_used_on_date then 1 else 0 end)
@@ -41,7 +42,7 @@ organization_monthly_agg as ( -- aggregate data points on organization level to 
 final as (
     select
         unique_key,
-        month,
+        reporting_month,
         organization_id,
         business_unit,
         primary_product_code,

@@ -17,9 +17,9 @@ models:
           - unique
           - not_null
 
-      - name: sales_qualified_month
+      - name: reporting_month
         description: |
-          {{ doc("int_opportunity_sales_qualified_monthly__sales_qualified_month") }}
+          {{ doc("int_opportunity_sales_qualified_monthly__reporting_month") }}
 
       - name: deel_region
         description: |

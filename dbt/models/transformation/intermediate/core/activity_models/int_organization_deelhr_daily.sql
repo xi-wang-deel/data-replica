@@ -360,7 +360,7 @@ final as (
                                              'cross_join.organization_id',
                                              'cross_join.business_unit',
                                              'cross_join.primary_product_code']) }} as unique_key,
-        cross_join.date,
+        cross_join.date as reporting_date,
         cross_join.organization_id::varchar as organization_id,
         cross_join.business_unit,
         cross_join.primary_product_code,

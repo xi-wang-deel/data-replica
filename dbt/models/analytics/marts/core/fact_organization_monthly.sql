@@ -19,18 +19,18 @@
     This lookback value is captured in the `date_query` value below.
     During the execution of the model, we will log the date value for reference. */
 
-{%- if execute and is_incremental() -%}
-    {%- set date_query -%}
-        select date_trunc(month, max(date))::date - interval '1 month' from {{ this }}
-    {% endset %}
-    {%- set date_result = run_query(date_query) -%}
-    {%- set max_date = date_result.columns[0].values()[0] -%}
+{%- if execute and is_incremental() -%} -- noqa
+    {%- set date_query -%} -- noqa
+        select date_trunc(month, max(reporting_month))::date - interval '1 month' from {{ this }} -- noqa
+    {% endset %} -- noqa
+    {%- set date_result = run_query(date_query) -%} -- noqa
+    {%- set max_date = date_result.columns[0].values()[0] -%} -- noqa
 
-    {{ log("Utilizing incremental materialization with date filtering.", True) }}
-    {{ log("Date Filter Value: " ~ max_date, True) }}
-{% elif execute %}
-    {{ log("Running as table materialization.", True) }}
-{% endif %}
+    {{ log("Utilizing incremental materialization with date filtering.", True) }} -- noqa
+    {{ log("Date Filter Value: " ~ max_date, True) }} -- noqa
+{% elif execute %} -- noqa
+    {{ log("Running as table materialization.", True) }} -- noqa
+{% endif %} -- noqa
 
 
 -- Importing CTEs --
@@ -38,7 +38,7 @@ with active_org_date_spine as ( -- import date values (month only) for date spin
     select *
     from {{ ref('int_organization_spine_monthly') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -46,7 +46,7 @@ organization_daily_stats as ( -- import for data points on organization level
     select *
     from {{ ref('fact_organization_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -54,7 +54,7 @@ org_rev_monthly as ( -- import organization revenue metrics on monthly granulari
     select *
     from {{ ref('int_organization_revenue_monthly') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -62,7 +62,7 @@ organization_engage_monthly as (
     select *
     from {{ ref('int_organization_engage_monthly') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -70,13 +70,13 @@ organization_contracts_monthly as (
     select *
     from {{ ref('int_organization_contracts_monthly') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
 organization_monthly_agg as (
     select
-        date_trunc(month, odc.date) as date_c,
+        date_trunc(month, odc.reporting_date) as date_c,
         odc.organization_id,
         odc.business_unit,
         odc.primary_product_code,
@@ -111,7 +111,7 @@ final as ( -- join all aggregations together and use date spine to represent all
     select
         acods.unique_key,
         acods.organization_month_key,
-        acods.date,
+        acods.reporting_month,
         acods.organization_id,
         acods.account_id,
         acods.account_owner_id,

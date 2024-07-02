@@ -21,7 +21,7 @@ with invoices as ( -- import invoices for gmv calcs
 
 invoice_gmv_metrics as ( -- define KPIs for gmv metrics
     select
-        i.issued_at::date as date, -- categorize issued_at as date field
+        i.issued_at::date as reporting_date, -- categorize issued_at as date field
         coalesce(te.organization_id::text, 'no_organization_attributed') as organization_id,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
@@ -43,9 +43,9 @@ invoice_gmv_metrics as ( -- define KPIs for gmv metrics
 
 final as ( -- create unique key
     select
-        {{ dbt_utils.generate_surrogate_key(['date' , 'organization_id', 'business_unit', 'primary_product_code']) }}
+        {{ dbt_utils.generate_surrogate_key(['reporting_date' , 'organization_id', 'business_unit', 'primary_product_code']) }}
             as unique_key,
-        date,
+        reporting_date,
         organization_id,
         business_unit,
         primary_product_code,

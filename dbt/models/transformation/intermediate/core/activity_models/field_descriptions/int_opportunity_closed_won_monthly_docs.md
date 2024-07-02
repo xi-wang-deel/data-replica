@@ -1,4 +1,4 @@
-{% docs int_opportunity_closed_won_monthly__closed_won_month %}
+{% docs int_opportunity_closed_won_monthly__reporting_month %}
 Month when the opportunity was closed won
 {% enddocs %}
 

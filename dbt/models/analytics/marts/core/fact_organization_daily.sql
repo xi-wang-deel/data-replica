@@ -19,18 +19,18 @@
     This lookback value is captured in the `date_query` value below.
     During the execution of the model, we will log the date value for reference. */
 
-{%- if execute and is_incremental() -%}
-    {%- set date_query -%}
-        select date_trunc(month, max(date))::date - interval '1 month' from {{ this }}
-    {% endset %}
-    {%- set date_result = run_query(date_query) -%}
-    {%- set max_date = date_result.columns[0].values()[0] -%}
+{%- if execute and is_incremental() -%} -- noqa
+    {%- set date_query -%} -- noqa
+        select date_trunc(month, max(reporting_date))::date - interval '1 month' from {{ this }} -- noqa
+    {% endset %} -- noqa
+    {%- set date_result = run_query(date_query) -%} -- noqa
+    {%- set max_date = date_result.columns[0].values()[0] -%} -- noqa
 
-    {{ log("Utilizing incremental materialization with date filtering.", True) }}
-    {{ log("Date Filter Value: " ~ max_date, True) }}
-{% elif execute %}
-    {{ log("Running as table materialization.", True) }}
-{% endif %}
+    {{ log("Utilizing incremental materialization with date filtering.", True) }} -- noqa
+    {{ log("Date Filter Value: " ~ max_date, True) }} -- noqa
+{% elif execute %} -- noqa
+    {{ log("Running as table materialization.", True) }} -- noqa
+{% endif %} -- noqa
 
 
 -- Importing CTEs --
@@ -38,7 +38,7 @@ with organization_spine_daily as ( -- bring in organization daily spine
     select *
     from {{ ref('int_organization_spine_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -46,7 +46,7 @@ contracts_active_by_org_by_day as (
     select *
     from {{ ref('int_organization_contracts_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -54,7 +54,7 @@ revenue_by_org_by_day as (
     select *
     from {{ ref('int_organization_revenue_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -62,7 +62,7 @@ invoices_paid_by_org_by_day as (
     select *
     from {{ ref('int_organization_invoices_paid_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -70,7 +70,7 @@ csat_ratings_by_org_by_day as (
     select *
     from {{ ref('int_organization_csat_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -78,7 +78,7 @@ zd_tickets_by_org_by_day as (
     select *
     from {{ ref('int_organization_zd_tickets_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -86,7 +86,7 @@ gmv_by_org_by_day as (
     select *
     from {{ ref('int_organization_gmv_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -94,7 +94,7 @@ engage_plugins_by_org_by_day as (
     select *
     from {{ ref('int_organization_engage_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -102,15 +102,15 @@ deel_hr_by_org_by_day as (
     select *
     from {{ ref('int_organization_deelhr_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
 final as ( -- join all activity tables to the data spine
     select
-        {{ dbt_utils.generate_surrogate_key(['dos.date', 'dos.organization_id', 'dos.business_unit', 'dos.primary_product_code']) }}
+        {{ dbt_utils.generate_surrogate_key(['dos.reporting_date', 'dos.organization_id', 'dos.business_unit', 'dos.primary_product_code']) }}
             as unique_key,
-        dos.date,
+        dos.reporting_date,
         dos.is_week_last_day_or_now,
         dos.is_month_last_day_or_now,
         dos.is_quarter_last_day_or_now,

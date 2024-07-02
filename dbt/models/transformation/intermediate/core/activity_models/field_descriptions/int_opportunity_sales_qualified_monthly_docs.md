@@ -1,4 +1,4 @@
-{% docs int_opportunity_sales_qualified_monthly__sales_qualified_month %}
+{% docs int_opportunity_sales_qualified_monthly__reporting_month %}
 Month when the opportunity was sales qualified
 {% enddocs %}
 

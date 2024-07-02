@@ -71,7 +71,7 @@ base as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['contract_id', 'issued_month', 'organization_id', 'primary_product_code']) }} as unique_key,
-        issued_month as date,
+        issued_month as reporting_month,
         issued_month,
         contract_id,
         organization_id,

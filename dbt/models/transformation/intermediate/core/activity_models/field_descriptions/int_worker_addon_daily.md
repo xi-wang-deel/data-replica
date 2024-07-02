@@ -1,7 +1,7 @@
 
 # int_profile_addon_daily
 
-{% docs int_worker_addon_daily__date %}
+{% docs int_worker_addon_daily__reporting_date %}
 Date spine. Any day until now.
 {% enddocs %}
 

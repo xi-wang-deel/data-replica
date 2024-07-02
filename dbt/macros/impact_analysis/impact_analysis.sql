@@ -70,9 +70,9 @@
     ] %}
 
     {% set core_macro_arguments = [
-        ('core_daily', 'date_comparison', 'month'),
+        ('core_daily', 'date_comparison_daily', 'month'),
         ('core_daily', 'dimension_comparison', 'business_unit'),
-        ('core_monthly', 'date_comparison', 'month'),
+        ('core_monthly', 'date_comparison_monthly', 'month'),
         ('core_monthly', 'dimension_comparison', 'business_unit')
     ] %}
 

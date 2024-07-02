@@ -36,8 +36,8 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
         organization_id,
         business_unit,
         primary_product_code,
-        min(date)::date as start_date,
-        max(date)::date as end_date
+        min(reporting_date)::date as start_date,
+        max(reporting_date)::date as end_date
     from active_contract_addons
     group by all
 
@@ -97,9 +97,9 @@ org_active_contracts_daily as ( -- aggregate and define KPIs for organization ac
 
 org_active_contract_addons_daily as ( -- aggregate and define KPIs for organization contract add-ons
     select
-        {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'business_unit', 'primary_product_code']) }}
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id', 'business_unit', 'primary_product_code']) }}
             as unique_key,
-        date,
+        reporting_date,
         organization_id,
         business_unit,
         primary_product_code,
@@ -112,7 +112,7 @@ org_active_contract_addons_daily as ( -- aggregate and define KPIs for organizat
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
-        acods.date,
+        acods.date as reporting_date,
         coalesce(acods.organization_id, 'no_organization_attributed') as organization_id,
         acods.is_month_last_day_or_now,
         acods.business_unit,

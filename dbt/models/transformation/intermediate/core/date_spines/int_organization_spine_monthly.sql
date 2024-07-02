@@ -18,18 +18,18 @@
     This lookback value is captured in the `date_query` value below.
     During the execution of the model, we will log the date value for reference. */
 
-{%- if execute and is_incremental() -%}
-    {%- set date_query -%}
-        select max(date)::date from {{ this }}
-    {% endset %}
-    {%- set date_result = run_query(date_query) -%}
-    {%- set max_date = date_result.columns[0].values()[0] -%}
+{%- if execute and is_incremental() -%} -- noqa
+    {%- set date_query -%} -- noqa
+        select max(reporting_month)::date from {{ this }} -- noqa
+    {% endset %} -- noqa
+    {%- set date_result = run_query(date_query) -%} -- noqa
+    {%- set max_date = date_result.columns[0].values()[0] -%} -- noqa
 
-    {{ log("Utilizing incremental materialization with date filtering.", True) }}
-    {{ log("Date Filter Value: " ~ max_date, True) }}
-{% elif execute %}
-    {{ log("Running as table materialization.", True) }}
-{% endif %}
+    {{ log("Utilizing incremental materialization with date filtering.", True) }} -- noqa
+    {{ log("Date Filter Value: " ~ max_date, True) }} -- noqa
+{% elif execute %} -- noqa
+    {{ log("Running as table materialization.", True) }} -- noqa
+{% endif %} -- noqa
 
 ------------
 
@@ -38,18 +38,20 @@ with organization_spine_daily as (
     from {{ ref('int_organization_spine_daily') }}
     where
     /* utilize date filter to only ingest the latest dimensions per month / or current date */
-        (is_month_last_day_or_now = true
-            or date = current_date - interval '1 day')
+        (
+            is_month_last_day_or_now = true
+            or reporting_date = current_date - interval '1 day'
+        )
 
     {% if is_incremental() %} -- noqa
     /* utilize incremental flag for the date import, this way we ingest only data for the current month to perform transformations and insert */
-        and date >= '{{ max_date }}' --noqa
+        and reporting_date >= '{{ max_date }}' --noqa
     {% endif %}
 ),
 
 final as (
     select
-        date_trunc(month, date) as date,
+        date_trunc(month, reporting_date) as reporting_month,
         organization_id,
         account_id,
         account_owner_id,
@@ -63,9 +65,9 @@ final as (
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'business_unit', 'primary_product_code']) }}
+    {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id', 'business_unit', 'primary_product_code']) }}
         as unique_key,
-    {{ dbt_utils.generate_surrogate_key(['date', 'organization_id']) }}
+    {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id']) }}
         as organization_month_key,
     *
 from final

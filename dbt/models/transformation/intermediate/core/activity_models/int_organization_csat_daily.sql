@@ -12,7 +12,7 @@ with ratings as ( -- import rating records and count by profile_id and day
     select
         coalesce(p.last_organization_id::text, 'no_organization_attributed') as organization_id,
         csat.profile_id,
-        csat.created_at::date as date,
+        csat.created_at::date as reporting_date,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         count(distinct csat.review_id) as csat_reviews_submitted,
@@ -37,8 +37,8 @@ with ratings as ( -- import rating records and count by profile_id and day
 
 final as ( -- aggregate by day and organization
     select
-        {{ dbt_utils.generate_surrogate_key(['date' , 'organization_id', 'business_unit', 'primary_product_code']) }} as unique_key,
-        date,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date' , 'organization_id', 'business_unit', 'primary_product_code']) }} as unique_key,
+        reporting_date,
         organization_id,
         business_unit,
         primary_product_code,

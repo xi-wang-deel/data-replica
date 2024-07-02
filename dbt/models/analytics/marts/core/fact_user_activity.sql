@@ -31,7 +31,7 @@ user_metrics_by_day as (
 
 final as (
     select
-        d.date,
+        d.date as reporting_date,
         d.is_month_last_day_or_now,
         count(distinct u.user_id) as count_users,
         count(case when u.is_blocked = true then 1 end) as count_blocked_users
@@ -39,7 +39,7 @@ final as (
         date_spine as d
         left join user_metrics_by_day as u
             on d.date between u.start_date and u.end_date
-    group by 1,2
+    group by 1, 2
 )
 
 select *

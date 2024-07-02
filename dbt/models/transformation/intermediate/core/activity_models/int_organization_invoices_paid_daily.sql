@@ -15,7 +15,7 @@ with invoices as ( -- import invoice data
 
 invoice_metrics as ( -- define KPIs for invoices paid
     select
-        i.paid_at::date as date, -- categorize paid_at as date field
+        i.paid_at::date as reporting_date, -- categorize paid_at as date field
         coalesce(te.organization_id::text, 'no_organization_attributed') as organization_id,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
@@ -35,9 +35,9 @@ invoice_metrics as ( -- define KPIs for invoices paid
 
 final as ( -- combine invoice KPIs and date spine
     select
-        {{ dbt_utils.generate_surrogate_key(['date' , 'organization_id', 'business_unit', 'primary_product_code']) }}
+        {{ dbt_utils.generate_surrogate_key(['reporting_date' , 'organization_id', 'business_unit', 'primary_product_code']) }}
             as unique_key,
-        date,
+        reporting_date,
         organization_id,
         business_unit,
         primary_product_code,

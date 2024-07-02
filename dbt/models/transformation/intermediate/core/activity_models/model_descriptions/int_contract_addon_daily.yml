@@ -16,9 +16,9 @@ models:
           - unique
           - not_null
 
-      - name: date
+      - name: reporting_date
         description: |
-          {{ doc("int_contract_addon_daily__date") }}
+          {{ doc("int_contract_addon_daily__reporting_date") }}
 
       - name: is_month_last_day_or_now
         description: |

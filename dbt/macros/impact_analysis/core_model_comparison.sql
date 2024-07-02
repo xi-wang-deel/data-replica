@@ -9,8 +9,8 @@
     ] %}
 
     -- Run check on object_type argument, provide error message with argument options
-    {% if not type in ['dimension_comparison', 'date_comparison'] %}
-        {{ print('\033[31m[FAILED]\033[0m Something is wrong, please check your macro arguments. We accept \033[33mdate_comparison\033[0m and \033[33mdimension_comparison\033[0m as values for the \033[33mtype\033[0m argument.') }}
+    {% if not type in ['dimension_comparison', 'date_comparison_daily', 'date_comparison_monthly'] %}
+        {{ print('\033[31m[FAILED]\033[0m Something is wrong, please check your macro arguments. We accept \033[33mdate_comparison_daily\033[0m, \033[33mdate_comparison_monthly\033[0m, and \033[33mdimension_comparison\033[0mas values for the \033[33mtype\033[0m argument.') }}
     {% endif %}
 
 
@@ -19,8 +19,10 @@
         with old_table as (
             select
 
-                {% if type == 'date_comparison' %}
-                    date_trunc({{ detail }}, date) as {{ detail }},
+                {% if type == 'date_comparison_daily' %}
+                    date_trunc({{ detail }}, reporting_date) as {{ detail }},
+                {% elif type == 'date_comparison_monthly' %}
+                    date_trunc({{ detail }}, reporting_month) as {{ detail }},
                 {% elif type == 'dimension_comparison' %}
                     {{ detail }},
                 {% endif %}
@@ -36,8 +38,10 @@
         new_table as (
             select
 
-                {% if type == 'date_comparison' %}
-                    date_trunc({{ detail }}, date) as {{ detail }},
+                {% if type == 'date_comparison_daily' %}
+                    date_trunc({{ detail }}, reporting_date) as {{ detail }},
+                {% elif type == 'date_comparison_monthly' %}
+                    date_trunc({{ detail }}, reporting_month) as {{ detail }},
                 {% elif type == 'dimension_comparison' %}
                     {{ detail }},
                 {% endif %}

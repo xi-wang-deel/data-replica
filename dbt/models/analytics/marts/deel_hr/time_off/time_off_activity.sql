@@ -27,7 +27,7 @@ deel_hr_orgs as (
             on fom.organization_id = org.organization_id
     where
         org.count_total_contracts_active >= 1
-        and fom.date >= '2023-01-01'
+        and fom.reporting_date >= '2023-01-01'
         and not org.is_churn
 ),
 

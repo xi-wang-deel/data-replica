@@ -14,7 +14,7 @@
 with final as (
     select
         unique_key,
-        month,
+        reporting_month,
         organization_id,
         business_unit,
         primary_product_code,

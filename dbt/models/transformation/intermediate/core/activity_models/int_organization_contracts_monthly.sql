@@ -52,8 +52,8 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
         organization_id::text,
         business_unit,
         primary_product_code,
-        min(date)::date as start_date,
-        max(date)::date as end_date
+        min(reporting_date)::date as start_date,
+        max(reporting_date)::date as end_date
     from active_contract_addons
     group by all
 
@@ -63,8 +63,8 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
         organization_id::text,
         business_unit,
         primary_product_code,
-        min(date)::date as start_date,
-        max(date)::date as end_date
+        min(reporting_month)::date as start_date,
+        max(reporting_month)::date as end_date
     from contracts_payable
     group by all
 ),
@@ -111,7 +111,7 @@ org_active_contracts_monthly as ( -- aggregate and define KPIs for organization 
 
 org_active_contract_addons_monthly as ( -- aggregate and define KPIs for organization contract add-ons
     select
-        date_trunc(month, date) as date_c,
+        date_trunc(month, reporting_date) as date_c,
         coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id_c,
         business_unit,
         primary_product_code,
@@ -140,7 +140,7 @@ org_contracts_payable_monthly as ( -- aggregate and define KPIs for organization
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
-        acods.date,
+        acods.date as reporting_month,
         acods.organization_id,
         acods.business_unit,
         acods.primary_product_code,

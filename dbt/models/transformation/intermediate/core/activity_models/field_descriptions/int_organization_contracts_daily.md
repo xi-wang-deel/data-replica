@@ -5,7 +5,7 @@
 Unique id for a record. A surrogate key created from date, organization, and business unit, and primary product code.
 {% enddocs %}
 
-{% docs int_organization_contracts_daily__date %}
+{% docs int_organization_contracts_daily__reporting_date %}
 Day that the organization's contract activity occurred
 {% enddocs %}
 

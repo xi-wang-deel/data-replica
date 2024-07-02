@@ -4,7 +4,7 @@
 Total count of features used by an organization
 {% enddocs %}
 
-{% docs int_organization_deelhr_monthly__month %}
+{% docs int_organization_deelhr_monthly__reporting_month %}
 Total count of features used by an organization
 {% enddocs %}
 

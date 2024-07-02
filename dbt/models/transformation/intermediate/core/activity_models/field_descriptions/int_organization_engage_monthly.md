@@ -4,7 +4,7 @@
 Unique id for a record. A surrogate key created from date (month), organization, and business unit, and primary product code.
 {% enddocs %}
 
-{% docs int_organization_engage_monthly__date %}
+{% docs int_organization_engage_monthly__reporting_month %}
 Month that the organization's engage activity occurred
 {% enddocs %}
 
