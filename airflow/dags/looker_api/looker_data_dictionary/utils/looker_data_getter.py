@@ -10,6 +10,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     create_table,
     put_file,
     remove_file_from_stage,
+    drop_table,
     FILE_TYPE_MAP,
 )
 from deel_custom_packages.utils.airflow_utils import is_prod, log
@@ -284,7 +285,7 @@ def get_dashboards():
 
 
 def get_dashboard_elements(ids: list[str], batch_size: int = 100):
-
+    TABLE_NAME = f"{DB_PREFIX}raw.api.looker_dashboard_elements"
     batched_ids = [
         ",".join(ids[i : i + batch_size]) for i in range(0, len(ids) + 1, batch_size)
     ]
@@ -292,7 +293,7 @@ def get_dashboard_elements(ids: list[str], batch_size: int = 100):
     with ThreadPoolExecutor(max_workers=5) as executor:
         files_to_put = executor.map(
             lambda x: LookerDataGetter(
-                full_table_name=f"{DB_PREFIX}raw.api.looker_dashboard_elements",
+                full_table_name=TABLE_NAME,
                 func="search_dashboard_elements",
                 func_kwargs={
                     "transport_options": {"timeout": 900},
@@ -301,6 +302,8 @@ def get_dashboard_elements(ids: list[str], batch_size: int = 100):
             ).extract(),
             batched_ids,
         )
+    db, schema, table = tuple(TABLE_NAME.split("."))
+    drop_table(db=db, schema=schema, table_name=table, role=ROLE, warehouse=WAREHOUSE)
     # TODO: Decouple getting data from the Load part (use Snowflake Data Loader.)
     loader = LookerDataGetter(
         full_table_name=f"{DB_PREFIX}raw.api.looker_dashboard_elements",
