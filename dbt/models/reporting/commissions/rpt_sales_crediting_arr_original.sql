@@ -530,6 +530,8 @@ peo_engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Enga
         left join fact_invoices as i
             on r.invoice_id = i.invoice_id
     where r.revenue_stream_id in (73, 37)
+    and i.paid_at is not null
+    and i.status not in ('failed', 'refunded')
     group by all
 ),
 
@@ -541,7 +543,7 @@ peo_crediting as ( -- Gets the crediting value of PEO by organization based on t
         'organization' as contract_category,
         'peo' as crediting_value_rule,
         revenue_stream_id,
-        issued_at as credit_at,
+        paid_at as credit_at,
         iff(
             revenue_in_usd
             < coalesce(
@@ -573,7 +575,7 @@ engage_crediting as ( -- Gets the Engage crediting values by organization based 
         'organization' as contract_category,
         'engage' as crediting_value_rule,
         revenue_stream_id,
-        issued_at as credit_at,
+        paid_at as credit_at,
         iff(
             amount_usd
             < coalesce(
@@ -747,6 +749,7 @@ hris_crediting as ( -- Gets the crediting value for HRIS per organization based 
         {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'crediting_month']) }} as uid
     from hris_usage
     where perc_adoption >= 0.5
+    qualify credited_mrr > 0
 ),
 
 unified as ( -- Unites as crediting CTEs
@@ -815,8 +818,12 @@ original as (
         om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
         om.owner_job_title as credited_owner_job_title,
         case
-            when crediting_window_end is null then null
-            when u.credit_at::date <= crediting_window_end then 'New'
+            when original_credited_owner_id is not null and crediting_window_start is null
+                then 'New' -- When crediting window haven't started yet - applicable for HRIS
+            when crediting_window_end is null
+                then null
+            when u.credit_at::date <= crediting_window_end
+                then 'New'
             else 'Expansion'
         end as credit_status
 
