@@ -29,7 +29,7 @@ dashboards_elements as ( --filters only visualizations elements in a dash
     select
         *,
         result_maker_query_id + 1 as result_maker_query_id_plus_1
-    from {{ ref('stg_looker_deel__dashboard_elements') }}
+    from {{ ref('base_looker__dashboard_elements') }}
     where element_type = 'vis'
 ),
 
@@ -76,6 +76,7 @@ final as (
 
         -- strings
         f.folder_name,
+        f.folder_path,
         f.folder_category,
         u.user_email as folder_creator_email,
         d.dashboard_title,
@@ -84,8 +85,9 @@ final as (
         de.element_note_text,
         de.element_note_state,
         de.element_note_display_location,
-        coalesce(lh.query_model, lh2.query_model) as query_model,
-        coalesce(lh.query_explore, lh2.query_explore) as query_explore,
+        de.element_url,
+        de.element_model as query_model,
+        de.element_explore as query_explore,
 
         -- Numerics
         coalesce(bi.item_view_count, 0) as item_view_count,
@@ -97,9 +99,9 @@ final as (
         coalesce(lh.history_created_date, lh2.history_created_date) as query_created_date,
 
         -- Semi-structured Data
-        coalesce(lh.query_fields, lh2.query_fields) as query_fields,
-        coalesce(lh.query_filters, lh2.query_filters) as query_filters,
-        parse_json(to_varchar(coalesce(lh.query_pivots, lh2.query_pivots))) as query_pivots
+        de.element_fields as query_fields,
+        de.element_filters as query_filters,
+        parse_json(to_varchar(de.element_pivots)) as query_pivots
 
 
     from dashboards as d

@@ -19,13 +19,17 @@ models:
         description: |
           {{ doc("int_looker_content_validation__error_id") }}
 
-      - name: look_folder_id
+      - name: folder_id
         description: |
-          {{ doc("int_looker_content_validation__look_folder_id") }}
+          {{ doc("int_looker_content_validation__folder_id") }}
 
       - name: look_id
         description: |
           {{ doc("int_looker_content_validation__look_id") }}
+
+      - name: dashboard_id
+        description: |
+          {{ doc("int_looker_content_validation__dashboard_id") }}
 
       - name: explore_name
         description: |
@@ -39,25 +43,25 @@ models:
         description: |
           {{ doc("int_looker_content_validation__is_removable") }}
 
-      - name: look_folder_name
+      - name: folder_name
         description: |
-          {{ doc("int_looker_content_validation__look_folder_name") }}
+          {{ doc("int_looker_content_validation__folder_name") }}
 
-      - name: look_short_url
+      - name: element_category
         description: |
-          {{ doc("int_looker_content_validation__look_short_url") }}
+          {{ doc("int_looker_content_validation__element_category") }}
 
-      - name: look_title
+      - name: element_path
         description: |
-          {{ doc("int_looker_content_validation__look_title") }}
+          {{ doc("int_looker_content_validation__element_path") }}
 
-      - name: lookml_dashboard
+      - name: element_title
         description: |
-          {{ doc("int_looker_content_validation__lookml_dashboard") }}
+          {{ doc("int_looker_content_validation__element_title") }}
 
-      - name: lookml_dashboard_element
+      - name: dashboard_title
         description: |
-          {{ doc("int_looker_content_validation__lookml_dashboard_element") }}
+          {{ doc("int_looker_content_validation__dashboard_title") }}
 
       - name: message
         description: |

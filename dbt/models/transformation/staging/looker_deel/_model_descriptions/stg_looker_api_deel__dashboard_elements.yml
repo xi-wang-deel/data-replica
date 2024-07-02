@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: stg_looker_api_deel__dashboard_elements
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores all Looker dashboards elements coming from Looker API.
+    columns:
+      - name: dashboard_element_id
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__dashboard_element_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__dashboard_id") }}
+
+      - name: look_id
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__look_id") }}
+
+      - name: result_maker_id
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__result_maker_id") }}
+
+      - name: result_maker_merge_result_id
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__result_maker_merge_result_id") }}
+
+      - name: result_maker_query_id
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__result_maker_query_id") }}
+
+      - name: element_model
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__element_model") }}
+
+      - name: element_explore
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__element_explore") }}
+
+      - name: element_slug
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__slug") }}
+
+      - name: element_url
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__element_url") }}
+
+      - name: element_fields
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__element_fields") }}
+
+      - name: element_filters
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__element_filters") }}
+
+      - name: element_pivots
+        description: |
+          {{ doc("stg_looker_api_deel__dashboard_elements__element_pivots") }}

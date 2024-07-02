@@ -6,62 +6,86 @@
     tags = ['hourly']
 ) }}
 
-with final as (
+with recursive folder_hierarchy as (--CTE to create the folder directory full path
+    select
+        id as folder_id,
+        parent_id as folder_parent_id,
+        name as folder_name,
+        name as full_path
+    from {{ source('looker', 'folder') }}
+    where parent_id is null -- start with the root folders
+
+    union all
+
+    select
+        f.id as folder_id,
+        f.parent_id as folder_parent_id,
+        f.name as folder_name,
+        concat(p.full_path, '/', f.name) as full_path
+    from {{ source('looker', 'folder') }} as f
+        inner join folder_hierarchy as p
+            on f.parent_id::string = p.folder_id::string
+),
+
+final as (
     select
 
         -- Primary Key
-        id as folder_id,
+        f.id as folder_id,
 
         -- IDs
-        content_metadata_id,
-        creator_id as folder_creator_id,
-        parent_id as folder_parent_id,
+        f.content_metadata_id,
+        f.creator_id as folder_creator_id,
+        f.parent_id as folder_parent_id,
 
 
         -- strings
-        name as folder_name,
+        f.name as folder_name,
         case
-            when folder_id = '2' then 'users'
-            when folder_id = '3' then 'embed users'
-            when folder_id = '4' then 'embed groups'
-            when is_personal = true or is_personal_descendant = true then 'personal'
+            when f.id = '2' then 'users'
+            when f.id = '3' then 'embed users'
+            when f.id = '4' then 'embed groups'
+            when f.is_personal = true or f.is_personal_descendant = true then 'personal'
             else 'shared'
         end as folder_category,
+        fh.full_path as folder_path,
 
 
         -- numerics
-        child_count,
+        f.child_count,
 
         -- booleans
-        can_destroy,
-        can_see_admin_spaces,
-        is_shared_root,
-        can_update,
-        can_edit_content,
-        can_create,
-        is_embed,
-        is_users_root,
-        can_index,
-        is_personal,
-        is_embed_users_root,
-        is_personal_descendant,
-        is_embed_shared_root,
-        can_show,
-        can_move_content,
-        can_save_shared_space_as_embed_user,
+        f.can_destroy,
+        f.can_see_admin_spaces,
+        f.is_shared_root,
+        f.can_update,
+        f.can_edit_content,
+        f.can_create,
+        f.is_embed,
+        f.is_users_root,
+        f.can_index,
+        f.is_personal,
+        f.is_embed_users_root,
+        f.is_personal_descendant,
+        f.is_embed_shared_root,
+        f.can_show,
+        f.can_move_content,
+        f.can_save_shared_space_as_embed_user,
 
 
 
         -- timestamps
-        created_at,
-        _fivetran_synced
+        f.created_at,
+        f._fivetran_synced
 
         -- Semi-structured Data
 
 
 
-    from {{ source('looker', 'folder') }}
-    where _fivetran_deleted = false
+    from {{ source('looker', 'folder') }} as f
+        left join folder_hierarchy as fh
+            on f.id::string = fh.folder_id::string
+    where f._fivetran_deleted = false
 )
 
 select *

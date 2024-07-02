@@ -13,12 +13,14 @@ with final as (
 
         -- Primary Key
         look_id,
+        folder_id,
 
         -- IDs
 
 
         -- Strings
         folder_name,
+        folder_path,
         folder_category,
         folder_creator_email,
         look_title,

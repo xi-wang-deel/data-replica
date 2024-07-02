@@ -22,6 +22,10 @@ models:
         description: |
           {{ doc("stg_looker_deel__folders__folder_category") }}
 
+      - name: folder_path
+        description: |
+          {{ doc("stg_looker_deel__folders__folder_path") }}
+
       - name: folder_creator_email
         description: "Name of Folder Creator"
 

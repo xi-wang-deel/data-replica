@@ -22,6 +22,10 @@ The `folder_category` field classifies folders into specific categories based on
 - **shared**: All other folders that do not meet the above criteria
 {% enddocs %}
 
+{% docs stg_looker_deel__folders__folder_path %}
+The Full directory path of the folder.
+{% enddocs %}
+
 {% docs stg_looker_deel__folders__folder_parent_id %}
 The ID of the parent folder, if the folder is nested within another folder.
 {% enddocs %}
