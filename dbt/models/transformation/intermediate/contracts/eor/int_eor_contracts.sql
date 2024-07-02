@@ -468,7 +468,7 @@ final as (
         coalesce(c.completion_date, ted.end_date, es.end_date) as contract_end_date,
         contract_end_date as benefit_reporting_end_date, -- Duplicated for understandability
         ec.exclusivity_end,
-        ec.seniority_date::date as seniority_date,
+        ec.seniority_date,
 
         --Contract Signature Timestamps
         c.contractor_signed_at as deel_sign_sow_at,
