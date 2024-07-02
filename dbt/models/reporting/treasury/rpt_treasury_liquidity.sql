@@ -52,6 +52,13 @@ liability_base as (
 ),
 
 -- ic debt
+max_ic_balance_dates as (
+    select distinct
+        profile_id,
+        max(balance_date) over (partition by profile_id) as max_date
+    from {{ ref('contractor_balances_daily') }}
+),
+
 ic_outstanding as (
     select
         b.balance_date,
@@ -59,7 +66,13 @@ ic_outstanding as (
     from {{ ref('contractor_balances_daily') }} as b
         left join {{ ref('dim_date') }} as d
             on b.balance_date = d.date
-    where d.is_month_last_day_or_now = true
+        left join max_ic_balance_dates as md
+            on
+                b.balance_date = md.max_date
+                and b.profile_id = md.profile_id
+    where
+        d.is_month_last_day_or_now = true
+        or md.max_date is not null
 ),
 
 ic_outstanding_aggregated as (
