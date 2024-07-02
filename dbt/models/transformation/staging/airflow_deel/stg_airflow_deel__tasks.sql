@@ -13,13 +13,10 @@ with airflow_tasks as (
         -- IDs
         case
             when dag_id = 'weekly' then 'dbt_weekly'
-            when dag_id = 'monthly' then 'dbt_monthly'
-            when dag_id = 'quarterly' then 'dbt_quarterly'
-            when dag_id = 'jira' then 'dbt_jira'
             when dag_id = 'gainsight' then 'dbt_gainsight'
             when dag_id = 'customer_support' then 'dbt_core_customer_support'
             when dag_id = 'bi_daily' then 'dbt_bi_daily'
-            when dag_id = 'deel_databases' then 'dbt_core_deel_database'
+            when dag_id = 'deel_databases' then 'dbt_core_deel_databases'
             when dag_id = 'midnight' then 'dbt_core_midnight'
             else dag_id
         end as dag_id_cleaned,
@@ -50,16 +47,13 @@ with airflow_tasks as (
     where
         dag_id_cleaned in (
             'dbt_weekly',
-            'dbt_quarterly',
-            'dbt_monthly',
-            'dbt_jira',
             'dbt_gainsight',
             'dbt_core_customer_support',
             'dbt_bi_daily',
-            'dbt_core_deel_database',
+            'dbt_core_deel_databases',
             'dbt_core_midnight'
         )
-        and task_id ilike 'dbt_build%'
+        and (task_id ilike 'dbt_build%' or task_id = 'run_dbt_models')
         and date_trunc(day, dag_start_date) != '2024-4-25' -- remove day where we migrated naming conventions
 ),
 
