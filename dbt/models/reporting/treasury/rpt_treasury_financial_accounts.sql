@@ -10,6 +10,7 @@
 with balances as (
     select
         bd.financial_account_id as financial_account_id,
+        ta.account_use,
         ta.name as name,
         le.display_name as display_name,
         ta.opening_date::date as opening_date,
@@ -259,7 +260,11 @@ final as (
             true,
             false
         ) as quality_control_flag,
-
+        case
+            when b.financial_account_id in (1302, 3107, 8140, 2285) then false --nium accounts
+            when b.account_use in ('FBO') then false
+            else true
+        end as is_finance_analytics_tracked,
         concat(
             iff(has_0_transactions_before_opening_date, '', 'has_0_transactions_before_opening_date; '),
             iff(has_less_than_3_missing_balances, '', 'has_less_than_3_missing_balances; '),
@@ -316,6 +321,7 @@ select
 
     -- Booleans
     quality_control_flag,
+    is_finance_analytics_tracked,
 
     -- Dates
     opening_date,

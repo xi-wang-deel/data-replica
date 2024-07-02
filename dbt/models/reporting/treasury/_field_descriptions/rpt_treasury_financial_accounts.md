@@ -119,3 +119,7 @@ Count of balances before the opening date. It should be 0.
 {% docs rpt_treasury_financial_accounts__treasury_transactions_before_opening_date %}
 Count of TMS transactions before the opening date. It should be 0.
 {% enddocs %}
+
+{% docs rpt_treasury_financial_accounts__is_finance_analytics_tracked %}
+Boolean, excludes financial accounts the finance analytics team is not tracking it's data quality/completness
+{% enddocs %}

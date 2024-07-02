@@ -49,6 +49,8 @@ with final as (
         eor_wet_ink_revenue_lc,
         eor_foreign_currency_revenue_lc,
         total_eor_revenue_lc,
+        eor_immigration_services_lc,
+        total_revenue_lc,
         amount_diff,
         -- Booleans
         is_amount_consistent,
