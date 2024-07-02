@@ -529,9 +529,10 @@ peo_engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Enga
     from fact_revenues as r
         left join fact_invoices as i
             on r.invoice_id = i.invoice_id
-    where r.revenue_stream_id in (73, 37)
-    and i.paid_at is not null
-    and i.status not in ('failed', 'refunded')
+    where
+        r.revenue_stream_id in (73, 37)
+        and i.paid_at is not null
+        and i.status not in ('failed', 'refunded')
     group by all
 ),
 
