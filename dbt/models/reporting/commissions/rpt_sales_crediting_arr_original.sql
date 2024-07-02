@@ -521,9 +521,9 @@ peo_engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Enga
         r.organization_id,
         r.contract_id,
         r.revenue_stream_id,
-        date_trunc('month', r.revenue_date) as revenue_month,
+        date_trunc('month', i.paid_at) as payment_month,
         min(i.issued_at) as issued_at,
-        min(i.paid_at) as paid_at,
+        max(i.paid_at) as paid_at,
         sum(r.revenue_in_usd) as revenue_in_usd,
         sum(i.amount_usd) as amount_usd
     from fact_revenues as r
@@ -549,18 +549,18 @@ peo_crediting as ( -- Gets the crediting value of PEO by organization based on t
             revenue_in_usd
             < coalesce(
                 max(revenue_in_usd)
-                    over (partition by organization_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
+                    over (partition by organization_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
                 0
             ),
             0,
             revenue_in_usd
             - coalesce(
                 max(revenue_in_usd)
-                    over (partition by organization_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
+                    over (partition by organization_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
                 0
             )
         ) as credited_mrr,
-        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'revenue_month']) }} as uid
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'payment_month']) }} as uid
     from peo_engage_monthly_fee
     where
         revenue_stream_id = 73
@@ -581,18 +581,18 @@ engage_crediting as ( -- Gets the Engage crediting values by organization based 
             amount_usd
             < coalesce(
                 max(amount_usd)
-                    over (partition by organization_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
+                    over (partition by organization_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
                 0
             ),
             0,
             amount_usd
             - coalesce(
                 max(amount_usd)
-                    over (partition by organization_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
+                    over (partition by organization_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
                 0
             )
         ) as credited_mrr,
-        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'revenue_month']) }} as uid
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'payment_month']) }} as uid
     from peo_engage_monthly_fee
     where revenue_stream_id = 37
     qualify credited_mrr > 0
