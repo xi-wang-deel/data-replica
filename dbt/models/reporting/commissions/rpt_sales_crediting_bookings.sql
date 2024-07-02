@@ -59,7 +59,7 @@ final as (
         row_number() over (order by contract_created_at, prepaid_contract, product, crediting_owner_type, amount_source) as id,
         *
     from pre_audit
-    where credit_at >= '2024-06-01'
+    where credit_at >= '2024-05-01' -- Show only May forward
 )
 
 select * from final
