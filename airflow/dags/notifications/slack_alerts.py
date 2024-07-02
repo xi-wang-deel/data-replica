@@ -3,7 +3,7 @@ from airflow.operators.python_operator import BranchPythonOperator
 from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
-from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.slack_utils import slack, SlackFormatter
 from deel_custom_packages.utils.snowflake_utils import execute_query
 import logging
 import os
@@ -12,12 +12,14 @@ import yaml
 
 
 DAG_PREFIX = "z_alert"
+WAREHOUSE = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
 current_dir = os.path.dirname(os.path.abspath(__file__))
 abs_config_path = os.path.join(current_dir, 'slack_alerts_config.yaml')
 current_dag_id = get_parsing_context().dag_id
 
 with open(abs_config_path, 'r') as file:
     alert_configs = yaml.safe_load(file)
+
 
 for idx, alert in enumerate(alert_configs):
     # using idx to enforce uniqueness if users create dags with the same name
@@ -99,7 +101,7 @@ for idx, alert in enumerate(alert_configs):
             abs_query_path = os.path.join(current_dir, query_path)
             with open(abs_query_path, 'r') as query:
                 query = query.read()
-                result = execute_query(query, returns_results=True)
+                result = execute_query(query, returns_results=True, warehouse=WAREHOUSE)
 
                 return result
 
@@ -121,7 +123,7 @@ for idx, alert in enumerate(alert_configs):
                         logging.info("Preparing to tag users")
                         users = results[tagged_users_column].unique().tolist()
                         results = results.drop(tagged_users_column, axis=1)
-                        formatted_users = ", ".join(f"<@{user}>" for user in users)
+                        formatted_users = ", ".join(f"{SlackFormatter.format_slack_id(user)}" for user in users)
                         comment += f"\n cc {formatted_users}"
 
                     results.to_csv(file_name, index=False)
@@ -159,7 +161,7 @@ for idx, alert in enumerate(alert_configs):
                     for user in users:
                         user_results = results[results[tagged_users_column] == user]
                         user_results = user_results.drop(tagged_users_column, axis=1)
-                        message = f"<@{user}> \n" + comment
+                        message = f"{SlackFormatter.format_slack_id(user)} \n" + comment
 
                         user_results.to_csv(file_name, index=False)
                         slack.send_file(file_path=file_name, message=message, channel=channel)

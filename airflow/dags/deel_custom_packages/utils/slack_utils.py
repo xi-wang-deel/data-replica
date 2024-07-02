@@ -301,4 +301,29 @@ class SlackMessages:
                 )
 
 
+class SlackFormatter:
+    """
+    Class for methods that format slack messages
+    """
+    @staticmethod
+    def format_slack_id(slack_id: str) -> str:
+        """
+        formats a slack user ID for rendering
+        """
+        if slack_id.startswith("U"):
+            # users
+            return f"<@{slack_id}>"
+
+        elif slack_id.startswith("S"):
+            # user groups
+            return f"<!subteam^{slack_id}>"
+
+        elif slack_id.startswith("C"):
+            # channels
+            return f"<#{slack_id}>"
+
+        else:
+            raise ValueError(f"unknown slack ID {slack_id}")
+
+
 slack = SlackMessages()
