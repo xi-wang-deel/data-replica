@@ -3,3 +3,4 @@ apache-airflow-providers-snowflake==5.2.1
 apache-airflow-providers-slack==8.5.1
 python-dotenv==1.0.0
 nltk==3.8.1
+PyGithub==2.1.1
