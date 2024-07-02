@@ -42,9 +42,9 @@ view: metrics_deelhr__bu_product_org_monthly {
     description: "Serves as the primary key for the table, uniquely identifying each record."
   }
 
-  dimension: month {
+  dimension: reporting_month {
     type: date
-    sql: ${TABLE}.month ;;
+    sql: ${TABLE}.reporting_month ;;
     description: ""
   }
 

@@ -1090,7 +1090,7 @@ explore: contract {
       view_label: "VER User Activity"
       type:  left_outer
       relationship: many_to_one
-      sql_on:  ${revenues.revenue_date} = ${fact_user_activity.date_date};;
+      sql_on:  ${revenues.revenue_date} = ${fact_user_activity.reporting_date};;
     }
 
     join: manual_screenings_per_active_contractor {

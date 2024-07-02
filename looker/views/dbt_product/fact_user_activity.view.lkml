@@ -4,12 +4,12 @@ view: fact_user_activity {
     -- if prod -- analytics.dbt_product.fact_user_activity
     ;;
 
-  dimension_group: date {
+  dimension_group: reporting {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."DATE" ;;
+    sql: ${TABLE}."REPORTING_DATE" ;;
   }
 
   dimension: count_blocked_users {

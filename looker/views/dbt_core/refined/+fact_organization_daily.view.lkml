@@ -12,7 +12,7 @@ view: +fact_organization_daily {
   dimension: is_month_last_day_or_now_enahnced {
     hidden: yes
     type: yesno
-    sql: case when ${is_month_last_day_or_now} = 1 or ${date_date} = current_date - interval '1 day' then true else false end ;;
+    sql: case when ${is_month_last_day_or_now} = 1 or ${reporting_date} = current_date - interval '1 day' then true else false end ;;
   }
 
 #}
@@ -328,17 +328,17 @@ view: +fact_organization_daily {
     endif %}"
     sql:
     {% if date_granularity_param._parameter_value == 'Daily' %}
-      ${date_date}
+      ${reporting_date}
     {% elsif date_granularity_param._parameter_value == 'Weekly' %}
-      ${date_week}
+      ${reporting_week}
     {% elsif date_granularity_param._parameter_value == 'Monthly' %}
-      ${date_month}
+      ${reporting_month}
     {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
-      ${date_quarter}
+      ${reporting_quarter}
     {% elsif date_granularity_param._parameter_value == 'Yearly' %}
-      ${date_year}
+      ${reporting_year}
     {% else %}
-      ${date_date}
+      ${reporting_date}
     {% endif %} ;;
   }
 

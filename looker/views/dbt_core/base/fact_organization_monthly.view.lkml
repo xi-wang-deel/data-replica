@@ -45,7 +45,7 @@ view: fact_organization_monthly {
   set: detail {
     fields: [
       organization_id,
-      date_month,
+      reporting_month,
       business_unit
     ]
   }
@@ -74,11 +74,11 @@ view: fact_organization_monthly {
     description: "Unique id for an organization and month combination. "
   }
 
-  dimension_group: date {
+  dimension_group: reporting {
     description: "Month that the activity occurred for a given organization"
     type: time
     timeframes: [date, month, quarter, year]
-    sql: ${TABLE}.date ;;
+    sql: ${TABLE}.reporting_month ;;
   }
 
   dimension: organization_id {

@@ -309,13 +309,13 @@ view: +fact_organization_monthly {
     endif %}"
     sql:
     {% if date_granularity_param._parameter_value == 'Monthly' %}
-      ${date_month}
+      ${reporting_month}
     {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
-      ${date_quarter}
+      ${reporting_quarter}
     {% elsif date_granularity_param._parameter_value == 'Yearly' %}
-      ${date_year}
+      ${reporting_year}
     {% else %}
-      ${date_date}
+      ${reporting_date}
     {% endif %} ;;
   }
 

@@ -42,10 +42,10 @@ view: metrics_deelhr__bu_product_org_daily {
     description: "Serves as the primary key for the table, uniquely identifying each record."
   }
 
-  dimension_group: date {
+  dimension_group: reporting {
     description: "Date of the Deel HR activity"
     type: time
-    sql: ${TABLE}.date ;;
+    sql: ${TABLE}.reporting_date ;;
     timeframes: [
       date,
       week,

@@ -40,7 +40,7 @@ view: fact_organization_daily {
   set: detail {
     fields: [
       organization_id,
-      date_date,
+      reporting_date,
       business_unit,
       primary_product_code
     ]
@@ -63,7 +63,7 @@ view: fact_organization_daily {
     description: "Unique id for a record. A surrogate key created from date, organization, and business unit, and primary product code."
   }
 
-  dimension_group: date {
+  dimension_group: reporting {
     group_label: "Date Dimensions"
     description: "Day that the activity occurred for a given organization"
     type: time
