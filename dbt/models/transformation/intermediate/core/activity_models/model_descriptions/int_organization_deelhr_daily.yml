@@ -10,6 +10,13 @@ models:
       This model is intended to aggegate HR activity at the day, organization, business unit, and product code granularity.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_deelhr_daily__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
       - name: organization_id
         description: |
           {{ doc("int_organization_deelhr_daily__organization_id") }}
@@ -77,10 +84,6 @@ models:
       - name: is_deel_hr_enabled
         description: |
           {{ doc("int_organization_deelhr_daily__is_deel_hr_enabled") }}
-
-      - name: unique_key
-        description: |
-          {{ doc("int_organization_deelhr_daily__unique_key") }}
 
       - name: aha_activation_date
         description: |

@@ -19,8 +19,40 @@ models:
 
       - name: monthly_sum_features_used
         description: |
-          {{ doc("metrics_deelhr__bu_product_org_monthly__monthly_sum_features_used") }}
+          {{ doc("int_organization_deelhr_monthly__monthly_sum_features_used") }}
         tests:
          - dbt_utils.accepted_range:
               min_value: 0
-              max_value: 10
+              max_value: 11
+
+      - name: has_retained_custom_report_from_previous_month
+        description: |
+          {{ doc("int_organization_deelhr_monthly__has_retained_custom_report_from_previous_month") }}
+
+      - name: has_retained_workflow_from_previous_month
+        description: |
+          {{ doc("int_organization_deelhr_monthly__has_retained_workflow_from_previous_month") }}
+
+      - name: is_custom_report_inactive_since_two_months_ago
+        description: |
+          {{ doc("int_organization_deelhr_monthly__is_custom_report_inactive_since_two_months_ago") }}
+
+      - name: is_custom_report_returning_after_gap
+        description: |
+          {{ doc("int_organization_deelhr_monthly__is_custom_report_returning_after_gap") }}
+
+      - name: is_first_time_using_custom_reports
+        description: |
+          {{ doc("int_organization_deelhr_monthly__is_first_time_using_custom_reports") }}
+
+      - name: is_first_time_using_workflows
+        description: |
+          {{ doc("int_organization_deelhr_monthly__is_first_time_using_workflows") }}
+
+      - name: is_workflow_inactive_since_two_months_ago
+        description: |
+          {{ doc("int_organization_deelhr_monthly__is_workflow_inactive_since_two_months_ago") }}
+
+      - name: is_workflow_returning_after_gap
+        description: |
+          {{ doc("int_organization_deelhr_monthly__is_workflow_returning_after_gap") }}

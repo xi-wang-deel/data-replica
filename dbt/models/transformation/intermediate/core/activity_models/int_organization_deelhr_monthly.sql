@@ -33,7 +33,9 @@ organization_monthly_agg as ( -- aggregate data points on organization level to 
         + max(case when are_direct_employees_logged_in_on_date then 1 else 0 end)
         + max(case when is_time_offs_used_on_date then 1 else 0 end)
         + max(case when is_org_chart_used_on_date then 1 else 0 end)
-        + max(case when is_mass_edits_used_on_date then 1 else 0 end) as monthly_sum_features_used
+        + max(case when is_mass_edits_used_on_date then 1 else 0 end) as monthly_sum_features_used,
+        sum(count_workflows_used) as count_workflows_used,
+        sum(count_custom_data_reports) as count_custom_data_reports
 
     from organization_daily_stats
     group by 1, 2, 3, 4
@@ -46,7 +48,42 @@ final as (
         organization_id,
         business_unit,
         primary_product_code,
-        monthly_sum_features_used
+        monthly_sum_features_used,
+        coalesce(row_number() over (
+            partition by organization_id
+            order by reporting_month asc
+        ) = 1 and count_workflows_used > 0, false) as is_first_time_using_workflows,
+        coalesce(lag(count_workflows_used, 1) over (
+            partition by organization_id
+            order by reporting_month
+        ) > 0 and count_workflows_used > 0, false) as has_retained_workflow_from_previous_month,
+        coalesce(lag(count_workflows_used, 1) over (
+            partition by organization_id
+            order by reporting_month
+        ) = 0 and count_workflows_used > 0, false) as is_workflow_returning_after_gap,
+        coalesce(max(count_workflows_used) over (
+            partition by organization_id
+            order by reporting_month
+            rows between unbounded preceding and 2 preceding
+        ) > 0 and count_workflows_used = 0, false) as is_workflow_inactive_since_two_months_ago,
+
+        coalesce(row_number() over (
+            partition by organization_id
+            order by reporting_month asc
+        ) = 1 and count_custom_data_reports > 0, false) as is_first_time_using_custom_reports,
+        coalesce(lag(count_custom_data_reports, 1) over (
+            partition by organization_id
+            order by reporting_month
+        ) > 0 and count_custom_data_reports > 0, false) as has_retained_custom_report_from_previous_month,
+        coalesce(lag(count_custom_data_reports, 1) over (
+            partition by organization_id
+            order by reporting_month
+        ) = 0 and count_custom_data_reports > 0, false) as is_custom_report_returning_after_gap,
+        coalesce(max(count_custom_data_reports) over (
+            partition by organization_id
+            order by reporting_month
+            rows between unbounded preceding and 2 preceding
+        ) > 0 and count_custom_data_reports = 0, false) as is_custom_report_inactive_since_two_months_ago
     from organization_monthly_agg
 )
 
