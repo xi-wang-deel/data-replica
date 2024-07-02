@@ -1916,8 +1916,7 @@ final as (
                 and revenue_union.team_id is null
         left join {{ ref('stg_deel_public__teams') }} as teams
             on
-                prof_split.team_id = teams.team_id
-                and revenue_union.team_id is null
+                teams.team_id = coalesce(revenue_union.team_id, prof_split.team_id)
         left join {{ ref('stg_deel_revenue__revenues_manual_shift') }} as manual_shift
             on
                 revenue_union.invoice_id = manual_shift.invoice_id
