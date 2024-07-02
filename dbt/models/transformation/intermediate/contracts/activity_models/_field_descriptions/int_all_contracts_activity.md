@@ -68,3 +68,8 @@ Boolean flag to identify if the termination that occurred on a given date was du
 {% docs int_all_contracts_activity__is_abandoned_ic_contract %}
 Returns true if it has been more than 4 months since last invoice submission for that ic contract for the date of concern
 {% enddocs %}
+
+{% docs int_all_contracts_activity__count_total_invoices_paid_at_per_worker %}
+Total number of invoices paid per worker
+{% enddocs %}
+

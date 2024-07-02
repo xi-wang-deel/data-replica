@@ -22,12 +22,14 @@ with screenings as (
 
 active_contractors_and_eor as (
     select
-        date_trunc('month', day) as month,
-        count(distinct contractor_id) as total_active_contractors
-    from {{ ref('fact_contractor_activity') }}
+        date_trunc('month', date) as month,
+        count(distinct contractor_profile_id) as total_active_contractors
+    from {{ ref('int_all_contracts_activity') }}
     where
-        day <= current_date
-        and count_total_invoices_paid_at > 0
+        contractor_profile_id is not null
+        and is_active = true
+        and count_total_invoices_paid_at_per_worker > 0
+        and date <= current_date
     group by 1
 ),
 

@@ -69,6 +69,21 @@ contract_activation_details as (
     where c.contract_type_main is not null
 ),
 
+contractor_invoices_paid_at as (
+    select
+        date_trunc('day', paid_at) as date,
+        contractor_profile_id,
+        organization_id,
+        count(*) as count_total_invoices_paid_at
+    from {{ ref('base_invoices') }}
+    where
+        is_paid = true
+        and contractor_profile_id is not null
+        and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+    group by 1, 2, 3
+    order by 1, 2
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['c.contract_oid', 'c.contract_id', 'd.date']) }} as unique_key,
@@ -80,6 +95,7 @@ final as (
         c.client_legal_entity_id,
         c.contractor_profile_id,
         c.organization_id,
+        coalesce(ci.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at_per_worker,
         c.is_shielded,
         c.is_usp_embedded_contract,
         c.is_internal,
@@ -117,6 +133,11 @@ final as (
                 and d.date between date(emp_terms.effective_from) and date(emp_terms.effective_to)
         left join {{ ref('int_contract_payment_aggregates') }} as cp
             on c.contract_id = cp.contract_id
+        left join contractor_invoices_paid_at as ci
+            on
+                c.contractor_profile_id = ci.contractor_profile_id
+                and d.date = ci.date
+                and coalesce(c.organization_id, 0) = coalesce(ci.organization_id, 0)
     where d.date <= current_date
 )
 

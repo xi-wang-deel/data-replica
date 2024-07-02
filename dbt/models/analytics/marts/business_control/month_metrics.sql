@@ -17,10 +17,13 @@ with active_organizations as (
 
 active_contractors as (
     select
-        date_trunc('month', day) as month,
-        count(distinct contractor_id) as active_contractors
-    from {{ ref('fact_contractor_activity') }}
-    where count_total_invoices_paid_at > 0
+        date_trunc('month', date) as month,
+        count(distinct contractor_profile_id) as active_contractors
+    from {{ ref('int_all_contracts_activity') }}
+    where
+        contractor_profile_id is not null
+        and is_active = true
+        and count_total_invoices_paid_at_per_worker > 0
     group by 1
 ),
 

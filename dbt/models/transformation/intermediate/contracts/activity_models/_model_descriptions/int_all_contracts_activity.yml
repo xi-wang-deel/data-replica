@@ -132,3 +132,7 @@ models:
       - name: is_abandoned_ic_contract
         description: |
           {{ doc("int_all_contracts_activity__is_abandoned_ic_contract") }}
+
+      - name: count_total_invoices_paid_at_per_worker
+        description: |
+          {{ doc("int_all_contracts_activity__count_total_invoices_paid_at_per_worker") }}
