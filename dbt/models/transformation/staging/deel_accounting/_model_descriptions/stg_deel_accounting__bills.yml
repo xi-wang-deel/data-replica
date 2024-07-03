@@ -41,6 +41,10 @@ models:
         description: |
           {{ doc("stg_deel_hr__resources__error_message") }}
 
+      - name: error_type
+        description: |
+          {{ doc("stg_deel_integrations__events__error_type") }}
+
       - name: sync_attempt_created_at
         description: |
           {{ doc("common_fields__created_at") }}

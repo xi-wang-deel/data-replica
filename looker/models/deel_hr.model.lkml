@@ -102,6 +102,16 @@ explore: deel_hr_dynamic_fields {
   }
 }
 
+explore: hris_assignments {
+  view_label: "Tasks"
+  from: deel_hr_hris_assignments
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${hris_assignments.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 explore: deel_hr_workflows {
   view_label: "Workflow"
   from: deel_hr_workflows

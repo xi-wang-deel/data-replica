@@ -46,7 +46,7 @@ organization_daily_stats as ( -- import for data points on organization level
     select *
     from {{ ref('fact_organization_daily') }}
     {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 

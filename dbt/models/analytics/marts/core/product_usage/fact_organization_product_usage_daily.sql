@@ -12,7 +12,7 @@
 with final as (
     select
         unique_key,
-        date,
+        reporting_date,
         organization_id,
         feature_category,
         feature_name,

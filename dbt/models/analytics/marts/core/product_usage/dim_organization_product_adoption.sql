@@ -14,9 +14,9 @@ with adoption_data as (
         organization_id,
         feature_category,
         feature_name,
-        date,
+        reporting_date,
         is_adopted,
-        row_number() over (partition by organization_id, feature_category, feature_name order by date asc) as rn
+        row_number() over (partition by organization_id, feature_category, feature_name order by reporting_date asc) as rn
     from {{ ref('int_organization_product_usage_daily') }}
     where is_adopted = true
 ),
@@ -28,7 +28,7 @@ aggregation as (
         ad.feature_category,
         ad.feature_name,
         dsoo.onboarding_completed_at::date as onboarding_completed_date,
-        min(ad.date) as first_adopted_date
+        min(ad.reporting_date) as first_adopted_date
     from adoption_data as ad
         left join {{ ref('dim_signup_and_onboarding_organizations') }} as dsoo
             on ad.organization_id = dsoo.organization_id

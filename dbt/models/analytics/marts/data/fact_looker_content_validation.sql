@@ -25,8 +25,11 @@ final as (
         -- Strings
         cv.message,
         cv.field_name,
-        cv.look_title,
-        cv.look_folder_name,
+        cv.element_category,
+        cv.element_path,
+        cv.element_title,
+        cv.dashboard_title,
+        cv.folder_name,
         cv.model_name,
         cv.explore_name,
         eo.team_owner,

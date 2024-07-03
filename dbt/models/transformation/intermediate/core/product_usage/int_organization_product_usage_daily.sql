@@ -10,7 +10,7 @@
 
 with daily_organization_spine as ( -- import date / organization_id values for date spine
     select
-        date::date as date,
+        reporting_date,
         organization_id
     from {{ ref('int_organization_spine_daily') }}
     where organization_id != 'no_organization_attributed'
@@ -409,7 +409,7 @@ deel_ai__conversations__cte1 as (
     from contracts_active as ca
         left join {{ ref('int_organization_features_daily') }} as iofd
             on
-                ca.date = iofd.date
+                ca.date = iofd.reporting_date
                 and ca.organization_id = iofd.organization_id
                 and iofd.feature_name = 'deel_ai'
     where ca.total_contracts_active > 0
@@ -484,10 +484,10 @@ feature_metric_union as (
 final as ( -- Join daily_contract_spine to the contract features union cte
     select
         {{ dbt_utils.generate_surrogate_key(
-            ['spine.date', 'spine.organization_id', 'metrics.feature_category', 'metrics.feature_name']
+            ['spine.reporting_date', 'spine.organization_id', 'metrics.feature_category', 'metrics.feature_name']
         ) }} as unique_key,
 
-        spine.date,
+        spine.reporting_date,
         spine.organization_id,
 
         metrics.feature_category,
@@ -504,7 +504,7 @@ final as ( -- Join daily_contract_spine to the contract features union cte
     from daily_organization_spine as spine
         left join feature_metric_union as metrics
             on
-                spine.date::date = metrics.date::date
+                spine.reporting_date::date = metrics.date::date
                 and spine.organization_id = metrics.organization_id
 )
 

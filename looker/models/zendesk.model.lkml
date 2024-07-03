@@ -277,13 +277,13 @@ explore: tickets {
     sql_on: ${tickets.custom_destination_country} = ${destination_country.zendesk_destination_country} ;;
   }
 
-  join: beehive_metrics {
-    from: zendesk_support_deel__project_beehive_metrics
-    view_label: "Ι ZD Beehive - Do Not Use"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${tickets.id} = ${beehive_metrics.l1_root_ticket} ;;
-  }
+ #join: beehive_metrics {
+ #  from: zendesk_support_deel__project_beehive_metrics
+ #  view_label: "Ι ZD Beehive - Do Not Use"
+ #  type: left_outer
+ #  relationship: one_to_one
+ #  sql_on: ${tickets.id} = ${beehive_metrics.l1_root_ticket} ;;
+ #}
 
 
 }

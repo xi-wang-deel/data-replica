@@ -14,6 +14,36 @@
     'vendor_management': "'vendor', 'eor_vendor'"
 } %}
 
+{% set error_message_contains = {
+    'permission error': "'%not allowed to perform this action%', '%integration does not have permissions%', '%insufficient_permission%'",
+    'employee data error': "'%couldn''t create employee data%', '%employee was terminated before onboarding%'",
+    'vendor creation error': "'%could not create a vendor%'",
+    'user input error': "'%user_error%'",
+    'data validation error': "'%cannot sync because currency%', '%contract start date or scale is missing%', '%effective date: missing value%', 
+        '%no country was detected%', '%is not a valid id for this document%', '%contract: missing columns%', 
+        '%account provider id must not be empty%', '%employmentstatus of employment information history%', '%invalid currency type%', 
+        '%contract end date: invalid date format%', '%currency: not a valid currency%', '%paid per: monthly is not part of the options%', 
+        '%nationality: not a valid nationality%', '%account code%', '%bankbranchcode of bankinformation%', '%product area: value is not a number%',
+        '%termination type%', '%account type not found%', '%jobhistory: missing columns%', '%invalid contract data change input%', 
+        '%birth date: invalid date format%', '%employment type: inactive is not part of the options%', '%bankinformation: missing columns%',
+        '%time-off and actual data miss-match%', '%time off in your integration overlaps%', '%base salary is missing%'",
+    'file import error': "'%could not import the file attached to this expense%'",
+    'file attachment error': "'%expense is missing attachment file%'",
+    'file not found error': "'%file not found in deel%'",
+    'accounting error': "'%valid_prd_reqd: insert transaction failure%', '%account period closed%', '%transaction date you specified is not within the date range%', 
+        '%accountnumber of bankinformation: field is required%'",
+    'payroll configuration error': "'%there is no payroll activated for this entity%'",
+    'payment configuration error': "'%no payment account selected%'",
+    'request error': "'%request failed with status code 403%'",
+    'invalid reference error': "'%invalid reference id%', '%invalid_key_or_ref%'",
+    'subscription error': "'%état de l''entreprise non valide%', '%suscripción%', '%invalid company status%', '%subscription%'",
+    'timeout error': "'%timeout%'",
+    'archived data error': "'%contact with the specified contact details has been archived%'",
+    'data read error': "'%cannot read properties%'",
+    'approval limit error': "'%the limit of invoices you can approve%'",
+    'plugin error': "'%plugin is not enabled%'"
+} %}
+
 -- last row per resource_id per day
 with filtered as (
 
@@ -45,11 +75,18 @@ final as (
         'sync' as event_category, -- can include plugin in the future
 
         -- to-do: requires more cleaning
-        regexp_replace(trim(error_description), '[\\[\\]"]', '') as error_trimmed,
+        regexp_replace(trim(lower(error_description)), '[\\[\\]"]', '') as error_trimmed,
         iff(
-            error_trimmed not in ('null', 'null, null', 'null, null, null, null', 'Done', 'GP: Done', 'isOk\\:true', ',isOk:true}', '}'),
+            error_trimmed not in ('null', 'null, null', 'null, null, null, null', 'done', 'gp: done', 'isok\\:true', ',isok:true}', '}'),
             error_trimmed, null
         ) as error_message,
+
+        case
+            {% for key, value in error_message_contains.items() %}
+                when error_message like any ({{ value }}) then '{{ key }}'
+            {% endfor %}
+            else 'other'
+        end as error_type,
 
         -- error_message must exist to map to sync_failed
         case

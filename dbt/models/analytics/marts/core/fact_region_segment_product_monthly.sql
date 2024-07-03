@@ -43,7 +43,7 @@ region_gtm_monthly as (
 
 core_metrics_monthly as ( -- Creates monthly rollups for core metrics
     select
-        date,
+        reporting_month,
         coalesce(region, 'no_region_attributed') as region,
         coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(segment, 'no_segment_attributed') as segment,
@@ -61,7 +61,7 @@ core_metrics_monthly as ( -- Creates monthly rollups for core metrics
 
 core_metrics_monthly_clean as ( -- this CTE coalesces the rollup dims and generates a unique key for core metrics
     select
-        {{ dbt_utils.generate_surrogate_key(['date', 'region', 'sub_region', 'segment', 'business_unit',
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment', 'business_unit',
             'primary_product_code']) }} as unique_key,
         *
     from core_metrics_monthly

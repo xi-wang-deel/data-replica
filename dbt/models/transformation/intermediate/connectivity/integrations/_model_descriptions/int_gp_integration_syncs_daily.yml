@@ -56,6 +56,10 @@ models:
         description: |
           {{ doc("stg_deel_integrations__events__error_message") }}
 
+      - name: error_type
+        description: |
+          {{ doc("stg_deel_integrations__events__error_type") }}
+
       - name: number_of_days_to_resolve
         description: |
           {{ doc("fact_integration_syncs_daily__number_of_days_to_resolve") }}

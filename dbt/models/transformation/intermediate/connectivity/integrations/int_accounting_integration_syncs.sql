@@ -33,6 +33,7 @@ all_syncs as (
         event_status as sync_status,
         event_type as sync_item,
         error_message,
+        error_type,
         accounting_plugin,
         is_synced,
         is_error,
@@ -55,6 +56,7 @@ xero_syncs as (
         sync_status,
         sync_item,
         error_message,
+        error_type,
         'invoice_sync' as accounting_plugin,
         is_synced,
         is_error,
@@ -91,6 +93,7 @@ final as (
         stitched.sync_status,
         stitched.sync_item,
         stitched.error_message,
+        stitched.error_type,
         stitched.accounting_plugin,
         stitched.is_synced,
         stitched.is_error,
@@ -108,4 +111,5 @@ final as (
 
 )
 
-select * from final
+select *
+from final

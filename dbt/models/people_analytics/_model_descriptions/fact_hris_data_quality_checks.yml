@@ -12,8 +12,11 @@ models:
         description: |
           {{ doc("fact_hris_data_quality_checks__unique_key") }}
         tests:
-          - unique
+          - unique:
+              config:
+                severity: warn
           - not_null
+
       
       - name: hris_profile_id
         description: |

@@ -72,16 +72,16 @@ explore: legalpad_visa_cases {
 
 }
 
-explore: deel_customer_h1_b_activity {
-  label: "Deel Customer H1B Activity"
-  view_label: "Deel Customer H1B Activity"
-  join: dim_organization {
-    from: dim_organization
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${deel_customer_h1_b_activity.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
+# explore: deel_customer_h1_b_activity {
+#   label: "Deel Customer H1B Activity"
+#   view_label: "Deel Customer H1B Activity"
+#   join: dim_organization {
+#     from: dim_organization
+#     type: left_outer
+#     relationship: one_to_one
+#     sql_on: ${deel_customer_h1_b_activity.organization_id} = ${dim_organization.organization_id} ;;
+#   }
+# }
 
 explore: legalpad_case_revenue {
   label: "Legalpad Case Revenue per Employee"

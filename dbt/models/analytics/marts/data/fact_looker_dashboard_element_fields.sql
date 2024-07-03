@@ -36,10 +36,10 @@ unnested_fields as ( --unnest query_fields and filter_fields
         t.dashboard_element_id,
         t.result_maker_query_id,
         t.query_id,
-        t.query_model,
-        t.query_explore,
+        t.query_model as model_name,
+        t.query_explore as explore_name,
         t.element_title,
-        field.value::string as query_fields,
+        field.value::string as field_full_name,
         filter.value as query_filters_value
     from
         dashboard_visuals as t,
@@ -53,44 +53,16 @@ unnested_filters as (--unnest  filter_fields key values
         t.dashboard_element_id,
         t.result_maker_query_id,
         t.query_id,
-        t.query_model,
-        t.query_explore,
+        t.model_name,
+        t.explore_name,
         t.element_title,
-        filter.key::string as query_fields
+        filter.key::string as field_full_name
     from unnested_fields as t,
         lateral flatten(input => t.query_filters_value) as filter
 
 ),
 
-enriched_dashboard_visuals as (
-    select
-        t.dashboard_id,
-        t.dashboard_element_id,
-        t.result_maker_query_id,
-        t.query_id,
-        t.query_model as model_name,
-        t.query_explore as explore_name,
-        t.element_title,
-        t.query_fields as field_full_name,
-        el.explore_label,
-        el.view_name,
-        el.view_original_name,
-        el.view_label,
-        eo.team_owner,
-        eo.data_owner_email
-    from unnested_filters as t
-        left join explore_owner as eo
-            on
-                t.query_model = eo.explore_model
-                and t.query_explore = eo.explore_name
-        left join explore_labels as el
-            on
-                t.query_model = el.model_name
-                and t.query_explore = el.explore_name
-                and t.query_fields = el.field_full_name
-),
-
-final as (
+fields_union as (
 
     select
 
@@ -102,15 +74,9 @@ final as (
         explore_name,
         element_title,
         field_full_name,
-        explore_label,
-        view_name,
-        view_original_name,
-        view_label,
-        team_owner,
-        data_owner_email,
         'in_use' as field_usage_category
     from
-        enriched_dashboard_visuals
+        unnested_fields
     union all
     select
 
@@ -122,18 +88,42 @@ final as (
         explore_name,
         element_title,
         field_full_name,
-        explore_label,
-        view_name,
-        view_original_name,
-        view_label,
-        team_owner,
-        data_owner_email,
         'in_filter' as field_usage_category
     from
-        enriched_dashboard_visuals
+        unnested_filters
+),
+
+enriched_fields as (
+    select
+        t.dashboard_id,
+        t.dashboard_element_id,
+        t.result_maker_query_id,
+        t.query_id,
+        t.model_name,
+        t.explore_name,
+        t.element_title,
+        t.field_full_name,
+        t.field_usage_category,
+        el.explore_label,
+        el.view_name,
+        el.view_original_name,
+        el.view_label,
+        eo.team_owner,
+        eo.data_owner_email
+
+    from fields_union as t
+        left join explore_owner as eo
+            on
+                t.model_name = eo.explore_model
+                and t.explore_name = eo.explore_name
+        left join explore_labels as el
+            on
+                t.model_name = el.model_name
+                and t.explore_name = el.explore_name
+                and t.field_full_name = el.field_full_name
 )
 
 select distinct
     {{ dbt_utils.generate_surrogate_key(['dashboard_id', 'dashboard_element_id', 'query_id', 'field_full_name', 'field_usage_category']) }} as pk,
     *
-from final
+from enriched_fields

@@ -53,6 +53,7 @@ final as (
 
         -- strings
         f.folder_name,
+        f.folder_path,
         f.folder_category,
         u.user_email as folder_creator_email,
         l.look_title,

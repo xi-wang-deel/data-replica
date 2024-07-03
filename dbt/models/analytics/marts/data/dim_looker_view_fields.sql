@@ -9,7 +9,7 @@
 
 with column_lineage_paths as (
     select *
-    from {{ ref('snowflake_column_lineage_paths') }}
+    from {{ ref('int_snowflake_column_lineage_paths') }}
 ),
 
 fields as (

@@ -20,6 +20,7 @@ with final as (
 
         -- Strings
         folder_name,
+        folder_path,
         folder_category,
         folder_creator_email,
         dashboard_title,
@@ -46,7 +47,7 @@ with final as (
 
     from
         {{ ref('int_looker_dashboards_visuals') }}
-    {{ dbt_utils.group_by(n=9) }}
+    {{ dbt_utils.group_by(n=10) }}
 )
 
 select *

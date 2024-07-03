@@ -39,9 +39,9 @@ with final as (
         sql as field_sql,
         lookml_link,
         case
-            when source_file like '%/base/%' then 'base'
-            when source_file like '%/refined/%' then 'refined'
-            when source_file like '%/extented/%' then 'extended'
+            when lookml_link like '%2Fbase%' then 'base'
+            when lookml_link like '%2Frefined%' then 'refined'
+            when lookml_link like '%2Fextended%' then 'extended'
             else 'uncategorized'
         end as field_lookml_layer,
 
