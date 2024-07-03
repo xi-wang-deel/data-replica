@@ -29,17 +29,33 @@ active_contractors as (
 
 active_contracts as (
     select
-        date_trunc('month', day) as month,
-        sum(count_total_contracts_active) as total_active_contracts,
-        sum(count_total_contracts_active) - sum(count_eor_contracts_active) as total_active_noneor_contracts,
-        sum(count_eor_contracts_active) as total_active_eor_contracts,
-        sum(count_exclusive_eor_contracts_active) as total_exclusive_eor_contracts_active,
-        sum(count_nonexclusive_eor_contracts_active) as total_nonexclusive_eor_contracts_active,
-        sum(count_eor_contracts_effective) as total_eor_contracts_effective,
-        sum(count_exclusive_eor_contracts_effective) as total_exclusive_eor_contracts_effective,
-        sum(count_nonexclusive_eor_contracts_effective) as total_nonexclusive_eor_contracts_effective
-    from {{ ref('fact_client_activity') }}
-    where is_month_last_day_or_now = 1
+        date_trunc('month', date) as month,
+        count(contract_oid) as total_active_contracts,
+        count(case when contract_type_main != 'eor' then contract_oid end) as total_active_noneor_contracts,
+        count(case when contract_type_main = 'eor' then contract_oid end) as total_active_eor_contracts,
+        count(case when contract_type_main = 'eor' and exclusivity_end > current_date() then contract_oid end)
+            as total_exclusive_eor_contracts_active,
+        count(case
+            when
+                contract_type_main = 'eor'
+                and (exclusivity_end < current_date() or exclusivity_end is null) then contract_oid
+        end) as total_nonexclusive_eor_contracts_active,
+        count(case when contract_type_main = 'eor' and is_effective then contract_oid end) as total_eor_contracts_effective,
+        count(case when contract_type_main = 'eor' and exclusivity_end > current_date() and is_effective then contract_oid end
+        ) as total_exclusive_eor_contracts_effective,
+        count(
+            case
+                when
+                    contract_type_main = 'eor'
+                    and (exclusivity_end < current_date() or exclusivity_end is null)
+                    and is_effective
+                    then contract_oid
+            end
+        ) as total_nonexclusive_eor_contracts_effective
+    from {{ ref('int_all_contracts_activity') }}
+    where
+        is_month_last_day_or_now = 1
+        and is_active
     group by 1
 ),
 

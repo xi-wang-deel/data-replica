@@ -110,6 +110,12 @@ view: fact_integration_syncs_daily {
     description: "The error message if the sync results in an error."
   }
 
+  dimension: error_type {
+    type: string
+    sql: ${TABLE}.error_type ;;
+    description: "Type of error based on error message content."
+  }
+
   dimension: number_of_days_to_resolve {
     type: number
     sql: ${TABLE}.number_of_days_to_resolve ;;

@@ -115,6 +115,12 @@ view: fact_integration_syncs {
     description: "The error message if the sync results in an error. "
   }
 
+  dimension: error_type {
+    type: string
+    sql: ${TABLE}.error_type ;;
+    description: "Type of error based on error message content."
+  }
+
   dimension: is_synced {
     type: yesno
     sql: ${TABLE}.is_synced ;;

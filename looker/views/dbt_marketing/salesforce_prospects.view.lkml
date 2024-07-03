@@ -55,6 +55,12 @@ view: salesforce_prospects {
     }
   }
 
+  dimension: account_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
+
   dimension: prospect_country_name {
     map_layer_name: countries
     type: string

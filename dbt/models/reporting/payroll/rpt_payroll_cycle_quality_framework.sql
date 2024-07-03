@@ -235,7 +235,7 @@ corrected_payslip_packages as (
     select
         p.payroll_event_external_id,
         count(distinct p.payroll_package_id) as total_payroll_packages,
-        count(distinct case when p.rejecter_id is not null then p.payroll_package_id end) as count_rejected_payroll_packages,
+        count(distinct case when p.rejecter_id is not null then p.payroll_package_id end) as count_rejected_payslips_by_prm,
         sum(case when p.is_correction = 'true' then 1 else 0 end) as count_corrected_payroll_packages,
         count(distinct case when p.package_type in ('payslips', 'GPPayslips') then p.payroll_package_id end) as count_payslip_packages,
         sum(case when p.package_type in ('payslips', 'GPPayslips') and p.is_correction = 'true' then 1 else 0 end)
@@ -332,7 +332,7 @@ quality as (
         cpp.count_corrected_payslip_packages,
         cpp.total_payroll_packages,
         cpp.count_late_payroll_packages,
-        cpp.count_rejected_payroll_packages,
+        cpp.count_rejected_payslips_by_prm,
         cpp.count_corrected_payroll_packages,
 
         -- Adjustment Metrics
@@ -645,7 +645,7 @@ quality_join as (
         ap.contracts_reissued_ps_after_deadline,
         rpt.total_payroll_packages,
         rpt.count_late_payroll_packages,
-        rpt.count_rejected_payroll_packages,
+        rpt.count_rejected_payslips_by_prm,
         rpt.count_corrected_payroll_packages,
         rpt.was_rejected,
         rpt.was_rejected_by_client,

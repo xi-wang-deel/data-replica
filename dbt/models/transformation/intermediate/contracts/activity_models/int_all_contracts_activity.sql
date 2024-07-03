@@ -50,6 +50,8 @@ contract_activation_details as (
         c.is_termination_addressable,
         c.is_usp_embedded_contract,
         eor.is_internal,
+        c.has_mobility_management_fee_subscription,
+        c.eor_has_work_visa,
         c.effective_date,
         c.termination_end_date,
         c.created_at,
@@ -98,6 +100,8 @@ final as (
         coalesce(ci.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at_per_worker,
         c.is_shielded,
         c.is_usp_embedded_contract,
+        c.has_mobility_management_fee_subscription,
+        c.eor_has_work_visa,
         c.is_internal,
         iff(c.effective_date <= d.date, true, false) as is_effective,
         iff(
@@ -122,6 +126,8 @@ final as (
         emp_terms.annualized_compensation_estimated,
         emp_terms.compensation_rate_usd,
         emp_terms.annualized_compensation_estimated_usd,
+        eor.eor_type,
+        ec.exclusivity_end,
         c.activated_at,
         c.deactivated_at
     from date_base as d
@@ -138,6 +144,10 @@ final as (
                 c.contractor_profile_id = ci.contractor_profile_id
                 and d.date = ci.date
                 and coalesce(c.organization_id, 0) = coalesce(ci.organization_id, 0)
+        left join {{ ref('stg_deel_public__eor_contracts') }} as ec
+            on c.contract_id = ec.contract_id
+        left join {{ ref('int_eors') }} as eor
+            on ec.eor_id = eor.eor_id
     where d.date <= current_date
 )
 
