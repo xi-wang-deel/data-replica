@@ -518,6 +518,10 @@ Flag indicating if the contract is its organization's first EOR contract created
 Flag indicating if the contract is its organization's first EOR contract that completed onboarding
 {% enddocs %}
 
+{% docs dim_eor_contracts__is_new_eor_organization %}
+Flag indicating if the contract was created after any other contract was onboarded for the same client.
+{% enddocs %}
+
 {% docs dim_eor_contracts__is_probable_fake_quote %}
 Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate.
 {% enddocs %}
