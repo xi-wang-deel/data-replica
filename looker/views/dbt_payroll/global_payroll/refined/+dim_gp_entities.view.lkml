@@ -145,6 +145,33 @@ view: +dim_gp_entities {
       ]
   }
 
+  dimension: is_entity_churned_during_onboarding {
+    group_label: "USP metrics"
+    label: "Entities Churned During Onboarding"
+    description: "Boolean indicates if entity has deactivated but never submitted their first regular cycle"
+    type: yesno
+    sql:  ${deactivated_date} is not null and ${first_regular_payroll_submitted_at_date} is null ;;
+  }
+
+  measure: count_entities_churned_during_onboarding {
+    group_label: "USP metrics"
+    label: "Count Entities Churned During Onboarding"
+    description: "Number of entities who have deactivated but never submitted their first regular cycle"
+    type: count_distinct
+    value_format_name: decimal_0
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [is_entity_churned_during_onboarding: "yes"]
+    drill_fields: [
+      payroll_legal_entity_id,
+      legal_entity_name,
+      organization_id,
+      country_code,
+      first_regular_payroll_cycle_generated_date,
+      deactivated_date,
+      first_regular_payroll_cycle_end_at_date,
+      first_regular_payroll_submitted_at_date
+    ]
+  }
 
   measure: count_gp_employees_in_last_approved_regular_cycle {
     group_label: "Count metrics"
