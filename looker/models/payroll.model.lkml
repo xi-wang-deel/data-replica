@@ -548,6 +548,13 @@ explore: dim_gp_employments {
     sql_where: ${fact_compliance_documents.contract_type_main} = 'gp' ;;
   }
 
+  join: dim_employee_contract_additional_info {
+    view_label: "Employee Contract Additional Info"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_gp_employments.gp_contract_id} = ${dim_employee_contract_additional_info.employee_contract_id} ;;
+  }
+
 }
 
 explore: dim_gp_entities {
