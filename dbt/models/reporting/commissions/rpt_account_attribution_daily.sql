@@ -63,7 +63,27 @@ org_payments as (
         max(paid_at) as last_payment_or_deposit
     from fact_invoices
     where
-        type in ('PAYMENT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+        type in (
+            'BENEFITS_ADMIN_FEE',
+            'DEEL_PERCENTAGE_FEE',
+            'ENTITY_SETUP_SERVICE',
+            'EOR_DEPOSIT',
+            'EOR_FIRST_PAYMENT',
+            'EOR_MANAGEMENT_FEE',
+            'GLOBAL_PAYROLL_FEES',
+            'LEGAL_CONSULTING',
+            'LEGAL_EQUITY',
+            'MISSING_SAAS_FEE',
+            'MOBILITY_OFFCYCLE',
+            'OFFICE_SOLUTION_SERVICE',
+            'PAYMENT',
+            'PEO',
+            'SHIELD_DEPOSIT',
+            'SHIELD_PERCENTAGE_MANAGEMENT_FEE',
+            'SHIELD_STANDALONE_MANAGEMENT_FEE',
+            'US_PAYROLL',
+            'US_PAYROLL_FEE'
+        )
         and paid_at is not null
         and status not in ('failed', 'refunded')
         and is_parent_invoice = false
