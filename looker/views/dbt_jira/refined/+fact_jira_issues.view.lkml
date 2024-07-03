@@ -2261,6 +2261,14 @@ measure: count_cs_dev_tickets {
       description: "Median days elapsed between the ticket was created and the indicated Compliance Release Date. If the Compliance Release Date is previous to the Create Date, the time is considered as 0 days"
     }
 
+    measure: latest_issue_created_date {
+      label: "Latest Issue Created Date - USE WITH CARE"
+      type: date
+      sql: max(${created_at_date}) ;;
+      drill_fields: [issue_detail*]
+      description: "Date that the latest issue was created. Use with care, it will display the latest date that an issue was created given the current filters and dimensions applied."
+    }
+
 #}
 
 #}
