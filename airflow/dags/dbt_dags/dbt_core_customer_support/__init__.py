@@ -28,6 +28,7 @@ To rerun a given ticket set var zendesk_api_rerun_ticket_id.
 The ZendeskApiOperator sets an env variable with the copy query.
 The variable name is: "zd_copy_{dataset}" .
 """
+TARGET_WAREHOUSE = "customer_support"
 
 
 def check_duplicate_step():
@@ -60,8 +61,8 @@ dag = DAG(
     catchup=False,
 )
 
-start_task = DummyOperator(task_id='start_task', dag=dag)
-end_task = DummyOperator(task_id='end_task', dag=dag, trigger_rule="one_success")
+start_task = DummyOperator(task_id="start_task", dag=dag)
+end_task = DummyOperator(task_id="end_task", dag=dag, trigger_rule="one_success")
 
 download_manifest = PythonOperator(
     dag=dag,
@@ -165,7 +166,7 @@ dbt_build = BashOperator(
     dag=dag,
     execution_timeout=timedelta(minutes=60),
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG}",
+    bash_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG} --target {TARGET_WAREHOUSE}",
     on_failure_callback=slack.send_dbt_failure_alert,
 )
 
@@ -173,8 +174,11 @@ dbt_build_metrics = BashOperator(
     dag=dag,
     execution_timeout=timedelta(minutes=60),
     task_group=zd_metric_events_group,
-    task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser build -s tag:zendesk_metric_events {DBT_CONFIG}",
+    task_id="dbt_build_metrics",
+    bash_command=(
+        f"dbt --use-experimental-parser build -s tag:zendesk_metric_events {DBT_CONFIG}"
+        f"--target {TARGET_WAREHOUSE}"
+    ),
     on_failure_callback=slack.send_dbt_failure_alert,
 )
 
@@ -285,10 +289,41 @@ zd_logs_drop_delta = PythonOperator(
     },
 )
 start_task >> download_manifest >> stage_zendesk >> dbt_build >> end_task
-start_task >> download_manifest >> zd_audits >> stage_audits >> remove_duplicates >> dbt_build >> end_task
-start_task >> download_manifest >> zd_jira_links >> stage_links >> remove_duplicates >> dbt_build >> end_task
-start_task >> download_manifest >> zd_metric_events >> stage_metric_events >> remove_duplicates >> dbt_build_metrics
-start_task >> download_manifest >> call_playvox >> stage_playvox >> remove_duplicates >> dbt_build >> end_task
+(
+    start_task
+    >> download_manifest
+    >> zd_audits
+    >> stage_audits
+    >> remove_duplicates
+    >> dbt_build
+    >> end_task
+)
+(
+    start_task
+    >> download_manifest
+    >> zd_jira_links
+    >> stage_links
+    >> remove_duplicates
+    >> dbt_build
+    >> end_task
+)
+(
+    start_task
+    >> download_manifest
+    >> zd_metric_events
+    >> stage_metric_events
+    >> remove_duplicates
+    >> dbt_build_metrics
+)
+(
+    start_task
+    >> download_manifest
+    >> call_playvox
+    >> stage_playvox
+    >> remove_duplicates
+    >> dbt_build
+    >> end_task
+)
 (
     [zd_logs_get_data, zd_logs_create_delta]
     >> zd_logs_load_delta
