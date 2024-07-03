@@ -368,4 +368,15 @@
     Note that some errors might be due to ongoing developments on your branches and can be disregarded. However, all other errors must be addressed promptly.
 
   query_path: alert_queries/looker_content_validation_errors.sql
-  slack_user_column: slack_user_column
+  slack_users_column: slack_user_column
+
+- name: looker_new_explore_created
+  owner: Javier Gamboa
+  type: send_query_results
+  schedule_interval: '0 0 * * 5'
+  channel: C07AZ5F014Z
+  message: |
+    :red-siren: Alert! A new Looker Explore was created! Please complete the explore documentation in the following link!  :red-siren:
+    
+    Check the <https://docs.google.com/spreadsheets/d/18z6gTnspJfgd1QTVPDIWk-gqv-NM6ONfUAVXaIqlvWE/edit?gid=0#gid=0|"Looker Explores Documentation">  :gsheets: :
+  query_path: alert_queries/looker_new_explore_created.sql
