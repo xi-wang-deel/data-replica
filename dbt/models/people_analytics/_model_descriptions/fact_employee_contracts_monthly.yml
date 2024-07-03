@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  
+  - name: fact_employee_contracts_monthly
+    description: |
+      Data Owner: Marlon Moro
+      Table containing contract information in a monthly based manner
+
+    columns:
+      - name: month
+        description: |
+          {{ doc("fact_employee_contracts_monthly__month") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_oid") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("int_all_contracts_activity__contract_id") }}
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("fact_employee_contracts_monthly__hris_profile_id") }}
+      
+      - name: client_profile_id
+        description: |
+          {{ doc("int_all_contracts_activity__client_profile_id") }}
+      
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_all_contracts_activity__client_legal_entity_id") }}
+      
+      - name: contractor_profile_id
+        description: |
+          {{ doc("int_all_contracts_activity__contractor_profile_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("int_all_contracts_activity__organization_id") }}
+      
+      - name: contract_type_main
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_type_main") }}
+      
+      - name: contract_type_group
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_type_group") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("fact_employee_contracts_monthly__job_title") }}
+      
+      - name: compensation_rate
+        description: |
+          {{ doc("int_contracts__compensation_rate") }}
+      
+      - name: annualized_compensation_estimated
+        description: |
+          {{ doc("int_contracts__annualized_compensation_estimated") }}
+      
+      - name: compensation_rate_usd
+        description: |
+          {{ doc("int_contracts__compensation_rate_usd") }}
+      
+      - name: annualized_compensation_estimated_usd
+        description: |
+          {{ doc("int_contracts__annualized_compensation_estimated_usd") }}
+      
+      - name: is_active
+        description: |
+          {{ doc("int_all_contracts_activity__is_active") }}
+      
+      - name: activated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__activated_at") }}
+      
+      - name: deactivated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
+      
+      - name: termination_end_date
+        description: |
+          {{ doc("int_contract_terminations__termination_end_date") }}
+      
+      - name: last_month_job_title
+        description: |
+          {{ doc("fact_employee_contracts_monthly__last_month_job_title") }}
+      
+      - name: was_terminated_this_month
+        description: |
+          {{ doc("fact_employee_contracts_monthly__was_terminated_this_month") }}
+      
+      - name: was_job_title_changed
+        description: |
+          {{ doc("fact_employee_contracts_monthly__was_job_title_changed") }}
+      
+      - name: was_active_on_last_day_of_month
+        description: |
+          {{ doc("fact_employee_contracts_monthly__was_active_on_last_day_of_month") }}
+      
+      - name: was_active_on_last_day_of_quarter
+        description: |
+          {{ doc("fact_employee_contracts_monthly__was_active_on_last_day_of_quarter") }}
+      
+
+
+
+
+
