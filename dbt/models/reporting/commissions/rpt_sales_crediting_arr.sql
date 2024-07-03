@@ -160,8 +160,12 @@ audit_overrides as (
         om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
         om.owner_job_title as credited_owner_job_title,
         case
-            when crediting_window_end_adjusted is null then null
-            when la.credit_at::date <= crediting_window_end_adjusted then 'New'
+            when la.credited_owner_id is not null and la.crediting_window_start is null
+                then 'New'
+            when crediting_window_end_adjusted is null
+                then null
+            when la.credit_at::date <= crediting_window_end_adjusted
+                then 'New'
             else 'Expansion'
         end as credit_status,
         current_date as snapshot_date,

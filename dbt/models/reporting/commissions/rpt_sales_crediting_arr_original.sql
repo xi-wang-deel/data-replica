@@ -42,6 +42,8 @@ rev_shield_new_model as (select * from {{ ref('rev_shield_new_model') }}),
 
 rev_gp as (select * from {{ ref('rev_gp') }}),
 
+rev_peo as (select * from {{ ref('rev_peo') }}),
+
 shieldsows as (select * from {{ source('deel_public','shieldsows') }}),
 
 rpt_account_attribution_daily as (select * from {{ ref('rpt_account_attribution_daily') }}),
@@ -516,21 +518,36 @@ hofy_crediting as ( -- Gets the Hofy crediting value based on revenue per organi
     qualify row_number() over (partition by r.organization_id order by i.issued_at) = 1
 ),
 
-peo_engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Engage revenues monhly
+peo_payments as ( -- Aggregates PEO invoices by payment date and issue month
     select
-        r.organization_id,
-        r.contract_id,
-        r.revenue_stream_id,
-        date_trunc('month', r.revenue_date) as revenue_month,
-        min(i.issued_at) as issued_at,
-        min(i.paid_at) as paid_at,
-        sum(r.revenue_in_usd) as revenue_in_usd,
-        sum(i.amount_usd) as amount_usd
-    from fact_revenues as r
-        left join fact_invoices as i
-            on r.invoice_id = i.invoice_id
-    where r.revenue_stream_id in (73, 37)
+        organization_id,
+        contract_id,
+        date_trunc(month, issued_at::date) as mrr_month,
+        paid_at::date as payment_date,
+        sum(peo_fee_usd) as fee_usd
+    from rev_peo
+    where
+        paid_at is not null
+        and status not in ('failed', 'refunded')
     group by all
+),
+
+peo_mrr as ( -- Defines the monthly MRR paid for each month
+    select
+        *,
+        sum(fee_usd) over (partition by organization_id, mrr_month order by payment_date rows between unbounded preceding and current row) as mrr
+    from peo_payments
+),
+
+peo_incremental_mrr as ( -- Gets the incremental MRR upon each payment in reference to the MRR month
+    select
+        *,
+        coalesce(
+            max(mrr) over (partition by organization_id order by mrr_month rows between unbounded preceding and 1 preceding),
+            0
+        ) as credited_mrr_to_date,
+        iff(mrr > credited_mrr_to_date, mrr - credited_mrr_to_date, 0) as incremental_mrr
+    from peo_mrr
 ),
 
 -- PEO FEES CREDITING
@@ -540,29 +557,32 @@ peo_crediting as ( -- Gets the crediting value of PEO by organization based on t
         contract_id,
         'organization' as contract_category,
         'peo' as crediting_value_rule,
-        revenue_stream_id,
-        issued_at as credit_at,
-        iff(
-            revenue_in_usd
-            < coalesce(
-                max(revenue_in_usd)
-                    over (partition by organization_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
-                0
-            ),
-            0,
-            revenue_in_usd
-            - coalesce(
-                max(revenue_in_usd)
-                    over (partition by organization_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
-                0
-            )
-        ) as credited_mrr,
-        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'revenue_month']) }} as uid
-    from peo_engage_monthly_fee
+        73 as revenue_stream_id,
+        payment_date as credit_at,
+        incremental_mrr as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'payment_date', 'mrr_month']) }} as uid
+    from peo_incremental_mrr
+    where incremental_mrr > 0
+),
+
+engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Engage revenues monhly
+    select
+        r.organization_id,
+        r.contract_id,
+        r.revenue_stream_id,
+        date_trunc('month', i.paid_at) as payment_month,
+        min(i.issued_at) as issued_at,
+        max(i.paid_at) as paid_at,
+        sum(r.revenue_in_usd) as revenue_in_usd,
+        sum(i.amount_usd) as amount_usd
+    from fact_revenues as r
+        left join fact_invoices as i
+            on r.invoice_id = i.invoice_id
     where
-        revenue_stream_id = 73
-        and organization_id is not null
-    qualify credited_mrr > 0
+        r.revenue_stream_id in (37)
+        and i.paid_at is not null
+        and i.status not in ('failed', 'refunded')
+    group by all
 ),
 
 -- ENGAGE FEES CREDITING
@@ -573,24 +593,24 @@ engage_crediting as ( -- Gets the Engage crediting values by organization based 
         'organization' as contract_category,
         'engage' as crediting_value_rule,
         revenue_stream_id,
-        issued_at as credit_at,
+        paid_at as credit_at,
         iff(
             amount_usd
             < coalesce(
                 max(amount_usd)
-                    over (partition by organization_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
+                    over (partition by organization_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
                 0
             ),
             0,
             amount_usd
             - coalesce(
                 max(amount_usd)
-                    over (partition by organization_id, revenue_stream_id order by revenue_month rows between unbounded preceding and 1 preceding),
+                    over (partition by organization_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
                 0
             )
         ) as credited_mrr,
-        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'revenue_month']) }} as uid
-    from peo_engage_monthly_fee
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'payment_month']) }} as uid
+    from engage_monthly_fee
     where revenue_stream_id = 37
     qualify credited_mrr > 0
 ),
@@ -747,6 +767,7 @@ hris_crediting as ( -- Gets the crediting value for HRIS per organization based 
         {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'crediting_month']) }} as uid
     from hris_usage
     where perc_adoption >= 0.5
+    qualify credited_mrr > 0
 ),
 
 unified as ( -- Unites as crediting CTEs
@@ -815,8 +836,12 @@ original as (
         om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
         om.owner_job_title as credited_owner_job_title,
         case
-            when crediting_window_end is null then null
-            when u.credit_at::date <= crediting_window_end then 'New'
+            when original_credited_owner_id is not null and crediting_window_start is null
+                then 'New' -- When crediting window haven't started yet - applicable for HRIS
+            when crediting_window_end is null
+                then null
+            when u.credit_at::date <= crediting_window_end
+                then 'New'
             else 'Expansion'
         end as credit_status
 
