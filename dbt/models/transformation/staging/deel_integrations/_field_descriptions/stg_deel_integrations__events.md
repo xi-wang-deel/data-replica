@@ -66,3 +66,28 @@ True if sync is associated with invoice.
 True if sync is associated with GL (General Ledger).  
 General Ledger is a complete record of all the financial transactions of a business, organized by accounts. Deel allows clients to set up a GL from an approved payroll.
 {% enddocs %}
+
+{% docs stg_deel_integrations__events__error_type %}
+Type of error, categorizing error messages based on their content.  
+
+**Error Types:**
+- **accounting error:** issues related to financial transactions or records.
+- **approval limit error:** errors caused by exceeding limits set for approval processes.
+- **archived data error:** errors occurring due to attempts to access or modify archived information.
+- **data read error:** errors encountered when reading or accessing data.
+- **data validation error:** errors resulting from invalid or missing data entries or formats.
+- **employee data error:** errors related to issues with employee information or records.
+- **file attachment error:** errors occurring when handling or attaching files.
+- **file import error:** errors encountered while importing files or data.
+- **file not found error:** errors indicating inability to locate specified files.
+- **invalid reference error:** errors due to references or identifiers that are incorrect or not recognized.
+- **payment configuration error:** errors related to configuration issues with payment methods or settings.
+- **payroll configuration error:** errors related to configuration issues with payroll processes or settings.
+- **permission error:** errors indicating insufficient permissions to perform an action.
+- **request error:** errors occurring during the processing or handling of requests.
+- **subscription error:** errors related to subscription or service plan issues.
+- **timeout error:** errors due to operations taking longer than allowed time limits.
+- **user input error:** errors resulting from incorrect or incomplete user inputs.
+- **vendor creation error:** errors occurring during the creation or setup of vendors.
+- **other:** errors that do not fit into any specific predefined category.
+{% enddocs %}

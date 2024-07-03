@@ -41,6 +41,7 @@ syncs as (
         event_type as sync_item,
         event_status as sync_status,
         error_message,
+        error_type,
         is_synced,
         is_error,
         is_gp_resource,
@@ -67,6 +68,7 @@ final as (
         syncs.sync_status,
         syncs.sync_item,
         syncs.error_message,
+        syncs.error_type,
         syncs.is_synced,
         syncs.is_error,
         syncs.is_gp_resource,
@@ -82,4 +84,5 @@ final as (
 
 )
 
-select * from final
+select *
+from final

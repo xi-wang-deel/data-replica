@@ -128,6 +128,7 @@ final as (
         sync_status,
         sync_item,
         error_message,
+        error_type,
 
         -- Numerics
         number_of_days_to_resolve,

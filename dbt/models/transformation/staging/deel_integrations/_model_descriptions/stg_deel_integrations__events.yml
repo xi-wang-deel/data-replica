@@ -66,6 +66,10 @@ models:
         description: |
           {{ doc("stg_deel_integrations__events__error_message") }}
 
+      - name: error_type
+        description: |
+          {{ doc("stg_deel_integrations__events__error_type") }}
+
       - name: is_synced
         description: |
           {{ doc("stg_deel_integrations__events__is_synced") }}
