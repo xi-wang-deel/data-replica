@@ -109,26 +109,6 @@ cum_variances_explained as (
             on dim_date.date = agg_ve.first_variance_explained_date
 ),
 
-auto_explained as (
-    select
-        variance_explanation_created_at::date as date_explained,
-        count(distinct g2n_report_item_variance_id) as count_variance_explained,
-        count(distinct case when is_automated_explanation = true then g2n_report_item_variance_id end) as count_variance_suggested
-    from variances
-    where variance_explanation_created_at is not null
-    group by 1
-),
-
-cum_auto_explained as (
-    select
-        dim_date.date,
-        sum(ae.count_variance_explained) over (order by dim_date.date) as cum_variances_explained,
-        sum(ae.count_variance_suggested) over (order by dim_date.date) as cum_variances_suggested
-    from dim_date
-        left join auto_explained as ae
-            on dim_date.date = ae.date_explained
-),
-
 adoption_variance_explained as (
     select
         cve.date,
@@ -145,18 +125,30 @@ adoption_variance_explained as (
             on cve.date = ee.date
 ),
 
-adoption_auto_explanation as (
+auto_explain_monthly as (
     select
-        date,
-        round(cum_variances_suggested / cum_variances_explained, 4) as adoption_rate,
-        cum_variances_suggested as adoption_rate_numerator,
-        cum_variances_explained as adoption_rate_denominator,
+        date_trunc('month', variance_explanation_created_at) as month_explained,
+        count(distinct g2n_report_item_variance_id) as count_variance_explained,
+        count(distinct case when is_automated_explanation = true then g2n_report_item_variance_id end) as count_variance_suggested
+    from variances
+    where variance_explanation_created_at is not null
+    group by 1
+),
+
+adoption_auto_explanation_monthly as (
+    select
+        d.date,
+        round(f.count_variance_suggested / f.count_variance_explained, 4) as adoption_rate,
+        f.count_variance_suggested as adoption_rate_numerator,
+        f.count_variance_explained as adoption_rate_denominator,
         'EOR G2N Variances Explanation' as feature_name,
-        'Automated Variances Explanation Adoption' as adoption_metric_name,
+        'Monthly Automated Variances Explanation Adoption' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-38276' as gtm_epic,
         'GTM-38304' as gtm_data_task
-    from cum_auto_explained
+    from dim_date as d
+        left join auto_explain_monthly as f
+            on date_trunc('month', d.date) = f.month_explained
 ),
 
 /* EOR Payroll Calendar*/
@@ -561,7 +553,7 @@ union_all_features as (
     from adoption_variance_explained
     union all
     select *
-    from adoption_auto_explanation
+    from adoption_auto_explanation_monthly
     union all
     select *
     from adoption_eor_calendar
