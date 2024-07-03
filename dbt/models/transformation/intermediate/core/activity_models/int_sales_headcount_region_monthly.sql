@@ -11,8 +11,11 @@
 
 {% set horsemen = ['Marketing', 'AE', 'SDR', 'Partner'] %}
 
-with users_daily as (
-    select *
+with users_daily as ( -- Pick out current snapshot to use; if today's date is before or on the 15th we use yesterday's snapshot, otherwise the 15th of the month
+    select
+        *,
+        (dayofmonth(current_date) <= 15 and partition_date = max_partition_date)
+        or (partition_date < current_date and partition_date = date_trunc('month', partition_date) + 14) as is_reporting_snapshot
     from {{ ref('int_salesforce_users_daily') }}
     where is_active
 ),
@@ -31,23 +34,14 @@ users_daily_enhanced as ( -- Add manual role mapping and ramp timing to each use
         date_trunc('month', partition_date) as reporting_month,
         coalesce(region, 'no_region_attributed') as region,
         coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
-        case
-            when segment like '%;%' then 'SMB'
-            when segment is null then 'no_segment_attributed'
-            else segment
-        end as segment,
-        -- this case statement comes from Mario's mapping. We will have to re-do this after the salesforce-user-overhaul is finished ~ end Q2 '24.
-        case
-            when role in ('Account Executive (New Business)', 'Account Executive', 'Account Executive (Hybrid)') then 'AE'
-            when role in ('Account Executive (Client Development)', 'Global Workforce Consultant') then 'GWC'
-            when role in ('Sales Development Representative (Outbound)', 'Sales Development Representative (Inbound)') then 'SDR'
-        end as sales_role,
+        segment,
+        sales_role,
         -- the 15 days added ensure that if a rep starts after the 15th their ramp will start on month later
         date_trunc(month, user_created_at + interval '15 days') as ramp_start_month,
         datediff(months, ramp_start_month, reporting_month) as months_since_ramp_start
     from users_daily
     -- If current date is the 15th of the month or before, use yesterday's snapshot. If not use the 15th, to get the head count mid-month
-    where dayofmonth(partition_date) = iff(dayofmonth(current_date) <= 15, dayofmonth(current_date) - 1, 15)
+    where is_reporting_snapshot
 ),
 
 user_activities as ( -- Identify in which months each user has had at least one activity

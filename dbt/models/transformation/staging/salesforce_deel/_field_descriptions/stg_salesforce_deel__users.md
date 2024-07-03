@@ -46,7 +46,7 @@ The user's sub-department
 {% enddocs %}
 
 {% docs stg_salesforce_deel_users__segment %}
-Segment the user is supporting
+Segment the user is supporting, mapped to SMB / MM / ENT. In case of multiple segments specified "no_business_unit_attributed" will be used 
 {% enddocs %}
 
 {% docs stg_salesforce_deel_users__sales_lead %}
@@ -99,4 +99,12 @@ Time when the user was last modified in Salesforce
 
 {% docs stg_salesforce_deel_users__team %}
 Team the user is in
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__sales_role %}
+Mapping of different versions of roles to current sales teams (e.g. Account Executive > AE). Based on info from @Mario Benitez, long term we want to get this from Salesforce directly
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__segment_detailed %}
+Original value of the segment_c field in Salesforce (for alignment 'segment' applies mapping to SMB / MM / ENT)
 {% enddocs %}

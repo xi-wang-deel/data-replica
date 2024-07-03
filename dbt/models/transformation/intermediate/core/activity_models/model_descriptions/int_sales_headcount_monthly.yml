@@ -7,7 +7,8 @@ models:
 
       Slack Channel ID: C04SEHYPA85
       
-      Intermediate table for headcount by sales role (AE, SDR, GWC)
+      Intermediate table for headcount by sales role (AE, SDR, GWC). Ramp schedules are defined in https://github.com/letsdeel/data/blob/master/dbt/data/sales_ramp_schedules.csv.
+      We use the snapshot of the 15th of each month to calculate how many ramped reps we have, or yesterday if it's before the 15th of current month
 
     columns:
       - name: unique_key
