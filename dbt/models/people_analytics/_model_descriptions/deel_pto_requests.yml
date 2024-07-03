@@ -1,0 +1,69 @@
+version: 2
+
+models:
+
+  - name: deel_pto_requests
+    description: |
+      Data Owner: Marlon Moro
+
+      This model is for storing PTO data at the request granularity for Deel employees.
+
+    columns:
+      - name: deel_pto_request_id
+        description: |
+          {{ doc('deel_pto_requests__deel_pto_request_id') }}
+        tests:
+          - unique
+          - not_null
+
+      - name: requestor_profile_id
+        description: |
+          {{ doc('deel_pto_requests__requestor_profile_id') }}
+
+      - name: approver_profile_id
+        description: |
+          {{ doc('deel_pto_requests__approver_profile_id') }}
+
+      - name: original_approver_profile_id
+        description: |
+          {{ doc('deel_pto_requests__original_approver_profile_id') }}
+
+      - name: deel_work_email
+        description: |
+          {{ doc('deel_pto_requests__deel_work_email') }}
+
+      - name: pto_type
+        description: |
+          {{ doc('roots_engage_ninja__ooo_type_name') }}
+
+      - name: leave_reason
+        description: |
+          {{ doc('roots_engage_ninja__pto_request_leave_reason') }}
+
+      - name: is_public_holiday
+        description: |
+          {{ doc('roots_engage_ninja__ooo_type_is_public_holiday') }}
+
+      - name: is_pto
+        description: |
+          {{ doc('roots_engage_ninja__ooo_type_is_pto') }}
+
+      - name: pto_status
+        description: |
+          {{ doc('roots_engage_ninja__pto_request_status') }}
+
+      - name: start_date
+        description: |
+          {{ doc('roots_engage_ninja__pto_request_start_date') }}
+
+      - name: end_date
+        description: |
+          {{ doc('roots_engage_ninja__pto_request_end_date') }}
+
+      - name: returned_early_on_date
+        description: |
+          {{ doc('roots_engage_ninja__pto_request_returned_early_on_date') }}
+
+      - name: created_at
+        description: |
+          {{ doc('roots_engage_ninja__pto_request_created_at') }}
