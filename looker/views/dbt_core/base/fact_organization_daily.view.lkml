@@ -68,7 +68,7 @@ view: fact_organization_daily {
     description: "Day that the activity occurred for a given organization"
     type: time
     timeframes: [raw, hour_of_day, date, day_of_month, day_of_week, day_of_week_index, day_of_year, week, month, month_name, month_num, quarter, quarter_of_year, year]
-    sql: ${TABLE}.date ;;
+    sql: ${TABLE}.reporting_date ;;
   }
 
   dimension: is_week_last_day_or_now {
