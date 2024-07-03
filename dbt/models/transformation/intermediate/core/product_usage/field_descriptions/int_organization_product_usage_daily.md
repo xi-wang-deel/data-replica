@@ -3,7 +3,7 @@
 This is a unique md5 hash on date, organization_id, feature_name, and metric_name.
 {% enddocs %}
 
-{% docs int_organization_product_usage_daily__date %}
+{% docs int_organization_product_usage_daily__reporting_date %}
 Date field formatted as a timestamp
 {% enddocs %}
 
