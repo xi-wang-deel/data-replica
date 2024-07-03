@@ -4600,6 +4600,11 @@ view: dim_eor_contracts {
     description: "Flag indicating if the contract is its organization's first EOR contract created."
     sql: ${TABLE}."IS_ORG_FIRST_EOR_CONTRACT_CREATED" ;;
   }
+  dimension: is_new_eor_organization {
+    type: yesno
+    description: "Flag indicating if the contract was created after any other contract was onboarded for the same client."
+    sql: ${TABLE}."IS_NEW_EOR_ORGANIZATION" ;;
+  }
   dimension: eor_is_employee_agreement_countersign_enabled {
     type: yesno
     description: "Controls the automatic countersignature by Deel on the Employment Agreement docs"
