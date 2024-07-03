@@ -34,6 +34,8 @@ fist_bop_action as (
         b.status as first_bop_status,
         b.verified_at as bop_first_verified_at,
         b.verified_by_user_id as bop_first_verified_by_user_id,
+        b.reason as bop_first_verification_reason,
+        b.description as bop_first_verification_description,
         u.email as bop_first_verifier_email
     from
         {{ ref('stg_deel_eor_experience__payroll_verification_details') }} as b
@@ -144,6 +146,8 @@ final as (
         lv.last_verification_description,
         lv.last_verifier_email,
         fba.first_bop_status,
+        fba.bop_first_verification_reason,
+        fba.bop_first_verification_description,
         fba.bop_first_verifier_email,
         eorc.currency as contract_currency,
 

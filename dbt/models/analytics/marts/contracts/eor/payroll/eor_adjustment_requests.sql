@@ -51,6 +51,8 @@ with final as (
         ieor.last_verification_description,
         ieor.last_verifier_email,
         ieor.first_bop_status,
+        ieor.bop_first_verification_reason,
+        ieor.bop_first_verification_description,
         ieor.bop_first_verifier_email,
         ieor.contract_currency,
 
