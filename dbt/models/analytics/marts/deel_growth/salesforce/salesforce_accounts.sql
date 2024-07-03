@@ -44,7 +44,8 @@ account_contacts as (
 account_opportunities as (
     select
         account_id,
-        count(opportunity_id) as num_opportunities
+        count(opportunity_id) as num_opportunities,
+        min(case when opportunity_type = 'New Business' then opportunity_created_at end) as first_new_biz_opp_created_at
     from
         opportunities
     group by 1
@@ -116,7 +117,8 @@ final as (
         -- Timestamps
         accounts.account_created_at,
         accounts.bda_account_status_date,
-        accounts.crunchbase_latest_round_date
+        accounts.crunchbase_latest_round_date,
+        account_opportunities.first_new_biz_opp_created_at
     from
         accounts
         left join accounts_daily

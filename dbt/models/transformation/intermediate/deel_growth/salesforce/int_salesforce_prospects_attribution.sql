@@ -26,7 +26,7 @@ touchpoints as (
 
 touchpoints_prospects as (
     select
-        {{ dbt_utils.star(ref('int_attribution_touchpoints'), except=['prospect_id', 'contact_id']) }},
+        {{ dbt_utils.star(ref('int_attribution_touchpoints'), except=['prospect_id', 'contact_id', 'account_id']) }},
         prospects.*
     from
         touchpoints

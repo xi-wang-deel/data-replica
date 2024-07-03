@@ -59,6 +59,7 @@ website_touchpoints as (
     select
         prospects.prospect_id,
         prospects.contact_id,
+        prospects.account_id,
         null as salesforce_campaign_id,
         website_sessions.session_source as touchpoint_source,
         case
@@ -100,6 +101,7 @@ campaign_touchpoints as (
     select
         coalesce(prospects_contacts.prospect_id, prospects_leads.prospect_id) as prospect_id,
         prospects_contacts.contact_id,
+        prospects_contacts.account_id,
         sf_touches.campaign_id as salesforce_campaign_id,
         'salesforce' as touchpoint_source,
         sf_touches.utm_source,
@@ -127,7 +129,7 @@ campaign_touchpoints as (
             on
                 sf_touches.contact_id is null
                 and sf_touches.lead_id = prospects_leads.lead_id --noqa
-    {{ dbt_utils.group_by(n=14) }} --noqa
+    group by all
 ),
 
 unioned as (
