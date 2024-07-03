@@ -47,6 +47,11 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."ID" ;;
   }
 
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE" ;;
+  }
+
   dimension: cpr_social_security_number {
     type: string
     sql: ${TABLE}."CPR_SOCIAL_SECURITY_NUMBER" ;;
@@ -401,6 +406,14 @@ view: dim_employee_contract_additional_info {
     group_label: "Austria Specific fields"
     sql: ${TABLE}.years_in_same_position ;;
     description: "Provided manually by the employee: number of years worked in a similar job (ie. years of experience)"
+  }
+
+  dimension: bsn {
+    type: string
+    label: "BSN (Citizen Service Number)"
+    group_label: "the Netherlands Specific fields"
+    sql: ${TABLE}.bsn ;;
+    description: "BSN (Citizen Service Number)"
   }
 
   ####### MEASURES ##########
