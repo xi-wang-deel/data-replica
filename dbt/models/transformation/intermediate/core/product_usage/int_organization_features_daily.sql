@@ -10,7 +10,7 @@
 
 with daily_organization_spine as ( -- import date / contract_id values for date spine
     select
-        date::date as date,
+        reporting_date,
         organization_id
     from {{ ref('int_organization_spine_daily') }}
     where organization_id != 'no_organization_attributed'
@@ -105,10 +105,10 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 final as ( -- Join daily_contract_spine to the contract features union cte
     select
         {{ dbt_utils.generate_surrogate_key(
-            ['spine.date', 'spine.organization_id', 'ofu.feature_category', 'ofu.feature_name', 'ofu.metric_name']
+            ['spine.reporting_date', 'spine.organization_id', 'ofu.feature_category', 'ofu.feature_name', 'ofu.metric_name']
         ) }} as unique_key,
 
-        spine.date,
+        spine.reporting_date,
         spine.organization_id,
 
         ofu.feature_category,
@@ -119,7 +119,7 @@ final as ( -- Join daily_contract_spine to the contract features union cte
     from daily_organization_spine as spine
         left join organization_feature_union as ofu
             on
-                spine.date between ofu.start_date and ofu.end_date
+                spine.reporting_date between ofu.start_date and ofu.end_date
                 and spine.organization_id = ofu.organization_id
 )
 
