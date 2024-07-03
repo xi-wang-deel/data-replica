@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: rpt_fx_monthly_activity
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: None
+
+      Table description : 
+        Aggregated model to compile month over month FX trading per currency 
+        It shows the flow of money from: Invoices, Withdrawals and FX operations
+
+    columns:
+      - name: fx_monthly_activity_id
+        description: |
+          {{ doc("rpt_fx_monthly_activity__fx_monthly_activity_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: currency
+        description: |
+          {{ doc("rpt_fx_monthly_activity__currency") }}
+
+      - name: eom_rate
+        description: |
+          {{ doc("rpt_fx_monthly_activity__eom_rate") }}
+
+      - name: hedge_lc
+        description: |
+          {{ doc("rpt_fx_monthly_activity__hedge_lc") }}
+
+      - name: hedge_usd
+        description: |
+          {{ doc("rpt_fx_monthly_activity__hedge_usd") }}
+
+      - name: lc_bought
+        description: |
+          {{ doc("rpt_fx_monthly_activity__lc_bought") }}
+
+      - name: lc_sold
+        description: |
+          {{ doc("rpt_fx_monthly_activity__lc_sold") }}
+
+      - name: month
+        description: |
+          {{ doc("rpt_fx_monthly_activity__month") }}
+
+      - name: pay_in_lc
+        description: |
+          {{ doc("rpt_fx_monthly_activity__pay_in_lc") }}
+
+      - name: pay_in_usd
+        description: |
+          {{ doc("rpt_fx_monthly_activity__pay_in_usd") }}
+
+      - name: total_eom_fx_usd
+        description: |
+          {{ doc("rpt_fx_monthly_activity__total_eom_fx_usd") }}
+
+      - name: total_fx_lc
+        description: |
+          {{ doc("rpt_fx_monthly_activity__total_fx_lc") }}
+
+      - name: total_fx_usd
+        description: |
+          {{ doc("rpt_fx_monthly_activity__total_fx_usd") }}
+
+      - name: usd_bought
+        description: |
+          {{ doc("rpt_fx_monthly_activity__usd_bought") }}
+
+      - name: usd_sold
+        description: |
+          {{ doc("rpt_fx_monthly_activity__usd_sold") }}
+
+      - name: withdrawal_lc
+        description: |
+          {{ doc("rpt_fx_monthly_activity__withdrawal_lc") }}
+
+      - name: withdrawal_usd
+        description: |
+          {{ doc("rpt_fx_monthly_activity__withdrawal_usd") }}
