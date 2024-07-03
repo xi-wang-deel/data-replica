@@ -10,6 +10,7 @@
 with final as (
     select
         c.contract_id as employee_contract_id,
+        c.contract_type,
         c.data['additionalInfo']['dob']::varchar as dob,
         c.data['additionalInfo']['maritalStatus']::varchar as marital_status,
         c.data['additionalInfo']['gender']::varchar as gender,
@@ -94,13 +95,14 @@ with final as (
         c.data['additionalInfo']['fullEmployeeName']::varchar as full_employee_name,
         c.data['additionalInfo']['EEAddress']::varchar as employee_address,
         c.data['additionalInfo']['ahvNumber']::varchar as ahv_number,
-        c.data['additionalInfo']['yearsInSamePosition']::varchar as years_in_same_position
+        c.data['additionalInfo']['yearsInSamePosition']::varchar as years_in_same_position,
+        c.data['additionalInfo']['BSN']::varchar as bsn
 
 
     from
         {{ ref('stg_deel_public__contract') }} as c
     where
-        c.contract_type in ('employee')
+        c.contract_type in ('employee', 'global_payroll')
 )
 
 select *
