@@ -176,9 +176,17 @@ models:
         description: |
           {{ doc("fact_contracts_activity__is_payroll_active") }}
 
+      - name: has_mobility_management_fee_subscription
+        description: |
+          {{ doc("int_contracts__has_mobility_management_fee_subscription") }}
+
       - name: is_shielded
         description: |
           {{ doc("int_contracts__is_shielded") }}
+
+      - name: eor_has_work_visa
+        description: |
+          {{ doc("int_contracts__has_work_visa") }}
 
       - name: is_hourly_compensation
         description: |

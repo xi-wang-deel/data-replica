@@ -81,6 +81,8 @@ final as (
         aca.deactivated_at,
 
         -- Addon/Feature
+        aca.has_mobility_management_fee_subscription,
+        aca.eor_has_work_visa,
         aca.is_shielded,
         iff(addons.contract_id is not null and addons.product_type = 'nda', true, false) as has_nda_active,
         iff(addons.contract_id is not null and addons.product_type = 'dpa', true, false) as has_dpa_active,
