@@ -92,6 +92,10 @@ final as (
         coalesce(ec.deel_countersign_ea_at = org_act.org_first_eor_contract_onboarded_at, false) as is_org_first_eor_contract_onboarded,
         org_act.org_first_eor_contract_created_at,
         coalesce(ec.created_at = org_act.org_first_eor_contract_created_at, false) as is_org_first_eor_contract_created,
+        case
+            when min(ec.deel_countersign_ea_at) over (partition by ec.organization_id) <= ec.created_at then false
+            else true
+        end as is_new_eor_organization,
 
         -- Tags
         all_tags.contract_tags,
