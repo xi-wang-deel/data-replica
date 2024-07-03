@@ -298,7 +298,7 @@ final as (
         end as base_compensation,
         bonus.target_bonus_amount as target_annual_bonus,
         round(bonus.target_bonus_amount / base_compensation, 2) as target_annual_bonus_pct,
-        commission.target_commission_amount as on_target_commision,
+        commission.target_commission_amount as on_target_commission,
         round(commission.target_commission_amount / base_compensation, 2) as commission_pct_split,
         commission.target_commission_amount + base_compensation + bonus.target_bonus_amount as ote_compensation,
         null as offer_accepted_date,
