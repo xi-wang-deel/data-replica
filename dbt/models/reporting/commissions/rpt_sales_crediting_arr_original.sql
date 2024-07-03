@@ -42,6 +42,8 @@ rev_shield_new_model as (select * from {{ ref('rev_shield_new_model') }}),
 
 rev_gp as (select * from {{ ref('rev_gp') }}),
 
+rev_peo as (select * from {{ ref('rev_peo') }}),
+
 shieldsows as (select * from {{ source('deel_public','shieldsows') }}),
 
 rpt_account_attribution_daily as (select * from {{ ref('rpt_account_attribution_daily') }}),
@@ -516,7 +518,54 @@ hofy_crediting as ( -- Gets the Hofy crediting value based on revenue per organi
     qualify row_number() over (partition by r.organization_id order by i.issued_at) = 1
 ),
 
-peo_engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Engage revenues monhly
+peo_payments as ( -- Aggregates PEO invoices by payment date and issue month
+    select
+        organization_id,
+        contract_id,
+        date_trunc(month, issued_at::date) as mrr_month,
+        paid_at::date as payment_date,
+        sum(peo_fee_usd) as fee_usd
+    from rev_peo
+    where
+        paid_at is not null
+        and status not in ('failed', 'refunded')
+    group by all
+),
+
+peo_mrr as ( -- Defines the monthly MRR paid for each month
+    select
+        *,
+        sum(fee_usd) over (partition by organization_id, mrr_month order by payment_date rows between unbounded preceding and current row) as mrr
+    from peo_payments
+),
+
+peo_incremental_mrr as ( -- Gets the incremental MRR upon each payment in reference to the MRR month
+    select
+        *,
+        coalesce(
+            max(mrr) over (partition by organization_id order by mrr_month rows between unbounded preceding and 1 preceding),
+            0
+        ) as credited_mrr_to_date,
+        iff(mrr > credited_mrr_to_date, mrr - credited_mrr_to_date, 0) as incremental_mrr
+    from peo_mrr
+),
+
+-- PEO FEES CREDITING
+peo_crediting as ( -- Gets the crediting value of PEO by organization based on the incremental monthly revenue
+    select
+        organization_id,
+        contract_id,
+        'organization' as contract_category,
+        'peo' as crediting_value_rule,
+        73 as revenue_stream_id,
+        payment_date as credit_at,
+        incremental_mrr as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'payment_date', 'mrr_month']) }} as uid
+    from peo_incremental_mrr
+    where incremental_mrr > 0
+),
+
+engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Engage revenues monhly
     select
         r.organization_id,
         r.contract_id,
@@ -530,42 +579,10 @@ peo_engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Enga
         left join fact_invoices as i
             on r.invoice_id = i.invoice_id
     where
-        r.revenue_stream_id in (73, 37)
+        r.revenue_stream_id in (37)
         and i.paid_at is not null
         and i.status not in ('failed', 'refunded')
     group by all
-),
-
--- PEO FEES CREDITING
-peo_crediting as ( -- Gets the crediting value of PEO by organization based on the incremental monthly revenue
-    select
-        organization_id,
-        contract_id,
-        'organization' as contract_category,
-        'peo' as crediting_value_rule,
-        revenue_stream_id,
-        paid_at as credit_at,
-        iff(
-            revenue_in_usd
-            < coalesce(
-                max(revenue_in_usd)
-                    over (partition by organization_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
-                0
-            ),
-            0,
-            revenue_in_usd
-            - coalesce(
-                max(revenue_in_usd)
-                    over (partition by organization_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
-                0
-            )
-        ) as credited_mrr,
-        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'payment_month']) }} as uid
-    from peo_engage_monthly_fee
-    where
-        revenue_stream_id = 73
-        and organization_id is not null
-    qualify credited_mrr > 0
 ),
 
 -- ENGAGE FEES CREDITING
@@ -593,7 +610,7 @@ engage_crediting as ( -- Gets the Engage crediting values by organization based 
             )
         ) as credited_mrr,
         {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'payment_month']) }} as uid
-    from peo_engage_monthly_fee
+    from engage_monthly_fee
     where revenue_stream_id = 37
     qualify credited_mrr > 0
 ),
