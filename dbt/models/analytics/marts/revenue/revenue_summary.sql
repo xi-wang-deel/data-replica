@@ -45,16 +45,23 @@ rev_stats as (
 
 eor_contracts_input as (
     select
-        sum(case when day < date_trunc('month', current_timestamp) then count_eor_contracts_active else 0 end)
+        sum(case when month < date_trunc('month', current_timestamp) then monthly_count else 0 end)
             as count_eor_contracts_active_in_last_3_mths,
-        sum(case when day > date_trunc('month', current_timestamp) then count_eor_contracts_active else 0 end)
+        sum(case when month >= date_trunc('month', current_timestamp) then monthly_count else 0 end)
             as count_eor_contracts_active_this_month
-    from
-        {{ ref('fact_client_activity') }}
-    where
-        is_month_last_day_or_now = 1
-        and count_eor_contracts_active > 0
-        and day >= date_trunc('month', current_timestamp - interval '3 months')
+    from (
+        select
+            date_trunc('month', date) as month,
+            count(distinct contract_id) as monthly_count
+        from
+            transformation.dbt_contracts.int_all_contracts_activity
+        where
+            date > date_trunc('month', current_timestamp - interval '3 months')
+            and contract_type_main = 'eor'
+            and is_active
+            and is_month_last_day_or_now = 1
+        group by 1
+    )
 ),
 
 eor_revenue_input as (

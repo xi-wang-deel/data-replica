@@ -136,3 +136,19 @@ models:
       - name: count_total_invoices_paid_at_per_worker
         description: |
           {{ doc("int_all_contracts_activity__count_total_invoices_paid_at_per_worker") }}
+
+      - name: eor_has_work_visa
+        description: |
+              {{ doc("stg_deel_public_eor__eors__has_work_visa") }}
+
+      - name: has_mobility_management_fee_subscription
+        description: |
+              {{ doc("int_contracts__has_mobility_management_fee_subscription") }}
+
+      - name: eor_type
+        description: |
+          {{ doc("dim_eor_contracts__eor_type") }}
+
+      - name: exclusivity_end
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__exclusivity_end") }}

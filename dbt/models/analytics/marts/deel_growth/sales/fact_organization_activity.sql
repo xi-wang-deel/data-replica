@@ -730,31 +730,36 @@ first_full_outer as (
 
 active_contracts_input as (
     select
-        fca.organization_id,
-        date_trunc('month', fca.day) as date,
+        ca.organization_id,
+        date_trunc('month', ca.date) as date,
         coalesce(a.owner_id::string, fao.owner_id, 'no_owner_found') as account_owner_id,
-        sum(fca.count_total_contracts_active) as total_contracts_active,
-        sum(fca.count_contractor_contracts_active) as contractor_contracts_active,
-        sum(fca.count_eor_contracts_active) as total_eor_contracts_active,
-        sum(fca.count_deel_eor_contracts_active) as deel_eor_contracts_active,
-        sum(fca.count_affiliate_eor_contracts_active) as affiliate_eor_contracts_active,
-        sum(fca.count_free_eor_contracts_active) as free_eor_contracts_active,
-        sum(fca.count_partner_eor_contracts_active) as partner_eor_contracts_active,
-        sum(fca.count_active_shielded_contracts) as shield_contracts_active,
-        sum(fca.count_total_contracts_active_w_work_visa) as total_contracts_w_work_visa_active,
-        sum(fca.count_total_contracts_active_w_mob_mgmt_fee_subscription) as total_contracts_w_mob_mgmt_fee_subscription_active,
-        sum(fca.count_eor_contracts_active_w_work_visa) as eor_contracts_w_work_visa_active,
-        sum(fca.count_eor_contracts_active_w_mob_mgmt_fee_subscription) as eor_contracts_w_mob_mgmt_fee_subscription_active
+        count(ca.contract_oid) as total_contracts_active,
+        count(case when ca.contract_type_main = 'ic' then ca.contract_oid end) as contractor_contracts_active,
+        count(case when ca.contract_type_main = 'eor' then ca.contract_oid end) as total_eor_contracts_active,
+        count(case when ca.contract_type_main = 'eor' and ca.eor_type = 'deel' then ca.contract_oid end) as deel_eor_contracts_active,
+        count(case when ca.contract_type_main = 'eor' and ca.eor_type = 'affiliate' then ca.contract_oid end) as affiliate_eor_contracts_active,
+        count(case when ca.contract_type_main = 'eor' and ca.eor_type = 'partner' then ca.contract_oid end) as partner_eor_contracts_active,
+        count(case when ca.contract_type_main = 'eor' and ca.exclusivity_end > date then ca.contract_oid end) as free_eor_contracts_active,
+        count(case when ca.contract_type_main = 'ic' and ca.is_shielded then ca.contract_oid end) as shield_contracts_active,
+        count(case when ca.eor_has_work_visa = true then ca.contract_oid end) as total_contracts_w_work_visa_active,
+        count(case when ca.has_mobility_management_fee_subscription = true then ca.contract_oid end)
+            as total_contracts_w_mob_mgmt_fee_subscription_active,
+        count(case when ca.contract_type_main = 'eor' and ca.eor_has_work_visa = true then ca.contract_oid end) as eor_contracts_w_work_visa_active,
+        count(
+            case when ca.contract_type_main = 'eor' and ca.has_mobility_management_fee_subscription = true then ca.contract_oid end
+        ) as eor_contracts_w_mob_mgmt_fee_subscription_active
 
     from
-        {{ ref('fact_client_activity') }} as fca
+        {{ ref('int_all_contracts_activity') }} as ca
         left join one_owner_per_month as a
             on
-                fca.organization_id = a.organization_id
-                and date_trunc('month', fca.day) = a.month
+                ca.organization_id = a.organization_id
+                and date_trunc('month', ca.date) = a.month
         left join first_account_owners as fao
-            on fca.organization_id = fao.organization_id
-    where fca.is_month_last_day_or_now = 1
+            on ca.organization_id = fao.organization_id
+    where
+        ca.is_month_last_day_or_now = 1
+        and ca.is_active
     group by 1, 2, 3
     order by 1, 2
 ),
