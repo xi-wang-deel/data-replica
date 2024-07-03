@@ -29,11 +29,25 @@ view: fact_looker_looks {
     description: "The ID of the Look associated with the dashboard element."
   }
 
+  dimension: folder_id {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.folder_id ;;
+    description: "The ID of the Look associated with the dashboard element."
+  }
+
   dimension: folder_name {
     type: string
     sql: ${TABLE}.folder_name ;;
-    html: <a href="https://deel.cloud.looker.com/boards/{{ folder_id._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
+    html: <a href="https://deel.cloud.looker.com/folders/{{ folder_id._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
     description: "The name of the folder."
+  }
+
+  dimension: folder_path {
+    type: string
+    sql: ${TABLE}.folder_path ;;
+    html: <a href="https://deel.cloud.looker.com/folders/{{ folder_id._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "The Full directory path of the folder."
   }
 
   dimension: folder_category {

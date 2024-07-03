@@ -46,6 +46,13 @@ view: fact_looker_dashboards {
     description: "The name of the folder."
   }
 
+  dimension: folder_path {
+    type: string
+    sql: ${TABLE}.folder_path ;;
+    html: <a href="https://deel.cloud.looker.com/folders/{{ folder_id._value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "The Full directory path of the folder."
+  }
+
   dimension: folder_category {
     type: string
     sql: ${TABLE}.folder_category ;;
