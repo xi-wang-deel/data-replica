@@ -177,7 +177,7 @@ dbt_build_metrics = BashOperator(
     task_id="dbt_build_metrics",
     bash_command=(
         f"dbt --use-experimental-parser build -s tag:zendesk_metric_events {DBT_CONFIG}"
-        f"--target {TARGET_WAREHOUSE}"
+        f" --target {TARGET_WAREHOUSE}"
     ),
     on_failure_callback=slack.send_dbt_failure_alert,
 )
