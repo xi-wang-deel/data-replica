@@ -133,3 +133,10 @@
   schedule_interval: "0 */4 * * *"
   dbt_models_tags: legalpad
   description: "DAG for legalpad models"
+
+- name: project_evaluator
+  owner: Trevor Pahigian
+  schedule_interval: "0 8 * * 1"
+  description: "DAG to run the dbt_project evaluator package, as well as downstream tables with the dbt_project_evaluator tag. This DAG is scheudled to execute Weekly @ 8am UTC on Monday."
+  dbt_models_tags: dbt_project_evaluator
+  custom_dbt_command: "dbt --use-experimental-parser build -s package:dbt_project_evaluator tag:dbt_project_evaluator"

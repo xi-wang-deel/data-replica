@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'admin',
-    tags = ['daily'],
+    tags = ['dbt_project_evaluator']
 ) }}
 
 with all_tables as (
