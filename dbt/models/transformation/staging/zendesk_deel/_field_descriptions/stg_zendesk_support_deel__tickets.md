@@ -69,7 +69,7 @@ The urgency with which the ticket should be addressed. Allowed values are "urgen
 For tickets of type "incident", the ID of the problem the incident is linked to
 {% enddocs %}
           
-{% docs zendesk_support_deel_tickets__recipient %} 
+{% docs zendesk_support_deel_tickets__recipient_email %} 
 The original recipient e-mail address of the ticket. Notification emails for the ticket are sent from this address
 {% enddocs %}
           
@@ -120,17 +120,6 @@ Channel the enduser used to contact us:
 15.whatsapp
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__via_channel_category %} 
-Channel the enduser used to contact us:
-1.native_messaging: 'native_messaging', 'sunshine_conversations_api', 'chat'
-2.email: 'email', 'api', 'web', 'system'
-3.social_media: 'instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp'
-4.voice: voice
-5.mobile: 'sms', 'mobile'
-6.internal: 'side_conversation', 'sample_ticket'
-7.Other: not included in any previous category
-{% enddocs %}
-
 {% docs zendesk_support_deel_tickets__via_source_from_id %} 
 Link to source
 {% enddocs %}
@@ -139,7 +128,7 @@ Link to source
 Source from detail - not currently used in our organization
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__via_source_rel %} 
+{% docs zendesk_support_deel_tickets__relationship_to_source %} 
 Relationship to source:
 1.follow_up
 2.ticket_sharing
@@ -151,7 +140,7 @@ Relationship to source:
 8.mobile
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_root_cause_employee_experience_ %} 
+{% docs zendesk_support_deel_tickets__root_cause_employee_experience %} 
 Custom root cause tag for employee experience
 {% enddocs %}
 
@@ -159,43 +148,43 @@ Custom root cause tag for employee experience
 Custom root cause tag for Customer Support
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_role %} 
+{% docs zendesk_support_deel_tickets__user_role_in_admin %} 
 Custom tag to identify users' profile from admin
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_jira_active_ %} 
+{% docs zendesk_support_deel_tickets__is_jira_active %} 
 If ticket is linked to a JIRA Issue is true. 
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_issue_type %} 
+{% docs zendesk_support_deel_tickets__issue_type %} 
 Detail about type of issue (question, task,  problem, n/a) 
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_manual_kyc_root_cause %} 
+{% docs zendesk_support_deel_tickets__manual_kyc_root_cause %} 
 Shows the manually inserted kyc root cause 
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_country %} 
+{% docs zendesk_support_deel_tickets__requester_country %} 
 Shows the country linked to the requester
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_new_kyc_request_root_cause %} 
+{% docs zendesk_support_deel_tickets__new_kyc_request_root_cause %} 
 Shows the new kyc root cause
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_sunshine_user_id %} 
+{% docs zendesk_support_deel_tickets__sunshine_user_id %} 
 Unique identifier for Zendesk Sunshine user
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_sunshine_conversation_id %} 
+{% docs zendesk_support_deel_tickets__sunshine_conversation_id %} 
 Unique identifier for Zendesk Sunshine conversation
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_employee_country %} 
+{% docs zendesk_support_deel_tickets__employee_country %} 
 Shows the country linked to the employee raising the ticket. Field for HRX
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_support_internal_help_request_type %} 
+{% docs zendesk_support_deel_tickets__support_internal_help_request_type %} 
 Shows the internal help request type:
 1.escalation
 2.reassignment_request
@@ -215,7 +204,7 @@ Shows the team who opened the ticket:
 7.sales
 {% enddocs %}
           
-{% docs zendesk_support_deel_tickets__custom_what_is_your_request_or_inquiry_related_to_ %} 
+{% docs zendesk_support_deel_tickets__what_is_your_request_or_inquiry_related_to %} 
 Shows the inquiry type
 {% enddocs %}
 
@@ -223,7 +212,7 @@ Shows the inquiry type
 Custom Field named 'What is the Target POD?'. Indicates agent requested to transfer the ticket to this POD
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_why_did_the_user_reach_out %} 
+{% docs zendesk_support_deel_tickets__why_did_the_user_reach_out %} 
 Shows the user reason to reach out:
 1.client_preferred_to_connect_with_me
 2.bad_experience_with_support
@@ -231,39 +220,39 @@ Shows the user reason to reach out:
 4.irregular_urgent_matter
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_ex_escalated_ticket %} 
+{% docs zendesk_support_deel_tickets__ex_escalated_ticket_id %} 
 Shows the ex escalated side ticket id
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_ticket_escalated_from %} 
+{% docs zendesk_support_deel_tickets__escalated_from_ticket_id %} 
 Shows the previous ticket id that originated the escalation
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_fin_crime_escalated_ticket %} 
+{% docs zendesk_support_deel_tickets__fin_crime_escalated_ticket_id %} 
 Shows the fincrime escalated side ticket id
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_payroll_escalated_ticket %} 
+{% docs zendesk_support_deel_tickets__payroll_escalated_ticket_id %} 
 Shows the payroll escalated side ticket id
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_legal_escalated_ticket %} 
+{% docs zendesk_support_deel_tickets__legal_escalated_ticket_id %} 
 Shows the legal escalated side ticket id
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_mobility_escalated_ticket %} 
+{% docs zendesk_support_deel_tickets__mobility_escalated_ticket_id %} 
 Shows the moblity escalated side ticket id
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_global_payroll_escalated_ticket %} 
+{% docs zendesk_support_deel_tickets__global_payroll_escalated_ticket_id %} 
 Shows the global payroll escalated side ticket id
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_side_ticket_id %} 
+{% docs zendesk_support_deel_tickets__side_ticket_id %} 
 Shows the escalated side ticket id
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_escalator_id %} 
+{% docs zendesk_support_deel_tickets__escalator_user_id %} 
 Shows the user id of the agent who escalated the ticket
 {% enddocs %}
 
@@ -275,43 +264,43 @@ Shows the domain associated to the root cause
 Shows the Product team associated to the root cause & domain
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_internal_help_reason %} 
+{% docs zendesk_support_deel_tickets__internal_help_reason %} 
 Shows the reason for asking internal help
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_agent_owning_csat_id %} 
+{% docs zendesk_support_deel_tickets__csat_owner_agent_id %} 
 Agent_id receiving the CSAT
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_agent_owning_csat %} 
+{% docs zendesk_support_deel_tickets__csat_owner_agent_name %} 
 Agent receiving the CSAT
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_csat_reason %} 
+{% docs zendesk_support_deel_tickets__csat_reason %} 
 CSAT feedback
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_agent_resolution %} 
+{% docs zendesk_support_deel_tickets__agent_resolution %} 
 CSAT resolution feedback
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_other_feedback %} 
+{% docs zendesk_support_deel_tickets__other_feedback %} 
 CSAT other feedback
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_agent_csat_followup %} 
+{% docs zendesk_support_deel_tickets__agent_csat_followup %} 
 CSAT followup feedback
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_agent_csat_score %} 
+{% docs zendesk_support_deel_tickets__agent_csat_score %} 
 CSAT Score
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_deel_cs_csat_score %} 
+{% docs zendesk_support_deel_tickets__deel_cs_csat_score %} 
 CSAT internal score
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_agent_empathy_score %} 
+{% docs zendesk_support_deel_tickets__agent_empathy_score %} 
 CSAT empathy score
 {% enddocs %}
 
@@ -327,43 +316,43 @@ Captures the CSAT second answer related to the main driver for the score.
 CSAT freetext additional feedback.
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_manager_involved %} 
+{% docs zendesk_support_deel_tickets__was_manager_involved %} 
 HRX Form to flag if Manager was Involved
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_why_sla_missed_ %} 
+{% docs zendesk_support_deel_tickets__why_sla_missed %} 
 Indicate reason why sla was missed
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_how_easy_difficult_was_this_to_handle_ %} 
+{% docs zendesk_support_deel_tickets__how_easy_difficult_was_this_to_handle %} 
 Indicate agent input of ticket difficulty
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_agent_feedback %} 
+{% docs zendesk_support_deel_tickets__agent_feedback %} 
 Agents input on an internal process question
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_is_there_a_relevant_open_deel_article_ %} 
+{% docs zendesk_support_deel_tickets__is_there_a_relevant_open_deel_article %} 
 Agent input if there is any OpenDeel article related to the request 
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_is_the_relevant_information_available_in_open_deel %} 
+{% docs zendesk_support_deel_tickets__is_the_relevant_information_available_in_open_deel %} 
 Agent input if there is any OpenDeel article with the relevant information related to the request 
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_would_you_suggest_adding_it_in_open_deel %} 
+{% docs zendesk_support_deel_tickets__would_you_suggest_adding_it_in_open_deel %} 
 Agent input if there is any OpenDeel article with the relevant information related to the request 
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_link_to_open_deel_article_used %} 
+{% docs zendesk_support_deel_tickets__link_to_open_deel_article_used %} 
 Link to OpenDeel article used
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_was_screen_sharing_used_ %} 
+{% docs zendesk_support_deel_tickets__was_screen_sharing_used %} 
 Agent input if screenshare was used with customer 
 {% enddocs %}
 
-{% docs zendesk_support_deel_tickets__custom_destination_country_ %} 
+{% docs zendesk_support_deel_tickets__destination_country %} 
 Destination country for mobility team
 {% enddocs %}
 
@@ -409,4 +398,63 @@ Vensure Form Customfield to identify issue urgency
 
 {% docs zendesk_support_deel_tickets__credit_control_reason %} 
 Custom field to identify the reason for credit control
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__incident_comment %} 
+Custom field for the comment left about the incident
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__incident_type %} 
+Custom field for the type of incident that occurred
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__escalated_side_ticket_id %} 
+Unique ID of the escalated ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__choose_the_stakeholder %} 
+Custom field for the stakeholder indicated on the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__deel_advance_decision %} 
+Custom field for the deel advance decision
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__hrx_form_sla_breached_explain_what_happened %} 
+Custom field that explains what happened when the HRX form SLA was breached
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__hrx_form_why_was_sla_breached %} 
+Custom field that explains why the HRX form SLA was breached
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment %} 
+Custom field to indicate whether there is an error related to payslip or payment
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__is_this_a_long_process %} 
+Custom field to indicate whether the ticket is a long process
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__manual_long_process_category %} 
+Custom field to indicate the type of manual long process of the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__product_area %} 
+Detailed product area linked to ticket; add_payment, deel_card, invoices, withdrawals
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__reason_for_incident_and_action %} 
+Reason for the incident of the ticket and the action that followed
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__timezone %} 
+Custom field indicating the timezone of the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__what_action_is_required_from_payroll %} 
+Custom field to show what action is needed from payroll
+1.clear_action_or_processing
+2.doesn’t_require_action_or_information
+3.knowledge_or_information
 {% enddocs %}

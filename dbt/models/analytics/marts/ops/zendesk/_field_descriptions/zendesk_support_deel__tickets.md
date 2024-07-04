@@ -8,14 +8,466 @@ List of all comments left on the ticket by an agent. This is primarily used for 
 List of all comments left on the ticket by an end user. This is primarily used for filtering in Looker.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__number_of_end_user_comments %}
-Number of comments left on the ticket by an end user.
-{% enddocs %}
-
 {% docs zendesk_support_deel__tickets__number_of_agent_comments %}
 Number of comments left on the ticket by an agent.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__proactive_call_incident_at %}
 Timestamp of the first proactive call incident on the ticket. This is indicated by the following tags being added: (call_suggested_7days,call_suggested_ai_sentiment,call_suggested_onboarding,call_suggested_multiple_reopens,call_suggested_multiple_reassignments,call_suggested_callme)
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__fintech_frt_user_id %}
+Unique ID of the ZD user in the Fintech group that first left a comment on the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_assignee_id %}
+Unique ID of the ZD user first assigned to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__requester_previous_ticket_id %}
+Unique ID of the ticket that was previously submitted by this ticket's requester
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__agent_assigned_atm_incident_raised %}
+Name of the ZD user that was assigned to the ticket at the time that the incident was raised
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__agent_filling_ticket_name %}
+Name of the ZD user who left feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__agent_filling_ticket_pod %}
+Pod of the ZD user who left feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__agent_filling_ticket_team %}
+Team of the ZD user who left feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__agent_work_time_sla_name %}
+Display name of the SLA metric for 'agent_work_time'
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__avg_min_first_reply_time %}
+Average first reply time in business minutes
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__avg_min_next_reply_time %}
+Average next reply time in business minutes
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__count_agent_work_time %}
+Number of times the 'agent_work_time' SLA is applied to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__count_agent_work_time_breach %}
+Number of times the 'agent_work_time' SLA is breached on the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__count_first_reply_time %}
+Number of times the first reply time SLA is applied to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__count_first_reply_time_breach %}
+Number of times the first reply time SLA is breached on the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__count_next_reply_time %}
+Number of times the next reply time SLA is applied to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__count_next_reply_time_breach %}
+Number of times the next reply time SLA is breached on the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__count_periodic_update_time %}
+Number of times the 'periodic_update_time' SLA is applied to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__count_periodic_update_time_breach %}
+Number of times the 'periodic_update_time' SLA is breached on the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__count_requester_wait_time %}
+Number of times the 'requester_wait_time' SLA is applied to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__count_requester_wait_time_breach %}
+Number of times the 'requester_wait_time' SLA is breached on the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__domain_product_team_mapping %}
+Domain product team
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__enduser_abandoned_after_5m_frt %}
+Indicates if the end user abandoned the chat after 5 min
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalated_side_ticket_priority %}
+Priority of the escalated side ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalated_side_ticket_status %}
+Status of the escalated side ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalated_ticket_assignee %}
+Name of the assignee on the escalated side ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalated_ticket_handoffed_to %}
+Handoff destination of escalated ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalator_age %}
+Age of the ZD user who escalated the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalator_cohort %}
+Cohort of the ZD user who escalated the ticket 
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalator_cohort_flag %}
+Cohort flag of the ZD user who escalated the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalator_cohort_starting_flag %}
+Cohort starting flag of the ZD user who escalated the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalator_name %}
+Name of the ZD user who escalated the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalator_pod %}
+Pod of the ZD user who escalated the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalator_team_lead %}
+Team lead of the ZD user who escalated the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__fintech_frt_user_name %}
+Name of the ZD user in theh Fintech group that first left a comment on the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_assignee_age %}
+Age of the ZD user first assigned to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_assignee_cohort %}
+Cohort of the ZD user first assigned to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_assignee_cohort_starting_flag %}
+Starting flag of the ZD user first assigned to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_assignee_name %}
+Name of the ZD user first assigned to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_assignee_pod_affiliation %}
+Pod of the ZD user first assigned to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_assignee_support_team_lead %}
+Support team lead of the ZD user first assigned to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_reply_time_sla_name %}
+Name of the SLA for the first reply time.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__handoff_destination %}
+Destination to which the ticket was handed off.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__has_proactive_call_incident %}
+Indicates whether there was a proactive call incident.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__hold_status_duration_hours %}
+Duration in hours for which the ticket was on hold.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__inbound_or_outbound %}
+Indicates whether the ticket is inbound or outbound.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__internal_help_requester_cohort %}
+For internal help tickets, cohort of the ZD user who submitted the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__internal_help_requester_cohort_flag %}
+For internal help tickets, cohort flag of the ZD user who submitted the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__internal_help_requester_cohort_starting_flag %}
+For internal help tickets, cohort starting flag of the ZD user who submitted the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__internal_help_requester_pod %}
+For internal help tickets, pod of the ZD user who submitted the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__internal_help_requester_team_lead %}
+For internal help tickets, team lead of the ZD user who submitted the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_allow_channelback %}
+Indicates whether channelback is allowed for the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_call_successful %}
+Indicates whether the call associated with the ticket was successful.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_deel_advance_approved %}
+Indicates whether the Deel advance has been approved.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_delayed_handoff %}
+Indicates whether there was a delayed handoff.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_eor_quote_approved %}
+Indicates whether the EOR quote was approved.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_escalated_to_jira_eng_l3 %}
+Indicates whether the ticket was escalated to JIRA Engineering Level 3 (Jira escalated tag applied)
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_first_reply_sla_breached %}
+Indicates whether the first reply SLA was breached.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_internal_help_ticket %}
+Indicates whether the ticket is a internal help ticket (ie. was triggered by a 'Support Internal requests')
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_next_reply_sla_breached %}
+Indicates whether the next reply SLA was breached.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_periodic_update_time_sla_breached %}
+Indicates whether the periodic update time SLA was breached.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_poa_approved %}
+Indicates whether the POA has been approved.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_requester_wait_time_sla_breached %}
+Indicates whether the requester wait time SLA was breached.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_resolution_sla_breached %}
+Indicates whether the resolution SLA was breached.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_submitted_during_employee_onboarding %}
+Indicates whether the ticket was submitted during employee onboarding.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_submitter_agent %}
+Indicates whether the submitter of the ticket is an agent.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__jira_escalated_team_owner %}
+Owner of the team to which the ticket was escalated in JIRA.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_chat_load_root_cause %}
+Root cause identified in the last chat load.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__next_reply_time_sla_name %}
+Name of the SLA for the next reply time.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__number_of_comments %}
+Total number of comments on the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__number_of_end_user_comments %}
+Total number of comments made by the end user on the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__number_of_ex_comments %}
+Total number of Employee Experience comments on the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__original_ticket_was_incorrectly_escalated %}
+Indicates whether the original ticket was incorrectly escalated.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__periodic_update_time_sla_name %}
+Name of the SLA for periodic update time.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__pod_agent_assigned_atm_incident_raised %}
+Indicates of the ZD user assigned when the incident was raised.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__program_mapping %}
+Mapping of the program associated with the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__requester_previous_ticket_has_autoclosed_tag %}
+Indicates whether the requester's previous ticket has an auto-closed tag.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__requester_previous_ticket_recipient_email %}
+Email address of the recipient of the requester's previous ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__requester_wait_time_sla_name %}
+Name of the SLA for requester wait time.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__root_cause_team %}
+Team responsible for identifying the root cause.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__submitter_category %}
+Category of the ticket submitter; internal or customer
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__submitter_email %}
+Email address of the ZD user who submitted the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__submitter_name %}
+Name of the ZD user who submitted the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__submitter_pod %}
+Pod of the ZD user who submitted the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__submitter_role %}
+Role of the ZD user who submitted the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__submitter_team_lead %}
+Team lead of the ZD user who submitted the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__tagged_pod %}
+Pod tagged in the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__team_assigned_atm_incident_raised %}
+Team of the ZD user assigned with the incident was raised
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__ticket_absorbed_by %}
+Team absorbing the ticket (L1 or L2)
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__ticket_escalated_from_priority %}
+Priority of the ticket that this one was escalated from
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__times_reopened %}
+Number of times the ticket has been reopened (based on CX volume)
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__total_minutes_agent_work_time %}
+Total business minutes spent on 'agent_working_time' SLA
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__total_minutes_periodic_update_time %}
+Total business minutes spent on 'periodic_update_time' SLA
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__total_minutes_requester_wait_time %}
+Total business minutes spent on 'requester_wait_time' SLA
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__was_incorrectly_escalated %}
+Indicates whether the ticket was incorrectly escalated.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__was_internal_help_requested_on_this_ticket %}
+Indicates whether internal help was requested on this ticket (ie. this ticket triggered someone to create another ticket using the Support form)
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__zd_on_hold_with_jira_escalated_already_closed %}
+Indicates whether the ticket is on hold with JIRA escalation already closed.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__agent_work_time_breached_at %}
+Timestamp when the 'agent work time' SLA was breached.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__fintech_frt_at %}
+Timestamp of the first comment left by a Fintech group user
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_comment_after_breach_at %}
+Timestamp of the first comment after a requester wait time breach.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_comment_created_at %}
+Timestamp of when the first comment was created.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_reply_time_breached_at %}
+Timestamp when the first reply time was breached.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_status_update_after_breach_at %}
+Timestamp of the first status update after a requester wait time breach.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_agent_comment_created_at %}
+Timestamp of the last agent comment created.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_customer_support_comment_created_at %}
+Timestamp of the last customer support comment created.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_employee_experience_comment_created_at %}
+Timestamp of the last employee experience comment created.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_payroll_comment_created_at %}
+Timestamp of the last payroll comment created.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_requestor_comment_created_at %}
+Timestamp of the last requestor comment created.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_root_cause_date %}
+Date of the last identified root cause.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__next_reply_time_breached_at %}
+Timestamp when the next reply time SLA was breached.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__periodic_update_time_breached_at %}
+Timestamp when the periodic update time SLA was breached.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__requester_previous_ticket_created_at %}
+Timestamp of the requester's previous ticket creation.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__requester_wait_time_breached_at %}
+Timestamp when the requester wait time SLA was breached.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__tag_l1_escalated_to_l2_support_at %}
+Timestamp when the ticket was escalated from L1 to L2 support (based on tag)
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__ticket_escalated_from_created_at %}
+Creation timestamp of the ticket that this one was escalated from
 {% enddocs %}

@@ -3,9 +3,11 @@ version: 2
 models:
   - name: base_zendesk_support_deel__tickets
     description: |
-      Data Owner: Javier Gamboa, CX Data Team
+      Data Owner: Hannah Webb [Central Ops]
       
-      TBD 
+      Base model on a ticket id granularity. 
+      This model does some simple transformations to bring in several other staging models to surface readable values from IDs
+      eg. form_name from form_id and brand_name from brand_id
 
     columns:
       - name: ticket_id

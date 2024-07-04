@@ -3,9 +3,7 @@ version: 2
 models:
   - name: int_zendesk_support_deel__agent_tickets_daily_activity
     description:  |
-        Data Owner: First Last, None
-        Slack Channel ID: None
-        Dev Owner: None
+        Data Owner: Hannah Webb
         
         Intermediate model on a ticket x agent x day granularity. 
         This model records the state of a ticket on a daily basis, as well as the actions of each agent on the ticket.

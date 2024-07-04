@@ -19,3 +19,11 @@ The time of the last update of the group
 {% docs zendesk_support_deel_groups__url %}
 The API url of the group
 {% enddocs %}
+
+{% docs zendesk_support_deel_groups__group_category %}
+Category of the group
+{% enddocs %}
+
+{% docs zendesk_support_deel_groups__group_subcategory %}
+Subcategory of the group
+{% enddocs %}

@@ -5,7 +5,8 @@ models:
     description: |
       Data Owner: Hannah Webb
       
-      Int model built on top of the base_tickets_field_history. Adds additional window function calculations to surface some assignee and group details at the time of the field update. 
+      Int model built on top of the base_tickets_field_history. 
+      Adds additional window function calculations to surface some assignee and group details at the time of the field update. 
 
     columns:
       - name: ticket_id
@@ -96,3 +97,11 @@ models:
       - name: field_sequence_order_desc
         description: |
           {{ doc("int_zendesk_support_deel_tickets_field_history__field_sequence_order_desc") }}
+
+      - name: field_value_valid_to
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets_field_history__field_value_valid_to") }}
+
+      - name: is_last_activity_of_day
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets_field_history__is_last_activity_of_day") }}

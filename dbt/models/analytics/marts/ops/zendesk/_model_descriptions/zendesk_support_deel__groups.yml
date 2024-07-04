@@ -2,18 +2,39 @@ version: 2
 
 models:
   - name: zendesk_support_deel__groups
-    description: "Group details from zendesk support"
+    description: |
+      Data Owner: Javier Gamboa [Central Ops]
+      
+      Group details from zendesk support. One row per group.
     columns:
       - name: group_id
-        description: PK
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_id") }}
         tests:
           - unique
           - not_null
+
+      - name: group_category
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_category") }}
+
+      - name: group_subcategory
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_subcategory") }}
+
       - name: name
-        description: Shows the group name
-      - name: updated_at
-        description: timestamp for last group update
-      - name: created_at
-        description: timestamp for group creation
+        description: |
+          {{ doc("zendesk_support_deel_groups__name") }}
+
       - name: url
-        description: detail
+        description: |
+          {{ doc("zendesk_support_deel_groups__url") }}
+
+      - name: created_at
+        description: |
+          {{ doc("zendesk_support_deel_groups__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("zendesk_support_deel_groups__updated_at") }}
+

@@ -2,7 +2,11 @@ version: 2
 
 models:
   - name: zendesk_support_deel__tickets_status_duration
-    description: "Tickets Status Duration table"
+    description: |
+      Data Owner: Javier Gamboa [Central Ops]
+      
+      One row per ticket showing the length of time spent in each status.
+
     columns:
       - name: ticket_id
         description: PK

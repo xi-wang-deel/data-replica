@@ -25,9 +25,9 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__name") }}
 
-      - name: active
+      - name: is_active
         description: |
-          {{ doc("zendesk_support_deel_users__active") }}
+          {{ doc("zendesk_support_deel_users__is_active") }}
 
       - name: alias
         description: |
@@ -37,9 +37,9 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__authenticity_token") }}
 
-      - name: chat_only
+      - name: is_chat_only
         description: |
-          {{ doc("zendesk_support_deel_users__chat_only") }}
+          {{ doc("zendesk_support_deel_users__is_chat_only") }}
 
       - name: created_at
         description: |
@@ -77,17 +77,17 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__locale_id") }}
 
-      - name: moderator
+      - name: is_moderator
         description: |
-          {{ doc("zendesk_support_deel_users__moderator") }}
+          {{ doc("zendesk_support_deel_users__is_moderator") }}
 
       - name: notes
         description: |
           {{ doc("zendesk_support_deel_users__notes") }}
 
-      - name: only_private_comments
+      - name: has_only_private_comments
         description: |
-          {{ doc("zendesk_support_deel_users__only_private_comments") }}
+          {{ doc("zendesk_support_deel_users__has_only_private_comments") }}
 
       - name: organization_id
         description: |
@@ -101,25 +101,25 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__remote_photo_url") }}
 
-      - name: restricted_agent
+      - name: is_restricted_agent
         description: |
-          {{ doc("zendesk_support_deel_users__restricted_agent") }}
+          {{ doc("zendesk_support_deel_users__is_restricted_agent") }}
 
       - name: role
         description: |
           {{ doc("zendesk_support_deel_users__role") }}
 
-      - name: shared
+      - name: is_shared
         description: |
-          {{ doc("zendesk_support_deel_users__shared") }}
+          {{ doc("zendesk_support_deel_users__is_shared") }}
 
-      - name: shared_agent
+      - name: is_shared_agent
         description: |
-          {{ doc("zendesk_support_deel_users__shared_agent") }}
+          {{ doc("zendesk_support_deel_users__is_shared_agent") }}
 
-      - name: suspended
+      - name: is_suspended
         description: |
-          {{ doc("zendesk_support_deel_users__suspended") }}
+          {{ doc("zendesk_support_deel_users__is_suspended") }}
 
       - name: signature
         description: |
@@ -137,9 +137,9 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__iana_time_zone") }}
 
-      - name: two_factor_auth_enabled
+      - name: has_two_factor_auth_enabled
         description: |
-          {{ doc("zendesk_support_deel_users__two_factor_auth_enabled") }}
+          {{ doc("zendesk_support_deel_users__has_two_factor_auth_enabled") }}
 
       - name: updated_at
         description: |
@@ -149,9 +149,9 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__url") }}
 
-      - name: verified
+      - name: is_verified
         description: |
-          {{ doc("zendesk_support_deel_users__verified") }}
+          {{ doc("zendesk_support_deel_users__is_verified") }}
 
       ############################ Custom Dimensions ###############################
 

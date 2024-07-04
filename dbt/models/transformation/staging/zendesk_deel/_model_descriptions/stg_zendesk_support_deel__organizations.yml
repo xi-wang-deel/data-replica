@@ -40,13 +40,13 @@ models:
         description: |
           {{ doc("zendesk_support_deel_organizations__notes") }}
 
-      - name: shared_comments
+      - name: is_shared_comments
         description: |
-          {{ doc("zendesk_support_deel_organizations__shared_comments") }}
+          {{ doc("zendesk_support_deel_organizations__is_shared_comments") }}
 
-      - name: shared_tickets
+      - name: is_shared_tickets
         description: |
-          {{ doc("zendesk_support_deel_organizations__shared_tickets") }}
+          {{ doc("zendesk_support_deel_organizations__is_shared_tickets") }}
 
       - name: updated_at
         description: |

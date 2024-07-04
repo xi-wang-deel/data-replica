@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__slas
+    description:  |
+        
+        Data Owner: Javier Gamboa [Central Ops]
+        
+        Builds on the base model to bring in information about the user that breached the SLA
+
+    columns:
+      - name: instance_id
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__instance_id") }}
+
+      - name: sla_breach_assignee_id
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__sla_breach_assignee_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+
+      - name: business_minutes_used_to_fulfill_sla
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__business_minutes_used_to_fulfill_sla") }}
+
+      - name: calendar_minutes_used_to_fullfill_sla
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__calendar_minutes_used_to_fullfill_sla") }}
+
+      - name: metric
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__metric") }}
+
+      - name: sla_breach_assignee_name
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__sla_breach_assignee_name") }}
+
+      - name: sla_name
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__sla_name") }}
+
+      - name: sla_target_in_minutes
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__sla_target_in_minutes") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: last_status_update_at
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__last_status_update_at") }}
+
+      - name: sla_applied_at
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__sla_applied_at") }}
+
+      - name: sla_breached_at
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__sla_breached_at") }}
+
+      - name: sla_fullfilled_at
+        description: |
+          {{ doc("base_zendesk_support_deel__slas__sla_fullfilled_at") }}
