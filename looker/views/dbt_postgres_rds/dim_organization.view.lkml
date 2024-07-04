@@ -470,6 +470,13 @@ view: dim_organization {
     description: "Late payment fee percent, from the 'Customized Fees' section in Admin. This is the percent we charge every day for a late payment. Data is only populated for clients where the late payment fee is different than the 'standard'/default fee that Deel charges."
   }
 
+  dimension: milestone_reminder_due_days {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}."MILESTONE_REMINDER_DUE_DAYS" ;;
+    description: "Milestones due days reminder value"
+  }
+
   dimension: credit_score_probability {
     group_label: "1) Organization Dimensions"
     type: number
@@ -1247,6 +1254,15 @@ view: dim_organization {
     sql: ${TABLE}."WAS_AMPLITUDE_ORGANIZATION_USED_IN_SURVEY" ;;
     description: "True if the organization has users that saw the new Top Nav feature in release"
   }
+
+  dimension: has_enabled_milestone_due_date_reminder{
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_ENABLED_MILESTONE_DUE_DATE_REMINDER" ;;
+    description: "True if the organization enabled milestones due date email reminder"
+  }
+
+
 
 #}
 
