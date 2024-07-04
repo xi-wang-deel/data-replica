@@ -33,6 +33,7 @@ explore: fincrime_risk_scoring_organization {
     sql_on: ${fincrime_risk_scoring_organization.organization_id} = ${organization.organization_id} ;;
   }
 }
+explore: fincrime_aml_risk_scoring_legal_entity {}
 
 # Fincrime transaction monitoring
 explore: fincrime_transaction_monitoring_payments {}
