@@ -21,6 +21,7 @@ include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
+include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -728,6 +729,14 @@ explore: eor_contracts {
     fields: []
     relationship: one_to_one
     sql_on: ${salesforce_accounts.organization_id} = ${eor_contracts_base.organization_id} ;;
+  }
+  join: salesforce_opportunities {
+    from: salesforce_opportunities
+    view_label: "Salesforce Opportunities"
+    type: left_outer
+    fields: [opportunity_lead_source]
+    relationship: one_to_many
+    sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id} ;;
   }
   join: fact_compliance_docs_validation_logs {
     view_label: "Compliance Docs Validation Logs"
