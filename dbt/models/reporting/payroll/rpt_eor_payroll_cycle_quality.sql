@@ -59,6 +59,7 @@ payout_packages as (
     from {{ ref('fact_payment_requests') }} as pr
         left join {{ ref('int_payroll_calendar_steps_mapped') }} as c
             on pr.payroll_event_id = c.payroll_event_id
+    where pr.purpose_code = 'SALARY'
 ),
 
 
@@ -152,7 +153,6 @@ payroll_cycles as (
         pc.cycle_start_date,
         pc.cycle_end_date,
         pc.g2n_total_employees,
-        pp.count_contracts_payroll_package,
         payslips.count_contracts_with_payslips,
         payslips.count_payslips,
         pc.net_salaries,
@@ -175,6 +175,7 @@ payroll_cycles as (
         payslips.count_contracts_late_payslips,
         pp.count_payment_completed_ontime,
         pp.count_payment_created_ontime,
+        pp.count_contracts_payroll_package,
         pm.error_pcc_messages_per_cycle,
         cpp.total_payroll_packages,
         cpp.count_corrected_payroll_packages,
