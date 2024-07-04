@@ -6,7 +6,7 @@
     on_schema_change = 'sync_all_columns',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'commissions',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 with final as (
