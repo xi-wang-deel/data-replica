@@ -25,13 +25,28 @@ include: "../views/dbt_contracts/refined/*.view.lkml"
 ################
 
 explore: deel_hr_daily {
+  label: "Deel HR KPIs (Daily KPIs by Org)"
   from: metrics_deelhr__bu_product_org_daily
-  view_label: "Fact Deel HR Daily"
+  view_label: "Deel HR Daily"
 
   join: dim_organization {
+    view_label: "Organization"
     type: left_outer
     relationship: many_to_one
     sql_on: ${deel_hr_daily.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
+explore: deel_hr_monthly {
+  label: "Deel HR KPIs (Monthly KPIs by Org)"
+  from: metrics_deelhr__bu_product_org_monthly
+  view_label: "Deel HR Monthly"
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_hr_monthly.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 
