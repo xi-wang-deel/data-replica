@@ -90,6 +90,7 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['c.contract_oid', 'c.contract_id', 'd.date']) }} as unique_key,
         d.date,
+        c.start_date,
         d.is_month_last_day_or_now,
         c.contract_oid,
         c.contract_id,

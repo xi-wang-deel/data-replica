@@ -42,6 +42,7 @@ explore: dim_deel_employees_ssot {
 
 explore: fact_employee_contracts_monthly {
   view_label: "Employee Contract Activity"
+  label: "Employee Contract Activity"
 
   join: dim_terminations {
     view_label: "Contract Terminations"

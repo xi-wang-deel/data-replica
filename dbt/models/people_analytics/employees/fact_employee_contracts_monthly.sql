@@ -42,6 +42,7 @@ contracts_monthly as (
         iac.compensation_rate_usd,
         iac.annualized_compensation_estimated_usd,
         iac.is_active,
+        iac.start_date,
         iac.activated_at as activated_at,
         iac.deactivated_at as deactivated_at,
         t.termination_end_date as termination_end_date
@@ -55,8 +56,22 @@ contracts_monthly as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['contract_id', 'month']) }} as unique_key,
         *,
         lead(job_title) over (partition by contract_oid order by month desc) as last_month_job_title,
+        (date_trunc(month, start_date) = month) as was_hired_this_month,
+        coalesce(
+            activated_at <= month and coalesce(least(deactivated_at, termination_end_date) > month, true),
+            false
+        ) as is_active_first_day_of_month,
+        coalesce(
+            activated_at <= date_trunc(quarter, month)
+            and coalesce(least(deactivated_at, termination_end_date) > date_trunc(quarter, month), true), false
+        ) as is_active_first_day_of_quarter,
+        coalesce(
+            activated_at <= date_trunc(year, month)
+            and coalesce(least(deactivated_at, termination_end_date) > date_trunc(year, month), true), false
+        ) as is_active_first_day_of_year,
         coalesce(termination_end_date is not null and date_trunc(month, termination_end_date) = month, false) as was_terminated_this_month,
         coalesce(lead(job_title) over (partition by contract_oid order by month desc) != job_title, false) as was_job_title_changed,
         case
@@ -74,7 +89,8 @@ final as (
                 and coalesce(deactivated_at >= last_day(month, quarter), true)
                 then true
             else false
-        end as was_active_on_last_day_of_quarter
+        end as was_active_on_last_day_of_quarter,
+        (lower(job_title) like any ('%president%', '%director%', '%head%')) as is_key_hire
     from contracts_monthly
 )
 
