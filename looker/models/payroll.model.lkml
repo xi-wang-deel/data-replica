@@ -19,6 +19,8 @@ include: "../views/dbt_zendesk/base/agent_handling_time.view.lkml"
 include: "../views/dbt_zendesk/refined/+agent_handling_time.view.lkml"
 include: "../views/dbt_product/base/*.view.lkml"
 include: "../views/dbt_jira/base/fact_jira_issues.view.lkml"
+include: "../views/dbt_zendesk/base/*"
+
 
 
 
@@ -71,6 +73,14 @@ explore: payroll_support_messages {
     fields: [dim_organization.legal_company_name, dim_organization.legal_company_name_clean]
 
   }
+
+  join: tickets {
+    view_label: "Zendesk Tickets"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${tickets.id} = ${payroll_support_messages.zendesk_ticket_id} ;;
+  }
+
 
 }
 
@@ -303,6 +313,13 @@ explore: payroll_packages {
     type: left_outer
     relationship: many_to_many
     sql_on: ${entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${payroll_packages.payroll_event_external_id} ;;
   }
 
 }

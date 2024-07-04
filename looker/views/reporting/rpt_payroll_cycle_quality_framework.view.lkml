@@ -542,11 +542,11 @@ view: rpt_payroll_cycle_quality_framework {
     description: "count of total contracts that has any payslips created"
   }
 
-  measure: count_rejected_payroll_packages {
+  measure: count_rejected_payslips_by_prm {
     type: sum
-    sql: ${TABLE}.count_rejected_payroll_packages ;;
+    sql: ${TABLE}.count_rejected_payslips_by_prm ;;
     group_label: "Payroll Performance Metrics"
-    description: "count of rejected payroll packages"
+    description: "count of rejected payslips by prm"
   }
 
   measure: count_contracts_late_published_payslip {
@@ -562,6 +562,14 @@ view: rpt_payroll_cycle_quality_framework {
     group_label: "Payroll Performance Metrics"
     description: "count of contracts with payslips reissued after the deadline"
   }
+
+  measure: count_late_published_payroll_packages {
+    type: sum
+    sql: ${TABLE}.count_late_payroll_packages ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of payroll packages published after the deadline"
+  }
+
 
 #}
 
