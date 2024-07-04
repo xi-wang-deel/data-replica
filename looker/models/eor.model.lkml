@@ -128,7 +128,6 @@ explore: eor_contracts_base {
     fields: [country]
     relationship: one_to_one
   }
-  
   join: in_previous_payroll {
     type: left_outer
     relationship: one_to_one

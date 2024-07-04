@@ -71,6 +71,11 @@ explore: contractor_activity {
 explore: dim_date {
 }
 
+explore: dim_country {
+  label: "Country"
+  description: "This explore just contains country details from 'dim_country' and can be used in merged queries"
+}
+
 explore: client_activity {
   join: client {
     from: dim_profile
