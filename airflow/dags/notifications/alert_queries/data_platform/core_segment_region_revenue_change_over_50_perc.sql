@@ -2,13 +2,13 @@ with metrics as (
     select
         segment,
         region,
-        date,
-        segment || region || date as unique_key,
+        reporting_month,
+        segment || region || reporting_month as unique_key,
         round(sum(revenue_usd),0) as rev
-    from analytics.dbt_core.fact_organization_monthly fod
+    from analytics.dbt_core.fact_organization_monthly
     where
         true
-        and date between (date_trunc(month, current_date) - interval '2 months')
+        and reporting_month between (date_trunc(month, current_date) - interval '2 months')
             and (date_trunc(month, current_date) - interval '1 month')
     group by all
 ),
@@ -17,11 +17,11 @@ lag_metrics as (
     select
         segment,
         region,
-        date as month,
+        reporting_month as month,
         unique_key,
         coalesce(rev, 0) as rev,
-        coalesce(lag(rev, 1, 0) over (partition by segment, region ORDER BY date asc), 0) as prev_rev,
-        lag(month, 1) over (partition by segment, region ORDER BY date asc) as prev_month
+        coalesce(lag(rev, 1, 0) over (partition by segment, region order by reporting_month asc), 0) as prev_rev,
+        lag(month, 1) over (partition by segment, region order by reporting_month asc) as prev_month
     from metrics
 ),
 

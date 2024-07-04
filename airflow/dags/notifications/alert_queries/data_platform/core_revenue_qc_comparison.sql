@@ -1,10 +1,10 @@
 with incremental_metrics as (
     select
         business_unit,
-        date,
-        business_unit || date as unique_key,
+        reporting_month,
+        business_unit || reporting_month as unique_key,
         round(sum(revenue_usd),0) as rev_analytics
-    from analytics.dbt_core.fact_organization_monthly fod
+    from analytics.dbt_core.fact_organization_monthly
     where true
     group by all
 ),
@@ -12,10 +12,10 @@ with incremental_metrics as (
 source_metrics as (
     select
         business_unit,
-        date,
-        business_unit || date as unique_key,
-        round(sum(revenue_usd),0) as rev_intermediate,
-    from transformation.dbt_core.int_organization_revenue_monthly ord
+        reporting_month,
+        business_unit || reporting_month as unique_key,
+        round(sum(revenue_usd),0) as rev_intermediate
+    from transformation.dbt_core.int_organization_revenue_monthly
     where true
     group by all
 ),
@@ -23,9 +23,9 @@ source_metrics as (
 final as (
     select
         coalesce(sm.business_unit, im.business_unit) as business_unit,
-        coalesce(sm.date, im.date) as date,
-        coalesce(rev_intermediate, 0) as intermediate_revenue,
-        coalesce(rev_analytics, 0) as analytics_revenue,
+        coalesce(sm.reporting_month, im.reporting_month) as date,
+        coalesce(sm.rev_intermediate, 0) as intermediate_revenue,
+        coalesce(im.rev_analytics, 0) as analytics_revenue,
         intermediate_revenue - analytics_revenue as diff
     from
         source_metrics sm
