@@ -325,6 +325,12 @@ explore: salesforce_opportunities {
             and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.qualified_meeting_month}
             and ${horseman_subregion_sqo_targets.segment} = ${opportunity_owner_current.segment} ;;
   }
+  join: opportunity_hr_solutions_consultant {
+    fields: [name]
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_hr_solutions_consultant_id} = ${opportunity_hr_solutions_consultant.user_id} ;;
+  }
 }
 
 
@@ -343,6 +349,13 @@ explore: salesforce_prospects {
     from: salesforce_users
     relationship: many_to_one
     sql_on: ${salesforce_prospects.prospect_sdr_owner_id} = ${prospect_sdr_owner.user_id} ;;
+  }
+
+  join: prospect_qualifying_sdr {
+    view_label: "Users: Qualifying SDR"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_prospects.prospect_qualifying_sdr_id} = ${prospect_sdr_owner.user_id} ;;
   }
 
   join: prospect_owner_geo {

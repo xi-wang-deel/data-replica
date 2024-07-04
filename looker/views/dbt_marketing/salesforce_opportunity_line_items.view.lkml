@@ -104,9 +104,13 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."BUSINESS_UNIT" ;;
   }
 
-  dimension: product_opportunity_type {
+  dimension: lifecycle_opportunity_line_item_type {
     type: string
-    sql: ${TABLE}."PRODUCT_OPPORTUNITY_TYPE" ;;
+    description: "The stage in the customer's lifecycle the opportunity falls under:
+      - New Business: Opportunity Type is New Business
+      - Expansion: The account has had an earlier opportunity where this product is included
+      - Cross-Sell: The product does not feature in any of the customer's earlier closed won opportunities"
+    sql: ${TABLE}.lifecycle_opportunity_line_item_type ;;
   }
 
   dimension: quantity {

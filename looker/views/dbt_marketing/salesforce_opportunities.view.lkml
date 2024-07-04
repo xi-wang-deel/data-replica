@@ -16,6 +16,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."GLOBAL_PAYROLL_ACCOUNT_OWNER_ID" ;;
   }
 
+  dimension: opportunity_hr_solutions_consultant_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.opportunity_hr_solutions_consultant_id ;;
+  }
+
   dimension: is_won {
     group_label: "Boolean Filters"
     type: yesno
@@ -265,6 +271,15 @@ view: salesforce_opportunities {
   dimension: opportunity_type {
     type: string
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
+  }
+
+  dimension: lifecycle_opportunity_type {
+    type: string
+    description: "The stage in the customer's lifecycle the opportunity falls under:
+      - New Business: Opportunity Type is New Business
+      - Expansion: All the opportunities' products have been present in an earlier Closed Won opp for the same account
+      - Cross-Sell: The customer is adding on at least one product that was not part of any of their earlier Closed Won opportunities"
+    sql: ${TABLE}.lifecycle_opportunity_type ;;
   }
 
   dimension: quote_number {
@@ -1370,7 +1385,8 @@ view: salesforce_opportunities {
       discount_rationale,
       deal_type,
       quote_payment_frequency,
-      quote_payment_term
+      quote_payment_term,
+      lifecycle_opportunity_type
       ]
   }
 

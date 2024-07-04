@@ -61,6 +61,12 @@ view: salesforce_prospects {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: prospect_qualifying_sdr_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.prospect_qualifying_sdr_id ;;
+  }
+
   dimension: prospect_country_name {
     map_layer_name: countries
     type: string
