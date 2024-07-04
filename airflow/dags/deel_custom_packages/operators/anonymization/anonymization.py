@@ -16,12 +16,15 @@ import json
 import os
 import pandas as pd
 import snowflake.connector
+import yaml
 
 WAREHOUSE = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
 RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 ANALYTICS_DB = os.getenv("SNOWFLAKE_ANALYTICS_DB", "ANALYTICS")
 ANALYTICS_DB_ROLE = os.getenv("SNOWFLAKE_ANALYTICS_DB_ROLE", "TRANSFORMER")
 ANALYTICS_WAREHOUSE = os.getenv("SNOWFLAKE_ANALYTICS_WAREHOUSE", "AIRFLOW")
+current_dir = os.path.dirname(os.path.abspath(__file__))
+abs_config_path = os.path.join(current_dir, 'custom_table_transformations.yaml')
 
 
 class AnonymizationTablesOperator(BaseOperator):
@@ -86,14 +89,15 @@ class AnonymizationOperator(BaseOperator):
         self.anaytics_table_mapping = f"{ANALYTICS_DB}.security.{self.table_name}_mapping"
         self.table_anon = f"{self.full_table_name}_anon"
         self.primary_keys = json.loads(table["PRIMARY_KEYS"])
-        self.cols_with_policy_dict = json.loads(table["COLUMN_POLICIES"])
+        self.cols_with_policy_list = json.loads(table["COLUMN_POLICIES"])
         self.cols_with_policy = []
         self.cols_with_policy_rid = []
-        for col in self.cols_with_policy_dict:
+        self.secure_policies = ("pii", "uii")
+        for col in self.cols_with_policy_list:
             column_name = list(col.keys())[0]
             self.cols_with_policy.append(column_name)
             policy = list(col.values())[0]
-            if policy in ("pii", "uii"):
+            if policy in self.secure_policies:
                 self.cols_with_policy_rid.append(f"{column_name}_RID")
         self.table_col_names = list(
             get_table_column_names(
@@ -105,7 +109,6 @@ class AnonymizationOperator(BaseOperator):
         )
         self.mapping_audit_cols = ["_mapping_created_at", "retention_valid_to"]
         self.mapping_table_col_names = self.table_col_names + self.cols_with_policy_rid + self.mapping_audit_cols
-        self.anon_table_col_names = self.table_col_names + self.cols_with_policy_rid
         self.analytics_rid_mapping = f"{ANALYTICS_DB}.security.rid_mapping"
         self.analytics_rid_mapping_cols = {
             "rid": "varchar",
@@ -113,6 +116,33 @@ class AnonymizationOperator(BaseOperator):
             "source_table": "varchar",
             "source_column": "varchar",
         }
+        with open(abs_config_path, 'r') as file:
+            custom_transformation = yaml.safe_load(file)
+        self.custom_columns = []
+        for database in custom_transformation.get("databases", []):
+            for schema in database.get("schemas", []):
+                if schema.get("name") == self.schema_name.lower():
+                    for table in schema.get("tables", []):
+                        if table.get("name") == self.table_name.lower():
+                            for column in table.get("columns", []):
+                                self.custom_columns.append({
+                                    "name": column.get("name"),
+                                    "sql": column.get("sql"),
+                                    "policy": column.get("policy")
+                                })
+        for col in self.custom_columns:
+            if col["policy"] in self.secure_policies:
+                self.cols_with_policy.append(col["name"])
+                self.cols_with_policy_rid.append(f"{col['name']}_RID")
+                self.cols_with_policy_list.append({col["name"].upper(): col["policy"]})
+        self.custom_column_dict = {col["name"]: col["sql"] for col in self.custom_columns}
+        self.mapping_table_col_names = (
+            self.table_col_names +
+            self.cols_with_policy_rid +
+            self.mapping_audit_cols +
+            list(self.custom_column_dict.keys())
+        )
+        self.anon_table_col_names = self.table_col_names + self.cols_with_policy_rid
 
     def execute(self, context):
         ds = context['ds']
@@ -144,7 +174,9 @@ class AnonymizationOperator(BaseOperator):
             table_name=f"{self.table_name}_mapping",
         )
         new_cols = list(set(self.table_col_names) - new_mapping_cols)
-        extended_dict = {col: "VARCHAR" for col in self.cols_with_policy_rid + new_cols}
+        extended_dict = {
+            col: "VARCHAR" for col in self.cols_with_policy_rid + new_cols + list(self.custom_column_dict.keys())
+        }
         mapping_cols.update(extended_dict)
         for col, data_type in mapping_cols.items():
             queries.append(f"alter table {self.table_mapping} add column if not exists {col} {data_type}")
@@ -171,6 +203,7 @@ class AnonymizationOperator(BaseOperator):
             combined_columns=self.primary_keys+self.cols_with_policy,
             full_table_name=self.full_table_name,
             table_mapping=self.table_mapping,
+            custom_column_dict=self.custom_column_dict,
             ds=ds
         )
 
@@ -181,10 +214,10 @@ class AnonymizationOperator(BaseOperator):
             return
 
         log.info("creating _rid columns")
-        for col in self.cols_with_policy_dict:
+        for col in self.cols_with_policy_list:
             col_name = list(col.keys())[0]
             policy = list(col.values())[0]
-            if policy in ("pii", "uii"):
+            if policy in self.secure_policies:
                 data[f"{col_name}_RID"] = data[col_name].apply(
                     hash_data,
                     args=([get_or_create_table_salt(table_name=self.full_table_name)])
@@ -223,6 +256,8 @@ class AnonymizationOperator(BaseOperator):
             "full_table_name": self.full_table_name,
             "table_mapping": self.table_mapping,
             "mapping_table_col_names": self.mapping_table_col_names,
+            "custom_columns": self.custom_columns,
+            "secure_policies": self.secure_policies,
         }
         create_mapping_temp_template = Template(
             """
@@ -230,8 +265,13 @@ class AnonymizationOperator(BaseOperator):
                 SELECT
                     temp_df.*,
                     {%- for col in table_col_names if col not in cols_with_policy and col not in primary_keys %}
-                        {{ col }}{% if not loop.last %}, {% endif %}
-                    {%- endfor %},
+                        {{ col }},
+                    {%- endfor %}
+                    {%- for col in custom_columns %}
+                        {%- if col.policy not in secure_policies %}
+                            {{ col.sql }} as {{ col.name }},
+                        {%- endif %}
+                    {%- endfor %}
                     CURRENT_TIMESTAMP AS _mapping_created_at,
                     NULL AS retention_valid_to
                 FROM {{ table_mapping_temp_df }} temp_df
@@ -410,7 +450,8 @@ class AnonymizationOperator(BaseOperator):
             "ds": ds,
             "cols_with_policy": self.cols_with_policy,
             "full_table_name": self.full_table_name,
-            "primary_keys": self.primary_keys
+            "primary_keys": self.primary_keys,
+            "custom_column_dict": self.custom_column_dict,
         }
         test_queries = AnonQueries.test_queries(**required_variables)
 
