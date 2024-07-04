@@ -305,6 +305,7 @@ sources:
       - name: ready_reports_templates
       - name: hris_assignments
       - name: pricing_ic_contract
+      - name: ic_organization_settings
 
 
 

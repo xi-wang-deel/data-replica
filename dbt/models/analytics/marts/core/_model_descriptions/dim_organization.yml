@@ -777,3 +777,11 @@ models:
       - name: screening_status
         description: |
           {{ doc("deel_public_organization__screening_status") }}
+
+      - name: has_enabled_milestone_due_date_reminder
+        description: |
+          {{ doc("deel_public__ic_organization_settings__has_enabled_milestone_due_date_reminder") }}
+
+      - name: milestone_reminder_due_days
+        description: |
+          {{ doc("deel_public__ic_organization_settings__milestone_reminder_due_days") }}

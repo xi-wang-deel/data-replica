@@ -223,6 +223,10 @@ payroll_payment_milestones as (
     group by 1
 ),
 
+ic_org_settings as (
+    select * from {{ ref('stg_deel_public__ic_organization_settings') }}
+),
+
 final as (
     select distinct
 
@@ -302,6 +306,7 @@ final as (
         base_organization.total_workforce_emea,
         base_organization.total_workforce_apac,
         base_organization.payment_settings_late_payment_fee,
+        ios.milestone_reminder_due_days,
 
         -- Invoices
         base_organization.count_eor_overdue_invoices,
@@ -413,6 +418,7 @@ final as (
         base_organization.has_equity,
         base_organization.is_eor_early_invoice_enabled,
         eeo.is_enabled as is_org_equity_enabled, -- enabling is only necessary for eor employees
+        ios.has_enabled_milestone_due_date_reminder,
 
         -- Booleans - Product Interest
         base_organization.has_product_interest,
@@ -519,6 +525,8 @@ final as (
             on base_organization.organization_id = oo.organization_id
         left join payroll_payment_milestones as ppm
             on base_organization.organization_id = ppm.organization_id
+        left join ic_org_settings as ios
+            on base_organization.organization_id = ios.organization_id
         -- TODO: delete lines after new NavBar release EoQ2 2024
         ----
         left join top_nav_orgs
