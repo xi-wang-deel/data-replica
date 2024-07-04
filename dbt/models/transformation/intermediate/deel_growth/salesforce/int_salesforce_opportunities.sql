@@ -112,6 +112,7 @@ final as (
         opportunities.account_id,
         quotes.quote_number,
         opportunities.global_payroll_account_owner_id,
+        opportunities.opportunity_hr_solutions_consultant_id,
 
         -- Strings
         opportunities.opportunity_name,

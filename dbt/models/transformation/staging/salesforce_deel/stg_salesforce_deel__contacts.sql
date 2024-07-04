@@ -15,6 +15,7 @@ with final as (
         hubspot_id_c as hubspot_id,
         owner_id,
         sdr_account_owner_c as contact_sdr_owner_id,
+        qualifying_sdr_c as qualifying_sdr_id,
         heap_id_c as heap_id,
         case
             when amp_sessions_id_c = 'deleted' then null

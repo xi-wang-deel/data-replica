@@ -19,6 +19,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
 
+      - name: opportunity_hr_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_hr_solutions_consultant_id") }}
+
       - name: account_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__account_id") }}

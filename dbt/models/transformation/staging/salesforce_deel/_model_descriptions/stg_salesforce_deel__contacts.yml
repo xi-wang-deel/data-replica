@@ -33,6 +33,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__contact_sdr_owner_id") }}
 
+      - name: qualifying_sdr_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__qualifying_sdr_id") }}
+
       - name: amplitude_session_id
         description: |
           {{ doc("stg_salesforce_deel_contacts__amplitude_session_id") }}

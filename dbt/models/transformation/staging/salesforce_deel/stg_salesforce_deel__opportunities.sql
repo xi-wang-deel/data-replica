@@ -18,6 +18,7 @@ with final as (
         main_poc_c as opportunity_main_poc_contact_id,
         synced_quote_id as quote_id,
         global_payroll_account_owner_c as global_payroll_account_owner_id,
+        deel_hr_account_owner_c as opportunity_hr_solutions_consultant_id,
 
         -- Strings
         name as opportunity_name,

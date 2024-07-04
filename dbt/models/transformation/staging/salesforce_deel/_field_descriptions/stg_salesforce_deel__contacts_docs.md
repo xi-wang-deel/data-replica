@@ -109,6 +109,10 @@ The owner of a contact in Salesforce
 The SDR owner of a contact in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__qualifying_sdr_id %}
+User ID of the SDR who qualified the contact
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__lead_source %}
 Used for identifying inbound vs outbound leads, with some detail
 {% enddocs %}
