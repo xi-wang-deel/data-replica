@@ -17,7 +17,7 @@ include: "../views/dbt_deel_shield/refined/*.view.lkml"
 
 explore: shield_contracts {
   label: "Shield Contracts"
-  view_label: "Shield Contracts"
+  view_label: "» Shield Contracts"
 
   join: deel_wav_review_requests {
     view_label: "Wav Review Requests"
@@ -28,7 +28,7 @@ explore: shield_contracts {
 }
 
 explore: misclassification_assessments {
-  label: ">> Misclassification Assessments"
+  view_label: "» Misclassification Assessments"
   join: dim_organization {
     view_label: "Organizations"
     type: left_outer
@@ -39,5 +39,9 @@ explore: misclassification_assessments {
 }
 
 explore: misclassification_signals {
-  label: ">> Misclassification Signals"
+  view_label: "» Misclassification Signals"
+}
+
+explore: shield_approvals {
+  view_label: "» Shield Approvals"
 }
