@@ -40,8 +40,8 @@ Difference between Invoice payment_amount and amount paid to deel from invoices 
 Difference between Invoice payment_amount and amount paid to deel from invoices in USD
 {% enddocs %}
 
-{% docs rpt_fx_monthly_activity__total_eom_fx_usd %}
-Total amount of money transacted (Pay-in + Withdrawal + Hedge) in Local currency, multiplied by end-of-month FX
+{% docs rpt_fx_monthly_activity__fx_pnl %}
+Total amount of money transacted (Pay-in + Withdrawal + Hedge) in Local currency, divided by end-of-month FX + Total FX Usd
 {% enddocs %}
 
 {% docs rpt_fx_monthly_activity__total_fx_lc %}

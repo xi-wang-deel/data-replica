@@ -68,6 +68,7 @@ base_source as ( -- FX transactions aggregated by source currency
     from {{ ref('fact_fx_orders') }}
     where
         kind = 'HEDGE'
+        and status != 'Failed'
     group by all
 ),
 
@@ -80,6 +81,7 @@ base_destination as ( -- FX transactions aggregated by destination currency
     from {{ ref('fact_fx_orders') }}
     where
         kind = 'HEDGE'
+        and status != 'Failed'
     group by all
 ),
 
@@ -105,14 +107,21 @@ base_rates as ( -- end of month rate for each currency
         date,
         source_currency,
         destination_currency,
-        -- calculating the average because the model will have one rate for each provider
-        avg(rate) as rate
+        case
+            when provider = 'XE' then 1
+            else 99
+        end as provider_priotization,
+        row_number() over (partition by date, destination_currency order by provider_priotization asc, rate asc) as rn,
+        rate
+
     from {{ ref('stg_deel_fx_rate_mesh__exchange_rates') }}
     where
         -- last day of the only OR max date in current month
         last_day(date) = date
         or date = (select max(date) from {{ ref('stg_deel_fx_rate_mesh__exchange_rates') }})
-    group by all
+    qualify
+        -- In cases with many providers for the destination currency, it will prioritize the XE provider and return only one rate per day
+        rn = 1
 ),
 
 final as (
@@ -135,7 +144,7 @@ final as (
         br.rate as eom_rate,
         pay_in_lc + withdrawal_lc + coalesce(hedge_lc, 0) as total_fx_lc,
         pay_in_usd + withdrawal_usd + coalesce(hedge_usd, 0) as total_fx_usd,
-        round(total_fx_lc * eom_rate, 2) as total_eom_fx_usd,
+        round(div0(total_fx_lc, eom_rate) + total_fx_usd, 2) as fx_pnl,
 
         -- Booleans
         -- Timestamps

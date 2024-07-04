@@ -55,9 +55,9 @@ models:
         description: |
           {{ doc("rpt_fx_monthly_activity__pay_in_usd") }}
 
-      - name: total_eom_fx_usd
+      - name: fx_pnl
         description: |
-          {{ doc("rpt_fx_monthly_activity__total_eom_fx_usd") }}
+          {{ doc("rpt_fx_monthly_activity__fx_pnl") }}
 
       - name: total_fx_lc
         description: |
