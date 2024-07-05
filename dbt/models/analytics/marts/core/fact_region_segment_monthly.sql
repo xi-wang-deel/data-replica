@@ -1,4 +1,4 @@
--- fact_region_monthly
+-- fact_region_segment_monthly
 
 {{
   config(
@@ -117,7 +117,18 @@ final as (
         gtm.opportunities_expansion_partner_closed_won + gtm.opportunities_cross_sell_partner_closed_won
             as opportunities_existing_business_partner_closed_won,
         gtm.opportunities_new_business_qualified_meeting,
-        gtm.expected_mrr_new_business_qualified_meeting
+        gtm.expected_mrr_new_business_qualified_meeting,
+        gtm.saas_revenue_usd_12m,
+        gtm.saas_revenue_usd_0m,
+        gtm.revenue_usd_12m,
+        gtm.revenue_usd_0m,
+        gtm.orgs_churning_end_of_month,
+        gtm.orgs_active_start_of_month,
+        gtm.orgs_churned_end_of_month_after_active_12m,
+        gtm.orgs_active_12m,
+        gtm.orgs_churned_12m,
+        gtm.orgs_won_back_after_churn_last_12m,
+        gtm.orgs_churned_start_of_month_after_churn_last_12m
 
 
     from

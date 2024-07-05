@@ -33,6 +33,10 @@ opportunities_qualified_meeting as (
     select * from {{ ref('int_opportunity_qualified_meeting_region_monthly') }}
 ),
 
+retention_and_churn as (
+    select * from {{ ref('int_retention_region_monthly') }}
+),
+
 -- TODO: Add remaining int model imports
 
 ranges_unioned as (
@@ -61,6 +65,15 @@ ranges_unioned as (
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
     from opportunities_sales_qualified
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from retention_and_churn
     group by all
 ),
 
@@ -101,6 +114,17 @@ final as (
         osq.opportunities_sales_qualified,
         oc.opportunities_closed,
         oc.opportunities_closed_won,
+        rc.saas_revenue_usd_12m,
+        rc.saas_revenue_usd_0m,
+        rc.revenue_usd_12m,
+        rc.revenue_usd_0m,
+        rc.orgs_churning_end_of_month,
+        rc.orgs_active_start_of_month,
+        rc.orgs_churned_end_of_month_after_active_12m,
+        rc.orgs_active_12m,
+        rc.orgs_churned_12m,
+        rc.orgs_won_back_after_churn_last_12m,
+        rc.orgs_churned_start_of_month_after_churn_last_12m,
         {% for opportunity_type in opportunity_types %}
             osq.opportunities_{{ opportunity_type }}_sales_qualified,
             oc.opportunities_{{ opportunity_type }}_closed,
@@ -130,6 +154,8 @@ final as (
             on ds.unique_key = oc.unique_key
         left join opportunities_qualified_meeting as qm
             on ds.unique_key = qm.unique_key
+        left join retention_and_churn as rc
+            on ds.unique_key = rc.unique_key
 -- TODO: Join in remaining other int GTM models
 )
 
