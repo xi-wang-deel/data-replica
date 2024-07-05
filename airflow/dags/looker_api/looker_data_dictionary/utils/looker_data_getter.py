@@ -128,8 +128,13 @@ class LookerDataGetter(DeelLooker):
         Returns:
             List[Dict[str, Any]]: The retrieved data.
         """
-        data = self.make_request()
-        return self.results_to_dict(data)
+        try:
+            data = self.make_request()
+            return self.results_to_dict(data)
+        except Exception:
+            log.error(f"Call to {self.func} Failed!!")
+            log.error(f"Call arguments: {self.func_kwargs}")
+            raise
 
     def write_to_file(
         self,
@@ -296,7 +301,7 @@ def get_dashboard_elements(ids: list[str], batch_size: int = 100):
                 full_table_name=TABLE_NAME,
                 func="search_dashboard_elements",
                 func_kwargs={
-                    "transport_options": {"timeout": 900},
+                    "transport_options": {"timeout": 1200},
                     "dashboard_id": x,
                 },
             ).extract(),
@@ -309,6 +314,7 @@ def get_dashboard_elements(ids: list[str], batch_size: int = 100):
         full_table_name=f"{DB_PREFIX}raw.api.looker_dashboard_elements",
         func="search_dashboard_elements",
     )
+    files_to_put = list(files_to_put)
     for file in files_to_put:
         if file:
             loader.load(file, drop_first=False)
