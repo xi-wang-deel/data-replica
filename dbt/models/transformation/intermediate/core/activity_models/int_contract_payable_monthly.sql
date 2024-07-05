@@ -27,7 +27,11 @@ base as (
         c.contract_id,
         c.organization_id,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit,
-        coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        case
+            when bucm.primary_product_code is null then 'no_primary_product_attributed'
+            when c.contract_type_main = 'ic' and c.is_shielded = true then 'shd'
+            else bucm.primary_product_code
+        end as primary_product_code,
         case
             when c.contract_type_main = 'ic' then least(i.issued_at, sf.min_issued)
             else i.issued_at
