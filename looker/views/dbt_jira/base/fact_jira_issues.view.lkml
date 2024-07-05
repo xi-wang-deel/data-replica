@@ -439,20 +439,20 @@ view: fact_jira_issues {
     Business Owner: jaafar.altell@deel.com."
   }
 
-  dimension: all_states_mutliselect_1 {
+  dimension: all_states_multiselect_1 {
     label: "All States - Multiselect - 1 "
     type: string
-    sql: ${TABLE}.all_states_mutliselect_1 ;;
+    sql: ${TABLE}.all_states_multiselect_1 ;;
     description: "Service Desk: All States - Multiselect - 1
     label: All States - Multiselect - 1
     Source: JIRA  - 'customfield_15058' -
     Business Owner: rikita.parbadia@deel.com."
   }
 
-  dimension: all_states_mutliselect_2 {
+  dimension: all_states_multiselect_2 {
     label: "All States - Multiselect - 2 "
     type: string
-    sql: ${TABLE}.all_states_mutliselect_2 ;;
+    sql: ${TABLE}.all_states_multiselect_2 ;;
     description: "Service Desk: All States - Multiselect - 2
     label: All States - Multiselect - 2
     Source: JIRA  - 'customfield_15059' -
@@ -4711,22 +4711,22 @@ dimension_group: sla_starting_timer{
     Business Owner: marina.lima@deel.com"
   }
 
-  dimension: int_jira_deel_issues__customfield_15073_metric_name {
+  dimension: customfield_15073_metric_name {
     type: string
     label: "Metric Name"
     group_label: "Issue Log - Performance"
-    sql: ${TABLE}.int_jira_deel_issues__customfield_15073_metric_name ;;
+    sql: ${TABLE}.customfield_15073_metric_name ;;
     description: "OILPE Project: Metric Name -
     label: Metric Name
     Source: JIRA customfield_15073 -
     Business Owner: marina.lima@deel.com"
   }
 
-  dimension: int_jira_deel_issues__customfield_15074_dashboard_link {
+  dimension: customfield_15074_dashboard_link {
     type: string
     label: "Dashboard Link"
     group_label: "Issue Log - Performance"
-    sql: ${TABLE}.int_jira_deel_issues__customfield_15074_dashboard_link ;;
+    sql: ${TABLE}.customfield_15074_dashboard_link ;;
     description: "OILPE Project: Dashboard Link -
     label: Dashboard Link
     Source: JIRA customfield_15074 -

@@ -17,7 +17,7 @@ view: +fact_wiki_pages {
 #{
 
   set: detail {
-    fields: [page_id_link, page_title, owner_group_name, owner_name, total_page_views, is_page_published, is_page_private, page_updated_at_date, page_created_at_date]
+    fields: [page_id_link, page_title, owner_group_name, owner_name, is_page_published, is_page_private, page_updated_at_date, page_created_at_date]
   }
 
 #}
@@ -113,13 +113,13 @@ view: +fact_wiki_pages {
     drill_fields: [detail*]
   }
 
-  measure: sum_total_page_views {
-    label: "Total Page Views"
-    type: sum
-    sql: ${total_page_views} ;;
-    drill_fields: [detail*]
-    description: "Total aggregated page views"
-  }
+ #measure: sum_total_page_views {
+ #  label: "Total Page Views"
+ #  type: sum
+ #  sql: ${total_page_views} ;;
+ #  drill_fields: [detail*]
+ #  description: "Total aggregated page views"
+ #}
 
 #}
 
