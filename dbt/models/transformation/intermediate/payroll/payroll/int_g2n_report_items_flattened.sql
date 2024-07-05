@@ -71,9 +71,9 @@
 
 /* Pulling data from staging model */
 with g2n_items_source as (
-    select * from {{ ref('stg_deel_public__g2n_report_items') }} as g2n
+    select * from {{ ref('stg_deel_public__g2n_report_items') }} as g2n --noqa
     {% if is_incremental() %}
-        where g2n.updated_at::date >= (select max(this.updated_at::date) from {{ this }} as this) --noqa
+        where g2n.fivetran_synced_at::date >= (select max(this.fivetran_synced_at::date) from {{ this }} as this) --noqa
     {% endif %}
 ),
 
@@ -222,7 +222,7 @@ final as (
         coalesce(ctf.net_pay, 0) as net_pay,
         coalesce(ctf.employer_cost, 0) as employer_cost,
         coalesce(ctf.employer_contribution, 0) as employer_contribution,
-        ctf.employer_cost - ctf.net_pay as employer_other_liabilities,
+        coalesce(ctf.employer_cost, 0) - coalesce(ctf.net_pay, 0) as employer_other_liabilities,
         coalesce(ctf.funding_amount, 0) as funding_amount,
         coalesce(ctf.eor_ops_severance_payout, 0) as eor_ops_severance_payout,
         coalesce(ctf.total_severance_pay, 0) as total_severance_pay,
