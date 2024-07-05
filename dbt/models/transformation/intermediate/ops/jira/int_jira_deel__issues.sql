@@ -120,12 +120,6 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
             acf.oshd_subcategory__embedded_payroll_bugs
         ) as oshd_subcategory,
         coalesce(
-            acf.oshd_subcategory__core_ops_general_pension,
-            acf.oshd_subcategory__core_ops_general_payments_requests,
-            acf.oshd_subcategory__core_ops_general_invoice,
-            acf.oshd_subcategory__payment_status
-        ) as oshd_subcategory_2,
-        coalesce(
             acf.main_category_deleted1,
             acf.main_category_deleted2,
             acf.main_category__ic_contracts,
@@ -465,7 +459,6 @@ final as ( -- final to combine all CTEs
         ---OSHD_subcategory & SOP fields
         aifhf.oshd_level,
         aifhf.oshd_subcategory as oshd_subcategory,
-        aifhf.oshd_subcategory_2,
         aifhf.issue_domain,
         aifhf.l2_and_l3_main_or_sub_category,
         ---go_to_market_project
@@ -625,6 +618,7 @@ final as ( -- final to combine all CTEs
         aifhf.pf_product_subcategory_per_pm,
         aifhf.pf_exception_triggered,
         aifhf.pf_impact_calculation,
+        aifhf.pf_cumulative_arr,
         ijc_fields.pf_times_duedate_updated,
 
         --product_customer_interview_project
@@ -813,6 +807,15 @@ final as ( -- final to combine all CTEs
         aifhf.ec_compliance_category,
         aifhf.ec_compliance_announcement_date::date as ec_compliance_announcement_date,
         aifhf.ec_compliance_release_date::date as ec_compliance_release_date,
+        --integrations_project
+        aifhf.is_integration_request_new_or_existing,
+        aifhf.integration_request_product,
+        aifhf.integration_request_deel_hr,
+        aifhf.integration_request_eor,
+        aifhf.integration_request_gp,
+        aifhf.integration_request_ic,
+        aifhf.integration_request_peo,
+        aifhf.integration_request_shield,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,
@@ -918,10 +921,19 @@ final as ( -- final to combine all CTEs
         iff(aifhf.is_platform_generated = 'True', true, null) as is_platform_generated,
         aifhf.oshd_zendesk_root_cause,
         aifhf.cohd_region,
+        iff(aifhf.is_legal_local_franchise_registration_required = 'Yes', true, null) as is_legal_local_franchise_registration_required,
+        iff(aifhf.is_legal_payroll_registration_required = 'Yes', true, null) as is_legal_payroll_registration_required,
+
 
         -- deel_ops_issue_log_project
         aifhf.is_question_raised_in_accordance_to_gtm_fast_lane_criteria,
         aifhf.is_answer_to_the_request_available_in_open_deel,
+        aifhf.customfield_15068_status,
+        aifhf.customfield_15069_poc,
+        aifhf.customfield_15070_metric,
+        aifhf.customfield_15072_mitigating_actions,
+        aifhf.customfield_15073_metric_name,
+        aifhf.customfield_15074_dashboard_link,
 
         -----data_team_project
         aifhf.data_action_taken,
@@ -933,6 +945,8 @@ final as ( -- final to combine all CTEs
 
         ---Other projects multiselect
         aifhf.all_countries_multiselect,
+        aifhf.all_states_multiselect_1,
+        aifhf.all_states_multiselect_2,
         aifhf.embedded_payroll_root_cause,
 
         -----issue_field_history_fields

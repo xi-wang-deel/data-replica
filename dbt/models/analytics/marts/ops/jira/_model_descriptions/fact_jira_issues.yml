@@ -147,10 +147,6 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__oshd_subcategory") }}
 
-      - name: oshd_subcategory_2
-        description: |
-          {{ doc("int_jira_deel_issues__oshd_subcategory_2") }}
-
       - name: issue_domain
         description: |
           {{ doc("int_jira_deel_issues__issue_domain") }}
@@ -706,6 +702,10 @@ models:
       - name: pf_impact_calculation
         description: |
           {{ doc("int_jira_deel_issues__pf_impact_calculation") }}
+
+      - name: pf_cumulative_arr
+        description: |
+          {{ doc("int_jira_deel_issues__pf_cumulative_arr") }}
 
       - name: pf_times_duedate_updated
         description: |
@@ -1372,6 +1372,38 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__ec_product_line_affected") }}
 
+      - name: is_integration_request_new_or_existing
+        description: |
+          {{ doc("int_jira_deel_issues__is_integration_request_new_or_existing") }}
+
+      - name: integration_request_product
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_product") }}   
+
+      - name: integration_request_deel_hr
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_deel_hr") }}   
+
+      - name: integration_request_eor
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_eor") }}   
+
+      - name: integration_request_gp
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_gp") }}  
+
+      - name: integration_request_ic
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_ic") }}   
+
+      - name: integration_request_peo
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_peo") }}   
+
+      - name: integration_request_shield
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_shield") }}   
+
       - name: is_platform_generated
         description: |
           {{ doc("int_jira_deel_issues__is_platform_generated") }}
@@ -1383,6 +1415,14 @@ models:
       - name: cohd_region
         description: |
           {{ doc("int_jira_deel_issues__cohd_region") }}
+
+      - name: is_legal_local_franchise_registration_required
+        description: |
+          {{ doc("int_jira_deel_issues__is_legal_local_franchise_registration_required") }}
+
+      - name: is_legal_payroll_registration_required
+        description: |
+          {{ doc("int_jira_deel_issues__is_legal_payroll_registration_required") }}
 
       - name: psd_quality_label_reason
         description: |
@@ -1939,6 +1979,31 @@ models:
       - name: is_answer_to_the_request_available_in_open_deel
         description: |
           {{ doc("int_jira_deel_issues__is_answer_to_the_request_available_in_open_deel") }}
+          
+
+      - name: customfield_15068_status
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15068_status") }}
+
+      - name: customfield_15069_poc
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15069_poc") }}
+
+      - name: customfield_15070_metric
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15070_metric") }}
+
+      - name: customfield_15072_mitigating_actions
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15072_mitigating_actions") }}
+
+      - name: customfield_15073_metric_name
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15073_metric_name") }}
+
+      - name: customfield_15074_dashboard_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15074_dashboard_link") }}
 
       - name: long_process_category
         description: |
@@ -1967,6 +2032,14 @@ models:
       - name: all_countries_multiselect
         description: |
           {{ doc("int_jira_deel_issues__all_countries_multiselect") }}
+
+      - name: all_states_multiselect_1
+        description: |
+          {{ doc("int_jira_deel_issues__all_states_multiselect_1") }}
+
+      - name: all_states_multiselect_2
+        description: |
+          {{ doc("int_jira_deel_issues__all_states_multiselect_2") }}
 
       - name: embedded_payroll_root_cause
         description: |
@@ -2096,6 +2169,10 @@ models:
         description: |
           {{ doc("fact_jira_issues__assignees") }}
 
+      - name: legal_entity_name
+        description: |
+          The name of entity
+
       - name: ops_service_help_desk_subgroup
         description: |
           {{ doc("fact_jira_issues__ops_service_help_desk_subgroup") }}
@@ -2123,6 +2200,11 @@ models:
       - name: is_any_coreops_sla_breached
         description: |
           {{ doc("fact_jira_issues__is_any_coreops_sla_breached") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          Boolean flag to identify if the embedded payroll is enabled. 
+          Embedded payroll replaces manual operations processes in GP product with self-service and automated payroll products
 
       - name: documents_oshd_tier
         description: |

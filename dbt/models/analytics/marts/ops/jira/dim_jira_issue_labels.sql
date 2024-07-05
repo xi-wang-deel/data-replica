@@ -1,4 +1,4 @@
--- dim_jira_issues_labels
+-- dim_jira_issue_labels
 
 {{ config(
     materialized = 'table',

@@ -45,7 +45,7 @@ final as (
         {{ ref('int_looker_model_explores_views_fields') }} as me
         left join explore_owner as eo
             on
-                me.model_name = eo.explore_model
+                lower(me.model_name) = eo.explore_model
                 and me.explore_name = eo.explore_name
     {{ dbt_utils.group_by(n=8) }}
 )
