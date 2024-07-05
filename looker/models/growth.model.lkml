@@ -316,11 +316,7 @@ explore: salesforce_opportunities {
 
   join: horseman_subregion_sqo_targets {
     type: full_outer
-    sql_where: ${horseman_subregion_sqo_targets.product} = 'GENERAL'
-    and ${salesforce_opportunities.opportunity_type} = 'New Business'
-    and (${salesforce_opportunities.qualified_meeting_date} < current_date
-      or ${salesforce_opportunities.qualified_meeting_date} is null)
-      ;;
+    sql_where: ${horseman_subregion_sqo_targets.product} = 'GENERAL';;
     view_label: "SQO/MRR Targets"
     relationship: many_to_one
     sql_on: ${horseman_subregion_sqo_targets.region} = ${opportunity_owner_current.region}
@@ -417,11 +413,8 @@ explore: salesforce_opportunity_line_items {
 
   join: horseman_subregion_sqo_targets_product {
     from: horseman_subregion_sqo_targets
-    sql_where: ${horseman_subregion_sqo_targets_product.product} != 'GENERAL'
-    and ${salesforce_opportunities.opportunity_type} = 'New Business'
-    and (${salesforce_opportunities.qualified_meeting_date} < current_date
-    or ${salesforce_opportunities.qualified_meeting_date} is null) ;;
     view_label: "SQO/MRR Targets"
+    sql_where: ${horseman_subregion_sqo_targets_product.product} != 'GENERAL';;
     type: full_outer
     relationship: many_to_one
     sql_on: ${horseman_subregion_sqo_targets_product.region} = ${opportunity_owner_current.region}
