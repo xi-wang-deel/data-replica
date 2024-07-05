@@ -317,6 +317,60 @@ logins as ( -- calculating the number of logins per organization by date
     group by mapping.organization_id, events.created_at::date
 ),
 
+approval_policies as ( -- organizations with an active approval policy
+    select distinct
+        policies.organization_id,
+        requests.requested_at::date as requested_date
+    from {{ ref('stg_deel_public__approval_policies') }} as policies
+        left join {{ ref('stg_deel_public__approval_requests') }} as requests
+            on policies.approval_policy_id = requests.approval_policy_id
+    where requests.approval_request_id is not null
+),
+
+approval_policy_substitutes as ( -- policies with substitute approvers
+    select approval_policy_id
+    from {{ ref('stg_deel_public__approval_policy_approvers') }}
+    where is_substitute = true
+    group by approval_policy_id
+),
+
+substitute_approver_configured as ( -- organizations with a policy that has a substitute approver
+    select
+        organization_id,
+        created_at::date as date
+    from {{ ref('stg_deel_public__approval_policies') }}
+    where
+        approval_policy_id in (select approval_policy_id from approval_policy_substitutes)
+        and modified_by != -100
+),
+
+approval_policy_levels as ( -- policies with multiple approval levels
+    select approval_policy_id
+    from {{ ref('stg_deel_public__approval_policy_approvers') }}
+    group by approval_policy_id
+    having count(distinct approval_group) > 1
+),
+
+levels_of_approval as ( -- organizations with policies that have multiple approval levels
+    select
+        organization_id,
+        created_at::date as date
+    from {{ ref('stg_deel_public__approval_policies') }}
+    where approval_policy_id in (select approval_policy_id from approval_policy_levels)
+),
+
+sub_feature_adoption as ( -- organizations with substitute approver configured, reminder enabled, notification enabled, and multiple levels of approval
+    select distinct
+        policies.organization_id,
+        coalesce(policies.created_at::date, levels.date, substitutes.date) as date
+    from {{ ref('stg_deel_public__approval_policies') }} as policies
+        inner join levels_of_approval as levels
+            on policies.organization_id = levels.organization_id
+        inner join substitute_approver_configured as substitutes
+            on policies.organization_id = substitutes.organization_id
+    where policies.has_reminder and policies.has_notification
+),
+
 deel_hr_usage as ( -- import hr records
     select
         organization_id,
@@ -415,6 +469,10 @@ final as (
         -- deel_hr activation
         iff(deel_hr_usage.snapshot_date is not null, true, false) as is_deel_hr_active_on_date,
 
+        -- approval policies
+        iff(approval_policies.organization_id is not null, true, false) as has_active_approval_policy,
+        iff(sub_feature_adoption.organization_id is not null, true, false) as has_sub_feature_adoption,
+
         -- returning non-null values of the payload:activated field for each organization
         -- then propagating the value to the next non-null value (continuous lag)
         -- coalescing so that the first lag value isn't null
@@ -508,6 +566,14 @@ final as (
             on
                 cross_join.organization_id = deel_hr_usage.organization_id
                 and cross_join.date = deel_hr_usage.snapshot_date
+        left join approval_policies
+            on
+                cross_join.organization_id = approval_policies.organization_id
+                and cross_join.date = approval_policies.requested_date
+        left join sub_feature_adoption
+            on
+                cross_join.organization_id = sub_feature_adoption.organization_id
+                and cross_join.date = sub_feature_adoption.date
 )
 
 select *

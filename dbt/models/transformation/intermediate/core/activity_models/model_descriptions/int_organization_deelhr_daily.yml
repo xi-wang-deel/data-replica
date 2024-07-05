@@ -161,3 +161,10 @@ models:
               min_value: 0
               max_value: 10
 
+      - name: has_active_approval_policy
+        description: |
+          {{ doc('has_active_approval_policy') }}
+
+      - name: has_sub_feature_adoption
+        description: |
+          {{ doc('has_sub_feature_adoption') }}

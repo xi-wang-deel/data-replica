@@ -148,5 +148,18 @@ Total count of features used by an organization
 The primary product code of the product. Mapping done via seed (search_keywords_business_units_product_code_mapping)
 {% enddocs %}
 
+{% docs has_active_approval_policy %}
+Organizations with an active approval policy
+{% enddocs %}
+
+{% docs has_sub_feature_adoption %}
+Organizations who meet the following criteria:
+    1. Substitute Approver configured
+    2. Level of Approval Hierarchy configured
+    3. Total Levels /policy distribution chart
+    4. Type distribution chart (Worker Relation etc.)
+    5. Have notifications enabled
+    6. Have reminders turned on
+{% enddocs %}
 
 
