@@ -296,8 +296,10 @@ sources:
       - name: hris_compensations
       - name: g2n_report_items_variance_automated_explanations
       - name: async_tasks
+      - name: roles
       - name: legal_entity_document_unsolicited_submissions
       - name: sale_exception_requests
+      - name: organization_audit_events
       - name: hris_org_structures
       - name: hris_positions
       - name: hris_teams

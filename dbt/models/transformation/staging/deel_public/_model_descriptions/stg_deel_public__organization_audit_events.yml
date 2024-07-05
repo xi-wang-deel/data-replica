@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_deel_public__organization_audit_events
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains the audit events for organizations
+
+    columns:
+      - name: organization_audit_event_id
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__organization_audit_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: assignee_profile_id
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__assignee_profile_id") }}
+
+      - name: audit_id
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__audit_id") }}
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__organization_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__transaction_id") }}
+
+      - name: action
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__action") }}
+
+      - name: assigning_profile_email
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__assigning_profile_email") }}
+
+      - name: deel_email
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__deel_email") }}
+
+      - name: event_name
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__event_name") }}
+
+      - name: log_field_mapping_ids
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__log_field_mapping_ids") }}
+
+      - name: payload
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__payload") }}
+
+      - name: table_name
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__table_name") }}
+
+      - name: changed_at
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__changed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__organization_audit_events___fivetran_synced") }}

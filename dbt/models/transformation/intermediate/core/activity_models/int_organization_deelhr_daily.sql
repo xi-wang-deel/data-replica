@@ -392,6 +392,15 @@ organization_events as ( -- import organization events to get the last activatio
 
 ),
 
+custom_role_assignments as (
+    select
+        organization_id,
+        created_at::date as event_date,
+        count(organization_audit_event_id) as count_custom_role_assignments
+    from {{ ref('int_custom_role_assignment_details') }}
+    group by organization_id, created_at::date
+),
+
 organizations as ( -- import organization ids
     select organization_id
     from
@@ -468,6 +477,10 @@ final as (
 
         -- deel_hr activation
         iff(deel_hr_usage.snapshot_date is not null, true, false) as is_deel_hr_active_on_date,
+
+        -- custom role assignments
+        coalesce(custom_role_assignments.count_custom_role_assignments, 0) as count_custom_role_assignments,
+        (custom_role_assignments.count_custom_role_assignments > 0) as is_custom_role_assigned_on_date,
 
         -- approval policies
         iff(approval_policies.organization_id is not null, true, false) as has_active_approval_policy,
@@ -566,6 +579,10 @@ final as (
             on
                 cross_join.organization_id = deel_hr_usage.organization_id
                 and cross_join.date = deel_hr_usage.snapshot_date
+        left join custom_role_assignments
+            on
+                cross_join.organization_id = custom_role_assignments.organization_id
+                and cross_join.date = custom_role_assignments.event_date
         left join approval_policies
             on
                 cross_join.organization_id = approval_policies.organization_id

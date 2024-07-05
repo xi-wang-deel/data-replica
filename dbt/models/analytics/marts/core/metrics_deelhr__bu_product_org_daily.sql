@@ -31,6 +31,7 @@ with final as (
         count_org_chart,
         count_time_offs,
         count_workflows_used,
+        count_custom_role_assignments,
 
         is_custom_data_reports_used_on_date,
         is_custom_fields_used_on_date,
@@ -42,6 +43,7 @@ with final as (
         is_time_offs_used_on_date,
         is_workflow_used_on_date,
         is_deel_hr_active_on_date,
+        is_custom_role_assigned_on_date,
         are_direct_employees_logged_in_on_date,
         are_direct_employees_offboarded_on_date,
         are_direct_employees_onboarded_on_date

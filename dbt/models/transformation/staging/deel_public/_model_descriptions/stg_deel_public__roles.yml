@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_public__roles
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Staging file containing source data from deel_public.roles
+
+    columns:
+      - name: role_id
+        description: |
+          {{ doc("stg_deel_public__roles__role_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: hris_org_structure_id
+        description: |
+          {{ doc("stg_deel_public__roles__hris_org_structure_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__roles__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__roles__public_id") }}
+
+      - name: permission_sets
+        description: |
+          {{ doc("stg_deel_public__roles__permission_sets") }}
+
+      - name: role
+        description: |
+          {{ doc("stg_deel_public__roles__role") }}
+
+      - name: role_description
+        description: |
+          {{ doc("stg_deel_public__roles__role_description") }}
+
+      - name: role_name
+        description: |
+          {{ doc("stg_deel_public__roles__role_name") }}
+
+      - name: role_scope
+        description: |
+          {{ doc("stg_deel_public__roles__role_scope") }}
+
+      - name: role_type
+        description: |
+          {{ doc("stg_deel_public__roles__role_type") }}
