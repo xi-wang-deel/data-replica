@@ -103,6 +103,7 @@ org_active_contracts_monthly as ( -- aggregate and define KPIs for organization 
             as unique_key,
         count(distinct iff(is_active = true, contract_id, null)) as contracts_active_monthly,
         count(distinct iff(is_active = true and is_new = true, contract_id, null)) as contracts_new_monthly,
+        count(distinct iff(is_last_day_of_work = true, contract_id, null)) as contracts_ended,
         count(distinct iff(is_terminated = true, contract_id, null)) as terminations_executed,
         count(distinct iff(is_termination_addressable = true, contract_id, null)) as terminations_addressable_executed
     from active_contracts
@@ -146,6 +147,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.primary_product_code,
         oacm.contracts_active_monthly,
         oacm.contracts_new_monthly,
+        oacm.contracts_ended,
         oacam.contract_addons_active_monthly,
         oacm.terminations_executed,
         oacm.terminations_addressable_executed,

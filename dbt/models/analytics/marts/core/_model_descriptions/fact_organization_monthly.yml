@@ -68,6 +68,10 @@ models:
         description: |
           {{ doc("int_organization_contracts_monthly__contracts_new_monthly") }}
 
+      - name: contracts_ended
+        description: |
+          {{ doc("int_organization_contracts_daily__contracts_ended") }}                    
+
       - name: terminations_executed
         description: |
           {{ doc("int_organization_contracts_daily__terminations_executed") }}
