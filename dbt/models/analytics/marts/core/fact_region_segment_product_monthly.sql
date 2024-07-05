@@ -191,7 +191,18 @@ final as (
         cmm.contracts_generating_revenue,
         cmm.saas_revenue_usd,
         cmm.active_organizations,
-        cmm.rev_contributing_organizations
+        cmm.rev_contributing_organizations,
+        gtm.saas_revenue_usd_12m,
+        gtm.saas_revenue_usd_0m,
+        gtm.revenue_usd_12m,
+        gtm.revenue_usd_0m,
+        gtm.products_churning_end_of_month,
+        gtm.products_active_start_of_month,
+        gtm.products_churned_end_of_month_after_active_12m,
+        gtm.products_active_12m,
+        gtm.products_churned_12m,
+        gtm.products_won_back_after_churn_last_12m,
+        gtm.products_churned_start_of_month_after_churn_last_12m
     from date_spine as spine
         left join region_gtm_monthly as gtm
             on spine.unique_key = gtm.unique_key

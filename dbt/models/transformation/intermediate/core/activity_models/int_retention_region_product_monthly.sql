@@ -1,0 +1,67 @@
+--int_retention_region_product_monthly.sql
+
+{{ config(
+    materialized = 'table',
+    schema = 'core',
+    tags = ['daily']
+) }}
+
+with org_retention as ( -- import product retention monthly
+    select * from {{ ref('int_retention_organization_product_monthly') }}
+),
+
+base_org as (
+    select * from {{ ref('base_organization') }}
+),
+
+orgs_enriched as ( -- add region, subregion and segment to org
+    select
+        organization_id::text as organization_id,
+        account_owner_region as region,
+        account_owner_sub_region as sub_region,
+        account_owner_segment as segment
+    from base_org
+),
+
+retention_region as ( -- add region, subregion and segment to the retention table and 
+    select
+        r.*,
+        coalesce(org.region, 'no_region_attributed') as region,
+        coalesce(org.sub_region, 'no_sub_region_attributed') as sub_region,
+        coalesce(org.segment, 'no_segment_attributed') as segment
+    from org_retention as r
+        left join orgs_enriched as org
+            on r.organization_id = org.organization_id
+),
+
+final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment', 'business_unit', 'primary_product_code']) }}
+            as unique_key,
+        -- Dates
+        reporting_month,
+        -- Strings
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        -- Numerics
+        sum(saas_revenue_usd_12m) as saas_revenue_usd_12m,
+        sum(saas_revenue_usd_0m) as saas_revenue_usd_0m,
+        sum(revenue_usd_12m) as revenue_usd_12m,
+        sum(revenue_usd_0m) as revenue_usd_0m,
+        sum(products_churning_end_of_month) as products_churning_end_of_month,
+        sum(products_active_start_of_month) as products_active_start_of_month,
+        sum(products_churned_end_of_month_after_active_12m) as products_churned_end_of_month_after_active_12m,
+        sum(products_active_12m) as products_active_12m,
+        sum(products_churned_12m) as products_churned_12m,
+        sum(products_won_back_after_churn_last_12m) as products_won_back_after_churn_last_12m,
+        sum(products_churned_start_of_month_after_churn_last_12m) as products_churned_start_of_month_after_churn_last_12m
+    from retention_region
+    group by all
+)
+
+select *
+from final
