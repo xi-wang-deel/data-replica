@@ -153,6 +153,14 @@ view: fact_region_segment_product_monthly {
     description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
   }
 
+  measure: contracts_ended {
+    group_label: "Contracts"
+    label: "# Ended Contracts"
+    type: sum
+    sql: ${TABLE}."CONTRACTS_ENDED" ;;
+    description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
+  }
+
   measure: contracts_new {
     group_label: "Contracts"
     label: "# New Contracts"

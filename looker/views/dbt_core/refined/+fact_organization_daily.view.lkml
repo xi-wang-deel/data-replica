@@ -81,6 +81,14 @@ view: +fact_organization_daily {
     drill_fields: [detail*, count_contracts_new_eom]
   }
 
+  measure: count_contracts_ended {
+    group_label: "Contract Measures"
+    description: "Count of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
+    type: sum
+    sql: ${TABLE}.contracts_ended ;;
+    drill_fields: [detail*, count_contracts_ended]
+  }
+
   measure: count_engage_plugins_active_daily {
     group_label: "Product Usage Measures"
     description: "Distinct count of engage plugins with a status = active on a given day"

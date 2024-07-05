@@ -24,6 +24,14 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, count_contracts_new_monthly]
   }
 
+  measure: count_contracts_ended {
+    group_label: "Contract Measures"
+    description: "Count of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
+    type: sum
+    sql: ${TABLE}.contracts_ended ;;
+    drill_fields: [detail*, count_contracts_ended]
+  }
+
   measure: count_terminations_executed {
     group_label: "Contract Measures"
     description: "Count of terminations executed by an organization in given time period. This is captured across all contacts types."

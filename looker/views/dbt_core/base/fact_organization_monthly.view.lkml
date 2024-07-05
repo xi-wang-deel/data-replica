@@ -271,6 +271,14 @@ view: fact_organization_monthly {
     description: "Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation."
   }
 
+  dimension: contracts_ended {
+    hidden: yes
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.contracts_ended ;;
+    description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
+  }
+
   dimension: engage_plugins_active_monthly {
     hidden: yes
     group_label: "Product Usage Dimensions"
