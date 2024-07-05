@@ -329,3 +329,11 @@ the timestamp at when insights are enabled; null before 2024 Feb
 {% docs base_organization__default_insights_enabled_at %}
 the estimated insights enabled at when insights_enabled_at is not available before 2024 Feb; for detail logic, please refer to macro get_default_insights_enabled_at
 {% enddocs %}
+
+{% docs base_organization__netx_terms_created_at %}
+Timestamp when NetX terms were created
+{% enddocs %}
+
+{% docs base_organization__credit_score_probability %}
+Prediction whether an organization will not pay the invoice in the next 3 months. Value between 0 and 1. Is visible only for deel admins.
+{% enddocs %}

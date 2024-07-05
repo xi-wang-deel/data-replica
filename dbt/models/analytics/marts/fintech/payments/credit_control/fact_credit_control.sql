@@ -33,11 +33,13 @@ with final as (
         payment_method_type_group,
         collection_stages,
         collection_actions,
+        overdue_days_bucket,
 
         -- Numerics
         current_overdue_days_cnt,
         overdue_days_cnt,
         amount_usd,
+        credit_score_probability,
 
         -- Booleans
         is_contractor_payout_blocked,
@@ -47,6 +49,12 @@ with final as (
         is_quarter_last_day_or_now,
         is_year_last_day_or_now,
         is_current_state,
+        has_entities_w_gp_early_payouts_allowed,
+        has_entities_w_gp_notifications_enabled,
+        has_entities_w_eor_early_payouts_allowed,
+        has_entities_w_eor_notifications_enabled,
+        has_blocked_withdrawals_from_balance,
+        is_written_off,
 
         -- Dates
         date,

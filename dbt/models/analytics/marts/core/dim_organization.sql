@@ -446,6 +446,12 @@ final as (
         base_organization.is_contractor_payout_blocked,
         base_organization.is_deposit_refund_blocked,
         base_organization.credit_score_prediction,
+        base_organization.has_entities_w_gp_early_payouts_allowed,
+        base_organization.has_entities_w_gp_notifications_enabled,
+        base_organization.has_entities_w_eor_early_payouts_allowed,
+        base_organization.has_entities_w_eor_notifications_enabled,
+        base_organization.has_blocked_withdrawals_from_balance,
+        base_organization.is_written_off,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
@@ -475,6 +481,7 @@ final as (
         base_organization.churn_predicted_at,
         base_organization.eor_early_invoice_enabled_at,
         base_organization.created_at as created_date,
+        base_organization.netx_terms_created_at,
 
 
         -- Timestamps - Product Activation

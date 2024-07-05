@@ -29,11 +29,11 @@ Modified child invoice due date which takes into account NetX payment terms.
 {% enddocs %}
 
 {% docs int_credit_control__invoice_category %}
-Custom invoice category based on invoice type.
+Custom invoice category based on invoice type. This field mimics logic outlined in the admin credit control dashboard.
 {% enddocs %}
 
 {% docs int_credit_control__product_category %}
-Custom product category based on contract type or invoice type.
+Custom product category based on contract type or invoice type. This field mimics logic outlined in the admin credit control dashboard.
 {% enddocs %}
 
 {% docs int_credit_control__collection_stages %}
@@ -46,5 +46,9 @@ The list of actions team should perform based on overdue days.
 
 {% docs int_credit_control__invoice_id %}
 The id of an invoice.
+{% enddocs %}
+
+{% docs int_credit_control__overdue_days_bucket %}
+Buckets based on day diff between paid date/current date and due date.
 {% enddocs %}
 

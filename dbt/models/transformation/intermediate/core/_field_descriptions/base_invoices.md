@@ -320,3 +320,11 @@ The sum of pay-in transaction associated with the invoice
 {% docs base_invoices__fee_credit_applied %}
 The amount of invoice paid using Deel billing credits
 {% enddocs %}
+
+{% docs base_invoices__child_due_date %}
+Modified child invoice due date which takes into account NetX payment terms
+{% enddocs %}
+
+{% docs base_invoices__is_contract_shielded %}
+True if contract is shielded
+{% enddocs %}
