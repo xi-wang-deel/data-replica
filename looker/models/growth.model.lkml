@@ -316,7 +316,11 @@ explore: salesforce_opportunities {
 
   join: horseman_subregion_sqo_targets {
     type: full_outer
-    sql_where: ${horseman_subregion_sqo_targets.product} = 'GENERAL' ;;
+    sql_where: ${horseman_subregion_sqo_targets.product} = 'GENERAL'
+    and ${salesforce_opportunities.opportunity_type} = 'New Business'
+    and (${salesforce_opportunities.qualified_meeting_date} < current_date
+      or ${salesforce_opportunities.qualified_meeting_date} is null)
+      ;;
     view_label: "SQO/MRR Targets"
     relationship: many_to_one
     sql_on: ${horseman_subregion_sqo_targets.region} = ${opportunity_owner_current.region}
@@ -355,7 +359,7 @@ explore: salesforce_prospects {
     view_label: "Users: Qualifying SDR"
     from: salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_prospects.prospect_qualifying_sdr_id} = ${prospect_sdr_owner.user_id} ;;
+    sql_on: ${salesforce_prospects.prospect_qualifying_sdr_id} = ${prospect_qualifying_sdr.user_id} ;;
   }
 
   join: prospect_owner_geo {
@@ -413,6 +417,10 @@ explore: salesforce_opportunity_line_items {
 
   join: horseman_subregion_sqo_targets_product {
     from: horseman_subregion_sqo_targets
+    sql_where: ${horseman_subregion_sqo_targets_product.product} != 'GENERAL'
+    and ${salesforce_opportunities.opportunity_type} = 'New Business'
+    and (${salesforce_opportunities.qualified_meeting_date} < current_date
+    or ${salesforce_opportunities.qualified_meeting_date} is null) ;;
     view_label: "SQO/MRR Targets"
     type: full_outer
     relationship: many_to_one
