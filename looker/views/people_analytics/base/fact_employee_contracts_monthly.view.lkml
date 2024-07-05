@@ -1,5 +1,5 @@
 view: fact_employee_contracts_monthly {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_people_analytics.dbt_employees.fact_employee_contracts_monthly
    -- if prod -- people_analytics.dbt_employees.fact_employee_contracts_monthly
    ;;
@@ -7,7 +7,7 @@ view: fact_employee_contracts_monthly {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'MARLON_MORO' ;;
@@ -18,9 +18,22 @@ view: fact_employee_contracts_monthly {
 #}
 
 ##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+    ]
+  }
+
+#}
+
+##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
@@ -29,8 +42,13 @@ view: fact_employee_contracts_monthly {
     description: "Surrogate key of contract_id and month fields."
   }
 
-  dimension: month {
-    type: date
+  dimension_group: month {
+    type: time
+    timeframes: [
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.month ;;
     description: "Date trunc of the date dimension"
   }
@@ -42,37 +60,37 @@ view: fact_employee_contracts_monthly {
   }
 
   dimension: contract_id {
-    type: number
+    type: string
     sql: ${TABLE}.contract_id ;;
     description: "ID of the contract"
   }
 
   dimension: hris_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}.hris_profile_id ;;
     description: "The profile id of a worker on Deel HRIS."
   }
 
   dimension: client_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}.client_profile_id ;;
     description: "Client profile ID"
   }
 
   dimension: client_legal_entity_id {
-    type: number
+    type: string
     sql: ${TABLE}.client_legal_entity_id ;;
     description: "Client legal entity ID"
   }
 
   dimension: contractor_profile_id {
-    type: number
+    type: string
     sql: ${TABLE}.contractor_profile_id ;;
     description: "Link to the contractor profile ID"
   }
 
   dimension: organization_id {
-    type: number
+    type: string
     sql: ${TABLE}.organization_id ;;
     description: "Organization ID"
   }
@@ -81,28 +99,28 @@ view: fact_employee_contracts_monthly {
     type: string
     sql: ${TABLE}.contract_type_main ;;
     description: "Main contract type:
-1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
-2. EOR
-3. GP
-4. HRIS
-5. PEO
-6. CMOD"
+    1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
+    2. EOR
+    3. GP
+    4. HRIS
+    5. PEO
+    6. CMOD"
   }
 
   dimension: contract_type_group {
     type: string
     sql: ${TABLE}.contract_type_group ;;
     description: "Shows the type of contract. There are 3 main contract types deel has;
-1. IC
+    1. IC
     a. Pay as you go: pay_as_you_go_time_based, payg_tasks
     b. Fixed-term contract: ongoing_time_based
     c. Milestone: payg_milestones
-2. EOR: eor
-3. Direct Employee
+    2. EOR: eor
+    3. Direct Employee
     a. GP: global_payroll
     b. HRIS: hris_direct_employee
     c. CMOD: contractor_outside_deel
-4. PEO: peo"
+    4. PEO: peo"
   }
 
   dimension: job_title {
@@ -112,25 +130,25 @@ view: fact_employee_contracts_monthly {
   }
 
   dimension: compensation_rate {
-    type: string
+    type: number
     sql: ${TABLE}.compensation_rate ;;
     description: "The compensation rate (gross value) in contract payment currency"
   }
 
   dimension: annualized_compensation_estimated {
-    type: string
+    type: number
     sql: ${TABLE}.annualized_compensation_estimated ;;
     description: "Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
 
   dimension: compensation_rate_usd {
-    type: string
+    type: number
     sql: ${TABLE}.compensation_rate_usd ;;
     description: "The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)"
   }
 
   dimension: annualized_compensation_estimated_usd {
-    type: string
+    type: number
     sql: ${TABLE}.annualized_compensation_estimated_usd ;;
     description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
@@ -141,8 +159,17 @@ view: fact_employee_contracts_monthly {
     description: "Boolean flag to identify if a contract is active on a given date. Note that we count a contract as active on the day of deactivation."
   }
 
-  dimension: start_date {
-    type: date
+  dimension_group: start_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.start_date ;;
     description: "Date when the employment starts"
   }
@@ -252,6 +279,35 @@ view: fact_employee_contracts_monthly {
     description: "Boolean indicating if the contract is a key hire: president , director or head"
   }
 
+#}
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+  measure: count_active_contracts {
+    type: count_distinct
+    sql: ${contract_id} ;;
+  }
+
+  measure: count_terminated_contracts {
+    type: count_distinct
+    sql: ${contract_id} ;;
+    filters: [was_terminated_this_month: "yes"]
+  }
+
+  measure: turnover_rate {
+    type: number
+    sql: ${count_terminated_contracts} / ${count_active_contracts} ;;
+    value_format_name: percent_2
+  }
 #}
 
 }
