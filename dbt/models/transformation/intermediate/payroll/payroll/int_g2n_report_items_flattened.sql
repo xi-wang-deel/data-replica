@@ -6,7 +6,18 @@
     unique_key = 'g2n_report_item_id',
     schema = 'payroll',
     tags = ['hourly'],
-    on_schema_change = 'sync_all_columns'
+    on_schema_change = 'sync_all_columns',
+    post_hook = [
+    "
+    delete
+    from {{this}} as t1
+    where not exists (
+        select 1
+        from {{ ref('stg_deel_public__g2n_report_items') }} as t2
+        where t1.g2n_report_item_id = t2.g2n_report_item_id
+        );
+    "
+]
   )
 }}
 
@@ -19,7 +30,7 @@
         'Total Severance Pay', 'EOR-Ops Current Pay Cycle Base Salary',
         'EOR-Ops Severance Payout', 'EOR-Ops Net Salary',
         'EOR-Ops Vacation Accrual Payout', 'EOR-Ops Employer Contributions',
-        'EE - Income Tax', 'Total Taxes', 'Gross Deduction'
+        'EE - Income Tax', 'Total Taxes', 'Total Wage Additions'
     ]
 -%}
 
@@ -60,9 +71,9 @@
 
 /* Pulling data from staging model */
 with g2n_items_source as (
-    select * from {{ ref('stg_deel_public__g2n_report_items') }}
+    select * from {{ ref('stg_deel_public__g2n_report_items') }} as g2n
     {% if is_incremental() %}
-        where updated_at >= (select max(updated_at) from {{ this }})
+        where g2n.updated_at::date >= (select max(this.updated_at::date) from {{ this }} as this) --noqa
     {% endif %}
 ),
 
@@ -128,31 +139,26 @@ casted_numerical_fields as (
     from numerical_fields_transformed_no_commas
 ),
 
-/* transforming all null values to be 0. It is important for calculated fields in final CTE */
-null_as_zero_numerical_fields as (
-    select
-        g2n_report_item_id,
-        {% for field in numerical_column_names %}
-            coalesce({{ field }}, 0) as {{ field }}
-            {% if not loop.last %},{% endif %}
-        {% endfor %}
-    from casted_numerical_fields
-),
-
 /* -----
 End of CTEs to clean and standardize numerical fields from json 'data' field
 -----  */
 
-/* Casting string fields to be string format and and renaming according to set rules */
+/* Casting string fields to be string format, removing trailing whitespace
+    and renaming according to set rules
+*/
 string_fields_transformed as (
     select
         g2n_report_item_id,
         {% for field in data_string_fields %}
-            data['{{ field }}']::string as {{ string_column_names[loop.index0] }}
+            rtrim(data['{{ field }}']::string, ' ') as {{ string_column_names[loop.index0] }}
             {% if not loop.last %},{% endif %}
         {% endfor %}
     from g2n_items_source
 ),
+
+/* -----
+End of CTEs to clean and standardize string fields from json 'data' field
+-----  */
 
 all_transformed_fields as (
     select
@@ -171,7 +177,7 @@ all_transformed_fields as (
         {% endfor %}
 
     from g2n_items_source as g2ni
-        left join null_as_zero_numerical_fields as numerical
+        left join casted_numerical_fields as numerical
             on g2ni.g2n_report_item_id = numerical.g2n_report_item_id
         left join string_fields_transformed as string
             on g2ni.g2n_report_item_id = string.g2n_report_item_id
@@ -182,22 +188,20 @@ coalescing_transformed_fields as (
         g2n_report_item_id,
         contract_oid,
         employee_name,
-        coalesce(base_salary, eor_ops_current_pay_cycle_base_salary) as base_salary,
-        gross_pay,
+        -- two field for the same number, one for EOR cycles and one for PEO and GP
+        coalesce(eor_ops_current_pay_cycle_base_salary, base_salary) as base_salary,
+        -- some cycles have 'total_wage_additions' as gross pay
+        coalesce(gross_pay, total_wage_additions) as gross_pay,
         coalesce(net_pay, net_salary, eor_ops_net_salary) as net_pay,
-        coalesce(employer_contribution, eor_ops_employer_contributions) as employer_contribution,
-        case
-            when coalesce(ee___income_tax, total_taxes) < 0 then coalesce(ee___income_tax, total_taxes) * (-1)
-            else coalesce(ee___income_tax, total_taxes)
-        end as employee_income_tax,
-        gross_deduction,
-        employer_cost,
+        eor_ops_employer_contributions,
+        employer_contribution,
         funding_amount,
         eor_ops_severance_payout,
         total_severance_pay,
         eor_ops_vacation_accrual_payout,
         not_paid_through_deel,
-        paid_through_deel
+        paid_through_deel,
+        employer_cost
     from all_transformed_fields
 ),
 
@@ -213,25 +217,18 @@ final as (
         ctf.employee_name,
 
         -- Numerics
-        ctf.base_salary,
-        ctf.gross_pay,
-        ctf.net_pay,
-        ctf.employer_contribution,
-        ctf.employee_income_tax,
-        ctf.gross_pay - ctf.base_salary - ctf.gross_deduction as employee_bonuses_and_allowances,
-        ctf.gross_pay - ctf.net_pay as employee_deductions_and_taxes,
-
-        case
-            when pe.experience_type = 'EOR' then ctf.employer_contribution + ctf.gross_pay
-            else ctf.employer_cost
-        end as employer_total_liabilities,
-
-        ctf.funding_amount,
-        ctf.eor_ops_severance_payout,
-        ctf.total_severance_pay,
-        ctf.eor_ops_vacation_accrual_payout,
-        ctf.not_paid_through_deel,
-        ctf.paid_through_deel,
+        coalesce(ctf.base_salary, 0) as base_salary,
+        coalesce(ctf.gross_pay, 0) as gross_pay,
+        coalesce(ctf.net_pay, 0) as net_pay,
+        coalesce(ctf.employer_cost, 0) as employer_cost,
+        coalesce(ctf.employer_contribution, 0) as employer_contribution,
+        ctf.employer_cost - ctf.net_pay as employer_other_liabilities,
+        coalesce(ctf.funding_amount, 0) as funding_amount,
+        coalesce(ctf.eor_ops_severance_payout, 0) as eor_ops_severance_payout,
+        coalesce(ctf.total_severance_pay, 0) as total_severance_pay,
+        coalesce(ctf.eor_ops_vacation_accrual_payout, 0) as eor_ops_vacation_accrual_payout,
+        coalesce(ctf.not_paid_through_deel, 0) as not_paid_through_deel,
+        coalesce(ctf.paid_through_deel, 0) as paid_through_deel,
 
         -- Booleans
 
@@ -240,7 +237,7 @@ final as (
         -- Timestamps
         g2ni.created_at,
         g2ni.updated_at,
-        g2ni.deleted_at
+        g2ni.fivetran_synced_at
 
     from g2n_items_source as g2ni
         left join coalescing_transformed_fields as ctf

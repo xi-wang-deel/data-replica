@@ -17,13 +17,13 @@ models:
           - not_null
           - unique
 
-      - name: contract_id
-        description: |
-          {{ doc("gross_to_net_payroll_report_items__contract_id") }}
-
       - name: contract_oid
         description: |
           {{ doc("gross_to_net_payroll_report_items__contract_oid") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__contract_id") }}
 
       - name: g2n_report_id
         description: |
@@ -33,18 +33,6 @@ models:
         description: |
           {{ doc("gross_to_net_payroll_report_items__base_salary") }}
 
-      - name: employee_bonuses_and_allowances
-        description: |
-          {{ doc("gross_to_net_payroll_report_items__employee_bonuses_and_allowances") }}
-
-      - name: employee_deductions_and_taxes
-        description: |
-          {{ doc("gross_to_net_payroll_report_items__employee_deductions_and_taxes") }}
-
-      - name: employee_income_tax
-        description: |
-          {{ doc("gross_to_net_payroll_report_items__employee_income_tax") }}
-
       - name: employee_name
         description: |
           {{ doc("gross_to_net_payroll_report_items__employee_name") }}
@@ -53,9 +41,13 @@ models:
         description: |
           {{ doc("gross_to_net_payroll_report_items__employer_contribution") }}
 
-      - name: employer_total_liabilities
+      - name: employer_cost
         description: |
-          {{ doc("gross_to_net_payroll_report_items__employer_total_liabilities") }}
+          {{ doc("gross_to_net_payroll_report_items__employer_cost") }}
+
+      - name: employer_other_liabilities
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__employer_other_liabilities") }}
 
       - name: eor_ops_severance_payout
         description: |
@@ -95,4 +87,4 @@ models:
 
       - name: updated_at
         description: |
-          {{ doc("gross_to_net_payroll_report_items__updated_at") }}
+          {{ doc("gross_to_net_payroll_report_items__updated_at") }}      

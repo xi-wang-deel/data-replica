@@ -46,16 +46,14 @@ g2n_items as (
     select
         contract_oid,
         g2n_report_id,
-        sum(base_salary) as base_salary,
-        sum(gross_pay) as gross_pay,
-        sum(net_pay) as net_pay,
-        sum(paid_through_deel) as paid_through_deel,
-        sum(not_paid_through_deel) as not_paid_through_deel,
-        sum(employer_total_liabilities) as employer_total_liabilities,
-        sum(funding_amount) as funding_amount
-    from {{ ref('int_g2n_report_items_flattened') }}
-    where deleted_at is null
-    group by contract_oid, g2n_report_id
+        base_salary,
+        gross_pay,
+        net_pay,
+        paid_through_deel,
+        not_paid_through_deel,
+        employer_cost,
+        funding_amount
+    from {{ ref('int_g2n_items_grouped_by_contracts') }}
 ),
 
 final as (
@@ -116,7 +114,7 @@ final as (
         g2n_items.net_pay,
         g2n_items.paid_through_deel,
         g2n_items.not_paid_through_deel,
-        g2n_items.employer_total_liabilities,
+        g2n_items.employer_cost,
         g2n_items.funding_amount,
         /* payout request fields */
         pr.payout_request_amount,

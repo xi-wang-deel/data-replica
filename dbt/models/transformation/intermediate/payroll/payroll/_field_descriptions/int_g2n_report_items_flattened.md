@@ -17,8 +17,9 @@ Unique key for each row
 {% enddocs %}
 
 {% docs int_g2n_report_items_flattened__base_salary %}
-The base salary is the fixed amount of money paid to an employee before any bonuses, allowances, or deductions. 
-It is typically expressed as an annual or monthly figure and does not include additional compensation such as overtime or bonuses
+Base Salary is the initial rate of compensation an employee receives, excluding any additional benefits, bonuses, or allowances. 
+It is the fixed amount of money paid to an employee before any deductions or additional earnings are applied.
+Hourly contracts don't have a initial fixed rate and the base_salary value will show as zero
 {% enddocs %}
 
 {% docs int_g2n_report_items_flattened__employee_name %}
@@ -27,11 +28,15 @@ The name of employee as recorded in the payroll system
 
 {% docs int_g2n_report_items_flattened__employer_contribution %}
 Employer contributions refer to the amounts paid by the employer towards benefits such as social security, health insurance, pension funds, and other statutory or voluntary benefits. 
-These contributions are in addition to the employee's gross salary.
+These contributions are in addition to the employee's regular salary.
 {% enddocs %}
 
-{% docs int_g2n_report_items_flattened__employer_total_liabilities %}
-Employer total liabilities is the total expense incurred by the employer for an employee, including the gross salary, employer contributions, and any other additional costs such as bonuses or allowances.
+{% docs int_g2n_report_items_flattened__employer_cost %}
+Employer total cost is the total expense incurred by the employer for an employee, including the gross salary, employer contributions, and any other additional costs such as bonuses or allowances.
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened__employer_other_liabilities %}
+Include the employer's liabilities except employee's salary. It includes employer contributions and any other additional costs such as bonuses or allowances.
 {% enddocs %}
 
 {% docs int_g2n_report_items_flattened__eor_ops_severance_payout %}
@@ -49,7 +54,8 @@ The funding amount is the total sum required to cover the payroll expenses for t
 {% enddocs %}
 
 {% docs int_g2n_report_items_flattened__gross_pay %}
-Gross pay is the total amount of money earned by an employee before any deductions. It includes the base salary, bonuses, allowances, and any other forms of compensation
+Gross pay is the total amount of money earned by an employee before any deductions. It includes the base salary, bonuses, allowances, and any other forms of compensation.
+For hourly contracts, it is the hours worked times the hourly rate plus bonuses, allowances and other additions.
 {% enddocs %}
 
 {% docs int_g2n_report_items_flattened__net_pay %}
@@ -72,26 +78,8 @@ Total severance pay is the cumulative amount of severance payments due to an emp
 It includes all severance-related payouts calculated for the employee upon termination or resignation.
 {% enddocs %}
 
-{% docs int_g2n_report_items_flattened__employee_bonuses_and_allowances %}
-It is the sum of bonuses and allowances pre-tax and deductions the employee receives.
-The field is calculated by the following equation (gross_pay - base_salary - gross_deduction)
-{% enddocs %}
-
-{% docs int_g2n_report_items_flattened__employee_deductions_and_taxes %}
-It is the total of employee deduction and taxes (income taxes and other taxes)
-The field is calculated by the following equation (gross_pay - net_pay)
-{% enddocs %}
-
-{% docs int_g2n_report_items_flattened__employee_income_tax %}
-Employee income tax
-{% enddocs %}
-
 {% docs int_g2n_report_items_flattened__created_at %}
 Date when the g2n report item was created in database
-{% enddocs %}
-
-{% docs int_g2n_report_items_flattened__deleted_at %}
-Date when the g2n report item was deleted in database
 {% enddocs %}
 
 {% docs int_g2n_report_items_flattened__updated_at %}

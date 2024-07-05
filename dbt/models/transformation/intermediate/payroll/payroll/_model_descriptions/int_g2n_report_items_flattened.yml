@@ -7,7 +7,7 @@ models:
         Slack Channel ID: C05BGTUMZ9Q
         Dev Owner: None
         
-        This template enriches stg_deel_public__g2n_report_items model flattening the 'data' json field and cleans up the data, formatting it in the appropriate format, ready for use in downstream models  
+        This template enriches stg_deel_public__g2n_report_items model flattening the 'data' json field and cleans up the data, formatting it in the appropriate format, ready for use in downstream models.
 
     columns:
       - name: g2n_report_item_id
@@ -33,18 +33,6 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened__base_salary") }}
 
-      - name: employee_bonuses_and_allowances
-        description: |
-          {{ doc("int_g2n_report_items_flattened__employee_bonuses_and_allowances") }}
-
-      - name: employee_deductions_and_taxes
-        description: |
-          {{ doc("int_g2n_report_items_flattened__employee_deductions_and_taxes") }}
-
-      - name: employee_income_tax
-        description: |
-          {{ doc("int_g2n_report_items_flattened__employee_income_tax") }}
-
       - name: employee_name
         description: |
           {{ doc("int_g2n_report_items_flattened__employee_name") }}
@@ -53,9 +41,13 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened__employer_contribution") }}
 
-      - name: employer_total_liabilities
+      - name: employer_cost
         description: |
-          {{ doc("int_g2n_report_items_flattened__employer_total_liabilities") }}
+          {{ doc("int_g2n_report_items_flattened__employer_cost") }}
+
+      - name: employer_other_liabilities
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employer_other_liabilities") }}
 
       - name: eor_ops_severance_payout
         description: |
@@ -93,10 +85,6 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened__created_at") }}
 
-      - name: deleted_at
-        description: |
-          {{ doc("int_g2n_report_items_flattened__deleted_at") }}
-
       - name: updated_at
         description: |
-          {{ doc("int_g2n_report_items_flattened__updated_at") }}      
+          {{ doc("int_g2n_report_items_flattened__updated_at") }}           

@@ -25,11 +25,9 @@ with final as (
         base_salary,
         gross_pay,
         net_pay,
-        employee_bonuses_and_allowances,
-        employee_income_tax,
-        employee_deductions_and_taxes,
+        employer_cost,
         employer_contribution,
-        employer_total_liabilities,
+        employer_other_liabilities,
         funding_amount,
         paid_through_deel,
         not_paid_through_deel,
@@ -45,7 +43,6 @@ with final as (
         updated_at
 
     from {{ ref('int_g2n_report_items_flattened') }}
-    where deleted_at is null
 )
 
 select *

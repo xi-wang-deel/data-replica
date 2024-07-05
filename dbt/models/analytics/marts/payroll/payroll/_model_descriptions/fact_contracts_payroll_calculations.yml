@@ -1,0 +1,121 @@
+version: 2
+
+models:
+  - name: fact_contracts_payroll_calculations
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        SOT analytics model for G2N employee earnings, deductions, gross pay, net pay and employer contributions data per payroll cycle
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__unique_key") }}
+        tests:
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__contract_oid") }}
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__g2n_report_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__organization_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__payroll_event_external_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__payroll_legal_entity_id") }}
+
+      - name: base_salary
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__base_salary") }}
+
+      - name: compensation_currency
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__compensation_currency") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__employee_name") }}
+
+      - name: employer_contribution
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__employer_contribution") }}
+
+      - name: employer_cost
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__employer_cost") }}
+
+      - name: employer_other_liabilities
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__employer_other_liabilities") }}
+
+      - name: eor_ops_severance_payout
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__eor_ops_severance_payout") }}
+
+      - name: eor_ops_vacation_accrual_payout
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__eor_ops_vacation_accrual_payout") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__experience_type") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__funding_amount") }}
+
+      - name: gross_pay
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__gross_pay") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__net_pay") }}
+
+      - name: not_paid_through_deel
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__not_paid_through_deel") }}
+
+      - name: paid_through_deel
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__paid_through_deel") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__payroll_event_type") }}
+
+      - name: payroll_legal_entity_country_code
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__payroll_legal_entity_country_code") }}
+
+      - name: payroll_legal_entity_name
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__payroll_legal_entity_name") }}
+
+      - name: total_severance_pay
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__total_severance_pay") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("fact_contracts_payroll_calculations__cycle_start_date") }}

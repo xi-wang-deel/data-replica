@@ -18,7 +18,6 @@ count_g2n_employees as (
         g2n_report_id,
         count(distinct contract_oid) as g2n_total_employees
     from {{ ref('int_g2n_report_items_flattened') }}
-    where deleted_at is null
     group by g2n_report_id
 ),
 

@@ -94,9 +94,9 @@ models:
         description: |
           {{ doc("fact_payroll_processing__employee_status") }}
 
-      - name: employer_total_liabilities
+      - name: employer_cost
         description: |
-          {{ doc("fact_payroll_processing__employer_total_liabilities") }}
+          {{ doc("fact_payroll_processing__employer_cost") }}
 
       - name: experience_type
         description: |

@@ -93,8 +93,8 @@ amended - An employee whose payroll details have been modified or corrected. Cha
 starter - A new employee who has recently joined the company
 {% enddocs %}
 
-{% docs fact_payroll_processing__employer_total_liabilities %}
-Employer total liabilities refers to the total expenses incurred by an employer to employ a worker. This includes not only the employee's salary but also additional costs such as benefits, taxes, and other mandatory contributions
+{% docs fact_payroll_processing__employer_cost %}
+Employer total cost is the total expense incurred by the employer for an employee, including the gross salary, employer contributions, and any other additional costs such as bonuses or allowances.
 {% enddocs %}
 
 {% docs fact_payroll_processing__experience_type %}
