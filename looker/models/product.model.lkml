@@ -874,13 +874,13 @@ explore: deel_pto_jira_reassignments {
     from: fact_jira_issues
     type: left_outer
     relationship: one_to_one
-    sql_on: ${deel_employee_profile.name} = ${jira_tickets.assignee} ;;
+    sql_on: ${deel_employee_profile.name} = ${jira_tickets.assignee_name} ;;
   }
 
   join: jira_slas {
     from: fact_jira_slas
     type: left_outer
-    sql_on: ${jira_tickets.id} = ${jira_slas.issue_id} ;;
+    sql_on: ${jira_tickets.issue_id} = ${jira_slas.issue_id} ;;
     relationship: one_to_many
   }
 }

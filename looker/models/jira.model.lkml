@@ -48,48 +48,48 @@ explore: fact_jira_issues {
   join: fact_jira_sprints_history {
     from: fact_jira_sprints_history
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${fact_jira_sprints_history.issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${fact_jira_sprints_history.issue_id} ;;
     relationship: one_to_many
   }
 
   join: dim_jira_issue_labels {
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${dim_jira_issue_labels.issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${dim_jira_issue_labels.issue_id} ;;
     relationship: one_to_many
   }
 
   join: dim_jira_boards {
     from: dim_jira_boards
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${dim_jira_boards.issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${dim_jira_boards.issue_id} ;;
     relationship: one_to_many
   }
 
   join: jira_slas {
     from: fact_jira_slas
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${jira_slas.issue_id} ;;
     relationship: one_to_many
     }
 
   join: jira_status_duration {
     from: dim_jira_status_duration
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_status_duration.issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${jira_status_duration.issue_id} ;;
     relationship: one_to_one
   }
 
   join: issues_events_history {
     from: fact_jira_deel__events_history
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${issues_events_history.issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${issues_events_history.issue_id} ;;
     relationship: one_to_many
   }
 
   join: jira_subtasks {
     from: fact_jira_issues
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_subtasks.epic_issue_id} and ${jira_subtasks.issue_type} = 'Subtask';;
+    sql_on: ${fact_jira_issues.issue_id} = ${jira_subtasks.epic_issue_id} and ${jira_subtasks.issue_type} = 'Subtask';;
     relationship: one_to_many
   }
 
@@ -97,14 +97,14 @@ explore: fact_jira_issues {
     from: fact_jira_issues
     view_label: "Child Issues Facts"
     type: left_outer
-    sql_on: ${child_issues.parent_id} = ${fact_jira_issues.id} ;;
+    sql_on: ${child_issues.parent_id} = ${fact_jira_issues.issue_id} ;;
     relationship: one_to_many
   }
 
   join: fact_jira_issue_links {
     view_label: "Linked Jira Issues"
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${fact_jira_issue_links.issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${fact_jira_issue_links.issue_id} ;;
     relationship: one_to_many
   }
 
@@ -112,7 +112,7 @@ explore: fact_jira_issues {
     from: fact_jira_issues
     view_label: "Linked Jira Issues Facts"
     type: left_outer
-    sql_on: ${fact_jira_issues2.id} = ${fact_jira_issue_links.related_issue_id} ;;
+    sql_on: ${fact_jira_issues2.issue_id} = ${fact_jira_issue_links.related_issue_id} ;;
     relationship: one_to_many
   }
 
@@ -160,7 +160,7 @@ explore: fact_jira_issues {
   join: zd_jira_links {
     view_label: "Ι Linked ZD Tickets"
     type: left_outer
-    sql_on: ${zd_jira_links.jira_issue_id} = ${fact_jira_issues.id} ;;
+    sql_on: ${zd_jira_links.jira_issue_id} = ${fact_jira_issues.issue_id} ;;
     relationship: one_to_many
   }
 
@@ -230,7 +230,7 @@ explore: fact_jira_issues {
     view_label: "Dim OPS SD Country"
     from: dim_country
     type: left_outer
-    sql_on: ${fact_jira_issues.ops_sd_country} = ${ops_sd_country.country} ;;
+    sql_on: ${fact_jira_issues.oshd_country} = ${ops_sd_country.country} ;;
     relationship: many_to_one
   }
 
@@ -307,21 +307,21 @@ explore: fact_jira_sprints_history {
   join: fact_jira_issues {
     from: fact_jira_issues
     type: left_outer
-    sql_on:  ${fact_jira_sprints_history.issue_id} = ${fact_jira_issues.id} ;;
+    sql_on:  ${fact_jira_sprints_history.issue_id} = ${fact_jira_issues.issue_id} ;;
     relationship: many_to_many
   }
 
   join: jira_slas {
     from: fact_jira_slas
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${jira_slas.issue_id} ;;
     relationship: one_to_many
   }
 
   join: product_roadmap_labels {
     from: product_roadmap_labels
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${product_roadmap_labels.issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${product_roadmap_labels.issue_id} ;;
     relationship: one_to_many
   }
 
@@ -335,7 +335,7 @@ explore: fact_jira_sprints_history {
       view_label: "Issues Details"
       from: fact_jira_issues
       type: left_outer
-      sql_on: ${fact_jira__daily_activity.issue_id} = ${fact_jira_issues.id} ;;
+      sql_on: ${fact_jira__daily_activity.issue_id} = ${fact_jira_issues.issue_id} ;;
       relationship: many_to_one
       fields: [fact_jira_issues.issues_view_pure_set*]
     }
@@ -343,7 +343,7 @@ explore: fact_jira_sprints_history {
     join: jira_slas {
       from: fact_jira_slas
       type: left_outer
-      sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+      sql_on: ${fact_jira_issues.issue_id} = ${jira_slas.issue_id} ;;
       relationship: one_to_many
     }
 
@@ -351,7 +351,7 @@ explore: fact_jira_sprints_history {
       view_label: "Dim OPS SD Country"
       from: dim_country
       type: left_outer
-      sql_on: ${fact_jira_issues.ops_sd_country} = ${ops_sd_country.country} ;;
+      sql_on: ${fact_jira_issues.oshd_country} = ${ops_sd_country.country} ;;
       relationship: many_to_one
     }
 

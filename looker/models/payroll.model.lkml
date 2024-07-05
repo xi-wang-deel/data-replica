@@ -1272,11 +1272,11 @@ explore: fact_payroll_features_adoption {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_features_adoption.gtm_epic_code} = ${fact_jira_issues.issue_key} ;;
-    fields: [fact_jira_issues.assignee, fact_jira_issues.gtm_product_vertical,
-      fact_jira_issues.release_product_area, fact_jira_issues.gtm_product_director,
+    fields: [fact_jira_issues.assignee_name, fact_jira_issues.gtm_product_vertical,
+      fact_jira_issues.gtm_product_team, fact_jira_issues.gtm_product_director,
       fact_jira_issues.gtm_product_ops_manager,fact_jira_issues.gtm_success_metric,
       fact_jira_issues.gtm_release_friendly_name, fact_jira_issues.release_tier,
-      fact_jira_issues.release_date, fact_jira_issues.issue_summary,
+      fact_jira_issues.current_release_date, fact_jira_issues.issue_summary,
       fact_jira_issues.status_name]
   }
 }

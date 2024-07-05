@@ -122,25 +122,8 @@ view: fact_jira_sprints_history {
     description: "True if Last Sprint where issue was closed or current."
   }
 
-  dimension: is_closed_in_sprint {
-    type: yesno
-    sql: ${TABLE}.issue_sprint_status_closed = 'Closed'   ;;
-    description: "Is true if issue was closed in sprint"
-  }
-
-  dimension: is_open_in_sprint {
-    type: yesno
-    sql: ${TABLE}.issue_sprint_status_open = 'Open'   ;;
-    description: "Is true if issue was open in sprint"
-  }
-
-  dimension: is_created_in_sprint {
-    type: yesno
-    sql: ${TABLE}.issue_sprint_status_created" = 'Created'  ;;
-    description: "Is true if issue was created in sprint"
-  }
-
-  dimension: show_last_sprints {
+  dimension: diff_to_newest_sprint {
+    label: "Show Last Sprint"
     type: number
     sql:  ${TABLE}.diff_to_newest_sprint ;;
     description: "Calculates issue sprints duration from creation to last one where it was closed or current."
@@ -150,13 +133,6 @@ view: fact_jira_sprints_history {
     type: yesno
     sql: ${TABLE}.issue_added_during_sprint  ;;
     description: "Is true if issue was added at least one hour after the sprint start date"
-  }
-
-
-  dimension: is_issue_last_sprint {
-    type: yesno
-    sql: ${TABLE}.sprint_name_or_current = true   ;;
-    description: "Is true if issue was closed in this sprint"
   }
 
 

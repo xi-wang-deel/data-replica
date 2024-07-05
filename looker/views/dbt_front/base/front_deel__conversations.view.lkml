@@ -18,19 +18,6 @@ view: front_deel__conversations {
 #}
 
 ##################
-#------SETS------#
-##################
-
-#{
-
-  set: detail {
-    fields: [
-    ]
-  }
-
-#}
-
-##################
 #---DIMENSIONS---#
 ##################
 
@@ -245,20 +232,6 @@ view: front_deel__conversations {
     ]
     sql: ${TABLE}.first_sla_warning_tag_at ;;
     description: "Timestamp that the conversation first had an 'SLA Warning' tag added"
-  }
-
-#}
-
-##################
-#----MEASURES----#
-##################
-
-#{
-
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
   }
 
 #}

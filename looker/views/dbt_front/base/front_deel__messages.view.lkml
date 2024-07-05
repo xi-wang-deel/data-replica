@@ -17,19 +17,6 @@ view: front_deel__messages {
 #}
 
 ##################
-#------SETS------#
-##################
-
-#{
-
-  set: detail {
-    fields: [
-    ]
-  }
-
-#}
-
-##################
 #---DIMENSIONS---#
 ##################
 
@@ -211,19 +198,4 @@ view: front_deel__messages {
   }
 
 #}
-
-##################
-#----MEASURES----#
-##################
-
-#{
-
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
-  }
-
-#}
-
 }

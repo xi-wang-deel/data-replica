@@ -18,19 +18,6 @@ view: dim_jira_issue_labels {
 #}
 
 ##################
-#------SETS------#
-##################
-
-#{
-
-  set: detail {
-    fields: [issue_id, label_value
-    ]
-  }
-
-#}
-
-##################
 #---DIMENSIONS---#
 ##################
 
@@ -50,30 +37,5 @@ view: dim_jira_issue_labels {
 
 #}
 
-##################
-#----MEASURES----#
-##################
-
-#{
-
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
-    description: "Count Aggregation - Counts each row in a group"
-  }
-
-########################
-#----CUSTOM MEASURES----#
-########################
-
-
-  measure: count_distinct_labels {
-    type: count_distinct
-    sql: ${label_value} ;;
-    description: "Distinct count of labels of the selected issue(s)"
-  }
-
-#}
 
 }

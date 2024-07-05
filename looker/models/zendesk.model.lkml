@@ -219,7 +219,7 @@ explore: tickets {
   join: fact_jira_issues {
     view_label: "Ι Jira Issues"
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${zd_jira_links.jira_issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${zd_jira_links.jira_issue_id} ;;
     relationship: many_to_one
   }
 
@@ -227,7 +227,7 @@ explore: tickets {
    from: fact_jira_slas
    view_label: "Ι Jira SLAs"
    type: left_outer
-   sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+   sql_on: ${fact_jira_issues.issue_id} = ${jira_slas.issue_id} ;;
    relationship: one_to_many
  }
 

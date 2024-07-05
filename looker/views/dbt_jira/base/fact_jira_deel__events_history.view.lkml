@@ -108,10 +108,10 @@ view: fact_jira_deel__events_history {
     description: "The assignee of the JIRA issue for the event."
   }
 
-  dimension: event_category_activity_sequence_order {
+  dimension: event_category_activity_sequence_order_asc {
     hidden: yes
     type: number
-    sql: ${TABLE}.event_category_activity_sequence_order ;;
+    sql: ${TABLE}.event_category_activity_sequence_order_asc ;;
     description: "Specifies the chronological order within an Event Category, based on the time the subevent took place in the Category."
   }
 
