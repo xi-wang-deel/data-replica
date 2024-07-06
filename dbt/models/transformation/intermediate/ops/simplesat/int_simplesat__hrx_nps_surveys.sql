@@ -68,7 +68,7 @@ select
     t.user_category_based_on_support_tickets_count_to_date,
     try_to_number(regexp_substr(ca.survey_cohort, '[0-9]+')) as survey_cohort_month,
     case
-        when survey_name like '%onboarding%' then '1 - onboarding'
+        when lower(survey_name) like '%onboarding%' then '1 - onboarding'
         when survey_name = 'Quarterly NPS' and survey_cohort_month = '3' then '2 - 3 months'
         when survey_name = 'Quarterly NPS' and survey_cohort_month = '6' then '3 - 6 months'
         when survey_name = 'Quarterly NPS' and survey_cohort_month = '9' then '4 - 9 months'
