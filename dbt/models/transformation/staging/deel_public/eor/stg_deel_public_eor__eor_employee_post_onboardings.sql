@@ -1,4 +1,4 @@
--- stg_deel_public_eor__eor_employee_post_onboardings.sql
+-- stg_deel_public_eor__eor_employee_post_onboardings
 
 {{ config(
     materialized = 'view',

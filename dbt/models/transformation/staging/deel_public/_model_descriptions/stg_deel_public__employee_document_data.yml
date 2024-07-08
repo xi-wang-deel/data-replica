@@ -17,6 +17,7 @@ models:
           {{ doc("stg_deel_public__employee_document_data__document_id") }}
         tests:
           - unique
+          - not_null
 
       - name: contract_requirement_id
         description: |

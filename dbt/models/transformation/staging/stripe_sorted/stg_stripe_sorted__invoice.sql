@@ -1,4 +1,4 @@
--- stg_stripe_sorted__invoice.sql
+-- stg_stripe_sorted__invoice
 
 {{
   config(

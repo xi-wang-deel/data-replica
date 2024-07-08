@@ -1,4 +1,4 @@
--- stg_deel_treasury__users.sql
+-- stg_deel_treasury__users
 
 {{
   config(

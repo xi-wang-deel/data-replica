@@ -18,6 +18,9 @@ models:
       - name: review_id
         description: |
           {{ doc("stg_deel_adjustments__reviews__id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: reviewer_profile_id
         description: |

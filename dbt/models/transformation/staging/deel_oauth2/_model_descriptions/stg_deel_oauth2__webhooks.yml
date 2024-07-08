@@ -11,6 +11,8 @@ models:
           {{ doc("deel_oauth2__webhooks__webhook_id") }}
         tests:
           - not_null
+          - unique:
+              where: "valid_to is null"
 
       - name: organization_id
         description: |

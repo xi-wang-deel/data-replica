@@ -1,4 +1,4 @@
--- stg_deel_public__eor_employee_file_submission.sql
+-- stg_deel_public__eor_employee_file_submission
 
 {{
   config(

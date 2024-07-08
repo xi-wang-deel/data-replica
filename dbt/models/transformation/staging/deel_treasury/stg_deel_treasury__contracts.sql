@@ -1,4 +1,4 @@
--- stg_deel_treasury__contracts.sql
+-- stg_deel_treasury__contracts
 
 {{
   config(

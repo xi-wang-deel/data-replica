@@ -1,4 +1,4 @@
--- stg_deel_oauth2__data_clients_compliance.sql
+-- stg_deel_oauth2__data_clients_compliance
 
 {{
   config(
@@ -39,6 +39,3 @@ with final as (
 
 select *
 from final
-
-
-

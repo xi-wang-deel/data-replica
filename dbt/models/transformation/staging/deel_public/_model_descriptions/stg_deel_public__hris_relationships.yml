@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_relationships
+    description:  |
+    columns:
+      - name: hris_relationship_id
+        description: |
+        tests:
+          - unique
+          - not_null

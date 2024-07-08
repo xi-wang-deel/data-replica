@@ -29,6 +29,9 @@ models:
       - name: rule_output_id
         description: |
           {{ doc("stg_deel_engine__rule_outputs__rule_output_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: rule_output_value
         description: |

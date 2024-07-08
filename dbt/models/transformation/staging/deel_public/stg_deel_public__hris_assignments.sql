@@ -1,4 +1,4 @@
--- stg_deel_public__hris_assignments.sql
+-- stg_deel_public__hris_assignments
 
 {{
   config(

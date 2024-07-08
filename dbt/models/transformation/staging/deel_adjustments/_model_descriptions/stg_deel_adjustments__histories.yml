@@ -26,6 +26,9 @@ models:
       - name: adjustment_history_id
         description: |
           {{ doc("stg_deel_adjustments__histories__id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: amount
         description: |

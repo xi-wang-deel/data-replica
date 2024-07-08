@@ -20,6 +20,9 @@ models:
       - name: id
         description: |
           {{ doc("stg_deel_public__auto_publish_settings__id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: legal_entity_id
         description: |

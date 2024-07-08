@@ -13,6 +13,9 @@ models:
       - name: event_uuid
         description: |
           {{ doc("stg_amplitude_events__event_uuid") }}
+        tests:
+          - unique
+          - not_null
 
       - name: amplitude_id
         description: |

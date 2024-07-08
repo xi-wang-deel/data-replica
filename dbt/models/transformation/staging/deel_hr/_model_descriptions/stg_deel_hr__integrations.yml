@@ -16,6 +16,7 @@ models:
         description: '{{ doc("stg_deel_integrations__integrations__integration_id") }}'
         tests:
           - unique
+          - not_null
 
       - name: category
         description: '{{ doc("stg_deel_hr__integrations__category") }}'

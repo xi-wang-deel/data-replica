@@ -1,4 +1,4 @@
--- stg_deel_eor_experience__custom_amendment_items.sql
+-- stg_deel_eor_experience__custom_amendment_items
 
 {{
   config(

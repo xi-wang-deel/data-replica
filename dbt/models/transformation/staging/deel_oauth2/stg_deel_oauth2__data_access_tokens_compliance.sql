@@ -1,4 +1,4 @@
--- stg_deel_oauth2__data_access_tokens_compliance.sql
+-- stg_deel_oauth2__data_access_tokens_compliance
 
 {{
   config(

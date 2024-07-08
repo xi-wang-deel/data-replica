@@ -13,7 +13,7 @@ models:
       - name: hris_assignment_id
         description: |
           {{ doc("stg_deel_public__hris_assignments__hris_assignment_id") }}
-        test:
+        tests:
           - unique
           - not_null
 

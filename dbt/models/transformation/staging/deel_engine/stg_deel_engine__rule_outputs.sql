@@ -1,4 +1,4 @@
--- stg_deel_engine__rule_outputs.sql
+-- stg_deel_engine__rule_outputs
 
 {{ config(
     materialized = 'view',

@@ -1,4 +1,4 @@
--- stg_amplitude__events.sql
+-- stg_amplitude__events
 
 {{ config(
     materialized = 'view',

@@ -1,4 +1,4 @@
--- stg_deel_public__admin_product_reviews.sql
+-- stg_deel_public__admin_product_reviews
 
 {{
   config(

@@ -17,6 +17,7 @@ models:
           {{ doc("deel_treasury__external_accounts__external_financial_account_id") }}
         tests:
           - not_null
+          - unique
 
       - name: external_legal_entity_id
         description: |

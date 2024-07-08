@@ -17,6 +17,7 @@ models:
           {{ doc("deel_treasury__accounts__financial_account_id") }}
         tests:
           - not_null
+          - unique
 
       - name: treasury_legal_entity_id
         description: |

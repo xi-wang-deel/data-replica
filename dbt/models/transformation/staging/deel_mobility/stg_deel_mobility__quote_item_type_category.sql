@@ -1,4 +1,4 @@
--- stg_deel_mobility__quote_item_type_category.sql
+-- stg_deel_mobility__quote_item_type_category
 
 {{ config(
     materialized = 'view',
@@ -10,6 +10,7 @@
 with final as (
     select
         --ids
+        {{ dbt_utils.generate_surrogate_key(['quote_item_type_id', 'quote_category_id']) }} as unique_key,
         quote_item_type_id,
         quote_category_id,
 

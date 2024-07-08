@@ -12,8 +12,8 @@ with final as (
     select
         -- IDs
         equity_organization_agreement_id,
-        hris_profile_id
-
+        hris_profile_id,
+        {{ dbt_utils.generate_surrogate_key(['equity_organization_agreement_id', 'hris_profile_id']) }} as unique_key
     from {{ source('deel_public', 'equity_organization_agreements_hris_profiles') }}
     where
         _fivetran_deleted = false

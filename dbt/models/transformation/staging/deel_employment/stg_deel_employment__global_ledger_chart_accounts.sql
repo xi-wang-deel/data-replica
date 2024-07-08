@@ -1,4 +1,4 @@
--- stg_deel_employment__global_ledger_chart_accounts.sql
+-- stg_deel_employment__global_ledger_chart_accounts
 
 {{
   config(

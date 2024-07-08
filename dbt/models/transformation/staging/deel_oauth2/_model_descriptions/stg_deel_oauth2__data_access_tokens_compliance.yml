@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: stg_deel_oauth2__data_access_tokens_compliance
+
+    columns:
+      - name: access_token_id
+        tests:
+          - unique
+          - not_null

@@ -1,4 +1,4 @@
--- stg_zavvy_companies.sql
+-- stg_zavvy__companies
 
 {{
   config(

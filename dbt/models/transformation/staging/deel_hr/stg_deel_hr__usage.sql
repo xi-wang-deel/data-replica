@@ -1,4 +1,4 @@
--- stg_deel_hr__usage.sql
+-- stg_deel_hr__usage
 
 {{ config(
     materialized = 'view',

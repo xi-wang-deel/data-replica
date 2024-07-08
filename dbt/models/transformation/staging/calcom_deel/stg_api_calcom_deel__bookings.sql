@@ -1,4 +1,4 @@
--- stg_api_calcom_deel_bookings.sql
+-- stg_api_calcom_deel__bookings
 
 {{ config(
     materialized = 'view',

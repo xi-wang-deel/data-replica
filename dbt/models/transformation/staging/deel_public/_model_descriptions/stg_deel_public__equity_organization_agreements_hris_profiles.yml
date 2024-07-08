@@ -21,3 +21,8 @@ models:
       - name: hris_profile_id
         description: |
           {{ doc("stg_deel_public__equity_organization_agreements_hris_profiles__hris_profile_id") }}
+
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

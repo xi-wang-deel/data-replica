@@ -1,4 +1,4 @@
--- stg_deel_public__service_reports.sql
+-- stg_deel_public__service_reports
 
 {{
   config(

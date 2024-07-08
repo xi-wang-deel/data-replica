@@ -19,6 +19,9 @@ models:
       - name: id
         description: |
           {{ doc("stg_deel_public__i9_sections_1__id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: reviewer_id
         description: |

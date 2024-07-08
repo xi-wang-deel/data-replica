@@ -1,4 +1,4 @@
--- stg_deel_adjustments__payroll_event_adjustments.sql
+-- stg_deel_adjustments__payroll_event_adjustments
 
 {{
   config(

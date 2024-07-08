@@ -1,4 +1,4 @@
--- stg_deel_public__employee_document_data.sql
+-- stg_deel_public__employee_document_data
 
 {{
   config(

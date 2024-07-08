@@ -14,3 +14,8 @@ models:
     columns:
       - name: eor_employee_onboarding_flow_id
         description: ""
+
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

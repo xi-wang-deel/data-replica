@@ -17,6 +17,9 @@ models:
       - name: custom_amendment_item_id
         description: |
           {{ doc("stg_deel_eor_experience__custom_amendment_items__custom_amendment_item_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: eor_contract_id
         description: |

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_api_calcom_deel_bookings
+  - name: stg_api_calcom_deel__bookings
     description: |
       Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
 

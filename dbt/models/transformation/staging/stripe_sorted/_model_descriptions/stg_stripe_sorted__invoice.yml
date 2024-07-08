@@ -13,9 +13,9 @@ models:
       - name: invoice_id
         description: |
           {{ doc("stripe_sorted__invoice_invoice_id") }}
-        test:
+        tests:
           - unique
-          - not-null
+          - not_null
 
       - name: customer_id
         description: |
