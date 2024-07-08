@@ -23,6 +23,6 @@ select
 from week_stats
 where
     date = date_trunc(day, current_date) - interval '1 day'
-    and greatest(mar_curr, mar_prev) >= 30000
+    and greatest(mar_curr, mar_prev) >= 0
     and div0(mar_change, mar_prev) >= .25
 order by div0(mar_change, mar_prev) desc
