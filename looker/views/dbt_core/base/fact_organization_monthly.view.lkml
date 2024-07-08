@@ -102,6 +102,14 @@ view: fact_organization_monthly {
     description: "This field is under TESTING - Field to categorize data by different product types within different Business Unit categories within Deel          "
   }
 
+  dimension: account_owner_id {
+    hidden: yes
+    label: "Account Owner ID"
+    type: string
+    sql: ${TABLE}.account_owner_id ;;
+    description: "User ID of the account owner, mapping to Salesforce Users"
+  }
+
   dimension: region {
     type: string
     sql: ${TABLE}.region ;;

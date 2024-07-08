@@ -123,7 +123,7 @@ view: fact_organization_daily {
     label: "Account Owner ID"
     type: string
     sql: ${TABLE}.account_owner_id ;;
-    description: "Returns the account owner assigned to organization. This is sourced from Salesforce and relies on the assignment in a given month, coalescing with the first assigned owner. If both values are NULL, we add a value for no_owner_attributed."
+    description: "User ID of the account owner, mapping to Salesforce Users"
   }
 
   dimension: business_unit {

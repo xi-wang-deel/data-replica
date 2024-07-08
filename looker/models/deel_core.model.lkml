@@ -39,7 +39,7 @@ explore: fact_organization_daily {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_organization.owner_id} = ${dim_salesforce_user.user_id} ;;
+    sql_on: ${fact_organization_daily.account_owner_id} = ${dim_salesforce_user.user_id} ;;
   }
   join: dim_salesforce_user_csm {
     from: dim_salesforce_user
@@ -70,7 +70,7 @@ explore: fact_organization_monthly {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_organization.owner_id} = ${dim_salesforce_user.user_id} ;;
+    sql_on: ${fact_organization_monthly.account_owner_id} = ${dim_salesforce_user.user_id} ;;
   }
   join: dim_salesforce_user_csm {
     from: dim_salesforce_user
