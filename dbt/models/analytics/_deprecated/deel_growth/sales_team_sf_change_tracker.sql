@@ -3,6 +3,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales',
     tags = ['salesforce'],
+    enabled = false,
 ) }}
 
 with day_before_snapshot as (
