@@ -225,7 +225,7 @@ view: paid_marketing_performance {
     group_label: "Parameter"
     description: "Selection of granularity of date from day to quarter"
     type: string
-    allowed_value: {label: "Day" value: "Day"}
+    allowed_value: {label: "Date" value: "Date"}
     allowed_value: {label: "Week" value: "Week"}
     allowed_value: {label: "Month" value: "Month"}
     allowed_value: {label: "Quarter" value: "Quarter"}

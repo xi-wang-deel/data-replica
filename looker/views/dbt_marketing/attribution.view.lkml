@@ -757,7 +757,7 @@ view: attribution {
       group_label: "Parameters"
       description: "Selection of granularity of date from day to quarter"
       type: string
-      allowed_value: {label: "Day" value: "Day"}
+      allowed_value: {label: "Date" value: "Date"}
       allowed_value: {label: "Week" value: "Week"}
       allowed_value: {label: "Month" value: "Month"}
       allowed_value: {label: "Quarter" value: "Quarter"}
@@ -805,7 +805,7 @@ view: attribution {
       description: "Dynamic Prospect creation date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."PROSPECT_CREATED_AT")
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."PROSPECT_CREATED_AT")
         when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."PROSPECT_CREATED_AT")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."PROSPECT_CREATED_AT")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."PROSPECT_CREATED_AT")
@@ -818,7 +818,7 @@ view: attribution {
       description: "Dynamic marketing qualified date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."MARKETING_QUALIFIED_AT")
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."MARKETING_QUALIFIED_AT")
         when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."MARKETING_QUALIFIED_AT")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."MARKETING_QUALIFIED_AT")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."MARKETING_QUALIFIED_AT")
@@ -831,7 +831,7 @@ view: attribution {
       description: "Dynamic sales ready date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."SALES_READY_DATE")
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."SALES_READY_DATE")
         when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."SALES_READY_DATE")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."SALES_READY_DATE")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."SALES_READY_DATE")
@@ -845,7 +845,7 @@ view: attribution {
       description: "Dynamic sales working date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."SALES_WORKING_AT")
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."SALES_WORKING_AT")
         when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."SALES_WORKING_AT")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."SALES_WORKING_AT")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."SALES_WORKING_AT")
@@ -858,7 +858,7 @@ view: attribution {
       description: "Dynamic demo occurred date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."FIRST_DEMO_OCCURRED_DATE")
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."FIRST_DEMO_OCCURRED_DATE")
         when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."FIRST_DEMO_OCCURRED_DATE")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."FIRST_DEMO_OCCURRED_DATE")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."FIRST_DEMO_OCCURRED_DATE")
@@ -871,7 +871,7 @@ view: attribution {
       description: "Dynamic opportunity creation date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."OPPORTUNITY_CREATED_AT")
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."OPPORTUNITY_CREATED_AT")
         when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."OPPORTUNITY_CREATED_AT")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."OPPORTUNITY_CREATED_AT")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."OPPORTUNITY_CREATED_AT")
@@ -885,7 +885,7 @@ view: attribution {
       description: "Dynamic sales qualified opportunity date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."SALES_QUALIFIED_DATE")
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."SALES_QUALIFIED_DATE")
         when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."SALES_QUALIFIED_DATE")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."SALES_QUALIFIED_DATE")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."SALES_QUALIFIED_DATE")
@@ -899,7 +899,7 @@ view: attribution {
       description: "Dynamic opportunity closed date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."OPPORTUNITY_CLOSE_DATE")
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."OPPORTUNITY_CLOSE_DATE")
         when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."OPPORTUNITY_CLOSE_DATE")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."OPPORTUNITY_CLOSE_DATE")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."OPPORTUNITY_CLOSE_DATE")
@@ -912,7 +912,7 @@ view: attribution {
       description: "Dynamic touched date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."TOUCHED_AT")
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."TOUCHED_AT")
         when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."TOUCHED_AT")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."TOUCHED_AT")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."TOUCHED_AT")
@@ -925,7 +925,7 @@ view: attribution {
       description: "Dynamic qualified meeting date. It will be updated with Period Component parameter."
       sql:
       case
-        when {% parameter period_component %} = 'Day' then  date_trunc(day, ${TABLE}."QUALIFIED_MEETING_DATE")
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."QUALIFIED_MEETING_DATE")
         when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."QUALIFIED_MEETING_DATE")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."QUALIFIED_MEETING_DATE")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."QUALIFIED_MEETING_DATE")
