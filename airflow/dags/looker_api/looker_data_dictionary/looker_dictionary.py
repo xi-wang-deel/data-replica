@@ -6,7 +6,7 @@ from looker_api.looker_data_dictionary.utils.looker_data_getter import (
     LookerDataGetter,
     CONFIGS,
     get_dashboards,
-    get_dashboard_elements,
+    # get_dashboard_elements,
 )
 
 default_args = {
@@ -46,13 +46,13 @@ def looker_data_dictionary():
     def load_dashboards():
         return get_dashboards()
 
-    @task
-    def load_dashboard_elements(ids):
-        get_dashboard_elements(ids, batch_size=50, threads=8)
+    # @task
+    # def load_dashboard_elements(ids):
+    #     get_dashboard_elements(ids, batch_size=50, threads=8)
 
     all_other_data = get_data_from_config.expand(config=CONFIGS)
 
-    [run_etl(), all_other_data, load_dashboard_elements(load_dashboards())]
+    [run_etl(), all_other_data, load_dashboards()]
 
 
 looker_data_dictionary()
