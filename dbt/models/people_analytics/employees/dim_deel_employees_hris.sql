@@ -258,6 +258,13 @@ daily_pto_logs as ( -- PTO Logs in 8 week window for each Deel Employee
     group by all
 ),
 
+countries as (
+    select
+        alpha_2 as country_code,
+        name as country_name
+    from {{ ref('int_country') }}
+),
+
 final as (
     select
         he.hris_profile_id,
@@ -287,7 +294,7 @@ final as (
         he.state_province,
         he.city,
         he.country as country_code,
-        null as country,
+        co.country_name as country,
         he.contract_country,
         null as year_end_compensation_increase_pct,
         lhc.currency,
@@ -371,6 +378,8 @@ final as (
             on he.hris_profile_id = drc.manager_hris_profile_id
         left join daily_pto_logs
             on he.work_email = daily_pto_logs.employee_deel_email
+        left join countries as co
+            on he.country = co.country_code
     where he.is_primary = true
 )
 
