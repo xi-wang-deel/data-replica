@@ -406,7 +406,7 @@ view: +fact_jira_issues {
       year
     ]
     #convert_tz: no
-    sql: ${current_release_date};;
+    sql: ${current_release_date}::date;;
     description: "GTM Latest Release Date - JIRA Project Customfield"
   }
 
