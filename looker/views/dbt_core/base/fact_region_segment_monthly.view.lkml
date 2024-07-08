@@ -277,5 +277,81 @@ view: fact_region_segment_monthly {
     description: ""
   }
 
+  measure: saas_revenue_usd_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.saas_revenue_usd_12m ;;
+    description: ""
+  }
+
+  measure: saas_revenue_usd_0m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.saas_revenue_usd_0m ;;
+    description: ""
+  }
+
+  measure: revenue_usd_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.revenue_usd_12m ;;
+    description: ""
+  }
+
+  measure: revenue_usd_0m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.revenue_usd_0m ;;
+    description: ""
+  }
+
+  measure: orgs_churning_end_of_month {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_churning_end_of_month ;;
+    description: ""
+  }
+
+  measure: orgs_active_start_of_month {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_active_start_of_month ;;
+    description: ""
+  }
+
+  measure: orgs_churned_end_of_month_after_active_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_churned_end_of_month_after_active_12m ;;
+    description: ""
+  }
+
+  measure: orgs_active_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_active_12m ;;
+    description: ""
+  }
+
+  measure: orgs_churned_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_churned_12m ;;
+    description: ""
+  }
+
+  measure: orgs_won_back_after_churn_last_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_won_back_after_churn_last_12m ;;
+    description: ""
+  }
+
+  measure: orgs_churned_start_of_month_after_churn_last_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_churned_start_of_month_after_churn_last_12m ;;
+    description: ""
+  }
 
 }

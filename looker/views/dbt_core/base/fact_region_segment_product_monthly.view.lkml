@@ -522,5 +522,81 @@ view: fact_region_segment_product_monthly {
     value_format_name: usd_0
   }
 
+  measure: saas_revenue_usd_12m_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.saas_revenue_usd_12m ;;
+    description: ""
+  }
+
+  measure: saas_revenue_usd_0m_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.saas_revenue_usd_0m ;;
+    description: ""
+  }
+
+  measure: revenue_usd_12m_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.revenue_usd_12m ;;
+    description: ""
+  }
+
+  measure: revenue_usd_0m_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.revenue_usd_0m ;;
+    description: ""
+  }
+
+  measure: products_churning_end_of_month {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churning_end_of_month ;;
+    description: ""
+  }
+
+  measure: products_active_start_of_month {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_active_start_of_month ;;
+    description: ""
+  }
+
+  measure: products_churned_end_of_month_after_active_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churned_end_of_month_after_active_12m ;;
+    description: ""
+  }
+
+  measure: products_active_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_active_12m ;;
+    description: ""
+  }
+
+  measure: products_churned_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churned_12m ;;
+    description: ""
+  }
+
+  measure: products_won_back_after_churn_last_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_won_back_after_churn_last_12m ;;
+    description: ""
+  }
+
+  measure: products_churned_start_of_month_after_churn_last_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churned_start_of_month_after_churn_last_12m ;;
+    description: ""
+  }
 
 }
