@@ -27,13 +27,14 @@ revenues as ( -- get all revenues records -- todo: move the definitions and tran
             when business_unit = 'Contractor' then 'contractor'
             else 'no_business_unit_attributed'
         end as business_unit,
-        coalesce(organization_id::text, 'no_organization_attributed') as organization_id,
+        organization_id::text as organization_id,
         coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, null) as saas_revenue_usd
     from {{ ref('fact_revenues_base') }}
     where
         revenue_date is not null
         and revenue_date <= current_date()
+        and organization_id is not null -- manual revenue streams cannot be reflected correctly in NRR
 ),
 
 revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at org level
@@ -185,9 +186,9 @@ final as (
         saas_revenue_activity_type,
         -- Numerics
         saas_revenue_usd_12m,
-        saas_revenue_usd_0m,
+        iff(saas_revenue_usd_12m is not null, saas_revenue_usd_0m, null) as saas_revenue_usd_0m, -- consider only when there is a window of 12 months
         revenue_usd_12m,
-        revenue_usd_0m,
+        iff(revenue_usd_12m is not null, revenue_usd_0m, null) as revenue_usd_0m, -- consider only when there is a window of 12 months
         count_if(is_product_churning_end_of_month = true) as products_churning_end_of_month,
         count_if(is_product_active_start_of_month = true) as products_active_start_of_month,
         count_if(was_product_active_12m = true and is_product_churned_end_of_month = true) as products_churned_end_of_month_after_active_12m,
