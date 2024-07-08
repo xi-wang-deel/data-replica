@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: deel_benefits
+    database: RAW
+    tables:
+      - name: benefits
+      - name: benefit_dependents
+      - name: benefit_providers
+      - name: benefit_provider_plans
+      - name: benefit_provider_plan_contribution_rules
+      - name: contract_benefits
+      - name: contract_benefit_dependents
+      - name: contract_benefit_offerings
+      - name: open_enrollments
+      - name: qualifying_life_events

@@ -65,7 +65,7 @@ with final as (
         coverage_start_date as coverage_start_at,
         billing_ended_at
     -- Semi-structured data
-    from {{ source('deel_public', 'ba_contract_benefits') }}
+    from {{ source('deel_benefits', 'contract_benefits') }}
     where _fivetran_deleted = false
 )
 

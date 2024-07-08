@@ -11,8 +11,8 @@
 }}
 
 select
-    {{ dbt_utils.star(source('deel_public', 'ba_contract_benefits')) }}
+    {{ dbt_utils.star(source('deel_benefits', 'contract_benefits')) }}
 from
-    {{ source('deel_public', 'ba_contract_benefits') }}
+    {{ source('deel_benefits', 'contract_benefits') }}
 
 {% endsnapshot %}

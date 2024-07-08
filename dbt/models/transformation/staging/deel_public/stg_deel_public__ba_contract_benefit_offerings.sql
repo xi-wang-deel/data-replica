@@ -22,8 +22,8 @@ with final as (
         -- Dates
         -- Timestamps
         -- Semi-structured data
-    from 
-        {{ source('deel_public', 'ba_contract_benefit_offerings') }}
+    from
+        {{ source('deel_benefits', 'contract_benefit_offerings') }}
     where _fivetran_deleted = false
 
 )
