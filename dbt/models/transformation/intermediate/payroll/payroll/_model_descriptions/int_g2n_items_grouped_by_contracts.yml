@@ -15,6 +15,7 @@ models:
           {{ doc("int_g2n_items_grouped_by_contracts__unique_key") }}
         tests:
           - not_null
+          - unique
 
       - name: contract_id
         description: |
