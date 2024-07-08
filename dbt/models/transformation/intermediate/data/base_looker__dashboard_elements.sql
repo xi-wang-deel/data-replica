@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'data_team',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 with api_elements as (

@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'admin',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
 ) }}
 
 with explore_owner as (

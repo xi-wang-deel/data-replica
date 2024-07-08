@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'view',
     schema = 'looker_deel',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 with final as (
