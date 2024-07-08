@@ -67,7 +67,7 @@
   owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 10 * * 1'
-  channel: U03800LM7QD
+  channel: C06FPFFQKS9
   message: |
     dbt runtime increases to review! cc: <@U03SVHG674M>, <@U03800LM7QD> 
       - Only considering increases over 25%, with a minimum runtime of 3 mins
@@ -77,7 +77,7 @@
   owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 8 * * *'
-  channel: U03800LM7QD
+  channel: C06FPFFQKS9
   message: |
     <!subteam^S0585MZ2VU2|data-team-engineering> See below for changes in daily volume of Fivetran MAR over 25%.
       - Only consider tables that have a minimum of 10M MAR
@@ -324,7 +324,7 @@
   owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 11 * * *'
-  channel: U03800LM7QD
+  channel: C06FPFFQKS9
   message: |
     Core Revenue QC Check cc: <@U03SVHG674M>, <@U03800LM7QD>
   query_path: alert_queries/data_platform/core_revenue_qc_comparison.sql
