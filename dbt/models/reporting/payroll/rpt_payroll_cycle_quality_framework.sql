@@ -295,6 +295,15 @@ payout_packages as (
     group by pr.payroll_event_id
 ),
 
+fact_pp as (
+    select
+        payroll_event_id,
+        count(distinct case when date_trunc(day, created_at) <= due_date then payout_package_id end) as count_payout_packages_generated_ontime,
+        count(distinct payout_package_id) as count_total_payout_packages
+
+    from {{ ref('fact_payout_packages') }}
+    group by payroll_event_id
+),
 
 liabilities as (
     select
@@ -334,6 +343,8 @@ quality as (
         cpp.count_late_payroll_packages,
         cpp.count_rejected_payslips_by_prm,
         cpp.count_corrected_payroll_packages,
+        coalesce(fpp.count_total_payout_packages, 0) as count_total_payout_packages,
+        coalesce(fpp.count_payout_packages_generated_ontime, 0) as count_payout_packages_generated_ontime,
 
         -- Adjustment Metrics
         coalesce(adj.count_payslips_with_items_adjusted_after_publishing_date, 0) as count_payslips_with_items_adjusted_after_publishing_date,
@@ -401,6 +412,8 @@ quality as (
             on
                 pc.payroll_event_id = l.payroll_event_id
                 and l.rn = 1
+        left join fact_pp as fpp
+            on pc.payroll_event_id = fpp.payroll_event_id
 
 ),
 
@@ -647,6 +660,8 @@ quality_join as (
         rpt.count_late_payroll_packages,
         rpt.count_rejected_payslips_by_prm,
         rpt.count_corrected_payroll_packages,
+        rpt.count_total_payout_packages,
+        rpt.count_payout_packages_generated_ontime,
         rpt.was_rejected,
         rpt.was_rejected_by_client,
         rpt.count_rejection,

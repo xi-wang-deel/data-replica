@@ -62,6 +62,15 @@ payout_packages as (
     where pr.purpose_code = 'SALARY'
 ),
 
+fact_pp as (
+    select
+        payroll_event_id,
+        count(distinct case when date_trunc(day, created_at) <= due_date then payout_package_id end) as count_payout_packages_generated_ontime,
+        count(distinct payout_package_id) as count_total_payout_packages
+
+    from {{ ref('fact_payout_packages') }}
+    group by 1
+),
 
 qa_flags as (
     select
@@ -181,6 +190,8 @@ payroll_cycles as (
         cpp.count_corrected_payroll_packages,
         cpp.count_payslip_packages,
         cpp.count_corrected_payslip_packages,
+        coalesce(fpp.count_total_payout_packages, 0) as count_total_payout_packages,
+        coalesce(fpp.count_payout_packages_generated_ontime, 0) as count_payout_packages_generated_ontime,
         -- cn.count_credit_notes,
         datediff(day, e.created_at, pc.cycle_start_date) as entity_tenure_days,
         row_number() over (partition by pc.payroll_legal_entity_id order by pc.cycle_start_date asc) as cycle_order,
@@ -210,6 +221,8 @@ payroll_cycles as (
             on pc.payroll_event_id = pm.payroll_event_id
         left join corrected_payslip_packages as cpp
             on pc.payroll_event_id = cpp.payroll_event_external_id
+        left join fact_pp as fpp
+            on pc.payroll_event_id = fpp.payroll_event_id
         -- left join agg_credit_note as cn
         -- on pc.payroll_event_id = cn.payroll_event_id
         left join {{ ref('dim_legal_entity') }} as e
