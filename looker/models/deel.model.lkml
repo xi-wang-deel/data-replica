@@ -214,11 +214,6 @@ explore: fact_contracts {
     relationship: many_to_one
     sql_on: ${client_profile.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
-  join: client_activity {
-    from: client_activity
-    relationship: many_to_one
-    sql_on: ${client_activity.client_id} = ${client.profile_id} ;;
-  }
   join: contract_hourly_report {
     from: fact_hourly_report
     type: left_outer
