@@ -327,6 +327,11 @@ view: fact_ba_benefits {
     sql: concat(split_part(${end_at_date}, '-', 3), '-', split_part(${end_at_date}, '-', 2), '-', split_part(${end_at_date}, '-', 1));;
     description: "End date of benefit in the form dd-mm-yyyy"
   }
+  dimension: is_active_offering {
+    type:  yesno
+    sql: iff(${end_at_date} is null or ${end_at_date} >= current_date(), true, false) ;;
+    description: "Flag (Y/N) that indicates if an employee has active offering (contract is not temrinated or will terminate in the future)."
+  }
   measure: benefit_count {
     type: count
     drill_fields: [client_selected_plan_name, client_selected_provider_name, employee_selected_plan_name, employee_selected_provider_name]
