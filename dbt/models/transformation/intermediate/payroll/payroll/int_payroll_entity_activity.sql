@@ -1,4 +1,4 @@
--- int_payroll_entity_activity.sql
+-- int_payroll_entity_activity
 
 {{ config(
     materialized = 'table',

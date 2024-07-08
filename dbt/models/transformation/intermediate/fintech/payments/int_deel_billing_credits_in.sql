@@ -1,4 +1,4 @@
--- int_deel_billing_credits_in.sql
+-- int_deel_billing_credits_in
 -- Payments in data model to capture logic involving billing credits given to Deel's clients
 -- The current source for Deel billing credit data is from profile_events
 

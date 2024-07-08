@@ -1,4 +1,4 @@
--- int_looker_content_validation.sql
+-- int_looker_content_validation
 
 {{ config(
     materialized = 'table',

@@ -6,6 +6,7 @@ models:
       Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
       
       This table stores which Looker views are joined to each Model from the Looker API endpoint: LookmlModelExploreField (https://developers.looker.com/api/explorer/4.0/types/LookmlModel/LookmlModelExploreJoins?sdk=py&s=explorejoins)
+
     columns:
       - name: pk
         description: |
@@ -14,7 +15,6 @@ models:
           - not_null
           - unique
 
-    columns:
       - name: error_id
         description: |
           {{ doc("int_looker_content_validation__error_id") }}
@@ -78,4 +78,3 @@ models:
       - name: content_validatation_inserted_at
         description: |
           {{ doc("stg_looker_deel__content_validation__inserted_at") }}
-

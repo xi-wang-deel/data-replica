@@ -13,6 +13,9 @@ models:
       - name: termination_id
         description: |
           {{ doc("deel_public_hris_termination_details__id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: profile_id
         description: |

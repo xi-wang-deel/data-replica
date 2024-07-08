@@ -4,11 +4,11 @@ models:
 
   - name: int_entity_onboarding_steps
     description:  |
-        Data Owner: First Last, Platform & HR
+        Data Owner: Orest Tokovenko, Platform & HR
         Slack Channel ID: C05B5SLE8CX
         Dev Owner: None
         
-        Table description 
+        TBD 
 
     columns:
       - name: entity_id
@@ -18,6 +18,9 @@ models:
       - name: onboarding_step_id
         description: |
           {{ doc("int_entity_onboarding_steps__onboarding_step_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: organization_id
         description: |

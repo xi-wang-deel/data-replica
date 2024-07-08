@@ -1,4 +1,4 @@
--- base_team.sql
+-- base_team
 
 {{ config(
     materialized = 'table',
@@ -6,9 +6,6 @@
     tags = ['hourly'],
     unique_key = 'team_id',
 ) }}
-
--- Description:
--- Base table for pulling fields from the team snapshot.
 
 with pivoted_saasfees as ( -- this could be moved to the analytics team table, or a separate base table
     select

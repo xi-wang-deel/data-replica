@@ -1,3 +1,5 @@
+-- int_entity_onboarding_steps.sql
+
 {{
   config(
     materialized = 'table',

@@ -1,4 +1,4 @@
--- int_churn_and_retention.sql
+-- int_churn_and_retention
 
 {{
   config(

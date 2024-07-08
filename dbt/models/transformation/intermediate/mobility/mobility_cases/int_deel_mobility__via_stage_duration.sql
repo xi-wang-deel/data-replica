@@ -1,4 +1,4 @@
--- int_deel_mobility__via_stage_duration.sql
+-- int_deel_mobility__via_stage_duration
 
 {{
   config(

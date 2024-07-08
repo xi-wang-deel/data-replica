@@ -1,4 +1,4 @@
--- int_ops_workbench_custom_fields.sql
+-- int_ops_workbench_custom_fields
 
 {{ config(
     materialized = 'table',
@@ -10,6 +10,7 @@
 with final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['config.custom_field_configuration_id', 'field_value.task_id']) }} as unique_key,
         config.custom_field_configuration_id,
         config.task_configuration_id,
         field_value.task_id,

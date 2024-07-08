@@ -35,6 +35,7 @@ models:
           {{ doc("int_deel_mobility__quote_stage_duration__unique_key") }}
         tests:
           - not_null
+          - unique
 
       - name: next_status_updated_at
         description: |

@@ -1,4 +1,4 @@
--- int_salesforce_legalpad_case_stage_duration.sql
+-- int_salesforce_legalpad_case_stage_duration
 
 {{
   config(
