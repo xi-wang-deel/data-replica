@@ -49,13 +49,9 @@ def main():
 
     @task
     def delete_branches(branches):
-        # TODO delete this if condition after the date below.
-        if datetime.now() >= datetime(2024, 7, 9):
-            repo = data_repo_auth()
-            for branch in branches:
-                delete_branch(repo=repo, branch_name=branch["branch_name"])
-        else:
-            log.info("deletion not started")
+        repo = data_repo_auth()
+        for branch in branches:
+            delete_branch(repo=repo, branch_name=branch["branch_name"])
 
     @task
     def end_task():

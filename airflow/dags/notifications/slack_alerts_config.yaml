@@ -368,7 +368,7 @@
     Note that some errors might be due to ongoing developments on your branches and can be disregarded. However, all other errors must be addressed promptly.
 
   query_path: alert_queries/looker_content_validation_errors.sql
-  slack_users_column: slack_user_column
+  slack_users_column: slack_users_column
 
 - name: looker_new_explore_created
   owner: Javier Gamboa
