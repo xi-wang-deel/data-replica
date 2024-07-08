@@ -172,7 +172,7 @@ base_payin as (
         shield_invoice_paid_at
     from {{ ref('fintech__margin_payin') }}
     where
-        status = 'paid'
+        status in ('paid', 'processing')
     qualify
         row_number() over (partition by invoice_id order by paid_at desc) = 1
 ),
@@ -249,7 +249,7 @@ not_paid_invoices as (
                 and tr.revenue_category = 'Fintech invoice'
                 and tr.revenue_stream != 'late_payment_fee'
     where
-        fi.status not in ('paid')
+        fi.status not in ('paid', 'processing')
         and fi.is_parent_invoice = true
     group by all
 ),

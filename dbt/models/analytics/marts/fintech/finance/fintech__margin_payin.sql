@@ -477,6 +477,7 @@ final as (
         iff(t.currency_code = i.payment_currency, true, false) as is_currency_consistent,
         iff(i.is_parent_invoice = true, coalesce(abs(i.sum_child_invoice_amount_usd - i.amount_usd) < 1, false), true)
             as is_parent_child_amount_consistent,
+        row_number() over (partition by i.invoice_id order by i.paid_at desc) = 1 as unique_invoice_filter, -- filter unique invoice_ids. Duplications may happen due process issues (less than 1% of invoices)
         -- Timestamps
         i.issued_at,
         i.paid_at,
@@ -604,6 +605,7 @@ select
     is_paired_tms_transaction,
     is_currency_consistent,
     is_parent_child_amount_consistent,
+    unique_invoice_filter,
     -- Timestamps
     issued_at,
     paid_at,
