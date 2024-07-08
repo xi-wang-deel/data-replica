@@ -165,8 +165,8 @@ view: fact_region_segment_product_monthly {
     group_label: "Contracts"
     label: "# New Contracts"
     type: sum
-    sql: ${TABLE}."CONTRACTS_NEW_MONTHLY" ;;
-    description: "Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+    sql: ${TABLE}."CONTRACTS_NEW" ;;
+    description: "Distinct count of new contracts (activated) for an organization in a given time period."
   }
 
   measure: contracts_generating_revenue {

@@ -16,12 +16,12 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, count_contracts_active_monthly]
   }
 
-  measure: count_contracts_new_monthly {
+  measure: count_contracts_new {
     group_label: "Contract Measures"
-    description: "Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+    description: "Distinct count of new contracts (activated) for an organization in a given time period."
     type: sum
-    sql: ${TABLE}.contracts_new_monthly ;;
-    drill_fields: [detail*, count_contracts_new_monthly]
+    sql: ${TABLE}.contracts_new ;;
+    drill_fields: [detail*, count_contracts_new]
   }
 
   measure: count_contracts_ended {

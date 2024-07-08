@@ -263,12 +263,12 @@ view: fact_organization_monthly {
     description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
   }
 
-  dimension: contracts_new_monthly {
+  dimension: contracts_new {
     hidden: yes
     group_label: "Contract Dimensions"
     type: number
-    sql: ${TABLE}.contracts_new_monthly ;;
-    description: "Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+    sql: ${TABLE}.contracts_new ;;
+    description: "Distinct count of new contracts (activated) for an organization in a given time period."
   }
 
   dimension: contracts_ended {

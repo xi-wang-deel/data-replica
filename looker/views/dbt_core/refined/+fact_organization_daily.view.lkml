@@ -64,21 +64,12 @@ view: +fact_organization_daily {
     drill_fields: [detail*, count_contracts_active_eom]
   }
 
-  measure: count_contracts_new_daily {
+  measure: count_contracts_new {
     group_label: "Contract Measures"
-    description: "Distinct count of new contracts for an organization in a given day. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+    description: "Count of new contracts (activated) for an organization in a given time period."
     type: sum
-    sql: ${TABLE}.contracts_new_daily ;;
-    drill_fields: [detail*, count_contracts_new_daily]
-  }
-
-  measure: count_contracts_new_eom {
-    group_label: "Contract Measures"
-    description: "Distinct count of new contracts for an organization on the last day of a given month. New is defined as a contract within the same calendar month as activation."
-    type: sum
-    filters: [is_month_last_day_or_now_enahnced: "yes"]
-    sql: ${TABLE}.contracts_new_daily ;;
-    drill_fields: [detail*, count_contracts_new_eom]
+    sql: ${TABLE}.contracts_new ;;
+    drill_fields: [detail*, count_contracts_new]
   }
 
   measure: count_contracts_ended {
