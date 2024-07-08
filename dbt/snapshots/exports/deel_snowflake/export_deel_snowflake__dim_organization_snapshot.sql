@@ -3,7 +3,7 @@
 
 {{
   config(
-    tags = ['hourly'],
+    tags = ['daily'],
     target_schema = 'export_deel_snowflake',
     unique_key = 'organization_id',
     strategy = 'check',
