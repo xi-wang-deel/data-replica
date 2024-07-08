@@ -88,7 +88,7 @@ org_active_contracts_daily as ( -- aggregate and define KPIs for organization ac
         business_unit,
         primary_product_code,
         count(distinct iff(is_active = true, contract_id, null)) as contracts_active_daily,
-        count(distinct iff(is_active = true and is_new = true, contract_id, null)) as contracts_new_daily,
+        count(distinct iff(is_new = true, contract_id, null)) as contracts_new,
         count(distinct iff(is_last_day_of_work = true, contract_id, null)) as contracts_ended,
         count(distinct iff(is_terminated = true, contract_id, null)) as terminations_executed,
         count(distinct iff(is_termination_addressable = true, contract_id, null)) as terminations_addressable_executed
@@ -119,7 +119,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.business_unit,
         acods.primary_product_code,
         oacd.contracts_active_daily,
-        oacd.contracts_new_daily,
+        oacd.contracts_new,
         oacd.contracts_ended,
         oacad.contract_addons_active_daily,
         oacd.terminations_executed,

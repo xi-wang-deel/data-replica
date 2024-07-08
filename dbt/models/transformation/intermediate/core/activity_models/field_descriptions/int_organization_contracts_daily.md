@@ -17,8 +17,8 @@ Deel organization identifier sourced from the contract object
 Distinct count of contracts active for an organization in a given day. This is captured across all contract types and based on a contracts activation and deactivation dates.
 {% enddocs %}
 
-{% docs int_organization_contracts_daily__contracts_new_daily %}
-Distinct count of new contracts for an organization in a given day. This is across all contract types. New is defined as a contract within the same calendar month as activation.
+{% docs int_organization_contracts_daily__contracts_new %}
+Distinct count of new contracts (activated) for an organization in a given time period.
 {% enddocs %}
 
 {% docs int_organization_contracts_daily__contracts_ended %}

@@ -126,7 +126,7 @@ final as ( -- join all activity tables to the data spine
 
         -- contracts
         caod.contracts_active_daily,
-        caod.contracts_new_daily,
+        caod.contracts_new,
         caod.contracts_ended,
 
         -- terminations

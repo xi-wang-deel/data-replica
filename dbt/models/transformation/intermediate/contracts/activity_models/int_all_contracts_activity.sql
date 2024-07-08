@@ -109,7 +109,7 @@ final as (
             d.date between date(c.activated_at)
             and coalesce(date(c.deactivated_at), current_date()), true, false
         ) as is_active,
-        date_trunc('month', d.date) = date_trunc('month', c.activated_at) as is_new,
+        d.date = c.activated_at::date as is_new,
         d.date = c.start_date as is_first_day_of_work,
         d.date = c.end_date as is_last_day_of_work,
         d.date = c.termination_end_date as is_terminated,

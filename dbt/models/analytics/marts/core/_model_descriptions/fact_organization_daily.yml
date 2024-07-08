@@ -84,9 +84,9 @@ models:
         description: |
           {{ doc("int_organization_contracts_daily__contracts_active_daily") }}
 
-      - name: contracts_new_daily
+      - name: contracts_new
         description: |
-          {{ doc("int_organization_contracts_daily__contracts_new_daily") }}          
+          {{ doc("int_organization_contracts_daily__contracts_new") }}          
 
       - name: contracts_ended
         description: |

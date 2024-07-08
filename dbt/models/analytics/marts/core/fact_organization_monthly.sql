@@ -123,7 +123,7 @@ final as ( -- join all aggregations together and use date spine to represent all
 
         -- contracts
         ocm.contracts_active_monthly,
-        ocm.contracts_new_monthly,
+        ocm.contracts_new,
         ocm.contracts_ended,
 
         -- terminations

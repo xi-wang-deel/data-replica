@@ -12,10 +12,6 @@ Month that the organization's contract activity occurred
 Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates.
 {% enddocs %}
 
-{% docs int_organization_contracts_monthly__contracts_new_monthly %}
-Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation.
-{% enddocs %}
-
 {% docs int_organization_contracts_monthly__contracts_payable_monthly %}
 Total number of contracts with paid/issued invoices in a given month paid by the organization
 {% enddocs %}

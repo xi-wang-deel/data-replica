@@ -37,9 +37,9 @@ models:
         description: |
           {{ doc("int_organization_contracts_monthly__contracts_active_monthly") }}
 
-      - name: contracts_new_monthly
+      - name: contracts_new
         description: |
-          {{ doc("int_organization_contracts_monthly__contracts_new_monthly") }}
+          {{ doc("int_organization_contracts_daily__contracts_new") }}
 
       - name: contracts_ended
         description: |

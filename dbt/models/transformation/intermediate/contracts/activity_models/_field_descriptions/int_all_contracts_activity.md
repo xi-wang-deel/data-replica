@@ -46,7 +46,7 @@ Boolean flag to identify if a contract is active on a given date. Note that we c
 {% enddocs %}
 
 {% docs int_all_contracts_activity__is_new %}
-Boolean flag to identify if a contract is new. We count contracts as new during the first calendar month of activation. For example, if a contract is activated on the 15th, they will be considered new until the end of the month.
+Boolean flag to identify if a contract is new. We count contracts as new on the day of activation.
 {% enddocs %}
 
 {% docs int_all_contracts_activity__is_terminated %}
@@ -72,4 +72,3 @@ Returns true if it has been more than 4 months since last invoice submission for
 {% docs int_all_contracts_activity__count_total_invoices_paid_at_per_worker %}
 Total number of invoices paid per worker
 {% enddocs %}
-
