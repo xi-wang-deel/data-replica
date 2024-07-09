@@ -621,3 +621,7 @@ Boolean indicating if job title/description was edited by an internal Deel emplo
 {% docs dim_eor_contracts__invitation_sent_at %}
 Timestamp when email invitation was sent to employee
 {% enddocs %}
+
+{% docs dim_eor_contracts__is_from_draft_quote %}
+Flag indicating whether the contract was created from a pre-existing draft quote
+{% enddocs %}

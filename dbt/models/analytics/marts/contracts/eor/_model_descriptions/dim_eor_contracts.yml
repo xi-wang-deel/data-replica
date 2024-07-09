@@ -3161,3 +3161,7 @@ models:
       - name: seniority_date
         description: |
           {{ doc("stg_deel_public__eor_contracts__seniority_date") }}
+
+      - name: is_from_draft_quote
+        description: |
+          {{ doc("dim_eor_contracts__is_from_draft_quote") }}

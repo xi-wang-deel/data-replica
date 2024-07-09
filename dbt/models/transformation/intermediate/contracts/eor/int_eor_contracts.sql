@@ -797,7 +797,10 @@ final as (
 
         -- Boolean: Is the EOR Contract probably a fake/test quote?
         coalesce(not is_fully_countersigned and (fake.is_probable_fake_contract or fake.is_manually_reviewed_fake_contract), false)
-            as is_probable_fake_quote
+            as is_probable_fake_quote,
+
+        -- Boolean: Is EOR Contract from a Draft Quote?
+        dq.contract_id is not null as is_quote_from_draft
 
     from
         -- Primary Joins
@@ -894,6 +897,8 @@ final as (
             on es.eor_sow_id = ma.eor_sow_id
         left join {{ ref('int_fake_contract_flags') }} as fake
             on ec.contract_id = fake.contract_id
+        left join {{ ref('stg_deel_public__draft_quotes') }} as dq
+            on ec.contract_id = dq.contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
 )
@@ -1086,6 +1091,7 @@ select
     is_early_invoice_in_contract_currency,
     is_job_scope_and_title_from_template,
     is_probable_fake_quote,
+    is_quote_from_draft,
 
     -- Dates
     contract_effective_date,

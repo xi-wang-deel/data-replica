@@ -33,6 +33,7 @@ sources:
       - name: depositaccruals
       - name: document_signatures
       - name: draft_contracts
+      - name: draft_quotes
       - name: eorcontracts
       - name: eors
       - name: eorsow
