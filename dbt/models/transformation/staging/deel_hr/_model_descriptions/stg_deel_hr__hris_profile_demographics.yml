@@ -9,7 +9,7 @@ models:
 
       DEV Owner: Deel HR
 
-      Model description: This table returns HRIS Profile Demographics. One row per HRIS demographic field.
+      Model description: This table returns HRIS Profile Demographics, one row per HRIS demographic field creation.
 
     columns:
       - name: hris_profile_demographic_id
