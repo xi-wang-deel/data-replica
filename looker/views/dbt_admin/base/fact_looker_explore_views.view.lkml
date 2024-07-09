@@ -48,36 +48,21 @@ view: fact_looker_explore_views {
   dimension: view_name {
     type: string
     sql: ${TABLE}.view_name ;;
-    html:
-    {% assign clean_value = value | split: "?line=" | first %}
-    {% assign clean_url = dim_looker_view_fields.lookml_link._value | split: "?line=" | first %}
-    <a href="https://deel.cloud.looker.com{{ clean_url }}" target="_blank">
-    <img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height="16" width="16"> {{ clean_value }}
-    </a> ;;
+    html: <a href="https://deel.cloud.looker.com{{ field_view_lookml_link._value  }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Specifies the new view name assigned to the table in the join."
   }
 
   dimension: view_original_name {
     type: string
     sql: ${TABLE}.view_original_name ;;
-    html:
-    {% assign clean_value = value | split: "?line=" | first %}
-    {% assign clean_url = dim_looker_view_fields.lookml_link._value | split: "?line=" | first %}
-    <a href="https://deel.cloud.looker.com{{ clean_url }}" target="_blank">
-    <img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height="16" width="16"> {{ clean_value }}
-    </a> ;;
+    html: <a href="https://deel.cloud.looker.com{{ field_view_lookml_link._value  }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Specifies the original view from which the field is derived."
   }
 
   dimension: view_label {
     type: string
     sql: ${TABLE}.view_label ;;
-    html:
-    {% assign clean_value = value | split: "?line=" | first %}
-    {% assign clean_url = dim_looker_view_fields.lookml_link._value | split: "?line=" | first %}
-    <a href="https://deel.cloud.looker.com{{ clean_url }}" target="_blank">
-    <img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height="16" width="16"> {{ clean_value }}
-    </a> ;;
+    html: <a href="https://deel.cloud.looker.com{{ field_view_lookml_link._value  }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Represents the label or display name of the view to which the Looker field belongs. View labels provide a human-readable identifier for views within Looker."
   }
 
@@ -109,6 +94,20 @@ view: fact_looker_explore_views {
     type: string
     sql: ${TABLE}.filtered_fields ;;
     description: "Fields of the joined view to pull into this explore."
+  }
+
+  dimension: field_view_lookml_directory {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.field_view_lookml_directory ;;
+    description: " View Directory in the Looker project."
+  }
+
+  dimension: field_view_lookml_link {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.field_view_lookml_link ;;
+    description: "View Lookml Link in the Looker project"
   }
 
 #}

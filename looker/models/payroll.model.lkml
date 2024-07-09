@@ -15,11 +15,12 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
-include: "../views/dbt_zendesk/base/agent_handling_time.view.lkml"
-include: "../views/dbt_zendesk/refined/+agent_handling_time.view.lkml"
 include: "../views/dbt_product/base/*.view.lkml"
 include: "../views/dbt_jira/base/fact_jira_issues.view.lkml"
-include: "../views/dbt_zendesk/base/*"
+include: "../views/dbt_zendesk/base/tickets.view.lkml"
+include: "../views/dbt_zendesk/base/zendesk_support_deel__events_history.view.lkml"
+include: "../views/dbt_zendesk/refined/+zendesk_support_deel__events_history.view.lkml"
+
 
 
 
@@ -56,12 +57,13 @@ explore: payroll_support_messages {
     sql_on: ${payroll_support_messages.affected_employee_contract_id} = ${fact_contracts.contract_id} ;;
   }
 
-  join: agent_handling_time {
+  join: zendesk_support_deel__events_history {
     view_label: "Ticket Handling Time"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${payroll_support_messages.zendesk_ticket_id} = ${agent_handling_time.ticket_id} ;;
-    fields: [agent_handling_time.avg_hs_to_response, agent_handling_time.median_hs_to_response]
+    sql_on: ${payroll_support_messages.zendesk_ticket_id} = ${zendesk_support_deel__events_history.ticket_id}
+            and ${zendesk_support_deel__events_history.event_category} = 'handling';;
+    fields: [zendesk_support_deel__events_history.avg_hs_to_response, zendesk_support_deel__events_history.median_hs_to_response]
 
   }
 

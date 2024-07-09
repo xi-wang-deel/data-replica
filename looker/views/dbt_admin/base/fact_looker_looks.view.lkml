@@ -24,6 +24,7 @@ view: fact_looker_looks {
 #{
 
   dimension: look_id {
+    primary_key: yes
     type: number
     sql: ${TABLE}.look_id ;;
     description: "The ID of the Look associated with the dashboard element."
