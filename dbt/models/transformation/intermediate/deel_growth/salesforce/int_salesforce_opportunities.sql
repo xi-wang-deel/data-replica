@@ -22,6 +22,15 @@ quotes as (
     select * from {{ ref('stg_salesforce_deel__quotes') }}
 ),
 
+opportunity_owner as (
+    select
+        user_id,
+        region,
+        sub_region,
+        segment
+    from {{ ref('stg_salesforce_deel__users') }}
+),
+
 opportunity_line_items as ( -- Get line item info. Note - if an opportunity has at least one cross sell product, it will
     -- count as cross-sell
     select
@@ -119,6 +128,9 @@ final as (
         opportunities.opportunity_type,
         opportunities.stage_name,
         opportunities.stage_name_ordered,
+        opportunity_owner.region as opportunity_owner_region,
+        opportunity_owner.sub_region as opportunity_owner_sub_region,
+        opportunity_owner.segment as opportunity_owner_segment,
         opportunities.lost_reason,
         opportunities.lost_sub_reason,
         opportunities.loss_detail,
@@ -200,6 +212,8 @@ final as (
         opportunities.opportunity_created_at
 
     from opportunities
+        left join opportunity_owner
+            on opportunities.opportunity_owner_id = opportunity_owner.user_id
         left join opportunity_contact_roles
             on opportunities.opportunity_id = opportunity_contact_roles.opportunity_id
         left join opportunity_line_items

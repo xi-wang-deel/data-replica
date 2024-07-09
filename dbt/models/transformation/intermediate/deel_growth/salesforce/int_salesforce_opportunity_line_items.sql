@@ -26,6 +26,15 @@ opportunities as (
     select * from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
+opportunity_owner as (
+    select
+        user_id,
+        region,
+        sub_region,
+        segment
+    from {{ ref('stg_salesforce_deel__users') }}
+),
+
 account_opportunities as (
     select
         opportunities.opportunity_id,
@@ -72,6 +81,11 @@ final as (
         lifecycle_opportunity_types.account_id,
 
         -- Strings
+        opportunity_owner.region as opportunity_owner_region,
+        opportunity_owner.sub_region as opportunity_owner_sub_region,
+        opportunity_owner.segment as opportunity_owner_segment,
+        opportunities.qualifying_source_category,
+        opportunities.qualifying_horseman,
         line_items.product_code,
         line_items.line_item_name,
         product_codes.product_name,
@@ -106,6 +120,7 @@ final as (
         line_items.first_invoice_date,
         line_items.order_form_start_date,
         line_items.order_form_end_date,
+        opportunities.qualified_meeting_date,
 
         -- Timestamps
         line_items.line_item_created_at,
@@ -121,6 +136,10 @@ final as (
                 and business_units.primary_product_code = lifecycle_opportunity_types.primary_product_code
         left join product_codes
             on line_items.product_code = product_codes.product_code
+        left join opportunities
+            on line_items.opportunity_id = opportunities.opportunity_id
+        left join opportunity_owner
+            on opportunities.opportunity_owner_id = opportunity_owner.user_id
 )
 
 select * from final

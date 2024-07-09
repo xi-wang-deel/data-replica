@@ -47,6 +47,18 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
 
+      - name: opportunity_owner_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__region") }}
+
+      - name: opportunity_owner_sub_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_region") }}
+
+      - name: opportunity_owner_segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment") }}
+
       - name: stage_name
         description: |
           {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
