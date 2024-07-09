@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel_hr__hris_profile_demographics
+    description: |
+      Data Owner: Guillermo Garcia, Deel HR
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel HR
+
+      Model description: This table returns HRIS Profile Demographics, one row per HRIS demographic field creation.
+
+    columns:
+      - name: hris_profile_demographic_id
+        description: '{{ doc("stg_deel_hr__hris_profile_demographic_id") }}'
+        tests:
+          - unique
+          - not_null
+
+      - name: hris_profile_id
+        description: '{{ doc("stg_deel_hr__hris_profile_id") }}'
+
+      - name: demographic_option_id
+        description: '{{ doc("stg_deel_hr__demographic_option_id") }}'
+
+      - name: other_value
+        description: '{{ doc("stg_deel_hr__other_value") }}'
