@@ -83,6 +83,10 @@ models:
         description: |
           {{ doc("int_reconciliation_invoices__is_currency_consistent") }}
 
+      - name: transaction_created_at
+        description: |
+          {{ doc("int_reconciliation_invoices__transaction_created_at") }}          
+
       - name: reconciled_at
         description: |
           {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}

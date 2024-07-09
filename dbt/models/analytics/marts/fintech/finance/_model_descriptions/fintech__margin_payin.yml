@@ -301,6 +301,10 @@ models:
         description: |
           {{ doc("fintech_margin_payin__shield_invoice_paid_at") }}                    
 
+      - name: transaction_created_at
+        description: |
+          {{ doc("int_reconciliation_invoices__transaction_created_at") }}
+
       - name: reconciled_at
         description: |
           {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}

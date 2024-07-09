@@ -271,6 +271,7 @@ reconciliation_invoices_agg as (
         array_agg(reconciliation_id) within group (order by direction asc, reconciled_at desc)[0]::string as reconciliation_id,
         array_agg(netsuite_journal_entry_id) within group (order by direction asc, reconciled_at desc)[0]::string as netsuite_journal_entry_id,
         array_agg(financial_transaction_id) within group (order by direction asc, reconciled_at desc)[0]::string as financial_transaction_id,
+        array_agg(transaction_created_at) within group (order by direction asc, transaction_created_at desc)[0]::string as transaction_created_at,
         array_agg(reconciled_at) within group (order by direction asc, reconciled_at desc)[0]::string as reconciled_at
 
     from {{ ref('int_reconciliation_invoices') }}
@@ -310,6 +311,7 @@ tms_base_table as (
         ria.netsuite_journal_entry_id,
         ria.financial_transaction_id,
         ria.has_invoice_more_than_1_reconciliation,
+        ria.transaction_created_at,
         ria.reconciled_at,
         a.currency_code,
         a.name
@@ -482,6 +484,7 @@ final as (
         i.issued_at,
         i.paid_at,
         sr.shield_invoice_paid_at,
+        t.transaction_created_at,
         t.reconciled_at,
         i.money_received_at
 
@@ -610,6 +613,7 @@ select
     issued_at,
     paid_at,
     shield_invoice_paid_at,
+    transaction_created_at,
     reconciled_at,
     money_received_at
 from final

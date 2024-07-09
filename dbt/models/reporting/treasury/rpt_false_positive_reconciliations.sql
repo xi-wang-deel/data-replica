@@ -131,6 +131,7 @@ final as (
     where
         r.deel_platform_type in ('Payslip', 'Withdrawal')
         and t.direction = 'OUTGOING'
+        and t.provider not in ('bvnk') --bnvk always has 2 financial transactions (1 amount + 1 fee), so this check is not applicable.
         and r.is_reconciled = true
     qualify sum(1) over (partition by r.deel_platform_id, r.deel_platform_type) > 1
 )

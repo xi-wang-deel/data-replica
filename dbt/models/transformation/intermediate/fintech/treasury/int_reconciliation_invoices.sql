@@ -25,6 +25,7 @@ final as (
         reconciliations.reconciliation_id,
         reconciliations.netsuite_journal_entry_id,
         transactions.direction,
+        transactions.created_at as transaction_created_at,
         iff(transactions.direction = 'OUTGOING', -1, 1) as direction_multiplier,
         iff(reconciliations.deel_platform_type = 'Invoice', reconciliations.deel_platform_id, payment_transaction.invoice_id) as invoice_id,
         reconciliations.deel_platform_type,
@@ -90,8 +91,9 @@ select
     -- Booleans
     is_currency_consistent,
     -- Dates
-    reconciled_at
     -- Timestamps
+    transaction_created_at,
+    reconciled_at
     -- Semi-structured data
 
 from final
