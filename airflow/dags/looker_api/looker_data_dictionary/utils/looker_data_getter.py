@@ -316,7 +316,7 @@ def get_dashboard_elements(
     drop_table(db=db, schema=schema, table_name=table, role=ROLE, warehouse=WAREHOUSE)
     # TODO: Decouple getting data from the Load part (use Snowflake Data Loader.)
     loader = LookerDataGetter(
-        full_table_name=f"{DB_PREFIX}raw.api.looker_dashboard_elements",
+        full_table_name=TABLE_NAME,
         func="search_dashboard_elements",
     )
     for file in files_to_put:

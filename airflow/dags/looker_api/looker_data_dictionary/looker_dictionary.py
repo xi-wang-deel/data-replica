@@ -48,7 +48,7 @@ def looker_data_dictionary():
 
     @task
     def load_dashboard_elements(ids):
-        get_dashboard_elements(ids, batch_size=100, threads=8, timeout=1200)
+        get_dashboard_elements(ids, batch_size=25, threads=8, timeout=1200)
 
     all_other_data = get_data_from_config.expand(config=CONFIGS)
 
