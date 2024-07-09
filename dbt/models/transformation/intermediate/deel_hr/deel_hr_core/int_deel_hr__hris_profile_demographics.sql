@@ -2,12 +2,15 @@
 
 {{ config(
     materialized = 'table',
+    unique_key = 'unique_record_id',
     schema = 'deel_hr',
     tags = ['hourly']
 ) }}
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['profiles.hris_profile_id', 'options.demographic_option_type',
+        'options.demographic_option_name']) }} as unique_record_id,
         profiles.organization_id,
         options.demographic_option_type,
         options.demographic_option_name,

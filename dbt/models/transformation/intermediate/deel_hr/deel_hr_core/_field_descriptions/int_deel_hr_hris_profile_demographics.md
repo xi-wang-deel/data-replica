@@ -1,5 +1,9 @@
 # int_deel_hr__hris_profile_demographics
 
+{% docs int_deel_hr__unique_record_id %}
+Primary key 
+{% enddocs %}
+
 {% docs int_deel_hr__organization_id %}
 Organization ID of the HRIS profile for which the demographic field was created 
 {% enddocs %}
