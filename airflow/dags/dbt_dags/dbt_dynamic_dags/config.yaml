@@ -10,6 +10,7 @@
   dbt_models_tags: quicksync
   description: "Extract and load from deel databases quicksync tables"
   sla_miss_callback: True
+  connector_id: equip_severely
 
 - name: front
   owner: Javier Gamboa
