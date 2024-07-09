@@ -2,22 +2,16 @@ include: "/looker/views/dbt_core/base/fact_region_segment_product_monthly.view.l
 
 view: +fact_region_segment_product_monthly {
 
-  parameter: region_segment_selection {
+  parameter: dimension_selection {
     group_label: "Self Service"
     description: "Lets a user pick a segmentation to break down charts/tables by, e.g. Business Unit"
     type: string
     allowed_value: {value: "Region"}
     allowed_value: {value: "Sub-Region"}
     allowed_value: {value: "Segment"}
-  }
-
-  parameter: product_selection {
-    group_label: "Self Service"
-    description: "Lets a user pick a segmentation to break down charts/tables by, e.g. Business Unit"
-    type: string
     allowed_value: {value: "Business Unit"}
     allowed_value: {value: "Primary Product"}
-    allowed_value: {value: "All Products"}
+    allowed_value: {value: "All Dimensions"}
   }
 
   parameter: metric_1_selection {
@@ -49,27 +43,18 @@ view: +fact_region_segment_product_monthly {
   }
 
 
-  dimension: region_segment_dimension {
+  dimension: selected_dimension {
     group_label: "Self Service"
     description: "Dynamic grouping based on the Segmentation value"
     type: string
     sql:
       case
-        when {% parameter region_segment_selection %} = 'Region' then  ${region}
-        when {% parameter region_segment_selection %} = 'Sub-Region' then ${sub_region}
-        when {% parameter region_segment_selection %} = 'Segment' then ${segment}
-      end ;;
-  }
-
-  dimension: product_dimension {
-    group_label: "Self Service"
-    description: "Dynamic grouping based on the Segmentation value"
-    type: string
-    sql:
-      case
-        when {% parameter product_selection %} = 'Business Unit' then ${business_unit}
-        when {% parameter product_selection %} = 'Primary Product' then ${primary_product_code}
-        when {% parameter product_selection %} = 'All Products' then 'All Products'
+        when {% parameter dimension_selection %} = 'Region' then  ${region}
+        when {% parameter dimension_selection %} = 'Sub-Region' then ${sub_region}
+        when {% parameter dimension_selection %} = 'Segment' then ${segment}
+        when {% parameter dimension_selection %} = 'Business Unit' then  ${business_unit}
+        when {% parameter dimension_selection %} = 'Primary Product' then ${primary_product_code}
+        else null
       end ;;
   }
 
@@ -111,8 +96,8 @@ view: +fact_region_segment_product_monthly {
     hidden: yes
     type: yesno
     sql: {% if primary_product_code._is_selected or primary_product_code._is_filtered or business_unit._is_selected or business_unit._is_filtered
-      or (product_selection._parameter_value != "'All Products'"
-        and product_dimension._is_selected) %}
+       or (selected_dimension._is_selected and (dimension_selection._parameter_value == "'Primary Product'" or dimension_selection._parameter_value == "'Business Unit'"))
+           %}
           true
         {% else %}
           false
