@@ -122,6 +122,10 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__country') }}
           
+      - name: contract_country_code
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_country_code') }}
+
       - name: contract_country
         description: |
           {{ doc('dim_deel_employees_hris__contract_country') }}

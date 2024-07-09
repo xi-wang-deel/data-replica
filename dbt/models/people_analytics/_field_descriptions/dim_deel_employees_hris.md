@@ -60,6 +60,10 @@ Employment country
 The contract country
 {% enddocs %}
 
+{% docs dim_deel_employees_hris__contract_country_code %}
+The contract country code
+{% enddocs %}
+
 {% docs dim_deel_employees_hris__year_end_compensation_increase_pct %}
 ----------------------
 {% enddocs %}

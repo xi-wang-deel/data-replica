@@ -295,7 +295,8 @@ final as (
         he.city,
         he.country as country_code,
         co.country_name as country,
-        he.contract_country,
+        he.contract_country as contract_country_code,
+        coc.country_name as contract_country,
         null as year_end_compensation_increase_pct,
         lhc.currency,
         case
@@ -380,6 +381,8 @@ final as (
             on he.work_email = daily_pto_logs.employee_deel_email
         left join countries as co
             on he.country = co.country_code
+        left join countries as coc
+            on he.contract_country = coc.country_code
     where he.is_primary = true
 )
 
