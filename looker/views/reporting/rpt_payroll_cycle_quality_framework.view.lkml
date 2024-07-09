@@ -570,6 +570,19 @@ view: rpt_payroll_cycle_quality_framework {
     description: "count of payroll packages published after the deadline"
   }
 
+  measure: count_total_payout_packages {
+    type: sum
+    sql: ${TABLE}.count_total_payout_packages ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of total payout packages"
+  }
+
+  measure: count_payout_packages_generated_ontime {
+    type: sum
+    sql: ${TABLE}.count_payout_packages_generated_ontime ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of ontime generated payout packages"
+  }
 
 #}
 
