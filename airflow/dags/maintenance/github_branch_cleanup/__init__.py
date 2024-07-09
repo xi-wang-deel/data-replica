@@ -49,9 +49,12 @@ def main():
 
     @task
     def delete_branches(branches):
-        repo = data_repo_auth()
-        for branch in branches:
-            delete_branch(repo=repo, branch_name=branch["branch_name"])
+        if branches:
+            repo = data_repo_auth()
+            for branch in branches:
+                delete_branch(repo=repo, branch_name=branch["branch_name"])
+        else:
+            log.info("No branches to delete")
 
     @task
     def end_task():

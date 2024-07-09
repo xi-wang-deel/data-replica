@@ -47,7 +47,7 @@ def get_old_branches(repo, min_branch_age: int, max_branch_age: int = None) -> l
         if min_cutoff_date >= last_commit_date >= max_cutoff_date:
             branch_details = {
                 "branch_name": branch_name,
-                "email": last_commit_author_email,
+                "email": last_commit_author_email.replace("letsdeel.com", "deel.com"),
                 "last_commit_date": last_commit_date,
             }
             old_branches.append(branch_details)
@@ -75,16 +75,16 @@ def get_slack_users(branches: list[Dict], is_warning: bool, **context):
         with deel_domain as (
             select
                 user_id,
-                email as deel_email,
+                replace(email, 'letsdeel.com', 'deel.com') as deel_email,
             from raw.github.user_email
             where
-                split_part(email, '@', 2) = 'deel.com'
+                (split_part(email, '@', 2) = 'deel.com' or split_part(email, '@', 2) = 'letsdeel.com')
             qualify row_number() over(partition by user_id order by _fivetran_synced) = 1
         )
         ,github as (
             select
                 main.user_id,
-                main.email,
+                replace(main.email, 'letsdeel.com', 'deel.com') as email,
                 deel_domain.deel_email
             from raw.github.user_email main
             join deel_domain on deel_domain.user_id = main.user_id
@@ -130,9 +130,9 @@ def get_slack_users(branches: list[Dict], is_warning: bool, **context):
         If you need more time, add a new commit to the branches.
         see <https://letsdeel.slack.com/archives/C06UBNGSDJ4/p1719914861890259|announcement> for details.
     """
+    unknown_users_branches = ""
     for user, branch_list in branches_dict.items():
-        if not isinstance(user, str) or not user.startswith("U"):
-            log.info(f"sending to {user}")
+        if isinstance(user, str) and user.startswith("U"):
             warning_message += f"<@{user}>```\n"
             deletion_message += f"<@{user}>```\n"
             for branch in branch_list:
@@ -140,8 +140,16 @@ def get_slack_users(branches: list[Dict], is_warning: bool, **context):
                 deletion_message += f"   - {branch}\n"
             warning_message += "```\n"
             deletion_message += "```\n"
+        else:
+            for branch in branch_list:
+                unknown_users_branches += f"   - {branch}\n"
+
+    if unknown_users_branches:
+        additional_message = "we could not find the owners of these branches, ```\n" + unknown_users_branches + "```"
+        warning_message += additional_message
+        deletion_message += additional_message
 
     message = warning_message if is_warning else deletion_message
-    slack.send_message(message=message, context=context, channel="U0665F70PL0")
+    slack.send_message(message=message, context=context, channel="C042220D28M")  # data_team_pull_requests
 
     return branches_dict
