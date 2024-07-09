@@ -22,8 +22,6 @@ shield_contracts as (select * from {{ ref('shield_contracts') }}),
 
 dim_organization as (select * from {{ ref('dim_organization') }}),
 
-fact_organization_activity as (select * from {{ ref('fact_organization_activity') }}),
-
 fact_revenues as (select * from {{ ref('fact_revenues') }}),
 
 fact_invoices as (select * from {{ ref('fact_invoices') }}),
@@ -49,6 +47,15 @@ shieldsows as (select * from {{ source('deel_public','shieldsows') }}),
 rpt_account_attribution_daily as (select * from {{ ref('rpt_account_attribution_daily') }}),
 
 rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta') }}),
+
+int_organization_contracts_monthly as (
+    select
+        reporting_month,
+        organization_id,
+        sum(contracts_active_monthly) as total_contracts_active
+    from {{ ref('int_organization_contracts_monthly') }}
+    group by all
+),
 
 /*=========================================================================================================
   CONTRACT LEVEL SETUP SECTION
@@ -743,10 +750,10 @@ hris_usage as ( -- Supporting CTE to get the % of HRIS adoption per organization
         oa.total_contracts_active,
         div0(hr.active_count, oa.total_contracts_active) as perc_adoption
     from deel_hr_usage as hr
-        left join fact_organization_activity as oa
+        left join int_organization_contracts_monthly as oa
             on
                 hr.organization_id = oa.organization_id
-                and oa.date::date = date_trunc('month', hr.snapshot_date)
+                and oa.reporting_month::date = date_trunc('month', hr.snapshot_date)
     qualify row_number() over (partition by hr.organization_id, crediting_month order by hr.snapshot_date desc) = 1
 ),
 
