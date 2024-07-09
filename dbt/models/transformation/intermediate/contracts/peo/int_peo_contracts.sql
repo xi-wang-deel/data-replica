@@ -339,6 +339,21 @@ sf_opportunities as (
 
 ),
 
+first_payroll as (
+
+    select
+        e.contract_oid,
+        min(coalesce(pc.first_payroll_mark_paid_at, pc.first_payroll_mark_completed_at)) as first_payroll_issued_at
+    from {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
+        inner join {{ ref('stg_deel_employment__employments') }} as e
+            on epe.employment_id = e.employment_id
+        inner join {{ ref('int_payroll_calendar_steps_mapped') }} as pc
+            on epe.payroll_event_id = pc.payroll_event_id
+    where pc.expected_pay_date <= current_date
+    group by 1
+
+),
+
 final as (
     select
 
@@ -493,11 +508,9 @@ final as (
         st.status_waiting_for_contractor_sign_at,
         st.status_completed_at,
 
-        sfo.opportunity_close_date as client_salesforce_opportunity_close_date
+        sfo.opportunity_close_date as client_salesforce_opportunity_close_date,
 
-
-    -- Semi-structured data
-
+        fp.first_payroll_issued_at
 
     from
         base_contracts
@@ -531,6 +544,8 @@ final as (
             on base_contracts.deel_contract_id = st.contract_id
         left join sf_opportunities as sfo
             on base_contracts.organization_id = sfo.organization_id
+        left join first_payroll as fp
+            on base_contracts.deel_contract_oid = fp.contract_oid
 )
 
 select *

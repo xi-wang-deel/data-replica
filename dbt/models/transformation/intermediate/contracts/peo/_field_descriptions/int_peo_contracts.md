@@ -239,3 +239,7 @@ Creation timestamp of the PEO client's legal entity
 {% docs int_peo_contracts__client_salesforce_opportunity_close_date %}
 Date when the salesforce opportunity corresponding to the PEO client was closed
 {% enddocs %}
+
+{% docs int_peo_contracts__first_payroll_issued_at %}
+Date when first payroll was issued for the PEO contract
+{% enddocs %}

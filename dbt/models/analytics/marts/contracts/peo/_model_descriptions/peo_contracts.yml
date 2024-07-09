@@ -562,3 +562,7 @@ models:
       - name: client_salesforce_opportunity_close_date
         description: |
           {{ doc("int_peo_contracts__client_salesforce_opportunity_close_date") }}
+
+      - name: first_payroll_issued_at
+        description: |
+          {{ doc("int_peo_contracts__first_payroll_issued_at") }}
