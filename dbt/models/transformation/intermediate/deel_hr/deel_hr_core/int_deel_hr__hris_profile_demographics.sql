@@ -8,8 +8,6 @@
 
 with final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['profiles.hris_profile_id', 'options.demographic_option_type', 'options.demographic_option_name']) }} as unique_record_id,
-        profiles.hris_profile_id,
         profiles.organization_id,
         options.demographic_option_type,
         options.demographic_option_name,
@@ -21,8 +19,8 @@ with final as (
     join {{ ref('stg_deel_hr__hris_profile_demographics') }} as demographics
         on profiles.hris_profile_id = demographics.hris_profile_id
     join {{ ref('stg_deel_hr__hris_profile_demographic_options') }} as options
-        on demographics.demographic_option_id = options.demographic_option_id
-),
+        on demographics.hris_profile_demographic_option_id = options.demographic_option_id
+)
 
 select *
 from final
