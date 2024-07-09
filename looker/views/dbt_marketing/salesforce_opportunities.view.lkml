@@ -325,19 +325,16 @@ view: salesforce_opportunities {
   }
 
   dimension: opportunity_owner_region {
-    group_label: "Quote Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_REGION" ;;
   }
 
   dimension: opportunity_owner_sub_region {
-    group_label: "Quote Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_SUB_REGION" ;;
   }
 
   dimension: opportunity_owner_segment {
-    group_label: "Quote Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
   }
@@ -394,7 +391,15 @@ view: salesforce_opportunities {
     sql: ${TABLE}."QUALIFYING_SOURCE_TYPE" ;;
   }
 
+  dimension: qualifying_horseman {
+    group_label: "Source / Category"
+    description: "Horseman (Marketing, AE, SDR or Partner) that qualifies opportunity, based on qualifying_source_category"
+    type: string
+    sql: ${TABLE}.qualifying_horseman ;;
+  }
+
   dimension: qualifying_horsemen {
+    hidden: yes
     group_label: "Source / Category"
     description: "Horsemen (marketing, ae, sdr or partner) that qualifies opportunity, based on qualifying_source_category"
     type: string
