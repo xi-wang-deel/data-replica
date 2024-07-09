@@ -5,6 +5,7 @@ import random
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Union
 from deel_custom_packages.utils.looker_utils import DeelLooker
+from deel_custom_packages.utils.decorators import retry
 from deel_custom_packages.utils.snowflake_utils import (
     execute_query,
     create_table,
@@ -121,6 +122,7 @@ class LookerDataGetter(DeelLooker):
             results_dict["inserted_at"] = ts_now
         return results_dict
 
+    @retry(delay=20)
     def get_data(self) -> List[Dict[str, Any]]:
         """
         Retrieve data by making a request and converting the results to a dictionary.
@@ -289,7 +291,9 @@ def get_dashboards():
     return ids
 
 
-def get_dashboard_elements(ids: list[str], batch_size: int = 100, threads=5):
+def get_dashboard_elements(
+    ids: list[str], batch_size: int = 100, threads=5, timeout=900
+):
     TABLE_NAME = f"{DB_PREFIX}raw.api.looker_dashboard_elements"
     batched_ids = [
         ",".join(ids[i : i + batch_size]) for i in range(0, len(ids) + 1, batch_size)
@@ -301,12 +305,13 @@ def get_dashboard_elements(ids: list[str], batch_size: int = 100, threads=5):
                 full_table_name=TABLE_NAME,
                 func="search_dashboard_elements",
                 func_kwargs={
-                    "transport_options": {"timeout": 1200},
+                    "transport_options": {"timeout": timeout},
                     "dashboard_id": x,
                 },
             ).extract(),
             batched_ids,
         )
+    files_to_put = list(files_to_put)
     db, schema, table = tuple(TABLE_NAME.split("."))
     drop_table(db=db, schema=schema, table_name=table, role=ROLE, warehouse=WAREHOUSE)
     # TODO: Decouple getting data from the Load part (use Snowflake Data Loader.)
@@ -314,7 +319,6 @@ def get_dashboard_elements(ids: list[str], batch_size: int = 100, threads=5):
         full_table_name=f"{DB_PREFIX}raw.api.looker_dashboard_elements",
         func="search_dashboard_elements",
     )
-    files_to_put = list(files_to_put)
     for file in files_to_put:
         if file:
             loader.load(file, drop_first=False)
