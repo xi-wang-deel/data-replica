@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_deel_hr__hris_profile_demographic_options
+    description: |
+      Data Owner: Guillermo Garcia, Deel HR
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Deel HR
+
+      Model description: Dimension table for possible demographic fields options (excluding "other").
+
+    columns:
+      - name: demographic_option_id
+        description: '{{ doc("stg_deel_hr__hris_profile_demographic_options__demographic_option_id") }}'
+        tests:
+          - unique
+
+      - name: demographic_option_name
+        description: '{{ doc("stg_deel_hr__hris_profile_demographic_options__demographic_option_name") }}'
+
+      - name: demographic_option_type
+        description: '{{ doc("stg_deel_hr__hris_profile_demographic_options__demographic_option_type") }}'
