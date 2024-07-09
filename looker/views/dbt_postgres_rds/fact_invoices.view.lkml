@@ -882,7 +882,7 @@ view: fact_invoices {
   dimension: child_days_since_due_date {
     group_label: "»Credit Control"
     type: number
-    sql: datediff(day, ${due_date_date}, ${paid_or_current_date}) ;;
+    sql: datediff(day, ${child_due_date}, ${paid_or_current_date}) ;;
     description: "Day diff between paid date/current date and due date. <0 == invoice was paid before due date"
   }
 
@@ -899,6 +899,26 @@ view: fact_invoices {
              when ${child_days_since_due_date} <= 120 then '8. 91-120'
              when ${child_days_since_due_date} > 120 then '9. 121+' end;;
     description: "Buckets based on day diff between paid date/current date and due date."
+  }
+
+  dimension: product_category {
+    group_label: "»Credit Control"
+    type: string
+    sql: ${TABLE}.product_category;;
+    description: "Custom product category based on contract type or invoice type. This field mimics logic outlined in the admin credit control dashboard."
+  }
+
+  dimension: invoice_category {
+    group_label: "»Credit Control"
+    type: string
+    sql: ${TABLE}.invoice_category;;
+    description: "Custom invoice category based on invoice type. This field mimics logic outlined in the admin credit control dashboard."
+  }
+
+  dimension: is_contract_shielded {
+    type: yesno
+    sql: ${TABLE}.is_contract_shielded;;
+    description: "True if contract is shielded"
   }
 
   dimension: early_payout_fee {
@@ -994,6 +1014,23 @@ view: fact_invoices {
     group_label: "Due dates"
     sql: CAST(${TABLE}."NETX_DUE_DATE" AS TIMESTAMP_NTZ) ;;
     description: "Due date accounting for the NetX terms."
+  }
+
+  dimension_group: child_due {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "Due dates"
+    sql: CAST(${TABLE}.child_due_date AS TIMESTAMP_NTZ) ;;
+    description: "Modified child invoice due date which takes into account NetX payment terms."
   }
 
   dimension: is_net_payment_terms {

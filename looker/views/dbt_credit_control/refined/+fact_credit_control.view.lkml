@@ -50,6 +50,7 @@ view: +fact_credit_control {
     sql: ${amount_usd} ;;
     value_format_name: usd
     description: "The sum of amount USD"
+    drill_fields: [detail*]
   }
 
   measure: count_overdue_invoices {
@@ -57,6 +58,7 @@ view: +fact_credit_control {
     type: count_distinct
     sql: ${invoice_id} ;;
     description: "The number of overdue invoices"
+    drill_fields: [detail*]
   }
 
   measure: count_organizations {
@@ -64,6 +66,7 @@ view: +fact_credit_control {
     type: count_distinct
     sql: ${organization_id} ;;
     description: "The number of organizations with overdue invoices"
+    drill_fields: [detail*]
   }
 
   measure: total_amount_ovedue_more_30d_usd {
@@ -73,6 +76,7 @@ view: +fact_credit_control {
     sql: ${amount_usd} ;;
     value_format_name: usd
     description: "The sum of amount USD for more than 30 days"
+    drill_fields: [detail*]
   }
 
   measure: count_overdue_invoices_more_30d {
@@ -81,6 +85,7 @@ view: +fact_credit_control {
     filters: [overdue_days_cnt: ">30"]
     sql: ${invoice_id} ;;
     description: "The number of overdue invoices for more than 30 days"
+    drill_fields: [detail*]
   }
 
 #}

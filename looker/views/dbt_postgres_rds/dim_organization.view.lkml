@@ -1262,8 +1262,47 @@ view: dim_organization {
     description: "True if the organization enabled milestones due date email reminder"
   }
 
+  dimension: has_entities_w_gp_early_payouts_allowed {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_entities_w_gp_early_payouts_allowed ;;
+    description: "Signals if early payouts are allowed upon unpaid GP invoices"
+  }
 
+  dimension: has_entities_w_gp_notifications_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_entities_w_gp_notifications_enabled ;;
+    description: "Signals if notifications should be sent and shown when GP payouts are expected to be blocked"
+  }
 
+  dimension: has_entities_w_eor_early_payouts_allowed {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_entities_w_eor_early_payouts_allowed ;;
+    description: "Signals if early payouts are allowed upon unpaid EOR invoices"
+  }
+
+  dimension: has_entities_w_eor_notifications_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_entities_w_eor_notifications_enabled ;;
+    description: "Signals if notifications should be sent and shown when EOR payouts are expected to be blocked"
+  }
+
+  dimension: has_blocked_withdrawals_from_balance {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_blocked_withdrawals_from_balance ;;
+    description: "To indicate if organisation has blocked withdrawals from balance"
+  }
+
+  dimension: is_written_off {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_written_off ;;
+    description: "To indicate if organisation is written-off"
+  }
 #}
 
 ##################
@@ -1626,6 +1665,19 @@ view: dim_organization {
     sql: CAST(${TABLE}.default_insights_enabled_at AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: netx_terms_created {
+    description: "Timestamp when NetX terms were created."
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.netx_terms_created_at AS TIMESTAMP_NTZ) ;;
+  }
 #}
 
 
