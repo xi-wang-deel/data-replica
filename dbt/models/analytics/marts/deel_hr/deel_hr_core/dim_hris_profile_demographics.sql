@@ -2,8 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
-    unique_key = 'unique_record_id',
+    materialized = 'view'
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_hr',
     tags = ['hourly']
