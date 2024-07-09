@@ -65,9 +65,11 @@ base_intercompany as (
         buyer_provider,
         receiver_tms_transaction_id is null as intercompany_null_receiver,
         abs(datediff(day, buyer_created_at, receiver_created_at)) > 5 as intercompany_diff_dates,
-        buyer_amount_usd < 10000 and buyer_provider not in ('binance', 'coinbase') as intercompany_less_than_10k
+        buyer_amount_usd < 10000 and buyer_provider not in ('binance', 'coinbase') as intercompany_less_than_10k,
+        count(*) as count_intercompany_transactions
 
     from {{ ref('fintech_intercompany_transactions') }}
+    group by all
 ),
 
 final as (
