@@ -12,6 +12,13 @@ models:
       Dim model for the hris profile demographics
 
     columns:
+      - name: unique_record_id
+        description: |
+            {{ doc("int_deel_hr__unique_record_id") }}
+        tests:
+          - unique
+          - not_null
+
       - name: organization_id
         description: |
           {{ doc("int_deel_hr__organization_id") }}
