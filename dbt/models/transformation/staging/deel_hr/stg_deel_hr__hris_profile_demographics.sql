@@ -11,7 +11,7 @@ with final as (
         -- IDs
         id as hris_profile_demographic_id,
         hris_profile_id,
-        hris_profile_demographic_option_id,
+        demographic_option_id,
 
         -- Strings
         other_value,
