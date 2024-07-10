@@ -104,17 +104,29 @@ models:
         description: |
           {{ doc("int_organization_csat_daily__csat_reviews_submitted_neutral") }}
 
-      - name: contracts_payable_monthly
+      - name: contracts_payable
         description: |
-          {{ doc("int_organization_contracts_monthly__contracts_payable_monthly") }}
+          {{ doc("int_organization_payables_monthly__contracts_payable") }}
+
+      - name: has_contracts_payable_monthly
+        description: |
+          {{ doc("int_organization_payables_monthly__has_contracts_payable_monthly") }}
 
       - name: invoices_paid
         description: |
-          {{ doc("int_organization_invoices_paid_daily__invoices_paid") }}
+          {{ doc("int_organization_payables_monthly__invoices_paid") }}
 
       - name: invoice_paid_amount_usd
         description: |
-          {{ doc("int_organization_invoices_paid_daily__invoice_paid_amount_usd") }}
+          {{ doc("int_organization_payables_monthly__invoice_paid_amount_usd") }}
+
+      - name: invoices_issued
+        description: |
+          {{ doc("int_organization_payables_monthly__invoices_issued") }}
+
+      - name: invoice_issued_amount_usd
+        description: |
+          {{ doc("int_organization_payables_monthly__invoice_issued_amount_usd") }}
 
       - name: gmv_amount_usd
         description: |
@@ -162,7 +174,11 @@ models:
 
       - name: is_organization_payable_monthly
         description: |
-          {{ doc("int_organization_contracts_monthly__is_organization_payable_monthly") }}
+          {{ doc("int_organization_payables_monthly__is_organization_payable_monthly") }}
+
+      - name: is_organization_paid_monthly
+        description: |
+          {{ doc("int_organization_payables_monthly__is_organization_paid_monthly") }}
 
       - name: is_organization_generating_saas_service_revenue_monthly
         description: |
@@ -171,3 +187,27 @@ models:
       - name: is_organization_generating_revenue_monthly
         description: |
           {{ doc("fact_organization_monthly__is_organization_generating_revenue_monthly") }}
+
+      - name: is_organization_new
+
+      - name: saas_revenue_usd_0m
+
+      - name: saas_revenue_usd_12m
+
+      - name: revenue_usd_0m
+
+      - name: revenue_usd_12m
+
+      - name: products_active_start_of_month
+
+      - name: products_churning_end_of_month
+
+      - name: products_active_12m
+
+      - name: products_churned_end_of_month_after_active_12m
+
+      - name: products_churned_12m
+
+      - name: products_won_back_after_churn_last_12m
+
+      - name: products_churned_start_of_month_after_churn_last_12m

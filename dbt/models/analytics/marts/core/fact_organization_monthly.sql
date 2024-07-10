@@ -74,6 +74,22 @@ organization_contracts_monthly as (
     {% endif %}
 ),
 
+organization_payables_monthly as (
+    select *
+    from {{ ref('int_organization_payables_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
+organization_retention_monthly as (
+    select *
+    from {{ ref('int_retention_organization_product_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
 organization_monthly_agg as (
     select
         date_trunc(month, odc.reporting_date) as date_c,
@@ -91,10 +107,6 @@ organization_monthly_agg as (
         sum(odc.csat_reviews_submitted_good) as csat_reviews_submitted_good,
         sum(odc.csat_reviews_submitted_bad) as csat_reviews_submitted_bad,
         sum(odc.csat_reviews_submitted_neutral) as csat_reviews_submitted_neutral,
-
-        -- invoices
-        sum(odc.invoices_paid) as invoices_paid,
-        sum(odc.invoice_paid_amount_usd) as invoice_paid_amount_usd,
 
         -- gmv
         sum(odc.gmv_amount_usd) as gmv_amount_usd,
@@ -142,12 +154,17 @@ final as ( -- join all aggregations together and use date spine to represent all
         oacd.csat_reviews_submitted_bad,
         oacd.csat_reviews_submitted_neutral,
 
-        -- contracts payable
-        ocm.contracts_payable_monthly,
+        -- organization payable metrics
+        opm.contracts_payable,
+        opm.has_contracts_payable_monthly,
+        opm.is_organization_payable_monthly,
+        opm.is_organization_paid_monthly,
 
         -- invoices
-        oacd.invoices_paid,
-        round(oacd.invoice_paid_amount_usd, 2) as invoice_paid_amount_usd,
+        opm.invoices_issued,
+        round(opm.invoice_issued_amount_usd, 2) as invoice_issued_amount_usd,
+        opm.invoices_paid,
+        round(opm.invoice_paid_amount_usd, 2) as invoice_paid_amount_usd,
 
         -- gmv
         round(oacd.gmv_amount_usd, 2) as gmv_amount_usd,
@@ -164,10 +181,23 @@ final as ( -- join all aggregations together and use date spine to represent all
         rc.service_revenue_usd,
         rc.revenue_usd,
         rc.arr_usd,
-        ocm.is_organization_payable_monthly,
         rc.contracts_generating_revenue > 0 as is_organization_generating_revenue_monthly,
         rc.is_organization_generating_saas_service_revenue_monthly,
-        rc.saas_revenue_usd > 0 or rc.service_revenue_usd > 0 or ocm.contracts_active_monthly > 0 as is_organization_active_monthly
+        rc.saas_revenue_usd > 0 or rc.service_revenue_usd > 0 or ocm.contracts_active_monthly > 0 as is_organization_active_monthly,
+
+        -- nrr and churn metrics
+        coalesce(orm.organization_revenue_status = 'new_business', false) as is_organization_new,
+        orm.saas_revenue_usd_0m,
+        orm.saas_revenue_usd_12m,
+        orm.revenue_usd_0m,
+        orm.revenue_usd_12m,
+        orm.products_active_start_of_month,
+        orm.products_churning_end_of_month,
+        orm.products_active_12m,
+        orm.products_churned_end_of_month_after_active_12m,
+        orm.products_churned_12m,
+        orm.products_won_back_after_churn_last_12m,
+        orm.products_churned_start_of_month_after_churn_last_12m
 
     from active_org_date_spine as acods
         left join organization_monthly_agg as oacd
@@ -178,6 +208,11 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = oem.unique_key
         left join organization_contracts_monthly as ocm
             on acods.unique_key = ocm.unique_key
+        left join organization_payables_monthly as opm
+            on acods.unique_key = opm.unique_key
+        left join organization_retention_monthly as orm
+            on acods.unique_key = orm.unique_key
+
 )
 
 select *

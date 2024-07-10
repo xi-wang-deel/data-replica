@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: int_organization_payables_monthly
+    description: |
+      Data Owner: Data Platform Team
+
+      DEV Owner: None
+
+      This model is intended to aggregate Invoice and Contract payable activity at the month, organization, business unit, and product code granularity.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_payables_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_organization_payables_monthly__reporting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_payables_monthly__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_contract_mapping__primary_product_code") }}          
+
+      - name: invoices_issued
+        description: |
+          {{ doc("int_organization_payables_monthly__invoices_issued") }}
+
+      - name: invoice_issued_amount_usd
+        description: |
+          {{ doc("int_organization_payables_monthly__invoice_issued_amount_usd") }}
+
+      - name: is_organization_payable_monthly
+        description: |
+          {{ doc("int_organization_payables_monthly__is_organization_payable_monthly") }}          
+
+      - name: invoices_paid
+        description: |
+          {{ doc("int_organization_payables_monthly__invoices_paid") }}
+
+      - name: invoice_paid_amount_usd
+        description: |
+          {{ doc("int_organization_payables_monthly__invoice_paid_amount_usd") }}
+
+      - name: is_organization_paid_monthly
+        description: |
+          {{ doc("int_organization_payables_monthly__is_organization_paid_monthly") }}
+
+      - name: contracts_payable
+        description: |
+          {{ doc("int_organization_payables_monthly__contracts_payable") }}
+
+      - name: has_contracts_payable_monthly
+        description: |
+          {{ doc("int_organization_payables_monthly__has_contracts_payable_monthly") }}
