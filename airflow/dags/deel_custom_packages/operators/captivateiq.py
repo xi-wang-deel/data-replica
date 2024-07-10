@@ -21,13 +21,18 @@ class CaptivateiqOperator(BaseOperator, SkipMixin):
         self.base_url = "https://api.captivateiq.com/ciq/v1/"
 
     def execute(self, context):
-        print(f"using token {self.api_key}")
         if self.table_name == "captivateiq_employees":
             copy_query = self._get_data(
                 exact_url="attribute-worksheets/a1af7227-07e6-4a03-9a91-68eb3cabac7c/records/",
                 context=context,
             )
-            return copy_query
+        if self.table_name == "captivateiq_assumptions":
+            copy_query = self._get_data(
+                exact_url="employee-assumptions/",
+                context=context,
+            )
+
+        return copy_query
 
     def _get_data(self, exact_url: str, context: dict):
         """
