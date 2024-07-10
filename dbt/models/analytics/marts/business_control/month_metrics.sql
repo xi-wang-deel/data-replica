@@ -1,17 +1,18 @@
 -- month_metrics.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "business_control",
-    tags = ["hourly", "business_control"]
+    schema = 'business_control',
+    tags = ['daily']
 ) }}
 
 with active_organizations as (
     select
-        date as month,
+        reporting_month as month,
         count(distinct organization_id) as active_organizations
-    from {{ ref('fact_organization_activity') }}
-    where total_invoices_paid > 0
+    from {{ ref('int_organization_payables_monthly') }}
+    where invoices_paid > 0
     group by 1
 ),
 
