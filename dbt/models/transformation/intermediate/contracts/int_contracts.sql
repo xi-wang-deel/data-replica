@@ -441,6 +441,10 @@ final as (
         case
             when bucm.primary_product_code is null then 'no_primary_product_attributed'
             when contracts.contract_type_main = 'ic' and shield_contracts.contract_id is not null then 'shd'
+            when
+                contracts.contract_type_main = 'gp'
+                and embedded.payroll_legal_entity_id is not null
+                and embedded.has_embedded_payroll_enabled = true then 'usp'
             else bucm.primary_product_code
         end as primary_product_code,
 
