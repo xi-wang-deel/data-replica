@@ -58,7 +58,7 @@ orgs_with_placeholder as (
         created_at,
         min_revenue_date,
         date_trunc(month, min_revenue_date)::date as min_revenue_month,
-        least_ignore_nulls(created_at, min_revenue_date) as start_date
+        least_ignore_nulls(created_at::date, min_revenue_date) as start_date
     from {{ ref('base_organization') }} -- noqa
 
     union all
