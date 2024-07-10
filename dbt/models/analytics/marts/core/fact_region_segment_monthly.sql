@@ -121,6 +121,7 @@ final as (
         gtm.saas_revenue_usd_12m,
         gtm.saas_revenue_usd_0m,
         gtm.revenue_usd_12m,
+        gtm.revenue_usd_0m,
         gtm.orgs_churning_end_of_month,
         gtm.orgs_active_start_of_month,
         gtm.orgs_churned_end_of_month_after_active_12m,
