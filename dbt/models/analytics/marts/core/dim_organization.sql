@@ -405,6 +405,13 @@ final as (
         base_organization.is_trading_company,
         base_organization.is_hris_gender_field_enabled,
         base_organization.is_hris_ethnicity_field_enabled,
+        base_organization.is_hris_neurodiversity_field_enabled,
+        base_organization.is_hris_pronouns_field_enabled,
+        base_organization.is_hris_sexual_orientation_field_enabled,
+        base_organization.is_hris_religious_beliefs_field_enabled,
+        base_organization.is_hris_veteran_status_field_enabled,
+        base_organization.is_hris_disability_status_field_enabled,
+
         base_organization.is_daily_digest_active,
 
         -- Booleans - Product Activation
