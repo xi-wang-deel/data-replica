@@ -187,37 +187,38 @@ explore: contractor_balances {
   }
 }
 
-explore: fact_contracts {
+explore: dim_contracts {
+  view_label: "» Dim Contracts"
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_contracts.organization_id} ;;
+    sql_on: ${dim_contracts.organization_id} = ${organization.id} ;;
   }
   join: client {
     from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${client.profile_id} = ${fact_contracts.client_profile_id} ;;
+    sql_on: ${dim_contracts.client_profile_id} = ${client.profile_id} ;;
   }
   join: worker {
     view_label: "Worker Profile"
     from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${worker.profile_id} = ${fact_contracts.worker_profile_id} ;;
+    sql_on: ${dim_contracts.worker_profile_id} = ${worker.profile_id};;
   }
   join: client_profile {
     from:  dim_profile
     type: left_outer
     fields: [email, first_client_invoice_date, last_email_login_date, email_onboarded_date]
     relationship: many_to_one
-    sql_on: ${client_profile.profile_id} = ${fact_contracts.client_profile_id} ;;
+    sql_on: ${dim_contracts.client_profile_id} = ${client_profile.profile_id} ;;
   }
   join: contract_hourly_report {
     from: fact_hourly_report
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
     relationship: one_to_many
   }
   join: contract_hourly_report_reporter_profile {
@@ -228,65 +229,42 @@ explore: fact_contracts {
   }
   join: work_statements {
     from: fact_work_statements
-    sql_on: ${fact_contracts.contract_id} = ${work_statements.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${work_statements.contract_id} ;;
     relationship: one_to_many
   }
   join: fact_saas_fees {
     from: fact_saas_fees
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.organization_id} =  ${fact_saas_fees.organization_id}
-      or ${fact_contracts.team_id} =  ${fact_saas_fees.team_id};;
+    sql_on: ${dim_contracts.organization_id} =  ${fact_saas_fees.organization_id}
+      or ${dim_contracts.team_id} =  ${fact_saas_fees.team_id};;
   }
   join: deposits {
     from: deposits
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} = ${deposits.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${deposits.contract_id} ;;
   }
-  join: fact_eor_contracts {
-    from: dim_eor_contracts
-    type: left_outer
-    sql_on: ${fact_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
-    relationship: one_to_one
-    fields: [fact_eor_contracts.eor_id, fact_eor_contracts.contract_id]
-  }
-
-#join: simplesat_hrx_nps_contractor_surveys {
-#  view_label: "Contractor NPS Surveys"
-#  from: simplesat_hrx_nps_surveys
-#  type: left_outer
-#  sql_on: ${simplesat_hrx_nps_contractor_surveys.customer_email} = ${contractor.email} ;;
-#  relationship: many_to_one
-#}
-
-#join: simplesat_hrx_nps_client_surveys {
-#  view_label: "Client NPS Surveys"
-#  from: simplesat_hrx_nps_surveys
-#  type: left_outer
-#  sql_on: ${simplesat_hrx_nps_client_surveys.customer_email} = ${client.email} ;;
-#  relationship: many_to_one
-#}
 
   join: i9_sections_1 {
     from: i9_sections_1
     view_label: "I9 section 1"
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${i9_sections_1.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${i9_sections_1.contract_id} ;;
     relationship: one_to_many
   }
   join: i9_sections_2 {
     from: i9_sections_2
     view_label: "I9 section 2"
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${i9_sections_2.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${i9_sections_2.contract_id} ;;
     relationship: one_to_many
   }
   join: fact_ba_change_report {
     from: fact_ba_change_report
     view_label: "BA Change Report"
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${fact_ba_change_report.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${fact_ba_change_report.contract_id} ;;
     relationship: one_to_many
   }
 
@@ -294,7 +272,7 @@ explore: fact_contracts {
     from: contract_personal_information
     view_label: "Contract Personal Information"
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${contract_personal_information.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${contract_personal_information.contract_id} ;;
     relationship: one_to_one
 
   }
