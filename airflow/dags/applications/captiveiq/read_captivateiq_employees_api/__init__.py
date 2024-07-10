@@ -30,7 +30,7 @@ employee_delta_cols = {
     "object": "varchar",
     "start_date": "date",
     "end_date": "date",
-    "data": "variant",
+    "data": "varchar",
 }
 airflow_audit_cols = {
     "_audit_created_date": "timestamp_tz",
@@ -42,7 +42,7 @@ table_name = "captivateiq_employees"
 
 @dag(
     dag_id=get_current_folder_name(),  # read_captivateiq_employees_api
-    schedule_interval="@daily" if is_prod() else None,
+    schedule_interval="0 0 5 * *" if is_prod() else None,
     tags=["api", "captivateiq"],
     default_args=default_args,
     description="Fetch Captivate IQ employees data",
