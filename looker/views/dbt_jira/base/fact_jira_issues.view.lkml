@@ -2143,6 +2143,27 @@ dimension_group: sla_starting_timer{
     Business Owner: abdur.siddiqui@deel.com"
   }
 
+  dimension: customfield_15077_gsc_qc_final_decision {
+    type: string
+    label: "GSC QC Final Decision"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_15077_gsc_qc_final_decision ;;
+    description: "GSC Project: GSC QC Final Decision-
+    Source: JIRA customfield_15077 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+
+  dimension: customfield_15078_gsc_process {
+    type: string
+    label: "GSC Process"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_15078_gsc_process ;;
+    description: "GSC Project: GSC Process -
+    Source: JIRA customfield_15078 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: gsc_peo_case_chosen {
     type: string
     label: "Case Chosen"
@@ -4730,6 +4751,17 @@ dimension_group: sla_starting_timer{
     description: "OILPE Project: Dashboard Link -
     label: Dashboard Link
     Source: JIRA customfield_15074 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15080_issue_resolution_comment {
+    type: string
+    label: "Issue Resolution Comment"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15080_issue_resolution_comment ;;
+    description: "OILPE Project: Issue Resolution Comment -
+    label: Issue Resolution Comment
+    Source: JIRA customfield_15080 -
     Business Owner: marina.lima@deel.com"
   }
 

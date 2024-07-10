@@ -1818,6 +1818,13 @@ view: tickets{
     description: "True if is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment Field for is Yes - Owner: Payroll Team"
   }
 
+  dimension: can_be_handled_by_the_support_team {
+    label: "Can be Handled by Support Team?"
+    type: yesno
+    sql: ${TABLE}.can_be_handled_by_the_support_team ;;
+    description: "True if is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment Field for is Yes - Owner: Payroll Team"
+  }
+
   dimension: reason_for_incident_and_action {
     group_label: "CX hygiene dimensions"
     type: string
