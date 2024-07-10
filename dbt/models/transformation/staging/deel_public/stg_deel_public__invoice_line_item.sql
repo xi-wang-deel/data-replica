@@ -1,0 +1,69 @@
+-- stg_deel_public__invoice_line_item
+
+{{
+  config(
+    materialized = 'incremental',
+    unique_key = 'line_item_id',
+    incremental_strategy = 'merge',
+    schema = 'deel_public',
+    on_schema_change = 'append_new_columns',
+    tags = ['hourly'],
+    post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
+  )
+}}
+
+{%- if is_incremental() -%}
+    {%- set date_query -%}
+    select max(_fivetran_synced) from {{ this }} -- noqa
+    {% endset %}
+
+    {%- if execute -%}
+        {%- set date_result = run_query(date_query) -%}
+        {%- set max_date = date_result.columns[0].values()[0] -%}
+
+        {{ log("Max Date: " ~ max_date, True) }} -- noqa
+    {% endif %}
+{% endif %}
+
+
+with final as (
+    select
+        -- IDs
+        id as line_item_id,
+        invoice_id,
+        report_id,
+        public_id,
+        -- strings
+        type,
+        sub_description,
+        description,
+        unit_type,
+        tax_type,
+        original_currency,
+        -- numerics
+        tax_rate,
+        total,
+        quantity,
+        price_per_unit,
+        original_currency_total,
+        amount_refunded,
+        -- booleans
+        _fivetran_deleted,
+        -- dates
+        -- timestamps
+        created_at,
+        updated_at,
+        _fivetran_synced,
+        deleted_at
+
+        -- Semi-structured data
+    from {{ source('deel_public', 'invoice_line_item') }}
+    where
+        true
+        {% if is_incremental() %}
+        and _fivetran_synced >= '{{ max_date }}' -- noqa
+        {% endif %}
+)
+
+select *
+from final
