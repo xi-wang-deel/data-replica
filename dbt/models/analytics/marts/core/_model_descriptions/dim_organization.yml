@@ -213,9 +213,41 @@ models:
         description: |
           {{ doc("dim_organization__is_trading_company") }}
 
-      - name: is_daily_digest_active
+      - name: is_hris_gender_field_enabled
         description: |
-          {{ doc("dim_organization__is_daily_digest_active") }}
+          {{ doc("dim_organization__is_hris_gender_field_enabled") }}
+
+      - name: is_hris_ethnicity_field_enabled
+        description: |
+          {{ doc("dim_organization__is_hris_ethnicity_field_enabled") }}
+
+      - name: is_hris_neurodiversity_field_enabled
+        description: |
+          {{ doc("dim_organization__is_hris_neurodiversity_field_enabled") }}
+
+      - name: is_hris_pronouns_field_enabled
+        description: |
+          {{ doc("dim_organization__is_hris_pronouns_field_enabled") }}
+
+      - name: is_hris_pronouns_field_enabled
+        description: |
+          {{ doc("dim_organization__is_hris_pronouns_field_enabled") }}
+
+      - name: is_hris_sexual_orientation_field_enabled
+        description: |
+          {{ doc("dim_organization__is_hris_sexual_orientation_field_enabled") }}
+
+      - name: is_hris_religious_beliefs_field_enabled
+        description: |
+          {{ doc("dim_organization__is_hris_religious_beliefs_field_enabled") }}
+
+      - name: is_hris_veteran_status_field_enabled
+        description: |
+          {{ doc("dim_organization__is_hris_veteran_status_field_enabled") }}
+
+      - name: is_hris_disability_status_field_enabled
+        description: |
+          {{ doc("dim_organization__is_hris_disability_status_field_enabled") }}
 
       - name: engage_billing_status
         description: "billing status for the deel engage app - new, trial, free, activate or inactive"

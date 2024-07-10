@@ -244,6 +244,38 @@ models:
         description: |
           {{ doc("base_organization__is_eor_amendments_v2_enabled") }}
 
+      - name: is_hris_gender_field_enabled
+        description: |
+          {{ doc("base_organization__is_hris_gender_field_enabled") }}
+
+      - name: is_hris_ethnicity_field_enabled
+        description: |
+          {{ doc("base_organization__is_hris_ethnicity_field_enabled") }}
+
+      - name: is_hris_neurodiversity_field_enabled
+        description: |
+          {{ doc("base_organization__is_hris_neurodiversity_field_enabled") }}
+
+      - name: is_hris_pronouns_field_enabled
+        description: |
+          {{ doc("base_organization__is_hris_pronouns_field_enabled") }}
+
+      - name: is_hris_sexual_orientation_field_enabled
+        description: |
+          {{ doc("base_organization__is_hris_sexual_orientation_field_enabled") }}
+
+      - name: is_hris_religious_beliefs_field_enabled
+        description: |
+          {{ doc("base_organization__is_hris_religious_beliefs_field_enabled") }}
+
+      - name: is_hris_veteran_status_field_enabled
+        description: |
+          {{ doc("base_organization__is_hris_veteran_status_field_enabled") }}
+
+      - name: is_hris_disability_status_field_enabled
+        description: |
+          {{ doc("base_organization__is_hris_disability_status_field_enabled") }}
+
       - name: is_equity_enabled
         description: |
           {{ doc("base_organization__is_equity_enabled") }}

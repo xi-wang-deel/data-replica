@@ -620,6 +620,12 @@ final as (
         org.is_eor_early_invoice_enabled,
         org.is_hris_gender_field_enabled,
         org.is_hris_ethnicity_field_enabled,
+        org.is_hris_neurodiversity_field_enabled,
+        org.is_hris_pronouns_field_enabled,
+        org.is_hris_sexual_orientation_field_enabled,
+        org.is_hris_religious_beliefs_field_enabled,
+        org.is_hris_veteran_status_field_enabled,
+        org.is_hris_disability_status_field_enabled,
 
         -- Booleans - Product Interest
         coalesce(point.organization_id is not null, false) as has_product_interest,
