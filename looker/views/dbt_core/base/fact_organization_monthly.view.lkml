@@ -69,6 +69,7 @@ view: fact_organization_monthly {
 
   dimension: organization_month_key {
     hidden: yes
+    label: "Organization Month Key"
     type: string
     sql: ${TABLE}.organization_month_key ;;
     description: "Unique id for an organization and month combination. "
@@ -88,6 +89,22 @@ view: fact_organization_monthly {
     description: "The id of each organization in the Deel platform"
   }
 
+  dimension: account_id {
+    hidden: yes
+    type: string
+    label: "Account ID"
+    sql: ${TABLE}.account_id ;;
+    description: "ID of the Account, mapping to Salesforce Accounts"
+  }
+
+  dimension: account_owner_id {
+    hidden: yes
+    label: "Account Owner ID"
+    type: string
+    sql: ${TABLE}.account_owner_id ;;
+    description: "User ID of the account owner, mapping to Salesforce Users"
+  }
+
   dimension: business_unit {
     label: "Business Unit"
     type: string
@@ -102,30 +119,52 @@ view: fact_organization_monthly {
     description: "This field is under TESTING - Field to categorize data by different product types within different Business Unit categories within Deel          "
   }
 
-  dimension: account_owner_id {
-    hidden: yes
-    label: "Account Owner ID"
-    type: string
-    sql: ${TABLE}.account_owner_id ;;
-    description: "User ID of the account owner, mapping to Salesforce Users"
-  }
-
   dimension: region {
+    label: "Region"
     type: string
     sql: ${TABLE}.region ;;
     description: "The region (region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
   dimension: sub_region {
+    label: "Sub Region"
     type: string
     sql: ${TABLE}.sub_region ;;
     description: "The sub_region (sub_region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
   dimension: segment {
+    label: "Segment"
     type: string
     sql: ${TABLE}.segment ;;
     description: "The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
+  }
+
+  dimension: contracts_active_monthly {
+    hidden: yes
+    label: "Contracts Active Monthly"
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.contracts_active_monthly ;;
+    description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
+  }
+
+  dimension: contracts_new {
+    hidden: yes
+    label: "Contracts New"
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.contracts_new ;;
+    description: "Distinct count of new contracts (activated) for an organization in a given time period."
+  }
+
+  dimension: contracts_ended {
+    hidden: yes
+    label: "Contracts Ended"
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.contracts_ended ;;
+    description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period.                    "
   }
 
   dimension: terminations_executed {
@@ -146,6 +185,15 @@ view: fact_organization_monthly {
     description: "Number of addressable terminations executed by an organization in given time period. This is captured across all contract types. Addressable logic is defined per contract type."
   }
 
+  dimension: engage_plugins_active_monthly {
+    hidden: yes
+    label: "Engage Plugins Active Monthly"
+    group_label: "Product Usage Dimensions"
+    type: number
+    sql: ${TABLE}.engage_plugins_active_monthly ;;
+    description: "Total number of plugins with a status = active in a given month"
+  }
+
   dimension: zd_tickets_created {
     hidden: yes
     label: "Zd Tickets Created"
@@ -155,13 +203,107 @@ view: fact_organization_monthly {
     description: "Number of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
   }
 
+  dimension: csat_reviews_submitted {
+    hidden: yes
+    label: "Csat Reviews Submitted"
+    group_label: "Engagement Dimensions"
+    type: number
+    sql: ${TABLE}.csat_reviews_submitted ;;
+    description: "Total number of CSAT reviews recorded for an organization in a given time period. This metric is tracked by the day of submission."
+  }
+
+  dimension: csat_reviews_submitted_good {
+    hidden: yes
+    label: "Csat Reviews Submitted Good"
+    group_label: "Engagement Dimensions"
+    type: number
+    sql: ${TABLE}.csat_reviews_submitted_good ;;
+    description: "Number of CSAT reviews recorded with a `good` rating for an organization in a given time period. This metric is tracked by the day of submission."
+  }
+
+  dimension: csat_reviews_submitted_bad {
+    hidden: yes
+    label: "Csat Reviews Submitted Bad"
+    group_label: "Engagement Dimensions"
+    type: number
+    sql: ${TABLE}.csat_reviews_submitted_bad ;;
+    description: "Number of CSAT reviews recorded with a `bad` rating for an organization in a given time period. This metric is tracked by the day of submission."
+  }
+
+  dimension: csat_reviews_submitted_neutral {
+    hidden: yes
+    label: "Csat Reviews Submitted Neutral"
+    group_label: "Engagement Dimensions"
+    type: number
+    sql: ${TABLE}.csat_reviews_submitted_neutral ;;
+    description: "Number of CSAT reviews recorded with a `nuetral` rating for an organization in a given time period. This metric is tracked by the day of submission."
+  }
+
+  dimension: contracts_payable {
+    hidden: yes
+    type: number
+    label: "Contracts Payable"
+    group_label: "Contract Dimensions"
+    sql: ${TABLE}.contracts_payable ;;
+    description: "Total number of contracts with paid/issued invoices in a given month paid by the organization"
+  }
+
+  dimension: has_contracts_payable_monthly {
+    hidden: yes
+    type: yesno
+    group_label: "Organization Booleans"
+    sql: ${TABLE}.has_contracts_payable_monthly ;;
+    description: "Returns TRUE for organizations that have at least one contract with an issued/payable invoice in a given month."
+  }
+
+  dimension: is_organization_payable_monthly {
+    hidden: yes
+    label: "Is Organization Payable Monthly"
+    group_label: "Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_organization_payable_monthly ;;
+    description: "Returns TRUE for organizations that have at least one issued invoice in a given month."
+  }
+
+  dimension: is_organization_paid_monthly {
+    type: yesno
+    sql: ${TABLE}.is_organization_paid_monthly ;;
+    group_label: "Organization Booleans"
+    description: "Returns TRUE for organizations that have at least one paid invoice in a given month."
+  }
+
+  dimension: invoices_issued {
+    type: number
+    label: "Invoices Issued"
+    sql: ${TABLE}.invoices_issued ;;
+    group_label: "Payment Dimensions"
+    description: "Total number of invoices issued for an organization in a given month"
+  }
+
+  dimension: invoice_issued_amount_usd {
+    type: number
+    label: "Invoices Issued Amount USD"
+    sql: ${TABLE}.invoice_issued_amount_usd ;;
+    group_label: "Payment Dimensions"
+    description: "Invoice [$] amount issued for an organization in a given month"
+  }
+
   dimension: invoices_paid {
     hidden: yes
     label: "Invoices Paid"
     group_label: "Payment Dimensions"
     type: number
     sql: ${TABLE}.invoices_paid ;;
-    description: "Total number of invoices paid for an organization on a given day"
+    description: "Total number of invoices paid for an organization in a given month"
+  }
+
+  dimension: invoice_paid_amount_usd {
+    hidden: yes
+    label: "Invoice Paid Amount USD"
+    group_label: "Payment Dimensions"
+    type: number
+    sql: ${TABLE}.invoice_paid_amount_usd ;;
+    description: "Invoice [$] amount paid for an organization in a given month"
   }
 
   dimension: gmv_amount_usd {
@@ -224,7 +366,7 @@ view: fact_organization_monthly {
     group_label: "Revenue Dimensions"
     type: string
     sql: ${TABLE}.saas_revenue_usd ;;
-    description: "Total amount of Saas revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
+    description: "Total amount of SaaS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
   }
 
   dimension: service_revenue_usd {
@@ -263,111 +405,145 @@ view: fact_organization_monthly {
     description: "Returns TRUE if an organization had at least one contract contributing revenue in a given month"
   }
 
-  dimension: contracts_active_monthly {
+  dimension: is_organization_generating_saas_service_revenue_monthly {
     hidden: yes
-    group_label: "Contract Dimensions"
-    type: number
-    sql: ${TABLE}.contracts_active_monthly ;;
-    description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
-  }
-
-  dimension: contracts_new {
-    hidden: yes
-    group_label: "Contract Dimensions"
-    type: number
-    sql: ${TABLE}.contracts_new ;;
-    description: "Distinct count of new contracts (activated) for an organization in a given time period."
-  }
-
-  dimension: contracts_ended {
-    hidden: yes
-    group_label: "Contract Dimensions"
-    type: number
-    sql: ${TABLE}.contracts_ended ;;
-    description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
-  }
-
-  dimension: engage_plugins_active_monthly {
-    hidden: yes
-    group_label: "Product Usage Dimensions"
-    type: number
-    sql: ${TABLE}.engage_plugins_active_monthly ;;
-    description: "Total number of plugins with a status = active in a given month"
-  }
-
-  dimension: csat_reviews_submitted {
-    hidden: yes
-    group_label: "Engagement Dimensions"
-    type: number
-    sql: ${TABLE}.csat_reviews_submitted ;;
-    description: "Total number of CSAT reviews recorded for an organization in a given time period. This metric is tracked by the day of submission."
-  }
-
-  dimension: csat_reviews_submitted_good {
-    hidden: yes
-    group_label: "Engagement Dimensions"
-    type: number
-    sql: ${TABLE}.csat_reviews_submitted_good ;;
-    description: "Number of CSAT reviews recorded with a `good` rating for an organization in a given time period. This metric is tracked by the day of submission."
-  }
-
-  dimension: csat_reviews_submitted_bad {
-    hidden: yes
-    group_label: "Engagement Dimensions"
-    type: number
-    sql: ${TABLE}.csat_reviews_submitted_bad ;;
-    description: "Number of CSAT reviews recorded with a `bad` rating for an organization in a given time period. This metric is tracked by the day of submission."
-  }
-
-  dimension: csat_reviews_submitted_neutral {
-    hidden: yes
-    group_label: "Engagement Dimensions"
-    type: number
-    sql: ${TABLE}.csat_reviews_submitted_neutral ;;
-    description: "Number of CSAT reviews recorded with a `nuetral` rating for an organization in a given time period. This metric is tracked by the day of submission."
-  }
-
-  dimension: contracts_payable_monthly {
-    hidden: yes
-    group_label: "Contract Dimensions"
-    type: number
-    sql: ${TABLE}.contracts_payable_monthly ;;
-    description: "Total number of contracts with paid/issued invoices in a given month paid by the organization"
-  }
-
-  dimension: invoice_paid_amount_usd {
-    hidden: yes
-    group_label: "Payment Dimensions"
-    type: number
-    sql: ${TABLE}.invoice_paid_amount_usd ;;
-    description: "Invoice [$] amount paid for an organization on a given day"
+    label: "Is Organization Generating Saas Service Revenue Monthly"
+    group_label: "Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_organization_generating_saas_service_revenue_monthly ;;
+    description: "Returns TRUE is the organization has generated SaaS or Service revenues above 0 dollars in a given month      "
   }
 
   dimension: is_organization_active_monthly {
     hidden: yes
+    label: "Is Organization Active Monthly"
     group_label: "Organization Booleans"
     type: yesno
     sql: ${TABLE}.is_organization_active_monthly ;;
     description: "Returns TRUE if an organization had either saas_revenue, service_revenue, or contracts_active above 0 in a given month"
   }
 
-  dimension: is_organization_generating_saas_service_revenue_monthly {
+  dimension: is_organization_new {
     hidden: yes
-    group_label: "Organization Booleans"
     type: yesno
-    sql: ${TABLE}.is_organization_generating_saas_service_revenue_monthly ;;
-    description: "Returns TRUE is the organization has generated SaaS or Service revenues above 0 dollars in a given month"
+    sql: ${TABLE}.is_organization_new ;;
+    description: ""
   }
 
-  dimension: is_organization_payable_monthly {
+  dimension: saas_revenue_usd_0m {
     hidden: yes
-    group_label: "Organization Booleans"
-    type: yesno
-    sql: ${TABLE}.is_organization_payable_monthly ;;
-    description: "Returns TRUE for organizations that have at least one contract with an issued/payable invoice in a given month"
+    type: string
+    sql: ${TABLE}.saas_revenue_usd_0m ;;
+    description: "SaaS revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month."
+  }
+
+  dimension: saas_revenue_usd_12m {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.saas_revenue_usd_12m ;;
+    description: "SaaS revenue 12 months before the reporting month."
+  }
+
+  dimension: revenue_usd_0m {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.revenue_usd_0m ;;
+    description: "All revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month."
+  }
+
+  dimension: revenue_usd_12m {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.revenue_usd_12m ;;
+    description: "All revenue 12 months before the reporting month."
+  }
+
+  dimension: products_active_start_of_month {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_active_start_of_month ;;
+    description: ""
+  }
+
+  dimension: products_churning_end_of_month {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_churning_end_of_month ;;
+    description: ""
+  }
+
+  dimension: products_active_12m {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_active_12m ;;
+    description: ""
+  }
+
+  dimension: products_churned_end_of_month_after_active_12m {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_churned_end_of_month_after_active_12m ;;
+    description: ""
+  }
+
+  dimension: products_churned_in_next_12m {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_churned_in_next_12m ;;
+    description: ""
+  }
+
+  dimension: products_won_back_in_next_12m {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_won_back_in_next_12m ;;
+    description: ""
+  }
+
+  dimension: products_churning_end_of_month_orgs_above_500_usd {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_churning_end_of_month_orgs_above_500_usd ;;
+    description: "The number of products which are churning at the end of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  dimension: products_active_start_of_month_orgs_above_500_usd {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_active_start_of_month_orgs_above_500_usd ;;
+    description: "The number of products which are active at the start of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  dimension: products_churned_end_of_month_after_active_12m_orgs_above_500_usd {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_churned_end_of_month_after_active_12m_orgs_above_500_usd ;;
+    description: "The number of products lost in the last 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  dimension: products_active_12m_orgs_above_500_usd {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_active_12m_orgs_above_500_usd ;;
+    description: "The number of products which were active 12 months before the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  dimension: products_churned_in_next_12m_orgs_above_500_usd {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_churned_in_next_12m_orgs_above_500_usd ;;
+    description: "The number of products which are churning at the end of the reporting month and remain churned in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  dimension: products_won_back_in_next_12m_orgs_above_500_usd {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.products_won_back_in_next_12m_orgs_above_500_usd ;;
+    description: "The number of products which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
 #}
+
 
 ##################
 #----MEASURES----#
