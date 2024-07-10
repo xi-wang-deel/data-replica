@@ -191,14 +191,18 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.saas_revenue_usd_12m,
         orm.revenue_usd_0m,
         orm.revenue_usd_12m,
-        orm.products_active_start_of_month,
         orm.products_churning_end_of_month,
-        orm.products_active_12m,
+        orm.products_active_start_of_month,
         orm.products_churned_end_of_month_after_active_12m,
-        orm.products_churned_12m,
-        orm.products_won_back_after_churn_last_12m,
-        orm.products_churned_start_of_month_after_churn_last_12m
-
+        orm.products_active_12m,
+        orm.products_churned_in_next_12m,
+        orm.products_won_back_in_next_12m,
+        orm.products_churning_end_of_month_orgs_above_500_usd,
+        orm.products_active_start_of_month_orgs_above_500_usd,
+        orm.products_churned_end_of_month_after_active_12m_orgs_above_500_usd,
+        orm.products_active_12m_orgs_above_500_usd,
+        orm.products_churned_in_next_12m_orgs_above_500_usd,
+        orm.products_won_back_in_next_12m_orgs_above_500_usd
     from active_org_date_spine as acods
         left join organization_monthly_agg as oacd
             on acods.unique_key = oacd.unique_key

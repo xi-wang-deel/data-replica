@@ -202,9 +202,14 @@ final as (
         rc.products_active_start_of_month,
         rc.products_churned_end_of_month_after_active_12m,
         rc.products_active_12m,
-        rc.products_churned_12m,
-        rc.products_won_back_after_churn_last_12m,
-        rc.products_churned_start_of_month_after_churn_last_12m
+        rc.products_churned_in_next_12m,
+        rc.products_won_back_in_next_12m,
+        rc.products_churning_end_of_month_orgs_above_500_usd,
+        rc.products_active_start_of_month_orgs_above_500_usd,
+        rc.products_churned_end_of_month_after_active_12m_orgs_above_500_usd,
+        rc.products_active_12m_orgs_above_500_usd,
+        rc.products_churned_in_next_12m_orgs_above_500_usd,
+        rc.products_won_back_in_next_12m_orgs_above_500_usd
     -- TODO: Add remaining metrics from other GTM areas
     from
         date_spine as ds

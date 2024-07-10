@@ -56,9 +56,15 @@ final as (
         sum(products_active_start_of_month) as products_active_start_of_month,
         sum(products_churned_end_of_month_after_active_12m) as products_churned_end_of_month_after_active_12m,
         sum(products_active_12m) as products_active_12m,
-        sum(products_churned_12m) as products_churned_12m,
-        sum(products_won_back_after_churn_last_12m) as products_won_back_after_churn_last_12m,
-        sum(products_churned_start_of_month_after_churn_last_12m) as products_churned_start_of_month_after_churn_last_12m
+        sum(products_churned_in_next_12m) as products_churned_in_next_12m,
+        sum(products_won_back_in_next_12m) as products_won_back_in_next_12m,
+
+        sum(products_churning_end_of_month_orgs_above_500_usd) as products_churning_end_of_month_orgs_above_500_usd,
+        sum(products_active_start_of_month_orgs_above_500_usd) as products_active_start_of_month_orgs_above_500_usd,
+        sum(products_churned_end_of_month_after_active_12m_orgs_above_500_usd) as products_churned_end_of_month_after_active_12m_orgs_above_500_usd,
+        sum(products_active_12m_orgs_above_500_usd) as products_active_12m_orgs_above_500_usd,
+        sum(products_churned_in_next_12m_orgs_above_500_usd) as products_churned_in_next_12m_orgs_above_500_usd,
+        sum(products_won_back_in_next_12m_orgs_above_500_usd) as products_won_back_in_next_12m_orgs_above_500_usd
     from retention_region
     group by all
 )

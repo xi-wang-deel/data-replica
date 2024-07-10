@@ -53,9 +53,15 @@ final as (
         sum(orgs_active_start_of_month) as orgs_active_start_of_month,
         sum(orgs_churned_end_of_month_after_active_12m) as orgs_churned_end_of_month_after_active_12m,
         sum(orgs_active_12m) as orgs_active_12m,
-        sum(orgs_churned_12m) as orgs_churned_12m,
-        sum(orgs_won_back_after_churn_last_12m) as orgs_won_back_after_churn_last_12m,
-        sum(orgs_churned_start_of_month_after_churn_last_12m) as orgs_churned_start_of_month_after_churn_last_12m
+        sum(orgs_churned_in_next_12m) as orgs_churned_in_next_12m,
+        sum(orgs_won_back_in_next_12m) as orgs_won_back_in_next_12m,
+
+        sum(orgs_churning_end_of_month_orgs_above_500_usd) as orgs_churning_end_of_month_orgs_above_500_usd,
+        sum(orgs_active_start_of_month_orgs_above_500_usd) as orgs_active_start_of_month_orgs_above_500_usd,
+        sum(orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd) as orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd,
+        sum(orgs_active_12m_orgs_above_500_usd) as orgs_active_12m_orgs_above_500_usd,
+        sum(orgs_churned_in_next_12m_orgs_above_500_usd) as orgs_churned_in_next_12m_orgs_above_500_usd,
+        sum(orgs_won_back_in_next_12m_orgs_above_500_usd) as orgs_won_back_in_next_12m_orgs_above_500_usd
     from retention_region
     group by all
 )
