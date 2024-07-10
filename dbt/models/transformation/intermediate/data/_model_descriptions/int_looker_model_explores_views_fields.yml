@@ -123,6 +123,14 @@ models:
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__field_lookml_layer") }}
 
+      - name: field_view_lookml_link
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_view_lookml_link") }}
+
+      - name: field_view_lookml_directory
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_view_lookml_directory") }}
+
       - name: num_times_historically_used
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__num_times_historically_used") }}

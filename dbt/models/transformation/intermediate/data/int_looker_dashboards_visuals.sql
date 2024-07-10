@@ -3,8 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'data_team',
-    tags = ['hourly'],
-    enabled = false
+    tags = ['hourly']
 ) }}
 
 with query_history as ( --filters last query_id run to get one row per query_id
