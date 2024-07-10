@@ -56,10 +56,10 @@ view: +dim_contracts {
       status,
       created_at_time,
       updated_at_time,
-      effective_date_time,
+      effective_time,
       client_signed_at_time,
       worker_signed_at_time,
-      actual_end_date_date
+      actual_end_date
     ]
   }
 
@@ -84,138 +84,17 @@ view: +dim_contracts {
 #{
 
     dimension: admin_web_link {
+      group_label: "Contract Core Info"
       type: string
-      sql: concat(${TABLE}."ADMIN_DASH_LINK", '/details');;
+      sql: concat(${admin_dash_link}, '/details');;
       link: {
         label: "Go to admin dashboard"
         url: "{{ value }}"
       }
-    }
-
-    dimension: admin_payslip_link {
-      type: string
-      sql: concat(${TABLE}."ADMIN_DASH_LINK", '/payslips');;
-      link: {
-        label: "Go to admin dashboard"
-        url: "{{ value }}"
-      }
-    }
-
-    dimension_group: contractor_signed_timezone {
-      type: time
-      timeframes: [
-        date,
-        time,
-      ]
-      sql: convert_timezone(${timezone}, ${TABLE}."WORKER_SIGNED_AT") ;;
-    }
-
-    dimension_group: client_signed_timezone {
-      group_label: "Contract Info"
-      type: time
-      timeframes: [
-        date,
-        time,
-      ]
-      sql: convert_timezone(${timezone}, ${TABLE}."CLIENT_SIGNED_AT") ;;
-    }
-
-    dimension: status_order {
-      type: number
-      sql: CASE
-                WHEN ${status} = 'new' THEN 0
-                WHEN ${status} = 'under_review' THEN 1
-                WHEN ${status} = 'rejected' THEN 2
-                WHEN ${status} = 'waiting_for_employee_contract' THEN 3
-                WHEN ${status} = 'waiting_for_eor_sign' THEN 4
-                WHEN ${status} = 'waiting_for_employee_sign' THEN 6
-                WHEN ${status} = 'waiting_for_contractor_sign' THEN 7
-                WHEN ${status} = 'awaiting_deposit_payment' THEN 8
-                WHEN ${status} = 'waiting_for_client_payment' THEN 9
-                WHEN ${status} = 'processing_payment' THEN 10
-                WHEN ${status} = 'in_progress' THEN 11
-                WHEN ${status} = 'completed' THEN 12
-                WHEN ${status} = 'cancelled' THEN 13
-                WHEN ${status} = 'user_cancelled' THEN 14
-                ELSE 15
-              END;;
-    }
-
-    dimension: payment_cycle_status_is_overdue_or_on_time {
-      type: string
-      sql:  case when ${payment_cycle_status} in ('overdue') then 'Overdue'
-              else 'On_Time'
-        end   ;;
-      description: "Groups to Indicates if payment was made on time or overdue"
-    }
-
-    dimension: days_since_last_update {
-      type: number
-      label: "Days since last contract update"
-      value_format: "0.00"
-      sql: datediff('hour', ${updated_at_time}, current_timestamp()) / 24 ;;
-    }
-
-    dimension: hours_since_last_status_updated {
-      type: number
-      sql: datediff(hours, ${last_status_updated_at_time}, current_timestamp()) ;;
-      description: "Time in hours since the last contract status update."
-    }
-
-    dimension: days_since_last_status_updated {
-      type: number
-      sql: datediff(hours, ${last_status_updated_at_time}, current_timestamp()) / 24 ;;
-      description: "Time in hours since the last contract status update."
-    }
-
-    dimension: days_since_last_update_sla_status {
-      type: string
-      label: "SLA status based on days since last update"
-      sql: case
-              when ${days_since_last_status_updated} < 1.0 then 'A) Within SLA'
-              when ${days_since_last_status_updated} < 2.0 then 'B) SLA in risk'
-              when ${days_since_last_status_updated} >= 2.0 then 'C) SLA missed'
-             end ;;
-      html: {% if value == 'A) Within SLA' %}
-                <div style="color: #58933f; font-size:100%; text-align:center">{{ rendered_value }}</div>
-                {% elsif value == 'B) SLA in risk' %}
-                <div style="color: #e1ae14; font-size:100%; text-align:center">{{ rendered_value }}</div>
-                {% elsif value == 'C) SLA missed' %}
-                <div style="color: #cc0000; font-size:100%; text-align:center">{{ rendered_value }}</div>
-                {% else %}
-                <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
-                {% endif %}
-                ;;
-    }
-
-    dimension: days_since_last_update_sla_status_country_specific {
-      type: string
-      label: "SLA status based on days since last update"
-      sql: case
-              when coalesce(${eor_start_date_buffer},2) - ${days_since_last_status_updated} <= 0 then 'C) SLA missed'
-              when coalesce(${eor_start_date_buffer},2) - ${days_since_last_status_updated} <= 1 then 'B) SLA in risk'
-              when coalesce(${eor_start_date_buffer},2) - ${days_since_last_status_updated} >= 1 then 'A) Within SLA'
-             end ;;
-      html: {% if value == 'A) Within SLA' %}
-              <div style="color: #58933f; font-size:100%; text-align:center">{{ rendered_value }}</div>
-              {% elsif value == 'B) SLA in risk' %}
-              <div style="color: #e1ae14; font-size:100%; text-align:center">{{ rendered_value }}</div>
-              {% elsif value == 'C) SLA missed' %}
-              <div style="color: #cc0000; font-size:100%; text-align:center">{{ rendered_value }}</div>
-              {% else %}
-              <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
-              {% endif %}
-              ;;
-      description: "SLA category based on eor country data - valid only for contracts awaiting EOR to send EA."
-    }
-
-    dimension: days_to_miss_country_specific_SLA {
-      type: number
-      sql: ${eor_start_date_buffer} - ${days_since_last_status_updated} ;;
-      description: "Days left to miss SLA for sending EA."
     }
 
     dimension: dynamic_timeframe_contractor_signed {
+      group_label: "Worker Fields"
       type: string
       sql:
             case
@@ -226,26 +105,9 @@ view: +dim_contracts {
             end ;;
     }
 
-    dimension: ic_paid_work_last_complete_month {
-      group_label: "IC Earnings"
-      label: "IC Paid Submitted Work Last Complete Month (USD)"
-      description: "Total amount paid to the contractor for the submitted work in the last complete month (USD)"
-      type: number
-      value_format: "0.00"
-      sql: ${TABLE}."PAID_WORK_LAST_COMPLETE_MONTH_AMOUNT_USD" ;;
-    }
-
-    dimension: annualized_ic_earnings {
-      group_label: "IC Earnings"
-      label: "Annualized IC Earnings (USD)"
-      description: "Annualized contractor's earnings based on the amount paid to the contractor for the submitted work in the last complete month (USD)"
-      type: number
-      value_format: "0.00"
-      sql: ${paid_work_last_complete_month_amount_usd} * 12 ;;
-    }
-
     # to calculate client signing time when (i) the client creates the contract and (ii) the client signing is the same person as the person creating the contract and (iii) the client signs before the contractor
     dimension: time_contract_create_to_client_signed {
+      group_label: "Contract Main Milestones"
       label: "# Hours Contract Create To Client Signed"
       description: "Number of hours between the moment the contract is created and the moment the client signs"
       type: number
@@ -255,6 +117,7 @@ view: +dim_contracts {
 
     # to calculate client signing time when (i) the client creates the contract and (ii) the client signing is the same person as the person creating the contract and (iii) the client signs after the contractor
     dimension: time_contractor_signed_to_client_signed {
+      group_label: "Contract Main Milestones"
       label: "# Hours Contractor Signed To Client Signed"
       description: "Number of hours between the moment the contractor signs and the moment the client signs"
       type: number
@@ -264,6 +127,7 @@ view: +dim_contracts {
 
     # to calculate client signing time when the contractor creates the contract
     dimension: time_invited_client_at_to_client_signed {
+      group_label: "Contract Main Milestones"
       label: "# Hours Invited Client At To Client Signed"
       description: "Number of hours between the moment the client is invited to sign the contract (by the contractor) and the moment the client signs"
       type: number
@@ -273,6 +137,7 @@ view: +dim_contracts {
 
     # to calculate contractor signing time when (i) the contractor creates the contract and (ii) the contractor signs before the client
     dimension: time_contract_create_to_contractor_signed {
+      group_label: "Contract Main Milestones"
       label: "# Hours Contract Create To Contractor Signed"
       description: "Number of hours between the moment the contract is created and the moment the contractor signs"
       type: number
@@ -282,6 +147,7 @@ view: +dim_contracts {
 
     # to calculate contractor signing time when (i) the contractor creates the contract and (ii) the contractor signs after the client
     dimension: time_client_signed_to_contractor_signed {
+      group_label: "Contract Main Milestones"
       label: "# Hours Client Signed To Contractor Signed"
       description: "Number of hours between the moment the client signs and the moment the contractor signs"
       type: number
@@ -291,12 +157,59 @@ view: +dim_contracts {
 
     # to calculate contractor signing time when the client creates the contract
     dimension: time_invited_contractor_at_to_contractor_signed {
+      group_label: "Contract Main Milestones"
       label: "# Hours Invited Contractor At To Contractor Signed"
       description: "Number of hours between the moment the contractor is invited to sign the contract (by the client) and the moment the contractor signs"
       type: number
       value_format: "0.00"
       sql: datediff('hour', ${ic_contractor_invited_at_time}, ${worker_signed_at_time}) ;;
     }
+
+    dimension: is_new_i9_process {
+      group_label: "Contract Core Info"
+      type: yesno
+      sql: case
+            when ${contract_type} = 'eor' and ${eor_signed_ea_at_date} >= '2023-08-01'::date then true
+            when ${contract_type} = 'global_payroll' and ${start_date} >= '2023-08-16'::date then true
+            else false
+           end
+            ;;
+    }
+
+      dimension: is_i9_section_2_approved {
+        group_label: "Contract Core Info"
+        type: yesno
+        sql: iff(${i9_sections_2_status} = 'approved', true, false) ;;
+      }
+
+      dimension: i9_deadline_missed {
+        group_label: "Contract Core Info"
+        type: yesno
+        sql: iff(${i9_days_left_before_deadline} < 0, true, false) ;;
+        html:
+              {% if value == 'Yes' %}
+                <div style="color: black; background-color: #e38b78; font-size:100%; text-align:center">{{ rendered_value }}</div>
+              {% else %}
+                <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+              {% endif %} ;;
+      }
+
+      dimension: i9_deadline {
+        group_label: "Contract Core Info"
+        type: date
+        sql: case
+                when ${country} = 'US' and ${is_new_i9_process} = 'no' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then '2023-08-31'::date
+                when ${contract_type} = 'eor' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${eor_signed_ea_at_date}::date)
+                when ${contract_type} = 'global_payroll' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${start_date}::date)
+             end;;
+      }
+
+      dimension: i9_days_left_before_deadline {
+        group_label: "Contract Core Info"
+        type: number
+        value_format_name: decimal_1
+        sql: iff(${country}= 'US', datediff('hour', current_timestamp(), ${i9_deadline}) / 24, null) ;;
+      }
 
 #}
 
@@ -313,10 +226,10 @@ view: +dim_contracts {
     }
 
     measure: count_contracts_w_visa {
-      type: sum
-      group_label: "Global mobility measures"
-      sql: case when ${eor_has_work_visa} = 'true' then 1 else 0 end ;;
+      type: count
+      group_label: "Contract Info measures"
       drill_fields: [details*]
+      filters: [eor_has_work_visa: "Yes"]
     }
 
     measure: count_salary_match {
@@ -326,39 +239,28 @@ view: +dim_contracts {
       drill_fields: [details*]
     }
 
-    measure: avg_time_countersign {
-      group_label: "Contract Info measures"
-      type:  average
-      precision: 2
-      value_format: "0.00"
-      sql: ${time_to_countersign} ;;
-      drill_fields: [details*]
+    measure: count_i9_section_2_approved {
+      type: count
+      group_label: "I9 measures"
+      filters: [is_i9_section_2_approved: "Yes"]
     }
 
-    measure: median_time_countersign {
-      group_label: "Contract Info measures"
-      type:  number
-      value_format: "0.00"
-      sql: median(${time_to_countersign}) ;;
-      drill_fields: [details*]
+    measure: count_i9_section_2_not_approved {
+      type: count
+      group_label: "I9 measures"
+      filters: [is_i9_section_2_approved: "No", contract_type: "employee, global_payroll"]
     }
 
-    measure: avg_days_since_last_update {
-      group_label: "Contract Info measures"
-      type: average
-      label: "Avg days since last contract update"
-      value_format: "0.00"
-      sql: ${days_since_last_update} ;;
-      drill_fields: [detail*]
+    measure: count_i9_section_2_not_approved_deadline_missed {
+      type: count
+      group_label: "I9 measures"
+      filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "Yes"]
     }
 
-    measure: avg_days_since_last_status_updated {
-      group_label: "Contract Info measures"
-      type: average
-      label: "Avg days since last status updated"
-      value_format: "0.00"
-      sql: ${days_since_last_status_updated} ;;
-      drill_fields: [detail*]
+    measure: count_i9_section_2_not_approved_deadline_in_3_days {
+      type: count
+      group_label: "I9 measures"
+      filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "No", i9_days_left_before_deadline: "<=3"]
     }
 
     measure: avg_time_contract_create_to_client_signed {
