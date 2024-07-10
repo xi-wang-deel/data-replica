@@ -14,6 +14,7 @@ with final as (
         profileid as profile_id,
         teamid as team_id,
         role,
+        role_id,
         approver,
         itemapprover as has_item_approver,
         itemadjuster as has_item_adjuster,

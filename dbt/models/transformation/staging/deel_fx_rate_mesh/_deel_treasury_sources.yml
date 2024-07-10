@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: deel_fx_rate_mesh
+    database: RAW
+    tables:
+      - name: exchange_rates

@@ -1,4 +1,4 @@
--- stg_deel_treasury__institutions.sql
+-- stg_deel_treasury__institutions
 
 {{
   config(

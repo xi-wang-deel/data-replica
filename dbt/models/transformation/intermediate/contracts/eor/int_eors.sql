@@ -39,6 +39,7 @@ with eor_profile_info as (
 additional_info as (
     select
         eor.legal_entity_id,
+        le.name as eor_legal_entity_name,
         array_agg(p.name) as core_ops_country_owner_name,
         array_agg(p.email) as core_ops_country_owner_email
     from
@@ -53,7 +54,9 @@ additional_info as (
                 and pro.type = 'CORE_OPS'
         left join {{ ref('stg_deel_public__profile') }} as p
             on pro.profileid = p.profile_id
-    group by 1
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on eor.legal_entity_id = le.legal_entity_id
+    group by 1, 2
 ),
 
 final as (
@@ -95,6 +98,7 @@ final as (
         ep.eor_zip,
         ep.signer_name_on_sow_and_ea,
         ep.icp_name,
+        ai.eor_legal_entity_name,
         ep.legal_entity_phone_number,
         ep.legal_entity_registration_number,
         ep.billing_legal_entity_name,

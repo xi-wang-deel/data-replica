@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_public__draft_quotes
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing draft data from EOR quote creation flow
+
+    columns:
+
+      - name: draft_quote_id
+        description: |
+          {{ doc("stg_deel_public__draft_quotes__draft_quote_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__draft_quotes__contract_id") }}
+        tests:
+          - unique
+
+      - name: created_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__draft_quotes__created_by_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__draft_quotes__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__draft_quotes__public_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__draft_quotes__contract_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__draft_quotes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__draft_quotes__updated_at") }}

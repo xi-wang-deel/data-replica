@@ -307,6 +307,20 @@ view: fact_contracts_activity {
       description: "Timestamp where the contract becomes deactive (deactivation logic is different for each contract type)"
     }
 
+    dimension: has_mobility_management_fee_subscription {
+      type: yesno
+      group_label: "Addon/Feature"
+      sql: ${TABLE}.has_mobility_management_fee_subscription ;;
+      description: "Boolean flag to identify if contract has a mobility management fee subscription"
+    }
+
+    dimension: eor_has_work_visa {
+      type: yesno
+      group_label: "Addon/Feature"
+      sql: ${TABLE}.eor_has_work_visa ;;
+      description: "Boolean flag to identify if an EOR contract has a work visa"
+    }
+
     dimension: is_shielded {
       type: yesno
       group_label: "Addon/Feature"

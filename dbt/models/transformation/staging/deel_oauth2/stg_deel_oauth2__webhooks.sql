@@ -1,4 +1,4 @@
--- stg_deel_oauth2__webhooks.sql
+-- stg_deel_oauth2__webhooks
 
 {{
   config(

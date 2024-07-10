@@ -17,6 +17,7 @@ models:
           {{ doc("deel_treasury__contracts__contract_id") }}
         tests:
           - not_null
+          - unique
 
       - name: client_profile_id
         description: |

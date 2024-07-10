@@ -14,6 +14,9 @@ models:
       - name: vendor_id
         description: |
           {{ doc("stg_deel_adjustments__vendors__id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: name
         description: |

@@ -61,6 +61,7 @@ lead_contact as (
         coalesce(contacts.hubspot_id, leads.hubspot_id) as hubspot_id,
         coalesce(contacts.owner_id, leads.owner_id) as prospect_owner_id,
         coalesce(contacts.contact_sdr_owner_id, leads.lead_sdr_owner_id) as prospect_sdr_owner_id,
+        coalesce(contacts.qualifying_sdr_id, leads.qualifying_sdr_id) as prospect_qualifying_sdr_id,
         coalesce(contacts.heap_id, leads.heap_id) as heap_id,
         coalesce(contacts.amplitude_device_id, leads.amplitude_device_id) as amplitude_device_id,
         coalesce(contacts.amplitude_session_id, leads.amplitude_session_id) as amplitude_session_id,
@@ -97,6 +98,8 @@ lead_contact as (
         contact_opportunity.is_won,
         contacts.is_no_show,
         iff(demandbase_abm_account.account_id is null, false, true) as is_demandbase_abm_account,
+        coalesce(contacts.is_email_valid, leads.is_email_valid) as is_email_valid,
+        coalesce(contacts.email_validation_detail, leads.email_validation_detail) as email_validation_detail,
 
         -- Dates
         coalesce(contacts.last_activity_date, leads.last_activity_date) as last_activity_date,

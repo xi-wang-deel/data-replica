@@ -1,4 +1,4 @@
--- stg_deel_adjustments__category_contract_types.sql
+-- stg_deel_adjustments__category_contract_types
 
 {{
   config(

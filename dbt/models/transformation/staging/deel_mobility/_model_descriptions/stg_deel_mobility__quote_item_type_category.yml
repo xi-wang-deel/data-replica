@@ -11,6 +11,11 @@ models:
       Table storing Deel Mobility flexible quote item type category data
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: quote_item_type_id
         description: |
           {{ doc("deel_mobility_quote_item_type_category__quote_item_type_id") }}

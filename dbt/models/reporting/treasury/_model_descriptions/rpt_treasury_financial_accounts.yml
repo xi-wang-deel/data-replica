@@ -132,3 +132,7 @@ models:
       - name: treasury_transactions_before_opening_date
         description: |
           {{ doc("rpt_treasury_financial_accounts__treasury_transactions_before_opening_date") }}
+
+      - name: is_finance_analytics_tracked
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__is_finance_analytics_tracked") }}          

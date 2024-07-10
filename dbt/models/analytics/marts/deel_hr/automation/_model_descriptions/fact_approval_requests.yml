@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: fact_approval_requests
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains the approval requests and corresponding policy details
+
+    columns:
+      - name: approval_request_id
+        description: |
+          {{ doc("int_approval_requests__approval_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: approval_policy_id
+        description: |
+          {{ doc("int_approval_requests__approval_policy_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("int_approval_requests__external_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_approval_requests__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("int_approval_requests__public_id") }}
+
+      - name: requester_hris_profile_id
+        description: |
+          {{ doc("int_approval_requests__requester_hris_profile_id") }}
+
+      - name: requester_profile_id
+        description: |
+          {{ doc("int_approval_requests__requester_profile_id") }}
+
+      - name: subject_hris_profile_id
+        description: |
+          {{ doc("int_approval_requests__subject_hris_profile_id") }}
+
+      - name: subject_profile_id
+        description: |
+          {{ doc("int_approval_requests__subject_profile_id") }}
+
+      - name: approval_policy_description
+        description: |
+          {{ doc("int_approval_requests__approval_policy_description") }}
+
+      - name: approval_policy_domain
+        description: |
+          {{ doc("int_approval_requests__approval_policy_domain") }}
+
+      - name: approval_policy_name
+        description: |
+          {{ doc("int_approval_requests__approval_policy_name") }}
+
+      - name: created_by
+        description: |
+          {{ doc("int_approval_requests__policy_created_by") }}
+
+      - name: domain
+        description: |
+          {{ doc("int_approval_requests__domain") }}
+
+      - name: has_notification
+        description: |
+          {{ doc("int_approval_requests__policy_has_notification") }}
+
+      - name: has_reminder
+        description: |
+          {{ doc("int_approval_requests__policy_has_reminder") }}
+
+      - name: is_approval_policy_modified
+        description: |
+          {{ doc("int_approval_requests__is_approval_policy_modified") }}
+
+      - name: is_deletable
+        description: |
+          {{ doc("int_approval_requests__is_policy_deletable") }}
+
+      - name: is_editable
+        description: |
+          {{ doc("int_approval_requests__is_policy_editable") }}
+
+      - name: is_resolution_event_acked
+        description: |
+          {{ doc("int_approval_requests__is_resolution_event_acked") }}
+
+      - name: modified_by
+        description: |
+          {{ doc("int_approval_requests__policy_modified_by") }}
+
+      - name: notification_types
+        description: |
+          {{ doc("int_approval_requests__notification_types") }}
+
+      - name: reminder
+        description: |
+          {{ doc("int_approval_requests__policy_reminder") }}
+
+      - name: request_details
+        description: |
+          {{ doc("int_approval_requests__request_details") }}
+
+      - name: request_status
+        description: |
+          {{ doc("int_approval_requests__request_status") }}
+
+      - name: requester_message
+        description: |
+          {{ doc("int_approval_requests__requester_message") }}
+
+      - name: should_skip_events
+        description: |
+          {{ doc("int_approval_requests__should_skip_events") }}
+
+      - name: should_skip_notifications
+        description: |
+          {{ doc("int_approval_requests__should_skip_notifications") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_approval_requests__policy_created_at") }}
+
+      - name: modified_at
+        description: |
+          {{ doc("int_approval_requests__policy_modified_at") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("int_approval_requests__request_requested_at") }}
+
+      - name: resolution_event_last_sent_at
+        description: |
+          {{ doc("int_approval_requests__resolution_event_last_sent_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_approval_requests__request_updated_at") }}

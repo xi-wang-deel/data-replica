@@ -23,7 +23,6 @@ explore: paid_performance_weekly {
   view_name: paid_performance
 }
 
-explore: sales_team_sf_change_tracker {}
 
 explore: api_tracking {
   sql_always_where: ${unique_record_id} is not null ;;

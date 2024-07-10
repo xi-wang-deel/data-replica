@@ -29,6 +29,11 @@ The main contact associated with the opportunity
 The main contact marked as POC for the opportunity (most often the same as main contact)
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__opportunity_hr_solutions_consultant_id %}
+User ID of the Deel HR owner ID for the opportunity; Deel_HR_Account_Owner_c in Salesforce
+{% enddocs %}
+
+
 {% docs stg_salesforce_deel_opportunities__sdr_owner_email %}
 The email address of the SDR responsible for the opportunity
 {% enddocs %}

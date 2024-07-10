@@ -7,6 +7,7 @@
 ) }}
 
 select
+    {{ dbt_utils.generate_surrogate_key(['et.id', 'et.profile_id', 't.id']) }} as unique_key,
     et.id,
     et.profile_id,
     et.contract_id,

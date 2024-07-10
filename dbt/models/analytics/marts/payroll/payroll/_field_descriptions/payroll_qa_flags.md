@@ -41,3 +41,15 @@ List of the message creation date of all flag status changes, from the first to 
 {% docs deel_payroll_qa_flags__last_change_log_message_created_at %}
 Date of creation of the message for the last change to the flag status
 {% enddocs %}
+
+{% docs deel_payroll_qa_flags__last_user_id %}
+User ID of the person who changed the qa flag for the last time
+{% enddocs %}
+
+{% docs deel_payroll_qa_flags__last_user_name %}
+User name of the person who changed the qa flag for the last time
+{% enddocs %}
+
+{% docs deel_payroll_qa_flags__change_log_user_name_list %}
+List of the users who changed the qa flag
+{% enddocs %}

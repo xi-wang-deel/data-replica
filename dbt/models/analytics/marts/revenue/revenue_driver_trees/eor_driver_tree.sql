@@ -164,7 +164,7 @@ final as (
     from unioned_results as fq
         left join {{ ref('int_contracts') }} as fc
             on fq.contract_id = fc.contract_id
-        left join {{ ref('fact_eor_contracts') }} as ec
+        left join {{ ref('int_eor_contracts') }} as ec
             on fq.contract_id = ec.contract_id
         left join {{ ref('eor_termination_flows') }} as term
             on

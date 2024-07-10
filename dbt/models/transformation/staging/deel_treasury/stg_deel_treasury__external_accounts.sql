@@ -1,4 +1,4 @@
--- stg_deel_treasury__external_accounts.sql
+-- stg_deel_treasury__external_accounts
 
 {{
   config(

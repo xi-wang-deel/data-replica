@@ -5,7 +5,8 @@
     schema = 'zendesk_support',
     tags = ['daily'],
     unique_key = 'key',
-    on_schema_change='sync_all_columns'
+    on_schema_change='sync_all_columns',
+    enabled = False
 ) }}
 
 with dates as (

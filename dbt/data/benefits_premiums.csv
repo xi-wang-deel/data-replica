@@ -1,6 +1,6 @@
 country_code,benefit_provider_name,benefit_type,premium_start_date,premium_end_date,premium_percent
 GLOBAL,Allianz,HEALTHCARE,2022-01-01,,0.10
-GB,Freedom - Ben,HEALTHCARE,2022-01-01,2024-07-01,0.03
+GB,Freedom - Ben,HEALTHCARE,2022-01-01,2024-06-30,0.03
 GB,Freedom - Ben,HEALTHCARE,2024-07-01,,0.04
 PT,AdvanceCare,HEALTHCARE,2022-01-01,,0.015
 MX,Interesse,HEALTHCARE,2022-01-01,,0.10

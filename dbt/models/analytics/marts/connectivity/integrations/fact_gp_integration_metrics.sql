@@ -12,7 +12,7 @@ with active_orgs_monthly as (
 
     select distinct
         organization_id,
-        date as activity_month
+        reporting_month as activity_month
     from {{ ref('int_organization_contracts_monthly') }}
     where
         contracts_active_monthly > 0
@@ -39,7 +39,7 @@ gp_integration as (
 gp_gmv as (
 
     select
-        date_trunc('month', date) as gmv_month,
+        date_trunc('month', reporting_date) as gmv_month,
         organization_id,
         sum(coalesce(gmv_paid_amount_usd, 0) + coalesce(gmv_processing_amount_usd, 0)) as gmv_usd
     from {{ ref('int_organization_gmv_daily') }}

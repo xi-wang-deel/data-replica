@@ -33,6 +33,7 @@ sources:
       - name: depositaccruals
       - name: document_signatures
       - name: draft_contracts
+      - name: draft_quotes
       - name: eorcontracts
       - name: eors
       - name: eorsow
@@ -74,6 +75,8 @@ sources:
       - name: hris_termination_reasons
       - name: hris_termination_requests_prms
       - name: hris_profiles_custom_fields
+      - name: new_hris_profile_demographics
+      - name: hris_profile_demographic_options
       - name: hris_profile_static
       - name: hris_relationships
       - name: hris_relationship_types
@@ -296,15 +299,22 @@ sources:
       - name: hris_compensations
       - name: g2n_report_items_variance_automated_explanations
       - name: async_tasks
+      - name: roles
       - name: legal_entity_document_unsolicited_submissions
       - name: sale_exception_requests
+      - name: organization_audit_events
       - name: hris_org_structures
       - name: hris_positions
       - name: hris_teams
       - name: organization_main_pocs
       - name: ready_reports_templates
       - name: hris_assignments
-
+      - name: approval_policies
+      - name: approval_requests
+      - name: approval_policy_approvers
+      - name: pricing_ic_contract
+      - name: ic_organization_settings
+      - name: invoice_line_item
 
 
 

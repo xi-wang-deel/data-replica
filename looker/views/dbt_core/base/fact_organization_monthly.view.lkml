@@ -1,6 +1,6 @@
 view: fact_organization_monthly {
   sql_table_name:
-   -- if dev -- analytics.dbt_core.fact_organization_monthly
+   -- if dev -- dev_analytics.dbt_core.fact_organization_monthly
    -- if prod -- analytics.dbt_core.fact_organization_monthly
    ;;
 
@@ -45,7 +45,7 @@ view: fact_organization_monthly {
   set: detail {
     fields: [
       organization_id,
-      date_month,
+      reporting_month,
       business_unit
     ]
   }
@@ -74,11 +74,11 @@ view: fact_organization_monthly {
     description: "Unique id for an organization and month combination. "
   }
 
-  dimension_group: date {
+  dimension_group: reporting {
     description: "Month that the activity occurred for a given organization"
     type: time
     timeframes: [date, month, quarter, year]
-    sql: ${TABLE}.date ;;
+    sql: ${TABLE}.reporting_month ;;
   }
 
   dimension: organization_id {
@@ -102,22 +102,30 @@ view: fact_organization_monthly {
     description: "This field is under TESTING - Field to categorize data by different product types within different Business Unit categories within Deel          "
   }
 
+  dimension: account_owner_id {
+    hidden: yes
+    label: "Account Owner ID"
+    type: string
+    sql: ${TABLE}.account_owner_id ;;
+    description: "User ID of the account owner, mapping to Salesforce Users"
+  }
+
   dimension: region {
     type: string
     sql: ${TABLE}.region ;;
-    description: "Region value from the country table, through organization's billing_country_code. The monthly perspective takes the most recent value within each month."
+    description: "The region (region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
   dimension: sub_region {
     type: string
     sql: ${TABLE}.sub_region ;;
-    description: "Sub region value from the country table, through organization's billing_country_code. The monthly perspective takes the most recent value within each month."
+    description: "The sub_region (sub_region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
   dimension: segment {
     type: string
     sql: ${TABLE}.segment ;;
-    description: "Company segment from salesforce account, only accounting for the value at end of month or most recent day in current month"
+    description: "The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
   dimension: terminations_executed {
@@ -201,12 +209,12 @@ view: fact_organization_monthly {
     description: "Total amount of Gross Merchandise Value tied to open invoices"
   }
 
-  dimension: contracts_revenue_contributing {
+  dimension: contracts_generating_revenue {
     hidden: yes
-    label: "Contracts Revenue Contributing"
+    label: "Contracts Generating Revenue"
     group_label: "Revenue Dimensions"
     type: number
-    sql: ${TABLE}.contracts_revenue_contributing ;;
+    sql: ${TABLE}.contracts_generating_revenue ;;
     description: "Number of contracts that have revenue attributed in given time period. This accounts for revenue from ALL streams."
   }
 
@@ -216,7 +224,16 @@ view: fact_organization_monthly {
     group_label: "Revenue Dimensions"
     type: string
     sql: ${TABLE}.saas_revenue_usd ;;
-    description: "Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE."
+    description: "Total amount of Saas revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
+  }
+
+  dimension: service_revenue_usd {
+    hidden: yes
+    label: "Service Revenue USD"
+    group_label: "Revenue Dimensions"
+    type: string
+    sql: ${TABLE}.service_revenue_usd ;;
+    description: "Total amount of Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'Services'."
   }
 
   dimension: revenue_usd {
@@ -228,15 +245,6 @@ view: fact_organization_monthly {
     description: "Total amount of revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams."
   }
 
-  dimension: mrr_usd {
-    hidden: yes
-    label: "MRR USD"
-    group_label: "Revenue Dimensions"
-    type: string
-    sql: ${TABLE}.mrr_usd ;;
-    description: "Monthly Recurring Revenue (MRR) is the money we expect to make from our subscription services each month. It shows our regular income from ongoing subscriptions, excluding one-time fees and variable charges."
-  }
-
   dimension: arr_usd {
     hidden: yes
     label: "ARR USD"
@@ -246,12 +254,12 @@ view: fact_organization_monthly {
     description: "Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
   }
 
-  dimension: is_organization_revenue_contributing {
+  dimension: is_organization_generating_revenue_monthly {
     hidden: yes
-    label: "Is Organization Revenue Contributing"
+    label: "Is Organization Generating Revenue Monthly"
     group_label: "Revenue Dimensions"
     type: yesno
-    sql: ${TABLE}.is_organization_revenue_contributing ;;
+    sql: ${TABLE}.is_organization_generating_revenue_monthly ;;
     description: "Returns TRUE if an organization had at least one contract contributing revenue in a given month"
   }
 
@@ -263,12 +271,20 @@ view: fact_organization_monthly {
     description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
   }
 
-  dimension: contracts_new_monthly {
+  dimension: contracts_new {
     hidden: yes
     group_label: "Contract Dimensions"
     type: number
-    sql: ${TABLE}.contracts_new_monthly ;;
-    description: "Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+    sql: ${TABLE}.contracts_new ;;
+    description: "Distinct count of new contracts (activated) for an organization in a given time period."
+  }
+
+  dimension: contracts_ended {
+    hidden: yes
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.contracts_ended ;;
+    description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
   }
 
   dimension: engage_plugins_active_monthly {
@@ -332,7 +348,23 @@ view: fact_organization_monthly {
     group_label: "Organization Booleans"
     type: yesno
     sql: ${TABLE}.is_organization_active_monthly ;;
-    description: "Returns TRUE if an organization had either revenue above 0 or contracts active above 0 in a given month"
+    description: "Returns TRUE if an organization had either saas_revenue, service_revenue, or contracts_active above 0 in a given month"
+  }
+
+  dimension: is_organization_generating_saas_service_revenue_monthly {
+    hidden: yes
+    group_label: "Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_organization_generating_saas_service_revenue_monthly ;;
+    description: "Returns TRUE is the organization has generated SaaS or Service revenues above 0 dollars in a given month"
+  }
+
+  dimension: is_organization_payable_monthly {
+    hidden: yes
+    group_label: "Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_organization_payable_monthly ;;
+    description: "Returns TRUE for organizations that have at least one contract with an issued/payable invoice in a given month"
   }
 
 #}
@@ -343,10 +375,11 @@ view: fact_organization_monthly {
 
 #{
 
-  measure: count {
+  measure: count_rows {
     hidden: yes
     type: count
     drill_fields: [detail*]
+    description: "Number of rows in the source table"
   }
 
 #}

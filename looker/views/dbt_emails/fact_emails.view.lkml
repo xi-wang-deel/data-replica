@@ -404,6 +404,7 @@ view: fact_emails {
     sql: ${emails_delivered}/NULLIF(${count_email_address},0);;
     drill_fields: [email_template_name, email_subject, email_source, is_transactional, emails_delivered, open_rate, count_email_address]
     group_label: "AVG Emails Received"
+    label: "AVG Emails Received per Email Address"
   }
 
   measure: avg_emails_received_per_month{

@@ -75,6 +75,30 @@ view: +fact_jira_slas {
 
 #{
 
+
+
+  dimension: sla_remaining_time_in_hs {
+    type: number
+    sql:
+        case
+            when ${sla_remaining_time_hs} > 0
+            then ${sla_remaining_time_hs}
+            else 0
+        end ;;
+    description: "Indicates remaining hours until the SLA is breached"
+  }
+
+  dimension: sla_time_since_breached_in_hs {
+    type: number
+    sql:
+        case
+            when ${sla_remaining_time_hs} < 0
+            then (${sla_remaining_time_hs} *-1)
+            else 0
+        end ;;
+    description: "Indicates hours since the SLA was breached"
+  }
+
   dimension: surrogate_key {
     type: string
     sql: concat(${issue_id}, ${sla_name});;

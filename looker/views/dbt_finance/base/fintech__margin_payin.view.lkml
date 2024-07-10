@@ -539,6 +539,14 @@ view: fintech__margin_payin {
     description: "Boolean to check if parent invoice amount = sum of child invoice amount. True if invoice is child invoice"
   }
 
+  dimension: unique_invoice_filter {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.unique_invoice_filter ;;
+    description: "Keep only one invoice_id in the pay-in model.
+                  This is used to keep GMV and revenue consistent in reports."
+  }
+
   dimension_group: issued {
     type: time
     timeframes: [
@@ -567,6 +575,21 @@ view: fintech__margin_payin {
     ]
     sql: ${TABLE}.paid_at ;;
     description: "Date of payment, as per platform"
+  }
+
+  dimension_group: transaction_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.transaction_created_at ;;
+    description: "Financial transaction created at"
   }
 
   dimension_group: money_received {

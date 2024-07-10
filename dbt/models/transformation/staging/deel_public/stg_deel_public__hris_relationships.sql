@@ -1,4 +1,4 @@
--- stg_deel_public__hris_relationships.sql
+-- stg_deel_public__hris_relationships
 
 {{
   config(

@@ -1,4 +1,4 @@
--- stg_deel_adjustments__histories.sql
+-- stg_deel_adjustments__histories
 
 {{
   config(

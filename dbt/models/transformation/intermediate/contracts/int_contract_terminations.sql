@@ -274,9 +274,9 @@ final as (
         ac.hris_termination_is_end_date_confirmed_with_client,
 
         -- Dates
-        ac.termination_end_date,
-        ac.termination_desired_end_date,
-        ac.hris_termination_last_date_of_work,
+        ac.termination_end_date::date as termination_end_date,
+        ac.termination_desired_end_date::date as termination_desired_end_date,
+        ac.hris_termination_last_date_of_work::date as hris_termination_last_date_of_work,
 
         -- Timestamps
         ac.termination_created_at,

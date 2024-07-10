@@ -4,7 +4,7 @@
 Unique id for a record. A surrogate key created from date, contract, and business unit, and primary product code.
 {% enddocs %}
 
-{% docs int_contract_revenue_daily__date %}
+{% docs int_contract_revenue_daily__reporting_date %}
 Day that the contract's revenue activity occurred, the timestamp for recognition can differ based on the revenue category/stream
 {% enddocs %}
 
@@ -13,15 +13,15 @@ Deel organization identifier that the revenue activity is attributed to
 {% enddocs %}
 
 {% docs int_contract_revenue_daily__saas_revenue_usd %}
-Total amount of SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where is_saas = TRUE.
+Total amount of SaaS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'.
+{% enddocs %}
+
+{% docs int_contract_revenue_daily__service_revenue_usd %}
+Total amount of Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'Services'.
 {% enddocs %}
 
 {% docs int_contract_revenue_daily__revenue_usd %}
 Total amount of revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams.
-{% enddocs %}
-
-{% docs int_contract_revenue_daily__mrr_usd %}
-Monthly Recurring Revenue (MRR) is the money we expect to make from our subscription services each month. It shows our regular income from ongoing subscriptions, excluding one-time fees and variable charges.
 {% enddocs %}
 
 {% docs int_contract_revenue_daily__arr_usd %}

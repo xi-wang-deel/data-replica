@@ -19,7 +19,7 @@ with final as (
 
         -- Strings
         status,
-        message,
+        message as leave_reason,
 
 
         -- Numerics

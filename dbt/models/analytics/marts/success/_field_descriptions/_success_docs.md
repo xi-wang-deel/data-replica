@@ -98,6 +98,6 @@ Current status of Success Plan i.e. the next non-complete CTA which is due for t
 Number of activated contracts within the success plan scope - by product.
 {% enddocs %}
 
-{% docs int_gainsight_success_plan_by_product__realized_mrr %}
+{% docs cs_onboarding__realized_mrr %}
 Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts by the sales price.
 {% enddocs %}

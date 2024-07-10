@@ -1,8 +1,8 @@
 view: snowflake_sensitive_table_usage {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_admin.snowflake_sensitive_table_usage
-    -- if prod -- analytics.dbt_admin.snowflake_sensitive_table_usage
-    ;;
+   -- if dev -- dev_analytics.dbt_admin.snowflake_sensitive_table_usage
+   -- if prod -- analytics.dbt_admin.snowflake_sensitive_table_usage
+   ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -11,9 +11,9 @@ view: snowflake_sensitive_table_usage {
 #{
 
 ## Owner:'ALAIN_ALAFRIZ' ;;
-## Created date:02/01/24;;
-## Updated date:02/01/24;;
-## Description:None;;
+## Created date:06/24/24;;
+## Updated date:06/24/24;;
+## Description: 'Mart table containing Snowflake query history at granularity of table, user, and day. Only includes tables labeled sensitive. Tables are labeled sensitive when at least one of their columns is labeled sensitive at the Postgres layer.';;
 
 #}
 
@@ -39,19 +39,33 @@ view: snowflake_sensitive_table_usage {
   dimension: unique_key {
     type: string
     sql: ${TABLE}.unique_key ;;
-    description: ""
+    description: "Unique Key"
   }
 
   dimension: query_id {
     type: string
     sql: ${TABLE}.query_id ;;
-    description: ""
+    description: "Unique ID of the query"
   }
 
   dimension: user_name {
     type: string
     sql: ${TABLE}.user_name ;;
-    description: ""
+    description: "Snowflake user who accessed the table/column. If the query is a Looker query, shows the Snowflake user name of the Looker
+    user who ran the query."
+  }
+
+  dimension: user_name_raw {
+    type: string
+    sql: ${TABLE}.user_name_raw ;;
+    description: "Actual Snowflake user who accessed the table/column. For Looker queries, user_name_raw = 'LOOKER_USER'."
+  }
+
+  dimension: user_email {
+    type: string
+    sql: ${TABLE}.user_email ;;
+    description: "Email of the user who accessed the table/column. If the query is a Looker query, shows the email of the Looker
+    user who ran the query."
   }
 
   dimension_group: query_start_time {
@@ -66,31 +80,43 @@ view: snowflake_sensitive_table_usage {
       year
     ]
     sql: ${TABLE}.query_start_time ;;
-    description: ""
+    description: "Query Start Time"
   }
 
   dimension: reference {
     type: string
     sql: ${TABLE}.reference ;;
-    description: ""
+    description: "Full name of the table including database, schema, and table name proper."
   }
 
   dimension: db {
     type: string
     sql: ${TABLE}.db ;;
-    description: ""
+    description: "Database of the table queried"
   }
 
   dimension: table_schema {
     type: string
     sql: ${TABLE}.table_schema ;;
-    description: ""
+    description: "Schema of the table queried"
   }
 
   dimension: table_name {
     type: string
     sql: ${TABLE}.table_name ;;
-    description: ""
+    description: "Name of the table queried"
+  }
+
+  dimension: is_looker_query {
+    type: yesno
+    sql: ${TABLE}.is_looker_query ;;
+    description: "Boolean indiciating whether the query was run via Looker."
+  }
+
+  dimension: is_sensitive {
+    type: yesno
+    sql: ${TABLE}.is_sensitive ;;
+    description: "Boolean indiciating whether a table holds sensitive information. Returns true if at least one column in the table is sensitive."
   }
 
 #}

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_form_builder__pdf_templates
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Matheus Cardoso Form Builder Team
+        
+        Table that contains all possible pdf templates used for exports
+
+    columns:
+      - name: pdf_template_id
+        description: |
+          {{ doc("stg_deel_form_builder__pdf_templates__pdf_template_id") }}
+        tests:
+          - unique
+          - not_null
+      - name: creator_profile_public_id
+        description: |
+          {{ doc("stg_deel_form_builder__pdf_templates__creator_profile_public_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_form_builder__pdf_templates__name") }}
+
+      - name: template
+        description: |
+          {{ doc("stg_deel_form_builder__pdf_templates__template") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_form_builder__pdf_templates__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_form_builder__pdf_templates__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_form_builder__pdf_templates__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_form_builder__pdf_templates___fivetran_synced") }}

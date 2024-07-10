@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: fact_looker_board_items
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+
+      Model Description: This model stores Looker active boards details and dashboards_ids linked to them.
+
+    columns:
+      - name: board_id
+        description: |
+          {{ doc("stg_looker_deel__boards__board_id") }}
+
+      - name: board_section_id
+        description: |
+          {{ doc("stg_looker_deel__board_items__board_section_id") }}
+
+      - name: board_item_id
+        description: |
+          {{ doc("stg_looker_deel__board_items__board_item_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__dashboard_id") }}
+
+      - name: look_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__look_id") }}
+
+      - name: board_description
+        description: |
+          {{ doc("stg_looker_deel__boards__board_description") }}
+
+      - name: board_creator_email
+        description: |
+          {{ doc("stg_looker_deel__boards__board_creator_id") }}
+
+      - name: board_title
+        description: |
+          {{ doc("stg_looker_deel__boards__board_title") }}
+
+      - name: board_created_at
+        description: |
+          {{ doc("stg_looker_deel__boards__created_at") }}
+
+      - name: content_updated_at
+        description: |
+          {{ doc("stg_looker_deel__board_items__content_updated_at") }}
+

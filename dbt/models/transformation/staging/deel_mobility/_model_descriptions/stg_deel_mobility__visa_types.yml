@@ -16,6 +16,7 @@ models:
           {{ doc("deel_mobility_visa_types__id") }}
         tests:
           - not_null
+          - unique
 
       - name: country
         description: |

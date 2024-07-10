@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_jira_issues_labels
+  - name: dim_jira_issue_labels
     description: |
       Data Owner: Javier Gamboa
 

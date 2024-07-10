@@ -24,10 +24,6 @@ Business Owner: deniz.kilinc@deel.com.
 Indicates the type of request from OSHD subcategory customfield.
 {% enddocs %}
 
-{% docs int_jira_deel_issues__oshd_subcategory_2 %}
-Indicates the type of request from OSHD subcategory 2 customfield - level below subcategory.
-{% enddocs %}
-
 {% docs int_jira_deel_issues__issue_domain %}
 Issue Domain - Inherited from Zendesk escalated Ticket or Manual Input
 {% enddocs %}
@@ -386,6 +382,13 @@ Source: JIRA customfield_14708 -
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__number_of_questions_in_questionnaire %}
+RSD Project: RFP - Number of questions in questionnaire -
+label: RFP - Number of questions in questionnaire
+Source: JIRA customfield_14901 -
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gm_contract_id %}
 Contract ID for visa being serviced by Global Mobility.
 {% enddocs %}
@@ -680,6 +683,20 @@ customfield_14509, customfield_14510-
 Business Owner: Juraj Podgajski.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__cx_exnablement_pod_role %}
+CXEN Project: Enablement Pod/Role -
+label: Enablement Pod/Role - 
+Source: JIRA  combination of -customfield_13558, customfield_14512-
+Business Owner: viviana.mira@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__cx_request_type_training %}
+CXEN Project: Request Type - CX Training -
+label: Request Type - CX Training - 
+Source: JIRA  -customfield_14506-
+Business Owner: viviana.mira@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pf_client %}
 Product Feedback Project: Client -
 label: Client - 
@@ -873,6 +890,13 @@ Product Feedback Project: Impact Calculation-
 label: Impact Calculation - 
 Source: JIRA  -customfield_14673 - 
 Business Owner: ivan.ivanko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__pf_cumulative_arr %}
+Product Feedback Project: Cumulative ARR (from all linked PF tickets)-
+label: Cumulative ARR (from all linked PF tickets) - 
+Source: JIRA  -customfield_12865 - 
+Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__pf_times_duedate_updated %}
@@ -1644,6 +1668,41 @@ Source: JIRA  -customfield_12981 -
 Business Owner: Roman Kowalski.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__embedded_payroll_bugs_id_link %}
+OSHD Service Desk: Embedded Payroll Bugs - Payroll ID link -
+label: Embedded Payroll Bugs - Payroll ID link - 
+Source: JIRA  -customfield_15031 - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__embedded_payroll_bugs_cycle_date %}
+OSHD Service Desk: Embedded Payroll Bugs - Payroll cycle date -
+label: Embedded Payroll Bugs - Payroll cycle date - 
+Source: JIRA  -customfield_15032 - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__embedded_payroll_tax_form %}
+OSHD Service Desk: Embedded Payroll Bugs - Related Tax form -
+label: Embedded Payroll Bugs - Related Tax form - 
+Source: JIRA  -customfield_15033 - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__embedded_payroll_area %}
+OSHD Service Desk: Embedded Payroll Area -
+label: Embedded Payroll Area - 
+Source: JIRA  -customfield_14649 - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__closed_disposition %}
+OSHD Service Desk: Closed Disposition -
+label: Closed Disposition - 
+Source: JIRA  -customfield_15035 - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__payroll_product_area %}
 OSHD Service Desk: Payroll Product Area -
 label: Payroll Product Area - 
@@ -1658,9 +1717,9 @@ Source: JIRA  -customfield_11225 -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_deel_issues__main_category_global_payroll %}
-OSHD Service Desk: Main Category Global Payroll -
-label: Main Category Global Payroll - 
+{% docs int_jira_deel_issues__global_payroll_urgency %}
+OSHD Service Desk: Global Payroll Urgency -
+label: Global Payroll Urgency - 
 Source: JIRA  -customfield_10777 - 
 Business Owner: .
 {% enddocs %}
@@ -1796,6 +1855,18 @@ GSC Service Desk: Case Chosen  -
 label: Case Chosen  - 
 Source: JIRA  - customfield_14173 - 
 Business Owner: natalia.lukianenko@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_quality_analyst %}
+GSC Project: GSC Quality Analyst-
+Source: JIRA customfield_15039 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_team %}
+GSC Project: GSC Team -
+Source: JIRA customfield_15040 -
+Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__gsc_peo_preferred_go_live_date %}
@@ -2048,6 +2119,62 @@ EC Project: Legal Watch - What Product Lines does this affect? -
 label: Legal Watch - What Product Lines does this affect? - 
 Source: JIRA  - customfield_13802 - 
 Business Owner: tiago@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__is_integration_request_new_or_existing %}
+INTSD Project: Integration Requests - New/Existing - 
+label: Integration Requests - New/Existing - 
+Source: JIRA  - customfield_14926 - 
+Business Owner: patrick.chontovski@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__integration_request_product %}
+INTSD Project: Integration Requests - Product - 
+label: Integration Requests - Product - 
+Source: JIRA  - customfield_14949 - 
+Business Owner: patrick.chontovski@deel.com.
+{% enddocs %} 
+          
+{% docs int_jira_deel_issues__integration_request_deel_hr %}
+INTSD Project: Integration Requests - Deel HR - 
+label: Integration Requests - Deel HR - 
+Source: JIRA  - customfield_14950 - 
+Business Owner: patrick.chontovski@deel.com.
+{% enddocs %} 
+          
+{% docs int_jira_deel_issues__integration_request_eor %}
+INTSD Project: Integration Requests - EOR - 
+label: Integration Requests - EOR - 
+Source: JIRA  - customfield_14951 - 
+Business Owner: patrick.chontovski@deel.com.
+{% enddocs %} 
+          
+{% docs int_jira_deel_issues__integration_request_gp %}
+INTSD Project: Integration Requests - GP - 
+label: Integration Requests - GP - 
+Source: JIRA  - customfield_14952 - 
+Business Owner: patrick.chontovski@deel.com.
+{% enddocs %}    
+          
+{% docs int_jira_deel_issues__integration_request_ic %}
+INTSD Project: Integration Requests - IC - 
+label: Integration Requests - IC - 
+Source: JIRA  - customfield_14953 - 
+Business Owner: patrick.chontovski@deel.com.
+{% enddocs %}   
+          
+{% docs int_jira_deel_issues__integration_request_peo %}
+INTSD Project: Integration Requests - PEO - 
+label: Integration Requests - PEO - 
+Source: JIRA  - customfield_14954 - 
+Business Owner: patrick.chontovski@deel.com.
+{% enddocs %}      
+          
+{% docs int_jira_deel_issues__integration_request_shield %}
+INTSD Project: Integration Requests - Shield - 
+label: Integration Requests - Shield - 
+Source: JIRA  - customfield_14955 - 
+Business Owner: patrick.chontovski@deel.com.
 {% enddocs %} 
  
 {% docs int_jira_deel_issues__bug_discovered_on %}
@@ -2596,6 +2723,20 @@ Source: JIRA  - 'customfield_10919', 'customfield_10920' -
 Business Owner: jaafar.altell@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__all_states_multiselect_1 %}
+Service Desk: All States - Multiselect - 1 
+label: All States - Multiselect - 1
+Source: JIRA  - 'customfield_15058' - 
+Business Owner: rikita.parbadia@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__all_states_multiselect_2 %}
+Service Desk: All States - Multiselect - 2
+label: All States - Multiselect - 2
+Source: JIRA  - 'customfield_15059' - 
+Business Owner: rikita.parbadia@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__embedded_payroll_root_cause %}
 Service Desk: Embedded Payroll Root Cause - 
 label: Embedded Payroll Root Cause
@@ -2659,6 +2800,20 @@ Source: JIRA  -customfield_13734-
 Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__is_legal_local_franchise_registration_required %}
+Service Desk: Legal Corp - Local Franchise Registration Required -
+Field: Legal Corp - Local Franchise Registration Required
+Source: JIRA  -customfield_15056- 
+Business Owner: rikita.parbadia@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__is_legal_payroll_registration_required %}
+Service Desk: Legal Corp - Payroll Registration Required -
+Field: Legal Corp - Payroll Registration Required
+Source: JIRA  -customfield_15057- 
+Business Owner: rikita.parbadia@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__is_question_raised_in_accordance_to_gtm_fast_lane_criteria %}
 POST Project:  -
 label: Did the requestor raise a question in accordance with the GTM fast lane criteria?
@@ -2670,6 +2825,48 @@ Business Owner: marina.lima@deel.com
 POST Project:  -
 label: Could the answer to the request be found within Open Deel? If yes, please add the link.
 Source: JIRA customfield_14947 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15068_status %}
+OILPE Project: Custom Status -
+label: Custom Status
+Source: JIRA customfield_15068 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15069_poc %}
+OILPE Project: PoC -
+label: PoC
+Source: JIRA customfield_15069 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15070_metric %}
+OILPE Project: Metric -
+label: Metric Name
+Source: JIRA customfield_15070 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15072_mitigating_actions %}
+OILPE Project: Mitigation Actions -
+label: Mitigation Actions
+Source: JIRA customfield_15072 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15073_metric_name %}
+OILPE Project: Metric Name -
+label: Metric Name
+Source: JIRA customfield_15073 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15074_dashboard_link %}
+OILPE Project: Dashboard Link -
+label: Dashboard Link
+Source: JIRA customfield_15074 -
 Business Owner: marina.lima@deel.com
 {% enddocs %}
 

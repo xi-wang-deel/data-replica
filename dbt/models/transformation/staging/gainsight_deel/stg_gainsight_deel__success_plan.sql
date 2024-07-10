@@ -32,6 +32,7 @@ with final as (
         pim_1_email_gc as pim_1_email,
         pim_2_email_gc as pim_2_email,
         onboarding_journey_gc as onboarding_journey,
+        obm_pulse_gc as obm_pulse,
 
         -- Numbers
         closed_won_objective_count as objective_closed_won,

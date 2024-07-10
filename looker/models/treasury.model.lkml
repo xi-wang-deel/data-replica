@@ -329,6 +329,11 @@ explore: rpt_treasury_liquidity {
   description: "Cash Base Assets and Liabilities"
 }
 
+explore: rpt_fx_monthly_activity {
+  label: "FX Monthly Activity"
+  view_label: "» FX Monthly Activity"
+  description: "FX moviment aggregated per month"
+}
 #
 
 #######################

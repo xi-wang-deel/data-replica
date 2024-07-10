@@ -1,4 +1,4 @@
--- stg_roots_engage__company_billing_info.sql
+-- stg_roots_engage__company_billing_info
 
 {{
   config(
@@ -50,5 +50,3 @@ with final as (
 
 select *
 from final
-
-

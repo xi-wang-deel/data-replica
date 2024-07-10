@@ -33,10 +33,12 @@ all_syncs as (
         event_status as sync_status,
         event_type as sync_item,
         error_message,
+        error_type,
         accounting_plugin,
         is_synced,
         is_error,
         is_invoice,
+        is_gl,
         is_deleted,
         event_created_at as sync_created_at
 
@@ -54,10 +56,12 @@ xero_syncs as (
         sync_status,
         sync_item,
         error_message,
+        error_type,
         'invoice_sync' as accounting_plugin,
         is_synced,
         is_error,
         true as is_invoice,
+        false as is_gl,
         false as is_deleted,                -- deleted rows excluded in this table, hence it is false
         sync_updated_at as sync_created_at  -- data gets updated in this table, hence taking sync_updated_at
 
@@ -89,10 +93,12 @@ final as (
         stitched.sync_status,
         stitched.sync_item,
         stitched.error_message,
+        stitched.error_type,
         stitched.accounting_plugin,
         stitched.is_synced,
         stitched.is_error,
         stitched.is_invoice,
+        stitched.is_gl,
         stitched.is_deleted,
         iff(stitched.is_invoice = true and stitched.is_synced = true, stitched.sync_created_at, null) as invoice_synced_at,
         stitched.sync_created_at
@@ -105,4 +111,5 @@ final as (
 
 )
 
-select * from final
+select *
+from final

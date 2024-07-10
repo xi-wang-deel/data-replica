@@ -17,9 +17,9 @@ models:
           - unique
           - not_null
 
-      - name: date
+      - name: reporting_date
         description: |
-          {{ doc("int_organization_contracts_monthly__date") }}
+          {{ doc("int_organization_contracts_monthly__reporting_date") }}
 
       - name: organization_id
         description: |
@@ -37,9 +37,13 @@ models:
         description: |
           {{ doc("int_organization_contracts_monthly__contracts_active_monthly") }}
 
-      - name: contracts_new_monthly
+      - name: contracts_new
         description: |
-          {{ doc("int_organization_contracts_monthly__contracts_new_monthly") }}
+          {{ doc("int_organization_contracts_daily__contracts_new") }}
+
+      - name: contracts_ended
+        description: |
+          {{ doc("int_organization_contracts_daily__contracts_ended") }}          
 
       - name: contract_addons_active_monthly
         description: |
@@ -56,3 +60,7 @@ models:
       - name: contracts_payable_monthly
         description: |
           {{ doc("int_organization_contracts_monthly__contracts_payable_monthly") }}
+
+      - name: is_organization_payable_monthly
+        description: |
+          {{ doc("int_organization_contracts_monthly__is_organization_payable_monthly") }}

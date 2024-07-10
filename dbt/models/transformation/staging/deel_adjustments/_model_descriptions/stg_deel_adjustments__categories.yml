@@ -22,6 +22,9 @@ models:
       - name: category_id
         description: |
           {{ doc("stg_deel_adjustments__categories__id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: legacy_category_id
         description: |

@@ -289,6 +289,10 @@ models:
         description: |
           {{ doc("fintech_margin_payin__is_parent_child_amount_consistent") }}
 
+      - name: unique_invoice_filter
+        description: |
+          {{ doc("fintech_margin_payin__unique_invoice_filter") }}          
+
       - name: issued_at
         description: |
           {{ doc("fintech_margin_payin__issued_at") }}
@@ -296,6 +300,10 @@ models:
       - name: shield_invoice_paid_at
         description: |
           {{ doc("fintech_margin_payin__shield_invoice_paid_at") }}                    
+
+      - name: transaction_created_at
+        description: |
+          {{ doc("int_reconciliation_invoices__transaction_created_at") }}
 
       - name: reconciled_at
         description: |

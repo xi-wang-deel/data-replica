@@ -1,4 +1,4 @@
--- stg_deel_treasury__legal_entities.sql
+-- stg_deel_treasury__legal_entities
 
 {{
   config(

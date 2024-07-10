@@ -12,9 +12,7 @@
 with success_plan as (
     select *
     from {{ ref('int_gainsight_success_plan_by_product') }}
-    where
-        created_date >= '2024-01-01' -- The date since gainsight success plans are synced with salesforce sales opportunities
-        and sf_opportunity_id is not null -- Keeping only success plans with assigned sales opportunities. (Requirement for onboarding SPs, setup by the CS team)
+    where sf_opportunity_id is not null -- Keeping only success plans with assigned sales opportunities. (Requirement for onboarding SPs, setup by the CS team)
 ),
 --------------------
 
@@ -71,6 +69,7 @@ final as (
         --IDs
         unique_key,
         success_plan_id,
+        gs_creator_id,
         sf_owner_id,
         gs_owner_id,
         gs_manager_id,
@@ -88,6 +87,7 @@ final as (
         country_code,
         success_plan_type,
         success_plan_status,
+        current_status,
         entity_name,
         success_plan_url,
         prmpim_email,
@@ -96,6 +96,7 @@ final as (
         pim_1_email,
         pim_2_email,
         onboarding_journey,
+        obm_pulse,
         owner_email,
         owner_name,
         manager_email,
@@ -115,6 +116,13 @@ final as (
         percent_complete,
 
         -- Booleans
+        is_created,
+        is_open,
+        is_due,
+        is_overdue,
+        is_cancelled,
+        is_closed,
+        is_onboarding_delayed,
         is_high_potential_account,
 
         -- Dates

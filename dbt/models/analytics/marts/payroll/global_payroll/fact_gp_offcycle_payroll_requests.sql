@@ -91,6 +91,7 @@ final as (
         pes.report_submitted_at,
         pes.published_at,
         pes.approved_at,
+        pes.payment_request_issued_at,
         payment_request.request_created_at as payment_created_at,
         payment_request.request_completed_at as payment_completed_at
 

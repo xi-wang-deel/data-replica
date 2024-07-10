@@ -23,3 +23,7 @@ Checks if transaction_currency == invoice_currency
 {% docs int_reconciliation_invoices__transaction_currency %}
 Financial transaction currency applied to bank transaction.
 {% enddocs %}
+
+{% docs int_reconciliation_invoices__transaction_created_at %}
+Financial transaction created_at
+{% enddocs %}

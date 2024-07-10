@@ -16,6 +16,7 @@ view: salesforce_opportunity_line_items {
   }
 
   dimension: line_item_id {
+    primary_key: yes
     type: string
     sql: ${TABLE}."LINE_ITEM_ID" ;;
   }
@@ -46,6 +47,21 @@ view: salesforce_opportunity_line_items {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."FIRST_INVOICE_DATE" ;;
+  }
+
+  dimension_group: qualified_meeting {
+    view_label: "Pipeline Timing"
+    description: "Qualified meeting date, it is filled with sqo date if opp is sqo but missing qualified meeting date"
+    type: time
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."QUALIFIED_MEETING_DATE" ;;
   }
 
   dimension_group: order_form_start {
@@ -104,9 +120,13 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."BUSINESS_UNIT" ;;
   }
 
-  dimension: product_opportunity_type {
+  dimension: lifecycle_opportunity_line_item_type {
     type: string
-    sql: ${TABLE}."PRODUCT_OPPORTUNITY_TYPE" ;;
+    description: "The stage in the customer's lifecycle the opportunity falls under:
+      - New Business: Opportunity Type is New Business
+      - Expansion: The account has had an earlier opportunity where this product is included
+      - Cross-Sell: The product does not feature in any of the customer's earlier closed won opportunities"
+    sql: ${TABLE}.lifecycle_opportunity_line_item_type ;;
   }
 
   dimension: quantity {
@@ -115,6 +135,36 @@ view: salesforce_opportunity_line_items {
     type: number
     sql: ${TABLE}."LINE_ITEM_QUANTITY" ;;
   }
+
+  dimension: opportunity_owner_region {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_REGION" ;;
+  }
+
+  dimension: opportunity_owner_sub_region {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SUB_REGION" ;;
+  }
+
+  dimension: opportunity_owner_segment {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
+  }
+
+  dimension: qualifying_horseman {
+    group_label: "Source / Category"
+    description: "Horseman (Marketing, AE, SDR or Partner) that qualifies opportunity, based on qualifying_source_category"
+    type: string
+    sql: ${TABLE}.qualifying_horseman ;;
+  }
+
+  dimension: qualifying_source_category {
+    group_label: "Source / Category"
+    description: "Category of the source that qualifies the opportunity"
+    type: string
+    sql: ${TABLE}.qualifying_source_category ;;
+  }
+
 
   dimension: quantity_first_pay_cycle {
     description: "Dimension for Line Item Quantity First Pay Cycle"
@@ -203,7 +253,7 @@ view: salesforce_opportunity_line_items {
 
   dimension: product_code_grouped {
     type: string
-    sql: case when ${product_code} in ('GP', 'EOR', 'IC', 'SHD', 'DHR', 'GP-T2', 'GP-T2') then ${product_code} else 'Other' end ;;
+    sql: case when ${product_code} in ('GP', 'EOR', 'IC', 'SHD') then ${product_code} else 'OTHER' end ;;
   }
 
   measure: num_line_items {
@@ -234,10 +284,9 @@ view: salesforce_opportunity_line_items {
     label: "# QM"
     type: count_distinct
     sql: ${opportunity_id} ;;
-    filters: [salesforce_opportunities.qualified_meeting_date: "-NULL"
+    filters: [qualified_meeting_date: "-NULL"
     ]
     description: "Count of qualified meeting opportunities"
-    drill_fields: [salesforce_opportunities.opportunity_name, salesforce_opportunities.opportunity_created_date, salesforce_opportunities.first_demo_date, salesforce_opportunities.sales_qualified_date, salesforce_opportunities.opportunity_close_date, salesforce_opportunities.stage_name, total_unit_price]
   }
 
   measure: line_item_list_price {

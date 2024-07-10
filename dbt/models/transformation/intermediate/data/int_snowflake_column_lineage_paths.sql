@@ -58,6 +58,7 @@ final as (
         column_name,
         array_unique_agg(path) as paths,
         array_unique_agg(split(path, ' -> ')[0]) as source_nodes,
+        array_unique_agg(case when is_sensitive then split(path, ' -> ')[0] end) as sensitive_source_nodes,
         array_unique_agg(split(table_path, ' -> ')[0]) as source_tables,
         boolor_agg(is_sensitive) as is_sensitive
     from network_cte

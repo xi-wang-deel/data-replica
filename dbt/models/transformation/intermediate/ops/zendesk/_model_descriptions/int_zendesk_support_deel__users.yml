@@ -1,0 +1,201 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__users
+    description:  |
+        
+        Data Owner: Javier Gamboa [Central Ops]
+      
+        Intermediate table for ZD users
+
+    columns:
+      - name: custom_role_id
+        description: |
+          {{ doc("zendesk_support_deel_users__custom_role_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("zendesk_support_deel_users__external_id") }}
+
+      - name: locale_id
+        description: |
+          {{ doc("zendesk_support_deel_users__locale_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("zendesk_support_deel_users__organization_id") }}
+
+      - name: profile_organization_id
+        description: |
+          {{ doc("int_zendesk_support_deel__users__profile_organization_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("zendesk_support_deel_users__user_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: agent_cohort
+        description: |
+          {{ doc("zendesk_support_deel_users__agent_cohort") }}
+
+      - name: agent_cohort_starting_flag
+        description: |
+          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}
+
+      - name: alias
+        description: |
+          {{ doc("zendesk_support_deel_users__alias") }}
+
+      - name: authenticity_token
+        description: |
+          {{ doc("zendesk_support_deel_users__authenticity_token") }}
+
+      - name: details
+        description: |
+          {{ doc("zendesk_support_deel_users__details") }}
+
+      - name: email
+        description: |
+          {{ doc("zendesk_support_deel_users__email") }}
+
+      - name: group_categories
+        description: |
+          {{ doc("int_zendesk_support_deel__users__group_categories") }}
+
+      - name: group_ids
+        description: |
+          {{ doc("int_zendesk_support_deel__users__group_ids") }}
+
+      - name: group_names
+        description: |
+          {{ doc("int_zendesk_support_deel__users__group_names") }}
+
+      - name: has_only_private_comments
+        description: |
+          {{ doc("zendesk_support_deel_users__has_only_private_comments") }}
+
+      - name: has_two_factor_auth_enabled
+        description: |
+          {{ doc("zendesk_support_deel_users__has_two_factor_auth_enabled") }}
+
+      - name: iana_time_zone
+        description: |
+          {{ doc("zendesk_support_deel_users__iana_time_zone") }}
+
+      - name: is_active
+        description: |
+          {{ doc("zendesk_support_deel_users__is_active") }}
+
+      - name: is_chat_only
+        description: |
+          {{ doc("zendesk_support_deel_users__is_chat_only") }}
+
+      - name: is_moderator
+        description: |
+          {{ doc("zendesk_support_deel_users__is_moderator") }}
+
+      - name: is_profile_tagged_in_admin_as_vip_eor
+        description: |
+          {{ doc("int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_vip_eor") }}
+
+      - name: is_restricted_agent
+        description: |
+          {{ doc("zendesk_support_deel_users__is_restricted_agent") }}
+
+      - name: is_shared
+        description: |
+          {{ doc("zendesk_support_deel_users__is_shared") }}
+
+      - name: is_shared_agent
+        description: |
+          {{ doc("zendesk_support_deel_users__is_shared_agent") }}
+
+      - name: is_suspended
+        description: |
+          {{ doc("zendesk_support_deel_users__is_suspended") }}
+
+      - name: is_verified
+        description: |
+          {{ doc("zendesk_support_deel_users__is_verified") }}
+
+      - name: locale
+        description: |
+          {{ doc("zendesk_support_deel_users__locale") }}
+
+      - name: name
+        description: |
+          {{ doc("zendesk_support_deel_users__name") }}
+
+      - name: notes
+        description: |
+          {{ doc("zendesk_support_deel_users__notes") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_zendesk_support_deel__users__organization_name") }}
+
+      - name: phone
+        description: |
+          {{ doc("zendesk_support_deel_users__phone") }}
+
+      - name: pod_affiliation
+        description: |
+          {{ doc("zendesk_support_deel_users__pod_affiliation") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_zendesk_support_deel__users__profile_type") }}
+
+      - name: remote_photo_url
+        description: |
+          {{ doc("zendesk_support_deel_users__remote_photo_url") }}
+
+      - name: role
+        description: |
+          {{ doc("zendesk_support_deel_users__role") }}
+
+      - name: signature
+        description: |
+          {{ doc("zendesk_support_deel_users__signature") }}
+
+      - name: standarized_deel_email
+        description: |
+          {{ doc("zendesk_support_deel_users__standarized_deel_email") }}
+
+      - name: support_team_lead
+        description: |
+          {{ doc("zendesk_support_deel_users__support_team_lead") }}
+
+      - name: ticket_restriction
+        description: |
+          {{ doc("zendesk_support_deel_users__ticket_restriction") }}
+
+      - name: time_zone
+        description: |
+          {{ doc("zendesk_support_deel_users__time_zone") }}
+
+      - name: url
+        description: |
+          {{ doc("zendesk_support_deel_users__url") }}
+
+      - name: user_age
+        description: |
+          {{ doc("zendesk_support_deel_users__user_age") }}
+
+      - name: created_at
+        description: |
+          {{ doc("zendesk_support_deel_users__created_at") }}
+
+      - name: employee_start_date
+        description: |
+          {{ doc("int_zendesk_support_deel__users__employee_start_date") }}
+
+      - name: last_login_at
+        description: |
+          {{ doc("zendesk_support_deel_users__last_login_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("zendesk_support_deel_users__updated_at") }}

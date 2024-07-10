@@ -14,6 +14,7 @@ models:
           {{ doc("int_churn_and_retention__unique_key") }}
         tests:
           - unique
+          - not_null
 
       - name: analysed_month
         description: |

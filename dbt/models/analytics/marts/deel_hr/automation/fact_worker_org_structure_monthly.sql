@@ -59,7 +59,7 @@ total_relationships as (
 
 total_orgs as (
     select
-        date_trunc('month', deel_hr_daily.date) as month,
+        date_trunc('month', deel_hr_daily.reporting_date) as month,
         count(distinct case when deel_hr_daily.is_deel_hr_feature_active_on_date then deel_hr_daily.organization_id end) as active_orgs_on_month
     from {{ ref('int_organization_deelhr_daily') }} as deel_hr_daily
         left join {{ ref('base_organization') }} as organizations
@@ -68,7 +68,7 @@ total_orgs as (
             on organizations.organization_id = active_contract_stats.organization_id
     where
         active_contract_stats.count_total_contracts_active > 0
-        and date_trunc(month, deel_hr_daily.date) >= '2023-01-01'
+        and date_trunc(month, deel_hr_daily.reporting_date) >= '2023-01-01'
     group by month
 ),
 

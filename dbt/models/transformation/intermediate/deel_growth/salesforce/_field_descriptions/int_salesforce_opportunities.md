@@ -22,3 +22,10 @@ and 4 months ago) multiplied by total pipeline generated
 {% docs deel_marketing_int_salesforce_opportunities__closed_won_date %}
 The date an opportunity was Closed Won
 {% enddocs %}
+
+{% docs int_salesforce_opportunities__lifecycle_opportunity_type %}
+Opportunity level information about what part of the customer's lifecycle the opportunity represents:
+- New Business - Opportunity Type is 'New Business'
+- Expansion - The account has had a previous opportunity with the same products as the line items in the current opportunity, but are not adding any new ones
+- Cross-Sell - The account is adding on at least one new product that's not part of their previous opportunities
+{% enddocs %}

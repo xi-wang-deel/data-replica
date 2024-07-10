@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: stg_looker_deel__dashboards
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores all Looker dashboards coming from fivetran Looker Connector.
+    columns:
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_looker_deel__dashboards__dashboard_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: content_metadata_id
+        description: |
+          {{ doc("stg_looker_deel__dashboards__content_metadata_id") }}
+
+      - name: dashboard_creator_id
+        description: |
+          {{ doc("stg_looker_deel__dashboards__dashboard_creator_id") }}
+
+      - name: folder_id
+        description: |
+          {{ doc("stg_looker_deel__dashboards__folder_id") }}
+
+      - name: model_id
+        description: |
+          {{ doc("stg_looker_deel__dashboards__model_id") }}
+
+      - name: can_copy
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_copy") }}
+
+      - name: can_create
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_create") }}
+
+      - name: can_destroy
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_destroy") }}
+
+      - name: can_download
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_download") }}
+
+      - name: can_index
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_index") }}
+
+      - name: can_move
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_move") }}
+
+      - name: can_render
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_render") }}
+
+      - name: can_run
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_run") }}
+
+      - name: can_schedule
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_schedule") }}
+
+      - name: can_see_aggregate_table_lookml
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_see_aggregate_table_lookml") }}
+
+      - name: can_see_lookml
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_see_lookml") }}
+
+      - name: can_show
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_show") }}
+
+      - name: can_update
+        description: |
+          {{ doc("stg_looker_deel__dashboards__can_update") }}
+
+      - name: dashboard_slug
+        description: |
+          {{ doc("stg_looker_deel__dashboards__dashboard_slug") }}
+
+      - name: dashboard_description
+        description: |
+          {{ doc("stg_looker_deel__dashboards__description") }}
+
+      - name: is_hidden
+        description: |
+          {{ doc("stg_looker_deel__dashboards__is_hidden") }}
+
+      - name: is_read_only
+        description: |
+          {{ doc("stg_looker_deel__dashboards__is_read_only") }}
+
+      - name: model_label
+        description: |
+          {{ doc("stg_looker_deel__dashboards__model_label") }}
+
+      - name: dashboard_title
+        description: |
+          {{ doc("stg_looker_deel__dashboards__title") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_looker_deel__dashboards___fivetran_synced") }}
+
+

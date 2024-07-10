@@ -18,6 +18,7 @@ with final as (
         main_poc_c as opportunity_main_poc_contact_id,
         synced_quote_id as quote_id,
         global_payroll_account_owner_c as global_payroll_account_owner_id,
+        deel_hr_account_owner_c as opportunity_hr_solutions_consultant_id,
 
         -- Strings
         name as opportunity_name,
@@ -97,7 +98,7 @@ with final as (
         first_demo_date_c as first_demo_date,
         sales_qualified_date_c as sales_qualified_date,
         close_date as opportunity_close_date,
-        qualified_meeting_date_c as qualified_meeting_date
+        coalesce(qualified_meeting_date_c, sales_qualified_date_c) as qualified_meeting_date
 
     from -- raw.salesforce.opportunity
         {{ source('salesforce', 'opportunity') }}

@@ -107,10 +107,16 @@ view: +fintech__margin_payin {
 
   #{
   measure: count_transactions {
+    group_label: "Count"
     type: count_distinct
     sql: ${payin_id} ;;
   }
-
+  measure: count_invoices {
+    type: count_distinct
+    group_label: "Count"
+    description: "Count Invoices"
+    sql: ${invoice_id} ;;
+  }
   #}
 
   ####  LC ####
@@ -375,6 +381,42 @@ view: +fintech__margin_payin {
   }
   #}
 
+  #### per invoice metrics ####
+  #{
+  measure: fintech_revenue_usd_per_invoice {
+    type: number
+    group_label: "USD - Per Invoice"
+    value_format_name: currency_value_format
+    description: "fintech_revenue_usd / count_invoices"
+    sql: DIV0(${sum_fintech_revenue_usd},${count_invoices});;
+  }
+  measure: gmv_per_invoice {
+    type: number
+    group_label: "USD - Per Invoice"
+    value_format_name: currency_value_format
+    description: "fintech_revenue_usd / count_invoices"
+    sql: DIV0(${sum_payment_amount_usd},${count_invoices});;
+  }
+  #}
+  #### revenue to GMV ####
+  #{
+  measure: total_revenue_to_gmv_in_usd {
+    type: number
+    group_label: "Revenue to GMV USD"
+    label:: "Total Revenue to GMV in USD"
+    description: "Amount of revenue in USD per GMV (sum_payment_amount_usd)"
+    value_format: "$0.00000"
+    sql: div0(${sum_fintech_revenue_usd}, ${sum_payment_amount_usd});;
+  }
+  measure: pct_revenue_to_gmv {
+    type: number
+    group_label: "Percentage - USD"
+    label:: "Pct Revenue to GMV"
+    description: "Fintech_revenue_usd / sum_payment_amount_usd"
+    value_format_name: percent_2
+    sql: ${total_revenue_to_gmv_in_usd};;
+  }
+  #}
   #### reconciliation ####
   #{
   measure: sum_abs_fintech_revenue_reconciliation {

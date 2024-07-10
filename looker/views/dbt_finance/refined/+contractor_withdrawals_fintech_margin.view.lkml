@@ -108,7 +108,7 @@ view: +contractor_withdrawals_fintech_margin {
   }
   dimension: is_initial_and_final_currency_the_same{
     type: yesno
-    group_label: " Booleans"
+    group_label: "Booleans"
     description: "${initial_withdrawal_currency} = ${final_withdrawal_currency}"
     sql: ${initial_withdrawal_currency} = ${final_withdrawal_currency} ;;
   }
@@ -445,7 +445,7 @@ view: +contractor_withdrawals_fintech_margin {
     group_label: "Revenue to GMV USD"
     label:: "Pct GMV without Revenue USD"
     value_format_name: percent_2
-    sql: ${total_gmv_without_revenue_usd} / ${total_final_withdrawal_amount_usd};;
+    sql: div0(${total_gmv_without_revenue_usd}, ${total_final_withdrawal_amount_usd});;
   }
   measure: total_revenue_to_gmv_in_usd {
     type: number
@@ -453,7 +453,7 @@ view: +contractor_withdrawals_fintech_margin {
     label:: "Total Revenue to GMV in USD"
     description: "Amount of revenue in USD per GMV (final_withdrawal_amount)"
     value_format: "$0.00000"
-    sql: ${total_fintech_revenue_usd} / ${total_final_withdrawal_amount_usd};;
+    sql: div0(${total_fintech_revenue_usd}, ${total_final_withdrawal_amount_usd});;
   }
   #}
 
@@ -515,6 +515,39 @@ view: +contractor_withdrawals_fintech_margin {
   }
   #}
 
+  #####################################
+  #--- Reconciliation metrics ---#
+  #####################################
+
+  #{
+  measure: count_fintech_cost_reconciliation_less_than_1 {
+    type:  count_distinct
+    group_label: "Reconciliation"
+    value_format_name: decimal_0
+    description: "count_distinct abs(${fintech_cost_reconciliation}) < 1"
+    sql: case when abs(${fintech_cost_reconciliation_usd}) < 1 then ${withdrawal_id} end;;
+  }
+  measure: count_fintech_revenue_reconciliation_less_than_1 {
+    type:  count_distinct
+    group_label: "Reconciliation"
+    description: "count_distinct fintech_revenue_reconciliation = 0"
+    value_format_name: decimal_0
+    sql: case when abs(${fintech_revenue_reconciliation_usd}) < 1 then ${withdrawal_id} end;;
+  }
+  measure: pct_fintech_revenue_reconciliation_less_than_1 {
+    group_label: "Reconciliation"
+    value_format_name: percent_2
+    description: "DIV0(${fintech_revenue_reconciliation_zero},${total_withdrawal})"
+    sql: DIV0(${count_fintech_revenue_reconciliation_less_than_1},${total_withdrawal_status_paid});;
+  }
+  measure: pct_fintech_cost_econciliation_less_than_1 {
+    group_label: "Reconciliation"
+    value_format_name: percent_2
+    description: "DIV0(${count_fintech_cost_reconciliation_less_than_1},${total_withdrawal})"
+    sql: DIV0(${count_fintech_cost_reconciliation_less_than_1},${total_withdrawal_status_paid});;
+  }
+
+  #}
 
   #####################################
   #--- Percentage - Local Currency ---#

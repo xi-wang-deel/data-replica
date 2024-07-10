@@ -65,3 +65,7 @@ models:
       - name: is_sensitive
         description: |
           {{ doc("snowflake_table_usage__is_sensitive") }}
+
+      - name: is_human_user
+        description: |
+          {{ doc("snowflake_column_usage__is_human_user") }}

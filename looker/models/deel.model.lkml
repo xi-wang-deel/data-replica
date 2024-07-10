@@ -71,6 +71,11 @@ explore: contractor_activity {
 explore: dim_date {
 }
 
+explore: dim_country {
+  label: "Country"
+  description: "This explore just contains country details from 'dim_country' and can be used in merged queries"
+}
+
 explore: client_activity {
   join: client {
     from: dim_profile
@@ -182,42 +187,38 @@ explore: contractor_balances {
   }
 }
 
-explore: fact_contracts {
+explore: dim_contracts {
+  view_label: "» Dim Contracts"
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_contracts.organization_id} ;;
+    sql_on: ${dim_contracts.organization_id} = ${organization.id} ;;
   }
   join: client {
     from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${client.profile_id} = ${fact_contracts.client_profile_id} ;;
+    sql_on: ${dim_contracts.client_profile_id} = ${client.profile_id} ;;
   }
   join: worker {
     view_label: "Worker Profile"
     from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${worker.profile_id} = ${fact_contracts.worker_profile_id} ;;
+    sql_on: ${dim_contracts.worker_profile_id} = ${worker.profile_id};;
   }
   join: client_profile {
     from:  dim_profile
     type: left_outer
     fields: [email, first_client_invoice_date, last_email_login_date, email_onboarded_date]
     relationship: many_to_one
-    sql_on: ${client_profile.profile_id} = ${fact_contracts.client_profile_id} ;;
-  }
-  join: client_activity {
-    from: client_activity
-    relationship: many_to_one
-    sql_on: ${client_activity.client_id} = ${client.profile_id} ;;
+    sql_on: ${dim_contracts.client_profile_id} = ${client_profile.profile_id} ;;
   }
   join: contract_hourly_report {
     from: fact_hourly_report
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
     relationship: one_to_many
   }
   join: contract_hourly_report_reporter_profile {
@@ -228,65 +229,42 @@ explore: fact_contracts {
   }
   join: work_statements {
     from: fact_work_statements
-    sql_on: ${fact_contracts.contract_id} = ${work_statements.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${work_statements.contract_id} ;;
     relationship: one_to_many
   }
   join: fact_saas_fees {
     from: fact_saas_fees
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.organization_id} =  ${fact_saas_fees.organization_id}
-            or ${fact_contracts.team_id} =  ${fact_saas_fees.team_id};;
+    sql_on: ${dim_contracts.organization_id} =  ${fact_saas_fees.organization_id}
+      or ${dim_contracts.team_id} =  ${fact_saas_fees.team_id};;
   }
   join: deposits {
     from: deposits
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} = ${deposits.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${deposits.contract_id} ;;
   }
-  join: fact_eor_contracts {
-    from: dim_eor_contracts
-    type: left_outer
-    sql_on: ${fact_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
-    relationship: one_to_one
-    fields: [fact_eor_contracts.eor_id, fact_eor_contracts.contract_id]
-  }
-
-#join: simplesat_hrx_nps_contractor_surveys {
-#  view_label: "Contractor NPS Surveys"
-#  from: simplesat_hrx_nps_surveys
-#  type: left_outer
-#  sql_on: ${simplesat_hrx_nps_contractor_surveys.customer_email} = ${contractor.email} ;;
-#  relationship: many_to_one
-#}
-
-#join: simplesat_hrx_nps_client_surveys {
-#  view_label: "Client NPS Surveys"
-#  from: simplesat_hrx_nps_surveys
-#  type: left_outer
-#  sql_on: ${simplesat_hrx_nps_client_surveys.customer_email} = ${client.email} ;;
-#  relationship: many_to_one
-#}
 
   join: i9_sections_1 {
     from: i9_sections_1
     view_label: "I9 section 1"
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${i9_sections_1.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${i9_sections_1.contract_id} ;;
     relationship: one_to_many
   }
   join: i9_sections_2 {
     from: i9_sections_2
     view_label: "I9 section 2"
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${i9_sections_2.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${i9_sections_2.contract_id} ;;
     relationship: one_to_many
   }
   join: fact_ba_change_report {
     from: fact_ba_change_report
     view_label: "BA Change Report"
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${fact_ba_change_report.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${fact_ba_change_report.contract_id} ;;
     relationship: one_to_many
   }
 
@@ -294,7 +272,7 @@ explore: fact_contracts {
     from: contract_personal_information
     view_label: "Contract Personal Information"
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${contract_personal_information.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${contract_personal_information.contract_id} ;;
     relationship: one_to_one
 
   }
@@ -806,7 +784,7 @@ explore: fact_poa_verifications {
     type: left_outer
     relationship: one_to_many
     sql_on: to_varchar(${fact_poa_verifications.profile_id}) = ${ops_workbench_tasks.source_id}
-            and ${ops_workbench_tasks.source_type} = 'POA';;
+      and ${ops_workbench_tasks.source_type} = 'POA';;
   }
 }
 
@@ -863,23 +841,23 @@ explore: fact_cdd2_screenings {
   }
 }
 
- explore: fact_transactions {
+explore: fact_transactions {
 
-   join: reconciliations {
-     from: fact_treasury_reconciliations
+  join: reconciliations {
+    from: fact_treasury_reconciliations
     view_label: "Treasury Reconciliations"
-     type: left_outer
-     relationship: many_to_one
-     sql_on:  ${fact_transactions.invoice_id} = ${reconciliations.deel_platform_id}  ;;
-   }
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${fact_transactions.invoice_id} = ${reconciliations.deel_platform_id}  ;;
+  }
 
-   join: transactions {
-     from: fact_treasury_transactions
+  join: transactions {
+    from: fact_treasury_transactions
     view_label: "Treasury Transactions"
-     relationship: one_to_many
-     type: left_outer
-     sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
-   }
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
+  }
 
   join: dim_profile {
     from: dim_profile
@@ -888,7 +866,7 @@ explore: fact_cdd2_screenings {
     type: left_outer
     sql_on: ${fact_transactions.profile_id} = ${dim_profile.profile_id};;
   }
- }
+}
 
 explore: payment_methods {
   from: fact_payment_methods
@@ -949,9 +927,10 @@ explore: fact_pro_rata_payments {}
 explore: fact_hofy_equipments {
   case_sensitive: no
   label: "Hofy Equipment"
-  view_label: "Hofy Equipment"
+  view_label: "» Hofy Equipment"
+
   join: fact_contracts {
-    view_label: "Contracts"
+    view_label: "Hofy Contracts"
     type: inner
     relationship: many_to_one
     sql_on: ${fact_hofy_equipments.contract_id}=${fact_contracts.contract_id} ;;
@@ -977,10 +956,39 @@ explore: fact_hofy_equipments {
     relationship: one_to_many
     sql_on:  ${deel_service_reports.hofy_equipment_id}=${fact_hofy_equipments.hofy_equipment_id};;
   }
+
+  join: hris_profiles {
+    view_label: "Deel HR HRIS Profiles"
+    from:  deel_hr_hris_profiles
+    type:  left_outer
+    relationship: one_to_one
+    fields: [
+      is_hris_profile_active
+    ]
+    sql_on: ${fact_contracts.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
+  }
+
+  join: other_hris_profile_contracts {
+    from: fact_contracts
+    view_label: "Other HRIS profile contracts"
+    type: left_outer
+    relationship: one_to_many
+    fields: [
+      contract_id,
+      contract_oid,
+      contract_type_group,
+      status
+    ]
+    sql_on: ${hris_profiles.hris_profile_id} = ${other_hris_profile_contracts.hris_profile_id};;
+  }
 }
 
 explore: travel_insurances {
+  view_label: "» Travel Insurance Info"
+
   join: fact_contracts {
+    from: fact_contracts
+    view_label: "Travel insurance contracts"
     type: inner
     relationship: one_to_one
     sql_on: ${fact_contracts.contract_id} = ${travel_insurances.contract_id};;
@@ -992,11 +1000,40 @@ explore: travel_insurances {
     relationship: many_to_one
     sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
   }
+
+  join: hris_profiles {
+    view_label: "Deel HR HRIS Profiles"
+    from:  deel_hr_hris_profiles
+    type:  left_outer
+    relationship: one_to_one
+    fields: [
+      is_hris_profile_active
+    ]
+    sql_on: ${travel_insurances.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
+  }
+
+  join: other_hris_profile_contracts {
+    from: fact_contracts
+    view_label: "Other HRIS profile contracts"
+    type: left_outer
+    relationship: one_to_many
+    fields: [
+      contract_id,
+      contract_oid,
+      contract_type_group,
+      status
+    ]
+    sql_on: ${hris_profiles.hris_profile_id} = ${other_hris_profile_contracts.hris_profile_id};;
+  }
+
 }
 
 
 explore: fact_wework_accesses {
+  view_label: "» Wework Access"
+
   join: fact_contracts {
+    view_label: "Wework access contracts"
     type: inner
     relationship: one_to_one
     sql_on: ${fact_contracts.contract_id} = ${fact_wework_accesses.contract_id};;
@@ -1007,6 +1044,31 @@ explore: fact_wework_accesses {
     type: inner
     relationship: many_to_one
     sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
+  }
+
+  join: hris_profiles {
+    view_label: "Deel HR HRIS Profiles"
+    from:  deel_hr_hris_profiles
+    type:  left_outer
+    relationship: one_to_one
+    fields: [
+      is_hris_profile_active
+    ]
+    sql_on: ${fact_contracts.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
+  }
+
+  join: other_hris_profile_contracts {
+    from: fact_contracts
+    view_label: "Other HRIS profile contracts"
+    type: left_outer
+    relationship: one_to_many
+    fields: [
+      contract_id,
+      contract_oid,
+      contract_type_group,
+      status
+    ]
+    sql_on: ${hris_profiles.hris_profile_id} = ${other_hris_profile_contracts.hris_profile_id};;
   }
 }
 
@@ -1425,6 +1487,20 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_legal_entity.organization_id} ;;
   }
 
+    join: dim_signup_and_onboarding_entities {
+      from: dim_signup_and_onboarding_entities
+      type: left_outer
+      relationship: one_to_one
+      sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_signup_and_onboarding_entities.entity_id} ;;
+    }
+
+    join: dim_signup_and_onboarding_entity_steps {
+      from: dim_signup_and_onboarding_entity_steps
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_signup_and_onboarding_entity_steps.entity_id} ;;
+    }
+
   join: dim_organization_profiles {
     from: dim_organization_profiles
     type: left_outer
@@ -1709,10 +1785,6 @@ explore: auto_billing_configurations {
   }
 }
 
-explore: dim_healthcare_ben_out {
-  label: "ThankBen Export"
-}
-
 explore: prepaid_billing_client_contracts {
   label: "Prepaid Billing Client Contracts"
   join: organization {
@@ -1722,10 +1794,10 @@ explore: prepaid_billing_client_contracts {
     sql_on: ${prepaid_billing_client_contracts.organization_id} = ${organization.id} ;;
   }
   join: account_owner {
-  from: salesforce_users
-  relationship: many_to_one
-  sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-}
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
+  }
 }
 
 explore: fact_paygroup_invoices {

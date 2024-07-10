@@ -3,6 +3,8 @@ version: 2
 models:
   - name: zendesk_support_deel__tickets_tag
     description: |
+      Data Owner: Javier Gamboa [Central Ops]
+      
       Ticket Tag  table from zendesk support showing only the current tags for each ticket
       Table links many-to-many tags & tickets and therefore has no primary key.
     columns:

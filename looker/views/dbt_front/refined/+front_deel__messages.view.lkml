@@ -190,6 +190,15 @@ view: +front_deel__messages {
 
 #{
 
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [message_details*]
+  }
+
+#}
+
+
 measure: average_response_time_secs {
   hidden: yes
   type: average

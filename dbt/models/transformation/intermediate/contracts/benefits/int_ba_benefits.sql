@@ -104,7 +104,6 @@ ba_benefit_provider_plans as (
         policy_number,
         description,
         -- Numerics
-        price_period,
         -- Booleans
         does_allow_dependents,
         is_hsa_compatible
@@ -112,29 +111,6 @@ ba_benefit_provider_plans as (
         -- Timestamps
         -- Semi-structured data
     from {{ ref('stg_deel_public__ba_benefit_provider_plans') }}
-),
-
-ba_benefit_provider_plan_contribution_rules as (
-
-    select
-        -- IDs
-        ba_benefit_provider_plan_contribution_rule_id,
-        benefit_provider_plan_id,
-        -- Strings
-        coverage_group,
-        employee_contribution_type,
-        dependent_contribution_type,
-        -- Numerics
-        employee_contribution_value,
-        dependent_contribution_value,
-        -- Booleans
-        -- Dates
-        -- Timestamps
-        created_at,
-        updated_at
-        -- Semi-structured data
-    from {{ ref('stg_deel_public__ba_benefit_provider_plan_contribution_rules') }}
-    qualify row_number() over (partition by benefit_provider_plan_id order by updated_at desc) = 1
 ),
 
 contracts as (
@@ -188,7 +164,6 @@ final as (
         client_selected_provider_plan.name as client_selected_plan_name,
         client_selected_provider_plan.policy_number as client_selected_plan_policy_number,
         client_selected_provider_plan.description as client_selected_plan_description,
-        client_selected_provider_plan.price_period as client_selected_plan_price_period,
         client_selected_provider_plan.does_allow_dependents,
         client_selected_provider_plan.is_hsa_compatible,
         ba_contract_benefits.cover_all,
@@ -224,11 +199,14 @@ final as (
         ba_contract_benefits.employee_min_contribution,
         ba_contract_benefits.client_total_contribution,
         ba_contract_benefits.total_period_contribution,
-        ba_benefit_provider_plan_contribution_rules.coverage_group,
-        ba_benefit_provider_plan_contribution_rules.employee_contribution_type as client_employee_contribution_type,
-        ba_benefit_provider_plan_contribution_rules.dependent_contribution_type as client_dependent_contribution_type,
-        ba_benefit_provider_plan_contribution_rules.employee_contribution_value as client_employee_contribution_value,
-        ba_benefit_provider_plan_contribution_rules.dependent_contribution_value as client_dependent_contribution_value,
+
+        -- To-do: Properly deprecate these fields, including Looker dimensions
+        null as coverage_group,
+        null as client_employee_contribution_type,
+        null as client_dependent_contribution_type,
+        null as client_employee_contribution_value,
+        null as client_dependent_contribution_value,
+
         ba_contract_benefits.employee_age,
         ba_contract_benefits.is_employee_tobacco_user,
         ba_contract_benefits.has_employee_disability,
@@ -328,8 +306,6 @@ final as (
         inner join contracts
         --using inner join as getting benefits from contracts that are filtered out in staging contracts model e.g. test ones
             on ba_contract_benefits.contract_id = contracts.contract_id
-        left join ba_benefit_provider_plan_contribution_rules
-            on ba_contract_benefits.employee_selected_plan_id = ba_benefit_provider_plan_contribution_rules.benefit_provider_plan_id
 )
 
 select *

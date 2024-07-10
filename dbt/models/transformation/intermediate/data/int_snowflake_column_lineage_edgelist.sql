@@ -8,15 +8,23 @@
 
 -- Get most recent queries associated with running dbt models.
 -- Exclude views. These have null "objects_modified" fields in access_history, and presumably can't be used for lineage.
-with queries as (
-
-    select distinct snowflake_query_id as query_id
+with dbt_model_executions as (
+    select *
     from {{ ref('int_dbt_model_executions') }}
+),
+
+queries as (
+
+    select distinct
+        snowflake_query_id as query_id,
+        model
+    from dbt_model_executions
     where
         materialization not in ('test', 'view')
         and snowflake_query_id is not null
         and query_started_at is not null
-    qualify row_number() over (partition by model order by query_started_at desc) = 1
+    -- Get last 48 runs in order to allow a 2-day allowance for hourly models, in case Access History Archive has not yet updated
+    qualify row_number() over (partition by model order by query_started_at desc) <= 48
 
 ),
 
@@ -27,6 +35,7 @@ access_history as (
     from {{ ref('stg_snowflake_security_monitoring__access_history_archive') }} as h
         inner join queries as q
             on h.query_id = q.query_id
+    qualify row_number() over (partition by q.model order by h.query_start_time desc) = 1
 
 ),
 
@@ -49,6 +58,24 @@ access_history_flattened as (
             outer => true
         ) as basesources
 
+    union all
+
+    select
+        directsources.value:"objectId"::string as source_object_id,
+        directsources.value:"objectName"::string as source_object_name,
+        directsources.value:"columnName"::string as source_column_name,
+        'DIRECT' as source_column_type,
+        om.value:"objectName"::string as target_object_name,
+        columns_modified.value:"columnName"::string as target_column_name
+    from
+        access_history,
+        lateral flatten(input => objects_modified) as om,
+        lateral flatten(input => om.value:"columns", outer => true) as columns_modified,
+        lateral flatten(
+            input => columns_modified.value:"directSources",
+            outer => true
+        ) as directsources
+
 ),
 
 -- Create an edgelist showing source and target columns
@@ -63,6 +90,13 @@ edgelist as (
 
 ),
 
+distinct_models as (
+
+    select distinct model
+    from dbt_model_executions
+
+),
+
 -- Clean edgelist so that each columns follows {model_name}.{column_name}.
 -- If table is raw, follow raw.{table_name}.{column_name}
 -- Include is_sensitive boolean
@@ -70,9 +104,9 @@ final as (
 
     select
         case
-            when e.source_table like 'RAW.%'
-                then lower('raw.' || split(e.source_table, '.')[2] || '.' || e.source_column)
-            else lower(split(e.source_table, '.')[2] || '.' || e.source_column)
+            when e.source_table not like 'RAW.%' and dm.model is not null
+                then lower(split(e.source_table, '.')[2] || '.' || e.source_column)
+            else lower(e.source_table || '.' || e.source_column)
         end as source,
         lower(split(e.target_table, '.')[2] || '.' || e.target_column) as target,
         e.source_table as source_table_reference,
@@ -85,6 +119,11 @@ final as (
             on
                 e.source_table = 'RAW.' || dmd.table_schema_snowflake || '.' || dmd.table_name_snowflake
                 and e.source_column = dmd.column_name
+        left join distinct_models as dm
+            on lower(split(e.source_table, '.')[2]) = dm.model
+    where
+        source is not null
+        and target is not null
     group by all
 
 )

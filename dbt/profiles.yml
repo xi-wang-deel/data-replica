@@ -22,3 +22,6 @@ snowflake:
     people_analytics:
       <<: *snowflake-common
       database: PEOPLE_ANALYTICS
+    customer_support:
+      <<: *snowflake-common
+      warehouse: CUSTOMER_SUPPORT

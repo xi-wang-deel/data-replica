@@ -6,7 +6,6 @@
     tags = ['hourly', 'revenue']
 ) }}
 
--- noqa: disable=L014
 with conversion as (
     select
         conversion_date,
@@ -32,8 +31,26 @@ providers as (
         coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as inv_rate,
         c.fx_rate_from_forex,
         iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate_from_forex, inv_rate) as fx_rate,
-        try_cast(inv.payment_method_fees['fixed']::text as numeric(38, 8)) as providerFixed,
-        try_cast(inv.payment_method_fees['variable']::text as numeric(38, 8)) as providerVariable
+        -- In Jun23, dev started to populate provider fixed and variables in payment_fees column by a product bug
+        -- Adding this coalesce to check first payment_method_fees which is the main source and payment_fees if no results
+        coalesce(
+            try_cast(inv.payment_method_fees['fixed']::text as numeric(38, 8)),
+            try_cast(
+                get_path(
+                    parse_json(inv.payment_fees),
+                    concat(inv.payment_method, '.', inv.currency, '.paymentMethodFees.fixed')
+                )::string as number
+            )
+        ) as providerfixed,
+        coalesce(
+            try_cast(inv.payment_method_fees['variable']::text as numeric(38, 8)),
+            try_cast(
+                get_path(
+                    parse_json(inv.payment_fees),
+                    concat(inv.payment_method, '.', inv.currency, '.paymentMethodFees.variable')
+                )::string as number
+            )
+        ) as providervariable
     from
         {{ ref('int_transactions') }} as tr
         inner join {{ ref('stg_deel_public__invoice') }} as inv
@@ -52,7 +69,10 @@ providers as (
             or (inv.processed_at is not null)
         )
         and inv.root_invoice_id is null
-        and inv.payment_method_fees is not null
+        and (
+            inv.payment_method_fees is not null
+            or inv.payment_fees is not null
+        )
 )
 
 /**************************
@@ -73,8 +93,8 @@ providers as (
         organization_id,
         paid_at,
         status,
-        providerFixed as provider_fixed,
-        providerVariable as provider_variable,
+        providerfixed as provider_fixed,
+        providervariable as provider_variable,
         replace('{{ type }}', 'provider', '') as provider_type,
         {{ type }} as amount,
         currency,

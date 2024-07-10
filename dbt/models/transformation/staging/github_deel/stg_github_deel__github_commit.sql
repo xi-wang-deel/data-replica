@@ -1,4 +1,4 @@
--- stg_github_deel__github_commit
+-- stg_github_deel__github_commit.sql
 
 {{
   config(

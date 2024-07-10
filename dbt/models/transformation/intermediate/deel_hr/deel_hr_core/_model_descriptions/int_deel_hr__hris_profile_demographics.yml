@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_deel_hr__hris_profile_demographics
+    description: |
+      Data Owner: Guillermo Garcia, Platform & HR
+
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: 
+
+      Intermediate model for hris profile demographics
+
+    columns:
+      - name: unique_record_id
+        description: |
+          {{ doc("int_deel_hr__unique_record_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_hr__organization_id") }}
+
+      - name: demographic_option_type
+        description: |
+          {{ doc("int_deel_hr__demographic_option_type") }}
+
+      - name: demographic_option_name
+        description: |
+          {{ doc("int_deel_hr__demographic_option_name") }}
+
+      - name: other_value
+        description: |
+          {{ doc("int_deel_hr__other_value") }}

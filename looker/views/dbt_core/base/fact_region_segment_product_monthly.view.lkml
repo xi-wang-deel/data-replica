@@ -86,16 +86,6 @@ view: fact_region_segment_product_monthly {
     sql: ${TABLE}."BUSINESS_UNIT" ;;
   }
 
-  dimension: has_product {
-    hidden: yes
-    type: yesno
-    sql: {% if primary_product_code._is_selected or primary_product_code._is_filtered or business_unit._is_selected or business_unit._is_filtered %}
-          true
-        {% else %}
-          false
-        {% endif %} ;;
-  }
-
   ##################
   #----MEASURES----#
   ##################
@@ -163,19 +153,27 @@ view: fact_region_segment_product_monthly {
     description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
   }
 
+  measure: contracts_ended {
+    group_label: "Contracts"
+    label: "# Ended Contracts"
+    type: sum
+    sql: ${TABLE}."CONTRACTS_ENDED" ;;
+    description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
+  }
+
   measure: contracts_new {
     group_label: "Contracts"
     label: "# New Contracts"
     type: sum
-    sql: ${TABLE}."CONTRACTS_NEW_MONTHLY" ;;
-    description: "Distinct count of new contracts for an organization in a given month. This is across all contract types. New is defined as a contract within the same calendar month as activation."
+    sql: ${TABLE}."CONTRACTS_NEW" ;;
+    description: "Distinct count of new contracts (activated) for an organization in a given time period."
   }
 
-  measure: contracts_revenue_contributing {
+  measure: contracts_generating_revenue {
     group_label: "Contracts"
-    label: "# Revenue Contributing Contracts"
+    label: "# Contracts Generating Revenue"
     type: sum
-    sql: ${TABLE}."CONTRACTS_REVENUE_CONTRIBUTING" ;;
+    sql: ${TABLE}.contracts_generating_revenue ;;
     description: "Number of contracts that have revenue attributed in given time period. This accounts for revenue from ALL streams."
   }
 
@@ -249,73 +247,73 @@ view: fact_region_segment_product_monthly {
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_marketing_sales_qualified {
-    group_label: "Opportunities - MRR"
+  measure: expected_mrr_new_business_marketing_sales_qualified {
+    group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - Marketing"
     type: sum
-    sql: ${TABLE}.expected_mrr_marketing_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_business_marketing_sales_qualified ;;
     description: ""
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_ae_sales_qualified {
-    group_label: "Opportunities - MRR"
+  measure: expected_mrr_new_business_ae_sales_qualified {
+    group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - AE"
     type: sum
-    sql: ${TABLE}.expected_mrr_ae_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_business_ae_sales_qualified ;;
     description: ""
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_sdr_sales_qualified {
-    group_label: "Opportunities - MRR"
+  measure: expected_mrr_new_business_sdr_sales_qualified {
+    group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - SDR"
     type: sum
-    sql: ${TABLE}.expected_mrr_sdr_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_business_sdr_sales_qualified ;;
     description: ""
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_partner_sales_qualified {
-    group_label: "Opportunities - MRR"
+  measure: expected_mrr_new_business_partner_sales_qualified {
+    group_label: "Opportunities - Horsemen"
     label: "$ eMRR Sales Qualfied - Partner"
     type: sum
-    sql: ${TABLE}.expected_mrr_partner_sales_qualified ;;
+    sql: ${TABLE}.expected_mrr_new_business_partner_sales_qualified ;;
     description: ""
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_upsell_closed_won {
+  measure: expected_mrr_expansion_closed_won {
     group_label: "Opportunities - MRR"
-    label: "$ Upsell eMRR Closed Won"
+    label: "$ Expansion eMRR Closed Won"
     type: sum
-    sql: ${TABLE}."EXPECTED_MRR_UPSELL_CLOSED_WON" ;;
-    description: "ARR for Upsell opportunities that have been Closed Won by our sales team. Upsell in this context means that the account
+    sql: ${TABLE}."EXPECTED_MRR_EXPANSION_CLOSED_WON" ;;
+    description: "ARR for Expansion opportunities that have been Closed Won by our sales team. Expansion in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
     value_format_name: usd_0
   }
 
-  measure: expected_mrr_upsell_sales_qualified {
+  measure: expected_mrr_expansion_sales_qualified {
     group_label: "Opportunities - MRR"
-    label: "$ Upsell eMRR Sales Qualified"
+    label: "$ Expansion eMRR Sales Qualified"
     type: sum
-    sql: ${TABLE}."EXPECTED_MRR_UPSELL_SALES_QUALIFIED" ;;
-    description: "ARR for Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
+    sql: ${TABLE}."EXPECTED_MRR_EXPANSION_SALES_QUALIFIED" ;;
+    description: "ARR for Expansion opportunities that have been Sales Qualified by our sales team. Expansion in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
     value_format_name: usd_0
   }
 
-  measure: opportunities_ae_closed_won_non_additive {
+  measure: opportunities_new_business_ae_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_AE_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_AE_CLOSED_WON" ;;
     description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
   }
 
-  measure: opportunities_ae_sales_qualified_non_additive {
+  measure: opportunities_new_business_ae_sales_qualified_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_AE_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_AE_SALES_QUALIFIED" ;;
   }
 
   measure: opportunities_closed_won_non_additive {
@@ -336,10 +334,10 @@ view: fact_region_segment_product_monthly {
     sql: ${TABLE}.opportunities_new_business_closed ;;
   }
 
-  measure: opportunities_upsell_closed_non_additive {
+  measure: opportunities_expansion_closed_non_additive {
     hidden: yes
     type: sum
-    sql: ${TABLE}.opportunities_upsell_closed ;;
+    sql: ${TABLE}.opportunities_expansion_closed ;;
   }
 
   measure: opportunities_cross_sell_closed_non_additive {
@@ -362,17 +360,17 @@ view: fact_region_segment_product_monthly {
     a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_marketing_closed_won_non_additive {
+  measure: opportunities_new_business_marketing_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_MARKETING_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_MARKETING_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our Marketing horseman lead sources "
   }
 
-  measure: opportunities_marketing_sales_qualified_non_additive {
+  measure: opportunities_new_business_marketing_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_MARKETING_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_MARKETING_SALES_QUALIFIED" ;;
     description: "Number of New Business opportunities sales qualified by our Marketing horseman lead sources "
   }
 
@@ -391,17 +389,17 @@ view: fact_region_segment_product_monthly {
     type in Salesforce   "
   }
 
-  measure: opportunities_partner_closed_won_non_additive {
+  measure: opportunities_new_business_partner_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_PARTNER_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_PARTNER_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our Partner horseman lead sources "
   }
 
-  measure: opportunities_partner_sales_qualified_non_additive {
+  measure: opportunities_new_business_partner_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_PARTNER_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_PARTNER_SALES_QUALIFIED" ;;
   }
 
   measure: opportunities_sales_qualified_non_additive {
@@ -412,35 +410,50 @@ view: fact_region_segment_product_monthly {
     type in Salesforce   "
   }
 
-  measure: opportunities_sdr_closed_won_non_additive {
+  measure: opportunities_new_business_sdr_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_SDR_CLOSED_WON" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_SDR_CLOSED_WON" ;;
     description: "Number of Closed Won New Business opportunities qualified by our SDR horseman lead sources "
   }
 
-  measure: opportunities_sdr_sales_qualified_non_additive {
+  measure: opportunities_new_business_sdr_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_SDR_SALES_QUALIFIED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_SDR_SALES_QUALIFIED" ;;
     description: "Number of New Business opportunities sales qualified by our SDR horseman lead sources "
   }
 
-  measure: opportunities_upsell_closed_won_non_additive {
+  measure: opportunities_expansion_closed_won_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_UPSELL_CLOSED_WON" ;;
-    description: "Number of Upsell opportunities that have been Closed Won. Upsell in this context means that the account has had a previous
+    sql: ${TABLE}."OPPORTUNITIES_EXPANSION_CLOSED_WON" ;;
+    description: "Number of Expansion opportunities that have been Closed Won. Expansion in this context means that the account has had a previous
     Closed Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_upsell_sales_qualified_non_additive {
+  measure: opportunities_expansion_sales_qualified_non_additive {
     type: sum
     hidden: yes
-    sql: ${TABLE}."OPPORTUNITIES_UPSELL_SALES_QUALIFIED" ;;
-    description: "Number of Upsell opportunities that have been Sales Qualified by our sales team. Upsell in this context means that the account
+    sql: ${TABLE}."OPPORTUNITIES_EXPANSION_SALES_QUALIFIED" ;;
+    description: "Number of Expansion opportunities that have been Sales Qualified by our sales team. Expansion in this context means that the account
     has had a previous Closed Won opportunity for the same primary product   "
   }
+
+  measure: opportunities_new_business_qualified_meeting_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.opportunities_new_business_qualified_meeting ;;
+  }
+
+  measure: expected_mrr_new_business_qualified_meeting_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.expected_mrr_new_business_qualified_meeting ;;
+    description: "Number of Expansion opportunities that have been Sales Qualified by our sales team. Expansion in this context means that the account
+    has had a previous Closed Won opportunity for the same primary product   "
+  }
+
 
   measure: rev_contributing_organizations_non_additive {
     hidden: yes
@@ -509,5 +522,81 @@ view: fact_region_segment_product_monthly {
     value_format_name: usd_0
   }
 
+  measure: saas_revenue_usd_12m_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.saas_revenue_usd_12m ;;
+    description: ""
+  }
+
+  measure: saas_revenue_usd_0m_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.saas_revenue_usd_0m ;;
+    description: ""
+  }
+
+  measure: revenue_usd_12m_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.revenue_usd_12m ;;
+    description: ""
+  }
+
+  measure: revenue_usd_0m_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.revenue_usd_0m ;;
+    description: ""
+  }
+
+  measure: products_churning_end_of_month {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churning_end_of_month ;;
+    description: ""
+  }
+
+  measure: products_active_start_of_month {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_active_start_of_month ;;
+    description: ""
+  }
+
+  measure: products_churned_end_of_month_after_active_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churned_end_of_month_after_active_12m ;;
+    description: ""
+  }
+
+  measure: products_active_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_active_12m ;;
+    description: ""
+  }
+
+  measure: products_churned_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churned_12m ;;
+    description: ""
+  }
+
+  measure: products_won_back_after_churn_last_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_won_back_after_churn_last_12m ;;
+    description: ""
+  }
+
+  measure: products_churned_start_of_month_after_churn_last_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churned_start_of_month_after_churn_last_12m ;;
+    description: ""
+  }
 
 }

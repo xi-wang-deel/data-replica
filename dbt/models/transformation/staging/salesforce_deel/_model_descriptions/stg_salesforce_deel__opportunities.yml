@@ -41,6 +41,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_sdr_owner_id") }}
 
+      - name: opportunity_hr_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_hr_solutions_consultant_id") }}
+
       - name: sdr_owner_email
         description: |
           {{ doc("stg_salesforce_deel_opportunities__sdr_owner_email") }}

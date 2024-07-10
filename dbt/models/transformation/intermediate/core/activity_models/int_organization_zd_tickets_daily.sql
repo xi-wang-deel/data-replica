@@ -21,7 +21,7 @@ ticket_metrics_daily as ( -- group by day and create zendesk KPI
     select
         {{ dbt_utils.generate_surrogate_key(['d_date', 'organization_id', 'business_unit', 'primary_product_code']) }}
             as unique_key,
-        d_date as date,
+        d_date as reporting_date,
         organization_id,
         business_unit,
         primary_product_code,

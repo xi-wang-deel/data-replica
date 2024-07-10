@@ -1,8 +1,8 @@
 - name: test_send_query_results
   owner: Martin Wanjiru
-  type: send_query_results
+  type: send_query_results_loop
   schedule_interval: '@weekly'
-  channel: C06E8Q1SF1R
+  channel: U0665F70PL0
   message: 'OMG! Okay, its happening, everybody stay calm!'
   query_path: alert_queries/examples/send_query_results.sql
   slack_users_column: slack_user_id
@@ -66,12 +66,11 @@
 - name: dbt_worst_performers
   owner: Trevor Pahigian
   type: send_query_results
-  schedule_interval: '0 8 * * 1'
+  schedule_interval: '0 10 * * 1'
   channel: C06FPFFQKS9
   message: |
-    See below for a list of Top 10 Longest Running Models 
-      - Only considering the hourly DAG
-      - Averaging run-time weekly
+    dbt runtime increases to review! cc: <@U03SVHG674M>, <@U03800LM7QD> 
+      - Only considering increases over 25%, with a minimum runtime of 3 mins
   query_path: alert_queries/data_platform/dbt_worst_performers.sql
 
 - name: fivetran_mar_delta_over_25_perc
@@ -80,32 +79,27 @@
   schedule_interval: '0 8 * * *'
   channel: C06FPFFQKS9
   message: |
-    See below for changes in daily volume of Fivetran MAR by table. 
-      - Only considering positive changes over 25% 
-      - Only consider tables that have a minimum of 30K MAR
+    <!subteam^S0585MZ2VU2|data-team-engineering> See below for changes in daily volume of Fivetran MAR over 25%.
+      - Only consider tables that have a minimum of 10M MAR
   query_path: alert_queries/data_platform/fivetran_mar_delta_over_25_perc.sql
 
 - name: dbt_model_freshness
   owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 8 * * *'
-  channel: C06FPFFQKS9
+  channel: U03800LM7QD
   message: |
-    See below for ALL Fivetran connections to Deel that have NOT refreshed recently.
+    See below for summary of Fivetran Connections per last_sync_window.
       - Only accounting for the Deel Connector
-      - Output is ordered by schema, table, and hours since last update in descending order
   query_path: alert_queries/data_platform/dbt_model_freshness.sql
 
 - name: dbt_model_freshness_today
   owner: Trevor Pahigian
-  type: send_query_results
+  type: send_if_true
   schedule_interval: '0 */3 * * 1-5'
-  channel: C06FPFFQKS9
+  channel: U03800LM7QD
   message: |
-    See below for Fivetran connections to Deel that stopped syncing today. 
-      - Only accounting for the Deel Connector
-      - Only account for sources that have refreshed in the last 24 hours
-      - Output is ordered by schema, table, and hours since last update in descending order
+    <!subteam^S06H6R3UG7K|data-platform> Over 200 Fivetran Tables haven't connected in >4 hours. Please investigate, see <https://app.snowflake.com/iawnckz/fk65371/#/fivetran-connection-check-d4QYcD9DB|full list>.
   query_path: alert_queries/data_platform/dbt_model_freshness_today.sql
 
 - name: empty_utm_mediums
@@ -329,18 +323,69 @@
 - name: core_revenue_qc_comparison
   owner: Trevor Pahigian
   type: send_query_results
-  schedule_interval: '0 8 * * *'
+  schedule_interval: '0 11 * * *'
   channel: C06FPFFQKS9
   message: |
-    See below for a revenue comparison between `fact_organization_monthly` and `int_organization_revenue_monthly`.
-    Note, we only output values where `abs(diff)` is greater than 5,000.
+    Core Revenue QC Check cc: <@U03SVHG674M>, <@U03800LM7QD>
   query_path: alert_queries/data_platform/core_revenue_qc_comparison.sql
 
 - name: core_segment_region_revenue_change_over_50_perc
   owner: Trevor Pahigian
   type: send_query_results
   schedule_interval: '0 8 5 * *'
-  channel: C06FPFFQKS9
+  channel: U03800LM7QD
   message: |
     See below for a `Region | Segment | Month` combinations that had over 50% change in revenue:
   query_path: alert_queries/data_platform/core_segment_region_revenue_change_over_50_perc.sql
+
+- name: mischarged_orgs_with_percentage_based_pricing
+  owner: Isin Pesch
+  type: send_query_results
+  schedule_interval: '0 0 20 * *'
+  channel: C07965X7W2W
+  message: |
+    :money_with_wings: Following organizations are mischarged for the previous month!
+  query_path: alert_queries/mischarged_orgs_with_percentage_based_pricing.sql
+  dbt_command: "dbt --use-experimental-parser build -s tag:mischarging_alerts"
+
+- name: looker_content_validation_error
+  owner: Javier Gamboa
+  type: send_query_results_loop
+  schedule_interval: '0 1 * * 1'
+  channel: C07AZ5F014Z
+  message: |
+    :red-siren: Alert! LookML Errors Detected in Production :red-siren:
+    
+    Check the <https://deel.cloud.looker.com/content_validator|"Looker Content Validator"> to fix them :looker_:
+    
+    We have identified several LookML errors in production as of midnight. Please review and resolve the errors assigned to your team by the end of the week.
+
+    Note that some errors might be due to ongoing developments on your branches and can be disregarded. However, all other errors must be addressed promptly.
+
+  query_path: alert_queries/looker_content_validation_errors.sql
+  slack_users_column: slack_users_column
+
+- name: looker_new_explore_created
+  owner: Javier Gamboa
+  type: send_query_results
+  schedule_interval: '0 0 * * 5'
+  channel: C07AZ5F014Z
+  message: |
+    :red-siren: Alert! A new Looker Explore was created! Please complete the explore documentation in the following link!  :red-siren:
+    
+    Check the <https://docs.google.com/spreadsheets/d/18z6gTnspJfgd1QTVPDIWk-gqv-NM6ONfUAVXaIqlvWE/edit?gid=0#gid=0|"Looker Explores Documentation">  :gsheets: :
+  query_path: alert_queries/looker_new_explore_created.sql
+
+- name: looker_content_validation_error_weekly_report
+  owner: Javier Gamboa
+  type: send_query_results
+  schedule_interval: '0 1 * * 1'
+  channel: C07AZ5F014Z
+  message: |
+    :mag: Here are the total errors we currently have in our :looker_: project. Please follow these steps to resolve them:
+    
+    :deel-speed: Action: Review the errors in <https://letsdeel.slack.com/archives/C07AZ5F014Z|"#data_looker_alerts">. Fix the errors by using the provided links or use the <https://deel.cloud.looker.com/content_validator|"Looker Content Validator">.
+    
+    Our goal is to reduce these errors to the minimum. Let's keep our workspace clean and tidy :broom:
+    
+  query_path: alert_queries/looker_content_validation_errors_weekly_report.sql

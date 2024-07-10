@@ -109,26 +109,6 @@ cum_variances_explained as (
             on dim_date.date = agg_ve.first_variance_explained_date
 ),
 
-auto_explained as (
-    select
-        variance_explanation_created_at::date as date_explained,
-        count(distinct g2n_report_item_variance_id) as count_variance_explained,
-        count(distinct case when is_automated_explanation = true then g2n_report_item_variance_id end) as count_variance_suggested
-    from variances
-    where variance_explanation_created_at is not null
-    group by 1
-),
-
-cum_auto_explained as (
-    select
-        dim_date.date,
-        sum(ae.count_variance_explained) over (order by dim_date.date) as cum_variances_explained,
-        sum(ae.count_variance_suggested) over (order by dim_date.date) as cum_variances_suggested
-    from dim_date
-        left join auto_explained as ae
-            on dim_date.date = ae.date_explained
-),
-
 adoption_variance_explained as (
     select
         cve.date,
@@ -145,18 +125,30 @@ adoption_variance_explained as (
             on cve.date = ee.date
 ),
 
-adoption_auto_explanation as (
+auto_explain_monthly as (
     select
-        date,
-        round(cum_variances_suggested / cum_variances_explained, 4) as adoption_rate,
-        cum_variances_suggested as adoption_rate_numerator,
-        cum_variances_explained as adoption_rate_denominator,
+        date_trunc('month', variance_explanation_created_at) as month_explained,
+        count(distinct g2n_report_item_variance_id) as count_variance_explained,
+        count(distinct case when is_automated_explanation = true then g2n_report_item_variance_id end) as count_variance_suggested
+    from variances
+    where variance_explanation_created_at is not null
+    group by 1
+),
+
+adoption_auto_explanation_monthly as (
+    select
+        d.date,
+        round(f.count_variance_suggested / f.count_variance_explained, 4) as adoption_rate,
+        f.count_variance_suggested as adoption_rate_numerator,
+        f.count_variance_explained as adoption_rate_denominator,
         'EOR G2N Variances Explanation' as feature_name,
-        'Automated Variances Explanation Adoption' as adoption_metric_name,
+        'Monthly Automated Variances Explanation Adoption' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-38276' as gtm_epic,
         'GTM-38304' as gtm_data_task
-    from cum_auto_explained
+    from dim_date as d
+        left join auto_explain_monthly as f
+            on date_trunc('month', d.date) = f.month_explained
 ),
 
 /* EOR Payroll Calendar*/
@@ -376,11 +368,21 @@ adoption_data_change_report as (
 
 active_cycles as (
     select
-        last_day(cycle_start_date, month) as cycle_start_month,
+        date_trunc('month', cycle_start_date) as cycle_start_month,
         count(distinct case when experience_type = 'GP' then payroll_event_id end) as count_gp_cycles,
         count(distinct case when experience_type = 'EOR' then payroll_event_id end) as count_eor_cycles
     from {{ ref('fact_payroll_cycles') }}
     group by 1
+),
+
+active_cycles_adj as (
+    select
+        cycle_start_month,
+        iff(cycle_start_month < date_trunc('month', current_date()), count_gp_cycles, lag(count_gp_cycles) over (order by cycle_start_month))
+            as count_gp_cycles,
+        iff(cycle_start_month < date_trunc('month', current_date()), count_eor_cycles, lag(count_eor_cycles) over (order by cycle_start_month))
+            as count_eor_cycles
+    from active_cycles
 ),
 
 flag_triggered as (
@@ -395,7 +397,7 @@ flag_triggered as (
 
 agg_flag_cycles as (
     select
-        last_day(c.cycle_start_date, 'month') as cycle_start_month,
+        date_trunc('month', c.cycle_start_date) as cycle_start_month,
         count(distinct case when c.experience_type = 'GP' and t.gp_flag_date is null then c.payroll_event_id end) as count_cycles_no_gp_flag,
         count(distinct case when c.experience_type = 'EOR' and t.eor_flag_date is null then c.payroll_event_id end) as count_cycles_no_eor_flag
 
@@ -404,6 +406,23 @@ agg_flag_cycles as (
             on c.payroll_event_id = t.payroll_event_id
     where c.cycle_start_date <= current_date()
     group by 1
+),
+
+agg_flag_cycles_adj as (
+
+    select
+        cycle_start_month,
+        iff(
+            cycle_start_month < date_trunc('month', current_date()),
+            count_cycles_no_gp_flag,
+            lag(count_cycles_no_gp_flag) over (order by cycle_start_month)
+        ) as count_cycles_no_gp_flag,
+        iff(
+            cycle_start_month < date_trunc('month', current_date()),
+            count_cycles_no_eor_flag,
+            lag(count_cycles_no_eor_flag) over (order by cycle_start_month)
+        ) as count_cycles_no_eor_flag
+    from agg_flag_cycles
 ),
 
 cycles_no_gp_balancing_flag as (
@@ -418,10 +437,11 @@ cycles_no_gp_balancing_flag as (
         'GTM-37204' as gtm_epic,
         'GTM-37204' as gtm_data_task
     from dim_date as d
-        left join agg_flag_cycles as f
-            on d.date = f.cycle_start_month
-        left join active_cycles as c
-            on d.date = c.cycle_start_month
+        left join agg_flag_cycles_adj as f
+            on date_trunc('month', d.date) = f.cycle_start_month
+        left join active_cycles_adj as c
+            on date_trunc('month', d.date) = c.cycle_start_month
+
 ),
 
 cycles_no_eor_balancing_flag as (
@@ -436,10 +456,11 @@ cycles_no_eor_balancing_flag as (
         'GTM-40960' as gtm_epic,
         'GTM-42388' as gtm_data_task
     from dim_date as d
-        left join agg_flag_cycles as f
-            on d.date = f.cycle_start_month
-        left join active_cycles as c
-            on d.date = c.cycle_start_month
+        left join agg_flag_cycles_adj as f
+            on date_trunc('month', d.date) = f.cycle_start_month
+        left join active_cycles_adj as c
+            on date_trunc('month', d.date) = c.cycle_start_month
+
 ),
 
 /* Improve GP Reports - CSAT */
@@ -532,7 +553,7 @@ union_all_features as (
     from adoption_variance_explained
     union all
     select *
-    from adoption_auto_explanation
+    from adoption_auto_explanation_monthly
     union all
     select *
     from adoption_eor_calendar

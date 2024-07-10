@@ -136,6 +136,10 @@ models:
         description: |
           {{ doc("contractor_balances__created_at") }}
 
+      - name: paid_at
+        description: |
+          {{ doc("contractor_balances__paid_at") }}                    
+
       - name: profile_blocked_at
         description: |
           {{ doc("contractor_balances__profile_blocked_at") }}

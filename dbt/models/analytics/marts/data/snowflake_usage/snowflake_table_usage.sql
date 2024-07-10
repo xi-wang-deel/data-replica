@@ -28,6 +28,7 @@ final as (
         cols.table_schema,
         cols.table_name,
         cols.is_looker_query,
+        cols.is_human_user,
         boolor_agg(cols.is_sensitive) as is_sensitive -- Label as sensitive if at least one column is sensitive
     from {{ ref('int_snowflake_column_usage') }} as cols
         inner join table_spine as ts

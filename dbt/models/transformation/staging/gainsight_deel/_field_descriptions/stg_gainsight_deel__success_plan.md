@@ -1,15 +1,15 @@
 
 # stg_gainsight_deel__success_plan
 
-{% docs stg_gainsight_deel__success_plan__company_id %}
+{% docs stg_gainsight_deel__success_plan__gs_company_id %}
 GS company ID associated with the success plan
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__creator_id %}
+{% docs stg_gainsight_deel__success_plan__gs_creator_id %}
 GS User ID for the user that created the success plan
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__owner_id %}
+{% docs stg_gainsight_deel__success_plan__gs_owner_id %}
 GS User ID for the user that owns the success plan
 {% enddocs %}
 
@@ -60,6 +60,11 @@ Email for the second Payroll Manager who was involved in the GP/USP project
 {% docs stg_gainsight_deel__success_plan__onboarding_journey %}
 Name of the onboarding journey.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__obm_pulse %}
+OBM's most up to date "Pulse" of how the onboarding is progressing.
+{% enddocs %}
+
 
 {% docs stg_gainsight_deel__success_plan__objective_total %}
 The total number of objectives in a success plan
@@ -291,4 +296,8 @@ Timestamp that the success plan records was last updated
 
 {% docs stg_gainsight_deel__success_plan___fivetran_synced %}
 Timestamp that the success plan record was synced with fivetran
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__relationship_id %}
+Relationship identifier of gs to other objects.
 {% enddocs %}

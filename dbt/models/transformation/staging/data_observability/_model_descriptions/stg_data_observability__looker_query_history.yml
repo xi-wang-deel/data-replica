@@ -18,3 +18,71 @@ models:
         tests:
           - not_null
           - unique
+
+      - name: query_id
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__user_id") }}
+
+      - name: dashboard_id_user_defined_only
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__dashboard_id_user_defined_only") }}
+
+      - name: dashboard_title
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__dashboard_title") }}
+
+      - name: history_result_source
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__history_result_source") }}
+
+      - name: history_slug
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__history_slug") }}
+
+      - name: history_status
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__history_status") }}
+
+      - name: query_explore
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_explore") }}
+
+      - name: query_fields
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_fields") }}
+
+      - name: query_filters
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_filters") }}
+
+      - name: query_model
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_model") }}
+
+      - name: query_pivots
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_pivots") }}
+
+      - name: query_slug
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_slug") }}
+
+      - name: user_email
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__user_email") }}
+
+      - name: user_name
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__user_name") }}
+
+      - name: history_created_date
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__history_created_date") }}
+
+      - name: inserted_at
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__inserted_at") }}

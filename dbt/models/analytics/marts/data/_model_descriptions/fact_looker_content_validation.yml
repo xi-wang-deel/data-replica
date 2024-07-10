@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: fact_looker_content_validation
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      Model Description:  This model stores which Looker views are joined to each Model from the Looker API endpoint: LookmlModelExploreField (https://developers.looker.com/api/explorer/4.0/types/LookmlModel/LookmlModelExploreJoins?sdk=py&s=explorejoins)
+
+      Model can have duplicate rows that are considered different errors by Looker.The dbt model for Looker errors may contain duplicate rows due to the JSON structure, making it impossible to perform a uniqueness test.
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("int_looker_content_validation__pk") }}
+        tests:
+          - not_null
+
+      - name: error_id
+        description: |
+          {{ doc("int_looker_content_validation__error_id") }}
+
+      - name: folder_id
+        description: |
+          {{ doc("int_looker_content_validation__folder_id") }}
+
+      - name: explore_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__explore_name") }}
+
+      - name: field_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_name") }}
+
+      - name: is_removable
+        description: |
+          {{ doc("int_looker_content_validation__is_removable") }}
+
+      - name: folder_name
+        description: |
+          {{ doc("int_looker_content_validation__folder_name") }}
+
+      - name: element_category
+        description: |
+          {{ doc("int_looker_content_validation__element_category") }}
+
+      - name: element_path
+        description: |
+          {{ doc("int_looker_content_validation__element_path") }}
+
+      - name: element_title
+        description: |
+          {{ doc("int_looker_content_validation__element_title") }}
+
+      - name: dashboard_title
+        description: |
+          {{ doc("int_looker_content_validation__dashboard_title") }}
+
+      - name: message
+        description: |
+          {{ doc("int_looker_content_validation__message") }}
+
+      - name: model_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__model_name") }}
+
+      - name: content_validatation_inserted_at
+        description: |
+          {{ doc("stg_looker_deel__content_validation__inserted_at") }}
+
+      - name: team_owner
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__team_owner") }}
+
+      - name: team_owner_slack_group_id
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__team_owner_slack_group_id") }}
+
+      - name: data_owner_email
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__data_owner_email") }}

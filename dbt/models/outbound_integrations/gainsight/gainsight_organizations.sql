@@ -139,6 +139,7 @@ final as (
         is_global_payroll_enabled,
         is_deel_peo_enabled,
         is_deel_shield_enabled,
+        is_deel_hr_adopted,
 
         -- Dates
         min_payment_date,

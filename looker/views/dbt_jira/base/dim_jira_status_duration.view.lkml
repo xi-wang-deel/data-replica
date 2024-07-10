@@ -161,7 +161,7 @@ view: dim_jira_status_duration {
     description: "Hours a ticket was in Pending Requestor Status"
   }
 
-  dimension: total_hours_until_solved {
+  dimension: total_hours_until_final_solved_without_inbetween_temporary_solved {
     label: "Total hs since created until solved (Excludes the time spent in inbetween Solved) "
     type: number
     sql: ${TABLE}.total_hours_until_final_solved_without_inbetween_temporary_solved ;;

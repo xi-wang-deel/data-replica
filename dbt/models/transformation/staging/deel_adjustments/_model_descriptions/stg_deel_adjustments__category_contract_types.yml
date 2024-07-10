@@ -18,6 +18,9 @@ models:
       - name: contract_type_id
         description: |
           {{ doc("stg_deel_adjustments__category_contract_types__id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: is_attachment_required
         description: |

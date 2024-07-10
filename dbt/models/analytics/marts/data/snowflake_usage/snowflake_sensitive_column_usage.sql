@@ -22,11 +22,15 @@ with final as (
         table_name,
         column_name,
         is_looker_query,
-        is_sensitive
+        is_sensitive,
+        is_explicit_select
     from {{ ref('snowflake_column_usage') }}
-    where is_sensitive
+    where
+        is_sensitive
+        and is_human_user
 
 )
+
 
 select *
 from final

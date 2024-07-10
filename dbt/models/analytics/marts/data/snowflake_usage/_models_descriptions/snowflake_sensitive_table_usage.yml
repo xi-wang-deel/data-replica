@@ -24,6 +24,14 @@ models:
         description: |
           {{ doc("snowflake_column_usage__user_name") }}
 
+      - name: user_name_raw
+        description: |
+          {{ doc("snowflake_column_usage__user_name_raw") }}
+
+      - name: user_email
+        description: |
+          {{ doc("snowflake_column_usage__user_email") }}
+
       - name: query_start_time
         description: |
           {{ doc("snowflake_column_usage__query_start_time") }}
@@ -43,3 +51,15 @@ models:
       - name: table_name
         description: |
           {{ doc("snowflake_column_usage__table_name") }}
+
+      - name: column_name
+        description: |
+          {{ doc("snowflake_column_usage__column_name") }}
+
+      - name: is_looker_query
+        description: |
+          {{ doc("snowflake_column_usage__is_looker_query") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("snowflake_table_usage__is_sensitive") }}

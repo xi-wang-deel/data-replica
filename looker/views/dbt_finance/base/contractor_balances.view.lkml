@@ -12,7 +12,7 @@ view: contractor_balances {
 
 ## Owner:'Henrique Akio' ;;
 ## Created date: 2023/12/26;;
-## Updated date: 2023/12/26;;
+## Updated date: 2024/06/27;;
 ## Description:'';;
 
 #}
@@ -93,6 +93,23 @@ view: contractor_balances {
       year
     ]
     sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: paid {
+    type: time
+    description: "Timestamp of contractors balance money movement.
+                  Pay-in: transaction created_at
+                  Pay-out withdrawal: Withdrawal paid_at."
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.paid_at ;;
   }
 
   dimension_group: profile_blocked {

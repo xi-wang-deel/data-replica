@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: product_admin_tags
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

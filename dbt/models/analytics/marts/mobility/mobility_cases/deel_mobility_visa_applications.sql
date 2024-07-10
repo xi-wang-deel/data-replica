@@ -145,7 +145,7 @@ final as (
             on assessment_applications.contract_id = contracts.id
         left join {{ ref('stg_deel_public__contract') }} as public_contracts
             on contracts.contract_oid = public_contracts.contract_oid
-        left join {{ ref('base_eor_contracts') }} as eor_contracts
+        left join {{ ref('int_eor_contracts') }} as eor_contracts
             on public_contracts.contract_id = eor_contracts.contract_id
         left join timestamp_cte as timestamps
             on assessment_applications.id = timestamps.ticket_id

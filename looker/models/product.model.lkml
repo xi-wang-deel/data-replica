@@ -815,15 +815,6 @@ explore: deel_pto_zendesk_assignments {
     sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${zendesk_users.email} ;;
   }
 
- #join: dim_deel_org_chart_relationships {
- #  view_label: "Deel Pto Zendesk Assignments"
- #  from: dim_deel_org_chart_relationships
- #  type: left_outer
- #  sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
- #  relationship: many_to_one
- #  fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
- #}
-
   join: tickets {
     type: left_outer
     relationship: many_to_one
@@ -844,12 +835,6 @@ explore: deel_pto_zendesk_assignments {
     relationship: many_to_one
   }
 
-  join: tickets_comment {
-    type: left_outer
-    sql_on: ${tickets.id} = ${tickets_comment.ticket_id} ;;
-    relationship: one_to_many
-  }
-
 }
 
 explore: deel_pto_jira_reassignments {
@@ -861,26 +846,17 @@ explore: deel_pto_jira_reassignments {
     sql_on: ${deel_pto_jira_reassignments.profile_id} = ${deel_employee_profile.profile_id} ;;
   }
 
- #join: dim_deel_org_chart_relationships {
- #  view_label: "Deel Pto Jira Reassignments"
- #  from: dim_deel_org_chart_relationships
- #  type: left_outer
- #  sql_on: ${deel_pto_jira_reassignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
- #  relationship: many_to_one
- #  fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
- #}
-
   join: jira_tickets {
     from: fact_jira_issues
     type: left_outer
     relationship: one_to_one
-    sql_on: ${deel_employee_profile.name} = ${jira_tickets.assignee} ;;
+    sql_on: ${deel_employee_profile.name} = ${jira_tickets.assignee_name} ;;
   }
 
   join: jira_slas {
     from: fact_jira_slas
     type: left_outer
-    sql_on: ${jira_tickets.id} = ${jira_slas.issue_id} ;;
+    sql_on: ${jira_tickets.issue_id} = ${jira_slas.issue_id} ;;
     relationship: one_to_many
   }
 }
@@ -1090,7 +1066,7 @@ explore: contract {
       view_label: "VER User Activity"
       type:  left_outer
       relationship: many_to_one
-      sql_on:  ${revenues.revenue_date} = ${fact_user_activity.date_date};;
+      sql_on:  ${revenues.revenue_date} = ${fact_user_activity.reporting_date};;
     }
 
     join: manual_screenings_per_active_contractor {

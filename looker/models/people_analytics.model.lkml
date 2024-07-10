@@ -42,6 +42,7 @@ explore: dim_deel_employees_ssot {
 
 explore: fact_employee_contracts_monthly {
   view_label: "Employee Contract Activity"
+  label: "Employee Contract Activity"
 
   join: dim_terminations {
     view_label: "Contract Terminations"
@@ -56,4 +57,11 @@ explore: fact_employee_contracts_monthly {
     type: left_outer
     sql_on: ${fact_employee_contracts_monthly.contract_oid} = ${dim_deel_employees_ssot.contract_oid} ;;
   }
+}
+
+explore: fact_hris_data_quality_checks {
+  label: "Data Audit SSOT x HRIS"
+  view_label: "Data Audit"
+  description: "This explore contains the data check across the SSOT Google Spreadsheet and Deel HRIS system."
+
 }

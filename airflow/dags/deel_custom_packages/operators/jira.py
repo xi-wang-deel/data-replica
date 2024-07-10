@@ -3,10 +3,9 @@ from airflow import AirflowException
 from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timedelta
-from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
+from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv, log
 from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
-
-import logging
+from deel_custom_packages.utils.api_utils import log_api_metadata
 
 
 class JiraApiOperator(BaseOperator, SkipMixin):
@@ -80,14 +79,14 @@ class JiraApiOperator(BaseOperator, SkipMixin):
         to_ds = current_ds
 
         if backfill:
-            logging.info("Backfilling data, running monthly batches")
+            log.info("Backfilling data, running monthly batches")
             last_month_start_ds = last_ds.replace(day=1)
             current_month_start_ds = (last_month_start_ds + timedelta(days=32)).replace(day=1)
             from_ds = last_month_start_ds
             to_ds = current_month_start_ds
 
         if is_paginated:
-            logging.info(f"Getting data from {from_ds} to {to_ds}")
+            log.info(f"Getting data from {from_ds} to {to_ds}")
             params = {
                 "from": from_ds,
                 "to": to_ds,
@@ -96,11 +95,26 @@ class JiraApiOperator(BaseOperator, SkipMixin):
             has_more = True
             merged_data = []
             while has_more:
-                logging.info(f"getting data from url: {url} with params: {params}")
+                log.info(f"getting data from url: {url} with params: {params}")
+                request_started_at = datetime.now()
                 response = make_request(url=url, headers=headers, auth=auth, params=params)
+                request_ended_at = datetime.now()
+
+                log_api_metadata(
+                    dag_id=context['dag'].dag_id,
+                    task_id=context['task_instance'].task_id,
+                    operator=self.__class__.__name__,
+                    url=url,
+                    rows_retrieved=len(response.json()["records"]) if response.status_code == 200 else 0,
+                    request_started_at=request_started_at,
+                    request_ended_at=request_ended_at,
+                    status_code=response.status_code,
+                    error_message=response.text if response.status_code != 200 else None,
+                    parameters=params,
+                )
                 if response.status_code != 200:
-                    logging.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
-                    logging.error(f"RESPONSE: {response.text}")
+                    log.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
+                    log.error(f"RESPONSE: {response.text}")
                     raise AirflowException(f"Error in Jira the API: {response.text}")
 
                 results = response.json()
@@ -111,18 +125,32 @@ class JiraApiOperator(BaseOperator, SkipMixin):
                 else:
                     has_more = False
         else:
-            logging.info(f"getting data from url: {url}")
+            log.info(f"getting data from url: {url}")
+            request_started_at = datetime.now()
             response = make_request(url=url, headers=headers, auth=auth)
+            request_ended_at = datetime.now()
+
+            log_api_metadata(
+                dag_id=context['dag'].dag_id,
+                task_id=context['task_instance'].task_id,
+                operator=self.__class__.__name__,
+                url=url,
+                rows_retrieved=len(response.json()),
+                request_started_at=request_started_at,
+                request_ended_at=request_ended_at,
+                status_code=response.status_code,
+                error_message=response.text if response.status_code != 200 else None,
+            )
             if response.status_code != 200:
-                logging.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
-                logging.error(f"RESPONSE: {response.text}")
+                log.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
+                log.error(f"RESPONSE: {response.text}")
                 raise AirflowException(f"Error in Jira the API: {response.text}")
 
             merged_data = response.json()
 
         if not merged_data:
             downstream_tasks = context["task"].get_flat_relatives(upstream=False)
-            logging.info(
+            log.info(
                 f"NO NEW DATA TO BE INSERTED! SKIPPING NEXT STEPS... {downstream_tasks}"
             )
             if downstream_tasks:
@@ -159,7 +187,7 @@ class JiraApiOperator(BaseOperator, SkipMixin):
                 {"headers": csv_headers, "rows": merged_data}
                 )
             ]
-        logging.info(csv_files)
+        log.info(csv_files)
         s3 = S3Interface()
         sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
         return sql_copy
@@ -180,11 +208,26 @@ class JiraApiOperator(BaseOperator, SkipMixin):
         has_more = True
         merged_data = []
         while has_more:
-            logging.info(f"Getting data from: {url} with params: {params}")
+            log.info(f"Getting data from: {url} with params: {params}")
+            request_started_at = datetime.now()
             response = make_request(url=url, headers=headers, params=params)
+            request_ended_at = datetime.now()
+
+            log_api_metadata(
+                dag_id=context['dag'].dag_id,
+                task_id=context['task_instance'].task_id,
+                operator=self.__class__.__name__,
+                url=url,
+                rows_retrieved=len(response.json()["data"]),
+                request_started_at=request_started_at,
+                request_ended_at=request_ended_at,
+                status_code=response.status_code,
+                error_message=response.text if response.status_code != 200 else None,
+                parameters=params,
+            )
             if response.status_code != 200:
-                logging.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
-                logging.error(f"RESPONSE: {response.text}")
+                log.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
+                log.error(f"RESPONSE: {response.text}")
                 raise AirflowException(f"Error in Jira the API: {response.text}")
             results = response.json()
             merged_data += results["data"]
@@ -198,7 +241,7 @@ class JiraApiOperator(BaseOperator, SkipMixin):
 
         if not merged_data:
             downstream_tasks = context["task"].get_flat_relatives(upstream=False)
-            logging.info(
+            log.info(
                 f"NO NEW DATA TO BE INSERTED! SKIPPING NEXT STEPS... {downstream_tasks}"
             )
             if downstream_tasks:
@@ -214,7 +257,7 @@ class JiraApiOperator(BaseOperator, SkipMixin):
                 {"headers": csv_headers, "rows": merged_data}
                 )
             ]
-        logging.info(csv_files)
+        log.info(csv_files)
         s3 = S3Interface()
         sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
         return sql_copy, last_known_cursor

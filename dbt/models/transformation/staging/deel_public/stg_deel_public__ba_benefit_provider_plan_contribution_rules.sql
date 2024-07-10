@@ -15,18 +15,13 @@ with final as (
         benefit_provider_plan_id,
         -- Strings
         coverage_group,
-        employee_contribution_type,
-        dependent_contribution_type,
-        -- Numerics
-        employee_contribution_value,
-        dependent_contribution_value,
         -- Booleans
         -- Dates
         -- Timestamps
         created_at,
         updated_at
         -- Semi-structured data
-    from {{ source('deel_public', 'ba_benefit_provider_plan_contribution_rules') }}
+    from {{ source('deel_benefits', 'benefit_provider_plan_contribution_rules') }}
     where _fivetran_deleted = false
 )
 

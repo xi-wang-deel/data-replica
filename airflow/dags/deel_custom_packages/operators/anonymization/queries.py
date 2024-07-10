@@ -96,8 +96,14 @@ class AnonQueries():
         qry = Template(
             """
             select
-                {{ combined_columns | join(", ") }}
-            from {{ full_table_name }}
+                {%- for col in combined_columns %}
+                    {%- if col in custom_column_dict %}
+                        {{ custom_column_dict[col] }} as {{ col }},
+                    {%- else %}
+                        {{ col }},
+                    {%- endif %}
+                {%- endfor %}
+            from {{ full_table_name }} main
             where
                 _fivetran_synced::date <= '{{ ds }}'::date
                 and _fivetran_synced > (
@@ -154,11 +160,21 @@ class AnonQueries():
             with main as (
                 {% for col in cols_with_policy %}
                     select
-                    '{{ col }}' as column_name,
-                    count(distinct {{ col }}) as unique_records
-                from {{ full_table_name }}
-                where {{ col }} is not null
-                and {{ col }} != ''
+                        '{{ col }}' as column_name,
+                    {%- if col in custom_column_dict %}
+                        count(distinct {{ custom_column_dict[col] }}) as unique_records
+                    {%- else %}
+                        count(distinct main.{{ col }}) as unique_records
+                    {%- endif %}
+                from {{ full_table_name }} main
+                where
+                {%- if col in custom_column_dict %}
+                    {{ custom_column_dict[col] }} is not null
+                    and {{ custom_column_dict[col] }} != ''
+                {%- else %}
+                    {{ col }} is not null
+                    and {{ col }} != ''
+                {%- endif %}
                 {% if not loop.last %} union all {% endif %}
                 {% endfor %}
             ),
@@ -182,7 +198,8 @@ class AnonQueries():
         rendered_unique_rid_match_query = unique_rid_match_query.render(
             cols_with_policy=kwargs["cols_with_policy"],
             full_table_name=kwargs["full_table_name"],
-            table_anon=kwargs["table_anon"]
+            table_anon=kwargs["table_anon"],
+            custom_column_dict=kwargs["custom_column_dict"]
         )
         queries.append(
             {

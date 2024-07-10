@@ -142,3 +142,35 @@ models:
       - name: collection_actions
         description: |
           {{ doc("int_credit_control__collection_actions") }}
+
+      - name: overdue_days_bucket
+        description: |
+          {{ doc("int_credit_control__overdue_days_bucket") }}
+
+      - name: has_blocked_withdrawals_from_balance
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_actions__has_blocked_withdrawals_from_balance") }}
+
+      - name: is_written_off
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_actions__is_written_off") }}
+
+      - name: has_entities_w_gp_early_payouts_allowed
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_gp_early_payouts_allowed") }}
+
+      - name: has_entities_w_gp_notifications_enabled
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_gp_notifications_enabled") }}
+
+      - name: has_entities_w_eor_early_payouts_allowed
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_eor_early_payouts_allowed") }}
+
+      - name: has_entities_w_eor_notifications_enabled
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_eor_notifications_enabled") }}
+
+      - name: credit_score_probability
+        description: |
+          {{ doc("base_organization__credit_score_probability") }}

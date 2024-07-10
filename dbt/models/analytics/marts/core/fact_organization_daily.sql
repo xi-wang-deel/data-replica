@@ -1,4 +1,4 @@
--- fact_organization_daily.sql
+-- fact_organization_daily
 
 {{
   config(
@@ -19,52 +19,26 @@
     This lookback value is captured in the `date_query` value below.
     During the execution of the model, we will log the date value for reference. */
 
-{%- if execute and is_incremental() -%}
-    {%- set date_query -%}
-        select date_trunc(month, max(date))::date - interval '1 month' from {{ this }}
-    {% endset %}
-    {%- set date_result = run_query(date_query) -%}
-    {%- set max_date = date_result.columns[0].values()[0] -%}
+{%- if execute and is_incremental() -%} -- noqa
+    {%- set date_query -%} -- noqa
+        select date_trunc(month, max(reporting_date))::date - interval '1 month' from {{ this }} -- noqa
+    {% endset %} -- noqa
+    {%- set date_result = run_query(date_query) -%} -- noqa
+    {%- set max_date = date_result.columns[0].values()[0] -%} -- noqa
 
-    {{ log("Utilizing incremental materialization with date filtering.", True) }}
-    {{ log("Date Filter Value: " ~ max_date, True) }}
-{% elif execute %}
-    {{ log("Running as table materialization.", True) }}
-{% endif %}
+    {{ log("Utilizing incremental materialization with date filtering.", True) }} -- noqa
+    {{ log("Date Filter Value: " ~ max_date, True) }} -- noqa
+{% elif execute %} -- noqa
+    {{ log("Running as table materialization.", True) }} -- noqa
+{% endif %} -- noqa
 
-
--- import and transform custom Account owner information --
-with account_owner_by_org_by_day as (
-    select
-        partition_date,
-        account_id,
-        account_owner_id as owner_id,
-        organization_id::text as organization_id,
-        first_account_owner_id,
-        {{ dbt_utils.generate_surrogate_key(['partition_date', 'organization_id']) }} as unique_key
-    from {{ ref('int_salesforce_accounts_daily') }}
-    {% if is_incremental() %}
-      where partition_date >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-first_account_owners as (
-    -- We need a separate CTE that can be joined on organization_id only, for when revenue date comes before the org's
-    -- first partition_date
-    select
-        organization_id::text as organization_id,
-        max(first_account_owner_id) as owner_id,
-        max(account_id) as account_id
-    from account_owner_by_org_by_day
-    group by 1
-),
 
 -- Importing CTEs --
-organization_spine_daily as ( -- bring in organization daily spine
+with organization_spine_daily as ( -- bring in organization daily spine
     select *
     from {{ ref('int_organization_spine_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -72,7 +46,7 @@ contracts_active_by_org_by_day as (
     select *
     from {{ ref('int_organization_contracts_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -80,7 +54,7 @@ revenue_by_org_by_day as (
     select *
     from {{ ref('int_organization_revenue_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -88,7 +62,7 @@ invoices_paid_by_org_by_day as (
     select *
     from {{ ref('int_organization_invoices_paid_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -96,7 +70,7 @@ csat_ratings_by_org_by_day as (
     select *
     from {{ ref('int_organization_csat_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -104,7 +78,7 @@ zd_tickets_by_org_by_day as (
     select *
     from {{ ref('int_organization_zd_tickets_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -112,7 +86,7 @@ gmv_by_org_by_day as (
     select *
     from {{ ref('int_organization_gmv_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -120,7 +94,7 @@ engage_plugins_by_org_by_day as (
     select *
     from {{ ref('int_organization_engage_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -128,22 +102,22 @@ deel_hr_by_org_by_day as (
     select *
     from {{ ref('int_organization_deelhr_daily') }}
     {% if is_incremental() %}
-      where date >= '{{ max_date }}' -- noqa
+      where reporting_date >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
 final as ( -- join all activity tables to the data spine
     select
-        {{ dbt_utils.generate_surrogate_key(['dos.date', 'dos.organization_id', 'dos.business_unit', 'dos.primary_product_code']) }}
+        {{ dbt_utils.generate_surrogate_key(['dos.reporting_date', 'dos.organization_id', 'dos.business_unit', 'dos.primary_product_code']) }}
             as unique_key,
-        dos.date,
+        dos.reporting_date,
         dos.is_week_last_day_or_now,
         dos.is_month_last_day_or_now,
         dos.is_quarter_last_day_or_now,
         dos.is_year_last_day_or_now,
         dos.organization_id,
         dos.account_id,
-        coalesce(aood.owner_id, fao.owner_id, 'no_owner_found') as account_owner_id,
+        dos.account_owner_id,
         dos.business_unit,
         dos.primary_product_code,
         dos.region,
@@ -152,7 +126,8 @@ final as ( -- join all activity tables to the data spine
 
         -- contracts
         caod.contracts_active_daily,
-        caod.contracts_new_daily,
+        caod.contracts_new,
+        caod.contracts_ended,
 
         -- terminations
         caod.terminations_executed,
@@ -183,49 +158,19 @@ final as ( -- join all activity tables to the data spine
 
         -- revenues, MRR, & ARR
         rod.saas_revenue_usd,
+        rod.service_revenue_usd,
         rod.revenue_usd,
-        rod.mrr_usd,
         rod.arr_usd,
 
         -- boolean check
-        rod.revenue_usd > 0 or caod.contracts_active_daily > 0 as is_organization_active_daily,
+        rod.is_organization_generating_saas_service_revenue_daily,
+        rod.saas_revenue_usd > 0 or rod.service_revenue_usd > 0 or caod.contracts_active_daily > 0 as is_organization_active_daily,
 
         -- deel hr
-        deel_hr.count_custom_data_reports,
-        deel_hr.count_custom_fields,
-        deel_hr.count_dashboards,
-        deel_hr.count_direct_employees,
-        deel_hr.count_direct_employees_logged_in,
-        deel_hr.count_direct_employees_offboarded,
-        deel_hr.count_direct_employees_onboarded,
-        deel_hr.count_mass_edits,
-        deel_hr.count_number_of_workers_mass_edited,
-        deel_hr.count_org_chart,
-        deel_hr.count_time_offs,
-        deel_hr.count_workflows_used,
-
-        deel_hr.is_custom_data_reports_used_on_date,
-        deel_hr.is_custom_fields_used_on_date,
-        deel_hr.is_dashboards_used_on_date,
-        deel_hr.is_deel_hr_auto_enabled,
-        deel_hr.is_deel_hr_enabled,
         deel_hr.is_deel_hr_feature_active_on_date,
-        deel_hr.is_mass_edits_used_on_date,
-        deel_hr.is_org_chart_used_on_date,
-        deel_hr.is_time_offs_used_on_date,
-        deel_hr.is_workflow_used_on_date,
-        deel_hr.is_deel_hr_active_on_date,
-        deel_hr.are_direct_employees_logged_in_on_date,
-        deel_hr.are_direct_employees_offboarded_on_date,
-        deel_hr.are_direct_employees_onboarded_on_date
+        deel_hr.daily_sum_features_used
 
     from organization_spine_daily as dos
-        left join account_owner_by_org_by_day as aood
-            on
-                dos.date::date = aood.partition_date::date
-                and dos.organization_id = aood.organization_id
-        left join first_account_owners as fao
-            on dos.organization_id = fao.organization_id
         left join contracts_active_by_org_by_day as caod
             on dos.unique_key = caod.unique_key
         left join revenue_by_org_by_day as rod

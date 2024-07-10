@@ -169,6 +169,25 @@ most_recent_approved_cycle_by_entity as (
     group by 1
 ),
 
+ee_in_last_approved_regular_cycles as ( --g2n employees in last approved regular gp cycles
+    select
+        pc.payroll_legal_entity_id,
+        pc.payroll_event_id,
+        pc.cycle_start_date,
+        sum(pc.g2n_total_employees) as count_gp_employees_in_last_approved_cycle
+    from {{ ref('fact_payroll_cycles') }} as pc
+    where
+        pc.payroll_event_type = 'REGULAR'
+        and pc.experience_type = 'GP'
+        --gets only approved gp cycles
+        and pc.first_payroll_approved_at is not null
+        --removes future regular cycles
+        and pc.cycle_start_date <= current_date
+    group by all
+    -- selecting the last approved regular cycle per entity
+    qualify row_number() over (partition by pc.payroll_legal_entity_id order by pc.cycle_start_date desc) = 1
+),
+
 gp_app_access as (
     select
         legal_entity_id,
@@ -221,6 +240,7 @@ final as (
         cd.count_customer_deliverables,
         coalesce(active_contracts.count_active_gp_contracts, 0) as count_active_gp_contracts,
         coalesce(cc.count_cost_centers, 0) as count_cost_centers,
+        eelc.count_gp_employees_in_last_approved_cycle,
 
         -- Timestamps
 
@@ -302,6 +322,7 @@ final as (
             )
         -- coalesce(settings.deactivated_at::date, mrc.most_recent_approved_cycle_end_date + interval '2 months')
         end as gp_hard_churn_date,
+        mrc.most_recent_approved_cycle_start_date,
 
         fr.funding_request_g2n_feature_enabled_at,
 
@@ -347,6 +368,8 @@ final as (
             on settings.payroll_legal_entity_id = gp_enabled_date.payroll_legal_entity_id
         left join gp_app_access
             on settings.payroll_legal_entity_id = gp_app_access.legal_entity_id
+        left join ee_in_last_approved_regular_cycles as eelc
+            on settings.payroll_legal_entity_id = eelc.payroll_legal_entity_id
 )
 
 select * exclude row_num

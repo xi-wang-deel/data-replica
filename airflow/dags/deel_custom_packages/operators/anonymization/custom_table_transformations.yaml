@@ -1,0 +1,24 @@
+databases:
+  - name: raw
+    schemas:
+      - name: deel_public
+        tables:
+          - name: profile
+            columns:
+              - name: domain
+                sql: split_part(split_part(main.email, '@', 2), '.', 1)
+                policy: None
+
+              - name: domain_type
+                sql: |
+                  iff(domain in ('gmail', 'letsdeel', 'yahoo', 'aol', 'googlemail', 'protonmail','outlook',
+                  'hotmail', 'mail', 'heymail', 'qq'), 'private_domain', 'professional_domain')
+                policy: None
+
+              - name: custom_first_name
+                sql: coalesce(main.first_name, main.company['personal']['firstName']::varchar, split_part(main.name, ' ', 1))
+                policy: pii
+
+              - name: custom_last_name
+                sql: coalesce(main.last_name, main.company['personal']['lastName']::varchar, split_part(main.name, ' ', -1))
+                policy: pii

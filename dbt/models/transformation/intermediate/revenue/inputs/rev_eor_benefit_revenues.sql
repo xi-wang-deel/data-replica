@@ -48,18 +48,6 @@ pension_fee_revenue_sr as (
     group by 1, 2, 3, 5
 ),
 
-premium_share_revenue as (
-    select
-        contract_id,
-        'premium_share_revenue' as revenue_type,
-        date_trunc('month', event_timestamp) as date_month,
-        sum(revenue_premium_share_usd) as revenue_usd,
-        sum(premium_paid_usd) as premium_usd
-    from {{ ref('base_eor_healthcare_events') }}
-    where event_type in ('first_enrolment', 'ongoing_enrolment', 'change_of_enrolment')
-    group by 1, 2, 3
-),
-
 merged as (
     select *
     from health_fee_revenue
@@ -78,11 +66,6 @@ merged as (
 
     select *
     from pension_fee_revenue_sr
-
-    union all
-
-    select *
-    from premium_share_revenue
 )
 
 select

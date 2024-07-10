@@ -12,6 +12,11 @@ models:
       This model is for staging our deel_public.hris_termination_requests_prms data source in PostgreSQL.
 
     columns:
+      - name: unique_key
+        tests:
+          - not_null
+          - unique
+
       - name: termination_details_id
         description: |
           {{ doc("deel_public__hris_termination_requests_prms_termination_details_id") }}

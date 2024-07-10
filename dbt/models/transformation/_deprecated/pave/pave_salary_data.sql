@@ -23,7 +23,7 @@ with eor_contracts as (
         fc.effective_date,
         fc.completed_at
     from
-        {{ ref('fact_eor_contracts') }} as ec
+        {{ ref('int_eor_contracts') }} as ec
         inner join {{ ref('int_contracts') }} as fc on ec.contract_id = fc.contract_id
         inner join {{ ref('int_contracts') }} as fce on ec.employee_contract_id = fce.contract_id
         left join {{ ref('fact_eor_sow') }} as sow on ec.eor_contract_id = sow.eor_contract_id and sow.status = 'active'
@@ -80,7 +80,7 @@ eor_salaries as (
         et.rate,
         c.currency
     from
-        {{ ref('base_eor_contracts') }} as ec
+        {{ ref('int_eor_contracts') }} as ec
         left join {{ ref('stg_deel_public__contract') }} as c
             on ec.contract_id = c.contract_id
         left join {{ ref('stg_deel_employment__employments') }} as ee

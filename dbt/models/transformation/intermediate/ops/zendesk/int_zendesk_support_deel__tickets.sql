@@ -172,7 +172,7 @@ first_proactive_call_assignee as ( --CTE to retrieve the assignee name and ID at
         left join zd_tickets_field_history as proactive_call_assignee
             on
                 proactive_call.ticket_id = proactive_call_assignee.ticket_id
-                and proactive_call.is_tagged_cx_escalated_to_external_teams_min_at >= proactive_call_assignee.field_updated_at
+                and proactive_call.is_tagged_proactive_call_incident_min_at >= proactive_call_assignee.field_updated_at
     where
         proactive_call_assignee.field_name = 'assignee_id'
         and proactive_call.is_tagged_proactive_call_incident = true

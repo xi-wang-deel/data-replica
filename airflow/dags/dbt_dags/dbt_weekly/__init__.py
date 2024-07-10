@@ -39,18 +39,10 @@ download_manifest = PythonOperator(
     python_callable=download_latest_manifest,
 )
 
-
 dbt_build_weekly = BashOperator(
     dag=dag,
     task_id="dbt_build_weekly",
     bash_command=f"dbt --use-experimental-parser build -s tag:weekly {DBT_CONFIG}",
-    on_failure_callback=slack.send_dbt_failure_alert,
-)
-
-project_evaluator_weekly = BashOperator(
-    dag=dag,
-    task_id="build_dbt_project_evaluator",
-    bash_command=f"dbt --use-experimental-parser build -s package:dbt_project_evaluator {DBT_CONFIG}",
     on_failure_callback=slack.send_dbt_failure_alert,
 )
 
@@ -72,4 +64,4 @@ interest_rates = SnowflakeOperator(
 
 
 (start_task >> download_manifest >> dbt_build_weekly >> end_task)
-start_task >> [project_evaluator_weekly, interest_rates] >> end_task
+start_task >> interest_rates >> end_task

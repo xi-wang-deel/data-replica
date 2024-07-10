@@ -11,7 +11,7 @@ with counts as (
     select
         d.date,
         dc.zendesk_employee_country,
-        count_if(ecb.eor_contract_benefit_id is not null and c.has_benefits = true and c.contract_type = 'eor')
+        count_if(c.has_benefits = true and c.contract_type = 'eor')
             as count_active_eor_contracts_with_benefits
     from {{ ref('dim_date') }} as d
         left join {{ ref('int_contracts') }} as c
@@ -35,8 +35,6 @@ with counts as (
             ))
         left join {{ ref('eor_contract_snapshot') }} as ec
             on c.contract_id = ec.contract_id
-        left join {{ ref('fact_eor_contract_benefits') }} as ecb
-            on ec.eor_contract_id = ecb.eor_contract_id
         left join {{ ref('dim_country') }} as dc
             on ec.employment_country = dc.alpha_2
     where d.date <= current_date() and length(ec.employment_country) = 2

@@ -24,12 +24,18 @@ view:  +cs_onboarding {
     drill_fields: [detail*]
   }
 
-  measure: sum_employees_onboarded {
+  measure: sum_obm_expected_first_paycycle_quantity {
     group_label: "SP Onboarding Measures"
     type: sum
     sql: ${TABLE}.employees_onboarded ;;
     description: "Sum of employees onboarded"
     drill_fields: [detail*]
+    link: {
+      label: "Total Contracts Onboarded by Product"
+      url: "
+      {% assign vis_config = '{\"type\": \"looker_column\", \"show_value_labels\" : true}' %}
+      {{ obm_expected_first_paycycle_quantity_product_detail._link }}&vis_config={{ vis_config | encode_uri }}&sorts=sum_obm_expected_first_paycycle_quantity+desc"
+    }
   }
 
   measure: sum_activated_contracts {
@@ -45,7 +51,7 @@ view:  +cs_onboarding {
     type: average
     sql: ${TABLE}.days_onboarding_completion ;;
     description: "AVG of the number of days between the actual start date and closed date of a success plan"
-    drill_fields: [detail*]
+    drill_fields: [success_plan_detail*]
   }
 
   measure: sum_sales_expected_first_pay_cycle_quantity {
@@ -62,6 +68,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.initial_mrr_sales ;;
     description: "Sum of the intitial MRR from sales perspective"
     drill_fields: [detail*]
+    value_format_name: currency_value_format_2dec
   }
 
   measure: sum_initial_mrr_obm {
@@ -70,6 +77,13 @@ view:  +cs_onboarding {
     sql: ${TABLE}.initial_mrr_obm ;;
     description: "Sum of the intitial MRR from OBM perspective"
     drill_fields: [detail*]
+    value_format_name: currency_value_format_2dec
+    link: {
+      label: "OBM Initial MRR by Product"
+      url: "
+      {% assign vis_config = '{\"type\":\"looker_column\",\"show_value_labels\":true}' %}
+      {{ initial_mrr_obm_product_detail._link }}&vis_config={{ vis_config | encode_uri }}&sorts=sum_initial_mrr_obm+desc"
+    }
   }
 
   measure: sum_realized_mrr {
@@ -78,6 +92,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.realized_mrr ;;
     description: "Sum of the realized MRR"
     drill_fields: [detail*]
+    value_format_name: currency_value_format_2dec
   }
 
   measure: count_success_plan {
@@ -85,7 +100,80 @@ view:  +cs_onboarding {
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
     description: "Count distinct success plans"
-    drill_fields: [detail*]
+    drill_fields: [success_plan_detail*]
   }
 
+  measure: count_organizations {
+    group_label: "SP Organization Measures"
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "Count distinct organizations"
+    drill_fields: [organization_detail*]
+  }
+
+  measure: count_extended_success_plan {
+    group_label: "SP Measures"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count distinct extended success plans"
+    filters: [is_onboarding_delayed: "yes"]
+    drill_fields: [extended_success_plan_detail*]
+  }
+
+  measure: obm_expected_first_paycycle_quantity_product_detail {
+    drill_fields: [product, sum_obm_expected_first_paycycle_quantity]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: initial_mrr_obm_product_detail {
+    drill_fields: [product, sum_initial_mrr_obm]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+# ---------------- Drill Sets ----------------
+  set: organization_detail {
+    fields: [
+      organization_id,
+      dim_organization.company_name,
+      dim_organization.account_owner,
+      obm,
+      count_success_plan,
+      sum_initial_mrr_obm
+    ]
+  }
+
+  set: success_plan_detail {
+    fields: [
+      success_plan_id,
+      success_plan_name,
+      obm,
+      success_plan_type,
+      organization_id,
+      dim_organization.company_name,
+      dim_organization.account_name,
+      is_high_potential_account,
+      closed_month,
+      avg_days_onboarding_completion,
+      sum_initial_mrr_obm,
+      sum_obm_expected_first_paycycle_quantity
+    ]
+  }
+
+  set: extended_success_plan_detail {
+    fields: [
+      success_plan_id,
+      success_plan_name,
+      obm,
+      success_plan_type,
+      initial_expected_go_live_date,
+      current_expected_go_live_date,
+      organization_id,
+      dim_organization.company_name,
+      avg_days_onboarding_completion,
+      sum_initial_mrr_obm,
+      sum_obm_expected_first_paycycle_quantity
+    ]
+  }
 }

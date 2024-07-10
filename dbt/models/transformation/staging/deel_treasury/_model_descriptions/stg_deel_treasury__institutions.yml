@@ -17,6 +17,7 @@ models:
           {{ doc("deel_treasury__institutions__financial_institution_id") }}
         tests:
           - not_null
+          - unique
 
       - name: country
         description: |

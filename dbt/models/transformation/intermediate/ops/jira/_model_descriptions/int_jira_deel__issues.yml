@@ -155,10 +155,6 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__oshd_subcategory") }}
 
-      - name: oshd_subcategory_2
-        description: |
-          {{ doc("int_jira_deel_issues__oshd_subcategory_2") }}
-
       - name: issue_domain
         description: |
           {{ doc("int_jira_deel_issues__issue_domain") }}
@@ -407,6 +403,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__number_of_questions_processed") }}
 
+      - name: number_of_questions_in_questionnaire
+        description: |
+          {{ doc("int_jira_deel_issues__number_of_questions_in_questionnaire") }}
+
       - name: gm_contract_id
         description: |
           {{ doc("int_jira_deel_issues__gm_contract_id") }}
@@ -595,6 +595,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__cxaa_system_subcategory") }}
 
+      - name: cx_exnablement_pod_role
+        description: |
+          {{ doc("int_jira_deel_issues__cx_exnablement_pod_role") }}
+
+      - name: cx_request_type_training
+        description: |
+          {{ doc("int_jira_deel_issues__cx_request_type_training") }}
+
       - name: pf_client
         description: |
           {{ doc("int_jira_deel_issues__pf_client") }}
@@ -707,6 +715,9 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_impact_calculation") }}
 
+      - name: pf_cumulative_arr
+        description: |
+          {{ doc("int_jira_deel_issues__pf_cumulative_arr") }}
 
       - name: pf_times_duedate_updated
         description: |
@@ -1152,9 +1163,9 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__global_payroll_area") }}
 
-      - name: main_category_global_payroll
+      - name: global_payroll_urgency
         description: |
-          {{ doc("int_jira_deel_issues__main_category_global_payroll") }}
+          {{ doc("int_jira_deel_issues__global_payroll_urgency") }}
 
       - name: does_the_fix_require_deployment
         description: |
@@ -1231,6 +1242,14 @@ models:
       - name: gsc_peo_case_chosen
         description: |
           {{ doc("int_jira_deel_issues__gsc_peo_case_chosen") }}
+
+      - name: gsc_quality_analyst
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_quality_analyst") }}
+
+      - name: gsc_team
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_team") }}
 
       - name: gsc_peo_preferred_go_live_date
         description: |
@@ -1376,6 +1395,38 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__ec_product_line_affected") }}
 
+      - name: is_integration_request_new_or_existing
+        description: |
+          {{ doc("int_jira_deel_issues__is_integration_request_new_or_existing") }}
+
+      - name: integration_request_product
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_product") }}   
+
+      - name: integration_request_deel_hr
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_deel_hr") }}   
+
+      - name: integration_request_eor
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_eor") }}   
+
+      - name: integration_request_gp
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_gp") }}  
+
+      - name: integration_request_ic
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_ic") }}   
+
+      - name: integration_request_peo
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_peo") }}   
+
+      - name: integration_request_shield
+        description: |
+          {{ doc("int_jira_deel_issues__integration_request_shield") }}   
+
       - name: is_platform_generated
         description: |
           {{ doc("int_jira_deel_issues__is_platform_generated") }}
@@ -1388,6 +1439,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__cohd_region") }}
 
+      - name: is_legal_local_franchise_registration_required
+        description: |
+          {{ doc("int_jira_deel_issues__is_legal_local_franchise_registration_required") }}
+
+      - name: is_legal_payroll_registration_required
+        description: |
+          {{ doc("int_jira_deel_issues__is_legal_payroll_registration_required") }}
+
       - name: is_question_raised_in_accordance_to_gtm_fast_lane_criteria
         description: |
           {{ doc("int_jira_deel_issues__is_question_raised_in_accordance_to_gtm_fast_lane_criteria") }}
@@ -1396,13 +1455,53 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__is_answer_to_the_request_available_in_open_deel") }}
 
+      - name: customfield_15068_status
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15068_status") }}
+
+      - name: customfield_15069_poc
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15069_poc") }}
+
+      - name: customfield_15070_metric
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15070_metric") }}
+
+      - name: customfield_15072_mitigating_actions
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15072_mitigating_actions") }}
+
+      - name: customfield_15073_metric_name
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15073_metric_name") }}
+
+      - name: customfield_15074_dashboard_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15074_dashboard_link") }}
+
       - name: psd_quality_label_reason
         description: |
           {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}
 
-      - name: bug_discovered_on
+      - name: embedded_payroll_bugs_id_link
         description: |
-          {{ doc("int_jira_deel_issues__bug_discovered_on") }}
+          {{ doc("int_jira_deel_issues__embedded_payroll_bugs_id_link") }}
+
+      - name: embedded_payroll_bugs_cycle_date
+        description: |
+          {{ doc("int_jira_deel_issues__embedded_payroll_bugs_cycle_date") }}
+
+      - name: embedded_payroll_tax_form
+        description: |
+          {{ doc("int_jira_deel_issues__embedded_payroll_tax_form") }}
+
+      - name: embedded_payroll_area
+        description: |
+          {{ doc("int_jira_deel_issues__embedded_payroll_area") }}
+
+      - name: closed_disposition
+        description: |
+          {{ doc("int_jira_deel_issues__closed_disposition") }}
 
       - name: manual_redlines_ea_change_required
         description: |
@@ -1951,6 +2050,14 @@ models:
       - name: all_countries_multiselect
         description: |
           {{ doc("int_jira_deel_issues__all_countries_multiselect") }}
+
+      - name: all_states_multiselect_1
+        description: |
+          {{ doc("int_jira_deel_issues__all_states_multiselect_1") }}
+
+      - name: all_states_multiselect_2
+        description: |
+          {{ doc("int_jira_deel_issues__all_states_multiselect_2") }}
 
       - name: embedded_payroll_root_cause
         description: |

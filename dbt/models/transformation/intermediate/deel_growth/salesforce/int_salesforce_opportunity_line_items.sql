@@ -23,7 +23,16 @@ business_units as (
 ),
 
 opportunities as (
-    select * from {{ ref('int_salesforce_opportunities') }}
+    select * from {{ ref('stg_salesforce_deel__opportunities') }}
+),
+
+opportunity_owner as (
+    select
+        user_id,
+        region,
+        sub_region,
+        segment
+    from {{ ref('stg_salesforce_deel__users') }}
 ),
 
 account_opportunities as (
@@ -47,7 +56,7 @@ account_opportunities as (
             on line_items.product_code = business_units.domain_product_name
 ),
 
-product_opportunity_types as (
+lifecycle_opportunity_types as (
     select
         opportunity_id,
         account_id,
@@ -57,9 +66,9 @@ product_opportunity_types as (
         -- Cross-sell in rare situations)
         min(case
             when opportunity_type = 'New Business' then 'New Business'
-            when has_previous_won_opp then 'Upsell'
+            when has_previous_won_opp then 'Expansion'
             else 'Cross-Sell'
-        end) as product_opportunity_type
+        end) as lifecycle_opportunity_line_item_type
     from account_opportunities
     group by 1, 2, 3, 4
 ),
@@ -69,9 +78,14 @@ final as (
         -- IDs
         line_items.opportunity_id,
         line_items.line_item_id,
-        product_opportunity_types.account_id,
+        lifecycle_opportunity_types.account_id,
 
         -- Strings
+        opportunity_owner.region as opportunity_owner_region,
+        opportunity_owner.sub_region as opportunity_owner_sub_region,
+        opportunity_owner.segment as opportunity_owner_segment,
+        opportunities.qualifying_source_category,
+        opportunities.qualifying_horseman,
         line_items.product_code,
         line_items.line_item_name,
         product_codes.product_name,
@@ -79,7 +93,7 @@ final as (
         line_items.order_form_year,
         coalesce(business_units.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(business_units.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        product_opportunity_types.product_opportunity_type,
+        lifecycle_opportunity_types.lifecycle_opportunity_line_item_type,
 
         -- Numerics
         line_items.line_item_quantity,
@@ -106,6 +120,7 @@ final as (
         line_items.first_invoice_date,
         line_items.order_form_start_date,
         line_items.order_form_end_date,
+        opportunities.qualified_meeting_date,
 
         -- Timestamps
         line_items.line_item_created_at,
@@ -115,12 +130,16 @@ final as (
         line_items
         left join business_units
             on line_items.product_code = business_units.domain_product_name
-        left join product_opportunity_types
+        left join lifecycle_opportunity_types
             on
-                line_items.opportunity_id = product_opportunity_types.opportunity_id
-                and business_units.primary_product_code = product_opportunity_types.primary_product_code
+                line_items.opportunity_id = lifecycle_opportunity_types.opportunity_id
+                and business_units.primary_product_code = lifecycle_opportunity_types.primary_product_code
         left join product_codes
             on line_items.product_code = product_codes.product_code
+        left join opportunities
+            on line_items.opportunity_id = opportunities.opportunity_id
+        left join opportunity_owner
+            on opportunities.opportunity_owner_id = opportunity_owner.user_id
 )
 
 select * from final

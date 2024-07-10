@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: stg_deel_public__approval_requests
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains the approval requests made by users, such as data changes, time offs, time tracking, etc
+
+    columns:
+      - name: approval_request_id
+        description: |
+          {{ doc("stg_deel_public__approval_requests__approval_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: approval_policy_id
+        description: |
+          {{ doc("stg_deel_public__approval_requests__approval_policy_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_public__approval_requests__external_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__approval_requests__public_id") }}
+
+      - name: requester_hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__approval_requests__requester_hris_profile_id") }}
+
+      - name: requester_profile_id
+        description: |
+          {{ doc("stg_deel_public__approval_requests__requester_profile_id") }}
+
+      - name: subject_hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__approval_requests__subject_hris_profile_id") }}
+
+      - name: subject_profile_id
+        description: |
+          {{ doc("stg_deel_public__approval_requests__subject_profile_id") }}
+
+      - name: domain
+        description: |
+          {{ doc("stg_deel_public__approval_requests__domain") }}
+
+      - name: is_resolution_event_acked
+        description: |
+          {{ doc("stg_deel_public__approval_requests__is_resolution_event_acked") }}
+
+      - name: request_details
+        description: |
+          {{ doc("stg_deel_public__approval_requests__request_details") }}
+
+      - name: request_status
+        description: |
+          {{ doc("stg_deel_public__approval_requests__request_status") }}
+
+      - name: requester_message
+        description: |
+          {{ doc("stg_deel_public__approval_requests__requester_message") }}
+
+      - name: should_skip_events
+        description: |
+          {{ doc("stg_deel_public__approval_requests__should_skip_events") }}
+
+      - name: should_skip_notifications
+        description: |
+          {{ doc("stg_deel_public__approval_requests__should_skip_notifications") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("stg_deel_public__approval_requests__requested_at") }}
+
+      - name: resolution_event_last_sent_at
+        description: |
+          {{ doc("stg_deel_public__approval_requests__resolution_event_last_sent_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__approval_requests__updated_at") }}

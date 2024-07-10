@@ -34,12 +34,10 @@ revenue_metrics_daily as ( -- group by day and list key revenue KPIs at contract
         coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id, -- todo: how do we handle this, move upstream?
         coalesce(business_unit_custom, 'no_business_unit_attributed') as business_unit,
         coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        revenue_date::date as date,
-        sum(
-            iff(is_saas = true, revenue_in_usd, 0)
-        ) as saas_revenue_usd,
+        revenue_date::date as reporting_date,
+        sum(iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, 0)) as saas_revenue_usd,
+        sum(iff(new_revenue_type = 'Services', revenue_in_usd, 0)) as service_revenue_usd,
         sum(revenue_in_usd) as revenue_usd,
-        sum(mrr_in_usd) as mrr_usd,
         sum(arr_in_usd) as arr_usd
     from revenues
     where
@@ -50,15 +48,16 @@ revenue_metrics_daily as ( -- group by day and list key revenue KPIs at contract
 
 final as ( -- combine date spine and key revenue metrics at contract level
     select
-        {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'contract_id', 'business_unit', 'primary_product_code']) }} as unique_key,
-        date,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id', 'contract_id', 'business_unit', 'primary_product_code']) }}
+            as unique_key,
+        reporting_date,
         organization_id,
         contract_id,
         business_unit,
         primary_product_code,
         saas_revenue_usd,
+        service_revenue_usd,
         revenue_usd,
-        mrr_usd,
         arr_usd
     from revenue_metrics_daily
 )

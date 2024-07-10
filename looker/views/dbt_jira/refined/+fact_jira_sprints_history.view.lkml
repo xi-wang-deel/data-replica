@@ -31,6 +31,30 @@ view: +fact_jira_sprints_history {
 
 #{
 
+  dimension: is_closed_in_sprint {
+    type: yesno
+    sql: ${TABLE}.issue_sprint_status_closed = 'Closed'   ;;
+    description: "Is true if issue was closed in sprint"
+  }
+
+  dimension: is_open_in_sprint {
+    type: yesno
+    sql: ${TABLE}.issue_sprint_status_open = 'Open'   ;;
+    description: "Is true if issue was open in sprint"
+  }
+
+  dimension: is_created_in_sprint {
+    type: yesno
+    sql: ${TABLE}.issue_sprint_status_created" = 'Created'  ;;
+    description: "Is true if issue was created in sprint"
+  }
+
+  dimension: is_issue_last_sprint {
+    type: yesno
+    sql: ${TABLE}.sprint_name_or_current = true   ;;
+    description: "Is true if issue was closed in this sprint"
+  }
+
   dimension: gm_status_beginning_sprint {
     type: string
     sql: case
@@ -130,8 +154,8 @@ view: +fact_jira_sprints_history {
     type: sum
     sql:
         case
-            when ${fact_jira_issues.issue_project_key} in ('CD') then ${fact_jira_issues.story_points}
-            when (${fact_jira_issues.issue_project_key} in ('OSHD') and  ${fact_jira_issues.OPS_SD_SubCategory} in ('TechOps - Product Bug Reporting & Technical Operations Request')) then ${fact_jira_issues.story_points}
+            when ${fact_jira_issues.project_key} in ('CD') then ${fact_jira_issues.story_points}
+            when (${fact_jira_issues.project_key} in ('OSHD') and  ${fact_jira_issues.ops_service_help_desk_subgroup} in ('TechOps - Product Bug Reporting & Technical Operations Request')) then ${fact_jira_issues.story_points}
             else 0
         end;;
        ##field: fact_jira_issues.project_name

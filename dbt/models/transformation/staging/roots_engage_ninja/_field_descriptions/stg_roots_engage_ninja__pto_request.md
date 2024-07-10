@@ -25,6 +25,10 @@ Related id to OOO type table
 Status of PTO request
 {% enddocs %}
 
+{% docs roots_engage_ninja__pto_request_leave_reason %}
+Leave reason of PTO request
+{% enddocs %}
+
 {% docs roots_engage_ninja__pto_request_is_modified %}
 Boolean for whether request has been modified
 {% enddocs %}

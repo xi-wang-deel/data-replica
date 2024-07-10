@@ -17,6 +17,109 @@ explore: airflow_runs_daily {}
 
 explore: dim_dbt_models {}
 
+
+
+
+explore: fact_looker_explore_components {
+  label: "Looker Explores Components"
+  description: "This model focuses on understanding which data points (represented by fields, views, explores and model) are connected and used accross Looker by the data team."
+  from: fact_looker_model_explores
+  view_label: "1. Explores"
+
+  join: fact_looker_explore_views {
+    view_label: "2. Views"
+    type: left_outer
+    sql_on:${fact_looker_explore_components.model_name} = ${fact_looker_explore_views.model_name}
+            and
+            ${fact_looker_explore_components.explore_name} = ${fact_looker_explore_views.explore_name};;
+    relationship: one_to_many
+  }
+
+  join: dim_looker_view_fields {
+    view_label: "3. Fields"
+    type: left_outer
+    sql_on:${fact_looker_explore_views.model_name} = ${dim_looker_view_fields.model_name}
+            and
+            ${fact_looker_explore_views.explore_name} = ${dim_looker_view_fields.explore_name}
+            and
+            ${fact_looker_explore_views.view_name} = ${dim_looker_view_fields.view_name};;
+    relationship: many_to_many
+  }
+
+ }
+
+
+explore: fact_dashboard_components {
+  label: "Looker Dashboard Components"
+  description: "This model focuses on understanding which fields, views, explores and model are used accross the different Looker Dashboards"
+  from: fact_looker_dashboards
+  view_label: "1. Dashboards"
+
+  join: fact_looker_dashboard_elements{
+    view_label: "2. Dashboard Elements"
+    type: left_outer
+    sql_on:${fact_dashboard_components.dashboard_id} = ${fact_looker_dashboard_elements.dashboard_id};;
+    relationship: one_to_many
+  }
+
+  join: fact_looker_dashboard_element_fields{
+    view_label: "3. Dashboard Elements Fields"
+    type: left_outer
+    sql_on:${fact_looker_dashboard_elements.dashboard_element_id} = ${fact_looker_dashboard_element_fields.dashboard_element_id};;
+    relationship: one_to_many
+  }
+
+  join: dim_looker_view_fields{
+    view_label: "4. Elements Fields Details"
+    type: left_outer
+    sql_on:${fact_looker_dashboard_element_fields.model_name} = ${dim_looker_view_fields.model_name}
+            and ${fact_looker_dashboard_element_fields.explore_name} = ${dim_looker_view_fields.explore_name}
+            and ${fact_looker_dashboard_element_fields.field_full_name} = ${dim_looker_view_fields.field_full_name};;
+    relationship: many_to_many
+  }
+
+  join: fact_looker_board_items{
+    view_label: "5. Board Items"
+    type: left_outer
+    sql_on:${fact_dashboard_components.dashboard_id} = ${fact_looker_board_items.dashboard_id};;
+    relationship: one_to_many
+  }
+}
+
+explore: fact_look_components {
+  label: "Looker Look Components"
+  description: "This model focuses on understanding which fields, views, explores and model are used accross the different Looker Looks"
+  from: fact_looker_looks
+  view_label: "1. Looks"
+
+  join: fact_looker_look_fields{
+    view_label: "2. Look Fields"
+    type: left_outer
+    sql_on:${fact_look_components.look_id} = ${fact_looker_look_fields.look_id};;
+    relationship: one_to_many
+  }
+
+  join: dim_looker_view_fields{
+    view_label: "3. Look Fields Details"
+    type: left_outer
+    sql_on:${fact_looker_look_fields.model_name} = ${dim_looker_view_fields.model_name}
+            and ${fact_looker_look_fields.explore_name} = ${dim_looker_view_fields.explore_name}
+            and ${fact_looker_look_fields.field_full_name} = ${dim_looker_view_fields.field_full_name};;
+    relationship: many_to_many
+  }
+
+  join: fact_looker_board_items{
+    view_label: "4. Board Items"
+    type: left_outer
+    sql_on:${fact_look_components.look_id} = ${fact_looker_board_items.look_id};;
+    relationship: one_to_many
+  }
+}
+
+
+
+
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }

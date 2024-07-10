@@ -115,6 +115,12 @@ view: fact_integration_syncs {
     description: "The error message if the sync results in an error. "
   }
 
+  dimension: error_type {
+    type: string
+    sql: ${TABLE}.error_type ;;
+    description: "Type of error based on error message content."
+  }
+
   dimension: is_synced {
     type: yesno
     sql: ${TABLE}.is_synced ;;
@@ -137,6 +143,12 @@ view: fact_integration_syncs {
     type: yesno
     sql: ${TABLE}.is_invoice ;;
     description: "True if sync is associated with invoice."
+  }
+
+  dimension: is_gl {
+    type: yesno
+    sql: ${TABLE}.is_gl ;;
+    description: "True if sync is associated with GL (General Ledger). General Ledger is a complete record of all the financial transactions of a business, organized by accounts. Deel allows clients to set up a GL from an approved payroll."
   }
 
   dimension: is_deleted {

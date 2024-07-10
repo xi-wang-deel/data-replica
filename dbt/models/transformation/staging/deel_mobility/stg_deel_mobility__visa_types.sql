@@ -1,4 +1,4 @@
---stg_deel_mobility__visa_types.sql
+--stg_deel_mobility__visa_types
 
 {{ config(
     materialized = 'view',

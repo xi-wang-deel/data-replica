@@ -237,3 +237,7 @@ Timestamp when deposit was refunded off platform
 {% docs stg_deel_public__eor_contracts__resubmitted_at %}
 Timestamp when contract was resubmitted
 {% enddocs %}
+
+{% docs stg_deel_public__eor_contracts__seniority_date %}
+Applicable only to EORs that are transferred. Transfer settings must be enabled on Deel Engine for the respective country. The seniority date is the original start date.
+{% enddocs %}

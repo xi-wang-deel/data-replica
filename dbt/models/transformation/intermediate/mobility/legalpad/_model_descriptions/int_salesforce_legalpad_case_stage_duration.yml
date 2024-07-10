@@ -13,3 +13,4 @@ models:
           {{ doc("case_history_record_id_lp") }}
         tests:
           - unique
+          - not_null

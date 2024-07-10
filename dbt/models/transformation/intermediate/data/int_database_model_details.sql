@@ -1,4 +1,4 @@
--- int_database_model_details.sql
+-- int_database_model_details
 
 {{ config(
     materialized = 'table',

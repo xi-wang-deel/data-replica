@@ -44,7 +44,7 @@ with final as (
         updated_at
     -- Semi-structured data
     from
-        {{ source('deel_public', 'ba_benefit_dependents') }}
+        {{ source('deel_benefits', 'benefit_dependents') }}
     where _fivetran_deleted = false
 )
 

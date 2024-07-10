@@ -92,7 +92,7 @@ base_model as (
             {{ ref('dim_organization') }} as do
             on fc.organization_id = do.organization_id
         left join
-            {{ ref('fact_eor_contracts') }} as te
+            {{ ref('dim_eor_contracts') }} as te
             on fc.contract_id = te.contract_id
         left join
             {{ ref('dim_eors') }} as de

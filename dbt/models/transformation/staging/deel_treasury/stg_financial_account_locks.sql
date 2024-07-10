@@ -1,4 +1,4 @@
--- stg_financial_account_locks.sql
+-- stg_financial_account_locks
 {{
   config(
     materialized = 'view',

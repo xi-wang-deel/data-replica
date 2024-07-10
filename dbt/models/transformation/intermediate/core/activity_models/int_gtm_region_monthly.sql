@@ -6,7 +6,7 @@
     tags = ['daily']
 ) }}
 
-{% set opportunity_types = ['new_business', 'upsell', 'cross_sell'] %}
+{% set opportunity_types = ['new_business', 'expansion', 'cross_sell'] %}
 
 {% set horsemen = ['marketing', 'ae', 'sdr', 'partner'] %}
 
@@ -22,11 +22,19 @@ accounts_monthly as (
 ),
 
 opportunities_closed as (
-    select * from {{ ref('int_opportunities_closed_region_monthly') }}
+    select * from {{ ref('int_opportunity_closed_region_monthly') }}
 ),
 
 opportunities_sales_qualified as (
-    select * from {{ ref('int_opportunities_sales_qualified_region_monthly') }}
+    select * from {{ ref('int_opportunity_sales_qualified_region_monthly') }}
+),
+
+opportunities_qualified_meeting as (
+    select * from {{ ref('int_opportunity_qualified_meeting_region_monthly') }}
+),
+
+retention_and_churn as (
+    select * from {{ ref('int_retention_region_monthly') }}
 ),
 
 -- TODO: Add remaining int model imports
@@ -57,6 +65,15 @@ ranges_unioned as (
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
     from opportunities_sales_qualified
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from retention_and_churn
     group by all
 ),
 
@@ -97,6 +114,22 @@ final as (
         osq.opportunities_sales_qualified,
         oc.opportunities_closed,
         oc.opportunities_closed_won,
+        rc.saas_revenue_usd_12m,
+        rc.saas_revenue_usd_0m,
+        rc.revenue_usd_12m,
+        rc.revenue_usd_0m,
+        rc.orgs_churning_end_of_month,
+        rc.orgs_active_start_of_month,
+        rc.orgs_churned_end_of_month_after_active_12m,
+        rc.orgs_active_12m,
+        rc.orgs_churned_in_next_12m,
+        rc.orgs_won_back_in_next_12m,
+        rc.orgs_churning_end_of_month_orgs_above_500_usd,
+        rc.orgs_active_start_of_month_orgs_above_500_usd,
+        rc.orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd,
+        rc.orgs_active_12m_orgs_above_500_usd,
+        rc.orgs_churned_in_next_12m_orgs_above_500_usd,
+        rc.orgs_won_back_in_next_12m_orgs_above_500_usd,
         {% for opportunity_type in opportunity_types %}
             osq.opportunities_{{ opportunity_type }}_sales_qualified,
             oc.opportunities_{{ opportunity_type }}_closed,
@@ -111,15 +144,11 @@ final as (
             {% for horseman in horsemen %}
                 osq.opportunities_{{ opportunity_type }}_{{ horseman }}_sales_qualified,
                 oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed,
-                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won
-                {% if not loop.last %}
-                    ,
-                {% endif %}
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won,
             {% endfor %}
-            {% if not loop.last %}
-                ,
-            {% endif %}
         {% endfor %}
+        qm.opportunities_new_business_qualified_meeting,
+        qm.expected_mrr_new_business_qualified_meeting
     from
         date_spine as ds
         left join accounts_monthly as am
@@ -128,6 +157,10 @@ final as (
             on ds.unique_key = osq.unique_key
         left join opportunities_closed as oc
             on ds.unique_key = oc.unique_key
+        left join opportunities_qualified_meeting as qm
+            on ds.unique_key = qm.unique_key
+        left join retention_and_churn as rc
+            on ds.unique_key = rc.unique_key
 -- TODO: Join in remaining other int GTM models
 )
 

@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fact_looker_model_explores
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+
+      Model Description: This model stores the mapping between active models & the explores its storing. 
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__looker_history_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: model_name
+        description: |
+          {{ doc("stg_looker_deel__model_explores__model_name") }}
+
+      - name: explore_name
+        description: |
+          {{ doc("stg_looker_deel__model_explores__explore_name") }}
+
+      - name: explore_label
+        description: |
+          {{ doc("stg_looker_deel__model_explores__explore_label") }}
+
+      - name: explore_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__original_view") }}
+      - name: explore_description
+        description: |
+          {{ doc("stg_looker_deel__model_explores__explore_description") }}
+
+      - name: is_explore_hidden
+        description: |
+          {{ doc("stg_looker_deel__model_explores__is_explore_hidden") }}
+
+      - name: team_owner
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__team_owner") }}
+
+      - name: data_owner_email
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__data_owner_email") }}

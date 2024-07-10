@@ -174,7 +174,6 @@ exposures:
     description: "TBD"
     depends_on:
       - ref('dim_integration_survey_answer_items_syncari')
-      - ref('fact_organization_activity_syncari')
       - ref('fact_integration_survey_answers_syncari')
       - ref('revops_monthly_product_metrics_syncari')
       - ref('dim_organization_syncari')

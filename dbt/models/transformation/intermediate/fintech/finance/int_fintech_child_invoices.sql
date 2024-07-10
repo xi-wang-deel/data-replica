@@ -23,10 +23,12 @@ with base_revenue as ( -- child invoice IC and EOR revenue
         sum(iff(revenue_stream_id = 59, revenue_in_local_currency, 0)) as eor_setup_revenue_lc,
         sum(iff(revenue_stream_id = 60, revenue_in_local_currency, 0)) as eor_wet_ink_revenue_lc,
         sum(iff(revenue_stream_id = 62, revenue_in_local_currency, 0)) as eor_foreign_currency_revenue_lc,
-        sum(iff(revenue_category = 'EOR', revenue_in_local_currency, 0)) as total_eor_revenue_lc
+        sum(iff(revenue_category = 'EOR', revenue_in_local_currency, 0)) as total_eor_revenue_lc,
+        sum(iff(revenue_stream_id = 38, revenue_in_local_currency, 0)) as eor_immigration_services_lc
+
     from {{ ref('fact_revenues_base') }}
     where
-        revenue_category in ('EOR', 'Contractor fees')
+        revenue_category in ('EOR', 'Contractor fees', 'EOR immigration fees')
         and invoice_id is not null
     group by all
 ),
@@ -146,10 +148,12 @@ final as (
         r.eor_wet_ink_revenue_lc,
         r.eor_foreign_currency_revenue_lc,
         r.total_eor_revenue_lc,
+        r.eor_immigration_services_lc,
+        r.total_contractor_fees_revenue_lc + r.total_eor_revenue_lc + r.eor_immigration_services_lc as total_revenue_lc,
         case
             -- If it is a fee invoice, we need to calculate using the hourly report amount. If it is not, we need to compare using the invoice amount.
-            when i.is_fee_invoice then i.total_invoice_fee_lc - (r.total_contractor_fees_revenue_lc + r.total_eor_revenue_lc)
-            else i.amount - (r.total_contractor_fees_revenue_lc + r.total_eor_revenue_lc)
+            when i.is_fee_invoice then i.total_invoice_fee_lc - total_revenue_lc
+            else i.amount - total_revenue_lc
         end as amount_diff,
         -- Booleans
         abs(amount_diff) < 1 as is_amount_consistent,

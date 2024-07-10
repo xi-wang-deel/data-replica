@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public__ic_organization_settings
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N      
+
+      DEV Owner: Alexey Panashchenko | Contracts Core
+
+      Staging model of the deel_public.ic_organization_settings showing IC contract settings for organizations.
+
+    columns:
+      - name: ic_organization_settings_id
+        description: |
+          {{ doc("deel_public__ic_organization_settings__ic_organization_settings_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public__ic_organization_settings__public_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public__ic_organization_settings__organization_id") }}
+
+      - name: milestone_reminder_due_days
+        description: |
+          {{ doc("deel_public__ic_organization_settings__milestone_reminder_due_days") }}
+
+      - name: can_contractor_add_milestone
+        description: |
+          {{ doc("deel_public__ic_organization_settings__can_contractor_add_milestones") }}
+
+      - name: can_contractor_mark_milestone_as_complete
+        description: |
+          {{ doc("deel_public__ic_organization_settings__can_contractor_mark_milestones_as_complete") }}
+
+      - name: can_contractor_set_termination
+        description: |
+          {{ doc("deel_public__ic_organization_settings__can_contractor_set_termination") }}
+
+      - name: has_enabled_milestone_due_date_reminder
+        description: |
+          {{ doc("deel_public__ic_organization_settings__has_enabled_milestone_due_date_reminder") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__ic_organization_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public__ic_organization_settings__updated_at") }}

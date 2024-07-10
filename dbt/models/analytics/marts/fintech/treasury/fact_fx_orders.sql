@@ -1,4 +1,4 @@
--- stg_deel_treasury__fx_orders.sql
+-- fact_fx_orders.sql
 
 {{
   config(
@@ -20,6 +20,7 @@ with final as (
         fx.destination_transaction_id,
         fx.source_financial_account_id,
         fx.source_transaction_id,
+        fx.withdrawal_id,
 
         -- Strings
         fx.country,

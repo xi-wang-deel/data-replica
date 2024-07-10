@@ -317,6 +317,60 @@ logins as ( -- calculating the number of logins per organization by date
     group by mapping.organization_id, events.created_at::date
 ),
 
+approval_policies as ( -- organizations with an active approval policy
+    select distinct
+        policies.organization_id,
+        requests.requested_at::date as requested_date
+    from {{ ref('stg_deel_public__approval_policies') }} as policies
+        left join {{ ref('stg_deel_public__approval_requests') }} as requests
+            on policies.approval_policy_id = requests.approval_policy_id
+    where requests.approval_request_id is not null
+),
+
+approval_policy_substitutes as ( -- policies with substitute approvers
+    select approval_policy_id
+    from {{ ref('stg_deel_public__approval_policy_approvers') }}
+    where is_substitute = true
+    group by approval_policy_id
+),
+
+substitute_approver_configured as ( -- organizations with a policy that has a substitute approver
+    select
+        organization_id,
+        created_at::date as date
+    from {{ ref('stg_deel_public__approval_policies') }}
+    where
+        approval_policy_id in (select approval_policy_id from approval_policy_substitutes)
+        and modified_by != -100
+),
+
+approval_policy_levels as ( -- policies with multiple approval levels
+    select approval_policy_id
+    from {{ ref('stg_deel_public__approval_policy_approvers') }}
+    group by approval_policy_id
+    having count(distinct approval_group) > 1
+),
+
+levels_of_approval as ( -- organizations with policies that have multiple approval levels
+    select
+        organization_id,
+        created_at::date as date
+    from {{ ref('stg_deel_public__approval_policies') }}
+    where approval_policy_id in (select approval_policy_id from approval_policy_levels)
+),
+
+sub_feature_adoption as ( -- organizations with substitute approver configured, reminder enabled, notification enabled, and multiple levels of approval
+    select distinct
+        policies.organization_id,
+        coalesce(policies.created_at::date, levels.date, substitutes.date) as date
+    from {{ ref('stg_deel_public__approval_policies') }} as policies
+        inner join levels_of_approval as levels
+            on policies.organization_id = levels.organization_id
+        inner join substitute_approver_configured as substitutes
+            on policies.organization_id = substitutes.organization_id
+    where policies.has_reminder and policies.has_notification
+),
+
 deel_hr_usage as ( -- import hr records
     select
         organization_id,
@@ -338,6 +392,15 @@ organization_events as ( -- import organization events to get the last activatio
 
 ),
 
+custom_role_assignments as (
+    select
+        organization_id,
+        created_at::date as event_date,
+        count(organization_audit_event_id) as count_custom_role_assignments
+    from {{ ref('int_custom_role_assignment_details') }}
+    group by organization_id, created_at::date
+),
+
 organizations as ( -- import organization ids
     select organization_id
     from
@@ -356,9 +419,11 @@ cross_join as ( -- cross join date_spine with organization ids
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['cross_join.date', 'cross_join.organization_id', 'cross_join.business_unit', 'cross_join.primary_product_code']) }}
-            as unique_key,
-        cross_join.date,
+        {{ dbt_utils.generate_surrogate_key(['cross_join.date',
+                                             'cross_join.organization_id',
+                                             'cross_join.business_unit',
+                                             'cross_join.primary_product_code']) }} as unique_key,
+        cross_join.date as reporting_date,
         cross_join.organization_id::varchar as organization_id,
         cross_join.business_unit,
         cross_join.primary_product_code,
@@ -413,6 +478,14 @@ final as (
         -- deel_hr activation
         iff(deel_hr_usage.snapshot_date is not null, true, false) as is_deel_hr_active_on_date,
 
+        -- custom role assignments
+        coalesce(custom_role_assignments.count_custom_role_assignments, 0) as count_custom_role_assignments,
+        (custom_role_assignments.count_custom_role_assignments > 0) as is_custom_role_assigned_on_date,
+
+        -- approval policies
+        iff(approval_policies.organization_id is not null, true, false) as has_active_approval_policy,
+        iff(sub_feature_adoption.organization_id is not null, true, false) as has_sub_feature_adoption,
+
         -- returning non-null values of the payload:activated field for each organization
         -- then propagating the value to the next non-null value (continuous lag)
         -- coalescing so that the first lag value isn't null
@@ -433,7 +506,19 @@ final as (
             or is_org_chart_used_on_date
             or is_mass_edits_used_on_date,
             true, false
-        ) as is_deel_hr_feature_active_on_date
+        ) as is_deel_hr_feature_active_on_date,
+
+        -- summing the number of features used on the date
+        case when is_custom_fields_used_on_date then 1 else 0 end
+        + case when are_direct_employees_onboarded_on_date then 1 else 0 end
+        + case when are_direct_employees_offboarded_on_date then 1 else 0 end
+        + case when is_workflow_used_on_date then 1 else 0 end
+        + case when is_custom_data_reports_used_on_date then 1 else 0 end
+        + case when is_dashboards_used_on_date then 1 else 0 end
+        + case when are_direct_employees_logged_in_on_date then 1 else 0 end
+        + case when is_time_offs_used_on_date then 1 else 0 end
+        + case when is_org_chart_used_on_date then 1 else 0 end
+        + case when is_mass_edits_used_on_date then 1 else 0 end as daily_sum_features_used
     from cross_join
         left join custom_fields_agg
             on
@@ -494,6 +579,18 @@ final as (
             on
                 cross_join.organization_id = deel_hr_usage.organization_id
                 and cross_join.date = deel_hr_usage.snapshot_date
+        left join custom_role_assignments
+            on
+                cross_join.organization_id = custom_role_assignments.organization_id
+                and cross_join.date = custom_role_assignments.event_date
+        left join approval_policies
+            on
+                cross_join.organization_id = approval_policies.organization_id
+                and cross_join.date = approval_policies.requested_date
+        left join sub_feature_adoption
+            on
+                cross_join.organization_id = sub_feature_adoption.organization_id
+                and cross_join.date = sub_feature_adoption.date
 )
 
 select *

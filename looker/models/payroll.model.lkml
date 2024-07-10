@@ -15,10 +15,13 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
-include: "../views/dbt_zendesk/base/agent_handling_time.view.lkml"
-include: "../views/dbt_zendesk/refined/+agent_handling_time.view.lkml"
 include: "../views/dbt_product/base/*.view.lkml"
 include: "../views/dbt_jira/base/fact_jira_issues.view.lkml"
+include: "../views/dbt_zendesk/base/tickets.view.lkml"
+include: "../views/dbt_zendesk/base/zendesk_support_deel__events_history.view.lkml"
+include: "../views/dbt_zendesk/refined/+zendesk_support_deel__events_history.view.lkml"
+
+
 
 
 
@@ -54,12 +57,13 @@ explore: payroll_support_messages {
     sql_on: ${payroll_support_messages.affected_employee_contract_id} = ${fact_contracts.contract_id} ;;
   }
 
-  join: agent_handling_time {
+  join: zendesk_support_deel__events_history {
     view_label: "Ticket Handling Time"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${payroll_support_messages.zendesk_ticket_id} = ${agent_handling_time.ticket_id} ;;
-    fields: [agent_handling_time.avg_hs_to_response, agent_handling_time.median_hs_to_response]
+    sql_on: ${payroll_support_messages.zendesk_ticket_id} = ${zendesk_support_deel__events_history.ticket_id}
+            and ${zendesk_support_deel__events_history.event_category} = 'handling';;
+    fields: [zendesk_support_deel__events_history.avg_hs_to_response, zendesk_support_deel__events_history.median_hs_to_response]
 
   }
 
@@ -71,6 +75,14 @@ explore: payroll_support_messages {
     fields: [dim_organization.legal_company_name, dim_organization.legal_company_name_clean]
 
   }
+
+  join: tickets {
+    view_label: "Zendesk Tickets"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${tickets.id} = ${payroll_support_messages.zendesk_ticket_id} ;;
+  }
+
 
 }
 
@@ -303,6 +315,13 @@ explore: payroll_packages {
     type: left_outer
     relationship: many_to_many
     sql_on: ${entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${payroll_packages.payroll_event_external_id} ;;
   }
 
 }
@@ -538,6 +557,21 @@ explore: dim_gp_employments {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_gp_employments.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
+  join: fact_compliance_documents {
+    view_label: "Compliance Documents"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:  ${dim_gp_employments.gp_contract_id} = ${fact_compliance_documents.contract_id} ;;
+    sql_where: ${fact_compliance_documents.contract_type_main} = 'gp' ;;
+  }
+
+  join: dim_employee_contract_additional_info {
+    view_label: "Employee Contract Additional Info"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_gp_employments.gp_contract_id} = ${dim_employee_contract_additional_info.employee_contract_id} ;;
   }
 
 }
@@ -1240,11 +1274,11 @@ explore: fact_payroll_features_adoption {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_features_adoption.gtm_epic_code} = ${fact_jira_issues.issue_key} ;;
-    fields: [fact_jira_issues.assignee, fact_jira_issues.gtm_product_vertical,
-      fact_jira_issues.release_product_area, fact_jira_issues.gtm_product_director,
+    fields: [fact_jira_issues.assignee_name, fact_jira_issues.gtm_product_vertical,
+      fact_jira_issues.gtm_product_team, fact_jira_issues.gtm_product_director,
       fact_jira_issues.gtm_product_ops_manager,fact_jira_issues.gtm_success_metric,
       fact_jira_issues.gtm_release_friendly_name, fact_jira_issues.release_tier,
-      fact_jira_issues.release_date, fact_jira_issues.issue_summary,
+      fact_jira_issues.current_release_date, fact_jira_issues.issue_summary,
       fact_jira_issues.status_name]
   }
 }

@@ -1,4 +1,4 @@
--- stg_deel_public__auto_publish_settings.sql
+-- stg_deel_public__auto_publish_settings
 
 {{
  config(

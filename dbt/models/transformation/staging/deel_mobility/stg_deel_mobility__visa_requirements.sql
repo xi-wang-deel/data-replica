@@ -1,4 +1,4 @@
--- stg_deel_mobility_visa_requirements
+-- stg_deel_mobility_visa_requirements.sql
 
 {{ config(
     materialized = 'view',

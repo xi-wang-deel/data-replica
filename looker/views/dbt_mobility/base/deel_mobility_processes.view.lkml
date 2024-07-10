@@ -73,6 +73,24 @@ view: deel_mobility_processes {
     description: "Id of the CSM Agent supporting the process"
     }
 
+  dimension: hrx_agent {
+    type: string
+    sql: ${TABLE}.hrx_agent ;;
+    description: "HRX Agent supporting the process"
+  }
+
+  dimension: gm_agent {
+    type: string
+    sql: ${TABLE}.gm_agent ;;
+    description: "GM Agent supporting the process"
+  }
+
+  dimension: csm_agent {
+    type: string
+    sql: ${TABLE}.csm_agent ;;
+    description: "CSM Agent supporting the process"
+  }
+
     dimension: process_type_name {
     type: string
     sql: ${TABLE}.process_type_name ;;

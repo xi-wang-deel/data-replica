@@ -144,12 +144,13 @@ view: fact_wiki_pages {
     description: "List containing all tags inserted into a wiki page"
   }
 
-  dimension: total_page_views {
-    label: "Total Page Views"
-    type: number
-    sql: ${TABLE}.total_page_views ;;
-    description: "Total aggregated page views"
-  }
+ #dimension: total_page_views {
+ #  label: "Total Page Views"
+ #  hidden: yes
+ #  type: number
+ #  sql: ${TABLE}.total_page_views ;;
+ #  description: "Total aggregated page views"
+ #}
 
   dimension: is_page_published {
     label: "Is Published?"

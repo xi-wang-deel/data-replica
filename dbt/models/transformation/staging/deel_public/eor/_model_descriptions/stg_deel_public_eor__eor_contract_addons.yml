@@ -17,6 +17,7 @@ models:
           {{ doc("deel_public_eor__eor_contract_addons_unique_id") }}
         tests:
           - unique
+          - not_null
 
       - name: addon_id
         description: |

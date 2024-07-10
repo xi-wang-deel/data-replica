@@ -74,17 +74,38 @@ deposit_hourly_report as (
                 -- standard deposit
                 or (hr.type != 'deposit' and hr.deposit_id is not null) then 'standard'
             when hr.type = 'deposit' and hr.deposit_accrual_type = 'SEVERANCE' then 'severance'
+
+            -- there are cases where we accidentally refunded deposit twice. We have the double refunds in our model, but the below logic adds the additional invoices we sent to recoup the double refund
+            when
+                (hr.description ilike '%double deposit refund%')
+                or (hr.description ilike '%duplicated deposit refund%')
+                or (hr.description ilike '%duplicate deposit refund%')
+                or (hr.description ilike '%double deposit - reconciliation%')
+                or (hr.description ilike '%deposit refunded twice%')
+                then 'double_refund_repayment'
+
         end as deposit_type,
+
         coalesce(sum(hr.total), 0) as deposit_paid
     from {{ ref('stg_deel_public__hourly_report') }} as hr
         inner join contracts_joined as cj
             on hr.contract_id = cj.contract_id
-    where
-        (hr.type = 'deposit' or hr.deposit_id is not null)
-        and hr.deleted_at is null
-        and hr.status = 'paid'
+    where (
+        hr.type = 'deposit'
+        or hr.deposit_id is not null
+        -- below includes specific double refund invoices we sent to recoup money
+        or hr.description ilike '%double deposit refund%'
+        or hr.description ilike '%duplicated deposit refund%'
+        or hr.description ilike '%duplicate deposit refund%'
+        or hr.description ilike '%double deposit - reconciliation%'
+        or hr.description ilike '%deposit refunded twice%'
+    )
+    and hr.deleted_at is null
+    and hr.status = 'paid'
+
     group by all
 ),
+
 
 -- defined as: flagged as refunded off platform at some time at the contract level,
 -- or there is at least 1 deposit refund marked as refunded off platform connected to the contract

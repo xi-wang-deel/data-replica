@@ -5,8 +5,6 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      Slack Channel ID: C0609TD9C6N      
-
       DEV Owner: Egor Yatsuk, Contracts Extra Team
 
       Staging table of the deel_public.servicereports source.
@@ -17,6 +15,7 @@ models:
           {{ doc("stg_deel_public_service_reports__servicereports_id") }}
         tests:
           - not_null
+          - unique
 
       - name: profile_id
         description: |

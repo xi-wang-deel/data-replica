@@ -1,18 +1,21 @@
 import os
 import json
 import attrs
-import logging
+import random
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Union
 from deel_custom_packages.utils.looker_utils import DeelLooker
+from deel_custom_packages.utils.decorators import retry
 from deel_custom_packages.utils.snowflake_utils import (
     execute_query,
     create_table,
     put_file,
     remove_file_from_stage,
-    FILE_TYPE_MAP
+    drop_table,
+    FILE_TYPE_MAP,
 )
-from deel_custom_packages.utils.airflow_utils import is_prod
+from deel_custom_packages.utils.airflow_utils import is_prod, log
+from concurrent.futures import ThreadPoolExecutor
 
 
 ROLE = "LOADER" if is_prod() else "DEVELOPER"
@@ -119,6 +122,7 @@ class LookerDataGetter(DeelLooker):
             results_dict["inserted_at"] = ts_now
         return results_dict
 
+    @retry(delay=20)
     def get_data(self) -> List[Dict[str, Any]]:
         """
         Retrieve data by making a request and converting the results to a dictionary.
@@ -126,11 +130,19 @@ class LookerDataGetter(DeelLooker):
         Returns:
             List[Dict[str, Any]]: The retrieved data.
         """
-        data = self.make_request()
-        return self.results_to_dict(data)
+        try:
+            data = self.make_request()
+            return self.results_to_dict(data)
+        except Exception:
+            log.error(f"Call to {self.func} Failed!!")
+            log.error(f"Call arguments: {self.func_kwargs}")
+            raise
 
     def write_to_file(
-        self, data: Union[List[Dict[str, Any]], Dict[str, Any]], filepath: str
+        self,
+        data: Union[List[Dict[str, Any]], Dict[str, Any]],
+        filepath: str,
+        add_date_to_name: bool = True,
     ) -> str:
         """
         Write data to a JSON file.
@@ -142,11 +154,18 @@ class LookerDataGetter(DeelLooker):
         Returns:
             str: The full path to the written file.
         """
-        filename = f"{self.table_name}.json"
+
+        file_name_suffix = (
+            datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%s")
+            + "_"
+            + str(random.randint(1, 10000))
+        )
+
+        filename = f"{self.table_name}_{file_name_suffix}.json"
         full_path = os.path.join(filepath, filename)
         with open(full_path, "w") as f:
             json.dump(data, f)
-        logging.info(f"File written to {full_path}")
+        log.info(f"File written to {full_path}")
         return full_path
 
     def read_sql_script(self) -> str:
@@ -192,7 +211,7 @@ class LookerDataGetter(DeelLooker):
             Any: The result of the query execution.
         """
         sql_statements = self.format_sql(staged_file)
-        logging.info(f"Loading data to table: {self.full_table_name}")
+        log.info(f"Loading data to table: {self.full_table_name}")
         return execute_query(
             sql_statements, role=ROLE, warehouse=WAREHOUSE, returns_results=True
         )
@@ -204,13 +223,13 @@ class LookerDataGetter(DeelLooker):
         Returns:
             str: The path to the written file, or an empty string if no data was extracted.
         """
-        logging.info(f"Extracting data using function: {self.func}.")
+        log.info(f"Extracting data using function: {self.func}.")
         all_boards = self.get_data()
         if all_boards:
             return self.write_to_file(all_boards, self.local_folder)
         return ""
 
-    def load(self, file_to_put: str):
+    def load(self, file_to_put: str, drop_first=True):
         """
         Load data into the table by staging the file and executing the insert statement.
 
@@ -225,7 +244,7 @@ class LookerDataGetter(DeelLooker):
             db=self.db,
             schema=self.schema,
             table_name=self.table_name,
-            drop_first=True,
+            drop_first=drop_first,
             file_location=staged_file,
             file_type="JSON",
             role=ROLE,
@@ -233,12 +252,10 @@ class LookerDataGetter(DeelLooker):
         )
         res = self.insert_table(staged_file)
         if res[1][0].get("status") == "LOADED":
-            logging.info(
-                "Data successfully loaded. Removing file from Snowflake stage..."
-            )
+            log.info("Data successfully loaded. Removing file from Snowflake stage...")
             remove_file_from_stage(staged_file)
         else:
-            logging.error("Failed to load table!")
+            log.error("Failed to load table!")
             raise RuntimeError(
                 f"""The insert to table operation failed.
                 COPY INTO STATEMENT STATUS: {res[1][0].get('status', 'UNKNOWN')}."""
@@ -255,3 +272,53 @@ class LookerDataGetter(DeelLooker):
         if not file_to_put:
             raise UserWarning("No data extracted!")
         self.load(file_to_put=file_to_put)
+
+
+def get_dashboards():
+    kwargs = {"transport_options": {"timeout": 600}}
+    LookerDataGetter(
+        full_table_name=f"{DB_PREFIX}RAW.api.looker_dashboards",
+        func="all_dashboards",
+        func_kwargs=kwargs,
+    ).execute_etl()
+    results = execute_query(
+        query=f"select id from {DB_PREFIX}RAW.api.looker_dashboards order by id",
+        returns_results=True,
+        role=ROLE,
+        warehouse=WAREHOUSE,
+    )
+    ids = [result["ID"] for result in results]
+    return ids
+
+
+def get_dashboard_elements(
+    ids: list[str], batch_size: int = 100, threads=5, timeout=900
+):
+    TABLE_NAME = f"{DB_PREFIX}raw.api.looker_dashboard_elements"
+    batched_ids = [
+        ",".join(ids[i : i + batch_size]) for i in range(0, len(ids) + 1, batch_size)
+    ]
+
+    with ThreadPoolExecutor(max_workers=threads) as executor:
+        files_to_put = executor.map(
+            lambda x: LookerDataGetter(
+                full_table_name=TABLE_NAME,
+                func="search_dashboard_elements",
+                func_kwargs={
+                    "transport_options": {"timeout": timeout},
+                    "dashboard_id": x,
+                },
+            ).extract(),
+            batched_ids,
+        )
+    files_to_put = list(files_to_put)
+    db, schema, table = tuple(TABLE_NAME.split("."))
+    drop_table(db=db, schema=schema, table_name=table, role=ROLE, warehouse=WAREHOUSE)
+    # TODO: Decouple getting data from the Load part (use Snowflake Data Loader.)
+    loader = LookerDataGetter(
+        full_table_name=TABLE_NAME,
+        func="search_dashboard_elements",
+    )
+    for file in files_to_put:
+        if file:
+            loader.load(file, drop_first=False)

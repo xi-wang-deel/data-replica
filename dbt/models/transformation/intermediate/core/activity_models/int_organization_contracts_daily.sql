@@ -36,8 +36,8 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
         organization_id,
         business_unit,
         primary_product_code,
-        min(date)::date as start_date,
-        max(date)::date as end_date
+        min(reporting_date)::date as start_date,
+        max(reporting_date)::date as end_date
     from active_contract_addons
     group by all
 
@@ -88,7 +88,8 @@ org_active_contracts_daily as ( -- aggregate and define KPIs for organization ac
         business_unit,
         primary_product_code,
         count(distinct iff(is_active = true, contract_id, null)) as contracts_active_daily,
-        count(distinct iff(is_active = true and is_new = true, contract_id, null)) as contracts_new_daily,
+        count(distinct iff(is_new = true, contract_id, null)) as contracts_new,
+        count(distinct iff(is_last_day_of_work = true, contract_id, null)) as contracts_ended,
         count(distinct iff(is_terminated = true, contract_id, null)) as terminations_executed,
         count(distinct iff(is_termination_addressable = true, contract_id, null)) as terminations_addressable_executed
     from active_contracts
@@ -97,9 +98,9 @@ org_active_contracts_daily as ( -- aggregate and define KPIs for organization ac
 
 org_active_contract_addons_daily as ( -- aggregate and define KPIs for organization contract add-ons
     select
-        {{ dbt_utils.generate_surrogate_key(['date', 'organization_id', 'business_unit', 'primary_product_code']) }}
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id', 'business_unit', 'primary_product_code']) }}
             as unique_key,
-        date,
+        reporting_date,
         organization_id,
         business_unit,
         primary_product_code,
@@ -112,13 +113,14 @@ org_active_contract_addons_daily as ( -- aggregate and define KPIs for organizat
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
-        acods.date,
+        acods.date as reporting_date,
         coalesce(acods.organization_id, 'no_organization_attributed') as organization_id,
         acods.is_month_last_day_or_now,
         acods.business_unit,
         acods.primary_product_code,
         oacd.contracts_active_daily,
-        oacd.contracts_new_daily,
+        oacd.contracts_new,
+        oacd.contracts_ended,
         oacad.contract_addons_active_daily,
         oacd.terminations_executed,
         oacd.terminations_addressable_executed

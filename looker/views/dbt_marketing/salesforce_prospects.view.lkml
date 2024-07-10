@@ -55,6 +55,18 @@ view: salesforce_prospects {
     }
   }
 
+  dimension: account_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
+
+  dimension: prospect_qualifying_sdr_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.prospect_qualifying_sdr_id ;;
+  }
+
   dimension: prospect_country_name {
     map_layer_name: countries
     type: string
@@ -82,6 +94,18 @@ view: salesforce_prospects {
     group_label: "Status"
     type: yesno
     sql: ${TABLE}."IS_NO_SHOW" ;;
+  }
+
+  dimension: is_email_valid {
+    group_label: "Prospect Email Details"
+    type: yesno
+    sql: ${TABLE}."IS_EMAIL_VALID" ;;
+  }
+
+  dimension: email_validation_detail {
+    group_label: "Prospect Email Details"
+    type: string
+    sql: ${TABLE}."EMAIL_VALIDATION_DETAIL" ;;
   }
 
   dimension: lead_source {
@@ -181,6 +205,7 @@ view: salesforce_prospects {
 
   dimension: prospect_email_domain {
     type: string
+    group_label: "Prospect Email Details"
     sql: SPLIT_PART(${TABLE}."PROSPECT_EMAIL", '@', 2) ;;
   }
 

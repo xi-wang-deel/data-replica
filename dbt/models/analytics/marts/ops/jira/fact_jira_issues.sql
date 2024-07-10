@@ -107,6 +107,21 @@ zd_escalated_domain as (
     qualify row_number() over (partition by jira_links.jira_issue_id order by jira_links.jira_link_created_at asc) = 1
 ),
 
+int_contracts as (
+    select
+        contract_oid,
+        client_legal_entity_id
+    from {{ ref('int_contracts') }}
+),
+
+dim_gp_entities as (
+    select
+        payroll_legal_entity_id,
+        legal_entity_name,
+        has_embedded_payroll_enabled
+    from {{ ref('dim_gp_entities') }}
+),
+
 final as (
     select
 
@@ -181,7 +196,6 @@ final as (
         issues.oshd_issue_sub_category,
         issues.oshd_level,
         issues.oshd_subcategory,
-        issues.oshd_subcategory_2,
         issues.oshd_gap_type,
         issues.oshd_is_bug,
         issues.first_status_update,
@@ -258,10 +272,11 @@ final as (
         issues.gtm_compliance_related_details,
         issues.gtm_release_impact_scale,
         issues.number_of_questions_processed,
+        issues.number_of_questions_in_questionnaire,
         issues.all_countries,
         issues.payroll_product_area,
         issues.global_payroll_area,
-        issues.main_category_global_payroll,
+        issues.global_payroll_urgency,
         issues.ea_redlines,
         issues.redlining_type,
         issues.admin_contract_link,
@@ -309,6 +324,8 @@ final as (
         issues.cxaa_root_cause_comment,
         issues.cxaa_system,
         issues.cxaa_system_subcategory,
+        issues.cx_exnablement_pod_role,
+        issues.cx_request_type_training,
         issues.pf_client,
         issues.pf_client_admin_link,
         issues.pf_client_tier,
@@ -330,6 +347,7 @@ final as (
         issues.pf_product_subcategory_per_pm,
         issues.pf_exception_triggered,
         issues.pf_impact_calculation,
+        issues.pf_cumulative_arr,
         issues.pci_interview_type,
         issues.pci_product_vertical,
         issues.pci_product_team_list,
@@ -414,6 +432,11 @@ final as (
         issues.psd_payroll_root_cause,
         issues.psd_initial_ticket_quality,
         issues.psd_quality_label_reason,
+        issues.embedded_payroll_bugs_id_link,
+        issues.embedded_payroll_bugs_cycle_date,
+        issues.embedded_payroll_tax_form,
+        issues.embedded_payroll_area,
+        issues.closed_disposition,
         issues.is_this_for_eor_or_gp,
         issues.fincrime_type_of_review_requested,
         issues.fincrime_type_of_fraud_incident,
@@ -446,6 +469,8 @@ final as (
         issues.gsc_contract_id,
         issues.gsc_peo_request_type,
         issues.gsc_peo_case_chosen,
+        issues.gsc_quality_analyst,
+        issues.gsc_team,
         issues.gsc_peo_preferred_go_live_date,
         issues.goisd_additional_score_1,
         issues.goisd_additional_score_2,
@@ -472,11 +497,25 @@ final as (
         issues.ec_what_is_the_source,
         issues.ec_checklist,
         issues.ec_product_line_affected,
+        issues.is_integration_request_new_or_existing,
+        issues.integration_request_product,
+        issues.integration_request_deel_hr,
+        issues.integration_request_eor,
+        issues.integration_request_gp,
+        issues.integration_request_ic,
+        issues.integration_request_peo,
+        issues.integration_request_shield,
         issues.data_action_taken,
         issues.data_stakeholder_team,
         issues.manual_long_process_category,
         issues.is_question_raised_in_accordance_to_gtm_fast_lane_criteria,
         issues.is_answer_to_the_request_available_in_open_deel,
+        issues.customfield_15068_status,
+        issues.customfield_15069_poc,
+        issues.customfield_15070_metric,
+        issues.customfield_15072_mitigating_actions,
+        issues.customfield_15073_metric_name,
+        issues.customfield_15074_dashboard_link,
         assig_org.department as assignee_department,
         assig_org.manager_deel_work_email as assignee_direct_manager_email,
         assig_org.manager_name as assignee_direct_manager_name,
@@ -487,6 +526,7 @@ final as (
         account_owner_org.manager_deel_work_email as account_owner_direct_manager_email,
         account_owner_org.manager_name as account_owner_direct_manager_name,
         agg_epics_childs.assignees,
+        gpe.legal_entity_name,
         case
             when
                 issues.project_key in ('OSHD', 'COHD')
@@ -592,6 +632,8 @@ final as (
         issues.timespent_on_ticket,
         issues.issue_urgency,
         issues.all_countries_multiselect,
+        issues.all_states_multiselect_1,
+        issues.all_states_multiselect_2,
         issues.embedded_payroll_root_cause,
         issues.number_of_impacted_users,
 
@@ -621,6 +663,8 @@ final as (
         issues.is_platform_generated,
         issues.oshd_zendesk_root_cause,
         issues.cohd_region,
+        issues.is_legal_local_franchise_registration_required,
+        issues.is_legal_payroll_registration_required,
         issues.opsf_has_deel_credits_applied,
         issues.is_msa_negotiated_in_ms_word_required,
         issues.gtm_release_require_comms_to_be_sent,
@@ -629,6 +673,7 @@ final as (
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,
+        gpe.has_embedded_payroll_enabled,
 
         -- Dates
         issues.gsc_peo_prospect_confirmation_date,
@@ -706,6 +751,10 @@ final as (
             on issues.issue_id = epics_child_esca.epic_issue_id
         left join aggregated_child_epics_info as agg_epics_childs
             on agg_epics_childs.epic_key = coalesce(issues.epic_key, issues.issue_key)
+        left join int_contracts as ic
+            on issues.contract_oid = ic.contract_oid
+        left join dim_gp_entities as gpe
+            on ic.client_legal_entity_id = gpe.payroll_legal_entity_id
 )
 
 select *

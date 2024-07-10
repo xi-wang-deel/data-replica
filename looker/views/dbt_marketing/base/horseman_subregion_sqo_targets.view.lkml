@@ -58,19 +58,85 @@ view: horseman_subregion_sqo_targets {
     description: "Calendar month of target"
   }
 
-  dimension: is_current_month {
-    hidden: yes
-    type: yesno
-    sql: ${target_month} = to_char(date_trunc(month, current_date), 'YYYY-MM') ;;
+  parameter: target_metric_selection {
+    type: string
+    allowed_value: {
+      label: "New Business QM vs SQO Target"
+      value: "sqo"
+    }
+    allowed_value: {
+      label: "New Business eMRR"
+      value: "mrr"
+    }
   }
 
-  dimension: current_month_multiplier {
-    hidden: yes
+  dimension: has_product {
+    # hidden: yes
+    type: yesno
+    sql: {% if product._is_selected or product._is_filtered %}
+          true
+        {% else %}
+          false
+        {% endif %} ;;
+  }
+
+
+  measure: sqo_metric {
+    group_label: "SQO"
     type: number
-    sql: case when ${is_current_month}
-        then (extract(day from current_date) - 1)
-          / (extract(day from current_date) + datediff(days, current_date, date_trunc(month, dateadd('month', 1, current_date))) - 1)
-          else 1 end;;
+    sql: case when ${has_product} then ${salesforce_opportunity_line_items.num_qm}
+      else ${salesforce_opportunities.num_qualified_meeting_opportunities} end ;;
+  }
+
+  measure: mrr_metric {
+    group_label: "MRR"
+    type: number
+    sql: case when ${has_product} then ${salesforce_opportunity_line_items.expected_mrr}
+      else ${salesforce_opportunities.expected_mrr} end ;;
+  }
+
+  measure: target_metric {
+    group_label: "Dynamic"
+    type: number
+    sql:
+      case
+        when {% parameter target_metric_selection %} = 'sqo' then ${sqo_target}
+        when {% parameter target_metric_selection %} = 'mrr' then ${mrr_target}
+      end ;;
+    value_format_name: decimal_0
+  }
+
+  measure: actual_metric {
+    group_label: "Dynamic"
+    type: number
+    sql:
+      case
+        when {% parameter target_metric_selection %} = 'sqo' then ${sqo_metric}
+        when {% parameter target_metric_selection %} = 'mrr' then ${mrr_metric}
+      end ;;
+    value_format_name: decimal_0
+  }
+
+  measure: actual_metric_eom_adjusted {
+    group_label: "Dynamic"
+    type: number
+    sql:
+      case
+        when {% parameter target_metric_selection %} = 'sqo' then ${sqo_metric} / ${current_month_multiplier}
+        when {% parameter target_metric_selection %} = 'mrr' then ${mrr_metric} / ${current_month_multiplier}
+      end ;;
+    value_format_name: decimal_0
+  }
+
+  measure: expected_target_current_date_adjusted {
+    group_label: "Dynamic"
+    type: number
+    sql:
+      case
+        when {% parameter target_metric_selection %} = 'sqo' then ${sqo_target_current_month_adjusted}
+        when {% parameter target_metric_selection %} = 'mrr' then ${mrr_target_current_month_adjusted}
+      end ;;
+    value_format_name: decimal_0
   }
 
   dimension: region {
@@ -94,10 +160,10 @@ view: horseman_subregion_sqo_targets {
     description: "Subregion of target - that are defined by RevOps team - UKI, BENELUX, DACH, LATAM NON-BRAZIL etc."
   }
 
-  dimension: horseman {
+  dimension: qualifying_source_category {
     group_label: "Sales Targets"
     type: string
-    sql: ${TABLE}.horseman ;;
+    sql: ${TABLE}.qualifying_source_category ;;
     description: "Horseman of target - Inbound Marketing Direct, Inbound Marketing Influenced, Inbound Product, Inbound Partner, Inbound Partner Influenced, Outbound SDR, Outbound AE"
   }
 
@@ -122,16 +188,18 @@ view: horseman_subregion_sqo_targets {
   }
 
   measure: sqo_target {
-    group_label: "Sales Targets"
+    group_label: "SQO"
     label: "SQO Target"
     type: sum
-    sql: ${TABLE}.sqo_target ;;
+    sql: case when ${has_product} and ${product} != 'GENERAL' then ${TABLE}.sqo_target
+       when not ${has_product} and ${product} = 'GENERAL' then ${TABLE}.sqo_target
+      end ;;
     value_format_name: decimal_0
     description: "Sales Qualified Opportunity(SQO) target value"
   }
 
-  measure: sqo_target_current_month_adjusted{
-    group_label: "Sales Targets"
+  measure: sqo_target_current_month_adjusted {
+    group_label: "SQO"
     label: "SQO Target (Current Month Adjusted)"
     type: number
     sql: ${sqo_target} * ${current_month_multiplier} ;;
@@ -139,17 +207,29 @@ view: horseman_subregion_sqo_targets {
     value_format_name: decimal_0
   }
 
+  measure: current_month_multiplier {
+    type: min
+    sql: ${TABLE}.current_month_multiplier ;;
+  }
+
+  measure: days_in_month {
+    type: min
+    sql: ${TABLE}.days_in_month ;;
+  }
+
   measure: mrr_target {
-    group_label: "Sales Targets"
+    group_label: "MRR"
     label: "$ MRR Target"
     type: sum
-    sql: ${TABLE}.mrr_target  ;;
+    sql: case when ${has_product} and ${product} != 'GENERAL' then ${TABLE}.mrr_target
+    when not ${has_product} and ${product} = 'GENERAL' then ${TABLE}.mrr_target
+    end ;;
     value_format_name: usd_0
     description: "$ MRR target value"
   }
 
   measure: mrr_target_current_month_adjusted {
-    group_label: "Sales Targets"
+    group_label: "MRR"
     label: "$ MRR Target (Current Month Adjusted)"
     type: number
     sql: ${mrr_target} * ${current_month_multiplier}  ;;
@@ -157,14 +237,21 @@ view: horseman_subregion_sqo_targets {
     description: "$ MRR target value - for current month, it is realized for number of day of month passed"
   }
 
+  measure: actual_vs_target {
+    group_label: "Dynamic"
+    label: "% Actual vs Target"
+    type: number
+    sql: ${actual_metric} / nullif(${expected_target_current_date_adjusted}, 0) ;;
+    value_format_name: percent_0
+  }
+
   measure: num_sqo_vs_target {
     label: "SQO vs Target %"
     group_label: "Sales Targets"
     type: number
-    sql: 1.0 * ${salesforce_opportunities.num_qualified_meeting_opportunities} / nullif(${sqo_target}, 0) ;;
+    sql: 1.0 * ${sqo_metric} / nullif(${sqo_target}, 0) ;;
     value_format_name: percent_1
   }
 
-#}
 
 }

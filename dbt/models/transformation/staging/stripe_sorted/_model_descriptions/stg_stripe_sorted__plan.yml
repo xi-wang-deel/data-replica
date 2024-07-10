@@ -14,6 +14,8 @@ models:
       - name: plan_id
         description: |
           {{ doc("stripe_sorted__plan_plan_id") }}
+        tests:
+          - unique
 
       - name: product_id
         description: |

@@ -41,6 +41,8 @@ with final as (
         skipped_reason,
         credit_reason,
         type,
+        product_category,
+        invoice_category,
         status,
         shield_shielded_status,
         currency,
@@ -114,6 +116,7 @@ with final as (
         is_early_paid,
         is_paid_to_contractor,
         is_written_off,
+        is_contract_shielded,
         terminate_contract_after_payment,
         is_payable_off_platform,
         is_one_off_invoice,
@@ -137,6 +140,7 @@ with final as (
 
         -- Timestamps
         due_date,
+        child_due_date,
         issued_at,
         paid_at,
         money_received_at,

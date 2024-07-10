@@ -518,6 +518,10 @@ Flag indicating if the contract is its organization's first EOR contract created
 Flag indicating if the contract is its organization's first EOR contract that completed onboarding
 {% enddocs %}
 
+{% docs dim_eor_contracts__is_new_eor_organization %}
+Flag indicating if the contract was created after any other contract was onboarded for the same client.
+{% enddocs %}
+
 {% docs dim_eor_contracts__is_probable_fake_quote %}
 Flag indicating if EOR contract is most likely a fake quote. Not expected to be 100% accurate.
 {% enddocs %}
@@ -612,4 +616,12 @@ Total non-recurring (one-off) allowance ever received in contract currency.
 
 {% docs dim_eor_contracts__was_job_title_or_scope_edited_by_deel_employee %}
 Boolean indicating if job title/description was edited by an internal Deel employee to validate quote.
+{% enddocs %}
+
+{% docs dim_eor_contracts__invitation_sent_at %}
+Timestamp when email invitation was sent to employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_from_draft_quote %}
+Flag indicating whether the contract was created from a pre-existing draft quote
 {% enddocs %}

@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_mobility',
-    unique_key = '',
+    unique_key = 'case_id',
     tags = ['hourly']
   )
 }}
@@ -20,6 +20,9 @@ with final as (
         organization_id,
         updated_by as updated_by_id,
         new_case_id,
+        draft_contract_oid,
+        created_by as created_by_id,
+        visa_type_id,
 
         -- Strings
         country,

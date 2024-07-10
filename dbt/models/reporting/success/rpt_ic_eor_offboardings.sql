@@ -84,13 +84,13 @@ eor_offboardings as ( -- grab all EOR contracts with an expected end_date for an
         eor_term.created_at::date as termination_created_date,
         eor_term.end_date,
         eor_term.desired_end_date,
-        coalesce(eor_term.end_date, fact_eor.end_date) as eor_anticipated_or_realized_end_date,
+        fact_eor.contract_anticipated_or_realized_end_date as eor_anticipated_or_realized_end_date,
         fact_c.expected_end_date as completion_date,
         eor_term.request_step__reason as request_step_reason,
         fact_eor.employment_country,
         fact_eor.management_fee_usd,
         fact_eor.eor_management_commission
-    from {{ ref('fact_eor_contracts') }} as fact_eor
+    from {{ ref('dim_eor_contracts') }} as fact_eor
         left join {{ ref('int_contracts') }} as fact_c
             on fact_eor.contract_id = fact_c.contract_id
         left join {{ ref('eor_termination_flows') }} as eor_term

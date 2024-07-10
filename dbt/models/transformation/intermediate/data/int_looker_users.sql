@@ -1,4 +1,4 @@
--- int_looker_users.sql
+-- int_looker_users
 
 {{
   config(

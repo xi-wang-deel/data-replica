@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: rpt_mischarged_fees_percentage_pricing
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C07965X7W2W
+
+      Description: Shows the normally expected revenue that should be paid to deel vs the revenue actually paid for previous month relative
+      to the month of run for teams that has percentage pricing. 
+      This model is run only 1 time per month on 20th and the results are for from the previous month.
+
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("rpt_mischarged_fees_percentage_pricing__legal_entity_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_mischarged_fees_percentage_pricing__organization_id") }}
+
+      - name: total_revenue_in_usd_previous_month
+        description: |
+          {{ doc("rpt_mischarged_fees_percentage_pricing__total_revenue_in_usd_previous_month") }}
+
+      - name: total_expected_revenue_in_usd_previous_month
+        description: |
+          {{ doc("rpt_mischarged_fees_percentage_pricing__total_expected_revenue_in_usd_previous_month") }}
+
+      - name: revenue_difference_previous_month
+        description: |
+          {{ doc("rpt_mischarged_fees_percentage_pricing__revenue_difference_previous_month") }}
+

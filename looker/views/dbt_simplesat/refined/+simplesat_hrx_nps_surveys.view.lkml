@@ -133,8 +133,9 @@ view: +simplesat_hrx_nps_surveys {
           when contains(${survey_name}, '6 months') = true then '3 - 6 Months'
           when contains(lower(${survey_name}), '12 months') = true then '4 - 12 Months'
           when contains(${survey_name}, 'Offboarding') = true then '5 - Offboarding'
+          when contains(${survey_name}, 'Quarterly') = true then 'Quarterly'
           else 'Other' end ;;
-    description: " Custom Survey Name by Step Order. Possible values: Onboarding, First Pay , 6 Months, 12 Months, Offboarding or Not Assigned"
+    description: " Custom Survey Name by Step Order. Possible values: Onboarding, First Pay , 6 Months, 12 Months, Offboarding, Quarterly or Not Assigned"
   }
 
   dimension: issue_key {

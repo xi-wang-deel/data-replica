@@ -10,6 +10,7 @@
   dbt_models_tags: quicksync
   description: "Extract and load from deel databases quicksync tables"
   sla_miss_callback: True
+  connector_id: equip_severely
 
 - name: front
   owner: Javier Gamboa
@@ -127,3 +128,16 @@
   description: "DAG to fully refresh dbt models tagged with weekly_full_refresh twice a week. Runs on SUN and WED."
   custom_dbt_command: "dbt --use-experimental-parser build --full-refresh -s tag:weekly_full_refresh"
   start_date: "2024-06-18"
+
+- name: legalpad_models
+  owner: Elijah Evans
+  schedule_interval: "0 */4 * * *"
+  dbt_models_tags: legalpad
+  description: "DAG for legalpad models"
+
+- name: project_evaluator
+  owner: Trevor Pahigian
+  schedule_interval: "0 8 * * 1"
+  description: "DAG to run the dbt_project evaluator package, as well as downstream tables with the dbt_project_evaluator tag. This DAG is scheudled to execute Weekly @ 8am UTC on Monday."
+  dbt_models_tags: dbt_project_evaluator
+  custom_dbt_command: "dbt --use-experimental-parser build -s package:dbt_project_evaluator tag:dbt_project_evaluator"

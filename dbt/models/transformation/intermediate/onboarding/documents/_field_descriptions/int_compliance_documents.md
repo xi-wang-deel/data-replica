@@ -33,8 +33,24 @@ Group type of the contract related to the employee
 Timestamp of when the file was uploaded/delivered by the employee
 {% enddocs %}
 
+{% docs int_compliance_documents__file_updated_at %}
+Timestamp of when the file was updated by the employee
+{% enddocs %}
+
+{% docs int_compliance_documents__file_approved_at %}
+Timestamp of when the file was approved
+{% enddocs %}
+
+{% docs int_compliance_documents__file_first_rejected_at %}
+Timestamp of when the file was first rejected
+{% enddocs %}
+
 {% docs int_compliance_documents__title %}
 Name of the document being uploaded/delivered by the employee
+{% enddocs %}
+
+{% docs int_compliance_documents__description %}
+Description of the document being uploaded/delivered by the employee
 {% enddocs %}
 
 {% docs int_compliance_documents__is_optional %}

@@ -14,7 +14,7 @@ with cash_base as (
         sum(bal.usd_balance) as total_cash,
         sum(
             case
-                when bal.currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'IDR', 'TWD', 'KRW', 'RWF', 'UYU', 'BOB', 'ARS') then bal.usd_balance
+                when bal.currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'TWD', 'KRW', 'RWF', 'UYU', 'BOB', 'ARS') then bal.usd_balance
             end
         ) as exotic_currency_accounts,
 
@@ -52,6 +52,13 @@ liability_base as (
 ),
 
 -- ic debt
+max_ic_balance_dates as (
+    select distinct
+        profile_id,
+        max(balance_date) over (partition by profile_id) as max_date
+    from {{ ref('contractor_balances_daily') }}
+),
+
 ic_outstanding as (
     select
         b.balance_date,
@@ -59,7 +66,13 @@ ic_outstanding as (
     from {{ ref('contractor_balances_daily') }} as b
         left join {{ ref('dim_date') }} as d
             on b.balance_date = d.date
-    where d.is_month_last_day_or_now = true
+        left join max_ic_balance_dates as md
+            on
+                b.balance_date = md.max_date
+                and b.profile_id = md.profile_id
+    where
+        d.is_month_last_day_or_now = true
+        or md.max_date is not null
 ),
 
 ic_outstanding_aggregated as (
@@ -140,6 +153,15 @@ gp_expected_payouts as (
     group by 1
 ),
 
+pending_payments as (
+    select
+        date_trunc(month, date) as month,
+        sum(case when overdue_days_cnt <= 30 then round(amount_usd, 2) end) as pending_invoice_payments_usd -- 30 days or less overdue
+    from {{ ref('fact_credit_control') }}
+    where is_month_last_day_or_now = 1
+    group by 1
+),
+
 final as (
     select
 
@@ -151,6 +173,7 @@ final as (
         cb.short_medium_term_investments,
         cb.local_bank_accounts,
         cb.psp_accounts,
+        pp.pending_invoice_payments_usd,
 
         -- liabilities
         coalesce(eor.expected_eor_payouts_usd, 0) as expected_eor_payouts_usd,
@@ -177,6 +200,8 @@ final as (
             on b.month = eor.month
         left join gp_expected_payouts as gp
             on b.month = gp.month
+        left join pending_payments as pp
+            on b.month = pp.month
 )
 
 select *

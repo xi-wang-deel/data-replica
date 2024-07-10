@@ -11,7 +11,7 @@ view: +front_deel__conversations {
 
 ## Updated date: 2024-02-20
 
-## Description: What is the purpose of this view?
+## Description: Extends base conversations view.
 
 ##################
 #---PARAMETERS---#
@@ -71,13 +71,20 @@ view: +front_deel__conversations {
 #################
 
 #{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [conversation_details*]
+    description: "Aggregates number of conversations."
+  }
+
   measure: unique_conversation_count {
     type: count_distinct
     sql: ${conversation_id} ;;
     drill_fields: [conversation_details*]
+    description: "Number of unique conversations based on distinct conversation IDs."
   }
-
-#}
 
 #########################################
 #---DUMMY MEASURES - FOR DRILL DOWN SETS---#

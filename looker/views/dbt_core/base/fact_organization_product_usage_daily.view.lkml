@@ -31,7 +31,7 @@ view: fact_organization_product_usage_daily {
     description: "This is a unique md5 hash on date, organization_id, feature_name, and metric_name."
   }
 
-  dimension_group: date {
+  dimension_group: reporting {
     type: time
     timeframes: [
       date,
@@ -41,7 +41,7 @@ view: fact_organization_product_usage_daily {
       day_of_week_index,
       day_of_month
     ]
-    sql: ${TABLE}.date ;;
+    sql: ${TABLE}.reporting_date ;;
     description: "Date field formatted as a timestamp"
   }
 

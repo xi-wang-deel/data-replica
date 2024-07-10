@@ -17,7 +17,7 @@ models:
             - region
             - subregion
             - segment
-            - horseman
+            - qualifying_source_category
             - product
 
     columns:
@@ -33,7 +33,7 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__subregion") }}
 
-      - name: horseman
+      - name: qualifying_source_category
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__horseman") }}
 

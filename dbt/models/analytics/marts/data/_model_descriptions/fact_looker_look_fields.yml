@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: fact_looker_look_fields
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      Model Description: This table stores which Looker fields are used to each look.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__looker_history_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: look_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__look_id") }}
+
+      - name: query_id
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_id") }}
+
+      - name: model_name
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_model") }}
+
+      - name: explore_name
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_explore") }}
+
+      - name: look_title
+        description: |
+          {{ doc("stg_looker_deel__looks__look_title") }}
+
+      - name: field_full_name
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__query_fields") }}
+
+      - name: field_usage_category
+        description: |
+          {{ doc("fact_looker_dashboard_element_fields__field_usage_category") }}
+

@@ -1,4 +1,4 @@
--- stg_deel_public__i9_sections_1.sql
+-- stg_deel_public__i9_sections_1
 
 {{ config(
     materialized = 'view',

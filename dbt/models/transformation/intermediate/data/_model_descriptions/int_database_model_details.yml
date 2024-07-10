@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_database_model_details
+    description: |
+      Data Owner: Data Platform Team
+      
+      TBD
+
+    columns:
+      - name: unique_key
+        tests:
+          - not_null
+          - unique

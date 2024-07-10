@@ -47,7 +47,7 @@ eor_invoices as (
         profile.profile_id as profile_id,
         min(int_transactions.created_at) as first_invoice_paid_at
     from {{ ref('int_contracts') }} as int_contracts
-        inner join {{ ref('base_eor_contracts') }} as eor_contracts
+        inner join {{ ref('int_eor_contracts') }} as eor_contracts
             on int_contracts.contract_id = eor_contracts.eor_contract_id
         inner join profile
             on eor_contracts.employee_profile_id = profile.profile_id

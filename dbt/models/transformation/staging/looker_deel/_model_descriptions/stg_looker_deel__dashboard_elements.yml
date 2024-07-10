@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: stg_looker_deel__dashboard_elements
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores all Looker dashboards elements coming from fivetran Looker Connector.
+    columns:
+      - name: dashboard_element_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__dashboard_element_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__dashboard_id") }}
+
+      - name: look_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__look_id") }}
+
+      - name: result_maker_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__result_maker_id") }}
+
+      - name: result_maker_merge_result_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__result_maker_merge_result_id") }}
+
+      - name: result_maker_query_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__result_maker_query_id") }}
+
+      - name: can_create
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__can_create") }}
+
+      - name: can_explore
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__can_explore") }}
+
+      - name: can_index
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__can_index") }}
+
+      - name: can_run
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__can_run") }}
+
+      - name: can_see_aggregate_table_lookml
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__can_see_aggregate_table_lookml") }}
+
+      - name: can_show_errors
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__can_show_errors") }}
+
+      - name: can_update
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__can_update") }}
+
+      - name: element_alert_count
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_alert_count") }}
+
+      - name: element_body_text
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_body_text") }}
+
+      - name: element_note_display_location
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_note_display_location") }}
+
+      - name: element_note_state
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_note_state") }}
+
+      - name: element_note_text
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_note_text") }}
+
+      - name: element_subtitle_text
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_subtitle_text") }}
+
+      - name: element_title
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_title") }}
+
+      - name: element_type
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_type") }}
+
+      - name: is_result_maker_total
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__is_result_maker_total") }}
+
+      - name: is_tittle_hidden
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__is_tittle_hidden") }}
+
+      - name: refresh_interval
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__refresh_interval") }}
+
+      - name: refresh_interval_to_i
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__refresh_interval_to_i") }}
+
+      - name: result_maker_dynamic_fields
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__result_maker_dynamic_fields") }}
+
+      - name: result_maker_sorts
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__result_maker_sorts") }}
+
+      - name: rich_content_json
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__rich_content_json") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements___fivetran_synced") }}
+

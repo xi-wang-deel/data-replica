@@ -32,8 +32,8 @@ view: +deel_mobility_cases {
 
   dimension: is_standalone {
     type: yesno
-    sql: ${contract_oid} is null;;
-    description: "Boolean for if the case has a contract id attached to it"
+    sql: ${case_type_name} in ('SPONSORED_VISA_APPLICATION', 'PRE_HIRE_SPONSORHIPS_VISA_APPLICATION');;
+    description: "Boolean for if the case is standalone or not"
   }
 
   dimension: completed_or_cancelled {

@@ -32,6 +32,13 @@ Our Slack Notification System is created through a python script. This script re
 ![Screenshot 2024-02-21 at 17 40 31](https://github.com/letsdeel/data/assets/151854478/2ef3ddb1-96a5-49d8-a812-b491e97ccf86)
 </details>
 
+### Formatting Tips
+
+Below you can find some tips for how to format messaging in Slack UI:
+* If you want to mention an `@here`, you can utilize `<!here>`
+* If you want to mention a Slack Group, you can utilize `<!subteam^ID>`, with ID being the User Group ID
+* If you want to hyperlink a file, you can utilize `<https://www.example-link.com|Text for Link>`
+
 ### Alert Types
 
 Using the arguments, we dynamically trigger different types of alerts to send to Slack. Currently consists of 3 alert types, with some variety of functionality. 

@@ -245,6 +245,11 @@ Boolean to check if parent invoice amount = sum of child invoice amount. True if
 Boolean to check if invoice has more than 1 reconciliation
 {% enddocs %}
 
+{% docs fintech_margin_payin__unique_invoice_filter %}
+Keep only one invoice_id in the pay-in model.
+This is used to keep GMV and revenue consistent in reports. 
+{% enddocs %}
+
 {% docs fintech_margin_payin__issued_at %}
 Invoice issue date, as per platform (given that we are listing parent_invoices, this date should be the date the payment is initiated by the client)
 {% enddocs %}

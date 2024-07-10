@@ -1,4 +1,4 @@
--- stg_deel_time_tracking__schedules.sql
+-- stg_deel_time_tracking__schedules
 
 {{ config(
     materialized = 'view',

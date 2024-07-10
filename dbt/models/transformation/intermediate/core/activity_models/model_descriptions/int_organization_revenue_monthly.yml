@@ -17,9 +17,9 @@ models:
           - unique
           - not_null
 
-      - name: date
+      - name: reporting_month
         description: |
-          {{ doc("int_organization_revenue_monthly__date") }}
+          {{ doc("int_organization_revenue_monthly__reporting_month") }}
 
       - name: organization_id
         description: |
@@ -33,22 +33,26 @@ models:
         description: |
           {{ doc("business_unit_revenue_mapping__primary_product_code") }}
 
-      - name: contracts_revenue_contributing
+      - name: contracts_generating_revenue
         description: |
-          {{ doc("int_organization_revenue_monthly__contracts_revenue_contributing") }}
+          {{ doc("int_organization_revenue_monthly__contracts_generating_revenue") }}
 
       - name: saas_revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
 
+      - name: service_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__revenue_usd") }}
 
-      - name: mrr_usd
-        description: |
-          {{ doc("int_contract_revenue_daily__mrr_usd") }}
-
       - name: arr_usd
         description: |
           {{ doc("int_contract_revenue_daily__arr_usd") }}
+
+      - name: is_organization_generating_saas_service_revenue_monthly
+        description: |
+          {{ doc("int_organization_revenue_monthly__is_organization_generating_saas_service_revenue_monthly") }}      

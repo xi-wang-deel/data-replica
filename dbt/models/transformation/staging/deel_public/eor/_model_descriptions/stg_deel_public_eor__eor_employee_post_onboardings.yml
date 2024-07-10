@@ -17,6 +17,7 @@ models:
           {{ doc("deel_public_eor_employee_post_onboardings__post_onboarding_id") }}
         tests:
           - unique
+          - not_null
 
       - name: eor_contract_id
         description: |

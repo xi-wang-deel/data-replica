@@ -14,6 +14,10 @@ models:
         description: |
           {{ doc("looker_query_history__looker_dashboard_id") }}
 
+      - name: looker_dashboard_url
+        description: |
+          {{ doc("looker_query_history__looker_dashboard_url") }}
+
       - name: looker_history_id
         description: |
           {{ doc("looker_query_history__looker_history_id") }}

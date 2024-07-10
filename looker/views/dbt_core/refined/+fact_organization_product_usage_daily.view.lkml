@@ -62,7 +62,7 @@ view: +fact_organization_product_usage_daily {
 
   set: detail {
     fields: [
-      date_date,
+      reporting_date,
       organization_id,
       feature_name,
       feature_category,
@@ -90,9 +90,9 @@ view: +fact_organization_product_usage_daily {
         --    week: use records from 1st day of the week (Monday)
         --    month: use records from last day of the month or previous day if month hasn't ended yet
         case
-          when {% parameter timeframe_picker %} = 'Day' then ${date_date}
-          when {% parameter timeframe_picker %} = 'Week' and ${date_day_of_week_index} + 1 = 1 then ${date_week}
-          when {% parameter timeframe_picker %} = 'Month' and (last_day(${date_date}::date) = ${date_date}::date or ${date_date}::date = current_date() - 2) then ${date_month}
+          when {% parameter timeframe_picker %} = 'Day' then ${reporting_date}
+          when {% parameter timeframe_picker %} = 'Week' and ${reporting_day_of_week_index} + 1 = 1 then ${reporting_week}
+          when {% parameter timeframe_picker %} = 'Month' and (last_day(${reporting_date}::date) = ${reporting_date}::date or ${reporting_date}::date = current_date() - 2) then ${reporting_month}
         end ;;
     description: "Date of a product item adoption. Use Product Item to track parameter to select a product item to track:
                     - Day - you will see data on a daily basis

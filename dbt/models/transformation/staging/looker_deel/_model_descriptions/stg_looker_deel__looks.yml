@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: stg_looker_deel__looks
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores all Looker Looks coming from fivetran Looker Connector.
+    columns:
+      - name: look_id
+        description: |
+          {{ doc("stg_looker_deel__looks__look_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: content_metadata_id
+        description: |
+          {{ doc("stg_looker_deel__looks__content_metadata_id") }}
+
+      - name: query_id
+        description: |
+          {{ doc("stg_looker_deel__looks__query_id") }}
+
+      - name: folder_id
+        description: |
+          {{ doc("stg_looker_deel__looks__folder_id") }}
+
+      - name: look_creator_id
+        description: |
+          {{ doc("stg_looker_deel__looks__look_creator_id") }}
+
+      - name: model_id
+        description: |
+          {{ doc("stg_looker_deel__looks__model_id") }}
+
+      - name: can_copy
+        description: |
+          {{ doc("stg_looker_deel__looks__can_copy") }}
+
+      - name: can_create
+        description: |
+          {{ doc("stg_looker_deel__looks__can_create") }}
+
+      - name: can_destroy
+        description: |
+          {{ doc("stg_looker_deel__looks__can_destroy") }}
+
+      - name: can_download
+        description: |
+          {{ doc("stg_looker_deel__looks__can_download") }}
+
+      - name: can_index
+        description: |
+          {{ doc("stg_looker_deel__looks__can_index") }}
+
+      - name: can_move
+        description: |
+          {{ doc("stg_looker_deel__looks__can_move") }}
+
+      - name: can_render
+        description: |
+          {{ doc("stg_looker_deel__looks__can_render") }}
+
+      - name: can_run
+        description: |
+          {{ doc("stg_looker_deel__looks__can_run") }}
+
+      - name: can_schedule
+        description: |
+          {{ doc("stg_looker_deel__looks__can_schedule") }}
+
+      - name: can_show
+        description: |
+          {{ doc("stg_looker_deel__looks__can_show") }}
+
+      - name: can_update
+        description: |
+          {{ doc("stg_looker_deel__looks__can_update") }}
+
+      - name: favorite_count
+        description: |
+          {{ doc("stg_looker_deel__looks__favorite_count") }}
+
+      - name: is_public
+        description: |
+          {{ doc("stg_looker_deel__looks__is_public") }}
+
+      - name: look_description
+        description: |
+          {{ doc("stg_looker_deel__looks__look_description") }}
+
+      - name: look_title
+        description: |
+          {{ doc("stg_looker_deel__looks__look_title") }}
+
+      - name: model_label
+        description: |
+          {{ doc("stg_looker_deel__looks__model_label") }}
+
+      - name: view_count
+        description: |
+          {{ doc("stg_looker_deel__looks__view_count") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_looker_deel__looks__created_at") }}
+
+      - name: last_accessed_at
+        description: |
+          {{ doc("stg_looker_deel__looks__last_accessed_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_looker_deel__looks___fivetran_synced") }}
+
+

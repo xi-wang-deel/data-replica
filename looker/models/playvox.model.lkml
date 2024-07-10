@@ -9,8 +9,6 @@ include: "../views/dbt_zendesk/base/satisfaction_rating.view.lkml"
 include: "../views/dbt_zendesk/refined/+satisfaction_rating.view.lkml"
 include: "../views/dbt_zendesk/base/tickets.view.lkml"
 include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
-include: "../views/dbt_zendesk/base/tickets_field_history.view.lkml"
-include: "../views/dbt_zendesk/refined/+tickets_field_history.view.lkml"
 include: "../views/dbt_zendesk/base/tickets_history_fact.view.lkml"
 include: "../views/dbt_zendesk/refined/+tickets_history_fact.view.lkml"
 include: "../views/dbt_zendesk/base/users.view.lkml"
@@ -89,14 +87,6 @@ explore: playvox_evaluations {
    relationship: one_to_one
    sql_on: ${tickets_history_fact.ticket_id} = ${tickets.id} ;;
    fields: [tickets_history_fact.first_solved_date, tickets_history_fact.first_solved_or_closed_date, tickets_history_fact.solved_date, tickets_history_fact.solved_month]
- }
-
- join: tickets_field_history {
-   view_label: "Zendesk Tickets Field History"
-   type: left_outer
-   sql_on: ${tickets.id} = ${tickets_field_history.ticket_id} ;;
-   relationship: one_to_many
-  fields: [tickets_field_history.assigned_agent_pod, tickets_field_history.count, tickets_field_history.cx_volume_status, tickets_field_history.cx_volume_updated_week]
  }
 
   join: voice_calls_metrics {

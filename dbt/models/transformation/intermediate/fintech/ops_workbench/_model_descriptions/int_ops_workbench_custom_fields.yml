@@ -12,6 +12,11 @@ models:
       This model is for storing data about the custom field configurations and custom field values created by users related to ops workbench tasks.
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: custom_value_id
         description: |
           {{ doc("stg_deel_ops_workbench__custom_field_values__custom_value_id") }}

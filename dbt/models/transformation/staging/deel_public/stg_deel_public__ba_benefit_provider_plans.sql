@@ -24,7 +24,6 @@ with final as (
         client_contribution_value,
         client_min_contribution,
         client_max_contribution,
-        price_period,
         employee_contribution_type,
         client_contribution_type,
         -- Booleans
@@ -36,7 +35,7 @@ with final as (
         updated_at,
         -- Semi-structured data
         provider_information
-    from {{ source('deel_public', 'ba_benefit_provider_plans') }}
+    from {{ source('deel_benefits', 'benefit_provider_plans') }}
     where _fivetran_deleted = false
 )
 

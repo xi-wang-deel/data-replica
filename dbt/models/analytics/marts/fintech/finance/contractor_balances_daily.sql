@@ -11,32 +11,32 @@
 
 with
 
-base_balances as (
+base_balances as ( -- table of transactions & profile balances from 2022-01-01
     select
         profile_id,
         transaction_currency,
         cumulative_sum_amount_usd,
         cumulative_sum_amount_local_currency,
-        created_at,
-        date_trunc('day', created_at) as created_date,
+        paid_at,
+        date_trunc('day', paid_at) as paid_date,
         is_eod_balance
 
     from {{ ref('contractor_balances') }}
-    where created_at >= '2022-01-01'
+    where paid_at >= '2022-01-01'
 ),
 
-base_profiles_min_max as (
+base_profiles_min_max as ( -- contractor profile balance date range. it will be used to filter the dates the contractor had a balance <> 0
     select
         profile_id,
         transaction_currency,
-        min(created_at) as min_date,
-        max(created_at) as max_date
+        min(paid_at) as min_date,
+        max(paid_at) as max_date
 
     from base_balances
     group by all
 ),
 
-base_profiles as (
+base_profiles as ( -- filter only eod balances for each contractor
     select
         base_profiles.profile_id,
         base_profiles.transaction_currency,
@@ -48,11 +48,11 @@ base_profiles as (
             on
                 base_profiles.profile_id = base_balances.profile_id
                 and base_profiles.transaction_currency = base_balances.transaction_currency
-                and base_profiles.max_date = base_balances.created_at
+                and base_profiles.max_date = base_balances.paid_at
                 and base_balances.is_eod_balance = true
 ),
 
-base_dates_profiles as (
+base_dates_profiles as ( -- join all dates from dim_dates with contractor balances
     select
         dim_date.date,
         base_profiles.profile_id,
@@ -67,7 +67,7 @@ base_dates_profiles as (
     where dim_date.date >= '2022-01-01' and dim_date.date < current_date()
 ),
 
-balances_eod_fix as (
+balances_eod_fix as ( -- filling contractor balances with previous balance for days the contractor had 0 transactions
     select
         dd.date,
         last_day(dd.date) = dd.date as is_last_day_month,
@@ -89,14 +89,14 @@ balances_eod_fix as (
     from base_dates_profiles as dd
         left join base_balances as base
             on
-                dd.date = base.created_date
+                dd.date = base.paid_date
                 and dd.profile_id = base.profile_id
                 and dd.transaction_currency = base.transaction_currency
                 and base.is_eod_balance = true
     qualify balance_eod_usd is not null
 ),
 
-balances_eod_count_positive_days as (
+balances_eod_count_positive_days as ( --calculate the count of days contractor had a positive or negative balance
     select
         profile_id,
         transaction_currency,

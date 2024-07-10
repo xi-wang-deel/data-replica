@@ -25,7 +25,7 @@ contract_addons as ( -- import contract addon object contains date range start a
 final as ( -- use date spine to create table with record per day that a contract addon was active
     select
         {{ dbt_utils.generate_surrogate_key(['d.date' , 'ca.contract_id', 'ca.product_id']) }} as unique_key,
-        d.date,
+        d.date as reporting_date,
         d.is_month_last_day_or_now,
         ca.organization_id,
         ca.profile_id,

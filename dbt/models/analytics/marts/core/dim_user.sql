@@ -52,7 +52,7 @@ eor_contracts_by_user as (
             as count_in_progress_eor_contracts
     from
         {{ ref('stg_deel_public__profile') }} as dp
-        left join {{ ref('fact_eor_contracts') }} as ec
+        left join {{ ref('int_eor_contracts') }} as ec
             on dp.profile_id = ec.employee_profile_id
         left join {{ ref('int_contracts') }} as fc
             on ec.contract_id = fc.contract_id

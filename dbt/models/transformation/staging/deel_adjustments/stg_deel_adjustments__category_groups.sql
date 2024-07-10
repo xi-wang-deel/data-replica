@@ -1,4 +1,4 @@
--- stg_deel_adjustments__category_groups.sql
+-- stg_deel_adjustments__category_groups
 
 {{
   config(

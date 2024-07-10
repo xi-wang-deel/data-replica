@@ -17,9 +17,9 @@ models:
           - unique
           - not_null
 
-      - name: date
+      - name: reporting_date
         description: |
-          {{ doc("int_organization_revenue_daily__date") }}
+          {{ doc("int_organization_revenue_daily__reporting_date") }}
 
       - name: is_month_last_day_or_now
         description: |
@@ -41,14 +41,18 @@ models:
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
 
+      - name: service_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__revenue_usd") }}
 
-      - name: mrr_usd
-        description: |
-          {{ doc("int_contract_revenue_daily__mrr_usd") }}
-
       - name: arr_usd
         description: |
           {{ doc("int_contract_revenue_daily__arr_usd") }}      
+
+      - name: is_organization_generating_saas_service_revenue_daily
+        description: |
+          {{ doc("int_organization_revenue_daily__is_organization_generating_saas_service_revenue_daily") }}      

@@ -32,7 +32,7 @@ first_date_for_organization_contracts_input as (
             on c.team_id = bt.team_id
         left join {{ ref('int_eor_contract_org_referential') }} as eo
             on c.contract_id = eo.employee_contract_id
-        left join {{ ref('base_eor_contracts') }} as eor_c
+        left join {{ ref('int_eor_contracts') }} as eor_c
             on c.contract_id = eor_c.contract_id
     where
         c.created_at is not null
@@ -97,6 +97,7 @@ active_organization_payment_terms as (
     select
         organization_id,
         organization_payment_terms_id,
+        created_at as netx_terms_created_at,
         netx_description,
         netx_type,
         netx_status,
@@ -468,6 +469,27 @@ org_credit_window as (--Here we'll define how many days since last payment/depos
     qualify row_number() over (partition by organization_id order by first_payment_or_deposit desc) = 1
 ),
 
+credit_control_actions as (
+    select
+        organization_id,
+        has_blocked_withdrawals_from_balance,
+        is_written_off
+    from {{ ref('stg_deel_credit_control__credit_control_actions') }}
+),
+
+credit_control_settings as (
+    select
+        le.organization_id,
+        max(ccs.has_gp_early_payouts_allowed) as has_entities_w_gp_early_payouts_allowed,
+        max(ccs.has_gp_notifications_enabled) as has_entities_w_gp_notifications_enabled,
+        max(ccs.has_eor_early_payouts_allowed) as has_entities_w_eor_early_payouts_allowed,
+        max(ccs.has_eor_notifications_enabled) as has_entities_w_eor_notifications_enabled
+    from {{ ref('stg_deel_credit_control__credit_control_settings') }} as ccs
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on ccs.legal_entity_id = le.legal_entity_id
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -477,6 +499,7 @@ final as (
         salesforce_accounts.account_id,
         salesforce_accounts.owner_id,
         salesforce_accounts.csm_id,
+        salesforce_accounts.sdr_owner_id,
         salesforce_accounts.sf_onboarding_manager_id, -- OBM field CS
         salesforce_accounts.sf_main_poc_id,
 
@@ -518,9 +541,14 @@ final as (
         salesforce_accounts.industry as industry,
         salesforce_accounts.account_owner,
         salesforce_accounts.account_owner_email,
+        salesforce_accounts.account_owner_region,
+        salesforce_accounts.account_owner_sub_region,
+        salesforce_accounts.account_owner_segment,
         salesforce_accounts.sf_onboarding_manager_name,
         salesforce_accounts.csm,
         salesforce_accounts.csm_email,
+        salesforce_accounts.sdr_owner,
+        salesforce_accounts.sdr_owner_email,
         salesforce_accounts.alliance_account_name,
         salesforce_accounts.alliance_manager,
         aopt.netx_days_until_payment_due,
@@ -606,6 +634,12 @@ final as (
         coalesce(org.is_contractor_payout_blocked, false) as is_contractor_payout_blocked,
         coalesce(org.is_deposit_refund_blocked, false) as is_deposit_refund_blocked,
         coalesce(org.credit_score_prediction, false) as credit_score_prediction,
+        coalesce(ccs.has_entities_w_gp_early_payouts_allowed, false) as has_entities_w_gp_early_payouts_allowed,
+        coalesce(ccs.has_entities_w_gp_notifications_enabled, false) as has_entities_w_gp_notifications_enabled,
+        coalesce(ccs.has_entities_w_eor_early_payouts_allowed, false) as has_entities_w_eor_early_payouts_allowed,
+        coalesce(ccs.has_entities_w_eor_notifications_enabled, false) as has_entities_w_eor_notifications_enabled,
+        coalesce(cca.has_blocked_withdrawals_from_balance, false) as has_blocked_withdrawals_from_balance,
+        coalesce(cca.is_written_off, false) as is_written_off,
 
         -- Dates
         iff(
@@ -636,6 +670,7 @@ final as (
         org.eor_early_invoice_enabled_at,
         coalesce(first_date_for_organization.first_org_date, org.created_at) as created_at,
         ow.first_payment_or_deposit as crediting_window_start_date,
+        aopt.netx_terms_created_at,
 
         -- Timestamps - Product Activation
         pa.deel_hr_last_enabled_at,
@@ -732,6 +767,10 @@ final as (
             on org.organization_id = ow.organization_id
         left join vitally
             on org.organization_id = vitally.organization_id
+        left join credit_control_actions as cca
+            on org.organization_id = cca.organization_id
+        left join credit_control_settings as ccs
+            on org.organization_id = ccs.organization_id
 )
 
 select *

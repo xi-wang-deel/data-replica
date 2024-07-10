@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_deel_public__approval_policies
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        this table contains the approval policies for requests made by users, such as data changes, time offs, time tracking, etc
+
+    columns:
+      - name: approval_policy_id
+        description: |
+          {{ doc("stg_deel_public__approval_policies__approval_policy_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__approval_policies__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__approval_policies__public_id") }}
+
+      - name: approval_policy_description
+        description: |
+          {{ doc("stg_deel_public__approval_policies__approval_policy_description") }}
+
+      - name: approval_policy_domain
+        description: |
+          {{ doc("stg_deel_public__approval_policies__approval_policy_domain") }}
+
+      - name: approval_policy_name
+        description: |
+          {{ doc("stg_deel_public__approval_policies__approval_policy_name") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_public__approval_policies__created_by") }}
+
+      - name: is_deletable
+        description: |
+          {{ doc("stg_deel_public__approval_policies__is_deletable") }}
+
+      - name: is_editable
+        description: |
+          {{ doc("stg_deel_public__approval_policies__is_editable") }}
+
+      - name: modified_by
+        description: |
+          {{ doc("stg_deel_public__approval_policies__modified_by") }}
+
+      - name: notification_types
+        description: |
+          {{ doc("stg_deel_public__approval_policies__notification_types") }}
+
+      - name: reminder
+        description: |
+          {{ doc("stg_deel_public__approval_policies__reminder") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__approval_policies__created_at") }}
+
+      - name: modified_at
+        description: |
+          {{ doc("stg_deel_public__approval_policies__modified_at") }}

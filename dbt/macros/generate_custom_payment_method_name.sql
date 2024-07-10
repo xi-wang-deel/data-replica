@@ -42,7 +42,7 @@ case
     when w.payment_method = 'bank_transfer' and p.provider = 'paysend' then 'Local Bank Transfer'
     when w.payment_method = 'bank_transfer' and p.provider is null then 'Local Bank Transfer'
     -- wallet transfers
-    when w.payment_method in ('transferwise', 'revolut', 'payoneer', 'pay_pal') then 'Wallet Transfer'
+    when w.payment_method in ('transferwise', 'revolut', 'payoneer', 'pay_pal', 'astropay', 'dolarapp') then 'Wallet Transfer'
     -- crypto transfers
     when w.payment_method in ('binance', 'coinbase', 'eth', 'bvnk') then 'Crypto Transfer'
     -- instant card transfers

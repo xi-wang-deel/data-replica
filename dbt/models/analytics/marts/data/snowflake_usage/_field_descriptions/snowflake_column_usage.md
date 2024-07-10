@@ -55,6 +55,10 @@ Boolean indiciating whether a table holds sensitive information. Returns true if
 {% enddocs %}
 
 {% docs snowflake_column_usage__is_explicit_select %}
-Boolean indiciating whether the column was explicitly selected. If FALSE, column was selected as part of a "select *".
+Boolean indiciating whether the column was explicitly used in the query. If FALSE, column was selected as part of a "select *".
 Note: May incorrectly appear as TRUE if a column of the same name from a different table was selected as part of the query.
+{% enddocs %}
+
+{% docs snowflake_column_usage__is_human_user %}
+Column indicating if query was performed by an actual human user, and not one of Deel's automated mechanisms (e.g. DBT, Airflow)
 {% enddocs %}

@@ -94,29 +94,29 @@ current_workers as (
 pre_habit as (
     select
         organization_id,
-        date,
+        reporting_date,
         sum(
             count_time_offs + count_custom_data_reports
             + count_custom_fields + count_dashboards + count_direct_employees_offboarded + count_direct_employees_onboarded
             + count_mass_edits + count_org_chart + count_workflows_used
-        ) over (partition by organization_id order by date rows between 30 preceding and current row) as rolling_30_day_count
+        ) over (partition by organization_id order by reporting_date rows between 30 preceding and current row) as rolling_30_day_count
     from {{ ref('int_organization_deelhr_daily') }}
     where
         business_unit = 'hris_people_software'
         and organization_id != 'no_organization_attributed'
-        and date >= '2023-01-01'
+        and reporting_date >= '2023-01-01'
 ),
 
 habit_moment as (
     select
         ph.organization_id,
-        min(ph.date) as habit_date
+        min(ph.reporting_date) as habit_date
     from pre_habit as ph
         inner join time_off_request_approved_data as torad
             on ph.organization_id = torad.organization_id
     where
         ph.rolling_30_day_count >= 5
-        and ph.date >= torad.request_approved_date
+        and ph.reporting_date >= torad.request_approved_date
     group by 1
 ),
 

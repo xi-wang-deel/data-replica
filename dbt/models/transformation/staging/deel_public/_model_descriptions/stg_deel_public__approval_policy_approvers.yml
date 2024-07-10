@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: stg_deel_public__approval_policy_approvers
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains data about the approvers of approval policies
+
+    columns:
+      - name: approval_policy_approver_id
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__approval_policy_approver_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: approval_policy_id
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__approval_policy_id") }}
+
+      - name: department_id
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__department_id") }}
+
+      - name: department_role_id
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__department_role_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__hris_profile_id") }}
+
+      - name: old_hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__old_hris_profile_id") }}
+
+      - name: old_team_id
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__old_team_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__public_id") }}
+
+      - name: relationship_type_id
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__relationship_type_id") }}
+
+      - name: substitute_approver_id
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__substitute_approver_id") }}
+
+      - name: approval_group
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__approval_group") }}
+
+      - name: client_role
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__client_role") }}
+
+      - name: department_association_type_old
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__department_association_type_old") }}
+
+      - name: department_old
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__department_old") }}
+
+      - name: is_substitute
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__is_substitute") }}
+
+      - name: relationship
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__relationship") }}
+
+      - name: role_old
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__role_old") }}
+
+      - name: role_scope_old
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__role_scope_old") }}
+
+      - name: substitution_conditions
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__substitution_conditions") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__type") }}
+
+      - name: type_specific_config
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers__type_specific_config") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__approval_policy_approvers___fivetran_synced") }}

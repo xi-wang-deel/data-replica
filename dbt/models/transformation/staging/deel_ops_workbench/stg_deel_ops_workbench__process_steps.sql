@@ -1,4 +1,4 @@
--- stg_deel_ops_workbench__process_steps.sql
+-- stg_deel_ops_workbench__process_steps
 
     {{
       config(

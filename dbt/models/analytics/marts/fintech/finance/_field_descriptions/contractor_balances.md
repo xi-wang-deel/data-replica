@@ -128,6 +128,12 @@ boolean to check if invoice organization_id is from deel (organization_id in (52
 Timestamp when the transaction was created
 {% enddocs %}
 
+{% docs contractor_balances__paid_at %}
+Timestamp of contractors balance money movement. 
+Pay-in: transaction created_at
+Pay-out withdrawal: Withdrawal paid_at.
+{% enddocs %}
+
 {% docs contractor_balances__profile_blocked_at %}
 Timestamp when the contractor profile was blocked
 {% enddocs %}

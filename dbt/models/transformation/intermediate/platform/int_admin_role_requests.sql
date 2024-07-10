@@ -1,4 +1,4 @@
--- int_admin_role_requests.sql
+-- int_admin_role_requests
 
 {{
   config(

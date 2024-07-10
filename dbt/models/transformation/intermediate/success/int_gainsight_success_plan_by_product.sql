@@ -72,6 +72,7 @@ final as (
         success_plan.pim_1_email,
         success_plan.pim_2_email,
         success_plan.onboarding_journey,
+        success_plan.obm_pulse,
         success_plan.owner_email,
         success_plan.owner_name,
         success_plan.manager_email,

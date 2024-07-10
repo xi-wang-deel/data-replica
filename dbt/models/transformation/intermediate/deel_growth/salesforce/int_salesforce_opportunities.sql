@@ -22,18 +22,29 @@ quotes as (
     select * from {{ ref('stg_salesforce_deel__quotes') }}
 ),
 
-opportunity_line_items as (
+opportunity_owner as (
+    select
+        user_id,
+        region,
+        sub_region,
+        segment
+    from {{ ref('stg_salesforce_deel__users') }}
+),
+
+opportunity_line_items as ( -- Get line item info. Note - if an opportunity has at least one cross sell product, it will
+    -- count as cross-sell
     select
         opportunity_id,
+        min(lifecycle_opportunity_line_item_type) as lifecycle_opportunity_type,
         min(first_invoice_date) as first_invoice_date,
-        sum(case when product_code = 'IC' then line_item_quantity end) as ic_quantity,
-        sum(case when product_code = 'EOR' then line_item_quantity end) as eor_quantity,
-        sum(case when product_code like 'GP%' then line_item_quantity end) as gp_quantity,
-        sum(case when product_code = 'SHD' then line_item_quantity end) as shd_quantity,
-        sum(case when product_code = 'DHR' then line_item_quantity end) as dhr_quantity,
+        sum(case when primary_product_code = 'ic' then line_item_quantity end) as ic_quantity,
+        sum(case when primary_product_code = 'eor' then line_item_quantity end) as eor_quantity,
+        sum(case when primary_product_code = 'gp' then line_item_quantity end) as gp_quantity,
+        sum(case when primary_product_code = 'shd' then line_item_quantity end) as shd_quantity,
+        sum(case when primary_product_code = 'dhr' then line_item_quantity end) as dhr_quantity,
         listagg(distinct product_code, ' | ') within group (order by product_code) as product_code_list
     from
-        {{ ref('stg_salesforce_deel__opportunity_line_items') }}
+        {{ ref('int_salesforce_opportunity_line_items') }}
     group by 1
 ),
 
@@ -110,12 +121,16 @@ final as (
         opportunities.account_id,
         quotes.quote_number,
         opportunities.global_payroll_account_owner_id,
+        opportunities.opportunity_hr_solutions_consultant_id,
 
         -- Strings
         opportunities.opportunity_name,
         opportunities.opportunity_type,
         opportunities.stage_name,
         opportunities.stage_name_ordered,
+        opportunity_owner.region as opportunity_owner_region,
+        opportunity_owner.sub_region as opportunity_owner_sub_region,
+        opportunity_owner.segment as opportunity_owner_segment,
         opportunities.lost_reason,
         opportunities.lost_sub_reason,
         opportunities.loss_detail,
@@ -126,6 +141,7 @@ final as (
         opportunities.opportunity_lead_source_category,
         opportunities.forecasting_category,
         opportunity_line_items.product_code_list,
+        opportunity_line_items.lifecycle_opportunity_type,
         opportunities.onboarding_journey_types,
         opportunities.main_value,
         opportunities.main_challenge,
@@ -196,6 +212,8 @@ final as (
         opportunities.opportunity_created_at
 
     from opportunities
+        left join opportunity_owner
+            on opportunities.opportunity_owner_id = opportunity_owner.user_id
         left join opportunity_contact_roles
             on opportunities.opportunity_id = opportunity_contact_roles.opportunity_id
         left join opportunity_line_items

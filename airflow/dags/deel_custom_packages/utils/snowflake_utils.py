@@ -21,7 +21,7 @@ snowflake_extra = json.loads(snowflake_config.get_extra())
 FILE_TYPE_MAP = {
     "JSON": "RAW.API.json_format_strip_array",
     "CSV": "RAW.API.csv_format_parse_header",
-    "CSV_PIPE_SEPARATED": "RAW.API.csv_pipe_separated"
+    "CSV_PIPE_SEPARATED": "RAW.API.csv_pipe_separated",
 }
 
 
@@ -133,7 +133,11 @@ def get_last_updated_at(
 
 
 def get_table_column_names(
-    database: str, schema_name: str, table_name: str, role: str = None, warehouse: str = None
+    database: str,
+    schema_name: str,
+    table_name: str,
+    role: str = None,
+    warehouse: str = None,
 ) -> Set[str]:
     qry = f"""
     select upper(column_name)
@@ -563,10 +567,10 @@ def create_table_from_file(
         )
     qry = [
         f"use database {db}",
-        f"""
-            create table {db}.{schema}.{table_name}
+        fr"""
+            create table if not exists {db}.{schema}.{table_name}
             using template (
-            select  array_agg(object_construct(*))
+            select  REGEXP_REPLACE(array_agg(object_construct(*))::varchar,$$NUMBER\(\d+, \d*\)$$, 'NUMBER')
                 from table(
                     infer_schema(
                         location=>'{file_location}',

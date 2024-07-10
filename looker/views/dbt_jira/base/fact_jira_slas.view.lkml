@@ -50,26 +50,10 @@ view: fact_jira_slas {
     description: "Indicates SLA completion target in hours"
   }
 
-  dimension: sla_remaining_time_in_hs {
+  dimension: sla_remaining_time_hs {
     type: number
-    sql:
-        case
-            when ${TABLE}.sla_remaining_time_hs > 0
-            then ${TABLE}.sla_remaining_time_hs
-            else 0
-        end ;;
-    description: "Indicates remaining hours until the SLA is breached"
-  }
-
-  dimension: sla_time_since_breached_in_hs {
-    type: number
-    sql:
-        case
-            when ${TABLE}.sla_remaining_time_hs < 0
-            then (${TABLE}.sla_remaining_time_hs *-1)
-            else 0
-        end ;;
-    description: "Indicates hours since the SLA was breached"
+    sql: ${TABLE}.sla_remaining_time_hs ;;
+    description: "Indicates remaining hours until the SLA is breached."
   }
 
   dimension: elapsed_time_business_hs_open {

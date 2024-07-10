@@ -1,4 +1,3 @@
-
 # int_organization_deelhr_daily
 
 {% docs int_organization_deelhr_daily__organization_id %}
@@ -53,7 +52,7 @@ Count of time-off requests or management actions by the organization on the spec
 Indicates the number of times workflow-related features were used by the organization on the specified date.
 {% enddocs %}
 
-{% docs int_organization_deelhr_daily__date %}
+{% docs int_organization_deelhr_daily__reporting_date %}
 Any day from 2018 until the current date.
 {% enddocs %}
 
@@ -140,3 +139,27 @@ The date when setup for Deel HR features was completed for the organization.
 {% docs int_organization_deelhr_daily__count_number_of_workers_mass_edited %}
 The date when setup for Deel HR features was completed for the organization.
 {% enddocs %}
+
+{% docs int_organization_deelhr_daily__daily_sum_features_used %}
+Total count of features used by an organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__primary_product_code %}
+The primary product code of the product. Mapping done via seed (search_keywords_business_units_product_code_mapping)
+{% enddocs %}
+
+{% docs has_active_approval_policy %}
+Organizations with an active approval policy
+{% enddocs %}
+
+{% docs has_sub_feature_adoption %}
+Organizations who meet the following criteria:
+    1. Substitute Approver configured
+    2. Level of Approval Hierarchy configured
+    3. Total Levels /policy distribution chart
+    4. Type distribution chart (Worker Relation etc.)
+    5. Have notifications enabled
+    6. Have reminders turned on
+{% enddocs %}
+
+

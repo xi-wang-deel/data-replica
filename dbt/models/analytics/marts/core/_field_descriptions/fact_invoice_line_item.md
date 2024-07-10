@@ -1,0 +1,77 @@
+ # fact_invoice_line_item
+
+{% docs fact_invoice_line_item__invoice_id %}
+Reference to public.invoice(id)
+{% enddocs %}
+
+{% docs fact_invoice_line_item__line_item_id %}
+Internal identifier for each line item as seen on the invoice
+{% enddocs %}
+
+{% docs fact_invoice_line_item__public_id %}
+System public id
+{% enddocs %}
+
+{% docs fact_invoice_line_item__report_id %}
+Public id of hourly or service report
+{% enddocs %}
+
+{% docs fact_invoice_line_item__amount_refunded %}
+Total amount already refunded on this invoice
+{% enddocs %}
+
+{% docs fact_invoice_line_item__description %}
+Invoice item description
+{% enddocs %}
+
+{% docs fact_invoice_line_item__original_currency %}
+Original currency for the line item
+{% enddocs %}
+
+{% docs fact_invoice_line_item__original_currency_total %}
+Original currency total for the line item
+{% enddocs %}
+
+{% docs fact_invoice_line_item__price_per_unit %}
+Invoice item price per unit
+{% enddocs %}
+
+{% docs fact_invoice_line_item__quantity %}
+Invoice item quantity
+{% enddocs %}
+
+{% docs fact_invoice_line_item__sub_description %}
+Invoice item sub description
+{% enddocs %}
+
+{% docs fact_invoice_line_item__tax_rate %}
+Invoice item tax rate
+{% enddocs %}
+
+{% docs fact_invoice_line_item__tax_type %}
+Invoice item tax type
+{% enddocs %}
+
+{% docs fact_invoice_line_item__total %}
+Invoice item total
+{% enddocs %}
+
+{% docs fact_invoice_line_item__type %}
+Invoice item type
+{% enddocs %}
+
+{% docs fact_invoice_line_item__unit_type %}
+Invoice item unit type
+{% enddocs %}
+
+{% docs fact_invoice_line_item__created_at %}
+Timestamp when the record was created
+{% enddocs %}
+
+{% docs fact_invoice_line_item__updated_at %}
+Timestamp when the record was updated
+{% enddocs %}
+
+{% docs fact_invoice_line_item___fivetran_synced %}
+_fivetran sync timestamp
+{% enddocs %}

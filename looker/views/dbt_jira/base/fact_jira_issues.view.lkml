@@ -17,22 +17,12 @@ view: fact_jira_issues {
 #}
 
 ##################
-#------SETS------#
-##################
-
-#{
-
-
-
-#}
-
-##################
 #---DIMENSIONS---#
 ##################
 
 #{
 
-  dimension: id {
+  dimension: issue_id {
     type: number
     primary_key: yes
     sql: ${TABLE}.issue_id ;;
@@ -119,13 +109,14 @@ view: fact_jira_issues {
     description: "Issue summary describing the problem."
   }
 
-  dimension: resolution_comment {
+  dimension: resolution {
+    label: "Resolution Comment"
     type: string
     sql: ${TABLE}.resolution ;;
     description: "Resolution type when closing the issue."
   }
 
-  dimension: issue_project_key {
+  dimension: project_key {
     label: "Project Key"
     type: string
     sql: ${TABLE}.project_key ;;
@@ -145,7 +136,7 @@ view: fact_jira_issues {
     description: "The name of the project category. Required on create, optional on update.."
   }
 
-  dimension: assignee {
+  dimension: assignee_name {
     group_label: "Assignee"
     type: string
     sql: ${TABLE}.assignee_name ;;
@@ -159,7 +150,8 @@ view: fact_jira_issues {
     description: "Flags if the users' account is active or inactive at the moment."
   }
 
-  dimension: reporter {
+  dimension: reporter_name {
+    label: "Reporter"
     group_label: "Reporter"
     type: string
     sql: ${TABLE}.reporter_name ;;
@@ -167,6 +159,7 @@ view: fact_jira_issues {
   }
 
   dimension: reporter_email {
+    label: "Reporter Email"
     group_label: "Reporter"
     type: string
     sql: ${TABLE}.reporter_email ;;
@@ -193,7 +186,7 @@ view: fact_jira_issues {
     description: "'Form Type' or 'Request Type' filled in when creating the Request."
   }
 
-  dimension: team_lead {
+  dimension: lead_name {
     group_label: "Team Lead"
     type: string
     sql: ${TABLE}.lead_name ;;
@@ -301,7 +294,8 @@ view: fact_jira_issues {
 
   }
 
-  dimension: size {
+  dimension: ticket_size {
+    label: "Size"
     type: string
     sql: ${TABLE}.ticket_size ;;
     description: "Service Desk: Ticket Size -
@@ -327,10 +321,29 @@ view: fact_jira_issues {
     label: Legal Request Type -
     Source: JIRA  -customfield_10203 or  customfield_10412-
     Business Owner: ."
-
   }
 
-  dimension: incorrectly_requested_where_should_have_been_created_instead {
+  dimension: is_legal_local_franchise_registration_required {
+    label: "Legal Corp - Local Franchise Registration Required"
+    type: yesno
+    sql: ${TABLE}.is_legal_local_franchise_registration_required  ;;
+    description: "Service Desk: Legal Corp - Local Franchise Registration Required -
+    Field: Legal Corp - Local Franchise Registration Required
+    Source: JIRA  -customfield_15056-
+    Business Owner: rikita.parbadia@deel.com"
+  }
+
+  dimension: is_legal_payroll_registration_required {
+    label: "Legal Corp - Payroll Registration Required "
+    type: yesno
+    sql: ${TABLE}.is_legal_payroll_registration_required  ;;
+    description: "Service Desk: Legal Corp - Payroll Registration Required -
+    Field: Legal Corp - Payroll Registration Required
+    Source: JIRA  -customfield_15057-
+    Business Owner: rikita.parbadia@deel.com"
+  }
+
+  dimension: incorrectly_requested {
     label: "Incorrectly Requested - Which Team should have received it instead"
     type: string
     sql: ${TABLE}.incorrectly_requested ;;
@@ -361,7 +374,8 @@ view: fact_jira_issues {
 
   }
 
-  dimension: region_legal {
+  dimension: assigned_region_legal {
+    label: "Region Legal"
     type: string
     sql: ${TABLE}.assigned_region_legal  ;;
     description: "Service Desk: Region assigned by Legal Team-
@@ -386,9 +400,9 @@ view: fact_jira_issues {
     Business Owner: ."
   }
 
-  dimension: sla_start_timer_category {
-    type: string
+  dimension: sla_starting_timer_category {
     label: "SLA Started at Category"
+    type: string
     sql: ${TABLE}.sla_starting_timer_category ;;
     description: "Service Desk:  Defines categories to classify the starting point for Service Level Agreement (SLA). It consider as categories the events that have occurred within the past 30 days  or a separate category for events older than 30 days + -
     Source: JIRA  - coalesce(rs.last_reopening, ji.created_at) -
@@ -425,6 +439,26 @@ view: fact_jira_issues {
     Business Owner: jaafar.altell@deel.com."
   }
 
+  dimension: all_states_multiselect_1 {
+    label: "All States - Multiselect - 1 "
+    type: string
+    sql: ${TABLE}.all_states_multiselect_1 ;;
+    description: "Service Desk: All States - Multiselect - 1
+    label: All States - Multiselect - 1
+    Source: JIRA  - 'customfield_15058' -
+    Business Owner: rikita.parbadia@deel.com."
+  }
+
+  dimension: all_states_multiselect_2 {
+    label: "All States - Multiselect - 2 "
+    type: string
+    sql: ${TABLE}.all_states_multiselect_2 ;;
+    description: "Service Desk: All States - Multiselect - 2
+    label: All States - Multiselect - 2
+    Source: JIRA  - 'customfield_15059' -
+    Business Owner: rikita.parbadia@deel.com."
+  }
+
   dimension: embedded_payroll_root_cause {
     type: string
     sql: ${TABLE}.embedded_payroll_root_cause ;;
@@ -444,17 +478,11 @@ view: fact_jira_issues {
     Business Owner: deniz.kilinc@deel.com."
   }
 
-
   dimension: oshd_subcategory {
+    label: "Subcategory"
     type: string
     sql: ${TABLE}.oshd_subcategory ;;
     description: "Indicates the type of request from OSHD subcategory customfield."
-  }
-
-  dimension: oshd_subcategory_2 {
-    type: string
-    sql: ${TABLE}.oshd_subcategory_2 ;;
-    description: "Indicates the type of request from OSHD subcategory 2 customfield - level below subcategory."
   }
 
   dimension: oshd_gap_type {
@@ -542,7 +570,8 @@ view: fact_jira_issues {
 
   }
 
-  dimension: ops_sd_country {
+  dimension: oshd_country {
+    label: "Ops SD Country"
     type: string
     sql: ${TABLE}.oshd_country ;;
     description: "Service Desk: Merged Country field for all OPS SD (COHD, OSHD) -
@@ -584,7 +613,8 @@ view: fact_jira_issues {
 
   }
 
-  dimension: oshd_request_type {
+  dimension: oshd_request_type2 {
+    label: "OSHD Request Type"
     type: string
     sql: ${TABLE}.oshd_request_type2 ;;
     description: "Service Desk: Indicates the request type of Jira ticket. -
@@ -801,6 +831,7 @@ view: fact_jira_issues {
   }
 
   dimension: l2_and_l3_main_or_sub_category {
+    label: "Main Category"
     type: string
     sql: ${TABLE}.l2_and_l3_main_or_sub_category ;;
     description: "Earliest Active SubCategory field inserted within ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611')"
@@ -832,7 +863,8 @@ view: fact_jira_issues {
 
   }
 
-  dimension: on_hold_on_other_team {
+  dimension: onhold_on_other_team {
+    label: "On Hold on Other Team"
     type: string
     sql: ${TABLE}.onhold_on_other_team ;;
     description: "Service Desk: On Hold on Other team -
@@ -842,7 +874,8 @@ view: fact_jira_issues {
 
   }
 
-  dimension: team {
+  dimension: sop_team {
+    label: "Team"
     type: string
     sql: ${TABLE}.sop_team ;;
     description: "Service Desk: SOP Team -
@@ -852,7 +885,8 @@ view: fact_jira_issues {
 
   }
 
-  dimension: escalate_to {
+  dimension: sop_escalate_to {
+    label: "Escalate To"
     type: string
     sql: ${TABLE}.sop_escalate_to ;;
     description: "Service Desk: SOP Escalate To -
@@ -895,7 +929,7 @@ view: fact_jira_issues {
     description: "This dimension represents the timestamp when an issue was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends over time."
   }
 
-dimension_group: sla_start_timer{
+dimension_group: sla_starting_timer{
   type: time
   group_label: "SLA Started At"
   timeframes: [
@@ -936,9 +970,9 @@ dimension_group: sla_start_timer{
     Business Owner: ."
  }
 
-  dimension_group: first_assigned {
+  dimension_group: first_assigned_at {
+    group_label: "First Assigned At"
     type: time
-    group_label: "First Assigned at"
     timeframes: [
       raw,
       time,
@@ -995,14 +1029,6 @@ dimension_group: sla_start_timer{
     description: "Issue Due Date Timestamp"
   }
 
-
-  dimension: team_name {
-      label: "Team Name"
-      type: string
-      sql: ${TABLE}.project_name ;;
-      description: "Indicates Team/Project Name"
-    }
-
   dimension_group: was_escalated_at{
     type: time
     timeframes: [
@@ -1018,7 +1044,8 @@ dimension_group: sla_start_timer{
     description: "Escalation timestamp"
   }
 
-  dimension_group: epic_start_date_issues{
+  dimension_group: epic_child_earliest_start_date{
+    group_label: "Epic Child Start"
     type: time
     timeframes: [
       raw,
@@ -1035,7 +1062,8 @@ dimension_group: sla_start_timer{
     Business Owner: ."
   }
 
-  dimension_group: epic_end_date_issues{
+  dimension_group: epic_child_latest_end_date{
+    group_label: "Epic Child Latest End"
     type: time
     timeframes: [
       raw,
@@ -1084,7 +1112,8 @@ dimension_group: sla_start_timer{
     Business Owner: ."
   }
 
-  dimension: hs_to_resolution {
+  dimension: hours_to_resolution {
+    label: "Hs to Resolution"
     type: number
     sql: ${TABLE}.hours_to_resolution ;;
     description: "Custom calculation for resolved issues: hours between creation until resolved."
@@ -1096,7 +1125,8 @@ dimension_group: sla_start_timer{
     description: "Custom calculation for unresolved issues: days between creation until now."
   }
 
-  dimension: OPS_SD_SubCategory {
+  dimension: ops_service_help_desk_subgroup {
+    label: "OPS SD SubCategory"
     type: string
     sql: ${TABLE}.ops_service_help_desk_subgroup ;;
   description: "Categorized based on Issue Type"
@@ -1116,12 +1146,6 @@ dimension_group: sla_start_timer{
     description: "Service Desk:  Count Comments after SLA_start_timer field started -
     Source: JIRA  - Count Comments after coalesce(rs.last_reopening, ji.created_at) -
     Business Owner: ."
-  }
-
-  dimension: oshd_main_or_escalated_type {
-    type: string
-    sql: ${TABLE}.oshd_main_or_escalated_type  ;;
-    description: "Is OSHD main issue or escalated one"
   }
 
   dimension: oshd_number_of_escalated_tickets {
@@ -1181,6 +1205,12 @@ dimension_group: sla_start_timer{
     description: "Array containing all ever users assigned to the issue at any point in time"
   }
 
+  dimension: legal_entity_name {
+    type: string
+    sql: ${TABLE}.legal_entity_name ;;
+    description: "The name of entity"
+  }
+
   dimension_group: first_status_update_at {
     type: time
     timeframes: [
@@ -1205,7 +1235,7 @@ dimension_group: sla_start_timer{
   Business Owner: ."
   }
 
-  dimension: was_escalated_to_enginnering {
+  dimension: label_was_escalated_to_engineering {
     label: "Was Escalated to Engineering"
     type: yesno
     sql: ${TABLE}.label_was_escalated_to_engineering;;
@@ -1214,7 +1244,7 @@ dimension_group: sla_start_timer{
     Business Owner: ."
   }
 
-  dimension: was_escalated_to_fintechops {
+  dimension: label_was_escalated_to_fintechops {
     label: "Was Escalated to Fintechops"
     type: yesno
     sql: ${TABLE}.label_was_escalated_to_fintechops;;
@@ -1223,7 +1253,7 @@ dimension_group: sla_start_timer{
     Business Owner: ."
   }
 
-  dimension: was_escalated_to_techops {
+  dimension: label_was_escalated_to_techops {
     label: "Was Escalated to Techops"
     type: yesno
     sql: ${TABLE}.label_was_escalated_to_techops;;
@@ -1232,7 +1262,7 @@ dimension_group: sla_start_timer{
     Business Owner: ."
   }
 
-  dimension: was_reopened {
+  dimension: label_was_reopened {
     label: "Was Reopened"
     type: yesno
     sql: ${TABLE}.label_was_reopened;;
@@ -1351,12 +1381,6 @@ dimension_group: sla_start_timer{
     Business Owner: ."
   }
 
-  dimension: is_reporter_team_employee_experience {
-    type: yesno
-    sql: ${TABLE}.is_reporter_team_employee_experience ;;
-    description: "True if Reporter is from EX group"
-}
-
 ########################
 #---   DEEL ORg Chart--#
 ########################
@@ -1461,6 +1485,14 @@ dimension_group: sla_start_timer{
     description: "Calculate if any CoreOps SLA is breached."
   }
 
+  dimension: has_embedded_payroll_enabled {
+    type: yesno
+    label: "Has Embedded Payroll Enabled?"
+    sql: ${TABLE}.has_embedded_payroll_enabled;;
+    description: "Boolean flag to identify if the embedded payroll is enabled.
+          Embedded payroll replaces manual operations processes in GP product with self-service and automated payroll products"
+  }
+
   dimension: is_platform_generated {
     type: yesno
     sql: ${TABLE}.is_platform_generated ;;
@@ -1470,7 +1502,8 @@ dimension_group: sla_start_timer{
   }
 
 
-  dimension_group: target_end {
+  dimension_group: sla_target_end {
+    group_label: "SLA Target End"
     type: time
     timeframes: [
       raw,
@@ -1522,7 +1555,7 @@ dimension_group: sla_start_timer{
 #---EOR Compliance---#
 ######################
 
-  dimension: eor_compliance_team {
+  dimension: ec_team {
     group_label: "EOR Compliance Team"
     label: "EC Team"
     type: string
@@ -1842,7 +1875,97 @@ dimension_group: sla_start_timer{
     Business Owner: samuel.james@deel.com. "
   }
 
+  #################################
+  #---Integrations Service DESK---#
+  #################################
 
+  dimension: is_integration_request_new_or_existing {
+    group_label: "Integrations"
+    label: "Integration Requests - New/Existing"
+    type: string
+    sql: ${TABLE}.is_integration_request_new_or_existing ;;
+    description: "INTSD Project: Integration Requests - New/Existing -
+    label: Integration Requests - New/Existing -
+    Source: JIRA  - customfield_14926 -
+    Business Owner: patrick.chontovski@deel.com."
+  }
+
+  dimension: integration_request_product {
+    group_label: "Integrations"
+    label: "Integration Requests - Product"
+    type: string
+    sql: ${TABLE}.integration_request_product ;;
+    description: "INTSD Project: Integration Requests - Product -
+    label: Integration Requests - Product -
+    Source: JIRA  - customfield_14949 -
+    Business Owner: patrick.chontovski@deel.com."
+  }
+
+  dimension: integration_request_deel_hr {
+    group_label: "Integrations"
+    label: "Integration Requests - Deel HR"
+    type: string
+    sql: ${TABLE}.integration_request_deel_hr ;;
+    description: "INTSD Project: Integration Requests - Deel HR -
+    label: Integration Requests - Deel HR -
+    Source: JIRA  - customfield_14950 -
+    Business Owner: patrick.chontovski@deel.com."
+  }
+
+  dimension: integration_request_eor {
+    group_label: "Integrations"
+    label: "Integration Requests - EOR"
+    type: string
+    sql: ${TABLE}.integration_request_eor ;;
+    description: "INTSD Project: Integration Requests - EOR -
+    label: Integration Requests - EOR -
+    Source: JIRA  - customfield_14951 -
+    Business Owner: patrick.chontovski@deel.com."
+  }
+
+  dimension: integration_request_gp {
+    group_label: "Integrations"
+    label: "Integration Requests - GP"
+    type: string
+    sql: ${TABLE}.integration_request_gp ;;
+    description: "INTSD Project: Integration Requests - GP -
+    label: Integration Requests - GP -
+    Source: JIRA  - customfield_14952 -
+    Business Owner: patrick.chontovski@deel.com."
+  }
+
+  dimension: integration_request_ic {
+    group_label: "Integrations"
+    label: "Integration Requests - IC"
+    type: string
+    sql: ${TABLE}.integration_request_ic ;;
+    description: "INTSD Project: Integration Requests - IC -
+    label: Integration Requests - IC -
+    Source: JIRA  - customfield_14953 -
+    Business Owner: patrick.chontovski@deel.com."
+  }
+
+  dimension: integration_request_peo {
+    group_label: "Integrations"
+    label: "Integration Requests - PEO"
+    type: string
+    sql: ${TABLE}.integration_request_peo ;;
+    description: "INTSD Project: Integration Requests - PEO -
+    label: Integration Requests - PEO -
+    Source: JIRA  - customfield_14954 -
+    Business Owner: patrick.chontovski@deel.com."
+  }
+
+  dimension: integration_request_shield {
+    group_label: "Integrations"
+    label: "Integration Requests - Shield"
+    type: string
+    sql: ${TABLE}.integration_request_shield ;;
+    description: "INTSD Project: Integration Requests - Shield -
+    label: Integration Requests - Shield -
+    Source: JIRA  - customfield_14955 -
+    Business Owner: patrick.chontovski@deel.com."
+  }
 
 
   ###########################
@@ -2000,6 +2123,26 @@ dimension_group: sla_start_timer{
     Business Owner: natalia.lukianenko@deel.com"
   }
 
+  dimension: gsc_quality_analyst {
+    type: string
+    label: "GSC Quality Analyst"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_quality_analyst ;;
+    description: "GSC Project: GSC Quality Analyst-
+    Source: JIRA customfield_15039 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_team {
+    type: string
+    label: "GSC Team"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_team ;;
+    description: "GSC Project: GSC Team -
+    Source: JIRA customfield_15040 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: gsc_peo_case_chosen {
     type: string
     label: "Case Chosen"
@@ -2030,17 +2173,6 @@ dimension_group: sla_start_timer{
     Source: JIRA  - customfield_14400 -
     Business Owner: sebastian.johnson@deel.com"
   }
-
-  dimension: gsc_client_name {
-    type: string
-    label: "Client Name"
-    group_label: "GSC"
-    sql: ${opsf_client_name};;
-    description: "POST & GSC Project: Client Name  -
-    Source: JIRA customfield_10577 -
-    Business Owner: Jaafar Al Tell"
-  }
-
 
   dimension: goisd_additional_score_1 {
     group_label: "GOISD"
@@ -2135,11 +2267,11 @@ dimension_group: sla_start_timer{
 
   }
 
-  dimension: main_category_global_payroll {
+  dimension: global_payroll_urgency {
     type: string
-    sql: ${TABLE}.main_category_global_payroll ;;
-    description: "OSHD Service Desk: Main Category Global Payroll -
-    label: Main Category Global Payroll -
+    sql: ${TABLE}.global_payroll_urgency ;;
+    description: "OSHD Service Desk: Global Payroll Urgency -
+    label: Global Payroll Urgency -
     Source: JIRA  -customfield_10777 -
     Business Owner: ."
 
@@ -2169,7 +2301,7 @@ dimension_group: sla_start_timer{
   #---Product GTM---#
   ###################
 
-  dimension: release_date {
+  dimension: current_release_date {
     label: "Release Date"
     group_label: "GTM"
     type: date
@@ -2177,29 +2309,11 @@ dimension_group: sla_start_timer{
     description: "GTM Release Date - JIRA Project Customfield"
   }
 
-    dimension_group: latest_release_date_group{
-    type: time
-    datatype: datetime
-    label: "Latest Release"
-    group_label: "GTM"
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    #convert_tz: no
-    sql: ${TABLE}.current_release_date ;;
-  description: "GTM Latest Release Date - JIRA Project Customfield"
-  }
-
-  dimension_group: first_release_date_group{
-    type: time
-    datatype: datetime
+  dimension_group: first_release_date{
     label: "Original Release"
     group_label: "GTM"
+    type: time
+    datatype: datetime
     timeframes: [
       raw,
       date,
@@ -2268,7 +2382,7 @@ dimension_group: sla_start_timer{
     description: "GTM Product Vertical"
   }
 
-  dimension: release_product_area {
+  dimension: gtm_product_team {
     label: "Product Team"
     group_label: "GTM"
     type: string
@@ -2727,6 +2841,16 @@ dimension_group: sla_start_timer{
     Business Owner: abdur.siddiqui@deel.com."
   }
 
+  dimension: number_of_questions_in_questionnaire {
+    label: "RFP - Number of questions in questionnaire "
+    type: number
+    sql: ${TABLE}.number_of_questions_in_questionnaire;;
+    description: "RSD Project: RFP - Number of questions in questionnaire -
+    label: RFP - Number of questions in questionnaire
+    Source: JIRA customfield_14901 -
+    Business Owner: abdur.siddiqui@deel.com."
+  }
+
   dimension: gtm_stakeholder_governance_closed_tickets {
     label: "Stakeholder Governance Closed Tickets"
     group_label: "GTM"
@@ -2851,6 +2975,30 @@ dimension_group: sla_start_timer{
                   Business Owner: Juraj Podgajski."
   }
 
+    ########################
+  #       CX Enablement    -#
+  ##########################
+
+  dimension: cx_exnablement_pod_role {
+    type: string
+    label: "Enablement Pod/Role"
+    sql: ${TABLE}.cx_exnablement_pod_role ;;
+    description: "CXEN Project: Enablement Pod/Role -
+    label: Enablement Pod/Role -
+    Source: JIRA  combination of -customfield_13558, customfield_14512-
+    Business Owner: viviana.mira@deel.com."
+  }
+
+  dimension: cx_request_type_training {
+    type: string
+    label: "CX Training - Request Type "
+    sql: ${TABLE}.cx_request_type_training ;;
+    description: "CXEN Project: Request Type - CX Training -
+    label: Request Type - CX Training -
+    Source: JIRA  -customfield_14506-
+    Business Owner: viviana.mira@deel.com."
+  }
+
 
 ################################
 #  GLOBAL MOBILITY DIMENSIONS  #
@@ -2966,6 +3114,8 @@ dimension_group: sla_start_timer{
 
 
   dimension_group: gm_visa_issuance_date {
+    label: "Visa Issuance Date"
+    group_label: "Global Mobility"
     type: time
     timeframes: [
       raw,
@@ -2975,13 +3125,13 @@ dimension_group: sla_start_timer{
       quarter,
       year
     ]
-    label: "Visa Issuance Date"
-    group_label: "Global Mobility"
     sql: ${TABLE}.gm_visa_issuance_date ;;
     description: "Date the visa was issued by country to beneficiary"
   }
 
   dimension_group: gm_visa_expiration_date {
+    label: "Visa Expiration Date"
+    group_label: "Global Mobility"
     type: time
     timeframes: [
       raw,
@@ -2991,13 +3141,14 @@ dimension_group: sla_start_timer{
       quarter,
       year
     ]
-    label: "Visa Expiration Date"
-    group_label: "Global Mobility"
+
     sql: ${TABLE}.gm_visa_expiration_date ;;
     description: "Date the visa expires"
   }
 
-  dimension_group: gm_primary_applicant_fee_invoice_issued_date {
+  dimension_group: gm_pa_fee_invoice_issued_date {
+    label: "Primary Applicant Fee - Invoice Issued Date"
+    group_label: "Global Mobility"
     type: time
     timeframes: [
       raw,
@@ -3007,13 +3158,13 @@ dimension_group: sla_start_timer{
       quarter,
       year
     ]
-    label: "Primary Applicant Fee - Invoice Issued Date"
-    group_label: "Global Mobility"
     sql: ${TABLE}.gm_pa_fee_invoice_issued_date ;;
     description: "Date invoice was issued for the primary applicant fee"
   }
 
-  dimension_group: gm_dependent_fee_invoice_issued_date {
+  dimension_group: gm_dep_fee_invoice_issued_date {
+    label: "Per Dependent Fee - Invoice Issued Date"
+    group_label: "Global Mobility"
     type: time
     timeframes: [
       raw,
@@ -3023,13 +3174,14 @@ dimension_group: sla_start_timer{
       quarter,
       year
     ]
-    label: "Per Dependent Fee - Invoice Issued Date"
-    group_label: "Global Mobility"
+
     sql: ${TABLE}.gm_dep_fee_invoice_issued_date ;;
     description: "Date invoice was issued for the per dependent fee"
   }
 
-  dimension_group: gm_documentation_fee_invoice_issued_date {
+  dimension_group: gm_doc_fee_invoice_issued_date {
+    label: "Documentation Fee - Invoice Issued Date"
+    group_label: "Global Mobility"
     type: time
     timeframes: [
       raw,
@@ -3039,13 +3191,13 @@ dimension_group: sla_start_timer{
       quarter,
       year
     ]
-    label: "Documentation Fee - Invoice Issued Date"
-    group_label: "Global Mobility"
     sql: ${TABLE}.gm_doc_fee_invoice_issued_date ;;
     description: "Date invoice was issued for the documentation fee"
   }
 
   dimension_group: gm_cancellation_fee_invoice_issued_date {
+    label: "Cancellation Fee - Invoice Issued Date"
+    group_label: "Global Mobility"
     type: time
     timeframes: [
       raw,
@@ -3055,8 +3207,6 @@ dimension_group: sla_start_timer{
       quarter,
       year
     ]
-    label: "Cancellation Fee - Invoice Issued Date"
-    group_label: "Global Mobility"
     sql: ${TABLE}.gm_cancellation_fee_invoice_issued_date ;;
     description: "Date invoice was issued for the cancellation fee"
   }
@@ -3621,6 +3771,17 @@ dimension_group: sla_start_timer{
     label: Impact Calculation -
     Source: JIRA  -customfield_14673 -
     Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: pf_cumulative_arr {
+    type: number
+    label: "Cumulative ARR (from all linked PF tickets)"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.pf_cumulative_arr ;;
+    description: "Product Feedback Project: Cumulative ARR (from all linked PF tickets)-
+    label: Cumulative ARR (from all linked PF tickets) -
+    Source: JIRA  -customfield_12865 -
+    Business Owner: mihir.vibhu@deel.com."
   }
 
   dimension: pf_times_duedate_updated {
@@ -4230,7 +4391,7 @@ dimension_group: sla_start_timer{
     Business Owner: Jaafar Al Tell."
   }
 
-  dimension: opsf_company_trust_customer_escalation_topic {
+  dimension: opsf_company_trust_escalation_topic {
     type: string
     label: "Company Trust Escalation Topic"
     group_label: "Issue Log - Company Trust"
@@ -4506,6 +4667,72 @@ dimension_group: sla_start_timer{
     Business Owner: erica.hoffman@deel.com."
   }
 
+  dimension: customfield_15068_status {
+    type: string
+    label: "Custom Status"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15068_status ;;
+    description: "OILPE Project: Custom Status -
+    label: Custom Status
+    Source: JIRA customfield_15068 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15069_poc {
+    type: string
+    label: "PoC"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15069_poc ;;
+    description: "OILPE Project: PoC -
+    label: PoC
+    Source: JIRA customfield_15069 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15070_metric {
+    type: string
+    label: "Metric"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15070_metric ;;
+    description: "OILPE Project: Metric -
+    label: Metric Name
+    Source: JIRA customfield_15070 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15072_mitigating_actions {
+    type: string
+    label: "Mitigating Actions"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15072_mitigating_actions ;;
+    description: "OILPE Project: Mitigation Actions -
+    label: Mitigation Actions
+    Source: JIRA customfield_15071 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15073_metric_name {
+    type: string
+    label: "Metric Name"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15073_metric_name ;;
+    description: "OILPE Project: Metric Name -
+    label: Metric Name
+    Source: JIRA customfield_15073 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15074_dashboard_link {
+    type: string
+    label: "Dashboard Link"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15074_dashboard_link ;;
+    description: "OILPE Project: Dashboard Link -
+    label: Dashboard Link
+    Source: JIRA customfield_15074 -
+    Business Owner: marina.lima@deel.com"
+  }
+
 
 #####################################
 #  Payroll Service Desk DIMENSIONS  #
@@ -4540,6 +4767,56 @@ dimension_group: sla_start_timer{
                   Business Owner: Roman Kowalski"
   }
 
+  dimension: embedded_payroll_bugs_id_link {
+    type: string
+    label: "Embedded Payroll Bugs - Payroll ID link"
+    sql: ${TABLE}.embedded_payroll_bugs_id_link ;;
+    description: "OSHD Service Desk: Embedded Payroll Bugs - Payroll ID link -
+    label: Embedded Payroll Bugs - Payroll ID link -
+    Source: JIRA  -customfield_15031 -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
+  dimension: embedded_payroll_bugs_cycle_date {
+    type: string
+    label: "Embedded Payroll Bugs - Payroll cycle date"
+    sql: ${TABLE}.embedded_payroll_bugs_cycle_date ;;
+    description: "OSHD Service Desk: Embedded Payroll Bugs - Payroll cycle date -
+    label: Embedded Payroll Bugs - Payroll cycle date -
+    Source: JIRA  -customfield_15032 -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
+  dimension: embedded_payroll_tax_form {
+    type: string
+    label: "Embedded Payroll Bugs - Related Tax form"
+    sql: ${TABLE}.embedded_payroll_tax_form ;;
+    description: "OSHD Service Desk: Embedded Payroll Bugs - Related Tax form -
+    label: Embedded Payroll Bugs - Related Tax form -
+    Source: JIRA  -customfield_15033 -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
+  dimension: embedded_payroll_area {
+    type: string
+    label: "Embedded Payroll Area"
+    sql: ${TABLE}.embedded_payroll_area ;;
+    description: "OSHD Service Desk: Embedded Payroll Area -
+    label: Embedded Payroll Area -
+    Source: JIRA  -customfield_14649 -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
+  dimension: closed_disposition {
+    type: string
+    label: "Closed Disposition"
+    sql: ${TABLE}.closed_disposition ;;
+    description: "OSHD Service Desk: Closed Disposition -
+    label: Closed Disposition -
+    Source: JIRA  -customfield_15035 -
+    Business Owner: salome.schwarz@deel.com."
+  }
+
 
 #####################################
 #  Long Process DIMENSIONS  #
@@ -4553,25 +4830,6 @@ dimension_group: sla_start_timer{
         Source: JIRA  - customfield_14438 -
         Business Owner: mateus.meneghini@deel.com."
   }
-
-
- #dimension: long_process_category{
- #  group_label: "OPS Long Process"
- #  label: "Long Process Category"
- #  type: string
- #  sql: ${TABLE}.long_process_category;;
- #  description: "Custom Categories created for Tickets that have any of the following conditions:
- #  https://docs.google.com/spreadsheets/d/1NJS4LtFAJb01SIFcTfQipmGIa8_3r6uZpw2-zvk8P9E/edit#gid=1378153367"
- #}
-
- #dimension: long_process_team{
- #  group_label: "OPS Long Process"
- #  label: "Long Process Team"
- #  type: string
- #  sql: ${TABLE}.long_process_team;;
- #  description: "Custom Categories created for Tickets that have any of the following conditions:
- #  https://docs.google.com/spreadsheets/d/1NJS4LtFAJb01SIFcTfQipmGIa8_3r6uZpw2-zvk8P9E/edit#gid=1378153367"
- #}
 
 #####################################
 #  Data Team DIMENSIONS  #
@@ -4867,6 +5125,6 @@ dimension_group: sla_start_timer{
     Business Owner: ivan.ivanko@deel.com."
   }
 
-
+#}
 
 }

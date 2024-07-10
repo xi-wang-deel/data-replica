@@ -3153,3 +3153,15 @@ models:
       - name: was_in_mass_upload
         description: |
           {{ doc("int_contracts__was_in_mass_upload") }}
+
+      - name: invitation_sent_at
+        description: |
+          {{ doc("dim_eor_contracts__invitation_sent_at") }}
+
+      - name: seniority_date
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__seniority_date") }}
+
+      - name: is_from_draft_quote
+        description: |
+          {{ doc("dim_eor_contracts__is_from_draft_quote") }}

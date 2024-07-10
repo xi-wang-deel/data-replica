@@ -17,6 +17,7 @@ models:
           {{ doc("deel_treasury__financial_transactions__financial_transaction_id") }}
         tests:
           - not_null
+          - unique
 
       - name: financial_account_id
         description: |

@@ -17,6 +17,7 @@ models:
           {{ doc("deel_treasury__treasury_users__user_id") }}
         tests:
           - not_null
+          - unique
 
       - name: email
         description: |

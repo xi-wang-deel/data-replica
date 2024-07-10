@@ -1,4 +1,4 @@
--- dim_signup_and_onboarding_steps_organizations.sql
+-- dim_signup_and_onboarding_organization_steps.sql
 
 {{ config(
     materialized = 'table',

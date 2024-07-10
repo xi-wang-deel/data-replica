@@ -46,9 +46,25 @@ models:
         description: |
           {{ doc("int_compliance_documents__file_created_at") }}
 
+      - name: file_updated_at
+        description: |
+          {{ doc("int_compliance_documents__file_updated_at") }}
+
+      - name: file_approved_at
+        description: |
+          {{ doc("int_compliance_documents__file_approved_at") }}
+
+      - name: file_first_rejected_at
+        description: |
+          {{ doc("int_compliance_documents__file_first_rejected_at") }}
+
       - name: title
         description: |
           {{ doc("int_compliance_documents__title") }}
+
+      - name: description
+        description: |
+          {{ doc("int_compliance_documents__description") }}
 
       - name: is_optional
         description: |

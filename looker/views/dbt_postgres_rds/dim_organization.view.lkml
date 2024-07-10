@@ -76,6 +76,13 @@ view: dim_organization {
     sql: ${TABLE}."CSM_ID" ;;
   }
 
+  dimension: sdr_owner_id {
+    group_label: "1) Organization Dimensions"
+    type: string
+    hidden:  yes
+    sql: ${TABLE}."SDR_OWNER_ID" ;;
+  }
+
   dimension: organization_payment_terms_id {
     group_label: "1) Organization Dimensions"
     type: number
@@ -119,6 +126,30 @@ view: dim_organization {
     type: string
     #hidden:  yes
     sql: ${TABLE}."ACCOUNT_OWNER_EMAIL" ;;
+  }
+
+  dimension: account_owner_region {
+    group_label: "1) Organization Dimensions"
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}.account_owner_region ;;
+    description: "The region (region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
+  }
+
+  dimension: account_owner_sub_region {
+    group_label: "1) Organization Dimensions"
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}.account_owner_sub_region ;;
+    description: "The sub_region (sub_region_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
+  }
+
+  dimension: account_owner_segment {
+    group_label: "1) Organization Dimensions"
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}.account_owner_segment ;;
+    description: "The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
   dimension: company_name {
@@ -231,6 +262,12 @@ view: dim_organization {
     sql: ${TABLE}."CSM" ;;
   }
 
+  dimension: sdr_owner {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."SDR_OWNER" ;;
+  }
+
   dimension: credit_control_email {
     group_label: "1) Organization Dimensions"
     type: string
@@ -301,6 +338,12 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."CSM_EMAIL" ;;
+  }
+
+  dimension: sdr_owner_email {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."SDR_OWNER_EMAIL" ;;
   }
 
   dimension: account_name {
@@ -425,6 +468,13 @@ view: dim_organization {
     value_format_name: percent_4
     sql: ${TABLE}."PAYMENT_SETTINGS_LATE_PAYMENT_FEE" / 100.0 ;;
     description: "Late payment fee percent, from the 'Customized Fees' section in Admin. This is the percent we charge every day for a late payment. Data is only populated for clients where the late payment fee is different than the 'standard'/default fee that Deel charges."
+  }
+
+  dimension: milestone_reminder_due_days {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}."MILESTONE_REMINDER_DUE_DAYS" ;;
+    description: "Milestones due days reminder value"
   }
 
   dimension: credit_score_probability {
@@ -1205,6 +1255,54 @@ view: dim_organization {
     description: "True if the organization has users that saw the new Top Nav feature in release"
   }
 
+  dimension: has_enabled_milestone_due_date_reminder{
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_ENABLED_MILESTONE_DUE_DATE_REMINDER" ;;
+    description: "True if the organization enabled milestones due date email reminder"
+  }
+
+  dimension: has_entities_w_gp_early_payouts_allowed {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_entities_w_gp_early_payouts_allowed ;;
+    description: "Signals if early payouts are allowed upon unpaid GP invoices"
+  }
+
+  dimension: has_entities_w_gp_notifications_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_entities_w_gp_notifications_enabled ;;
+    description: "Signals if notifications should be sent and shown when GP payouts are expected to be blocked"
+  }
+
+  dimension: has_entities_w_eor_early_payouts_allowed {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_entities_w_eor_early_payouts_allowed ;;
+    description: "Signals if early payouts are allowed upon unpaid EOR invoices"
+  }
+
+  dimension: has_entities_w_eor_notifications_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_entities_w_eor_notifications_enabled ;;
+    description: "Signals if notifications should be sent and shown when EOR payouts are expected to be blocked"
+  }
+
+  dimension: has_blocked_withdrawals_from_balance {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_blocked_withdrawals_from_balance ;;
+    description: "To indicate if organisation has blocked withdrawals from balance"
+  }
+
+  dimension: is_written_off {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_written_off ;;
+    description: "To indicate if organisation is written-off"
+  }
 #}
 
 ##################
@@ -1567,6 +1665,19 @@ view: dim_organization {
     sql: CAST(${TABLE}.default_insights_enabled_at AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: netx_terms_created {
+    description: "Timestamp when NetX terms were created."
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.netx_terms_created_at AS TIMESTAMP_NTZ) ;;
+  }
 #}
 
 

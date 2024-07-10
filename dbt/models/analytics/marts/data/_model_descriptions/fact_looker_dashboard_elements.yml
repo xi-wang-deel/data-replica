@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fact_looker_dashboard_elements
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      Model Description: This model contains information about the visuals used in each Looker dashboards.
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__looker_history_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__dashboard_id") }}
+
+      - name: dashboard_element_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__dashboard_element_id") }}
+
+      - name: look_id
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__look_id") }}
+
+      - name: element_title
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_title") }}
+
+      - name: element_note_state
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_note_state") }}
+
+      - name: element_note_display_location
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_note_display_location") }}
+
+      - name: element_note_text
+        description: |
+          {{ doc("stg_looker_deel__dashboard_elements__element_note_text") }}
+

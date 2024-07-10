@@ -123,7 +123,7 @@
             c.organization_id,
             count(distinct c.contract_id) as count_terminations_eor_requested_last30d
         from
-            {{ ref('fact_eor_contracts') }} as ec
+            {{ ref('int_eor_contracts') }} as ec
             left join {{ ref('int_contracts') }} as c
                 on ec.contract_id = c.contract_id
             inner join {{ ref('eor_termination_flows') }} as etf
@@ -171,11 +171,12 @@
 
     --------- Import further CTEs ---------
 
-    golden_deel_points as ( -- pull in the golden deel total points
+    golden_deel as ( -- pull in the golden deel data
         select
             organization_id,
-            total_points as golden_deel_total_points
-        from {{ ref('int_golden_deel') }}
+            total_points as golden_deel_total_points,
+            is_deel_hr_adopted,
+        from {{ ref('int_golden_deel') }} --todo: This data should ideally be added on org level (e.g. base_organization). Not easily achievable due to cyclical dependencies.
     ),
 
     nps_last_30_days as ( -- pull in nps score for the last 30 days
@@ -383,6 +384,7 @@
             o.is_global_payroll_enabled,
             o.is_deel_peo_enabled,
             o.is_deel_shield_enabled,
+            gd.is_deel_hr_adopted,
 
             -- Dates
             o.min_payment_date,
@@ -412,7 +414,7 @@
                 on o.organization_id = lsmac.organization_id
             left join current_payg_no_work_submitted as nws
                 on o.organization_id = nws.organization_id
-            left join golden_deel_points as gd
+            left join golden_deel as gd
                 on o.organization_id = gd.organization_id
             left join nps_last_30_days as nps
                 on o.organization_id = nps.organization_id

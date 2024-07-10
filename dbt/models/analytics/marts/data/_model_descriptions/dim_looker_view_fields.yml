@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: dim_looker_view_fields
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+
+      Model Description: This model stores the mapping between active views & the fields its storing. 
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__looker_history_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: model_name
+        description: |
+          {{ doc("stg_looker_deel__model_explores__model_name") }}
+
+      - name: explore_name
+        description: |
+          {{ doc("stg_looker_deel__model_explores__explore_name") }}
+
+      - name: view_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__view_name") }}
+
+      - name: view_original_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__original_view") }}
+
+      - name: field_category
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_category") }}
+
+      - name: field_type
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_type") }}
+
+      - name: field_full_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_full_name") }}
+
+      - name: field_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_name") }}
+
+      - name: field_original_full_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_original_full_name") }}
+
+      - name: field_description
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_description") }}
+
+      - name: field_full_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_full_label") }}
+
+      - name: field_short_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_short_label") }}
+
+      - name: macro_label_short
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__macro_label_short") }}
+
+      - name: field_group_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_group_label") }}
+
+      - name: macro_field_group_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__macro_field_group_label") }}
+
+      - name: field_sql
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_sql") }}
+
+      - name: lookml_link
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__lookml_link") }}
+
+      - name: field_lookml_layer
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_lookml_layer") }}
+
+      - name: num_times_historically_used
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__num_times_historically_used") }}
+
+      - name: is_field_hidden
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__is_field_hidden") }}
+
+      - name: is_field_primary_key
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__is_field_primary_key") }}
+
+      - name: field_inserted_at
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_inserted_at") }}
+
+      - name: field_tags
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_tags") }}
+
+      - name: dbt_table_reference
+        description: |
+          {{ doc("snowflake_column_lineage_paths__table_reference") }}
+
+      - name: dbt_field_paths
+        description: |
+          {{ doc("snowflake_column_lineage_paths__paths") }}
+
+      - name: dbt_field_source_nodes
+        description: |
+          {{ doc("snowflake_column_lineage_paths__source_nodes") }}
+
+      - name: dbt_is_field_sensitive
+        description: |
+          {{ doc("snowflake_column_lineage_edgelist__is_sensitive") }}
+
+      - name: dbt_field_source_table
+        description: |
+          {{ doc("snowflake_column_lineage_paths__table_reference") }}

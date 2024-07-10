@@ -72,7 +72,7 @@ contracts_input as (
         fact_contracts.organization_id,
         count_if(fact_contracts.contract_type = 'eor' and fact_contracts.status in ('in_progress', 'processing_payment'))
             as eor_contracts_count,
-        count_if(fact_contracts.contract_type = 'eor' and fact_eor_contracts.was_healthcare_ever_offered = true)
+        count_if(fact_contracts.contract_type = 'eor' and fact_eor_contracts.is_healthcare_benefit_offered = true)
             as eor_contracts_healthcare_offered_count,
         count_if(
             fact_contracts.contract_type not in ('eor', 'employee')
@@ -85,7 +85,7 @@ contracts_input as (
         count(*) as total_contracts_ever
     from
         {{ ref('int_contracts') }} as fact_contracts
-        left join {{ ref('fact_eor_contracts') }} as fact_eor_contracts
+        left join {{ ref('dim_eor_contracts') }} as fact_eor_contracts
             on fact_contracts.contract_id = fact_eor_contracts.contract_id
     where
         fact_contracts.organization_id is not null
@@ -110,17 +110,15 @@ active_contract_stats as (
         count(distinct iff(fc.eor_has_work_visa = true, aca.contract_oid, null)) as count_total_contracts_active_w_work_visa,
         count(distinct iff(fc.is_premium = true, aca.contract_oid, null)) as count_total_contracts_active_w_premium,
         count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility,
-        count(distinct iff(tt.contract_type = 'EOR' and tt.is_hourly, aca.contract_oid, null))
+        count(distinct iff(fc.contract_type = 'eor' and fc.is_hourly_compensation, aca.contract_oid, null))
             as count_hourly_eor_contracts_active,
         count(distinct iff(aca.is_usp_embedded_contract = true, aca.contract_oid, null)) as count_usp_contracts_active
     from
         {{ ref('int_all_contracts_activity') }} as aca
         inner join {{ ref('int_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
-        left join {{ ref('fact_eor_contracts') }} as fec
+        left join {{ ref('dim_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
-        left join {{ ref('int_deel_time_tracking') }} as tt
-            on aca.contract_oid = tt.contract_oid
     where
         to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and aca.is_month_last_day_or_now = 1
@@ -225,6 +223,10 @@ payroll_payment_milestones as (
     group by 1
 ),
 
+ic_org_settings as (
+    select * from {{ ref('stg_deel_public__ic_organization_settings') }}
+),
+
 final as (
     select distinct
 
@@ -234,6 +236,7 @@ final as (
         base_organization.creator_profile_id,
         base_organization.owner_id,
         base_organization.csm_id,
+        base_organization.sdr_owner_id,
         base_organization.sf_onboarding_manager_id, -- OBM field CS
         base_organization.sf_main_poc_id,
         base_organization.organization_payment_terms_id,
@@ -260,9 +263,14 @@ final as (
         base_organization.industry as industry,
         base_organization.account_owner,
         base_organization.account_owner_email,
+        base_organization.account_owner_region,
+        base_organization.account_owner_sub_region,
+        base_organization.account_owner_segment,
         base_organization.sf_onboarding_manager_name,
         base_organization.csm,
         base_organization.csm_email,
+        base_organization.sdr_owner,
+        base_organization.sdr_owner_email,
         base_organization.alliance_account_name,
         base_organization.alliance_manager,
         base_organization.financial_poc_full_name,
@@ -298,6 +306,7 @@ final as (
         base_organization.total_workforce_emea,
         base_organization.total_workforce_apac,
         base_organization.payment_settings_late_payment_fee,
+        ios.milestone_reminder_due_days,
 
         -- Invoices
         base_organization.count_eor_overdue_invoices,
@@ -409,6 +418,7 @@ final as (
         base_organization.has_equity,
         base_organization.is_eor_early_invoice_enabled,
         eeo.is_enabled as is_org_equity_enabled, -- enabling is only necessary for eor employees
+        ios.has_enabled_milestone_due_date_reminder,
 
         -- Booleans - Product Interest
         base_organization.has_product_interest,
@@ -436,6 +446,12 @@ final as (
         base_organization.is_contractor_payout_blocked,
         base_organization.is_deposit_refund_blocked,
         base_organization.credit_score_prediction,
+        base_organization.has_entities_w_gp_early_payouts_allowed,
+        base_organization.has_entities_w_gp_notifications_enabled,
+        base_organization.has_entities_w_eor_early_payouts_allowed,
+        base_organization.has_entities_w_eor_notifications_enabled,
+        base_organization.has_blocked_withdrawals_from_balance,
+        base_organization.is_written_off,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
@@ -465,6 +481,7 @@ final as (
         base_organization.churn_predicted_at,
         base_organization.eor_early_invoice_enabled_at,
         base_organization.created_at as created_date,
+        base_organization.netx_terms_created_at,
 
 
         -- Timestamps - Product Activation
@@ -515,6 +532,8 @@ final as (
             on base_organization.organization_id = oo.organization_id
         left join payroll_payment_milestones as ppm
             on base_organization.organization_id = ppm.organization_id
+        left join ic_org_settings as ios
+            on base_organization.organization_id = ios.organization_id
         -- TODO: delete lines after new NavBar release EoQ2 2024
         ----
         left join top_nav_orgs

@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_credit_control
+    database: RAW
+    tables:
+      - name: credit_control_settings
+      - name: credit_control_actions

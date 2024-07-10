@@ -4,7 +4,6 @@ models:
   - name: int_deel_mobility__process_stage_duration
     description:  |
         Data Owner: Javier Diez, Platform & HR
-        Slack Channel ID: C05B5SLE8CX
         Dev Owner: None
         
         Int table that contains data for how long a process stay in each status
@@ -15,6 +14,7 @@ models:
           {{ doc("int_deel_mobility__process_stage_duration__unique_key") }}
         tests:
           - not_null
+          - unique
 
       - name: process_id
         description: |

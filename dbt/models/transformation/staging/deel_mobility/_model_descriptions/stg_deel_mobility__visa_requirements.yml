@@ -16,6 +16,7 @@ models:
           {{ doc("deel_mobility_visa_requirements__id") }}
         tests:
           - not_null
+          - unique
 
       - name: visa_type_id
         description: |

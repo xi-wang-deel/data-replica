@@ -69,3 +69,7 @@ models:
       - name: is_explicit_select
         description: |
           {{ doc("snowflake_column_usage__is_explicit_select") }}
+
+      - name: is_human_user
+        description: |
+          {{ doc("snowflake_column_usage__is_human_user") }}

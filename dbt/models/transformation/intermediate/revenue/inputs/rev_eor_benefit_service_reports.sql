@@ -70,7 +70,7 @@ union_health_insurance_amount_realized as (
         max(ecb.employee_selected_plan_id) as employee_selected_health_plan_id
     from
         {{ ref('stg_deel_public__eor_contract_benefits') }} as ecb
-        left join {{ ref('base_eor_contracts') }} as bec
+        left join {{ ref('int_eor_contracts') }} as bec
             on ecb.eor_contract_id = bec.eor_contract_id
     group by 1, 2
 ),
@@ -121,8 +121,7 @@ final as (
         inv.life_insurance_fee_usd,
         iff(health_benefit_usd > 0 or inv.health_allowance_usd > 0, hiar.premium_paid, 0) as insurance_premium_paid,
         insurance_premium_paid as insurance_premium_paid_usd,
-        hiar.date_month,
-        bp.name as health_provider_name
+        hiar.date_month
         -- Elijah removed the revenue_premium_share_usd logic from this model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
     from invoice_data as inv
         inner join {{ ref('stg_deel_public__contract') }} as c
@@ -139,10 +138,6 @@ final as (
             on
                 inv.contract_id = hiar.contract_id
                 and hiar.date_month = date_trunc('month', inv.invoice_issued_at)
-        left join {{ ref('dim_provider_plans') }} as pp
-            on hiar.employee_selected_health_plan_id = pp.provider_plan_id
-        left join {{ ref('dim_benefit_providers') }} as bp
-            on pp.benefit_provider_id = bp.benefit_provider_id
 )
 
 select *

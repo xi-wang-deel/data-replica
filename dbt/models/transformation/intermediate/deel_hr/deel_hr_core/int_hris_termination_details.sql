@@ -1,4 +1,4 @@
--- int_hris_termination_details.sql
+-- int_hris_termination_details
 
 {{
   config(

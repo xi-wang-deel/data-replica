@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public__pricing_ic_contract
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N      
+
+      DEV Owner: 
+
+      Staging model for pricing information of ic contracts.
+
+    columns:
+      - name: pricing_ic_contract_id
+        description: |
+          {{ doc("deel_public_pricing_ic_contract__pricing_ic_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: pricing_id
+        description: |
+          {{ doc("deel_public_pricing_ic_contract__pricing_id") }}
+
+      - name: fee_calculation_method
+        description: |
+          {{ doc("deel_public_pricing_ic_contract__fee_calculation_method") }}
+
+      - name: maximum_fee_limit
+        description: |
+          {{ doc("deel_public_pricing_ic_contract__maximum_fee_limit") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_pricing_ic_contract__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_pricing_ic_contract__updated_at") }}

@@ -256,7 +256,6 @@ view: +dim_eor_contracts {
     WHEN {% parameter timeframe_picker %} = 'Date' THEN ${quote_requested_at_date}
     WHEN {% parameter timeframe_picker %} = 'Week' THEN ${quote_requested_at_week}
     WHEN {% parameter timeframe_picker %} = 'Month' THEN ${quote_requested_at_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${quote_requested_at_quarter}
     END ;;
   }
 
@@ -267,7 +266,6 @@ view: +dim_eor_contracts {
     WHEN {% parameter timeframe_picker %} = 'Date' THEN ${actual_start_date}
     WHEN {% parameter timeframe_picker %} = 'Week' THEN ${actual_start_week}
     WHEN {% parameter timeframe_picker %} = 'Month' THEN ${actual_start_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${actual_start_quarter}
     END ;;
   }
 
@@ -324,7 +322,6 @@ view: +dim_eor_contracts {
     WHEN {% parameter timeframe_picker %} = 'Date' THEN ${contract_anticipated_or_realized_end_date_date}
     WHEN {% parameter timeframe_picker %} = 'Week' THEN ${contract_anticipated_or_realized_end_date_week}
     WHEN {% parameter timeframe_picker %} = 'Month' THEN ${contract_anticipated_or_realized_end_date_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${contract_anticipated_or_realized_end_date_quarter}
     END ;;
   }
 

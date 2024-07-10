@@ -1,0 +1,83 @@
+version: 2
+
+models:
+
+  - name: dim_signup_and_onboarding_entity_steps
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Rafael Henrique Onboarding Team
+        
+        dimensional model which tracks current and previous historical global payroll onboarding steps for each entity
+
+    columns:
+      - name: entity_id
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__entity_id") }}
+
+      - name: onboarding_step_id
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__onboarding_step_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__organization_id") }}
+
+      - name: checklist_type
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__checklist_type") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__cs_customer_tier") }}
+
+      - name: current_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__current_step") }}
+
+      - name: groups_minutes_spent_on_each_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__groups_minutes_spent_on_each_step") }}
+
+      - name: groups_minutes_spent_on_each_step_number
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__groups_minutes_spent_on_each_step_number") }}
+
+      - name: minutes_spent_at_each_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__minutes_spent_at_each_step") }}
+
+      - name: previous_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__previous_step") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__profile_type") }}
+
+      - name: seconds_spent_at_each_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__seconds_spent_at_each_step") }}
+
+      - name: total_time_spent_on_all_steps
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__total_time_spent_on_all_steps") }}
+
+      - name: current_step_completed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__current_step_completed_at") }}
+
+      - name: entity_created_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__entity_created_at") }}
+
+      - name: organization_created_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__organization_created_at") }}
+
+      - name: previous_step_completed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entity_steps__previous_step_completed_at") }}

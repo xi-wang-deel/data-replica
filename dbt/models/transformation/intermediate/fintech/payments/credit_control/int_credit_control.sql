@@ -15,10 +15,17 @@ with overdue_invoices as (
         contract.contract_type,
         org.name as organization_name,
         org.screening_status,
-        'https://admin.deel.network/organizations/' || org.organization_id || '/overview' as admin_org_link,
-        org.csm,
         org.is_contractor_payout_blocked,
         org.is_deposit_refund_blocked,
+        org.has_entities_w_gp_early_payouts_allowed,
+        org.has_entities_w_gp_notifications_enabled,
+        org.has_entities_w_eor_early_payouts_allowed,
+        org.has_entities_w_eor_notifications_enabled,
+        org.has_blocked_withdrawals_from_balance,
+        org.is_written_off,
+        org.credit_score_probability,
+        'https://admin.deel.network/organizations/' || org.organization_id || '/overview' as admin_org_link,
+        org.csm,
         child_invoice.status as invoice_status,
         coalesce(
             iff(
@@ -97,10 +104,10 @@ with overdue_invoices as (
 overdue_invoices_history as (
     select
         dim_date.date,
-        dim_date.is_week_last_day_or_now,
-        dim_date.is_month_last_day_or_now,
-        dim_date.is_quarter_last_day_or_now,
-        dim_date.is_year_last_day_or_now,
+        dim_date.is_week_last_day_or_now::boolean as is_week_last_day_or_now,
+        dim_date.is_month_last_day_or_now::boolean as is_month_last_day_or_now,
+        dim_date.is_quarter_last_day_or_now::boolean as is_quarter_last_day_or_now,
+        dim_date.is_year_last_day_or_now::boolean as is_year_last_day_or_now,
         datediff(day, overdue_invoices.modified_due_date, dim_date.date) as overdue_days_cnt,
         case
             when overdue_days_cnt < 5 then '0 Stage [0-4] (No Action)'
@@ -123,6 +130,16 @@ overdue_invoices_history as (
             when overdue_days_cnt <= 28 then '5. Legal Team: Call the Customer'
             when overdue_days_cnt > 28 then '6. Legal Team: Post Legal Letter'
         end as collection_actions,
+        case
+            when overdue_days_cnt = 0 then '2. On due date'
+            when overdue_days_cnt <= 10 then '3. 1-10'
+            when overdue_days_cnt <= 20 then '4. 11-20'
+            when overdue_days_cnt <= 30 then '5. 21-30'
+            when overdue_days_cnt <= 60 then '6. 31-60'
+            when overdue_days_cnt <= 90 then '7. 61-90'
+            when overdue_days_cnt <= 120 then '8. 91-120'
+            when overdue_days_cnt > 120 then '9. 121+'
+        end as overdue_days_bucket,
         overdue_invoices.*
     from {{ ref('dim_date') }} as dim_date
         left join overdue_invoices
@@ -156,11 +173,13 @@ final as (
         payment_method_type_group,
         collection_stages,
         collection_actions,
+        overdue_days_bucket,
 
         -- Numerics
         current_overdue_days_cnt,
         overdue_days_cnt,
         amount_usd,
+        credit_score_probability,
 
         -- Booleans
         is_contractor_payout_blocked,
@@ -170,6 +189,12 @@ final as (
         is_quarter_last_day_or_now,
         is_year_last_day_or_now,
         date = current_date as is_current_state,
+        has_entities_w_gp_early_payouts_allowed,
+        has_entities_w_gp_notifications_enabled,
+        has_entities_w_eor_early_payouts_allowed,
+        has_entities_w_eor_notifications_enabled,
+        has_blocked_withdrawals_from_balance,
+        is_written_off,
 
         -- Dates
         date,

@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     schema = 'core',
-    tags = ['daily', 'core', 'product_features']
+    tags = ['daily', 'core', 'product_usage']
   )
 }}
 
@@ -28,14 +28,15 @@ eor_expenses__count_expenses as ( -- CTE for the count_expenses metric
         iec.contract_id,
         'eor' as feature_category,
         'eor_expenses' as feature_name,
-        'count_contracts_w_expenses' as metric_name,
-        count(distinct iec.contract_id) as metric_result
+        'count_eor_contracts_w_expenses' as metric_name,
+        1::integer as metric_result
     from {{ ref('int_eor_adjustment_requests') }} as ar
         left join {{ ref('int_eor_contracts') }} as iec
             on ar.eor_contract_id = iec.eor_contract_id
     where
         ar.payroll_report_column_system_name = 'EXPENSE'
     group by all
+    having count(distinct ar.adjustment_request_id) > 0
 ),
 
 eor_benefits__is_enrolled_in_benefits as ( -- CTE for the is_enrolled_in_benefits metric
@@ -51,6 +52,7 @@ eor_benefits__is_enrolled_in_benefits as ( -- CTE for the is_enrolled_in_benefit
     where
         status = 'ENROLLED'
         and deleted_at is null
+        and contract_type = 'EOR' -- this metric is only for EOR benefits
     group by all
 ),
 
@@ -70,6 +72,23 @@ contracts_equity__count_equities as ( -- CTE for the count_equities metric
     group by all
 ),
 
+client_payment_autopay__is_autopay_enabled as (
+    select
+        contracts.activated_at::date as start_date,
+        coalesce(contracts.deactivated_at::date, current_date) as end_date,
+        contracts.contract_id,
+        'fintech' as feature_category,
+        'client_payment_autopay' as feature_name,
+        'is_autopay_enabled' as metric_name,
+        1::integer as metric_result
+    from {{ ref('int_contracts') }} as contracts
+        inner join {{ ref('base_team') }} as team
+            on contracts.team_id = team.team_id
+    where
+        team.is_auto_pay_enabled = true
+        and contracts.contract_type_main in ('ic', 'eor')
+),
+
 contract_feature_union as ( -- Union all contract feature CTE's into one table
     select *
     from eor_expenses__count_expenses
@@ -83,6 +102,11 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
 
     select *
     from contracts_equity__count_equities
+
+    union all
+
+    select *
+    from client_payment_autopay__is_autopay_enabled
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

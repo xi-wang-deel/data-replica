@@ -206,7 +206,7 @@ from
         on sc.contract_id = c.contract_id
 
     -- for a more accurate representation we should have eor contract changes
-    left join {{ ref('base_eor_contracts') }} ec
+    left join {{ ref('int_eor_contracts') }} ec
         on c.contract_id = ec.contract_id
 
     left join {{ ref('sf_account_owner_history') }} as sf

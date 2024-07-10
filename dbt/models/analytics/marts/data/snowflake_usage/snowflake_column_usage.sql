@@ -30,7 +30,8 @@ final as (
         cols.column_name,
         cols.is_looker_query,
         cols.is_sensitive,
-        cols.is_explicit_select
+        cols.is_explicit_select,
+        cols.is_human_user
     from {{ ref('int_snowflake_column_usage') }} as cols
         inner join table_spine as ts
             on cols.reference = ts.reference

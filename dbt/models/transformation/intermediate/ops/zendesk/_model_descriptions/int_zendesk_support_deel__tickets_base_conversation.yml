@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__tickets_base_conversation
+    description:  |
+        
+        Data Owner: Javier Gamboa [Central Ops]
+      
+        Intermediate model to union the comments and chat events on a ticket. 
+        One row per comment/chat event.
+
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__user_id") }}
+
+      - name: body
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__body") }}
+
+      - name: comment_sequence
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__comment_sequence") }}
+
+      - name: created
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__created") }}
+
+      - name: is_customer_support
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_customer_support") }}
+
+      - name: is_employee_experience
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_employee_experience") }}
+
+      - name: is_payroll
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_payroll") }}
+
+      - name: is_public
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_public") }}
+
+      - name: role
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__role") }}
+
+      - name: type
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__type") }}

@@ -1,4 +1,4 @@
--- stg_stripe_sorted__subscription_history.sql
+-- stg_stripe_sorted__subscription_history
 
 {{
   config(

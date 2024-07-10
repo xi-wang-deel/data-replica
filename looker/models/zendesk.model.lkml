@@ -17,8 +17,6 @@ include: "../views/dbt_jira/*/+fact_jira_issues.view.lkml"
 include: "../views/dbt_jira/*/fact_jira_slas.view.lkml"
 include: "../views/dbt_jira/*/+fact_jira_slas.view.lkml"
 
-include: "../views/dbt_product/*.view.lkml"
-
 
 ################
 #---EXPLORES---#
@@ -119,11 +117,6 @@ explore: tickets {
             and ${zendesk_support_deel__events_history.event_category} = 'handling';;
     relationship: one_to_many
   }
-  # join: tickets_field_history {
-  #   type: left_outer
-  #   sql_on: ${tickets.id} = ${tickets_field_history.ticket_id} ;;
-  #   relationship: one_to_many
-  # }
 
   join: assignee {
     from: users
@@ -219,7 +212,7 @@ explore: tickets {
   join: fact_jira_issues {
     view_label: "Ι Jira Issues"
     type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${zd_jira_links.jira_issue_id} ;;
+    sql_on: ${fact_jira_issues.issue_id} = ${zd_jira_links.jira_issue_id} ;;
     relationship: many_to_one
   }
 
@@ -227,7 +220,7 @@ explore: tickets {
    from: fact_jira_slas
    view_label: "Ι Jira SLAs"
    type: left_outer
-   sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+   sql_on: ${fact_jira_issues.issue_id} = ${jira_slas.issue_id} ;;
    relationship: one_to_many
  }
 
@@ -275,14 +268,6 @@ explore: tickets {
     type: left_outer
     relationship: many_to_one
     sql_on: ${tickets.custom_destination_country} = ${destination_country.zendesk_destination_country} ;;
-  }
-
-  join: beehive_metrics {
-    from: zendesk_support_deel__project_beehive_metrics
-    view_label: "Ι ZD Beehive - Do Not Use"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${tickets.id} = ${beehive_metrics.l1_root_ticket} ;;
   }
 
 

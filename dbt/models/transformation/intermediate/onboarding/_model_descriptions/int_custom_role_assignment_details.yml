@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: int_custom_role_assignment_details
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table contains the details of custom role assignments and creations
+
+    columns:
+      - name: organization_audit_event_id
+        description: |
+          {{ doc("int_custom_role_assignment_details__organization_audit_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: assignee_profile_id
+        description: |
+          {{ doc("int_custom_role_assignment_details__assignee_profile_id") }}
+
+      - name: assigning_profile_id
+        description: |
+          {{ doc("int_custom_role_assignment_details__assigning_profile_id") }}
+
+      - name: audit_id
+        description: |
+          {{ doc("int_custom_role_assignment_details__audit_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_custom_role_assignment_details__organization_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("int_custom_role_assignment_details__transaction_id") }}
+
+      - name: event_name
+        description: |
+          {{ doc("int_custom_role_assignment_details__event_name") }}
+
+      - name: is_assigned_role_custom
+        description: |
+          {{ doc("int_custom_role_assignment_details__is_assigned_role_custom") }}
+
+      - name: role_description
+        description: |
+          {{ doc("int_custom_role_assignment_details__role_description") }}
+
+      - name: role_name
+        description: |
+          {{ doc("int_custom_role_assignment_details__role_name") }}
+
+      - name: scope
+        description: |
+          {{ doc("int_custom_role_assignment_details__scope") }}
+
+      - name: was_assigned_by_deel
+        description: |
+          {{ doc("int_custom_role_assignment_details__was_assigned_by_deel") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_custom_role_assignment_details__created_at") }}         - not_null

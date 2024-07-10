@@ -42,7 +42,7 @@ application_survey_submissions as (
 ),
 
 eor_contracts as (
-    select * from {{ ref('dim_eor_contracts') }}
+    select * from {{ ref('int_eor_contracts') }}
 ),
 
 survey_submissions_by_organization as (

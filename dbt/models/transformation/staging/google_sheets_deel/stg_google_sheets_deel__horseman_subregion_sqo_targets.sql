@@ -14,7 +14,7 @@ with final as (
         region,
         sub_region as subregion,
         segment,
-        horseman,
+        horseman as qualifying_source_category,
         product,
         -- Numerics
         sqo_target,

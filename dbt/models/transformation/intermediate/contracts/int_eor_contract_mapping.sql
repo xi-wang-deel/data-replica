@@ -29,6 +29,7 @@ with final as (
         coalesce(c.job_title_id, emp_c.job_title_id) as job_title_id,
         c.seniority_id,
         c.custom_template_id,
+        ec.eor_id,
 
         -- Strings
         c.admin_dash_link,

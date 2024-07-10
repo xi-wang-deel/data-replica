@@ -23,7 +23,9 @@ with final as (
         is_looker_query,
         is_sensitive
     from {{ ref('snowflake_table_usage') }}
-    where is_sensitive
+    where
+        is_sensitive
+        and is_human_user
 
 )
 

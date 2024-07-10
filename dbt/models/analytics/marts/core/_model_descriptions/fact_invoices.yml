@@ -573,3 +573,19 @@ models:
       - name: reconciled_amount
         description: |
           {{ doc("stg_deel_public__invoice__reconciled_amount") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_credit_control__product_category") }}
+
+      - name: invoice_category
+        description: |
+          {{ doc("int_credit_control__invoice_category") }}
+
+      - name: child_due_date
+        description: |
+          {{ doc("base_invoices__child_due_date") }}          
+
+      - name: is_contract_shielded
+        description: |
+          {{ doc("base_invoices__is_contract_shielded") }}    

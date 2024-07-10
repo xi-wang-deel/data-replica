@@ -63,7 +63,7 @@ eor_activation_deactivation as (
                 then c.completion_date
         end as deactivated_at,
         iff(c.status = 'in_progress', true, false) as is_active_now
-    from {{ ref('base_eor_contracts') }} as bec
+    from {{ ref('int_eor_contracts') }} as bec
         left join all_contracts as c
             on bec.contract_id = c.contract_id
         left join {{ ref('stg_deel_public_eor__eors') }} as eors

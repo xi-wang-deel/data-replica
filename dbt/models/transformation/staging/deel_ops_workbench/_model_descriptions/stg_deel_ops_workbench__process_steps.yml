@@ -25,6 +25,9 @@ models:
       - name: process_step_id
         description: |
           {{ doc("stg_deel_ops_workbench__process_steps__process_step_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: external_description
         description: |

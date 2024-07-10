@@ -25,6 +25,9 @@ models:
       - name: processes_id
         description: |
           {{ doc("stg_deel_ops_workbench__processes__processes_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: team_id
         description: |

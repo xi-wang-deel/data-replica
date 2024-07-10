@@ -493,6 +493,34 @@ final as (
         i.sub_total,
         i.total_tax,
         i.type,
+        iff((i.contract_id > 0 or i.contract_id in (
+            -226, -227, -228, -229, -232,
+            -233, -235, -236, -241, -234,
+            -242, -243, -250, -244, -246
+        -- The list of contract_ids that supports current version of credit control dashboard in admin
+        ))
+        and (cs.is_contract_shielded or cs.contract_type not in (
+        -- We don not cover ICs, because technically we do not pay to ICs in advance if client didn't make a payment to us
+        -- So, for now, we assume that there is no debt
+            'milestones',
+            'time_based',
+            'ongoing_time_based',
+            'pay_as_you_go_time_based',
+            'commission',
+            'payg_milestones',
+            'payg_tasks',
+            'shield_msa'
+        )), true, false) as is_covered_by_credit_control,
+        iff(
+            is_covered_by_credit_control = true, -- Applying logic only for covered by credit control invoices
+            case
+                when cs.is_contract_shielded = true then 'Shield' else coalesce(pc.product_category, pc2.product_category, 'Deel Fee')
+            end, 'Unknown'
+        ) as product_category,
+        iff(
+            is_covered_by_credit_control = true,
+            coalesce(ic.invoice_category, 'Deel Fee'), 'Unknown'
+        ) as invoice_category,
         i.status,
         i.reconciliation_status,
         i.shield_shielded_status,
@@ -588,6 +616,7 @@ final as (
 
         -- Contract Type for Invoice
         cs.contract_type_main,
+        cs.is_contract_shielded,
         case
             when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then cs.contract_type
             when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then cs.contract_type
@@ -727,6 +756,7 @@ final as (
         coalesce(pidd.last_due_date, cidd.last_due_date) as last_due_date,
         i.due_date,
         fcdd.first_child_due_date,
+        iff(i.is_parent_invoice = false, dateadd('day', coalesce(mraopt.netx_days_until_payment_due, 0), i.due_date)::date, null) as child_due_date,
         eps.updated_at as first_processing_at_status, -- Todo: remove _status suffix
         efps.updated_at as first_frontend_pending_at,
         to_date(sfsr.period_id, 'yyyy-mm') as saas_fee_service_report_period,
@@ -820,7 +850,7 @@ final as (
         left join contracts as cs
             on
                 i.contract_id = cs.contract_id
-                and cs.contract_id > 0
+                --and cs.contract_id > 0
 
         -- Pro Rata
         left join pro_rata_calculation as prc
@@ -851,6 +881,21 @@ final as (
             on i.invoice_id = transactions_totals.invoice_id
         left join client_balance_transactions as balance_transactions
             on i.invoice_id = balance_transactions.invoice_id
+
+        -- Credit control categories
+        left join {{ ref('invoice_category') }} as ic
+            on
+                i.type = ic.invoice_type
+                and i.is_parent_invoice = false
+        left join {{ ref('product_category') }} as pc
+            on
+                cs.contract_type = pc.contract_type
+                and i.is_parent_invoice = false
+        -- Fall back to the invoice's type if its contract type is not conclusive
+        left join {{ ref('product_category') }} as pc2
+            on
+                i.type = pc2.contract_type
+                and i.is_parent_invoice = false
 )
 
 select
@@ -891,6 +936,8 @@ select
     skipped_reason,
     credit_reason,
     type,
+    product_category,
+    invoice_category,
     status,
     shield_shielded_status,
     currency,
@@ -980,6 +1027,7 @@ select
     is_early_paid,
     is_paid_to_contractor,
     is_written_off,
+    is_contract_shielded,
     terminate_contract_after_payment,
     is_payable_off_platform,
     is_one_off_invoice,
@@ -1003,6 +1051,7 @@ select
 
     -- Timestamps
     due_date,
+    child_due_date,
     issued_at,
     paid_at,
     money_received_at,

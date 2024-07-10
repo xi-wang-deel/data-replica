@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_deel_credit_control__credit_control_settings
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C076B31ADK3
+
+      DEV Owner: Credit Control Team
+
+      Staging model for the deel_credit_control.credit_control_settings source.
+
+    columns:
+      - name: settings_id
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__settings_id") }}
+        tests:
+          - unique
+          - not_null
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__legal_entity_id") }}
+      - name: has_gp_early_payouts_allowed
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_gp_early_payouts_allowed") }}
+      - name: has_gp_notifications_enabled
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_gp_notifications_enabled") }}
+      - name: has_eor_early_payouts_allowed
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_eor_early_payouts_allowed") }}
+      - name: has_eor_notifications_enabled
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_eor_notifications_enabled") }}
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__updated_at") }}

@@ -16,6 +16,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."GLOBAL_PAYROLL_ACCOUNT_OWNER_ID" ;;
   }
 
+  dimension: opportunity_hr_solutions_consultant_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.opportunity_hr_solutions_consultant_id ;;
+  }
+
   dimension: is_won {
     group_label: "Boolean Filters"
     type: yesno
@@ -267,6 +273,15 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
   }
 
+  dimension: lifecycle_opportunity_type {
+    type: string
+    description: "The stage in the customer's lifecycle the opportunity falls under:
+      - New Business: Opportunity Type is New Business
+      - Expansion: All the opportunities' products have been present in an earlier Closed Won opp for the same account
+      - Cross-Sell: The customer is adding on at least one product that was not part of any of their earlier Closed Won opportunities"
+    sql: ${TABLE}.lifecycle_opportunity_type ;;
+  }
+
   dimension: quote_number {
     group_label: "Quote Details"
     type: string
@@ -310,19 +325,16 @@ view: salesforce_opportunities {
   }
 
   dimension: opportunity_owner_region {
-    group_label: "Quote Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_REGION" ;;
   }
 
   dimension: opportunity_owner_sub_region {
-    group_label: "Quote Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_SUB_REGION" ;;
   }
 
   dimension: opportunity_owner_segment {
-    group_label: "Quote Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
   }
@@ -379,7 +391,15 @@ view: salesforce_opportunities {
     sql: ${TABLE}."QUALIFYING_SOURCE_TYPE" ;;
   }
 
+  dimension: qualifying_horseman {
+    group_label: "Source / Category"
+    description: "Horseman (Marketing, AE, SDR or Partner) that qualifies opportunity, based on qualifying_source_category"
+    type: string
+    sql: ${TABLE}.qualifying_horseman ;;
+  }
+
   dimension: qualifying_horsemen {
+    hidden: yes
     group_label: "Source / Category"
     description: "Horsemen (marketing, ae, sdr or partner) that qualifies opportunity, based on qualifying_source_category"
     type: string
@@ -674,7 +694,8 @@ view: salesforce_opportunities {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_opportunities.period_component %} = 'Day' then  to_char(${opportunity_created_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${opportunity_created_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${opportunity_created_week})
         when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${opportunity_created_month})
         when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${opportunity_created_quarter})
       end ;;
@@ -685,7 +706,8 @@ view: salesforce_opportunities {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_opportunities.period_component %} = 'Day' then  to_char(${sales_qualified_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${sales_qualified_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${sales_qualified_week})
         when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${sales_qualified_month})
         when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${sales_qualified_quarter})
       end ;;
@@ -696,9 +718,21 @@ view: salesforce_opportunities {
     group_label: "Dynamic Dimension"
     sql:
         case
-          when {% parameter salesforce_opportunities.period_component %} = 'Day' then  to_char(${opportunity_close_date})
+          when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${opportunity_close_date})
+          when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${opportunity_close_week})
           when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${opportunity_close_month})
           when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${opportunity_close_quarter})
+        end ;;
+  }
+
+  dimension: d_qualified_meeting_date {
+    group_label: "Dynamic Dimensions"
+    sql:
+        case
+          when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${qualified_meeting_date})
+          when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${qualified_meeting_week})
+          when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${qualified_meeting_month})
+          when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${qualified_meeting_quarter})
         end ;;
   }
 
@@ -734,6 +768,26 @@ view: salesforce_opportunities {
     filters: [opportunity_close_date: "-NULL",
       is_won: "Yes"]
   }
+
+  measure: num_closed_won_opportunities_90d {
+    type: count
+    hidden: yes
+    drill_fields: [drill_set*]
+    filters: [opportunity_close_date: "-NULL",
+      is_won: "Yes",
+      sqo_to_closed_date_diff_d: "<= 90"]
+  }
+
+  measure: num_closed_won_opportunities_30d {
+    type: count
+    hidden: yes
+    drill_fields: [drill_set*]
+    filters: [opportunity_close_date: "-NULL",
+      is_won: "Yes",
+      sqo_to_closed_date_diff_d: "<= 30"]
+  }
+
+
 
   measure: num_closed_lost_opportunities {
     type: count
@@ -918,6 +972,30 @@ view: salesforce_opportunities {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${num_closed_won_opportunities} / nullif(${num_closed_opportunities}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: sales_qualified_to_closed_won {
+    label: "% Sales Qualified > Closed Won"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_closed_won_opportunities} / nullif(${num_sales_qualified_opportunities}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: sales_qualified_to_closed_won_30d {
+    label: "% Sales Qualified > Closed Won - 30d"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_closed_won_opportunities_30d} / nullif(${num_sales_qualified_opportunities}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: sales_qualified_to_closed_won_90d {
+    label: "% Sales Qualified > Closed Won - 90d"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_closed_won_opportunities_90d} / nullif(${num_sales_qualified_opportunities}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -1167,10 +1245,10 @@ view: salesforce_opportunities {
   }
 
   parameter: period_component {
-    hidden: yes
     group_label: "Parameters"
     type: string
-    allowed_value: {label: "Day" value: "Day"}
+    allowed_value: {label: "Date" value: "Date"}
+    allowed_value: {label: "Week" value: "Week"}
     allowed_value: {label: "Month" value: "Month"}
     allowed_value: {label: "Quarter" value: "Quarter"}
   }
@@ -1178,6 +1256,13 @@ view: salesforce_opportunities {
   ############################
   #--FUNNEL STEPS DATE DIFF--#
   ############################
+
+  dimension: sqo_to_closed_date_diff_d {
+    hidden: yes
+    type: number
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${sales_qualified_date}, ${opportunity_close_date}) ;;
+  }
 
   measure: creation_to_sqo_date_diff {
     group_label: "Funnel Steps Date Diffs"
@@ -1319,7 +1404,8 @@ view: salesforce_opportunities {
       discount_rationale,
       deal_type,
       quote_payment_frequency,
-      quote_payment_term
+      quote_payment_term,
+      lifecycle_opportunity_type
       ]
   }
 

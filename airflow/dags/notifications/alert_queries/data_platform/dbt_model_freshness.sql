@@ -11,12 +11,23 @@ with table_freshness as (
         and table_name != 'fivetran_audit'
     group by all
     having hours_since_last_sync > 3
+),
+
+table_aggregate_stats as (
+    select
+        case
+            when hours_since_last_sync <= 24 then '1) Within 1 day'
+            when hours_since_last_sync > 24 and hours_since_last_sync <= 72 then '2) Within 1-3 days'
+            when hours_since_last_sync > 72 and hours_since_last_sync <= 168 then '3) Within 3-7 days'
+            else '4) Over 1 week'
+        end as last_sync_window,
+        count(*) as count_tables
+    from table_freshness
+    group by 1
+    order by 1
 )
 
 select
-   connector_name,
-   schema_name,
-   table_name,
-   hours_since_last_sync
-from table_freshness
-order by 2, 3, 4 desc
+   *
+from table_aggregate_stats
+order by 1

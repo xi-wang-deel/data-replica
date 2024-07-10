@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_payroll_entity_activity
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

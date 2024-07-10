@@ -95,14 +95,14 @@ view: +dim_jira_status_duration {
   dimension: hs_to_resolution_minus_pending_customer {
     label: "TPT - hours to resolution minus pending customer"
     type: number
-    sql: coalesce(${fact_jira_issues.hs_to_resolution}, 0) - coalesce(${total_hours_as_pending_customer}, 0);;
+    sql: coalesce(${fact_jira_issues.hours_to_resolution}, 0) - coalesce(${total_hours_as_pending_customer}, 0);;
     description: "Indicates the number of hours from ticket creation to resolution minus time spent on pending customer status"
   }
 
   dimension: hs_to_resolution_minus_pending_customer_requestor_hrx_to_execute {
     label: "TPT - hours to resolution minus pending customer/pending requestor/hrx to execute"
     type: number
-    sql: coalesce(${fact_jira_issues.hs_to_resolution}, 0) - coalesce(${total_hours_as_pending_customer}, 0)- coalesce(${total_hours_as_pending_requestor}, 0)- coalesce(${total_hours_as_hrx_to_execute}, 0);;
+    sql: coalesce(${fact_jira_issues.hours_to_resolution}, 0) - coalesce(${total_hours_as_pending_customer}, 0)- coalesce(${total_hours_as_pending_requestor}, 0)- coalesce(${total_hours_as_hrx_to_execute}, 0);;
     description: "Indicates the number of hours from ticket creation to resolution minus time spent on the following statuses: pending customer, pending requestor & HRX to execute "
   }
 
@@ -323,7 +323,7 @@ view: +dim_jira_status_duration {
   measure: avg_total_hours_until_solved {
     group_label: "Hs on a Status - Avg"
     type: average
-    sql: ${total_hours_until_solved} ;;
+    sql: ${total_hours_until_final_solved_without_inbetween_temporary_solved} ;;
     description: "Average hours on statuses that are actionable(not Solved)"
     drill_fields: [details*]
     value_format_name: duration_hours
@@ -568,7 +568,7 @@ view: +dim_jira_status_duration {
   measure: median_total_hours_until_solved {
     group_label: "Hs on a Status - Median"
     type: number
-    sql: median(${total_hours_until_solved}) ;;
+    sql: median(${total_hours_until_final_solved_without_inbetween_temporary_solved}) ;;
     description: "Median hours on statuses that are actionable(not Solved)"
     drill_fields: [details*]
     value_format_name: duration_hours

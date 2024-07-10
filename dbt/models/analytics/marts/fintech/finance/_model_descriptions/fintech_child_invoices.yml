@@ -166,6 +166,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__total_eor_revenue_lc") }}
 
+      - name: eor_immigration_services_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_immigration_services_lc") }}
+
+      - name: total_eor_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__total_eor_revenue_lc") }}
+
       - name: int_fintech_child_invoices__amount_diff
         description: |
           {{ doc("int_fintech_child_invoices__amount_diff") }}

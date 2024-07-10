@@ -4,7 +4,7 @@
 Unique id for a record. A surrogate key created from date, organization, and business unit, and primary product code.
 {% enddocs %}
 
-{% docs int_organization_gmv_daily__date %}
+{% docs int_organization_gmv_daily__reporting_date %}
 Day that the organization's GMV activity occurred, for GMV we report activity by the invoice issued_at value
 {% enddocs %}
 

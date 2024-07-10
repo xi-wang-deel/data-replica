@@ -106,3 +106,12 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_users__team") }}
 
+      - name: sales_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__sales_role") }}
+
+      - name: segment_detailed
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment_detailed") }}         
+          
+

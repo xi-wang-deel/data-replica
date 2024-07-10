@@ -334,6 +334,16 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."BOP_FIRST_VERIFIER_EMAIL" ;;
   }
 
+  dimension: bop_first_verification_reason {
+    type: string
+    sql: ${TABLE}."BOP_FIRST_VERIFICATION_REASON" ;;
+  }
+
+  dimension: bop_first_verification_description {
+    type: string
+    sql: ${TABLE}."BOP_FIRST_VERIFICATION_DESCRIPTION" ;;
+  }
+
   dimension: last_verified_by_user_id {
     type: string
     sql: ${TABLE}."LAST_VERIFIED_BY_USER_ID" ;;

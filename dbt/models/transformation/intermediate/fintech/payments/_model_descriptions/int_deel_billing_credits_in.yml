@@ -23,6 +23,7 @@ models:
           {{ doc("int_deel_billing_credits_in__balance_transaction_id") }}
         tests:
           - unique
+          - not_null
 
       - name: organization_id
         description: |

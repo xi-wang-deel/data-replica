@@ -62,7 +62,7 @@ final as (
         iff(edd.contract_requirement_id is null, false, true) as is_submitted_on_platform
 
     from
-        {{ ref('base_eor_contracts') }} as ec
+        {{ ref('int_eor_contracts') }} as ec
         left join contract_requirements as cr
             on
                 (ec.employment_country = cr.country or cr.country is null)

@@ -48,23 +48,11 @@ cte_to_flag_deel_contractors as (
         worker_profile_id
 ),
 
-tms_base_table as (
+tms_base as ( --base CTE with all TMS data
     select
-        t.financial_transaction_id,
         t.reconciliation_id,
         t.provider,
         t.provider = 'dlocal' as is_provider_dlocal,
-        t.created_at,
-        t.provider_rate,
-        t.provider_fx_rate,
-        t.amount,
-        t.currency,
-        t.usd_amount,
-        t.market_fx_rate,
-        t.fee,
-        t.provider_tax_fee,
-        t.provider_tax_fee_currency,
-        t.provider_official_fx_rate,
         acc.financial_account_id,
         reconc.attachment_currency,
         reconc.attachment_amount,
@@ -73,17 +61,120 @@ tms_base_table as (
         reconc.attachment_counter_party_currency,
         reconc.attachment_counter_party_amount,
         reconc.reconciled_at,
-        reconc.deel_platform_id
+        reconc.deel_platform_id,
+        t.financial_transaction_id,
+        t.created_at,
+        t.provider_rate,
+        t.provider_fx_rate,
+        t.currency,
+        t.provider_official_fx_rate,
+        t.market_fx_rate,
+        t.provider_tax_fee_currency,
+        t.amount,
+        t.usd_amount,
+        t.fee,
+        t.counter_party_amount,
+        t.provider_tax_fee,
+        row_number() over (partition by t.reconciliation_id order by abs(t.counter_party_amount) desc) as rn_reconciliation_counter_party_amount
 
     from
         {{ ref('fact_treasury_transactions') }} as t -- to be referenced to transformation when treasury is refactored
         left join {{ ref('dim_treasury_account') }} as acc -- to be referenced to transformation when treasury is refactored
             on t.financial_account_id = acc.financial_account_id
         left join {{ ref('fact_treasury_reconciliations') }} as reconc -- to be referenced to transformation when treasury is refactored
-            on
-                t.reconciliation_id = reconc.reconciliation_id
-                and reconc.deel_platform_type = 'Withdrawal'
-    where t.direction = 'OUTGOING'
+            on t.reconciliation_id = reconc.reconciliation_id
+    where
+        t.direction = 'OUTGOING'
+        and reconc.deel_platform_type = 'Withdrawal'
+),
+
+tms_base_reconciliation_sum as (-- Aggregate numeric fields per reconciliation_id. This is necessary for providers with many transactions per document
+    select
+        reconciliation_id,
+        sum(amount) as amount,
+        sum(usd_amount) as usd_amount,
+        sum(fee) as fee,
+        sum(counter_party_amount) as counter_party_amount,
+        sum(provider_tax_fee) as provider_tax_fee
+
+    from tms_base
+    group by all
+),
+
+tms_base_table as (-- union reconciliations per different providers.
+    select
+        reconciliation_id,
+        provider,
+        is_provider_dlocal,
+        financial_account_id,
+        attachment_currency,
+        attachment_amount,
+        type,
+        is_reconciled,
+        attachment_counter_party_currency,
+        attachment_counter_party_amount,
+        reconciled_at,
+        deel_platform_id,
+        financial_transaction_id,
+        created_at,
+        provider_rate,
+        provider_fx_rate,
+        currency,
+        provider_official_fx_rate,
+        market_fx_rate,
+        provider_tax_fee_currency,
+        amount,
+        usd_amount,
+        fee,
+        counter_party_amount,
+        provider_tax_fee
+
+    from tms_base
+    where
+        provider not in ('bvnk')
+
+    union all
+
+    /*
+    normal providers have a 1:1 relationship between withdrawal and financial transaction
+    bvnk provides 2 transactions and one reconciliation: one for the cashout amount and one for fees.
+    The bnvk fee transaction will have counter_party_amount = 0
+    The aggregation will always prioritize the cashout fields, thus ordering by the counter_party_amount using rn_reconciliation_counter_party_amount
+    */
+    select
+        b.reconciliation_id,
+        b.provider,
+        b.is_provider_dlocal,
+        b.financial_account_id,
+        b.attachment_currency,
+        b.attachment_amount,
+        b.type,
+        b.is_reconciled,
+        b.attachment_counter_party_currency,
+        b.attachment_counter_party_amount,
+        b.reconciled_at,
+        b.deel_platform_id,
+        b.financial_transaction_id,
+        b.created_at,
+        b.provider_rate,
+        b.provider_fx_rate,
+        b.currency,
+        b.provider_official_fx_rate,
+        b.market_fx_rate,
+        b.provider_tax_fee_currency,
+        r.amount,
+        r.usd_amount,
+        r.fee,
+        r.counter_party_amount,
+        r.provider_tax_fee
+
+    from tms_base as b
+        left join tms_base_reconciliation_sum as r
+            on b.reconciliation_id = r.reconciliation_id
+    where
+        b.provider in ('bvnk')
+        and b.rn_reconciliation_counter_party_amount = 1
+    group by all
 ),
 
 base_new_cards_ids as (
@@ -111,16 +202,20 @@ base_new_cards_ids as (
 
 cards_revenues as ( -- deel cards revenue
     select
-        coalesce(b.withdrawal_card_transaction_id, r.card_transaction_id) as card_transaction_id,
+        case
+            when r.revenue_stream_id in ('2', '4') then coalesce(b.withdrawal_card_transaction_id, r.card_transaction_id)
+            else r.card_transaction_id
+        end as card_transaction_id,
         sum(iff(r.revenue_stream_id in ('2'), r.revenue_usd, 0)) as deel_cards_new_revenue_usd,
-        sum(iff(r.revenue_stream_id in ('3'), r.revenue_usd, 0)) as deel_cards_interchange_fee_usd,
         sum(iff(r.revenue_stream_id in ('4'), r.revenue_usd, 0)) as deel_card_delivery_revenue_usd,
-        sum(iff(r.revenue_stream_id in ('13', '14'), r.revenue_usd, 0)) as fx_deel_cards_revenue_usd,
+        sum(iff(r.revenue_stream_id in ('13'), r.revenue_usd, 0)) as fx_deel_cards_revenue_usd,
         sum(r.revenue_usd) as revenue_in_usd
     from {{ ref('transactional_revenue') }} as r
         left join base_new_cards_ids as b
             on r.card_transaction_id = b.revenue_card_transaction_id
-    where r.revenue_category = 'Fintech cards'
+    where
+        r.revenue_category = 'Fintech cards'
+        and r.revenue_stream_id in (2, 4, 13)
     group by all
 ),
 
@@ -217,7 +312,7 @@ final as (
         iff(w.is_deel_card, 0, r.provider_cross_border_fee_usd) as provider_cross_border_revenue_usd,
         round(payout_exchange_variable_revenue / w.initial_withdrawal_amount, 4) as calculated_exchanged_variable_pct,
         iff(w.is_deel_card, rcard.deel_cards_new_revenue_usd, 0) as deel_cards_new_revenue_usd,
-        iff(w.is_deel_card, rcard.deel_cards_interchange_fee_usd, 0) as deel_cards_interchange_fee_usd,
+        --         iff(w.is_deel_card, rcard.deel_cards_interchange_fee_usd, 0) as deel_cards_interchange_fee_usd,
         iff(w.is_deel_card, rcard.deel_card_delivery_revenue_usd, 0) as deel_card_delivery_revenue_usd,
         iff(w.is_deel_card, rcard.fx_deel_cards_revenue_usd, 0) as fx_deel_cards_revenue_usd,
         --------------------------------------------------

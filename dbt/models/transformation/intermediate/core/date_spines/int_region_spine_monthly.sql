@@ -11,7 +11,7 @@
 
 with organization_spine_monthly as (
     select
-        date,
+        reporting_month,
         region,
         sub_region,
         segment,
@@ -23,7 +23,7 @@ with organization_spine_monthly as (
 
 gtm_spine_monthly as (
     select
-        reporting_month as date,
+        reporting_month,
         region,
         sub_region,
         segment,
@@ -44,7 +44,7 @@ final as (
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['date', 'region', 'sub_region', 'segment', 'business_unit',
+    {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment', 'business_unit',
         'primary_product_code']) }} as unique_key,
     *
 from final

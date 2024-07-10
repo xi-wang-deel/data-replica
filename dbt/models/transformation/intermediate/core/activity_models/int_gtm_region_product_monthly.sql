@@ -5,7 +5,7 @@
     tags = ['daily']
 ) }}
 
-{% set opportunity_types = ['new_business', 'upsell', 'cross_sell'] %}
+{% set opportunity_types = ['new_business', 'expansion', 'cross_sell'] %}
 
 {% set horsemen = ['marketing', 'ae', 'sdr', 'partner'] %}
 
@@ -21,11 +21,15 @@ accounts_monthly as (
 ),
 
 opportunities_closed as (
-    select * from {{ ref('int_opportunities_closed_region_product_monthly') }}
+    select * from {{ ref('int_opportunity_closed_region_product_monthly') }}
 ),
 
 opportunities_sales_qualified as (
-    select * from {{ ref('int_opportunities_sales_qualified_region_product_monthly') }}
+    select * from {{ ref('int_opportunity_sales_qualified_region_product_monthly') }}
+),
+
+opportunities_qualified_meeting as (
+    select * from {{ ref('int_opportunity_qualified_meeting_region_product_monthly') }}
 ),
 
 sales_headcount as (
@@ -36,6 +40,9 @@ marketing_cost as (
     select * from {{ ref('int_marketing_cost_monthly') }}
 ),
 
+retention_and_churn as (
+    select * from {{ ref('int_retention_region_product_monthly') }}
+),
 -- TODO: Add remaining int model imports
 
 ranges_unioned as (
@@ -92,6 +99,17 @@ ranges_unioned as (
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
     from marketing_cost
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from retention_and_churn
     group by all
 ),
 
@@ -164,6 +182,8 @@ final as (
                 oc.expected_mrr_{{ opportunity_type }}_{{ horseman }}_closed_won,
             {% endfor %}
         {% endfor %}
+        qm.opportunities_new_business_qualified_meeting,
+        qm.expected_mrr_new_business_qualified_meeting,
         mc.paid_marketing_cost,
         mc.paid_marketing_acquisition_cost,
         mc.paid_marketing_awareness_cost,
@@ -173,7 +193,23 @@ final as (
         sh.sdr_active,
         sh.ae_ramped,
         sh.gwc_ramped,
-        sh.sdr_ramped
+        sh.sdr_ramped,
+        rc.saas_revenue_usd_12m,
+        rc.saas_revenue_usd_0m,
+        rc.revenue_usd_12m,
+        rc.revenue_usd_0m,
+        rc.products_churning_end_of_month,
+        rc.products_active_start_of_month,
+        rc.products_churned_end_of_month_after_active_12m,
+        rc.products_active_12m,
+        rc.products_churned_in_next_12m,
+        rc.products_won_back_in_next_12m,
+        rc.products_churning_end_of_month_orgs_above_500_usd,
+        rc.products_active_start_of_month_orgs_above_500_usd,
+        rc.products_churned_end_of_month_after_active_12m_orgs_above_500_usd,
+        rc.products_active_12m_orgs_above_500_usd,
+        rc.products_churned_in_next_12m_orgs_above_500_usd,
+        rc.products_won_back_in_next_12m_orgs_above_500_usd
     -- TODO: Add remaining metrics from other GTM areas
     from
         date_spine as ds
@@ -188,6 +224,10 @@ final as (
             on ds.unique_key = sh.unique_key
         left join marketing_cost as mc
             on ds.unique_key = mc.unique_key
+        left join opportunities_qualified_meeting as qm
+            on ds.unique_key = qm.unique_key
+        left join retention_and_churn as rc
+            on ds.unique_key = rc.unique_key
 -- TODO: Join in remaining other int GTM models
 )
 

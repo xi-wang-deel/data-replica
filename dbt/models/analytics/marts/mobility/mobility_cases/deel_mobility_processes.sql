@@ -40,6 +40,9 @@ final as (
         process.hrx_agent_id,
         process.gm_agent_id,
         process.csm_agent_id,
+        hrx_prof.signature as hrx_agent,
+        gm_prof.signature as gm_agent,
+        csm_prof.signature as csm_agent,
 
         -- other data
         types.process_type_name,
@@ -63,7 +66,7 @@ final as (
         process.created_at,
         process.updated_at,
         iff(is_closed, updates.updated_at, null) as closed_at,
-        datediff('minutes', process.created_at, coalesce(closed_at, current_timestamp())) as minutes_in_progress
+        status_duration.minutes_in_progress
 
     from
         {{ ref('stg_deel_mobility__processes') }} as process
@@ -75,6 +78,12 @@ final as (
             on updates.process_status_id = status.process_status_id
         left join status_duration
             on process.process_id = status_duration.process_id
+        left join {{ ref('stg_deel_public__profile') }} hrx_prof
+            on process.hrx_agent_id = hrx_prof.profile_uuid
+        left join {{ ref('stg_deel_public__profile') }} gm_prof
+            on process.gm_agent_id = gm_prof.profile_uuid
+        left join {{ ref('stg_deel_public__profile') }} csm_prof
+            on process.csm_agent_id = csm_prof.profile_uuid
 )
 
 select *

@@ -8,7 +8,7 @@ Primary Key Automatically assigned when the user is created
 The user's name
 {% enddocs %}
 
-{% docs zendesk_support_deel_users__active %}
+{% docs zendesk_support_deel_users__is_active %}
 false if the user has been deleted
 {% enddocs %}
 
@@ -20,7 +20,7 @@ An alias displayed to end users
 true if user uses token to access zendesk
 {% enddocs %}
 
-{% docs zendesk_support_deel_users__chat_only %}
+{% docs zendesk_support_deel_users__is_chat_only %}
 Whether or not the user is a chat-only agent
 {% enddocs %}
 
@@ -60,7 +60,7 @@ The user's locale. A BCP-47 compliant tag for the locale. If both "locale" and "
 The user's language identifier
 {% enddocs %}
 
-{% docs zendesk_support_deel_users__moderator %}
+{% docs zendesk_support_deel_users__is_moderator %}
 Designates whether the user has forum moderation capabilities
 {% enddocs %}
 
@@ -68,7 +68,7 @@ Designates whether the user has forum moderation capabilities
 Any notes you want to store about the user
 {% enddocs %}
 
-{% docs zendesk_support_deel_users__only_private_comments %}
+{% docs zendesk_support_deel_users__has_only_private_comments %}
 true if the user can only create private comments
 {% enddocs %}
 
@@ -84,7 +84,7 @@ The user's primary phone number.
 A URL pointing to the user's profile picture.
 {% enddocs %}
 
-{% docs zendesk_support_deel_users__restricted_agent %}
+{% docs zendesk_support_deel_users__is_restricted_agent %}
 If the agent has any restrictions; false for admins and unrestricted agents, true for other agents
 {% enddocs %}
 
@@ -92,15 +92,15 @@ If the agent has any restrictions; false for admins and unrestricted agents, tru
 The user's role. Possible values are "end-user", "agent", or "admin"
 {% enddocs %}
 
-{% docs zendesk_support_deel_users__shared %}
+{% docs zendesk_support_deel_users__is_shared %}
 If the user is shared from a different Zendesk Support instance. Ticket sharing accounts only
 {% enddocs %}
 
-{% docs zendesk_support_deel_users__shared_agent %}
+{% docs zendesk_support_deel_users__is_shared_agent %}
 If the user is a shared agent from a different Zendesk Support instance. Ticket sharing accounts only
 {% enddocs %}
 
-{% docs zendesk_support_deel_users__suspended %}
+{% docs zendesk_support_deel_users__is_suspended %}
 If the agent is suspended. Tickets from suspended users are also suspended, and these users cannot sign in to the end user portal
 {% enddocs %}
 
@@ -120,7 +120,7 @@ The user's time zone
 The time zone for the user
 {% enddocs %}
 
-{% docs zendesk_support_deel_users__two_factor_auth_enabled%}
+{% docs zendesk_support_deel_users__has_two_factor_auth_enabled%}
 If two factor authentication is enabled
 {% enddocs %}
 
@@ -132,7 +132,7 @@ The time the user was last updated
 The user's API url
 {% enddocs %}
 
-{% docs zendesk_support_deel_users__verified%}
+{% docs zendesk_support_deel_users__is_verified%}
 Any of the user's identities is verified.
 {% enddocs %}
 

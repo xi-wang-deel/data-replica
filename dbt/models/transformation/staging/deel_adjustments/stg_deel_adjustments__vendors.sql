@@ -1,4 +1,4 @@
--- stg_deel_adjustments__vendors.sql
+-- stg_deel_adjustments__vendors
 
 {{
   config(

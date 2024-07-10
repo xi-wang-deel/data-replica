@@ -24,11 +24,11 @@ A unique name for the organization
 Any notes you have about the organization
 {% enddocs %}
 
-{% docs zendesk_support_deel_organizations__shared_comments %}
+{% docs zendesk_support_deel_organizations__is_shared_comments %}
 End users in this organization are able to see each other's comments on tickets
 {% enddocs %}
 
-{% docs zendesk_support_deel_organizations__shared_tickets %}
+{% docs zendesk_support_deel_organizations__is_shared_tickets %}
 End users in this organization are able to see each other's tickets
 {% enddocs %}
 

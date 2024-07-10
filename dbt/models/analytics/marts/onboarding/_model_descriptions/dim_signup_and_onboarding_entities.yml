@@ -1,0 +1,96 @@
+version 2:
+
+models:
+
+  - name: dim_signup_and_onboarding_entities
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Rafael Henrique Onboarding Team
+        
+        dimensional model which tracks global payroll onboarding steps for each entity
+
+    columns:
+      - name: entity_id
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__organization_id") }}
+
+      - name: checklist_type
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__checklist_type") }}
+
+      - name: is_activate_global_payroll_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__is_activate_global_payroll_step_completed") }}
+
+      - name: is_add_your_people_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__is_add_your_people_step_completed") }}
+
+      - name: is_first_payroll_cycle_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__is_first_payroll_cycle_step_completed") }}
+
+      - name: is_global_payroll_onboarding_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__is_global_payroll_onboarding_completed") }}
+
+      - name: is_parallel_run_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__is_parallel_run_step_completed") }}
+
+      - name: is_pay_deposit_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__is_pay_deposit_step_completed") }}
+
+      - name: is_upload_registration_documents_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__is_upload_registration_documents_step_completed") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__profile_type") }}
+
+      - name: activate_global_payroll_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__activate_global_payroll_step_at") }}
+
+      - name: add_your_people_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__add_your_people_step_at") }}
+
+      - name: entity_created_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__entity_created_at") }}
+
+      - name: first_payroll_cycle_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__first_payroll_cycle_step_at") }}
+
+      - name: global_payroll_onboarding_completed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__global_payroll_onboarding_completed_at") }}
+
+      - name: global_payroll_onboarding_started_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__global_payroll_onboarding_started_at") }}
+
+      - name: organization_created_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__organization_created_at") }}
+
+      - name: parallel_run_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__parallel_run_step_at") }}
+
+      - name: pay_deposit_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__pay_deposit_step_at") }}
+
+      - name: upload_registration_documents_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__upload_registration_documents_step_at") }}

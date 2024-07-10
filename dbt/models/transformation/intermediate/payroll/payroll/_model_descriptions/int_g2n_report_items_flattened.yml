@@ -7,7 +7,7 @@ models:
         Slack Channel ID: C05BGTUMZ9Q
         Dev Owner: None
         
-        This template enriches stg_deel_public__g2n_report_items model flattening the 'data' json field and cleans up the data, formatting it in the appropriate format, ready for use in downstream models  
+        This template enriches stg_deel_public__g2n_report_items model flattening the 'data' json field and cleans up the data, formatting it in the appropriate format, ready for use in downstream models.
 
     columns:
       - name: g2n_report_item_id
@@ -45,17 +45,9 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened__employer_cost") }}
 
-      - name: eor_ops_current_pay_cycle_base_salary
+      - name: employer_other_liabilities
         description: |
-          {{ doc("int_g2n_report_items_flattened__eor_ops_current_pay_cycle_base_salary") }}
-
-      - name: eor_ops_employer_contributions
-        description: |
-          {{ doc("int_g2n_report_items_flattened__eor_ops_employer_contributions") }}
-
-      - name: eor_ops_net_salary
-        description: |
-          {{ doc("int_g2n_report_items_flattened__eor_ops_net_salary") }}
+          {{ doc("int_g2n_report_items_flattened__employer_other_liabilities") }}
 
       - name: eor_ops_severance_payout
         description: |
@@ -77,10 +69,6 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened__net_pay") }}
 
-      - name: net_salary
-        description: |
-          {{ doc("int_g2n_report_items_flattened__net_salary") }}
-
       - name: not_paid_through_deel
         description: |
           {{ doc("int_g2n_report_items_flattened__not_paid_through_deel") }}
@@ -97,10 +85,6 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened__created_at") }}
 
-      - name: deleted_at
-        description: |
-          {{ doc("int_g2n_report_items_flattened__deleted_at") }}
-
       - name: updated_at
         description: |
-          {{ doc("int_g2n_report_items_flattened__updated_at") }}
+          {{ doc("int_g2n_report_items_flattened__updated_at") }}           

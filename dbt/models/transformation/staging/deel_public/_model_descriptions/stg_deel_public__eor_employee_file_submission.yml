@@ -17,6 +17,7 @@ models:
           {{ doc("deel_public__eor_employee_file_submission__id") }}
         tests:
           - unique
+          - not_null
 
       - name: profile_id
         description: |

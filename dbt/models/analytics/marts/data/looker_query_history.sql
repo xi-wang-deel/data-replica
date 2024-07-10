@@ -23,6 +23,7 @@ with final as (
         looker_dashboard_id,
 
         -- Strings
+        looker_dashboard_url,
         looker_history_status,
         looker_history_result_source,
         looker_explore,

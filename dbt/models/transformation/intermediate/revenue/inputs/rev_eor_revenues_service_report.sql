@@ -180,7 +180,7 @@ eor_invoices as (
             on
                 sr.contract_id = c.contract_id
                 and c.contract_type in ('eor', null) -- eor mass termination and finance late fees will have null contract_ids
-        left join {{ ref('base_eor_contracts') }} as eor_c
+        left join {{ ref('int_eor_contracts') }} as eor_c
             on eor_c.contract_id = c.contract_id
         left join {{ ref('dim_eors') }} as eor
             on eor.eor_id = eor_c.eor_id

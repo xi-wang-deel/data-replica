@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: base_team
+    description: |
+      Data Owner: Data Platform Team
+      
+      TBD
+
+    columns:
+      - name: team_id
+        tests:
+          - not_null
+          - unique

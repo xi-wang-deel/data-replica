@@ -14,6 +14,9 @@ models:
       - name: category_group_id
         description: |
           {{ doc("stg_deel_adjustments__category_groups__id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: category_group_label
         description: |

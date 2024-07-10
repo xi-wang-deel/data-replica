@@ -25,55 +25,63 @@ Invoice amount usd of shield child invoice linked through shield_msa_invoice_id
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__contractor_saas_fees_revenue_lc %}
-Revenue stream id ('28') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('28') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__contractor_service_fees_revenue_lc %}
-Revenue stream id ('29') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('29') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__total_contractor_fees_revenue_lc %}
-Revenue_category = 'Contractor fees' realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue_category = 'Contractor fees' realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_revenue_lc %}
-Revenue stream id ('9') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('9') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_benefits_admin_revenue_lc %}
-Revenue stream id ('10') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('10') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_benefits_share_revenue_lc %}
-Revenue stream id ('41') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('41') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_collection_fee_revenue_lc %}
-Revenue stream id ('56') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('56') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_off_boarding_revenue_lc %}
-Revenue stream id ('57') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('57') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_cycle_payroll_revenue_lc %}
-Revenue stream id ('58') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('58') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_setup_revenue_lc %}
-Revenue stream id ('59') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('59') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_wet_ink_revenue_lc %}
-Revenue stream id ('60') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('60') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_foreign_currency_revenue_lc %}
-Revenue stream id ('62') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('62') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__total_eor_revenue_lc %}
-revenue_category = 'EOR' realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+revenue_category = 'EOR' realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_immigration_services_lc %}
+Revenue stream id ('38') realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__total_revenue_lc %}
+revenue_category in ('EOR', 'Contractor fees', 'EOR immigration fees') realized by deel, in LC
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__amount_diff %}

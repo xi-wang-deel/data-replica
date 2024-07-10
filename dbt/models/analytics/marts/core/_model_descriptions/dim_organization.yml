@@ -31,6 +31,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__csm_id") }}
 
+      - name: sdr_owner_id
+        description: |
+          {{ doc("base_organization__sdr_owner_id") }}
+
       - name: sf_onboarding_manager_id
         description: |
           sf_onboarding_manager_id
@@ -140,6 +144,18 @@ models:
       - name: account_owner_email
         description: "Email of the accounts owner at Deel"
 
+      - name: account_owner_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_region") }}
+
+      - name: account_owner_sub_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}
+
+      - name: account_owner_segment
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_segment") }}
+
       - name: sf_onboarding_manager_name
         description: "Name of the on-boarding manager of the organization"
 
@@ -148,6 +164,14 @@ models:
 
       - name: csm_email
         description: "Email of the CSM agent/team"
+
+      - name: sdr_owner
+        description: |
+          {{ doc("int_organization_salesforce__sdr_owner") }}
+
+      - name: sdr_owner_email
+        description: |
+          {{ doc("int_organization_salesforce__sdr_owner_email") }}
 
       - name: alliance_account_name
         description: "Name of the alliance"
@@ -753,3 +777,39 @@ models:
       - name: screening_status
         description: |
           {{ doc("deel_public_organization__screening_status") }}
+          
+      - name: has_blocked_withdrawals_from_balance
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_actions__has_blocked_withdrawals_from_balance") }}
+
+      - name: is_written_off
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_actions__is_written_off") }}
+
+      - name: has_entities_w_gp_early_payouts_allowed
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_gp_early_payouts_allowed") }}
+
+      - name: has_entities_w_gp_notifications_enabled
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_gp_notifications_enabled") }}
+
+      - name: has_entities_w_eor_early_payouts_allowed
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_eor_early_payouts_allowed") }}
+
+      - name: has_entities_w_eor_notifications_enabled
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_settings__has_eor_notifications_enabled") }}
+
+      - name: netx_terms_created_at
+        description: |
+          {{ doc("base_organization__netx_terms_created_at") }}
+
+      - name: has_enabled_milestone_due_date_reminder
+        description: |
+          {{ doc("deel_public__ic_organization_settings__has_enabled_milestone_due_date_reminder") }}
+
+      - name: milestone_reminder_due_days
+        description: |
+          {{ doc("deel_public__ic_organization_settings__milestone_reminder_due_days") }}

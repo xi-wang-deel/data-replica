@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_retention_organization_product_monthly
+    description: |
+      Data Owner: Analytics Engineering
+
+      DEV Owner: None
+
+      Model Description: |
+      
+      This model aggregates a monthly log of retention records by organization at the granularity of month / organization id / business unit / primary product code
+
+    columns:
+      - name: unique_key
+        description: "Primary key"
+        tests:
+          - not_null
+          - unique

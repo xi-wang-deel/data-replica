@@ -47,6 +47,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
 
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
       - name: business_unit
         description: |
           {{ doc("business_units__business_unit") }}
@@ -57,12 +61,12 @@ models:
 
       - name: segment
         description: |
-          {{ doc("int_golden_deel__company_segment") }}
+          {{ doc("int_organization_salesforce__account_owner_segment") }}
 
       - name: region
         description: |
-          {{ doc("int_orgranization_spine_daily__region") }}
+          {{ doc("int_organization_salesforce__account_owner_region") }}
 
       - name: sub_region
         description: |
-          {{ doc("int_orgranization_spine_daily__sub_region") }}
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}

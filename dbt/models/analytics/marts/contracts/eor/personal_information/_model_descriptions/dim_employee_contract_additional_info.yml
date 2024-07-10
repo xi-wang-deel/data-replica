@@ -14,6 +14,10 @@ models:
           - unique
           - not_null
 
+      - name: contract_type
+        description: |
+          {{ doc("dim_employee_contract_additional_info__contract_type") }}
+
       - name: dob
         description: "Date of birth of an employee."
 
@@ -209,3 +213,7 @@ models:
       - name: years_in_same_position
         description: |
           {{ doc("dim_employee_contract_additional_info__years_in_same_position") }}
+
+      - name: bsn
+        description: |
+          {{ doc("dim_employee_contract_additional_info__bsn") }}

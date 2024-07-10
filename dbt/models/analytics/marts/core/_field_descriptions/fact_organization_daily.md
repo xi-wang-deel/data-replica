@@ -13,5 +13,5 @@ Returns the account owner assigned to organization. This is sourced from Salesfo
 {% enddocs %}
 
 {% docs fact_organization_daily__is_organization_active_daily %}
-Returns TRUE is an organization has either revenue_usd or contracts_active above that value of 0 on a given day.
+Returns TRUE is an organization has either saas_revenue, service_revenue, or contracts_active above that value of 0 on a given day.
 {% enddocs %}

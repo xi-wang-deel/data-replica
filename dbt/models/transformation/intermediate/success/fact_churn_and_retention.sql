@@ -1,4 +1,4 @@
--- fact_churn_and_retention
+-- fact_churn_and_retention.sql
 
 {{
   config(

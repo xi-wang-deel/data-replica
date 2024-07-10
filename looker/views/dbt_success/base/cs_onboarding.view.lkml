@@ -27,11 +27,14 @@
     fields: [
       success_plan_id,
       organization_id,
+      obm,
       product,
       success_plan_name,
       success_plan_status,
       actual_start_date,
-      closed_date
+      closed_date,
+      initial_expected_go_live_date,
+      current_expected_go_live_date
     ]
   }
 
@@ -140,14 +143,21 @@
     description: "Entity name"
   }
 
-  dimension: owner_email {
+  dimension: obm_pulse {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.obm_pulse ;;
+    description: "OBM's most recent Pulse on how the onboarding is progressing"
+  }
+
+  dimension: obm_email {
     group_label: "Success Plan Dimensions"
     type: string
     sql: ${TABLE}.owner_email ;;
     description: "Success plan owner email"
   }
 
-  dimension: owner_name {
+  dimension: obm {
     group_label: "Success Plan Dimensions"
     type: string
     sql: ${TABLE}.owner_name ;;
@@ -182,7 +192,7 @@
     description: "Total expected sales quantity"
   }
 
-  dimension: employees_onboarded {
+  dimension: obm_expected_first_paycycle_quantity {
     group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.employees_onboarded ;;
@@ -266,14 +276,14 @@
     description: "Date when success plan was closed"
   }
 
-  dimension: actual_go_live_date {
+  dimension: current_expected_go_live_date {
     group_label: "Success Plan Dates"
     type: date
     sql: ${TABLE}.actual_go_live_date ;;
     description: "Actual go live date of success plan"
   }
 
-  dimension: planned_go_live_date {
+  dimension: initial_expected_go_live_date {
     group_label: "Success Plan Dates"
     type: date
     sql: ${TABLE}.planned_go_live_date ;;
@@ -328,6 +338,13 @@
     type: yesno
     sql: ${TABLE}.is_high_potential_account ;;
     description: "A High Potential Account is an account that has been identified as having significant potential for growth and is therefore given special attention during onboarding and CS processes."
+  }
+
+  dimension: is_onboarding_delayed {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_onboarding_delayed ;;
+    description: "Returns TRUE when current_expected_go_live_date is after initial_expected_go_live_date"
   }
 
   dimension: prmpim_email {

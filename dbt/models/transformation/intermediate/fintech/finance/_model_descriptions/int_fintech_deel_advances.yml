@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: int_fintech_deel_advances
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Description: 
+        A table that summarizes fintech deel advances (platform + revenue) calculation
+        It filters only deel advances with revenue - status in ('active', 'overdue', 'lost', 'paid').        
+
+    columns:
+      - name: advance_id
+        description: |
+          {{ doc("stg_deel_public__advances__advance_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__advances__contract_id") }}
+
+      - name: contractor_id
+        description: |
+          {{ doc("stg_deel_public__advances__profile_id") }}
+
+      - name: has_been_paid
+        description: |
+          {{ doc("int_deel_advances__has_been_paid") }}
+
+      - name: root_advance_id
+        description: |
+          {{ doc("stg_deel_public_advances__root_advance_id") }}
+
+      - name: advance_amount
+        description: |
+          {{ doc("stg_deel_public__advances__advance_amount") }}
+
+      - name: approval_type
+        description: |
+          {{ doc("int_deel_advances__approval_type") }}
+
+      - name: custom_status
+        description: |
+          {{ doc("int_deel_advances__custom_status") }}
+
+      - name: days_until_due
+        description: |
+          {{ doc("int_deel_advances__days_until_due") }}
+
+      - name: total_revenue_usd
+        description: |
+          {{ doc("int_fintech_deel_advances__total_revenue_usd") }}
+
+      - name: discount_amount
+        description: |
+          {{ doc("stg_deel_public__advances__discount_amount") }}
+
+      - name: discount_rate
+        description: |
+          {{ doc("stg_deel_public__advances__discount_rate") }}
+
+      - name: external_repayment_amount
+        description: |
+          {{ doc("int_deel_advances__external_repayment_amount") }}
+
+      - name: external_repayments_count
+        description: |
+          {{ doc("int_deel_advances__external_repayments_count") }}
+
+      - name: fx_revenue_usd
+        description: |
+          {{ doc("int_deel_advances__fx_revenue_usd") }}
+
+      - name: has_been_overdue
+        description: |
+          {{ doc("int_deel_advances__has_been_overdue") }}
+
+      - name: internal_repayment_amount
+        description: |
+          {{ doc("int_deel_advances__internal_repayment_amount") }}
+
+      - name: internal_repayments_count
+        description: |
+          {{ doc("int_deel_advances__internal_repayments_count") }}
+
+      - name: purchased_amount
+        description: |
+          {{ doc("stg_deel_public__advances__purchased_amount") }}
+
+      - name: repayment_amount
+        description: |
+          {{ doc("int_deel_advances__repayment_amount") }}
+
+      - name: repayments_count
+        description: |
+          {{ doc("int_deel_advances__external_repayments_count") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__advances__status") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_public__advances__approved_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__advances__created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_public__advances__due_date") }}
+
+      - name: settled_at
+        description: |
+          {{ doc("stg_deel_public__advances__settled_at") }}
+
+      - name: settled_or_current_date
+        description: |
+          {{ doc("int_deel_advances__settled_or_current_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__advances__updated_at") }}
+
+      - name: withdrawn_at
+        description: |
+          {{ doc("int_deel_advances__withdrawn_at") }}

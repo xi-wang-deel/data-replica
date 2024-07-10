@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: stg_data_observability__looker_model_explore_joins
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores which Looker views are joined to each Model from the Looker API endpoint: LookmlModelExploreField (https://developers.looker.com/api/explorer/4.0/types/LookmlModel/LookmlModelExploreJoins?sdk=py&s=explorejoins)
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_observability_looker_model_explore_joins__pk") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: dependent_fields
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__dependent_fields") }}
+
+      - name: explore_name
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__explore_name") }}
+
+      - name: filtered_fields
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__filtered_fields") }}
+
+      - name: foreign_key
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__foreign_key") }}
+
+      - name: is_outer_only
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__is_outer_only") }}
+
+      - name: join_type
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__join_type") }}
+
+      - name: model_name
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__model_name") }}
+
+      - name: relationship
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__relationship") }}
+
+      - name: sql_foreign_key
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__sql_foreign_key") }}
+
+      - name: sql_on
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__sql_on") }}
+
+      - name: sql_table_name
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__sql_table_name") }}
+
+      - name: view_label
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__view_label") }}
+
+      - name: view_name
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__view_name") }}
+
+      - name: view_original_name
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__view_original_name") }}
+
+      - name: inserted_at
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__inserted_at") }}

@@ -1,4 +1,4 @@
--- stg_deel_public__hris_termination_requests_prms.sql
+-- stg_deel_public__hris_termination_requests_prms
 
 {{
   config(
@@ -11,6 +11,7 @@
 with final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['termination_details_id', 'icp_profile_id']) }} as unique_key,
         termination_details_id,
         icp_profile_id,
 

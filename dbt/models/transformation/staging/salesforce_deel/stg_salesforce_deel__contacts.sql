@@ -15,6 +15,7 @@ with final as (
         hubspot_id_c as hubspot_id,
         owner_id,
         sdr_account_owner_c as contact_sdr_owner_id,
+        qualifying_sdr_c as qualifying_sdr_id,
         heap_id_c as heap_id,
         case
             when amp_sessions_id_c = 'deleted' then null
@@ -61,6 +62,7 @@ with final as (
             when team_size_segment_c = '2000+' then 'ENT'
             else 'other'
         end as contact_company_size_segment,
+        email_validation_detail_c as email_validation_detail,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
@@ -70,6 +72,7 @@ with final as (
         no_show_cp_c as is_no_show,
         do_not_contact_c as is_do_not_contact,
         has_opted_out_of_email,
+        email_valid_c as is_email_valid,
 
         -- Timestamps
         created_date as contact_created_at,

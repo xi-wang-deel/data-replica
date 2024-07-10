@@ -82,8 +82,8 @@ explore: revenues {
       partner_pricebook.partnerships_manager
     ]
     sql_where: ${partner_pricebook.partner_ref_code} is not null
-    ;;
-    }
+      ;;
+  }
 
   join: opportunity_team_partnership_manager {
     from: dim_partnerships_manager
@@ -190,14 +190,6 @@ explore: revenues {
     relationship: many_to_one
     sql_on: ${eor_revenue_details.contract_id} = ${dim_eor_contracts.contract_id} ;;
   }
-
-  join: eor_contract_benefits {
-    from: fact_eor_contract_benefits
-    type: left_outer
-    sql_on: ${dim_eor_contracts.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
-    relationship: many_to_one
-  }
-
   join: revenue_contracts {
     from: fact_contracts
     fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group, revenue_contracts.client_legal_entity_id, revenue_contracts.is_hourly]
@@ -402,7 +394,7 @@ explore: revenue_summary {
   description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_revenue/explore_revenue_summary.md"
   fields: [ALL_FIELDS*,
     -dim_revenue_stream.count
-    ]
+  ]
 
   join: dim_revenue_stream {
     view_label: "Revenue Stream"

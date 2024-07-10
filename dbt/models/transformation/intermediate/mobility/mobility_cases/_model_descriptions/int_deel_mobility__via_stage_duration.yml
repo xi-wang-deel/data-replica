@@ -13,6 +13,8 @@ models:
           {{ doc("deel_mobility_visa_immigration_assessments__id") }}
         tests:
           - not_null
+          - unique:
+              where: "clean_valid_to is null"
 
       - name: status
         description: |

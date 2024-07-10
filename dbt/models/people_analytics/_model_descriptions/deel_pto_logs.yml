@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: deel_pto_logs
+    description: |
+      Data Owner: Marlon Moro
+
+      This model is for storing PTO data at day / profile_id level for Deel employees.
+
+    columns:
+      - name: engage_ninja_pto_day_id
+        description: |
+          {{ doc('deel_pto_logs__engage_ninja_pto_day_id')}}
+        tests:
+          - unique
+          - not_null
+
+      - name: engage_ninja_profile_id
+        description: |
+          {{ doc('deel_pto_logs__engage_ninja_profile_id') }}
+
+      - name: engage_ninja_pto_request_id
+        description: |
+          {{ doc('deel_pto_logs__engage_ninja_pto_request_id') }}
+
+      - name: profile_id
+        description: |
+          {{ doc('roots_engage_ninja__pto_request_profile_id') }}
+
+      - name: employee_deel_email
+        description: |
+          {{ doc('deel_pto_logs__employee_deel_email') }}
+
+      - name: name
+        description: |
+          {{ doc('roots_engage_ninja__ooo_type_name') }}
+
+      - name: is_public_holiday
+        description: |
+          {{ doc('roots_engage_ninja__ooo_type_is_public_holiday') }}
+
+      - name: is_pto
+        description: |
+          {{ doc('roots_engage_ninja__ooo_type_is_pto') }}
+
+      - name: pto_date
+        description: |
+          {{ doc('roots_engage_ninja__pto_day_pto_date') }}
+
+      - name: hours
+        description: |
+          {{ doc('roots_engage_ninja__pto_day_hours') }}
+
+      - name: local_timezone
+        description: |
+          {{ doc('roots_engage_ninja__pto_day_local_timezone') }}

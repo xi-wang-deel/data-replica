@@ -27,7 +27,7 @@ with final as (
         enrolled_date
     -- Semi-structured data
     from
-        {{ source('deel_public', 'ba_contract_benefit_dependents') }}
+        {{ source('deel_benefits', 'contract_benefit_dependents') }}
     where _fivetran_deleted = false
 )
 

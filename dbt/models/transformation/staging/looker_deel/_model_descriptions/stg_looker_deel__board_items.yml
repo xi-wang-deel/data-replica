@@ -1,0 +1,121 @@
+version: 2
+
+models:
+  - name: stg_looker_deel__board_items
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores all Looker Board Items from the Looker API endpoint: BoardItem (https://developers.looker.com/api/explorer/4.0/types/Board/BoardItem?sdk=py&s=board)
+    columns:
+      - name: board_item_id
+        description: |
+          {{ doc("stg_looker_deel__board_items__board_item_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: board_section_id
+        description: |
+          {{ doc("stg_looker_deel__board_items__board_section_id") }}
+
+      - name: content_favorite_id
+        description: |
+          {{ doc("stg_looker_deel__board_items__content_favorite_id") }}
+
+      - name: content_metadata_id
+        description: |
+          {{ doc("stg_looker_deel__board_items__content_metadata_id") }}
+
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_looker_deel__board_items__dashboard_id") }}
+
+      - name: look_id
+        description: |
+          {{ doc("stg_looker_deel__board_items__look_id") }}
+
+      - name: lookml_dashboard_id
+        description: |
+          {{ doc("stg_looker_deel__board_items__lookml_dashboard_id") }}
+
+      - name: board_item_title
+        description: |
+          {{ doc("stg_looker_deel__board_items__board_item_title") }}
+
+      - name: content_created_by
+        description: |
+          {{ doc("stg_looker_deel__board_items__content_created_by") }}
+
+      - name: custom_description
+        description: |
+          {{ doc("stg_looker_deel__board_items__custom_description") }}
+
+      - name: custom_image_url
+        description: |
+          {{ doc("stg_looker_deel__board_items__custom_image_url") }}
+
+      - name: custom_title
+        description: |
+          {{ doc("stg_looker_deel__board_items__custom_title") }}
+
+      - name: custom_url
+        description: |
+          {{ doc("stg_looker_deel__board_items__custom_url") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_looker_deel__board_items__description") }}
+
+      - name: image_url
+        description: |
+          {{ doc("stg_looker_deel__board_items__image_url") }}
+
+      - name: is_item_using_custom_description
+        description: |
+          {{ doc("stg_looker_deel__board_items__is_item_using_custom_description") }}
+
+      - name: is_item_using_custom_image
+        description: |
+          {{ doc("stg_looker_deel__board_items__is_item_using_custom_image") }}
+
+      - name: is_item_using_custom_title
+        description: |
+          {{ doc("stg_looker_deel__board_items__is_item_using_custom_title") }}
+
+      - name: is_item_using_custom_url
+        description: |
+          {{ doc("stg_looker_deel__board_items__is_item_using_custom_url") }}
+
+      - name: item_favorite_count
+        description: |
+          {{ doc("stg_looker_deel__board_items__item_favorite_count") }}
+
+      - name: item_folder_location
+        description: |
+          {{ doc("stg_looker_deel__board_items__item_folder_location") }}
+
+      - name: item_order
+        description: |
+          {{ doc("stg_looker_deel__board_items__item_order") }}
+
+      - name: item_url
+        description: |
+          {{ doc("stg_looker_deel__board_items__item_url") }}
+
+      - name: item_view_count
+        description: |
+          {{ doc("stg_looker_deel__board_items__item_view_count") }}
+
+      - name: user_board_permissions
+        description: |
+          {{ doc("stg_looker_deel__board_items__user_board_permissions") }}
+
+      - name: content_updated_at
+        description: |
+          {{ doc("stg_looker_deel__board_items__content_updated_at") }}
+
+      - name: inserted_at
+        description: |
+          {{ doc("stg_looker_deel__board_items__inserted_at") }}
+
+

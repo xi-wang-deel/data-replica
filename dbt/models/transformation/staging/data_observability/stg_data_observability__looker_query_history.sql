@@ -23,6 +23,7 @@ with final as (
         history_status,
         history_result_source,
         query_explore,
+        query_model,
         user_name,
         user_email,
         dashboard_title,
@@ -34,7 +35,9 @@ with final as (
         inserted_at,
 
         -- Semi-structured Data
-        parse_json(query_fields)::array as query_fields
+        parse_json(query_fields)::array as query_fields,
+        parse_json(query_filters)::array as query_filters,
+        parse_json(query_pivots_used)::array as query_pivots
 
     from {{ source('data_observability', 'looker_history') }}
 )

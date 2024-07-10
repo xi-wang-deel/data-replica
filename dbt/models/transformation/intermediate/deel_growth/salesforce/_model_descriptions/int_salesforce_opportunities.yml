@@ -54,6 +54,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
 
+      - name: lifecycle_opportunity_type
+        description: |
+          {{ doc("int_salesforce_opportunities__lifecycle_opportunity_type") }}
+
       - name: main_value
         description: |
           {{ doc("stg_salesforce_deel_opportunities__main_value") }}

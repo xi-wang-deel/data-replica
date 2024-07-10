@@ -109,6 +109,10 @@ The owner of a contact in Salesforce
 The SDR owner of a contact in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__qualifying_sdr_id %}
+User ID of the SDR who qualified the contact
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__lead_source %}
 Used for identifying inbound vs outbound leads, with some detail
 {% enddocs %}
@@ -192,4 +196,12 @@ True if the user has opted out of being contacted by email
 The current Frontier score for the contact's account. Note: should ideally be set on Salesforce, but as Frontier score 
 is sometimes set after contact creation (and should then be carried over to all the account's contacts), we perform that 
 transformation in a base table in dbt instead
+{% enddocs %}
+
+{% docs base_salesforce_deel_contacts__is_email_valid %}
+True if email of lead/contact is valid email address
+{% enddocs %}
+
+{% docs base_salesforce_deel_contacts__email_validation_detail %}
+Details of email validation: Valid, Invalid Personal, Invalid, Catchall
 {% enddocs %}

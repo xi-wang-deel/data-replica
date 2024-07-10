@@ -22,7 +22,9 @@ include: "../views/dbt_finance/refined/+fintech_payout_payslip.view.lkml"
 include: "../views/dbt_finance/refined/+intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/refined/+monthly_fintech_margin.view.lkml"
 
-
+# fact_invoices include
+include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -37,6 +39,13 @@ explore: fintech__margin_payin {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fintech__margin_payin.organization_id} = ${organization.id} ;;
+  }
+  join: organization_country {
+    from: dim_country
+    type: left_outer
+    view_label: "Organization Country"
+    sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
+    relationship: many_to_one
   }
 }
 

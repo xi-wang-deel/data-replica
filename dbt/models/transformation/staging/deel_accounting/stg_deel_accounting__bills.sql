@@ -48,16 +48,25 @@ final as (
         sync_attempt_status,
         -- error stored in different JSON objects and paths
         iff(
-            is_error,
-            coalesce(
+            is_error = true,
+            lower(coalesce(
                 v:message,
                 v:details:data:Message,
                 v:data:error,
                 v:data:Message,
                 v:details:data:Detail,
                 v:details:data
-            )::varchar, null
+            ))::varchar, null
         ) as error_message,
+        case
+            when contains(error_message, 'is not a valid') then 'data validation error'
+            when contains(error_message, 'timeout') then 'timeout error'
+            when contains(error_message, 'permission') then 'permission error'
+            when contains(error_message, 'subscription') then 'subscription error'
+            when contains(error_message, 'contact with the specified contact details has been archived') then 'archived data error'
+            when contains(error_message, 'request failed with status code') then 'request error'
+            else 'other'
+        end as error_type,
 
         -- Booleans
         is_error,
@@ -75,4 +84,5 @@ final as (
 
 )
 
-select * from final
+select *
+from final

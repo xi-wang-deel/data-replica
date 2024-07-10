@@ -50,23 +50,27 @@ models:
 
       - name: segment
         description: |
-          {{ doc("int_orgranization_spine_monthly__segment") }}
+          {{ doc("int_organization_salesforce__account_owner_segment") }}
 
       - name: region
         description: |
-          {{ doc("int_orgranization_spine_monthly__region") }}
+          {{ doc("int_organization_salesforce__account_owner_region") }}
 
       - name: sub_region
         description: |
-          {{ doc("int_orgranization_spine_monthly__sub_region") }}
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}
 
       - name: contracts_active_monthly
         description: |
           {{ doc("int_organization_contracts_monthly__contracts_active_monthly") }}
 
-      - name: contracts_new_monthly
+      - name: contracts_new
         description: |
-          {{ doc("int_organization_contracts_monthly__contracts_new_monthly") }}
+          {{ doc("int_organization_contracts_daily__contracts_new") }}
+
+      - name: contracts_ended
+        description: |
+          {{ doc("int_organization_contracts_daily__contracts_ended") }}                    
 
       - name: terminations_executed
         description: |
@@ -100,17 +104,29 @@ models:
         description: |
           {{ doc("int_organization_csat_daily__csat_reviews_submitted_neutral") }}
 
-      - name: contracts_payable_monthly
+      - name: contracts_payable
         description: |
-          {{ doc("int_organization_contracts_monthly__contracts_payable_monthly") }}
+          {{ doc("int_organization_payables_monthly__contracts_payable") }}
+
+      - name: has_contracts_payable_monthly
+        description: |
+          {{ doc("int_organization_payables_monthly__has_contracts_payable_monthly") }}
 
       - name: invoices_paid
         description: |
-          {{ doc("int_organization_invoices_paid_daily__invoices_paid") }}
+          {{ doc("int_organization_payables_monthly__invoices_paid") }}
 
       - name: invoice_paid_amount_usd
         description: |
-          {{ doc("int_organization_invoices_paid_daily__invoice_paid_amount_usd") }}
+          {{ doc("int_organization_payables_monthly__invoice_paid_amount_usd") }}
+
+      - name: invoices_issued
+        description: |
+          {{ doc("int_organization_payables_monthly__invoices_issued") }}
+
+      - name: invoice_issued_amount_usd
+        description: |
+          {{ doc("int_organization_payables_monthly__invoice_issued_amount_usd") }}
 
       - name: gmv_amount_usd
         description: |
@@ -132,21 +148,21 @@ models:
         description: |
           {{ doc("int_organization_gmv_daily__gmv_open_amount_usd") }}
 
-      - name: contracts_revenue_contributing
+      - name: contracts_generating_revenue
         description: |
-          {{ doc("int_organization_revenue_monthly__contracts_revenue_contributing") }}
+          {{ doc("int_organization_revenue_monthly__contracts_generating_revenue") }}
 
       - name: saas_revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
 
+      - name: service_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__revenue_usd") }}
-
-      - name: mrr_usd
-        description: |
-          {{ doc("int_contract_revenue_daily__mrr_usd") }}
 
       - name: arr_usd
         description: |
@@ -156,14 +172,52 @@ models:
         description: |
           {{ doc("fact_organization_monthly__is_organization_active_monthly") }}
 
-      - name: is_organization_revenue_contributing
+      - name: is_organization_payable_monthly
         description: |
-          {{ doc("fact_organization_monthly__is_organization_revenue_contributing") }}
+          {{ doc("int_organization_payables_monthly__is_organization_payable_monthly") }}
 
-      - name: sum_features_used
+      - name: is_organization_paid_monthly
         description: |
-          {{ doc("fact_organization_monthly__sum_features_used") }}
-        tests:
-         - dbt_utils.accepted_range:
-              min_value: 0
-              max_value: 11
+          {{ doc("int_organization_payables_monthly__is_organization_paid_monthly") }}
+
+      - name: is_organization_generating_saas_service_revenue_monthly
+        description: |
+          {{ doc("int_organization_revenue_monthly__is_organization_generating_saas_service_revenue_monthly") }}      
+
+      - name: is_organization_generating_revenue_monthly
+        description: |
+          {{ doc("fact_organization_monthly__is_organization_generating_revenue_monthly") }}
+
+      - name: is_organization_new
+
+      - name: saas_revenue_usd_0m
+
+      - name: saas_revenue_usd_12m
+
+      - name: revenue_usd_0m
+
+      - name: revenue_usd_12m
+
+      - name: products_active_start_of_month
+
+      - name: products_churning_end_of_month
+
+      - name: products_active_12m
+
+      - name: products_churned_end_of_month_after_active_12m
+
+      - name: products_churned_in_next_12m
+
+      - name: products_won_back_in_next_12m
+
+      - name: products_active_start_of_month_orgs_above_500_usd
+
+      - name: products_churning_end_of_month_orgs_above_500_usd
+
+      - name: products_active_12m_orgs_above_500_usd
+
+      - name: products_churned_end_of_month_after_active_12m_orgs_above_500_usd
+
+      - name: products_churned_in_next_12m_orgs_above_500_usd
+
+      - name: products_won_back_in_next_12m_orgs_above_500_usd

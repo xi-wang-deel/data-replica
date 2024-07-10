@@ -22,7 +22,7 @@ with active_eor_payrolls as (
 
 contract_addons as (
     select
-        date,
+        reporting_date,
         contract_id,
         product_id,
         product_type
@@ -81,6 +81,8 @@ final as (
         aca.deactivated_at,
 
         -- Addon/Feature
+        aca.has_mobility_management_fee_subscription,
+        aca.eor_has_work_visa,
         aca.is_shielded,
         iff(addons.contract_id is not null and addons.product_type = 'nda', true, false) as has_nda_active,
         iff(addons.contract_id is not null and addons.product_type = 'dpa', true, false) as has_dpa_active,
@@ -170,7 +172,7 @@ final as (
         left join {{ ref('stg_deel_public__profile') }} as con
             on aca.contractor_profile_id = con.profile_id
         -- EOR joins
-        left join {{ ref('fact_eor_contracts') }} as ec
+        left join {{ ref('dim_eor_contracts') }} as ec
             on aca.contract_id = ec.contract_id
         left join {{ ref('int_eors') }} as eor
             on ec.eor_id = eor.eor_id
@@ -194,7 +196,7 @@ final as (
         left join contract_addons as addons
             on
                 aca.contract_id = addons.contract_id
-                and aca.date = addons.date
+                and aca.date = addons.reporting_date
     where
         aca.contract_id > 0
         and aca.is_active = true

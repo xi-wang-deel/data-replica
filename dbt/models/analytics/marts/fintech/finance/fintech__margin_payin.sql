@@ -265,11 +265,13 @@ reconciliation_invoices_agg as (
     select
         invoice_id,
         count(distinct reconciliation_id) as total_reconciliations,
+        count(distinct financial_transaction_id) as total_financial_transactions,
         count(distinct reconciliation_id) > 1 as has_invoice_more_than_1_reconciliation,
         count(distinct deel_platform_type) as count_deel_platform_type,
         array_agg(reconciliation_id) within group (order by direction asc, reconciled_at desc)[0]::string as reconciliation_id,
         array_agg(netsuite_journal_entry_id) within group (order by direction asc, reconciled_at desc)[0]::string as netsuite_journal_entry_id,
         array_agg(financial_transaction_id) within group (order by direction asc, reconciled_at desc)[0]::string as financial_transaction_id,
+        array_agg(transaction_created_at) within group (order by direction asc, transaction_created_at desc)[0]::string as transaction_created_at,
         array_agg(reconciled_at) within group (order by direction asc, reconciled_at desc)[0]::string as reconciled_at
 
     from {{ ref('int_reconciliation_invoices') }}
@@ -304,10 +306,12 @@ tms_base_table as (
         tmt.net_tms_cashin * transaction_ratio as net_tms_cashin,
         tmt.net_tms_cashin_usd * transaction_ratio as net_tms_cashin_usd,
         ria.total_reconciliations,
+        ria.total_financial_transactions,
         ria.reconciliation_id,
         ria.netsuite_journal_entry_id,
         ria.financial_transaction_id,
         ria.has_invoice_more_than_1_reconciliation,
+        ria.transaction_created_at,
         ria.reconciled_at,
         a.currency_code,
         a.name
@@ -346,19 +350,19 @@ final as (
         t.provider,
         iff(t.count_currency > 1, 'USD', t.currency_code) as account_currency,
         case
-            when t.deel_platform_type = 'Invoice' and t.total_reconciliations = 1
+            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions = 1
                 then 'one invoice one transaction'
-            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts = 1 and t.count_currency = 1
+            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions > 1 and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'one invoice many transactions - same account'
-            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts > 1 and t.count_currency = 1
+            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency = 1
                 then 'one invoice many transactions - same currency multiple accounts'
-            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1 and t.count_financial_accounts > 1 and t.count_currency > 1
+            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency > 1
                 then 'one invoice many transactions - multiple currencies'
             when t.deel_platform_type = 'InvoicePaymentTransaction' and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'many invoices one transaction'
             when
                 t.deel_platform_type = 'InvoicePaymentTransaction'
-                and t.total_reconciliations > 1
+                and t.total_financial_transactions > 1
                 and t.count_financial_accounts > 1
                 and t.count_currency = 1
                 then 'many invoice many transactions - same currency multiple accounts'
@@ -475,10 +479,12 @@ final as (
         iff(t.currency_code = i.payment_currency, true, false) as is_currency_consistent,
         iff(i.is_parent_invoice = true, coalesce(abs(i.sum_child_invoice_amount_usd - i.amount_usd) < 1, false), true)
             as is_parent_child_amount_consistent,
+        row_number() over (partition by i.invoice_id order by i.paid_at desc) = 1 as unique_invoice_filter, -- filter unique invoice_ids. Duplications may happen due process issues (less than 1% of invoices)
         -- Timestamps
         i.issued_at,
         i.paid_at,
         sr.shield_invoice_paid_at,
+        t.transaction_created_at,
         t.reconciled_at,
         i.money_received_at
 
@@ -602,10 +608,12 @@ select
     is_paired_tms_transaction,
     is_currency_consistent,
     is_parent_child_amount_consistent,
+    unique_invoice_filter,
     -- Timestamps
     issued_at,
     paid_at,
     shield_invoice_paid_at,
+    transaction_created_at,
     reconciled_at,
     money_received_at
 from final
