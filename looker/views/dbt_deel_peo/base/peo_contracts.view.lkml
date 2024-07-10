@@ -1196,7 +1196,7 @@ view: peo_contracts {
     description: "Date when the salesforce opportunity corresponding to the PEO client was closed"
     sql: ${TABLE}.client_salesforce_opportunity_close_date ;;
   }
-  
+
   dimension_group: prism_active_date {
     label: ""
     type: time
@@ -1306,5 +1306,17 @@ view: peo_contracts {
     group_label: "Status"
     description: "Timestamp when Admin status is completed"
     sql: ${TABLE}.status_completed_at ;;
+  }
+
+  dimension_group: first_payroll_issued_at {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when first payroll was issued for the PEO contract"
+    sql: ${TABLE}.first_payroll_issued_at ;;
   }
 }
