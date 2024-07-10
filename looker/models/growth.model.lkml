@@ -336,7 +336,8 @@ explore: horseman_subregion_sqo_targets {
       and ${horseman_subregion_sqo_targets.qualifying_source_category} = ${salesforce_opportunities.qualifying_source_category}
       and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.qualified_meeting_month}
       and ${horseman_subregion_sqo_targets.segment} = ${salesforce_opportunities.opportunity_owner_segment}
-      and ${salesforce_opportunities.opportunity_type} = 'New Business' ;;
+      and ${salesforce_opportunities.opportunity_type} = 'New Business'
+      and ${salesforce_opportunities.qualified_meeting_date} < current_date ;;
   }
   join: salesforce_opportunity_line_items {
     relationship: one_to_many
@@ -348,7 +349,8 @@ explore: horseman_subregion_sqo_targets {
           and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunity_line_items.qualified_meeting_month}
           and ${horseman_subregion_sqo_targets.segment} = ${salesforce_opportunity_line_items.opportunity_owner_segment}
           and ${horseman_subregion_sqo_targets.product} = ${salesforce_opportunity_line_items.product_code_grouped}
-          and ${salesforce_opportunity_line_items.lifecycle_opportunity_line_item_type} = 'New Business';;
+          and ${salesforce_opportunity_line_items.lifecycle_opportunity_line_item_type} = 'New Business'
+          and ${salesforce_opportunity_line_items.qualified_meeting_date} < current_date ;;
   }
 }
 
