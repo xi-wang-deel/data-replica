@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: int_sales_headcount_monthly
+  - name: int_sales_headcount_region_monthly
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 
@@ -20,7 +20,7 @@ models:
 
       - name: reporting_month
         description: |
-          {{ doc("int_sales_headcount_monthly__reporting_month") }}
+          {{ doc("int_sales_headcount_region_monthly__reporting_month") }}
 
       - name: deel_region
         description: |
@@ -36,24 +36,24 @@ models:
 
       - name: ae_active
         description: |
-          {{ doc("int_sales_headcount_monthly__ae_active") }}  
+          {{ doc("int_sales_headcount_region_monthly__ae_active") }}  
 
       - name: gwc_active
         description: |
-          {{ doc("int_sales_headcount_monthly__gwc_active") }}  
+          {{ doc("int_sales_headcount_region_monthly__gwc_active") }}  
 
       - name: sdr_active
         description: |
-          {{ doc("int_sales_headcount_monthly__sdr_active") }} 
+          {{ doc("int_sales_headcount_region_monthly__sdr_active") }} 
 
       - name: ae_ramped
         description: |
-          {{ doc("int_sales_headcount_monthly__ae_ramped") }}  
+          {{ doc("int_sales_headcount_region_monthly__ae_ramped") }}  
 
       - name: gwc_ramped
         description: |
-          {{ doc("int_sales_headcount_monthly__gwc_ramped") }}  
+          {{ doc("int_sales_headcount_region_monthly__gwc_ramped") }}  
 
       - name: sdr_ramped
         description: |
-          {{ doc("int_sales_headcount_monthly__sdr_ramped") }}        
+          {{ doc("int_sales_headcount_region_monthly__sdr_ramped") }}        

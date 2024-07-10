@@ -1,4 +1,4 @@
---int_sales_headcount_monthly
+--int_sales_headcount_region_monthly
 
 {{ config(
     materialized = 'table',
