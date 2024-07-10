@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: int_accounts_monthly
+    - name: int_accounts_region_monthly
       description: |
         Data Owner: Petter Premberg, Revenue & Growth
 
@@ -19,7 +19,7 @@ models:
 
       - name: activity_month
         description: |
-          {{ doc("int_accounts_monthly__reporting_month") }}
+          {{ doc("int_accounts_region_monthly__reporting_month") }}
 
       - name: deel_region
         description: |
@@ -43,12 +43,12 @@ models:
 
       - name: accounts_marketing_qualified
         description: |
-          {{ doc("int_accounts_monthly__accounts_marketing_qualified") }}
+          {{ doc("int_accounts_region_monthly__accounts_marketing_qualified") }}
 
       - name: accounts_sales_ready
         description: |
-          {{ doc("int_accounts_monthly__accounts_sales_ready") }}
+          {{ doc("int_accounts_region_monthly__accounts_sales_ready") }}
 
       - name: accounts_sales_working
         description: |
-          {{ doc("int_accounts_monthly__accounts_sales_working") }}
+          {{ doc("int_accounts_region_monthly__accounts_sales_working") }}

@@ -38,3 +38,7 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations___fivetran_synced") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations___team_id") }}

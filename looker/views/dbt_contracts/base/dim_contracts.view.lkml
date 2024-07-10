@@ -257,16 +257,16 @@ with a single user_id. This id is only used in the back-end of the app"
     type: string
     sql: ${TABLE}.contract_type_group ;;
     description: "Shows the type of contract. There are 3 main contract types deel has;
-1. IC
-    a. Pay as you go: pay_as_you_go_time_based, payg_tasks
-    b. Fixed-term contract: ongoing_time_based
-    c. Milestone: payg_milestones
-2. EOR: eor
-3. Direct Employee
-    a. GP: global_payroll
-    b. HRIS: hris_direct_employee
-    C. CMOD: contractor_outside_deel
-4. PEO: peo"
+        1. IC
+            a. Pay as you go: pay_as_you_go_time_based, payg_tasks
+            b. Fixed-term contract: ongoing_time_based
+            c. Milestone: payg_milestones
+        2. EOR: eor
+        3. Direct Employee
+            a. GP: global_payroll
+            b. HRIS: hris_direct_employee
+            C. CMOD: contractor_outside_deel
+        4. PEO: peo"
   }
 
   dimension: contract_type_main {
@@ -528,7 +528,8 @@ with a single user_id. This id is only used in the back-end of the app"
       week,
       month,
       quarter,
-      year
+      year,
+      day_of_month
     ]
     sql: ${TABLE}.created_at ;;
     description: ""
@@ -592,7 +593,7 @@ with a single user_id. This id is only used in the back-end of the app"
     description: "Date when the employment starts"
   }
 
-  dimension_group: effective_date {
+  dimension_group: effective {
     group_label: "Contract Main Milestones"
     type: time
     timeframes: [
@@ -621,31 +622,43 @@ with a single user_id. This id is only used in the back-end of the app"
     description: ""
   }
 
-  dimension_group: expected_end_date {
+  dimension_group: expected_end {
     group_label: "Contract Main Milestones"
     type: time
     timeframes: [
-      date
+      date,
+      week,
+      month,
+      quarter,
+      year
     ]
     sql: ${TABLE}.expected_end_date ;;
     description: "Date when the employment is expected to end          "
   }
 
-  dimension_group: actual_end_date {
+  dimension_group: actual_end {
     group_label: "Contract Main Milestones"
     type: time
     timeframes: [
-      date
+      date,
+      week,
+      month,
+      quarter,
+      year
     ]
     sql: ${TABLE}.actual_end_date ;;
     description: "Date when the employment ends"
   }
 
-  dimension_group: end_date {
+  dimension_group: end {
     group_label: "Contract Main Milestones"
     type: time
     timeframes: [
-      date
+      date,
+      week,
+      month,
+      quarter,
+      year
     ]
     sql: ${TABLE}.end_date ;;
     description: "Date when the employment ends. In case of missing the end date, the expected end date will be stored"
@@ -656,7 +669,11 @@ with a single user_id. This id is only used in the back-end of the app"
     type: time
     timeframes: [
       time,
-      date
+      date,
+      week,
+      month,
+      quarter,
+      year
     ]
     sql: ${TABLE}.updated_at ;;
     description: "Date of contract update"
@@ -1023,7 +1040,10 @@ status not in ('new', 'not_payable', 'declined') and type not in ('deduction', '
       time,
       date,
       week,
-      month
+      month,
+      quarter,
+      year,
+      month_name
     ]
     sql: ${TABLE}.first_payment_at ;;
     description: "Contract's first payment date"
@@ -1288,7 +1308,10 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     group_label: "Worker Fields"
     type: time
     timeframes: [
-      time
+      time,
+      date,
+      week,
+      month
     ]
     sql: ${TABLE}.worker_created_at ;;
     description: ""
@@ -1298,7 +1321,10 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     group_label: "Worker Fields"
     type: time
     timeframes: [
-      time
+      time,
+      date,
+      week,
+      month
     ]
     sql: ${TABLE}.worker_email_onboarded_at ;;
     description: "Date when an email started to use the platform or was deemed Onboarded"
@@ -1416,7 +1442,10 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     group_label: "Client Fields"
     type: time
     timeframes: [
-      time
+      time,
+      date,
+      week,
+      month
     ]
     sql: ${TABLE}.client_signed_at ;;
     description: "Client signature date"
@@ -1760,7 +1789,10 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     group_label: "Terminations"
     type: time
     timeframes: [
-      date
+      time,
+      date,
+      week,
+      month
     ]
     sql: ${TABLE}.termination_desired_end_date ;;
     description: "Desired termination date set upon initiation of termination"
@@ -1770,7 +1802,10 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     group_label: "Terminations"
     type: time
     timeframes: [
-      time
+      time,
+      date,
+      week,
+      month
     ]
     sql: ${TABLE}.termination_created_at ;;
     description: "When termination flow was created (requested)"
@@ -1780,7 +1815,10 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     group_label: "Terminations"
     type: time
     timeframes: [
-      time
+      time,
+      date,
+      week,
+      month
     ]
     sql: ${TABLE}.termination_updated_at ;;
     description: "When termination flow was updated "

@@ -146,3 +146,15 @@ models:
       - name: last_change_log_message_created_at
         description: |
           {{ doc("deel_payroll_qa_flags__last_change_log_message_created_at") }}
+
+      - name: last_user_id
+        description: |
+          {{ doc("deel_payroll_qa_flags__last_user_id") }}
+
+      - name: last_user_name
+        description: |
+          {{ doc("deel_payroll_qa_flags__last_user_name") }}
+
+      - name: change_log_user_name_list
+        description: |
+          {{ doc("deel_payroll_qa_flags__change_log_user_name_list") }}

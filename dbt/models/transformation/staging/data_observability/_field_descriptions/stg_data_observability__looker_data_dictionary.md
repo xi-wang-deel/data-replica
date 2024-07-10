@@ -80,6 +80,14 @@ Provides a link or reference to the LookML definition associated with the field.
 LookML layering allows for organizing code into flexible layers, enabling dimensions and logic to be defined and refined across multiple views. This field defines the `field_layer` which can be base, refinements, or extended layers, enhancing code readability and modularity within Looker projects.
 {% enddocs %}
 
+{% docs stg_data_observability_looker_data_dictionary__field_view_lookml_directory %}
+View Directory in the Looker project.
+{% enddocs %}
+
+{% docs stg_data_observability_looker_data_dictionary__field_view_lookml_link %}
+View Lookml Link in the Looker project
+{% enddocs %}
+
 {% docs stg_data_observability_looker_data_dictionary__num_times_historically_used %}
 ndicates the number of times the field has been used within Looker reports, dashboards, or queries. This metric helps assess the popularity and relevance of the field in data analysis.
 {% enddocs %}

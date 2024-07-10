@@ -54,3 +54,11 @@ models:
       - name: filtered_fields
         description: |
           {{ doc("stg_data_observability__looker_model_explore_joins__filtered_fields") }}
+
+      - name: field_view_lookml_directory
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_view_lookml_link") }}
+
+      - name: field_view_lookml_link
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_view_lookml_directory") }}

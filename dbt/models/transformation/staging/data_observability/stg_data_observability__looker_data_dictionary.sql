@@ -44,6 +44,12 @@ with final as (
             when lookml_link like '%2Fextended%' then 'extended'
             else 'uncategorized'
         end as field_lookml_layer,
+        left(lookml_link, position('?line=' in lookml_link) - 1) as field_view_lookml_link,
+        substr(
+            lookml_link,
+            position('%2Fviews%2F' in lookml_link) + length('%2Fviews%2F'),
+            position('%2F' in substr(lookml_link, position('%2Fviews%2F' in lookml_link) + length('%2Fviews%2F'))) - 1
+        ) as field_view_lookml_directory,
 
         -- Numerics
         coalesce(round(times_used, 0), 0) as num_times_historically_used,

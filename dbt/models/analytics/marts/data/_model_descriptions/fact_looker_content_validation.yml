@@ -7,13 +7,14 @@ models:
       
       Model Description:  This model stores which Looker views are joined to each Model from the Looker API endpoint: LookmlModelExploreField (https://developers.looker.com/api/explorer/4.0/types/LookmlModel/LookmlModelExploreJoins?sdk=py&s=explorejoins)
 
+      Model can have duplicate rows that are considered different errors by Looker.The dbt model for Looker errors may contain duplicate rows due to the JSON structure, making it impossible to perform a uniqueness test.
+
     columns:
       - name: pk
         description: |
           {{ doc("int_looker_content_validation__pk") }}
         tests:
           - not_null
-          - unique
 
       - name: error_id
         description: |

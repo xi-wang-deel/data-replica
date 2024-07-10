@@ -4,6 +4,7 @@
   config(
     materialized = 'incremental',
     unique_key = 'invoice_id',
+    snowflake_warehouse = 'TRANSFORMING_S',
     incremental_strategy = 'merge',
     schema = 'deel_public',
     on_schema_change = 'append_new_columns',

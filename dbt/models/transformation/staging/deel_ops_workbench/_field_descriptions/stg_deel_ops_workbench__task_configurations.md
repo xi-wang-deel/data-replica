@@ -23,3 +23,7 @@ Timestamp from the last time the task configuration was updated.
 {% docs stg_deel_ops_workbench__task_configurations___fivetran_synced %}
 When the record was synced via Fivetran
 {% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations___team_id %}
+Reference to the Ops Team entity
+{% enddocs %}

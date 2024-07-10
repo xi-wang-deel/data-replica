@@ -63,6 +63,38 @@ Total number of employees associated with the company
 Flag responsible to define trading companies using Trading Firm TM tag. Trading companies had contracts canceled in September23.
 {% enddocs %}
 
+{% docs dim_organization__is_hris_gender_field_enabled %}
+Whether the organization has HRIS Gender Demographic Field enabled
+{% enddocs %}
+
+{% docs dim_organization__is_hris_ethnicity_field_enabled %}
+Whether the organization has HRIS Ethnicity Demographic Field enabled
+{% enddocs %}
+
+{% docs dim_organization__is_hris_neurodiversity_field_enabled %}
+Whether the organization has HRIS Neurodiversity Demographic Field enabled
+{% enddocs %}
+
+{% docs dim_organization__is_hris_pronouns_field_enabled %}
+Whether the organization has HRIS Pronouns Demographic Field enabled
+{% enddocs %}
+
+{% docs dim_organization__is_hris_sexual_orientation_field_enabled %}
+Whether the organization has HRIS Sexual Orientation Demographic Field enabled
+{% enddocs %}
+
+{% docs dim_organization__is_hris_religious_beliefs_field_enabled %}
+Whether the organization has HRIS Religious Beliefs Demographic Field enabled
+{% enddocs %}
+
+{% docs dim_organization__is_hris_veteran_status_field_enabled %}
+Whether the organization has HRIS Veteran Status Demographic Field enabled
+{% enddocs %}
+
+{% docs dim_organization__is_hris_disability_status_field_enabled %}
+Whether the organization has HRIS Disability Status Demographic Field enabled
+{% enddocs %}
+
 {% docs dim_organization__is_daily_digest_active %}
 Is the email daily digest activated for this organization
 {% enddocs %}

@@ -694,7 +694,8 @@ view: salesforce_opportunities {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_opportunities.period_component %} = 'Day' then  to_char(${opportunity_created_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${opportunity_created_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${opportunity_created_week})
         when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${opportunity_created_month})
         when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${opportunity_created_quarter})
       end ;;
@@ -705,7 +706,8 @@ view: salesforce_opportunities {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_opportunities.period_component %} = 'Day' then  to_char(${sales_qualified_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${sales_qualified_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${sales_qualified_week})
         when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${sales_qualified_month})
         when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${sales_qualified_quarter})
       end ;;
@@ -716,9 +718,21 @@ view: salesforce_opportunities {
     group_label: "Dynamic Dimension"
     sql:
         case
-          when {% parameter salesforce_opportunities.period_component %} = 'Day' then  to_char(${opportunity_close_date})
+          when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${opportunity_close_date})
+          when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${opportunity_close_week})
           when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${opportunity_close_month})
           when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${opportunity_close_quarter})
+        end ;;
+  }
+
+  dimension: d_qualified_meeting_date {
+    group_label: "Dynamic Dimensions"
+    sql:
+        case
+          when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${qualified_meeting_date})
+          when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${qualified_meeting_week})
+          when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${qualified_meeting_month})
+          when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${qualified_meeting_quarter})
         end ;;
   }
 
@@ -1231,10 +1245,10 @@ view: salesforce_opportunities {
   }
 
   parameter: period_component {
-    hidden: yes
     group_label: "Parameters"
     type: string
-    allowed_value: {label: "Day" value: "Day"}
+    allowed_value: {label: "Date" value: "Date"}
+    allowed_value: {label: "Week" value: "Week"}
     allowed_value: {label: "Month" value: "Month"}
     allowed_value: {label: "Quarter" value: "Quarter"}
   }

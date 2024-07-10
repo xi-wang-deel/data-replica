@@ -4760,6 +4760,18 @@ view: dim_eor_contracts {
     sql: ${TABLE}."STEP_VERIFY_YOUR_IDENTITY_COMPLETED_AT" ;;
   }
 
+  dimension: termination_is_deel_pto_confirmed {
+    type: yesno
+    description: "Boolean field to mark whether the client validated the PTO amount during the termination process."
+    sql: ${TABLE}."TERMINATION_IS_DEEL_PTO_CONFIRMED" ;;
+  }
+
+  dimension: is_quote_from_draft {
+    type: yesno
+    description: "Boolean field to mark whether the client created the quote from draft mode."
+    sql: ${TABLE}."IS_QUOTE_FROM_DRAFT" ;;
+  }
+  
   dimension_group: seniority_at {
     type: time
     description: "Applicable only to EORs that are transferred. Transfer settings must be enabled on Deel Engine for the respective country. The seniority date is the original start date."

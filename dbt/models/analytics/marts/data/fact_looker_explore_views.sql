@@ -38,7 +38,9 @@ with final as (
         -- Timestamps
 
         -- Semi-structured Data
-        filtered_fields
+        filtered_fields,
+        array_agg(distinct field_view_lookml_directory)[0]::string as field_view_lookml_directory,
+        array_agg(distinct field_view_lookml_link)[0]::string as field_view_lookml_link
 
     from
         {{ ref('int_looker_model_explores_views_fields') }}

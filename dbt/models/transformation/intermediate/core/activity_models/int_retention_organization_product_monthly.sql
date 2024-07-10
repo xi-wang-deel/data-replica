@@ -115,7 +115,8 @@ activity_base_with_lag as ( -- create support fields for revenue activity
         date = date_trunc('month', current_date) as is_current_month,
         (saas_revenue_usd is not null) as has_saas_revenue_usd, -- the org has saas revenue for a particular product in the analyzed month
         (prev_saas_revenue_usd_1mth is not null) as has_prev_saas_revenue_usd_1mth, -- the org has saas revenue for a particular product in the previous 1 month
-        (prev_saas_revenue_usd_2mth is not null) as has_prev_saas_revenue_usd_2mth -- the org has saas revenue for a particular product 2 months ago
+        (prev_saas_revenue_usd_2mth is not null) as has_prev_saas_revenue_usd_2mth, -- the org has saas revenue for a particular product 2 months ago
+        (max(revenue_usd) over (partition by organization_id) < 500) as is_org_under_500_usd -- we'd like to have a way to exclude orgs which have not generated more than 500 USD in a signle month (relevant for churn)
     from revenue_base
 ),
 
@@ -163,11 +164,9 @@ enriched_revenue_product as ( -- create lags for nrr and churn
         saas_revenue_activity_type in ('churn', 'churned') as is_product_churned_end_of_month, -- churned at the end of the month
         saas_revenue_activity_type not in ('pre_saas', 'churned', 'win_back') as is_product_active_start_of_month, -- active at the start of the month
         coalesce(prev_saas_revenue_activity_type_12m not in ('pre_saas', 'churned'), false) as was_product_active_12m, -- active 12 months ago
-        count_if(saas_revenue_activity_type != 'churned') over (partition by organization_id, business_unit, primary_product_code order by date asc rows between 11 preceding and current row) = 0 as is_definitive_churn, -- has been churned for 12 months
-        saas_revenue_activity_type = 'win_back'
-        and (prev_saas_revenue_activity_type_12m != 'churned' or prev_saas_revenue_activity_type_12m is null) as is_product_won_back_after_churn_last_12m, -- won back at end of the analyzed month (for churned in the last 12 months)
-        saas_revenue_activity_type in ('win_back', 'churned')
-        and (prev_saas_revenue_activity_type_12m != 'churned' or prev_saas_revenue_activity_type_12m is null) as is_product_churned_start_of_month_after_churn_last_12m -- churned at thr start of the analyzed month (for churned in the last 12 months)
+        count_if(saas_revenue_activity_type != 'churned') over (partition by organization_id, business_unit, primary_product_code order by date asc rows between 1 following and 12 following) = 0 as is_definitive_churn, -- remained churned for the next 12 months
+        count_if(saas_revenue_activity_type = 'win_back') over (partition by organization_id, business_unit, primary_product_code order by date asc rows between 1 following and 12 following) > 0 as is_won_back_in_next_12m -- won back in the next 12 months after churn
+
     from revenue_activity_status
 
 ),
@@ -193,9 +192,22 @@ final as (
         count_if(is_product_active_start_of_month = true) as products_active_start_of_month,
         count_if(was_product_active_12m = true and is_product_churned_end_of_month = true) as products_churned_end_of_month_after_active_12m,
         count_if(was_product_active_12m = true) as products_active_12m,
-        count_if(was_product_active_12m = true and is_definitive_churn = true) as products_churned_12m,
-        count_if(is_product_won_back_after_churn_last_12m = true) as products_won_back_after_churn_last_12m,
-        count_if(is_product_churned_start_of_month_after_churn_last_12m) as products_churned_start_of_month_after_churn_last_12m
+        count_if(is_product_churning_end_of_month = true and is_definitive_churn = true) as products_churned_in_next_12m,
+        count_if(is_product_churning_end_of_month = true and is_won_back_in_next_12m = true) as products_won_back_in_next_12m,
+        /*
+         * Introducing additional churn metrics focused on customers who have spent $500 at least once (thus excluding self-service and small IC customers).
+         * These metrics are crucial for reporting churn ratios to C-Level and for company-wide ratio analysis.
+         * Including all values (without excluding customers below $500) is important for detailed churn analysis across organizational, product, on operational levels.
+         */
+        count_if(is_product_churning_end_of_month = true and is_org_under_500_usd = false) as products_churning_end_of_month_orgs_above_500_usd,
+        count_if(is_product_active_start_of_month = true and is_org_under_500_usd = false) as products_active_start_of_month_orgs_above_500_usd,
+        count_if(was_product_active_12m = true and is_product_churned_end_of_month = true and is_org_under_500_usd = false)
+            as products_churned_end_of_month_after_active_12m_orgs_above_500_usd,
+        count_if(was_product_active_12m = true and is_org_under_500_usd = false) as products_active_12m_orgs_above_500_usd,
+        count_if(is_product_churning_end_of_month = true and is_definitive_churn = true and is_org_under_500_usd = false)
+            as products_churned_in_next_12m_orgs_above_500_usd,
+        count_if(is_product_churning_end_of_month = true and is_won_back_in_next_12m = true and is_org_under_500_usd = false)
+            as products_won_back_in_next_12m_orgs_above_500_usd
     from enriched_revenue_product
     group by all
 )

@@ -12,7 +12,7 @@ with final as (
     select
         -- IDs
         id as task_configuration_id,
-
+        team_id,
         -- Strings
         source_type,
 
