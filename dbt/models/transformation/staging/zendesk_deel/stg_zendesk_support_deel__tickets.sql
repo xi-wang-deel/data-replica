@@ -155,7 +155,10 @@ with final as (
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = 'no_potential_payroll_qa_error' then false
             when tic.custom_is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment_ = '' then null
         end as is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
-
+        case
+            when tic.custom_do_you_think_this_ticket_can_be_handled_by_the_support_team_ = 'can_ticket_be_handled_by_support_yes' then true
+            when tic.custom_do_you_think_this_ticket_can_be_handled_by_the_support_team_ = 'can_ticket_be_handled_by_support_no' then false
+        end as can_be_handled_by_the_support_team,
         -- Dates
 
         -- Timestamps

@@ -1869,6 +1869,18 @@ Source: JIRA customfield_15040 -
 Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_15077_gsc_qc_final_decision %}
+GSC Project: GSC QC Final Decision-
+Source: JIRA customfield_15077 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15078_gsc_process %}
+GSC Project: GSC Process -
+Source: JIRA customfield_15078 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gsc_peo_preferred_go_live_date %}
 GSC Service Desk: Preferred Go-Live Date  - 
 label: Preferred Start Date - 
@@ -2867,6 +2879,13 @@ Business Owner: marina.lima@deel.com
 OILPE Project: Dashboard Link -
 label: Dashboard Link
 Source: JIRA customfield_15074 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15080_issue_resolution_comment %}
+OILPE Project: Issue Resolution Comment -
+label: Issue Resolution Comment
+Source: JIRA customfield_15080 -
 Business Owner: marina.lima@deel.com
 {% enddocs %}
 
