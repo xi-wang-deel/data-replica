@@ -173,6 +173,7 @@ view: fact_api_gmv {
   measure: sum_gmv_amount_usd {
     type: sum
     sql: ${gmv_amount_usd} ;;
+    value_format_name: currency_value_format
     description: "total amount of GMV in USD handled by Deel API"
     drill_fields: [detail*]
   }
