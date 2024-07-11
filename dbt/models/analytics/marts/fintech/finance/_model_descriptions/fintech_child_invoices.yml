@@ -162,17 +162,25 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__eor_foreign_currency_revenue_lc") }}
 
-      - name: total_eor_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__total_eor_revenue_lc") }}
-
       - name: eor_immigration_services_lc
         description: |
           {{ doc("int_fintech_child_invoices__eor_immigration_services_lc") }}
 
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider") }}
+
       - name: total_eor_revenue_lc
         description: |
           {{ doc("int_fintech_child_invoices__total_eor_revenue_lc") }}
+
+      - name: total_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__total_revenue_lc") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__invoice__type") }}               
 
       - name: int_fintech_child_invoices__amount_diff
         description: |
@@ -185,3 +193,11 @@ models:
       - name: is_fee_invoice
         description: |
           {{ doc("int_fintech_child_invoices__is_fee_invoice") }}          
+
+      - name: deel_shield_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_lc") }}
+
+      - name: deel_shield_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_usd") }}
