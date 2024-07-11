@@ -517,6 +517,14 @@ view: +dim_eor_contracts {
       then true else false end ;;
   }
 
+  dimension: is_on_site {
+    type: yesno
+    group_label: "EOR"
+    description: "Boolean field to determine if contract belongs to onsite worker"
+    sql:  case when ARRAY_CONTAINS('on site'::VARIANT,${current_tags}) = true
+      then true else false end ;;
+  }
+
 #}
 
 #################
