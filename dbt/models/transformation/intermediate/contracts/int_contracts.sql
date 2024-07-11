@@ -235,20 +235,6 @@ invitation_sent_at as (
     group by 1
 ),
 
--- Pending new Premium logic from devs
-premium_contracts as (
-    -- removing duplicates (there should not be any with the below filters in place,
-    -- but adding anyway to ensure the DAG will not fail (fact_contracts has a test on unique contract_id))
-    select distinct contract_id
-
-    -- taking from Guarantees rather than guarantees_snapshot rather than deel_premium
-    -- because otherwise it creates a circular logic and it does not compile
-    from {{ ref('stg_deel_public__guarantees') }}
-
-    -- filters indicating Premium contracts
-    where eligible = 'TRUE' and assessment = 'APPROVED' and plan is not null
-),
-
 has_benefit_flag as (
     select distinct contract_id
     from {{ ref('stg_deel_public__ba_contract_benefits') }}
@@ -528,7 +514,7 @@ final as (
         -- Contract Addons/Features
         -- Fields related addons or features that are in contract level and can be added to contract.
         shield_contracts.contract_id is not null as is_shielded,
-        premium_contracts.contract_id is not null as is_premium,
+        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'premium', true, false)) as is_premium,
         has_background_check.contract_oid is not null as has_background_check,
         has_benefit_flag.contract_id is not null as has_benefits,
         coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,
@@ -795,8 +781,6 @@ final as (
             on contracts.contract_id = payg_work_submitted.contract_id
         left join invitation_sent_at
             on contracts.contract_id = invitation_sent_at.contract_id
-        left join premium_contracts
-            on contracts.contract_id = premium_contracts.contract_id
         left join has_benefit_flag
             on contracts.contract_id = has_benefit_flag.contract_id
         left join was_mass_upload_contract_flag as was_mass_upload

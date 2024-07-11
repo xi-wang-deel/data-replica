@@ -319,6 +319,7 @@ sources:
       - name: admin_team_assignment_definitions
       - name: admin_profile_entities
       - name: invoice_line_item
+      - name: contract_premium_event
 
 
 

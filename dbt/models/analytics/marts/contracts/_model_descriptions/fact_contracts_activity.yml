@@ -358,3 +358,7 @@ models:
       - name: is_abandoned_ic_contract
         description: |
           {{ doc("int_all_contracts_activity__is_abandoned_ic_contract") }}
+
+      - name: is_premium_active
+        description: |
+          {{ doc("int_all_contracts_activity__is_premium_active") }}

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_premium_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C0609TD9C6N
+      
+      DEV Owner: Billi Ramirez (Contracts | Shield Team)
+      
+      Activity table for contracts with premium. Each day has a row for contracts that has a premium activated. 
+      One contract can be re-activated but if this happens, this will be under a new policy_id.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_premium_activity__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_premium_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_premium_activity__is_month_last_day_or_now") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_premium_event__contract_id") }}
+
+      - name: policy_id
+        description: |
+          {{ doc("deel_public_contract_premium_event__policy_id") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_premium_activity__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_premium_activity__deactivated_at") }}
