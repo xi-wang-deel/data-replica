@@ -24,6 +24,8 @@ include: "../views/dbt_treasury/base/*.view.lkml"
 include: "../views/dbt_treasury/refined/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_deel_extra/*.view.lkml"
+include: "../views/dbt_deel_extra/base/*.view.lkml"
+include: "../views/dbt_deel_extra/refined/*.view.lkml"
 include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_deel_framework/*.view.lkml"
@@ -31,8 +33,6 @@ include: "../views/dbt_deel_framework/base/*.view.lkml"
 include: "../views/dbt_deel_framework/refined/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
-include: "../views/dbt_deel_extra/base/*.view.lkml"
-include: "../views/dbt_deel_extra/refined/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_workbench/base/*.view.lkml"
 include: "../views/dbt_workbench/refined/*.view.lkml"
@@ -1215,6 +1215,11 @@ explore: equity_organization_agreements {
     relationship: many_to_one
     sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
   }
+}
+
+explore: eor_equity_profile_activity {
+  description: "EOR Equity enabled profiles activity"
+  view_label: "» EOR Equity Profile Activity"
 }
 
 explore: scope_of_work {
