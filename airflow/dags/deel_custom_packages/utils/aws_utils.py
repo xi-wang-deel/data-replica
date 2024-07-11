@@ -266,6 +266,8 @@ def log_output(output, log_level="info"):
     Logs the cmd output line by line
     This prevents the 256 kb per event limit on AWS cloud watch
     """
+    log.info("Logging Output...")
+    print("PRINT LOGGING OUTPUT...")
     for log_line in output.split("\n"):
         if log_level == "info":
             log.info(log_line)
