@@ -399,6 +399,18 @@ Csm email
 Csm's manager name
 {% enddocs %}
 
+{% docs int_contracts__csm_manager_email %}
+Csm's manager email
+{% enddocs %}
+
+{% docs int_contracts__csm_senior_manager_name %}
+Csm's senior manager name
+{% enddocs %}
+
+{% docs int_contracts__csm_senior_manager_email %}
+Csm's senior manager name
+{% enddocs %}
+
 {% docs int_contracts__csm_segment %}
 Csm segment
 {% enddocs %}

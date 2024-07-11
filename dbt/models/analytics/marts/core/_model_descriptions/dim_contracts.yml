@@ -969,6 +969,18 @@ models:
         description: |
           {{ doc("int_contracts__csm_manager_name") }}
 
+      - name: csm_manager_email
+        description: |
+          {{ doc("int_contracts__csm_manager_email") }}
+
+      - name: csm_senior_manager_name
+        description: |
+          {{ doc("int_contracts__csm_senior_manager_name") }}
+
+      - name: csm_senior_manager_email
+        description: |
+          {{ doc("int_contracts__csm_senior_manager_email") }}
+
       - name: csm_segment
         description: |
           {{ doc("int_contracts__csm_segment") }}
