@@ -323,7 +323,7 @@
 - name: core_revenue_qc_comparison
   owner: Trevor Pahigian
   type: send_query_results
-  schedule_interval: '0 11 * * *'
+  schedule_interval: '10 11 * * *'
   channel: C06FPFFQKS9
   message: |
     Core Revenue QC Check cc: <@U03SVHG674M>, <@U03800LM7QD>
@@ -389,3 +389,12 @@
     Our goal is to reduce these errors to the minimum. Let's keep our workspace clean and tidy :broom:
     
   query_path: alert_queries/looker_content_validation_errors_weekly_report.sql
+
+- name: core_checksum_daily_to_month
+  owner: Trevor Pahigian
+  type: send_query_results
+  schedule_interval: '0 11 * * *'
+  channel: C06FPFFQKS9
+  message: |
+    Core Models [daily/monthly] are not aligned! cc: <@U03SVHG674M>, <@U03800LM7QD>
+  query_path: alert_queries/data_platform/core_checksum_daily_to_month.sql
