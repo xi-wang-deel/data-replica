@@ -157,6 +157,8 @@ active_issue_multiselect_history_fields_mappings as (
                 active_imh.field_id = '{{ row[0] }}',
                 {% if row[4] == 'value' %}
                     active_imh.{{ row[4] }},
+                {% elif row[4] == 'jira_user_name' %}
+                    jira_user.user_name,--noqa
                 {% else %}
                     field_opt.field_option_name,
                 {% endif %}
@@ -168,6 +170,8 @@ active_issue_multiselect_history_fields_mappings as (
         active_issue_multiselect_history as active_imh
         left join field_option as field_opt
             on field_opt.id::string = active_imh.value::string
+        left join jira_user as jira_user
+            on active_imh.value = jira_user.id
         left join jira_user as jira_author
             on active_imh.author_id = jira_author.id
     group by 1
