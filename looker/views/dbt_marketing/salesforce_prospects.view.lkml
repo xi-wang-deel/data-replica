@@ -209,6 +209,12 @@ view: salesforce_prospects {
     sql: SPLIT_PART(${TABLE}."PROSPECT_EMAIL", '@', 2) ;;
   }
 
+  dimension: mql_reason {
+    group_label: "Prospect Details"
+    type: string
+    sql: ${TABLE}."MQL_REASON" ;;
+  }
+
   ################
   #--TIMESTAMPS--#
   ################
