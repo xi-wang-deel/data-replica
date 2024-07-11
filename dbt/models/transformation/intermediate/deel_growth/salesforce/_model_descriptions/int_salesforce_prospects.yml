@@ -90,6 +90,10 @@ models:
         description: |
           {{ doc("base_salesforce_deel_contacts__frontier_score") }}
 
+      - name: mql_reason
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__mql_reason") }}
+
       - name: status
         description: |
           {{ doc("stg_salesforce_deel_contacts__status") }}

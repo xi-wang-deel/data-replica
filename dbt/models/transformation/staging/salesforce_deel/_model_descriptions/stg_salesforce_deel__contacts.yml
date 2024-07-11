@@ -149,6 +149,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__marketing_qualified_at") }}
 
+      - name: mql_reason
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__mql_reason") }}
+
       - name: sales_ready_date
         description: |
           {{ doc("stg_salesforce_deel_contacts__sales_ready_date") }}
