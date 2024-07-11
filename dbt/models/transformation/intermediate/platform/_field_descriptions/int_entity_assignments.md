@@ -1,0 +1,13 @@
+# int_entity_assignments
+
+{% docs int_entity_assignments__assigned_role %}
+Name of the assignment. At the moment entity assignment is only relevant for PRMs or PIMs
+{% enddocs %}
+
+{% docs int_entity_assignments__country_code %}
+Two letter code of the country of the entity linked to the assignment
+{% enddocs %}
+
+{% docs int_entity_assignments__entity_name %}
+Name of the entity linked to the assignment
+{% enddocs %}

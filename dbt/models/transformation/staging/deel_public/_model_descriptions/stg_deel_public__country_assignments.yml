@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_public__country_assignments
+    description:  |
+        Data Owner: Hannah Webb [Central Ops]
+        
+        Data from country level assignments in admin; one row per country per role per assignee.
+        https://admin.deel.network/ticket-assignment-manager/countries
+
+    columns:
+      - name: country_assignment_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__country_assignment_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__admin_profile_id") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__assignment_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__country_assignments__country_code") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__country_assignments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__country_assignments__updated_at") }}
