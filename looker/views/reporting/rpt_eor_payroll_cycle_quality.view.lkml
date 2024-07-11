@@ -338,6 +338,27 @@ view: rpt_eor_payroll_cycle_quality {
     description: "count of ontime generated payout packages"
   }
 
+  measure: count_contracts_with_payslips {
+    type: sum
+    sql: ${TABLE}.count_contracts_with_payslips ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of contracts with payslip generated"
+  }
+
+  measure: count_contracts_no_published_payslip {
+    type: sum
+    sql: ${TABLE}.count_contracts_no_published_payslip ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of contracts with payslip generated but not published"
+  }
+
+  measure: count_contracts_late_payslips {
+    type: sum
+    sql: ${TABLE}.count_contracts_late_payslips ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count of contracts with payslip published late"
+  }
+
 #}
 
 }
