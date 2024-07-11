@@ -472,7 +472,8 @@ view: salesforce_prospects {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_prospects.period_component %} = 'Day' then  to_char(${prospect_created_date})
+        when {% parameter salesforce_prospects.period_component %} = 'Date' then  to_char(${prospect_created_date})
+        when {% parameter salesforce_prospects.period_component %} = 'Week' then  to_char(${prospect_created_week})
         when {% parameter salesforce_prospects.period_component %} = 'Month' then to_char(${prospect_created_month})
         when {% parameter salesforce_prospects.period_component %} = 'Quarter' then to_char(${prospect_created_quarter})
       end ;;
@@ -482,7 +483,8 @@ view: salesforce_prospects {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_prospects.period_component %} = 'Day' then  to_char(${marketing_qualified_date})
+        when {% parameter salesforce_prospects.period_component %} = 'Date' then  to_char(${marketing_qualified_date})
+        when {% parameter salesforce_prospects.period_component %} = 'Week' then  to_char(${marketing_qualified_week})
         when {% parameter salesforce_prospects.period_component %} = 'Month' then to_char(${marketing_qualified_month})
         when {% parameter salesforce_prospects.period_component %} = 'Quarter' then to_char(${marketing_qualified_quarter})
       end ;;
@@ -492,9 +494,21 @@ view: salesforce_prospects {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_prospects.period_component %} = 'Day' then  to_char(${sales_working_date})
+        when {% parameter salesforce_prospects.period_component %} = 'Date' then  to_char(${sales_working_date})
+        when {% parameter salesforce_prospects.period_component %} = 'Week' then  to_char(${sales_working_week})
         when {% parameter salesforce_prospects.period_component %} = 'Month' then to_char(${sales_working_month})
         when {% parameter salesforce_prospects.period_component %} = 'Quarter' then to_char(${sales_working_quarter})
+      end ;;
+  }
+
+  dimension: d_srl_created_date {
+    group_label: "Dynamic Dimension"
+    sql:
+      case
+        when {% parameter salesforce_prospects.period_component %} = 'Date' then  to_char(${sales_ready_date})
+        when {% parameter salesforce_prospects.period_component %} = 'Week' then  to_char(${sales_ready_week})
+        when {% parameter salesforce_prospects.period_component %} = 'Month' then to_char(${sales_ready_month})
+        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then to_char(${sales_ready_quarter})
       end ;;
   }
 
@@ -814,7 +828,8 @@ view: salesforce_prospects {
   parameter: period_component {
     group_label: "Parameters"
     type: string
-    allowed_value: {label: "Day" value: "Day"}
+    allowed_value: {label: "Date" value: "Date"}
+    allowed_value: {label: "Week" value: "Week"}
     allowed_value: {label: "Month" value: "Month"}
     allowed_value: {label: "Quarter" value: "Quarter"}
   }
