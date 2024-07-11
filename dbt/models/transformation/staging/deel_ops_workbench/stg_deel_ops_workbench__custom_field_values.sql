@@ -16,7 +16,7 @@ with final as (
         task_id,
 
         -- Strings
-        value as custom_value,
+        coalesce(value::text, amount_value::text, dropdown_multi_select_value::text, date_value::text) as custom_value,
         -- Numerics
         -- Booleans
         -- Dates
