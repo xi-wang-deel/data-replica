@@ -135,7 +135,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: opportunities_closed_won {
     group_label: "Opportunities"
-    label: "Opps Closed Won"
+    label: "# Opportunities Closed Won"
     type: number
     sql: case when ${has_product} then ${opportunities_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_closed_won} end ;;
@@ -176,7 +176,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: opportunities_sales_qualified {
     group_label: "Opportunities"
-    label: "# SQO"
+    label: "# Opportunities Sales Qualified"
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_sales_qualified} end ;;
@@ -522,6 +522,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: active_organizations {
     group_label: "Organizations"
+    label: "# Active Organizations"
     type: number
     sql: case when ${has_product} then ${active_organizations_non_additive}
       else ${fact_region_segment_monthly.active_organizations} end ;;
@@ -530,6 +531,7 @@ view: +fact_region_segment_product_monthly {
 
   measure: rev_contributing_organizations {
     group_label: "Organizations"
+    label: "# Revenue Contributing Organizations"
     type: number
     sql: case when ${has_product} then ${rev_contributing_organizations_non_additive}
       else ${fact_region_segment_monthly.rev_contributing_organizations} end ;;
