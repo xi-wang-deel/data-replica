@@ -64,6 +64,8 @@ with final as (
             when 'Asia/Famagusta' then 'Asia/Nicosia'
             when 'America/Nuuk' then 'America/Godthab'
             when 'America/Punta_Arenas' then 'America/Santiago'
+            when 'London' then 'Europe/London'
+            when 'New York' then 'America/New_York'
             else timezone
         end as timezone,
         invited_client_email,
