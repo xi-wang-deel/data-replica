@@ -5,7 +5,10 @@ from typing import Dict
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 
-from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
+from deel_custom_packages.utils.snowflake_utils import (
+    get_last_updated_at,
+    get_table_column_names,
+)
 from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
@@ -96,7 +99,10 @@ class TypeformOpperator(BaseOperator):
             last_updated_at = ""
         else:
             last_updated_at = get_last_updated_at(
-                os.getenv("SNOWFLAKE_TRANSFORMATION_DB"), "dbt_api_typeform", table_name
+                os.getenv("SNOWFLAKE_TRANSFORMATION_DB"),
+                "dbt_api_typeform",
+                table_name,
+                default="2022-01-01T12:48:26Z",
             )
         last_updated_at = last_updated_at if last_updated_at else ""
         final_rsl = []

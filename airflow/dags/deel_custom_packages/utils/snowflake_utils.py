@@ -42,7 +42,7 @@ def snowflake_connection(
             "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
             "private_key": pk,
             "role": snowflake_extra["extra__snowflake__role"],
-            "warehouse": warehouse,
+            "warehouse": snowflake_extra["warehouse"],
         }
 
     elif user == "dbt":
