@@ -65,3 +65,10 @@ explore: fact_hris_data_quality_checks {
   description: "This explore contains the data check across the SSOT Google Spreadsheet and Deel HRIS system."
 
 }
+
+explore: dim_department_lookup {
+  label: "Department x Finance Look Up Table"
+  view_label: "Look Up Table"
+  description: ""
+
+}
