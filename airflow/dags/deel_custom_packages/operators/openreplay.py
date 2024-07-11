@@ -11,7 +11,7 @@ from deel_custom_packages.utils.airflow_utils import make_request, write_dict_cs
 class OpenReplayOpperator(BaseOperator):
 
     tables = {}
-    base_url = "https://openreplay.deel.tools/api/v1"
+    base_url = "https://openreplay-new.deel.tools/api/v1"
     project_key = "3AJc63x4yDtP2iazpygW"
 
     def execute(self, context: dict):
