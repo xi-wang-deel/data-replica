@@ -1178,6 +1178,48 @@ view: dim_organization {
     sql: ${TABLE}."IS_HRIS_ETHNICITY_FIELD_ENABLED" ;;
   }
 
+  dimension: is_hris_neurodiversity_field_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Neurodiversity field enabled."
+    sql: ${TABLE}."IS_HRIS_NEURODIVERSITY_FIELD_ENABLED" ;;
+  }
+
+  dimension: is_hris_pronouns_field_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Pronouns field enabled."
+    sql: ${TABLE}."IS_HRIS_PRONOUNS_FIELD_ENABLED" ;;
+  }
+
+  dimension: is_hris_sexual_orientation_field_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Sexual Orientation field enabled."
+    sql: ${TABLE}."IS_HRIS_SEXUAL_ORIENTATION_FIELD_ENABLED" ;;
+  }
+
+  dimension: is_hris_religious_beliefs_field_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Religious Beliefs field enabled."
+    sql: ${TABLE}."IS_HRIS_RELIGIOUS_BELIEFS_FIELD_ENABLED" ;;
+  }
+
+  dimension: is_hris_veteran_status_field_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Veteran Status field enabled."
+    sql: ${TABLE}."IS_HRIS_VETERAN_STATUS_FIELD_ENABLED" ;;
+  }
+
+  dimension: is_hris_disability_status_field_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Disability Status field enabled."
+    sql: ${TABLE}."IS_HRIS_DISABILITY_STATUS_FIELD_ENABLED" ;;
+  }
+
   dimension: has_product_interest {
     group_label: "2) Organization Booleans"
     type: yesno

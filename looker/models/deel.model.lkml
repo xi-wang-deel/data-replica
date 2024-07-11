@@ -42,6 +42,8 @@ include: "../views/dbt_contracts/refined/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
 include: "../views/dbt_payments/refined/*.view.lkml"
 include: "../views/dbt_deel_hr/base/deel_hr_hris_profiles.view.lkml"
+include: "../views/dbt_deel_hr/base/dim_hris_profile_demographics.view.lkml"
+include: "../views/dbt_deel_hr/refined/+dim_hris_profile_demographics.view.lkml"
 include: "../views/dbt_benefits/base/ba_benefit_enrollment_history.view.lkml"
 include: "../views/dbt_benefits/refined/+ba_benefit_enrollment_history.view.lkml"
 
@@ -1636,6 +1638,14 @@ explore: organization {
     type: left_outer
     sql_on: ${organization.organization_id} = ${rpt_product_recommendation_ab_test.organization_id};;
     relationship: one_to_many
+  }
+
+  join: hris_profile_demographics {
+    from: dim_hris_profile_demographics
+    view_label: "HRIS Profile Demographics"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${hris_profile_demographics.organization_id} = ${organization.organization_id} ;;
   }
 
 }
