@@ -16,19 +16,19 @@ with final as (
         dashboard_id,
         look_id,
         result_maker_id,
-        coalesce(query_id, look:query:id)::string as result_maker_query_id,
+        coalesce(query_id, query:id)::string as result_maker_query_id,
         result_maker:merge_result_id::string as result_maker_merge_result_id,
 
 
         -- strings
-        coalesce(query:model, look:query:model)::string as element_model,
+        coalesce(query:model, query:model)::string as element_model,
         coalesce(
             query:vis_config:query_fields:dimensions[0]:suggest_explore, query:vis_config:query_fields:measures[0]:suggest_explore,
-            look:query:vis_config:query_fields:dimensions[0]:suggest_explore, look:query:vis_config:query_fields:measures[0]:suggest_explore
+            query:vis_config:query_fields:dimensions[0]:suggest_explore, query:vis_config:query_fields:measures[0]:suggest_explore
         )
         ::string as element_explore,
-        coalesce(query:slug, look:query:slug)::string as element_slug,
-        coalesce(query:url, look:query:url)::string as element_url,
+        coalesce(query:slug, query:slug)::string as element_slug,
+        coalesce(query:url, query:url)::string as element_url,
 
 
 
@@ -41,9 +41,9 @@ with final as (
         -- timestamps
 
         -- Semi-structured Data
-        coalesce(query:fields, look:query:fields) as element_fields,
-        parse_json(coalesce(query:filters, look:query:filters))::array as element_filters,
-        coalesce(query:pivots, look:query:pivots)::string as element_pivots
+        coalesce(query:fields, query:fields) as element_fields,
+        parse_json(coalesce(query:filters, query:filters))::array as element_filters,
+        coalesce(query:pivots, query:pivots)::string as element_pivots
 
 
 
