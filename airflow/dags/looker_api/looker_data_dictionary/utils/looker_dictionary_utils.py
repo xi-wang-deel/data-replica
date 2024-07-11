@@ -6,8 +6,8 @@ from deel_custom_packages.utils.snowflake_utils import (
     execute_query,
     create_table,
 )
+from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.looker_utils import DeelLooker
-import logging
 from concurrent.futures import ThreadPoolExecutor
 from airflow.models import Variable
 
@@ -54,13 +54,15 @@ def slice_iterator(iterator, chunk_size=16384):
 
 def get_column_dict(looker_column_model) -> dict:
     """Takes a looker model and creates a column dict with {col_name : data_type}"""
-    headers = ["model_name", "explore_name"] + list(vars(looker_column_model()).keys())
+    headers = ["model_name", "explore_name", "sql_table_name"] + list(
+        vars(looker_column_model()).keys()
+    )
     return {col: "varchar" for col in headers}
 
 
 def prepare_table(table_config) -> None:
     """Drops and recreates the destination tables"""
-    logging.info(f"Preparing table {table_config['table_name']}...")
+    log.info(f"Preparing table {table_config['table_name']}...")
     cols = get_column_dict(table_config["looker_column_model"])
     cols["inserted_at"] = "timestamp_ntz default current_timestamp()"
     table_name_parts = table_config["table_name"].split(".")
@@ -75,7 +77,9 @@ def prepare_table(table_config) -> None:
     )
 
 
-def parse_fields(model_name: str, explore_name: str, field: dict) -> tuple[str]:
+def parse_fields(
+    model_name: str, explore_name: str, sql_table_name: str, field: dict
+) -> tuple[str]:
     """Parses and formats dimensions/measures fields.
 
     Converts empty values to None. Serializes 'sql_case' and 'filters' dictionaries to JSON.
@@ -101,18 +105,19 @@ def parse_fields(model_name: str, explore_name: str, field: dict) -> tuple[str]:
             field[k] = str(vars(v))
         else:
             field[k] = str(v)
-    return (model_name, explore_name, *(field.values()))
+    return (model_name, explore_name, sql_table_name, *(field.values()))
 
 
 def get_parsed_fields(
-    model_name: str, explore_name: str, fields_list: list[dict]
+    model_name: str, explore_name: str, sql_table_name: str, fields_list: list[dict]
 ) -> list[tuple]:
     """
     Wrapper function to parse measure/dimension fields.
     Returns a list of tuples representing rows.
     """
     return [
-        parse_fields(model_name, explore_name, vars(field)) for field in fields_list
+        parse_fields(model_name, explore_name, sql_table_name, vars(field))
+        for field in fields_list
     ]
 
 
@@ -134,8 +139,9 @@ def get_all_models_and_explores():
     endpoint and the specified fields 'name, explores'. The retrieved data is
     returned for further processing.
     """
+
     sdk = DeelLooker()._authenticate()
-    logging.info("Getting all lokml models...")
+    log.info("Getting all lokml models...")
     all_models = sdk.all_lookml_models(fields="name, explores")
     return all_models
 
@@ -160,23 +166,29 @@ def get_field_values(model_name, explore_name, sdk):
     measures in the specified model and explore. The results are formatted and returned as
     a list of tuples representing field details.
     """
-    logging.info(
-        f"Getting filed values for model {model_name}, explore: {explore_name}..."
-    )
+    log.info(f"Getting field values for model {model_name}, explore: {explore_name}...")
     fields = sdk.lookml_model_explore(
-        model_name, explore_name, fields="id, name, description, fields, filter, joins"
+        model_name,
+        explore_name,
+        fields="id, name, description, fields, filter, joins, sql_table_name",
     )
 
-    measures = get_parsed_fields(model_name, explore_name, fields.fields.measures)
-    dimensions = get_parsed_fields(model_name, explore_name, fields.fields.dimensions)
-    joins = get_parsed_fields(model_name, explore_name, fields.joins)
+    measures = get_parsed_fields(
+        model_name, explore_name, fields.sql_table_name, fields.fields.measures
+    )
+    dimensions = get_parsed_fields(
+        model_name, explore_name, fields.sql_table_name, fields.fields.dimensions
+    )
+    joins = get_parsed_fields(
+        model_name, explore_name, fields.sql_table_name, fields.joins
+    )
 
     return {"fields": dimensions + measures, "joins": joins}
 
 
 def insert_snowflake(table_configs, data: list[tuple]) -> None:
     """Inserts data into snowflake"""
-    logging.info("inserting data in snowflake....")
+    log.info("inserting data in snowflake....")
     cols = list(get_column_dict(table_configs["looker_column_model"]).keys())
     placeholders = placeholders = ",".join(["%s"] * len(cols))
     column_string = ",".join(cols)
@@ -195,7 +207,7 @@ def slice_insert(load, slice_size=16384):
     Note: Snowflake limits each call to 16384 rows. The function splits the data into
     slices and inserts them using `insert_snowflake`.
     """
-    logging.info("Slicing data before insert...")
+    log.info("Slicing data before insert...")
     for chunk in slice_iterator(load["data"], slice_size):
         insert_snowflake(load["configs"], chunk)
 
@@ -231,7 +243,8 @@ def get_all_fields_for_models(data, sdk):
 
 
 def load_snowflake(load: dict) -> None:
-    logging.info("Loading into Snowflake...")
+
+    log.info("Loading into Snowflake...")
     prepare_table(load["configs"])
     slice_insert(load)
 
