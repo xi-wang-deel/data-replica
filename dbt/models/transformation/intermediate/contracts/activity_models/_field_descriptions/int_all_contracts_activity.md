@@ -72,3 +72,7 @@ Returns true if it has been more than 4 months since last invoice submission for
 {% docs int_all_contracts_activity__count_total_invoices_paid_at_per_worker %}
 Total number of invoices paid per worker
 {% enddocs %}
+
+{% docs int_all_contracts_activity__is_premium_active %}
+Shows true if the premium feature is enabled for the contract
+{% enddocs %}

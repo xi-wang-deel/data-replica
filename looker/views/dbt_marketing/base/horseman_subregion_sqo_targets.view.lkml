@@ -83,6 +83,7 @@ view: horseman_subregion_sqo_targets {
 
   measure: sqo_metric {
     group_label: "SQO"
+    label: "# QM"
     type: number
     sql: case when ${has_product} then ${salesforce_opportunity_line_items.num_qm}
       else ${salesforce_opportunities.num_qualified_meeting_opportunities} end ;;
@@ -90,6 +91,7 @@ view: horseman_subregion_sqo_targets {
 
   measure: mrr_metric {
     group_label: "MRR"
+    label: "$ MRR"
     type: number
     sql: case when ${has_product} then ${salesforce_opportunity_line_items.expected_mrr}
       else ${salesforce_opportunities.expected_mrr} end ;;
@@ -140,35 +142,30 @@ view: horseman_subregion_sqo_targets {
   }
 
   dimension: region {
-    group_label: "Sales Targets"
     type: string
     sql: ${TABLE}.region ;;
     description: "Region of target - that are defined by RevOps team - AMS, EMEA, BRAZIL or APAC"
   }
 
   dimension: product {
-    group_label: "Sales Targets"
     type: string
     sql: ${TABLE}.product ;;
     description: "Primary Product of target, e.g. EOR"
   }
 
   dimension: subregion {
-    group_label: "Sales Targets"
     type: string
     sql: ${TABLE}.subregion ;;
     description: "Subregion of target - that are defined by RevOps team - UKI, BENELUX, DACH, LATAM NON-BRAZIL etc."
   }
 
   dimension: qualifying_source_category {
-    group_label: "Sales Targets"
     type: string
     sql: ${TABLE}.qualifying_source_category ;;
     description: "Horseman of target - Inbound Marketing Direct, Inbound Marketing Influenced, Inbound Product, Inbound Partner, Inbound Partner Influenced, Outbound SDR, Outbound AE"
   }
 
   dimension: segment {
-    group_label: "Sales Targets"
     type: string
     sql: ${TABLE}.segment ;;
     description: "Company size segment the target is for (SMB, ENT, MM)"
@@ -208,11 +205,13 @@ view: horseman_subregion_sqo_targets {
   }
 
   measure: current_month_multiplier {
+    hidden: yes
     type: min
     sql: ${TABLE}.current_month_multiplier ;;
   }
 
   measure: days_in_month {
+    hidden: yes
     type: min
     sql: ${TABLE}.days_in_month ;;
   }
@@ -247,9 +246,17 @@ view: horseman_subregion_sqo_targets {
 
   measure: num_sqo_vs_target {
     label: "SQO vs Target %"
-    group_label: "Sales Targets"
+    group_label: "SQO"
     type: number
     sql: 1.0 * ${sqo_metric} / nullif(${sqo_target}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: num_mrr_vs_target {
+    label: "MRR vs Target %"
+    group_label: "MRR"
+    type: number
+    sql: 1.0 * ${mrr_metric} / nullif(${mrr_target}, 0) ;;
     value_format_name: percent_1
   }
 

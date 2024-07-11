@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_public__admin_team_assignment_definitions
+    description:  |
+        Data Owner: Hannah Webb [Central Ops]
+        
+        Staging model that holds details of each assignment definition from https://admin.deel.network/ticket-assignment-manager/countries
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: admin_team_id
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__admin_team_id") }}
+
+      - name: is_required
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__is_required") }}
+
+      - name: assignment_name
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__updated_at") }}

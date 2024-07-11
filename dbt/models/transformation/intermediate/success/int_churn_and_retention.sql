@@ -12,7 +12,7 @@ with contract_revenue_main as ( -- main revenue data grouped by month
     select
         date_trunc('month', r.revenue_date) as mth,
         r.organization_id,
-        iff(r.contract_id is null, -1, r.contract_id) as contract_id, -- Deel Engage (soon to be renamed Deel Plugins) assigned contract_id = -1
+        coalesce(r.contract_id, -1) as contract_id,
         listagg(distinct r.revenue_stream_id, ', ') within group (order by r.revenue_stream_id) as revenue_stream,
         listagg(distinct r.currency, ', ') within group (order by r.currency) as currency,
         round(sum(r.revenue_in_usd), 2) as revenue_in_usd,
@@ -23,8 +23,14 @@ with contract_revenue_main as ( -- main revenue data grouped by month
             on r.revenue_stream_id = rs.revenue_stream_id
     where
         rs.is_saas = true
-        and (r.contract_id is not null or rs.revenue_category = 'Deel Engage') -- Deel Engage (soon to be renamed Deel Plugins) don't have contract_id associated to it
-    group by 1, 2, 3
+        and (r.contract_id is not null or rs.revenue_category in ('Deel Plugins', 'PEO Revenues'))
+        /*
+         * Deel Plugins and PEO Revenues are SaaS revenue sources that do not have an associated contract_id.
+         * Including them in this model ensures that the churn of these two revenue categories is considered at the organization level.
+         * Contract level details for these two revenue categories should remain unaffected (null).
+         * todo: To be reworked once we refactor the churn models based on the new SSOT for churn.
+         */
+    group by all
 ),
 
 contract_activity_with_prev as ( -- modeling 2 months in the future to label risk and no payment for missing revenues
@@ -92,7 +98,7 @@ new_contracts as ( -- account for contracts first month
                 and curr.organization_id = prev.organization_id
                 and curr.contract_id = prev.contract_id
     where prev.organization_id is null -- filters for only new
-    group by 1, 2, 3, 4, 5, 6
+    group by all
 ),
 
 contract_initial_activity as ( -- create union for activity (including risk, churn, and new)
@@ -266,7 +272,7 @@ organization_aggregate_main as (
         sum(contracts_upsell) as contracts_upsell,
         sum(contracts_returning) as contracts_returning
     from contract_churn
-    group by 1, 2, 3
+    group by all
 ),
 
 organization_churn as (
@@ -361,6 +367,7 @@ final as (
         c.contract_id,
         iff(c.contract_id = -1, 'no contract', c.contract_activity_type) as contract_activity_type,
         case
+            when c.contract_id = -1 then null
             when
                 c.contract_activity_type = 'no payment'
                 and ((clm.latest_contract_churn_month != c.analysed_month) or clnp.is_contract_latest_churn = false)
@@ -370,7 +377,6 @@ final as (
                 and clm.latest_contract_churn_month = c.analysed_month
                 and clnp.is_contract_latest_churn = true
                 then true
-            when c.contract_id = -1 then null
         end as is_contract_churn_final,
         o.organization_activity_type,
         case

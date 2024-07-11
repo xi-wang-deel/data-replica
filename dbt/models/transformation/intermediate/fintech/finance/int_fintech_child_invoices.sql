@@ -33,6 +33,17 @@ with base_revenue as ( -- child invoice IC and EOR revenue
     group by all
 ),
 
+shield_revenue as ( --shield revenue from the msa invoice
+    select
+        invoice_id,
+        sum(iff(revenue_stream_id = 5, revenue_in_local_currency, 0)) as deel_shield_fee_lc,
+        sum(iff(revenue_stream_id = 5, revenue_in_usd, 0)) as deel_shield_fee_usd
+    from {{ ref('fact_revenues_base') }}
+    where
+        revenue_stream_id in (5)
+    group by all
+),
+
 base_hourly_report as ( -- all fee IC and EOR fee amount from the invoice hourly report
     select
         invoice_id,
@@ -95,6 +106,7 @@ base_invoices as ( --select child invoices
         i.adjustment as adjustment_vat,
         i.issued_at,
         i.paid_at,
+        i.type,
         h.total_lc is not null as is_fee_invoice,
         coalesce(h.total_lc, 0) as total_invoice_fee_lc
     from {{ ref('base_invoices') }} as i
@@ -103,6 +115,18 @@ base_invoices as ( --select child invoices
     where
         i.is_parent_invoice = false
         and i.status in ('paid', 'cancelled', 'refunded', 'skipped', 'processing')
+        and i.amount > 0 -- saas fees
+),
+
+base_tms as ( -- select tms provider per invoice
+    select
+        invoice_id,
+        provider
+    from {{ ref('int_reconciliation_invoices') }}
+    -- filter only one provider per invoice.
+    -- it's prioritizing the most recent INCOMING transaction
+    qualify
+        row_number() over (partition by invoice_id order by direction asc, transaction_created_at desc) = 1
 ),
 
 final as (
@@ -122,7 +146,9 @@ final as (
         i.currency,
         i.payment_currency,
         i.payment_method,
+        i.type,
         sd.shield_payment_method,
+        tms.provider,
         -- Numerics
         i.amount,
         i.amount_usd,
@@ -135,6 +161,8 @@ final as (
         sd.shield_amount,
         sd.shield_amount_usd,
 
+        sf.deel_shield_fee_lc / count(*) over (partition by sd.shield_child_invoice_id) as deel_shield_fee_lc,
+        sf.deel_shield_fee_usd / count(*) over (partition by sd.shield_child_invoice_id) as deel_shield_fee_usd,
         r.contractor_saas_fees_revenue_lc,
         r.contractor_service_fees_revenue_lc,
         r.total_contractor_fees_revenue_lc,
@@ -175,6 +203,11 @@ final as (
         /*remove the duplicate msa invoices*/
         left join base_shield as sd_remove
             on i.invoice_id = sd_remove.shield_child_invoice_id
+        left join base_tms as tms
+            on i.parent_invoice_id = tms.invoice_id
+        left join shield_revenue as sf
+            on sd.shield_child_invoice_id = sf.invoice_id
+
     where
         sd_remove.shield_child_invoice_id is null
 )

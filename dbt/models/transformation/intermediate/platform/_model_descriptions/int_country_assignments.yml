@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_country_assignments
+    description:  |
+        Data Owner: Hannah Webb [Central Ops]
+
+        Intermediate model detailing country role assignments.
+        One row per country per person per role.
+        https://admin.deel.network/ticket-assignment-manager/countries
+
+    columns:
+      - name: country_assignment_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__country_assignment_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__admin_profile_id") }}
+
+      - name: admin_team_id
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__admin_team_id") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__assignment_id") }}
+
+      - name: assigned_role
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_name") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__country_assignments__country_code") }}
+
+      - name: is_assignment_required
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__is_required") }}
+
+      - name: country_assignment_created_at
+        description: |
+          {{ doc("stg_deel_public__country_assignments__created_at") }}
+
+      - name: country_assignment_updated_at
+        description: |
+          {{ doc("stg_deel_public__country_assignments__updated_at") }}

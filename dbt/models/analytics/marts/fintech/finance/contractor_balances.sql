@@ -282,16 +282,6 @@ base_cards as (
             on c.card_transaction_id = t.card_transaction_id
 ),
 
-repayments_fees as (
-    select
-        r.repayment_id,
-        r.advance_id,
-        sum(f.value::float) as repayment_fee
-    from {{ ref('stg_deel_public__repayments') }} as r,
-        lateral flatten(input => exchange_fees:fees) as f
-    group by all
-),
-
 repayment_rates as (
     select
         ft.repayment_id,
@@ -416,10 +406,17 @@ base_deel_advance as (
     select
         cb.transaction_id,
         cb.advance_id,
-        iff(ft.advance_id is null, coalesce(rf.repayment_fee, 0), 0) as advance_repayment_fee,
-        sum(cb.amount_local_currency) over (partition by cb.advance_id, cb.contract_id, cb.transaction_type) as advance_amount_local_currency,
-        case
+
         -- for each combination of transaction_type and contract_id the calculation to match is_amount_consistent is different
+        -- contract_id 209 and 210: amount diff will be calculated separately for pay-in and pay-outs
+        sum(cb.amount_local_currency) over (partition by cb.advance_id, cb.contract_id, cb.transaction_type) as advance_amount_209_210_local_currency,
+        count(*) over (partition by cb.advance_id, cb.contract_id, cb.transaction_type) as advance_amount_209_210_count,
+
+        -- contract 206: sum all pay-in and pay-out and them compare with advance fintech revenue
+        sum(cb.amount_usd) over (partition by cb.advance_id, cb.contract_id) as advance_amount_206_usd,
+        count(*) over (partition by cb.advance_id, cb.contract_id) as advance_amount_206_count,
+
+        case
             when cb.transaction_type = 'pay_in' and cb.contract_id = -206 then 1
             when cb.transaction_type = 'pay_in' and cb.contract_id = -210 then 2
             when cb.transaction_type = 'pay_out' and cb.contract_id = -206 then 3
@@ -427,28 +424,28 @@ base_deel_advance as (
             when cb.transaction_type = 'pay_out' and cb.contract_id = -210 then 5
         end as advance_type_id,
         case
-            when advance_type_id = 1 then 'pay_in deel advance'
-            when advance_type_id = 2 then 'usd_pair advance_in'
+            when advance_type_id = 1 then 'lc_pair advance_in'
+            when advance_type_id = 2 then 'pay_in deel advance'
             when advance_type_id = 3 then 'lc_pair advance_out'
-            when advance_type_id = 4 then 'contractor cash Advance'
+            when advance_type_id = 4 then 'deel advanceFee'
             when advance_type_id = 5 then 'pay_out deel advance'
         end as transaction_subtype,
         case
-            when advance_type_id = 1 then abs(advance_amount_local_currency) - da.purchased_amount
-            when advance_type_id = 2 then abs(advance_amount_local_currency) - da.advance_amount
-            when advance_type_id = 3 then abs(advance_amount_local_currency) - (da.purchased_amount + da.fx_revenue_usd) * rr.fx_rate
-            when advance_type_id = 4 then abs(advance_amount_local_currency) - da.discount_amount
-            when advance_type_id = 5 then abs(advance_amount_local_currency) - da.advance_amount
+            when advance_type_id in (1, 3) then (advance_amount_206_usd + da.fx_revenue_usd) / advance_amount_206_count
+            when advance_type_id = 2 then (abs(advance_amount_209_210_local_currency) - da.advance_amount) / advance_amount_209_210_count
+            when advance_type_id = 4 then (abs(advance_amount_209_210_local_currency) - da.discount_amount) / advance_amount_209_210_count
+            when
+                advance_type_id = 5
+                then (abs(advance_amount_209_210_local_currency) - (da.repayment_amount - da.discount_amount)) / advance_amount_209_210_count
         end as advance_amount_diff,
+        da.fx_revenue_usd as advance_fx_revenue,
         abs(advance_amount_diff) < 1 as is_amount_consistent
 
     from base_contractors_balance as cb
         left join {{ ref('int_deel_advances') }} as da
             on cb.advance_id = da.advance_id
-        left join {{ ref('fact_transactions') }} as ft
+        left join {{ ref('fact_transactions') }} as ft --only used to join repayment rates
             on cb.transaction_id = ft.transaction_id
-        left join repayments_fees as rf
-            on cb.repayment_id = rf.repayment_id
         left join base_repayment_rates as rr
             on
                 ft.repayment_id = rr.repayment_id
@@ -515,7 +512,7 @@ final as (
         coalesce(bc.transaction_id is not null, false) as is_payin_card,
         coalesce(re.transaction_id is not null, false) as is_payout_client_refund,
         coalesce(cb.invoice_id is not null, false) as is_invoice,
-        cb.is_deel_advance,
+        coalesce(ba.advance_type_id is not null, false) as is_deel_advance,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, false) as is_paired_margin_model,
         coalesce(
             is_payout_client_refund
@@ -527,7 +524,11 @@ final as (
             or is_paired_margin_model
             or is_early_payout_revenue, false
         ) as is_paired_transaction,
-        abs(amount_diff) < 1 as is_amount_consistent,
+
+        case
+            when is_deel_advance then abs(ba.advance_amount_diff) < 3 -- the amount comparison is less restrict for advances
+            else abs(amount_diff) < 1
+        end as is_amount_consistent,
 
         -- Dates
 

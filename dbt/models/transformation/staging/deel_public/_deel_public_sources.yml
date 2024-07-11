@@ -314,7 +314,12 @@ sources:
       - name: approval_policy_approvers
       - name: pricing_ic_contract
       - name: ic_organization_settings
+      - name: country_assignments
+      - name: admin_profile
+      - name: admin_team_assignment_definitions
+      - name: admin_profile_entities
       - name: invoice_line_item
+      - name: contract_premium_event
 
 
 

@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
-    unique_key = 'payroll_legal_entity_id',
+    unique_key = 'payroll_settings_id',
     tags = ['hourly']
 ) }}
 
@@ -41,6 +41,7 @@ active_entities as (
 final as (
     select
         -- IDs
+        entity_settings.payroll_settings_id,
         entity_settings.payroll_legal_entity_id,
         entity_settings.icp_id,
         entities.organization_id,

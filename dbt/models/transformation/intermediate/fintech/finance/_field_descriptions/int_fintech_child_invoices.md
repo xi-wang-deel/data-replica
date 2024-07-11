@@ -24,6 +24,14 @@ Invoice amount of shield child invoice linked through shield_msa_invoice_id
 Invoice amount usd of shield child invoice linked through shield_msa_invoice_id
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__deel_shield_fee_lc %}
+Revenue stream id ('5') realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__deel_shield_fee_usd %}
+Revenue stream id ('5') realized by deel, in USD
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__contractor_saas_fees_revenue_lc %}
 Revenue stream id ('28') realized by deel, in LC
 {% enddocs %}
@@ -95,3 +103,4 @@ Booelan, true if abs(amount_diff) < 1
 {% docs int_fintech_child_invoices__is_fee_invoice %}
 Boolean, true if invoice has hourly report fee
 {% enddocs %}
+

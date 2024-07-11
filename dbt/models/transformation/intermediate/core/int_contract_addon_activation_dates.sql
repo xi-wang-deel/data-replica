@@ -189,6 +189,27 @@ shield as (
     where shield.contract_id is not null
 ),
 
+
+premium as (
+    select
+        legal_ent.organization_id::string as organization_id,
+        contract.contractor_profile_id::string as profile_id,
+        premium.contract_id,
+        null as product_id,
+        'premium' as product_type,
+        'ongoing' as service_type,
+        coalesce(premium.deactivated_at is null and current_date > premium.activated_at, false) as is_active,
+        premium.activated_at::timestamp_ntz as activated_at,
+        premium.deactivated_at::timestamp_ntz as deactivated_at
+    from
+        {{ ref('int_premium_activity') }} as premium
+        left join {{ ref('stg_deel_public__contract') }} as contract
+            on premium.contract_id = contract.contract_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent
+            on contract.client_legal_entity_id = legal_ent.legal_entity_id
+    where premium.contract_id is not null
+),
+
 unioned_addons as (
 
     select *
@@ -233,6 +254,12 @@ unioned_addons as (
 
     select *
     from shield
+
+
+    union all
+
+    select *
+    from premium
 
 ),
 

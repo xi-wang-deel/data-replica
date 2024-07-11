@@ -39,10 +39,20 @@ cd aws-mwaa-local-runner;
 ```
 
 ### Step zero: Setup AWS SSO
-setup a sso profile as DEV from https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html
-Use developer account in options for when asked to choose aws account
-then refresh token with this before running airflow,  ```aws sso login --profile DEV``` 
-It will refresh token in your local environment, Usually token expires within 24 hours
+Go to AWS SSO on https://deel-sso.awsapps.com/start/ and click ```DEV``` account.
+Choose ```Data``` role from options and click on ```Access Keys``` 
+Copy These 3 values and copy into file ```aws-mwaa-local-runner/docker/config/.env.localrunner```
+```bash
+AWS_ACCESS_KEY_ID=???
+AWS_SECRET_ACCESS_KEY=???
+AWS_SESSION_TOKEN=???
+```
+After this Restart the airflow with 
+```bash
+./mwaa-local-env start
+```
+It will recreate the container again and refresh the access keys.
+Usually token expires within 12-24 hours.
 
 ### Step one: profile_docker file 
 create ```~/.dbt/profiles_docker.yml``` with the following contents. Replace the placeholders with your info.
@@ -118,7 +128,7 @@ Copy the below JSONs and paste on the corresponding file. Replace any placeholde
     "delete_dups_query": "",
     "delete_dups_zendesk_metrics_events": "",
     "is_prod": false,
-    "s3_bucket": "deel-data",
+    "s3_bucket": "deel-data-dev",
     "s3_dbt_folder": "dbt_docs_dev",
     "sandbox_env_config": {
         "databases": [

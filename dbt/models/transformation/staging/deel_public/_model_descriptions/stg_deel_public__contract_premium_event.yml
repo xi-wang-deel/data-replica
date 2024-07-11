@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract_premium_event
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      Slack Channel ID: C0609TD9C6N
+      DEV Owner: Billi Ramirez (Contracts | Shield Team)
+      This model is for storing all records from the raw.deel_public.contract_premium_events table, which contains the events of the premium contract creation flow
+    columns:
+      - name: contract_premium_event_id
+        description: |
+          {{ doc("deel_public_contract_premium_event__contract_premium_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_premium_event__contract_id") }}
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_contract_premium_event__profile_id") }}
+      - name: policy_id
+        description: |
+          {{ doc("deel_public_contract_premium_event__policy_id") }}
+      - name: event_type
+        description: |
+          {{ doc("deel_public_contract_premium_event__event_type") }}
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_premium_event__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contract_premium_event__updated_at") }}
+      - name: effective_at
+        description: |
+          {{ doc("deel_public_contract_premium_event__effective_at") }}

@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: fintech_margin_all_payin
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: 
+        This table has an invoice (paid, processing and refunds) granularity.
+        It compiles all pay-in fintech revenue in one data model
+
+    columns:
+      - name: invoice_id
+        description: unique invoice id {{ doc("deel_invoicing_line_item__invoice_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: payment_method
+        description: |
+          {{ doc("fintech_margin_payin__payment_method") }}
+
+      - name: provider
+        description: |
+          {{ doc("treasury_fact_treasury_transactions__provider") }}
+
+      - name: status
+        description: |
+          {{ doc("fintech_margin_payin__status") }}
+
+      - name: type
+        description: |
+          {{ doc("fintech_margin_payin__type") }}
+
+      - name: currency
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__currency") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("fintech_invoice_monthly_checks__payment_currency") }}
+
+      - name: amount
+        description: |
+          {{ doc("fintech_margin_payin__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("fintech_margin_payin__amount_usd") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("fintech_margin_payin__payment_amount") }}
+
+      - name: payment_amount_usd
+        description: |
+          {{ doc("fintech_margin_payin__payment_amount_usd") }}
+
+      - name: fx_payin_spread_usd
+        description: |
+          {{ doc("fintech_margin_payin__fx_payin_spread_usd") }}
+
+      - name: payin_provider_fixed_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__payin_provider_fixed_revenue_usd") }}
+
+      - name: provider_variable_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__provider_variable_revenue_usd") }}
+
+      - name: payment_fees_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__payment_fees_revenue_usd") }}
+
+      - name: late_payment_fee_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__late_payment_fee_revenue_usd") }}
+
+      - name: shield_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__shield_revenue_usd") }}
+
+      - name: fintech_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__fintech_revenue_usd") }}
