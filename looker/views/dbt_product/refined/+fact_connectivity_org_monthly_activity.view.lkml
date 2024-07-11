@@ -88,7 +88,7 @@ view: +fact_connectivity_org_monthly_activity {
 
   dimension: has_adopted_expense_management {
     type: yesno
-    sql: contains(${product_category},'expense_management') ;;
+    sql: contains(${product_category},'expense management') ;;
     group_label: "product category flags"
     description: "yes if organization has adopted expense management as product category, regardless of deel / partner built."
   }
