@@ -90,6 +90,14 @@ organization_retention_monthly as (
     {% endif %}
 ),
 
+organization_golden_deel_monthly as (
+    select *
+    from {{ ref('int_organization_golden_deel_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
 organization_monthly_agg as (
     select
         date_trunc(month, odc.reporting_date) as date_c,
@@ -160,6 +168,10 @@ final as ( -- join all aggregations together and use date spine to represent all
         opm.is_organization_payable_monthly,
         opm.is_organization_paid_monthly,
 
+        -- golden deel
+        ogdm.golden_deel_points,
+        ogdm.is_organization_golden,
+
         -- invoices
         opm.invoices_issued,
         round(opm.invoice_issued_amount_usd, 2) as invoice_issued_amount_usd,
@@ -216,7 +228,8 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = opm.unique_key
         left join organization_retention_monthly as orm
             on acods.unique_key = orm.unique_key
-
+        left join organization_golden_deel_monthly as ogdm
+            on acods.unique_key = ogdm.unique_key
 )
 
 select *

@@ -112,6 +112,14 @@ models:
         description: |
           {{ doc("int_organization_payables_monthly__has_contracts_payable_monthly") }}
 
+      - name: golden_deel_points
+        description: |
+          {{ doc("int_organization_golden_deel_monthly__golden_deel_points") }}
+
+      - name: is_organization_golden
+        description: |
+          {{ doc("int_organization_golden_deel_monthly__is_organization_golden") }}
+
       - name: invoices_paid
         description: |
           {{ doc("int_organization_payables_monthly__invoices_paid") }}
