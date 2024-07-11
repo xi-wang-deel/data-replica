@@ -176,3 +176,23 @@ models:
       - name: sdr_ramped
         description: |
           {{ doc("int_sales_headcount_region_monthly__sdr_ramped") }}    
+
+      - name: active_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__active_organizations") }}
+
+      - name: rev_contributing_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__rev_contributing_organizations") }}   
+
+      - name: payable_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__payable_organizations") }}   
+
+      - name: paid_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__paid_organizations") }} 
+
+      - name: new_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__new_organizations") }}
