@@ -17,6 +17,10 @@ with date_base as ( -- import month values for date spine
 invoices as ( -- import invoice data
     select *
     from {{ ref('base_invoices') }}
+    where type not in (
+        'GP_DEPOSIT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'REFUND_STATEMENT',
+        'CREDIT_STATEMENT', 'CREDIT_NOTE', 'PREPAID_BILLING_FUNDING_STATEMENT', 'PREPAID_BILLING_STATEMENT'
+    )
 ),
 
 teams as (
@@ -31,7 +35,7 @@ business_unit_contract_mapping as (
 
 paid_invoice_metrics as ( -- define KPIs for invoices paid
     select
-        date_trunc(month, i.paid_at::date) as reporting_month,
+        date_trunc(month, i.issued_at::date) as reporting_month,
         coalesce(te.organization_id::text, 'no_organization_attributed') as organization_id_c,
         coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit_c,
         coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code_c,
@@ -47,7 +51,7 @@ paid_invoice_metrics as ( -- define KPIs for invoices paid
             on i.final_invoice_contract_type = bucm.contract_type
     where
         i.is_paid = true
-        and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+        and i.issued_at is not null
     group by 1, 2, 3, 4, 5
 ),
 
@@ -69,7 +73,7 @@ issued_invoice_metrics as ( -- define KPIs for invoices issued
             on i.final_invoice_contract_type = bucm.contract_type
     where
         i.issued_at is not null
-        and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+        and i.status in ('paid', 'processing', 'pending')
     group by 1, 2, 3, 4, 5
 ),
 

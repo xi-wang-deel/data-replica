@@ -52,7 +52,26 @@ models:
       - name: accounts_sales_working
         description: |
           {{ doc("int_accounts_region_monthly__accounts_sales_working") }}   
-          
+
+      - name: active_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__active_organizations") }}
+
+      - name: rev_contributing_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__rev_contributing_organizations") }}   
+
+      - name: payable_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__payable_organizations") }}   
+
+      - name: paid_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__paid_organizations") }} 
+
+      - name: new_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__new_organizations") }}         
 
       - name: opportunities_sales_qualified
         description: |

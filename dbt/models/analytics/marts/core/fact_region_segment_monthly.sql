@@ -42,7 +42,11 @@ organizations as ( -- get active organizations
         coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(segment, 'no_segment_attributed') as segment,
         count(distinct case when is_organization_active_monthly = true then organization_id end) as active_organizations,
-        count(distinct case when is_organization_generating_revenue_monthly = true then organization_id end) as rev_contributing_organizations
+        count(distinct case when is_organization_generating_revenue_monthly = true then organization_id end) as rev_contributing_organizations,
+        count(distinct case when is_organization_payable_monthly = true then organization_id end) as payable_organizations,
+        count(distinct case when is_organization_paid_monthly = true then organization_id end) as paid_organizations,
+        count(distinct case when is_organization_new = true then organization_id end) as new_organizations
+
     from {{ ref('fact_organization_monthly') }}
     group by all
 ),
@@ -66,6 +70,9 @@ final as (
         gtm.accounts_sales_working,
         o.active_organizations,
         o.rev_contributing_organizations,
+        o.payable_organizations,
+        o.paid_organizations,
+        o.new_organizations,
 
         -- Opportunities Sales Qualified
         gtm.opportunities_sales_qualified,
