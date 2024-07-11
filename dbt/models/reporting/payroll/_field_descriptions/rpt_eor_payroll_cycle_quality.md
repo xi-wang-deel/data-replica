@@ -152,3 +152,7 @@ Expected pay date from payroll calendar
 First date the client submitted the payroll report
 {% enddocs %}
 
+{% docs rpt_eor_payroll_cycle_quality__count_contracts_no_published_payslip %}
+Count of contracts with payslips generated but not published
+{% enddocs %}
+

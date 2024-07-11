@@ -57,6 +57,10 @@ models:
         description: |
           {{ doc("rpt_eor_payroll_cycle_quality__count_payslips_deleted") }}
 
+      - name: count_contracts_no_published_payslip
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_contracts_no_published_payslip") }}
+
       - name: count_payslips_deleted_after_publishing
         description: |
           {{ doc("rpt_eor_payroll_cycle_quality__count_payslips_deleted_after_publishing") }}

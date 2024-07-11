@@ -15,6 +15,7 @@ payslips as (
         payroll_event_external_id,
         count(distinct payslip_id) as count_payslips,
         count(distinct contract_oid) as count_contracts_with_payslips,
+        count(distinct case when published_at is null then contract_oid end) as count_contracts_no_published_payslip,
         count(
             distinct
             case when deleted_at is not null then payslip_id end
@@ -163,6 +164,7 @@ payroll_cycles as (
         pc.cycle_end_date,
         pc.g2n_total_employees,
         payslips.count_contracts_with_payslips,
+        payslips.count_contracts_no_published_payslip,
         payslips.count_payslips,
         pc.net_salaries,
         pc.expected_pay_date,
