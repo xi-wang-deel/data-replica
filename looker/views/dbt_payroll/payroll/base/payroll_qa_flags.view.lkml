@@ -219,6 +219,27 @@ view: payroll_qa_flags {
     description: "List of the message creation date of all flag status changes, from the first to the last flag change"
   }
 
+  dimension: last_user_id {
+    type: string
+    group_label: "Flag Status Change"
+    sql: ${TABLE}.last_user_id ;;
+    description: "User ID who changed the flag for the last time"
+  }
+
+  dimension: last_user_name {
+    type: string
+    group_label: "Flag Status Change"
+    sql: ${TABLE}.last_user_name ;;
+    description: "User name who changed the flag for the last time"
+  }
+
+  dimension: change_log_user_name_list {
+    type: string
+    group_label: "Flag Status Change"
+    sql: ${TABLE}.change_log_user_name_list ;;
+    description: "Look of the user names that changed the flag"
+  }
+
 
   dimension_group: lock_date {
     type: time
