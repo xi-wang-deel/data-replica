@@ -5290,6 +5290,18 @@ view: +tickets {
     description: "Percentage of chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
   }
 
+  measure: count_absorption_opportunity {
+    label: "Count Absorption Opportunity"
+    type: count_distinct
+    filters: {
+      field: can_be_handled_by_the_support_team
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*, can_be_handled_by_the_support_team]
+    description: "Total tickets where field 'Do you think this ticket can be handled by the support team?*' = Yes"
+  }
+
 
   #}
 

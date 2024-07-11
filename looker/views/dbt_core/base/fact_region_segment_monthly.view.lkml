@@ -281,77 +281,70 @@ view: fact_region_segment_monthly {
     hidden: yes
     type: sum
     sql: ${TABLE}.saas_revenue_usd_12m ;;
-    description: ""
+    description: "SaaS revenue 12 months before the reporting month."
   }
 
   measure: saas_revenue_usd_0m {
     hidden: yes
     type: sum
     sql: ${TABLE}.saas_revenue_usd_0m ;;
-    description: ""
+    description: "SaaS revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month."
   }
 
   measure: revenue_usd_12m {
     hidden: yes
     type: sum
     sql: ${TABLE}.revenue_usd_12m ;;
-    description: ""
+    description: "All revenue 12 months before the reporting month."
   }
 
   measure: revenue_usd_0m {
     hidden: yes
     type: sum
     sql: ${TABLE}.revenue_usd_0m ;;
-    description: ""
+    description: "All revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month."
   }
 
-  measure: orgs_churning_end_of_month {
+  measure: orgs_churning_end_of_month_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.orgs_churning_end_of_month ;;
-    description: ""
+    sql: ${TABLE}.orgs_churning_end_of_month_orgs_above_500_usd ;;
+    description: "The number of organizations which are churning at the end of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: orgs_active_start_of_month {
+  measure: orgs_active_start_of_month_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.orgs_active_start_of_month ;;
-    description: ""
+    sql: ${TABLE}.orgs_active_start_of_month_orgs_above_500_usd ;;
+    description: "The number of organizations which are active at the start of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: orgs_churned_end_of_month_after_active_12m {
+  measure: orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.orgs_churned_end_of_month_after_active_12m ;;
-    description: ""
+    sql: ${TABLE}.orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd ;;
+    description: "The number of organizations lost in the last 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: orgs_active_12m {
+  measure: orgs_active_12m_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.orgs_active_12m ;;
-    description: ""
+    sql: ${TABLE}.orgs_active_12m_orgs_above_500_usd ;;
+    description: "The number of organizations which were active 12 months before the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: orgs_churned_12m {
+  measure: orgs_churned_in_next_12m_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.orgs_churned_12m ;;
-    description: ""
+    sql: ${TABLE}.orgs_churned_in_next_12m_orgs_above_500_usd ;;
+    description: "The number of organizations which are churning at the end of the reporting month and remain churned in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: orgs_won_back_after_churn_last_12m {
+  measure: orgs_won_back_in_next_12m_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.orgs_won_back_after_churn_last_12m ;;
-    description: ""
-  }
-
-  measure: orgs_churned_start_of_month_after_churn_last_12m {
-    hidden: yes
-    type: sum
-    sql: ${TABLE}.orgs_churned_start_of_month_after_churn_last_12m ;;
-    description: ""
+    sql: ${TABLE}.orgs_won_back_in_next_12m_orgs_above_500_usd ;;
+    description: "The number of organizations which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
 }

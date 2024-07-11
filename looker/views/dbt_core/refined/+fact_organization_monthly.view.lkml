@@ -96,12 +96,12 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, count_csat_reviews_submitted_neutral]
   }
 
-  measure: count_contracts_payable_monthly {
+  measure: count_contracts_payable {
     group_label: "Contract Measures"
     description: "Distinct count of contracts with paid/issued invoices in a given month paid by the organization"
     type: sum
-    sql: ${TABLE}.contracts_payable_monthly ;;
-    drill_fields: [detail*, count_contracts_payable_monthly]
+    sql: ${TABLE}.contracts_payable ;;
+    drill_fields: [detail*, count_contracts_payable]
   }
 
   measure: count_invoices_paid {
@@ -119,6 +119,23 @@ view: +fact_organization_monthly {
     value_format_name: currency_value_format
     sql: ${TABLE}.invoice_paid_amount_usd ;;
     drill_fields: [detail*, sum_invoice_paid_amount_usd]
+  }
+
+  measure: count_invoices_issued {
+    group_label: "Payment Measures"
+    description: "Count of invoices issued for an organization"
+    type: sum
+    sql: ${TABLE}.invoices_issued ;;
+    drill_fields: [detail*, count_invoices_issued]
+  }
+
+  measure: sum_invoice_issued_amount_usd {
+    group_label: "Payment Measures"
+    description: "Sum of invoice [$] amount issued for an organization"
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${TABLE}.invoice_issued_amount_usd ;;
+    drill_fields: [detail*, sum_invoice_issued_amount_usd]
   }
 
   measure: sum_gmv_amount_usd {
@@ -231,6 +248,33 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, count_distinct_organizations_active]
   }
 
+  measure: count_distinct_organizations_payable {
+    group_label: "Organization Measures"
+    description: "Distinct count of organizations that are payable in the user-defined time period, meaning the organization has issued invoices in that period"
+    filters: [is_organization_payable_monthly: "Yes"]
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [detail*, count_distinct_organizations_payable]
+  }
+
+  measure: count_distinct_organizations_paid {
+    group_label: "Organization Measures"
+    description: "Distinct count of organizations that are paid in the user-defined time period, meaning the organization has issued invoices in that period"
+    filters: [is_organization_paid_monthly: "Yes"]
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [detail*, count_distinct_organizations_paid]
+  }
+
+  measure: count_distinct_organizations_new {
+    group_label: "Organization Measures"
+    description: "Distinct count of organizations that are new in the user-defined time period, meaning the organization has issued invoices with a line-item where revenue_type = 'SAAS_Subscription' in that period"
+    filters: [is_organization_new: "Yes"]
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [detail*, count_distinct_organizations_new]
+  }
+
   measure: count_distinct_organizations_gen_saas_service_revenue {
     group_label: "Organization Measures"
     description: "Distinct count of organizations that generated SaaS revenue or Service Revenue in the user-defined time period"
@@ -240,13 +284,42 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, count_distinct_organizations_gen_saas_service_revenue]
   }
 
-  measure: count_distinct_organizations_payable {
+  measure: count_distinct_organizations_w_contracts_payable {
     group_label: "Organization Measures"
     description: "Distinct count of organizations that had at least one contract with an issued/payable invoice in the user-defined time period"
     type: count_distinct
-    filters: [is_organization_payable_monthly: "yes"]
+    filters: [has_contracts_payable_monthly: "yes"]
     sql: ${organization_id} ;;
-    drill_fields: [detail*, count_distinct_organizations_payable]
+    drill_fields: [detail*, count_distinct_organizations_w_contracts_payable]
+  }
+
+  # Retention Sums
+  measure: sum_saas_revenue_usd_0m {
+    group_label: "Retention Sums"
+    label: "Total Saas Revenue USD 0m"
+    type: sum
+    sql: ${saas_revenue_usd_0m};;
+    description: "Sum of saas revenue at the start of a period"
+  }
+
+  measure: sum_saas_revenue_usd_12m {
+    group_label: "Retention Sums"
+    label: "Total Saas Revenue USD 12m"
+    type: sum
+    sql: ${saas_revenue_usd_0m};;
+    description: "Sum of saas revenue at the end of the period"
+  }
+
+
+  # Retention Ratios
+
+  measure: net_revenue_retention {
+    group_label: "Retention Ratios"
+    label: "% Net Revenue Retention (NRR)"
+    type: number
+    sql: ${sum_saas_revenue_usd_0m} / nullif(${sum_saas_revenue_usd_12m}, 0)  ;;
+    description: "Net revenue retention (NRR) is calculated by comparing the saas revenue at the start of a period with the saas revenue at the end of that period. As our standard version, we use a 12-month window for comparison."
+    value_format_name: percent_1
   }
 
 #}

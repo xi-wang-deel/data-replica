@@ -212,7 +212,7 @@ missed_deposit_paid_refund as (
                 d.invoice_id = cn.refund_for
                 and d.contract_id = cn.contract_id
                 -- filter for credit notes that we are confident have been applied
-                and cn.status in ('paid', 'processed')
+                and cn.status in ('paid', 'processed', 'pending')
         inner join {{ ref('stg_deel_public__hourly_report') }} as hr
             on
                 cn.invoice_id = hr.invoice_id

@@ -1,0 +1,20 @@
+version: 2
+
+models:
+
+  - name: dim_department_lookup
+    description: |
+      Data Owner: Marlon Moro
+      Temporary look up table of Department x Control Mapping 
+
+    columns:
+      - name: department_hr
+        description: |
+          {{ doc('dim_department_lookup__department_hr')}}
+        tests:
+          - unique
+          - not_null
+
+      - name: control_mapping
+        description: |
+          {{ doc('dim_department_lookup__control_mapping')}}

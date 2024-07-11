@@ -25,7 +25,7 @@ Reference to the Task entity.
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__custom_field_values__custom_value %}
-Value of custom field value.
+Value of custom field value. It combines in a single field the non-null value among value, amount_value, dropdown_multi_select_value and date_value.
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__custom_field_values__replacements %}

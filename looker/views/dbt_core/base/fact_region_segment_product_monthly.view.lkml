@@ -51,6 +51,13 @@ view: fact_region_segment_product_monthly {
     sql: current_date ;;
   }
 
+  dimension: month_diff_reporting_month_to_current_month {
+    type: number
+    hidden: yes
+    sql: datediff(month, ${TABLE}."REPORTING_MONTH", date_trunc(month, current_date)) ;;
+    description: "This dimension is used to limit retention metrics that have not yet reached the analysis time window, typically 12 months."
+  }
+
   dimension: primary_product_code {
     type: string
     sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
@@ -526,77 +533,70 @@ view: fact_region_segment_product_monthly {
     hidden: yes
     type: sum
     sql: ${TABLE}.saas_revenue_usd_12m ;;
-    description: ""
+    description: "SaaS revenue 12 months before the reporting month."
   }
 
   measure: saas_revenue_usd_0m_non_additive {
     hidden: yes
     type: sum
     sql: ${TABLE}.saas_revenue_usd_0m ;;
-    description: ""
+    description: "SaaS revenue at the reporting month, only for products which had revenue 12 months before the reporing month."
   }
 
   measure: revenue_usd_12m_non_additive {
     hidden: yes
     type: sum
     sql: ${TABLE}.revenue_usd_12m ;;
-    description: ""
+    description: "All revenue 12 months before the reporting month."
   }
 
   measure: revenue_usd_0m_non_additive {
     hidden: yes
     type: sum
     sql: ${TABLE}.revenue_usd_0m ;;
-    description: ""
+    description: "All revenue at the reporting month, only for products which had revenue 12 months before the reporing month."
   }
 
-  measure: products_churning_end_of_month {
+  measure: products_churning_end_of_month_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.products_churning_end_of_month ;;
-    description: ""
+    sql: ${TABLE}.products_churning_end_of_month_orgs_above_500_usd ;;
+    description: "The number of products which are churning at the end of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: products_active_start_of_month {
+  measure: products_active_start_of_month_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.products_active_start_of_month ;;
-    description: ""
+    sql: ${TABLE}.products_active_start_of_month_orgs_above_500_usd ;;
+    description: "The number of products which are active at the start of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: products_churned_end_of_month_after_active_12m {
+  measure: products_churned_end_of_month_after_active_12m_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.products_churned_end_of_month_after_active_12m ;;
-    description: ""
+    sql: ${TABLE}.products_churned_end_of_month_after_active_12m_orgs_above_500_usd ;;
+    description: "The number of products lost in the last 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: products_active_12m {
+  measure: products_active_12m_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.products_active_12m ;;
-    description: ""
+    sql: ${TABLE}.products_active_12m_orgs_above_500_usd ;;
+    description: "The number of products which were active 12 months before the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: products_churned_12m {
+  measure: products_churned_in_next_12m_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.products_churned_12m ;;
-    description: ""
+    sql: ${TABLE}.products_churned_in_next_12m_orgs_above_500_usd ;;
+    description: "The number of products which are churning at the end of the reporting month and remain churned in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  measure: products_won_back_after_churn_last_12m {
+  measure: products_won_back_in_next_12m_orgs_above_500_usd {
     hidden: yes
     type: sum
-    sql: ${TABLE}.products_won_back_after_churn_last_12m ;;
-    description: ""
-  }
-
-  measure: products_churned_start_of_month_after_churn_last_12m {
-    hidden: yes
-    type: sum
-    sql: ${TABLE}.products_churned_start_of_month_after_churn_last_12m ;;
-    description: ""
+    sql: ${TABLE}.products_won_back_in_next_12m_orgs_above_500_usd ;;
+    description: "The number of products which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
 }

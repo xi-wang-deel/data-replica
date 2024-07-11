@@ -12,6 +12,39 @@ with int_jira_issues as (
     from {{ ref('int_jira_deel__issues') }}
 ),
 
+int_jira_slas as (
+    select
+        issue_id,
+        sla_name,
+        is_sla_breached
+    from {{ ref('int_jira_deel__slas') }}
+),
+
+int_jira_zendesk_links as (
+    select *
+    from {{ ref('int_zendesk_support_deel__jira_links') }}
+),
+
+int_zendesk_root_cause_mapping as (
+    select *
+    from {{ ref('int_zendesk_support_deel__root_cause_mapping') }}
+),
+
+int_contracts as (
+    select
+        contract_oid,
+        client_legal_entity_id
+    from {{ ref('int_contracts') }}
+),
+
+dim_gp_entities as (
+    select
+        payroll_legal_entity_id,
+        legal_entity_name,
+        has_embedded_payroll_enabled
+    from {{ ref('dim_gp_entities') }}
+),
+
 oshd_epics_child_info as (
     select
         issues.issue_id,
@@ -56,15 +89,6 @@ aggregated_child_epics_info as (
     group by 1
 ),
 
-slas as (
-    select
-        int_slas.issue_id,
-        int_slas.sla_name,
-        int_slas.is_sla_breached
-    from
-        {{ ref('int_jira_deel__slas') }} as int_slas
-),
-
 core_ops_slas as (
     select
         issue_id,
@@ -91,7 +115,7 @@ core_ops_slas as (
             ) then is_sla_breached
         end) as is_any_coreops_sla_breached
     from
-        slas
+        int_jira_slas
     group by 1
 ),
 
@@ -100,26 +124,11 @@ zd_escalated_domain as (
         jira_links.jira_issue_id,
         rc_mapping.root_cause_domain_mapping as zd_escalated_ticket_domain
     from
-        {{ ref('int_zendesk_support_deel__jira_links') }} as jira_links
-        left join {{ ref('int_zendesk_support_deel__root_cause_mapping') }} as rc_mapping
+        int_jira_zendesk_links as jira_links
+        left join int_zendesk_root_cause_mapping as rc_mapping
             on jira_links.ticket_id = rc_mapping.ticket_id
     where rc_mapping.root_cause_domain_mapping is not null
     qualify row_number() over (partition by jira_links.jira_issue_id order by jira_links.jira_link_created_at asc) = 1
-),
-
-int_contracts as (
-    select
-        contract_oid,
-        client_legal_entity_id
-    from {{ ref('int_contracts') }}
-),
-
-dim_gp_entities as (
-    select
-        payroll_legal_entity_id,
-        legal_entity_name,
-        has_embedded_payroll_enabled
-    from {{ ref('dim_gp_entities') }}
 ),
 
 final as (
@@ -471,6 +480,8 @@ final as (
         issues.gsc_peo_case_chosen,
         issues.gsc_quality_analyst,
         issues.gsc_team,
+        issues.customfield_15077_gsc_qc_final_decision,
+        issues.customfield_15078_gsc_process,
         issues.gsc_peo_preferred_go_live_date,
         issues.goisd_additional_score_1,
         issues.goisd_additional_score_2,
@@ -516,6 +527,7 @@ final as (
         issues.customfield_15072_mitigating_actions,
         issues.customfield_15073_metric_name,
         issues.customfield_15074_dashboard_link,
+        issues.customfield_15080_issue_resolution_comment,
         assig_org.department as assignee_department,
         assig_org.manager_deel_work_email as assignee_direct_manager_email,
         assig_org.manager_name as assignee_direct_manager_name,

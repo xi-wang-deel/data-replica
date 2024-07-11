@@ -51,9 +51,10 @@ rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta') }}),
 int_organization_contracts_monthly as (
     select
         reporting_month,
-        organization_id,
+        organization_id::numeric as organization_id,
         sum(contracts_active_monthly) as total_contracts_active
     from {{ ref('int_organization_contracts_monthly') }}
+    where organization_id != 'no_organization_attributed'
     group by all
 ),
 

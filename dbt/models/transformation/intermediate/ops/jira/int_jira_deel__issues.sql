@@ -68,7 +68,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         'epic_value', 'epic_value2', 'fincrime_type_of_review_requested', 'fincrime_type_of_review_requested2', 'decline_reason', 'decline_reason2',
         'employment_country', 'all_countries_multiselect_1', 'all_countries_multiselect_2', 'withdrawal_currency', 'gtm_item', 'gtm_item2',
         'gtm_product_ops_manager', 'gtm_product_ops_manager2', 'gtm_product_vertical', 'gtm_product_vertical2', 'pf_product_vertical', 'gtm_product_team',
-        'gtm_product_team2', 'issue_domain', 'issue_domain2']) }},
+        'gtm_product_team2', 'issue_domain', 'issue_domain2', 'opsf_issue_manager', 'customfield_10355_manager']) }},
         --l2_and_l3_main_or_sub_category logic
         coalesce(
             acf.oshd_subcategory_deleted1,
@@ -179,6 +179,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         coalesce(acf.gtm_product_team, acf.gtm_product_team2) as gtm_product_team,
         coalesce(acf.issue_domain, acf.issue_domain2) as issue_domain,
         acf.psd_quality_label_reason as gm_visa_type_array,
+        coalesce(acf.opsf_issue_manager, acf.customfield_10355_manager) as opsf_issue_manager,
         iff(
             acf.all_countries_multiselect_2 is not null,
             concat(acf.all_countries_multiselect_2, ', ', acf.all_countries_multiselect_1),
@@ -769,6 +770,8 @@ final as ( -- final to combine all CTEs
         aifhf.gsc_peo_case_chosen,
         aifhf.gsc_quality_analyst,
         aifhf.gsc_team,
+        aifhf.customfield_15077_gsc_qc_final_decision,
+        aifhf.customfield_15078_gsc_process,
         try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
         try_to_date(aifhf.gsc_peo_prospect_confirmation_date) as gsc_peo_prospect_confirmation_date,
         --GOISD_project
@@ -934,6 +937,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15072_mitigating_actions,
         aifhf.customfield_15073_metric_name,
         aifhf.customfield_15074_dashboard_link,
+        aifhf.customfield_15080_issue_resolution_comment,
 
         -----data_team_project
         aifhf.data_action_taken,

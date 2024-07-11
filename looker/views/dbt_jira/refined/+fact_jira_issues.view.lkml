@@ -1785,6 +1785,26 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
   }
 
+  measure: avg_minutes_from_escalated_to_resolved {
+    type: average
+    label: "Avg minutes from escalated to resolved"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: datediff('minute', ${was_escalated_at_raw}, ${resolved_at_raw}) ;;
+    description: "Average Minutes from issue was escalated to resolved"
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_minutes_from_escalated_to_resolved {
+    type: number
+    label: "Median minutes from escalated to resolved"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: median(datediff('minute', ${was_escalated_at_raw}, ${resolved_at_raw})) ;;
+    description: "Median Minutes from issue was escalated to resolved"
+    drill_fields: [issue_detail*]
+  }
+
   measure: avg_hs_to_resolution {
     type: average
     precision: 2

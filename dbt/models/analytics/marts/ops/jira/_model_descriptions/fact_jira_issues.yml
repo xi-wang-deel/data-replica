@@ -1228,6 +1228,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gsc_team") }}
 
+      - name: customfield_15077_gsc_qc_final_decision
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15077_gsc_qc_final_decision") }}
+
+      - name: customfield_15078_gsc_process
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15078_gsc_process") }}
+
       - name: gsc_peo_preferred_go_live_date
         description: |
           {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}
@@ -2004,6 +2012,10 @@ models:
       - name: customfield_15074_dashboard_link
         description: |
           {{ doc("int_jira_deel_issues__customfield_15074_dashboard_link") }}
+
+      - name: customfield_15080_issue_resolution_comment
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15080_issue_resolution_comment") }}
 
       - name: long_process_category
         description: |

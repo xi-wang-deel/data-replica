@@ -26,7 +26,6 @@ view: fact_looker_dashboards {
 
   dimension: dashboard_id {
     primary_key: yes
-    hidden: yes
     type: string
     sql: ${TABLE}.dashboard_id ;;
     description: "The ID of the dashboard to which the element belongs."

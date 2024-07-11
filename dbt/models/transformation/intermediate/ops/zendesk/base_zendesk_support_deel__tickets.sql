@@ -267,6 +267,7 @@ final as (
         tickets.has_manager_reviewed,
         tickets.is_this_a_long_process,
         tickets.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
+        tickets.can_be_handled_by_the_support_team,
         b.is_active as brand_is_active,
         b.is_default as brand_is_default,
 

@@ -33,12 +33,14 @@ view: fact_looker_dashboard_element_fields {
   }
 
   dimension: dashboard_id {
+    hidden: yes
     type: string
     sql: ${TABLE}.dashboard_id ;;
     description: "The ID of the dashboard to which the element belongs."
   }
 
   dimension: dashboard_element_id {
+    hidden: yes
     type: number
     sql: ${TABLE}.dashboard_element_id ;;
     description: "The unique ID of the dashboard element."

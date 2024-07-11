@@ -504,6 +504,7 @@ select
     t.was_first_assigned_to_platform_and_internally_escalated,
     t.was_manager_involved,
     t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
+    t.can_be_handled_by_the_support_team,
     iff(t.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
     iff(t.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(t.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
