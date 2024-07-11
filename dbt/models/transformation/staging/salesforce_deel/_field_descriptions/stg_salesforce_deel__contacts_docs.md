@@ -154,7 +154,7 @@ The last time the contact reached marketing_qualified status (overwritten if it 
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__mql_reason %}
-Reason for a contact being given it's marketing_qualified status 
+Reason for a contact being given its marketing_qualified status 
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__sales_ready_date %}

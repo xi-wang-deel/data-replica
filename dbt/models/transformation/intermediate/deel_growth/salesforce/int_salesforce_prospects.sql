@@ -87,7 +87,7 @@ lead_contact as (
         coalesce(contacts.account_name, leads.company) as prospect_company,
         coalesce(contacts.account_website, leads.website) as prospect_company_website,
         coalesce(contacts.frontier_score, leads.frontier_score) as prospect_frontier_score,
-        contacts.mql_reason,
+        coalesce(contacts.mql_reason, leads.mql_reason) as mql_reason,
 
         -- Numerics
         coalesce(contacts.num_scheduled_demos, leads.num_scheduled_demos) as num_scheduled_demos,
