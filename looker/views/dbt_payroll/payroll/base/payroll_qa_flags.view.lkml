@@ -237,7 +237,7 @@ view: payroll_qa_flags {
     type: string
     group_label: "Flag Status Change"
     sql: ${TABLE}.change_log_user_name_list ;;
-    description: "Look of the user names that changed the flag"
+    description: "List of the user names that changed the flag"
   }
 
 
