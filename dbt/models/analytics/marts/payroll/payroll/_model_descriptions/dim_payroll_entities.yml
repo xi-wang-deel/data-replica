@@ -11,12 +11,16 @@ models:
       Analytical table with all entities with payroll settings and therefore a payroll cycle
 
     columns:
-      - name: payroll_legal_entity_id
+      - name: payroll_settings_id
         description: |
-          {{ doc("dim_payroll_entities__payroll_legal_entity_id") }}
+          {{ doc("dim_payroll_entities__payroll_settings_id") }}
         tests:
           - not_null
           - unique
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("dim_payroll_entities__payroll_legal_entity_id") }}
 
       - name: icp_id
         description: |

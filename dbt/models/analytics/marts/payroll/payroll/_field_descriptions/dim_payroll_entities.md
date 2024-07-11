@@ -52,3 +52,7 @@ Date of payment switch from SELF to DEEL
 {% docs dim_payroll_entities__updated_at %}
 Date on which the entity's information was last updated
 {% enddocs %}
+
+{% docs dim_payroll_entities__payroll_settings_id %}
+Reference to payroll settings table
+{% enddocs %}
