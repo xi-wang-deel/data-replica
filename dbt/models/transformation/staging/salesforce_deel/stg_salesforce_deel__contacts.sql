@@ -78,6 +78,7 @@ with final as (
         created_date as contact_created_at,
         last_marketing_engagement_date_c as marketing_engaged_date,
         mql_date_c as marketing_qualified_at,
+        mql_reason_c as mql_reason,
         sales_ready_lead_date_c::date as sales_ready_date,
         sales_working_date_c as sales_working_at,
         first_demo_date_c as first_demo_date,

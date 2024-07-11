@@ -154,6 +154,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_leads__website") }}
 
+      - name: mql_reason
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__mql_reason") }}
+
       - name: company_size
         description: |
           {{ doc("stg_salesforce_deel_contacts__company_size") }}
