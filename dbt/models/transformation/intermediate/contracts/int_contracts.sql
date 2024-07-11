@@ -654,6 +654,9 @@ final as (
         csm_user.name as csm_name,
         csm_user.email as csm_email,
         csm_mgr.name as csm_manager_name,
+        csm_mgr.email as csm_manager_email,
+        csm_smgr.name as csm_senior_manager_name,
+        csm_smgr.email as csm_senior_manager_email,
         csm_user.segment as csm_segment,
         csm_user.title as csm_title,
         csm_user.sub_department as csm_sub_department,
@@ -755,6 +758,8 @@ final as (
             on org.csm_id = csm_user.user_id
         left join {{ ref('stg_salesforce_deel__users') }} as csm_mgr
             on csm_user.manager_id = csm_mgr.user_id
+        left join {{ ref('stg_salesforce_deel__users') }} as csm_smgr
+            on csm_mgr.manager_id = csm_smgr.user_id
         left join {{ ref('stg_deel_public__work_statements') }} as ws_pending
             on
                 contracts.contract_id = ws_pending.contract_id
