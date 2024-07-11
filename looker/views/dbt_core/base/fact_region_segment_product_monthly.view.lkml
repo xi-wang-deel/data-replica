@@ -36,7 +36,7 @@ view: fact_region_segment_product_monthly {
 
   dimension_group: reporting {
     type: time
-    timeframes: [month, quarter, year]
+    timeframes: [date, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."REPORTING_MONTH" ;;
@@ -143,6 +143,7 @@ view: fact_region_segment_product_monthly {
     label: "# Active AEs"
     type: sum
     sql: ${TABLE}."AE_ACTIVE" ;;
+    value_format_name: decimal_0
   }
 
   measure: ae_ramped {
@@ -150,6 +151,7 @@ view: fact_region_segment_product_monthly {
     label: "# Ramped AEs"
     type: sum
     sql: ${TABLE}."AE_RAMPED" ;;
+    value_format_name: decimal_0
   }
 
   measure: contracts_active {
@@ -189,6 +191,7 @@ view: fact_region_segment_product_monthly {
     label: "# Active GWCs"
     type: sum
     sql: ${TABLE}."GWC_ACTIVE" ;;
+    value_format_name: decimal_0
   }
 
   measure: gwc_ramped {
@@ -196,6 +199,7 @@ view: fact_region_segment_product_monthly {
     label: "# Ramped GWCs"
     type: sum
     sql: ${TABLE}."GWC_RAMPED" ;;
+    value_format_name: decimal_0
   }
 
   measure: expected_mrr_closed_won {
@@ -484,6 +488,7 @@ view: fact_region_segment_product_monthly {
     label: "# Active SDRs"
     type: sum
     sql: ${TABLE}."SDR_ACTIVE" ;;
+    value_format_name: decimal_0
   }
 
   measure: sdr_ramped {
@@ -491,6 +496,7 @@ view: fact_region_segment_product_monthly {
     label: "# Ramped SDRs"
     type: sum
     sql: ${TABLE}."SDR_RAMPED" ;;
+    value_format_name: decimal_0
   }
 
   measure: paid_marketing_cost {

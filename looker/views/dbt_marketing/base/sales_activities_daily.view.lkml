@@ -38,7 +38,7 @@ view: sales_activities_daily {
     sql: ${TABLE}.activity_date ;;
     description: "The date when the activity happened. Note: for Events, this is the date of the created_at timestamp, but the Task
     object has its own field (also called activity_date) which is used here, and can deviate from created_at"
-      html:
+    html:
       {% if is_current_period._value == "Yes" %}
          <p style="background-color: lightgrey">{{ rendered_value }}</p>
        {% else %}
@@ -343,11 +343,32 @@ view: sales_activities_daily {
     'Evaluation' on the day for that row"
   }
 
+  measure: num_onboarding_opportunities {
+    group_label: "Pipeline"
+    label: "# Onboarding Opportunities"
+    type: sum
+    sql: case when ${is_stage_date} then ${TABLE}.num_onboarding_opportunities end ;;
+    description: "For each day, the number of opportunities the owner in question had in that stage. For example,
+    num_evaluation_opportunities = 10 means that the opportunity owner for that row had 10 opportunities with stage_name =
+    'Evaluation' on the day for that row"
+  }
+
   measure: mrr_in_interest_pipeline {
     group_label: "Pipeline"
     label: "$ MRR Pipeline in Interest"
     type: sum
     sql: case when ${is_stage_date} then ${TABLE}.mrr_in_interest_pipeline end ;;
+    description: "For each day, the sum of MRR for opportunities in that stage. For example, total_evaluation_mrr_pipeline = 1000
+    means that the sum of MRR for all opportunities under the owner for that row where stage_name =
+    'Evaluation' adds up to [$]1000"
+    value_format_name: usd_0
+  }
+
+  measure: mrr_in_onboarding_pipeline {
+    group_label: "Pipeline"
+    label: "$ MRR Pipeline in Onboarding"
+    type: sum
+    sql: case when ${is_stage_date} then ${TABLE}.mrr_in_onboarding_pipeline end ;;
     description: "For each day, the sum of MRR for opportunities in that stage. For example, total_evaluation_mrr_pipeline = 1000
     means that the sum of MRR for all opportunities under the owner for that row where stage_name =
     'Evaluation' adds up to [$]1000"
