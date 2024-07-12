@@ -156,3 +156,8 @@ Maximum number of product points an organization collected throughout golden dee
 {% docs golden_deel_max_adoption_per_org__max_total_points %}
 Maximum number of total points an organization collected throughout golden deel model existence.
 {% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__deel_hr_first_adoption_date %}
+Date when Deel HR was adopted for the first time, based on Golden Deel History. All dates 2023-11-20 means that Deel HR was adopted prior that date, but due to limited history we are not able to indicate when exactly.
+{% enddocs %}
+

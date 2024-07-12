@@ -172,3 +172,7 @@ models:
       - name: max_total_points
         description: |
           {{ doc("golden_deel_max_adoption_per_org__max_total_points") }}
+
+      - name: deel_hr_first_adoption_date
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__deel_hr_first_adoption_date") }}

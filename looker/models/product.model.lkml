@@ -936,6 +936,15 @@ explore: golden_deel {
     relationship: many_to_one
     sql_on: ${organizations.csm_id} = ${customer_success_manager.user_id} ;;
   }
+
+  join: golden_deel_max_adoption_per_org {
+    view_label: "Golden Deel History Stats per Org"
+    from: golden_deel_max_adoption_per_org
+    type: left_outer
+    relationship: one_to_one
+    fields: [deel_hr_first_adoption_date, deel_hr_first_adoption_week, deel_hr_first_adoption_month]
+    sql_on: ${golden_deel.organization_id} = ${golden_deel_max_adoption_per_org.organization_id};;
+  }
 }
 
 explore: golden_deel_history {

@@ -350,6 +350,18 @@ view: golden_deel_max_adoption_per_org {
     description: "Maximum number of engagement points an organization collected throughout golden deel model existence."
   }
 
+  dimension: deel_hr_first_adoption {
+    group_label: "First adoption dates"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.deel_hr_first_adoption_date ;;
+    description: "Date when Deel HR was adopted for the first time, based on Golden Deel History. All dates 2023-11-20 means that Deel HR was adopted prior that date, but due to limited history we are not able to indicate when exactly."
+  }
+
 
 #}
 
