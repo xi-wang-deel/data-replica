@@ -398,3 +398,12 @@
   message: |
     Core Models [daily/monthly] are not aligned! cc: <@U03SVHG674M>, <@U03800LM7QD>
   query_path: alert_queries/data_platform/core_checksum_daily_to_month.sql
+
+- name: fintech_team_meeting_assignment
+  owner: Aaron Hockey
+  type: query_output_to_message
+  schedule_interval: '0 7 * * 1'
+  channel: U055JM3494J
+  message: ''
+  query_path: alert_queries/fintech/fintech_team_meeting_assignment.sql
+  dbt_command: "dbt seed --full-refresh -s fintech_team_meeting_schedule"
