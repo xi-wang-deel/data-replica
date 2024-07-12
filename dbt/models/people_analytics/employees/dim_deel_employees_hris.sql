@@ -12,7 +12,7 @@
 with hris_profiles as ( -- Get spine of all HRIS profile related to Deel Org ID
     select
         hp.hris_profile_id,
-        hp.oid,
+        hp.hris_profile_oid,
         hp.user_id,
         hp.organization_id,
         hp.slack_user_id,
@@ -133,7 +133,7 @@ org_structure as ( -- Get Org Chart fields from HRIS for Deelers
         left join raw.deel_public.hris_positions as p
             on ht.id = p.hris_team_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp
-            on p.hris_profile_id = hp.oid
+            on p.hris_profile_id = hp.hris_profile_oid
         left join raw.deel_public.hris_teams as parent_ht
             on ht.parent_id = parent_ht.id
     where

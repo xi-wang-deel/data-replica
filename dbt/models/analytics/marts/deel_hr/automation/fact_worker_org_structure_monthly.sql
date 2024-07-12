@@ -9,10 +9,8 @@
     )
 }}
 
-with date_base as ( -- import date values for date spine
-    select
-        date,
-        is_month_last_day_or_now
+with date_base as (
+    select distinct date_trunc(month, date) as month
     from {{ ref('dim_date') }}
     where date between '2023-01-01' and current_date()
 ),
@@ -26,25 +24,36 @@ active_contract_stats as (
     group by aca.organization_id
 ),
 
+active_workers as (
+    select
+        organization_id as organization_id,
+        date_trunc(month, date) as activated_month,
+        count(distinct contractor_profile_id) as active_count
+    from
+        {{ ref('int_all_contracts_activity') }}
+    where organization_id is not null
+    group by organization_id, date_trunc(month, date)
+),
+
 relationships as (
     select
-        date_trunc(month, date_base.date) as month,
-        dhru.organization_id,
-        dhru.active_count,
+        date_base.month,
+        active_workers.organization_id,
+        active_workers.active_count,
         count(distinct case when hris_rel.name in ('direct manager', 'manager') then hris_rel.child_profile_id end) as count_manager_relationships,
-        div0(count(distinct hris_rel.child_profile_id), dhru.active_count) as relationship_to_worker_ratio
+        div0(count(distinct hris_rel.child_profile_id), active_workers.active_count) as relationship_to_worker_ratio
     from date_base
         left join {{ ref('int_deel_hr__hris_relationships') }} as hris_rel
-            on date_base.date >= hris_rel.created_at::date
-        left join {{ ref("deel_hr_usage") }} as dhru
+            on date_base.month >= hris_rel.created_at::date
+        left join active_workers
             on
-                hris_rel.organization_id = dhru.organization_id
-                and date_base.date = dhru.snapshot_date
+                hris_rel.organization_id = active_workers.organization_id
+                and date_base.month = active_workers.activated_month
     group by
-        date_base.date,
-        dhru.organization_id,
-        dhru.active_count
-    qualify row_number() over (partition by dhru.organization_id, date_trunc(month, date_base.date) order by date_base.date desc) = 1
+        date_base.month,
+        active_workers.organization_id,
+        active_workers.active_count
+    qualify row_number() over (partition by active_workers.organization_id, date_base.month order by date_base.month desc) = 1
 ),
 
 total_relationships as (
@@ -75,26 +84,33 @@ total_orgs as (
 workers_assigned_to_org_structure as (
     select
         org_structs.organization_id,
-        date_trunc(month, date_base.date) as month,
-        dhru.active_count as active_workers,
-        count(distinct positions.hris_profile_id) as count_workers_asssigned,
-        div0(count_workers_asssigned, active_workers) as ratio_of_workers_with_structure_assigned
+        date_base.month,
+        active_workers.active_count as active_workers,
+        count(distinct case when contains(employments.hiring_status, 'active') and employments.is_primary then positions.hris_position_id end)
+            as count_workers_assigned,
+        div0(
+            count(distinct case when contains(employments.hiring_status, 'active') and employments.is_primary then positions.hris_position_id end),
+            active_workers
+        ) as ratio_of_workers_with_structure_assigned
     from date_base
         left join {{ ref('stg_deel_public__hris_positions') }} as positions
-            on date_base.date >= positions.created_at::date
+            on date_base.month >= positions.created_at::date
         left join {{ ref('stg_deel_public__hris_teams') }} as team
             on positions.hris_team_id = team.hris_team_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as profiles
+            on positions.hris_profile_id = profiles.hris_profile_oid
+        left join {{ ref('stg_deel_public__hris_employments') }} as employments
+            on profiles.hris_profile_id = employments.hris_profile_id
         left join {{ ref('stg_deel_public__hris_org_structures') }} as org_structs
             on team.hris_org_structure_id = org_structs.hris_org_structure_id
-        left join {{ ref('deel_hr_usage') }} as dhru
+        left join active_workers
             on
-                org_structs.organization_id = dhru.organization_id
-                and dhru.snapshot_date = date_trunc(month, date_base.date)
-    where date_base.is_month_last_day_or_now = 1
+                org_structs.organization_id = active_workers.organization_id
+                and date_base.month = active_workers.activated_month
     group by
         org_structs.organization_id,
-        date_base.date,
-        dhru.active_count
+        date_base.month,
+        active_workers.active_count
 ),
 
 total_workers_assigned as (
@@ -106,6 +122,51 @@ total_workers_assigned as (
     group by month
 ),
 
+okr_criteria as (
+    select
+        org_structs.organization_id,
+        date_base.month,
+        case
+            when
+                count(distinct org_structs.hris_org_structure_id) > 0
+                and count(distinct positions.hris_profile_id) > 0
+                and sum(
+                    distinct case
+                        when relationships.parent_hris_profile_id is not null or relationships.child_hris_profile_id is not null then 1 else 0
+                    end
+                )
+                > 0
+                then 1
+            else 0
+        end as meets_okr_criteria
+    from date_base
+        left join {{ ref('stg_deel_public__hris_positions') }} as positions
+            on date_base.month = positions.created_at::date
+        left join {{ ref('stg_deel_public__hris_teams') }} as team
+            on positions.hris_team_id = team.hris_team_id
+        left join {{ ref('stg_deel_public__hris_org_structures') }} as org_structs
+            on team.hris_org_structure_id = org_structs.hris_org_structure_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as profiles
+            on positions.hris_profile_id = profiles.hris_profile_oid
+        left join {{ ref('stg_deel_public__hris_relationships') }} as relationships
+            on
+                profiles.hris_profile_id = relationships.parent_hris_profile_id
+                or profiles.hris_profile_id = relationships.child_hris_profile_id
+    where org_structs.organization_id is not null
+    group by
+        org_structs.organization_id,
+        date_base.month
+),
+
+unique_okr_criteria as (
+    select
+        month,
+        sum(meets_okr_criteria) as orgs_which_meet_okr_criteria
+    from okr_criteria
+    group by
+        month
+),
+
 final as (
     select distinct
         total_relationships.month,
@@ -114,12 +175,17 @@ final as (
         total_relationships.median_pct_workers_with_assigned_managers,
         total_workers_assigned.count_orgs_with_50pct_workers_assigned_structure,
         total_orgs.active_orgs_on_month,
-        div0(total_relationships.orgs_with_50pct_assigned_managers, total_orgs.active_orgs_on_month) as ratio
+        coalesce(unique_okr_criteria.orgs_which_meet_okr_criteria, 0) as orgs_which_meet_okr_criteria,
+        div0(total_relationships.orgs_with_50pct_assigned_managers, total_orgs.active_orgs_on_month) as ratio_managers,
+        div0(total_workers_assigned.count_orgs_with_50pct_workers_assigned_structure, total_orgs.active_orgs_on_month) as ratio_workers_assigned,
+        div0(unique_okr_criteria.orgs_which_meet_okr_criteria, total_orgs.active_orgs_on_month) as ratio_okr_criteria
     from total_relationships
         inner join total_orgs
             on total_relationships.month = total_orgs.month
         inner join total_workers_assigned
             on total_relationships.month = total_workers_assigned.month
+        left join unique_okr_criteria
+            on total_relationships.month = unique_okr_criteria.month
     where total_relationships.month < date_trunc(month, current_date)
 )
 

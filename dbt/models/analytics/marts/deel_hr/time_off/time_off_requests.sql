@@ -55,7 +55,7 @@ with final as (
         left join {{ ref('stg_deel_time_off__profiles') }} as p
             on t.requester_profile_id = p.id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp
-            on hp.oid = coalesce(p.hris_profile_id, p.client_profile_id)
+            on hp.hris_profile_oid = coalesce(p.hris_profile_id, p.client_profile_id)
         left join {{ ref('stg_deel_public__profile') }} as bp
             on
                 hp.user_id = bp.user_id
@@ -63,7 +63,7 @@ with final as (
         left join {{ ref('stg_deel_time_off__profiles') }} as pt
             on t.recipient_profile_id = pt.id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hpt
-            on pt.hris_profile_id = hpt.oid
+            on pt.hris_profile_id = hpt.hris_profile_oid
         left join {{ ref('stg_deel_public__profile') }} as bpt
             on hpt.user_id = bpt.user_id
         left join {{ ref('stg_deel_time_off__policies') }} as ps

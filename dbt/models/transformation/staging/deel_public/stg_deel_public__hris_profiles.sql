@@ -12,7 +12,7 @@ with final as (
     select
         id as hris_profile_id,
         organization_id,
-        oid,
+        oid as hris_profile_oid,
         user_id,
         slack_user_id,
         worker_id,

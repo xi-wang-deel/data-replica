@@ -90,7 +90,7 @@ final as (
         -- IDs
         hp.hris_profile_id,
         hp.organization_id,
-        hp.oid,
+        hp.hris_profile_oid,
         hp.user_id,
         hp.address_id,
         hp.slack_user_id,
