@@ -43,7 +43,7 @@ base as (
             as is_new_contract,
         c.contract_type_main as contract_type,
         c.is_shielded,
-        c.is_premium,
+        c.ic_is_premium_active,
         i.amount_usd,
         date_trunc(month, i.issued_at) as issued_month,
         case
@@ -83,7 +83,7 @@ final as (
         primary_product_code,
         contract_type,
         is_shielded,
-        is_premium,
+        ic_is_premium_active,
         count(distinct invoice_id) as invoices_payable,
         round(sum(amount_usd), 2) as amount_usd_payable
     from base

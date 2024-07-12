@@ -157,6 +157,6 @@ models:
         description: |
           {{ doc("stg_deel_public__eor_contracts__exclusivity_end") }}
 
-      - name: is_premium_active
+      - name: ic_is_premium_active_on_date
         description: |
-          {{ doc("int_all_contracts_activity__is_premium_active") }}
+          {{ doc("int_all_contracts_activity__ic_is_premium_active_on_date") }}

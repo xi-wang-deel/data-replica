@@ -133,7 +133,7 @@ with final as (
         -- Contract Addons/Features
         -- Fields related addons or features that are in contract level and can be added to contract.
         contracts.is_shielded,
-        contracts.is_premium,
+        contracts.ic_is_premium_active,
         contracts.has_background_check,
         contracts.has_benefits,
         contracts.has_mobility_management_fee_subscription,

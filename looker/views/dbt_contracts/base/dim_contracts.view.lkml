@@ -866,8 +866,8 @@ A contract is payable if it has any invoice issued in a given month (open, pendi
   dimension: is_premium {
     group_label: "Contract Addons/Features"
     type: yesno
-    sql: ${TABLE}.is_premium ;;
-    description: "Boolean flag to identify if contract is premium"
+    sql: ${TABLE}.ic_is_premium_active ;;
+    description: "Boolean flag to identify if the contract has active premium at the moment. Only ic contracts can have premium."
   }
 
   dimension: has_background_check {

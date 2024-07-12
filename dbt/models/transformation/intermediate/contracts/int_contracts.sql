@@ -512,9 +512,15 @@ final as (
         contracts.additional_information_reviewed_at as eor_employee_additional_information_reviewed_at,
 
         -- Contract Addons/Features
-        -- Fields related addons or features that are in contract level and can be added to contract.
+        -- Fields related addons or features that are in contract level and can be added to contract
         shield_contracts.contract_id is not null as is_shielded,
-        iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'premium', true, false)) as is_premium,
+        case
+            when
+                contracts.contract_type_main = 'ic' and addons.is_active and addons.product_type = 'premium' and addons.contract_id is not null
+                then true
+            when contracts.contract_type_main = 'ic' and addons.contract_id is null then false
+            when contracts.contract_type_main != 'ic' and addons.contract_id is null then null
+        end as ic_is_premium_active,
         has_background_check.contract_oid is not null as has_background_check,
         has_benefit_flag.contract_id is not null as has_benefits,
         coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,

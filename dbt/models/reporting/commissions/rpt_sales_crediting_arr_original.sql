@@ -179,7 +179,7 @@ contracts as ( -- Build a contract level table that will be used for contract-ba
         do.has_early_invoice_processing,
         ec.has_mobility_management_fee_subscription,
         dc.is_shielded,
-        dc.is_premium,
+        dc.ic_is_premium_active,
 
         dc.effective_date,
         dc.created_at,
@@ -359,7 +359,7 @@ premium_crediting as ( -- Gets the final crediting value for premium fees
                 ct.contract_id = sh.contract_id
                 and sh.sales_revenue_date = ct.premium_first_payment_at::date
     where
-        (sh.is_premium or ct.is_premium)
+        (sh.is_premium or ct.ic_is_premium_active)
         and ct.premium_first_payment_at is not null
 ),
 

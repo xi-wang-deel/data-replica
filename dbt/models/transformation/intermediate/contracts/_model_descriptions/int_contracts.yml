@@ -299,9 +299,9 @@ models:
         description: |
           {{ doc("int_contracts__is_hourly_compensation") }}
 
-      - name: is_premium
+      - name: ic_is_premium_active
         description: |
-          {{ doc("int_contracts__is_premium") }}
+          {{ doc("int_contracts__ic_is_premium_active") }}
 
       - name: is_latest_contract_for_worker
         description: |

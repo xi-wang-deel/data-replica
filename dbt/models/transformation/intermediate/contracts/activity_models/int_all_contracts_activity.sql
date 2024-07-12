@@ -100,7 +100,7 @@ final as (
         c.organization_id,
         coalesce(ci.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at_per_worker,
         c.is_shielded,
-        iff(premium.contract_id is not null, true, false) as is_premium_active,
+        iff(premium.contract_id is not null, true, false) as ic_is_premium_active,
         c.is_usp_embedded_contract,
         c.has_mobility_management_fee_subscription,
         c.eor_has_work_visa,

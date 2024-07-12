@@ -41,8 +41,8 @@ Job seniority level
 Boolean flag to identify if contract is shielded
 {% enddocs %}
 
-{% docs int_contracts__is_premium %}
-Boolean flag to identify if contract is premium
+{% docs int_contracts__ic_is_premium_active%}
+Boolean flag to identify if the contract has active premium at the moment. Only ic contracts can have premium.
 {% enddocs %}
 
 {% docs int_contracts__is_latest_contract_for_worker %}

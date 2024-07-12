@@ -12,7 +12,7 @@ with contract_flags as (
         has_benefits,
         eor_has_work_visa as has_work_visa,
         has_mobility_management_fee_subscription,
-        is_premium
+        ic_is_premium_active
     from {{ ref('int_contracts') }}
 ),
 
@@ -41,7 +41,7 @@ active_client_contracts as (
         count(case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_fixed_contracts_active,
         count(case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_payg_contracts_active,
         count(case when aca.is_shielded then aca.contract_oid end) as count_active_shielded_contracts,
-        count(case when contract.is_premium = true then aca.contract_oid end) as count_active_premium_contracts,
+        count(case when contract.ic_is_premium_active = true then aca.contract_oid end) as count_active_premium_contracts,
         count(
             case
                 when aca.contract_type_main = 'ic' and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
@@ -52,7 +52,7 @@ active_client_contracts as (
         ) as count_active_shielded_contracts_new,
         count(
             case
-                when contract.is_premium = true and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
+                when contract.ic_is_premium_active = true and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
             end
         ) as count_active_premium_contracts_new,
 

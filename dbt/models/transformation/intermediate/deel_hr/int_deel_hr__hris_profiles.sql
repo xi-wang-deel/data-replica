@@ -63,7 +63,7 @@ misclassification_assessment_eligible_contracts as (
         c.contract_id,
         case
             when c.is_shielded then false
-            when c.is_premium then false
+            when c.ic_is_premium_active then false
             else true
         end as is_contract_misclassification_assesment_eligible
     from {{ ref('stg_deel_public__hris_profiles') }} as hp -- only profiles that have at least 1 ic active contract can be eligible
