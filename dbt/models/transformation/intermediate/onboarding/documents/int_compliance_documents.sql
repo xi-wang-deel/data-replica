@@ -57,6 +57,7 @@ with contract_files as (
             on cr.contract_requirement_id = cf.contract_requirement_id
         left join {{ ref('int_contracts') }} as contracts
             on cf.contract_id = contracts.contract_id
+    where contracts.contract_type_main != 'gp'
 ),
 
 latest_created_contract_per_contractor as (
@@ -77,7 +78,7 @@ profile_related_info as (
         max(case when f.custom_fillable_document_id is not null then true end) as is_custom_fillable_document
     from {{ ref('int_contracts') }} as c
         left join {{ ref('stg_deel_public__custom_fillable_documents') }} as f
-            on f.contract_id = c.contract_id
+            on c.contract_id = f.contract_id
     group by 1
 ),
 
@@ -130,7 +131,66 @@ contractor_files as (
             on cr.contract_requirement_id = ctf.requirement_id
         left join latest_created_contract_per_contractor as c
             on ctf.profile_id = c.profile_id
-    where c.latest_created = 1
+    where
+        c.latest_created = 1
+        and c.contract_type_main != 'gp'
+),
+
+gp_files as (
+
+    select
+        ef.file_id,
+        c.contract_id,
+        c.contract_type,
+        c.contract_type_main,
+        c.contract_type_group,
+        null as owner_profile_id,
+        ef.requirement_id,
+        cr.deel_fillable_template_id,
+        c.profile_id as contractor_profile_id,
+
+        --  booleans
+        'gp' as file_type,
+
+        -- file info fields
+        null as file_name,
+        ef.filenames as file_names,
+        null as document_type,
+        null as rejection_reason,
+        null as status,
+        null as update_notes,
+
+        -- requirement fields
+        cr.title,
+        cr.country,
+        cr.legal_status,
+        cr.description,
+        cr.type,
+        cr.is_optional,
+        cr.deel_fillable,
+        cr.deel_fillable_test_mode_enabled,
+        cr.template,
+        cr.state,
+        cr.is_required_for_payroll,
+        cr.is_required_in_30_days,
+        cr.is_obsolete,
+        cr.exclude_for_global_payroll,
+        cr.pages,
+
+        -- date fields
+        ef.created_at,
+        ef.updated_at,
+        null as approved_at
+    from {{ ref('stg_deel_public__contract_requirements') }} as cr
+        left join {{ ref('stg_deel_public__employees_files') }} as ef
+            on cr.contract_requirement_id = ef.requirement_id
+        left join {{ ref('stg_deel_employment__employees') }} as empl
+            on ef.employee_external_id = empl.employee_id
+        left join latest_created_contract_per_contractor as c
+            on empl.profile_id = c.profile_id
+    where
+        c.latest_created = 1
+        and c.contract_type_main = 'gp'
 ),
 
 union_data as (
@@ -143,6 +203,12 @@ union_data as (
 
     select *
     from contractor_files
+    where file_id is not null
+
+    union all
+
+    select *
+    from gp_files
     where file_id is not null
 ),
 
@@ -170,6 +236,7 @@ first_rejection as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['u.file_id', 'u.contract_id']) }} as unique_key,
         u.file_id,
         u.contract_id,
         u.contract_type,
@@ -238,7 +305,7 @@ final as (
         left join {{ ref('stg_deel_public__custom_fillable_templates') }} as ft
             on u.deel_fillable_template_id = ft.custom_fillable_template_id
         left join profile_related_info as p
-            on p.profile_id = u.contractor_profile_id
+            on u.contractor_profile_id = p.profile_id
         left join rejection_log as frl
             on
                 u.contractor_profile_id = frl.profile_id

@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_public__employees_files
+    description: |
+      Data Owner: Aleksandra Plentsova
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      SENSITIVE GP compliance doc file name.
+
+    columns:
+      - name: file_id
+        description: |
+          {{ doc("deel_public_employees_files__file_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: requirement_id
+        description: |
+          {{ doc("deel_public_employees_files__requirement_id") }}
+
+      - name: employee_external_id
+        description: |
+          {{ doc("deel_public_employees_files__employee_external_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public_employees_files__public_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("deel_public_employees_files__uploader_id") }}
+
+      - name: filenames
+        description: |
+          {{ doc("deel_public_employees_files__filenames") }}
+
+      - name: source
+        description: |
+          {{ doc("deel_public_employees_files__source") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_employees_files__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_employees_files__updated_at") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("deel_public_employees_files__fivetran_synced") }}

@@ -11,12 +11,16 @@ models:
       This table joins all contractor and contract document tables with the contract requirements table.
 
     columns:
-      - name: file_id
+      - name: unique_key
         description: |
-          {{ doc("int_compliance_documents__file_id") }}
+          {{ doc("int_compliance_documents__unique_key")}}
         tests:
           - unique
           - not_null
+
+      - name: file_id
+        description: |
+          {{ doc("int_compliance_documents__file_id") }}
 
       - name: requirement_id
         description: |

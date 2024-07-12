@@ -11,12 +11,16 @@ models:
       Analytics model for tracking requirements and submissions of compliance documents on the Deel platform
 
     columns:
+      - name: unique_key
+        description: |
+            {{ doc("int_compliance_documents__unique_key") }}
+        tests:
+            - unique
+            - not_null
+
       - name: file_id
         description: |
           {{ doc("int_compliance_documents__file_id") }}
-        tests:
-          - unique
-          - not_null
 
       - name: requirement_id
         description: |

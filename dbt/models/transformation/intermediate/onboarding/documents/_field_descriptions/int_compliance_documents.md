@@ -1,8 +1,12 @@
 
 # int_compliance_documents
 
+{% docs int_compliance_documents__unique_key %}
+PK
+{% enddocs %}
+
 {% docs int_compliance_documents__file_id %}
-ID of the compliance document PK
+ID of the compliance document
 {% enddocs %}
 
 {% docs int_compliance_documents__requirement_id %}

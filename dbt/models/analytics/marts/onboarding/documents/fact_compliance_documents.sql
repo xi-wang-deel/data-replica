@@ -10,6 +10,7 @@
 with final as (
 
     select
+        unique_key,
         file_id,
         requirement_id,
         type,
