@@ -1,11 +1,11 @@
 -- fact_organization_activity_syncari.sql
 
 {{ config(
-    materialized = "view",
+    materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
-    schema = "syncari",
-    tags = ["hourly", "revenue"],
-    enabled = False
+    schema = 'syncari',
+    tags = ['daily'],
+    enabled = True
 ) }}
 
 select *
