@@ -45,399 +45,158 @@ with the logic min of table build time and last refresh for spreadsheet ingest *
     {%- set last_altered_hris = null -%}
 {% endif %}
 
-with acquired_org_check as (
-    with ssot as (
-        select
-            work_email,
-            acquired_org
-        from
-            people_analytics_raw.google_sheets.hris_ssot_spreadsheet
-        where
-            work_email != '.@deel.com'
-            and worker_number is not null
-    )
+/*
+Mappings:
+First element: SSOT Value, Second element: Corresponding HRIS Value. 
+When the second element has only 1 item, finish the entry with a comma (See 'Inactive' example)
+*/
 
+{%- set ns = namespace(status_condition = "", type_condition = "") %}
+
+{%- set worker_status_mapping = 
+    [
+      (('ACTIVE'),('active', 'offboarding', 'draft', 'Pending invite', 'Quote Requires Changes', 'onboarding_overdue', 'invited')),
+      (('ACCEPTED'), ('onboarding','Ready to start')),
+      (('TERMINATED'), ('inactive',))
+    ]
+  -%}
+
+{%- set contract_type_mapping =
+    [
+      (('Salaried, full-time'),('hris', 'gp', 'eor')),
+      (('Fixed rate'), ('ic','cmod')),
+    ]
+  -%}
+
+{%- for item in contract_type_mapping %}
+  {%- set ns.type_condition %}
+  {{ns.type_condition}} 
+(ssot_value = '{{item[0]}}' and hris_value {%- if (item[1] | length) == 1 %} != '{{item[1][0]}}' {%- else %} not in {{item[1]}} {%- endif %})
+  {%- if not loop.last %} OR {%- endif %}
+ {%- endset %}
+{%- endfor %}
+
+  {%- for item in worker_status_mapping %}
+  {%- set ns.status_condition %}
+  {{ns.status_condition}} 
+(ssot_value = '{{item[0]}}' and hris_value {%- if (item[1] | length) == 1 %} != '{{item[1][0]}}' {%- else %} not in {{item[1]}} {%- endif %})
+  {%- if not loop.last %} OR {%- endif %}
+ {%- endset %}
+{%- endfor %}
+
+
+/* --- How to set the columns to check variable ---
+The first entry of the element is the ssot column name
+The second one is the hris equivalent column name
+The third one is the where condition, if not the standard (just checking different values)
+If the column needs the standard where condition, just add "" to the third entry
+*/
+
+-- rehires excluded in the final cte, no need to get the min start date yet
+{%- set columns_to_check = 
+    [
+("acquired_org","acquired_org",""),
+("address_line_1_2","street",""),
+("base_comp","base_compensation","abs(( hris.base_compensation - coalesce(try_cast(ssot.base_comp as number), 0)
+        )) >= 1"),
+("country","contract_country",""),
+("country_code","contract_country_code",""),
+("currency_code","currency",""),
+("title","job_title",""),
+("start_date","start_date","to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD') != trim(hris_value::varchar)"),
+("teams","team_name",""),
+("personal_email","personal_email",""),
+("ats_req_number","ats_request_number",""),
+("source_ats","source_ats",""),
+("rehire","is_rehire","trim(hris_value) != substr(ssot_value,1,3)"),
+("referred_by","referred_by","trim(ssot_value) != trim(hris_value) and ssot_value != '#N/A ()'"),
+("status","status",ns.status_condition),
+("type","contract_type_main",ns.type_condition),
+("date_of_birth","date_of_birth","to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD') != trim(hris.date_of_birth::varchar)"),
+
+    ]
+    -%}
+----------------
+/* can be null columns should have the columns where the values
+are allowed to be null, with the ssot column name.
+Any other column outside this variable would be added to the check
+if its value is a null
+*/
+{%- set can_be_null_columns =
+    [
+      "acquired_org",
+      "source_ats",
+      "rehire",
+      "referred_by"
+    ]
+    -%}
+
+with filtered_ssot_data AS ( --filter out entries with both worker number and email invalid
+  select 
+  work_email,
+  worker_number,
+  {%- for ssot_column, hris_column, condition in columns_to_check %}
+    {{ssot_column }}{%- if not loop.last %},
+  {%- endif %}
+  {%- endfor %} 
+  from people_analytics_raw.google_sheets.hris_ssot_spreadsheet
+  where coalesce(work_email,'.@deel.com') != '.@deel.com' or (worker_number is not null and worker_number != 'ANS') 
+),
+
+{%- for ssot_column, hris_column, condition in columns_to_check %}
+ {{ssot_column | lower}}_check as (
     select
-        hris.worker_id::varchar as hris_profile_id,
+        hris.worker_id::varchar as worker_id,
+        ssot.work_email as ssot_email,
+        hris.work_email as hris_email,
         hris.contract_oid,
         hris.preferred_name,
         hris.is_contract_active_now,
         hris.contract_type_main,
-        'acquired_org_check' as data_check_name,
-        ssot.acquired_org::varchar as ssot_value,
-        hris.acquired_org::varchar as hris_value,
+        '{{ssot_column | lower}}_check' as data_check_name,
+        ssot.{{ssot_column | lower}}::varchar as ssot_value,
+        hris.{{hris_column | lower}}::varchar as hris_value,
         hris.acquired_org,
         hris.start_date as hris_start_date,
         (ssot_value is null) as ssot_is_null,
-        (hris_value is null) as hris_is_null,
-        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
+        (hris_value is null) as hris_is_null
     from 
         {{ ref('dim_deel_employees_hris') }} as hris
-        left join ssot on trim(hris.work_email) = trim(ssot.work_email)
+        inner join filtered_ssot_data as ssot on 
+        (ssot.work_email IS NOT NULL AND trim(hris.work_email) = trim(ssot.work_email)) 
+     OR (ssot.worker_number IS NOT NULL AND ssot.worker_number = hris.worker_id::varchar)
+     
     where
-        trim(ssot.acquired_org::varchar) != trim(hris.acquired_org::varchar)
-),
+    {%- if condition == '' %}
+        trim(ssot_value) != trim(hris_value)
+    {%- else %}
+      {{condition}}
+    {%- endif %}
+    {%- if ssot_column not in can_be_null_columns %}
+    or (concat(ssot_value, hris_value) is null) 
+    {%- endif %}
+) {%- if not loop.last -%}, {% endif %} 
+{% endfor %}
 
-address_line_1_2_check as (
-    with ssot as (
-        select
-            work_email,
-            address_line_1_2
-        from
-            people_analytics_raw.google_sheets.hris_ssot_spreadsheet
-        where
-            work_email != '.@deel.com'
-            and worker_number is not null
-    )
-
-    select
-        hris.worker_id::varchar as hris_profile_id,
-        hris.contract_oid,
-        hris.preferred_name,
-        hris.is_contract_active_now,
-        hris.contract_type_main,
-        'address_line_1_2_check' as data_check_name,
-        ssot.address_line_1_2::varchar as ssot_value,
-        hris.street::varchar as hris_value,
-        hris.acquired_org,
-        hris.start_date as hris_start_date,
-        (ssot_value is null) as ssot_is_null,
-        (hris_value is null) as hris_is_null,
-        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
-    from
-        {{ ref('dim_deel_employees_hris') }} as hris
-        left join ssot on trim(hris.work_email) = trim(ssot.work_email)
-    where
-        ssot.address_line_1_2::varchar != hris.street::varchar
-        or (concat(ssot_value, hris_value) is null)
-),
-
-ats_req__check as (
-    with ssot as (
-        select
-            work_email,
-            ats_req_
-        from
-            people_analytics_raw.google_sheets.hris_ssot_spreadsheet
-        where
-            work_email != '.@deel.com'
-            and worker_number is not null
-    )
-
-    select
-        hris.worker_id::varchar as hris_profile_id,
-        hris.contract_oid,
-        hris.preferred_name,
-        hris.is_contract_active_now,
-        hris.contract_type_main,
-        'ats_req__check' as data_check_name,
-        ssot.ats_req_::varchar as ssot_value,
-        hris.ats_req_number::varchar as hris_value,
-        hris.acquired_org,
-        hris.start_date as hris_start_date,
-        (ssot_value is null) as ssot_is_null,
-        (hris_value is null) as hris_is_null,
-        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
-    from
-        {{ ref('dim_deel_employees_hris') }} as hris
-        left join ssot on trim(hris.work_email) = trim(ssot.work_email)
-    where
-        ssot.ats_req_::varchar != hris.ats_req_number::varchar
-),
-
-base_comp_check as (
-    with ssot as (
-        select
-            work_email,
-            base_comp
-        from
-            people_analytics_raw.google_sheets.hris_ssot_spreadsheet
-        where
-            work_email != '.@deel.com'
-            and worker_number is not null
-    )
-
-    select
-        hris.worker_id::varchar as hris_profile_id,
-        hris.contract_oid,
-        hris.preferred_name,
-        hris.is_contract_active_now,
-        hris.contract_type_main,
-        'base_comp_check' as data_check_name,
-        ssot.base_comp::varchar as ssot_value,
-        hris.base_compensation::varchar as hris_value,
-        hris.acquired_org,
-        hris.start_date as hris_start_date,
-        (ssot_value is null) as ssot_is_null,
-        (hris_value is null) as hris_is_null,
-        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
-    from
-        {{ ref('dim_deel_employees_hris') }} as hris
-        left join ssot on trim(hris.work_email) = trim(ssot.work_email)
-    where
-        abs((
-            hris.base_compensation - coalesce(try_cast(ssot.base_comp as number), 0)
-        )) >= 1 or (concat(ssot_value, hris_value) is null)
-),
-
-country_check as (
-    with ssot as (
-        select
-            work_email,
-            country as ssot_column
-        from
-            people_analytics_raw.google_sheets.hris_ssot_spreadsheet
-        where
-            work_email != '.@deel.com'
-            and worker_number is not null
-    )
-
-    select
-        hris.worker_id::varchar as hris_profile_id,
-        hris.contract_oid,
-        hris.preferred_name,
-        hris.is_contract_active_now,
-        hris.contract_type_main,
-        'country_check' as data_check_name,
-        ssot.ssot_column::varchar as ssot_value,
-        hris.country::varchar as hris_value,
-        hris.acquired_org,
-        hris.start_date as hris_start_date,
-        (ssot_value is null) as ssot_is_null,
-        (hris_value is null) as hris_is_null,
-        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
-    from
-        {{ ref('dim_deel_employees_hris') }} as hris
-        left join ssot on trim(hris.work_email) = trim(ssot.work_email)
-    where
-        trim(ssot.ssot_column::varchar) != trim(hris.country::varchar)
-        or (concat(ssot_value, hris_value) is null)
-),
-
-country_code_check as (
-    with ssot as (
-        select
-            work_email,
-            country_code as ssot_column
-        from
-            people_analytics_raw.google_sheets.hris_ssot_spreadsheet
-        where
-            work_email != '.@deel.com'
-            and worker_number is not null
-    )
-
-    select
-        hris.worker_id::varchar as hris_profile_id,
-        hris.contract_oid,
-        hris.preferred_name,
-        hris.is_contract_active_now,
-        hris.contract_type_main,
-        'country_code_check' as data_check_name,
-        ssot.ssot_column::varchar as ssot_value,
-        hris.contract_country::varchar as hris_value,
-        hris.acquired_org,
-        hris.start_date as hris_start_date,
-        (ssot_value is null) as ssot_is_null,
-        (hris_value is null) as hris_is_null,
-        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
-    from
-        {{ ref('dim_deel_employees_hris') }} as hris
-        left join ssot on trim(hris.work_email) = trim(ssot.work_email)
-    where
-        trim(ssot.ssot_column::varchar) != trim(hris.contract_country::varchar)
-        or (concat(ssot_value, hris_value) is null)
-),
-
-currency_code_check as (
-    with ssot as (
-        select
-            work_email,
-            currency_code as ssot_column
-        from
-            people_analytics_raw.google_sheets.hris_ssot_spreadsheet
-        where
-            work_email != '.@deel.com'
-            and worker_number is not null
-    )
-
-    select
-        hris.worker_id::varchar as hris_profile_id,
-        hris.contract_oid,
-        hris.preferred_name,
-        hris.is_contract_active_now,
-        hris.contract_type_main,
-        'currency_code_check' as data_check_name,
-        ssot.ssot_column::varchar as ssot_value,
-        hris.currency::varchar as hris_value,
-        hris.acquired_org,
-        hris.start_date as hris_start_date,
-        (ssot_value is null) as ssot_is_null,
-        (hris_value is null) as hris_is_null,
-        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
-    from
-        {{ ref('dim_deel_employees_hris') }} as hris
-        left join ssot on trim(hris.work_email) = trim(ssot.work_email)
-    where
-        trim(ssot.ssot_column::varchar) != trim(hris.currency::varchar)
-        or (concat(ssot_value, hris_value) is null)
-),
-
-title_check as (
-    with ssot as (
-        select
-            work_email,
-            title as ssot_column
-        from
-            people_analytics_raw.google_sheets.hris_ssot_spreadsheet
-        where
-            work_email != '.@deel.com'
-            and worker_number is not null
-    )
-
-    select
-        hris.worker_id::varchar as hris_profile_id,
-        hris.contract_oid,
-        hris.preferred_name,
-        hris.is_contract_active_now,
-        hris.contract_type_main,
-        'title_check' as data_check_name,
-        ssot.ssot_column::varchar as ssot_value,
-        hris.job_title::varchar as hris_value,
-        hris.acquired_org,
-        hris.start_date as hris_start_date,
-        (ssot_value is null) as ssot_is_null,
-        (hris_value is null) as hris_is_null,
-        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
-    from
-        {{ ref('dim_deel_employees_hris') }} as hris
-        left join ssot on trim(hris.work_email) = trim(ssot.work_email)
-    where
-        trim(ssot.ssot_column::varchar) != trim(hris.job_title::varchar)
-        or (concat(ssot_value, hris_value) is null)
-),
-
-date_of_birth_check as (
-    with ssot as (
-        select
-            work_email,
-            date_of_birth as ssot_column
-        from
-            people_analytics_raw.google_sheets.hris_ssot_spreadsheet
-        where
-            work_email != '.@deel.com'
-            and worker_number is not null
-    )
-
-    select
-        hris.worker_id::varchar as hris_profile_id,
-        hris.contract_oid,
-        hris.preferred_name,
-        hris.is_contract_active_now,
-        hris.contract_type_main,
-        'date_of_birth_check' as data_check_name,
-        ssot.ssot_column::varchar as ssot_value,
-        hris.date_of_birth::varchar as hris_value,
-        hris.acquired_org,
-        hris.start_date as hris_start_date,
-        (ssot_value is null) as ssot_is_null,
-        (hris_value is null) as hris_is_null,
-        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
-    from
-        {{ ref('dim_deel_employees_hris') }} as hris
-        left join ssot on trim(hris.work_email) = trim(ssot.work_email)
-    where
-        to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD') != trim(hris.date_of_birth::varchar)
-        or (concat(ssot_value, hris_value) is null)
-),
-
-start_date_check as (
-    with ssot as (
-        select
-            work_email,
-            min(start_date::date) as start_date_ssot
-        -- controling for rehires. Taking first hire start date for each email,
-        from
-            people_analytics_raw.google_sheets.hris_ssot_spreadsheet
-        where
-            work_email != '.@deel.com'
-            and worker_number is not null
-        group by
-            1
-    )
-
-    select
-        hris.worker_id::varchar as hris_profile_id,
-        hris.contract_oid,
-        hris.preferred_name,
-        hris.is_contract_active_now,
-        hris.contract_type_main,
-        'start_date_check' as data_check_name,
-        ssot.start_date_ssot::varchar as ssot_value,
-        hris.start_date::varchar as hris_value,
-        hris.acquired_org,
-        hris.start_date as hris_start_date,
-        (ssot_value is null) as ssot_is_null,
-        (hris_value is null) as hris_is_null,
-        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
-    from
-        {{ ref('dim_deel_employees_hris') }} as hris
-        left join ssot on trim(hris.work_email) = trim(ssot.work_email)
-    where
-        ssot_value != hris_value
-        or (concat(ssot_value, hris_value) is null)
-),
-
-union_checks as (
+, union_checks as (
+    {%- for ssot_column, _, _ in columns_to_check %}
     select *
     from
-        acquired_org_check
-    union all
-    select *
-    from
-        address_line_1_2_check
-    union all
-    select *
-    from
-        ats_req__check
-    union all
-    select *
-    from
-        base_comp_check
-    union all
-    select *
-    from
-        country_check
-    union all
-    select *
-    from
-        country_code_check
-    union all
-    select *
-    from
-        currency_code_check
-    union all
-    select *
-    from
-        title_check
-    union all
-    select *
-    from
-        date_of_birth_check
-    union all
-    select *
-    from
-        start_date_check
-)
-
-,
+        {{ssot_column | lower}}_check
+    {%- if not loop.last %} 
+    union all 
+    {%- endif %}
+    {%- endfor %}
+),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['hris_profile_id','contract_oid','data_check_name'] ) }} as unique_key,
-        *
+        {{ dbt_utils.generate_surrogate_key(['worker_id','contract_oid','data_check_name'] ) }} as unique_key,
+        *,
+        least('{{ last_altered_hris }}', '{{ last_altered_ssot }}')::timestamp as checked_at
     from union_checks
     where
-        hris_profile_id not in (
+        worker_id not in (
             select worker_number
             from
                 people_analytics_raw.google_sheets.hris_ssot_spreadsheet

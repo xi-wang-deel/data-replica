@@ -170,12 +170,16 @@ hris_terminations as ( -- CTE for Terminations
 custom_fields as ( -- CTE to get custom field data for 3 key fields
     select
         cf.hris_profile_id,
-        max(case when f.id = 284964 then cf.value end) as region,
-        max(case when f.id = 284999 then cf.value end) as tshirt_size,
-        max(case when f.id = 256677 then cf.value end) as acquired_org
-    from raw.deel_public.hris_profiles_custom_fields as cf
-        left join raw.deel_public.customfields as f on cf.custom_field_id = f.id
-    where f.id in (256677, 284999, 284964)
+        max(case when f.custom_field_id = 284964 then cf.value end) as region,
+        max(case when f.custom_field_id = 284999 then cf.value end) as tshirt_size,
+        max(case when f.custom_field_id = 256677 then cf.value end) as acquired_org,
+        max(case when f.custom_field_id = 284967 then cf.value end) as ats_request_number,
+        max(case when f.custom_field_id = 284969 then cf.value end) as source_ats,
+        coalesce(max(case when f.custom_field_id = 310351 then cf.value end), false) as is_rehire,
+        max(case when f.custom_field_id = 284966 then cf.value end) as referred_by
+    from {{ ref('stg_deel_public__hris_profile_custom_fields') }} as cf
+        left join {{ ref('stg_deel_public__custom_fields') }} as f on cf.custom_field_id = f.custom_field_id
+    where f.custom_field_id in (256677, 284999, 284964, 284966, 310351, 284969, 284967)
     group by 1
 ),
 
@@ -261,7 +265,7 @@ daily_pto_logs as ( -- PTO Logs in 8 week window for each Deel Employee
 countries as (
     select
         alpha_2 as country_code,
-        name as country_name
+        webflow_name as country_name
     from {{ ref('int_country') }}
 ),
 
@@ -294,9 +298,17 @@ final as (
         he.state_province,
         he.city,
         he.country as country_code,
-        co.country_name as country,
+        case
+            when co.country_name = 'The United States of America' then 'United States'
+            else co.country_name
+        end
+            as country,
         he.contract_country as contract_country_code,
-        coc.country_name as contract_country,
+        case
+            when coc.country_name = 'The United States of America' then 'United States'
+            else coc.country_name
+        end
+            as contract_country,
         null as year_end_compensation_increase_pct,
         lhc.currency,
         case
@@ -337,9 +349,6 @@ final as (
         null as location,
         null as duties,
         null as weekly_hours,
-        null as referred_by,
-        null as ats_req_number,
-        null as source_ats,
         ht.is_termination_addressable,
         ht.termination_reason,
         ht.termination_end_date,
@@ -353,6 +362,10 @@ final as (
         cf.acquired_org,
         cf.region,
         cf.tshirt_size,
+        cf.ats_request_number,
+        cf.source_ats,
+        cf.is_rehire,
+        cf.referred_by,
 
         -- PTO Log Fields from Deel Time Off Plugin in Slack
         daily_pto_logs.min_pto_date_last_4_weeks,
