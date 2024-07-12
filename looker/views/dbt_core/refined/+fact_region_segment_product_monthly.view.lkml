@@ -526,7 +526,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${active_organizations_non_additive}
       else ${fact_region_segment_monthly.active_organizations} end ;;
-    description: "Count of distinct organizations in a given month with either revenue above 0 or contracts active above 0"
+    description: "Distinct count of organizations that had either saas_revenue, service_revenue, or contracts_active above 0 in a given month"
   }
 
   measure: rev_contributing_organizations {
@@ -535,8 +535,36 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${rev_contributing_organizations_non_additive}
       else ${fact_region_segment_monthly.rev_contributing_organizations} end ;;
-    description: "Count of distinct organizations in a given month with at least one contract contributing revenue"
+    description: "Distinct count of organizations that had at least one contract contributing revenue in a given month"
   }
+
+  measure: payable_organizations {
+    group_label: "Organizations"
+    label: "# Payable Organizations"
+    type: number
+    sql: case when ${has_product} then ${payable_organizations_non_additive}
+      else ${fact_region_segment_monthly.payable_organizations} end ;;
+    description: "Distinct count of organizations that had at least one issued invoice in a given month in the paid, pending, processing statuses. This excludes Deposits and Order Forms"
+  }
+
+  measure: paid_organizations {
+    group_label: "Organizations"
+    label: "# Paid Organizations"
+    type: number
+    sql: case when ${has_product} then ${paid_organizations_non_additive}
+      else ${fact_region_segment_monthly.paid_organizations} end ;;
+    description: "Distinct count of organizations that had at least one paid invoice in a given month. This excludes Deposits and Order Forms. "
+  }
+
+  measure: new_organizations {
+    group_label: "Organizations"
+    label: "# New Organizations"
+    type: number
+    sql: case when ${has_product} then ${new_organizations_non_additive}
+      else ${fact_region_segment_monthly.new_organizations} end ;;
+    description: "Distinct count of organizations with their first issued invoice where revenue_type = 'SaaS Subscription' in the observed time-frame"
+  }
+
 
   measure: opportunity_sales_qualified_ae_per_ramped_ae {
     group_label: "Sales Ratios"

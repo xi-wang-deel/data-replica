@@ -111,12 +111,33 @@ view: fact_region_segment_monthly {
     sql: ${TABLE}."ACTIVE_ORGANIZATIONS" ;;
     }
 
-    measure: rev_contributing_organizations {
-      group_label: "Organizations"
-      hidden: yes
-      type: sum
-      sql: ${TABLE}."REV_CONTRIBUTING_ORGANIZATIONS" ;;
-      }
+  measure: rev_contributing_organizations {
+    group_label: "Organizations"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}."REV_CONTRIBUTING_ORGANIZATIONS" ;;
+    }
+
+  measure: payable_organizations {
+    hidden: yes
+    group_label: "Organizations"
+    type: sum
+    sql: ${TABLE}.payable_organizations ;;
+  }
+
+  measure: paid_organizations {
+    hidden: yes
+    group_label: "Organizations"
+    type: sum
+    sql: ${TABLE}.paid_organizations ;;
+  }
+
+  measure: new_organizations {
+    hidden: yes
+    group_label: "Organizations"
+    type: sum
+    sql: ${TABLE}.new_organizations ;;
+  }
 
   measure: opportunities_new_business_ae_closed_won {
     type: sum

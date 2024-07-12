@@ -138,6 +138,27 @@ view: fact_region_segment_product_monthly {
     description: "Count of distinct organizations in a given month with either revenue above 0 or contracts active above 0"
   }
 
+  measure: payable_organizations_non_additive {
+    hidden: yes
+    group_label: "Organizations"
+    type: sum
+    sql: ${TABLE}.payable_organizations ;;
+  }
+
+  measure: paid_organizations_non_additive {
+    hidden: yes
+    group_label: "Organizations"
+    type: sum
+    sql: ${TABLE}.paid_organizations ;;
+  }
+
+  measure: new_organizations_non_additive {
+    hidden: yes
+    group_label: "Organizations"
+    type: sum
+    sql: ${TABLE}.new_organizations ;;
+  }
+
   measure: ae_active {
     group_label: "Headcount"
     label: "# Active AEs"
