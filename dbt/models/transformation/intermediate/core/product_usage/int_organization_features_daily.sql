@@ -31,6 +31,24 @@ deel_ai__count_deel_ai_conversations as (
     group by all
 ),
 
+/*  one row per activity by organization and integration_category
+    organization is considered to be active for the entire month by definition */
+integrations__count_active_orgs as (
+    select
+        activity_month as start_date,
+        last_day(activity_month) as end_date,  /* end of month is considered to be the last day of activity */
+        organization_id,
+        'integrations' as feature_category,
+        'integrations_' || replace(integration_category, ' ', '_') as feature_name,
+        'count_' || integration_category || '_' || feature_category || '_org' as metric_name,
+        1 as metric_result
+    from {{ ref('int_integration_activities_stitched') }}
+    where
+        is_active = true
+        and integration_built_by = 'deel'
+    group by all
+),
+
 fintech__count_paid_invoices_w_billing_credits as (
     select
         created_at::date as start_date,
@@ -100,6 +118,11 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from fintech__count_invoices_paid_w_netx_fee
+
+    union all
+
+    select *
+    from integrations__count_active_orgs
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

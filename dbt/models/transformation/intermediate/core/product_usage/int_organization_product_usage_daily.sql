@@ -416,6 +416,39 @@ deel_ai__conversations__cte1 as (
     qualify row_number() over (partition by ca.date, ca.organization_id order by iofd.metric_result desc nulls last) = 1
 ),
 
+integrations__integration_categories__count_active_orgs__cte1 as (
+    select
+        ca.date,
+        ca.organization_id::string as organization_id,
+        'integrations' as feature_category,
+        integration_features.feature_name,
+        integration_features.metric_name as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'pct_orgs' || '_using_' || integration_features.feature_name as output_metric_name,
+        coalesce(integrations.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when integrations.metric_result is not null then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(integrations.metric_result is not null, false) as is_adopted
+    from contracts_active as ca
+        cross join (
+            select distinct
+                feature_name,
+                metric_name
+            from {{ ref('int_organization_features_daily') }}
+            where feature_category = 'integrations'
+        ) as integration_features
+        left join {{ ref('int_organization_features_daily') }} as integrations
+            on
+                ca.date = integrations.reporting_date
+                and ca.organization_id = integrations.organization_id
+                and integration_features.feature_name = integrations.feature_name
+    where ca.total_contracts_active > 0
+),
+
 feature_metric_union as (
     select *
     from eor__eor_contracts_cte1
@@ -479,6 +512,10 @@ feature_metric_union as (
 
     select *
     from fintech__client_payment_netx_fee__cte1
+
+    union all
+    select *
+    from integrations__integration_categories__count_active_orgs__cte1
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

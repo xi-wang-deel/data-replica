@@ -19,27 +19,10 @@ with active_orgs_monthly as (
 
 ),
 
-integrations_unioned as (
-
-    select *
-    from {{ ref('int_integration_activities') }}
-    union all
-    select *
-    from {{ ref('int_integration_sync_activities') }}
-
-),
-
 integration_activity as (
 
-    select
-        * exclude pk,
-        min(case when is_active = true then activity_month end)
-            over (partition by integration_id) as first_active_month,
-        max(case when is_active = true then activity_month end)
-            over (partition by integration_id) as last_active_month
-    from integrations_unioned
-    /* keeping only rows after first_active_month */
-    qualify activity_month >= first_active_month
+    select * exclude pk
+    from {{ ref('int_integration_activities_stitched') }}
 
 ),
 
@@ -70,4 +53,5 @@ final as (
 
 )
 
-select * from final
+select *
+from final
