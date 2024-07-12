@@ -552,7 +552,7 @@ view: salesforce_opportunities {
 
   dimension: eor_quantity {
     group_label: "Opportunity Products"
-    label: "# EOR Products"
+    label: "# EOR Contracts"
     description: "Count of EOR products related to opportunity"
     type: number
     sql: ${TABLE}."EOR_QUANTITY" ;;
@@ -560,7 +560,7 @@ view: salesforce_opportunities {
 
   dimension: ic_quantity {
     group_label: "Opportunity Products"
-    label: "# IC Products"
+    label: "# IC Contracts"
     description: "Count of IC products related to opportunity"
     type: number
     sql: ${TABLE}."IC_QUANTITY" ;;
@@ -568,7 +568,7 @@ view: salesforce_opportunities {
 
   dimension: gp_quantity {
     group_label: "Opportunity Products"
-    label: "# GP Products"
+    label: "# GP Contracts"
     description: "Count of GP products related to opportunity"
     type: number
     sql: ${TABLE}."GP_QUANTITY" ;;
@@ -576,7 +576,7 @@ view: salesforce_opportunities {
 
   dimension: shd_quantity {
     group_label: "Opportunity Products"
-    label: "# SHD Products"
+    label: "# SHD Contracts"
     description: "Count of SHD products related to opportunity"
     type: number
     sql: ${TABLE}."SHD_QUANTITY" ;;
@@ -584,10 +584,42 @@ view: salesforce_opportunities {
 
   dimension: dhr_quantity {
     group_label: "Opportunity Products"
-    label: "# DHR Products"
+    label: "# DHR Contracts"
     description: "Count of DHR products related to opportunity"
     type: number
     sql: ${TABLE}."DHR_QUANTITY" ;;
+  }
+
+  dimension: eng_quantity {
+    group_label: "Opportunity Products"
+    label: "# Engage Products"
+    description: "Count of Engage products related to opportunity"
+    type: number
+    sql: ${TABLE}."ENG_QUANTITY" ;;
+  }
+
+  dimension: peo_quantity {
+    group_label: "Opportunity Products"
+    label: "# PEO Products"
+    description: "Count of PEO products related to opportunity"
+    type: number
+    sql: ${TABLE}."PEO_QUANTITY" ;;
+  }
+
+  dimension: usp_quantity {
+    group_label: "Opportunity Products"
+    label: "# USP Products"
+    description: "Count of USP products related to opportunity"
+    type: number
+    sql: ${TABLE}."USP_QUANTITY" ;;
+  }
+
+  dimension: mob_quantity {
+    group_label: "Opportunity Products"
+    label: "# MOB Products"
+    description: "Count of MOB products related to opportunity"
+    type: number
+    sql: ${TABLE}."MOB_QUANTITY" ;;
   }
 
   dimension: opportunity_owner_id_opportunity_creation {
@@ -877,15 +909,89 @@ view: salesforce_opportunities {
     ]
   }
 
-  measure: sum_ic_product {
+  measure: num_eor_contracts {
     group_label: "Counts"
-    label: "Sum of IC Products"
+    label: "# EOR Contracts"
+    type: sum
+    #description: "The total number of expected ICs, given for each opportunity at creation time"
+    sql: ${TABLE}."EOR_QUANTITY" ;;
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_ic_contracts {
+    group_label: "Counts"
+    label: "# IC Contracts"
     type: sum
     #description: "The total number of expected ICs, given for each opportunity at creation time"
     sql: ${TABLE}."IC_QUANTITY" ;;
     drill_fields: [drill_set*]
   }
+
+  measure: num_gp_contracts {
+    group_label: "Counts"
+    label: "# GP Contracts"
+    type: sum
+    #description: "The total number of expected ICs, given for each opportunity at creation time"
+    sql: ${TABLE}."GP_QUANTITY" ;;
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_shd_contracts {
+    group_label: "Counts"
+    label: "# SHD Contracts"
+    type: sum
+    #description: "The total number of expected ICs, given for each opportunity at creation time"
+    sql: ${TABLE}."SHD_QUANTITY" ;;
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_dhr_contracts {
+    group_label: "Counts"
+    label: "# DHR Contracts"
+    type: sum
+    #description: "The total number of expected ICs, given for each opportunity at creation time"
+    sql: ${TABLE}."DHR_QUANTITY" ;;
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_eng_contracts {
+    group_label: "Counts"
+    label: "# ENG Contracts"
+    type: sum
+    #description: "The total number of expected ICs, given for each opportunity at creation time"
+    sql: ${TABLE}."ENG_QUANTITY" ;;
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_peo_contracts {
+    group_label: "Counts"
+    label: "# PEO Contracts"
+    type: sum
+    #description: "The total number of expected ICs, given for each opportunity at creation time"
+    sql: ${TABLE}."PEO_QUANTITY" ;;
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_usp_contracts {
+    group_label: "Counts"
+    label: "# USP Contracts"
+    type: sum
+    #description: "The total number of expected ICs, given for each opportunity at creation time"
+    sql: ${TABLE}."USP_QUANTITY" ;;
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_mob_contracts {
+    group_label: "Counts"
+    label: "# MOB Contracts"
+    type: sum
+    #description: "The total number of expected ICs, given for each opportunity at creation time"
+    sql: ${TABLE}."MOB_QUANTITY" ;;
+    drill_fields: [drill_set*]
+  }
+
   measure: sum_ic_product_mtd {
+    hidden: yes
     group_label: "Counts"
     label: "Sum of IC Products MtD"
     type: sum
@@ -897,14 +1003,26 @@ view: salesforce_opportunities {
 
   measure: sum_eor_product {
     group_label: "Counts"
+    hidden: yes
     type: sum
-    label: "Sum of EOR Products"
+    label: "# EOR Products"
+    #description: "The total number of expected EORs, given for each opportunity at creation time"
+    sql: ${TABLE}."EOR_QUANTITY" ;;
+    drill_fields: [drill_set*]
+  }
+
+  measure: sum_ic_product {
+    group_label: "Counts"
+    hidden: yes
+    type: sum
+    label: "# IC Products"
     #description: "The total number of expected EORs, given for each opportunity at creation time"
     sql: ${TABLE}."EOR_QUANTITY" ;;
     drill_fields: [drill_set*]
   }
 
   measure: sum_eor_product_mtd {
+    hidden: yes
     group_label: "Counts"
     label: "Sum of EOR Products MtD"
     type: sum

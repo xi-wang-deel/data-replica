@@ -350,7 +350,7 @@ view: golden_deel_max_adoption_per_org {
     description: "Maximum number of engagement points an organization collected throughout golden deel model existence."
   }
 
-  dimension: deel_hr_first_adoption {
+  dimension_group: deel_hr_first_adoption {
     group_label: "First adoption dates"
     type: time
     timeframes: [
