@@ -85,6 +85,7 @@ final as (
         aca.eor_has_work_visa,
         aca.is_shielded,
         aca.ic_is_premium_active,
+        aca.ic_is_eligible_for_advance,
         iff(addons.contract_id is not null and addons.product_type = 'nda', true, false) as has_nda_active,
         iff(addons.contract_id is not null and addons.product_type = 'dpa', true, false) as has_dpa_active,
         iff(addons.contract_id is not null and addons.product_type = 'hofy', true, false) as has_hofy_active,

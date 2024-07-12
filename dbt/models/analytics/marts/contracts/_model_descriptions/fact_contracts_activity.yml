@@ -362,3 +362,7 @@ models:
       - name: ic_is_premium_active_on_date
         description: |
           {{ doc("int_all_contracts_activity__ic_is_premium_active_on_date") }}
+
+      - name: ic_is_eligible_for_advance
+        description: |
+          {{ doc("int_all_contracts_activity__ic_is_eligible_for_advance") }}

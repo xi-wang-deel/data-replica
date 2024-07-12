@@ -86,6 +86,17 @@ contractor_invoices_paid_at as (
     order by 1, 2
 ),
 
+advance_eligibility as (
+    select distinct
+        contract_id::string as contract_id,
+        validity_start_at::date as validity_start_date,
+        validity_end_at::date as validity_end_date
+    from {{ ref('stg_deel_public__advance_eligibility_intervals') }}
+    where
+        validity_start_at != validity_end_at
+        or validity_end_at is null
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['c.contract_oid', 'c.contract_id', 'd.date']) }} as unique_key,
@@ -106,6 +117,11 @@ final as (
         c.eor_has_work_visa,
         c.is_internal,
         iff(c.effective_date <= d.date, true, false) as is_effective,
+        iff(
+            advance_eligibility.contract_id is null,
+            null,
+            iff(c.contract_type_main = 'ic' and advance_eligibility.contract_id is not null, true, false)
+        ) as ic_is_eligible_for_advance,
         iff(
             d.date between date(c.activated_at)
             and coalesce(date(c.deactivated_at), current_date()), true, false
@@ -154,6 +170,16 @@ final as (
             on
                 c.contract_id = premium.contract_id
                 and d.date = premium.date
+        left join advance_eligibility as advance_eligibility
+            on
+                c.contract_id::string = advance_eligibility.contract_id
+                and (
+                    (advance_eligibility.validity_end_date is null and d.date >= advance_eligibility.validity_start_date)
+                    or (
+                        advance_eligibility.validity_end_date is not null
+                        and d.date between advance_eligibility.validity_start_date and advance_eligibility.validity_end_date
+                    )
+                )
     where d.date <= current_date
 )
 

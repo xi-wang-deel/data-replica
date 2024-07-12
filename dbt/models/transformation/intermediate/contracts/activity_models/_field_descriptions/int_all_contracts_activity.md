@@ -76,3 +76,7 @@ Total number of invoices paid per worker
 {% docs int_all_contracts_activity__ic_is_premium_active_on_date %}
 Shows true if the premium feature is enabled for the contract on the analyzed date
 {% enddocs %}
+
+{% docs int_all_contracts_activity__ic_is_eligible_for_advance %}
+Shows true if contract is eligible for deel advance. This is only available for ic.
+{% enddocs %}
