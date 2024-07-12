@@ -1065,6 +1065,33 @@ models:
       - name: is_org_churned_adopter_of_feature_misclassification_assessment_month
         description: |
           {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_misclassification_assessment_month") }}
+      - name: is_org_ongoing_adopter_of_feature_peo_autopayroll_day
+        description: |
+          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_peo_autopayroll_day") }}
+      - name: is_org_new_adopter_of_feature_peo_autopayroll_day
+        description: |
+          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_peo_autopayroll_day") }}
+      - name: is_org_churned_adopter_of_feature_peo_autopayroll_day
+        description: |
+          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_peo_autopayroll_day") }}
+      - name: is_org_ongoing_adopter_of_feature_peo_autopayroll_week
+        description: |
+          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_peo_autopayroll_week") }}
+      - name: is_org_new_adopter_of_feature_peo_autopayroll_week
+        description: |
+          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_peo_autopayroll_week") }}
+      - name: is_org_churned_adopter_of_feature_peo_autopayroll_week
+        description: |
+          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_peo_autopayroll_week") }}
+      - name: is_org_ongoing_adopter_of_feature_peo_autopayroll_month
+        description: |
+          {{ doc("golden_deel_history__is_org_ongoing_adopter_of_feature_peo_autopayroll_month") }}
+      - name: is_org_new_adopter_of_feature_peo_autopayroll_month
+        description: |
+          {{ doc("golden_deel_history__is_org_new_adopter_of_feature_peo_autopayroll_month") }}
+      - name: is_org_churned_adopter_of_feature_peo_autopayroll_month
+        description: |
+          {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_peo_autopayroll_month") }}
       - name: is_org_ongoing_adopter_of_product_gp_day
         description: |
           {{ doc("golden_deel_history__is_org_ongoing_adopter_of_product_gp_day") }}
@@ -1635,3 +1662,15 @@ models:
       - name: is_org_churned_adopter_of_feature_deel_ai_month
         description: |
           {{ doc("golden_deel_history__is_org_churned_adopter_of_feature_deel_ai_month") }}
+      - name: points_feature_peo_autopayroll
+        description: |
+          {{ doc("int_golden_deel__points_feature_peo_autopayroll") }}
+      - name: is_peo_autopayroll_adopted
+        description: |
+          {{ doc("int_golden_deel__is_peo_autopayroll_adopted") }}
+      - name: peo_autopayroll_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__peo_autopayroll_threshold_definition") }}
+      - name: peo_autopayroll_usage_level
+        description: |
+          {{ doc("int_golden_deel__peo_autopayroll_usage_level") }}

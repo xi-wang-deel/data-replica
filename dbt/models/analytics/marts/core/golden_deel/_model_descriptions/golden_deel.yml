@@ -39,6 +39,7 @@ models:
       -Benefits
       -Misclassification assessment
       -Deel AI
+      -PEO Autopayroll
 
       Cross product:
       -EOR
@@ -668,3 +669,20 @@ models:
       - name: is_api_integration_adopted
         description: |
           {{ doc("int_golden_deel__is_api_integration_adopted") }}
+
+      - name: points_feature_peo_autopayroll
+        description: |
+          {{ doc("int_golden_deel__points_feature_peo_autopayroll") }}
+
+      - name: is_peo_autopayroll_adopted
+        description: |
+          {{ doc("int_golden_deel__is_peo_autopayroll_adopted") }}
+
+      - name: peo_autopayroll_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__peo_autopayroll_threshold_definition") }}
+
+      - name: peo_autopayroll_usage_level
+        description: |
+          {{ doc("int_golden_deel__peo_autopayroll_usage_level") }}
+

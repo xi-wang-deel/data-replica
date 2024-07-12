@@ -23,6 +23,7 @@ Maximum number of referrals made points an organization collected throughout gol
 
 {% docs golden_deel_max_adoption_per_org__max_points_feature_autopay %}
 Maximum number of autopay feature points an organization collected throughout golden deel model existence.
+Maximum number of autopay feature points an organization collected throughout golden deel model existence.
 {% enddocs %}
 
 {% docs golden_deel_max_adoption_per_org__max_points_feature_background_check %}
@@ -39,6 +40,10 @@ Maximum number of custom fields feature points an organization collected through
 
 {% docs golden_deel_max_adoption_per_org__max_points_feature_deel_ai %}
 Maximum number of deel AI feature points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_feature_peo_autopayroll %}
+Maximum number of peo autopayroll feature points an organization collected throughout golden deel model existence.
 {% enddocs %}
 
 {% docs golden_deel_max_adoption_per_org__max_points_feature_deel_hr %}

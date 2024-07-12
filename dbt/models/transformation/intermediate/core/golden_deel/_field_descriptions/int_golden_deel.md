@@ -110,6 +110,10 @@ Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_
 HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+); no_adoption = score below 4 or missing
 {% enddocs %}
 
+{% docs int_golden_deel__peo_autopayroll_usage_level %}
+Feature enabled on organization level; no_adoption: not anabled; adopted: enabled'
+{% enddocs %}
+
 {% docs int_golden_deel__workflows_threshold_definition %}
 Definition of workflows threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
@@ -188,6 +192,10 @@ Definition of finance stakeholder seniority level threshold. Useful for reading 
 
 {% docs int_golden_deel__stakeholder_seniority_level_hr_definition %}
 Definition of HR stakeholder seniority level threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__peo_autopayroll_threshold_definition %}
+Definition of PEO autopayroll threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
 
 {% docs int_golden_deel__active_ic_contracts %}
@@ -466,6 +474,10 @@ Points granted for CSMs due to feature adoption.
 Points granted for CSMs due to feature adoption.
 {% enddocs %}
 
+{% docs int_golden_deel__points_feature_peo_autopayroll %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}
+
 {% docs int_golden_deel__points_engagement_referral_made %}
 Points granted for CSMs for referrals made.
 {% enddocs %}
@@ -584,6 +596,10 @@ Flag (T/F) indicating if org chart is adopted by organization. Adopted in this c
 
 {% docs int_golden_deel__is_deel_hr_adopted %}
 Flag (T/F) indicating if Deel HR is adopted by organization. Adopted in this case mean all their workforce added to Deel.
+{% enddocs %}
+
+{% docs int_golden_deel__is_peo_autopayroll_adopted %}
+Flag (T/F) indicating if PEO autopayroll is adopted by organization.
 {% enddocs %}
 
 {% docs int_golden_deel__has_deel_iq_enabled %}

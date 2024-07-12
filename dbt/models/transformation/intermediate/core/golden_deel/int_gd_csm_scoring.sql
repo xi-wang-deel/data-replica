@@ -32,6 +32,7 @@ csm_scoring as (
         iff(product_hub.benefits_usage_level = 'adopted', 1, 0) as points_feature_benefits,
         iff(product_hub.misclassification_assessment_usage_level = 'adopted', 1, 0) as points_feature_misclassification_assessment,
         iff(product_hub.deel_ai_usage_level = 'adopted', 1, 0) as points_feature_deel_ai,
+        iff(product_hub.peo_autopayroll_usage_level = 'adopted', 1, 0) as points_feature_peo_autopayroll,
 
         --ENGAGEMENT POINTS
         iff(product_hub.referral_made_usage_level = 'adopted', 1, 0) as points_engagement_referral_made,
@@ -78,7 +79,8 @@ csm_scoring as (
         + points_feature_custom_field
         + points_feature_benefits
         + points_feature_misclassification_assessment
-        + points_feature_deel_ai as feature_points,
+        + points_feature_deel_ai
+        + points_feature_peo_autopayroll as feature_points,
 
         points_engagement_referral_made
         + points_engagement_referral_closed

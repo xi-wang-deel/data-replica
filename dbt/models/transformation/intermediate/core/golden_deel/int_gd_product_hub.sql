@@ -301,6 +301,20 @@ stakeholder_seniority_level_per_org as (
     group by 1
 ),
 
+-- PEO Auto-payroll
+peo_auto_payroll_per_org as (
+    select distinct organization.organization_id
+    from {{ ref('deel_hr_workflows') }} as deel_hr_workflows
+        inner join {{ ref('dim_organization') }} as organization
+            on deel_hr_workflows.organization_id = organization.organization_id
+        left join {{ ref('deel_hr_hris_workflow_actions') }} as deel_hr_hris_workflow_actions
+            on deel_hr_workflows.hris_workflow_id = deel_hr_hris_workflow_actions.hris_workflow_id
+    where
+        deel_hr_workflows.is_active
+        and organization.is_deel_peo_enabled
+        and deel_hr_hris_workflow_actions.action_display_name = 'Automate payroll'
+),
+
 -----------------------------------------
 -- FEATURES TRACKED ON CONTRACT LEVEL
 -----------------------------------------
@@ -670,6 +684,16 @@ aggregates as (
         end as stakeholder_seniority_level_hr_usage_level,
         stakeholder_seniority_level_hr_usage_level = 'adopted' as has_engagement_seniority_level_hr_adopted,
 
+        -- peo_auto_poyroll
+        peoap.organization_id is not null as is_peo_autopayroll_adopted,
+        'feature enabled on organization level; no_adoption: not anabled; adopted: enabled'
+            as peo_autopayroll_threshold_definition,
+        case
+            when is_peo_autopayroll_adopted = true then 'adopted'
+            else 'no_adoption'
+        end as peo_autopayroll_usage_level,
+        peo_autopayroll_usage_level = 'adopted' as has_feature_peo_autopayroll_adopted,
+
         -- CONTRACT LEVEL FEATURES
         -- equipment - all contract types
         acl.active_contracts_with_equipment,
@@ -817,6 +841,8 @@ aggregates as (
             on org.organization_id = sslpo.organization_id
         left join api_per_org as api
             on org.organization_id = api.organization_id
+        left join peo_auto_payroll_per_org as peoap
+            on org.organization_id = peoap.organization_id
 
         -- PER CONTRACT CTEs
         left join aggregate_contract_features_to_organization_level as acl
@@ -859,6 +885,7 @@ final as (
         referral_closed_usage_level,
         stakeholder_seniority_level_finance_usage_level,
         stakeholder_seniority_level_hr_usage_level,
+        peo_autopayroll_usage_level,
 
         workflows_threshold_definition,
         org_chart_threshold_definition,
@@ -880,6 +907,7 @@ final as (
         referral_closed_definition,
         stakeholder_seniority_level_finance_definition,
         stakeholder_seniority_level_hr_definition,
+        peo_autopayroll_threshold_definition,
 
         -- Numerics
         active_ic_contracts,
@@ -981,12 +1009,14 @@ final as (
         --         has_integration_sso_adopted,
         --         has_integration_api_adopted,
         --         has_integration_deel_engage_adopted,
+        --         has_feature_peo_autopayroll_adopted,
 
         is_organization_churned,
         is_org_chart_adopted,
         is_deel_hr_adopted,
         is_deel_engage_enabled,
-        is_api_integration_adopted
+        is_api_integration_adopted,
+        is_peo_autopayroll_adopted
 
     from aggregates
 )

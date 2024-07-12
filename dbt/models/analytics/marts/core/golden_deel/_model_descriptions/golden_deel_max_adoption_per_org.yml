@@ -61,6 +61,10 @@ models:
         description: |
           {{ doc("golden_deel_max_adoption_per_org__max_points_feature_deel_hr") }}
 
+      - name: max_points_feature_peo_autopayroll
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_peo_autopayroll") }}
+
       - name: max_points_feature_documents
         description: |
           {{ doc("golden_deel_max_adoption_per_org__max_points_feature_documents") }}

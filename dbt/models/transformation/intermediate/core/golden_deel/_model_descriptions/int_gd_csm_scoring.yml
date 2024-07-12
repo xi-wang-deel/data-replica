@@ -200,3 +200,7 @@ models:
       - name: points_integration_api
         description: |
           {{ doc("int_golden_deel__points_integration_api") }}
+
+      - name: points_feature_peo_autopayroll
+        description: |
+          {{ doc("int_golden_deel__points_feature_peo_autopayroll") }}

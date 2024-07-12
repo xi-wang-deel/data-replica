@@ -446,6 +446,25 @@ select
     and coalesce(history_month.points_feature_deel_ai, 0) = 0 as is_org_new_adopter_of_feature_deel_ai_month,
     coalesce(final.points_feature_deel_ai, 0) = 0
     and coalesce(history_month.points_feature_deel_ai, 0) = 1 as is_org_churned_adopter_of_feature_deel_ai_month,
+    --_feature_peo_autopayroll
+    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
+    and coalesce(history_day.points_feature_peo_autopayroll, 0) >= 1 as is_org_ongoing_adopter_of_feature_peo_autopayroll_day,
+    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
+    and coalesce(history_day.points_feature_peo_autopayroll, 0) = 0 as is_org_new_adopter_of_feature_peo_autopayroll_day,
+    coalesce(final.points_feature_peo_autopayroll, 0) = 0
+    and coalesce(history_day.points_feature_peo_autopayroll, 0) >= 1 as is_org_churned_adopter_of_feature_peo_autopayroll_day,
+    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
+    and coalesce(history_week.points_feature_peo_autopayroll, 0) >= 1 as is_org_ongoing_adopter_of_feature_peo_autopayroll_week,
+    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
+    and coalesce(history_week.points_feature_peo_autopayroll, 0) = 0 as is_org_new_adopter_of_feature_peo_autopayroll_week,
+    coalesce(final.points_feature_peo_autopayroll, 0) = 0
+    and coalesce(history_week.points_feature_peo_autopayroll, 0) >= 1 as is_org_churned_adopter_of_feature_peo_autopayroll_week,
+    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
+    and coalesce(history_month.points_feature_peo_autopayroll, 0) >= 1 as is_org_ongoing_adopter_of_feature_peo_autopayroll_month,
+    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
+    and coalesce(history_month.points_feature_peo_autopayroll, 0) = 0 as is_org_new_adopter_of_feature_peo_autopayroll_month,
+    coalesce(final.points_feature_peo_autopayroll, 0) = 0
+    and coalesce(history_month.points_feature_peo_autopayroll, 0) >= 1 as is_org_churned_adopter_of_feature_peo_autopayroll_month,
     --_product_gp
     coalesce(final.points_product_gp, 0) = 1 and coalesce(history_day.points_product_gp, 0) = 1 as is_org_ongoing_adopter_of_product_gp_day,
     coalesce(final.points_product_gp, 0) = 1 and coalesce(history_day.points_product_gp, 0) = 0 as is_org_new_adopter_of_product_gp_day,
