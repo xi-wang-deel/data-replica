@@ -6,7 +6,7 @@ view: fact_ops_workbench_tasks {
 
 ## Owner: Bohdan Karasov
 ## Created date: 2023-09-20
-## Updated date: 2024-03-14
+## Updated date: 2024-07-12
 ## Description: This view stores information about WorkBench tasks that the Ops team needs to measure workflow performance that has been migrated to Admin.
 
 ############
@@ -63,9 +63,21 @@ view: fact_ops_workbench_tasks {
     description: "The ops user that is assigned to the case, null if not assigned. Reference to ops_workbench.ops_users.id"
   }
 
-  dimension: assignee_id {
+  dimension: team_id {
+    type: string
+    sql: ${TABLE}."TEAM_ID" ;;
+    description: "Reference to the Ops Team entity"
+  }
+
+  dimension: assignee_user_id {
     type: number
     sql: ${TABLE}."ASSIGNEE_USER_ID" ;;
+    description: "The user that is assigned to the onboarding case, null if not assigned"
+  }
+
+  dimension: assignee_id {
+    type: string
+    sql: ${TABLE}."ASSIGNEE_ID" ;;
     description: "The user that is assigned to the onboarding case, null if not assigned"
   }
 

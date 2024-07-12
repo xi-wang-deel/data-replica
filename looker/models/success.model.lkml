@@ -308,6 +308,13 @@ explore: fact_ops_workbench_tasks {
     relationship: many_to_many
     sql_on: ${fact_ops_workbench_tasks.ops_users_id} = ${fact_ops_workbench_daily_user_status.ops_users_id} ;;
   }
+  join: fact_ops_workbench__team_roles {
+    view_label: "Team Roles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_ops_workbench_tasks.assignee_id} = ${fact_ops_workbench__team_roles.user_id}
+            and ${fact_ops_workbench_tasks.team_id} = ${fact_ops_workbench__team_roles.team_id};;
+  }
 }
 
 named_value_format: currency_value_format {

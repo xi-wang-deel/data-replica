@@ -25,6 +25,7 @@ view: fact_ops_workbench__team_roles {
 
   dimension: team_user_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}.team_user_id ;;
     description: "ops team users PK"
   }
