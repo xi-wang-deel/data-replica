@@ -42,6 +42,7 @@ view: golden_deel_max_adoption_per_org {
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: Benefits' then ${max_points_feature_benefits}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: Misclassification Assessment' then ${max_points_feature_misclassification_assessment}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: Deel AI' then ${max_points_feature_deel_ai}
+          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: PEO Autopayroll' then ${max_points_feature_peo_autopayroll}
 
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Engagement: Referrals Made' then ${max_points_engagement_referral_made}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Engagement: Referrals Closed' then ${max_points_engagement_referral_closed}
@@ -186,6 +187,12 @@ view: golden_deel_max_adoption_per_org {
     type: number
     sql: ${TABLE}.max_points_feature_deel_ai ;;
     description: "Maximum number of deel AI feature points an organization collected throughout golden deel model existence."
+  }
+
+  dimension: max_points_feature_peo_autopayroll {
+    type: number
+    sql: ${TABLE}.max_points_feature_peo_autopayroll ;;
+    description: "Maximum number of PEO Autopayroll feature points an organization collected throughout golden deel model existence."
   }
 
   dimension: max_points_engagement_referral_made {

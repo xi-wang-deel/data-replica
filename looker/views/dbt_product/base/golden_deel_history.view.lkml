@@ -1341,6 +1341,43 @@ view: golden_deel_history {
     description: "Has API integration adopted?"
   }
 
+  dimension: peo_autopayroll_usage_level {
+    type: string
+    group_label: "Feature: PEO Autopayroll"
+    sql: ${TABLE}.peo_autopayroll_usage_level ;;
+    description: "Feature enabled on organization level; no_adoption: not anabled; adopted: enabled."
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
+  dimension: is_peo_autopayroll_adopted {
+    type: yesno
+    label: "Is PEO Autopayroll adopted"
+    group_label: "Feature: PEO Autopayroll"
+    sql: ${TABLE}.is_peo_autopayroll_adopted ;;
+    description: "Flag (T/F) indicating if PEO Autopayroll is adopted by organization."
+  }
+
+  dimension: peo_autopayroll_threshold_definition {
+    type: string
+    group_label: "Feature: PEO Autopayroll"
+    sql: ${TABLE}.peo_autopayroll_threshold_definition ;;
+    description: "Definition of PEO Autopayroll adoption threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: points_feature_peo_autopayroll {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_deel_ai ;;
+    description: "1 point per Org if PEO Autopayroll feature is adopted."
+  }
+
   dimension: is_org_ongoing_adopter_of_golden_status_day {
     type: yesno
     hidden: yes
@@ -3862,6 +3899,69 @@ view: golden_deel_history {
     type: yesno
     hidden: yes
     sql: ${TABLE}.is_org_churned_adopter_of_integration_api_month ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_feature_peo_autopayroll_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_feature_peo_autopayroll_day ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date as well as the day before."
+  }
+
+  dimension: is_org_new_adopter_of_feature_peo_autopayroll_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_feature_peo_autopayroll_day ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the day before."
+  }
+
+  dimension: is_org_churned_adopter_of_feature_peo_autopayroll_day {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_feature_peo_autopayroll_day ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a daily basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the day before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_feature_peo_autopayroll_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_feature_peo_autopayroll_week ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date as well as the week before."
+  }
+
+  dimension: is_org_new_adopter_of_feature_peo_autopayroll_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_feature_peo_autopayroll_week ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the week before."
+  }
+
+  dimension: is_org_churned_adopter_of_feature_peo_autopayroll_week {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_feature_peo_autopayroll_week ;;
+    description: "Flag (T/F) indicating if an organization is a churned adopter on a weekly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the week before."
+  }
+
+  dimension: is_org_ongoing_adopter_of_feature_peo_autopayroll_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_ongoing_adopter_of_feature_peo_autopayroll_month ;;
+    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date as well as the month before."
+  }
+
+  dimension: is_org_new_adopter_of_feature_peo_autopayroll_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_new_adopter_of_feature_peo_autopayroll_month ;;
+    description: "Flag (T/F) indicating if an organization is a new adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the month before."
+  }
+
+  dimension: is_org_churned_adopter_of_feature_peo_autopayroll_month {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_org_churned_adopter_of_feature_peo_autopayroll_month ;;
     description: "Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before."
   }
 #}

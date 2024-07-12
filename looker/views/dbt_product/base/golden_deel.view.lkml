@@ -396,6 +396,21 @@ view: golden_deel {
           ;;
   }
 
+  dimension: peo_autopayroll_usage_level {
+    type: string
+    group_label: "Feature: PEO Autopayroll"
+    sql: ${TABLE}.peo_autopayroll_usage_level ;;
+    description: "Feature enabled on organization level; no_adoption: not anabled; adopted: enabled."
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
   dimension: workflows_threshold_definition {
     type: string
     group_label: "Feature: Workflows"
@@ -534,6 +549,13 @@ view: golden_deel {
     group_label: "Engagement: Stakeholder Seniority Level"
     sql: ${TABLE}.stakeholder_seniority_level_hr_definition ;;
     description: "Definition of HR stakeholder seniority level threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: peo_autopayroll_threshold_definition {
+    type: string
+    group_label: "Feature: PEO Autopayroll"
+    sql: ${TABLE}.peo_autopayroll_threshold_definition ;;
+    description: "Definition of PEO Autopayroll adoption threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: active_ic_contracts {
@@ -1142,6 +1164,13 @@ view: golden_deel {
     description: "1 point per Org if DEEL AI feature is adopted."
   }
 
+  dimension: points_feature_peo_autopayroll {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_feature_deel_ai ;;
+    description: "1 point per Org if PEO Autopayroll feature is adopted."
+  }
+
   #ENGAGEMENT POINTS
 
   dimension: points_engagement_referral_made {
@@ -1289,6 +1318,14 @@ view: golden_deel {
     group_label: "Feature: Deel HR"
     sql: ${TABLE}.is_deel_hr_adopted ;;
     description: "Flag (T/F) indicating if Deel HR is adopted by organization. Adopted in this case mean all their workforce added to Deel."
+  }
+
+  dimension: is_peo_autopayroll_adopted {
+    type: yesno
+    label: "Is PEO Autopayroll adopted"
+    group_label: "Feature: PEO Autopayroll"
+    sql: ${TABLE}.is_peo_autopayroll_adopted ;;
+    description: "Flag (T/F) indicating if PEO Autopayroll is adopted by organization."
   }
 
   dimension: is_golden_organization {
