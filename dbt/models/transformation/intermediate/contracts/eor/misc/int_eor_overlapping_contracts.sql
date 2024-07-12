@@ -20,6 +20,13 @@ with snap_sample as (
 
 ),
 
+eor_contracts as (
+
+    select *
+    from {{ ref('int_eor_contracts') }}
+
+),
+
 key_timestamps as (
 
     select
@@ -67,6 +74,21 @@ first_out_of_progress as (
 
 ),
 
+id_groupings as (
+
+    select
+        c.contract_oid,
+        dense_rank() over (order by c.employee_nationality, trim(lower(ad.last_name)), coalesce(ad.passport_number, ad.id_number)) as id_group
+    from {{ ref('int_employee_contract_additional_info') }} as ad
+        left join eor_contracts as c
+            on ad.employee_contract_id = c.employee_contract_id
+    where
+        coalesce(ad.passport_number, ad.id_number) is not null
+        and c.employee_nationality is not null
+        and lower(coalesce(ad.passport_number, ad.id_number)) not in ('', '#ref!', 'na', 'n/a', 'none')
+
+),
+
 -- Window functions to obtain each employee's next contract snapshot
 windows as (
     select
@@ -83,14 +105,38 @@ windows as (
     from snap_sample as snap
         left join first_in_progress as fip
             on snap.contract_oid = fip.contract_oid
-        left join {{ ref('int_eor_contracts') }} as c
+        left join eor_contracts as c
             on snap.contract_oid = c.contract_oid
     where
         c.employee_profile_id is not null
+
+    union all
+
+    select
+        c.employee_profile_id,
+        snap.*,
+        fip.min_in_progress,
+        lead(snap.contract_id) over (partition by i.id_group order by snap.dbt_updated_at) as second_contract_id,
+        lead(snap.contract_oid) over (partition by i.id_group order by snap.dbt_updated_at) as second_contract_oid,
+        lead(snap.status) over (partition by i.id_group order by snap.dbt_updated_at) as second_status,
+        lead(snap.country) over (partition by i.id_group order by snap.dbt_updated_at) as second_country,
+        lead(snap.effective_date) over (partition by i.id_group order by snap.dbt_updated_at) as second_effective_date,
+        lead(snap.dbt_updated_at) over (partition by i.id_group order by snap.dbt_updated_at) as second_dbt_updated_at,
+        lead(fip.min_in_progress) over (partition by i.id_group order by snap.dbt_updated_at) as second_min_in_progress
+    from snap_sample as snap
+        left join first_in_progress as fip
+            on snap.contract_oid = fip.contract_oid
+        left join eor_contracts as c
+            on snap.contract_oid = c.contract_oid
+        left join id_groupings as i
+            on snap.contract_oid = i.contract_oid
+    where
+        i.id_group is not null
+
 ),
 
 final as (
-    select
+    select distinct
         w.employee_profile_id,
         w.contract_id as first_contract_id,
         w.contract_oid as first_contract_oid,
