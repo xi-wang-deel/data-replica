@@ -127,6 +127,16 @@ explore: hris_assignments {
   }
 }
 
+explore: fact_approval_requests {
+  view_label: "Approvals"
+  from: fact_approval_requests
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_approval_requests.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 explore: deel_hr_workflows {
   view_label: "Workflow"
   from: deel_hr_workflows
