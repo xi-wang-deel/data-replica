@@ -10,7 +10,6 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from fivetran_provider_async.operators import FivetranOperator
 
 from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
-from deel_custom_packages.operators.playvox import PlayvoxOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
@@ -22,6 +21,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     drop_table,
 )
 from configs.customer_support import TABLES
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 """
 To rerun a given ticket set var zendesk_api_rerun_ticket_id.
@@ -52,10 +52,10 @@ default_args = {
 
 dag = DAG(
     dag_id=get_current_folder_name(),  # dbt_core_customer_support
-    schedule_interval="*/30 * * * *",
-    tags=["zendesk", "playvox", "fivetran", "api", "dbt"],
+    schedule_interval="*/30 * * * *" if is_prod() else None,
+    tags=["zendesk", "fivetran", "api", "dbt", "cs"],
     default_args=default_args,
-    description="Fetch zendesk and playvox data and create data models",
+    description="Fetch zendesk and CS data and create data models",
     max_active_runs=1,
     dagrun_timeout=timedelta(minutes=60),
     catchup=False,
@@ -73,7 +73,6 @@ download_manifest = PythonOperator(
 
 zd_audit_group = TaskGroup(group_id="zd_audits", dag=dag)
 zd_link_group = TaskGroup(group_id="zd_links", dag=dag)
-playvox_group = TaskGroup(group_id="playvox", dag=dag)
 zd_metric_events_group = TaskGroup(group_id="zd_metric_events", dag=dag)
 
 stage_zendesk = FivetranOperator(
@@ -141,26 +140,8 @@ stage_metric_events = SnowflakeOperator(
     dag=dag,
 )
 
-call_playvox = PlayvoxOperator(
-    execution_timeout=timedelta(minutes=60),
-    task_id="fetch_playvox_data",
-    task_group=playvox_group,
-    dag=dag,
-)
 
-stage_playvox = SnowflakeOperator(
-    task_id="stage_playvox_data",
-    execution_timeout=timedelta(minutes=60),
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='playvox.fetch_playvox_data') }}",
-    task_group=playvox_group,
-    dag=dag,
-)
-
-
-tags = " tag:".join(
-    ["zendesk_support", "zendesk_api_audits", "zendesk_api_links", "playvox"]
-)
+tags = " tag:".join(["zendesk_support", "zendesk_api_audits", "zendesk_api_links"])
 
 dbt_build = BashOperator(
     dag=dag,
@@ -314,15 +295,6 @@ start_task >> download_manifest >> stage_zendesk >> dbt_build >> end_task
     >> stage_metric_events
     >> remove_duplicates
     >> dbt_build_metrics
-)
-(
-    start_task
-    >> download_manifest
-    >> call_playvox
-    >> stage_playvox
-    >> remove_duplicates
-    >> dbt_build
-    >> end_task
 )
 (
     [zd_logs_get_data, zd_logs_create_delta]
