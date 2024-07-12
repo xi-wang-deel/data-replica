@@ -1688,6 +1688,27 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     description: "Csm's manager name"
   }
 
+  dimension: csm_manager_email {
+    group_label: "Salesforce Fields"
+    type: string
+    sql: ${TABLE}.csm_manager_email ;;
+    description: "Csm's manager email"
+  }
+
+  dimension: csm_senior_manager_name {
+    group_label: "Salesforce Fields"
+    type: string
+    sql: ${TABLE}.csm_senior_manager_name ;;
+    description: "Csm's senior manager name"
+  }
+
+  dimension: csm_senior_manager_email {
+    group_label: "Salesforce Fields"
+    type: string
+    sql: ${TABLE}.csm_senior_manager_email ;;
+    description: "Csm's senior manager email"
+  }
+
   dimension: csm_segment {
     group_label: "Salesforce Fields"
     type: string
