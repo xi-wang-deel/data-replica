@@ -1,7 +1,8 @@
 version: 2
 
 sources:
-  - name: engage_roots
+  - name: roots_engage
+    schema: engage_roots
     database: "RAW"
     tables:
       - name: roots_appconnection

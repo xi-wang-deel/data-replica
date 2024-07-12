@@ -30,10 +30,9 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('engage_engage', 'roots_appcredentials') }}
+    from {{ source('roots_engage', 'roots_appcredentials') }}
     where _fivetran_deleted = false
 )
 
 select *
 from final
-

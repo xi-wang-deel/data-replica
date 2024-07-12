@@ -18,11 +18,11 @@ with final as (
 
         -- Strings
         case upper(status)
-          when 'NW' then 'New'
-          when 'TR' then 'Trial'
-          when 'FR' then 'Free'
-          when 'AC' then 'Active'
-          else 'Inactive'
+            when 'NW' then 'New'
+            when 'TR' then 'Trial'
+            when 'FR' then 'Free'
+            when 'AC' then 'Active'
+            else 'Inactive'
         end as status,
         override_status,
         billing_email,
@@ -44,7 +44,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('engage_engage', 'roots_companybillinginfo') }}
+    from {{ source('roots_engage', 'roots_companybillinginfo') }}
     where _fivetran_deleted = false
 )
 
