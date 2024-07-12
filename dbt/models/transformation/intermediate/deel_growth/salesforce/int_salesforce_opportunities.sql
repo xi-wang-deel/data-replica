@@ -42,7 +42,11 @@ opportunity_line_items as ( -- Get line item info. Note - if an opportunity has 
         sum(case when primary_product_code = 'gp' then line_item_quantity end) as gp_quantity,
         sum(case when primary_product_code = 'shd' then line_item_quantity end) as shd_quantity,
         sum(case when primary_product_code = 'dhr' then line_item_quantity end) as dhr_quantity,
-        listagg(distinct product_code, ' | ') within group (order by product_code) as product_code_list
+        sum(case when primary_product_code = 'eng' then line_item_quantity end) as eng_quantity,
+        sum(case when primary_product_code = 'mob' then line_item_quantity end) as mob_quantity,
+        sum(case when primary_product_code = 'peo' then line_item_quantity end) as peo_quantity,
+        sum(case when primary_product_code = 'usp' then line_item_quantity end) as usp_quantity,
+        listagg(distinct primary_product_code, ' | ') within group (order by primary_product_code) as product_code_list
     from
         {{ ref('int_salesforce_opportunity_line_items') }}
     group by 1
@@ -178,6 +182,10 @@ final as (
         opportunity_line_items.gp_quantity,
         opportunity_line_items.shd_quantity,
         opportunity_line_items.dhr_quantity,
+        opportunity_line_items.eng_quantity,
+        opportunity_line_items.mob_quantity,
+        opportunity_line_items.peo_quantity,
+        opportunity_line_items.usp_quantity,
         opportunities.expected_mrr,
         opportunity_revenue.pipeline_arr_generated,
         opportunity_revenue.pipeline_arr_open,

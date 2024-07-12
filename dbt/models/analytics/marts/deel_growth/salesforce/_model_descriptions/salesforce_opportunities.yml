@@ -183,3 +183,39 @@ models:
       - name: ai_notes_existing_systems
         description: |
           {{ doc("stg_salesforce_deel_opportunities__ai_notes_existing_systems") }}
+
+      - name: eor_quantity
+        description: |
+          {{ doc("int_salesforce_opportunities__eor_quantity") }}
+
+      - name: ic_quantity
+        description: |
+          {{ doc("int_salesforce_opportunities__ic_quantity") }}
+
+      - name: gp_quantity
+        description: |
+          {{ doc("int_salesforce_opportunities__gp_quantity") }}
+
+      - name: shd_quantity
+        description: |
+          {{ doc("int_salesforce_opportunities__shd_quantity") }}
+
+      - name: dhr_quantity
+        description: |
+          {{ doc("int_salesforce_opportunities__dhr_quantity") }}
+
+      - name: eng_quantity
+        description: |
+          {{ doc("int_salesforce_opportunities__eng_quantity") }}
+
+      - name: mob_quantity
+        description: |
+          {{ doc("int_salesforce_opportunities__mob_quantity") }}
+
+      - name: peo_quantity
+        description: |
+          {{ doc("int_salesforce_opportunities__peo_quantity") }}
+
+      - name: usp_quantity
+        description: |
+          {{ doc("int_salesforce_opportunities__usp_quantity") }}

@@ -35,3 +35,39 @@ Field used to register the partner ref code linked to the accounts/opportunities
 {% docs salesforce_opportunities__order_form %}
 Boolean field that indicates if the prospect is willing to make an upfront commitment to pay for for up to 7 years.
 {% enddocs %}
+
+{% docs int_salesforce_opportunities__eor_quantity %}
+Number of contracts of the given products that are attached to a line item under the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__ic_quantity %}
+Number of contracts of the given products that are attached to a line item under the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__gp_quantity %}
+Number of contracts of the given products that are attached to a line item under the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__shd_quantity %}
+Number of contracts of the given products that are attached to a line item under the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__dhr_quantity %}
+Number of contracts of the given products that are attached to a line item under the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__eng_quantity %}
+Number of contracts of the given products that are attached to a line item under the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__mob_quantity %}
+Number of contracts of the given products that are attached to a line item under the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__peo_quantity %}
+Number of contracts of the given products that are attached to a line item under the opportunity
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__usp_quantity %}
+Number of contracts of the given products that are attached to a line item under the opportunity
+{% enddocs %}
