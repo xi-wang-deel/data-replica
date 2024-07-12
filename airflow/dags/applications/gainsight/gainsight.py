@@ -48,6 +48,7 @@ with DAG(
     default_args=default_args,
     max_active_runs=1,
     concurrency=1,
+    doc_md="README.md",
     description="Fetch gainsight data and create data models",
     catchup=False,
 ) as dag:

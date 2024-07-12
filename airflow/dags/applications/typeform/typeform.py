@@ -4,7 +4,6 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.operators.typeform import TypeformOpperator
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -17,26 +16,35 @@ default_args = {
     "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
+    "doc_md": "README.md",
+    "params": {
+        "date_from": "2022-01-01T12:48:26Z",
+        "force_resync": False,
+        "endpoints": [
+            "mgUwvsKu",
+            "dMKUxHlw",
+            "fiTacGjM",
+            "uCQtcNoh",
+            "No8lb4eB",
+            "qxOCY3x6",
+            "dkXv5BrB",
+            "mChFUBrz",
+            "LVT4GbZt",
+            "Stclo3y1",
+        ],
+    },
 }
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
-
-
-def stage_data(ti):
-    sql_query = ti.xcom_pull(task_ids="fetch_endpoints", key="return_value")
-    sql_queries = sql_query.split(";")
-    with snowflake_connection() as con:
-        for q in sql_queries:
-            con.cursor().execute(q)
-
 
 dag = DAG(
     dag_id="read_typeform_api",
     schedule_interval="0 */3 * * *" if is_prod() else None,
     tags=["typeform", "api", "dbt"],
     default_args=default_args,
-    description="Fetch typeform data and create data models",
+    render_template_as_native_obj=True,
     max_active_runs=1,
+    doc_md="README.md",
     catchup=False,
 )
 
@@ -47,7 +55,13 @@ dbt_build = BashOperator(
     on_failure_callback=slack.send_dbt_failure_alert,
 )
 
-api_task = TypeformOpperator(task_id="fetch_endpoints", dag=dag)
+api_task = TypeformOpperator(
+    task_id="fetch_endpoints",
+    dag=dag,
+    date_from="{{ params.date_from }}",
+    force_resync="{{ params.force_resync }}",
+    endpoints="{{ params.endpoints }}",
+)
 
 stage_task = SnowflakeOperator(
     task_id="stage_data",

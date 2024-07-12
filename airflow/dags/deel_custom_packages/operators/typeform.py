@@ -1,8 +1,7 @@
 import os
 import logging
 import copy
-from typing import Dict
-from airflow.models import Variable
+from typing import Sequence, Dict
 from airflow.models.baseoperator import BaseOperator
 
 from deel_custom_packages.utils.snowflake_utils import (
@@ -16,6 +15,22 @@ from deel_custom_packages.utils.airflow_utils import make_request, write_dict_cs
 class TypeformOpperator(BaseOperator):
     base_url = "https://api.typeform.com/forms/{form_id}/responses?page_size=1000&since={since_date}"
 
+    template_fields: Sequence[str] = ("date_from", "endpoints", "force_resync")
+
+    def __init__(
+        self,
+        *,
+        date_from: str,
+        endpoints: list[str],
+        force_resync: bool,
+        **kwargs,
+    ):
+        super().__init__(**kwargs)
+
+        self.endpoints = endpoints
+        self.force_resync = force_resync
+        self.date_from = date_from
+
     def execute(self, context: dict):
         self.missing_cols: Dict[str, set] = {}
         data = self._fetch_records()
@@ -25,20 +40,6 @@ class TypeformOpperator(BaseOperator):
         logging.info(csv_files)
         s3 = S3Interface()
 
-        [
-            logging.warning(
-                "******** Ignoring this list of new columns from table raw_api_data: ********\n{}".format(
-                    "\n".join(missing)
-                )
-            )
-            for missing in self.missing_cols
-        ]
-
-        Variable.set(
-            "typeform_api_refresh",
-            "false",
-            'Set to "true" to fully refresh the typeform api dataset',
-        )
         return prep_copy_file(s3, csv_files, "typeform")
 
     def _flatten_data(self, y):
@@ -71,6 +72,8 @@ class TypeformOpperator(BaseOperator):
         missing_cols = [
             col for col in column_list if col.upper() not in self.existing_columns
         ]
+        logging.info("Missing Columns")
+        logging.info(missing_cols)
         [column_list.remove(col) for col in missing_cols]
         self.missing_cols = missing_cols
         for rsl in rsl_list:
@@ -94,30 +97,19 @@ class TypeformOpperator(BaseOperator):
             os.getenv("SNOWFLAKE_RAW_DB"), "api", table_name
         )
 
-        if Variable.get("typeform_api_refresh", "false").lower() == "true":
-            logging.info("Getting the full dataset for endpoint")
-            last_updated_at = ""
+        if self.force_resync:
+            logging.info("Running endpoint in force resync mode")
+            last_updated_at = self.date_from
         else:
             last_updated_at = get_last_updated_at(
                 os.getenv("SNOWFLAKE_TRANSFORMATION_DB"),
                 "dbt_api_typeform",
                 table_name,
-                default="2022-01-01T12:48:26Z",
+                default=self.date_from,
             )
-        last_updated_at = last_updated_at if last_updated_at else ""
         final_rsl = []
         column_list = set()
-        for endpoint in [
-            "mgUwvsKu",
-            "dMKUxHlw",
-            "fiTacGjM",
-            "uCQtcNoh",
-            "No8lb4eB",
-            "qxOCY3x6",
-            "dkXv5BrB",
-            "mChFUBrz",
-            "LVT4GbZt",
-        ]:
+        for endpoint in self.endpoints:
             endpoint_url = self.base_url.format(
                 form_id=endpoint, since_date=last_updated_at
             )
@@ -154,10 +146,8 @@ class TypeformOpperator(BaseOperator):
             os.getenv("SNOWFLAKE_RAW_DB"), "api", "TYPEFORM_API_DATA"
         )
 
-        complete_data, column_list = self._normalize_answers(complete_data, column_list)
-        logging.info(complete_data)
-
         logging.info("Normalizing Json ")
         logging.info(column_list)
+        complete_data, column_list = self._normalize_answers(complete_data, column_list)
 
         return {"headers": column_list, "rows": complete_data}
