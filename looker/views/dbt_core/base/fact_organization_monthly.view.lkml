@@ -266,6 +266,7 @@ view: fact_organization_monthly {
   }
 
   dimension: is_organization_paid_monthly {
+    hidden: yes
     type: yesno
     sql: ${TABLE}.is_organization_paid_monthly ;;
     group_label: "Organization Booleans"
@@ -273,6 +274,7 @@ view: fact_organization_monthly {
   }
 
   dimension: invoices_issued {
+    hidden: yes
     type: number
     label: "Invoices Issued"
     sql: ${TABLE}.invoices_issued ;;
@@ -281,6 +283,7 @@ view: fact_organization_monthly {
   }
 
   dimension: invoice_issued_amount_usd {
+    hidden: yes
     type: number
     label: "Invoices Issued Amount USD"
     sql: ${TABLE}.invoice_issued_amount_usd ;;

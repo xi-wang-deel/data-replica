@@ -9,7 +9,8 @@ view: +fact_organization_monthly {
 #{
 
   measure: count_contracts_active_monthly {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Contracts Active Monthly"
     description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
     type: sum
     sql: ${TABLE}.contracts_active_monthly ;;
@@ -17,7 +18,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_contracts_new {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Contracts New"
     description: "Distinct count of new contracts (activated) for an organization in a given time period."
     type: sum
     sql: ${TABLE}.contracts_new ;;
@@ -25,7 +27,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_contracts_ended {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Contracts Ended"
     description: "Count of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
     type: sum
     sql: ${TABLE}.contracts_ended ;;
@@ -33,7 +36,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_terminations_executed {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Terminations"
     description: "Count of terminations executed by an organization in given time period. This is captured across all contacts types."
     type: sum
     sql: ${TABLE}.terminations_executed ;;
@@ -41,7 +45,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_terminations_addressable_executed {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Terminations Addressable"
     description: "Count of addressable terminations executed by an organization in given time period. This is captured across all contract types. Addressable logic is defined per contract type."
     type: sum
     sql: ${TABLE}.terminations_addressable_executed ;;
@@ -49,7 +54,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_engage_plugins_active_monthly {
-    group_label: "Product Usage Measures"
+    group_label: "Product Usage"
+    label: "# Engage Plugins Active Monthly"
     description: "Distinct count of engage plugins with a status = active in a given month"
     type: sum
     sql: ${TABLE}.engage_plugins_active_monthly ;;
@@ -57,7 +63,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_zd_tickets_created {
-    group_label: "Engagement Measures"
+    group_label: "Zendesk Tickets"
+    label: "# ZD Tickets Created"
     description: "Count of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
     type: sum
     sql: ${TABLE}.zd_tickets_created ;;
@@ -65,7 +72,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_csat_reviews_submitted {
-    group_label: "Engagement Measures"
+    group_label: "Product CSAT"
+    label: "# Reviews"
     description: "Count of total CSAT reviews recorded for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted ;;
@@ -73,7 +81,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_csat_reviews_submitted_good {
-    group_label: "Engagement Measures"
+    group_label: "Product CSAT"
+    label: "# Reviews Good"
     description: "Count of CSAT reviews recorded with a `good` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_good ;;
@@ -81,7 +90,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_csat_reviews_submitted_bad {
-    group_label: "Engagement Measures"
+    group_label: "Product CSAT"
+    label: "# Reviews Bad"
     description: "Count of CSAT reviews recorded with a `bad` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_bad ;;
@@ -89,7 +99,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_csat_reviews_submitted_neutral {
-    group_label: "Engagement Measures"
+    group_label: "Product CSAT"
+    label: "# Reviews Neutral"
     description: "Count of CSAT reviews recorded with a `nuetral` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_neutral ;;
@@ -97,7 +108,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_contracts_payable {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Contracts Payable"
     description: "Distinct count of contracts with paid/issued invoices in a given month paid by the organization"
     type: sum
     sql: ${TABLE}.contracts_payable ;;
@@ -105,7 +117,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_invoices_paid {
-    group_label: "Payment Measures"
+    group_label: "Invoices"
+    label: "# Invoices Paid"
     description: "Count of invoices paid for an organization"
     type: sum
     sql: ${TABLE}.invoices_paid ;;
@@ -113,7 +126,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_invoice_paid_amount_usd {
-    group_label: "Payment Measures"
+    group_label: "Invoices"
+    label: "$ Invoices Paid"
     description: "Sum of invoice [$] amount paid for an organization"
     type: sum
     value_format_name: currency_value_format
@@ -122,7 +136,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_invoices_issued {
-    group_label: "Payment Measures"
+    group_label: "Invoices"
+    label: "# Invoices Issued"
     description: "Count of invoices issued for an organization"
     type: sum
     sql: ${TABLE}.invoices_issued ;;
@@ -130,7 +145,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_invoice_issued_amount_usd {
-    group_label: "Payment Measures"
+    group_label: "Invoices"
+    label: "$ Invoices Issued"
     description: "Sum of invoice [$] amount issued for an organization"
     type: sum
     value_format_name: currency_value_format
@@ -139,7 +155,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_gmv_amount_usd {
-    group_label: "GMV Measures"
+    group_label: "GMV"
+    label: "$ GMV"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open"
     type: sum
     value_format_name: currency_value_format
@@ -148,7 +165,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_gmv_paid_amount_usd {
-    group_label: "GMV Measures"
+    group_label: "GMV"
+    label: "$ GMV Paid"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid only"
     type: sum
     value_format_name: currency_value_format
@@ -157,7 +175,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_gmv_processing_amount_usd {
-    group_label: "GMV Measures"
+    group_label: "GMV"
+    label: "$ GMV Processing"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are processing only"
     type: sum
     value_format_name: currency_value_format
@@ -166,7 +185,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_gmv_pending_amount_usd {
-    group_label: "GMV Measures"
+    group_label: "GMV"
+    label: "$ GMV Pending"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are pending only"
     type: sum
     value_format_name: currency_value_format
@@ -175,7 +195,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_gmv_open_amount_usd {
-    group_label: "GMV Measures"
+    group_label: "GMV"
+    label: "$ GMV Open"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are open only"
     type: sum
     value_format_name: currency_value_format
@@ -184,7 +205,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_saas_revenue_usd {
-    group_label: "Revenue Measures"
+    group_label: "Revenue"
+    label: "$ SaaS Revenue"
     description: "Sum of total SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = SaaS Subscription."
     type: sum
     value_format_name: currency_value_format
@@ -193,7 +215,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_service_revenue_usd {
-    group_label: "Revenue Measures"
+    group_label: "Revenue"
+    label: "$ Service Revenue"
     description: "Sum of total Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = Services."
     type: sum
     value_format_name: currency_value_format
@@ -202,7 +225,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_revenue_usd {
-    group_label: "Revenue Measures"
+    group_label: "Revenue"
+    label: "$ Revenue"
     description: "Sum of total revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams."
     type: sum
     value_format_name: currency_value_format
@@ -211,7 +235,8 @@ view: +fact_organization_monthly {
   }
 
   measure: sum_arr_usd {
-    group_label: "Revenue Measures"
+    group_label: "Revenue"
+    label: "$ ARR"
     description: "Sum of total ARR recognized for an organization, revenue where is_arr = true and multiplied by 12.
 
     Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
@@ -223,7 +248,8 @@ view: +fact_organization_monthly {
 
 
   measure: count_distinct_organizations_generating_revenue {
-    group_label: "Organization Measures"
+    group_label: "Organizations"
+    label: "# Organizations w/ Revenue"
     description: "Distinct count of organizations that had at least one contract generating revenue in the user-defined time period"
     filters: [is_organization_generating_revenue_monthly: "Yes"]
     type: count_distinct
@@ -232,7 +258,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_contracts_generating_revenue {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Contracts w/ Revenue"
     description: "Sum of contracts that generated revenue above $0 in a given month"
     type: sum
     sql: ${TABLE}.contracts_generating_revenue ;;
@@ -240,7 +267,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_distinct_organizations_active {
-    group_label: "Organization Measures"
+    group_label: "Organizations"
+    label: "# Organizations Active"
     description: "Distinct count of organizations that are active in the user-defined time period, meaning the organization had either SaaS revenue, Service Revenue, or Contracts Active above 0 in that period"
     filters: [is_organization_active_monthly: "Yes"]
     type: count_distinct
@@ -249,7 +277,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_distinct_organizations_payable {
-    group_label: "Organization Measures"
+    group_label: "Organizations"
+    label: "# Organizations Payable"
     description: "Distinct count of organizations that are payable in the user-defined time period, meaning the organization has issued invoices in that period"
     filters: [is_organization_payable_monthly: "Yes"]
     type: count_distinct
@@ -258,7 +287,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_distinct_organizations_paid {
-    group_label: "Organization Measures"
+    group_label: "Organizations"
+    label: "# Organizations Paid"
     description: "Distinct count of organizations that are paid in the user-defined time period, meaning the organization has issued invoices in that period"
     filters: [is_organization_paid_monthly: "Yes"]
     type: count_distinct
@@ -267,7 +297,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_distinct_organizations_new {
-    group_label: "Organization Measures"
+    group_label: "Organizations"
+    label: "# Organizations New"
     description: "Distinct count of organizations that are new in the user-defined time period, meaning the organization has issued invoices with a line-item where revenue_type = 'SAAS_Subscription' in that period"
     filters: [is_organization_new: "Yes"]
     type: count_distinct
@@ -276,7 +307,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_distinct_organizations_gen_saas_service_revenue {
-    group_label: "Organization Measures"
+    group_label: "Organizations"
+    label: "# Organizations w/ SaaS or Service Revenue"
     description: "Distinct count of organizations that generated SaaS revenue or Service Revenue in the user-defined time period"
     type: count_distinct
     filters: [is_organization_generating_saas_service_revenue_monthly: "yes"]
@@ -285,7 +317,8 @@ view: +fact_organization_monthly {
   }
 
   measure: count_distinct_organizations_w_contracts_payable {
-    group_label: "Organization Measures"
+    group_label: "Organizations"
+    label: "# Organizations w/ Contracts Payable"
     description: "Distinct count of organizations that had at least one contract with an issued/payable invoice in the user-defined time period"
     type: count_distinct
     filters: [has_contracts_payable_monthly: "yes"]
@@ -295,16 +328,16 @@ view: +fact_organization_monthly {
 
   # Retention Sums
   measure: sum_saas_revenue_usd_0m {
-    group_label: "Retention Sums"
-    label: "Total Saas Revenue USD 0m"
+    group_label: "Retention"
+    label: "$ SaaS Revenue 0m"
     type: sum
     sql: ${saas_revenue_usd_0m};;
     description: "Sum of saas revenue at the start of a period"
   }
 
   measure: sum_saas_revenue_usd_12m {
-    group_label: "Retention Sums"
-    label: "Total Saas Revenue USD 12m"
+    group_label: "Retention"
+    label: "$ SaaS Revenue 12m"
     type: sum
     sql: ${saas_revenue_usd_0m};;
     description: "Sum of saas revenue at the end of the period"
@@ -314,8 +347,8 @@ view: +fact_organization_monthly {
   # Retention Ratios
 
   measure: net_revenue_retention {
-    group_label: "Retention Ratios"
-    label: "% Net Revenue Retention (NRR)"
+    group_label: "Retention"
+    label: "% NRR"
     type: number
     sql: ${sum_saas_revenue_usd_0m} / nullif(${sum_saas_revenue_usd_12m}, 0)  ;;
     description: "Net revenue retention (NRR) is calculated by comparing the saas revenue at the start of a period with the saas revenue at the end of that period. As our standard version, we use a 12-month window for comparison."
@@ -330,7 +363,6 @@ view: +fact_organization_monthly {
 #{
 
   parameter: grouping_option_param {
-    view_label: "Parameters"
     type: unquoted
     allowed_value: {
       label: "Aggregate"
@@ -380,7 +412,7 @@ view: +fact_organization_monthly {
   }
 
   dimension: date_granularity_dynamic{
-    group_label: "Date Dimensions Dynamic"
+    group_label: "Dynamic Dimensions"
     description: "Date field that can be set to a specified aggregate level via parameter selection."
     label: "{%
     if date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%

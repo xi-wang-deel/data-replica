@@ -22,7 +22,8 @@ view: +fact_organization_daily {
 ##################
 
   measure: count_distinct_organizations {
-    group_label: "Organization Measures"
+    group_label: "Organizations"
+    label: "# Organizations"
     description: "Distinct count of organizations that are present in the user-defined time period"
     type: count_distinct
     sql: ${organization_id} ;;
@@ -30,7 +31,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_distinct_organizations_gen_saas_service_revenue {
-    group_label: "Organization Measures"
+    group_label: "Organizations"
+    label: "# Organizations w/ SaaS or Service Revenue"
     description: "Distinct count of organizations that generated SaaS Revenue or Service Revenue in the user-defined time period"
     type: count_distinct
     filters: [is_organization_generating_saas_service_revenue_daily: "yes"]
@@ -39,7 +41,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_distinct_organizations_active {
-    group_label: "Organization Measures"
+    group_label: "Organizations"
+    label: "# Organizations Active"
     description: "Distinct count of organizations that are active in the user-defined time period, meaning the organization had either SaaS revenue, Service Revenue, or Contracts Active above 0 in that period"
     type: count_distinct
     filters: [is_organization_active_daily: "yes"]
@@ -48,7 +51,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_contracts_active_daily {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Contracts Active Daily"
     description: "Distinct count of contracts active for an organization in a given day. This is captured across all contract types and based on a contracts activation and deactivation dates."
     type: sum
     sql: ${TABLE}.contracts_active_daily ;;
@@ -56,7 +60,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_contracts_active_eom {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Contracts Active EOM"
     description: "Distinct count of contracts active for an organization on the last day of a given month."
     type: sum
     filters: [is_month_last_day_or_now_enahnced: "yes"]
@@ -65,7 +70,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_contracts_new {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Contracts New"
     description: "Count of new contracts (activated) for an organization in a given time period."
     type: sum
     sql: ${TABLE}.contracts_new ;;
@@ -73,7 +79,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_contracts_ended {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Contracts Ended"
     description: "Count of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
     type: sum
     sql: ${TABLE}.contracts_ended ;;
@@ -81,7 +88,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_engage_plugins_active_daily {
-    group_label: "Product Usage Measures"
+    group_label: "Product Usage"
+    label: "# Engage Plugins Active Monthly"
     description: "Distinct count of engage plugins with a status = active on a given day"
     type: sum
     sql: ${TABLE}.engage_plugins_active_daily ;;
@@ -89,7 +97,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_engage_plugins_active_eom {
-    group_label: "Product Usage Measures"
+    group_label: "Product Usage"
+    label: "# Engage Plugins Active EOM"
     description: "Distinct count of engage plugins with a status = active on the last day of a given month for an organization"
     type: sum
     filters: [is_month_last_day_or_now_enahnced: "yes"]
@@ -98,7 +107,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_csat_reviews_submitted {
-    group_label: "Engagement Measures"
+    group_label: "Product CSAT"
+    label: "# Reviews"
     description: "Count of CSAT reviews recorded for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted ;;
@@ -106,7 +116,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_csat_reviews_submitted_good {
-    group_label: "Engagement Measures"
+    group_label: "Product CSAT"
+    label: "# Reviews Good"
     description: "Count of CSAT reviews recorded with a `good` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_good ;;
@@ -114,7 +125,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_csat_reviews_submitted_bad {
-    group_label: "Engagement Measures"
+    group_label: "Product CSAT"
+    label: "# Reviews Bad"
     description: "Count of CSAT reviews recorded with a `bad` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_bad ;;
@@ -122,7 +134,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_csat_reviews_submitted_neutral {
-    group_label: "Engagement Measures"
+    group_label: "Product CSAT"
+    label: "# Reviews Neutral"
     description: "Count of CSAT reviews recorded with a `neutral` rating for an organization in a given time period. This metric is tracked by the day of submission."
     type: sum
     sql: ${TABLE}.csat_reviews_submitted_neutral ;;
@@ -130,7 +143,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_terminations_executed {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Terminations"
     description: "Count of terminations executed by an organization in given time period. This is captured across all contacts types."
     type: sum
     sql: ${TABLE}.terminations_executed ;;
@@ -138,7 +152,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_terminations_addressable_executed {
-    group_label: "Contract Measures"
+    group_label: "Contracts"
+    label: "# Terminations Addressable"
     description: "Count of addressable terminations executed by an organization in given time period. This is captured across all contract types. Addressable logic is defined per contract type."
     type: sum
     sql: ${TABLE}.terminations_addressable_executed ;;
@@ -146,7 +161,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_zd_tickets_created {
-    group_label: "Engagement Measures"
+    group_label: "Zendesk Tickets"
+    label: "# ZD Tickets Created"
     description: "Count of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
     type: sum
     sql: ${TABLE}.zd_tickets_created ;;
@@ -154,7 +170,8 @@ view: +fact_organization_daily {
   }
 
   measure: count_invoices_paid {
-    group_label: "Payment Measures"
+    group_label: "Invoices"
+    label: "# Invoices Paid"
     description: "Count of invoices paid for an organization on a given day"
     type: sum
     sql: ${TABLE}.invoices_paid ;;
@@ -162,7 +179,8 @@ view: +fact_organization_daily {
   }
 
   measure: sum_invoice_paid_amount_usd {
-    group_label: "Payment Measures"
+    group_label: "Invoices"
+    label: "$ Invoices Paid"
     description: "Sum of invoice [$] amount paid for an organization on a given day"
     type: sum
     value_format_name: currency_value_format
@@ -171,7 +189,8 @@ view: +fact_organization_daily {
   }
 
   measure: sum_gmv_amount_usd {
-    group_label: "GMV Measures"
+    group_label: "GMV"
+    label: "$ GMV"
     description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open"
     type: sum
     value_format_name: currency_value_format
@@ -180,7 +199,8 @@ view: +fact_organization_daily {
   }
 
   measure: sum_gmv_paid_amount_usd {
-    group_label: "GMV Measures"
+    group_label: "GMV"
+    label: "$ GMV Paid"
     description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid only"
     type: sum
     value_format_name: currency_value_format
@@ -189,7 +209,8 @@ view: +fact_organization_daily {
   }
 
   measure: sum_gmv_processing_amount_usd {
-    group_label: "GMV Measures"
+    group_label: "GMV"
+    label: "$ GMV Processing"
     description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are processing only"
     type: sum
     value_format_name: currency_value_format
@@ -198,7 +219,8 @@ view: +fact_organization_daily {
   }
 
   measure: sum_gmv_pending_amount_usd {
-    group_label: "GMV Measures"
+    group_label: "GMV"
+    label: "$ GMV Pending"
     description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are pending only"
     type: sum
     value_format_name: currency_value_format
@@ -207,7 +229,8 @@ view: +fact_organization_daily {
   }
 
   measure: sum_gmv_open_amount_usd {
-    group_label: "GMV Measures"
+    group_label: "GMV"
+    label: "$ GMV Open"
     description: "Sum of the amount (USD) of Gross Merchandise Value for an organization, considering invoices that are open only"
     type: sum
     value_format_name: currency_value_format
@@ -216,7 +239,8 @@ view: +fact_organization_daily {
   }
 
   measure: sum_saas_revenue_usd {
-    group_label: "Revenue Measures"
+    group_label: "Revenue"
+    label: "$ SaaS Revenue"
     description: "Sum of total SaaS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = SaaS Subscription."
     type: sum
     value_format_name: currency_value_format
@@ -225,7 +249,8 @@ view: +fact_organization_daily {
   }
 
   measure: sum_service_revenue_usd {
-    group_label: "Revenue Measures"
+    group_label: "Revenue"
+    label: "$ Service Revenue"
     description: "Sum of total Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = Services."
     type: sum
     value_format_name: currency_value_format
@@ -234,7 +259,8 @@ view: +fact_organization_daily {
   }
 
   measure: sum_revenue_usd {
-    group_label: "Revenue Measures"
+    group_label: "Revenue"
+    label: "$ Revenue"
     description: "Sum of total revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams."
     type: sum
     value_format_name: currency_value_format
@@ -243,7 +269,8 @@ view: +fact_organization_daily {
   }
 
   measure: sum_arr_usd {
-    group_label: "Revenue Measures"
+    group_label: "Revenue"
+    label: "$ ARR"
     description: "Sum of total ARR recognized for an organization, revenue where is_arr = true and multiplied by 12.
 
     Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
@@ -265,7 +292,6 @@ view: +fact_organization_daily {
 #{
 
   parameter: grouping_option_param {
-    view_label: "Parameters"
     type: unquoted
     allowed_value: {
       label: "Aggregate"
@@ -315,7 +341,7 @@ view: +fact_organization_daily {
   }
 
   dimension: date_granularity_dynamic{
-    group_label: "Date Dimensions Dynamic"
+    group_label: "Dynamic Dimensions"
     description: "Date field that can be set to a specified aggregate level via parameter selection."
     label: "{%
     if date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%

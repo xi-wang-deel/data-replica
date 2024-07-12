@@ -64,7 +64,6 @@ view: fact_organization_daily {
   }
 
   dimension_group: reporting {
-    group_label: "Date Dimensions"
     description: "Day that the activity occurred for a given organization"
     type: time
     timeframes: [raw, hour_of_day, date, day_of_month, day_of_week, day_of_week_index, day_of_year, week, month, month_name, month_num, quarter, quarter_of_year, year]
