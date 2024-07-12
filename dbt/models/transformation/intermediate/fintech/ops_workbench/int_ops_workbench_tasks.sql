@@ -84,6 +84,7 @@ final as (
         tasks.source_id,
         tasks.task_configuration_id,
         tasks.assignee_id,
+        task_configs.team_id,
         ops_users.user_id as assignee_user_id,
         regexp_substr(tasks.description, 'User ID: (\\d+)', 1, 1, 'e') as requester_profile_id,
         tasks.created_by_user_id,
