@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: rpt_compensation_report_monthly
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Dev Owner: 
+
+      Slack Channel ID: C0609TD9C6N
+
+      Description: This reporting model is created to track compensation value changes across different dimensions.
+      It show the monthly aggregated compensation values for external communications team.
+
+    columns:
+      - name: month
+        description: |
+          {{ doc("rpt_compensation_report_monthly__month") }}
+        tests:
+          - not_null
+
+      - name: job_title
+        description: |
+          {{ doc("int_employment_terms__job_title") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: contract_country
+        description: |
+          {{ doc("stg_deel_public__contract__country") }}
+
+      - name: contract_state
+        description: |
+          {{ doc("stg_deel_public__contract__state") }}
+
+      - name: worker_citizen_country
+        description: |
+          {{ doc("stg_deel_public__profile__citizen_country") }}
+
+      - name: worker_residential_country
+        description: |
+          {{ doc("stg_deel_public__profile__residential_country") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: organization_country
+        description: |
+          {{ doc("int_contracts__organization_country") }}
+
+      - name: distinct_contract_count
+        description: |
+          {{ doc("rpt_compensation_report_monthly__distinct_contract_count") }}
+
+      - name: distinct_organization_count
+        description: |
+          {{ doc("rpt_compensation_report_monthly__distinct_organization_count") }}
+
+      - name: avg_compensation_rate_usd
+        description: |
+          {{ doc("rpt_compensation_report_monthly__avg_compensation_rate_usd") }}
+
+
+      - name: avg_annualized_compensation_estimated_usd
+        description: |
+          {{ doc("rpt_compensation_report_monthly__avg_annualized_compensation_estimated_usdt") }}
+
+
