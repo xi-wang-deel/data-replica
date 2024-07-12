@@ -87,7 +87,9 @@ with api_logs as (
         and is_success = true, true, false) as is_adjustment
 
     from {{ ref('stg_api__raw_datadog_logs') }}
-    where try_to_number(organization_id) is not null
+    where
+        try_to_number(organization_id) is not null
+        and organization_id != '72665'  /* internal org to exclude */
 
 ),
 
