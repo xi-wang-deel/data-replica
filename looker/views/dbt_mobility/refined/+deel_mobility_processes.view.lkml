@@ -9,7 +9,7 @@ view: +deel_mobility_processes {
   set: detail {
     fields: [case_id,
       process_id,
-      agent_id,
+      gm_agent,
       process_type_name,
       process_status_name,
       is_closed]
