@@ -5,11 +5,11 @@ Client legal entity ID
 {% enddocs %}
 
 {% docs stg_deel_public__contract__client_profile_id %}
-Client profile ID
+Id that corresponds to the client profile. This is the profile where profile_type = client in profile table.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contract_id %}
-Numerical contract D from Deel platform
+Numerical contract ID from Deel platform
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contract_oid %}
@@ -45,7 +45,7 @@ Seniority ID
 {% enddocs %}
 
 {% docs stg_deel_public__contract__team_id %}
-Team ID
+Id of the team that the worker belongs to. Reference to the team table.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__template_id %}
@@ -73,7 +73,7 @@ Type of contract (payg tasks, time based, etc.)
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contract_type_group %}
-Shows the type of contract. There are 3 main contract types deel has;
+Shows the type of contract. There are 4 main contract type groupings deel has;
 1. IC
     a. Pay as you go: pay_as_you_go_time_based, payg_tasks
     b. Fixed-term contract: ongoing_time_based
@@ -84,6 +84,7 @@ Shows the type of contract. There are 3 main contract types deel has;
     b. HRIS: hris_direct_employee
     C. CMOD: contractor_outside_deel
 4. PEO: peo 
+5. CMOD: Contractors managed outside of Deel
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contract_type_main %}
@@ -136,6 +137,7 @@ First party to sign contract (client/contractor)
 {% enddocs %}
 
 {% docs stg_deel_public__contract__has_required_docs %}
+Shows whether the contract has required documents
 {% enddocs %}
 
 {% docs stg_deel_public__contract__invited_client_email %}
@@ -171,6 +173,7 @@ Contract(or) Name
 {% enddocs %}
 
 {% docs stg_deel_public__contract__national_register_number %}
+National ID number attached to the contract
 {% enddocs %}
 
 {% docs stg_deel_public__contract__note %}

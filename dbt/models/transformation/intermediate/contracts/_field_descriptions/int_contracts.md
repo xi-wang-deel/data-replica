@@ -38,7 +38,7 @@ Job seniority level
 {% enddocs %}
 
 {% docs int_contracts__is_shielded %}
-Boolean flag to identify if contract is shielded
+Boolean flag to identify if contract is shielded. Shielded contracts can not be downgraded to normal contracts.
 {% enddocs %}
 
 {% docs int_contracts__ic_is_premium_active%}
@@ -452,7 +452,7 @@ Signature of the worker.
 {% enddocs %}
 
 {% docs int_contracts__employment_country %}
-Country of where the employment of the contract
+Country of the employment of the contract 
 {% enddocs %}
 
 {% docs int_contracts__has_termination_details %}
