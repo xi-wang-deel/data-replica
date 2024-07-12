@@ -45,8 +45,9 @@ network_cte as (
         cte.is_sensitive
     from network_cte as cte
         inner join edgelist as e
-            on cte.target = e.source
-    where depth <= 10
+            on
+                cte.target = e.source
+                and cte.path not like '%' || e.target || ' -> %'
 
 ),
 
