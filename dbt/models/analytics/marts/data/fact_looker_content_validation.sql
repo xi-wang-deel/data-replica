@@ -12,6 +12,20 @@ with explore_owner as (
     from {{ ref('stg_google_sheets_deel__looker_explores_documentation') }}
 ),
 
+dashboards as (
+    select
+        dashboard_id,
+        item_view_count,
+        item_favorite_count
+    from {{ ref('int_looker_dashboards_visuals') }}
+    group by 1, 2, 3
+),
+
+looks as (
+    select *
+    from {{ ref('int_looker_looks') }}
+),
+
 final as (
 
     select
@@ -35,8 +49,11 @@ final as (
         eo.team_owner,
         eo.team_owner_slack_group_id,
         eo.data_owner_email,
+        eo.data_owner_slack_id,
 
         --Numerics
+        coalesce(d.item_view_count, l.look_view_count) as element_view_count,
+        coalesce(d.item_favorite_count, l.look_favorite_count) as element_favorite_count,
 
         --Booleans
         cv.is_removable,
@@ -54,6 +71,14 @@ final as (
             on
                 cv.model_name = eo.explore_model
                 and cv.explore_name = eo.explore_name
+        left join dashboards as d
+            on
+                cv.dashboard_id = d.dashboard_id
+                and cv.element_category = 'dashboard'
+        left join looks as l
+            on
+                cv.look_id = l.look_id
+                and cv.element_category = 'look'
 )
 
 select *

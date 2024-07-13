@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__view_label") }}
 
+      - name: snowflake_source_table
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__snowflake_source_table") }}
+
       - name: field_category
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__field_category") }}

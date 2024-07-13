@@ -21,6 +21,7 @@ with final as (
         original_view,
         view as view_name,
         coalesce(view_label, initcap(replace(view_name, '_', ' '))) as view_label,
+        trim(replace(split_part(split_part(sql_table_name, ' analytics.', 1), '-- if dev -- dev_', 2), char(10))) as snowflake_source_table,
         iff(category like '%dimension%', 'Dimension', 'Measure') as field_category,
         type as field_type,
         name as field_full_name,
@@ -50,6 +51,7 @@ with final as (
             position('%2Fviews%2F' in lookml_link) + length('%2Fviews%2F'),
             position('%2F' in substr(lookml_link, position('%2Fviews%2F' in lookml_link) + length('%2Fviews%2F'))) - 1
         ) as field_view_lookml_directory,
+
 
         -- Numerics
         coalesce(round(times_used, 0), 0) as num_times_historically_used,

@@ -24,6 +24,10 @@ Specifies the new view name assigned to the table in the join.
 Represents the label or display name of the view to which the Looker field belongs. View labels provide a human-readable identifier for views within Looker.
 {% enddocs %}
 
+{% docs stg_data_observability_looker_data_dictionary__snowflake_source_table %}
+Indicates  the Snowflake table sourcing the lookml view.
+{% enddocs %}
+
 {% docs stg_data_observability_looker_data_dictionary__field_category %}
 Categorizes the field into Dimensions or Measures based on its characteristics or purpose. Field categories help organize and classify fields for easier navigation and analysis.
 {% enddocs %}

@@ -101,7 +101,7 @@ final as (
         -- Semi-structured Data
         de.element_fields as query_fields,
         de.element_filters as query_filters,
-        parse_json(to_varchar(de.element_pivots)) as query_pivots
+        de.element_pivots as query_pivots
 
 
     from dashboards as d

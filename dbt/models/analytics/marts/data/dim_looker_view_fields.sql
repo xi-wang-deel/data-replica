@@ -71,7 +71,9 @@ final as (
     from
         fields as f
         left join column_lineage_paths as cl
-            on f.field_original_full_name = cl.node
+            on
+                f.snowflake_source_table = lower(cl.table_reference)
+                and f.field_name = lower(cl.column_name)
     {{ dbt_utils.group_by(n=28) }} --noqa
 )
 

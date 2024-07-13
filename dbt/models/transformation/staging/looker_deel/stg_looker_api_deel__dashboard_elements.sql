@@ -6,7 +6,14 @@
     tags = ['hourly']
 ) }}
 
-with final as (
+with dashboard_elements as (
+    select
+        * exclude look,
+        parse_json(look) as look
+    from {{ source('api', 'looker_dashboard_elements') }}
+),
+
+final as (
     select
 
         -- Primary Key
@@ -43,11 +50,11 @@ with final as (
         -- Semi-structured Data
         coalesce(query:fields, query:fields) as element_fields,
         parse_json(coalesce(query:filters, query:filters))::array as element_filters,
-        coalesce(query:pivots, query:pivots)::string as element_pivots
+        parse_json(coalesce(query:pivots, query:pivots))::array as element_pivots
 
 
 
-    from {{ source('api', 'looker_dashboard_elements') }}
+    from dashboard_elements
 )
 
 select *
