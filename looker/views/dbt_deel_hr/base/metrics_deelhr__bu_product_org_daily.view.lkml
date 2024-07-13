@@ -223,6 +223,13 @@ view: metrics_deelhr__bu_product_org_daily {
     description: ""
   }
 
+  dimension: is_custom_role_assigned_on_date {
+    type: yesno
+    sql: ${TABLE}.is_custom_role_assigned_on_date ;;
+    description: ""
+  }
+
+
 #}
 
 ##################
@@ -235,6 +242,12 @@ view: metrics_deelhr__bu_product_org_daily {
     hidden: no
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: count_custom_role_assignments {
+    type: sum
+    sql: ${TABLE}.count_custom_role_assignments  ;;
+    description: "count of custom role assignments"
   }
 
 #}
