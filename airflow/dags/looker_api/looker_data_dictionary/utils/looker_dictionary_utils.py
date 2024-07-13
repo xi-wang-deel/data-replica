@@ -54,7 +54,7 @@ def slice_iterator(iterator, chunk_size=16384):
 
 def get_column_dict(looker_column_model) -> dict:
     """Takes a looker model and creates a column dict with {col_name : data_type}"""
-    headers = ["model_name", "explore_name", "sql_table_name"] + list(
+    headers = ["model_name", "explore_name", "explore_sql_table_name"] + list(
         vars(looker_column_model()).keys()
     )
     return {col: "varchar" for col in headers}
@@ -78,7 +78,7 @@ def prepare_table(table_config) -> None:
 
 
 def parse_fields(
-    model_name: str, explore_name: str, sql_table_name: str, field: dict
+    model_name: str, explore_name: str, explore_sql_table_name: str, field: dict
 ) -> tuple[str]:
     """Parses and formats dimensions/measures fields.
 
@@ -105,18 +105,21 @@ def parse_fields(
             field[k] = str(vars(v))
         else:
             field[k] = str(v)
-    return (model_name, explore_name, sql_table_name, *(field.values()))
+    return (model_name, explore_name, explore_sql_table_name, *(field.values()))
 
 
 def get_parsed_fields(
-    model_name: str, explore_name: str, sql_table_name: str, fields_list: list[dict]
+    model_name: str,
+    explore_name: str,
+    explore_sql_table_name: str,
+    fields_list: list[dict],
 ) -> list[tuple]:
     """
     Wrapper function to parse measure/dimension fields.
     Returns a list of tuples representing rows.
     """
     return [
-        parse_fields(model_name, explore_name, sql_table_name, vars(field))
+        parse_fields(model_name, explore_name, explore_sql_table_name, vars(field))
         for field in fields_list
     ]
 
@@ -266,6 +269,9 @@ def execute():
         }
     with ThreadPoolExecutor(max_workers=4) as executor:
         res = executor.map(lambda x: load_snowflake(final_dict[x]), final_dict.keys())
+    log.info(
+        f"All data Loaded! {list(res)}"
+    )  # calling list res to collect the results and avoid silent failures.
 
 
 if __name__ == "__main__":
