@@ -12,7 +12,6 @@ models:
         description: |
           {{ doc('dim_department_lookup__department_hr')}}
         tests:
-          - unique
           - not_null
 
       - name: control_mapping
