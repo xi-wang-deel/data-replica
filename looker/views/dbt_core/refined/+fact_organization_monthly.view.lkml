@@ -116,25 +116,6 @@ view: +fact_organization_monthly {
     drill_fields: [detail*, count_contracts_payable]
   }
 
-  measure: count_invoices_paid {
-    group_label: "Invoices"
-    label: "# Invoices Paid"
-    description: "Count of invoices paid for an organization"
-    type: sum
-    sql: ${TABLE}.invoices_paid ;;
-    drill_fields: [detail*, count_invoices_paid]
-  }
-
-  measure: sum_invoice_paid_amount_usd {
-    group_label: "Invoices"
-    label: "$ Invoices Paid"
-    description: "Sum of invoice [$] amount paid for an organization"
-    type: sum
-    value_format_name: currency_value_format
-    sql: ${TABLE}.invoice_paid_amount_usd ;;
-    drill_fields: [detail*, sum_invoice_paid_amount_usd]
-  }
-
   measure: count_invoices_issued {
     group_label: "Invoices"
     label: "# Invoices Issued"
@@ -284,16 +265,6 @@ view: +fact_organization_monthly {
     type: count_distinct
     sql: ${organization_id} ;;
     drill_fields: [detail*, count_distinct_organizations_payable]
-  }
-
-  measure: count_distinct_organizations_paid {
-    group_label: "Organizations"
-    label: "# Organizations Paid"
-    description: "Distinct count of organizations that are paid in the user-defined time period, meaning the organization has issued invoices in that period"
-    filters: [is_organization_paid_monthly: "Yes"]
-    type: count_distinct
-    sql: ${organization_id} ;;
-    drill_fields: [detail*, count_distinct_organizations_paid]
   }
 
   measure: count_distinct_organizations_new {
