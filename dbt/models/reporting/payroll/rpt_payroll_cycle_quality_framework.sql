@@ -10,9 +10,9 @@
 with payslips_on_time as (
     select
         payroll_event_external_id,
-        count_if(published_at::date <= expected_payslips_published_date::date) as count_payslips_published_on_time
+        count_if(payslip_published_at::date <= expected_payslips_published_date::date) as count_payslips_published_on_time
     from {{ ref('fact_payslips') }}
-    where published_at is not null
+    where payslip_published_at is not null
     group by payroll_event_external_id
 ),
 
@@ -25,10 +25,10 @@ payslip_by_emp as (
         e.contract_oid,
         e.employment_id,
         p.expected_payslips_published_date,
-        min(p.created_at) as first_payslip_created_at,
-        max(p.created_at) as last_payslip_created_at,
-        min(p.published_at) as first_payslip_published_at,
-        max(p.published_at) as last_payslip_published_at
+        min(p.payslip_created_at) as first_payslip_created_at,
+        max(p.payslip_created_at) as last_payslip_created_at,
+        min(p.payslip_published_at) as first_payslip_published_at,
+        max(p.payslip_published_at) as last_payslip_published_at
 
 
     from {{ ref('fact_employee_payroll_cycles') }} as e
@@ -79,7 +79,7 @@ payroll_cycles as (
         pc.expected_pay_date,
         count(distinct payslips.payslip_id) as count_payslips,
         sum(
-            iff(payslips.deleted_at is not null and payslips.published_at is not null, 1, 0)
+            iff(payslips.payslip_deleted_at is not null and payslips.payslip_published_at is not null, 1, 0)
         ) as count_payslips_deleted_after_publishing,
         max(pot.count_payslips_published_on_time) as count_payslips_published_on_time
     from
@@ -118,15 +118,15 @@ zendesk_payroll_tickets as (
 -- count of payslips by cycle start month and country code
 payslips_by_cycle_month as (
     select
-        date_trunc(month, fp.cycle_start) as cycle_month,
+        date_trunc(month, fp.cycle_start_date) as cycle_month,
         c.country,
         count(distinct fp.payslip_id) as count_payslips
     from
         {{ ref('fact_payslips') }} as fp
         left join {{ ref('int_contracts') }} as c
             on fp.contract_oid = c.contract_oid
-    where fp.published_at is not null
-    group by date_trunc(month, fp.cycle_start), c.country
+    where fp.payslip_published_at is not null
+    group by date_trunc(month, fp.cycle_start_date), c.country
 ),
 
 g2n_by_cycle as (

@@ -31,7 +31,7 @@ ID of the user who rejected payslips
 ID of the user who uploaded payslips
 {% enddocs %}
 
-{% docs deel_public__payslips_published_by %}
+{% docs deel_public__payslips_publisher_user_id %}
 ID of the user who published payslips
 {% enddocs %}
 
@@ -46,7 +46,7 @@ Payslip payroll cycle end date
 {% docs deel_public__payslips_filename %}
 {% enddocs %}
 
-{% docs deel_public__payslips_status %}
+{% docs deel_public__payslips_payslip_status %}
 Payslip status
 {% enddocs %}
 
@@ -54,19 +54,19 @@ Payslip status
 The reason for rejecting payslip
 {% enddocs %}
 
-{% docs deel_public__payslips_rejected_at %}
+{% docs deel_public__payslips_payslip_rejected_at %}
 Payslip rejection date
 {% enddocs %}
 
-{% docs deel_public__payslips_uploaded_at %}
+{% docs deel_public__payslips_payslip_uploaded_at %}
 Payslip uploaded date. It is usually the same value as the created_at field 
 {% enddocs %}
 
-{% docs deel_public__payslips_published_at %}
+{% docs deel_public__payslips_payslip_published_at %}
 Date of publication of payslip. When null comes directly from the database, the updated date is taken into account when the status is published
 {% enddocs %}
 
-{% docs deel_public__payslips_created_at %}
+{% docs deel_public__payslips_payslip_created_at %}
 Payslip created date. It is usually the same value as the uploaded_at field
 {% enddocs %}
 

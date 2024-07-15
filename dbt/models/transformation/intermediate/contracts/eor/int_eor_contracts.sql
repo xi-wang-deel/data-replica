@@ -242,13 +242,15 @@ active_payroll as (
 
 active_payslips as (
     select
-        eor_contract_id,
+        sp.eor_contract_id,
         count(*) as total_active_payslips,
-        sum(iff(status = 'pending_approval', 1, 0)) as total_active_payslips_pending_approval,
-        sum(iff(status = 'approved', 1, 0)) as total_active_payslips_approved
-    from {{ ref('stg_deel_public__payslips') }}
+        sum(iff(sp.payslip_status = 'pending_approval', 1, 0)) as total_active_payslips_pending_approval,
+        sum(iff(sp.payslip_status = 'approved', 1, 0)) as total_active_payslips_approved
+    from {{ ref('stg_deel_public__payslips') }} as sp
+        left join {{ ref('stg_deel_employment__payroll_events') }} as pe
+            on sp.payroll_event_external_id = pe.payroll_event_id
     where
-        current_date() between from_date::date and to_date::date
+        current_date() between pe.cycle_start_date and pe.cycle_end_date
     group by 1
 ),
 

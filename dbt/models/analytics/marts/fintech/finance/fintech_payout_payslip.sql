@@ -20,7 +20,7 @@ with payslip_no_event as (-- to be replaced once we have the net pay in the pays
         left join {{ ref('gross_to_net_payroll_reports') }} as g
             on
                 gitem.g2n_report_id = g.g2n_report_id
-                and p.cycle_start = g.work_cycle_start
+                and p.cycle_start_date = g.work_cycle_start
     where
         p.payroll_event_external_id is null
         and p.payroll_package_id is null
@@ -33,20 +33,17 @@ base_payslip as ( -- to be replaced once we have the net pay in the payslip mode
         p.contract_id,
         p.eor_contract_id,
         p.payslip_id,
-        p.created_at,
+        p.payslip_created_at,
         coalesce(p.payroll_event_external_id, pp.payroll_event_external_id, payslip_no_event.payroll_event_external_id) as payroll_event_external_id,
-        p.cycle_start,
-        p.cycle_end,
+        p.cycle_start_date,
+        p.cycle_end_date,
         gr.g2n_report_id,
         gri.g2n_report_item_id,
         gri.base_salary,
         gri.gross_pay,
-        p.status,
-        case
-            when gr.net_salaries = 0 then 0
-            else gri.net_pay
-        end as net_pay,
-        p.payslip_type,
+        p.payslip_status,
+        p.net_pay,
+        p.contract_type_main as payslip_type,
         gr.net_salaries as g2n_report_total_salaries
     from
         {{ ref('fact_payslips') }} as p
@@ -68,7 +65,7 @@ base_payslip as ( -- to be replaced once we have the net pay in the payslip mode
                 and p.contract_oid = lower(gri.contract_oid)
     where
         gr.g2n_deleted_at is null
-        and p.status = 'published'
+        and p.payslip_status = 'published'
     group by all
 ),
 
@@ -137,7 +134,7 @@ final as (
 
         -- Dates
         -- Timestamps
-        p.created_at as payslip_created_at,
+        p.payslip_created_at,
         t.created_at as tms_created_at
 
         -- Semi-structured data

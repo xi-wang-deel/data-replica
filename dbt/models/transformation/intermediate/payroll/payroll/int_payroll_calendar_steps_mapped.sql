@@ -9,7 +9,7 @@
   )
 }}
 
-with payroll_events as ( --TODO: refactor this model to only have payroll steps related fields
+with payroll_events as (
     select
         pe.payroll_event_id,
         pe.payroll_calendar_id,
@@ -39,19 +39,19 @@ cycle_steps as (
     from {{ ref('int_payroll_event_steps_mapped') }}
 ),
 
-gp_calendar as (
+payroll_calendar as (
     select *
     from {{ ref('stg_deel_employment__payroll_calendar') }}
 ),
 
 -- CTE to define the first and last date of payslip package
-gp_payslip_published as (
+payslip_published as (
     select
         payroll_event_external_id,
         min(published_at) as first_payslip_published_at,
-        iff(max(published_at) = min(published_at), null, max(published_at)) as last_payslip_published_at
+        iff(max(published_at) = min(published_at), first_payslip_published_at, max(published_at)) as last_payslip_published_at
     from {{ ref('int_payroll_package_enriched') }}
-    where package_type = 'GPPayslips'
+    where package_type in ('GPPayslips', 'payslips')
     group by payroll_event_external_id
 ),
 
@@ -92,7 +92,7 @@ final as (
         payroll_events.payroll_schedule_id,
         payroll_events.payroll_legal_entity_id,
         payroll_events.icp_id,
-        gp_calendar.payroll_calendar_id,
+        payroll_calendar.payroll_calendar_id,
 
 
         -- Strings
@@ -137,13 +137,13 @@ final as (
         -- Dates
         payroll_events.cycle_start_date,
         payroll_events.cycle_end_date,
-        gp_calendar.payroll_submission_date as expected_payroll_submission_date,
-        gp_calendar.payroll_processing_date as expected_payroll_publishing_date,
-        gp_calendar.payroll_approval_date as expected_payroll_approval_date,
-        gp_calendar.payroll_funding_date as expected_payroll_funding_date,
-        gp_calendar.payment_receipt_date as expected_payment_receipt_date,
-        gp_calendar.payslips_published_date as expected_payslips_published_date,
-        gp_calendar.pay_date as expected_pay_date,
+        payroll_calendar.payroll_submission_date as expected_payroll_submission_date,
+        payroll_calendar.payroll_processing_date as expected_payroll_publishing_date,
+        payroll_calendar.payroll_approval_date as expected_payroll_approval_date,
+        payroll_calendar.payroll_funding_date as expected_payroll_funding_date,
+        payroll_calendar.payment_receipt_date as expected_payment_receipt_date,
+        payroll_calendar.payslips_published_date as expected_payslips_published_date,
+        payroll_calendar.pay_date as expected_pay_date,
 
         -- Timestamps
         payroll_events.payroll_event_created_at,
@@ -165,17 +165,17 @@ final as (
         cycle_steps.first_payroll_rejected_at,
         cycle_steps.last_payroll_rejected_at,
         payout_packages.payment_receipt_date,
-        gp_calendar.updated_at as calendar_updated_at,
-        gp_payslip_published.first_payslip_published_at,
-        gp_payslip_published.last_payslip_published_at
+        payroll_calendar.updated_at as calendar_updated_at,
+        payslip_published.first_payslip_published_at,
+        payslip_published.last_payslip_published_at
 
     from payroll_events
-        left join gp_calendar
-            on payroll_events.payroll_calendar_id = gp_calendar.payroll_calendar_id
+        left join payroll_calendar
+            on payroll_events.payroll_calendar_id = payroll_calendar.payroll_calendar_id
         left join cycle_steps
             on payroll_events.payroll_event_id = cycle_steps.payroll_event_id
-        left join gp_payslip_published
-            on payroll_events.payroll_event_id = gp_payslip_published.payroll_event_external_id
+        left join payslip_published
+            on payroll_events.payroll_event_id = payslip_published.payroll_event_external_id
         left join gp_packages
             on payroll_events.payroll_event_id = gp_packages.payroll_event_external_id
         left join payout_packages

@@ -47,9 +47,9 @@ models:
         description: |
           {{ doc("deel_public__payslips_uploader_user_id") }}
 
-      - name: published_by
+      - name: publisher_user_id
         description: |
-          {{ doc("deel_public__payslips_published_by") }}
+          {{ doc("deel_public__payslips_publisher_user_id") }}
 
       - name: from_date
         description: |
@@ -63,29 +63,29 @@ models:
         description: |
           {{ doc("deel_public__payslips_filename") }}
 
-      - name: status
+      - name: payslip_status
         description: |
-          {{ doc("deel_public__payslips_status") }}
+          {{ doc("deel_public__payslips_payslip_status") }}
 
       - name: rejected_reason
         description: |
           {{ doc("deel_public__payslips_rejected_reason") }}
 
-      - name: rejected_at
+      - name: payslip_rejected_at
         description: |
-          {{ doc("deel_public__payslips_rejected_at") }}
+          {{ doc("deel_public__payslips_payslip_rejected_at") }}
 
-      - name: uploaded_at
+      - name: payslip_uploaded_at
         description: |
-          {{ doc("deel_public__payslips_uploaded_at") }}
+          {{ doc("deel_public__payslips_payslip_uploaded_at") }}
 
-      - name: published_at
+      - name: payslip_published_at
         description: |
-          {{ doc("deel_public__payslips_published_at") }}
+          {{ doc("deel_public__payslips_payslip_published_at") }}
 
-      - name: created_at
+      - name: payslip_created_at
         description: |
-          {{ doc("deel_public__payslips_created_at") }}
+          {{ doc("deel_public__payslips_payslip_created_at") }}
 
       - name: payroll_event_external_id
         description: |

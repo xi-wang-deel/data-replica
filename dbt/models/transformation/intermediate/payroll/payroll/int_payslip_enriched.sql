@@ -1,0 +1,215 @@
+-- int_payslip_enriched.sql
+
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'payslip_id',
+    schema = 'payroll',
+    tags = ['hourly']
+  )
+}}
+
+with payslips_source as (
+    select
+        payslips.* exclude (global_payroll_contract_id, peo_contract_id, hris_contract_id, from_date, to_date),
+        contracts.contract_id,
+        contracts.contract_oid,
+        contracts.contract_type_main
+    from {{ ref('stg_deel_public__payslips') }} as payslips
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
+            on payslips.eor_contract_id = eorc.eor_contract_id
+        left join {{ ref('int_contracts') }} as contracts
+            on
+                coalesce(eorc.contract_id, payslips.global_payroll_contract_id, payslips.peo_contract_id, payslips.hris_contract_id)
+                = contracts.contract_id
+    where payslips.payslip_deleted_at is null
+),
+
+payroll_calendar as (
+    select
+        payroll_calendar_id,
+        payslips_published_date as expected_payslips_published_date
+    from {{ ref('stg_deel_employment__payroll_calendar') }}
+),
+
+payroll_events as (
+    select
+        payroll_event_id,
+        payroll_calendar_id,
+        cycle_start_date,
+        cycle_end_date,
+        payroll_event_type
+    from {{ ref('int_payroll_events') }}
+),
+
+users as (
+    select
+        user_id,
+        email
+    from {{ ref('stg_deel_public__users') }}
+),
+
+payslip_user_emails as (
+    select
+        payslips_source.payslip_id,
+        publisher.email as publisher_user_email,
+        uploader.email as uploader_user_email,
+        rejector.email as rejector_user_email
+    from payslips_source
+        left join users as publisher
+            on payslips_source.publisher_user_id = publisher.user_id
+        left join users as uploader
+            on payslips_source.uploader_user_id = uploader.user_id
+        left join users as rejector
+            on payslips_source.rejected_by_user_id = rejector.user_id
+),
+
+payslip_publishing_date_comparison as (
+    select
+        payslips_source.payslip_id,
+        payslips_source.payslip_published_at,
+        payroll_calendar.expected_payslips_published_date,
+        datediff(day, payslips_source.payslip_published_at, payroll_calendar.expected_payslips_published_date) as payslip_publishing_datediff,
+        datediff(day, current_date(), payroll_calendar.expected_payslips_published_date) as days_till_expected_payslip_publishing
+    from payslips_source
+        inner join payroll_events
+            on payslips_source.payroll_event_external_id = payroll_events.payroll_event_id
+        left join payroll_calendar
+            --check another approach for cases where calendar is null
+            on payroll_events.payroll_calendar_id = payroll_calendar.payroll_calendar_id
+),
+
+payslip_publishing_status as (
+    select
+        payslip_id,
+        case
+            when expected_payslips_published_date is null
+                then 'missing_calendar'
+            when payslip_published_at is null
+                then
+                    case
+                        when days_till_expected_payslip_publishing = 0
+                            then 'due_today'
+                        when days_till_expected_payslip_publishing < 0
+                            then 'overdue'
+                        when days_till_expected_payslip_publishing > 0
+                            then 'due_later'
+                    end
+            when payslip_publishing_datediff = 0
+                then 'on_time'
+            when payslip_publishing_datediff > 0
+                then 'early'
+            when payslip_publishing_datediff < 0
+                then 'late'
+        end as payslip_publishing_status
+    from payslip_publishing_date_comparison
+),
+
+payslip_approval as (
+    select
+        payslips_source.payslip_id,
+        listagg(users.email, ' | ') within group (order by payslip_approval.created_at) as list_approver_user_email,
+        count(distinct payslip_approval.approver_user_id) as count_payslip_approver,
+        min(iff(payslip_approval.approver_user_id < 0, payslip_approval.created_at, null)) as first_bot_approval_at,
+        min(iff(payslip_approval.approver_user_id > 0, payslip_approval.created_at, null)) as first_manual_approval_at,
+        max(iff(payslip_approval.approver_user_id < 0, payslip_approval.created_at, null)) as last_bot_approval_at,
+        max(iff(payslip_approval.approver_user_id > 0, payslip_approval.created_at, null)) as last_manual_approval_at
+    from payslips_source
+        inner join {{ ref('stg_deel_public__payslip_approvals') }} as payslip_approval
+            on payslips_source.payslip_id = payslip_approval.payslip_id
+        left join users
+            on payslip_approval.approver_user_id = users.user_id
+    group by payslips_source.payslip_id
+),
+
+g2n_amount as (
+    select
+        contract_id,
+        payroll_event_external_id,
+        net_pay
+    from {{ ref('int_g2n_items_grouped_by_contracts') }}
+),
+
+api_integration as (
+    select
+        payroll_package_id,
+        iff(uploader_id = '-100', true, false) as is_api_integration
+    from {{ ref('int_payroll_package_enriched') }}
+),
+
+final as (
+    select
+        -- IDs
+        payslips.payslip_id,
+        payslips.contract_id,
+        payslips.contract_oid,
+        payslips.eor_contract_id,
+        payslips.payroll_package_id,
+        payslips.payroll_event_external_id,
+        payslips.employee_profile_id,
+        payslips.rejected_by_user_id,
+        payslips.uploader_user_id,
+        payslips.global_payroll_details_id,
+        payslips.publisher_user_id,
+
+        -- Strings
+        payslips.contract_type_main,
+        payroll_events.payroll_event_type,
+        payslips.filename,
+        payslips.payslip_status,
+        publishing_status.payslip_publishing_status,
+        payslip_user_emails.publisher_user_email,
+        payslip_user_emails.uploader_user_email,
+        payslip_user_emails.rejector_user_email,
+        payslip_approval.list_approver_user_email,
+        payslips.rejected_reason,
+
+        -- Numerics
+        g2n_amount.net_pay,
+        payslip_approval.count_payslip_approver,
+        publishing_date.days_till_expected_payslip_publishing,
+        publishing_date.payslip_publishing_datediff,
+
+        -- Booleans
+        api_integration.is_api_integration,
+
+        -- Dates
+        publishing_date.expected_payslips_published_date,
+        payroll_events.cycle_start_date,
+        payroll_events.cycle_end_date,
+
+        -- Timestamps
+        payslip_approval.first_bot_approval_at,
+        payslip_approval.first_manual_approval_at,
+        payslip_approval.last_bot_approval_at,
+        payslip_approval.last_manual_approval_at,
+        payslips.payslip_created_at,
+        payslips.payslip_rejected_at,
+        payslips.payslip_uploaded_at,
+        payslips.payslip_published_at,
+        payslips.payslip_updated_at
+
+    from payslips_source as payslips
+        left join payslip_publishing_date_comparison as publishing_date
+            on payslips.payslip_id = publishing_date.payslip_id
+        left join payslip_publishing_status as publishing_status
+            on payslips.payslip_id = publishing_status.payslip_id
+        left join payslip_approval
+            on payslips.payslip_id = payslip_approval.payslip_id
+        left join api_integration
+            -- N payslips for 1 payslip payroll package
+            on payslips.payroll_package_id = api_integration.payroll_package_id
+        left join payslip_user_emails
+            on payslips.payslip_id = payslip_user_emails.payslip_id
+        left join g2n_amount
+            -- 1 G2N record per contract per cycle for 1 payslip
+            on
+                payslips.contract_id = g2n_amount.contract_id
+                and payslips.payroll_event_external_id = g2n_amount.payroll_event_external_id
+        left join payroll_events
+            -- N payslip for 1 payroll cycle
+            on payslips.payroll_event_external_id = payroll_events.payroll_event_id
+)
+
+select *
+from final

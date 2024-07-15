@@ -15,12 +15,12 @@ with payslips as (
         payroll_event_external_id,
         contract_oid,
         expected_payslips_published_date,
-        status as last_payslip_status,
-        created_at as last_payslip_created_at,
-        published_at as last_payslip_published_at,
+        payslip_status as last_payslip_status,
+        payslip_created_at as last_payslip_created_at,
+        payslip_published_at as last_payslip_published_at,
         payslip_publishing_status = 'on_time' or payslip_publishing_status = 'early' as is_payslip_published_on_time
-    from {{ ref('fact_payslips') }}
-    qualify row_number() over (partition by payroll_event_external_id, contract_oid order by created_at desc) = 1
+    from {{ ref('int_payslip_enriched') }}
+    qualify row_number() over (partition by payroll_event_external_id, contract_oid order by payslip_created_at desc) = 1
 ),
 
 payout_requests as (

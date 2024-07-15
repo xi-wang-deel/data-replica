@@ -43,16 +43,16 @@ join_ops as (
     select
         ps.payslip_id,
         ps.contract_oid,
-        ps.cycle_start,
-        ps.cycle_end,
-        datediff(day, ps.cycle_end, o.created_at) as datediff_cycle_correction,
+        ps.cycle_start_date,
+        ps.cycle_end_date,
+        datediff(day, ps.cycle_end_date, o.created_at) as datediff_cycle_correction,
         row_number() over (partition by ps.contract_oid order by datediff_cycle_correction asc) as rank_datediff
 
     from {{ ref('fact_payslips') }} as ps
         inner join ops as o
             on
                 ps.contract_oid = o.contract_oid
-                and datediff(day, ps.cycle_end, o.created_at) >= 0
+                and datediff(day, ps.cycle_end_date, o.created_at) >= 0
 ),
 
 qa_agg as (
@@ -86,21 +86,21 @@ ps as (
         ps.employee_profile_id,
         ps.rejected_by_user_id,
         ps.uploader_user_id,
-        ps.published_by,
+        ps.publisher_user_id,
 
         -- Strings
-        ps.publisher_email,
-        ps.payroll_event_external_type,
-        ps.status,
+        ps.publisher_user_email,
+        ps.payroll_event_type,
+        ps.payslip_status,
         ps.rejected_reason,
-        ps.payslip_type,
-        datediff(day, coalesce(ps.uploaded_at, current_date()), dd.task_due_at) as datediff_upload_payslip,
+        ps.contract_type_main,
+        datediff(day, coalesce(ps.payslip_uploaded_at, current_date()), dd.task_due_at) as datediff_upload_payslip,
         q.cycle_quality,
         q.cycle_start_date,
         q.cycle_end_date,
         qa_agg.flag_description,
         case
-            when datediff(day, coalesce(ps.uploaded_at, current_date()), dd.task_due_at) < 0 then 'late'
+            when datediff(day, coalesce(ps.payslip_uploaded_at, current_date()), dd.task_due_at) < 0 then 'late'
             when dd.task_due_at is null then 'no_calendar'
             else 'on-time'
         end as upload_status,
@@ -118,8 +118,8 @@ ps as (
         --Booleans
         coalesce(coalesce(qa_agg.count_flag, 0) > 0, false)
             as has_qa_flag,
-        coalesce(s.deleted_at is not null, false) as is_deleted,
-        coalesce(s.updated_at > s.published_at, false) as adjusted_after_published,
+        coalesce(s.payslip_deleted_at is not null, false) as is_deleted,
+        coalesce(s.payslip_updated_at > s.payslip_published_at, false) as adjusted_after_published,
         case  --noqa
            when  --noqa
                date_trunc(day, coalesce(pr.request_completed_at, l.liability_created_at)) <= date_trunc(day, pc.expected_pay_date)  --noqa
@@ -131,9 +131,9 @@ ps as (
         end as was_payslip_perfect, --noqa
 
         -- Timestamps
-        ps.uploaded_at,
-        ps.published_at,
-        s.deleted_at,
+        ps.payslip_uploaded_at,
+        ps.payslip_published_at,
+        s.payslip_deleted_at,
         dd.task_due_at as upload_due_at,
         coalesce(pr.request_completed_at, l.liability_created_at) as paid_at,
         pc.expected_pay_date,

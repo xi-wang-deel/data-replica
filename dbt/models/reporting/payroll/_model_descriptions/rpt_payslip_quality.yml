@@ -3,7 +3,7 @@ version: 2
 models:
   - name: rpt_payslip_quality
     description: |
-      Data Owner: First Last, Payroll
+      Data Owner: Xuan Lam, Payroll
       Slack Channel ID: C05BGTUMZ9Q
       Dev Owner: None
 
@@ -73,33 +73,33 @@ models:
         description: |
           {{ doc("rpt_payslip_quality__payment_status") }}
 
-      - name: payroll_event_external_type
+      - name: payroll_event_type
         description: |
-          {{ doc("rpt_payslip_quality__payroll_event_external_type") }}
+          {{ doc("rpt_payslip_quality__payroll_event_type") }}
 
       - name: payslip_publishing_status
         description: |
           {{ doc("rpt_payslip_quality__payslip_publishing_status") }}
 
-      - name: payslip_type
+      - name: contract_type_main
         description: |
-          {{ doc("rpt_payslip_quality__payslip_type") }}
+          {{ doc("rpt_payslip_quality__contract_type_main") }}
 
-      - name: published_by
+      - name: publisher_user_id
         description: |
-          {{ doc("rpt_payslip_quality__published_by") }}
+          {{ doc("rpt_payslip_quality__publisher_user_id") }}
 
-      - name: publisher_email
+      - name: publisher_user_email
         description: |
-          {{ doc("rpt_payslip_quality__publisher_email") }}
+          {{ doc("rpt_payslip_quality__publisher_user_email") }}
 
       - name: rejected_reason
         description: |
           {{ doc("rpt_payslip_quality__rejected_reason") }}
 
-      - name: status
+      - name: payslip_status
         description: |
-          {{ doc("rpt_payslip_quality__status") }}
+          {{ doc("rpt_payslip_quality__payslip_status") }}
 
       - name: upload_status
         description: |
@@ -117,9 +117,9 @@ models:
         description: |
           {{ doc("rpt_payslip_quality__cycle_start_date") }}
 
-      - name: deleted_at
+      - name: payslip_deleted_at
         description: |
-          {{ doc("rpt_payslip_quality__deleted_at") }}
+          {{ doc("rpt_payslip_quality__payslip_deleted_at") }}
 
       - name: expected_pay_date
         description: |
@@ -129,14 +129,14 @@ models:
         description: |
           {{ doc("rpt_payslip_quality__paid_at") }}
 
-      - name: published_at
+      - name: payslip_published_at
         description: |
-          {{ doc("rpt_payslip_quality__published_at") }}
+          {{ doc("rpt_payslip_quality__payslip_published_at") }}
 
       - name: upload_due_at
         description: |
           {{ doc("rpt_payslip_quality__upload_due_at") }}
 
-      - name: uploaded_at
+      - name: payslip_uploaded_at
         description: |
-          {{ doc("rpt_payslip_quality__uploaded_at") }}
+          {{ doc("rpt_payslip_quality__payslip_uploaded_at") }}

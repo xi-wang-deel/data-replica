@@ -22,13 +22,13 @@ with final as (
         global_payroll_contract_id,
         rejectedbyid as rejected_by_user_id,
         uploaderid as uploader_user_id,
-        published_by,
+        published_by as publisher_user_id,
 
         -- Strings
         "FROM" as from_date,
         "TO" as to_date,
         file as filename,
-        lower(status) as status,
+        lower(status) as payslip_status,
         rejectreason as rejected_reason,
         payroll_event_external_type,
 
@@ -36,15 +36,15 @@ with final as (
         -- Booleans
 
         -- Dates
-        schedule_publishing_date::date as schedule_publishing_date,
+        schedule_publishing_date::date as payslip_schedule_publishing_date,
 
         -- Timestamps
-        rejectedat as rejected_at,
-        uploadedat as uploaded_at,
-        coalesce(published_at, iff(lower(status) = 'published', updatedat, null)) as published_at, --published_at itself contains multiples nulls
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at
+        rejectedat::timestamp_ntz as payslip_rejected_at,
+        uploadedat::timestamp_ntz as payslip_uploaded_at,
+        coalesce(published_at, iff(lower(status) = 'published', updatedat, null))::timestamp_ntz as payslip_published_at, --published_at itself contains multiples nulls
+        createdat::timestamp_ntz as payslip_created_at,
+        updatedat::timestamp_ntz as payslip_updated_at,
+        deletedat::timestamp_ntz as payslip_deleted_at
 
         -- Semi structured data
 

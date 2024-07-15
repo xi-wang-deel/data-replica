@@ -61,7 +61,7 @@ Boolean field indicates whether this payslip is deleted
 Payment status of the payslip
 {% enddocs %}
 
-{% docs rpt_payslip_quality__payroll_event_external_type %}
+{% docs rpt_payslip_quality__payroll_event_type %}
 The type of the event referenced by payroll_event_external_id
 {% enddocs %}
 
@@ -69,15 +69,15 @@ The type of the event referenced by payroll_event_external_id
 The publishing status of the payslip
 {% enddocs %}
 
-{% docs rpt_payslip_quality__payslip_type %}
+{% docs rpt_payslip_quality__contract_type_main %}
 The payslip contract type. Could be EOR, GP, PEO or HRIS
 {% enddocs %}
 
-{% docs rpt_payslip_quality__published_by %}
+{% docs rpt_payslip_quality__publisher_user_id %}
 ID of the user who published payslips
 {% enddocs %}
 
-{% docs rpt_payslip_quality__publisher_email %}
+{% docs rpt_payslip_quality__publisher_user_email %}
 The email of the user who published the payslips
 {% enddocs %}
 
@@ -85,7 +85,7 @@ The email of the user who published the payslips
 The reason for rejecting payslip
 {% enddocs %}
 
-{% docs rpt_payslip_quality__status %}
+{% docs rpt_payslip_quality__payslip_status %}
 Payslip status
 {% enddocs %}
 
@@ -105,7 +105,7 @@ Payroll cycle end date
 Payroll cycle start date
 {% enddocs %}
 
-{% docs rpt_payslip_quality__deleted_at %}
+{% docs rpt_payslip_quality__payslip_deleted_at %}
 Timestamp of when the payroll package was deleted
 {% enddocs %}
 
@@ -117,7 +117,7 @@ Payroll cycle expected pay date
 Timestamp when the payslip's payment request is completed
 {% enddocs %}
 
-{% docs rpt_payslip_quality__published_at %}
+{% docs rpt_payslip_quality__payslip_published_at %}
 Date of publication of payslip. When null comes directly from the database, the updated date is taken into account when the status is published
 {% enddocs %}
 
@@ -125,6 +125,6 @@ Date of publication of payslip. When null comes directly from the database, the 
 Payslip upload due date
 {% enddocs %}
 
-{% docs rpt_payslip_quality__uploaded_at %}
+{% docs rpt_payslip_quality__payslip_uploaded_at %}
 Payslip uploaded date. It is usually the same value as the created_at field
 {% enddocs %}

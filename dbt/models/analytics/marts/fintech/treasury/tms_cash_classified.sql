@@ -167,9 +167,9 @@ final as (
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.financial_account_id = 4902 then 'mobility_out'
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Withdrawal') then 'withdrawal_out'
             when
-                t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Payslip') and fp.payslip_type = 'EOR'
+                t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Payslip') and fp.contract_type_main = 'eor'
                 then 'eor_out'
-            when t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Payslip') and fp.payslip_type = 'Global Payroll'
+            when t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Payslip') and fp.contract_type_main = 'gp'
                 then 'gp_out'
             /*tags*/
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_tms_tags_gp_payout then 'gp_out'
@@ -185,7 +185,7 @@ final as (
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_tms_tags_refund_payout then 'refund_out'
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_tms_tags_ap_payout then 'account_payable_out'
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type is null then 'null_deel_platform_type_out'
-            when t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Payslip') and (fp.payslip_type not in ('Global Payroll', 'EOR') or fp.payslip_type is null) then 'other_out'  -- usually null 0 cases where it's not gp or eor, but adding as redundancy
+            when t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Payslip') and (fp.contract_type_main not in ('gp', 'eor') or fp.contract_type_main is null) then 'other_out'  -- usually null 0 cases where it's not gp or eor, but adding as redundancy
             when
                 t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type not in ('Payslip', 'Withdrawal')
                 then t.deel_platform_type
@@ -243,10 +243,10 @@ final as (
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.financial_account_id = 4902 then 'account__mobility_out'
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Withdrawal') then 'transaction__withdrawal_out'
             when
-                t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Payslip') and fp.payslip_type = 'EOR'
+                t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Payslip') and fp.contract_type_main = 'eor'
                 then 'transaction__eor_out'
             when
-                t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Payslip') and fp.payslip_type = 'Global Payroll'
+                t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type in ('Payslip') and fp.contract_type_main = 'gp'
                 then 'transaction__gp_out'
             /*tags*/
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_tms_tags_gp_payout then 'tags__gp_out'
@@ -266,7 +266,7 @@ final as (
                 t.direction = 'OUTGOING'
                 and t.is_reconciled = true
                 and t.deel_platform_type in ('Payslip')
-                and (fp.payslip_type not in ('Global Payroll', 'EOR') or fp.payslip_type is null)
+                and (fp.contract_type_main not in ('gp', 'eor') or fp.contract_type_main is null)
                 then 'other_out'
             when
                 t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type not in ('Payslip', 'Withdrawal')

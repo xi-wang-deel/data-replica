@@ -12,27 +12,29 @@
 with
 payslips as (
     select
-        payroll_event_external_id,
-        count(distinct payslip_id) as count_payslips,
-        count(distinct contract_oid) as count_contracts_with_payslips,
-        count(distinct case when published_at is null then contract_oid end) as count_contracts_no_published_payslip,
+        fp.payroll_event_external_id,
+        count(distinct fp.payslip_id) as count_payslips,
+        count(distinct fp.contract_oid) as count_contracts_with_payslips,
+        count(distinct case when fp.payslip_published_at is null then fp.contract_oid end) as count_contracts_no_published_payslip,
         count(
             distinct
-            case when deleted_at is not null then payslip_id end
+            case when sp.payslip_deleted_at is not null then fp.payslip_id end
         ) as count_payslips_deleted,
         count(
             distinct
-            case when published_at is not null then payslip_id end
+            case when fp.payslip_published_at is not null then fp.payslip_id end
         ) as count_payslips_published,
         count(
-            distinct case when deleted_at > published_at then payslip_id end
+            distinct case when sp.payslip_deleted_at > fp.payslip_published_at then fp.payslip_id end
         ) as count_payslips_deleted_after_publishing,
-        count(distinct case when payslip_publishing_status in ('on_time', 'early') then payslip_id end)
+        count(distinct case when fp.payslip_publishing_status in ('on_time', 'early') then fp.payslip_id end)
             as count_payslips_published_on_time,
-        count(distinct case when payslip_publishing_status in ('late') then payslip_id end)
+        count(distinct case when fp.payslip_publishing_status in ('late') then fp.payslip_id end)
             as count_contracts_late_payslips
 
-    from {{ ref('fact_payslips') }}
+    from {{ ref('fact_payslips') }} as fp
+        left join {{ ref('stg_deel_public__payslips') }} as sp
+            on fp.payslip_id = sp.payslip_id
     group by 1
 ),
 

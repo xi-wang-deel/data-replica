@@ -64,13 +64,13 @@ active_contracts as (
 
 published_payslips as (
     select
-        date_trunc('month', fp.cycle_start) as payslip_month,
-        count(distinct case when fp.payslip_type = 'Global Payroll' then fp.payslip_id end) as count_gp_payslips,
-        count(distinct case when fp.payslip_type = 'EOR' then fp.payslip_id end) as count_eor_payslips,
-        count(distinct case when fp.payslip_type = 'PEO' then fp.payslip_id end) as count_peo_payslips
+        date_trunc('month', fp.cycle_start_date) as payslip_month,
+        count(distinct case when fp.contract_type_main = 'gp' then fp.payslip_id end) as count_gp_payslips,
+        count(distinct case when fp.contract_type_main = 'eor' then fp.payslip_id end) as count_eor_payslips,
+        count(distinct case when fp.contract_type_main = 'peo' then fp.payslip_id end) as count_peo_payslips
     from {{ ref('fact_payslips') }} as fp
     where
-        fp.status = 'published'
+        fp.payslip_status = 'published'
     group by all
 ),
 
