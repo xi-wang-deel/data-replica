@@ -6,6 +6,7 @@
     strategy = 'check',
     unique_key = 'date',
     check_cols = 'all',
+    enabled = false
   )
 }}
 
