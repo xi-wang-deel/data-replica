@@ -1,5 +1,11 @@
 ## int_fintech_child_invoices
 
+{% docs int_fintech_child_invoices__adjusted_shield_parent_invoice_id %}
+Child invoices with payment_method = 'internal' have 2 parent invoices: the 'normal' parent_invoice and the msa parent invoice (shield_parent_invoice_id)
+When aggregating shield invoices, we should almost always use the shield_parent_invoice_id.
+The adjusted_shield_parent_invoice_id will use the shield_parent_invoice_id for internal invoices and the parent_invoice_id for the rest. 
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__shield_child_invoice_id %}
 invoice_id of shield child invoice linked through shield_msa_invoice_id
 {% enddocs %}

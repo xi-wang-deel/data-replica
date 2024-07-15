@@ -106,14 +106,11 @@ paygroup_organization as (
 
 child_invoice_total_amount as (
     select
-        parent_invoice_id as invoice_id,
-        sum(amount) as sum_child_invoice_amount,
-        sum(amount_usd) as sum_child_invoice_amount_usd
+        adjusted_shield_parent_invoice_id as invoice_id,
+        sum(amount) + sum(deel_shield_fee_lc) as sum_child_invoice_amount,
+        sum(amount_usd) + sum(deel_shield_fee_usd) as sum_child_invoice_amount_usd
     from
-        {{ ref('base_invoices') }}
-    where
-        is_parent_invoice = false
-        and status in ('paid', 'refunded', 'cancelled', 'skipped', 'processing', 'processed')
+        {{ ref('int_fintech_child_invoices') }}
     group by 1
 ),
 
@@ -401,7 +398,7 @@ final as (
         r.shield_revenue_usd,
         r.fintech_revenue,
         r.fintech_revenue_usd,
-        sr.fintech_fx_shield_revenue_usd,
+        coalesce(sr.fintech_fx_shield_revenue_usd, 0) as fintech_fx_shield_revenue_usd,
         r.service_fees_revenue,
         r.service_fees_revenue_usd,
         round(
@@ -471,14 +468,14 @@ final as (
                 )
         end as fintech_cost_reconciliation,
         round(fintech_cost_reconciliation * tms_fx_rate, 2) as fintech_cost_reconciliation_usd,
+        abs(i.sum_child_invoice_amount_usd - i.amount_usd - coalesce(sr.fintech_fx_shield_revenue_usd, 0)) as parent_child_amount_diff,
         -- Booleans
         i.is_parent_invoice,
         t.has_invoice_more_than_1_reconciliation,
         t.has_outgoing_tms_transaction,
         iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,
         iff(t.currency_code = i.payment_currency, true, false) as is_currency_consistent,
-        iff(i.is_parent_invoice = true, coalesce(abs(i.sum_child_invoice_amount_usd - i.amount_usd) < 1, false), true)
-            as is_parent_child_amount_consistent,
+        parent_child_amount_diff < 1 or parent_child_amount_diff / i.sum_child_invoice_amount_usd <= 0.0005 as is_parent_child_amount_consistent,
         row_number() over (partition by i.invoice_id order by i.paid_at desc) = 1 as unique_invoice_filter, -- filter unique invoice_ids. Duplications may happen due process issues (less than 1% of invoices)
         -- Timestamps
         i.issued_at,
@@ -525,7 +522,7 @@ select
     case
         when is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 and coalesce(payment_from_client_balance, 0) = 0 then 'unpaid'
         when abs(fintech_cost_reconciliation_usd) <= 2 then 'fully paid'
-        when fintech_cost_reconciliation_usd > 10 then 'major underpaid'
+        when fintech_cost_reconciliation_usd > 50 then 'major underpaid'
         when fintech_cost_reconciliation_usd > 2 then 'underpaid'
         when fintech_cost_reconciliation_usd < -2 then 'overpaid'
     end as fintech_invoice_payment_status,

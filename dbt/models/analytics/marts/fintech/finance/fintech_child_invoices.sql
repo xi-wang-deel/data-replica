@@ -15,6 +15,7 @@ with final as (
         contractor_profile_id,
         organization_id,
         parent_invoice_id,
+        adjusted_shield_parent_invoice_id,
         contractor_tx_id,
         shield_child_invoice_id,
         shield_parent_invoice_id,

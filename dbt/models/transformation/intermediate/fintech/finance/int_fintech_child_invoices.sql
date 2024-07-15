@@ -35,6 +35,7 @@ with base_revenue as ( -- child invoice IC and EOR revenue
 
 shield_revenue as ( --shield revenue from the msa invoice
     select
+        contract_id,
         invoice_id,
         sum(iff(revenue_stream_id = 5, revenue_in_local_currency, 0)) as deel_shield_fee_lc,
         sum(iff(revenue_stream_id = 5, revenue_in_usd, 0)) as deel_shield_fee_usd
@@ -67,6 +68,7 @@ base_parent as ( -- select only paid parent invoices. This will be inner joined 
 base_shield as ( -- link the shield internal and msa child invoices in one line. In the final cte the msa invoice will be removed
     select
         i.invoice_id,
+        i.parent_invoice_id,
         fi.invoice_id as shield_child_invoice_id,
         fi.parent_invoice_id as shield_parent_invoice_id,
         fi.contract_id as shield_contract_id,
@@ -137,6 +139,7 @@ final as (
         i.contractor_profile_id,
         i.organization_id,
         i.parent_invoice_id,
+        coalesce(sd.shield_parent_invoice_id, i.parent_invoice_id) as adjusted_shield_parent_invoice_id, --adjusted parent invoice_id for shield invoices
         i.contractor_tx_id,
         sd.shield_child_invoice_id,
         sd.shield_parent_invoice_id,
@@ -161,8 +164,8 @@ final as (
         sd.shield_amount,
         sd.shield_amount_usd,
 
-        sf.deel_shield_fee_lc / count(*) over (partition by sd.shield_child_invoice_id) as deel_shield_fee_lc,
-        sf.deel_shield_fee_usd / count(*) over (partition by sd.shield_child_invoice_id) as deel_shield_fee_usd,
+        coalesce(sf.deel_shield_fee_lc / count(*) over (partition by sd.shield_child_invoice_id, i.contract_id), 0) as deel_shield_fee_lc,
+        coalesce(sf.deel_shield_fee_usd / count(*) over (partition by sd.shield_child_invoice_id, i.contract_id), 0) as deel_shield_fee_usd,
         r.contractor_saas_fees_revenue_lc,
         r.contractor_service_fees_revenue_lc,
         r.total_contractor_fees_revenue_lc,
@@ -206,7 +209,9 @@ final as (
         left join base_tms as tms
             on i.parent_invoice_id = tms.invoice_id
         left join shield_revenue as sf
-            on sd.shield_child_invoice_id = sf.invoice_id
+            on
+                sd.shield_child_invoice_id = sf.invoice_id
+                and i.contract_id = sf.contract_id
 
     where
         sd_remove.shield_child_invoice_id is null

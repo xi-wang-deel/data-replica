@@ -18,6 +18,10 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__adjustment") }}
 
+      - name: adjusted_shield_parent_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices__adjusted_shield_parent_invoice_id") }}
+
       - name: contract_id
         description: |
           {{ doc("stg_deel_public__invoice__contract_id") }}
