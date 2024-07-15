@@ -38,6 +38,15 @@ view: +fact_organization_product_usage_daily {
     allowed_value: {label: "Feature: Client payment billing credits" value: "client_payment_billing_credits"}
     allowed_value: {label: "Feature: Client payment prefunding" value: "client_payment_prefunding"}
     allowed_value: {label: "Feature: Client payment NetX fee" value: "client_payment_netx_fee"}
+    allowed_value: {label: "Integrations: Accounting" value: "integrations_accounting"}
+    allowed_value: {label: "Integrations: ATS" value: "integrations_ats"}
+    allowed_value: {label: "Integrations: Calendar" value: "integrations_calendar"}
+    allowed_value: {label: "Integrations: Company Comms" value: "integrations_company_communications"}
+    allowed_value: {label: "Integrations: Equity" value: "integrations_equity"}
+    allowed_value: {label: "Integrations: Expense Management" value: "integrations_expense_management"}
+    allowed_value: {label: "Integrations: HRIS" value: "integrations_hris"}
+    allowed_value: {label: "Integrations: Internal" value: "integrations_internal"}
+    allowed_value: {label: "Integrations: SSO" value: "integrations_sso"}
     allowed_value: {label: "All features" value: "all"}
     description: "Use this parameter to select a product item to track."
   }
@@ -118,6 +127,15 @@ view: +fact_organization_product_usage_daily {
           when ${output_metric_name} = 'pct_orgs_w_paid_netx_fee' then '% orgs with paid NetX fee'
           when ${output_metric_name} = 'pct_contracts_active_w_autopay_enabled' then '% active contracts with autopay enabled'
           when ${output_metric_name} = 'deel_ai_conversations_last_90_days' then '# Deel AI conversations - last 90 days'
+          when ${output_metric_name} = 'pct_orgs_using_integrations_accounting' then '% orgs using Accounting Integrations'
+          when ${output_metric_name} = 'pct_orgs_using_integrations_ats' then '% orgs using ATS Integrations'
+          when ${output_metric_name} = 'pct_orgs_using_integrations_calendar' then '% orgs using Calendar Integrations'
+          when ${output_metric_name} = 'pct_orgs_using_integrations_company_communications' then '% orgs using Company Comms Integrations'
+          when ${output_metric_name} = 'pct_orgs_using_integrations_equity' then '% orgs using Equity Integrations'
+          when ${output_metric_name} = 'pct_orgs_using_integrations_expense_management' then '% orgs using Expense Management Integrations'
+          when ${output_metric_name} = 'pct_orgs_using_integrations_hris' then '% orgs using HRIS Integrations'
+          when ${output_metric_name} = 'pct_orgs_using_integrations_internal' then '% orgs using Internal (Deel-owned) Integrations'
+          when ${output_metric_name} = 'pct_orgs_using_integrations_sso' then '% orgs using SSO Integrations'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
