@@ -36,7 +36,17 @@ with all_tables as (
         and parent_directory is not null
 ),
 
-stg_snowflake_public__columns as (
+dbt_artifacts_models as (
+    select
+        lower(database) || '.' || lower(schema) || '.' || model as table_reference,
+        array_size(depends_on_nodes) as num_model_dependencies,
+        depends_on_nodes as model_dependencies
+    from {{ ref('int_dbt_model_executions') }}
+    where query_started_at >= current_date - interval '30 days'
+    qualify row_number() over (partition by table_reference order by query_started_at desc) = 1
+),
+
+snowflake_public_columns as (
     select
         table_reference,
         table_catalog,
@@ -48,7 +58,7 @@ stg_snowflake_public__columns as (
     group by 1, 2, 3, 4
 ),
 
-int_model_test_summary as (
+model_test_summary as (
     select
         resource_name as model,
         is_primary_key_tested,
@@ -67,6 +77,8 @@ final as (
         at.model,
         at.model_type,
         at.materialization_type,
+        dam.model_dependencies,
+        dam.num_model_dependencies,
         coalesce(scd.num_columns_defined, 0) as num_columns_defined,
         coalesce(scd.num_columns_described, 0) as num_columns_described,
         num_columns_defined - num_columns_described as num_columns_undescribed,
@@ -75,10 +87,12 @@ final as (
         at.is_enabled
     from
         all_tables as at
-        left join int_model_test_summary as ts
+        left join model_test_summary as ts
             on at.model = ts.model
-        left join stg_snowflake_public__columns as scd
+        left join snowflake_public_columns as scd
             on at.table_reference = scd.table_reference
+        left join dbt_artifacts_models as dam
+            on at.table_reference = dam.table_reference
 )
 
 select *
