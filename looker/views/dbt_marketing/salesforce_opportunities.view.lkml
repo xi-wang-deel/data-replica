@@ -539,6 +539,7 @@ view: salesforce_opportunities {
   dimension: product_code_list {
     group_label: "Opportunity Products"
     description: "List of products that are related to opportunity"
+    case_sensitive: no
     type: string
     sql: ${TABLE}."PRODUCT_CODE_LIST" ;;
   }
