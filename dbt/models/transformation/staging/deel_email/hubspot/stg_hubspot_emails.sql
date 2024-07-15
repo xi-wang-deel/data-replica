@@ -1,4 +1,5 @@
 --stg_hubspot_emails.sql
+
 {{ config(
     materialized = "table",
     schema = "dbt_emails",

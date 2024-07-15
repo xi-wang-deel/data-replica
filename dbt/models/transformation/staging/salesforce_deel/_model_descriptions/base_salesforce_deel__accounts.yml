@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: base_salesforce_deel__accounts
+    columns:
+      - name: account_id
+        tests:
+          - unique
+          - not_null

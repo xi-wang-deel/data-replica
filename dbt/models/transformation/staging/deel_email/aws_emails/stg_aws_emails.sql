@@ -1,4 +1,4 @@
--- stg_aws_emails.sql
+-- stg_aws_emails
 
 {{ config(
     materialized = 'table',

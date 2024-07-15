@@ -11,6 +11,10 @@ models:
       account, and what role they have for that opportunity specifically
 
     columns:
+      - name: unique_key
+        tests:
+          - not_null
+          - unique
       - name: opportunity_id
         tests:
           - not_null

@@ -1,4 +1,4 @@
--- stg_api_zendesk_support_deel__ticket_audit.sql
+-- stg_api_zendesk_support_deel__ticket_audit
 
 {{ config(
     materialized = 'view',

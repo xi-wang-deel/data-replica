@@ -1,4 +1,4 @@
--- stg_salesforce_deel__users.sql
+-- stg_salesforce_deel__users
 
 {{ config(
     materialized = 'view',

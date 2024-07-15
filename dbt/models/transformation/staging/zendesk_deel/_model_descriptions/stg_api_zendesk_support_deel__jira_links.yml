@@ -15,6 +15,7 @@ models:
           {{ doc("stg_zendesk_support_deel_jira_links__link_id") }}
         tests:
           - not_null
+          - unique
 
       - name: created_at
         description: |

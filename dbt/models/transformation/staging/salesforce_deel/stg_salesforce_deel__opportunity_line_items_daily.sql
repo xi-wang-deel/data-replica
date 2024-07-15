@@ -1,4 +1,4 @@
--- stg_salesforce_deel__opportunity_line_items_daily
+-- stg_salesforce_deel__opportunity_line_items_daily.sql
 
 {{ config(
     materialized = 'incremental',

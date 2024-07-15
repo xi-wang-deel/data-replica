@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_release
+    columns:
+      - name: release_id
+        tests:
+          - unique
+          - not_null

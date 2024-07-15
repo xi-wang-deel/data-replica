@@ -1,3 +1,5 @@
+-- stg_hubspot_email_event_stats.sql
+
 {{ config(
     materialized = "table",
     schema = "dbt_emails",

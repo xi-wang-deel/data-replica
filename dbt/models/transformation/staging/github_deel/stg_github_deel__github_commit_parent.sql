@@ -1,4 +1,4 @@
--- stg_github_deel__github_commit_parent.sql
+-- stg_github_deel__github_commit_parent
 
 {{
   config(
@@ -11,7 +11,8 @@
 with final as (
     select
         commit_sha,
-        parent_sha
+        parent_sha,
+        {{ dbt_utils.generate_surrogate_key(['commit_sha', 'parent_sha']) }} as unique_key
     from {{ source('github','commit_parent') }}
 )
 

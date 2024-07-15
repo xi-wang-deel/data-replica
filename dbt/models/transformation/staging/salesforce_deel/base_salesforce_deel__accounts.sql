@@ -1,4 +1,4 @@
--- base_salesforce_deel__accounts.sql
+-- base_salesforce_deel__accounts
 
 {{ config(
     materialized = 'view',

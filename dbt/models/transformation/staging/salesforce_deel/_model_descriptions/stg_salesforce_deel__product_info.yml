@@ -13,6 +13,7 @@ models:
       - name: product_name_id
         tests:
           - not_null
+          - unique
         description: |
           {{ doc("stg_salesforce_deel_product_info__product_name_id") }}
 

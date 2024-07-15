@@ -11,6 +11,11 @@ models:
       account, and what role they have for that account specifically
 
     columns:
+      - name: unique_key
+        tests:
+          - not_null
+          - unique
+
       - name: account_id
         tests:
           - not_null

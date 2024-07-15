@@ -17,6 +17,9 @@ models:
       - name: audit_id
         description: |
           {{ doc("api_zendesk_support_deel__ticket_audit__audit_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: ticket_id
         description: |

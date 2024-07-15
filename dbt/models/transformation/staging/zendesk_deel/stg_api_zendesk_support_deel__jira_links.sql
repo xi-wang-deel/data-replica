@@ -1,4 +1,4 @@
--- stg_api_zendesk_support_deel__jira_links.sql
+-- stg_api_zendesk_support_deel__jira_links
 
 {{ config(
     materialized = 'view',

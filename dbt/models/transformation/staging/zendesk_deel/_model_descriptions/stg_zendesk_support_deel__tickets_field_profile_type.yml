@@ -12,6 +12,11 @@ models:
       Returns a list of fields for the custom drop-down profile_type.
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: profile_type_id
         description: |
           {{ doc("stg_zendesk_support_deel__tickets_field_profile_type__profile_type_id") }}

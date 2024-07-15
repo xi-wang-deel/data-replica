@@ -14,11 +14,14 @@ models:
 
     columns:
       - name: id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_id") }}
         tests:
           - unique:
               where: "partition_date = current_date - 1"
-        description: |
-          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_id") }}
+          - not_null:
+              where: "partition_date = current_date - 1"
+
       - name: partition_date
         description: |
           {{ doc("stg_salesforce_deel__partition_date") }}

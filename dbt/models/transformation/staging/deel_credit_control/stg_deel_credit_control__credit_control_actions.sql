@@ -1,4 +1,4 @@
--- stg_deel_credit_control__credit_control_actions.sql
+-- stg_deel_credit_control__credit_control_actions
 
 {{
   config(

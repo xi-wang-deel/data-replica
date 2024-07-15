@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_deel_deel_credit_control__credit_control_actions
+  - name: stg_deel_credit_control__credit_control_actions
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech
 

@@ -1,4 +1,4 @@
--- stg_github_deel__github_user.sql
+-- stg_github_deel__github_user
 
 {{
   config(

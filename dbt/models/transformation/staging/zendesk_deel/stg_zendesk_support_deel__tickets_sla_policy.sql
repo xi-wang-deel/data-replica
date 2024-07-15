@@ -10,6 +10,7 @@ with final as (
     select
 
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['ticket_id', 'sla_policy_id', 'policy_applied_at']) }} as unique_key,
         ticket_id,
         sla_policy_id,
 

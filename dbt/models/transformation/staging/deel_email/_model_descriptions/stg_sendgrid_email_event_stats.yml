@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: stg_sendgrid_email_event_stats
+    columns:
+      - name: sg_message_id
+        tests:
+          - unique
+          - not_null

@@ -1,4 +1,4 @@
--- stg_zendesk_support_deel__tickets_field_profile_type.sql
+-- stg_zendesk_support_deel__tickets_field_profile_type
 
 {{ config(
     materialized = 'view',
@@ -10,6 +10,7 @@ with final as (
     select
 
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['t.field_id', 't.ticket_id', 't.index']) }} as unique_key,
         t.field_id as profile_type_id,
         t.ticket_id,
 

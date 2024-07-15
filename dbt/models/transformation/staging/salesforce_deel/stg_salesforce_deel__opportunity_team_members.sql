@@ -10,6 +10,8 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['user_id', 'opportunity_id']) }}
+            as unique_key,
         opportunity_id,
         user_id as opportunity_team_member_id,
         team_member_role,

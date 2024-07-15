@@ -13,6 +13,9 @@ models:
       - name: user_id
         description: |
           {{ doc("stg_salesforce_deel_users__user_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: manager_id
         description: |
@@ -113,5 +116,3 @@ models:
       - name: segment_detailed
         description: |
           {{ doc("stg_salesforce_deel_users__segment_detailed") }}         
-          
-

@@ -1,3 +1,5 @@
+-- stg_outreach_email_event_stats.yml
+
 {{ config(
     materialized = "table",
     schema = "dbt_emails",

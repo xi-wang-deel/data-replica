@@ -1,4 +1,4 @@
--- stg_salesforce_deel__product_info.sql
+-- stg_salesforce_deel__product_info
 
 {{ config(
     materialized = 'view',

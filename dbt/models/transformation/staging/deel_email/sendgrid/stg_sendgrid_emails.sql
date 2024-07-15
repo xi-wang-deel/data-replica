@@ -1,3 +1,5 @@
+-- stg_sendgrid_emails.sql
+
 {{ config(
     materialized = "table",
     schema = "dbt_emails",

@@ -1,4 +1,4 @@
--- stg_aws_email_events.sql
+-- stg_aws_email_events
 
 {{ config(
     materialized = 'table',

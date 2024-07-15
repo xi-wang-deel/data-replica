@@ -1,4 +1,4 @@
--- stg_github_deel__github_pull_request.sql
+-- stg_github_deel__github_pull_request
 
 {{
   config(
