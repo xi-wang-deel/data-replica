@@ -170,7 +170,7 @@ hris_terminations as ( -- CTE for Terminations
 custom_fields as ( -- CTE to get custom field data for 3 key fields
     select
         cf.hris_profile_id,
-        max(case when f.custom_field_id = 284964 then cf.value end) as region,
+        max(case when f.custom_field_id = 310034 then cf.value end) as region,
         max(case when f.custom_field_id = 284999 then cf.value end) as tshirt_size,
         max(case when f.custom_field_id = 256677 then cf.value end) as acquired_org,
         max(case when f.custom_field_id = 284967 then cf.value end) as ats_request_number,
