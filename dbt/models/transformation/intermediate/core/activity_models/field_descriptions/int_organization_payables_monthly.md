@@ -20,16 +20,8 @@ Total number of contracts with paid/issued invoices in a given month paid by the
 Returns TRUE for organizations that have at least one contract with an issued/payable invoice in a given month. 
 {% enddocs %}
 
-{% docs int_organization_payables_monthly__invoices_paid %}
-Total number of invoices paid for an organization in a given month
-{% enddocs %}
-
-{% docs int_organization_payables_monthly__invoice_paid_amount_usd %}
-Invoice $ amount paid for an organization in a given month
-{% enddocs %}
-
 {% docs int_organization_payables_monthly__is_organization_payable_monthly %}
-Returns TRUE for organizations that have at least one issued invoice in a given month. 
+Returns TRUE for organizations that have at least one issued invoice in a given month. Exclusively invoices with a status of processing / paid, excluding credit notes, refunds, and deposits.
 {% enddocs %}
 
 {% docs int_organization_payables_monthly__invoices_issued %}
@@ -38,8 +30,4 @@ Total number of invoices issued for an organization in a given month
 
 {% docs int_organization_payables_monthly__invoice_issued_amount_usd %}
 Invoice $ amount issued for an organization in a given month
-{% enddocs %}
-
-{% docs int_organization_payables_monthly__is_organization_paid_monthly %}
-Returns TRUE for organizations that have at least one paid invoice in a given month. 
 {% enddocs %}

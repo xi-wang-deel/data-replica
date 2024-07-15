@@ -262,15 +262,7 @@ view: fact_organization_monthly {
     group_label: "Organization Booleans"
     type: yesno
     sql: ${TABLE}.is_organization_payable_monthly ;;
-    description: "Returns TRUE for organizations that have at least one issued invoice in a given month."
-  }
-
-  dimension: is_organization_paid_monthly {
-    hidden: yes
-    type: yesno
-    sql: ${TABLE}.is_organization_paid_monthly ;;
-    group_label: "Organization Booleans"
-    description: "Returns TRUE for organizations that have at least one paid invoice in a given month."
+    description: "Returns TRUE for organizations that have at least one issued invoice in a given month. Exclusively invoices with a status of processing / paid, excluding credit notes, refunds, and deposits."
   }
 
   dimension: invoices_issued {
@@ -289,24 +281,6 @@ view: fact_organization_monthly {
     sql: ${TABLE}.invoice_issued_amount_usd ;;
     group_label: "Payment Dimensions"
     description: "Invoice [$] amount issued for an organization in a given month"
-  }
-
-  dimension: invoices_paid {
-    hidden: yes
-    label: "Invoices Paid"
-    group_label: "Payment Dimensions"
-    type: number
-    sql: ${TABLE}.invoices_paid ;;
-    description: "Total number of invoices paid for an organization in a given month"
-  }
-
-  dimension: invoice_paid_amount_usd {
-    hidden: yes
-    label: "Invoice Paid Amount USD"
-    group_label: "Payment Dimensions"
-    type: number
-    sql: ${TABLE}.invoice_paid_amount_usd ;;
-    description: "Invoice [$] amount paid for an organization in a given month"
   }
 
   dimension: gmv_amount_usd {

@@ -544,16 +544,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${payable_organizations_non_additive}
       else ${fact_region_segment_monthly.payable_organizations} end ;;
-    description: "Distinct count of organizations that had at least one issued invoice in a given month in the paid, pending, processing statuses. This excludes Deposits and Order Forms"
-  }
-
-  measure: paid_organizations {
-    group_label: "Organizations"
-    label: "# Paid Organizations"
-    type: number
-    sql: case when ${has_product} then ${paid_organizations_non_additive}
-      else ${fact_region_segment_monthly.paid_organizations} end ;;
-    description: "Distinct count of organizations that had at least one paid invoice in a given month. This excludes Deposits and Order Forms. "
+    description: "Distinct count of organizations that had at least one issued invoice in a given month in the paid and processing statuses. This excludes Deposits and Order Forms"
   }
 
   measure: new_organizations {

@@ -57,7 +57,6 @@ core_metrics_monthly as ( -- Creates monthly rollups for core metrics
         count(distinct case when is_organization_active_monthly = true then organization_id end) as active_organizations,
         count(distinct case when is_organization_generating_revenue_monthly = true then organization_id end) as rev_contributing_organizations,
         count(distinct case when is_organization_payable_monthly = true then organization_id end) as payable_organizations,
-        count(distinct case when is_organization_paid_monthly = true then organization_id end) as paid_organizations,
         count(distinct case when is_organization_new = true then organization_id end) as new_organizations
     from {{ ref('fact_organization_monthly') }}
     group by all
@@ -198,7 +197,6 @@ final as (
         cmm.active_organizations,
         cmm.rev_contributing_organizations,
         cmm.payable_organizations,
-        cmm.paid_organizations,
         cmm.new_organizations,
         gtm.saas_revenue_usd_12m,
         gtm.saas_revenue_usd_0m,

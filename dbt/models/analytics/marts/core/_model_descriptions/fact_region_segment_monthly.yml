@@ -65,10 +65,6 @@ models:
         description: |
           {{ doc("fact_region_segment_monthly__payable_organizations") }}   
 
-      - name: paid_organizations
-        description: |
-          {{ doc("fact_region_segment_monthly__paid_organizations") }} 
-
       - name: new_organizations
         description: |
           {{ doc("fact_region_segment_monthly__new_organizations") }}         

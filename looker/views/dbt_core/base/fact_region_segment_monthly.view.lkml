@@ -125,13 +125,6 @@ view: fact_region_segment_monthly {
     sql: ${TABLE}.payable_organizations ;;
   }
 
-  measure: paid_organizations {
-    hidden: yes
-    group_label: "Organizations"
-    type: sum
-    sql: ${TABLE}.paid_organizations ;;
-  }
-
   measure: new_organizations {
     hidden: yes
     group_label: "Organizations"

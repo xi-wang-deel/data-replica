@@ -166,7 +166,6 @@ final as ( -- join all aggregations together and use date spine to represent all
         opm.contracts_payable,
         opm.has_contracts_payable_monthly,
         opm.is_organization_payable_monthly,
-        opm.is_organization_paid_monthly,
 
         -- golden deel
         ogdm.golden_deel_points,
@@ -175,8 +174,6 @@ final as ( -- join all aggregations together and use date spine to represent all
         -- invoices
         opm.invoices_issued,
         round(opm.invoice_issued_amount_usd, 2) as invoice_issued_amount_usd,
-        opm.invoices_paid,
-        round(opm.invoice_paid_amount_usd, 2) as invoice_paid_amount_usd,
 
         -- gmv
         round(oacd.gmv_amount_usd, 2) as gmv_amount_usd,

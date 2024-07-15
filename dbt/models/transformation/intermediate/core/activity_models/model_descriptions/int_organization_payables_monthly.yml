@@ -45,18 +45,6 @@ models:
         description: |
           {{ doc("int_organization_payables_monthly__is_organization_payable_monthly") }}          
 
-      - name: invoices_paid
-        description: |
-          {{ doc("int_organization_payables_monthly__invoices_paid") }}
-
-      - name: invoice_paid_amount_usd
-        description: |
-          {{ doc("int_organization_payables_monthly__invoice_paid_amount_usd") }}
-
-      - name: is_organization_paid_monthly
-        description: |
-          {{ doc("int_organization_payables_monthly__is_organization_paid_monthly") }}
-
       - name: contracts_payable
         description: |
           {{ doc("int_organization_payables_monthly__contracts_payable") }}

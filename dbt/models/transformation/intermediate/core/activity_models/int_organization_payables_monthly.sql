@@ -73,7 +73,7 @@ issued_invoice_metrics as ( -- define KPIs for invoices issued
             on i.final_invoice_contract_type = bucm.contract_type
     where
         i.issued_at is not null
-        and i.status in ('paid', 'processing', 'pending')
+        and i.status in ('paid', 'processing')
     group by 1, 2, 3, 4, 5
 ),
 
@@ -154,12 +154,12 @@ final as ( -- combine invoice KPIs and date spine
         acods.organization_id,
         acods.business_unit,
         acods.primary_product_code,
-        iim.invoices_issued,
-        iim.invoice_issued_amount_usd,
-        iim.is_organization_payable_monthly,
         pim.invoices_paid,
         pim.invoice_paid_amount_usd,
         pim.is_organization_paid_monthly,
+        iim.invoices_issued,
+        iim.invoice_issued_amount_usd,
+        iim.is_organization_payable_monthly,
         cpm.contracts_payable,
         cpm.has_contracts_payable_monthly
 
