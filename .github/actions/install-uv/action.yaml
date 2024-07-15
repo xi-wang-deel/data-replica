@@ -1,0 +1,21 @@
+name: install uv
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-python@v4
+      with:
+        python-version: 3.10.8
+
+    - name: uv hack
+      # Hack uv to use system Python as default venv See: https://github.com/astral-sh/uv/issues/1386#issuecomment-1947801083
+      run: |
+        echo "VIRTUAL_ENV=${Python_ROOT_DIR}" >> "$GITHUB_ENV"
+      shell: bash
+
+    - name: Set up uv
+      id: install-uv
+      run: |
+        pip3 install uv==0.1.45
+      shell: bash

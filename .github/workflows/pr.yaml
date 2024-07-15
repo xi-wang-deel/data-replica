@@ -6,16 +6,23 @@ on:
 permissions:
   id-token: write
   contents: read
+env:
+    GITHUB_PULL_REQUEST: ${{ github.event.number }}
+    PRIVATE_KEY_PATH: ${{ github.workspace }}/dbt/rsa_key.p8
+    SNOWFLAKE_ANALYTICS_DB: ANALYTICS
+    SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
+    SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
+    SNOWFLAKE_PEOPLE_ANALYTICS_DB: PEOPLE_ANALYTICS
 jobs:
-  data:
+  get_changed_files:
     runs-on: [global-general]
-    env:
-      GITHUB_PULL_REQUEST: ${{ github.event.number }}
-      PRIVATE_KEY_PATH: ${{ github.workspace }}/dbt/rsa_key.p8
-      SNOWFLAKE_ANALYTICS_DB: ANALYTICS
-      SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
-      SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
-      SNOWFLAKE_PEOPLE_ANALYTICS_DB: PEOPLE_ANALYTICS
+    outputs:
+      run_py_checks: ${{ steps.set-branching-checkers.outputs.run_py_checks }}
+      run_sql_checks: ${{ steps.set-branching-checkers.outputs.run_sql_checks }}
+      changed_files: ${{ steps.changed-files.outputs.all_changed_files }}
+      changed_sql_files: ${{ steps.changed-sql-files.outputs.all_changed_files }}
+      changed_py_files: ${{ steps.changed-py-files.outputs.all_changed_files }}
+      changed_dbt_models: ${{ steps.changed-dbt-models.outputs.changed_dbt_models }}
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -24,36 +31,6 @@ jobs:
       - uses: actions/setup-python@v4
         with:
           python-version: 3.10.8
-
-      - name: Install aws-cli
-        id: install-aws-cli
-        uses: unfor19/install-aws-cli-action@v1
-        with:
-          version: 2
-
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v2
-        with:
-          role-to-assume: arn:aws:iam::221581667315:role/github-action-data
-          aws-region: eu-west-1
-          mask-aws-account-id: "false"
-
-      - name: get-secrets
-        uses: aws-actions/aws-secretsmanager-get-secrets@v1
-        with:
-          secret-ids: |
-            arn:aws:secretsmanager:eu-west-1:221581667315:secret:data/prod/doppler-tBfDpQ
-          parse-json-secrets: true
-
-      - name: uv hack
-        # Hack uv to use system Python as default venv See: https://github.com/astral-sh/uv/issues/1386#issuecomment-1947801083
-        run: |
-          echo "VIRTUAL_ENV=${Python_ROOT_DIR}" >> "$GITHUB_ENV"
-
-      - name: Set up uv
-        id: install-uv
-        run: |
-          pip3 install uv==0.1.45
 
       - name: Get changed files
         id: changed-files
@@ -65,6 +42,13 @@ jobs:
         with:
           files: |
             **.sql
+
+      - name: Get changed python files
+        id: changed-py-files
+        uses: tj-actions/changed-files@v40
+        with:
+          files: |
+            **.py
 
       - name: Get change dbt models
         id: changed-dbt-models
@@ -80,57 +64,42 @@ jobs:
             fi
           done
           echo "Found ${#changed_models[@]} dbt models."
-          echo CHANGED_MODELS=${changed_models[@]} >> $GITHUB_ENV
+          echo "changed_dbt_models=${changed_models[@]}" >> "$GITHUB_OUTPUT"
 
-      - name: Snowflake config
-        id: config-snowflake-key
+      - name: set branching checkers
+        id: set-branching-checkers
         env:
-          CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
+          CHANGED_SQL_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
+          CHANGED_PYTHON_FILES: ${{ steps.changed-py-files.outputs.all_changed_files }}
           EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
         run: |
-          if [ "${CHANGED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            echo "Found changed SQL files, configuring snowflake private key..."
-            touch "${{ env.PRIVATE_KEY_PATH }}"
-            chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
-            echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
+          if [ "${CHANGED_PYTHON_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "run_py_checks=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Found no SQL files changed/added. Exiting..."
+            echo "run_py_checks=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "${CHANGED_SQL_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "run_sql_checks=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_sql_checks=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: dbt config
-        id: dbt_config
-        env:
-          RAW_DB: RAW
-          DB_PREFIX: "PR${{ env.GITHUB_PULL_REQUEST }}"
-        uses: mikefarah/yq@master
+  dbt_tests:
+    runs-on: [global-general]
+    needs: get_changed_files
+    if: ${{ needs.get_changed_files.outputs.run_sql_checks == 'true' }}
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      CHANGED_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
         with:
-          cmd: |
-            yq eval '.snowflake.outputs.transformation.threads = 12' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER }}"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.PRIVATE_KEY_PATH }}"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.transformation.role = "cloner"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' -i dbt/profiles.yml
-            yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml            
-            yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
-
-      - name: dbt prep
-        env:
-          CHANGED_MODELS: ${{ env.CHANGED_MODELS }}
-        run: |
-          if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            echo "Found dbt models changed. Setting up dbt environment..."
-            uv pip install -r orchestration/dbt_test/requirements.txt
-            cd dbt
-            dbt clean
-            dbt deps
-          else
-            echo "Found no dbt models changed/added. Exiting..."
-          fi
+          python-version: 3.10.8
+      - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/dbt-sf-conn
 
       - name: run sql
         shell: bash
@@ -139,58 +108,12 @@ jobs:
           uv pip install -r orchestration/adhoc_sql/requirements.txt
           python3 orchestration/adhoc_sql/run_sql.py adhoc-tests
 
-      - name: get commit message
+      - name: dbt prep
         run: |
-          echo "commit_message=$(git log -1 --no-merges --pretty=format:%s)" >> $GITHUB_ENV
-
-      - name: python lint
-        if: ${{ !contains(env.commit_message, 'no-lint') }}
-        env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-        run: |
-          bash orchestration/python_lint/python_lint.sh
-
-      - name: sql lint
-        if: ${{ !contains(env.commit_message, 'no-lint') }}
-        env:
-          CHANGED_MODELS: ${{ env.CHANGED_MODELS }}
-        run: |
-          if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            echo "Starting SQL lint..."
+            uv pip install -r orchestration/dbt_test/requirements.txt
             cd dbt
-            sqlfluff lint ${CHANGED_MODELS[@]}
-          else
-            echo "No SQL files to lint. Exiting..."
-          fi
-
-      - name: validate slack alert config
-        env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-          ALERTS_CONFIG: "airflow/dags/notifications/slack_alerts_config.yaml"
-          GITHUB_WORKSPACE: ${{ github.workspace }}
-        run: |
-          if [[ $CHANGED_FILES[[@]] =~ $ALERTS_CONFIG ]]
-          then
-            uv pip install -r orchestration/alert_yaml_lint/requirements.txt
-            python3 orchestration/alert_yaml_lint/alert_yaml_lint.py
-          else
-            echo "No changes in slack_alerts_config.yaml. Exiting..."
-          fi
-
-      - name: validate dbt dynamic config
-        env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-          DBT_CONFIG: "airflow/dags/dbt_dags/dbt_dynamic_dags/config.yaml"
-          GITHUB_WORKSPACE: ${{ github.workspace }}
-        run: |
-          export PYTHONPATH=./orchestration
-          if [[ $CHANGED_FILES[[@]] =~ $ALERTS_CONFIG ]]
-          then
-            uv pip install -r orchestration/dbt_dynamic_lint/requirements.txt
-            python3 orchestration/dbt_dynamic_lint/config_lint.py
-          else
-            echo "No changes in dbt_dynamic_dags/config.yaml. Exiting..."
-          fi
+            dbt clean
+            dbt deps
 
       - name: dbt test
         env:
@@ -246,3 +169,85 @@ jobs:
           for target in ${TARGETS[@]}; do          
               dbt run-operation impact_analysis --args "{object_type: $target, pr_number: "${{ env.GITHUB_PULL_REQUEST }}"}"
           done
+
+  code_lint:
+    runs-on: [global-general]
+    needs: get_changed_files
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      CHANGED_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.10.8
+      - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/dbt-sf-conn
+
+      - name: sql lint
+        if: ${{ !contains(env.commit_message, 'no-lint') }}
+        run: |
+          if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "Starting SQL lint..."
+            uv pip install -r orchestration/dbt_test/requirements.txt
+            cd dbt
+            dbt deps
+            sqlfluff lint ${CHANGED_MODELS[@]}
+          else
+            echo "No SQL files to lint. Exiting..."
+          fi
+
+      - name: get commit message
+        run: |
+          echo "commit_message=$(git log -1 --no-merges --pretty=format:%s)" >> $GITHUB_ENV
+
+      - name: python lint
+        if: ${{ !contains(env.commit_message, 'no-lint') }}
+        run: |
+          bash orchestration/python_lint/python_lint.sh
+
+      - name: Cancel Workflow on Failure
+        if: failure()
+        uses: ./.github/actions/cancel-workflow
+
+  validate_configs:
+    runs-on: [global-general]
+    needs: get_changed_files
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      ALERTS_CONFIG: "airflow/dags/notifications/slack_alerts_config.yaml"
+      DBT_CONFIG: "airflow/dags/dbt_dags/dbt_dynamic_dags/config.yaml"
+      GITHUB_WORKSPACE: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.10.8
+      - uses: ./.github/actions/install-uv
+
+      - name: validate slack alert config
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $ALERTS_CONFIG ]]
+          then
+            uv pip install -r orchestration/alert_yaml_lint/requirements.txt
+            python3 orchestration/alert_yaml_lint/alert_yaml_lint.py
+          else
+            echo "No changes in slack_alerts_config.yaml. Exiting..."
+          fi
+
+      - name: validate dbt dynamic config
+        run: |
+          export PYTHONPATH=./orchestration
+          if [[ $CHANGED_FILES[[@]] =~ $DBT_CONFIG ]]
+          then
+            uv pip install -r orchestration/dbt_dynamic_lint/requirements.txt
+            python3 orchestration/dbt_dynamic_lint/config_lint.py
+          else
+            echo "No changes in dbt_dynamic_dags/config.yaml. Exiting..."
+          fi

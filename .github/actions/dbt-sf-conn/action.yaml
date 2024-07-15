@@ -1,0 +1,59 @@
+name: authenticate dbt to snowflake
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-python@v4
+      with:
+        python-version: 3.10.8
+
+    - name: Install aws-cli
+      id: install-aws-cli
+      uses: unfor19/install-aws-cli-action@v1
+      with:
+        version: 2
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v2
+      with:
+        role-to-assume: arn:aws:iam::221581667315:role/github-action-data
+        aws-region: eu-west-1
+        mask-aws-account-id: "false"
+
+    - name: get-secrets
+      uses: aws-actions/aws-secretsmanager-get-secrets@v1
+      with:
+        secret-ids: |
+          arn:aws:secretsmanager:eu-west-1:221581667315:secret:data/prod/doppler-tBfDpQ
+        parse-json-secrets: true
+
+    - name: Snowflake config
+      id: config-snowflake-key
+      run: |
+          touch "${{ env.PRIVATE_KEY_PATH }}"
+          chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
+          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
+          cat "${{ env.PRIVATE_KEY_PATH }}"
+      shell: bash
+
+    - name: dbt config
+      id: dbt_config
+      env:
+        RAW_DB: RAW
+        DB_PREFIX: "PR${{ env.GITHUB_PULL_REQUEST }}"
+      uses: mikefarah/yq@master
+      with:
+        cmd: |
+          yq eval '.snowflake.outputs.transformation.threads = 12' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER }}"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.PRIVATE_KEY_PATH }}"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.role = "cloner"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml            
+          yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
