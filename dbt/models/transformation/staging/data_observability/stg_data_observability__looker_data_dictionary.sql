@@ -6,6 +6,9 @@
     tags = ['hourly']
 ) }}
 
+{% set dev_prefix = "'-- if dev -- dev_'" %}
+{% set analytics_keyword = "' analytics.'" %}
+
 with final as (
     select
 
@@ -21,7 +24,17 @@ with final as (
         original_view,
         view as view_name,
         coalesce(view_label, initcap(replace(view_name, '_', ' '))) as view_label,
-        trim(replace(split_part(split_part(sql_table_name, ' analytics.', 1), '-- if dev -- dev_', 2), char(10))) as snowflake_source_table,
+        trim(
+            replace(
+                -- split the result at '-- if dev -- dev_' and take the part after it & splits the result to get the part before ' analytics.'
+                split_part(
+                    split_part(explore_sql_table_name, {{ analytics_keyword }}, 1),
+                    {{ dev_prefix }}, 2
+                ),
+                -- remove newline characters if any
+                char(10)
+            )
+        ) as snowflake_source_table,
         iff(category like '%dimension%', 'Dimension', 'Measure') as field_category,
         type as field_type,
         name as field_full_name,
