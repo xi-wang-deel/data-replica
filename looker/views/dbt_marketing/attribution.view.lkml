@@ -410,11 +410,11 @@ view: attribution {
       sql: ${opportunity_type} in ('New Business', 'PAYGO - New Business') and ${qualifying_source_category} in ('Inbound Marketing Direct', 'Inbound Marketing Influenced') ;;
     }
 
-    dimension: is_demandbase_abm_account {
+    dimension: is_demandbase_paid_abm_account {
       group_label: "Acccount Details"
-      description: "Boolean (Yes / No) to identify Salesforce Account IDs, which are being targeted by Demandbase."
+      description: "Boolean (Yes / No) to identify Salesforce Account IDs, which are being targeted by paid marketing using Demandbase."
       type: yesno
-      sql:  ${TABLE}."IS_DEMANDBASE_ABM_ACCOUNT";;
+      sql:  ${TABLE}."IS_DEMANDBASE_PAID_ABM_ACCOUNT";;
     }
 
 #salesforce_campaigns{
