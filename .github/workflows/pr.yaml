@@ -187,6 +187,10 @@ jobs:
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/dbt-sf-conn
 
+      - name: get commit message
+        run: |
+          echo "commit_message=$(git log -1 --no-merges --pretty=format:%s)" >> $GITHUB_ENV
+
       - name: sql lint
         if: ${{ !contains(env.commit_message, 'no-lint') }}
         run: |
@@ -199,10 +203,6 @@ jobs:
           else
             echo "No SQL files to lint. Exiting..."
           fi
-
-      - name: get commit message
-        run: |
-          echo "commit_message=$(git log -1 --no-merges --pretty=format:%s)" >> $GITHUB_ENV
 
       - name: python lint
         if: ${{ !contains(env.commit_message, 'no-lint') }}
