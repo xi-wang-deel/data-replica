@@ -12,7 +12,7 @@ view: fact_hris_data_quality_checks {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:06/26/24;;
-## Updated date:06/26/24;;
+## Updated date:07/15/24;;
 ## Description:'';;
 
 #}
@@ -43,9 +43,9 @@ view: fact_hris_data_quality_checks {
     description: "Surrogate key of hris_profile_id, contract_oid and data_check_name fields."
   }
 
-  dimension: hris_profile_id {
+  dimension: worker_id {
     type: string
-    sql: ${TABLE}.hris_profile_id ;;
+    sql: ${TABLE}.worker_id ;;
     description: "The profile id of a worker on Deel HRIS."
   }
 
