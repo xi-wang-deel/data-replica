@@ -403,7 +403,7 @@
   owner: Aaron Hockey
   type: query_output_to_message
   schedule_interval: '0 7 * * 1'
-  channel: U055JM3494J
+  channel: C060QRBS3PC
   message: ''
   query_path: alert_queries/fintech/fintech_team_meeting_assignment.sql
   dbt_command: "dbt seed --full-refresh -s fintech_team_meeting_schedule"
