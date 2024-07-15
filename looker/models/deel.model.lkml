@@ -1399,20 +1399,14 @@ explore: fact_invoices {
     sql_on: ${fact_transactions.transaction_id} = ${fact_invoices.transaction_id} ;;
   }
 
-  join: reconciliations {
-    from: fact_treasury_reconciliations
-    view_label: "Treasury Reconciliations"
+  join: fintech__margin_payin {
+    from: fintech__margin_payin
+    view_label: "Child Invoice - fintech pay-in"
     type: left_outer
     relationship: many_to_one
-    sql_on:  ${fact_transactions.invoice_id} = ${reconciliations.deel_platform_id}  ;;
-  }
-
-  join: transactions {
-    from: fact_treasury_transactions
-    view_label: "Treasury Transactions"
-    relationship: one_to_many
-    type: left_outer
-    sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
+    sql_on:  ${fact_invoices.parent_invoice_id} = ${fintech__margin_payin.invoice_id}
+              and ${fintech__margin_payin.unique_invoice_filter} = true ;;
+    fields: [provider]
   }
 
   join: saas_fees_details {

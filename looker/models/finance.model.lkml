@@ -13,6 +13,8 @@ include: "../views/dbt_finance/base/fintech__margin_payin.view.lkml"
 include: "../views/dbt_finance/base/fintech_payout_payslip.view.lkml"
 include: "../views/dbt_finance/base/intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/base/monthly_fintech_margin.view.lkml"
+include: "../views/dbt_finance/base/fintech_margin_all_payin.view.lkml"
+
 include: "../views/dbt_finance/refined/+contractor_withdrawals_fintech_margin.view.lkml"
 include: "../views/dbt_finance/refined/+contractor_balances_daily.view.lkml"
 include: "../views/dbt_finance/refined/+deposit_liabilities.view.lkml"
@@ -21,6 +23,7 @@ include: "../views/dbt_finance/refined/+fintech__margin_payin.view.lkml"
 include: "../views/dbt_finance/refined/+fintech_payout_payslip.view.lkml"
 include: "../views/dbt_finance/refined/+intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/refined/+monthly_fintech_margin.view.lkml"
+include: "../views/dbt_finance/refined/+fintech_margin_all_payin.view.lkml"
 
 # fact_invoices include
 include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
@@ -113,6 +116,24 @@ explore: fintech_payout_payslip {
 explore: intercompany_transactions {
   label: "Intercompany transactions"
   view_label: "Intercompany transactions"
+}
+
+explore: fintech_margin_all_payin {
+  label: "Fintech Margin All Payin"
+  view_label: "» Fintech Margin All Payin"
+  join: fact_invoices {
+    from: fact_invoices
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_invoices.invoice_id} = ${fintech_margin_all_payin.invoice_id} ;;
+  }
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+    fields: []
+  }
 }
 
 explore: monthly_fintech_margin {
