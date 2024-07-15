@@ -591,4 +591,11 @@ models:
       - name: netx_terms_created_at
         description: |
           {{ doc("base_organization__netx_terms_created_at") }}
-          
+      
+      - name: is_whitelabel_enabled
+        description: |
+          {{ doc("deel_public_organization__is_whitelabel_enabled") }}
+      
+      - name: whitelabel_enabled_at
+        description: |
+          {{ doc("deel_public_organization__whitelabel_enabled_at") }}

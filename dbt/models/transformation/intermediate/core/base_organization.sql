@@ -627,6 +627,7 @@ final as (
         org.is_hris_religious_beliefs_field_enabled,
         org.is_hris_veteran_status_field_enabled,
         org.is_hris_disability_status_field_enabled,
+        org.is_whitelabel_enabled,
 
         -- Booleans - Product Interest
         coalesce(point.organization_id is not null, false) as has_product_interest,
@@ -671,6 +672,7 @@ final as (
         org.max_eor_overdue_invoice_due_at,
         org.min_eor_overdue_invoice_due_at,
         org.insights_enabled_at,
+        org.whitelabel_enabled_at,
         ered.ea_redlining_enabled_date,
         mfcsd.msa_client_first_signature_timestamp,
         salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,

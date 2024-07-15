@@ -171,3 +171,12 @@ The credit score that deel admins assign for the given organization. Is visible 
 {% docs deel_public_organization__screening_status %}
 Indicates the screening result of the organization
 {% enddocs %}
+
+{% docs deel_public_organization__whitelabel_enabled_at %}
+Timestamp when the whitelabel feature was enabled.
+{% enddocs %}
+
+{% docs deel_public_organization__is_whitelabel_enabled %}
+Boolean whether the whitelabel feature is enabled.  
+Whitelabel is about offering aspects of the Deel platform whitelabelled, enabling staffing agencies, talent marketplaces, and enterprises to quickly offer global employment capabilities to their clients.
+{% enddocs %}

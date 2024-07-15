@@ -55,6 +55,7 @@ with final as (
         hris_demographic_religious_beliefs_enabled as is_hris_religious_beliefs_field_enabled,
         hris_demographic_veteran_status_enabled as is_hris_veteran_status_field_enabled,
         hris_demographic_disability_status_enabled as is_hris_disability_status_field_enabled,
+        coalesce(white_label_enabled_at is not null, false) as is_whitelabel_enabled,
         is_early_invoice_in_contract_currency,
         is_contractor_payout_blocked,
         is_deposit_refund_blocked,
@@ -67,6 +68,7 @@ with final as (
         min_eor_overdue_invoice_due_at,
         eor_early_invoice_enabled_at,
         is_insights_enabled_updated_at as insights_enabled_at,
+        white_label_enabled_at as whitelabel_enabled_at,
         createdat as created_at,
         updatedat as updated_at
     from {{ source('deel_public', 'organizations') }}

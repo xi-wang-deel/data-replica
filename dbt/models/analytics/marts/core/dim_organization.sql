@@ -423,6 +423,7 @@ final as (
         base_organization.is_deel_shield_enabled,
         base_organization.has_equity,
         base_organization.is_eor_early_invoice_enabled,
+        base_organization.is_whitelabel_enabled,
         eeo.is_enabled as is_org_equity_enabled, -- enabling is only necessary for eor employees
         ios.has_enabled_milestone_due_date_reminder,
 
@@ -500,6 +501,7 @@ final as (
         eeo.created_at as org_equity_enabled_at, -- enabling is only necessary for eor employees
         base_organization.insights_enabled_at, --null if insights were enabled before 2024 Feb 28
         base_organization.default_insights_enabled_at,
+        base_organization.whitelabel_enabled_at,
 
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,

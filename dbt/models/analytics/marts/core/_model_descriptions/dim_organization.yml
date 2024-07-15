@@ -845,3 +845,11 @@ models:
       - name: milestone_reminder_due_days
         description: |
           {{ doc("deel_public__ic_organization_settings__milestone_reminder_due_days") }}
+
+      - name: is_whitelabel_enabled
+        description: |
+          {{ doc("deel_public_organization__is_whitelabel_enabled") }}
+      
+      - name: whitelabel_enabled_at
+        description: |
+          {{ doc("deel_public_organization__whitelabel_enabled_at") }}

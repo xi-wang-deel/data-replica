@@ -103,6 +103,10 @@ models:
         description: |
           {{ doc("deel_public_organization__offboarding_fee_waived") }}
 
+      - name: is_whitelabel_enabled
+        description: |
+          {{ doc("deel_public_organization__is_whitelabel_enabled") }}
+
       - name: has_insights_enabled
         description: |
           {{ doc("deel_public_organization__has_insights_enabled") }}
@@ -162,6 +166,10 @@ models:
       - name: insights_enabled_at
         description: |
           {{ doc("deel_public_organization__insights_enabled_at") }}
+
+      - name: whitelabel_enabled_at
+        description: |
+          {{ doc("deel_public_organization__whitelabel_enabled_at") }}
 
       - name: created_at
         description: |
