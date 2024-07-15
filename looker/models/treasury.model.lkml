@@ -60,7 +60,7 @@ explore: financial_account {
     relationship: many_to_one
     sql_on: lower(${reconciliations.deel_platform_type}) = 'payslip'
       and ${reconciliations.deel_platform_id} = ${fact_payslips.payslip_id};;
-    fields: [payslip_id, status]
+    fields: [fact_payslips.payslip_id, fact_payslips.payslip_status]
   }
   join: fact_contracts {
     type: left_outer

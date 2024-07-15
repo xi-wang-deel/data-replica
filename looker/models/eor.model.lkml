@@ -366,7 +366,6 @@ explore: eor_contracts {
     , -invoices.external_transaction_id
     , -parent_invoices.external_transaction_id
     , -employee_tax_documents.hris_contract_id
-    , -payslips.hris_contract_id
     , -contract.hris_profile_id
     , -employee_contract.hris_profile_id
     , -contract.job_title_id
@@ -402,7 +401,6 @@ explore: eor_contracts {
     , -payroll_hourly_report.payroll_id
     , -payrolls.payroll_id
     , -employee_tax_documents.peo_contract_id
-    , -payslips.peo_contract_id
     , -contract_invoice.reactivated_invoice_id
     , -eor_off_cycle_invoices.reactivated_invoice_id
     , -invoices.reactivated_invoice_id
@@ -773,7 +771,7 @@ explore: eor_payslip_approvals {
     fields: [gp_contracts.country, gp_contracts.contract_id]
     type: left_outer
     relationship: many_to_one
-    sql_on: ${payslips.global_payroll_contract_id} = ${gp_contracts.contract_id} ;;
+    sql_on: ${payslips.contract_id} = ${gp_contracts.contract_id} ;;
   }
   join: gp_legal_entity {
     from: dim_legal_entity

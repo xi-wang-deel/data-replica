@@ -691,7 +691,7 @@ explore: fact_gp_employments_activity {
     view_label: "Payslips of Active Contracts"
     from: fact_payslips
     type: left_outer
-    sql_on: ${fact_gp_employments_activity.gp_contract_id} = ${payslips.global_payroll_contract_id} ;;
+    sql_on: ${fact_gp_employments_activity.contract_oid} = ${payslips.contract_oid} ;;
     relationship: many_to_many
   }
 

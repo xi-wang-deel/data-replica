@@ -15,7 +15,7 @@ view: fact_payslips {
     sql: ${TABLE}."PAYSLIP_ID" ;;
   }
 
-  dimension_group: created {
+  dimension_group: payslip_created {
     type: time
     timeframes: [
       raw,
@@ -27,7 +27,8 @@ view: fact_payslips {
       year
     ]
     datatype: datetime
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}.payslip_created_at ;;
+    description: "Payslip created date. It is usually the same value as the uploaded_at field"
   }
 
   dimension_group: cycle_end {
@@ -42,7 +43,8 @@ view: fact_payslips {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."CYCLE_END" ;;
+    sql: ${TABLE}."CYCLE_END_DATE" ;;
+    description: "Cycle end date. It represents the payroll cycle last day of work to consider for liabilities calculations (salary, wages and other liabilities)"
   }
 
   dimension_group: cycle_start {
@@ -57,38 +59,26 @@ view: fact_payslips {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."CYCLE_START" ;;
-  }
-
-  dimension_group: deleted {
-    type: time
-    datatype: datetime
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CYCLE_START_DATE" ;;
+    description: "Cycle start date. It represents the payroll cycle first day of work to consider for liabilities calculations (salary, wages and other liabilities)"
   }
 
   dimension: contract_oid {
     type: string
-    description: "Contract OID"
+    description: "Hashed ID for the contract, used on Deel Platform"
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
   dimension: employee_profile_id {
     type: string
     sql: ${TABLE}."EMPLOYEE_PROFILE_ID" ;;
+    description: "Link to profile table for the profile of the employee"
   }
 
   dimension: eor_contract_id {
     type: string
     sql: ${TABLE}."EOR_CONTRACT_ID" ;;
+    description: "Reference to eor contract table"
   }
 
   dimension: payroll_event_external_id {
@@ -101,19 +91,16 @@ view: fact_payslips {
     required_access_grants: [can_access_pii_data]
     type: string
     sql: ${TABLE}."FILENAME" ;;
-  }
-
-  dimension: is_most_recent {
-    type: yesno
-    sql: ${TABLE}."IS_MOST_RECENT" ;;
+    description: "Name of payslip file in admin"
   }
 
   dimension: payroll_package_id {
     type: string
     sql: ${TABLE}."PAYROLL_PACKAGE_ID" ;;
+    description: "Reference to payroll package table"
   }
 
-  dimension_group: rejected {
+  dimension_group: payslip_rejected {
     type: time
     datatype: datetime
     timeframes: [
@@ -125,25 +112,29 @@ view: fact_payslips {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."REJECTED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}.payslip_rejected_at ;;
+    description: "Payslip rejection date"
   }
 
   dimension: rejected_by_user_id {
     type: string
     sql: ${TABLE}."REJECTED_BY_USER_ID" ;;
+    description: "ID of the user who rejected payslips"
   }
 
   dimension: rejected_reason {
     type: string
     sql: ${TABLE}."REJECTED_REASON" ;;
+    description: "The reason for rejecting payslip"
   }
 
-  dimension: status {
+  dimension: payslip_status {
     type: string
-    sql: ${TABLE}."STATUS" ;;
+    sql: ${TABLE}.payslip_status ;;
+    description: "Payslip status. It could be: skipped, pending_approval, approved, published, rejected"
   }
 
-  dimension_group: updated {
+  dimension_group: payslip_updated {
     type: time
     datatype: datetime
     timeframes: [
@@ -155,10 +146,11 @@ view: fact_payslips {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}.payslip_updated_at ;;
+    description: "Date on which the payslip record in the data source was last updated"
   }
 
-  dimension_group: uploaded {
+  dimension_group: payslip_uploaded {
     type: time
     datatype: datetime
     timeframes: [
@@ -170,53 +162,37 @@ view: fact_payslips {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."UPLOADED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}.payslip_uploaded_at ;;
+    description: "Payslip uploaded date. It is usually the same value as the created_at field"
   }
 
   dimension: uploader_user_id {
     type: string
     sql: ${TABLE}."UPLOADER_USER_ID" ;;
-  }
-
-  dimension: created_date_category {
-    type: string
-    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+    description: "ID of the user who uploaded payslips"
   }
 
   dimension: payslip_type {
     type: string
-    sql: ${TABLE}."PAYSLIP_TYPE" ;;
+    sql: ${TABLE}.contract_type_main ;;
+    description: "The contract type of payslip"
   }
 
-  dimension: payroll_event_external_type {
+  dimension: payroll_event_type {
     type: string
     description: "The payroll run type of payslip"
-    sql: ${TABLE}."PAYROLL_EVENT_EXTERNAL_TYPE" ;;
+    sql: ${TABLE}.payroll_event_type ;;
   }
 
-  dimension: published_by {
+  dimension: publisher_user_id {
     type: string
-    sql: ${TABLE}."PUBLISHED_BY" ;;
+    sql: ${TABLE}.publisher_user_id ;;
+    description: "ID of the user who published payslips"
   }
 
   dimension: global_payroll_details_id {
     type: string
     sql: ${TABLE}."GLOBAL_PAYROLL_DETAILS_ID" ;;
-  }
-
-  dimension: global_payroll_contract_id {
-    type: string
-    sql: ${TABLE}."GLOBAL_PAYROLL_CONTRACT_ID" ;;
-  }
-
-  dimension: peo_contract_id {
-    type: string
-    sql: ${TABLE}."PEO_CONTRACT_ID" ;;
-  }
-
-  dimension: hris_contract_id {
-    type: string
-    sql: ${TABLE}."HRIS_CONTRACT_ID" ;;
   }
 
   dimension: contract_id {
@@ -232,28 +208,19 @@ view: fact_payslips {
     sql: ${TABLE}."PAYSLIP_PUBLISHING_STATUS" ;;
   }
 
-  dimension_group: last_published_payslip_uploaded_date {
-    type: time
-    datatype: datetime
-    timeframes: [
-      date
-    ]
-    sql: CAST(${TABLE}."LAST_PUBLISHED_PAYSLIP_UPLOADED_DATE_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension_group: published {
+  dimension_group: payslip_published {
     type: time
     datatype: datetime
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."PUBLISHED_AT" AS TIMESTAMP_NTZ) ;;
-    description: "Payslips actual published date"
+    sql: ${TABLE}.payslip_published_at ;;
+    description: "Date of publication of payslip. When null comes directly from the database, the updated date is taken into account when the status is published"
   }
 
   dimension_group: expected_payslips_published {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."EXPECTED_PAYSLIPS_PUBLISHED_DATE" AS TIMESTAMP_NTZ) ;;
-    description: "Expected date to publish the payslip"
+    description: "Date in the calendar date uploaded. Expected date to publish the payslips to worker"
   }
 
   dimension_group: first_bot_approval {
@@ -261,7 +228,7 @@ view: fact_payslips {
     datatype: datetime
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."FIRST_BOT_APPROVAL_AT" AS TIMESTAMP_NTZ) ;;
-    description: "First date when the bot approved the payslip"
+    description: "Time stamp of first payslip approval made by a bot/automatically"
   }
 
    dimension_group: first_manual_approval {
@@ -269,15 +236,15 @@ view: fact_payslips {
     datatype: datetime
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."FIRST_MANUAL_APPROVAL_AT" AS TIMESTAMP_NTZ) ;;
-    description: "First date when the payslip was approved manually"
+    description: "Time stamp of first payslip approval made manually"
   }
 
-    dimension_group: second_bot_approval {
+    dimension_group: last_bot_approval {
     type: time
     datatype: datetime
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."SECOND_BOT_APPROVAL_AT" AS TIMESTAMP_NTZ) ;;
-    description: "Second date when the bot approved the payslip"
+    sql: ${TABLE}.last_bot_approval_at ;;
+    description: "Time stamp of last payslip approval made by a bot/automatically"
   }
 
    dimension_group: last_manual_approval {
@@ -285,12 +252,12 @@ view: fact_payslips {
     datatype: datetime
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."LAST_MANUAL_APPROVAL_AT" AS TIMESTAMP_NTZ) ;;
-    description: "Last date when the payslip was approved manually"
+    description: "Time stamp of last payslip approval made manually"
   }
 
   dimension: is_uploaded_5_days_before_cycle_end {
     type: yesno
-    sql: datediff(days, ${uploaded_time}, ${cycle_end_date}) >= 5 ;;
+    sql: datediff(days, ${payslip_uploaded_time}, ${cycle_end_date}) >= 5 ;;
   }
 
   dimension: is_api_integration {
@@ -299,48 +266,42 @@ view: fact_payslips {
     sql: ${TABLE}."IS_API_INTEGRATION" ;;
   }
 
-  dimension: is_missing_contract_id {
-    label: "Is Missing Contract ID"
-    type: yesno
-    description: "Identifies whether the payslip contract ID is missing in data source"
-    sql: ${TABLE}."IS_MISSING_CONTRACT_ID" ;;
-  }
-
-  dimension: is_deleted_contract_id {
-    label: "IS Deleted Contract ID"
-    type: yesno
-    description: "Identifies whether the payslip contract ID is a deleted contract in contracts tables. If yes it means the contract ID should you need to carefully evaluate whether the contract should be considered in the payslip metrics"
-    sql: ${TABLE}."IS_DELETED_CONTRACT_ID" ;;
-  }
-
-  dimension: count_approver {
+  dimension: count_payslip_approver {
     type: number
     description: "Count of distinct approvers. It can be used to identify if the payslip was approved one or two times"
-    sql: ${TABLE}."COUNT_APPROVER"  ;;
+    sql: ${TABLE}.count_payslip_approver  ;;
   }
 
-  dimension: publisher_email {
+  dimension: publisher_user_email {
     label: "Publisher Email"
     group_label: "Payslip Emails"
     type: string
-    description: "Email of the payslip publisher identified in the field published by"
-    sql: ${TABLE}."PUBLISHER_EMAIL" ;;
+    description: "E-mail of the person who published the payslip in admin"
+    sql: ${TABLE}.publisher_user_email ;;
   }
 
   dimension: uploader_user_email {
     label: "Uploader Email"
     group_label: "Payslip Emails"
     type: string
-    description: "Email of the payslip uploader identified in the field uploader_user_id"
+    description: "E-mail of the person who uploaded the payslip"
     sql: ${TABLE}."UPLOADER_USER_EMAIL" ;;
   }
 
-  dimension: rejector_email {
+  dimension: rejector_user_email {
     label: "Rejector Email"
     group_label: "Payslip Emails"
     type: string
     description: "Email of the payslip rejector for cases of rejected payslips"
-    sql: ${TABLE}."REJECTOR_EMAIL" ;;
+    sql: ${TABLE}.rejector_user_email ;;
+  }
+
+  dimension: list_approver_user_email {
+    label: "Payslip Approver email"
+    group_label: "Payslip Emails"
+    type: string
+    description: "List of emails from users who have approved the payslip"
+    sql: ${TABLE}.list_approver_user_email ;;
   }
 
 
@@ -351,7 +312,7 @@ view: fact_payslips {
   measure: count {
     label: "Count of Payslips"
     type: count
-    drill_fields: [contract.admin_payslip_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
+    drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status]
   }
 
 }
