@@ -7,7 +7,8 @@
     schema = "eor",
     tags = ['hourly', 'eor'],
     strategy = 'check',
-    check_cols = 'all'
+    check_cols = 'all',
+    enabled = False
 ) }}
 
 with final as (

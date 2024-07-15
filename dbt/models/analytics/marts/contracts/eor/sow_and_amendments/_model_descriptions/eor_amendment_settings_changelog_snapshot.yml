@@ -1,16 +1,25 @@
 version: 2
 
 models:
-  - name: eor_amendment_settings_snapshot
+  - name: eor_amendment_settings_changelog_snapshot
     description: |
       Data Owner: Mikael Alafriz, EOR Data Team
       Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR
 
-      Snapshot table showing data on EOR amendment settings per item
+      Snapshot table serving as a changelog of EOR amendment settings per item. 
+      The unique key of this snapshot is a combination of setting country and item.
 
     columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("eor_amendment_settings_changelog_snapshot__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
       - name: amendment_settings_item_id
         description: |
           {{ doc("deel_eor_experience__amendment_settings_items__amendment_settings_item_id") }}
