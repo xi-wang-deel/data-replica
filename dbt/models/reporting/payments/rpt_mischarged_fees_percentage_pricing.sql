@@ -17,6 +17,7 @@ with teams_with_percentange_pricing as (
             when pa.organization_id is not null then 'org level'
             else 'team level'
         end as org_or_team_level,
+        pricing_ic_contract.fee_calculation_method,
         pa.created_at,
         pa.updated_at,
         pa.trial_expires_at,
@@ -105,7 +106,11 @@ base as (
         comp.compensation_previous_month,
         case
             when t.fee_type = 'FLAT' then (t.salary_fee / 100) * comp.compensation_previous_month
-            else ((t.salary_fee / 100) * comp.compensation_previous_month) + (was_payable_previous_month::number * t.pricing_plan_fee)
+            when t.fee_calculation_method = 'ACTIVE_CONTRACT' then ((t.salary_fee / 100) * comp.compensation_previous_month) + t.pricing_plan_fee
+            when
+                t.fee_calculation_method = 'PAYABLE_CONTRACT' or t.fee_calculation_method is null
+                then
+                    ((t.salary_fee / 100) * coalesce(comp.compensation_previous_month, 0)) + (was_payable_previous_month::number * t.pricing_plan_fee)
         end as expected_revenue_previous_month
     from teams_with_percentange_pricing as t
         inner join {{ ref('int_contracts') }} as c
@@ -122,8 +127,9 @@ base as (
             on c.client_legal_entity_id = r.legal_entity_id
         left join compensation_previous_month as comp
             on c.contract_id = comp.contract_id
-    where c.contract_type_main = 'ic'
-    and r.legal_entity_id != '56965' -- Deel Inc
+    where
+        c.contract_type_main = 'ic'
+        and r.legal_entity_id != '56965' -- Deel Inc
 
 ),
 
