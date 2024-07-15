@@ -111,10 +111,10 @@ select
     orgf.industry,
     coalesce(rinc.is_recently_incrorporated, false) as is_recently_incrorporated,
     coalesce(ubo.max_ubo_citizenship_country_level, 0) as max_ubo_citizenship_country_level,
-    prod.gp_active, -- LOW
-    prod.eor_active, -- LOW
-    prod.peo_active, -- LOW
-    prod.ic_active * 3 as ic_active, -- MED
+    coalesce(prod.gp_active, 0) as gp_active, -- LOW
+    coalesce(prod.eor_active, 0) as eor_active, -- LOW
+    coalesce(prod.peo_active, 0) as peo_active, -- LOW
+    coalesce(prod.ic_active * 3, 0) as ic_active, -- MED
     coalesce(ame.had_adverse_media_last_month, false) as had_adverse_media_last_month,
     coalesce(opi.number_of_monitor_flags, 0) as number_of_monitor_flags,
     coalesce(opi.number_of_fraud_in_notes, 0) as number_of_fraud_in_notes,

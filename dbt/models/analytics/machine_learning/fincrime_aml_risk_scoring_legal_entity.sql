@@ -62,10 +62,10 @@ with signals as (
         organization_id,
         legal_entity_id,
         -- weight * score
-        {{ weight_legal_entity_registration_country_risk }} * (2 * legal_entity_registration_country_risk - 1) as score_legal_entity_registration_country_risk, -- transform 1,2,3 to 1,3,5
-        {{ weight_legal_entity_operation_country_risk }} * (2 * legal_entity_operation_country_risk - 1) as score_legal_entity_operation_country_risk, -- transform 1,2,3 to 1,3,5
+        {{ weight_legal_entity_registration_country_risk }} * (case when legal_entity_registration_country_risk = 0 then 0 else 2 * legal_entity_registration_country_risk - 1 end) as score_legal_entity_registration_country_risk, -- transform 0,1,2,3 to 0,1,3,5
+        {{ weight_legal_entity_operation_country_risk }} * (case when legal_entity_operation_country_risk = 0 then 0 else 2 * legal_entity_operation_country_risk - 1 end) as score_legal_entity_operation_country_risk, -- transform 0,1,2,3 to 0,1,3,5
         {{ weight_recently_incrorporated }} * (case when is_recently_incrorporated = true then 5 else 1 end) as score_recently_incrorporated,
-        {{ weight_ubo_citizenship_country }} * (2 * max_ubo_citizenship_country_level - 1) as score_ubo_citizenship_country,
+        {{ weight_ubo_citizenship_country }} * (case when max_ubo_citizenship_country_level = 0 then 0 else 2 * max_ubo_citizenship_country_level - 1 end) as score_ubo_citizenship_country, -- transform 0,1,2,3 to 0,1,3,5
         {{ weight_active_products }} * greatest(gp_active, ic_active, eor_active, peo_active) as score_active_products,
         {{ weight_adverse_media }} * (case when had_adverse_media_last_month = true then 5 else 1 end) as score_adverse_media,
         {{ weight_active_monitoring }} * (case when number_of_monitor_flags > 0 then 5 else 1 end) as score_active_monitoring,
