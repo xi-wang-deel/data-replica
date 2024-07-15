@@ -3,14 +3,15 @@ import json
 import datetime
 import gzip as gz
 import shutil
-
+import logging
 from airflow.models import Variable
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
-from deel_custom_packages.utils.airflow_utils import log
 from dotenv import load_dotenv
 
 load_dotenv()
+
+log = logging.getLogger("airflow.task")
 
 
 def aws_secret(secret_id: str) -> str:
@@ -40,6 +41,7 @@ class Secrets:
     """
     Operations on AWS secrets
     """
+
     secret_name = "data/prod/doppler"
 
     @classmethod
@@ -81,7 +83,9 @@ class Secrets:
         secret_response = client.get_secret_value(SecretId=Secrets._get_secret_name())
 
         if "SecretString" not in secret_response:
-            raise Exception(f"Oops.. SecretString not found!\nResponse: {secret_response}")
+            raise Exception(
+                f"Oops.. SecretString not found!\nResponse: {secret_response}"
+            )
 
         secrets = json.loads(secret_response["SecretString"])
         return secrets
@@ -108,8 +112,7 @@ class Secrets:
         secrets = Secrets.__get_all_secrets()
         secrets[secret_id] = json.dumps(new_value)
         client.update_secret(
-            SecretId=Secrets._get_secret_name(),
-            SecretString=json.dumps(secrets)
+            SecretId=Secrets._get_secret_name(), SecretString=json.dumps(secrets)
         )
         return Secrets.get_secret(secret_id=secret_id)
 
@@ -266,7 +269,9 @@ def log_output(output, log_level="info"):
     Logs the cmd output line by line
     This prevents the 256 kb per event limit on AWS cloud watch
     """
+
     log.info("Logging Output...")
+    log.info(f"{log.name}")
     print("PRINT LOGGING OUTPUT...")
     for log_line in output.split("\n"):
         if log_level == "info":

@@ -40,8 +40,6 @@ default_args = {
 def build_dbt_models(**context):
     command = f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} "
     returncode, output = exe_cmd(command)
-    # TODO: REMOVE AFTER DEBUG
-    print("OUTPUT:", output)
     log_output(output, "info")
     if returncode == 0:
         Variable.set("delete_dups_query", "")
