@@ -8,7 +8,7 @@
     incremental_strategy = 'merge',
     schema = 'deel_public',
     on_schema_change = 'append_new_columns',
-    tags = ['hourly'],
+    tags = ['hourly', 'invoice_full_refresh'],
     post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
   )
 }}
@@ -111,6 +111,26 @@ with final as (
         deel_fee,
         adjustment,
         fee_credit_applied,
+        -- In Jun23, dev started to populate provider fixed and variables in payment_fees column by a product bug
+        -- Adding this coalesce to check first payment_method_fees which is the main source and payment_fees if no results
+        coalesce(
+            try_cast(payment_method_fees['fixed']::text as numeric(38, 8)),
+            try_cast(
+                get_path(
+                    parse_json(payment_fees),
+                    concat(payment_method, '.', currency, '.paymentMethodFees.fixed')
+                )::string as number
+            )
+        ) as provider_fixed,
+        coalesce(
+            try_cast(payment_method_fees['variable']::text as numeric(38, 8)),
+            try_cast(
+                get_path(
+                    parse_json(payment_fees),
+                    concat(payment_method, '.', currency, '.paymentMethodFees.variable')
+                )::string as number
+            )
+        ) as provider_variable,
 
         -- Booleans
         coalesce(contract_id in (-200, -223, -218), false) as is_parent_invoice,
@@ -157,8 +177,8 @@ with final as (
         payment_method_fees,
         beneficiary_details,
         rates as currency_rates,
-        payment_fees as payment_fees,
-        exchange_fees as exchange_fees,
+        payment_fees,
+        exchange_fees,
         fx_fees_params
     from {{ source('deel_public', 'invoice') }}
     where

@@ -31,26 +31,8 @@ providers as (
         coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as inv_rate,
         c.fx_rate_from_forex,
         iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate_from_forex, inv_rate) as fx_rate,
-        -- In Jun23, dev started to populate provider fixed and variables in payment_fees column by a product bug
-        -- Adding this coalesce to check first payment_method_fees which is the main source and payment_fees if no results
-        coalesce(
-            try_cast(inv.payment_method_fees['fixed']::text as numeric(38, 8)),
-            try_cast(
-                get_path(
-                    parse_json(inv.payment_fees),
-                    concat(inv.payment_method, '.', inv.currency, '.paymentMethodFees.fixed')
-                )::string as number
-            )
-        ) as providerfixed,
-        coalesce(
-            try_cast(inv.payment_method_fees['variable']::text as numeric(38, 8)),
-            try_cast(
-                get_path(
-                    parse_json(inv.payment_fees),
-                    concat(inv.payment_method, '.', inv.currency, '.paymentMethodFees.variable')
-                )::string as number
-            )
-        ) as providervariable
+        inv.provider_fixed,
+        inv.provider_variable
     from
         {{ ref('int_transactions') }} as tr
         inner join {{ ref('stg_deel_public__invoice') }} as inv
@@ -73,16 +55,13 @@ providers as (
             inv.payment_method_fees is not null
             or inv.payment_fees is not null
         )
-)
+),
 
+final as (
 /**************************
 'fixed' -- 18
 'variable' -- 19
 **************************/
-
-{% set types = ['providerFixed', 'providerVariable'] %}
-
-{% for type in types %}
     select
         transaction_id,
         invoice_id,
@@ -93,20 +72,40 @@ providers as (
         organization_id,
         paid_at,
         status,
-        providerfixed as provider_fixed,
-        providervariable as provider_variable,
-        replace('{{ type }}', 'provider', '') as provider_type,
-        {{ type }} as amount,
+        provider_fixed,
+        provider_variable,
+        'Fixed' as provider_type,
+        provider_fixed as amount,
         currency,
         fx_rate_from_forex,
         fx_rate,
-        {{ type }} / fx_rate as amount_usd
+        provider_fixed / fx_rate as amount_usd
     from providers
-    where
-        {{ type }} != 0
+    where provider_fixed != 0
 
-    {% if type != types[-1] %}
-        union all
-    {% endif %}
+    union all
 
-{% endfor %}
+    select
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        created_at,
+        profile_id,
+        team_id,
+        organization_id,
+        paid_at,
+        status,
+        provider_fixed,
+        provider_variable,
+        'Variable' as provider_type,
+        provider_variable as amount,
+        currency,
+        fx_rate_from_forex,
+        fx_rate,
+        provider_variable / fx_rate as amount_usd
+    from providers
+    where provider_variable != 0
+)
+
+select *
+from final

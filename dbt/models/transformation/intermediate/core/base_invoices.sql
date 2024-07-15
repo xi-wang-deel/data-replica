@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'base',
-    tags = ['hourly', 'invoices'],
+    tags = ['hourly', 'invoices', 'invoice_full_refresh'],
     snowflake_warehouse = 'TRANSFORMING_S',
     )
 }}
