@@ -179,7 +179,7 @@ custom_fields as ( -- CTE to get custom field data for 3 key fields
         max(case when f.custom_field_id = 284966 then cf.value end) as referred_by
     from {{ ref('stg_deel_public__hris_profile_custom_fields') }} as cf
         left join {{ ref('stg_deel_public__custom_fields') }} as f on cf.custom_field_id = f.custom_field_id
-    where f.custom_field_id in (256677, 284999, 284964, 284966, 310351, 284969, 284967)
+    where f.custom_field_id in (256677, 284999, 310034, 284966, 310351, 284969, 284967)
     group by 1
 ),
 
