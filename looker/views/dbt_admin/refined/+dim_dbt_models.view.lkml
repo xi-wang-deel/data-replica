@@ -37,6 +37,13 @@ view: +dim_dbt_models {
     drill_fields: [detail*, num_columns_defined, num_columns_described, pct_columns_described]
   }
 
+  measure: sum_model_dependencies {
+    type: sum
+    sql: ${num_model_dependencies};;
+    description: ""
+    drill_fields: [detail*]
+  }
+
   measure: count_models_described {
     type: count
     filters: [is_described: "Yes"]

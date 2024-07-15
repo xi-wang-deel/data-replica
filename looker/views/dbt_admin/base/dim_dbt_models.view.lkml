@@ -99,6 +99,19 @@ view: dim_dbt_models {
     description: ""
   }
 
+  dimension: model_dependencies {
+    type: string
+    sql: ${TABLE}.model_dependencies ;;
+    description: ""
+  }
+
+  dimension: num_model_dependencies {
+    type: number
+    sql: ${TABLE}.num_model_dependencies ;;
+    description: ""
+  }
+
+
   dimension: num_columns_defined {
     hidden: yes
     type: number
