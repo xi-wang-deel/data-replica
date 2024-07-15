@@ -27,7 +27,7 @@ opportunities as (
 ),
 
 demandbase_abm_account as (
-    select distinct account_id from {{ ref('demandbase_abm_account_ids') }}
+    select * from {{ ref('demandbase_abm_account_ids') }}
 ),
 /*Deadline to remove this temporary solution in 4 weeks (12.07.2024). This data should become available directly in Salesforce or by Demandbase data imports.*/
 
@@ -98,7 +98,8 @@ lead_contact as (
         -- Booleans
         contact_opportunity.is_won,
         contacts.is_no_show,
-        iff(demandbase_abm_account.account_id is null, false, true) as is_demandbase_abm_account,
+        coalesce(demandbase_abm_account.is_paid_abm, false) as is_demandbase_paid_abm_account,
+        coalesce(demandbase_abm_account.is_lifecycle_abm, false) as is_demandbase_lifecycle_abm_account,
         coalesce(contacts.is_email_valid, leads.is_email_valid) as is_email_valid,
         coalesce(contacts.email_validation_detail, leads.email_validation_detail) as email_validation_detail,
 

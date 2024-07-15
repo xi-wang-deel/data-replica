@@ -18,6 +18,8 @@ models:
       - name: prospect_id
         description: |
           {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
+        tests:
+          - unique
 
       - name: lead_id
         description: |
@@ -183,6 +185,12 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}
 
-      - name: is_demandbase_abm_account
+      - name: is_demandbase_paid_abm_account
         description: |
-          {{ doc("salesforce_accounts__is_demandbase_abm_account") }}
+          {{ doc("salesforce_accounts__is_demandbase_paid_abm_account") }}
+
+      - name: is_demandbase_lifecycle_abm_account
+        description: |
+          {{ doc("salesforce_accounts__is_demandbase_lifecycle_abm_account") }}
+          
+          

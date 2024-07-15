@@ -161,7 +161,8 @@ final as (
         first_demo_occurred_date,
 
         -- Booleans
-        is_demandbase_abm_account
+        is_demandbase_paid_abm_account,
+        is_demandbase_lifecycle_abm_account
 
     from with_attribution
 )

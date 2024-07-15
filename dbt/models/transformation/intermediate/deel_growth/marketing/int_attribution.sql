@@ -98,7 +98,8 @@ select
     opportunities.opportunity_close_date,
 
     -- Booleans
-    prospects.is_demandbase_abm_account
+    prospects.is_demandbase_paid_abm_account,
+    prospects.is_demandbase_lifecycle_abm_account
 
 from
     prospects

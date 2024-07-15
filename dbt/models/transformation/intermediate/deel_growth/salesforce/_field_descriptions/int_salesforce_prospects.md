@@ -11,6 +11,10 @@ The time the prospect was confirmed as marketing qualified (typically defined by
 on Salesforce)
 {% enddocs %}
 
-{% docs salesforce_accounts__is_demandbase_abm_account %}
-Boolean (true/false) field, indicating whether an account is being targeted through account based marketing (Demandbase)
+{% docs salesforce_accounts__is_demandbase_paid_abm_account %}
+Boolean (true/false) field, indicating whether an account is being targeted through account based marketing by paid marketing team (Demandbase)
+{% enddocs %}
+
+{% docs salesforce_accounts__is_demandbase_lifecycle_abm_account %}
+Boolean (true/false) field, indicating whether an account is being targeted through account based marketing by lifecycle marketing team (Demandbase)
 {% enddocs %}

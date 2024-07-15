@@ -28,7 +28,7 @@ partnership_managers as (
 ),
 
 demandbase_abm_account as (
-    select distinct account_id from {{ ref('demandbase_abm_account_ids') }}
+    select * from {{ ref('demandbase_abm_account_ids') }}
 ),
 /*Deadline to remove this temporary solution in 4 weeks (12.07.2024). This data should become available directly in Salesforce or by Demandbase data imports.*/
 
@@ -112,8 +112,8 @@ final as (
 
         -- Booleans
         accounts.is_reseller,
-        iff(demandbase_abm_account.account_id is null, false, true) as is_demandbase_abm_account,
-
+        coalesce(demandbase_abm_account.is_paid_abm, false) as is_demandbase_paid_abm_account,
+        coalesce(demandbase_abm_account.is_lifecycle_abm, false) as is_demandbase_lifecycle_abm_account,
         -- Timestamps
         accounts.account_created_at,
         accounts.bda_account_status_date,
