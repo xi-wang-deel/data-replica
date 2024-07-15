@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'table',
+    snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'core',
     tags = ['daily', 'core', 'product_usage']
   )
