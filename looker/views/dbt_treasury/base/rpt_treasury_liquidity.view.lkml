@@ -63,20 +63,20 @@ view: rpt_treasury_liquidity {
     4020,4016,4018,4015,4014,4021,4012,4013,4022,4011,4024,4017,4023,4025"
   }
 
-  dimension: long_term_investments {
-    label: "Long Term Investment Accounts USD"
-    type: number
-    value_format_name: usd
-    sql: ${TABLE}.long_term_investments ;;
-    description: "Goldman Sachs 9768 and Morgan Stanley 3854 & 3855 accounts"
-  }
-
-  dimension: short_medium_term_investments {
+  dimension: short_term_investments {
     label: "Short Term Investment Accounts USD"
     type: number
     value_format_name: usd
-    sql: ${TABLE}.short_medium_term_investments ;;
-    description: "all account_type = investment from treasury accounts EXCEPT the following accounts; Goldman Sachs 9768 and Morgan Stanley 3854 & 3855"
+    sql: ${TABLE}.short_term_investments ;;
+    description: "BMO - USD - Deel Inc. - Investments - 7659, Citibank - USD - Deel Inc. - Investments - 6725, IDB - USD - Deel Inc. - Investments - 3780"
+  }
+
+  dimension: medium_long_term_investments {
+    label: "Medium-Long Term Investment Accounts USD"
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.medium_long_term_investments ;;
+    description: "all investment accounts except 7659, 6725, 3780 accounts"
   }
 
   dimension: local_bank_accounts {

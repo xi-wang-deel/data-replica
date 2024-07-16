@@ -231,8 +231,7 @@ view: +rpt_treasury_liquidity {
       label: "Liquid Cash"
       value_format_name: currency_value_format
       description: "sum of cash elements; pooling, investments(40%) & psps"
-      sql: ${notional_pool_accounts} + ((${long_term_investments} + ${short_medium_term_investments})* 0.4) + ${psp_accounts} ;;
-      ##sql: sum(notional_pool_accounts + ((long_term_investments + short_medium_term_investments)* 0.4) + psp_accounts);;
+      sql: ${notional_pool_accounts} + ((${short_term_investments})* 0.4) + ${psp_accounts} ;;
     }
 
     measure: cash_remaining {
@@ -240,9 +239,8 @@ view: +rpt_treasury_liquidity {
       label: "Cash Remaining"
       value_format_name: currency_value_format
       description: "Liquid Cash minus AP, IC debt, deposits and expected payouts"
-      sql: ((${notional_pool_accounts} + ((${long_term_investments} + ${short_medium_term_investments})* ${investment_multiplier}) + ${psp_accounts}) + ${pending_invoice_payments_usd}) -
+      sql: ((${notional_pool_accounts} + ((${short_term_investments})* ${investment_multiplier}) + ${psp_accounts}) + ${pending_invoice_payments_usd}) -
         (${tms_ap_usd_amount_out} + ((${deposit_usd_running_bal})*${deposit_multiplier}) + ((${ic_debt})*${ic_holdings_multiplier}) + ${expected_eor_payouts_usd} + ${expected_gp_payouts_usd});;
-      ##sql: sum(notional_pool_accounts + ((long_term_investments + short_medium_term_investments)* 0.4) + psp_accounts);;
     }
 
     measure: sum_total_cash {
@@ -272,20 +270,20 @@ view: +rpt_treasury_liquidity {
       4020,4016,4018,4015,4014,4021,4012,4013,4022,4011,4024,4017,4023,4025"
     }
 
-    measure: sum_long_term_investments {
-      label: "Long Term Investment Accounts USD"
-      type: sum
-      value_format_name: currency_value_format
-      sql: ${TABLE}.long_term_investments ;;
-      description: "Goldman Sachs 9768 and Morgan Stanley 3854 & 3855 accounts"
-    }
-
-    measure: sum_short_medium_term_investments {
+    measure: sum_short_term_investments {
       label: "Short Term Investment Accounts USD"
       type: sum
       value_format_name: currency_value_format
-      sql: ${TABLE}.short_medium_term_investments ;;
-      description: "all account_type = investment from treasury accounts EXCEPT the following accounts; Goldman Sachs 9768 and Morgan Stanley 3854 & 3855"
+      sql: ${TABLE}.short_term_investments ;;
+      description: "BMO - USD - Deel Inc. - Investments - 7659, Citibank - USD - Deel Inc. - Investments - 6725, IDB - USD - Deel Inc. - Investments - 3780"
+    }
+
+    measure: sum_medium_long_term_investments {
+      label: "Medium-Long Term Investment Accounts USD"
+      type: sum
+      value_format_name: currency_value_format
+      sql: ${TABLE}.medium_long_term_investments ;;
+      description: "all account_type = investment from treasury accounts EXCEPT the following accounts; 7659, 6725, 3780"
     }
 
     measure: sum_local_bank_accounts {
