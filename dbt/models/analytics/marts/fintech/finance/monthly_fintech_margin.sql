@@ -314,7 +314,7 @@ external_manual_margins as (
         0 as fx_final_usd_amount,
         0 as count_transactions,
         iff(transaction_id is null, true, false) as is_not_paid_revenue
-    from {{ ref('stg_external_tables__manual_margins_fintech') }}
+    from {{ ref('stg_google_sheets_deel__manual_margins_fintech_monthly') }}
 ),
 
 unioned as (

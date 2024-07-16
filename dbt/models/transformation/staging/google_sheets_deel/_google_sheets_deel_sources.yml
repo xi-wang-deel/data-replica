@@ -34,3 +34,4 @@ sources:
       - name: override_mapped_audit_log_adjustment
       - name: override_mapped_audit_log_bookings
       - name: looker_manual_explores_documentation_mapping
+      - name: manual_margins_fintech_monthly

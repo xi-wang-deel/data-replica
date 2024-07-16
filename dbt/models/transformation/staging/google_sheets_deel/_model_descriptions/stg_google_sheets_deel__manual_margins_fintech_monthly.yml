@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__manual_margins_fintech_monthly
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        Dev Owner: None
+        
+        Table description: Manually ingested cost and revenue data for fintech monthly margin models
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__transaction_id") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__amount_usd") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__currency") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__description") }}
+
+      - name: is_updated
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__is_updated") }}
+
+      - name: month
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__month") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__provider") }}
+
+      - name: sub_type
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__sub_type") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__transaction_type") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__type") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly___fivetran_synced") }}
