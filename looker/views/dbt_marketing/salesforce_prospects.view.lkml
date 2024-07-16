@@ -222,6 +222,13 @@ view: salesforce_prospects {
     sql:  ${TABLE}."IS_DEMANDBASE_LIFECYCLE_ABM_ACCOUNT";;
   }
 
+  dimension: is_lifecycle_abm_senior_contact {
+    group_label: "Prospect Details"
+    description: "Boolean (Yes / No) to identify whether or not a contact is considered 'senior' from a lifecycle marketing abm perspective"
+    type: yesno
+    sql: LOWER(${TABLE}."PROSPECT_TITLE") REGEXP '.*(ceo|cfo|director|vp|manager|chief|coo|chairman|founder|cto|lead|head).*' ;;
+  }
+
   ################
   #--TIMESTAMPS--#
   ################
