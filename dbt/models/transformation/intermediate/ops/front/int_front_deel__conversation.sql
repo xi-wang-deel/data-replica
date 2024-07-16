@@ -1,4 +1,4 @@
--- int_front_deel__conversation.sql
+-- int_front_deel__conversation
 
 {{ config(
     materialized = 'table',

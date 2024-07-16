@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__calls_metrics
+    columns:
+      - name: call_metric_id
+        tests:
+          - not_null
+          - unique

@@ -20,6 +20,7 @@ with jira_datapoints as (
 select
 
     -- IDs
+    jl.link_id,
     jl.ticket_id,
     jl.issue_id as jira_issue_id,
 

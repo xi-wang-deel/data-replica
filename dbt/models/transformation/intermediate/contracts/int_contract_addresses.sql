@@ -1,4 +1,4 @@
--- int_contract_addresses.sql
+-- int_contract_addresses
 
 {{ config(
     materialized = "table",
@@ -14,20 +14,20 @@ with contract_address_mapping as (
         contract_id,
         address_id
 
-    from {{ ref('stg_deel_public__contract_addresses') }} 
+    from {{ ref('stg_deel_public__contract_addresses') }}
 ),
 
 address as (
 
     select
 
-        address_id, 
+        address_id,
         street,
         city,
         state,
-        zip 
+        zip
 
-    from {{ ref('stg_deel_public__addresses') }} 
+    from {{ ref('stg_deel_public__addresses') }}
 ),
 
 final as (
@@ -36,15 +36,15 @@ final as (
 
         cm.contract_address_id,
         cm.address_id,
-        cm.contract_id, 
+        cm.contract_id,
         a.street,
         a.city,
         a.state,
         a.zip
 
     from contract_address_mapping as cm
-    left join address as a on a.address_id = cm.address_id
+        left join address as a on cm.address_id = a.address_id
 )
 
-select * 
+select *
 from final

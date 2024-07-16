@@ -1,4 +1,4 @@
--- int_contract_hiring_objectives.sql
+-- int_contract_hiring_objectives
 
 {{ config(
     materialized = 'table',

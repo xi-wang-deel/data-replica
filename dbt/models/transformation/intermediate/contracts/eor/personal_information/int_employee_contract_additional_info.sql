@@ -1,4 +1,4 @@
--- int_employee_contract_additional_info.sql
+-- int_employee_contract_additional_info
 
 {{ config(
     materialized = 'table',

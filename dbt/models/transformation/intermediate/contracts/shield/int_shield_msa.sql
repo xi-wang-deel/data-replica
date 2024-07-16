@@ -1,4 +1,4 @@
--- int_shield_msa
+-- int_shield_msa.sql
 
 {{
   config(

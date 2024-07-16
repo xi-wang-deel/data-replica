@@ -1,4 +1,4 @@
---int_zendesk_support_deel__calls_metrics.sql
+--int_zendesk_support_deel__calls_metrics
 
 {{ config(
     materialized = 'table',

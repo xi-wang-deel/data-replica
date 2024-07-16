@@ -1,4 +1,4 @@
--- int_contract_personal_information.sql
+-- int_contract_personal_information
 
 {{
   config(
@@ -394,5 +394,3 @@ from {{ ref('stg_deel_public__contract') }} as c
 
     where c.contract_type != 'eor'
 qualify row_number() over (partition by coalesce(eor_contract.contract_id, c.contract_id) order by us_employee_bank_info.funds_distribution desc, c.updated_at desc) = 1
-
-

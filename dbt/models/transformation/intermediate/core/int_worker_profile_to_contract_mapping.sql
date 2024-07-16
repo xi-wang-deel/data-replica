@@ -1,4 +1,4 @@
--- int_worker_profile_to_contract_mapping.sql
+-- int_worker_profile_to_contract_mapping
 
 {{ config(
     materialized = 'table',
@@ -69,6 +69,7 @@ all_worker_profiles as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['p.profile_id', 'p.contract_id']) }} as unique_key,
         p.*,
         eo.email_onboarded_at
     from all_worker_profiles as p

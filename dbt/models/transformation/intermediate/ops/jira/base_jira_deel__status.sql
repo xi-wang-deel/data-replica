@@ -1,4 +1,4 @@
--- base_jira_deel__status.sql
+-- base_jira_deel__status
 
 {{ config(
     materialized = 'table',

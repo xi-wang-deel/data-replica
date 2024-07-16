@@ -1,4 +1,4 @@
--- int_equities_with_contracts.sql
+-- int_equities_with_contracts
 
 {{ config(
     materialized = 'table',

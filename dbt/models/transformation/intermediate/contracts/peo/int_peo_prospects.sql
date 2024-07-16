@@ -1,4 +1,4 @@
--- int_peo_prospects.sql
+-- int_peo_prospects
 
 {{
   config(

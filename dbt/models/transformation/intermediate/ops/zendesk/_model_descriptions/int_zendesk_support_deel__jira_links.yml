@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__jira_links
+    columns:
+      - name: link_id
+        tests:
+          - not_null
+          - unique

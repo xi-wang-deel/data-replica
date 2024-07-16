@@ -1,4 +1,4 @@
--- int_jira_deel__daily_activity.sql
+-- int_jira_deel__daily_activity
 
 {{ config(
     materialized = 'incremental',

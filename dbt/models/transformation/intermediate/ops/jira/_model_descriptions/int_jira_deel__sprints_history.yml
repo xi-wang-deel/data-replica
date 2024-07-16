@@ -17,6 +17,7 @@ models:
           {{ doc("int_jira_deel_sprints_history__sprint_history_pk_id") }}
         tests:
           - not_null
+          - unique
 
       - name: issue_id
         description: |

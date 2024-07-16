@@ -1,4 +1,4 @@
--- int_client_profile_to_contract_mapping.sql
+-- int_client_profile_to_contract_mapping
 
 {{ config(
     materialized = 'table',
@@ -90,6 +90,7 @@ all_client_profiles as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['legal_client_profile_id', 'contract_id']) }} as unique_key,
         p.*,
         eo.email_onboarded_at
     from all_client_profiles as p

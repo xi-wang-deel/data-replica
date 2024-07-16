@@ -12,6 +12,12 @@ models:
       Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring - Project Falcon.
 
     columns:
+      - name: key
+        tests:
+          - unique:
+              where: "d_date >= current_date() - interval '30 days'"
+          - not_null
+
       - name: issue_id
         description: |
           {{ doc("jira_deel_issue__id") }}

@@ -1,4 +1,4 @@
---int_zendesk_support_deel__tickets_abandoned_chats.sql
+--int_zendesk_support_deel__tickets_abandoned_chats
 
 {{ config(
     materialized = 'table',
@@ -39,31 +39,3 @@ from chat_interactions as b
 where tg.tag = 'other__user_is_non-responsive_from_the_initial_message'
 group by 1, 2, 3, 4, 5, 6
 order by 2
-
-
-
-
-
-
-
-
-
--- IDs
-
-
--- Strings
-
-
--- Numerics
-
-
--- Booleans
-
-
--- Dates
-
-
--- Timestamps
-
-
--- Semi-structured data

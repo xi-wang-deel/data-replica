@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_employee_contract_additional_info
+    columns:
+      - name: employee_contract_id
+        tests:
+          - unique
+          - not_null

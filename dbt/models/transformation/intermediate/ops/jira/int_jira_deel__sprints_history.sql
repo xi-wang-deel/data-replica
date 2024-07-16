@@ -99,7 +99,7 @@ sprint_field_history as (
 )
 
 select distinct
-    {{ dbt_utils.generate_surrogate_key(['issue_id', 'sprint_name']) }} as sprint_history_pk_id,
+    {{ dbt_utils.generate_surrogate_key(['issue_id', 'sprint_id']) }} as sprint_history_pk_id,
     *
 from
     sprint_field_history

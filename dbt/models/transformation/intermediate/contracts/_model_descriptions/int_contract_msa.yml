@@ -13,6 +13,9 @@ models:
       - name: msa_unique_key
         description: |
           {{ doc("int_contract_msa__msa_unique_key") }}
+        tets:
+          - unique
+          - not_null
 
       - name: contract_id
         description: |

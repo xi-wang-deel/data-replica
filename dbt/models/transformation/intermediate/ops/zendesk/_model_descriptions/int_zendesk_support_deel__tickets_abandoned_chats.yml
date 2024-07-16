@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__tickets_abandoned_chats
+    columns:
+      - name: ticket_id
+        tests:
+          - not_null
+          - unique
