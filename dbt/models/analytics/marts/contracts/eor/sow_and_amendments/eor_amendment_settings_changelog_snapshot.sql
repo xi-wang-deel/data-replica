@@ -13,7 +13,7 @@
 with final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['setting_country', 'item']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['setting_country', 'item', 'setting_type']) }} as unique_key,
         amendment_settings_item_id,
         amendment_settings_id,
         setting_type,
