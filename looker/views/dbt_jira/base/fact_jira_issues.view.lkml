@@ -468,6 +468,16 @@ view: fact_jira_issues {
     Business Owner: salome.schwarz@deel.com."
   }
 
+  dimension: customfield_14730_employer_registration_of_a_client_entity {
+    label: "Employer Registration of a Client Activity"
+    type: string
+    sql: ${TABLE}.customfield_14730_employer_registration_of_a_client_entity ;;
+    description: "Service Desk: employer registration of a client entity -
+    label: employer registration of a client entity
+    Source: JIRA  - 'customfield_14730' -
+    Business Owner: rikita.parbadia@deel.com."
+  }
+
   dimension: oshd_level {
     label: "OSHD Level"
     type: string
