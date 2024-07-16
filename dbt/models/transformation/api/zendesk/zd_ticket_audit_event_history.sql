@@ -3,6 +3,7 @@
     schema = "api_zendesk",
     tags = ["zendesk_api_audits"],
     unique_key = "audit_history_key",
+    incremental_strategy='delete+insert',
     on_schema_change = "append_new_columns"
 ) }}
 
