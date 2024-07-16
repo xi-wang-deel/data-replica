@@ -203,6 +203,15 @@ view: fact_organization_monthly {
     description: "Number of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
   }
 
+  dimension: zd_tickets_first_escalated {
+    hidden: yes
+    label: "Zd Tickets Escalated"
+    group_label: "Engagement Dimensions"
+    type: number
+    sql: ${TABLE}.zd_tickets_first_escalated ;;
+    description: "Number of Zendesk tickets escalated to the first assigned escalation agent in a given time range"
+  }
+
   dimension: csat_reviews_submitted {
     hidden: yes
     label: "Csat Reviews Submitted"

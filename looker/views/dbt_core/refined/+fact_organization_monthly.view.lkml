@@ -68,7 +68,26 @@ view: +fact_organization_monthly {
     description: "Count of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
     type: sum
     sql: ${TABLE}.zd_tickets_created ;;
-    drill_fields: [detail*, count_engage_plugins_active_monthly]
+    drill_fields: [detail*, count_zd_tickets_created]
+  }
+
+  measure: count_zd_tickets_first_escalated {
+    group_label: "Zendesk Tickets"
+    label: "# ZD Tickets Escalated"
+    description: "Count of Zendesk tickets escalated to the first assigned escalation agent in a given time range"
+    type: sum
+    sql: ${TABLE}.zd_tickets_first_escalated ;;
+    drill_fields: [detail*, count_zd_tickets_first_escalated]
+  }
+
+  measure: pct_zd_tickets_first_escalated {
+    group_label: "Zendesk Tickets"
+    label: "% ZD Tickets Escalated"
+    description: "The percent of Zendesk tickets escalated to the first assigned escalation agent in a given time range. The denominator for this metric is total ticket count."
+    type: number
+    value_format_name: percent_0
+    sql: ${count_zd_tickets_first_escalated} / nullif(${count_zd_tickets_created}, 0) ;;
+    drill_fields: [detail*, count_zd_tickets_first_escalated]
   }
 
   measure: count_csat_reviews_submitted {
