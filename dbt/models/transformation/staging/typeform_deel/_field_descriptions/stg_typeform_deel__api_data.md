@@ -10,6 +10,10 @@ ID for unique survey response.
 Organization ID from Deel Platform.
 {% enddocs %}
 
+{% docs stg_typeform_deel_api_data__entity_id %}
+Entity ID from Deel Platform.
+{% enddocs %}
+
 {% docs stg_typeform_deel_api_data__profile_id %}
 Profile ID from Deel Platform.
 {% enddocs %}

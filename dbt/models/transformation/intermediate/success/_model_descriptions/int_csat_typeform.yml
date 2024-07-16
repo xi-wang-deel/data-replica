@@ -22,6 +22,10 @@ models:
         description: |
           {{ doc("stg_typeform_deel_api_data__organization_id") }}
 
+      - name: entity_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__entity_id") }}          
+
       - name: org_country_key
         description: |
           {{ doc("int_csat_typeform__org_country_key") }}

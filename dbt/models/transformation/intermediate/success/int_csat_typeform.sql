@@ -15,7 +15,8 @@ with typeform_api_data as (
         'fiTacGjM',
         'mgUwvsKu',
         'dkXv5BrB',
-        'mChFUBrz'
+        'mChFUBrz',
+        'Stclo3y1'
     ) -- filter to only include intended surveys
 ),
 
@@ -42,6 +43,7 @@ final as (
         tad.unique_record_id,
         tad.survey_id,
         tad.organization_id,
+        tad.entity_id,
         su.sf_user_id as sf_manager_id,
         case
             when tad.country_name is not null

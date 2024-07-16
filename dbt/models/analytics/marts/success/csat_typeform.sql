@@ -25,6 +25,7 @@ final as (
         -- IDs
         cct.unique_record_id,
         cct.organization_id,
+        cct.entity_id,
         cct.profile_id,
         cct.survey_id,
         cct.question_id,

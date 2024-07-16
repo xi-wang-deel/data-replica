@@ -12,6 +12,7 @@ with final as (
         unique_record_id,
         response_id as survey_id,
         try_cast(replace(hidden_org_id, ',', '') as integer) as organization_id,
+        try_cast(replace(hidden_entity_id, ',', '') as integer) as entity_id,
         try_cast(replace(hidden_user_id, ',', '') as integer) as profile_id,
         answer_field_id as question_id,
         answer_field_ref as answer_id,
@@ -34,6 +35,7 @@ with final as (
             when survey_type = 'fiTacGjM' then 'OBM CSAT'
             when survey_type = 'mChFUBrz' then 'OBM CSAT 4th Phase - GP'
             when survey_type = 'dkXv5BrB' then 'OBM CSAT 6th Phase - GP'
+            when survey_type = 'Stclo3y1' then 'OBM Onboarding Feedback Survey'
         end as survey_type,
         answer_field_type as answer_type,
         type as answer_type_category,
@@ -60,7 +62,8 @@ with final as (
             'fiTacGjM',
             'mgUwvsKu',
             'dkXv5BrB',
-            'mChFUBrz'
+            'mChFUBrz',
+            'Stclo3y1'
         )
 )
 
