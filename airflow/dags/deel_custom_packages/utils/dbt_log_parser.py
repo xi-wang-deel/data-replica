@@ -2,7 +2,7 @@ import json
 import logging
 
 import pandas as pd
-from dbt_manifest_graph import Manifest
+from deel_custom_packages.utils.dbt_manifest_graph import Manifest
 
 # we need to add pandas to the requirements.txt file
 
