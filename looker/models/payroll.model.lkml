@@ -1348,3 +1348,16 @@ explore: fact_payout_packages {
     sql_on: ${fact_payout_packages.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
+
+explore: derived_usp_new_state_per_entity {
+  label: "US Payroll States by Entity"
+  view_label: "» US Payroll States by Entity"
+  description: "This explore stores states by clients for US Payroll"
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${derived_usp_new_state_per_entity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
