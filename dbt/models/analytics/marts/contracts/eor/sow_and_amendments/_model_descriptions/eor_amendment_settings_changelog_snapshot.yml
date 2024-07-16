@@ -9,7 +9,8 @@ models:
       DEV Owner: EOR
 
       Snapshot table serving as a changelog of EOR amendment settings per item. 
-      The unique key of this snapshot is a combination of setting country and item.
+      The unique key used to create snapshots is a combination of setting country and item.
+      The unique identifier per snapshot is the dbt_scd_id, which has a 1:1 relationship with amendment_settings_item_id.
 
     columns:
 
@@ -17,7 +18,6 @@ models:
         description: |
           {{ doc("eor_amendment_settings_changelog_snapshot__unique_key") }}
         tests:
-          - unique
           - not_null
 
       - name: amendment_settings_item_id
