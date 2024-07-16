@@ -42,19 +42,28 @@ active_eor_entities as (
 
 feature_template as (
     select
-        t.template_created_at::date as template_created_date,
+        payroll_legal_entity_id,
+        min(template_created_at::date) as template_created_date
+    from {{ ref('int_gp_report_template_rows') }}
+    group by 1
+),
+
+
+agg_feature_template as (
+    select
+        t.template_created_date,
         count(distinct t.payroll_legal_entity_id) as count_gp_entities_template_created
-    from {{ ref('int_gp_report_template_rows') }} as t
+    from feature_template as t
     group by 1
 ),
 
 cum_feature_template as (
     select
         dim_date.date,
-        sum(feature_template.count_gp_entities_template_created) over (order by dim_date.date) as cum_gp_entities_template_created
+        sum(agg_feature_template.count_gp_entities_template_created) over (order by dim_date.date) as cum_gp_entities_template_created
     from dim_date
-        left join feature_template
-            on dim_date.date = feature_template.template_created_date
+        left join agg_feature_template
+            on dim_date.date = agg_feature_template.template_created_date
 ),
 
 adoption_feature_template as (
@@ -64,7 +73,7 @@ adoption_feature_template as (
         cft.cum_gp_entities_template_created as adoption_rate_numerator,
         gpe.count_active_gp_entities as adoption_rate_denominator,
         'Payroll Report Item Template' as feature_name,
-        'GP Active Entity Adoption Rate' as adoption_metric_name,
+        'GP Entities Adopted Feature Template' as adoption_metric_name,
         'client' as feature_users,
         'GTM-19034' as gtm_epic,
         'GTM-21548' as gtm_data_task
@@ -238,7 +247,7 @@ adoption_funding_request as (
         cs.cum_sum as adoption_rate_numerator,
         ae.count_active_gp_entities as adoption_rate_denominator,
         'Funding Request Based on Liabilities Report' as feature_name,
-        'GP Active Entity Adoption Rate' as adoption_metric_name,
+        'GP Entities Adopted Funding Request' as adoption_metric_name,
         'client' as feature_users,
         'GTM-20072' as gtm_epic,
         'GTM-20077' as gtm_data_task
@@ -530,6 +539,51 @@ adoption_orgin_submitted_csat as (
             on c.date = o.date
 ),
 
+/* Entity Role Level Permissions */
+
+role_permission as (
+    select
+        legal_entity_id,
+        min(permission_created_at::date) as first_permission_created_date
+    from {{ ref('fact_payroll_entity_roles_permission') }}
+    group by 1
+),
+
+agg_role_permission as (
+    select
+        first_permission_created_date,
+        count(distinct legal_entity_id) as count_gp_entities_created_permission
+    from role_permission
+    group by 1
+),
+
+cum_role_permission as (
+    select
+        dim_date.date,
+        sum(a.count_gp_entities_created_permission) over (order by dim_date.date) as cum_gp_entities_created_permission
+    from dim_date
+        left join agg_role_permission as a
+            on dim_date.date = a.first_permission_created_date
+),
+
+adoption_role_permission as (
+    select
+        crp.date,
+        round(crp.cum_gp_entities_created_permission / gpe.count_active_gp_entities, 4) as adoption_rate,
+        crp.cum_gp_entities_created_permission as adoption_rate_numerator,
+        gpe.count_active_gp_entities as adoption_rate_denominator,
+        'Entity Role Level Permission' as feature_name,
+        'Entity Role Level Permission Adoption Rate' as adoption_metric_name,
+        'client' as feature_users,
+        'GTM-44797' as gtm_epic,
+        'GTM-44797' as gtm_data_task
+    from cum_role_permission as crp
+        left join active_gp_entities as gpe
+            on crp.date = gpe.date
+),
+
+
+
 /* UNION ALL FEATURES
     Right now, table only have one feature.
     So the union all will be created with next feature data
@@ -578,6 +632,9 @@ union_all_features as (
     union all
     select *
     from adoption_orgin_submitted_csat
+    union all
+    select *
+    from adoption_role_permission
 ),
 
 final as (
