@@ -151,7 +151,7 @@ for idx, alert in enumerate(alert_configs):
                 results = list(query_results[0].values())[0]
                 slack.send_message(message=results, channel=channel, context=context)
 
-            elif alert_type == "send_query_results_loop":
+            elif alert_type in ("send_query_results_loop", "send_query_results_dm"):
                 import pandas as pd
                 file_name = f"{file_name}.csv"
                 results = pd.DataFrame(query_results)
@@ -163,6 +163,7 @@ for idx, alert in enumerate(alert_configs):
                         user_results = user_results.drop(tagged_users_column, axis=1)
                         message = f"{SlackFormatter.format_slack_id(user)} \n" + comment
 
+                        channel = user if alert_type == "send_query_results_dm" else channel
                         user_results.to_csv(file_name, index=False)
                         slack.send_file(file_path=file_name, message=message, channel=channel)
             else:

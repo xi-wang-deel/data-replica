@@ -407,3 +407,12 @@
   message: ''
   query_path: alert_queries/fintech/fintech_team_meeting_assignment.sql
   dbt_command: "dbt seed --full-refresh -s fintech_team_meeting_schedule"
+
+- name: test_send_query_results_dm
+  owner: Martin Wanjiru
+  type: send_query_results_dm
+  schedule_interval: '@weekly'
+  channel: None
+  message: This is a test
+  query_path: alert_queries/examples/send_query_results_dm.sql
+  slack_users_column: slack_user_id
