@@ -18,6 +18,7 @@ with final as (
         previous_event_value,
         new_event_value,
         payment_transaction_id,
+        transaction_id,
         created_at,
         updated_at,
         case

@@ -24,6 +24,12 @@ models:
       - name: type
         description: "Type of the change"
 
+      - name: payment_transaction_id
+        description: "References payments.transaction.id"
+
+      - name: transaction_id
+        description: "References public.transaction.id"
+
       - name: created_at
         description: ""
 

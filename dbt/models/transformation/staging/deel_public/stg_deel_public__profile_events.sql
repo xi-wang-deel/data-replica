@@ -19,6 +19,7 @@ with final as (
         payload:present::varchar as new_event_value,
         payload:paymentsTransactionId::int as payment_transaction_id,
         payload:current::varchar as current_step,
+        payload:transactionId::int as transaction_id,
         createdat as created_at,
         updatedat as updated_at,
         null as deleted_at,
