@@ -894,6 +894,10 @@ explore: eor_amendment_settings {
   label: "EOR Amendment Settings"
 }
 
+explore: eor_amendment_settings_changelog_snapshot {
+  label: "» EOR Amendment Settings Log"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
