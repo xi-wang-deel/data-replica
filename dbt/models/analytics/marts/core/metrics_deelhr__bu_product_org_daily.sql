@@ -44,9 +44,13 @@ with final as (
         is_workflow_used_on_date,
         is_deel_hr_active_on_date,
         is_custom_role_assigned_on_date,
+        is_deel_hr_feature_active_on_date,
         are_direct_employees_logged_in_on_date,
         are_direct_employees_offboarded_on_date,
-        are_direct_employees_onboarded_on_date
+        are_direct_employees_onboarded_on_date,
+
+        daily_sum_features_used
+
     from {{ ref('int_organization_deelhr_daily') }}
 )
 

@@ -16,3 +16,16 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: is_deel_hr_feature_active_on_date
+        description: |
+          {{ doc("int_organization_deelhr_daily__is_deel_hr_feature_active_on_date") }}
+
+      - name: daily_sum_features_used
+        description: |
+          {{ doc("int_organization_deelhr_daily__daily_sum_features_used") }}
+        tests:
+         - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 10
+
