@@ -109,6 +109,7 @@ organization_monthly_agg as (
 
         -- count zd tickets
         sum(odc.zd_tickets_created) as zd_tickets_created,
+        sum(odc.zd_tickets_first_escalated) as zd_tickets_first_escalated,
 
         -- csat ratings
         sum(odc.csat_reviews_submitted) as csat_reviews_submitted,
@@ -155,6 +156,7 @@ final as ( -- join all aggregations together and use date spine to represent all
 
         -- count zd tickets
         oacd.zd_tickets_created,
+        oacd.zd_tickets_first_escalated,
 
         -- csat ratings
         oacd.csat_reviews_submitted,

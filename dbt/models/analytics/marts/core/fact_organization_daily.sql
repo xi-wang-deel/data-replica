@@ -138,6 +138,7 @@ final as ( -- join all activity tables to the data spine
 
         -- zd tickets
         zd_tickets.zd_tickets_created,
+        zd_tickets.zd_tickets_first_escalated,
 
         -- csat ratings
         csat.csat_reviews_submitted,

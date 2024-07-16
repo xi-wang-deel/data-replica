@@ -22,5 +22,5 @@ TBD - to be reviewed by Central Ops team.
 {% enddocs %}
 
 {% docs int_organization_zd_tickets_daily__zd_tickets_first_escalated %}
-TBD - to be reviewed by Central Ops team.
+Number of Zendesk tickets escalated to the first assigned escalation agent in a given time range
 {% enddocs %}
