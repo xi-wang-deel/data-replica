@@ -226,7 +226,7 @@ class SlackMessages:
         data: A pandas data frame with the results of DBTLogParser
         context: Airflow context.
         """
-        msg = """<!here> A DBT model or test owned by this team has experienced a warning or failure. <{url}|*Log*>
+        msg = """<!here> A DBT model/test on {dag_id} DAG experienced a warning or failure. <{url}|*Log*>
             ```\n{table} ```
             """
         data = data.apply(self.wrap_pandas_text)
@@ -236,7 +236,8 @@ class SlackMessages:
                 ["model_owner", "path", "status", "depends_on", "message"],
             ]
             table = filtered_df.to_markdown(tablefmt="grid", index=False)
-            final_msg = msg.format(table=table, url=context.get("task_instance").log_url)
+            final_msg = msg.format(table=table, url=context.get("task_instance").log_url,
+                                   dag_id=context.get("task_instance").dag_id)
             self.send_message(
                 message=final_msg,
                 context=context,

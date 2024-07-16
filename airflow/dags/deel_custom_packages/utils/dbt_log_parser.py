@@ -110,6 +110,9 @@ class RunResultsProcessor:
         # Call parse_data to get the parsed data as a DataFrame
         df = self.parse_data()
 
+        # Count the rows where status is 'skipped'
+        skipped_count = df[df['status'] == 'skipped'].shape[0]
+
         # Split node and create 3 new fields based on split node (unique_id)
         df2 = df["node"].str.split(".", expand=True)
         df["process_type"] = df2[0]
@@ -121,6 +124,7 @@ class RunResultsProcessor:
             ),
             axis=1,
         )
+        df["models_skipped"] = skipped_count
 
         # Filter to just failures / warn statuses in run log
         df_flagged = df[df.status.isin(self.notification_status)]
@@ -138,7 +142,7 @@ class JoinDf:
     def join_dataframes(self):
         df = pd.merge(self.df1, self.df2, left_on="node", right_on="unique_id")
 
-        df = df.iloc[:, [8, 14, 1, 3, 4, 5, 11, 12, 13]]
+        df = df.iloc[:, [8, 14, 1, 3, 4, 5, 11, 12, 13, 9]]
 
         return df
 
