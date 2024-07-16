@@ -45,8 +45,10 @@ taken from contractor balances daily, taking the last balances of each month
 treasury accounts where account_type = local bank
 {% enddocs %}
 
-{% docs rpt_treasury_liquidity__long_term_investments %}
-Goldman Sachs 9768 and Morgan Stanley 3854 & 3855 accounts
+{% docs rpt_treasury_liquidity__short_term_investments %}
+BMO - USD - Deel Inc. - Investments - 7659
+Citibank - USD - Deel Inc. - Investments - 6725
+IDB - USD - Deel Inc. - Investments - 3780
 {% enddocs %}
 
 {% docs rpt_treasury_liquidity__month %}
@@ -63,8 +65,11 @@ pooling accounts minus wise. Financial accounts;
 treasury accounts where account_type = psp
 {% enddocs %}
 
-{% docs rpt_treasury_liquidity__short_medium_term_investments %}
-all account_type = investment from treasury accounts EXCEPT the following accounts; Goldman Sachs 9768 and Morgan Stanley 3854 & 3855
+{% docs rpt_treasury_liquidity__medium_long_term_investments %}
+all account_type = investment from treasury accounts EXCEPT the following accounts; 
+BMO - USD - Deel Inc. - Investments - 7659
+Citibank - USD - Deel Inc. - Investments - 6725
+IDB - USD - Deel Inc. - Investments - 3780
 {% enddocs %}
 
 {% docs rpt_treasury_liquidity__tms_ap_usd_amount_out %}

@@ -54,9 +54,9 @@ models:
         description: |
           {{ doc("rpt_treasury_liquidity__local_bank_accounts") }}
 
-      - name: long_term_investments
+      - name: short_term_investments
         description: |
-          {{ doc("rpt_treasury_liquidity__long_term_investments") }}
+          {{ doc("rpt_treasury_liquidity__short_term_investments") }}
 
       - name: month
         description: |
@@ -70,9 +70,9 @@ models:
         description: |
           {{ doc("rpt_treasury_liquidity__psp_accounts") }}
 
-      - name: short_medium_term_investments
+      - name: medium_long_term_investments
         description: |
-          {{ doc("rpt_treasury_liquidity__short_medium_term_investments") }}
+          {{ doc("rpt_treasury_liquidity__medium_long_term_investments") }}
 
       - name: tms_ap_usd_amount_out
         description: |

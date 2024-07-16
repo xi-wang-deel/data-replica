@@ -24,9 +24,9 @@ with cash_base as (
                 4020, 4016, 4018, 4015, 4014, 4021, 4012, 4013, 4022, 4011, 4024, 4017, 4023, 4025
             ) then bal.usd_balance
         end) as notional_pool_accounts,
-        sum(case when acc.financial_account_id in (1335, 483, 628) then bal.usd_balance end) as long_term_investments,
-        sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (1335, 483, 628) then bal.usd_balance end)
-            as short_medium_term_investments,
+        sum(case when acc.financial_account_id in (482, 480, 1001) then bal.usd_balance end) as short_term_investments,
+        sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then bal.usd_balance end)
+            as medium_long_term_investments,
         sum(case when acc.account_type = 'Local Bank' then bal.usd_balance end) as local_bank_accounts,
         sum(case when acc.account_type = 'PSP' then bal.usd_balance end) as psp_accounts
 
@@ -169,8 +169,8 @@ final as (
         cb.total_cash,
         cb.exotic_currency_accounts,
         cb.notional_pool_accounts,
-        cb.long_term_investments,
-        cb.short_medium_term_investments,
+        cb.short_term_investments,
+        cb.medium_long_term_investments,
         cb.local_bank_accounts,
         cb.psp_accounts,
         pp.pending_invoice_payments_usd,
