@@ -2,7 +2,7 @@ import json
 import logging
 
 import pandas as pd
-from deel_custom_packages.utils.dbt_manifest_graph import Manifest
+from dbt_manifest_graph import Manifest
 
 # we need to add pandas to the requirements.txt file
 
@@ -142,7 +142,7 @@ class JoinDf:
     def join_dataframes(self):
         df = pd.merge(self.df1, self.df2, left_on="node", right_on="unique_id")
 
-        df = df.iloc[:, [8, 14, 1, 3, 4, 5, 11, 12, 13, 9]]
+        df = df.iloc[:, [8, 14, 1, 3, 4, 5, 15, 12, 13, 9]]
 
         return df
 
