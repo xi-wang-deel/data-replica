@@ -91,6 +91,11 @@ view: csat_typeform {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: entity_id {
+    type: number
+    sql: ${TABLE}."ENTITY_ID" ;;
+  }
+
   dimension: profile_email {
     type: string
     sql: ${TABLE}."PROFILE_EMAIL" ;;
@@ -246,11 +251,11 @@ view: csat_typeform {
 
 
   set: answer_details {
-    fields: [survey_id, answer_id, organization_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    fields: [survey_id, answer_id, organization_id, entity_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, question_category, answer_value, submitted_at_date]
   }
 
   set: survey_details {
-    fields: [survey_id, organization_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, submitted_at_date, count_answers]
+    fields: [survey_id, organization_id, entity_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, submitted_at_date, count_answers]
   }
 
 }
