@@ -1816,6 +1816,14 @@ org_map as (
     group by 1, 2, 3
 ),
 
+teams as (
+    select
+        team_id,
+        organization_id,
+        count(organization_id) over (partition by team_id) as count_orgs
+    from {{ ref('stg_deel_public__teams') }}
+),
+
 final as (
     select distinct
         coalesce(manual_shift.shifted_revenue_date, revenue_union.revenue_date)::date as revenue_date,
@@ -1829,6 +1837,8 @@ final as (
         revenue_union.is_card_transaction,
         revenue_union.profile_id::int as profile_id,
         revenue_union.report_id,
+        org_map.org_count,
+        prof_split.team_count,
         case
             when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 28804 then 7594
             when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110111 then 25710
@@ -1838,6 +1848,10 @@ final as (
             when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110447 then 28893
             when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 112149 then 5123
             when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 112592 then 26627
+            -- bug found in those revenue streams where the qty of orgs is teams structure is smaller than the one on profile to org mapping
+            -- so we are adding this condition to streams 2,4,8 as a way to prevent that
+            when revenue_union.revenue_stream_id in (2, 4, 8) and coalesce(prof_split.team_count, org_map.org_count) > teams.count_orgs
+                then org_map.organization_id
             else coalesce(teams.organization_id, org_map.organization_id, revenue_union.organization_id)
         end as organization_id,
         revenue_union.type as revenue_stream_type,
@@ -1886,19 +1900,7 @@ final as (
         end as arr_in_usd_new,
         rs.business_unit,
         rs.primary_product_code,
-        rs.new_revenue_type,
-        {{ dbt_utils.generate_surrogate_key(
-            ['revenue_union.transaction_id',
-            'revenue_union.invoice_id',
-            'revenue_union.contract_id',
-            'revenue_union.revenue_date',
-            'revenue_union.revenue_stream_id',
-            'coalesce(revenue_union.team_id, prof_split.team_id)',
-            'revenue_union.type',
-            'revenue_union.report_id',
-            'revenue_union.revenue_in_usd / coalesce(prof_split.team_count, org_map.org_count, 1)',
-            'coalesce(teams.organization_id, org_map.organization_id, revenue_union.organization_id)']
-        ) }} as revenue_key
+        rs.new_revenue_type
     from
         revenue_union
         left join {{ ref('stg_deel_public__profile') }} as profile
@@ -1914,7 +1916,7 @@ final as (
                 and revenue_union.revenue_date::date = prof_split.date
                 and profile.profile_type = prof_split.profile_type
                 and revenue_union.team_id is null
-        left join {{ ref('stg_deel_public__teams') }} as teams
+        left join teams
             on
                 teams.team_id = coalesce(revenue_union.team_id, prof_split.team_id)
         left join {{ ref('stg_deel_revenue__revenues_manual_shift') }} as manual_shift
@@ -1930,5 +1932,19 @@ final as (
         and {{ filter_out_test_contract_id('revenue_union.contract_id') }} -- TODO: this should be only in one place before/after snapshot
 )
 
-select *
+select
+--adding the revenue key after all the transformations avoiding duplicates
+       {{ dbt_utils.generate_surrogate_key(
+            ['transaction_id',
+            'invoice_id',
+            'contract_id',
+            'revenue_date',
+            'revenue_stream_id',
+            'team_id',
+            'revenue_stream_type',
+            'report_id',
+            'revenue_in_usd',
+            'organization_id']
+        ) }} as revenue_key,
+    *
 from final

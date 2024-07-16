@@ -16,21 +16,6 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
-refunded_input as (
-    select
-        ri.root_invoice_id,
-        round(sum(ri.child_invoice_exchange_fees), 2) as refunded_exchange_fee
-    from {{ ref('refunded_invoices') }} as ri
-        left join {{ ref('base_invoices') }} as i
-            on ri.child_invoice_id = i.invoice_id
-    where
-        ri.child_invoice_exchange_fees > 0
-        --for deposits, we don't give back the fx amounts to the client when we refund the deposit starting in 2023
-        and
-        i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT')
-    group by 1
-),
-
 spread as (
     select
         tr.transaction_id,
@@ -43,7 +28,6 @@ spread as (
         inv.paid_at,
         inv.payment_currency as currency,
         inv.exchange_fee,
-        coalesce(ri.refunded_exchange_fee, 0) as refunded_exchange_fee,
         abs(tr.amount) as amount,
         coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
         iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
@@ -62,12 +46,11 @@ spread as (
             on
                 tr.currency = c.to_currency
                 and inv.paid_at::date = c.conversion_date
-        left join refunded_input as ri on inv.invoice_id = ri.root_invoice_id
     where
         (
             inv.is_paid = true
             or (
-                inv.status = 'processing'
+                inv.status in ('processing', 'refunded')
                 and inv.paid_at is not null
             )
             or (inv.processed_at is not null)
@@ -87,7 +70,6 @@ final as (
         paid_at,
         currency,
         exchange_fee,
-        refunded_exchange_fee,
         fx_rate_from_forex,
         fx_rate,
         fx_risks,
@@ -95,7 +77,7 @@ final as (
         version,
         case version
             when 'v1' then amount * coalesce(fx_risks, fx_risk, 0)
-            when 'v2' then exchange_fee - refunded_exchange_fee
+            when 'v2' then exchange_fee
         end as rev_amount,
         rev_amount / fx_rate as amount_usd
     from spread
