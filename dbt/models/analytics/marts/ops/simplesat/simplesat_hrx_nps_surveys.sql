@@ -1,8 +1,10 @@
+--simplesat_hrx_nps_surveys.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'simplesat',
-    tags = ['simplesat'],
+    tags = ['simplesat']
 ) }}
 
 with nps_surveys as (
@@ -95,7 +97,7 @@ final as (
         s.follow_up_answer_question_title,
         s.follow_up_answer_question_type,
         s.user_category_based_on_support_tickets_count_to_date,
-        s.survey_cohort_month,
+        s.survey_cohort as survey_cohort_month,
         s.cohort_category,
         p.survey_profile_type,
         bo.name as organization_name,

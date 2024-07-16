@@ -60,3 +60,7 @@ This attribute stores the actual start date of the contract or employment. It is
 {% docs stg_simplesat__custom_attributes__max_updated_date %}
 This attribute contains the most recent date when the feedback or rating was updated. It is used to track the recency and relevance of the information.
 {% enddocs %}
+
+{% docs stg_simplesat__custom_attributes__survey_cohort %}
+This field represents the month of the cohort in quarters. It specifies the duration (in months) that has passed since the start of the cohort. Possible values include '3 months', '6 months', '9 months', '12 months', '15 months', '21 months', '24 months', '33 months', '36 months', and so on.
+{% enddocs %}

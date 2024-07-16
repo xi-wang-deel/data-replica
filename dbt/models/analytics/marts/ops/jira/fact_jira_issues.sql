@@ -647,6 +647,7 @@ final as (
         issues.all_states_multiselect_1,
         issues.all_states_multiselect_2,
         issues.embedded_payroll_root_cause,
+        issues.customfield_14730_employer_registration_of_a_client_entity,
         issues.number_of_impacted_users,
 
         -- Booleans

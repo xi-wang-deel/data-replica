@@ -70,3 +70,7 @@ models:
       - name: max_updated_date
         description: |
           {{ doc("stg_simplesat__custom_attributes__max_updated_date") }}
+
+      - name: survey_cohort
+        description: |
+          {{ doc("stg_simplesat__custom_attributes__survey_cohort") }}

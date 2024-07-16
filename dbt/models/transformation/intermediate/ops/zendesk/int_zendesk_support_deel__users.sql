@@ -45,7 +45,7 @@ zd_email_admin_data as (
             on p.profile_id = eor.employee_profile_id
     where
         p.profile_type not in ('icp')
-        and p.kyc not in ('suspected', 'rejected')
+        and (p.kyc not in ('suspected', 'rejected') or p.kyc is null)
     group by 1
 )
 

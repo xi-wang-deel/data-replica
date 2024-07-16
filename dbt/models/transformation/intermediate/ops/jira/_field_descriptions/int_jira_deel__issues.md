@@ -2756,6 +2756,13 @@ Source: JIRA  - 'customfield_147230' -
 Business Owner: salome.schwarz@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14730_employer_registration_of_a_client_entity %}
+Service Desk: employer registration of a client entity - 
+label: employer registration of a client entity
+Source: JIRA  - 'customfield_14730' - 
+Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
 Source: JIRA  -customfield_13517- 

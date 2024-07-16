@@ -127,7 +127,7 @@ models:
         description: |
           {{ doc("int_simplesat_hrx_nps_surveys__user_category_based_on_support_tickets_count_to_date") }}
 
-      - name: survey_cohort
+      - name: survey_cohort_month
         description: |
           {{ doc("int_simplesat_hrx_nps_surveys__survey_cohort") }}
 

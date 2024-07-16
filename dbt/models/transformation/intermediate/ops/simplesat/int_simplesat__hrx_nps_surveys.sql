@@ -1,3 +1,5 @@
+--int_simplesat__hrx_nps_surveys.sql
+
 {{ config(
     materialized = "table",
     schema = "simplesat",
@@ -66,16 +68,16 @@ select
     nps.follow_up_answer_question_title,
     nps.follow_up_answer_question_type,
     t.user_category_based_on_support_tickets_count_to_date,
-    try_to_number(regexp_substr(ca.survey_cohort, '[0-9]+')) as survey_cohort_month,
+    ca.survey_cohort,
     case
         when lower(survey_name) like '%onboarding%' then '1 - onboarding'
-        when survey_name = 'Quarterly NPS' and survey_cohort_month = '3' then '2 - 3 months'
-        when survey_name = 'Quarterly NPS' and survey_cohort_month = '6' then '3 - 6 months'
-        when survey_name = 'Quarterly NPS' and survey_cohort_month = '9' then '4 - 9 months'
-        when survey_name = 'Quarterly NPS' and survey_cohort_month = '12' then '5 - 12 months'
-        when survey_name = 'Quarterly NPS' and survey_cohort_month between '15' and '21' then '6 - 1-2 years'
-        when survey_name = 'Quarterly NPS' and survey_cohort_month between '24' and '33' then '7 - 2-3 years'
-        when survey_name = 'Quarterly NPS' and survey_cohort_month >= '36' then '8 - 3+ years'
+        when nps.survey_name = 'Quarterly NPS' and ca.survey_cohort = '3' then '2 - 3 months'
+        when nps.survey_name = 'Quarterly NPS' and ca.survey_cohort = '6' then '3 - 6 months'
+        when nps.survey_name = 'Quarterly NPS' and ca.survey_cohort = '9' then '4 - 9 months'
+        when nps.survey_name = 'Quarterly NPS' and ca.survey_cohort = '12' then '5 - 12 months'
+        when nps.survey_name = 'Quarterly NPS' and ca.survey_cohort between '15' and '21' then '6 - 1-2 years'
+        when nps.survey_name = 'Quarterly NPS' and ca.survey_cohort between '24' and '33' then '7 - 2-3 years'
+        when nps.survey_name = 'Quarterly NPS' and ca.survey_cohort >= '36' then '8 - 3+ years'
     end as cohort_category,
 
     -- Numerics

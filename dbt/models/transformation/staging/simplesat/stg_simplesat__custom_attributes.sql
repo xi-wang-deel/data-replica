@@ -1,3 +1,5 @@
+--stg_simplesat__custom_attributes.sql
+
 {{ config(
     materialized = "view",
     schema = "simplesat",
@@ -29,11 +31,11 @@ select
     customer_json:custom_attributes:"Country"::string as country,
     customer_json:custom_attributes:"Profile Type"::string as profile_type,
     customer_json:custom_attributes:"Admin Payslip Link"::string as admin_payslip_link,
-    customer_json:custom_attributes:"Survey Cohort"::string as survey_cohort,
     array_to_string(customer_json:tags::array, ', ') as tags,
 
 
     -- Numerics
+    customer_json:custom_attributes:"MONTHS_SINCE_ACTIVE_FOR_NPS"::number as survey_cohort,
 
     -- Booleans
 

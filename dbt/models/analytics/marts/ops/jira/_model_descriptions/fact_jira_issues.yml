@@ -2057,6 +2057,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__embedded_payroll_root_cause") }}
 
+      - name: customfield_14730_employer_registration_of_a_client_entity
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14730_employer_registration_of_a_client_entity") }}
+
       - name: has_linked_dr_issues
         description: |
           {{ doc("int_jira_deel_issues__has_linked_dr_issues") }}

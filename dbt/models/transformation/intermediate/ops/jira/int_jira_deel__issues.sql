@@ -947,11 +947,12 @@ final as ( -- final to combine all CTEs
         -----GPKTLO_project
         aifhf.issue_urgency,
 
-        ---Other projects multiselect
+        ---Other projects
         aifhf.all_countries_multiselect,
         aifhf.all_states_multiselect_1,
         aifhf.all_states_multiselect_2,
         aifhf.embedded_payroll_root_cause,
+        aifhf.customfield_14730_employer_registration_of_a_client_entity,
 
         -----issue_field_history_fields
         ijc_fields.first_assigned_at,
