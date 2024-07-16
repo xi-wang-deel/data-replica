@@ -24,6 +24,18 @@ org_roles as (
     group by 1, 2
 ),
 
+org_poc as (
+    select
+        profile_id,
+        organization_id,
+        listagg(distinct poc_type, '; ') as poc_type_list, -- semicolon-delimited format is relevant for Gainsight to ingest properly from external sources 
+        listagg(distinct concat(poc_type, '_', poc_region), '; ') as poc_region_list, --  add the type for differentiation between regions 
+        listagg(distinct concat(poc_type, '_', poc_notes), '; ') as poc_notes_list,  --  add the type for differentiation between notes 
+        max(poc_level) as poc_level -- keep the max seniority level in case there are multiple entries per profile
+    from {{ ref('stg_deel_public__organization_main_pocs') }}
+    group by all
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['pom.profile_id','pom.organization_id','pom.profile_type']) }} as unique_key,
@@ -31,13 +43,21 @@ final as (
         pom.organization_id,
         pom.profile_type,
         orgr.organization_role_list,
-        orgr.is_organization_admin
+        orgr.is_organization_admin,
+        org_poc.poc_type_list,
+        org_poc.poc_region_list,
+        org_poc.poc_notes_list,
+        org_poc.poc_level
     from
         profile_org_mapping as pom
         left join org_roles as orgr
             on
                 pom.organization_id = orgr.organization_id
                 and pom.profile_id = orgr.profile_id
+        left join org_poc
+            on
+                pom.organization_id = org_poc.organization_id
+                and pom.profile_id = org_poc.profile_id
 )
 
 select *

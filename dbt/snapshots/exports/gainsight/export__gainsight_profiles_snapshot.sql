@@ -27,6 +27,10 @@ with users as ( -- Todo: keeping legacy code from vitally - need to revisit our 
         p.country as country_code,
         m.organization_role_list,
         m.is_organization_admin,
+        m.poc_type_list,
+        m.poc_region_list,
+        m.poc_notes_list,
+        m.poc_level,
         p.last_paid_invoice as max_invoice_paid_at,
         p.last_login as max_login_at
     from
@@ -70,6 +74,10 @@ final as (
         u.country_code,
         u.organization_role_list,
         u.is_organization_admin,
+        u.poc_type_list,
+        u.poc_region_list,
+        u.poc_notes_list,
+        u.poc_level,
 
     -- Timestamps
         u.created_at,

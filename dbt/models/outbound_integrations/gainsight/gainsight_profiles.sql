@@ -62,8 +62,12 @@ final as (
         domain_type,
         country_code,
         organization_role_list,
+        poc_type_list,
+        poc_region_list,
+        poc_notes_list,
+        poc_level,
 
-        -- booleans
+        -- Booleans
         is_organization_admin,
 
         -- Timestamps

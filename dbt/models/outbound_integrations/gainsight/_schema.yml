@@ -98,6 +98,22 @@ models:
         description: |
           {{ doc("export_gainsight_profiles__deleted_at") }}
 
+      - name: poc_type_list
+        description: |
+          {{ doc("base_profile_organization_mapping__poc_type_list") }}
+
+      - name: poc_region_list
+        description: |
+          {{ doc("base_profile_organization_mapping__poc_region_list") }}
+
+      - name: poc_notes_list
+        description: |
+          {{ doc("base_profile_organization_mapping__poc_notes_list") }}
+
+      - name: poc_level
+        description: |
+          {{ doc("stg_deel_public__organization_main_pocs__poc_level") }}
+
   - name: gainsight_organizations
     description: |
       Data Owner: CS Analytics Engineering      
