@@ -106,11 +106,17 @@ view: +rpt_treasury_liquidity {
 
   parameter: investment_values {
     type: unquoted
-    default_value: "0.4"
+    default_value: "0"
+    allowed_value: {
+      label: "0%"
+      value: "0"
+    }
+
     allowed_value: {
       label: "10%"
       value: "0.1"
     }
+
     allowed_value: {
       label: "20%"
       value: "0.2"
@@ -181,7 +187,8 @@ view: +rpt_treasury_liquidity {
   dimension: investment_multiplier {
     label_from_parameter: investment_values
     sql:
-    {% if investment_values._parameter_value == "0.1" %} 0.1
+    {% if investment_values._parameter_value == "0" %} 0
+    {% elsif investment_values._parameter_value == "0.1" %} 0.1
     {% elsif investment_values._parameter_value == "0.2" %} 0.2
     {% elsif investment_values._parameter_value == "0.3" %} 0.3
     {% elsif investment_values._parameter_value == "0.4" %} 0.4
@@ -226,20 +233,12 @@ view: +rpt_treasury_liquidity {
 #################
 
 #{
-    measure: liquid_cash {
-      type:  sum
-      label: "Liquid Cash"
-      value_format_name: currency_value_format
-      description: "sum of cash elements; pooling, investments(40%) & psps"
-      sql: ${notional_pool_accounts} + ((${short_term_investments})* 0.4) + ${psp_accounts} ;;
-    }
-
     measure: cash_remaining {
       type:  sum
       label: "Cash Remaining"
       value_format_name: currency_value_format
       description: "Liquid Cash minus AP, IC debt, deposits and expected payouts"
-      sql: ((${notional_pool_accounts} + ((${short_term_investments})* ${investment_multiplier}) + ${psp_accounts}) + ${pending_invoice_payments_usd}) -
+      sql: ((${notional_pool_accounts} + ${short_term_investments} + ((${medium_long_term_investments})* ${investment_multiplier}) + ${psp_accounts}) + ${pending_invoice_payments_usd}) -
         (${tms_ap_usd_amount_out} + ((${deposit_usd_running_bal})*${deposit_multiplier}) + ((${ic_debt})*${ic_holdings_multiplier}) + ${expected_eor_payouts_usd} + ${expected_gp_payouts_usd});;
     }
 
@@ -251,10 +250,18 @@ view: +rpt_treasury_liquidity {
       description: "sum of USD balances from fact_last_treasury_balance_per_day"
     }
 
+    measure: sum_total_accounts {
+      label: "Total Accounts USD"
+      type: sum
+      value_format_name: currency_value_format
+      sql: ${notional_pool_accounts} + ${short_term_investments} + ${medium_long_term_investments} + ${psp_accounts} + ${local_bank_accounts} ;;
+      description: "sum of USD balances from notional pool, psp, local banks, ST investments + mlt investments"
+    }
+
     measure: sum_exotic_currency_accounts {
       label: "Exotic Currency Accounts USD"
       type: sum
-      value_format_name: currency_value_format
+      value_format_name: decimal_0
       sql: ${TABLE}.exotic_currency_accounts ;;
       description: "Sum usd balance amounts for specified exotic currencies
       'AMD','ALL','BAM','INR','IDR','PHP','IDR','TWD','KRW','RWF','UYU','BOB','ARS'"

@@ -188,7 +188,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: amd_currency_usd_amount {
     type: sum
     label: "AMD USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('AMD') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -199,7 +199,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: all_currency_usd_amount {
     type: sum
     label: "ALL USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('ALL') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -210,7 +210,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: bam_currency_usd_amount {
     type: sum
     label: "BAM USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('BAM') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -221,7 +221,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: irn_currency_usd_amount {
     type: sum
     label: "IRN USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('INR') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -232,7 +232,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: idr_currency_usd_amount {
     type: sum
     label: "IDR USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('IDR') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -243,7 +243,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: php_currency_usd_amount {
     type: sum
     label: "PHP USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('PHP') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -254,7 +254,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: twd_currency_usd_amount {
     type: sum
     label: "TWD USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('TWD') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -265,7 +265,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: krw_currency_usd_amount {
     type: sum
     label: "KRW USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('KRW') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -276,7 +276,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: rwf_currency_usd_amount {
     type: sum
     label: "RWF USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('RWF') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -287,7 +287,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: uyu_currency_usd_amount {
     type: sum
     label: "UYU USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('UYU') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -298,7 +298,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: bob_currency_usd_amount {
     type: sum
     label: "BOB USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('BOB') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
@@ -309,7 +309,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: ars_currency_usd_amount {
     type: sum
     label: "ARS USD Amount"
-    value_format_name: usd
+    value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('ARS') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
