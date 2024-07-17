@@ -18,3 +18,7 @@ models:
       - name: control_mapping
         description: |
           {{ doc('dim_department_lookup__control_mapping')}}
+
+      - name: parent_department
+        description: |
+          {{ doc('dim_department_lookup__parent_department')}}

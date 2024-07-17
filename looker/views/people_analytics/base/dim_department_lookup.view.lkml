@@ -13,7 +13,7 @@ view: dim_department_lookup {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:07/10/24;;
-## Updated date:07/10/24;;
+## Updated date:07/17/24;;
 ## Description:'';;
 
 #}
@@ -23,6 +23,12 @@ view: dim_department_lookup {
 ##################
     
 #{
+
+  dimension: parent_department {
+    type: string
+    sql: ${TABLE}.parent_department ;;
+    description: "Name of the Parent Deparment"
+  }
 
   dimension: department_hr {
     type: string

@@ -12,6 +12,7 @@
 
 with final as (
     select
+        parent_department,
         department as department_hr,
         current_biz_control_mapping as control_mapping
 
