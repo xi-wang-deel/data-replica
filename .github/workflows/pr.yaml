@@ -99,6 +99,7 @@ jobs:
         with:
           python-version: 3.10.8
       - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/get-secrets
       - uses: ./.github/actions/dbt-sf-conn
 
       - name: run sql
@@ -185,6 +186,7 @@ jobs:
         with:
           python-version: 3.10.8
       - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/get-secrets
       - uses: ./.github/actions/dbt-sf-conn
 
       - name: get commit message
@@ -210,7 +212,7 @@ jobs:
           bash orchestration/python_lint/python_lint.sh
 
       - name: Cancel Workflow on Failure
-        if: failure()
+        if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
         uses: ./.github/actions/cancel-workflow
 
   validate_configs:
@@ -251,3 +253,31 @@ jobs:
           else
             echo "No changes in dbt_dynamic_dags/config.yaml. Exiting..."
           fi
+
+  dbt-file-and-schema-test:
+    runs-on: [global-general]
+    needs: get_changed_files
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      PYTHONPATH: ${{ github.workspace }}/orchestration
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.10.8
+      - uses: ./.github/actions/get-secrets
+
+      - name: test dbt docs
+        run: |
+          python3 orchestration/dbt_test/dbt_docs_test.py
+
+      - name: test dbt directories
+        run: |
+          python3 orchestration/dbt_test/dbt_dir_test.py
+
+      - name: Cancel Workflow on Failure
+        if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
+        uses: ./.github/actions/cancel-workflow
