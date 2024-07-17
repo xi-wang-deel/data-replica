@@ -12,7 +12,6 @@
 with success_plan as (
     select *
     from {{ ref('int_gainsight_success_plan_by_product') }}
-    where sf_opportunity_id is not null -- Keeping only success plans with assigned sales opportunities. (Requirement for onboarding SPs, setup by the CS team)
 ),
 --------------------
 
