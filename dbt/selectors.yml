@@ -23,8 +23,6 @@ selectors:
         - method: path
           value: 'models/transformation/intermediate/core/gtm'
         - method: path
-          value: 'models/analytics/marts/core/fact_organization_daily.sql'
-        - method: path
           value: 'models/analytics/marts/core/fact_organization_monthly.sql'
 
   - name: core_spines

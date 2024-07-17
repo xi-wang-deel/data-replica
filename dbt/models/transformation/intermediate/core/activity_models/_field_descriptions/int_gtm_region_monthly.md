@@ -11,3 +11,8 @@ This is a unique md5 hash for the grain of GTM monthly models (headcount, accoun
 - business_unit
 - primary_product_code
 {% enddocs %}
+
+
+{% docs int_region_gtm_monthly__reporting_month %}
+Anchor month for reporting, e.g. Opportunity Close Date for opportunity_closed_ metrics
+{% enddocs %}

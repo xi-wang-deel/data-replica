@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_organization_csat_monthly
+    description: |
+      Data Owner: Data Platform Team
+
+      DEV Owner: None
+
+      This model is intended to aggegate Product CSAT activity at the day, organization, business unit, and product code granularity.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_csat_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_organization_csat_monthly__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_csat_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_csat_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_csat_mapping__primary_product_code") }}
+
+      - name: csat_reviews_submitted
+        description: |
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted") }}
+
+      - name: csat_reviews_submitted_good
+        description: |
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_good") }}
+
+      - name: csat_reviews_submitted_bad
+        description: |
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_bad") }}
+
+      - name: csat_reviews_submitted_neutral
+        description: |
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_neutral") }}

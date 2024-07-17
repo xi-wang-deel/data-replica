@@ -120,8 +120,7 @@ models:
           {{ doc("int_credit_control__is_current_state") }}     
 
       - name: date
-        description: |
-          {{ doc("fact_organization_daily__date") }}
+        description: ''
 
       - name: paid_or_current_date
         description: |

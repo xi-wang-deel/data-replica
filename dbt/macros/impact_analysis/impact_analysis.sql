@@ -10,13 +10,12 @@
         ('revenue','analytics', 'dbt_revenue', 'fact_revenues'),
         ('contract','analytics', 'dbt_contracts', 'dim_contracts'),
         ('marketing','analytics', 'dbt_marketing', 'attribution'),
-        ('core_daily','analytics', 'dbt_core', 'fact_organization_daily'),
         ('core_monthly','analytics', 'dbt_core', 'fact_organization_monthly')
     ] %}
 
     -- Run check on object_type argument, provide error message with argument options
-    {% if not object_type in ['contract', 'revenue', 'marketing', 'core_daily', 'core_monthly'] %}
-        {{ print('\033[31m[FAILED]\033[0m Something is wrong, please check your macro arguments. We accept \033[33mrevenue\033[0m, \033[33mmarketing\033[0m, \033[33mcontract\033[0m, \033[33mcore_daily\033[0m, and \033[33mcore_monthly\033[0m as arguments.') }}
+    {% if not object_type in ['contract', 'revenue', 'marketing', 'core_monthly'] %}
+        {{ print('\033[31m[FAILED]\033[0m Something is wrong, please check your macro arguments. We accept \033[33mrevenue\033[0m, \033[33mmarketing\033[0m, \033[33mcontract\033[0m, and \033[33mcore_monthly\033[0m as arguments.') }}
     {% endif %}
 
     -- ----------------------------------
@@ -70,8 +69,6 @@
     ] %}
 
     {% set core_macro_arguments = [
-        ('core_daily', 'date_comparison_daily', 'month'),
-        ('core_daily', 'dimension_comparison', 'business_unit'),
         ('core_monthly', 'date_comparison_monthly', 'month'),
         ('core_monthly', 'dimension_comparison', 'business_unit')
     ] %}

@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: int_organization_gmv_monthly
+    description: |
+      Data Owner: Data Platform Team
+
+      DEV Owner: None
+
+      This model is intended to aggegate GMV activity at the month, organization, business unit, and product code granularity.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_gmv_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_organization_gmv_monthly__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_gmv_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_contract_mapping__primary_product_code") }}
+
+      - name: gmv_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_amount_usd") }}
+
+      - name: gmv_paid_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_paid_amount_usd") }}
+
+      - name: gmv_processing_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_processing_amount_usd") }}
+
+      - name: gmv_pending_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_pending_amount_usd") }}
+
+      - name: gmv_open_amount_usd
+        description: |
+          {{ doc("int_organization_gmv_daily__gmv_open_amount_usd") }}

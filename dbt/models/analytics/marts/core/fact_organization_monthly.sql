@@ -42,14 +42,6 @@ with active_org_date_spine as ( -- import date values (month only) for date spin
     {% endif %}
 ),
 
-organization_daily_stats as ( -- import for data points on organization level
-    select *
-    from {{ ref('fact_organization_daily') }}
-    {% if is_incremental() %}
-      where reporting_date >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
 org_rev_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
     select *
     from {{ ref('int_organization_revenue_monthly') }}
@@ -98,34 +90,28 @@ organization_golden_deel_monthly as (
     {% endif %}
 ),
 
-organization_monthly_agg as (
-    select
-        date_trunc(month, odc.reporting_date) as date_c,
-        odc.organization_id,
-        odc.business_unit,
-        odc.primary_product_code,
-        {{ dbt_utils.generate_surrogate_key(['date_c', 'odc.organization_id', 'odc.business_unit', 'odc.primary_product_code']) }}
-            as unique_key,
+organization_csat_monthly as (
+    select *
+    from {{ ref('int_organization_csat_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
 
-        -- count zd tickets
-        sum(odc.zd_tickets_created) as zd_tickets_created,
-        sum(odc.zd_tickets_first_escalated) as zd_tickets_first_escalated,
+organization_gmv_monthly as (
+    select *
+    from {{ ref('int_organization_gmv_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
 
-        -- csat ratings
-        sum(odc.csat_reviews_submitted) as csat_reviews_submitted,
-        sum(odc.csat_reviews_submitted_good) as csat_reviews_submitted_good,
-        sum(odc.csat_reviews_submitted_bad) as csat_reviews_submitted_bad,
-        sum(odc.csat_reviews_submitted_neutral) as csat_reviews_submitted_neutral,
-
-        -- gmv
-        sum(odc.gmv_amount_usd) as gmv_amount_usd,
-        sum(odc.gmv_paid_amount_usd) as gmv_paid_amount_usd,
-        sum(odc.gmv_processing_amount_usd) as gmv_processing_amount_usd,
-        sum(odc.gmv_pending_amount_usd) as gmv_pending_amount_usd,
-        sum(odc.gmv_open_amount_usd) as gmv_open_amount_usd
-
-    from organization_daily_stats as odc
-    group by 1, 2, 3, 4
+organization_zd_tickets_monthly as (
+    select *
+    from {{ ref('int_organization_zd_tickets_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
 ),
 
 final as ( -- join all aggregations together and use date spine to represent all days for organization
@@ -155,14 +141,14 @@ final as ( -- join all aggregations together and use date spine to represent all
         oem.engage_plugins_active_monthly,
 
         -- count zd tickets
-        oacd.zd_tickets_created,
-        oacd.zd_tickets_first_escalated,
+        oztm.zd_tickets_created,
+        oztm.zd_tickets_first_escalated,
 
         -- csat ratings
-        oacd.csat_reviews_submitted,
-        oacd.csat_reviews_submitted_good,
-        oacd.csat_reviews_submitted_bad,
-        oacd.csat_reviews_submitted_neutral,
+        ocsatm.csat_reviews_submitted,
+        ocsatm.csat_reviews_submitted_good,
+        ocsatm.csat_reviews_submitted_bad,
+        ocsatm.csat_reviews_submitted_neutral,
 
         -- organization payable metrics
         opm.contracts_payable,
@@ -178,11 +164,11 @@ final as ( -- join all aggregations together and use date spine to represent all
         round(opm.invoice_issued_amount_usd, 2) as invoice_issued_amount_usd,
 
         -- gmv
-        round(oacd.gmv_amount_usd, 2) as gmv_amount_usd,
-        round(oacd.gmv_paid_amount_usd, 2) as gmv_paid_amount_usd,
-        round(oacd.gmv_processing_amount_usd, 2) as gmv_processing_amount_usd,
-        round(oacd.gmv_pending_amount_usd, 2) as gmv_pending_amount_usd,
-        round(oacd.gmv_open_amount_usd, 2) as gmv_open_amount_usd,
+        round(ogm.gmv_amount_usd, 2) as gmv_amount_usd,
+        round(ogm.gmv_paid_amount_usd, 2) as gmv_paid_amount_usd,
+        round(ogm.gmv_processing_amount_usd, 2) as gmv_processing_amount_usd,
+        round(ogm.gmv_pending_amount_usd, 2) as gmv_pending_amount_usd,
+        round(ogm.gmv_open_amount_usd, 2) as gmv_open_amount_usd,
 
         -- revenue producing contracts
         rc.contracts_generating_revenue,
@@ -215,8 +201,6 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.products_churned_in_next_12m_orgs_above_500_usd,
         orm.products_won_back_in_next_12m_orgs_above_500_usd
     from active_org_date_spine as acods
-        left join organization_monthly_agg as oacd
-            on acods.unique_key = oacd.unique_key
         left join org_rev_monthly as rc
             on acods.unique_key = rc.unique_key
         left join organization_engage_monthly as oem
@@ -229,6 +213,12 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = orm.unique_key
         left join organization_golden_deel_monthly as ogdm
             on acods.unique_key = ogdm.unique_key
+        left join organization_csat_monthly as ocsatm
+            on acods.unique_key = ocsatm.unique_key
+        left join organization_gmv_monthly as ogm
+            on acods.unique_key = ogm.unique_key
+        left join organization_zd_tickets_monthly as oztm
+            on acods.unique_key = oztm.unique_key
 )
 
 select *
