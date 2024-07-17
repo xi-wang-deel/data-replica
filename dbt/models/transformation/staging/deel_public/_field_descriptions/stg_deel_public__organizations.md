@@ -114,6 +114,10 @@ Whether the organization has HRIS Disability Status Demographic Field enabled
 Whether the organization has HRIS Sexual Orientation Demographic Field enabled
 {% enddocs %}
 
+{% docs deel_public_organization__is_hris_direct_employee_payroll_data_collection_enabled %}
+Whether the organization has payroll data collection enabled for direct employees
+{% enddocs %}
+
 {% docs deel_public_organization__is_early_invoice_in_contract_currency %}
 Organization-level flag. If true, early invoices will be created in contract currency
 {% enddocs %}

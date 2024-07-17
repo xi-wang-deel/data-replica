@@ -421,6 +421,7 @@ final as (
         base_organization.is_hris_religious_beliefs_field_enabled,
         base_organization.is_hris_veteran_status_field_enabled,
         base_organization.is_hris_disability_status_field_enabled,
+        base_organization.is_hris_direct_employee_payroll_data_collection_enabled,
         base_organization.is_daily_digest_active,
 
         -- Booleans - Product Activation

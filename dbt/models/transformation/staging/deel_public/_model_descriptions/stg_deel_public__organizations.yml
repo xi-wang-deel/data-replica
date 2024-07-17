@@ -151,6 +151,10 @@ models:
         description: |
           {{ doc("deel_public_organization__is_hris_disability_status_field_enabled") }}
 
+      - name: is_hris_direct_employee_payroll_data_collection_enabled
+        description: |
+          {{ doc("deel_public_organization__is_hris_direct_employee_payroll_data_collection_enabled") }}
+
       - name: max_eor_overdue_invoice_due_at
         description: |
           {{ doc("deel_public_organization__max_eor_overdue_invoice_due_at") }}

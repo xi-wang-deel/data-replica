@@ -55,6 +55,7 @@ with final as (
         hris_demographic_religious_beliefs_enabled as is_hris_religious_beliefs_field_enabled,
         hris_demographic_veteran_status_enabled as is_hris_veteran_status_field_enabled,
         hris_demographic_disability_status_enabled as is_hris_disability_status_field_enabled,
+        hris_direct_employee_payroll_data_enabled as is_hris_direct_employee_payroll_data_collection_enabled,
         coalesce(white_label_enabled_at is not null, false) as is_whitelabel_enabled,
         is_early_invoice_in_contract_currency,
         is_contractor_payout_blocked,

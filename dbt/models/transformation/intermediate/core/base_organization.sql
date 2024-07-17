@@ -638,6 +638,7 @@ final as (
         org.is_hris_religious_beliefs_field_enabled,
         org.is_hris_veteran_status_field_enabled,
         org.is_hris_disability_status_field_enabled,
+        org.is_hris_direct_employee_payroll_data_collection_enabled,
         org.is_whitelabel_enabled,
 
         -- Booleans - Product Interest
