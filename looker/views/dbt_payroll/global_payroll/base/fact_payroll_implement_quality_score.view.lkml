@@ -11,6 +11,11 @@ view: fact_payroll_implement_quality_score {
       and payroll_event_type = 'PARALLEL'
       and first_payroll_approved_at is null
       group by 1
+      ),
+      csat as (
+      select *
+      from DBT_SUCCESS.CSAT_TYPEFORM
+      where question_category = 'Onboarding Rating'
       )
 
       select f.*,
@@ -21,6 +26,9 @@ view: fact_payroll_implement_quality_score {
              case when f.count_qa_flag >= 2 then 1 else 0 end as entity_g2n_issue,
              case when p.first_parallel_not_approved is not null then 1 else 0 end as parallel_payroll_issue,
              coalesce(g.pim_1_email,g.pim_2_email) as pim_email,
+             csat.answer_value,
+             csat.profile_id as csat_submitted_profile_id,
+             csat.profile_email as csat_submitted_profile_email
        from DBT_PAYROLL.RPT_PAYROLL_CYCLE_QUALITY_FRAMEWORK f
       left join DBT_PAYROLL.FACT_PAYROLL_CYCLES c
       on f.payroll_event_id = c.payroll_event_id
@@ -31,6 +39,8 @@ view: fact_payroll_implement_quality_score {
       left join parallel p
       on p.payroll_legal_entity_id = f.payroll_legal_entity_id
       and p.first_parallel_not_approved <= dateadd(month, 3, gp.gp_enabled_at)
+      left join csat
+      on csat.entity_id = f.payroll_legal_entity_id
       where f.experience_type = 'GP'
       and f.is_first_cycle = true;;
   }
@@ -386,6 +396,17 @@ view: fact_payroll_implement_quality_score {
     sql: ${TABLE}."PIM_EMAIL" ;;
   }
 
+  dimension: csat_submitted_profile_id {
+    type: string
+    sql: ${TABLE}."CSAT_SUBMITTED_PROFILE_ID" ;;
+  }
+
+  dimension: csat_submitted_profile_email {
+    type: string
+    sql: ${TABLE}."CSAT_SUBMITTED_PROFILE_EMAIL" ;;
+  }
+
+
   set: detail {
     fields: [
         payroll_event_id,
@@ -457,6 +478,27 @@ view: fact_payroll_implement_quality_score {
     value_format_name: percent_2
     group_label: "Implementation Quality Metrics"
     sql: ${count_potential_issues_implementation}/${count_entities} ;;
+  }
+
+  measure: csat_rating_value {
+    type: average
+    value_format: "0.##"
+    group_label: "Implementation Quality Metrics"
+    sql: ${TABLE}."ANSWER_VALUE" ;;
+    drill_fields: [  legal_entity_name,
+  cycle_start_date,
+  cycle_end_date,
+  payroll_platform_adoption,
+  payroll_implement_issue,
+  payroll_discovery_issue,
+  gl_implementation_issue,
+  entity_g2n_issue,
+  parallel_payroll_issue,
+  pim_email,
+  csat_rating_value,
+  csat_submitted_profile_email
+]
+
   }
 
 }
