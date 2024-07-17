@@ -194,6 +194,7 @@ view: +fact_organization_product_usage_daily {
     drill_fields: [detail*]
     filters: [is_feature_name_filter_applied: "yes"]
     description: "AVG output metric. An output metric is a KPI that drives the adoption of a given product item. Use output_metric_name in order to find out what is the metric name."
+    value_format: "[<=1]0.0%;0.0"
   }
 
   measure: avg_zendesk_tickets_last_30_days {
