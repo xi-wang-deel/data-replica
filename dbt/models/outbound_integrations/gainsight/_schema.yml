@@ -169,6 +169,10 @@ models:
         description: |
           {{ doc("base_organization__engage_apps_active_list") }}    
 
+      - name: active_gp_country_codes_list
+        description: |
+          {{ doc("dim_organization__active_gp_country_codes_list") }}
+
       - name: org_age_in_months
         description: |
           {{ doc("export_gainsight_organizations__org_age_in_months") }}

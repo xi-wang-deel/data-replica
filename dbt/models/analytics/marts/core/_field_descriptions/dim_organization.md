@@ -254,3 +254,7 @@ Number of GP entities with a approval milestones overdue
 {% docs deel_public_organization__count_gp_entities_payment_receipt_milestone_overdue %}
 Number of GP entities with a payment receipt milestones overdue
 {% enddocs %}
+
+{% docs dim_organization__active_gp_country_codes_list %}
+A list of active GP entities country codes.
+{% enddocs %}

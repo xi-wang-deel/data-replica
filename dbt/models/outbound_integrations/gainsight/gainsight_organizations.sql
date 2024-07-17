@@ -58,6 +58,7 @@ final as (
         churn_status,
         engage_billing_status,
         engage_apps_active_list,
+        active_gp_country_codes_list,
 
         -- Numbers
         -- Misc

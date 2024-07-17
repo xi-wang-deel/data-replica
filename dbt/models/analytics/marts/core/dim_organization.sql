@@ -227,6 +227,15 @@ ic_org_settings as (
     select * from {{ ref('stg_deel_public__ic_organization_settings') }}
 ),
 
+gp_entities as ( -- get a list of the active gp country codes
+    select
+        organization_id,
+        listagg(distinct country_code, '; ') as active_gp_country_codes_list -- semicolon-delimited format is relevant for Gainsight to ingest properly from external sources
+    from {{ ref('dim_gp_entities') }}
+    where is_payroll_entity_active = true
+    group by 1
+),
+
 final as (
     select distinct
 
@@ -293,6 +302,7 @@ final as (
         base_organization.eor_early_invoice_currency,
         base_organization.engage_apps_active_list,
         base_organization.screening_status,
+        gp_entities.active_gp_country_codes_list,
 
         -- Numbers
         base_organization.count_entities,
@@ -548,6 +558,8 @@ final as (
             on base_organization.organization_id = top_nav_orgs.organization_id
         left join amplitude_orgs
             on base_organization.organization_id = amplitude_orgs.organization_id
+        left join gp_entities
+            on base_organization.organization_id = gp_entities.organization_id
 ----
 )
 

@@ -26,6 +26,7 @@
             end as churn_status,
             engage_billing_status,
             replace(engage_apps_active_list, ', ', ';') as engage_apps_active_list, -- requested format by Jen - DR-14900
+            active_gp_country_codes_list,
             org_age_in_months,
             average_ticket_sentiment,
             churn_predicted_probability,
@@ -293,6 +294,7 @@
             o.churn_status,
             o.engage_billing_status,
             o.engage_apps_active_list,
+            o.active_gp_country_codes_list,
 
             -- Numbers
             -- Misc
