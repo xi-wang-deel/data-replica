@@ -19,37 +19,6 @@ access_grant: can_view_region_model {
 
 ## CODEOWNERS = Trevor Pahigian, Petter Premberg, Elijah Evans
 
-explore: fact_organization_daily {
-  label: "Core Deel KPIs (Daily KPIs by Org)"
-  description: "
-  We have prepared a model at the granularity of day, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
-
-  This model contains information pertaining to various domains, Contracts, CSAT, Invoices, HR, Revenue, etc. in the goal to define a SSOT to be used across the Data Platform.
-
-  Additionally, we join to views like salesforce user and organization for additional metadata.
-  "
-  join: dim_organization {
-    view_label: "Organization"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_organization_daily.organization_id} = to_char(${dim_organization.organization_id}) ;;
-  }
-  join: dim_salesforce_user {
-    view_label: "Account Owner"
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_organization_daily.account_owner_id} = ${dim_salesforce_user.user_id} ;;
-  }
-  join: dim_salesforce_user_csm {
-    from: dim_salesforce_user
-    view_label: "Customer Success Manager"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_organization.csm_id} = ${dim_salesforce_user_csm.user_id} ;;
-  }
-}
-
 explore: fact_organization_monthly {
   label: "Core Deel KPIs (Monthly KPIs by Org)"
   description: "
